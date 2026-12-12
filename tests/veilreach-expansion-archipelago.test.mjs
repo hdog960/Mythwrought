@@ -15,9 +15,15 @@ test('original layouts have distinct bridge graphs and qualify a bidirectional S
   assert.deepEqual(archipelagoLayouts.map(({id,nodes,links})=>[id,nodes.length,links.length]),[
     ['windfold-chain',3,2],['cloudwell-ring',4,4],['skyroot-fork',4,3],
     ['lattice-sound',6,7],['obsidian-steps',5,4],['twin-harbors',6,6],
-    ['cradle-run',5,4],['lantern-confluence',5,5],['broken-compass',5,4]
+    ['cradle-run',5,4],['lantern-confluence',5,5],['broken-compass',5,4],
+    ['terrace-pilgrimage',6,5],['four-gates',8,9],['keel-channel',8,9],
+    ['sundial-reach',8,8],['lockwater-courts',8,9],['whiteglass-loom',7,8],
+    ['highwater-bend',7,6],['blackecho-passage',7,7],['storm-outworks',8,9],
+    ['weather-vane-field',7,6],['bell-ravine',7,8],['three-sills',6,6],
+    ['tidebreak',8,9],['haregate-circuit',9,9],['oldstone-signal',8,7]
   ]);
-  const sizes=new Set();
+  const sizes=new Set(),reliefs=new Set();
+  let spansTraversed=0,namedSites=0;
   const seed=27206;
   const lower=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
   for(const {id} of archipelagoLayouts){
@@ -25,7 +31,11 @@ test('original layouts have distinct bridge graphs and qualify a bidirectional S
     assert.ok(source.archipelago,id);
     assert.deepEqual(source.archipelago,openFrontierArchipelago(seed,lower,id).archipelago);
     const {islands,spans,approach}=source.archipelago;
-    for(const island of islands)sizes.add(island.size);
+    for(const island of islands){
+      sizes.add(island.size);
+      reliefs.add(island.relief);
+    }
+    namedSites+=islands.length;
     const world={get:(x,y,z)=>source.get(x,y,z)||lower.get(x,y,z),getPack2State:(...cell)=>lower.getPack2State(...cell)};
     const lift=pose=>readArchipelagoLift(source,pose);
     const player={x:approach.x,z:approach.z,feet:approach.lower,vX:0,vY:0,vZ:0,yaw:Math.PI/2,onGround:true};
@@ -38,7 +48,7 @@ test('original layouts have distinct bridge graphs and qualify a bidirectional S
       const sign=Math.sign(target-player[axis]);
       player.yaw=axis==='x'?sign*Math.PI/2:sign>0?0:Math.PI;
       for(let frame=0;frame<2700&&sign*(target-player[axis])>.04;frame++)advance({forward:1});
-      assert.ok(Math.abs(player[axis]-target)<.16,`${id} ${axis} ${target}`);
+      assert.ok(Math.abs(player[axis]-target)<.16,`${id} ${axis} ${target} ${JSON.stringify(player)}`);
     };
     advance({jump:true});
     for(let frame=0;frame<1400&&Math.abs(player.feet-approach.upper)>.002;frame++)advance();
@@ -62,6 +72,7 @@ test('original layouts have distinct bridge graphs and qualify a bidirectional S
     }
     traverseFrom(entry);
     assert.equal(walked.size,spans.length);
+    spansTraversed+=walked.size;
     walk('x',approach.x-.05);
     assert.ok(lift(player),id);
     advance({jump:true});
@@ -70,6 +81,7 @@ test('original layouts have distinct bridge graphs and qualify a bidirectional S
     assert.equal(waterImmersion(world,player),0);
   }
   assert.deepEqual([...sizes].sort(),['large','medium','monumental','small']);
+  assert.deepEqual([namedSites,spansTraversed,reliefs.size],[155,154,18]);
 });
 
 test('geography honors host reservations, upper mesh caps, targeting and save replay',()=>{
