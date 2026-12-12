@@ -45,6 +45,7 @@ const adaptiveTownSearch = flags.includes('--adaptive-town-search');
 const adaptiveCitySearch = flags.includes('--adaptive-city-search') || adaptiveTownSearch;
 const classification = adaptiveTownSearch ? 'town' : 'city';
 const connectTownPlots = flags.includes('--connect-town-plots');
+const rankTownContacts = flags.includes('--town-contact-centers');
 const writeLease = flags.includes('--lease');
 const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
@@ -55,27 +56,30 @@ const supplementalHomes = supplementalHomesFlag?.slice('--supplemental-homes='.l
 const civicHalls = new Set(civicHallFlag?.slice('--supplemental-civic-halls='.length).split(',') ?? []);
 const supplementalPlots = new Set([...supplementalHomes, ...civicHalls]);
 const scoutFoundationContacts = flags.includes('--scout-foundation-contacts');
-const contactResume = scoutFoundationContacts && supplementalPlots.size > 0;
+const contactResume = scoutFoundationContacts && Boolean(resumeFlag) && supplementalPlots.size > 0;
 const exactLevelContacts = flags.includes('--exact-level-contacts');
 const scoutCenters = scoutCentersFlag ? Number(scoutCentersFlag.slice('--scout-centers='.length)) : 8;
 const reserveHomes = flags.includes('--reserve-homes');
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
+const supportedBiome = ['desert', 'temperate', 'snow'].includes(biome) || adaptiveTownSearch && biome === 'enchanted-forest';
 const size = widthFlag ? Number(widthFlag.slice('--district-width='.length)) : 576;
 const stagePath = stageFlag?.slice(8), posePath = poseFlag?.slice(8) ?? resumeFlag?.slice('--resume-poses='.length);
 const expanded = flags.includes('--expanded');
 assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || stagePath) &&
   (!priorFlag || priorPath && poseFlag && stagePath) &&
-  !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
+  !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && supportedBiome &&
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
   (!adaptiveTownSearch || flags.includes('--current-alpha') && !flags.includes('--adaptive-city-search') && !priorFlag && !sheetFlag) &&
   (!connectTownPlots || adaptiveTownSearch) &&
+  (!rankTownContacts || adaptiveTownSearch && !scoutHomes) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
   (!housingFlag || (adaptiveCitySearch || resumeFlag) && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
   (!scoutHomes || (!startsWithDistricts || adaptiveTownSearch) && !connectTownPlots && !compareCitySearch && !stageFlag && !posePath &&
     new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(small|medium|large):\d+$/.test(id))) &&
-  (!supplementalHomesFlag || resumeFlag && new Set(supplementalHomes).size === supplementalHomes.length &&
-    supplementalHomes.every(id => /^r1:house:[a-z-]+:(medium|large):\d+$/.test(id) && id.split(':')[2] === biome)) &&
+  (!supplementalHomesFlag || (resumeFlag || adaptiveTownSearch) && new Set(supplementalHomes).size === supplementalHomes.length &&
+    supplementalHomes.every(id => /^r1:house:[a-z-]+:(small|medium|large):\d+$/.test(id) && id.split(':')[2] === biome &&
+      (adaptiveTownSearch || id.split(':')[3] !== 'small'))) &&
   (!civicHallFlag || resumeFlag && ['desert', 'temperate'].includes(biome) &&
     [...civicHalls].every(id => /^r4:civic-hall:[a-z-]+:(medium|large):\d+$/.test(id) && id.split(':')[2] === biome)) &&
   (!scoutCentersFlag || scoutHomes && Number.isSafeInteger(scoutCenters) && scoutCenters >= 8 && scoutCenters <= 32) &&
@@ -84,10 +88,10 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes', '--scout-foundation-contacts', '--exact-level-contacts'].includes(flag) ||
+  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--town-contact-centers', '--lease', '--reserve-homes', '--scout-foundation-contacts', '--exact-level-contacts'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag,
       scoutCentersFlag, supplementalHomesFlag, civicHallFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing. Add --scout-foundation-contacts and --exact-level-contacts to check all authored contacts at each shortlisted center.');
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection or --town-contact-centers to search ranked native foundation contacts. Options include --biome=temperate, snow or enchanted-forest (towns), --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes, or with --adaptive-town-search to include original small homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing. Add --scout-foundation-contacts and --exact-level-contacts to check all authored contacts at each shortlisted center.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -389,6 +393,8 @@ if (compareCitySearch) {
 const heights = new Int16Array(size * size), materials = new Uint16Array(heights.length), edge = size + 1;
 const water = new Uint8Array(heights.length);
 const usable = new Int32Array(edge * edge);
+const rankedContactScout = scoutHomes && scoutFoundationContacts;
+const contactColumns = new Map();
 let censusReady = false, fallbackAfter;
 function prepareCensus() {
   if (censusReady) return;
@@ -407,13 +413,23 @@ function prepareCensus() {
   }
   censusReady = true;
 }
-if ((!startsWithDistricts || scoutHomes) && !contactResume) prepareCensus();
+if ((!startsWithDistricts || scoutHomes) && !contactResume && !rankedContactScout) prepareCensus();
 
 
 // Use only the natural columns captured at the start of this survey. The
 // native cohort preflight independently reads the live owner at each pose.
 function observeBearingColumn(observed, x, z) {
   assert.equal(observed, world);
+  if (rankedContactScout || rankTownContacts) {
+    const key = `${x},${z}`;
+    if (!contactColumns.has(key)) {
+      if (contactColumns.size >= 65536) contactColumns.clear();
+      const column = !reservedDistrict(x, z) && settlementBiomeAt(x, z, seed) === site.biome
+        ? readSettlementBearingColumn(world, x, z) : null;
+      contactColumns.set(key, column);
+    }
+    return contactColumns.get(key);
+  }
   if (contactResume && (reservedDistrict(x, z) || settlementBiomeAt(x, z, seed) !== site.biome)) return null;
   if (!censusReady || outside(x, z)) return readSettlementBearingColumn(world, x, z);
   const index = (z - minZ) * size + x - minX;
@@ -558,7 +574,8 @@ if (scoutHomes) {
         foundationCells: candidate.plan.foundationCells, approach: candidate.approaches[0] } : null };
   });
   assert.deepEqual(world.save(), before);
-  console.log(JSON.stringify({ builderHead, generator, site, district: { minX, minZ, size, usable: usable.at(-1) },
+  console.log(JSON.stringify({ builderHead, generator, site, district: { minX, minZ, size,
+    ...(censusReady ? { usable: usable.at(-1) } : { screenedBearingColumns: contactColumns.size }) },
     reservedTogether: reserveHomes, scoutCenters, ...(scoutFoundationContacts ? { rankOriginalFoundationContacts: true } : {}),
     screened, productionAdmitted: false }, null, 2));
   process.exit(0);
@@ -583,13 +600,23 @@ function joinSelectedTownPlots(candidate) {
 }
 
 let eligibilityWithdrawn = false;
+function townContactOptions({ canonicalId, placement }) {
+  const { trade, institution } = geometry.get(canonicalId);
+  const centers = rankFoundationCenters(world, site, placement, supplementBearing, {
+    reach: Math.min(256, size / 2 - 16), separation: 32,
+    isReserved: (x, z) => reservedDistrict(x, z) || reservations.some(covers => covers(x, z)),
+  });
+  supplementCenters[canonicalId] = centers;
+  return { centers, radius: 8, stride: 2, supportApproach: !trade && !institution,
+    tradeApproach: Boolean(trade || institution), detourApproach: !trade && !institution };
+}
 const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => !eligibilityWithdrawn,
   isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || housingTarget || biome === 'snow' || adaptiveTownSearch ? entries.size : 24,
   plotPriority: housingTarget ? ({ canonicalId, placement: { dimensions: [width, , depth] } }) =>
     selectedBeds < housingTarget ? (housingById.get(canonicalId) ?? 0) / (width * depth) : 0 : undefined,
   observeBearingColumn,
-  plotOptions: startsWithDistricts ? undefined : exactPlotOptions,
-  fallbackPlotOptions: adaptiveCitySearch ? entry => {
+  plotOptions: rankTownContacts ? townContactOptions : startsWithDistricts ? undefined : exactPlotOptions,
+  fallbackPlotOptions: adaptiveCitySearch && !rankTownContacts ? entry => {
     if (!censusReady) {
       fallbackAfter = selected.length;
       prepareCensus();
@@ -656,6 +683,7 @@ const evidence = { builderHead, generator, site, ...(predecessor ? { predecessor
   ...(exactLevelContacts ? { levelContacts } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots } : {}),
   ...(connectTownPlots ? { townPlotConnections: { admitted: townLinks, refused: townRouteRefusals } } : {}),
+  ...(rankTownContacts ? { townContactCenters: supplementCenters } : {}),
   selected, refused, sourceRefusals, productionAdmitted: false };
 if (!survey.ok || surveyOnly || incompleteReplay || selectedBeds < housingTarget) {
   const state = incompleteReplay ? 'incomplete-prefix-replay' :
