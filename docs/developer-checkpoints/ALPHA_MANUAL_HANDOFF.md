@@ -745,3 +745,7 @@ On the loopback Alpha Preview, open `?alpha-preview&frontier-expedition=cloudwel
 ## v791 original Gleamstep Two Readings
 
 On the loopback Alpha Preview, open `?alpha-preview&frontier-expedition=gleamstep` and start a fresh seed `27206`. Begin The Line Into Gleamstep in the Adventure Journal. Jump at the original lower lift, cross the ravine on its upper path, and jump into the opposite lift to descend. The last chapter records both fresh directions. The replay recovered both original lore collections and A Paired Gleamstep Record offline. [Native route and materials](evidence/2026-12-12/v791-gleamstep-expedition-plan.json) · [Installed replay](evidence/2026-12-12/v791-gleamstep-expedition-stock.json)
+
+## v797 original archipelago route awards
+
+On the loopback Alpha Preview, open `?alpha-preview&frontier-archipelago=windfold-chain` and start a fresh seed `27206`. Walk the two original grades into the paired spurs and onward to the headland. Look for Two Shoulders in the Adventure Journal. The same original route owners preserve achievements for `lattice-sound`, `broken-compass`, `haregate-circuit`, `terrace-pilgrimage`, and `lockwater-courts`. [Native routes in both directions](evidence/2026-12-12/v794-frontier-native-span-survey.json)

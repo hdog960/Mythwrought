@@ -1,0 +1,581 @@
+{
+  "seed": 27206,
+  "proofs": [
+    {
+      "layout": "windfold-chain",
+      "generator": "mythwrought-world-ascension-v85-windfold-chain",
+      "from": "windfold-verge",
+      "to": "paired-spurs",
+      "span": {
+        "from": "windfold-verge",
+        "to": "paired-spurs",
+        "axis": "x",
+        "across": "z",
+        "start": 506,
+        "stop": 525,
+        "constant": 516,
+        "floor": 141,
+        "endFloor": 146,
+        "gradeStart": 506,
+        "gradeStop": 525,
+        "x": 515,
+        "z": 516,
+        "radius": 11
+      },
+      "points": 20,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 270,
+          "reached": 20,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 365,
+          "reached": 20,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 506,
+        "z": 516,
+        "feet": 142
+      },
+      "last": {
+        "x": 525,
+        "z": 516,
+        "feet": 147
+      }
+    },
+    {
+      "layout": "windfold-chain",
+      "generator": "mythwrought-world-ascension-v85-windfold-chain",
+      "from": "paired-spurs",
+      "to": "windfold-headland",
+      "span": {
+        "from": "paired-spurs",
+        "to": "windfold-headland",
+        "axis": "x",
+        "across": "z",
+        "start": 555,
+        "stop": 577,
+        "constant": 516,
+        "floor": 146,
+        "endFloor": 141,
+        "gradeStart": 555,
+        "gradeStop": 577,
+        "x": 566,
+        "z": 516,
+        "radius": 12
+      },
+      "points": 23,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 408,
+          "reached": 23,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 312,
+          "reached": 23,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 555,
+        "z": 516,
+        "feet": 147
+      },
+      "last": {
+        "x": 577,
+        "z": 516,
+        "feet": 142
+      }
+    },
+    {
+      "layout": "lattice-sound",
+      "generator": "mythwrought-world-ascension-v85-lattice-sound",
+      "from": "sound-sill",
+      "to": "sound-mesa",
+      "span": {
+        "from": "sound-sill",
+        "to": "sound-mesa",
+        "axis": "x",
+        "across": "z",
+        "start": 512,
+        "stop": 526,
+        "constant": 573,
+        "floor": 148,
+        "endFloor": 153,
+        "gradeStart": 512,
+        "gradeStop": 526,
+        "x": 519,
+        "z": 573,
+        "radius": 8
+      },
+      "points": 15,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 199,
+          "reached": 15,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 295,
+          "reached": 15,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 512,
+        "z": 573,
+        "feet": 149
+      },
+      "last": {
+        "x": 526,
+        "z": 573,
+        "feet": 154
+      }
+    },
+    {
+      "layout": "lattice-sound",
+      "generator": "mythwrought-world-ascension-v85-lattice-sound",
+      "from": "sound-mesa",
+      "to": "sound-bastion",
+      "span": {
+        "from": "sound-mesa",
+        "to": "sound-bastion",
+        "axis": "x",
+        "across": "z",
+        "start": 568,
+        "stop": 583,
+        "constant": 573,
+        "floor": 153,
+        "endFloor": 158,
+        "gradeStart": 568,
+        "gradeStop": 583,
+        "x": 575,
+        "z": 573,
+        "radius": 9
+      },
+      "points": 16,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 214,
+          "reached": 16,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 308,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 568,
+        "z": 573,
+        "feet": 154
+      },
+      "last": {
+        "x": 583,
+        "z": 573,
+        "feet": 159
+      }
+    },
+    {
+      "layout": "lattice-sound",
+      "generator": "mythwrought-world-ascension-v85-lattice-sound",
+      "from": "sound-bastion",
+      "to": "lattice-breakwater",
+      "span": {
+        "from": "lattice-breakwater",
+        "to": "sound-bastion",
+        "axis": "z",
+        "across": "x",
+        "start": 529,
+        "stop": 558,
+        "constant": 600,
+        "floor": 146,
+        "endFloor": 158,
+        "gradeStart": 529,
+        "gradeStop": 558,
+        "x": 600,
+        "z": 543,
+        "radius": 16
+      },
+      "points": 30,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 638,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 600,
+        "z": 529,
+        "feet": 147
+      },
+      "last": {
+        "x": 600,
+        "z": 558,
+        "feet": 159
+      }
+    },
+    {
+      "layout": "broken-compass",
+      "generator": "mythwrought-world-ascension-v85-broken-compass",
+      "from": "compass-table",
+      "to": "compass-north-needle",
+      "span": {
+        "from": "compass-table",
+        "to": "compass-north-needle",
+        "axis": "z",
+        "across": "x",
+        "start": 457,
+        "stop": 486,
+        "constant": 570,
+        "floor": 155,
+        "endFloor": 143,
+        "gradeStart": 457,
+        "gradeStop": 486,
+        "x": 570,
+        "z": 471,
+        "radius": 16
+      },
+      "points": 30,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 638,
+          "reached": 30,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 570,
+        "z": 457,
+        "feet": 156
+      },
+      "last": {
+        "x": 570,
+        "z": 486,
+        "feet": 144
+      }
+    },
+    {
+      "layout": "broken-compass",
+      "generator": "mythwrought-world-ascension-v85-broken-compass",
+      "from": "compass-table",
+      "to": "compass-south-saddle",
+      "span": {
+        "from": "compass-table",
+        "to": "compass-south-saddle",
+        "axis": "z",
+        "across": "x",
+        "start": 546,
+        "stop": 569,
+        "constant": 570,
+        "floor": 143,
+        "endFloor": 148,
+        "gradeStart": 546,
+        "gradeStop": 569,
+        "x": 570,
+        "z": 557,
+        "radius": 13
+      },
+      "points": 24,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 327,
+          "reached": 24,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 422,
+          "reached": 24,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 570,
+        "z": 546,
+        "feet": 144
+      },
+      "last": {
+        "x": 570,
+        "z": 569,
+        "feet": 149
+      }
+    },
+    {
+      "layout": "haregate-circuit",
+      "generator": "mythwrought-world-ascension-v85-haregate-circuit",
+      "from": "haregate-west-lower",
+      "to": "haregate-east-lower",
+      "span": {
+        "from": "haregate-east-lower",
+        "to": "haregate-west-lower",
+        "axis": "x",
+        "across": "z",
+        "start": 576,
+        "stop": 663,
+        "constant": 584,
+        "floor": 147,
+        "endFloor": 155,
+        "gradeStart": 576,
+        "gradeStop": 663,
+        "x": 619,
+        "z": 584,
+        "radius": 45
+      },
+      "points": 88,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 88,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1382,
+          "reached": 88,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 576,
+        "z": 584,
+        "feet": 148
+      },
+      "last": {
+        "x": 663,
+        "z": 584,
+        "feet": 156
+      }
+    },
+    {
+      "layout": "haregate-circuit",
+      "generator": "mythwrought-world-ascension-v85-haregate-circuit",
+      "from": "haregate-east-lower",
+      "to": "haregate-west-lower",
+      "span": {
+        "from": "haregate-east-lower",
+        "to": "haregate-west-lower",
+        "axis": "x",
+        "across": "z",
+        "start": 576,
+        "stop": 663,
+        "constant": 584,
+        "floor": 147,
+        "endFloor": 155,
+        "gradeStart": 576,
+        "gradeStop": 663,
+        "x": 619,
+        "z": 584,
+        "radius": 45
+      },
+      "points": 88,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 1230,
+          "reached": 88,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1382,
+          "reached": 88,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 576,
+        "z": 584,
+        "feet": 148
+      },
+      "last": {
+        "x": 663,
+        "z": 584,
+        "feet": 156
+      }
+    },
+    {
+      "layout": "terrace-pilgrimage",
+      "generator": "mythwrought-world-ascension-v85-terrace-pilgrimage",
+      "from": "pilgrim-court",
+      "to": "pilgrim-high-turn",
+      "span": {
+        "from": "pilgrim-court",
+        "to": "pilgrim-high-turn",
+        "axis": "x",
+        "across": "z",
+        "start": 562,
+        "stop": 589,
+        "constant": 617,
+        "floor": 160,
+        "endFloor": 167,
+        "gradeStart": 562,
+        "gradeStop": 589,
+        "x": 575,
+        "z": 617,
+        "radius": 15
+      },
+      "points": 28,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 383,
+          "reached": 28,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 515,
+          "reached": 28,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 562,
+        "z": 617,
+        "feet": 161
+      },
+      "last": {
+        "x": 589,
+        "z": 617,
+        "feet": 168
+      }
+    },
+    {
+      "layout": "terrace-pilgrimage",
+      "generator": "mythwrought-world-ascension-v85-terrace-pilgrimage",
+      "from": "pilgrim-high-turn",
+      "to": "pilgrim-overlook",
+      "span": {
+        "from": "pilgrim-high-turn",
+        "to": "pilgrim-overlook",
+        "axis": "z",
+        "across": "x",
+        "start": 634,
+        "stop": 657,
+        "constant": 605,
+        "floor": 167,
+        "endFloor": 172,
+        "gradeStart": 634,
+        "gradeStop": 657,
+        "x": 605,
+        "z": 645,
+        "radius": 13
+      },
+      "points": 24,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 327,
+          "reached": 24,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 422,
+          "reached": 24,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 605,
+        "z": 634,
+        "feet": 168
+      },
+      "last": {
+        "x": 605,
+        "z": 657,
+        "feet": 173
+      }
+    },
+    {
+      "layout": "lockwater-courts",
+      "generator": "mythwrought-world-ascension-v85-lockwater-courts",
+      "from": "locks-upper-divider",
+      "to": "locks-lower-divider",
+      "span": {
+        "from": "locks-upper-divider",
+        "to": "locks-lower-divider",
+        "axis": "x",
+        "across": "z",
+        "start": 562,
+        "stop": 590,
+        "constant": 569,
+        "floor": 150,
+        "endFloor": 148,
+        "gradeStart": 562,
+        "gradeStop": 590,
+        "x": 576,
+        "z": 569,
+        "radius": 15
+      },
+      "points": 29,
+      "misses": [],
+      "results": {
+        "forward": {
+          "ok": true,
+          "frames": 436,
+          "reached": 29,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      },
+      "first": {
+        "x": 562,
+        "z": 569,
+        "feet": 151
+      },
+      "last": {
+        "x": 590,
+        "z": 569,
+        "feet": 149
+      }
+    }
+  ]
+}

@@ -2504,9 +2504,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let sealedRegisterAdventure=null,sealedRegisterJournal=null,sealedRegisterMount=null;
   let settlesNeedleAdventure=null,settlesNeedleJournal=null,settlesNeedleMount=null;
   let frontierExpedition=null,frontierExpeditionMount=null,frontierExpeditionJournals=[];
+  let frontierRouteOwner=null,frontierRouteMount=null,frontierRouteResolved=false,frontierRouteJournal=null;
   let frontierAchievementOwner=null,frontierAchievementMount=null;
   let visibleFrontierAchievements='';
   function disposeWindcutAdventure(){
+    frontierRouteJournal?.dispose();frontierRouteJournal=null;
+    frontierRouteOwner?.dispose();frontierRouteOwner=null;frontierRouteMount=null;frontierRouteResolved=false;
     frontierAchievementOwner?.dispose();frontierAchievementOwner=null;frontierAchievementMount=null;
     visibleFrontierAchievements='';
     for(const entry of frontierExpeditionJournals)entry.dispose();
@@ -2547,6 +2550,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
     const profile=currentWorld.base?.generationProfile;
     const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
+    if(!frontierRouteResolved&&!frontierRouteMount&&isCurrent()&&currentWorld.base?.celestialFrontierArchipelago){
+      const mount=Promise.all([import('./age-of-integration/frontier-route-owner.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([routes,journal])=>{
+        const owner=await routes.openFrontierRouteOwner(ports);
+        if(frontierRouteMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierRouteResolved=true;
+        if(!owner)return;
+        frontierRouteOwner=owner;
+        frontierRouteJournal=journal.mountFrontierAchievementJournal({root:status.parentElement,
+          readAchievements:()=>frontierAchievementOwner?.read()??[],
+          pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure});
+      }).catch(()=>{
+        if(frontierRouteMount!==mount||!isCurrent())return;
+        frontierRouteResolved=true;
+        message('Frontier route records are unavailable');
+      }).finally(()=>{if(frontierRouteMount===mount)frontierRouteMount=null;});
+      frontierRouteMount=mount;
+    }
+    const routeAdvance=frontierRouteOwner?.advance();
+    if(routeAdvance)void routeAdvance.catch(()=>{if(isCurrent())message('The Frontier route could not be saved');});
     if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&isFrontierExpeditionGenerator(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
@@ -2623,6 +2646,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!isCurrent()){
       returnAdventure?.resetMovement();
       frontierExpedition?.resetMovement();
+      frontierRouteOwner?.resetMovement();
     }
     const hollow=hollowAdventure;
     if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
@@ -2784,6 +2808,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!frontierAchievementMount&&!frontierAchievementOwner&&isCurrent()&&
        (returnAdventure?.status()==='completed'||readResources()?.events.length||readDungeonSettlement()||
         expeditionChapters.some(({owner})=>owner.status()==='completed')||
+        frontierRouteOwner?.readEvidence()?.receipts.length||
         currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
       const readQuestSettlement=id=>{
         for(const chapter of [returnAdventure,settlesNeedleAdventure,...(frontierExpedition?.chapters??[]).map(row=>row.owner)]){
@@ -2794,7 +2819,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       };
       const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
         if(!isCurrent())return;
-        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources,readDungeonSettlement});
+        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources,readDungeonSettlement,
+          readRoutes:()=>frontierRouteOwner?.readEvidence()});
         if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierAchievementOwner=owner;
       }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})
@@ -2806,7 +2832,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const visible=achievement.read().map(definition=>definition.id).join(',');
       if(visible!==visibleFrontierAchievements){
         visibleFrontierAchievements=visible;
-        (returnJournal??windcutJournal??frontierExpeditionJournals[0])?.refresh();
+        (returnJournal??windcutJournal??frontierExpeditionJournals[0]??frontierRouteJournal)?.refresh();
       }
     }
     const award=achievement?.advance();
@@ -2830,6 +2856,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!document.hidden)return;
     returnAdventure?.resetMovement();
     frontierExpedition?.resetMovement();
+    frontierRouteOwner?.resetMovement();
   });
 
   function updateInstitutionDiscovery(){
@@ -4973,11 +5000,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
       if(prompt&&prompt!==windcutPrompt)message(prompt);
       windcutPrompt=prompt;
-      const prior=returnAdventure||frontierExpedition?.sampleMovement?{x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
+      const prior=returnAdventure||frontierRouteOwner||frontierExpedition?.sampleMovement?
+        {x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
       if(prior){
         returnAdventure?.sampleMovement(prior,player,result);
         frontierExpedition?.sampleMovement?.(prior,player,result);
+        frontierRouteOwner?.sampleMovement(prior,player,result,dt);
       }
       jumpQueued=false;
       const landed=result.landed&&!result.stepped;

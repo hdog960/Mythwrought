@@ -22,6 +22,7 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
   function readJournal(filter) {
     const rows = [];
     for (const { owner } of quests.values()) {
+      if (!owner) continue;
       const result = owner.readJournal(filter);
       if (!result?.ok || !Array.isArray(result.rows)) return { ok: false };
       rows.push(...result.rows);
@@ -58,7 +59,7 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
   dialog.addEventListener('cancel', event => { event.preventDefault(); close(); });
 
   function refresh() {
-    const visible = [...quests.values()].filter(({ owner }) => owner.status() !== 'locked');
+    const visible = [...quests.values()].filter(({ owner }) => owner && owner.status() !== 'locked');
     const label = visible.length === 1 ? visible[0].questName : 'Adventure Journal';
     dialog.setAttribute('aria-label', label);
     if (!dialog.open) return;
@@ -122,6 +123,10 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
 export function mountCandidateAdventureJournal({ root, pauseWorld, resumeWorld, ...entry }) {
   if (!journals.has(root)) journals.set(root, createJournal({ root, pauseWorld, resumeWorld }));
   return journals.get(root)(entry);
+}
+
+export function mountFrontierAchievementJournal(options) {
+  return mountCandidateAdventureJournal({ ...options, questId: 'frontier-achievements' });
 }
 
 export function mountFirstDescentJournal({ owner, notify, ...options }) {
