@@ -1197,11 +1197,7 @@ Only then may Veilreach expansion activate.
 
 **Active since creator approval of Floating Fix v512 on December 11, 2026 Central.** [Activation evidence and ownership](../veilreach-expansion/README.md)
 
-The entire expansion roadmap has been registered, but development has not begun.
-
-Do not begin expansion authoring, reserve identities, create competing expansion branches or claim expansion completion before FLOATING FIX fully passes its acceptance requirements.
-
-All other independent consolidated development may continue while this expansion remains held.
+The existing consolidated UNI branch owns expansion development under the current Personal lease. Windcut Gate is the first qualified local gameplay formation. The full content and final acceptance targets remain in force.
 
 ## 9.2 Vision
 
