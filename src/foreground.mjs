@@ -47,10 +47,12 @@ export class MeshFrameCadence {
     if(this.cooldown>0){this.cooldown--;this.skipped++;return false;}
     return true;
   }
-  finished(durationMs){
+  finished(durationMs,{mesh=true}={}){
     if(!Number.isFinite(durationMs)||durationMs<0)throw Error('Invalid mesh duration');
-    this.meshes++;this.lastMs=Math.round(durationMs*10)/10;
-    this.slowestMs=Math.max(this.slowestMs,this.lastMs);
+    if(mesh){
+      this.meshes++;this.lastMs=Math.round(durationMs*10)/10;
+      this.slowestMs=Math.max(this.slowestMs,this.lastMs);
+    }
     // A chunk taking 10-20ms costs one recovery frame; 20+ two frames.
     // Skips are bounded and never stop nearby chunks from eventually loading.
     this.cooldown=Math.min(this.maxCooldown,Math.floor(durationMs/this.budgetMs));

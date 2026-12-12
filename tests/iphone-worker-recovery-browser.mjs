@@ -8,6 +8,7 @@ import { worldSlotKey } from '../src/seeds.mjs';
 
 const { webkit } = createRequire(import.meta.url)('playwright');
 const previous = process.env.MYTHWROUGHT_PREVIOUS_INSTALL;
+const previousPoisoned = !process.argv.includes('--clean-predecessor');
 assert.ok(previous, 'Pass the exact previous private package with MYTHWROUGHT_PREVIOUS_INSTALL');
 const before = JSON.parse(await readFile(resolve(previous, 'build.json'), 'utf8')).release;
 const mime = {
@@ -35,7 +36,7 @@ const server = createServer(async (request, response) => {
   if (deployed && url.pathname === '/index.html') {
     return response.writeHead(307, { Location: '/' + url.search, 'Cache-Control': 'no-store' }).end();
   }
-  if (!deployed && url.searchParams.get('mw-cache-install') === 'mythwrought-m5-shell-' + before &&
+  if (previousPoisoned && !deployed && url.searchParams.get('mw-cache-install') === 'mythwrought-m5-shell-' + before &&
       ['/', '/index.html'].includes(url.pathname)) {
     return response.writeHead(302, { Location: '/_old-redirected-shell', 'Cache-Control': 'no-store' }).end();
   }
@@ -105,12 +106,13 @@ try {
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 120000 });
   const legacy = await inspectCache(before);
   assert.ok(legacy.count > 970);
-  assert.equal(legacy.root, true);
-  assert.equal(legacy.index, true);
-  console.error('Installed previous worker with real redirected launch responses', before, legacy.count);
+  assert.equal(legacy.root, previousPoisoned);
+  assert.equal(legacy.index, previousPoisoned);
+  console.error('Installed previous worker', before, legacy);
   const failedNavigation = await page.goto(origin + '/', { waitUntil: 'domcontentloaded', timeout: 30000 })
     .then(() => null, error => error.message.split('\n')[0]);
-  console.error('Previous worker navigation failure', failedNavigation);
+  if (previousPoisoned) assert.match(failedNavigation, /Response served by service worker has redirections/);
+  else assert.equal(failedNavigation, null);
 
   deployed = true;
   const login = await page.goto(origin + '/recover.html', { waitUntil: 'domcontentloaded' });
@@ -166,7 +168,7 @@ try {
   assert.equal(refresh.request().redirectedFrom().url(), origin + '/?mw-refresh=' + GAME_RELEASE);
   assert.deepEqual(await inspectCache(GAME_RELEASE), corrected);
   assert.deepEqual(await saveSnapshot(false), [save, idb]);
-  assert.ok(requests.some(path => path === '/_old-redirected-shell'));
+  assert.equal(requests.some(path => path === '/_old-redirected-shell'), previousPoisoned);
   console.log(JSON.stringify({ webkit: browser.version(), previousRelease: before, release: GAME_RELEASE,
     realLegacyRedirects: legacy, legacyNavigationError: failedNavigation, authenticatedRecoveryWithoutReinstall: true,
     newCache: corrected, authenticationWasNativeNavigation: true, verifiedCanonicalUpdateAction: true,

@@ -11,6 +11,7 @@ import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budg
 const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4211/';
 const output = process.env.VEILREACH_EVIDENCE ?? '/tmp/mythwrought-veilreach-nearby';
 const saveOnly = process.argv.includes('--save-only');
+const widerRange = process.argv.includes('--wider-range');
 const seed = 180, oldKey = worldSlotKey(179);
 const oldSave = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
 const sky = createSkylands(seed, VEILREACH_SOURCE_V2);
@@ -109,11 +110,25 @@ try {
     await sample('underside', true);
     await shot('02-near-underside.png');
 
-    await checkpoint(0, top + 12, 0);
+    if (widerRange) await checkpoint(-80, 109, crown.z);
+    else await checkpoint(0, top + 12, 0);
     await page.locator('#g2bFlightEnable').check();
     await flightToggle();
     await wait(() => window.__mythwroughtTest.flightInfo().active);
     await page.locator('#scene').focus();
+    if (widerRange) {
+      // In seed 180 the western edge of this island starts four chunk columns
+      // from this air position. No original nearby owner has island terrain.
+      await aim(-8, 93, crown.z);
+      await wait(() => Number(document.querySelector('#scene').dataset.upperDrawnVertices) > 0 &&
+        window.__mythwroughtTest.snapshot().chunks.includes('sky:-1,2,5'));
+      await sample('extendedRange', true);
+      report.extendedRange.owner = 'sky:-1,2,5';
+      report.extendedRange.minimumHorizontalBlocks = -16 - report.extendedRange.pose.x;
+      assert.ok(report.extendedRange.minimumHorizontalBlocks >= 63);
+      await shot('04-extended-airborne.png');
+      await hold('e', height => window.__mythwroughtTest.flightInfo().position.y >= height, top + 12);
+    }
     await aim(crown.x, top + 9, crown.z);
     await hold('w', ({ x, z }) => {
       const position = window.__mythwroughtTest.flightInfo().position;

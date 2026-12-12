@@ -6,7 +6,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
-import {planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {buttonMushroomScene,buttonMushroomSites} from './age-of-harvest/button-mushroom-sites.mjs';
@@ -716,13 +716,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   // Reserved transparent-water material 20; legacy materials stay unchanged.
   const FS=STORYBOOK_MATERIAL_FRAGMENT_SHADER
     .replace('uniform vec3 uFog;',
-      'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze; in vec3 vSkyWorld;'+
+      'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze,uIslandView; in vec3 vSkyWorld;'+
       'flat in int vVeilreachSky;'+
       VEILREACH_DEEPSTONE_ART+
       'float veilreachArtFilter(vec2 uv){ vec2 footprint=fwidth(uv);'+
         'return 1.0-smoothstep(.035,.11,max(footprint.x,footprint.y)); }'+
       'float worldFog(float distanceToEye){ return smoothstep(mix(29.0,9.0,uCaveHaze),'+
-        'mix(68.0,27.0,uCaveHaze),distanceToEye); }')
+        'mix(68.0+28.0*uIslandView*float(vVeilreachSky),27.0,uCaveHaze),distanceToEye); }')
     .replace('mix(vColor,uFog,distant)','mix(vColor*uSkyLight,uFog,distant)')
     .replace('mix(colored,uFog,fog)','mix(colored*uSkyLight,uFog,fog)')
     .replace('in vec2 vUv;','in vec2 vTextureUv;')
@@ -761,6 +761,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     atUv=resources.atUv;atMat=resources.atMat;
     U=resources.uniforms;skyU=resources.skyUniforms;
     U.uVeilreachWorld=gl.getUniformLocation(program,'uVeilreachWorld');
+    U.uIslandView=gl.getUniformLocation(program,'uIslandView');
     outlineBuffer=resources.outlineBuffer;
     // The fullscreen sky uses gl_VertexID, never the terrain attribute state.
     skyVao=gl.createVertexArray();
@@ -3832,6 +3833,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let lastStreamingCenter='';
   let wanted=new Set();
+  let islandRangeProbes=[],islandRangeChanged=false;
   let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
   function streamOriginal(){
@@ -3845,21 +3847,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const bodyKeys=new Set((physicalBodyRegions(player)??[]).map(r=>r.key));
     const skySource=world.base?.upperSourceProfile;
     if(veilreachStreamStats?.source!==skySource)
-      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,bodyWaiting:0,flightWaits:0}:null;
+      veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,bodyWaiting:0,flightWaits:0,
+        rangeProbes:0,slowestRangeProbeMs:0}:null;
     const bufferedSky=Boolean(skySource&&player.feet>=32);
     const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
     const caveFocus=visibleSections.length>1&&isWorldAscensionGenerator(world.base?.generationProfile?.generator)?
       '|cave:'+Math.floor(player.x/8)+','+Math.floor(player.z/8)+':'+[...bodyKeys].join(';'):'';
     const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
       (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
-    if(center!==lastStreamingCenter){
+    if(center!==lastStreamingCenter||islandRangeChanged){
+      if(center!==lastStreamingCenter)meshCadence.resetCooldown();
       lastStreamingCenter=center;
-      meshCadence.resetCooldown();
+      islandRangeChanged=false;
+      islandRangeProbes=[];
       const legacy=visibleSections.flatMap(section=>
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
       const basePlan=planHeightStream(world,player,legacy);
-      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks):basePlan;
+      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
@@ -3923,6 +3928,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }finally{
         meshCadence.finished(performance.now()-begin);
       }
+    }else if(!next&&!pending.size&&islandRangeProbes.length&&meshCadence.ready()){
+      // The wider ring uses the regular mesh cadence. Cold natural masks can
+      // be expensive, so resolve one only after the normal queue has settled.
+      const begin=performance.now();
+      islandRangeChanged=islandRangeProbes.shift().check();
+      const duration=performance.now()-begin;
+      veilreachStreamStats.rangeProbes++;
+      veilreachStreamStats.slowestRangeProbeMs=Math.max(veilreachStreamStats.slowestRangeProbeMs,Math.round(duration*10)/10);
+      meshCadence.finished(duration,{mesh:false});
     }
     if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
       if(!wanted.has(k)){
@@ -4174,6 +4188,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       gl.uniform1f(U.uCaveHaze,caveShade);
       gl.uniform1f(U.uVeilreachWorld,world.base?.upperSourceProfile?1:0);
+      gl.uniform1f(U.uIslandView,extendedIslandView(player.feet));
       // Preserve S2's exact live ambient uniform path, then layer only the
       // bounded S3 lunar contribution if at least one moon illuminates night.
       gl.uniform3fv(U.uSkyLight,atmosphere.light);

@@ -14,5 +14,5 @@ export function createVeilreachSource(seed,generator=VEILREACH_GENERATOR){
   }));
   const source=registry.open({kind:'mythwrought-upper-source-profile',version:1,
     generator,seed,sourceVersion});
-  return Object.freeze({...source,supportedCells:terrain.supportedCells});
+  return Object.freeze({...source,supportedCells:terrain.supportedCells,sectionMask:terrain.sectionMask});
 }
