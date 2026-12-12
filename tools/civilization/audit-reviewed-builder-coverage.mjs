@@ -171,7 +171,8 @@ async function inspectOriginalMaterials(outstanding) {
     for (const cell of cells) {
       const asset = cell.asset ?? cell.material ?? cell.ref;
       if (!/^pack[1-5]:/.test(asset ?? '')) continue;
-      const numericId = cell.numericId ?? cell.candidateId ?? null, variant = cell.variant ?? null;
+      const numericId = cell.numericId ?? cell.candidateId ?? null;
+      const variant = cell.physicalVariant ?? cell.variant ?? null;
       const orientation = cell.orientation ?? cell.facing;
       const facing = ['north', 'east', 'south', 'west', 0, 1, 2, 3].includes(orientation) ? orientation : 'north';
       const key = JSON.stringify([asset, numericId, variant, facing]);

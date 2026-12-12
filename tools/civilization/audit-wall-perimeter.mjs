@@ -20,18 +20,22 @@ const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
 const regionalLarge = flags.includes('--regional-large');
+const archiveFlag = flags.find(flag => flag.startsWith('--archive='));
+const archive = archiveFlag?.slice('--archive='.length);
 const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
 const currentAlpha = generatedSite?.startsWith('--v55-site=');
 const mountainFlag = flags.find(flag => /^--derive-mountain-medium=[1-3]$/.test(flag));
 const siteMediumFlag = flags.find(flag => /^--derive-site-medium=(?:[1-3]|all)$/.test(flag));
 const derivedWallFlag = mountainFlag ?? siteMediumFlag;
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => flag === generatedSite || flag === derivedWallFlag || ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large'].includes(flag)) &&
+  flags.every(flag => flag === generatedSite || flag === derivedWallFlag || flag === archiveFlag ||
+    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large'].includes(flag)) &&
   (!derivedWallFlag || currentAlpha) &&
   (!regionalLarge || currentAlpha && !derivedWallFlag) &&
+  (!archiveFlag || archive && regionalLarge) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city. Add --archive=DIR with --regional-large to read the original version from a verified archive.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
@@ -198,8 +202,12 @@ if (derivedWallFlag) {
 const results = [];
 for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of wallRows) {
   if (selected && inherited.get(canonicalId)?.biome !== selected.site.biome) continue;
-  const { blueprint, entry } = scannedSource ? { blueprint: scannedSource, entry: inherited.get(canonicalId) } :
+  const encoded = archive && await readFile(resolve(archive, sourceVersion + '.json'));
+  if (encoded) assert.equal(createHash('sha256').update(encoded).digest('hex'), sourceVersion);
+  const provided = scannedSource ?? (encoded ? JSON.parse(encoded) : null);
+  const { blueprint, entry } = provided ? { blueprint: provided, entry: inherited.get(canonicalId) } :
     await inherited.inspectPlacementSource(canonicalId, sourceVersion);
+  assert.equal(entry?.sourceVersion, sourceVersion);
   assert.equal(digest(blueprint), sourceVersion);
   assert.equal(criteria.maxSurfaceRise, 0);
   assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
@@ -238,5 +246,6 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
 assert.ok(results.length, 'There is no matching wall placement contract for this biome');
 console.log(JSON.stringify({ builderHead, generator, ...(derivedWallFlag ? { technicalScreen: 'derived-from-original-' + selected.site.biome + '-geometry' } : {}),
   ...(regionalLarge ? { regionalLarge: true, placementEvidenceSha256: createHash('sha256').update(placementEvidence).digest('hex') } : {}),
+  ...(archive ? { archivedPayloadVerified: true } : {}),
   ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));

@@ -35,7 +35,8 @@ const widthFlag = flags.find(flag => flag.startsWith('--district-width='));
 const boundedFlag = flags.find(flag => flag.startsWith('--bounded-source='));
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const housingFlag = flags.find(flag => flag.startsWith('--housing-target='));
-const scoutFlag = flags.find(flag => flag.startsWith('--scout-homes='));
+const scoutFlag = flags.find(flag => flag.startsWith('--scout-homes=') || flag.startsWith('--scout-trade='));
+const tradeScout = scoutFlag?.startsWith('--scout-trade=') ?? false;
 const supplementalHomesFlag = flags.find(flag => flag.startsWith('--supplemental-homes='));
 const civicHallFlag = flags.find(flag => flag.startsWith('--supplemental-civic-halls='));
 const scoutCentersFlag = flags.find(flag => flag.startsWith('--scout-centers='));
@@ -52,7 +53,7 @@ const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
 const housingTarget = housingFlag ? Number(housingFlag.slice('--housing-target='.length)) : 0;
-const scoutHomes = scoutFlag?.slice('--scout-homes='.length).split(',');
+const scoutHomes = scoutFlag?.slice(scoutFlag.indexOf('=') + 1).split(',');
 const supplementalHomes = supplementalHomesFlag?.slice('--supplemental-homes='.length).split(',') ?? [];
 const civicHalls = new Set(civicHallFlag?.slice('--supplemental-civic-halls='.length).split(',') ?? []);
 const supplementalPlots = new Set([...supplementalHomes, ...civicHalls]);
@@ -77,7 +78,9 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
   (!housingFlag || (adaptiveCitySearch || resumeFlag) && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
   (!scoutHomes || (!startsWithDistricts || adaptiveTownSearch) && !connectTownPlots && !compareCitySearch && !stageFlag && !posePath &&
-    new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(small|medium|large):\d+$/.test(id))) &&
+    new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => (tradeScout ?
+      /^r2:[a-z-]+:[a-z-]+:(small|medium|large):\d+$/ : /^r1:house:[a-z-]+:(small|medium|large):\d+$/).test(id))) &&
+  (!tradeScout || adaptiveTownSearch && scoutFoundationContacts) &&
   (!supplementalHomesFlag || (resumeFlag || adaptiveTownSearch) && new Set(supplementalHomes).size === supplementalHomes.length &&
     supplementalHomes.every(id => /^r1:house:[a-z-]+:(small|medium|large):\d+$/.test(id) && id.split(':')[2] === biome &&
       (adaptiveTownSearch || id.split(':')[3] !== 'small'))) &&
@@ -93,7 +96,7 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--town-contact-centers', '--rank-clearance-surfaces', '--lease', '--reserve-homes', '--scout-foundation-contacts', '--exact-level-contacts'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag,
       scoutCentersFlag, supplementalHomesFlag, civicHallFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection or --town-contact-centers to search ranked native foundation contacts. Options include --biome=temperate, snow or enchanted-forest (towns), --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. With ranked contacts, add --rank-clearance-surfaces to sample the rotated clearance boundary and setbacks. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes, or with --adaptive-town-search to include original small homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing. Add --scout-foundation-contacts and --exact-level-contacts to check all authored contacts at each shortlisted center.');
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection or --town-contact-centers to search ranked native foundation contacts. Options include --biome=temperate, snow or enchanted-forest (towns), --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Use --scout-trade=ID,ID with the v55 town and ranked foundation options to inspect original trade fixtures. Add --reserve-homes to require the plots and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. With ranked contacts, add --rank-clearance-surfaces to sample the rotated clearance boundary and setbacks. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes, or with --adaptive-town-search to include original small homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing. Add --scout-foundation-contacts and --exact-level-contacts to check all authored contacts at each shortlisted center.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -284,6 +287,10 @@ for (const item of candidates) {
   }
   const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
   const supplemental = extraHearths.has(id);
+  if (tradeScout && !fixture) {
+    sourceRefusals.push({ id, reason: 'Original trade fixture lacks a pinned placement contract' });
+    continue;
+  }
   if (!fixture && !supplemental) continue;
   if (!blueprint || !Array.isArray(blueprint.voxels) && !Array.isArray(blueprint.placements)) {
     sourceRefusals.push({ id, reason: 'Original source has no native city materializer for its schema' });
@@ -542,10 +549,11 @@ if (scoutHomes) {
   const screened = scoutHomes.map(id => {
     const entry = entries.get(id);
     if (!entry) return { id, state: 'source-unavailable', sourceRefusal: sourceRefusals.find(row => row.id === id) };
+    const { blueprint, trade, overlay } = geometry.get(id);
     const options = scoutFoundationContacts ? {
       centers: rankFoundationCenters(world, site, entry.placement, foundationSamples,
         { reach: Math.min(256, size / 2 - 16), separation: 32, limit: scoutCenters, isReserved: reserved, rankClearanceSurfaces }),
-      radius: 6, stride: 1, supportApproach: true, detourApproach: true,
+      radius: 6, stride: 1, supportApproach: !trade, detourApproach: !trade, tradeApproach: trade,
     } : exactPlotOptions(entry);
     let candidate = null, attempts = 0;
     const refusals = {}, nativeRefusals = {};
@@ -557,10 +565,13 @@ if (scoutHomes) {
         isReserved: reserved, bearingColumnAt: (x, z) => observeBearingColumn(world, x, z),
         acceptPlacement(plot) {
           try {
-            return probeNaturalHearthEntrance(world, geometry.get(id).overlay, plot, hearthsDoorCrossing) === true;
+            return trade ? probeNaturalTradeEntrance(world, { blueprint, traceTradeNavigation,
+              expectedNavigation: expectedTradePositions.get(id) }, plot) :
+              probeNaturalHearthEntrance(world, overlay, plot, hearthsDoorCrossing) === true;
           } catch (error) {
             if (!error.message.includes('budget exceeded') &&
-                !['House approach is occupied', 'House foundation is occupied', 'House voxel is occupied'].includes(error.message)) throw error;
+                !['House approach is occupied', 'House foundation is occupied', 'House voxel is occupied',
+                  'Service foundation is occupied', 'Service voxel is occupied'].includes(error.message)) throw error;
             nativeRefusals[error.message] = (nativeRefusals[error.message] ?? 0) + 1;
             if (error.message === 'House approach is occupied' && !firstApproachConflict) {
               const { plan, approachFill = [] } = plot;
@@ -589,7 +600,7 @@ if (scoutHomes) {
   console.log(JSON.stringify({ builderHead, generator, site, district: { minX, minZ, size,
     ...(censusReady ? { usable: usable.at(-1) } : { screenedBearingColumns: contactColumns.size }) },
     reservedTogether: reserveHomes, scoutCenters, ...(scoutFoundationContacts ? { rankOriginalFoundationContacts: true } : {}),
-    ...(rankClearanceSurfaces ? { rankClearanceSurfaces } : {}),
+    ...(rankClearanceSurfaces ? { rankClearanceSurfaces } : {}), ...(tradeScout ? { tradeScout } : {}),
     screened, productionAdmitted: false }, null, 2));
   process.exit(0);
 }
