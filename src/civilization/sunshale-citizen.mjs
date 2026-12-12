@@ -27,12 +27,17 @@ const localCourse = [
   [28, 24], [27, 24], [26, 24], [25, 24], [25, 23], [25, 22], [24, 22], [24, 21], [23, 21], [22, 21],
   [21, 21], [20, 21], [20, 20], [19, 20], [18, 20], [17, 20], [16, 20], [16, 19], [16, 18], [16, 17],
 ];
-function planWorkday(plot) {
+const matchesTemple = plot => plot.canonicalId === temple.canonicalId && plot.sourceVersion === temple.sourceVersion;
+
+/** Return the original chamber-to-court route for an exact Sunshale plot. */
+export function planSunshaleWorkdayCourse(plot) {
+  if (!plot || !matchesTemple(plot) || !Array.isArray(plot.origin) ||
+      plot.origin.length !== 3 || !plot.origin.every(Number.isSafeInteger) || ![0, 1, 2, 3].includes(plot.turns)) return null;
   const orient = tradePlacementTransform({ extents: { x: 36, z: 36 } }, plot);
   return Object.freeze(localCourse.map(([x, z]) => Object.freeze(orient([x + .5, 2, z + .5], 0))));
 }
 
-export const sunshaleAttendantCourse = planWorkday(temple);
+export const sunshaleAttendantCourse = planSunshaleWorkdayCourse(temple);
 const label = 'Sunshale Court of the Five Lamps';
 
 function readLegacyWorkday(receipt) {
@@ -43,8 +48,6 @@ function readLegacyWorkday(receipt) {
     markerId: 'sunshale-court', citizenId: 'citizen:sunshale:19:attendant', workplace: 'sunshale' };
 }
 
-const matchesTemple = plot => plot.canonicalId === temple.canonicalId && plot.sourceVersion === temple.sourceVersion;
-
 export function readSunshaleWorkday(receipt) {
   const reference = receipt?.request?.evidence;
   if (reference === undefined || reference === sunshaleAttendantReference) return readLegacyWorkday(receipt);
@@ -53,7 +56,7 @@ export function readSunshaleWorkday(receipt) {
   const { site, seed, generator, digest } = JSON.parse(reference);
   if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && !generatedVillageReferences.has(reference)) return null;
   const location = site.slice('civ:surface-v1:'.length);
-  return { placement: { scope: { site, seed, generator }, digest }, reference, course: planWorkday(plot),
+  return { placement: { scope: { site, seed, generator }, digest }, reference, course: planSunshaleWorkdayCourse(plot),
     markerId: 'sunshale-court-' + location.replaceAll(':', '-'), citizenId: 'citizen:sunshale:' + location + ':attendant',
     workplace: 'sunshale:' + location };
 }

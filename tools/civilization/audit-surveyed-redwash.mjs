@@ -8,8 +8,9 @@ import { openPrivateRedwashCounter } from '../../src/civilization/redwash-counte
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
-const [stagePath, ...extra] = process.argv.slice(2);
-assert.ok(stagePath && !extra.length, 'Pass the exact surveyed desert bundle');
+const [stagePath, nativePath, browserPath, ...extra] = process.argv.slice(2);
+assert.ok(stagePath && !extra.length && Boolean(nativePath) === Boolean(browserPath),
+  'Pass the exact surveyed desert bundle and optionally its native and browser reports.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const { layout, placement, paved } = await parse(stagePath);
 const generated = layout === 'generated-desert-village';
@@ -17,15 +18,17 @@ const evidenceDir = new URL('../../docs/developer-checkpoints/evidence/' + (gene
 assert.ok(generated || layout === 'natural-oasis' || layout === 'natural-town-paved');
 const town = layout === 'natural-town-paved';
 const [native, browser] = await Promise.all([
-  parse(new URL(generated ? 'v462-generated-village-cohort-native.json' :
+  parse(nativePath ?? new URL(generated ? 'v462-generated-village-cohort-native.json' :
     town ? 'v299-paved-desert-town-native.json' : 'v294-natural-oasis-village-native.json', evidenceDir)),
-  parse(new URL(generated ? 'v462-generated-village-browser.json' :
+  parse(browserPath ?? new URL(generated ? 'v462-generated-village-browser.json' :
     town ? 'v299-paved-desert-town-browser.json' : 'v295-cohort-placement-identities-browser.json', evidenceDir)),
 ]);
 const hash = raw => createHash('sha256').update(raw).digest('hex');
 assert.equal(hash(placement), browser.placementSha256);
 assert.equal(hash(paved), native.materialized.paved.stageSha256);
 const scope = villagePlacementStageScope(placement);
+assert.deepEqual(scope, native.scope);
+assert.deepEqual(scope, { seed: browser.seed, generator: browser.generator, site: browser.site });
 const reference = villagePlacementReceiptReference(scope, browser.placementSha256);
 const { source, claim } = villagePlacementReceiptRoute(reference);
 const outcome = villageCohortPlacementOutcome(reference, placement);

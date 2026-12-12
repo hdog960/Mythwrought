@@ -4,6 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+export function readBuilderBlob(builder, revision, path) {
+  return execFileSync('git', ['show', revision + ':' + path], { cwd: builder, maxBuffer: 16 * 1024 * 1024 });
+}
+
 export async function openPinnedBuilderSources(builder) {
   const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
   const git = (...args) => execFileSync('git', args, { cwd: builder, encoding: 'utf8' }).trim();
@@ -37,8 +41,6 @@ export async function openPinnedBuilderSources(builder) {
   assert.equal(inherited.query().length, sources.size);
   const eager = [...sources.values()].filter(source => source.sourceSelection === 'array' || source.sourceSelection === 'object');
   // Evidence hashes describe the original Git blobs across checkout configurations.
-  const readSourceBlob = path => execFileSync('git', ['show', builderHead + ':' + path], {
-    cwd: builder, maxBuffer: 16 * 1024 * 1024,
-  });
+  const readSourceBlob = path => readBuilderBlob(builder, builderHead, path);
   return { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager, readSourceBlob };
 }

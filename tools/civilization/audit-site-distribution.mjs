@@ -9,18 +9,21 @@ import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs
 const args = process.argv.slice(2);
 const surveyAlternates = args.includes('--mountain-alternates');
 const radiusFlag = args.find(arg => /^--radius=\d+$/.test(arg));
-const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates' && arg !== radiusFlag);
+const seedFlag = args.find(arg => /^--seed=-?\d+$/.test(arg));
+const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates' && arg !== radiusFlag && arg !== seedFlag);
 const connectedGalleries = profile === '--connected-galleries';
 const generatedDungeon = profile === '--generated-dungeon';
 const currentAlpha = profile === '--current-alpha';
 const extendedDungeon = profile === '--extended-dungeon';
 assert.ok(args.length === new Set(args).size && !extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon || currentAlpha),
-  'Use --connected-galleries for v45, --generated-dungeon for v47, --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates or --radius=N.');
+  'Use --connected-galleries for v45, --generated-dungeon for v47, --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates or --radius=N. For v55, --seed=N surveys one previously admitted seed.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
   generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
-const seeds = currentAlpha ? [27070, 27193, 27206] :
+const exactSeed = seedFlag ? Number(seedFlag.slice('--seed='.length)) : null;
+assert.ok(!seedFlag || currentAlpha && exactSeed === (exactSeed | 0), 'A v55 seed must be a signed 32-bit integer');
+const seeds = seedFlag ? [exactSeed] : currentAlpha ? [27070, 27193, 27206] :
   extendedDungeon ? [27070] : generatedDungeon ? [27051] :
   [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
 const biomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
@@ -75,7 +78,7 @@ const fields = seeds.map(seed => {
 });
 const counts = Object.fromEntries([...groups].map(([group, sites]) => [group, sites.length]));
 const totals = Object.fromEntries(kinds.map(kind => [kind, biomes.reduce((total, biome) => total + counts[`${biome}/${kind}`], 0)]));
-assert.ok(totals.village > totals.town && totals.town > totals.city);
+if (!seedFlag) assert.ok(totals.village > totals.town && totals.town > totals.city);
 const belowTen = Object.fromEntries(Object.entries(counts).filter(([, count]) => count < 10));
 console.log(JSON.stringify({ generator, bounds, seeds: fields, totals, counts, belowTen,
   firstWitnesses: Object.fromEntries([...groups].map(([group, sites]) => [group, sites.slice(0, 10)])),

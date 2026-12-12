@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { hearthPlotReservation, prepareCityServicePlacement, prepareHearthTownPlacement, prepareHearthVillagePlacement,
   surveyCityServicePlot, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+
+import { readBuilderBlob } from './pinned-builder-sources.mjs';
 
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -14,7 +15,7 @@ export async function openTownService({ builder, inherited, createPlacementContr
   assert.equal(hash(JSON.stringify(blueprint)), version);
   assert.equal(fixture.qualification, 'provisional');
   assert.equal(await inherited.loadBlueprint(id, { settlement, version }), null);
-  const original = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+  const original = readBuilderBlob(builder, 'HEAD', 'docs/building-pool/unified/' + fixture.testedSite.evidence);
   assert.equal(hash(original), fixture.testedSite.evidenceSha256);
   const native = JSON.parse(original).rows.find(row => row.canonicalId === id);
   assert.equal(native.replay.snapshotDigest, fixture.testedSite.snapshotSha256);

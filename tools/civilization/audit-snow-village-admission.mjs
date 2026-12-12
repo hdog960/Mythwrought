@@ -11,7 +11,7 @@ const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/',
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const nativeFile = nativePath ? resolve(nativePath) : new URL('v316-snow-terrain-corridor-native.json', archive);
 const visualFile = browserPath ? resolve(browserPath) : new URL('v316-snow-live-visuals-browser.json', archive);
-const [{ builderHead, inherited, eager }, nativeBytes, visualBytes] =
+const [{ builderHead, inherited, eager, readSourceBlob }, nativeBytes, visualBytes] =
   await Promise.all([openPinnedBuilderSources(builder), readFile(nativeFile), readFile(visualFile)]);
 const native = JSON.parse(nativeBytes);
 const visual = JSON.parse(visualBytes);
@@ -39,7 +39,7 @@ for (const { id, version, origin, turns } of native.plotted) {
   let nativeStandingCells = replay.walkableCellsChecked;
   let nativeDoorPairs = replay.doorPairsChecked;
   if (Array.isArray(blueprint.voxels)) {
-    const witness = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+    const witness = readSourceBlob('docs/building-pool/unified/' + fixture.testedSite.evidence);
     assert.equal(sha256(witness), fixture.testedSite.evidenceSha256);
     const original = JSON.parse(witness).rows.find(row => row.canonicalId === id).replay;
     assert.equal(original.snapshotDigest ?? original.snapshotSha256, fixture.testedSite.snapshotSha256);

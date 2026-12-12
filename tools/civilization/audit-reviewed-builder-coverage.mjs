@@ -22,6 +22,7 @@ const payloads = new Map([
   ['seed27193-v52-desert-village', 'seed27051-desert-village'],
   ['seed27070-snow', 'seed180-snow'],
   ['seed27193-v52-snow', 'seed180-snow'],
+  ['seed27206-v55-desert-village', 'seed27051-desert-village'],
 ]);
 
 async function readPackedSource(url) {
