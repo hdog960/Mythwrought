@@ -120,6 +120,8 @@ import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
+import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
+import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
 import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
@@ -239,6 +241,8 @@ function newWorldGeneratorFor(seed){
   if(archipelagoGenerator)return archipelagoGenerator;
   const landformGenerator=worldGeneratorForLandform(launchOptions.get('frontier-landform'));
   if(landformGenerator)return landformGenerator;
+  const structureGenerator=worldGeneratorForStructure(launchOptions.get('frontier-structure'));
+  if(structureGenerator)return structureGenerator;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
   if(frontier==='hollow')return WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
@@ -2090,6 +2094,31 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
+  let frontierInscription=null;
+  function updateFrontierInscription(){
+    if(!frontierInscription&&!world.base?.celestialFrontierStructure)return;
+    if(!frontierInscription){
+      const controls=document.createElement('div');
+      controls.className='world-context-actions';
+      const button=document.createElement('button');
+      button.type='button';
+      button.className='action';
+      button.textContent='Read inscription';
+      controls.append(button);
+      canvas.parentElement.append(controls);
+      frontierInscription={controls,button};
+      button.onclick=event=>{
+        const inscription=readFrontierInscription();
+        if(inscription)message(inscription);
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      };
+    }
+    frontierInscription.controls.hidden=!readFrontierInscription();
+  }
+  function readFrontierInscription(){
+    return !nativeDimension&&!g2CreativeEnabled?readMountedArchipelagoInscription(world,shrinePlayer(),
+      (x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))):null;
+  }
   const publicanObservation={
     getWorld:()=>world,
     readPlayer:()=>nativeDimension||g2CreativeEnabled||!(mobSession?.status().health>0)?null:shrinePlayer(),
@@ -4646,6 +4675,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine||world.base?.celestialFrontierArchipelago)
           exploration.observeFrontier();
         updateWindcutAdventure();
+        updateFrontierInscription();
       }
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){

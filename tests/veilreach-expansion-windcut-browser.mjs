@@ -22,6 +22,8 @@ import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-
 import {raycast} from '../src/voxel.mjs';
 import {worldGeneratorForArchipelago} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {worldGeneratorForLandform} from '../src/veilreach-expansion/frontier-landform-catalog.mjs';
+import {structureForWorldGenerator,worldGeneratorForStructure} from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
+import {frontierMajorLandmarkMapName} from '../src/veilreach-expansion/frontier-major-landmarks.mjs';
 import {frontierFormationMapName,observeMountedFrontierFormation} from '../src/veilreach-expansion/frontier-formations.mjs';
 import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
 
@@ -29,7 +31,8 @@ const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipela
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
 const treeProof=forest?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v608-native-tree-harvest-route.json',import.meta.url),'utf8')):null;
 const landform=process.argv.find(arg=>arg.startsWith('--frontier-landform='))?.split('=')[1]??null;
-const catalogGenerator=worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
+const structureId=process.argv.find(argument=>argument.startsWith('--frontier-structure='))?.split('=')[1]??null;
+const catalogGenerator=worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
 if(forest)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
@@ -87,7 +90,7 @@ const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
   return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk,
     relay:base.celestialFrontierNeedlewatchRelay,vault:base.celestialFrontierNeedlewalkVault,
     lens:base.celestialFrontierLens,archipelago:base.celestialFrontierArchipelago,
-    cavern:base.celestialFrontierCavern,groundcover:base.celestialFrontierGroundcover,
+    structure:base.celestialFrontierStructure,cavern:base.celestialFrontierCavern,groundcover:base.celestialFrontierGroundcover,
     lanterncaps:base.celestialFrontierLanterncaps,world:base};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
 const {x,z,floor}=gleamstep||ecology||lens?source.ravine:source.gate;
@@ -180,7 +183,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch=catalogGenerator?(landform?'?alpha-preview&frontier-landform='+encodeURIComponent(landform):
+  const launch=catalogGenerator?(structureId?'?alpha-preview&frontier-structure='+encodeURIComponent(structureId):
+    landform?'?alpha-preview&frontier-landform='+encodeURIComponent(landform):
     forest?'?alpha-preview&frontier-forest='+encodeURIComponent(forest):
     '?alpha-preview&frontier-archipelago='+encodeURIComponent(catalogLayout)):
     '?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
@@ -275,6 +279,9 @@ try{
     const {approach,islands}=source.archipelago;
     const formationId=landform?'formation-'+landform:null;
     const formationName=frontierFormationMapName(formationId);
+    const majorId=structureId?'major-'+structureId:null;
+    const majorName=frontierMajorLandmarkMapName(majorId);
+    const major=page.locator('#navLandmarkList option[value="'+majorId+'"]');
     const formation=page.locator('#navLandmarkList option[value="'+formationId+'"]');
     if(wildlife)await page.locator('#skySetDay').click();
     const marker=page.locator('#navLandmarkList option[value="frontier-archipelago-updraft"]');
@@ -547,6 +554,43 @@ try{
           await trunkTrail(tree.trail.slice(0,-1).reverse());
           report.tree={id:tree.id,basal:tree.basal,cells:tree.cells.length,trail:tree.trail.length};
         }
+        if(source.structure&&!report.structure&&structureForWorldGenerator(generator).island===island.id){
+          report.stage='walk the original structure and read its inscription';
+          const plan=source.structure;
+          const read=page.getByRole('button',{name:'Read inscription',exact:true});
+          assert.equal(await read.isVisible(),false);
+          async function reachStructurePoint([x,y,z]){
+            const current=await pose();
+            const axis=Math.abs(x+.5-current.x)>=Math.abs(z+.5-current.z)?'x':'z';
+            const target=(axis==='x'?x:z)+.5;
+            const direction=Math.sign(target-current[axis]);
+            if(Math.abs(target-current[axis])>.16)await walk(axis,target,axis==='x'?direction*Math.PI/2:direction>0?0:Math.PI);
+            const reached=await pose();
+            assert.ok(reached.onGround&&Math.abs(reached.feet-y)<.035&&Math.abs(reached.x-x-.5)<.36&&
+              Math.abs(reached.z-z-.5)<.36,JSON.stringify({reached,point:[x,y,z]}));
+            return reached;
+          }
+          await reachStructurePoint(plan.approach);
+          let witness;
+          for(const cell of plan.walk){
+            const reached=await reachStructurePoint(cell);
+            if(!cell.every((value,axis)=>value===plan.point[axis]))continue;
+            await read.waitFor({timeout:30000});
+            await read.tap();
+            await wait(text=>document.querySelector('#status')?.textContent===text,plan.inscription);
+            witness=reached;
+            await page.evaluate(()=>document.activeElement?.blur());
+            if(majorName){
+              await page.locator('#miniMapButton').click();
+              assert.equal(await major.textContent({timeout:15000}),majorName);
+              await page.locator('#closeExploration').click();
+            }
+          }
+          assert.ok(witness);
+          await reachStructurePoint([island.x,island.floor+1,island.z]);
+          await read.waitFor({state:'hidden'});
+          report.structure={id:plan.id,witness,inscription:plan.inscription,majorName,route:plan.walk.length};
+        }
         if(cavern&&island===islands.at(-1))await visitCavern();
         if(obsidian&&island===islands[1]&&!report.fault)await visitObsidianFault();
         if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
@@ -617,6 +661,10 @@ try{
         assert.ok(await page.evaluate(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),treeProof.reached.cells));
         report.tree.exactColdHarvest=true;
       }
+      if(majorName){
+        assert.equal(await major.textContent({timeout:10000}),majorName);
+        report.structure.exactColdLandmark=true;
+      }
       if(tube)assert.equal(await page.locator('#navLandmarkList option[value="cloudwell-tube"]').textContent({timeout:10000}),
         'Cloudwell Tube');
       if(obsidian)assert.equal(await page.locator('#navLandmarkList option[value="steps-fault"]').textContent({timeout:10000}),
@@ -627,7 +675,7 @@ try{
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
+      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform??structureId,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
       console.log(catalogGenerator?'Walked all spans in both directions and reopened the original '+catalogLayout+' profile offline':
         obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
         cloudwell?'Walked all four Cloudwell spans in both directions and recovered its original updraft offline':

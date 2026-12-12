@@ -683,3 +683,7 @@ All twenty-four original tree identities have native rooted placements across th
 ## v596 Frontier sculpted profiles and geological observations
 
 The original Frontier terrain catalog contains 102 sculpted profiles and eighteen archipelago relief models. The mounted v86 cohort walked each sculpted island’s native lift and ground route in both directions on seed 27206. Sixty original geological configurations passed the native formation checks. Installed Survival observed the Crossed Rill Slit’s original footing, crest and underside, then recovered its map marker offline. [Native formation and terrain cohort](evidence/2026-12-12/v596-native-landform-cohort.json) · [Installed Crossed Rill Slit map marker](evidence/2026-12-12/v596-crossed-rill-slit-browser.json)
+
+## v604 original Frontier architecture and Fallen Beam Court
+
+The original 119 archipelago structures passed their native masonry and grounded inspection routes under the v87 profiles. The inherited Needlewatch Relay brings the nine-class catalog to 120 blueprints. The thirty-six original major landmark sources are tied to their physical structures. Installed Survival read the original Fallen Beam Court inscription and recovered its landmark marker offline. [Native structure routes and source identities](evidence/2026-12-12/v604-native-structure-cohort.json) · [Installed inscription and landmark](evidence/2026-12-12/v604-fallen-beam-court-browser.json)

@@ -19,6 +19,7 @@ import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
 import {observeMountedFrontierCavern} from './veilreach-expansion/frontier-caverns.mjs';
 import {observeMountedFrontierFormation} from './veilreach-expansion/frontier-formations.mjs';
+import {observeMountedFrontierMajorLandmark} from './veilreach-expansion/frontier-major-landmarks.mjs';
 import {observeMountedGleamstepLens,observeNeedlewatchRelay} from './veilreach-expansion/needlewatch-source.mjs';
 
 export const MAP_CELL_SIZE=4;
@@ -467,7 +468,8 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
         observeWindcutHollow(world,player,residentAt)??observeNeedlewalk(world,player,residentAt)??
         observeNeedlewatchRelay(world,player,residentAt)??observeMountedGleamstepLens(world,player,residentAt)??
-        observeMountedFrontierCavern(world,player,residentAt)??observeMountedFrontierFormation(world,player,frontierFormationResidentAt)??observeFrontierUpdraft(world,player,residentAt);
+        observeMountedFrontierCavern(world,player,residentAt)??observeMountedFrontierFormation(world,player,frontierFormationResidentAt)??
+        observeMountedFrontierMajorLandmark(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
       if(!observation)return false;
       syncSeed();
       const {id,point}=observation;
