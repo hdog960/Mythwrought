@@ -2,7 +2,7 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
-import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt, surveyMountainSettlementAlternate } from './site-discovery.mjs';
+import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
@@ -141,7 +141,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     revoked ||= getWorld() !== world || sourceRevision() !== revision;
     return !revoked;
   };
-  const site = discoverSettlementSite(world, regionX, regionZ) ?? surveyMountainSettlementAlternate(world, regionX, regionZ);
+  const site = discoverProceduralSettlementSite(world, regionX, regionZ);
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
   const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible });

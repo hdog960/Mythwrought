@@ -1,32 +1,40 @@
 import assert from 'node:assert/strict';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs';
 
-const [profile, ...extra] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const surveyAlternates = args.includes('--mountain-alternates');
+const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates');
 const connectedGalleries = profile === '--connected-galleries';
 const generatedDungeon = profile === '--generated-dungeon';
+const currentAlpha = profile === '--current-alpha';
 const extendedDungeon = profile === '--extended-dungeon';
-assert.ok(!extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon),
-  'Use --connected-galleries for v45, --generated-dungeon for v47 or --extended-dungeon for v48.');
-const generator = extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
+assert.ok(args.length === new Set(args).size && !extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon || currentAlpha),
+  'Use --connected-galleries for v45, --generated-dungeon for v47 or --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates to include bounded foothill sites.');
+const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
+  extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
   generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
-const seeds = extendedDungeon ? [27070] : generatedDungeon ? [27051] :
+const seeds = currentAlpha ? [27070, 27193, 27206] :
+  extendedDungeon ? [27070] : generatedDungeon ? [27051] :
   [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
 const biomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
 const kinds = ['village', 'town', 'city'];
 const groups = new Map(biomes.flatMap(biome => kinds.map(kind => [`${biome}/${kind}`, []])));
-const bounds = Object.freeze({ minX: -4, maxX: 4, minZ: -4, maxZ: 4 });
+const includeMountainAlternates = currentAlpha || surveyAlternates;
+const reach = includeMountainAlternates ? 12 : 4;
+const bounds = Object.freeze({ minX: -reach, maxX: reach, minZ: -reach, maxZ: reach });
+const surveyOptions = { includeMountainAlternates };
 assert.equal(openSettlementSiteSurvey(() => null, { ...bounds, maxX: 40 }), null);
 const fields = seeds.map(seed => {
   const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
   const world = new Pack2LiveWorld(base), original = world.save();
   let active = world, surveyed = 0;
-  const survey = openSettlementSiteSurvey(() => active, bounds);
+  const survey = openSettlementSiteSurvey(() => active, bounds, surveyOptions);
   const sites = [];
   while (surveyed < survey.total) {
     const batch = survey.read();
@@ -46,13 +54,13 @@ const fields = seeds.map(seed => {
   }
   assert.deepEqual(world.save(), original);
   if (seed === seeds[0]) {
-    const paused = openSettlementSiteSurvey(() => active, bounds);
+    const paused = openSettlementSiteSurvey(() => active, bounds, surveyOptions);
     assert.equal(paused.read(5).surveyed, 5);
     active = null;
     assert.deepEqual(paused.read(5), { ok: false, reason: 'stale-source' });
     active = world;
     assert.deepEqual(paused.read(5), { ok: false, reason: 'stale-source' });
-    const changed = openSettlementSiteSurvey(() => active, bounds);
+    const changed = openSettlementSiteSurvey(() => active, bounds, surveyOptions);
     const cell = [0, 256, 0], before = world.get(...cell);
     assert.equal(before, BLOCK.AIR);
     assert.equal(world.set(...cell, BLOCK.STONE), true);
@@ -68,4 +76,5 @@ assert.ok(totals.village > totals.town && totals.town > totals.city);
 const belowTen = Object.fromEntries(Object.entries(counts).filter(([, count]) => count < 10));
 console.log(JSON.stringify({ generator, bounds, seeds: fields, totals, counts, belowTen,
   firstWitnesses: Object.fromEntries([...groups].map(([group, sites]) => [group, sites.slice(0, 10)])),
+  ...(includeMountainAlternates ? { evidenceKind: 'native-site-shortlist', includeMountainAlternates } : {}),
   sourceRevocationVerified: true, savePreserved: true }, null, 2));

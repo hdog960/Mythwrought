@@ -88,8 +88,18 @@ export function discoverSettlementSite(world, regionX, regionZ) {
   return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
 }
 
+/** Use a suitable primary center before the bounded mountain fallback. */
+export function discoverProceduralSettlementSite(world, regionX, regionZ) {
+  return discoverSettlementSite(world, regionX, regionZ) ?? readMountainAlternate(world, regionX, regionZ);
+}
+
 /** Check nearby mountain terrain when the original regional center was refused. */
 export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
+  const alternate = readMountainAlternate(world, regionX, regionZ);
+  return alternate && !discoverSettlementSite(world, regionX, regionZ) ? alternate : null;
+}
+
+function readMountainAlternate(world, regionX, regionZ) {
   const base = world.base ?? world, { seed } = base;
   if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
@@ -102,7 +112,7 @@ export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
     const x = centerX + dx, z = centerZ + dz;
     if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
     const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
-    if (candidate) return discoverSettlementSite(world, regionX, regionZ) ? null : candidate;
+    if (candidate) return candidate;
   }
   return null;
 }
