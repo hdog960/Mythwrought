@@ -9,6 +9,9 @@ import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-acto
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openReviewedSettlementResidents } from './reviewed-settlement-residents.mjs';
+import { saffroncupStockTerms } from './saffroncup-stock-terms.mjs';
+import { combinedVillagePlacementScope } from './service-placement.mjs';
+import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
 
 const label = 'Saffroncup Shade Tavern';
 const workplace = tavern.residentId + ':saffroncup-ledger';
@@ -17,7 +20,8 @@ const samePoint = (a, b) => a.every((value, axis) => value === b[axis]);
 const shifts = [tavern.route.slice(1), tavern.route.slice(0, -1).reverse()];
 const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
 
-export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }, receipts) {
+export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent,
+  canTrade }, receipts) {
   const world = getWorld();
   const { scope, placementSha256, pavedStageSha256 } = review;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
@@ -76,5 +80,15 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
     const [cx, cy, cz] = tavern.counter;
     return Math.abs(y - cy) <= .025 && Math.hypot(x - cx, z - cz) <= .2 ? publicFloor() : null;
   }
-  return { citizens, readPublican, observe };
+  const merchantId = tavern.tavern.canonicalId, placementVersion = tavern.tavern.sourceVersion;
+  const readCounter = () => {
+    const visit = canTrade?.() === true ? observe() : null;
+    return visit ? { ...visit, canonicalId: merchantId, citizenId: tavern.residentId } : null;
+  };
+  const commerce = nativeTavern ? await openStockSettlementCommerce({
+    indexedDB, scope: combinedVillagePlacementScope(scope), seed: scope.seed,
+    readCounter, isCurrent: current,
+  }, { label: 'Saffroncup', terms: { ...saffroncupStockTerms, merchantId, placementVersion }, placementReference })
+    .catch(() => null) : null;
+  return { citizens, readPublican, observe, commerce };
 }

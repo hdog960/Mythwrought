@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-needlewalk-surveyors-level-combined-rc1';
-const ASSET_RELEASE='20261212-needlewalk-surveyors-level-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-eastern-saffroncup-commerce-combined-rc1';
+const ASSET_RELEASE='20261212-eastern-saffroncup-commerce-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -496,6 +496,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs",
   "./assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs",
   "./src/civilization/reviewed-eastern-town-publican.mjs",
+  "./src/civilization/saffroncup-stock-terms.mjs",
+  "./src/civilization/stock-settlement-commerce.mjs",
   "./assets/civilization/seed32231-v55-desert-city/saffrongate-school.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",

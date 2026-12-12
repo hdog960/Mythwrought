@@ -63,7 +63,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
       openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
         ? desert.readStaffedCounter(ports.readCitizen) : null,
-        readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
+        readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : housing?.commerce;
   if (!currentPorts.isCurrent()) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,

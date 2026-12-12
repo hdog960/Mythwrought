@@ -5,8 +5,10 @@ import { originalCinnabarMarketCourse } from '../src/civilization/cinnabar-citiz
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+import { combinedVillagePlacementScope } from '../src/civilization/service-placement.mjs';
 
 const east=process.argv.includes('--east');
+const verifyCommerce=process.argv.includes('--commerce');
 assert.equal(east,true);
 const {tavernWorkday}=await import('../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs');
 const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
@@ -19,6 +21,7 @@ const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_EXEC
   args:['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const context = await browser.newContext({ viewport:{width:720,height:360}, isMobile:true, hasTouch:true });
 const page = await context.newPage(), report={ scope:review.scope, chromium:browser.version(), errors:[] };
+if(verifyCommerce)page.setDefaultTimeout(90000);
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const location=review.scope.site.split(':').slice(2).join('-');
 const arrivalId='settlement-'+location, marketId='cinnabar-market-'+location;
@@ -51,6 +54,29 @@ const readQuest=()=>page.evaluate(({database,table,key})=>new Promise((resolve,r
   };
 }),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
   key:JSON.stringify(['world:'+review.scope.seed,review.scope.generator,'civ-adventure:'+arrivalId])});
+const tradeScope=combinedVillagePlacementScope(review.scope);
+const readTrade=()=>page.evaluate(({database,table,key})=>new Promise((resolve,reject)=>{
+  const open=indexedDB.open(database);
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+    const db=open.result,transaction=db.transaction(table);
+    const result=transaction.objectStore(table).get(key);
+    transaction.oncomplete=()=>{db.close();resolve(result.result);};
+    transaction.onabort=()=>{db.close();reject(transaction.error);};
+  };
+}),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
+  key:JSON.stringify([tradeScope.worldId,tradeScope.profileId,tradeScope.generation])});
+const tradeButton=page.getByRole('button',{name:'Trade',exact:true});
+const tradePanel=page.getByRole('dialog',{name:'Trade at Saffroncup'});
+async function trade(name,price){
+  await tradeButton.tap();
+  await tradePanel.locator('article').filter({hasText:name}).getByRole('button',{name:'Review offer',exact:true}).tap();
+  await tradePanel.getByText(price+' coins — confirm to trade.',{exact:true}).waitFor();
+  await tradePanel.getByRole('button',{name:'Confirm trade',exact:true}).tap();
+  await tradePanel.getByText('Trade confirmed.',{exact:true}).waitFor();
+  await tradePanel.getByRole('button',{name:'Close',exact:true}).tap();
+  return JSON.parse(await readTrade());
+}
 
 async function visit([x,feet,z]){
   await menu();
@@ -91,21 +117,19 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.MW_TOWN_ORIGIN??'http://127.0.0.1:4230/';
-  report.stage='install the exact worker';
-  await page.goto(origin+'?alpha-preview&frontier-qualification=cloudwell-tube',{waitUntil:'domcontentloaded',timeout:120000});
-  await wait(()=>Boolean(window.__mythwroughtTest));
-  await menu();
-  await page.locator('#seedInput').fill('27206');
-  await page.locator('#switchWorld').tap();
-  await wait(()=>window.__mythwroughtTest?.fourBiomeProfile()?.generator==='mythwrought-world-ascension-v73'&&Boolean(navigator.serviceWorker.controller));
-  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  await context.setOffline(true);
-  assert.ok((await page.goto(origin+'?alpha-preview&civ-qualification='+qualification,{waitUntil:'domcontentloaded'})).fromServiceWorker());
-  await wait(()=>Boolean(window.__mythwroughtTest));
-  report.stage='commission the exact native Desert town offline';
+  report.stage='create the original Desert settlement world and install the exact worker';
+  const launch=origin+'?alpha-preview&civ-qualification='+qualification;
+  await page.goto(launch,{waitUntil:'domcontentloaded',timeout:240000});
+  await wait(()=>Boolean(window.__mythwroughtTest),null,300000);
   await menu();
   await page.locator('#seedInput').fill(String(review.scope.seed));
   await page.locator('#switchWorld').tap();
+  await active();
+  await wait(()=>Boolean(navigator.serviceWorker.controller),null,480000);
+  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  await context.setOffline(true);
+  report.stage='open the exact commissioned Desert town through its offline worker';
+  assert.ok((await page.goto(launch,{waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   const town=await settled();
   assert.deepEqual(town.scope,review.scope);
@@ -164,14 +188,33 @@ try{
     const day=window.__mythwroughtTest.stockEasternTownPublican();
     return day?.citizen?.intent==='staff-tavern-ledger'&&day.citizen.actor?.grounded&&
       (!restored||day.citizen.restored)&&Boolean(day.access)===access?day:null;
-  },{access,restored},360000).then(handle=>handle.jsonValue());
+  // A full workday follows simulation time, including when the installed browser renders slowly.
+  },{access,restored},900000).then(handle=>handle.jsonValue());
   await standAt(neighbor);
   report.neighbor=await staff(false);
   assert.equal(report.neighbor.access,null);
+  if(verifyCommerce)await tradeButton.waitFor({state:'hidden'});
   await standAt(observer);
   report.ledger=await staff(true);
   assert.deepEqual(report.ledger.access.point,tavernWorkday.standing);
   assert.equal(report.ledger.citizen.id,tavernWorkday.residentId);
+  if(verifyCommerce){
+    report.stage='buy twice and sell once through the authenticated staffed Saffroncup';
+    const before=JSON.parse(await readTrade());
+    const one=await trade('Buy Dry Twig',120);
+    assert.deepEqual(one.receipts.slice(0,before.revision),before.receipts);
+    const two=await trade('Buy Dry Twig',120);
+    assert.deepEqual(two.receipts.slice(0,one.revision),one.receipts);
+    const sold=await trade('Sell Dry Twig',80);
+    assert.deepEqual(sold.receipts.slice(0,two.revision),two.receipts);
+    const receipts=sold.receipts.filter(row=>row.request.source==='civ:commerce:action');
+    assert.deepEqual(receipts.map(row=>{const outcome=JSON.parse(row.outcome);return [outcome.side,outcome.totalUnits];}),
+      [['buy',120],['buy',120],['sell',80]]);
+    const state=JSON.parse(sold.state);
+    assert.deepEqual(state.merchantAccount,{wallet:840,funds:1160,stock:7,revision:3});
+    assert.equal(state.inventory.stock['artifice:material:dry-twig'],1);
+    report.commerce={receipts,account:state.merchantAccount,inventory:state.inventory,raw:await readTrade()};
+  }
   const key=V8_STORAGE_PREFIX+'mythwrought-civ-'+tavernWorkday.residentId+':saffroncup-ledger-workday-v1:'+review.scope.seed;
   const readLedger=()=>page.evaluate(key=>localStorage.getItem(key),key);
   await menu();
@@ -189,6 +232,10 @@ try{
   assert.deepEqual(await settled(),town);
   assert.equal(await settled(otherScope),null);
   assert.equal(await readLedger(),cursor);
+  if(verifyCommerce){
+    assert.equal(await readTrade(),report.commerce.raw);
+    report.commerce.exactColdRecovery=true;
+  }
   await standAt(observer);
   report.restoredPublican=await staff(true,true);
   assert.equal(report.restoredPublican.citizen.id,tavernWorkday.residentId);
@@ -215,6 +262,8 @@ try{
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,
     notice:document.querySelector('#notice')?.textContent,
+    profile:window.__mythwroughtTest?.fourBiomeProfile?.(),url:location.href,
+    controller:navigator.serviceWorker.controller?.scriptURL,
     pose:window.__mythwroughtTest?.m5ObservedPose(),worker:window.__mythwroughtTest?.stockCinnabarWorker?.(),
     residential:window.__mythwroughtTest?.stockEasternDesertTownResidents?.().length,publican:window.__mythwroughtTest?.stockEasternTownPublican?.()})).catch(()=>null);
   throw error;

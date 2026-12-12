@@ -1,4 +1,4 @@
-import { saffroncupStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { saffroncupStockTerms } from './saffroncup-stock-terms.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { isEnvironmentGenerator } from '../manual-biomes/profile-world.mjs';
@@ -25,21 +25,7 @@ export const saffroncupCommuteReference = villagePlacementReceiptReference(scope
 const workRoad = villagePlacementReceiptRoute(saffroncupCommuteReference);
 export const saffroncupLedgerWorkdaySuffix = ':saffroncup-ledger-publican';
 const saffroncupTradeTerms = Object.freeze({
-  itemId: 'artifice:material:dry-twig',
-  currencyRef: 'adventure:coin',
-  currencyLabel: 'coins',
-  catalogRevision: 'civ:saffroncup:wares-v1',
-  valuationRevision: 'adventure:ad5:saffroncup-v1',
-  stockPolicyRevision: saffroncupStockPolicy,
-  stockCapacity: 10,
-  stock: 8,
-  items: 0,
-  playerFunds: 1000,
-  merchantFunds: 1000,
-  baseUnits: 100,
-  regionBps: 10000,
-  rarityBps: 10000,
-  conditionBps: 10000,
+  ...saffroncupStockTerms,
   productionFunding: Object.freeze({
     recipeId: 'artifice:recipe:splitwood-slat',
     revision: 'adventure:ad7:saffroncup-v1',

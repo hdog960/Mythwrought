@@ -667,3 +667,7 @@ Installed Survival took an actual seven-point Goblin hit and recovered the seven
 ## v600 Needlewalk Surveyor’s Spirit Level
 
 Installed Survival solved the original Wind Register, opened the concealed panel and collected the original Surveyor’s Spirit Level at the false-sounding chamber. Its contextual action read a real planned placement one block above the player’s footing. Going cold offline recovered the open panel, the single artifact and all eight exact receipts. [Native shared loot receipt and refusals](evidence/2026-12-12/v600-needlewalk-level-native-receipts.json) · [Installed reward, measurement and cold replay](evidence/2026-12-12/v600-needlewalk-level-browser.json)
+
+## v598 Eastern Saffroncup commerce
+
+The native Eastern Saffroncup publican offered trade from the original signed ledger stance. The installed replay bought two Dry Twigs for 120 coins each and sold one for 80. It recovered the exact commerce ledger, Cinnabar quest, original workday and commissioned town offline. [Original Civilization commerce evidence](evidence/2026-12-12/v598-eastern-saffroncup-authored-commerce.json) · [Installed trade and cold recovery](evidence/2026-12-12/v598-eastern-saffroncup-commerce-browser.json)
