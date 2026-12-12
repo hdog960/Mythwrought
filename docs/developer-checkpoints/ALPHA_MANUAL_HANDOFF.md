@@ -671,3 +671,7 @@ Installed Survival solved the original Wind Register, opened the concealed panel
 ## v598 Eastern Saffroncup commerce
 
 The native Eastern Saffroncup publican offered trade from the original signed ledger stance. The installed replay bought two Dry Twigs for 120 coins each and sold one for 80. It recovered the exact commerce ledger, Cinnabar quest, original workday and commissioned town offline. [Original Civilization commerce evidence](evidence/2026-12-12/v598-eastern-saffroncup-authored-commerce.json) · [Installed trade and cold recovery](evidence/2026-12-12/v598-eastern-saffroncup-commerce-browser.json)
+
+## v612 Golden Savannah and Dreadmire wildlife
+
+The fresh v89 Aetherwilds profile admitted the original Sand Sailer and Suncrest Hunter in Golden Savannah and the original Fen Turtle and Mire Wraithling in Dreadmire. Native physics verified each observation route in both directions. Installed Survival observed and recovered the four original actor identities offline before returning through the paired rod. Both existing regional trial geometries remain mounted. [Golden Savannah habitats](evidence/2026-12-12/v612-golden-original-aetherwilds-habitats.json) · [Dreadmire habitats](evidence/2026-12-12/v612-dreadmire-original-aetherwilds-habitats.json) · [Installed wildlife and cold return](evidence/2026-12-12/v612-regional-aetherwilds-browser.json)

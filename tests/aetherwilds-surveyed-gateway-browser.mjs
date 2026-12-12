@@ -7,7 +7,7 @@ import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWI
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -15,6 +15,7 @@ import {physicalRegionAt} from '../src/world-height.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
 const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
+const withRegionalWildlife=process.argv.includes('--regional-wildlife');
 const withGoldenCounterweight=process.argv.includes('--golden-counterweight');
 const withPropagation=process.argv.includes('--seed-propagation');
 const withFungal=process.argv.includes('--fungal-trial');
@@ -24,13 +25,18 @@ const withStone=process.argv.includes('--verdant-stone');
 const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
-const withWildlife=withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
+const generator=withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const habitats=withVerdantWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
 const fungalHabitats=withFungalWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v571-fungal-native-habitats.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
+const regionalHabitats=withRegionalWildlife?(await Promise.all(['golden','dreadmire'].map(async area=>{
+  const file=new URL('../docs/developer-checkpoints/evidence/2026-12-12/v612-'+area+'-original-aetherwilds-habitats.json',import.meta.url);
+  return JSON.parse(await readFile(file,'utf8')).observed.map(row=>({...row,area,
+    travel:row.travel.map(({x,feet,z})=>[x+.5,feet,z+.5])}));
+}))).flat():[];
 const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
 const waitForGlider=()=>wait(home=>{
   const wildlife=JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}');
@@ -793,6 +799,16 @@ async function expedition(){
       console.log('Reached the original Fungal habitat and observed',habitat.id);
     }
   }
+  if(withRegionalWildlife){
+    report.regionalWildlife={};
+    for(const habitat of regionalHabitats){
+      report.stage='walk the original '+habitat.area+' habitat route for '+habitat.id;
+      await stageNativePosition(habitat.admission);
+      await followWildlifeTrail(habitat.travel.slice(1));
+      report.regionalWildlife[habitat.id]=await observeHabitat(habitat);
+      console.log('Observed the original resident '+habitat.id+' in '+habitat.area);
+    }
+  }
   if(withDreamwood){
     report.stage='mine the original Dreamwood and save the depleted site';
     report.dreamwood=await collectDreamwood();
@@ -805,7 +821,14 @@ async function expedition(){
   const saved=await readReceipt();
   if(withWildlife){
     const {wildlife}=JSON.parse(JSON.parse(saved).state).aetherwildsPosition;
-    assert.equal(wildlife.entities.length,1+habitats.length+fungalHabitats.length);
+    if(withRegionalWildlife){
+      assert.equal(new Set(wildlife.entities.map(row=>row.species)).size,wildlife.entities.length);
+      for(const habitat of regionalHabitats){
+        const actor=wildlife.entities.find(row=>row.species===habitat.id);
+        assert.equal(actor?.id,report.regionalWildlife[habitat.id].id);
+        assert.deepEqual(actor.origin,habitat.home);
+      }
+    }else assert.equal(wildlife.entities.length,1+habitats.length+fungalHabitats.length);
     for(const habitat of fungalHabitats){
       const actor=wildlife.entities.find(row=>row.species===habitat.id);
       assert.equal(actor.id,report.fungalWildlife[habitat.id].id);
@@ -841,6 +864,20 @@ async function expedition(){
     assert.equal(JSON.parse(JSON.parse(saved).state).inventory[dreamwood.item],1);
     report.dreamwood.exactOfflineDepletion=true;
     await walkVerdantShelf(expected.x,expected.feet);
+  }
+  if(withRegionalWildlife){
+    report.stage='recover the original Golden Savannah and Dreadmire wildlife offline';
+    const last=regionalHabitats.at(-1);
+    assert.equal((await observeHabitat(last)).id,report.regionalWildlife[last.id].id);
+    await followWildlifeTrail(last.travel.slice(0,-1).reverse());
+    for(const habitat of regionalHabitats.slice(0,-1)){
+      await stageNativePosition(habitat.admission);
+      await followWildlifeTrail(habitat.travel.slice(1));
+      assert.equal((await observeHabitat(habitat)).id,report.regionalWildlife[habitat.id].id);
+      await followWildlifeTrail(habitat.travel.slice(0,-1).reverse());
+    }
+    report.regionalWildlife.exactOfflineRecovery=true;
+    await stageNativePosition([expected.x,expected.feet,expected.z]);
   }
   if(withFungalWildlife){
     report.stage='recover the original Fungal Expanse wildlife offline';
@@ -894,7 +931,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withRegionalWildlife?'regional-wildlife':withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
     {waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();

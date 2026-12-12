@@ -1,6 +1,7 @@
 import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
@@ -101,12 +102,27 @@ const surveyedFungalAnimals = [...surveyedVerdantAnimals,
   surveyedAnimal('aw:cap-waddler', 'chicken', [674.5, 31, 1110.5], batch2Intent),
   surveyedAnimal('aw:mycelial-lurker', 'giant-spider', [701.5, 38, 1110.5], batch2Intent),
 ];
+const regionalHabitatRows = [
+  ['aw:sand-sailer', [-1313.5,-63,536.5]],
+  ['aw:suncrest-hunter', [-1303.5,-63,552.5]],
+  ['aw:fen-turtle', [-915.5,18,1060.5]],
+];
+const surveyedTrialWildlife = [...surveyedFungalAnimals,
+  ...regionalHabitatRows.map(([id, home]) => {
+    const source = NATIVE_HABITAT_GROUPS.find(({ sites }) => sites.some(site => site[0] === id));
+    const [, template] = source.sites.find(site => site[0] === id);
+    return surveyedAnimal(id, template, home, source.intent);
+  }),
+  surveyedAnimal(wraithling.id, 'thornwraith', [-896.5,18,1053.5], nativeIntent),
+];
+
 const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR, surveyedVerdantAnimals],
   [WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, surveyedFungalAnimals],
+  [WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, surveyedTrialWildlife],
 ]);
 
 let seed19Actors;
