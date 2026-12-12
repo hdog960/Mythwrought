@@ -2724,6 +2724,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         frontierArenaOwner=owner;
         frontierArenaOwnerWorld=currentWorld;
         openAchievementJournal(journal);
+        frontierProgressJournal.refresh();
         const actions=document.createElement('div'),collect=document.createElement('button');
         actions.className='world-context-actions';
         actions.hidden=true;

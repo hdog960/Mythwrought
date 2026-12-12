@@ -1,0 +1,121 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-skyroot-fork-encounters",
+  "layout": "skyroot-fork",
+  "fought": [
+    {
+      "id": "frontier-skyroot-saddle-strider",
+      "warning": {
+        "id": "veilreach:celestial-frontier-skyroot-fork-v1:27206/encounter:frontier-skyroot-saddle-strider:boss",
+        "encounter": "frontier-skyroot-saddle-strider",
+        "health": 38,
+        "state": "idle",
+        "ability": "low-pounce",
+        "mode": "warning",
+        "cells": 2,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 540.5,
+        "z": 518.4269315543348,
+        "feet": 150.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "low-pounce",
+        "hit": false,
+        "cells": 2,
+        "body": [
+          540.5,
+          150.001535642,
+          518.4315029291255
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-skyroot-fork-v1",
+          "attemptId": "frontier-skyroot-saddle-strider",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-skyroot-saddle-strider\",\"actorId\":\"veilreach:celestial-frontier-skyroot-fork-v1:27206/encounter:frontier-skyroot-saddle-strider:boss\",\"point\":[542,150,516],\"artifact\":\"veilreach:artifact:strider-split-talon\",\"sourceVersion\":\"celestial-frontier-skyroot-fork-v1\"}"
+        },
+        "claim": "frontier-skyroot-saddle-strider",
+        "outcome": "{\"encounter\":\"frontier-skyroot-saddle-strider\",\"actorId\":\"veilreach:celestial-frontier-skyroot-fork-v1:27206/encounter:frontier-skyroot-saddle-strider:boss\",\"point\":[542,150,516],\"artifact\":\"veilreach:artifact:strider-split-talon\",\"sourceVersion\":\"celestial-frontier-skyroot-fork-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-moonmist-lanternstag",
+      "warning": {
+        "id": "veilreach:celestial-frontier-skyroot-fork-v1:27206/encounter:frontier-moonmist-lanternstag:boss",
+        "encounter": "frontier-moonmist-lanternstag",
+        "health": 38,
+        "state": "idle",
+        "ability": "aimed-volley",
+        "mode": "warning",
+        "cells": 15,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 540.5,
+        "z": 578.4801065778538,
+        "feet": 143.99999005413528,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "aimed-volley",
+        "hit": false,
+        "cells": 15,
+        "body": [
+          540.5,
+          143.99999005413528,
+          578.4853038315638
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-skyroot-fork-v1",
+          "attemptId": "frontier-moonmist-lanternstag",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-moonmist-lanternstag\",\"actorId\":\"veilreach:celestial-frontier-skyroot-fork-v1:27206/encounter:frontier-moonmist-lanternstag:boss\",\"point\":[542,144,576],\"artifact\":\"veilreach:artifact:lanternstag-crescent-tine\",\"sourceVersion\":\"celestial-frontier-skyroot-fork-v1\"}"
+        },
+        "claim": "frontier-moonmist-lanternstag",
+        "outcome": "{\"encounter\":\"frontier-moonmist-lanternstag\",\"actorId\":\"veilreach:celestial-frontier-skyroot-fork-v1:27206/encounter:frontier-moonmist-lanternstag:boss\",\"point\":[542,144,576],\"artifact\":\"veilreach:artifact:lanternstag-crescent-tine\",\"sourceVersion\":\"celestial-frontier-skyroot-fork-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "97da335be5820e7e3f0b15cf857ff06cd4ffa27201fefe647ef561d95dde79a9"
+  ]
+}

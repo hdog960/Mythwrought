@@ -1,0 +1,121 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-twin-harbors-encounters",
+  "layout": "twin-harbors",
+  "fought": [
+    {
+      "id": "frontier-harbor-quay-brassback",
+      "warning": {
+        "id": "veilreach:celestial-frontier-twin-harbors-v1:27206/encounter:frontier-harbor-quay-brassback:boss",
+        "encounter": "frontier-harbor-quay-brassback",
+        "health": 38,
+        "state": "idle",
+        "ability": "heavy-sweep",
+        "mode": "warning",
+        "cells": 12,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 663.5,
+        "z": 575.4313043466261,
+        "feet": 144.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "heavy-sweep",
+        "hit": false,
+        "cells": 12,
+        "body": [
+          663.5,
+          144.001535642,
+          575.5072624925547
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-twin-harbors-v1",
+          "attemptId": "frontier-harbor-quay-brassback",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-harbor-quay-brassback\",\"actorId\":\"veilreach:celestial-frontier-twin-harbors-v1:27206/encounter:frontier-harbor-quay-brassback:boss\",\"point\":[665,144,573],\"artifact\":\"veilreach:artifact:brassback-pier-rivet\",\"sourceVersion\":\"celestial-frontier-twin-harbors-v1\"}"
+        },
+        "claim": "frontier-harbor-quay-brassback",
+        "outcome": "{\"encounter\":\"frontier-harbor-quay-brassback\",\"actorId\":\"veilreach:celestial-frontier-twin-harbors-v1:27206/encounter:frontier-harbor-quay-brassback:boss\",\"point\":[665,144,573],\"artifact\":\"veilreach:artifact:brassback-pier-rivet\",\"sourceVersion\":\"celestial-frontier-twin-harbors-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-verdant-spillway-shepherd",
+      "warning": {
+        "id": "veilreach:celestial-frontier-twin-harbors-v1:27206/encounter:frontier-verdant-spillway-shepherd:boss",
+        "encounter": "frontier-verdant-spillway-shepherd",
+        "health": 38,
+        "state": "idle",
+        "ability": "chain-sweep",
+        "mode": "warning",
+        "cells": 18,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 545.5,
+        "z": 518.4108790653156,
+        "feet": 150.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "chain-sweep",
+        "hit": false,
+        "cells": 18,
+        "body": [
+          545.5,
+          150.001535642,
+          518.4162809030923
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-twin-harbors-v1",
+          "attemptId": "frontier-verdant-spillway-shepherd",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-verdant-spillway-shepherd\",\"actorId\":\"veilreach:celestial-frontier-twin-harbors-v1:27206/encounter:frontier-verdant-spillway-shepherd:boss\",\"point\":[547,150,516],\"artifact\":\"veilreach:artifact:spillway-stone-whistle\",\"sourceVersion\":\"celestial-frontier-twin-harbors-v1\"}"
+        },
+        "claim": "frontier-verdant-spillway-shepherd",
+        "outcome": "{\"encounter\":\"frontier-verdant-spillway-shepherd\",\"actorId\":\"veilreach:celestial-frontier-twin-harbors-v1:27206/encounter:frontier-verdant-spillway-shepherd:boss\",\"point\":[547,150,516],\"artifact\":\"veilreach:artifact:spillway-stone-whistle\",\"sourceVersion\":\"celestial-frontier-twin-harbors-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "7deafc3e90a4679aeecc0365851175eed0f29d594070a01938db97c35aa29bfb"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-windfold-chain-encounters",
+  "layout": "windfold-chain",
+  "fought": [
+    {
+      "id": "frontier-headland-spurkeeper",
+      "warning": {
+        "id": "veilreach:celestial-frontier-windfold-chain-v1:27206/encounter:frontier-headland-spurkeeper:boss",
+        "encounter": "frontier-headland-spurkeeper",
+        "health": 38,
+        "state": "idle",
+        "ability": "guarded-lunge",
+        "mode": "warning",
+        "cells": 6,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 603.5,
+        "z": 518.4191009473408,
+        "feet": 142.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "guarded-lunge",
+        "hit": false,
+        "cells": 6,
+        "body": [
+          603.5,
+          142.001535642,
+          518.4245065262054
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-windfold-chain-v1",
+          "attemptId": "frontier-headland-spurkeeper",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-headland-spurkeeper\",\"actorId\":\"veilreach:celestial-frontier-windfold-chain-v1:27206/encounter:frontier-headland-spurkeeper:boss\",\"point\":[605,142,516],\"artifact\":\"veilreach:artifact:spurkeeper-iron-leaf\",\"sourceVersion\":\"celestial-frontier-windfold-chain-v1\"}"
+        },
+        "claim": "frontier-headland-spurkeeper",
+        "outcome": "{\"encounter\":\"frontier-headland-spurkeeper\",\"actorId\":\"veilreach:celestial-frontier-windfold-chain-v1:27206/encounter:frontier-headland-spurkeeper:boss\",\"point\":[605,142,516],\"artifact\":\"veilreach:artifact:spurkeeper-iron-leaf\",\"sourceVersion\":\"celestial-frontier-windfold-chain-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "8e1155665b3b5bfc355e70a52a960b310cb1fe05b3c1adc68cfa3fd4c4fe5fe2"
+  ]
+}

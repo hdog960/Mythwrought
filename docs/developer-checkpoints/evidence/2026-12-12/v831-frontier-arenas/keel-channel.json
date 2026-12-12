@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-keel-channel-encounters",
+  "layout": "keel-channel",
+  "fought": [
+    {
+      "id": "frontier-keel-balance-colossus",
+      "warning": {
+        "id": "veilreach:celestial-frontier-keel-channel-v1:27206/encounter:frontier-keel-balance-colossus:boss",
+        "encounter": "frontier-keel-balance-colossus",
+        "health": 38,
+        "state": "idle",
+        "ability": "overhead-cleave",
+        "mode": "warning",
+        "cells": 4,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 649.5,
+        "z": 580.418900971927,
+        "feet": 147.001469247,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "overhead-cleave",
+        "hit": false,
+        "cells": 4,
+        "body": [
+          649.5,
+          147.001469247,
+          580.4950677522025
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-keel-channel-v1",
+          "attemptId": "frontier-keel-balance-colossus",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-keel-balance-colossus\",\"actorId\":\"veilreach:celestial-frontier-keel-channel-v1:27206/encounter:frontier-keel-balance-colossus:boss\",\"point\":[651,147,578],\"artifact\":\"veilreach:artifact:colossus-balance-pin\",\"sourceVersion\":\"celestial-frontier-keel-channel-v1\"}"
+        },
+        "claim": "frontier-keel-balance-colossus",
+        "outcome": "{\"encounter\":\"frontier-keel-balance-colossus\",\"actorId\":\"veilreach:celestial-frontier-keel-channel-v1:27206/encounter:frontier-keel-balance-colossus:boss\",\"point\":[651,147,578],\"artifact\":\"veilreach:artifact:colossus-balance-pin\",\"sourceVersion\":\"celestial-frontier-keel-channel-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "122e5820d5aa62ab3557ee5e39e7277049b98ee523441026f9f1d4889a24dded"
+  ]
+}

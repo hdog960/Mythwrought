@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-tidebreak-encounters",
+  "layout": "tidebreak",
+  "fought": [
+    {
+      "id": "frontier-tidebreak-iron-scree",
+      "warning": {
+        "id": "veilreach:celestial-frontier-tidebreak-v1:27206/encounter:frontier-tidebreak-iron-scree:boss",
+        "encounter": "frontier-tidebreak-iron-scree",
+        "health": 38,
+        "state": "idle",
+        "ability": "straight-charge",
+        "mode": "warning",
+        "cells": 10,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 654.5,
+        "z": 579.4190559519026,
+        "feet": 147.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "straight-charge",
+        "hit": false,
+        "cells": 10,
+        "body": [
+          654.5,
+          147.001535642,
+          579.4244615032744
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-tidebreak-v1",
+          "attemptId": "frontier-tidebreak-iron-scree",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-tidebreak-iron-scree\",\"actorId\":\"veilreach:celestial-frontier-tidebreak-v1:27206/encounter:frontier-tidebreak-iron-scree:boss\",\"point\":[656,147,577],\"artifact\":\"veilreach:artifact:iron-scree-sorting-pin\",\"sourceVersion\":\"celestial-frontier-tidebreak-v1\"}"
+        },
+        "claim": "frontier-tidebreak-iron-scree",
+        "outcome": "{\"encounter\":\"frontier-tidebreak-iron-scree\",\"actorId\":\"veilreach:celestial-frontier-tidebreak-v1:27206/encounter:frontier-tidebreak-iron-scree:boss\",\"point\":[656,147,577],\"artifact\":\"veilreach:artifact:iron-scree-sorting-pin\",\"sourceVersion\":\"celestial-frontier-tidebreak-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "10c8d73ef0d0b6663dd52fd0e2947d9185fd189839d7acfab24ca687821dd64f"
+  ]
+}

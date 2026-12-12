@@ -37,7 +37,7 @@ const isDungeonAward = ({ requires }) => requires.length === dungeonKinds.length
 const scenarioSources = new Set(frontierScenarioProfiles.map(({ scenario }) => scenario.id));
 const isScenarioAward = ({ requires }) => requires.length === 1 &&
   requires[0].kind === 'frontier-scenario-completed' && scenarioSources.has(requires[0].source);
-const encounterSources = new Set(frontierEncounterProfiles.flatMap(({ encounters }) => encounters));
+const encounterSources = new Set(frontierEncounterProfiles.flatMap(({ encounters }) => encounters ?? []));
 const isEncounterAward = ({ requires }) => requires.length === 2 &&
   requires.every(({ kind, source }) => kind === 'frontier-encounter-defeated' && encounterSources.has(source));
 const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAchievements]

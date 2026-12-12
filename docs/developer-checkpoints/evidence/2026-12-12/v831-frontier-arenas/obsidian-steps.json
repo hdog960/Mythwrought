@@ -1,0 +1,121 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-obsidian-steps-encounters",
+  "layout": "obsidian-steps",
+  "fought": [
+    {
+      "id": "frontier-rimeglass-hound",
+      "warning": {
+        "id": "veilreach:celestial-frontier-obsidian-steps-v1:27206/encounter:frontier-rimeglass-hound:boss",
+        "encounter": "frontier-rimeglass-hound",
+        "health": 38,
+        "state": "idle",
+        "ability": "crystal-fan",
+        "mode": "warning",
+        "cells": 7,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 593.5,
+        "z": 412.4251529012153,
+        "feet": 170.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "crystal-fan",
+        "hit": false,
+        "cells": 7,
+        "body": [
+          593.5,
+          170.001535642,
+          412.5011140636463
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-obsidian-steps-v1",
+          "attemptId": "frontier-rimeglass-hound",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-rimeglass-hound\",\"actorId\":\"veilreach:celestial-frontier-obsidian-steps-v1:27206/encounter:frontier-rimeglass-hound:boss\",\"point\":[595,170,410],\"artifact\":\"veilreach:artifact:rimeglass-hound-facet\",\"sourceVersion\":\"celestial-frontier-obsidian-steps-v1\"}"
+        },
+        "claim": "frontier-rimeglass-hound",
+        "outcome": "{\"encounter\":\"frontier-rimeglass-hound\",\"actorId\":\"veilreach:celestial-frontier-obsidian-steps-v1:27206/encounter:frontier-rimeglass-hound:boss\",\"point\":[595,170,410],\"artifact\":\"veilreach:artifact:rimeglass-hound-facet\",\"sourceVersion\":\"celestial-frontier-obsidian-steps-v1\"}"
+      }
+    },
+    {
+      "id": "frontier-obsidian-stepway-gutter",
+      "warning": {
+        "id": "veilreach:celestial-frontier-obsidian-steps-v1:27206/encounter:frontier-obsidian-stepway-gutter:boss",
+        "encounter": "frontier-obsidian-stepway-gutter",
+        "health": 38,
+        "state": "idle",
+        "ability": "skitter-bite",
+        "mode": "warning",
+        "cells": 1,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 593.5,
+        "z": 467.41096426182554,
+        "feet": 161.99999002685325,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "skitter-bite",
+        "hit": false,
+        "cells": 1,
+        "body": [
+          593.5,
+          161.99999002685325,
+          467.4864938047259
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 2,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-obsidian-steps-v1",
+          "attemptId": "frontier-obsidian-stepway-gutter",
+          "expectedRevision": 1,
+          "evidence": "{\"encounter\":\"frontier-obsidian-stepway-gutter\",\"actorId\":\"veilreach:celestial-frontier-obsidian-steps-v1:27206/encounter:frontier-obsidian-stepway-gutter:boss\",\"point\":[595,162,465],\"artifact\":\"veilreach:artifact:gutter-fluted-tooth\",\"sourceVersion\":\"celestial-frontier-obsidian-steps-v1\"}"
+        },
+        "claim": "frontier-obsidian-stepway-gutter",
+        "outcome": "{\"encounter\":\"frontier-obsidian-stepway-gutter\",\"actorId\":\"veilreach:celestial-frontier-obsidian-steps-v1:27206/encounter:frontier-obsidian-stepway-gutter:boss\",\"point\":[595,162,465],\"artifact\":\"veilreach:artifact:gutter-fluted-tooth\",\"sourceVersion\":\"celestial-frontier-obsidian-steps-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "9fd1bc2a8ffa71c63fde199cac928a49c3123d7ab12d57cfa9a8b03b18f82596"
+  ]
+}

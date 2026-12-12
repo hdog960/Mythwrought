@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-broken-compass-encounters",
+  "layout": "broken-compass",
+  "fought": [
+    {
+      "id": "frontier-compass-pivot-sentinel",
+      "warning": {
+        "id": "veilreach:celestial-frontier-broken-compass-v1:27206/encounter:frontier-compass-pivot-sentinel:boss",
+        "encounter": "frontier-compass-pivot-sentinel",
+        "health": 38,
+        "state": "idle",
+        "ability": "ward-pulse",
+        "mode": "warning",
+        "cells": 16,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 567.0060018175453,
+        "z": 516.5,
+        "feet": 144.001469247,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "ward-pulse",
+        "hit": false,
+        "cells": 16,
+        "body": [
+          567.0008118692497,
+          144.001469247,
+          516.5
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-broken-compass-v1",
+          "attemptId": "frontier-compass-pivot-sentinel",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-compass-pivot-sentinel\",\"actorId\":\"veilreach:celestial-frontier-broken-compass-v1:27206/encounter:frontier-compass-pivot-sentinel:boss\",\"point\":[570,144,516],\"artifact\":\"veilreach:artifact:pivot-sentinel-pointer\",\"sourceVersion\":\"celestial-frontier-broken-compass-v1\"}"
+        },
+        "claim": "frontier-compass-pivot-sentinel",
+        "outcome": "{\"encounter\":\"frontier-compass-pivot-sentinel\",\"actorId\":\"veilreach:celestial-frontier-broken-compass-v1:27206/encounter:frontier-compass-pivot-sentinel:boss\",\"point\":[570,144,516],\"artifact\":\"veilreach:artifact:pivot-sentinel-pointer\",\"sourceVersion\":\"celestial-frontier-broken-compass-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "4943fa40608cfd13c31ea0aa8e37c417fff2b8c02193c79057379ef2835c1b3b"
+  ]
+}

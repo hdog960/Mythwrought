@@ -1,0 +1,69 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v114-terrace-pilgrimage-encounters",
+  "layout": "terrace-pilgrimage",
+  "fought": [
+    {
+      "id": "frontier-terrace-stone-homing",
+      "warning": {
+        "id": "veilreach:celestial-frontier-terrace-pilgrimage-v1:27206/encounter:frontier-terrace-stone-homing:boss",
+        "encounter": "frontier-terrace-stone-homing",
+        "health": 38,
+        "state": "idle",
+        "ability": "piston-strike",
+        "mode": "warning",
+        "cells": 8,
+        "lastStrike": null
+      },
+      "walk": {
+        "x": 541.5,
+        "z": 619.4318389813648,
+        "feet": 161.001535642,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      },
+      "strike": {
+        "ability": "piston-strike",
+        "hit": false,
+        "cells": 8,
+        "body": [
+          541.5,
+          161.001535642,
+          619.5075905197608
+        ]
+      },
+      "attacks": [
+        30,
+        22,
+        14,
+        6,
+        0
+      ],
+      "receipt": {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "frontier-encounter-defeated",
+          "sourceRevision": "celestial-frontier-terrace-pilgrimage-v1",
+          "attemptId": "frontier-terrace-stone-homing",
+          "expectedRevision": 0,
+          "evidence": "{\"encounter\":\"frontier-terrace-stone-homing\",\"actorId\":\"veilreach:celestial-frontier-terrace-pilgrimage-v1:27206/encounter:frontier-terrace-stone-homing:boss\",\"point\":[543,161,617],\"artifact\":\"veilreach:artifact:homing-stone-datum\",\"sourceVersion\":\"celestial-frontier-terrace-pilgrimage-v1\"}"
+        },
+        "claim": "frontier-terrace-stone-homing",
+        "outcome": "{\"encounter\":\"frontier-terrace-stone-homing\",\"actorId\":\"veilreach:celestial-frontier-terrace-pilgrimage-v1:27206/encounter:frontier-terrace-stone-homing:boss\",\"point\":[543,161,617],\"artifact\":\"veilreach:artifact:homing-stone-datum\",\"sourceVersion\":\"celestial-frontier-terrace-pilgrimage-v1\"}"
+      }
+    }
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-arenas-rc3",
+  "pass": true,
+  "noRespawn": true,
+  "award": null,
+  "exactOfflineRecovery": true,
+  "digest": [
+    "55a23c37a6fcfdbde6002e0117207d9fbd58016eace6b69ff9352e3c8fb203d8"
+  ]
+}

@@ -2,7 +2,7 @@ import { dungeonCreatureProfile, dungeonHazardHits } from '../forgotten-depths/d
 import { normalizeSpecies } from '../mobs/species.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { frontierEncounterForGenerator } from '../veilreach-expansion/frontier-encounter-profiles.mjs';
-import { buildFrontierEncounterModel, observeFrontierEncounterActivation, planFrontierEncounter,
+import { buildFrontierEncounterModel, frontierEncounters, observeFrontierEncounterActivation, planFrontierEncounter,
   readFrontierEncounterHazard } from '../veilreach-expansion/frontier-encounters.mjs';
 
 export const frontierArenaActorId = (profile, id) =>
@@ -14,8 +14,9 @@ export function frontierArenaSource(world) {
   if (!edition || base.celestialFrontierArchipelago?.id !== edition.layout) return null;
   const source = { profile: base.upperSourceProfile, archipelago: base.celestialFrontierArchipelago,
     get: (...cell) => base.naturalAndLandmarkBlock(...cell) };
-  const plans = edition.encounters.map(id => planFrontierEncounter(source, id));
-  return plans.every(Boolean) ? { source, plans } : null;
+  const ids = edition.encounters ?? frontierEncounters.filter(row => row.layout === edition.layout).map(row => row.id);
+  const plans = ids.map(id => planFrontierEncounter(source, id));
+  return plans.length && plans.every(Boolean) ? { source, plans } : null;
 }
 
 export function createFrontierLiveArena({ world, readPlayer, readCleared, readEngine, resident, readRevision, notify }) {
@@ -122,9 +123,11 @@ export function createFrontierLiveArena({ world, readPlayer, readCleared, readEn
       if (attack?.mode === 'recovering' && tick >= attack.nextAt) attack = null;
       if (attack?.mode === 'warning' && tick >= attack.nextAt) {
         const field = hazard({ ...attack.observation, tick });
+        const warned = new Set(attack.field.cells.map(cell => worldKey(...cell)));
+        const cells = field?.cells.filter(cell => warned.has(worldKey(...cell))) ?? [];
         attack = { ...attack, mode: 'recovering', nextAt: tick + attack.move.recoveryTicks };
-        const hit = dungeonHazardHits(field, target.position);
-        lastStrike = { ability: attack.move.ability, hit, cells: field?.cells.length ?? 0, body: [...target.position] };
+        const hit = dungeonHazardHits({ cells }, target.position);
+        lastStrike = { ability: attack.move.ability, hit, cells: cells.length, body: [...target.position] };
         return hit ? id : null;
       }
       if (attack || !live.grounded || Math.hypot(...live.pose.map((n, axis) => n - center[axis])) > species.combat.reach) return null;
