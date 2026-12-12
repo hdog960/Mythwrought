@@ -7,6 +7,7 @@ import {WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GE
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {runtimeSectionForY} from '../src/world-height.mjs';
 import {validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
+import {gleamstepFiber,observeGleamstepFiber} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
 
 test('Gleamstep rush grows on native terraces and can be mined from the original fault',()=>{
   const seed=27206;
@@ -44,12 +45,23 @@ test('Gleamstep rush grows on native terraces and can be mined from the original
   }
   assert.ok(reachable,'The plant can be reached using the ordinary Survival path and Mine ray');
   const {plant,player,eye,direction}=reachable,[x,y,z]=plant;
+  const observed={world,player,eye,direction,creative:false,revision:0,residentAt:()=>true};
+  assert.equal(gleamstepFiber.id,'artifice:material:plant-fiber');
+  assert.deepEqual(observeGleamstepFiber(observed)?.cell,plant);
+  assert.equal(observeGleamstepFiber({...observed,creative:true}),null);
+  assert.equal(observeGleamstepFiber({...observed,player:{...player,onGround:false}}),null);
+  assert.equal(observeGleamstepFiber({...observed,residentAt:(_x,py)=>py!==y-1}),null);
+  const root=world.get(x,y-1,z);
+  assert.ok(world.set(x,y-1,z,BLOCK.STONE));
+  assert.equal(observeGleamstepFiber(observed),null);
+  assert.ok(world.set(x,y-1,z,root));
   const mesh=meshChunk(world,Math.floor(x/16),Math.floor(z/16),runtimeSectionForY(y));
   assert.ok(mesh.length);
   validateUpperSectionGeometry(mesh,new Float32Array());
   const result=applyBlockAction(world,eye,direction,'mine',BLOCK.STONE,player);
   assert.equal(result.ok,true);
   assert.equal(result.previous,GLEAMSTEP_RUSH_ID);
+  assert.equal(observeGleamstepFiber(observed),null);
   const restored=restoreFourRegionWorld(world.save(),profile);
   assert.equal(restored.get(...plant),BLOCK.AIR);
   assert.deepEqual(restored.save(),world.save());

@@ -12,6 +12,7 @@ import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 const seed=27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
+const fiber=process.argv.includes('--fiber');
 const gleamstep=process.argv.includes('--gleamstep');
 const generator=ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
@@ -47,6 +48,8 @@ try{
   await menu();
   if(ecology){
     const plant=[277,167,517];
+    const inventory=page.locator('#frontierInventory');
+    if(fiber)await inventory.waitFor({state:'attached',timeout:30000});
     assert.equal(source.get(...plant),GLEAMSTEP_RUSH_ID);
     report.target=await page.evaluate(({x,feet,plant})=>{
       const game=window.__mythwroughtTest;
@@ -60,6 +63,14 @@ try{
     await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),plant);
     await page.locator('#dig').click();
     await wait(cell=>window.__mythwroughtTest.block(...cell)===0,plant);
+    if(fiber){
+      await wait(()=>document.querySelector('#frontierInventory li')?.textContent==='1 × Plant Fiber');
+      // Reproduce an interruption after the inventory receipt, before terrain save.
+      assert.equal(await page.evaluate(({plant,id})=>{
+        window.__mythwroughtTest.placeFixture(...plant,id);
+        return window.__mythwroughtTest.block(...plant);
+      },{plant,id:GLEAMSTEP_RUSH_ID}),GLEAMSTEP_RUSH_ID);
+    }
     await menu();
     if(!await page.locator('#advancedMenu').evaluate(details=>details.open))
       await page.locator('#advancedMenu summary').click();
@@ -68,10 +79,12 @@ try{
     const response=await page.reload({waitUntil:'domcontentloaded'});
     assert.ok(response.fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    if(fiber)await wait(()=>document.querySelector('#frontierInventory li')?.textContent==='1 × Plant Fiber');
     assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),plant),0);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.plant=plant;
+    if(fiber)report.fiberReceipt={quantity:1,recoveredMissingTerrainEdit:true};
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');

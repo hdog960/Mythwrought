@@ -61,7 +61,7 @@ export function replacePrivateInventory(raw, actor, inventory) {
   return validPrivateInventory(inventory) ? JSON.stringify({ ...state, inventory }) : null;
 }
 
-export function applyPrivateCommerceInventory(inventory, { itemId, playerItemDelta }) {
+export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta }) {
   if (!inventory || (inventory !== emptyStarterInventory && !validPrivateInventory(inventory)) ||
       !Object.hasOwn(inventory.capacity, itemId) || !Number.isSafeInteger(playerItemDelta) || playerItemDelta === 0) return null;
   const quantity = (inventory.stock[itemId] ?? 0) + playerItemDelta;
@@ -72,6 +72,7 @@ export function applyPrivateCommerceInventory(inventory, { itemId, playerItemDel
   else stock[itemId] = quantity;
   return { ...inventory, stock, revision: inventory.revision + 1 };
 }
+export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
 
 const commerceScopeFields = ['worldId', 'profileId', 'generation'];
 const sameCommerceScope = (observed, scope) => commerceScopeFields.every(key =>
@@ -144,7 +145,7 @@ export function replayPrivateCommerceInventory(inventory, receipt, offer, scope,
         !Number.isSafeInteger(outcome.quantity) || outcome.quantity < 1 || !['buy', 'sell'].includes(outcome.side) ||
         !['itemId', 'merchantId', 'quantity', 'side'].every(field => quote[field] === outcome[field])) return null;
     const { itemId, quantity, side } = outcome;
-    return applyPrivateCommerceInventory(inventory, { itemId, playerItemDelta: side === 'buy' ? quantity : -quantity });
+    return applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta: side === 'buy' ? quantity : -quantity });
   } catch {
     return null;
   }

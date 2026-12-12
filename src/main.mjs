@@ -83,6 +83,7 @@ import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} fr
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
 import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
+import {GLEAMSTEP_RUSH_ID} from './veilreach/flora.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -1596,6 +1597,58 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         message(result.ok?'Button Mushroom collected · '+result.count:'Gathering stopped');
       }
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
+  }
+  let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null;
+  function closeFrontierHarvest(){
+    frontierHarvest?.dispose();frontierInventoryView?.dispose();
+    frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
+  }
+  function updateFrontierHarvest(){
+    const next=alphaPreview&&!storageReadOnly&&world.base?.generationProfile?.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR?world:null;
+    if(next!==frontierHarvestWorld){
+      closeFrontierHarvest();
+      frontierHarvestWorld=next;
+      if(!next)return;
+      const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
+      const readRevision=createMobSourceRevision(next);
+      const residentAt=(x,y,z)=>{
+        const section=runtimeSectionForY(y);
+        return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+      };
+      const removeHarvested=cells=>{
+        if(!current())return false;
+        const removed=[];
+        for(const cell of cells){
+          if(next.get(...cell)!==GLEAMSTEP_RUSH_ID)continue;
+          if(!next.set(...cell,BLOCK.AIR))return false;
+          removed.push(cell);
+        }
+        if(!removed.length)return true;
+        changed=true;
+        const [x,y,z]=removed[0];
+        refreshEditedMeshes(x,z,y,removed);
+        return save();
+      };
+      void Promise.all([import('./veilreach-expansion/gleamstep-harvest.mjs'),import('./civilization/private-inventory-view.mjs')])
+        .then(async ([harvest,{mountPrivateInventory}])=>{
+          if(!current())return;
+          const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,removeHarvested,
+            readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
+              !exploration.isOpen()?harvest.observeGleamstepFiber({world:next,player,eye:eye(),direction:facing(),
+                residentAt,creative:false,revision:readRevision()}):null});
+          if(!current()){owner.dispose();return;}
+          frontierHarvest=owner;
+          frontierInventoryView=mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),null,null,
+            {id:'frontierInventory',items:[harvest.gleamstepFiber],recipes:[]});
+        }).catch(()=>{if(current())message('Gleamstep gathering records unavailable');});
+    }
+    const owner=frontierHarvest;
+    if(!owner?.working())return;
+    void owner.advance(Math.floor(performance.now())).then(result=>{
+      if(!result||frontierHarvest!==owner)return;
+      frontierInventoryView?.(owner.inventory());
+      message(result.ok?'Collected Plant Fiber':'Gleamstep gathering stopped');
+    }).catch(()=>{if(frontierHarvest===owner)message('Gleamstep gathering could not be saved');});
   }
   let redwashCommerceView=null;
   if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
@@ -3729,6 +3782,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const physicalState=inspectBlockTarget(world,eye(),facing(),selected,player,
       isPack3BlockId(selected)?pack3Yaw:selectedRotation);
+    if(mode==='mine'&&physicalState.block===GLEAMSTEP_RUSH_ID&&alphaPreview&&!g2CreativeEnabled){
+      const collecting=frontierHarvest?.start(Math.floor(performance.now()));
+      message(collecting?'Gathering Gleamstep rush…':'Stand within reach of an uncut Gleamstep rush');
+      return;
+    }
     if(relicRuntime?.protects(mode==='mine'?physicalState.hit:physicalState.adjacent)){
       message('The paired Lightning Rod needs its footing and clear space.');
       return;
@@ -4152,6 +4210,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           void forage.flushActivity().catch(()=>{});
       }
       updateButtonForaging();
+      updateFrontierHarvest();
       updateFirstDescent(now);
       if(mountForgottenDepths)updateDungeonDiscovery(now);
       // Map owns its independent bounded paint, survey and save clocks.
@@ -6377,6 +6436,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frameDriver.pause();
     frameHistory.frame(performance.now(),false);
     cancelAllPointers();
+    closeFrontierHarvest();
     // Do not rewrite valid/externally damaged saves on an ordinary reload.
     // Actual edits already save synchronously; only retry if still dirty.
     if(changed&&!storageReadOnly)save();

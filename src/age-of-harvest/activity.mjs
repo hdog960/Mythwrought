@@ -19,7 +19,7 @@ function validate(a,o) {
   if(o.eligible!==true || o.toolEligible!==true || o.available!==true) return 'ineligible';
   if(o.obstructed!==false || !Number.isFinite(o.distance) || o.distance<0 || o.distance>6) return 'reach-or-obstruction';
   if(a.kind==='fishing' && (o.water!==true || o.baitEligible!==true)) return 'not-fishable';
-  if(a.kind==='foraging' && (!['edible','herb','fungal'].includes(o.sourceClass) || o.harvestable!==true)) return 'not-forageable';
+  if(a.kind==='foraging' && (!['edible','herb','fungal','fiber'].includes(o.sourceClass) || o.harvestable!==true)) return 'not-forageable';
   if(a.kind==='excavation' && (o.buried!==true || o.surveyed!==true || o.extractionAllowed!==true)) return 'not-excavatable';
   if(a.kind==='woodcutting' && (o.sourceClass!=='timber'||o.extractionAllowed!==true||o.creative!==false))return 'not-timber';
   if(a.kind==='mining' && (!['stone','ore'].includes(o.sourceClass)||o.extractionAllowed!==true||o.creative!==false))return 'not-mineable';
