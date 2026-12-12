@@ -1,5 +1,6 @@
 import { planBoundGateway } from '../aetherwilds/gateway.mjs';
-import { isGeneratedGatewayGenerator, isSurveyedAetherwildsGenerator } from '../environment-ground.mjs';
+import { isGeneratedGatewayGenerator, isSurveyedAetherwildsGenerator,
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { networkAirAt } from '../living-underworld/worldwide-network.mjs';
 import { BLOCK, worldKey } from '../voxel.mjs';
@@ -12,12 +13,17 @@ const sourcesBySeed = new Map([
 ]);
 export const GENERATED_AETHERWILDS_GATEWAY_SEED = 27193;
 export const SURVEYED_AETHERWILDS_GATEWAY_SEED = -757;
+export const VERDANT_AETHERWILDS_GATEWAY_SEED = 39092;
 const generatedSite = {
   site: Object.freeze({ x: 139, y: -31, z: 123 }), occupied: 279, artifactEligible: true,
   naturalThresholds: true,
 };
 const surveyedSite = {
   site: Object.freeze({ x: 96, y: -28, z: 155 }), occupied: 239, artifactEligible: true,
+  naturalThresholds: true,
+};
+const verdantSite = {
+  site: Object.freeze({ x: 136, y: -26, z: 121 }), occupied: 220, artifactEligible: true,
   naturalThresholds: true,
 };
 // These four exact descriptors come from the pinned Aetherwilds material port.
@@ -38,9 +44,11 @@ const names = Object.freeze({
 export function createAscensionAetherwildsGateway(world, readPrior, { includeRelicSite = false } = {}) {
   const { seed } = world;
   const generator = world.generationProfile?.generator;
-  const generatedAdmission = isSurveyedAetherwildsGenerator(generator)
-    ? seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && surveyedSite
-    : seed === GENERATED_AETHERWILDS_GATEWAY_SEED && generatedSite;
+  const generatedAdmission = generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR
+    ? seed === VERDANT_AETHERWILDS_GATEWAY_SEED && verdantSite
+    : isSurveyedAetherwildsGenerator(generator)
+      ? seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && surveyedSite
+      : seed === GENERATED_AETHERWILDS_GATEWAY_SEED && generatedSite;
   const admission = isGeneratedGatewayGenerator(generator)
     ? !world.authoredTerrain && generatedAdmission
     : sourcesBySeed.get(seed);

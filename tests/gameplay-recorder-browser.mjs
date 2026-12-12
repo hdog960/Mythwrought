@@ -9,9 +9,10 @@ import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-reco
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
 const offline=process.argv.includes('--offline');
+const defaultGpu=process.argv.includes('--default-gpu');
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
-  '--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'
+  '--enable-webgl',...(defaultGpu?[]:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
 ]});
 const context=await browser.newContext({
   viewport:{width:932,height:430},deviceScaleFactor:1,hasTouch:true,isMobile:true,
@@ -23,7 +24,8 @@ const sourceHead=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim
 const sha256Of=raw=>createHash('sha256').update(raw).digest('hex');
 const report={
   kind:'MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC',
-  sourceHead,browser:browser.version(),captureSeconds,requestedFramesPerSecond:CAPTURE_FPS,byteLimit:MAX_CAPTURE_BYTES,
+  sourceHead,browser:browser.version(),graphicsMode:defaultGpu?'browser-default':'forced-swiftshader',
+  captureSeconds,requestedFramesPerSecond:CAPTURE_FPS,byteLimit:MAX_CAPTURE_BYTES,
   recorderSha256:sha256Of(await readFile(new URL('../src/gameplay-recorder.mjs',import.meta.url))),
   physicalIphone:false,productionDeployed:false,
   canonicalSchema1SavePreserved:false,
@@ -143,6 +145,11 @@ try{
   }));
   assert.deepEqual(available,{media:true,stream:true,webgl:true},
     'Real Chromium capture APIs and WebGL2 required');
+  report.graphicsRenderer=await page.locator('#scene').evaluate(canvas=>{
+    const gl=canvas.getContext('webgl2');
+    const debug=gl.getExtension('WEBGL_debug_renderer_info');
+    return gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL??gl.RENDERER);
+  });
   const rec=page.getByRole('button',{name:/^Record \d+ seconds of gameplay$/});
   assert.equal(await rec.count(),1,'Expected exactly one REC option');
   assert.equal(await rec.getAttribute('aria-label'),'Record '+captureSeconds+' seconds of gameplay');

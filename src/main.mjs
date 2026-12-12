@@ -18,8 +18,10 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
-import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
+import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
+  VERDANT_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
 import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
@@ -192,11 +194,15 @@ function requestedSettlementReview(seed){
 const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get('civ-extension')==='desert-schoolhouse';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
+const alphaVerdantGateway=alphaPreview&&launchOptions.get('aetherwilds-qualification')==='verdant-gateway';
 async function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
   if(alphaPreview){
+    if(alphaVerdantGateway&&available(VERDANT_AETHERWILDS_GATEWAY_SEED)&&
+       canAdmitCombinedRandomSeed(VERDANT_AETHERWILDS_GATEWAY_SEED,WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR))
+      return VERDANT_AETHERWILDS_GATEWAY_SEED;
     if(alphaReviewedEasternTown&&available(alphaReviewedWesternTownSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedWesternTownSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedWesternTownSeed;
@@ -225,6 +231,8 @@ async function unusedCombinedSeed(storage,currentSeed){
 }
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
+  if(alphaVerdantGateway&&seed===VERDANT_AETHERWILDS_GATEWAY_SEED)
+    return WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR;
   if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED){
     const aetherwilds=launchOptions.get('aetherwilds-qualification');
     if(aetherwilds==='surveyed')return WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
