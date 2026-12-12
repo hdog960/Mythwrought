@@ -1,0 +1,63 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "reopen the same town and resident workday offline",
+  "build": "20261212-temperate-residents-rehearsal",
+  "logicalPopulation": 19,
+  "resident": {
+    "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-home-door",
+    "restored": false,
+    "actor": {
+      "id": "mob-kzd-1",
+      "position": [
+        -1048.1690666666675,
+        9,
+        -2679.5
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "workday": {
+    "shift": 0,
+    "waypoint": 1,
+    "wait": 0,
+    "position": [
+      -1047.678400000001,
+      9,
+      -2679.5
+    ]
+  },
+  "restored": {
+    "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-home-door",
+    "restored": true,
+    "actor": {
+      "id": "mob-kzd-2",
+      "position": [
+        -1046.5788778940678,
+        9,
+        -2679.37782556609
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "activeActorsObserved": 1,
+  "exactColdWorkday": true,
+  "placements": 14,
+  "exactColdOrdinarySave": true,
+  "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+  "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+  "pass": true
+}
