@@ -37,9 +37,10 @@ assert.ok(new Set(args).size === args.length && modes.length <= 1 &&
   [undefined, '--replay', '--preflight', '--save-failure', '--recovery'].includes(mode) &&
   (!currentAlpha || !generatedDungeon && !(seedFlag && siteFlag) && validCoordinate(v55Seed)) &&
   (!region || region.length === 3 && region.every(validCoordinate)) &&
-  (!buildingFlag || currentAlpha && /^r1:house:[a-z-]+:(small|medium):\d+$/.test(canonicalId)) && (!rankPlots || currentAlpha) && (!town || currentAlpha && mode !== '--preflight') &&
+  (!buildingFlag || currentAlpha && /^r1:(?:house|stable):[a-z-]+:(small|medium):\d+$/.test(canonicalId)) &&
+  (!rankPlots || currentAlpha) && (!town || currentAlpha && mode !== '--preflight') &&
   (!stageFlag || stagePath && mode === '--replay'),
-  'Use --v55-site=SEED,RX,RZ or --v55-seed=SEED with --building=HOUSE to check a provisional original house. Use --town for a town site or --stage=PATH with --replay.');
+  'Use --v55-site=SEED,RX,RZ or --v55-seed=SEED with --building=ID to check an original provisional house or stable. Use --town for a town site or --stage=PATH with --replay.');
 const source = path => import(pathToFileURL(resolve(sourceRoot, path)).href);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead: builderCommit, builderTree, inherited: catalog, readSourceBlob },
@@ -72,6 +73,13 @@ const requested = { settlement, version: sourceVersion };
 assert.equal(await catalog.loadBlueprint(canonicalId, requested), null);
 assert.equal(catalog.planPlacement(canonicalId, requested, {}), null);
 
+const stableReplay = entry.category === 'stable' && mode === '--replay';
+const stableSource = stableReplay && await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
+const stableProbe = stableReplay && (await import('./village-plot-replay.mjs')).probeNaturalHearthEntrance;
+const stableOverlay = stableReplay && (blueprint.placements.some(cell => cell.role === 'door') ?
+  stableSource.buildHearthsDoorSuccessor(blueprint) : { original: blueprint, staticPlacements: blueprint.placements, doors: [] });
+const stableApproachRefusals = {};
+
 const seed = currentAlpha ? Number(v55Seed) : generatedDungeon ? 27051 : 180;
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR : WORLD_ASCENSION_GENERATOR;
@@ -87,11 +95,18 @@ for (const [rx, rz] of regions) {
   const site = (currentAlpha ? discoverProceduralSettlementSite : discoverSettlementSite)(world, rx, rz);
   if (site?.classification !== settlement || site.biome !== entry.biome) continue;
   const centers = rankPlots ? rankFoundationCenters(world, site, contract) : undefined;
-  const options = centers ? { centers, radius: 16, stride: 2 } : undefined;
+  const options = stableReplay ? { ...(centers ? { centers, radius: 16, stride: 2 } : {}),
+    supportApproach: true, detourApproach: true,
+    acceptPlacement: candidate => stableProbe(world, stableOverlay, candidate, stableSource.hearthsDoorCrossing, reason => {
+      const type = reason.startsWith('Native approach blocked') ? 'blocked' : 'unwalkable';
+      stableApproachRefusals[type] = (stableApproachRefusals[type] ?? 0) + 1;
+    }) } : centers ? { centers, radius: 16, stride: 2 } : undefined;
   const { candidate, ...summary } = surveyPlot(world, site, contract, planBuildingPlacement, options);
   sitesTried.push({ site: site.id, ...summary, ...(centers ? { centers } : {}) });
   if (candidate) {
-    assert.deepEqual(surveyPlot(world, site, contract, planBuildingPlacement, options).candidate, candidate);
+    const replayOptions = stableReplay ? { ...options, acceptPlacement: plot =>
+      stableProbe(world, stableOverlay, plot, stableSource.hearthsDoorCrossing) } : options;
+    assert.deepEqual(surveyPlot(world, site, contract, planBuildingPlacement, replayOptions).candidate, candidate);
     const { plan, approaches } = candidate;
     assert.equal(plan.canonicalId, canonicalId);
     assert.equal(plan.sourceVersion, sourceVersion);
@@ -104,21 +119,26 @@ for (const [rx, rz] of regions) {
     assert.equal(edited.get(...at), BLOCK.AIR);
     assert.equal(edited.set(...at, BLOCK.STONE), true);
     const editedSave = edited.save();
-    const retry = surveyPlot(edited, site, contract, planBuildingPlacement, options);
-    assert.ok(['clearance', 'plot-surface'].some(reason => (retry.refusals[reason] ?? 0) > (summary.refusals[reason] ?? 0)));
-    assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
+    if (stableReplay) {
+      const retry = preparePlot(() => edited, site, contract, planBuildingPlacement, candidate, options);
+      assert.ok(!retry.ok && ['clearance', 'plot-surface'].includes(retry.reason), JSON.stringify(retry));
+    } else {
+      const retry = surveyPlot(edited, site, contract, planBuildingPlacement, options);
+      assert.ok(['clearance', 'plot-surface'].some(reason => (retry.refusals[reason] ?? 0) > (summary.refusals[reason] ?? 0)));
+      assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
+    }
     assert.deepEqual(edited.save(), editedSave);
     protection = { playerBlock: at, originalPlotRefused: true, editPreserved: true };
     if (['--replay', '--save-failure', '--recovery'].includes(mode)) {
-      const { buildHearthsDoorSuccessor, hearthsDoorCrossing } =
+      const { buildHearthsDoorSuccessor, hearthsDoorCrossing } = stableSource ||
         await source('src/building-pool/builder-b-hearths/session08-door-successors.mjs');
-      const overlay = buildHearthsDoorSuccessor(blueprint);
+      const overlay = stableOverlay || buildHearthsDoorSuccessor(blueprint);
       const { auditVillageRecovery, auditVillageWriteFailures, replayVillagePlot } = await import('./village-plot-replay.mjs');
       if (mode === '--replay') {
         const placementPreflight = currentAlpha ? preparePlot(() => world, site,
-          contract, planBuildingPlacement, candidate) : undefined;
+          contract, planBuildingPlacement, candidate, stableReplay ? options : undefined) : undefined;
         qualification = await replayVillagePlot({ world, overlay, plan,
-          approach: approaches[0], doorCrossing: hearthsDoorCrossing, site, placementPreflight,
+          approach: approaches[0], approachFill: candidate.approachFill, doorCrossing: hearthsDoorCrossing, site, placementPreflight,
           ...(stagePath ? { capture: record => { stage = record; } } : {}) });
       } else if (mode === '--save-failure') {
         qualification = await auditVillageWriteFailures({ world, overlay, plan });
@@ -147,6 +167,7 @@ const report = mode ? {
 };
 console.log(JSON.stringify({
   ...report,
+  ...(Object.keys(stableApproachRefusals).length ? { stableApproachRefusals } : {}),
   ...(town ? { settlement } : {}), productionAdmitted: false, worldSaveChanged: false,
 }, null, 2));
 assert.ok(witness, 'No provisional plot passed the inherited placement contract');
