@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4fbe0066109c9003d22e4553c57de435b5154943",
+  "head": "e1a24e33062942a1f9ff40dfacdf88d6a15ba60c",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,31 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "CIV and UNI owned livestock care and maturation",
+  "phase": "CIV and UNI persistent owned-pair gestation",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Connected real pasture and natural water to the existing Adventure animal command and verified creature roster. Owned cattle and horses in local Alpha can graze and drink, and a cared-for juvenile can mature when the larger body fits. Exact care and growth recover after a save. Stock Chromium tamed a cow, grazed it on the naturally generated field through the normal menu, and reopened the exact care without a terrain edit.",
-  "blocker": "The renderer transfer is accepted. The full Alpha candidate still requires unfinished gameplay and geographic scope, final Home Screen verification and creator exact-head approval for production.",
-  "remaining": "Connect the existing owned-pair breeding action to persistent gestation and production. Complete Celestial Frontier content, Survival access, wider natural settlement admission and the integrated release gates.",
-  "next": "Qualify the persistent reservation and birth of a cared-for owned livestock pair through the original creature owner and stock menu.",
+  "done": "The normal Alpha Breed Nearby Pair command durably reserves two cared-for adult cattle or horses and resumes the gestation clock after a reopen. The existing native offspring path commits the birth and clears its reservation together. Duplicate breeding, release and an interrupted birth are handled by the original roster.",
+  "blocker": "The private renderer is approved. Final integrated Alpha and its verified production installation remain open because required content and gameplay scope are unfinished.",
+  "remaining": "Qualify optional livestock production through Adventure transfer and resource ownership. Continue Celestial Frontier native discovery, reach from normal Survival, and content quotas. Finish wider CIV and final Alpha integration and device gates.",
+  "next": "Connect native Windcut Gate passage discovery to the existing map owner, then produce a qualified Survival approach from the surface.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Twenty-one focused native tests passed, including genuine water and pasture, failed care writes, restored growth progress, blocked adult clearance, and one durable adult promotion.",
-    "Stock Chromium verified natural pasture interaction and a normal reopen. A separate earlier harness incorrectly awaited a service worker on the legacy start slot and was narrowed to the actual care feature.",
-    "All 990 cache assets verified against actual sources. Reuse the separately qualified v513 installed cold-open and prior renderer acceptance for their exact historical builds."
+    "Twenty-two focused native creature and persistence tests passed, including reservation, exact partial-progress reopen, refusal of overlapping reservations and release, injected write failure, one durable owned birth and replay.",
+    "Stock Chromium opened a verified fixture of two cared-for parents and used Breed Nearby Pair to reserve exactly one pair, reject a second attempt and recover the exact row after reopening. Birth simulation and receipt recovery have separate native proof.",
+    "All 990 source assets verified. Standing #492 and #498 preserved. No duplicate broad qualification ran."
   ],
   "files": [
-    "src/civilization/livestock-care-source.mjs",
-    "src/age-of-discovery/animal-command.mjs",
     "src/mobs/animal-interactions.mjs",
-    "src/mobs/engine.mjs",
+    "src/mobs/live-game.mjs",
     "src/mobs/roster-persistence.mjs",
-    "tests/livestock-care-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v514-livestock-care-native.log",
-    "docs/developer-checkpoints/evidence/2026-12-11/v514-pasture-browser.json"
+    "tests/livestock-gestation-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v515-livestock-gestation-native.log",
+    "docs/developer-checkpoints/evidence/2026-12-11/v515-livestock-gestation-browser.json"
   ],
   "recovery": [
-    "This is an Alpha development checkpoint. Public main and the creator-approved private renderer deployment retain their exact releases.",
-    "Continue the existing Personal branch lease. Use the narrow owned-animal contracts and explicit native source checks. Use ordinary New World for any final approved release."
+    "Run node --test tests/live-five-system-mobs.test.mjs tests/mobs/roster-persistence.test.mjs. For the exact local Alpha menu, run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/livestock-gestation-browser.mjs against the standard loopback server.",
+    "Continue under the Personal branch lease. The exact v512 creator acceptance is preserved separately from this development build."
   ]
 }
