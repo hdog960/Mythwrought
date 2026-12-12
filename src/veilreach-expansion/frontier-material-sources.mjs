@@ -14,7 +14,7 @@ const [dryTwig,flintShard]=frontierStarterItems;
 const oreBindings=new Map([...frontierMinerals,...archipelagoMinerals].map(ore=>{
   const slug=ore.id.slice('veilreach:resource:'.length);
   const item=Object.freeze({id:frontierMaterial(slug),name:ore.name,stackMax:32});
-  const binding=Object.freeze({slug,item,source:'harvest:mining:'+slug,kind:'mining',sourceClass:'ore',
+  const binding=Object.freeze({slug,item,source:'harvest:mining:'+slug,resourceId:ore.id,kind:'mining',sourceClass:'ore',
     renewal:null,tool:ore.requiredTool});
   return [ore.id,binding];
 }));

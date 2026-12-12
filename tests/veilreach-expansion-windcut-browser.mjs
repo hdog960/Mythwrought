@@ -2358,16 +2358,25 @@ try{
       }
       if(verifyAchievements){
         report.stage='read the original achievements after their verified chapter settlements';
-        achievementBytes=await recordAt(needleSettles?2:1,achievementScope);
+        achievementBytes=await recordAt(needleSettles?3:1,achievementScope);
         const receipts=JSON.parse(achievementBytes).receipts;
         assert.deepEqual(receipts.map(row=>row.claim),['veilreach:achievement:both-directions',
-          ...(needleSettles?['veilreach:achievement:a-steady-reading']:[])]);
+          ...(needleSettles?['veilreach:achievement:weathered-seams','veilreach:achievement:a-steady-reading']:[])]);
         assert.equal(JSON.parse(receipts[0].outcome).claim,JSON.parse(returnSettled).receipts.at(-1).claim);
-        if(needleSettles)assert.equal(JSON.parse(receipts[1].outcome).claim,JSON.parse(endingSettled).receipts.at(-1).claim);
+        if(needleSettles){
+          const mineralReceipts=JSON.parse(endingStock).receipts;
+          const minerals=JSON.parse(receipts[1].outcome).minerals;
+          assert.equal(minerals.length,3);
+          for(const row of minerals)assert.equal(row.claim,mineralReceipts[row.revision-1].claim);
+          assert.equal(JSON.parse(receipts[2].outcome).claim,JSON.parse(endingSettled).receipts.at(-1).claim);
+        }
         const panel=page.getByRole('region',{name:'Frontier achievements'});
         await journal.click();
         await panel.getByRole('heading',{name:'Both Directions',exact:true}).waitFor();
-        if(needleSettles)await panel.getByRole('heading',{name:'A Steady Reading',exact:true}).waitFor();
+        if(needleSettles){
+          await panel.getByRole('heading',{name:'Weathered Seams',exact:true}).waitFor();
+          await panel.getByRole('heading',{name:'A Steady Reading',exact:true}).waitFor();
+        }
         await closeJournal();
         report.frontierAchievements={receipts};
       }
@@ -2449,8 +2458,11 @@ try{
       if(verifyAchievements){
         const panel=page.getByRole('region',{name:'Frontier achievements'});
         await panel.getByRole('heading',{name:'Both Directions',exact:true}).waitFor();
-        if(needleSettles)await panel.getByRole('heading',{name:'A Steady Reading',exact:true}).waitFor();
-        assert.equal(await recordAt(needleSettles?2:1,achievementScope),achievementBytes);
+        if(needleSettles){
+          await panel.getByRole('heading',{name:'Weathered Seams',exact:true}).waitFor();
+          await panel.getByRole('heading',{name:'A Steady Reading',exact:true}).waitFor();
+        }
+        assert.equal(await recordAt(needleSettles?3:1,achievementScope),achievementBytes);
         report.frontierAchievements.exactCold=true;
       }
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);

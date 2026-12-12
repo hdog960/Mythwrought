@@ -17,7 +17,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -237,6 +237,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='regional-wildlife')return WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR;
     if(aetherwilds==='prismatic-wildlife')return WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR;
     if(aetherwilds==='elderwood-wildlife')return WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR;
+    if(aetherwilds==='prism-and-mire')return WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
     if(aetherwilds==='wind-reliquary')return WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
     if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
@@ -2483,8 +2484,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let sealedRegisterAdventure=null,sealedRegisterJournal=null,sealedRegisterMount=null;
   let settlesNeedleAdventure=null,settlesNeedleJournal=null,settlesNeedleMount=null;
   let frontierAchievementOwner=null,frontierAchievementMount=null;
+  let visibleFrontierAchievements='';
   function disposeWindcutAdventure(){
     frontierAchievementOwner?.dispose();frontierAchievementOwner=null;frontierAchievementMount=null;
+    visibleFrontierAchievements='';
     settlesNeedleJournal?.dispose();settlesNeedleJournal=null;
     settlesNeedleAdventure?.dispose();settlesNeedleAdventure=null;settlesNeedleMount=null;
     sealedRegisterJournal?.dispose();sealedRegisterJournal=null;
@@ -2726,7 +2729,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&settlesNeedleAdventure===owner)settlesNeedleJournal?.refresh();
       }).catch(()=>{});
     }
-    if(!frontierAchievementMount&&!frontierAchievementOwner&&returnAdventure?.status()==='completed'&&isCurrent()){
+    const readMinerals=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.mineralEvidence():null;
+    if(!frontierAchievementMount&&!frontierAchievementOwner&&isCurrent()&&
+       (returnAdventure?.status()==='completed'||readMinerals()?.events.length)){
       const readQuestSettlement=id=>{
         for(const chapter of [returnAdventure,settlesNeedleAdventure]){
           const evidence=chapter?.settlementEvidence();
@@ -2736,7 +2741,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       };
       const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
         if(!isCurrent())return;
-        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement});
+        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readMinerals});
         if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierAchievementOwner=owner;
       }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})
@@ -2744,10 +2749,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       frontierAchievementMount=mount;
     }
     const achievement=frontierAchievementOwner;
+    if(achievement&&isCurrent()){
+      const visible=achievement.read().map(definition=>definition.id).join(',');
+      if(visible!==visibleFrontierAchievements){
+        visibleFrontierAchievements=visible;
+        (returnJournal??windcutJournal)?.refresh();
+      }
+    }
     const award=achievement?.advance();
     if(award)void award.then(definition=>{
       if(!definition||frontierAchievementOwner!==achievement||!isCurrent())return;
-      returnJournal?.refresh();
       message('Achievement earned · '+definition.name);
     }).catch(()=>{if(frontierAchievementOwner===achievement&&isCurrent())message('The achievement could not be saved');});
     if(!readPlayer()){

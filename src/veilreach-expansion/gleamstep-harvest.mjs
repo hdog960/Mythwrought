@@ -138,6 +138,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   const perches=windcutKitePerches(world);
   let quills=new Map(),pendingMolt=null;
   let adventureEvents=Object.freeze([]);
+  let mineralEvents=Object.freeze([]);
   let pending = null, pendingTime = null, crafting = null, inFlight = false, disposed = false;
   const available = () => !disposed && isCurrent() === true;
   function observation(attempt) {
@@ -274,7 +275,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   async function refresh() {
     const snapshot = await owner.snapshot();
     if (!snapshot.ok || !available()) return false;
-    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), activities=[];
+    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), activities=[], minerals=new Map();
     let replayed = initialState;
     for (const receipt of saved.receipts) {
       const {request} = receipt;
@@ -301,6 +302,9 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       known.set(worldKey(...record.cell),record);
       activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
         kind:'gathering-harvested',sourceRef:record.binding.source}));
+      const {resourceId}=record.binding;
+      if(resourceId&&!minerals.has(resourceId))
+        minerals.set(resourceId,Object.freeze({resourceId,revision:receipt.revision,claim:receipt.claim}));
       replayed = grant(replayed,record);
       if (!replayed) return false;
     }
@@ -310,6 +314,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     revision = saved.revision;
     inventory = readPrivateInventory(saved.state,actorId);
     adventureEvents=Object.freeze(activities);
+    mineralEvents=Object.freeze([...minerals.values()]);
     return project();
   }
   try {
@@ -323,6 +328,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   return Object.freeze({
     inventory:() => inventory,
     adventureEvidence:()=>available()?{revision,events:adventureEvents}:null,
+    mineralEvidence:()=>available()?{scope:{...scope,actorId},events:mineralEvents}:null,
     supportsQuill:perches.length>0,
     hasWindReader:()=>Boolean(inventory.stock[frontierWindReader.id]),
     quillAvailable:()=>!inFlight&&!crafting&&!activity.snapshot()&&currentMolt()!==null,
