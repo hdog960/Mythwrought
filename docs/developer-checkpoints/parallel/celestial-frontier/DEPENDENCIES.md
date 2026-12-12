@@ -214,3 +214,11 @@ Apply CF-23 to the full 29 archipelago encounter plans and the separate Needlewa
 **Owner** UNI world profiles, Dungeon, Adventure and Artifice. **Status** Requested in the Frontier branch.
 
 Apply CF-15 to the twelve `archipelagoDungeons` and preserve Needlewalk Survey Vault's existing path. Use each plan's `secretRooms` to bind its independently closed native panel, discovery path and resident check. The primary reward remains bound to its designated chamber. The old primary door fields remain available to the initial four mounted candidates. Verify each panel through the Dungeon owner's committed projection and the original save, provenance and offline mechanisms.
+
+## CF-26 · Rare material provenance and field tools
+
+**Owner** UNI Gathering, Navigation, original Sky clock, MOB and Artifice. **Status** Requested in the Frontier branch.
+
+Use `observeAncientFrontierMaterial` against the matching mounted structure and its original signature block. Use `observeAerialFrontierMaterial` on the current original terrain with the authenticated Sky clock phase, supported resident cell and an admitted Field Vial action. Use `observeArchipelagoOrganic` with the original inhabitant, source generation and trusted shed or encounter yield. Settle each acquisition through the original inventory and world-edit owner.
+
+Mount `frontierFieldBindings` and `frontierFieldRecipes` after reviewing the earlier Artifice receipts. The Field Vial is the common-material entry to the environmental path. Verify fresh and reopened worlds, authentic Mining or Gathering, exactly-once material settlement and the proposed tool effects through the ordinary authority.
