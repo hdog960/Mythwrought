@@ -102,6 +102,7 @@ export function createLiveMobSession({
   if(citizens.size!==protectedCitizens.length)throw TypeError('Duplicate projected citizen');
   const faunaOwners=Array.isArray(nativeFauna)?nativeFauna:nativeFauna?[nativeFauna]:[];
   const faunaSpecies=new Map(faunaOwners.map(owner=>[owner.species.id,owner.species]));
+  const climbFauna=faunaOwners.find(owner=>typeof owner.climbableAt==='function');
   const engineOptions={
     ...(citizens.size||faunaOwners.length?{resolveSpecies:id=>faunaSpecies.get(id)??
       citizens.get(id)?.owner.species??getSpecies(id)}:{}),
@@ -149,7 +150,7 @@ export function createLiveMobSession({
     resident:projection?()=>true:resident,revision:sourceRevision??(()=>world.editRevision||0),
     biomeAt(point){
       const biome=classifyLiveBiome(biomeAt(point),point[1],caveAt(point)?.underground);
-      return {id:biome,hazard:false,climbable:biome==='cave'||biome==='alpine'};
+      return {id:biome,hazard:false,climbable:biome==='cave'||biome==='alpine'||climbFauna?.climbableAt(point,query)===true};
     },
     caveAt(point){return {ready:residentAt(point),climbable:caveAt(point)?.underground===true};},
     skyAt,
@@ -573,6 +574,7 @@ export function createLiveMobSession({
       }:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
+      ...(climbFauna?{territorialCombat:mob=>faunaActors.get(mob.id)?.owner.territorialCombat===true}:{}),
       override:mob=>mob.id===bossBattle?.actorId||mob.id===frontierEncounter?.actorId?{state:'arena',heading:[0,0]}:
         faunaDirective(mob,observer)??animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??

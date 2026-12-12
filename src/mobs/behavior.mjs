@@ -483,7 +483,9 @@ export class BehaviorController {
       if (Object.hasOwn(originalWildlife, mob.species.id))
         return this.#original(mob,memory,seen,peers,originalWildlife[mob.species.id],context.destination?.(mob));
       const tactic = Object.hasOwn(hostileTactics,mob.species.id) ? hostileTactics[mob.species.id] : null;
-      const destination = mob.species.classification === 'hostile' ?
+      const fights = mob.species.classification === 'hostile' ||
+        mob.species.behavior.defensive && context.territorialCombat?.(mob) === true;
+      const destination = fights ?
         this.#hostile(mob, memory, seen, context,tactic) : this.#passive(mob, memory, seen);
       const encounterMode = mob.encounter === true ? context.encounterMovement?.(mob) : null;
       if (encounterMode === 'hover') {

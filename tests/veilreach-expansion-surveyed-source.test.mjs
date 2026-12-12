@@ -7,6 +7,9 @@ import {stepPlayer,waterImmersion} from '../src/physics.mjs';
 import {collides,worldKey} from '../src/voxel.mjs';
 import {createM7MobCollisionReader} from '../src/mobs/ecosystem-world-geometry.mjs';
 import {createMobHostView} from '../src/mobs/host-view.mjs';
+import {BehaviorController} from '../src/mobs/behavior.mjs';
+import {MobCombat} from '../src/mobs/combat.mjs';
+import {FIXED_STEP,MobEngine} from '../src/mobs/engine.mjs';
 import {runtimeSectionForY} from '../src/world-height.mjs';
 import {FRONTIER_FAUNA_SEED} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/frontier-botany-catalog.mjs';
@@ -69,10 +72,56 @@ test('Cloudwell Wallrunner is admitted on original snowline support by day',t=>{
   resident=true;
   const sameBlockOverlay={base,get:(...cell)=>world.get(...cell),edits:new Map([[worldKey(...support),401]])};
   assert.equal(surveyedFrontierFauna(sameBlockOverlay)[0].observe(native,stance),null);
+
+  const face=[[576,152,522,402],[576,153,522,402],[576,154,522,401]];
+  assert.deepEqual(face.map(([x,y,z])=>world.get(x,y,z)),face.map(cell=>cell[3]));
+  const approach=[576.5,152,521.6],landing=[576.5,155,522.5];
+  const climbView=createMobHostView(createM7MobCollisionReader(world),{
+    sectionAt:runtimeSectionForY,resident:()=>resident,revision:()=>0,
+    biomeAt:point=>({id:'snow',hazard:false,climbable:owner.climbableAt(point,climbView)}),
+    caveAt:()=>({ready:true}),skyAt:()=>({light:1,dayPhase:'day'}),
+  });
+  assert.equal(climbView.environment(approach).climbable,true);
+  assert.equal(climbView.environment(stance).climbable,false);
+  const sameFaceOverlay={...sameBlockOverlay,edits:new Map([[worldKey(...face[1].slice(0,3)),402]])};
+  assert.equal(surveyedFrontierFauna(sameFaceOverlay)[0].climbableAt(approach,climbView),false);
+  resident=false;
+  assert.notEqual(climbView.environment(approach).climbable,true);
+  resident=true;
+
+  const engine=new MobEngine(climbView,seed,{resolveSpecies:id=>id===owner.species.id?owner.species:null});
+  const actor=engine.spawn(owner.species.id,perch);
+  assert.ok(actor);
+  const behavior=new BehaviorController(engine,climbView),combat=new MobCombat(engine,climbView,behavior);
+  let playerHealth=100;
+  const target={id:'player',height:1.72,position:[577.05,152,521.5],
+    damage(amount){playerHealth-=amount;return true;}};
+  assert.ok(climbView.grounded(target.position,{radius:.30,height:1.8}));
+  const context={territorialCombat:()=>owner.territorialCombat,override:mob=>owner.directive(mob,climbView,0,target.position)};
+  let windup=false;
+  for(let tick=0;tick<60&&playerHealth===100;tick++){
+    combat.advance(FIXED_STEP,target,context);
+    windup ||= behavior.state(actor)==='prepare-attack';
+  }
+  assert.equal(playerHealth,96);
+  assert.ok(windup);
+  assert.ok(engine.damage(actor,4));
+  let climbTicks=0;
+  for(let tick=0;tick<150&&behavior.state(actor)!=='ledge-guard';tick++){
+    combat.advance(FIXED_STEP,target,context);
+    if(engine.get(actor).motionMode==='climb')climbTicks++;
+  }
+  const atLip=engine.get(actor);
+  assert.equal(behavior.state(actor),'ledge-guard');
+  assert.ok(climbTicks>=40&&atLip.grounded&&Math.hypot(...atLip.position.map((v,i)=>v-landing[i]))<.2);
+  assert.equal(atLip.health,20);
+  for(let tick=0;tick<15;tick++)combat.advance(FIXED_STEP,target,context);
+  assert.deepEqual(engine.get(actor).position,atLip.position);
   assert.deepEqual(base.save().edits,[]);
   t.diagnostic(JSON.stringify({seed,generator,sourceVersion:base.upperSourceProfile.sourceVersion,
     species:owner.species.id,perch,stance,support:[...support,world.get(...support)],
-    nightAdmitted:false,unloadedAdmitted:false,editedSupportAdmitted:false}));
+    nightAdmitted:false,unloadedAdmitted:false,editedSupportAdmitted:false,
+    retreat:{face,climbTicks,landing:atLip.position,grounded:atLip.grounded,health:atLip.health,windup,playerHealth}}));
 });
 
 for(const [seed,connection,socket] of cohort)test(`surveyed source admits three dry, bidirectional Survival approaches in seed ${seed}`,t=>{

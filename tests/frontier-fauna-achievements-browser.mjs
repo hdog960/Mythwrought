@@ -9,10 +9,12 @@ import {FRONTIER_FAUNA_SEED} from '../src/veilreach-expansion/frontier-archipela
 import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/frontier-botany-catalog.mjs';
 import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
 
-const cloudwell=process.argv.includes('--cloudwell-wallrunner');
+const testRetreat=process.argv.includes('--cloudwell-retreat');
+const cloudwell=testRetreat||process.argv.includes('--cloudwell-wallrunner');
 const plan=cloudwell?{seed:FRONTIER_FAUNA_SEED,results:[{
   layout:'cloudwell-ring',generator:worldGeneratorForArchipelagoBotany('cloudwell-ring'),
-  observed:[{id:'frontier-frostcrown-wallrunner',perch:[577.5,152,521.5],stance:[579.5,152,523.5],flyer:false}]
+  observed:[{id:'frontier-frostcrown-wallrunner',perch:[577.5,152,521.5],
+    stance:testRetreat?[575.5,152,521.5]:[579.5,152,523.5],flyer:false}]
 }]}:JSON.parse(await readFile(process.env.FRONTIER_FAUNA_PLAN,'utf8'));
 const {seed,results}=plan;
 const habitat=results.find(({layout})=>layout===(cloudwell?'cloudwell-ring':process.env.FRONTIER_FAUNA_LAYOUT));
@@ -111,6 +113,43 @@ async function setSky(id){
   await page.locator('#closeHelp').tap();
 }
 
+async function witnessRetreat(id){
+  await wait(()=>window.__mythwroughtTest.mobStatus()?.health===96,null,20000);
+  await page.evaluate(id=>{
+    window.wallrunnerRetreatFrames=[];
+    window.trackWallrunnerRetreat=true;
+    function track(){
+      if(!window.trackWallrunnerRetreat)return;
+      const game=window.__mythwroughtTest,actor=game.frontierWildlife(id)[0];
+      if(actor){
+        const [x,y,z]=actor.position;
+        game.aimAtStagedPoint(x,y+actor.species.body.height*.58,z);
+        if(actor.motionMode==='climb')window.wallrunnerRetreatFrames.push(actor.position);
+      }
+      requestAnimationFrame(track);
+    }
+    requestAnimationFrame(track);
+  },id);
+  try{
+    await wait(()=>Number(document.querySelector('#scene').dataset.mobDrawCalls)>0);
+    await page.locator('#dig').tap();
+    await wait(id=>window.__mythwroughtTest.frontierWildlife(id)[0]?.health===20,id,12000);
+    const atLip=await wait(id=>{
+      const actor=window.__mythwroughtTest.frontierWildlife(id)[0];
+      return actor?.grounded&&Math.hypot(actor.position[0]-576.5,actor.position[1]-155,actor.position[2]-522.5)<.19?actor:null;
+    },id,16000).then(handle=>handle.jsonValue());
+    const frames=await page.evaluate(()=>window.wallrunnerRetreatFrames);
+    assert.ok(frames.length>=3&&frames.at(-1)[1]-frames[0][1]>1.5);
+    const currentHealth=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+    assert.equal(currentHealth,96);
+    report.retreat={actorId:atLip.id,playerHealthBefore:100,playerHealthAfter:currentHealth,health:atLip.health,
+      feet:atLip.position,grounded:atLip.grounded,climbFrames:frames.length,firstClimb:frames[0],lastClimb:frames.at(-1)};
+    console.log('Original guard dealt four damage and climbed to the native lip');
+  }finally{
+    await page.evaluate(()=>{window.trackWallrunnerRetreat=false;});
+  }
+}
+
 async function reopen(){
   await context.setOffline(true);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -154,6 +193,10 @@ try{
     const badge=await waitReceipt(achievements,award.id);
     assert.equal(JSON.parse(badge.outcome).fauna.length,2);
   }else{
+    if(testRetreat){
+      report.stage='guarded retreat';
+      await witnessRetreat(habitat.observed[0].id);
+    }
     await setSky('skySetNight');
     await wait(id=>window.__mythwroughtTest.frontierWildlife(id).length===0,habitat.observed[0].id);
     report.departedAtNight=true;
@@ -177,6 +220,7 @@ try{
   report.failure=error.message;
   report.observed=await page.evaluate(ids=>({status:document.querySelector('#status')?.textContent,
     pose:window.__mythwroughtTest?.m5ObservedPose(),daylight:document.querySelector('#scene')?.dataset.skyDaylight,
+    playerHealth:window.__mythwroughtTest?.mobStatus()?.health,retreatFrames:window.wallrunnerRetreatFrames?.slice(-10),
     animals:ids.map(id=>window.__mythwroughtTest?.frontierWildlife(id)??[])}),habitat.observed.map(row=>row.id)).catch(()=>null);
   throw error;
 }finally{
