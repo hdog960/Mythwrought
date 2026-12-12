@@ -1,0 +1,70 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "reopen the same town and library save offline",
+  "build": "20261212-temperate-residents-combined-rc1",
+  "libraryPose": {
+    "x": -890.571532970857,
+    "z": -2469.4977718978666,
+    "feet": 11.001535641999993,
+    "yaw": 1.5732169690043791,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "residents": {
+    "registered": 19,
+    "awake": 0,
+    "moving": {
+      "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-2",
+        "position": [
+          -1048.4139911111113,
+          9,
+          -2679.5
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":1,\\\"wait\\\":0,\\\"position\\\":[-1047.984657777778,9,-2679.5]}}\",\"checksum\":\"d8c8982b\"}",
+    "savedPosition": [
+      -1047.984657777778,
+      9,
+      -2679.5
+    ],
+    "restored": {
+      "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-5",
+        "position": [
+          -1047.9233244444447,
+          9,
+          -2679.5
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "placements": 14,
+  "exactColdOrdinarySave": true,
+  "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+  "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+  "pass": true
+}
