@@ -9,10 +9,13 @@ import { CHUNK_SIZE } from '../../src/voxel.mjs';
 import { measureNorthRoofBudget } from './north-roof-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, archive, proofPath, manualFlag, ...extra] = process.argv.slice(2);
+const [builder, archive, proofPath, ...flags] = process.argv.slice(2);
+const manualFlag = flags.find(flag => /^--manual-foothold=-?\d+$/.test(flag));
+const tradeFlag = flags.includes('--family=r2');
 const manualY = manualFlag && /^--manual-foothold=-?\d+$/.test(manualFlag) ? Number(manualFlag.split('=')[1]) : null;
-assert.ok(builder && archive && proofPath && !extra.length && (!manualFlag || Number.isSafeInteger(manualY)),
-  'Pass the pinned Builder checkout, geometry archive and exact outstanding fixture material report. Add --manual-foothold=HEIGHT to check Manual 1/4 chunks.');
+assert.ok(builder && archive && proofPath && flags.length === new Set(flags).size &&
+  flags.every(flag => flag === manualFlag || flag === '--family=r2') && (!manualFlag || Number.isSafeInteger(manualY)),
+  'Pass the pinned Builder checkout, geometry archive and exact outstanding fixture material report. Add --manual-foothold=HEIGHT to check Manual 1/4 chunks or --family=r2 to check trade buildings.');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ inherited, builderHead, builderTree }, proofBytes] = await Promise.all([
   openPinnedBuilderSources(builder), readFile(proofPath),
@@ -49,7 +52,8 @@ function screenManual14(placements, footholdY) {
 }
 
 const checked = [];
-for (const { canonicalId, sourceVersion } of proof.screen.screened.filter(row => row.canonicalId.startsWith('r1:'))) {
+const family = tradeFlag ? 'r2:' : 'r1:';
+for (const { canonicalId, sourceVersion } of proof.screen.screened.filter(row => row.canonicalId.startsWith(family))) {
   const entry = inherited.get(canonicalId);
   assert.equal(entry?.sourceVersion, sourceVersion);
   assert.equal(entry.settlements.length, 0);
@@ -57,15 +61,40 @@ for (const { canonicalId, sourceVersion } of proof.screen.screened.filter(row =>
   assert.equal(sha(encoded), sourceVersion);
   const original = JSON.parse(encoded);
   assert.equal(original.id, canonicalId);
-  const { width, height, depth } = original.footprint;
+  const footprint = tradeFlag
+    ? { width: original.extents.x, height: original.extents.y, depth: original.extents.z }
+    : original.footprint;
+  const { width, height, depth } = footprint;
   assert.deepEqual([width, height, depth], entry.dimensions);
-  const { viable, ...budget } = measureNorthRoofBudget(original.placements);
-  checked.push({ canonicalId, sourceVersion, biome: entry.biome, category: entry.category, footprint: original.footprint, ...budget,
+  let placements = original.placements, tradeOwners;
+  if (tradeFlag) {
+    const native = new Map(original.nativeMaterialOverrides.map(({ at, asset }) => [at.join(','), asset]));
+    tradeOwners = { native: 0, pack2: 0, pack4: 0, pack5: 0 };
+    placements = [];
+    for (const { x, y, z, material, orientation = 0, physicalVariant: variant } of original.voxels) {
+      const at = [x, y, z];
+      const override = native.get(at.join(','));
+      if (override) {
+        assert.ok(override === 'live:stone' || override === 'live:wood', canonicalId);
+        tradeOwners.native++;
+        continue;
+      }
+      const shape = resolveManualFivePackAsset(material, { orientation: material === 'pack2:013' ? 0 : orientation, variant });
+      assert.ok([2, 4, 5].includes(shape.sourcePack), canonicalId);
+      tradeOwners['pack' + shape.sourcePack]++;
+      if (shape.sourcePack === 4) placements.push({ at, asset: material, orientation: shape.orientation, variant: shape.variant });
+    }
+    assert.equal(tradeOwners.native, native.size, canonicalId);
+  }
+  const { viable, ...budget } = measureNorthRoofBudget(placements);
+  checked.push({ canonicalId, sourceVersion, biome: entry.biome, category: entry.category, footprint, ...budget,
     eligiblePhases: viable.length, ...(budget.roofCells ? { eligibleFootingHeights: [...new Set(viable.map(({ y }) => y))] } : {}),
-    ...(manualY === null ? {} : { manual14: screenManual14(original.placements, manualY) }) });
+    ...(tradeOwners ? { tradeOwners } : {}),
+    ...(manualY === null ? {} : { manual14: screenManual14(placements, manualY) }) });
 }
 console.log(JSON.stringify({ builderHead, builderTree, receivingHead: proof.receivingHead,
   materialProofSha256: sha(proofBytes), facing: 'north', checked,
+  ...(tradeFlag ? { family: 'r2' } : {}),
   ...(manualY === null ? {} : { manual14VerticesPerChunk: MANUAL14_VERTICES_PER_CHUNK, manual14MaxCells: MANUAL14_MAX_CELLS }),
   sourcesWithoutPack3: checked.filter(row => row.roofCells === 0).length,
   pack3SourcesWithViablePhases: checked.filter(row => row.roofCells > 0 && row.eligiblePhases > 0).length,

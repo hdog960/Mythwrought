@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { link, mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
@@ -13,10 +13,12 @@ if (resume) args.pop();
 const [builder, producerPath, producerExport, producerDirectory, ...extra] = args;
 const cohortPath = producerPath?.startsWith('--cohort=') ? producerPath.slice('--cohort='.length) : null;
 const fullCatalog = producerPath === '--catalog';
-const directory = cohortPath || fullCatalog ? producerExport : producerDirectory;
-assert.ok(builder && directory && !extra.length && (cohortPath || fullCatalog ? !producerDirectory :
+const catalogFamily = /^--catalog-family=(r[124]|r3a?)$/.exec(producerPath ?? '')?.[1];
+const catalogSelection = fullCatalog || catalogFamily;
+const directory = cohortPath || catalogSelection ? producerExport : producerDirectory;
+assert.ok(builder && directory && !extra.length && (cohortPath || catalogSelection ? !producerDirectory :
   producerExport && /^src\/building-pool\/[a-z0-9-]+\/[a-z0-9-]+\.mjs$/.test(producerPath)),
-  'Pass detached Builder and a producer path and export, --cohort=REPORT, or --catalog, followed by an output directory. Add --resume to reuse verified files.');
+  'Pass detached Builder and a producer path and export, --cohort=REPORT, --catalog, or --catalog-family=r1|r2|r3|r3a|r4, followed by an output directory. Add --resume to reuse verified files.');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const { builderHead, builderTree, inherited, createBuildingCatalog, ledger, sources, eager } =
   await openPinnedBuilderSources(builder);
@@ -34,6 +36,8 @@ if (cohort) {
   });
 } else if (fullCatalog) {
   effective = [...sources.values()];
+} else if (catalogFamily) {
+  effective = [...sources.values()].filter(source => source.canonicalId.startsWith(catalogFamily + ':'));
 } else {
   effective = [...sources.values()].filter(source => source.sourcePath === producerPath && source.sourceExport === producerExport);
 }
@@ -64,14 +68,18 @@ async function readExisting(name) {
 async function publishFile(name, bytes, existing) {
   const target = join(directory, name);
   if (existing?.equals(bytes)) return;
-  if (!existing) {
-    await writeFile(target, bytes, { flag: 'wx' });
-    return;
-  }
   const temporary = target + '.resume-' + process.pid;
   await writeFile(temporary, bytes, { flag: 'wx' });
   try {
-    await rename(temporary, target);
+    if (existing) {
+      await rename(temporary, target);
+      return;
+    }
+    try {
+      await link(temporary, target);
+    } catch (error) {
+      if (error.code !== 'EEXIST' || !(await readFile(target)).equals(bytes)) throw error;
+    }
   } finally {
     await rm(temporary, { force: true });
   }
@@ -133,7 +141,7 @@ for (const batch of batches.values()) {
     else await publishFile(name, encoded, existing);
     records.push({ canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes: encoded.length,
       ...(compiled ? { payloadSha256 } : {}) });
-    if (fullCatalog && records.length % 250 === 0) console.error(`Built ${records.length} of ${effective.length} geometry files`);
+    if (catalogSelection && records.length % 250 === 0) console.error(`Built ${records.length} of ${effective.length} geometry files`);
   }
 }
 records.sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'));
@@ -200,7 +208,7 @@ assert.ok(!existingManifest || existingManifest.equals(manifestBytes), 'Existing
 await publishFile('manifest.json', manifestBytes, existingManifest);
 console.log(JSON.stringify({ ...manifest,
   ...(cohort ? { cohortSha256: sha256(cohortBytes), cohortSite: cohort.scope?.site } :
-    fullCatalog ? { fullCatalog } : { producerPath, producerExport }),
+    fullCatalog ? { fullCatalog } : catalogFamily ? { catalogFamily } : { producerPath, producerExport }),
   manifestSha256: sha256(manifestBytes),
   ...(resume ? { reusedPayloads } : {}),
   catalogIdentities: bounded.query().length, independentlyVerifiedVersions: reads.length,
