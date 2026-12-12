@@ -40,7 +40,11 @@ Use the same Adventure quote, canonical inventory and receipt flow as the existi
 
 Package `assets/civilization/seed27193-v55-snow/` approves six exact original versions at `civ:surface-v1:27193:-8:-5`. The stock regional writer reproduced native placement `ee751bc16e450d5ff91a6ad50ba33f517aa528c909b76848f68c299fc79bc3d8` and paving `73aa1d1787186c50653361d397832de833139605c5c829872208b95f89f36205`. The source pins enable the existing Frostmug and Icetrail adapters when this exact v55 scope is installed. The package reuses the six geometry files from `seed180-snow`. [Approval](v55-snow-cohort-27193-review-record.json) · [Regional writer](v55-snow-cohort-27193-stock-reviewed.json)
 
-The proposed registration applies against canonical v531. It adds the new catalog to `src/civilization/reviewed-settlement-startup.mjs` and lets the existing explicit `civ-qualification=reviewed-v55` preview select v55 for fresh seed 27193. Keep regular seed 27193 startup and historical v52 saves on their existing profile. Add the new review, catalog and approval packet to the release asset index and run the installed stock Snow check. [Proposed registration](uni-v55-snow-startup.patch)
+The proposed registration applies against canonical v531. It adds the new catalog to `src/civilization/reviewed-settlement-startup.mjs` and lets the existing explicit `civ-qualification=reviewed-v55` preview select v55 for fresh seed 27193. Keep regular seed 27193 startup and historical v52 saves on their existing profile. Add the new review, catalog and approval packet to the release asset index. This configuration passed the ordinary Snow selection and cold reopening with its origin offline in a disposable 1,002-asset v531 build. The owner recovered six buildings, 552 paving cells, both exact receipts, the Frostmug marker and the exact serving position. The historical save remained byte-identical. [Proposed registration](uni-v55-snow-startup.patch) · [Installed offline evidence](v55-snow-ordinary-offline-browser.json)
+
+```sh
+node tools/civilization/rehearse-reviewed-v55-browser.mjs RECEIVING_CHECKOUT docs/developer-checkpoints/parallel/civilization/v55-snow-cohort-27193-stage.json.gz --snow --offline --services
+```
 
 ## Rehearse ordinary v55 startup
 
