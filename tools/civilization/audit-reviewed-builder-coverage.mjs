@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { readFile, readdir } from 'node:fs/promises';
+import { promisify } from 'node:util';
+import { gunzip } from 'node:zlib';
+import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+
+const [builder, ...extra] = process.argv.slice(2);
+assert.ok(builder && !extra.length, 'Pass the detached Builder source checkout');
+const { builderHead, builderTree, inherited, createBuildingCatalog } = await openPinnedBuilderSources(builder);
+const frozenEntries = inherited.query();
+const bytesFromGzip = promisify(gunzip);
+const assets = new URL('../../assets/civilization/', import.meta.url);
+const auditOrigin = new URL('http://civilization-audit.invalid/');
+const payloads = new Map([
+  ['seed27070-desert-village', 'seed27051-desert-village'],
+  ['seed27193-desert-village', 'seed27051-desert-village'],
+  ['seed27193-v52-desert-village', 'seed27051-desert-village'],
+  ['seed27070-snow', 'seed180-snow'],
+  ['seed27193-v52-snow', 'seed180-snow'],
+]);
+
+async function readPackedSource(url) {
+  assert.equal(url.origin, auditOrigin.origin);
+  const name = url.pathname.slice(1);
+  assert.match(name, /^[\w-]+\/(?:approvals|catalog|[a-f0-9]{64})\.json$/);
+  try {
+    return new Response(await bytesFromGzip(await readFile(new URL(name + '.gz', assets))));
+  } catch (error) {
+    if (error.code === 'ENOENT') return new Response(null, { status: 404 });
+    throw error;
+  }
+}
+
+const effectiveVersions = new Set();
+const scopes = new Set();
+const packets = [];
+const directories = await readdir(assets, { withFileTypes: true });
+for (const { name } of directories.filter(entry => entry.isDirectory())) {
+  const module = new URL(name + '/review.mjs', assets);
+  let review;
+  try {
+    ({ review } = await import(module));
+  } catch (error) {
+    if (error.code === 'ERR_MODULE_NOT_FOUND' && error.url === module.href) continue;
+    throw error;
+  }
+
+  assert.equal(review.builderHead, builderHead);
+  const { scope } = review;
+  const [seed, rx, rz] = scope.site.split(':').slice(2).map(Number);
+  assert.equal(scope.seed, seed);
+  assert.equal(scope.site, 'civ:surface-v1:' + [seed, rx, rz].join(':'));
+  const scopeKey = scope.generator + '/' + scope.site;
+  assert.ok(!scopes.has(scopeKey), 'Repeated review scope ' + scopeKey);
+  scopes.add(scopeKey);
+  const settlement = settlementClassAtRegion(seed, rx, rz);
+  const opened = await openReviewedBoundedSettlementCatalog(new URL(name + '/', auditOrigin), {
+    expectedApprovalBytes: review.approvalBytes, expectedApprovalSha256: review.approvalSha256,
+    expectedIndexBytes: review.indexBytes, expectedIndexSha256: review.indexSha256,
+    expectedScope: scope, expectedBuilderHead: builderHead, createBuildingCatalog,
+    payloadDirectory: new URL((payloads.get(name) ?? name) + '/', auditOrigin), fetchGeometry: readPackedSource,
+  });
+  assert.equal(opened.placementSha256, review.placementSha256);
+  assert.equal(opened.pavedStageSha256, review.pavedStageSha256);
+
+  const admitted = opened.catalog.query({ settlement });
+  const ids = admitted.map(({ canonicalId }) => canonicalId);
+  assert.deepEqual(ids.toSorted(), review.selection.map(({ canonicalId }) => canonicalId).toSorted(), name);
+  const biomes = new Set(admitted.map(({ biome }) => biome));
+  assert.equal(biomes.size, 1);
+  const [biome] = biomes;
+  for (const { canonicalId, sourceVersion } of review.selection) {
+    const entry = opened.catalog.get(canonicalId);
+    assert.equal(entry.sourceVersion, sourceVersion);
+    assert.equal(inherited.get(canonicalId)?.sourceVersion, sourceVersion);
+    assert.ok(await opened.catalog.loadBlueprint(canonicalId, { settlement, version: sourceVersion }), canonicalId);
+    effectiveVersions.add(canonicalId + ':' + sourceVersion);
+  }
+
+  packets.push({ directory: name, scope, biome, settlement, buildings: admitted.length,
+    indexSha256: review.indexSha256, approvalSha256: review.approvalSha256 });
+}
+
+const frozenClassification = Object.fromEntries(Object.entries(Object.groupBy(frozenEntries, entry => entry.disposition))
+  .map(([disposition, entries]) => [disposition, entries.length]));
+console.log(JSON.stringify({
+  builderHead, builderTree, frozenGeometries: frozenEntries.length, frozenClassification,
+  productionCatalogApprovals: frozenEntries.filter(entry => entry.settlements.length > 0).length,
+  reviewedScopeCount: packets.length,
+  reviewedPlacementApprovals: packets.reduce((count, packet) => count + packet.buildings, 0),
+  uniqueScopedVersions: effectiveVersions.size,
+  versionsWithoutScopedReview: frozenEntries.length - effectiveVersions.size,
+  packets,
+}, null, 2));
