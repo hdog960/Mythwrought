@@ -82,7 +82,7 @@ The v55 Desert city has a player-walkable network of 19 original links. The same
 
 UNI owns the shared movement solver. Verify the step search against the attached world, preserving the configured maximum rise, collision sweep and grounded requirement. Then rerun all 19 street links, the Duneflute commute, and the existing actor route suite on the same paved stage. [Exact city stage](v55-desert-city-32231-native-stage.json.gz) · [Original street positions](v55-desert-city-32231-streets.json.gz) · [Duneflute commute](v55-desert-city-32231-original-tavern-commute.json)
 
-A detached rehearsal preserved every original accepted step and tried the midpoint between samples after the original search refused. The proposal applies cleanly to v541. The unchanged city passed all 19 links in both directions and the 203-position Duneflute commute. The 20 indoor home routes produced byte-identical reports. The detached build passed 102 existing creature and Civilization tests. [Proposed patch](uni-actor-step-midpoint.patch) · [Street replay](v55-desert-city-32231-actor-midpoint-all-streets.json) · [Duneflute commute](v55-desert-city-32231-actor-midpoint-tavern-commute.json)
+A detached rehearsal preserved every original accepted step and tried the midpoint between samples after the original search refused. The proposal applies cleanly to v541. The unchanged city passed all 19 links in both directions and the 203-position Duneflute commute. The 20 indoor home routes produced byte-identical reports. The detached build passed 102 existing creature and Civilization tests. UNI adopted the identical solver in v545, added a direct ledge regression, and reproduced the 19 street links and 203-position commute on the same save. [Canonical v545 evidence](https://github.com/hdog960/Mythwrought/blob/3cf10f63eb37fd21074cd7c1838e1da58a835742/docs/developer-checkpoints/evidence/2026-12-11/v545-civ-creature-step-routes.json) [Proposed patch](uni-actor-step-midpoint.patch) · [Street replay](v55-desert-city-32231-actor-midpoint-all-streets.json) · [Duneflute commute](v55-desert-city-32231-actor-midpoint-tavern-commute.json)
 
 ## Mountain wall source evidence
 
@@ -97,6 +97,8 @@ node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-ident
 node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-settlement-catalog-offer.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-city-actor-step.mjs CITY_STAGE ACTOR_STREET_REPORT
+node tools/civilization/audit-craft-placement-budgets.mjs BUILDER_CHECKOUT desert 10
+node tools/civilization/audit-city-catalog-path.mjs BUILDER_CHECKOUT BOUNDED_TOWN_DIR --desert-town --lease --native-report=TOWN_REPORT --admission-report=TOWN_INTAKE --candidate-sheet=UNSIGNED_CANDIDATES
 node tools/civilization/audit-village-plot.mjs BUILDER_CHECKOUT --v55-seed=27206 --building=r1:house:desert:small:015 --rank-native-plots --replay --stage=HOUSE_STAGE
 node tools/civilization/audit-site-distribution.mjs --current-alpha
 node tools/civilization/audit-site-distribution.mjs --current-alpha --seed=-757

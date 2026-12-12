@@ -90,8 +90,12 @@ function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualR
 export function housePositions(overlay, plan) {
   const [x, y, z] = plan.origin;
   const { width, depth } = overlay.original.footprint;
-  const facing = ['north', 'east', 'south', 'west'][plan.turns];
-  requirePlacement(facing && plan.entrances[0].facing === facing, 'House entrance differs from its plan');
+  const facings = ['north', 'east', 'south', 'west'];
+  const entranceFacing = facings.indexOf(overlay.entranceFacing ?? 'north');
+  requirePlacement(entranceFacing !== -1 && Number.isInteger(plan.turns) && plan.turns >= 0 && plan.turns < facings.length,
+    'Invalid original entrance orientation');
+  const facing = facings[(entranceFacing + plan.turns) % facings.length];
+  requirePlacement(plan.entrances[0].facing === facing, 'House entrance differs from its plan');
   function playerAt([dx, dy, dz]) {
     switch (plan.turns) {
       case 1: return [x + depth - dz, y + dy, z + dx];

@@ -61,7 +61,8 @@ const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { cre
   readFile(intakeReport ?? new URL(intakePath, archive)),
 ]);
 const manifest = JSON.parse(manifestBytes), report = JSON.parse(nativeBytes), intake = JSON.parse(intakeBytes);
-const native = surveyedHearths ? {
+const nativeTownReport = Boolean(desertTown && report.site?.classification === 'town' && report.native);
+const native = surveyedHearths && !nativeTownReport ? {
   builderHead: report.builderHead, scope: report.scope, placementSha256: report.materialized.placementSha256,
   native: { ...report.materialized, linkLengths: report.linkLengths },
   selection: report.plotted.map(({ id: canonicalId, version: sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns })),
@@ -88,7 +89,8 @@ const snowHearths = hearthVillage && biome === 'snow';
 assert.ok(!detourApproach || snowHearths, 'Supported approach detours require a reviewed Snow village');
 if (desertTown) {
   assert.equal(biome, 'desert');
-  assert.equal(native.selection.length, 12);
+  if (nativeTownReport) assert.ok(native.selection.length >= 12 && native.selection.length <= 16);
+  else assert.equal(native.selection.length, 12);
   if (intake.exactLiveVisualEvidence === native.selection.length) {
     assert.equal(intake.exactTerrainPlacementEvidence, native.selection.length);
     assert.equal(intake.evidence.native.sha256, hash(nativeBytes));
@@ -269,7 +271,11 @@ const survey = surveySettlement({ getWorld: () => world, regionX: Number(rx), re
     if (entry.canonicalId !== native.selection[ordered.length]?.canonicalId) return { centers: [] };
     const { origin: [x, y, z], turns } = candidates.get(entry.canonicalId);
     const [width, , depth] = entry.placement.dimensions;
-    const hearth = !tradeIds.has(entry.canonicalId) && !institutions.has(entry.canonicalId);
+    const defaultTownPlot = nativeTownReport && (report.adaptiveCitySearch?.fallbackAfter === null ||
+      ordered.length < report.adaptiveCitySearch?.fallbackAfter);
+    const hearth = defaultTownPlot ? entry.category === 'house' ||
+      entry.canonicalId.startsWith('r1:') && ['tavern', 'stable'].includes(entry.category) :
+      !tradeIds.has(entry.canonicalId) && !institutions.has(entry.canonicalId);
     return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
       z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
     supportApproach: hearth, tradeApproach: !hearth, detourApproach };
