@@ -27,6 +27,31 @@ test('regional display names are stable across save reconstruction and neighbori
   }
 });
 
+test('native layout descriptions use only observed functions, entrances, and resources', () => {
+  const townSite = { ...site('desert', -1247, 2, 3), minY: 7, maxY: 12, surfaceMaterials: [272], waterSamples: 0 };
+  assert.equal(townSite.classification, 'town');
+  const plots = ['house', 'tavern', 'market-square'].map((category, index) => ({
+    entry: { canonicalId: 'original-' + category, sourceVersion: String(index + 1).repeat(64), category },
+    candidate: { plan: { origin: [index, 9, 12] }, approaches: [[[index, 9, 11], [index, 8, 10]]] },
+  }));
+  const survey = { ok: true, site: townSite, plots, links: [[[0, 8, 10], [1, 8, 10]]] };
+  const current = describeProceduralSettlement(townSite, survey);
+  assert.equal(current.name, describeProceduralSettlement(townSite).name);
+  assert.deepEqual(current.layout.functions, ['housing', 'market', 'lodging']);
+  assert.deepEqual(current.layout.landmarks.map(({ category, roadAccess }) => ({ category, roadAccess })),
+    [{ category: 'tavern', roadAccess: [1, 8, 10] }, { category: 'market-square', roadAccess: [2, 8, 10] }]);
+  assert.deepEqual(current.layout.environment, { groundRange: [7, 12], surfaceMaterials: [272], waterSamples: 0 });
+  assert.equal(current.layout.buildings, 3);
+  assert.equal(current.layout.links, 1);
+  assert.deepEqual(describeProceduralSettlement(townSite, { ...survey, ok: false }), describeProceduralSettlement(townSite));
+  assert.deepEqual(describeProceduralSettlement(townSite, JSON.parse(JSON.stringify(survey))), current);
+
+  const oasisAccess = { center: [14, 8, 22], shore: [11, 9, 22], sourceCells: 49 };
+  const observed = describeProceduralSettlement(townSite, { ...survey, oasisAccess }).layout.environment.oasis;
+  assert.deepEqual(observed, oasisAccess);
+  assert.notEqual(observed.center, oasisAccess.center);
+});
+
 test('unknown geography, contradictory class and noncanonical IDs have no procedural identity', () => {
   const valid = site('snow', -917, 0, -6);
   assert.equal(describeProceduralSettlement(null), null);

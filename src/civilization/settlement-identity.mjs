@@ -1,4 +1,5 @@
 import { worldSeedFromText } from '../seeds.mjs';
+import { representedSettlementFunctions } from './settlement-catalog-offer.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 
 const regionalNames = {
@@ -20,7 +21,7 @@ function namePart(id, purpose, parts) {
 }
 
 /** Derive a display identity from the source site without creating another saved owner. */
-export function describeProceduralSettlement(site) {
+export function describeProceduralSettlement(site, survey) {
   const { id, biome, classification } = site ?? {};
   const parts = typeof id === 'string' && surfaceId.exec(id);
   if (!parts || !Object.hasOwn(regionalNames, biome) || !Object.hasOwn(settlementNames, classification)) return null;
@@ -33,5 +34,26 @@ export function describeProceduralSettlement(site) {
   const prefix = namePart(id, 'region', names);
   const endings = settlementNames[classification].filter(ending => ending !== prefix.toLowerCase());
   const ending = namePart(id, 'class', endings);
-  return Object.freeze({ id, biome, classification, name: prefix + ending });
+  const identity = { id, biome, classification, name: prefix + ending };
+  if (!survey?.ok || survey.site?.id !== id) return Object.freeze(identity);
+
+  const { plots, links, oasisAccess } = survey;
+  const landmarks = plots.filter(({ entry }) => entry.category !== 'house').map(({ entry, candidate }) =>
+    Object.freeze({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion, category: entry.category,
+      origin: Object.freeze([...candidate.plan.origin]),
+      roadAccess: Object.freeze([...candidate.approaches[0].at(-1)]) }));
+  const functions = representedSettlementFunctions(classification, plots.map(({ entry }) => entry.category));
+  const environment = Object.freeze({
+    groundRange: Object.freeze([site.minY, site.maxY]),
+    surfaceMaterials: Object.freeze([...site.surfaceMaterials]),
+    waterSamples: site.waterSamples,
+    ...(oasisAccess ? { oasis: Object.freeze({
+      center: Object.freeze([...oasisAccess.center]), shore: Object.freeze([...oasisAccess.shore]),
+      sourceCells: oasisAccess.sourceCells,
+    }) } : {}),
+  });
+  return Object.freeze({ ...identity, layout: Object.freeze({
+    buildings: plots.length, links: links.length, functions: Object.freeze(functions),
+    landmarks: Object.freeze(landmarks), environment,
+  }) });
 }

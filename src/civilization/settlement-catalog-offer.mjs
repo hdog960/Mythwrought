@@ -43,6 +43,12 @@ function weightedSize(weights, value) {
   return null;
 }
 
+export function representedSettlementFunctions(classification, categories) {
+  const present = new Set(categories);
+  const functions = Object.hasOwn(requiredFunctions, classification) ? requiredFunctions[classification] : {};
+  return Object.keys(functions).filter(role => functions[role].some(category => present.has(category)));
+}
+
 /** Offer the original catalog's admitted building metadata for a surveyed site.
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
 export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false } = {}) {

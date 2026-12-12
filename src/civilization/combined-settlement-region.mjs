@@ -122,6 +122,6 @@ async function prepareSettlementRegion({
     writeNative, verifyWriteAuthority: isCurrent });
   const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
     storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });
-  const named = surveyOptions.requireFunctionalComposition ? { settlementIdentity: describeProceduralSettlement(survey.site) } : {};
+  const named = surveyOptions.requireFunctionalComposition ? { settlementIdentity: describeProceduralSettlement(survey.site, survey) } : {};
   return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, ...named, place, pave });
 }
