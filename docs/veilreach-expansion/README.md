@@ -53,3 +53,9 @@ On seed 27206, native Survival walked the full span both ways. The map observer 
 The new v60 upper source mounts the original Needlewatch Relay blueprint on Needlewalk. All 38 planned blocks fill verified air above original natural support. A grounded approach can discover the Relay only with its original floor, authored sighting wall and clear resident headroom. The v59 profile keeps its original bare aerie.
 
 On seed 27206, Chrome rode the Windcut updraft, crossed the span, reached the sighting line at [214,147,264], returned to the original surface and reopened the marker offline. It sampled 25 loaded chunks, eight upper GPU owners and 442,152 upper GPU bytes at the Relay. The Survey Vault, original inscription quest and reward settlement remain open. [Stock route and offline witness](../developer-checkpoints/evidence/2026-12-11/v532-needlewatch-relay-browser.json)
+
+## Gleamstep Lens in the v61 development profile
+
+The original Lens cave is mounted behind the eastern ravine terrace. The v61 upper source removes 411 verified cells on seed 27206 and retains the native chamber floor, roof, stone pier and both original dry updraft approaches. The canonical supported-cell path excludes foliage whose source support was removed. The v60 Relay remains in the new profile, and its earlier profile retains its original ravine and geometry.
+
+On seed 27206, Chromium started at the normal north launch, walked through both cave mouths, descended to the south dry ground, and completed the reverse route. A fresh offline reopen recovered the grounded chamber marker and the earlier historical save. [Stock cave witness](../developer-checkpoints/evidence/2026-12-11/v533-gleamstep-lens-browser.json)

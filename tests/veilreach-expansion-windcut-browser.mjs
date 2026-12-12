@@ -7,11 +7,14 @@ import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-wo
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
+const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
+const lens=lensArg!==undefined;
 const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
 const relay=relayArg!==undefined;
 const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewalk='));
@@ -21,7 +24,7 @@ const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed=')
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const hollow=hollowArg!==undefined;
-const seed=relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -29,15 +32,15 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
-const source=surveyed||hollow||needlewalk?(()=>{
+const source=surveyed||hollow||needlewalk||lens?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk,
-    relay:base.celestialFrontierNeedlewatchRelay};
+    relay:base.celestialFrontierNeedlewatchRelay,lens:base.celestialFrontierLens};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
-const {x,z,floor}=gleamstep||ecology?source.ravine:source.gate;
+const {x,z,floor}=gleamstep||ecology||lens?source.ravine:source.gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -46,6 +49,23 @@ const page=await context.newPage();
 const report={seed,generator,site:[x,floor,z],browser:browser.version(),errors:[]};
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:120000,polling:120});
 const menu=()=>page.locator('#menu').click();
+const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+const turn=yaw=>page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),yaw);
+const walk=async(axis,target,yaw)=>{
+  const initial=await pose(),sign=Math.sign(target-initial[axis]);
+  await turn(yaw);
+  await page.keyboard.down('w');
+  try{
+    await page.waitForFunction(({axis,target,sign})=>
+      sign*(window.__mythwroughtTest.m5ObservedPose()[axis]-target)>=0,{axis,target,sign},{timeout:120000});
+  }catch(error){
+    const ending=await pose();
+    throw Error('Survival walk did not reach its station '+JSON.stringify({axis,target,initial,ending}),{cause:error});
+  }finally{await page.keyboard.up('w');}
+  const ending=await pose();
+  assert.equal(ending.creative,false);
+  assert.ok(Math.abs(ending[axis]-target)<.5,JSON.stringify({axis,target,ending}));
+};
 const oldKey=worldSlotKey(179),oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
@@ -55,7 +75,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -138,28 +158,61 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(lens){
+    const {ravine,lens:cave}=source;
+    const vents=[-1,1].map((side,index)=>({...gleamstepVent(ravine,side),lower:ravine.launches[index]}));
+    const north=vents[0],marker=page.locator('#navLandmarkList option[value="gleamstep-lens"]');
+    await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
+      {offsetZ:z-Math.floor(z)}),north);
+    await page.locator('#closeHelp').click();
+    report.lensRoutes=[];
+    for(const index of [0,1]){
+      const from=vents[index],to=vents[1-index];
+      report.stage='ascend the Gleamstep updraft '+(index+1);
+      await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+      await page.locator('#jump').tap();
+      await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,from.upper);
+      report.stage='walk to the Gleamstep Lens chamber '+(index+1);
+      console.log('Ascended the Gleamstep updraft',index+1);
+      await walk('z',cave.mouths[index][2]+.5,index===0?0:Math.PI);
+      await walk('x',cave.chamber[0]+.5,Math.PI/2);
+      await walk('z',cave.chamber[2]+.5,index===0?0:Math.PI);
+      const chamber=await pose();
+      report.stage='observe the Gleamstep Lens chamber '+(index+1);
+      assert.ok(chamber.onGround&&Math.abs(chamber.feet-cave.chamber[1])<.035);
+      const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+      await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
+      await page.locator('#miniMapButton').click();
+      assert.equal(await marker.textContent({timeout:10000}),'Gleamstep Lens');
+      await page.locator('#closeExploration').click();
+      report.stage='descend from the Gleamstep Lens '+(index+1);
+      console.log('Observed the Gleamstep Lens chamber',index+1);
+      await walk('z',cave.mouths[1-index][2]+.5,index===0?0:Math.PI);
+      await walk('x',ravine.x+.5,-Math.PI/2);
+      await walk('z',to.z+(index===0?-.15:.15),index===0?0:Math.PI);
+      await page.keyboard.press('Space');
+      await wait(({lower,x,z})=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        return p.onGround&&Math.abs(p.feet-lower)<.03&&Math.hypot(p.x-x,p.z-z)<.4;
+      },to);
+      report.lensRoutes.push({from,to,chamber,landed:await pose()});
+      console.log('Walked the Lens cave between both dry approaches, direction',index+1);
+    }
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await page.locator('#miniMapButton').click();
+    assert.equal(await marker.textContent({timeout:10000}),'Gleamstep Lens');
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.offline=true;
+    report.pass=true;
+    console.log('Recovered the grounded Gleamstep Lens discovery offline');
   }else if(hollow||needlewalk){
     const {gate}=source,vent=windcutVent(gate),lower=gate.launch;
     const label=relay?'Needlewatch Relay':needlewalk?'Needlewalk':'Windcut Hollow';
     const markerId=relay?'needlewatch-relay':needlewalk?'needlewalk':'windcut-hollow';
     const marker=page.locator('#navLandmarkList option[value="'+markerId+'"]');
-    const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-    const turn=yaw=>page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),yaw);
-    const walk=async(axis,target,yaw)=>{
-      const initial=await pose(),sign=Math.sign(target-initial[axis]);
-      await turn(yaw);
-      await page.keyboard.down('w');
-      try{
-        await page.waitForFunction(({axis,target,sign})=>
-          sign*(window.__mythwroughtTest.m5ObservedPose()[axis]-target)>=0,{axis,target,sign},{timeout:120000});
-      }catch(error){
-        const ending=await pose();
-        throw Error('Survival walk did not reach its station '+JSON.stringify({axis,target,initial,ending}),{cause:error});
-      }finally{await page.keyboard.up('w');}
-      const ending=await pose();
-      assert.equal(ending.creative,false);
-      assert.ok(Math.abs(ending[axis]-target)<.5,JSON.stringify({axis,target,ending}));
-    };
     await page.evaluate(({vent,lower})=>{
       window.__mythwroughtTest.teleportCave(Math.floor(vent.x),lower,Math.floor(vent.z),
         {offsetZ:vent.z-Math.floor(vent.z)});
@@ -481,6 +534,11 @@ try{
     report.offline=true;
     console.log('Walked through the generated arch, mined its buttress and reopened the edit offline');
   }
+}catch(error){
+  report.failure=error.message;
+  report.lastPose=await pose().catch(()=>null);
+  report.status=await page.locator('#status').textContent({timeout:1500}).catch(()=>null);
+  throw error;
 }finally{
   await writeFile(process.env.WINDCUT_REPORT??'/tmp/mythwrought-v513-windcut-browser.json',JSON.stringify(report,null,2)+'\n');
   await browser.close();

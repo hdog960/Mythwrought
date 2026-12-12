@@ -17,7 +17,7 @@ import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-h
 import {observeNeedlewalk,observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
-import {observeNeedlewatchRelay} from './veilreach-expansion/needlewatch-source.mjs';
+import {observeMountedGleamstepLens,observeNeedlewatchRelay} from './veilreach-expansion/needlewatch-source.mjs';
 
 export const MAP_CELL_SIZE=4;
 export const MAP_REVEAL_RADIUS=3;
@@ -464,14 +464,15 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const ravine=gate?null:observeGleamstepRavine(world,player,residentAt);
       const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
         observeWindcutHollow(world,player,residentAt)??observeNeedlewalk(world,player,residentAt)??
-        observeNeedlewatchRelay(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
+        observeNeedlewatchRelay(world,player,residentAt)??observeMountedGleamstepLens(world,player,residentAt)??
+        observeFrontierUpdraft(world,player,residentAt);
       if(!observation)return false;
       syncSeed();
       const {id,point}=observation;
       if(catalog.visible().some(marker=>marker.id===id))return true;
       const [x,y,z]=point;
       if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||
-        !catalog.observeLandmark({id,kind:id==='windcut-hollow'?'cave':'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+        !catalog.observeLandmark({id,kind:id==='windcut-hollow'||id==='gleamstep-lens'?'cave':'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
       needsPaint=true;
       return flushAll();
     },

@@ -9,7 +9,7 @@ const tile=t=>Array.isArray(t)&&t.length===4&&coord(t[0])&&coord(t[1])&&/^#[0-9a
 const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock',
  'underworld-lowest':'Lowest Underworld Landing'});
 const namedNaturalLandmarks=new Map([
- ['windcut-gate','Windcut Gate'],['windcut-hollow','Windcut Hollow'],['needlewalk','Needlewalk'],['needlewatch-relay','Needlewatch Relay'],['gleamstep-ravine','Gleamstep Ravine'],['windcut-updraft','Windcut Updraft'],
+ ['windcut-gate','Windcut Gate'],['windcut-hollow','Windcut Hollow'],['needlewalk','Needlewalk'],['needlewatch-relay','Needlewatch Relay'],['gleamstep-ravine','Gleamstep Ravine'],['gleamstep-lens','Gleamstep Lens'],['windcut-updraft','Windcut Updraft'],
  ['gleamstep-north-updraft','Gleamstep Updraft North'],['gleamstep-south-updraft','Gleamstep Updraft South']
 ]);
 const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
