@@ -4,7 +4,8 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
-import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR } from '../environment-ground.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const source = 'aetherwilds:natural-harvest';
 const miningSource = 'aetherwilds:natural-mining';
@@ -32,9 +33,13 @@ const miningSites = new Map([
   ])],
 ]);
 
-export function aetherwildsMiningFamily(seed, cell) {
-  const sites = miningSites.get(seed);
-  return sites ? miningFamilies.get(sites.get(cellKey(cell))) : undefined;
+const surveyedDreamwood = '264:24:1224';
+
+export function aetherwildsMiningFamily(seed, cell, generator) {
+  const key = cellKey(cell);
+  if (generator === WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR && seed === SURVEYED_AETHERWILDS_GATEWAY_SEED &&
+      key === surveyedDreamwood) return miningFamilies.get('verdant-timber');
+  return miningFamilies.get(miningSites.get(seed)?.get(key));
 }
 
 export const aetherwildsItemName = id => id.replace(/^aw:/, '').split('-')
@@ -49,7 +54,7 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
   if (terrain.hasPlantedCrop(...target.cell)) return null;
   const material = terrain.material(terrain.getVisual(...target.cell));
   if (!material) return null;
-  const family = aetherwildsMiningFamily(terrain.world.seed, target.cell);
+  const family = aetherwildsMiningFamily(terrain.world.seed, target.cell, terrain.generator);
   const [x, y, z] = target.cell;
   const renewal = aetherwildsFloraRenewal(terrain.world.seed, target.cell, material.id);
   if (renewal && !terrain.isNaturalRenewal(x, y, z, material.id)) return null;
@@ -71,7 +76,7 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
   return candidate ? { cell: target.cell, plant: candidate.source, item: candidate.item, revision } : null;
 }
 
-export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant) {
+export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant, { generator } = {}) {
   const action = observation => observation.resource ? miningSource : source;
   const key = observation => site.id + (observation.resource ? ':resource:' : ':flora:') + cellKey(observation.cell);
   const revision = observation => (observation.resource ? 'mining:' : 'flora:') + observation.revision;
@@ -104,7 +109,7 @@ export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant) {
     return Array.isArray(records) && records.every(record => {
       if (!exact(record, ['cell', 'material', 'resource', 'item']) || !Array.isArray(record.cell) ||
           record.cell.length !== 3 || !record.cell.every(Number.isSafeInteger) || cells.has(cellKey(record.cell))) return false;
-      const family = aetherwildsMiningFamily(seed, record.cell);
+      const family = aetherwildsMiningFamily(seed, record.cell, generator);
       if (!family || record.resource !== family.id || record.material !== family.material || record.item !== family.item) return false;
       cells.add(cellKey(record.cell));
       return true;

@@ -72,8 +72,11 @@ export const WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR='mythwrought-world-ascensi
 export const WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR='mythwrought-world-ascension-v62';
 export const WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR='mythwrought-world-ascension-v63';
 export const WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR='mythwrought-world-ascension-v64';
+export const WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR='mythwrought-world-ascension-v65';
+export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR||
+  generator===WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR;
 export const isSurveyedAetherwildsGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR;
+  usesSurveyedAetherwildsWildlife(generator);
 export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||
   generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR||generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR||
   generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR||generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR||

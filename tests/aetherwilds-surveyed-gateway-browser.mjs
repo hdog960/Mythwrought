@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {physicalRegionAt} from '../src/world-height.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
-const withWildlife=process.argv.includes('--wildlife');
-const generator=withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const withDreamwood=process.argv.includes('--dreamwood');
+const withWildlife=withDreamwood||process.argv.includes('--wildlife');
+const generator=withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
 const waitForGlider=()=>wait(home=>{
@@ -55,6 +58,48 @@ const approach=async()=>{
 };
 const status=expected=>wait(label=>document.querySelector('#status').textContent===label,expected);
 const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
+
+async function walkVerdantShelf(x,feet){
+  const before=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const direction=Math.sign(x-before.x);
+  await page.evaluate(yaw=>window.__mythwroughtTest.setOrientation(yaw,0),direction*Math.PI/2);
+  await page.keyboard.down('w');
+  try{
+    await wait(({x,direction})=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return (x-pose.x)*direction<=.13;
+    },{x,direction});
+  }finally{await page.keyboard.up('w');}
+  await wait(({x,feet})=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&Math.abs(p.x-x)<.32&&Math.abs(p.feet-feet)<.03&&Math.abs(p.z-1225.5)<.08;
+  },{x,feet});
+}
+
+const dreamwood={cell:[264,24,1224],material:'aw:dreamwood-trunk',resource:'verdant-timber',item:'dreamwood-log'};
+const dreamwoodLabel='Dreamwood Log · Mine';
+async function aimAtDreamwood(){
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),dreamwood.cell);
+}
+
+async function collectDreamwood(){
+  await walkVerdantShelf(267.5,24);
+  await aimAtDreamwood();
+  await wait(label=>document.querySelector('#targetInfo').textContent===label,dreamwoodLabel);
+  const previous=JSON.parse(await readReceipt());
+  await page.locator('#dig').tap();
+  await status('Mined Dreamwood Log');
+  const mined=JSON.parse(await readReceipt()),state=JSON.parse(mined.state);
+  assert.equal(mined.revision,previous.revision+1);
+  assert.deepEqual(mined.receipts.slice(0,previous.revision),previous.receipts);
+  assert.deepEqual(state.minedResources,[dreamwood]);
+  assert.equal(state.inventory[dreamwood.item],1);
+  const receipt=mined.receipts.at(-1);
+  assert.deepEqual(JSON.parse(receipt.outcome),{...dreamwood,quantity:1});
+  console.log('Walked to the original Dreamwood trunk and mined one log');
+  return {resource:dreamwood,receipt};
+}
+
 async function expedition(){
   report.stage='mine the original recipe materials';
   const ore=[
@@ -119,6 +164,10 @@ async function expedition(){
     assert.ok(report.glider.modelVertices>0);
     console.log('Observed the resident Meadow Glider from the original arrival');
   }
+  if(withDreamwood){
+    report.stage='mine the original Dreamwood and save the depleted site';
+    report.dreamwood=await collectDreamwood();
+  }
   await menu();
   const advanced=page.locator('#advancedMenu');
   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
@@ -137,6 +186,23 @@ async function expedition(){
   await ready();
   await status('Restored your Aetherwilds position');
   assert.equal(await readReceipt(),saved);
+  if(withDreamwood){
+    report.stage='verify the still-depleted Dreamwood offline and return to the rod';
+    await aimAtDreamwood();
+    await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+      physicalRegionAt(...dreamwood.cell).key);
+    await page.evaluate(()=>new Promise(resolve=>{
+      let frames=0;
+      const settled=()=>++frames===12?resolve():requestAnimationFrame(settled);
+      requestAnimationFrame(settled);
+    }));
+    assert.notEqual(await page.locator('#targetInfo').textContent(),dreamwoodLabel);
+    await page.locator('#dig').tap();
+    assert.equal(await readReceipt(),saved);
+    assert.equal(JSON.parse(JSON.parse(saved).state).inventory[dreamwood.item],1);
+    report.dreamwood.exactOfflineDepletion=true;
+    await walkVerdantShelf(expected.x,expected.feet);
+  }
   if(withWildlife){
     await waitForGlider();
     const restored=await readGlider();
@@ -165,7 +231,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withWildlife?'wildlife':'surveyed'));
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill(String(seed));

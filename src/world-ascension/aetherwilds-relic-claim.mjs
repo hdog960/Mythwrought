@@ -89,7 +89,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   };
   const ore = oreHost && createPrivateAetherwildsOre({ site, actorId, ...oreHost });
   const crossing = rodHost?.crossing && createAetherwildsCrossingOwner({ pair: rodHost.pair, actorId, ...rodHost.crossing });
-  const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, seed, rodHost.readPlant);
+  const flora = rodHost?.readPlant && createAetherwildsHarvestOwner(site, actorId, seed, rodHost.readPlant, { generator: generation });
   const renewalOwners = new Map(flora && rodHost.readGrowthTime ?
     AETHERWILDS_FLORA_RENEWALS.map(renewal => [renewal, createAetherwildsFloraRenewalOwner(
       site, actorId, seed, rodHost.readPlant, rodHost.readGrowthTime, renewal)]) : []);

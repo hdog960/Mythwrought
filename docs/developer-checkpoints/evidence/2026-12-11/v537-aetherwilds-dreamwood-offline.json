@@ -1,0 +1,154 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v65",
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-surveyed-dreamwood-rc1",
+  "stage": "return through the paired rod",
+  "ore": [
+    [
+      94,
+      -21,
+      152
+    ],
+    [
+      98,
+      -21,
+      158
+    ],
+    [
+      99,
+      -21,
+      152
+    ],
+    [
+      92,
+      -27,
+      154
+    ],
+    [
+      92,
+      -27,
+      155
+    ]
+  ],
+  "glider": {
+    "id": "mob-1z141e3-1",
+    "species": "aw:meadow-glider",
+    "originalHome": [
+      315.5,
+      31,
+      1224.5
+    ],
+    "position": [
+      315.56204537375964,
+      31.01092266362653,
+      1224.5023287042197
+    ],
+    "motion": "fly",
+    "intent": "forage",
+    "state": "active",
+    "health": 7,
+    "clearance": "clear",
+    "modelVertices": 144
+  },
+  "dreamwood": {
+    "resource": {
+      "cell": [
+        264,
+        24,
+        1224
+      ],
+      "material": "aw:dreamwood-trunk",
+      "resource": "verdant-timber",
+      "item": "dreamwood-log"
+    },
+    "receipt": {
+      "revision": 17,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:natural-mining",
+        "sourceRevision": "mining:0",
+        "expectedRevision": 16,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:resource:264:24:1224",
+        "evidence": "{\"cell\":[264,24,1224],\"material\":\"aw:dreamwood-trunk\",\"resource\":\"verdant-timber\",\"item\":\"dreamwood-log\",\"revision\":0}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:resource:264:24:1224",
+      "outcome": "{\"cell\":[264,24,1224],\"material\":\"aw:dreamwood-trunk\",\"resource\":\"verdant-timber\",\"item\":\"dreamwood-log\",\"quantity\":1}"
+    },
+    "exactOfflineDepletion": true
+  },
+  "savedWildlife": {
+    "seed": -757,
+    "next": 1,
+    "maxEntities": 1,
+    "maxActive": 1,
+    "entities": [
+      {
+        "id": "mob-1z141e3-1",
+        "species": "aw:meadow-glider",
+        "origin": [
+          315.5,
+          31,
+          1224.5
+        ],
+        "position": [
+          315.6246296150846,
+          31.1769928104566,
+          1224.4663090993852
+        ],
+        "velocity": [
+          0.3858361714272237,
+          0.0014451795730991749,
+          0.2736007314946061
+        ],
+        "yaw": 0.9539816339744828,
+        "state": "active",
+        "health": 7,
+        "homeChunk": null,
+        "important": false,
+        "juvenile": false,
+        "randomState": 1640531122
+      }
+    ]
+  },
+  "gliderRecoveredOffline": true,
+  "arrival": {
+    "x": 296.5,
+    "z": 1225.5,
+    "feet": 23.001,
+    "yaw": -2.356194490192345,
+    "seed": -757,
+    "creative": false,
+    "onGround": true
+  },
+  "returnReceipt": {
+    "revision": 20,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:18",
+      "expectedRevision": 19,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:18\",\"revision\":18,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:18",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:18\",\"expectedRevision\":19,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "offlineDestination": true,
+  "receipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:gateway-relic",
+      "attemptId": "aw:gateway:v2:-757:96:-28:155",
+      "expectedRevision": 0,
+      "sourceRevision": "terrain:1",
+      "evidence": "{\"siteId\":\"aw:gateway:v2:-757:96:-28:155\",\"pedestal\":{\"x\":96,\"y\":-25,\"z\":155},\"revision\":1}"
+    },
+    "claim": "aw:gateway:v2:-757:96:-28:155",
+    "outcome": "{\"item\":\"aetherheart\",\"quantity\":1}"
+  },
+  "offline": true,
+  "pass": true
+}

@@ -3,12 +3,15 @@ import test from 'node:test';
 import {traverseRetainedDescent} from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connectors.mjs';
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
-import {WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {BLOCK,collides} from '../src/voxel.mjs';
+import {stepPlayer} from '../src/physics.mjs';
 import {createAetherwildsArrival} from '../src/world-ascension/aetherwilds-arrival.mjs';
 import {createAetherwildsWildlife,validAetherwildsWildlife} from '../src/world-ascension/aetherwilds-native-wildlife.mjs';
+import {aetherwildsMiningFamily,observeAetherwildsHarvest} from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 import {createAetherwildsPositionOwner} from '../src/world-ascension/aetherwilds-position.mjs';
 import {observeAetherwildsPedestal} from '../src/world-ascension/aetherwilds-relic-claim.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair} from '../src/world-ascension/aetherwilds-rod.mjs';
@@ -133,4 +136,31 @@ test('native wildlife waits for the exact resident habitat and restores only thr
   assert.equal(reopened.checkpoint().entities.length,1);
   reopened.close();
   animals.close();
+});
+
+test('surveyed Dreamwood is reachable and harvests only the original resident tree in the new profile',()=>{
+  const seed=-757,generator=WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR;
+  const terrain=createAetherwildsArrival(seed,{generator}),world=terrain.world;
+  const {x,feet,z}=terrain.arrival;
+  const player={x,feet,z,yaw:-Math.PI/2,onGround:true,vX:0,vY:0,vZ:0};
+  const stop=267.5;
+  for(let frame=0;frame<1600&&player.x-stop>.13;frame++)stepPlayer(world,player,{forward:1},1/60);
+  for(let frame=0;frame<18;frame++)stepPlayer(world,player,{},1/60);
+  assert.ok(player.onGround&&Math.abs(player.x-stop)<.3&&Math.abs(player.feet-24)<.03);
+  const cell=[264,24,1224],material='aw:dreamwood-trunk';
+  const eye=[player.x,player.feet+1.55,player.z],delta=cell.map((axis,i)=>axis+.5-eye[i]);
+  const length=Math.hypot(...delta),direction=delta.map(value=>value/length);
+  const observe=(resident=()=>true)=>observeAetherwildsHarvest(terrain,player,eye,direction,resident);
+  const record={cell,material,resource:'verdant-timber',item:'dreamwood-log'};
+  assert.equal(aetherwildsMiningFamily(seed,cell,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR),undefined);
+  assert.equal(aetherwildsMiningFamily(seed,[264,25,1224],generator),undefined);
+  assert.equal(observe(()=>false),null);
+  assert.deepEqual(observe(),{...record,revision:0});
+  assert.ok(terrain.applyHarvest([], [record]).solid.length>0);
+  assert.equal(world.get(...cell),BLOCK.AIR);
+  assert.equal(observe(),null);
+  assert.deepEqual(terrain.applyHarvest([], [record]),{foliage:[],solid:[]});
+  const reopened=createAetherwildsArrival(seed,{generator});
+  reopened.applyHarvest([], [record]);
+  assert.equal(reopened.world.get(...cell),BLOCK.AIR);
 });

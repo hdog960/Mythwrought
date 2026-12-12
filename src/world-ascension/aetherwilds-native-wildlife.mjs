@@ -1,4 +1,4 @@
-import { WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
+import { usesSurveyedAetherwildsWildlife } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
@@ -93,7 +93,7 @@ const surveyedMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [315.5, 31, 1224.
 
 let seed19Actors;
 function sourceAnimals(seed, generator) {
-  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR) return [surveyedMeadow];
+  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && usesSurveyedAetherwildsWildlife(generator)) return [surveyedMeadow];
   if (seed !== 19) return [meadow];
   return seed19Actors ??= [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn,
     ...NATIVE_HABITAT_GROUPS.flatMap(({ sites, intent }) =>

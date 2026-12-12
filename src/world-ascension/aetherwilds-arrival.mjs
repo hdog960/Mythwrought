@@ -154,7 +154,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
     return updateGrowth(record, now, pose);
   }
   function isNaturalDeposit(x, y, z, material) {
-    const family = aetherwildsMiningFamily(seed, [x, y, z]);
+    const family = aetherwildsMiningFamily(seed, [x, y, z], generator);
     return family?.material === material && family.biome === composed.surface(x, z).biome &&
       composed.cell(x, y, z) === material && source.cell(x, y, z) === material;
   }
