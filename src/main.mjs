@@ -104,7 +104,7 @@ import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budge
 import {installExplorationMap} from './exploration-map.mjs';
 import {observeFrontierWindReading,readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openFrontierBotanicalWildlife,openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
-import {needlebeakMoltPerch,surveyedFrontierFauna} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
+import {needlebeakMoltPerch,surveyedFrontierFauna,surveyedFrontierObservationLayout} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
 import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
 import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
@@ -130,7 +130,7 @@ import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnv
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
-import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator,worldGeneratorForArchipelago,worldGeneratorForFrontierFauna} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {FRONTIER_FAUNA_SEED,worldGeneratorForArchipelago,worldGeneratorForFrontierFauna} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {FRONTIER_SCENARIO_SEED,frontierScenarioForGenerator,worldGeneratorForFrontierScenario} from './veilreach-expansion/frontier-scenario-profiles.mjs';
 import {FRONTIER_ENCOUNTER_SEED,frontierEncounterForGenerator,worldGeneratorForFrontierEncounter} from './veilreach-expansion/frontier-encounter-profiles.mjs';
 import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
@@ -2760,7 +2760,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const landmarkAdvance=frontierLandmarkOwner?.advance();
     if(landmarkAdvance)void landmarkAdvance.catch(()=>{if(isCurrent())message('The Frontier landmark could not be saved');});
-    if(!frontierFaunaResolved&&!frontierFaunaMount&&isCurrent()&&frontierFaunaLayoutForGenerator(profile?.generator)){
+    if(!frontierFaunaResolved&&!frontierFaunaMount&&isCurrent()&&surveyedFrontierObservationLayout(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-fauna-observation.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([fauna,journal])=>{
         const owner=await fauna.openFrontierFaunaObservation({...ports,fauna:nativeFauna,readSightings});

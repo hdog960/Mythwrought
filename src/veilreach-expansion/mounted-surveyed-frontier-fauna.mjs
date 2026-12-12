@@ -5,8 +5,11 @@ import {runtimeSectionForY} from '../world-height.mjs';
 import {model} from '../../mob-preview/models.mjs';
 import {archipelagoWildlife,findArchipelagoWildlifeSite} from './frontier-archipelago-wildlife.mjs';
 import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator} from './frontier-archipelago-catalog.mjs';
+import {worldGeneratorForArchipelagoBotany} from './frontier-botany-catalog.mjs';
 import {frontierScenarioForGenerator} from './frontier-scenario-profiles.mjs';
 
+const cloudwell='cloudwell-ring';
+const cloudwellGenerator=worldGeneratorForArchipelagoBotany(cloudwell);
 const layouts=new Map([
   ['windfold-chain',[
     {id:'frontier-cloudveil-needlebeak',island:'windfold-verge',perch:[499.5,142,521.5]},
@@ -22,11 +25,16 @@ const layouts=new Map([
   ['skyroot-fork',[
     {id:'frontier-skyroot-springhare',island:'skyroot-saddle',perch:[546.5,156,527.5],phase:'dusk'},
   ]],
+  [cloudwell,[
+    {id:'frontier-frostcrown-wallrunner',island:'cloudwell-terraces',perch:[577.5,152,521.5]},
+  ]],
 ]);
 const catalog=new Map(archipelagoWildlife.map(row=>[row.species.id,row]));
 const samePoint=(a,b)=>Boolean(a?.length===3&&b?.length===3&&a.every((value,axis)=>value===b[axis]));
 const isFlyer=profile=>profile.species.movement.capabilities.includes('fly');
 export const NEEDLEBEAK_MOLT_SPECIES='frontier-cloudveil-needlebeak';
+export const surveyedFrontierObservationLayout=generator=>
+  generator===cloudwellGenerator?cloudwell:frontierFaunaLayoutForGenerator(generator);
 
 export function needlebeakMoltPerch(world){
   const base=world.base??world;
@@ -38,7 +46,7 @@ export function needlebeakMoltPerch(world){
 export function surveyedFrontierFauna(world,{readTime=Date.now}={}){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
   const generator=base.generationProfile?.generator;
-  const layout=frontierFaunaLayoutForGenerator(generator)??frontierScenarioForGenerator(generator)?.layout;
+  const layout=surveyedFrontierObservationLayout(generator)??frontierScenarioForGenerator(generator)?.layout;
   const rows=base.seed===FRONTIER_FAUNA_SEED?layouts.get(layout):null;
   if(!rows||layout!==archipelago?.id)return [];
   const source={archipelago,profile:base.upperSourceProfile,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};

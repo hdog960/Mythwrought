@@ -4,7 +4,13 @@ import {WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR as baselineGenerator} from '.
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {stepPlayer,waterImmersion} from '../src/physics.mjs';
-import {collides} from '../src/voxel.mjs';
+import {collides,worldKey} from '../src/voxel.mjs';
+import {createM7MobCollisionReader} from '../src/mobs/ecosystem-world-geometry.mjs';
+import {createMobHostView} from '../src/mobs/host-view.mjs';
+import {runtimeSectionForY} from '../src/world-height.mjs';
+import {FRONTIER_FAUNA_SEED} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/frontier-botany-catalog.mjs';
+import {surveyedFrontierFauna,surveyedFrontierObservationLayout} from '../src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
 import {openSurveyedCelestialFrontierSource} from '../src/veilreach-expansion/surveyed-source.mjs';
 import {gleamstepVent,observeFrontierUpdraft,readFrontierLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 
@@ -35,6 +41,39 @@ const cohort=[
   [27070,[647,-149,124],[771,-149,124]],
   [27193,[372,-158,127],[496,-158,127]]
 ];
+
+test('Cloudwell Wallrunner is admitted on original snowline support by day',t=>{
+  const seed=FRONTIER_FAUNA_SEED,generator=worldGeneratorForArchipelagoBotany('cloudwell-ring');
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const world=new Pack2LiveWorld(base);
+  let resident=true;
+  const native=createMobHostView(createM7MobCollisionReader(world),
+    {sectionAt:runtimeSectionForY,resident:()=>resident,revision:()=>0});
+  const fauna=surveyedFrontierFauna(world);
+  assert.deepEqual(fauna.map(owner=>owner.species.id),['frontier-frostcrown-wallrunner']);
+  assert.equal(surveyedFrontierObservationLayout(worldGeneratorForArchipelagoBotany('windfold-chain')),null);
+  const [owner]=fauna;
+  assert.equal(owner.active('dawn'),false);
+  assert.equal(owner.active('night'),false);
+  assert.equal(owner.active('day'),true);
+  assert.equal(owner.flyer,false);
+  assert.deepEqual(owner.species.movement.capabilities,['climb','walk']);
+  const stance=[579.5,152,523.5],eye=[stance[0],stance[1]+1.55,stance[2]];
+  const perch=owner.observe(native,stance),support=[577,151,521];
+  assert.deepEqual(perch,[577.5,152,521.5]);
+  assert.equal(world.get(...support),401);
+  assert.ok(native.grounded(stance,{radius:.30,height:1.8}));
+  assert.ok(native.lineOfSight(eye,[perch[0],perch[1]+owner.species.body.height*.6,perch[2]]));
+  resident=false;
+  assert.equal(owner.observe(native,stance),null);
+  resident=true;
+  const sameBlockOverlay={base,get:(...cell)=>world.get(...cell),edits:new Map([[worldKey(...support),401]])};
+  assert.equal(surveyedFrontierFauna(sameBlockOverlay)[0].observe(native,stance),null);
+  assert.deepEqual(base.save().edits,[]);
+  t.diagnostic(JSON.stringify({seed,generator,sourceVersion:base.upperSourceProfile.sourceVersion,
+    species:owner.species.id,perch,stance,support:[...support,world.get(...support)],
+    nightAdmitted:false,unloadedAdmitted:false,editedSupportAdmitted:false}));
+});
 
 for(const [seed,connection,socket] of cohort)test(`surveyed source admits three dry, bidirectional Survival approaches in seed ${seed}`,t=>{
   const baseline=new FourRegionWorld(seed,fourRegionProfile(seed,baselineGenerator));

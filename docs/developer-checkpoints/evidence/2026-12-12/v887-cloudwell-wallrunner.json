@@ -1,0 +1,226 @@
+{
+  "release": "20261212-cloudwell-wallrunner-survey-rc1",
+  "native": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+    "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+    "species": "frontier-frostcrown-wallrunner",
+    "perch": [
+      577.5,
+      152,
+      521.5
+    ],
+    "stance": [
+      579.5,
+      152,
+      523.5
+    ],
+    "support": [
+      577,
+      151,
+      521,
+      401
+    ],
+    "nightAdmitted": false,
+    "unloadedAdmitted": false,
+    "editedSupportAdmitted": false,
+    "upperSourceProfile": {
+      "kind": "mythwrought-upper-source-profile",
+      "version": 1,
+      "generator": "mythwrought-upper-veilreach-frontier-botany-cloudwell-ring-v1",
+      "sourceVersion": "celestial-frontier-botany-cloudwell-ring-v1",
+      "seed": 27206
+    },
+    "island": {
+      "id": "cloudwell-terraces",
+      "x": 568,
+      "z": 516,
+      "floor": 146,
+      "radius": 16,
+      "radiusZ": 15,
+      "relief": "stair",
+      "size": "medium"
+    },
+    "ecosystem": "veilreach:ecosystem:frostcrown-isles",
+    "nightSite": null,
+    "terrainEdits": 0
+  },
+  "cloudwellInstalled": {
+    "seed": 27206,
+    "layout": "cloudwell-ring",
+    "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+    "errors": [],
+    "groundedTestStaging": true,
+    "sightings": [
+      {
+        "id": "frontier-frostcrown-wallrunner",
+        "revision": 1,
+        "proof": {
+          "source": "frontier-frostcrown-wallrunner",
+          "actorId": "mob-kzq-3",
+          "perch": [
+            577.5,
+            152,
+            521.5
+          ],
+          "airborne": false
+        },
+        "stance": [
+          579.5,
+          152,
+          523.5
+        ],
+        "resident": {
+          "origin": [
+            577.5,
+            152,
+            521.5
+          ],
+          "position": [
+            577.5286908741462,
+            152,
+            521.8696157870347
+          ],
+          "grounded": true,
+          "health": 24,
+          "damage": 4
+        }
+      }
+    ],
+    "build": "20261212-cloudwell-wallrunner-survey-rc1",
+    "stage": "complete",
+    "departedAtNight": true,
+    "pass": true,
+    "badge": null,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  },
+  "windfoldInstalled": {
+    "seed": 27206,
+    "layout": "windfold-chain",
+    "generator": "mythwrought-world-ascension-v105-cloudveil-fauna",
+    "errors": [],
+    "groundedTestStaging": true,
+    "sightings": [
+      {
+        "id": "frontier-cloudveil-needlebeak",
+        "revision": 1,
+        "proof": {
+          "source": "frontier-cloudveil-needlebeak",
+          "actorId": "mob-kzq-3",
+          "perch": [
+            499.5,
+            142,
+            521.5
+          ],
+          "airborne": true
+        },
+        "stance": [
+          493.5,
+          142,
+          521.5
+        ]
+      },
+      {
+        "id": "frontier-cloudveil-split-jay",
+        "revision": 2,
+        "proof": {
+          "source": "frontier-cloudveil-split-jay",
+          "actorId": "mob-kzq-6",
+          "perch": [
+            501.5,
+            143,
+            521.5
+          ],
+          "airborne": true
+        },
+        "stance": [
+          495.5,
+          142,
+          521.5
+        ]
+      }
+    ],
+    "build": "20261212-cloudwell-wallrunner-survey-rc1",
+    "stage": "complete",
+    "pass": true,
+    "badge": "veilreach:achievement:two-dawn-perches",
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  },
+  "attempts": [
+    {
+      "scope": "native",
+      "failure": "Harness expected movement capabilities in author order; normalization canonicalizes climb before walk.",
+      "retained": "Exact original two capabilities, after correcting assertion order."
+    },
+    {
+      "scope": "installed Cloudwell",
+      "seed": 27206,
+      "layout": "cloudwell-ring",
+      "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+      "errors": [],
+      "groundedTestStaging": true,
+      "sightings": [
+        {
+          "id": "frontier-frostcrown-wallrunner",
+          "revision": 1,
+          "proof": {
+            "source": "frontier-frostcrown-wallrunner",
+            "actorId": "mob-kzq-3",
+            "perch": [
+              577.5,
+              152,
+              521.5
+            ],
+            "airborne": false
+          },
+          "stance": [
+            579.5,
+            152,
+            523.5
+          ],
+          "resident": {
+            "origin": [
+              577.5,
+              152,
+              521.5
+            ],
+            "position": [
+              577.536469481218,
+              152,
+              521.9101721270912
+            ],
+            "grounded": true,
+            "health": 24,
+            "damage": 4
+          }
+        }
+      ],
+      "build": "20261212-cloudwell-wallrunner-survey-rc1",
+      "stage": "frontier-frostcrown-wallrunner",
+      "departedAtNight": true,
+      "failure": "Expected values to be strictly equal:\n+ actual - expected\n\n+ '{\"version\":1,\"scope\":\"[\\\\\"world:27206\\\\\",\\\\\"mythwrought-world-ascension-v92-cloudwell-ring\\\\\",\\\\\"adventure:frontier-achievements\\\\\"]\",\"revision\":0,\"state\":\"[]\",\"receipts\":[]}'\n- null\n",
+      "observed": {
+        "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues",
+        "pose": {
+          "x": 579.5,
+          "z": 523.5,
+          "feet": 152.001535642,
+          "yaw": -2.2514108183604082,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "daylight": "0.0000",
+        "animals": [
+          []
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Cloudwell player stance and sky clock were prepared on the existing installation harness.",
+    "Guard combat, vertical retreat, Pad Scale, crafting and effect of the Cold Sampler, and regional release qualification stay open."
+  ]
+}
