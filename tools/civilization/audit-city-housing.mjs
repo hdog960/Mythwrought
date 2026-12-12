@@ -17,7 +17,7 @@ const village = extra.includes('--village');
 const town = extra.includes('--town');
 assert.ok(builder && stagePath && evidencePath && !(village && town) &&
   extra.length === Number(checkRoutes) + Number(village) + Number(town),
-  'Pass pinned Builder, the settlement stage and exact native report. Add --routes to walk home routes, --village for a generated Desert village or --town for a native Desert town.');
+  'Pass pinned Builder, the settlement stage and exact native report. Add --routes to walk home routes, --village for a generated Desert village or --town for a native town.');
 const readJson = path => readFile(path, 'utf8').then(JSON.parse);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, bundle, evidence] = await Promise.all([
@@ -25,7 +25,8 @@ const [{ builderHead, inherited }, bundle, evidence] = await Promise.all([
 ]);
 const scope = villagePlacementStageScope(bundle.placement);
 assert.ok((village ? bundle.layout === 'generated-desert-village' :
-  town ? bundle.layout === 'natural-desert-town' : bundle.layout?.endsWith('-city')) &&
+  town ? evidence.site?.classification === 'town' && bundle.layout === 'natural-' + evidence.site.biome + '-town' :
+    bundle.layout?.endsWith('-city')) &&
   scope && evidence.builderHead === builderHead);
 assert.deepEqual(scope, evidence.scope);
 const exact = village ? { placementSha256: evidence.materialized.placementSha256, paved: evidence.materialized.paved,

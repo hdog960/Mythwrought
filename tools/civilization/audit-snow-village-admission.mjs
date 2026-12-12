@@ -8,7 +8,7 @@ const [builder, nativePath, browserPath, visualDirectory, ...extra] = process.ar
 const town = extra.includes('--native-town');
 assert.ok(builder && extra.length === Number(town) && (!town || nativePath) &&
   (nativePath === undefined || nativePath && browserPath && visualDirectory),
-  'Pass the pinned Builder checkout and optionally a native settlement report, browser report and visual directory. Add --native-town for a v55 Desert town.');
+  'Pass the pinned Builder checkout and optionally a native settlement report, browser report and visual directory. Add --native-town for a v55 native town.');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const nativeFile = nativePath ? resolve(nativePath) : new URL('v316-snow-terrain-corridor-native.json', archive);
@@ -53,6 +53,9 @@ for (const { id, version, origin, turns } of plotted) {
     nativeStandingCells = replay.navigation.reachedPositions;
     nativeDoorPairs = replay.verifiedDoorPairs;
     assert.equal(nativeStandingCells, original.navigation.reachedPositions);
+  } else if (blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1') {
+    assert.equal(nativeStandingCells, blueprint.navigation.length);
+    assert.equal(nativeDoorPairs, blueprint.openings.filter(({ plannedClosure }) => plannedClosure).length);
   } else {
     assert.equal(nativeStandingCells, blueprint.walkable.length);
   }
@@ -69,7 +72,7 @@ for (const { id, version, origin, turns } of plotted) {
   assert.ok(visited.has(id));
   assert.equal(await inherited.loadBlueprint(id, { settlement: town ? 'town' : 'village', version }), null);
   buildings.push({ canonicalId: id, sourceVersion: version, title: blueprint.title, origin, turns,
-    structural: { sourceCells: (blueprint.placements ?? blueprint.voxels).length, nativeStandingCells },
+    structural: { sourceCells: (blueprint.placements ?? blueprint.voxels ?? blueprint.cells).length, nativeStandingCells },
     functional: { nativeDoorPairs, stockEntryVerified: true },
     [town ? 'stockVisual' : 'visual']: { file, sha256: digest, viewport, residentOwners: render.owners,
       ...(town ? { origin, turns } : {}) },

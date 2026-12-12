@@ -112,6 +112,10 @@ node tools/civilization/audit-wall-perimeter.mjs BUILDER_CHECKOUT --v52-site=7,-
 node tools/civilization/audit-wall-perimeter.mjs BUILDER_CHECKOUT --v55-site=27206,-3,-1 --outer-district
 node tools/civilization/audit-settlement-survey.mjs BUILDER_CHECKOUT --generated-desert-intake --current-alpha --generated-region=-1,-3 --natural-layout --native-stage=STAGE --leased-write --paved-road --retain-natural-approaches
 node tools/civilization/audit-city-housing.mjs BUILDER_CHECKOUT STAGE NATIVE_REPORT --village --routes > HOUSING_REPORT
+node tools/civilization/audit-city-housing.mjs BUILDER_CHECKOUT TOWN_STAGE TOWN_REPORT --town --routes > TOWN_HOUSING
+node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING --town
+node tools/civilization/audit-city-institutions.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_REPORT TEMPERATE_TOWN_STAGE
+node tools/civilization/audit-athenaeum-librarian.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_STAGE --native-town=TEMPERATE_TOWN_REPORT
 node tools/civilization/audit-city-resident-routes.mjs STAGE HOUSING_REPORT --village > MOB_REPORT
 node tools/civilization/plan-city-residents.mjs STAGE HOUSING_REPORT --village --mob-report=MOB_REPORT
 node tools/civilization/audit-supported-town-layout.mjs BUILDER_CHECKOUT --v55-mountain-town --rank-mountain-plots --stage=MOUNTAIN_STAGE > MOUNTAIN_REPORT
@@ -119,6 +123,7 @@ node tests/civ-closed-game-browser.mjs --mountain-town=MOUNTAIN_STAGE --mountain
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-village-residents
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash-restock
+node tests/civ-closed-game-browser.mjs --surveyed-village=TOWN_STAGE --surveyed-evidence=TOWN_REPORT --placement-identities --generated-cohort-recovery --native-town-visuals=CAPTURE_DIR
 node tests/civ-closed-game-browser.mjs --surveyed-village=WEST_TOWN_STAGE --surveyed-evidence=WEST_TOWN_REPORT --placement-identities --native-town-visuals=CAPTURE_DIR --surveyed-cinnabar-quest
 node tools/civilization/audit-v55-icetrail-shelter.mjs docs/developer-checkpoints/parallel/civilization/v55-snow-cohort-27193-stage.json.gz
 ```

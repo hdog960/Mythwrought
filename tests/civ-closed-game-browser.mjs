@@ -303,7 +303,7 @@ const surveyedNaturalWoodland = surveyedVillage?.layout === 'natural-woodland';
 const surveyedWoodland = surveyedNaturalWoodland || surveyedVillage?.layout === 'woodland-village';
 if (surveyedWoodland) surveyedEvidenceName = surveyedNaturalWoodland
   ? 'v318-woodland-clearings-village-native.json' : 'v318-woodland-unified-native.json';
-const surveyedNativeTown = surveyedVillage?.layout === 'natural-desert-town';
+const surveyedNativeTown = /^natural-(?:desert|temperate|snow|mountain|enchanted-forest)-town$/.test(surveyedVillage?.layout ?? '');
 const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
 const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
 const surveyedBrookmere = surveyedVillage?.layout === 'natural-brookmere';
@@ -330,6 +330,7 @@ function entranceFromExteriorWalk({ from, to }) {
 }
 if (surveyedNativeTown) {
   assert.ok(surveyedEvidencePath && surveyedVillage.paved && surveyedEvidence.site.classification === 'town');
+  assert.equal(surveyedVillage.layout, 'natural-' + surveyedEvidence.site.biome + '-town');
   assert.equal(surveyedEvidence.scope.generator, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR);
   surveyedEvidence.materialized = { ...surveyedEvidence.native, placementSha256: surveyedEvidence.placementSha256,
     entrances: surveyedEvidence.native.buildings.flatMap(({ id, exteriorWalk, exterior, doorPairsChecked }) =>
@@ -431,6 +432,7 @@ assert.ok(generatedVillageVisuals === undefined || generatedVillageVisuals && su
   'Generated village visual qualification requires its typed placement and paving.');
 const nativeTownVisuals = process.argv.find(arg => arg.startsWith('--native-town-visuals='))?.slice('--native-town-visuals='.length);
 assert.ok(!surveyedNativeTown || placementIdentities && nativeTownVisuals, 'Use typed receipts and a capture directory for the native town.');
+if (surveyedNativeTown) await mkdir(nativeTownVisuals, { recursive: true });
 const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brookmereVisuals ?? dunefluteVisuals ??
   generatedVillageVisuals ?? nativeTownVisuals;
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
@@ -454,7 +456,8 @@ const surveyedTownIdentity = process.argv.includes('--surveyed-town-identity');
 assert.ok(!surveyedTownIdentity || placementIdentities && surveyedVillage?.layout === 'natural-town-paved' && !surveyedCinnabar,
   'Town identity discovery requires a fresh typed paved town without prior market observations');
 const surveyedCinnabarQuest = process.argv.includes('--surveyed-cinnabar-quest');
-assert.ok(!surveyedCinnabarQuest || placementIdentities && (surveyedNativeTown || surveyedVillage?.layout === 'natural-town-paved') &&
+assert.ok(!surveyedCinnabarQuest || placementIdentities &&
+  ['natural-desert-town', 'natural-town-paved'].includes(surveyedVillage?.layout) &&
   !surveyedTownIdentity && !surveyedCinnabar, 'Cinnabar quest replay requires a fresh typed paved town');
 const generatedCitySave = process.argv.includes('--generated-city-save');
 const generatedCityReceipts = generatedCitySave || process.argv.includes('--generated-city-receipts');

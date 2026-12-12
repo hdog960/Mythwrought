@@ -17,7 +17,7 @@ const town = extra.includes('--town');
 const allStreets = extra.includes('--all-streets');
 assert.ok(stagePath && routePath && !(village && town) && (!allStreets || streetPath) &&
   extra.length === Number(Boolean(streetPath)) + Number(village) + Number(town) + Number(allStreets),
-  'Pass the exact settlement bundle and verified home routes. Use --village or --town for those Desert layouts and --street-routes=PATH for tavern links. Add --all-streets to walk every link.');
+  'Pass the exact settlement bundle and verified home routes. Use --village for the Desert village or --town for a native town and --street-routes=PATH for tavern links. Add --all-streets to walk every link.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -25,7 +25,7 @@ async function readRecord(path) {
 const sha = value => createHash('sha256').update(value).digest('hex');
 const [bundle, verified] = await Promise.all([readRecord(stagePath), readRecord(routePath)]);
 assert.ok((village ? bundle.layout === 'generated-desert-village' && verified.settlement === 'village' :
-  town ? bundle.layout === 'natural-desert-town' && verified.settlement === 'town' :
+  town ? /^natural-(?:desert|temperate|snow|mountain|enchanted-forest)-town$/.test(bundle.layout ?? '') && verified.settlement === 'town' :
     bundle.layout?.endsWith('-city')) && verified.exactColdHousing);
 const scope = villagePlacementStageScope(bundle.paved);
 assert.deepEqual(scope, verified.scope);

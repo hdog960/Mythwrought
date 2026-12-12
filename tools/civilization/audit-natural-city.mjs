@@ -175,6 +175,10 @@ const supplementalHearths = { desert: [
   'r1:stable:snow:medium:002', 'r1:stable:snow:large:003',
 ] };
 const extraHearths = new Set(supplementalHearths[biome]);
+for (const id of scoutHomes ?? []) extraHearths.add(id);
+if (housingTarget && expanded && biome === 'desert' && classification === 'city') {
+  extraHearths.add('r1:house:desert:large:015');
+}
 if (biome === 'snow') {
   for (const [size, count] of [['medium', 9], ['large', 8]]) {
     for (let variant = 2; variant < count + 2; variant++) {
@@ -470,13 +474,22 @@ if (scoutHomes) {
     if (!entry) return { id, state: 'source-unavailable', sourceRefusal: sourceRefusals.find(row => row.id === id) };
     const options = exactPlotOptions(entry);
     let candidate = null, attempts = 0;
-    const refusals = {};
+    const refusals = {}, nativeRefusals = {};
     // Submit each ranked batch within the native planner's eight-center limit.
     for (let offset = 0; offset < options.centers.length && !candidate; offset += 8) {
       const result = surveyHearthCityPlot(world, site, entry.placement, planBuildingPlacement, {
         ...options, centers: options.centers.slice(offset, offset + 8),
         isReserved: reserved, bearingColumnAt: (x, z) => observeBearingColumn(world, x, z),
-        acceptPlacement: plot => probeNaturalHearthEntrance(world, geometry.get(id).overlay, plot, hearthsDoorCrossing) === true,
+        acceptPlacement(plot) {
+          try {
+            return probeNaturalHearthEntrance(world, geometry.get(id).overlay, plot, hearthsDoorCrossing) === true;
+          } catch (error) {
+            if (!error.message.includes('budget exceeded') &&
+                !['House approach is occupied', 'House foundation is occupied', 'House voxel is occupied'].includes(error.message)) throw error;
+            nativeRefusals[error.message] = (nativeRefusals[error.message] ?? 0) + 1;
+            return false;
+          }
+        },
       });
       candidate = result.candidate;
       attempts += result.attempts;
@@ -484,7 +497,7 @@ if (scoutHomes) {
     }
     if (candidate && reserveHomes) reserveCandidate(candidate);
     return { id, sourceVersion: entry.sourceVersion, centers: options.centers.length, attempts, refusals,
-      candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns,
+      ...(Object.keys(nativeRefusals).length ? { nativeRefusals } : {}), candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns,
         foundationCells: candidate.plan.foundationCells, approach: candidate.approaches[0] } : null };
   });
   assert.deepEqual(world.save(), before);
