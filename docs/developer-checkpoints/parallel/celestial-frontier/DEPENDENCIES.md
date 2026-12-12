@@ -10,6 +10,29 @@
 - In the shared launch and PWA paths, add the one new module and its import closure to the normal cache inventory for the eventual qualified candidate. Follow #492 for the final normal world flow. A development candidate may use the existing internal profile selector.
 - Run `node --test tests/veilreach-expansion-*.test.mjs`. In the mounted candidate, create 27070, 27193 and 27206 using the ordinary seed input. Measure route generation cost and native owner limits. Replay at least Windcut and both Gleamstep directions with stock Survival movement and touch controls. Verify grounded map markers, offline cold reopen and original dungeon sockets for the cohort. Reopen existing v53, v54 and v55 slots and compare their original route coordinates and edit bytes.
 
+The disposable loopback patch is [frontier-mount-rehearsal.patch](frontier-mount-rehearsal.patch), SHA-256 `87a0daa6b10c506755795bdfeffef32ffe1480691c670de6e912b35828354c5c`. To reproduce, use a disposable checkout of `b047197df057a33638982b5134b74cea58fa41ac`.
+
+1. Apply the patch with `git apply <path-to-frontier-mount-rehearsal.patch>`.
+2. Run `node scripts/ci/build-stage-cache-manifest.mjs` and then repeat it with `--check`. The recorded package contained 994 verified cache assets.
+3. Install `playwright@1.58.2` without saving it to the project manifest. With Chrome installed, run `node <path-to-rehearse-windcut-browser.mjs> <rehearsal-checkout> 27070`. Append `--offline-only` to test the ordinary map and cold reopen without repeating the traversal route.
+
+Use fresh integration checks before shipping. The rehearsal mounts Frontier after generation and leaves shared Peaks capturing the earlier V2 occupancy view. Final admission needs an explicit authoritative site reservation and a fresh audit of affected Peaks and landmark footprints. Existing pinned coordinates happened to pass the cohort. The final profile must also have independent survey startup/performance measurements on the target device.
+
+## CF-02 · Map and quest observations
+
+**Owner** UNI Adventure and Navigation. **Status** Requested in the Frontier branch.
+
+- Call `observeWindcutHollow` from `src/exploration-map.mjs` under the same Survival, residency and normal map policy as the inherited landmarks. Reserve the label and bounded marker in `src/navigation00/navigation-observation-catalog.mjs`. Test a grounded chamber visit, prior slot preservation, and refusal of removed roof, player-built substitutes and unloaded voxels.
+- Admit `frontierSurveyQuests` with the existing Quest and Gameplay Transactions owners. Publish the actual source bindings for verified Survival site visits, examined rooted plants, complete route traversal and Artifice receipts. The visit events require a current native witness even when the map already contains the landmark. A crossing must start and end at opposite original landings in a single Survival run. A crafted item in inventory and a stale map marker are insufficient without their respective live owner evidence.
+- Unlock each lore entry through the normal journal only after verified quest settlement. Replay and wrong-source rejection remain under the existing quest engine. The fourth quest consumes existing Plant Fiber through its ordinary Artifice recipe.
+
+## CF-03 · Wildlife and flora admission
+
+**Owner** UNI MOB, Gathering and Artifice. **Status** Requested in the Frontier branch.
+
+- The MOB species normalizer caps depth at Y32. The population region gate uses the legacy depth section resolver, and existing world-query collision must be verified against Frontier native materials. Extend only the canonical owners for physical aerial bands, upper-section residency and source-derived habitats. Register the three scoped meshes through `createLiveMobRenderer` so the original GPU model caps remain in force. Add actual perch, flight, territorial reaction and hostile rush qualification and preserve the public wildlife profiles.
+- Register Flora IDs through the existing shape lookup, reuse `sampleFrontierFlora` against unedited terrain, and bind live harvest support checks to the existing timed Gathering projection. Reserve the four plant-derived and three creature-derived resource identities with Artifice and qualify the documented uses before counting them in the quota.
+
 ## Further admissions
 
 | Scope | Owning interfaces and expected handoff |

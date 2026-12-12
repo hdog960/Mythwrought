@@ -68,3 +68,21 @@ export function observeWindcutGate(world,player,isResident){
   }
   return [gate.x,gate.floor+1,gate.z];
 }
+
+export function observeWindcutHollow(world,player,isResident){
+  const base=world.base??world,gate=base.celestialFrontierGate;
+  if(!gate||base.upperSourceProfile?.sourceVersion!=='celestial-frontier-windcut-hollow-v1'||
+    !player.onGround||Math.abs(player.feet-gate.floor-1)>.025||
+    Math.abs(player.x-gate.x-15.5)>1.4||Math.abs(player.z-gate.z-.5)>2.5)return null;
+
+  const x=Math.floor(player.x),z=Math.floor(player.z),floor=gate.floor;
+  const samples=[[floor,false],[floor+1,true],[floor+8,false]];
+  for(const [y,air] of samples){
+    const cell=[x,y,z],key=worldKey(...cell),native=windcutHollowBlock(gate,...cell);
+    if((native===BLOCK.AIR)!==air||!isResident(...cell)||
+       base.naturalAndLandmarkBlock(...cell)!==native||world.get(...cell)!==native||
+       world.edits?.has(key)||world.pack2Cells?.has(key)||world.pack3Runtime?.get?.(cell)||
+       world.manual14Layer?.get?.(cell)||world.pack5Layer?.cell?.(cell))return null;
+  }
+  return {id:'windcut-hollow',point:[gate.x+15,floor+1,gate.z]};
+}

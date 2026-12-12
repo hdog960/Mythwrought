@@ -6,13 +6,14 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier cave checkpoint | `b047197df057a33638982b5134b74cea58fa41ac` |
 | Prior Frontier route checkpoint | `6a75b1e588ec3ccc980a844269e2469deb692e28` |
 | Canonical gameplay and v525 evidence source | `885d3472f1d9fa23b37b206bd0c339e86d1c61b8` |
 | Public baseline | `9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f` |
 | Creator-accepted private v512 renderer source | `e2bd0b7ad0f030d82a934cf43f72e33aca5c7fe4` |
 | Historic outgoing native-volume branch | `40ae40114e7816c16345066c2de50ecc867765da` |
 
-The [assigned remote ref](https://github.com/hdog960/Mythwrought/tree/dev/personal/alpha-celestial-frontier) identifies the current GitHub HEAD. Read `git log -1 --format=%H` in the isolated branch for the checkout HEAD. Source and evidence are in the same commit as this checkpoint until a later checkpoint explicitly records a new revision. Continuity status and PR 564 independently reported the canonical starting SHA above. The assigned remote ref and local write lease were absent on intake. The recorded Personal canonical writer is `personal-20261211-web-alpha-01`, owner sequence 880. No sibling or UNI parallel register was published at intake. See [coordination and dependencies](DEPENDENCIES.md).
+The [assigned remote ref](https://github.com/hdog960/Mythwrought/tree/dev/personal/alpha-celestial-frontier) identifies the current GitHub HEAD. Read `git log -1 --format=%H` in the isolated branch for the checkout HEAD. Source and evidence are in the same commit as this checkpoint until a later checkpoint explicitly records a new revision. Continuity status and PR 564 independently reported the canonical starting SHA above. The assigned remote ref and local write lease were absent on intake. The recorded Personal canonical writer is `personal-20261211-web-alpha-01`, owner sequence 880. UNI subsequently published the parallel register at `dff44816e7a11e2ef3a372c9bba46e3530e0872e`. Canonical ownership is recorded as sequence 881, `personal-20261211-alpha-uni-lead-01`. That update modified coordination records only. [UNI register](https://github.com/hdog960/Mythwrought/blob/dff44816e7a11e2ef3a372c9bba46e3530e0872e/docs/developer-checkpoints/parallel/README.md) · [Dependencies](DEPENDENCIES.md)
 
 ## Inherited implementation and evidence
 
@@ -33,19 +34,28 @@ Native verification used the actual v48 underlying world and Pack 2 composition,
 
 Windcut Hollow adds a natural vaulted chamber inside the east buttress. Two entrances from the existing sill make a continuous loop with retained rock above, original walkable support below and a return to the same updraft. The surveyed variant with the Hollow has upper identity `mythwrought-upper-veilreach-frontier-v5` / `celestial-frontier-windcut-hollow-v1`. The native seed 27206 test ascended in Survival from the original ground, walked both passages and the chamber, returned to dry ground and left no edits. The test uses the original v48 ground and the actual upper provider and movement controller in a native composition harness.
 
+The loopback rehearsal applied a separate patch to the Windcut Hollow checkpoint. Chrome opened a fresh seed 27070 using the ordinary seed control. The harness positioned the player on the first native launch, then used stock controls for ascent, both Hollow passages and descent. A follow-up run with the Advanced menu opened confirmed the same marker and prior slot bytes after an offline reopen. The first route run stopped at the closed Save menu after the return. Native mounted worlds on seeds 27193 and 27206 also retained their dungeon connections and sockets when compared with v55. [Browser records](browser-rehearsal-27070.json) · [Reproduction](DEPENDENCIES.md#cf-01--register-the-surveyed-upper-provider-in-a-fresh-world-profile)
+
+Additional independently tested work:
+
+- A Windcut Hollow map witness verifies the original chamber floor, air and roof against the resident world, with native source and edit provenance checks.
+- Four rooted flora definitions include different geometry, habitat rules and symbolic Gathering/Artifice proposals. The deterministic seed 27206 geometry fixture found all four with appropriate support. The authored flora await block IDs and live gathering admission.
+- Three scoped animal meshes use the existing model builder and animation channels. A passive flying Windcut Kite, territorial Lanterncap Grazer and hostile Fault Raptor have their own habitats and behaviors. Spawn, hit, loot and persistence admission remain open.
+- Four survey quest definitions and one three-entry lore collection run through the original quest transition validator with fixture receipts. None is mounted in the journal or reward owner.
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
 | --- | --- |
 | VR00 | Exact canonical and renderer baseline authenticated. Detailed inherited catalog and runtime evidence mapping remain open. |
 | VR01 | Two new physical formations inherited. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
-| VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
-| VR03 | Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
-| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
+| VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Four additional species have native source placement definitions. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
+| VR03 | Three scoped species have geometry and habitat definitions. Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
+| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Seven new resource proposals link to plant or creature identities. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
 | VR05 | Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
 | VR06 | Windcut Hollow supplies one native composition cave witness. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
 | VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
-| VR08 | Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
+| VR08 | Four quest definitions and one lore collection are authored. Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
 | VR09 | Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
 | VR10 | Finish 60 artifacts, 48 equipment identities and 40 achievements. |
 | VR11 | UNI mounts and qualifies every system through one normal world creation flow. |
@@ -58,4 +68,4 @@ Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492)
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. Continue with a disposable integration rehearsal for the fresh profile. Resume physical geography and botanical content while UNI evaluates production admission.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. Continue extending physical geography and content while UNI evaluates production admission. The surveyed-profile rehearsal has no integration receipt on the canonical branch.

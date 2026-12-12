@@ -4,6 +4,7 @@ import {WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR as generator} from '../src/en
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {stepPlayer,waterImmersion} from '../src/physics.mjs';
+import {observeWindcutHollow} from '../src/veilreach-expansion/windcut-gate.mjs';
 import {readWindcutLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {BLOCK,collides} from '../src/voxel.mjs';
 import {openSurveyedCelestialFrontierSource} from '../src/veilreach-expansion/surveyed-source.mjs';
@@ -32,7 +33,7 @@ test('Windcut Hollow opens a walkable circuit inside the native east buttress',(
   const vent=windcutVent(gate);
   const get=(x,y,z)=>candidate.get(x,y,z)||ground.get(x,y,z);
   const world={
-    base:{celestialFrontierGate:gate,naturalAndLandmarkBlock:get},
+    base:{celestialFrontierGate:gate,naturalAndLandmarkBlock:get,upperSourceProfile:candidate.profile},
     get,
     getPack2State:(...point)=>ground.getPack2State(...point)
   };
@@ -61,6 +62,12 @@ test('Windcut Hollow opens a walkable circuit inside the native east buttress',(
     assert.ok(Math.abs(player[axis]-target)<.12,`reached ${axis}=${target}`);
   }
   walk('x',x+15.5);
+  walk('z',z+.5);
+  assert.deepEqual(observeWindcutHollow(world,player,()=>true),{id:'windcut-hollow',point:[x+15,feet,z]});
+  assert.equal(observeWindcutHollow(world,player,(_x,y)=>y<floor+8),null);
+  assert.equal(observeWindcutHollow(world,{...player,onGround:false},()=>true),null);
+  const altered={...world,get:(px,py,pz)=>py===floor+8?BLOCK.AIR:get(px,py,pz)};
+  assert.equal(observeWindcutHollow(altered,player,()=>true),null);
   walk('z',z+6.5);
   walk('x',x+.5);
   walk('z',z-6.5);

@@ -1,0 +1,121 @@
+diff --git a/src/environment-ground.mjs b/src/environment-ground.mjs
+index 5a470254..e6c93cfe 100644
+--- a/src/environment-ground.mjs
++++ b/src/environment-ground.mjs
+@@ -63,6 +63,7 @@ export const WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR='mythwrought-world-as
+ export const WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR='mythwrought-world-ascension-v53';
+ export const WORLD_ASCENSION_GLEAMSTEP_GENERATOR='mythwrought-world-ascension-v54';
+ export const WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR='mythwrought-world-ascension-v55';
++export const WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR='mythwrought-world-ascension-frontier-rehearsal-v1';
+ export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR||
+   generator===WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
+ export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR||
+@@ -71,7 +72,7 @@ export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_
+   isGeneratedReliquaryGenerator(generator);
+ export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+   generator===WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR||
+-  generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
++  generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||generator===WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR||
+   isGeneratedGatewayGenerator(generator);
+ export const isGeneratedDungeonGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR||
+   isExtendedDungeonGenerator(generator);
+diff --git a/src/main.mjs b/src/main.mjs
+index b24faba8..b2942ace 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -3,7 +3,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
+   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from './environment-ground.mjs';
++  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR} from './environment-ground.mjs';
+ import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
+ import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
+ import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
+@@ -173,6 +173,7 @@ async function unusedCombinedSeed(storage,currentSeed){
+   return null;
+ }
+ function newWorldGeneratorFor(seed){
++  if(alphaPreview&&launchOptions.get('frontier-qualification')==='survey-rehearsal')return WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR;
+   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
+   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
+   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+diff --git a/src/manual-biomes/profile-world.mjs b/src/manual-biomes/profile-world.mjs
+index 76e2fcdb..cf0972ad 100644
+--- a/src/manual-biomes/profile-world.mjs
++++ b/src/manual-biomes/profile-world.mjs
+@@ -35,7 +35,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
+   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
++  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR,
+   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
+   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+ import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
+@@ -62,6 +62,7 @@ import {mountainV8TileRoot} from './mountain-v8-source-adapter.mjs';
+ import {MOUNTAIN_V8_PLANT_PATTERNS} from './mountain-v8-vegetation-cells.mjs';
+ import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
+ import {createVeilreachSource} from '../veilreach/source.mjs';
++import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/surveyed-source.mjs';
+ import {openCelestialFrontierSource} from '../veilreach-expansion/source.mjs';
+ import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
+ import {Pack2LiveWorld} from '../pack2-world.mjs';
+@@ -155,7 +156,7 @@ const ACCEPTED_GENERATORS=new Set([
+   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
++  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR,
+   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
+   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
+@@ -400,6 +401,12 @@ export class FourRegionWorld extends VoxelWorld{
+         if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
+       }
+     }
++    if(identity.generator===WORLD_ASCENSION_FRONTIER_REHEARSAL_GENERATOR){
++      this.#upperSource=openSurveyedCelestialFrontierSource(seed,{
++        get:(...cell)=>this.naturalAndLandmarkBlock(...cell),
++        getPack2State:(...cell)=>this.environmentWaterState(...cell)??null
++      },{windcutHollow:true});
++    }
+   }
+   _columnPlan(x,z){
+     const key=x+','+z;
+diff --git a/sw-m5.js b/sw-m5.js
+index 614a86b2..0aeab4e1 100644
+--- a/sw-m5.js
++++ b/sw-m5.js
+@@ -3,8 +3,8 @@
+ // from original per-seed localStorage and IndexedDB records.
+ // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
+ const CACHE_PREFIX='mythwrought-m5-shell-';
+-const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-updraft-map-rc1';
+-const ASSET_RELEASE='20261212-frontier-updraft-map-rc1';
++const CACHE_NAME=CACHE_PREFIX+'frontier-local-survey-rehearsal';
++const ASSET_RELEASE='frontier-local-survey-rehearsal';
+ const SOURCE_ASSETS=[
+   "./src/veilreach/generation.mjs",
+   "./src/veilreach/source.mjs",
+@@ -14,6 +14,7 @@ const SOURCE_ASSETS=[
+   "./src/civilization/livestock-care-source.mjs",
+   "./src/veilreach-expansion/windcut-gate.mjs",
+   "./src/veilreach-expansion/windcut-lift.mjs",
++  "./src/veilreach-expansion/surveyed-source.mjs",
+   "./src/veilreach/distance.mjs",
+   "./src/veilreach/native-volume-appearance.mjs",
+   "./src/veilreach/native-volume-close-baseline.mjs",
+diff --git a/sw-nonblock-stage.js b/sw-nonblock-stage.js
+index e531925e..fd62fc50 100644
+--- a/sw-nonblock-stage.js
++++ b/sw-nonblock-stage.js
+@@ -5,7 +5,7 @@ const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
+ const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
+ const STAGE_VERSION='20261212-v525';
+ const STAGE_PREVIOUS_VERSION='20261129-v54';
+-const SITE_RELEASE='20261212-frontier-updraft-map-rc1';
++const SITE_RELEASE='frontier-local-survey-rehearsal';
+ const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
+ const scopeUrl=new URL(self.registration.scope);
+ const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
