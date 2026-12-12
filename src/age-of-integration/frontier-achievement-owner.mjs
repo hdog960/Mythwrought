@@ -9,6 +9,8 @@ const achievementSource = 'adventure:achievement:claim';
 const initial = '[]';
 const gatheringGeneration = 'frontier-survival-v1';
 const mineralAward = 'veilreach:achievement:weathered-seams';
+const treeAward = 'veilreach:achievement:green-return';
+const treeGeneration = 'frontier-tree-renewal';
 const questSources = new Map([
   ['discovery:quest:frontier-survey-return-route', 'adventure:gleamstep-return-route'],
   ['discovery:quest:frontier-survey-needlewatch-level', 'adventure:needlewatch-level'],
@@ -18,7 +20,7 @@ const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAch
   .filter(({ requires }) => requires.every(({ kind }) => gatheringKinds.has(kind)))
   .map(({ id }) => [id, id === mineralAward ? 'minerals' : 'resources']));
 const definitions = [...frontierAchievements, ...frontierProgressAchievements]
-  .filter(({ id, requires }) => gatheringAwards.has(id) || questSources.has(requires[0].source));
+  .filter(({ id, requires }) => id === treeAward || gatheringAwards.has(id) || questSources.has(requires[0].source));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
 
 function gatheringReference(definition, field, rows) {
@@ -37,6 +39,7 @@ function gatheringReference(definition, field, rows) {
 
 function sourceRevision(reference) {
   const gathered = reference.minerals ?? reference.resources;
+  if (reference.trees) return reference.sourceGeneration + ':' + reference.trees.map(row => row.renewedAt).join('.');
   return reference.sourceGeneration + ':' + (gathered ? gathered.map(row => row.revision).join('.') : reference.revision);
 }
 
@@ -58,6 +61,16 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       requirements: [sourceGeneration + ':' + receipt.revision] };
   }
 
+  function treeReference(definition, sourceVersion, rows) {
+    if (!sourceVersion || !Array.isArray(rows)) return null;
+    const selected = definition.requires.map(({ source }) => rows.find(row => row?.id === source));
+    if (selected.some(row => row?.sourceVersion !== sourceVersion || !base.validFrontierTreeRenewal?.(row))) return null;
+    const trees = selected.map(({ id, root, sourceVersion, harvestedAt, renewedAt }) =>
+      ({ id, root, sourceVersion, harvestedAt, renewedAt }));
+    return { sourceGeneration: treeGeneration, sourceVersion, trees,
+      requirements: trees.map(({ id }) => treeGeneration + ':' + id) };
+  }
+
   function proposal(definition) {
     const source = definition.requires[0].source;
     const field = gatheringAwards.get(definition.id);
@@ -67,6 +80,9 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       if (ownerScope?.worldId !== scope.worldId || ownerScope.profileId !== scope.profileId ||
           ownerScope.generation !== gatheringGeneration || ownerScope.actorId !== privateCivilizationActor) return null;
       reference = gatheringReference(definition, field, evidence.events);
+    } else if (definition.id === treeAward) {
+      const evidence = base.frontierTreeRenewalEvidence?.();
+      reference = treeReference(definition, evidence?.sourceVersion, evidence?.renewals);
     } else {
       reference = questReference(definition, readQuestSettlement?.(source));
     }
@@ -114,7 +130,8 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       const saved = JSON.parse(receipt.outcome);
       const field = gatheringAwards.get(definition.id);
       const canonical = field ? gatheringReference(definition, field, saved?.[field]) :
-        questReference(definition, { ...saved, scope: { ...actorScope, generation: saved?.sourceGeneration } });
+        definition.id === treeAward ? treeReference(definition, saved?.sourceVersion, saved?.trees) :
+          questReference(definition, { ...saved, scope: { ...actorScope, generation: saved?.sourceGeneration } });
       if (receipt.claim !== definition.id || receipt.revision !== index + 1 ||
           JSON.stringify(saved) !== JSON.stringify(canonical) ||
           !matchesRequest(receipt.request, definition, canonical, index)) return false;

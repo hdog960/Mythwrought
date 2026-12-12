@@ -92,9 +92,9 @@ import {frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreac
 import {mountArchipelagoDungeon} from '../veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
 import {archipelagoBotanyForGenerator,archipelagoBotanyGenerators,WINDFOLD_NEEDLEWALK_GENERATOR} from '../veilreach-expansion/frontier-botany-catalog.mjs';
-import {archipelagoForestForGenerator,archipelagoForestGenerators} from '../veilreach-expansion/frontier-forest-catalog.mjs';
+import {archipelagoForestForGenerator,archipelagoForestGenerators,WINDFOLD_FOREST_RENEWAL_GENERATOR} from '../veilreach-expansion/frontier-forest-catalog.mjs';
 import {mountArchipelagoForest} from '../veilreach-expansion/frontier-archipelago-trees.mjs';
-import {planFrontierTreeRenewal} from '../veilreach-expansion/frontier-trees.mjs';
+import {frontierTrees,planFrontierTreeRenewal} from '../veilreach-expansion/frontier-trees.mjs';
 import {SKY_DAY_MS} from '../world-clock.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
 import {mountArchipelagoBotany,mountArchipelagoGroundcover,mountWindcutLanterncaps} from '../veilreach-expansion/mounted-groundcover.mjs';
@@ -277,6 +277,7 @@ export class FourRegionWorld extends VoxelWorld{
   #upperSource;
   #forestHarvests=new Map();
   #forestHarvestWitnesses=new WeakSet();
+  #forestRenewals=new Map();
   #frontierSpillway;
   #frontierWaterSections;
   #ascensionEntrance;
@@ -906,22 +907,36 @@ export class FourRegionWorld extends VoxelWorld{
     }
     if(harvests.length)payload.frontierTreeHarvests=harvests.sort((a,b)=>
       a.root[0]-b.root[0]||a.root[1]-b.root[1]||a.root[2]-b.root[2]);
+    if(this.#forestRenewals.size)payload.frontierTreeRenewals=frontierTrees
+      .map(({id})=>this.#forestRenewals.get(id)).filter(Boolean);
     return payload;
   }
 
-  #cutFrontierTree(receipt){
-    const tree=this.#upperSource?.archipelagoTrees?.find(tree=>tree.id===receipt.id&&
+  #renewableFrontierTrees(){
+    return (this.profile.generator===WINDFOLD_FOREST_RENEWAL_GENERATOR?
+      this.#upperSource?.trees:this.#upperSource?.archipelagoTrees)??[];
+  }
+
+  #originalFrontierTree(receipt){
+    if(!Array.isArray(receipt?.root)||receipt.root.length!==3||
+       !Number.isSafeInteger(receipt.harvestedAt)||receipt.harvestedAt<0)return null;
+    const tree=this.#renewableFrontierTrees().find(tree=>tree.id===receipt.id&&
       tree.root.every((coordinate,axis)=>coordinate===receipt.root[axis]));
     if(!tree||receipt.sourceVersion!==this.upperSourceProfile.sourceVersion||
-       !Number.isSafeInteger(receipt.harvestedAt+tree.renewDays*SKY_DAY_MS)||
-       this.edits.has(worldKey(...tree.root)))return null;
+       !Number.isSafeInteger(receipt.harvestedAt+tree.renewDays*SKY_DAY_MS))return null;
+    return tree;
+  }
+
+  #cutFrontierTree(receipt){
+    const tree=this.#originalFrontierTree(receipt);
+    if(!tree||this.edits.has(worldKey(...tree.root)))return null;
     return tree.cells.every(([x,y,z])=>this.edits.get(worldKey(x,y,z))===BLOCK.AIR)?tree:null;
   }
 
   observeFrontierTreeHarvest(world,cell,harvestedAt){
-    if(!this.#upperSource?.archipelagoTrees||!cell||!Number.isSafeInteger(harvestedAt)||harvestedAt<0)return null;
+    if(!cell||!Number.isSafeInteger(harvestedAt)||harvestedAt<0)return null;
     const [x,y,z]=cell;
-    const tree=this.#upperSource.archipelagoTrees.find(({root})=>root[0]===x&&root[1]+1===y&&root[2]===z);
+    const tree=this.#renewableFrontierTrees().find(({root})=>root[0]===x&&root[1]+1===y&&root[2]===z);
     if(!tree||this.edits.has(worldKey(...tree.root)))return null;
     for(const [px,py,pz,id] of tree.cells){
       const point=[px,py,pz];
@@ -943,7 +958,7 @@ export class FourRegionWorld extends VoxelWorld{
   }
 
   restoreFrontierTreeHarvests(rows){
-    const capacity=this.#upperSource?.archipelagoTrees?.length??0;
+    const capacity=this.#renewableFrontierTrees().length;
     if(!Array.isArray(rows)||!rows.length||rows.length>capacity||this.#forestHarvests.size)
       throw Error('Invalid Frontier tree harvest record');
     for(const row of rows){
@@ -958,9 +973,32 @@ export class FourRegionWorld extends VoxelWorld{
     }
   }
 
+  validFrontierTreeRenewal(row){
+    if(this.profile.generator!==WINDFOLD_FOREST_RENEWAL_GENERATOR||
+       !row||Object.keys(row).sort().join(',')!=='harvestedAt,id,renewedAt,root,sourceVersion'||
+       !frontierTrees.some(({id})=>id===row.id))return false;
+    const tree=this.#originalFrontierTree(row);
+    return Boolean(tree&&Number.isSafeInteger(row.renewedAt)&&row.renewedAt>=row.harvestedAt+tree.renewDays*SKY_DAY_MS);
+  }
+
+  restoreFrontierTreeRenewals(rows){
+    if(!Array.isArray(rows)||!rows.length||rows.length>frontierTrees.length||this.#forestRenewals.size)
+      throw Error('Invalid Frontier tree renewal record');
+    for(const row of rows){
+      if(!this.validFrontierTreeRenewal(row)||this.#forestRenewals.has(row.id))
+        throw Error('Invalid Frontier tree renewal');
+      const {id,root,sourceVersion,harvestedAt,renewedAt}=row;
+      this.#forestRenewals.set(id,Object.freeze({id,root:Object.freeze([...root]),sourceVersion,harvestedAt,renewedAt}));
+    }
+  }
+
+  frontierTreeRenewalEvidence(){
+    return this.#forestRenewals.size?{sourceVersion:this.upperSourceProfile.sourceVersion,renewals:[...this.#forestRenewals.values()]}:null;
+  }
+
   renewFrontierTree(world,now,canPlace,rebuild=()=>{}){
     if(!this.#forestHarvests.size)return null;
-    const source={profile:this.upperSourceProfile,trees:this.#upperSource.archipelagoTrees,
+    const source={profile:this.upperSourceProfile,trees:this.#renewableFrontierTrees(),
       get:(...cell)=>this.naturalAndLandmarkBlock(...cell)};
     for(const [key,receipt] of this.#forestHarvests){
       const plan=planFrontierTreeRenewal({source,world,now,canPlace,
@@ -979,6 +1017,8 @@ export class FourRegionWorld extends VoxelWorld{
         throw error;
       }
       this.#forestHarvests.delete(key);
+      const renewal=Object.freeze({...receipt,renewedAt:now});
+      if(!this.#forestRenewals.has(receipt.id)&&this.validFrontierTreeRenewal(renewal))this.#forestRenewals.set(receipt.id,renewal);
       return written;
     }
     return null;
@@ -1118,7 +1158,8 @@ export function restoreFourRegionWorld(payload,profile,{authoredTerrain}={}){
     }
   }
   if(payload.frontierTreeHarvests!==undefined)world.restoreFrontierTreeHarvests(payload.frontierTreeHarvests);
-  if(Object.keys(payload).some(k=>!['schema','seed','edits','rotations','frontierTreeHarvests'].includes(k)))
+  if(payload.frontierTreeRenewals!==undefined)world.restoreFrontierTreeRenewals(payload.frontierTreeRenewals);
+  if(Object.keys(payload).some(k=>!['schema','seed','edits','rotations','frontierTreeHarvests','frontierTreeRenewals'].includes(k)))
     throw Error('Unexpected biome world save fields');
   return world;
 }

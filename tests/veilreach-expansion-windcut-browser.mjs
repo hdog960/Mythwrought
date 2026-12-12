@@ -33,8 +33,11 @@ import {WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../src/veilreach-expansion/mounte
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
+const greenReturnPath=process.argv.find(arg=>arg.startsWith('--frontier-green-return='))?.split('=')[1];
+const greenReturn=greenReturnPath?JSON.parse(await readFile(greenReturnPath,'utf8')):null;
+if(greenReturn)assert.equal(forest,'windfold-renewal');
 const treeRenewal=forest!==null&&process.argv.includes('--tree-renewal');
-const treeProof=forest?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v608-native-tree-harvest-route.json',import.meta.url),'utf8')):null;
+const treeProof=forest&&!greenReturn?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v608-native-tree-harvest-route.json',import.meta.url),'utf8')):null;
 const landform=process.argv.find(arg=>arg.startsWith('--frontier-landform='))?.split('=')[1]??null;
 const structureId=process.argv.find(argument=>argument.startsWith('--frontier-structure='))?.split('=')[1]??null;
 const frontierCave=process.argv.find(arg=>arg.startsWith('--frontier-cavern='))?.split('=')[1]??null;
@@ -61,7 +64,7 @@ if(botanicalYield)assert.ok(authoredYield?.route,'Expected a mounted native path
 const botanyRoute=authoredYield?{layout:'windfold-chain',witness:{...authoredYield,plant:authoredYield.id}}:sourceBotanyRoute;
 if(botanyRoute)assert.equal(botanyRoute.layout,botany==='windfold-needlewalk'?'windfold-chain':botany);
 const catalogGenerator=worldGeneratorForArchipelagoBotany(botany)??worldGeneratorForFrontierDungeon(frontierDungeon)??worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
-if(forest)assert.equal(treeProof.id,forest);
+if(treeProof)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
 const obsidian=obsidianArg!==undefined;
@@ -153,7 +156,9 @@ const readVaultRecord=(generationOverride)=>page.evaluate(({database,table,key})
   const open=indexedDB.open(database);
   open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{
-    const db=open.result,transaction=db.transaction(table);
+    const db=open.result;
+    if(!db.objectStoreNames.contains(table)){db.close();resolve(undefined);return;}
+    const transaction=db.transaction(table);
     const request=transaction.objectStore(table).get(key);
     transaction.oncomplete=()=>{db.close();resolve(request.result);};
     transaction.onabort=()=>{db.close();reject(transaction.error);};
@@ -161,8 +166,7 @@ const readVaultRecord=(generationOverride)=>page.evaluate(({database,table,key})
 }),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
   key:JSON.stringify(['world:'+seed,generator,generationOverride??(source.dungeon?source.dungeonSource:source.vault)?.sourceVersion])});
 
-async function positionAtMaterial(witness){
-  const [x,feet,z]=witness.stance??[witness.body.x,witness.body.feet,witness.body.z];
+async function positionAtGroundedSource([x,feet,z]){
   await page.evaluate(({x,feet,z})=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
     {offsetZ:z-Math.floor(z)}),{x,feet,z});
   await page.waitForFunction(({x,feet,z})=>{
@@ -170,6 +174,10 @@ async function positionAtMaterial(witness){
     return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.035&&Math.hypot(p.x-x,p.z-z)<.17&&
       window.__mythwroughtTest.flightInfo().resident;
   },{x,feet,z},{timeout:120000,polling:120});
+}
+
+async function positionAtMaterial(witness){
+  await positionAtGroundedSource(witness.stance??[witness.body.x,witness.body.feet,witness.body.z]);
   await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
   await page.waitForFunction(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell,
     {timeout:120000,polling:120});
@@ -296,7 +304,69 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created',generator,'using the ordinary seed control',report.build);
   await menu();
-  if(harvestAwardPlan){
+  if(greenReturn){
+    assert.equal(seed,greenReturn.seed);
+    const start=await page.evaluate(()=>Date.now());
+    await page.clock.setFixedTime(new Date(start));
+    const key=V8_STORAGE_PREFIX+worldSlotKey(seed), awardScope='adventure:frontier-achievements';
+    const readForest=()=>page.evaluate(async key=>{
+      const {expandTerrainStorage}=await import('/src/terrain-save-runs.mjs');
+      const record=JSON.parse(expandTerrainStorage(localStorage.getItem(key)));
+      return {harvests:record.frontierTreeHarvests??[],renewals:record.frontierTreeRenewals??[]};
+    },key);
+    const block=cell=>page.evaluate(cell=>window.__mythwroughtTest.block(...cell),cell);
+    await page.locator('#closeHelp').click();
+    const original=[];
+    for(const tree of greenReturn.found){
+      report.stage='harvest the original basal trunk for '+tree.id;
+      await positionAtMaterial({...tree.view,cell:tree.target});
+      assert.notEqual(await block(tree.target),0);
+      await page.locator('#dig').tap();
+      await wait(cell=>window.__mythwroughtTest.block(...cell)===0,tree.target);
+      const harvest=(await readForest()).harvests.find(row=>row.id===tree.id);
+      assert.deepEqual(harvest.root,tree.root);
+      assert.equal(harvest.sourceVersion,greenReturn.source);
+      assert.equal(harvest.harvestedAt,start);
+      original.push(harvest);
+    }
+    assert.equal((await readForest()).renewals.length,0);
+    assert.equal(await readVaultRecord(awardScope),undefined);
+    for(const [index,tree] of greenReturn.found.entries()){
+      report.stage='observe original native renewal for '+tree.id;
+      await positionAtGroundedSource(tree.view.stance);
+      const due=start+tree.renewDays*SKY_DAY_MS;
+      await page.clock.setFixedTime(new Date(due-1));
+      await page.waitForTimeout(1500);
+      assert.equal(await block(tree.target),0);
+      await page.clock.setFixedTime(new Date(due));
+      await wait(cell=>window.__mythwroughtTest.block(...cell)!==0,tree.target);
+      const {renewals}=await readForest();
+      assert.deepEqual(renewals[index],{...original[index],renewedAt:due});
+      if(index<greenReturn.found.length-1)assert.equal(await readVaultRecord(awardScope).then(raw=>raw?JSON.parse(raw).revision:0),0);
+    }
+    const journal=page.getByRole('button',{name:'Adventure Journal',exact:true});
+    const green=page.getByRole('region',{name:'Frontier achievements'}).getByRole('heading',{name:'Green Return',exact:true});
+    await journal.click();
+    await green.waitFor();
+    const forestRecord=await readForest(), record=await readVaultRecord(awardScope);
+    const [receipt]=JSON.parse(record).receipts;
+    assert.equal(receipt.claim,'veilreach:achievement:green-return');
+    assert.deepEqual(JSON.parse(receipt.outcome).trees,forestRecord.renewals);
+    assert.deepEqual(forestRecord.harvests,[]);
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await journal.click();
+    await green.waitFor();
+    assert.deepEqual(await readForest(),forestRecord);
+    assert.equal(await readVaultRecord(awardScope),record);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.greenReturn={receipt,renewals:forestRecord.renewals,exactCold:true};
+    report.offline=true;
+    report.pass=true;
+    console.log('Earned the original Green Return award and recovered all three native renewals offline');
+  }else if(harvestAwardPlan){
     const {starter=[],courses}=harvestAwardPlan;
     await page.locator('#closeHelp').click();
     if(starter.length){

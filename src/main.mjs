@@ -2733,7 +2733,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
     if(!frontierAchievementMount&&!frontierAchievementOwner&&isCurrent()&&
-       (returnAdventure?.status()==='completed'||readResources()?.events.length)){
+       (returnAdventure?.status()==='completed'||readResources()?.events.length||
+        currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
       const readQuestSettlement=id=>{
         for(const chapter of [returnAdventure,settlesNeedleAdventure]){
           const evidence=chapter?.settlementEvidence();
