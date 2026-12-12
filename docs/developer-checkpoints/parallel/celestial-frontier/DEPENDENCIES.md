@@ -276,3 +276,9 @@ Apply CF-14 and CF-29 to the additional 24 native blueprints, including the thre
 **Owner** UNI world profiles, World Ascension, Navigation and Rendering. **Status** Requested in the Frontier branch.
 
 Apply CF-31 to the new twenty deterministic erosion field profiles. Their physical shapes include multiple separated caps, incised relief and arches with native bearing columns. The scoped seed 27206 fixture confirms dry continuous round trips and checks one occupied section per authored island. Preserve the complete original profile identities and geometry. Qualify broader cohort, engine admission and intended visual scenes in the canonical scope.
+
+## CF-36 · Complete original architecture catalog
+
+**Owner** UNI world profiles, Master Builder and Navigation. **Status** Requested in the Frontier branch.
+
+Apply CF-14, CF-29 and CF-34 to the final fifty original blueprints. Existing authority must admit exact source IDs, verify authenticated physical approaches and original signature cells, preserve the v512 render bounds and save format, and explicitly register the appropriate landmarks. The branch authors all 120 blueprints. The seed 27206 fixture covers 119 archipelago layout routes, with separate native and canonical receipts for Needlewatch Relay. Preserve category quotas and the twelve culture families during integration.

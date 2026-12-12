@@ -14,11 +14,19 @@ const terrain={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 const seed=27206;
 const native=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
 
-test('sixty-nine blueprints in nine disjoint structure classes fit native terrain and have returnable Survival routes',()=>{
-  assert.equal(archipelagoStructures.length,69);
-  assert.equal(new Set(archipelagoStructures.map(spec=>spec.classification)).size,9);
+test('one hundred nineteen blueprints in nine disjoint structure classes fit native terrain and have returnable Survival routes',()=>{
+  assert.equal(archipelagoStructures.length,119);
+  const classTotals=Object.fromEntries(new Set(archipelagoStructures.map(spec=>spec.classification))
+    .values().map(classification=>[classification,archipelagoStructures.filter(spec=>spec.classification===classification).length]));
+  // The original Needlewatch Relay belongs to the tower and observatory category.
+  const relayClass='tower-observatory';
+  classTotals[relayClass]++;
+  assert.deepEqual(classTotals,{
+    'ancient-ruin':24,'temple-sanctuary':12,'tower-observatory':12,'defensive-military':12,'abandoned-habitation':12,
+    'industrial-processing':12,'bridge-infrastructure':12,'monument-ceremonial':12,'specialized-exploration':12
+  });
   assert.equal(new Set(archipelagoStructures.map(spec=>spec.family)).size,12);
-  assert.equal(new Set(archipelagoStructures.map(spec=>spec.rows.join(String.fromCharCode(10)))).size,69);
+  assert.equal(new Set(archipelagoStructures.map(spec=>spec.rows.join(String.fromCharCode(10)))).size,119);
   for(const spec of archipelagoStructures){
     const original=openFrontierArchipelago(seed,native,spec.layout);
     const source=openArchipelagoStructure(seed,native,spec.id);

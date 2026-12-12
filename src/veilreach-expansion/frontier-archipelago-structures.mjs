@@ -5,6 +5,8 @@ import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {openFrontierArchipelago} from './frontier-archipelago.mjs';
 import {supplementalArchipelagoStructures} from './frontier-extra-structures.mjs';
 import {expandedArchipelagoStructures} from './frontier-expanded-structures.mjs';
+import {upperArchipelagoStructures} from './frontier-upper-structures.mjs';
+import {finalArchipelagoStructures} from './frontier-final-structures.mjs';
 
 const bedrock=new Set([BLOCK.GRASS,BLOCK.DEEPSTONE,rock.gneiss,rock.slate,rock.scree]);
 const footings=Object.freeze({'#':2,P:3,U:5,'!':1,'1':1,'2':2,'3':3,w:1});
@@ -82,7 +84,9 @@ export const archipelagoStructures=Object.freeze([
     ['....P.P','...!!..','E..1W..','..b..!.','..PP...'],[[4,2],[4,3],[3,3],[3,2],[0,2]],
     'Wait under the short brace when the high signal disappears. The lower tread remains open.'),
   ...supplementalArchipelagoStructures(blueprint),
-  ...expandedArchipelagoStructures(blueprint)
+  ...expandedArchipelagoStructures(blueprint),
+  ...upperArchipelagoStructures(blueprint),
+  ...finalArchipelagoStructures(blueprint)
 ]);
 
 function specFor(id){
