@@ -3,12 +3,12 @@ import test from 'node:test';
 import {BLOCK} from '../src/voxel.mjs';
 import {stepPlayer} from '../src/physics.mjs';
 import {openFrontierArchipelago} from '../src/veilreach-expansion/frontier-archipelago.mjs';
-import {frontierEncounters,buildFrontierEncounterModel,planFrontierEncounter,observeFrontierEncounterDefeat,readFrontierEncounterHazard} from '../src/veilreach-expansion/frontier-encounters.mjs';
+import {frontierEncounters,buildFrontierEncounterModel,planFrontierEncounter,observeFrontierEncounterActivation,observeFrontierEncounterDefeat,readFrontierEncounterHazard} from '../src/veilreach-expansion/frontier-encounters.mjs';
 
-test('twelve original encounter plans have supported arenas, distinct cues and a native retreat',()=>{
-  assert.equal(frontierEncounters.filter(row=>row.archetype==='boss').length,6);
-  assert.equal(frontierEncounters.filter(row=>row.archetype==='miniboss').length,6);
-  assert.equal(new Set(frontierEncounters.map(row=>row.reward)).size,12);
+test('twenty-nine original encounter plans have supported arenas, distinct cues and a native retreat',()=>{
+  assert.equal(frontierEncounters.filter(row=>row.archetype==='boss').length,12);
+  assert.equal(frontierEncounters.filter(row=>row.archetype==='miniboss').length+1,18);
+  assert.equal(new Set(frontierEncounters.map(row=>row.reward)).size,29);
   const ground={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
   const shapes=new Set();
   for(const proposal of frontierEncounters){
@@ -47,10 +47,15 @@ test('twelve original encounter plans have supported arenas, distinct cues and a
     const [x,y,z]=plan.anchor;
     const endpoint=plan.retreat.at(-1);
     const player={x:x+.5,feet:y,z:z+.5,yaw:-Math.PI/2,onGround:true,vX:0,vY:0,vZ:0};
+    const activation={plan,source,world:source,player,isResident,verifyAttempt:request=>
+      request.encounter===proposal.id&&request.profile===source.profile&&request.site===proposal.activation};
+    assert.deepEqual(observeFrontierEncounterActivation(activation),{encounter:proposal.id,point:plan.anchor});
+    assert.equal(observeFrontierEncounterActivation({...activation,verifyAttempt:()=>false}),null);
     const axis=plan.retreatAxis;
     for(let i=0;i<450&&player[axis]>endpoint[axis==='x'?0:2]+.55;i++)
       stepPlayer(source,player,{forward:1},1/60);
     assert.ok(player.onGround&&Math.abs(player.feet-y)<.025&&Math.abs(player.x-endpoint[0]-.5)<.13,proposal.id);
+    assert.equal(observeFrontierEncounterActivation(activation),null);
 
     const receipt={encounter:proposal.id,outcome:'defeated',profile:source.profile,actorId:'native-fighter'};
     const witness={plan,source,receipt,verifyDefeat:row=>row===receipt};
@@ -58,5 +63,5 @@ test('twelve original encounter plans have supported arenas, distinct cues and a
     assert.equal(observeFrontierEncounterDefeat({...witness,receipt:{...receipt,outcome:'retreated'},verifyDefeat:()=>true}),null);
     assert.deepEqual(observeFrontierEncounterDefeat(witness),{encounter:proposal.id,artifact:proposal.reward});
   }
-  assert.equal(shapes.size,12);
+  assert.equal(shapes.size,29);
 });

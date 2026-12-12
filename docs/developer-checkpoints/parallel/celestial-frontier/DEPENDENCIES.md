@@ -202,3 +202,9 @@ Set `FRONTIER_PLAYWRIGHT_ROOT` to a local package directory containing Playwrigh
 **Owner** UNI MOB, Combat, Dungeon and Artifice. **Status** Requested in the Frontier branch.
 
 Admit the six major and six smaller `frontierEncounters` only in the matching physical archipelago. Use the original grounded witnesses and supported arena / retreat plan. Bind the existing combat owner's actor, revision, attack clock, warning and scoped action observations to `readFrontierEncounterHazard`. Retain clipping, cell residency and the defined rest route. The projected tiles are input to the original damage owner. Observe only owner-confirmed defeat through `observeFrontierEncounterDefeat` and route the single bound reward through the existing inventory and persistence transaction. The shared dungeon encounter registry presently uses FD-specific identities, so an authenticated upper encounter binding is needed for admitted lifecycle behavior.
+
+## CF-24 · Complete authored boss and miniboss catalog
+
+**Owner** UNI MOB, Combat, Dungeon and Artifice. **Status** Requested in the Frontier branch.
+
+Apply CF-23 to the full 29 archipelago encounter plans and the separate Needlewatch Warden. The active source and its named original grounded site must match the planned encounter. Consume `observeFrontierEncounterActivation` only through the current host and use the original combat, navigation, rendering and settlement paths. Verify each encounter's attack warnings, counterplay, safe retreat and re-entry, damage resolution, persisted defeat and a single original relic in normal gameplay.

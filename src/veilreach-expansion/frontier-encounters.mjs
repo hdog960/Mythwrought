@@ -1,6 +1,8 @@
 import {model} from '../../mob-preview/models.mjs';
 import {creatureHazard} from '../forgotten-depths/creature-content.mjs';
 import {BLOCK,worldKey} from '../voxel.mjs';
+import {supplementalFrontierEncounters} from './frontier-extra-encounters.mjs';
+import {observeExpeditionIsland} from './frontier-expedition-quests.mjs';
 
 const move=(ability,warningTicks,recoveryTicks,cue,counter)=>
   Object.freeze({ability,warningTicks,recoveryTicks,cue,counter});
@@ -154,7 +156,8 @@ export const frontierEncounters=Object.freeze([
       [0,.80,.43,.24,.17,.47,'b9b0ad',6],[0,.76,.72,.13,.09,.24,'d1cac3'],
       [0,.64,-.82,.16,.16,.34,'737989',2]],
     [[.32,.29,-.27,.20,.52,.21,'767b8d',1],[.31,.301,.27,.17,.56,.18,'797888',2],
-      [.217,1.12,.075,.14,.35,.26,'b3a8ab']])
+      [.217,1.12,.075,.14,.35,.26,'b3a8ab']]),
+  ...supplementalFrontierEncounters(encounter,move)
 ]);
 
 function proposalFor(id){
@@ -203,6 +206,14 @@ export function readFrontierEncounterHazard({plan,source,world,observation,isRes
      world.get(...support)!==source.get(...support)||world.edits?.has(worldKey(...support)))return null;
   const read=(...point)=>inside(...point)&&isResident(...point)?world.get(...point):BLOCK.STONE;
   return creatureHazard({id:plan.proposal.id,ability:observation.ability},observation,read,revision);
+}
+
+export function observeFrontierEncounterActivation({plan,source,world,player,isResident,verifyAttempt}){
+  if(!plan||typeof verifyAttempt!=='function')return null;
+  const site=observeExpeditionIsland(source,world,player,isResident);
+  if(site?.id!==plan.proposal.activation||
+     verifyAttempt({encounter:plan.proposal.id,profile:source.profile,site:site.id})!==true)return null;
+  return Object.freeze({encounter:plan.proposal.id,point:plan.anchor});
 }
 
 export function observeFrontierEncounterDefeat({plan,source,receipt,verifyDefeat}){
