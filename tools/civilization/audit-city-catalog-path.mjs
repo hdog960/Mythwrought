@@ -23,8 +23,10 @@ const browserApprovals = flags.includes('--browser-approvals');
 const hearthVillage = flags.includes('--hearth-village');
 const detourApproach = flags.includes('--snow-road-detour');
 const desertTown = flags.includes('--desert-town');
-const surveyedHearths = hearthVillage || desertTown;
-const settlement = hearthVillage ? 'village' : desertTown ? 'town' : 'city';
+const nativeTown = flags.includes('--native-town');
+const town = desertTown || nativeTown;
+const surveyedHearths = hearthVillage || town;
+const settlement = hearthVillage ? 'village' : town ? 'town' : 'city';
 const approvedFlag = flags.find(flag => flag.startsWith('--approved-sheet='));
 const approvedPath = approvedFlag?.slice('--approved-sheet='.length);
 const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
@@ -37,16 +39,17 @@ const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
 const priorPath = priorFlag?.slice('--after-paving='.length);
 const nativeReport = nativeFlag?.slice('--native-report='.length);
 const intakeReport = intakeFlag?.slice('--admission-report='.length);
-assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) && (!desertTown || !hearthVillage) &&
+assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || streetPath) &&
+  [desertTown, nativeTown, hearthVillage].filter(Boolean).length <= 1 &&
   (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
   (!browserApprovals || admissionOnly) && (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
   (!(nativeFlag || intakeFlag || surveyedHearths) || nativeReport && intakeReport) &&
   (!detourApproach || hearthVillage && writeLease) &&
   (!priorFlag || priorPath && writeLease && surveyedHearths) &&
   new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
-  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town', '--snow-road-detour',
+  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town', '--native-town', '--snow-road-detour',
     approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag, priorFlag].includes(flag)),
-  'Pass pinned Builder and bounded geometry. Pair --native-report=PATH and --admission-report=PATH for --hearth-village or --desert-town. Use --lease to verify both native stages, --after-paving=PATH to verify a previously paved world, --candidate-sheet=PATH to write the candidates, and --street-routes=PATH to write approach and street positions. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for the unsigned index or add --browser-approvals to package a verified review.');
+  'Pass pinned Builder and bounded geometry. Pair --native-report=PATH and --admission-report=PATH for --hearth-village, --desert-town or --native-town. Use --lease to verify both native stages, --after-paving=PATH to verify a previously paved world, --candidate-sheet=PATH to write the candidates, and --street-routes=PATH to write approach and street positions. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for the unsigned index or add --browser-approvals to package a verified review.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const nativePath = 'v333-seed42-continued-city-native.json', intakePath = 'v334-seed42-continued-city-admission.json';
@@ -61,7 +64,9 @@ const [{ builderHead, inherited, createBuildingCatalog, ledger, sources }, { cre
   readFile(intakeReport ?? new URL(intakePath, archive)),
 ]);
 const manifest = JSON.parse(manifestBytes), report = JSON.parse(nativeBytes), intake = JSON.parse(intakeBytes);
-const native = surveyedHearths ? {
+const nativeTownReport = Boolean(town && report.site?.classification === 'town' && report.native);
+assert.ok(!nativeTown || nativeTownReport, 'A native town requires its own exact surveyed stage report');
+const native = surveyedHearths && !nativeTownReport ? {
   builderHead: report.builderHead, scope: report.scope, placementSha256: report.materialized.placementSha256,
   native: { ...report.materialized, linkLengths: report.linkLengths },
   selection: report.plotted.map(({ id: canonicalId, version: sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns })),
@@ -69,7 +74,7 @@ const native = surveyedHearths ? {
 assert.equal(manifest.builderHead, builderHead);
 assert.equal(native.builderHead, builderHead);
 assert.equal(intake.builderHead, builderHead);
-assert.equal(hearthVillage ? intake.existingVillageAdmissions : desertTown ? intake.townAdmissions : intake.cityAdmissions, 0);
+assert.equal(hearthVillage ? intake.existingVillageAdmissions : town ? intake.townAdmissions : intake.cityAdmissions, 0);
 assert.equal(surveyedHearths ? intake.placementSha256 : intake.cityStageSha256, native.placementSha256);
 assert.equal(intake.pavedStageSha256, native.native.paved.stageSha256);
 assert.deepEqual(intake.scope, native.scope);
@@ -86,10 +91,13 @@ const projectedSources = native.selection.map(({ canonicalId, sourceVersion }) =
 const biome = surveyedHearths ? inherited.get(native.selection[0].canonicalId).biome : native.site.biome;
 const snowHearths = hearthVillage && biome === 'snow';
 assert.ok(!detourApproach || snowHearths, 'Supported approach detours require a reviewed Snow village');
-if (desertTown) {
-  assert.equal(biome, 'desert');
-  assert.equal(native.selection.length, 12);
-  if (intake.exactLiveVisualEvidence === native.selection.length) {
+if (town) {
+  if (desertTown) assert.equal(biome, 'desert');
+  if (nativeTown) assert.equal(biome, report.site.biome);
+  if (nativeTownReport) assert.ok(native.selection.length >= 12 && native.selection.length <= 16);
+  else assert.equal(native.selection.length, 12);
+  if (nativeTown || intake.exactLiveVisualEvidence === native.selection.length) {
+    assert.equal(intake.exactLiveVisualEvidence, native.selection.length);
     assert.equal(intake.exactTerrainPlacementEvidence, native.selection.length);
     assert.equal(intake.evidence.native.sha256, hash(nativeBytes));
     assert.ok(intake.buildings.every(building => building.functional.stockEntryVerified && building.stockVisual));
@@ -269,7 +277,11 @@ const survey = surveySettlement({ getWorld: () => world, regionX: Number(rx), re
     if (entry.canonicalId !== native.selection[ordered.length]?.canonicalId) return { centers: [] };
     const { origin: [x, y, z], turns } = candidates.get(entry.canonicalId);
     const [width, , depth] = entry.placement.dimensions;
-    const hearth = !tradeIds.has(entry.canonicalId) && !institutions.has(entry.canonicalId);
+    const defaultTownPlot = nativeTownReport && (report.adaptiveCitySearch?.fallbackAfter === null ||
+      ordered.length < report.adaptiveCitySearch?.fallbackAfter);
+    const hearth = defaultTownPlot ? entry.category === 'house' ||
+      entry.canonicalId.startsWith('r1:') && ['tavern', 'stable'].includes(entry.category) :
+      !tradeIds.has(entry.canonicalId) && !institutions.has(entry.canonicalId);
     return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
       z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
     supportApproach: hearth, tradeApproach: !hearth, detourApproach };
@@ -287,7 +299,7 @@ assert.equal(survey.links.length, native.native.linkLengths.length);
 assert.equal(reads, 0);
 const first = native.selection[0];
 assert.ok(await projected.loadBlueprint(first.canonicalId, { settlement, version: first.sourceVersion }));
-assert.equal(await projected.loadBlueprint(first.canonicalId, { settlement: desertTown ? 'city' : 'town', version: first.sourceVersion }), null);
+assert.equal(await projected.loadBlueprint(first.canonicalId, { settlement: town ? 'city' : 'town', version: first.sourceVersion }), null);
 assert.equal(reads, 1);
 let leaseProof;
 if (leasePorts) {

@@ -1,4 +1,4 @@
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
@@ -14,6 +14,11 @@ const course = [
   [27, 18], [26, 18], [25, 18], [24, 18], [23, 18], [22, 18], [21, 18], [20, 18], [19, 18], [18, 18],
 ];
 
+export function originalCinnabarMarketCourse(plot) {
+  const orient = tradePlacementTransform({ extents: { x: 38, z: 34 } }, plot);
+  return course.map(([x, z]) => orient([x + .5, 2, z + .5], 0));
+}
+
 export function readCinnabarWorkday(receipt) {
   const reference = receipt?.request?.evidence;
   const source = receipt?.request?.source;
@@ -25,9 +30,19 @@ export function readCinnabarWorkday(receipt) {
     building.canonicalId === market && building.sourceVersion === sourceVersion);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
-  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR ||
+  const nativeCohort = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && !city;
+  if ((!nativeCohort && generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) ||
       !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) || !site.startsWith('civ:surface-v1:' + seed + ':')) return null;
   const scope = { site, seed, generator };
+  if (nativeCohort) {
+    const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
+    if (receipt.claim !== site || receipt.request.attemptId !== site || receipt.request.expectedRevision !== 0 ||
+        receipt.revision !== 1 || seed !== siteSeed || seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
+        site !== 'civ:surface-v1:' + [seed, rx, rz].join(':') || reference !== villagePlacementReceiptReference(scope, digest)) return null;
+    const classification = settlementClassAtRegion(seed, rx, rz);
+    const minimum = { town: 12, city: 20 }[classification];
+    if (!minimum || placements.length < minimum) return null;
+  }
   if (city) {
     const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
     const extension = 'duneclasp-trade-district';
@@ -37,12 +52,12 @@ export function readCinnabarWorkday(receipt) {
         reference !== villagePlacementReceiptReference(scope, digest, 'extension', extension)) return null;
   }
   const location = site.slice('civ:surface-v1:'.length);
-  const orient = tradePlacementTransform({ extents: { x: 38, z: 34 } }, plot);
   return { placement: { scope, digest }, reference, plot, placementCount: placements.length,
-    course: course.map(([x, z]) => orient([x + .5, 2, z + .5], 0)),
+    course: originalCinnabarMarketCourse(plot),
     markerId: 'cinnabar-market-' + location.replaceAll(':', '-'), citizenId: 'citizen:cinnabar:' + location + ':market-worker',
     workplace: 'cinnabar:' + location,
-    registryGeneration: city ? 'civ-cinnabar-city-worker:' + location : 'civ-host-fixture-cinnabar-worker' };
+    registryGeneration: nativeCohort ? 'civ-cinnabar-worker:' + location :
+      city ? 'civ-cinnabar-city-worker:' + location : 'civ-host-fixture-cinnabar-worker' };
 }
 
 export function readCinnabarMarket(workday) {

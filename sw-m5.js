@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-windcut-first-ascent-rc1';
-const ASSET_RELEASE='20261212-windcut-first-ascent-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-western-town-combined-rc1';
+const ASSET_RELEASE='20261212-reviewed-western-town-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -445,6 +445,22 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed32231-v55-desert-city/eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/review.mjs",
+  "./assets/civilization/negative1247-v55-western-desert-town/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/approvals.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/catalog.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
+  "./assets/civilization/negative1247-v55-western-desert-town/review.mjs",
   "./assets/civilization/seed32231-v55-desert-city/residents.mjs",
   "./assets/civilization/seed32231-v55-desert-city/tavern-workday.mjs",
   "./assets/civilization/seed27070-desert-village/approvals.json.gz",

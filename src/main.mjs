@@ -162,6 +162,7 @@ const alphaReviewedExtendedVillageSeed=27070;
 const alphaReviewedGleamstepVillageSeed=27206;
 const alphaReviewedGleamstepSnowSeed=27193;
 const alphaReviewedGleamstepCitySeed=32231;
+const alphaReviewedWesternTownSeed=-1247;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
@@ -203,7 +204,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
   }
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
-      seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed))
+      seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
@@ -2123,9 +2124,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockTemple?.close();stockTemple=null;
       institutionPresent=null;
       observedInstitutions.clear();
-      if(active.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+      const generator=active.base?.generationProfile?.generator;
+      const westernTown=generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR&&active.seed===alphaReviewedWesternTownSeed;
+      if(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||westernTown){
         const current=()=>world===active&&villagePlayLease===lease&&lease.isCurrent();
-        const openVisits=active.seed===180?
+        const openVisits=westernTown?
+          import('./civilization/town-citizens.mjs').then(module=>module.openReviewedWesternCinnabarTownVisits):
+          active.seed===180?
           import('./civilization/seed180-village-visits.mjs').then(module=>module.openCombinedSeed180VillageVisits):
           active.seed===19?import('./civilization/town-citizens.mjs').then(module=>module.openCombinedCinnabarTownVisits):
           import('./civilization/desert-city-resident.mjs').then(module=>module.openCombinedDesertCityVisits);

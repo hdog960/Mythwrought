@@ -579,3 +579,7 @@ The fresh v77 world profile mounts the original six-island Twin Harbors and the 
 ## v557 The First Ascent
 
 The shared Adventure Journal now opens the original Windcut survey in eligible surveyed Survival worlds. Installed Chromium accepted the quest on seed 27206 in the v56 profile. From a loopback setup at the original lower launch, the player used Jump to ascend and walked beneath the native gate crown. The same four receipts and completed journal reopened offline. [Stock Windcut route and cold Adventure recovery](evidence/2026-12-12/v557-first-ascent-browser.json)
+
+## v560 Western Desert town and Cinnabar
+
+The reviewed v55 qualification on seed −1247 places the 13 original town buildings and all 1,122 cobbles at region [−4,4]. Native Builder verification recovered both exact stage digests, all 12 original links and the 13 original visual captures. Installed Chromium commissioned the town offline through the ordinary seed control. After a loopback position setup at the original arrival arcade, the player accepted Explore Cinnabar Town and walked to the original Split Yard Exchange. The three Adventure receipts, two map discoveries and paired town receipts survived the same cold offline reopen. [Scoped Builder review](evidence/2026-12-12/v560-western-town-scoped-review.json) · [Native route](evidence/2026-12-12/v560-western-cinnabar-route.json) · [Exact installed quest](evidence/2026-12-12/v560-western-cinnabar-browser.json)

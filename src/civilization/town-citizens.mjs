@@ -75,8 +75,17 @@ function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
     source: { id, label } })?.read() ?? null;
 }
 
-export async function openCombinedCinnabarTownVisits(ports) {
-  const authority = await readReviewedSeed19Town(ports);
+export function openCombinedCinnabarTownVisits(ports) {
+  return openCinnabarTownVisits(ports, { seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
+}
+
+export function openReviewedWesternCinnabarTownVisits(ports) {
+  return openCinnabarTownVisits(ports, { seed: -1247, generator: WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
+    site: 'civ:surface-v1:-1247:-4:4' });
+}
+
+async function openCinnabarTownVisits(ports, expected) {
+  const authority = await readReviewedServiceAuthority(ports, expected);
   if (!authority) return null;
   const { receipts: { scope, placement: placementReceipt }, current } = authority;
   const workday = readCinnabarWorkday(placementReceipt);

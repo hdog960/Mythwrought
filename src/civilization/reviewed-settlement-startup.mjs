@@ -46,6 +46,9 @@ const rootMazeWorldVillages = [
 const gleamstepEcologyVillage = [{ directory: 'seed27206-v55-desert-village', payloadDirectory: 'seed27051-desert-village',
   read: () => import('../../assets/civilization/seed27206-v55-desert-village/review.mjs') }];
 
+const gleamstepEcologyWesternTown = [{ directory: 'negative1247-v55-western-desert-town',
+  read: () => import('../../assets/civilization/negative1247-v55-western-desert-town/review.mjs') }];
+
 const gleamstepEcologyCity = [{ directory: 'seed32231-v55-desert-city',
   read: () => import('../../assets/civilization/seed32231-v55-desert-city/review.mjs') }];
 
@@ -61,6 +64,7 @@ function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 27206) return gleamstepEcologyVillage;
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 27193) return gleamstepEcologySnow;
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 32231) return gleamstepEcologyCity;
+  if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === -1247) return gleamstepEcologyWesternTown;
 }
 
 function reservationValue(generator, count) {
@@ -202,6 +206,7 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
   const [, , , regionX, regionZ] = review.scope.site.split(':').map(Number);
   const poses = new Map(review.selection.map(plot => [plot.canonicalId, plot]));
   const { district } = review;
+  const supportedApproaches = review.supportedApproaches && new Set(review.supportedApproaches);
   let index = 0;
   const prepared = await prepareReviewedCombinedSettlementRegion({
     storage, indexedDB, getWorld: () => world, regionX, regionZ, reviewed, verifyWriteAuthority: current,
@@ -214,7 +219,7 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
       if (entry.canonicalId !== review.selection[index]?.canonicalId) return { centers: [] };
       const { origin: [x, y, z], turns } = poses.get(entry.canonicalId);
       const [width, , depth] = entry.placement.dimensions;
-      const hearth = entry.canonicalId.startsWith('r1:');
+      const hearth = supportedApproaches?.has(entry.canonicalId) ?? entry.canonicalId.startsWith('r1:');
       return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
         z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
       supportApproach: hearth, tradeApproach: !hearth, detourApproach: review.detourApproach === true };
