@@ -25,7 +25,7 @@ function routeThroughClearance(from, to, contains) {
   assert.fail('Original workshop clearance does not connect ' + from + ' to ' + to);
 }
 
-export function prepareOriginalDesertWorkshop(blueprint, sourceVersion, createPlacementContract) {
+export function prepareOriginalWorkshop(blueprint, sourceVersion, createPlacementContract) {
   const { envelope, openings, navigation, modules, id, biome } = blueprint;
   assert.deepEqual([envelope.x, envelope.y, envelope.z], [0, 0, 0]);
   const { width, height, depth } = envelope;
@@ -74,7 +74,7 @@ export function prepareOriginalDesertWorkshop(blueprint, sourceVersion, createPl
     ({ asset: JSON.parse(key)[0], numericId: shape.numericId, sourcePack: shape.sourcePack })) };
 }
 
-export function verifyOriginalDesertWorkshop(world, blueprint, { overlay, routes }, plan) {
+export function verifyOriginalWorkshop(world, blueprint, { overlay, routes }, plan) {
   const { at } = housePositions(overlay, plan);
   const rooms = blueprint.spaces.map(({ id, kind, accessNode }) => {
     assert.ok(routes.some(({ from, to }) => from === accessNode || to === accessNode));
