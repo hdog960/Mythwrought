@@ -4,13 +4,15 @@ import test from 'node:test';
 import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connectors.mjs';
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
 import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
 import {traverseRetainedDescent} from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {BLOCK,collides} from '../src/voxel.mjs';
 import {createAetherwildsArrival} from '../src/world-ascension/aetherwilds-arrival.mjs';
-import {VERDANT_AETHERWILDS_GATEWAY_SEED, ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
+import {VERDANT_AETHERWILDS_GATEWAY_SEED, ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED,
+  OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
 const editions=[
   {seed:VERDANT_AETHERWILDS_GATEWAY_SEED,generator:WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
@@ -21,6 +23,10 @@ const editions=[
     previousGenerator:WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,origin:[95,-28,150],
     surface:{x:190,feet:2,z:128},anchor:{x:102,feet:-27,z:150},lengths:[108,108],home:[480.5,24,-445.5],
     expectedArrival:[492.5,23,-437.5],bytes:2000808,report:process.env.ALTERNATE_VERDANT_NATIVE_REPORT},
+  {seed:OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED,generator:WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR,
+    previousGenerator:WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,origin:[137,-28,115],
+    surface:{x:143,feet:1,z:36},anchor:{x:144,feet:-27,z:117},lengths:[105,99],home:[882.5,25,149.5],
+    expectedArrival:[889.5,23,161.5],bytes:1961064,report:process.env.OUTER_VERDANT_NATIVE_REPORT},
 ];
 
 for(const {seed,generator,previousGenerator,origin,surface,anchor,lengths,home,expectedArrival,bytes,report} of editions)

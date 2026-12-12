@@ -104,6 +104,7 @@ export const WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR='mythwroug
 export const WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR='mythwrought-world-ascension-v96';
 export const WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v98';
 export const WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v104';
+export const WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v119';
 export const usesSurveyedAetherwildsRegionalWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR||
@@ -142,6 +143,7 @@ export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSIO
 export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR||
+  generator===WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR||
   isSurveyedAetherwildsGenerator(generator)||isGeneratedReliquaryGenerator(generator);
 export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
   generator===WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR||

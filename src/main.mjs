@@ -328,6 +328,8 @@ function newWorldGeneratorFor(seed){
   if(frontier==='cloudwell-tube')return WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
   if(frontier==='cloudwell-ring')return WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
+  const outerVerdant=regionalAetherwildsGateway('outer-verdant-gateway');
+  if(frontier===null&&outerVerdant.seed===seed)return outerVerdant.generator;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;

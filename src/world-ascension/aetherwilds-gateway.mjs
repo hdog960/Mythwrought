@@ -1,7 +1,8 @@
 import { planBoundGateway } from '../aetherwilds/gateway.mjs';
 import { isGeneratedGatewayGenerator, isSurveyedAetherwildsGenerator,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { networkAirAt } from '../living-underworld/worldwide-network.mjs';
 import { BLOCK, worldKey } from '../voxel.mjs';
@@ -16,6 +17,7 @@ export const GENERATED_AETHERWILDS_GATEWAY_SEED = 27193;
 export const SURVEYED_AETHERWILDS_GATEWAY_SEED = -757;
 export const VERDANT_AETHERWILDS_GATEWAY_SEED = 39092;
 export const ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED = 38612;
+export const OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED = -941;
 const generatedSite = {
   site: Object.freeze({ x: 139, y: -31, z: 123 }), occupied: 279, artifactEligible: true,
   naturalThresholds: true,
@@ -31,6 +33,9 @@ const regionalGateways = new Map([
   ['alternate-verdant-gateway', Object.freeze({ seed: ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED,
     generator: WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
     site: Object.freeze({ x: 95, y: -28, z: 150 }), occupied: 237, artifactEligible: true, naturalThresholds: true })],
+  ['outer-verdant-gateway', Object.freeze({ seed: OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED,
+    generator: WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR,
+    site: Object.freeze({ x: 137, y: -28, z: 115 }), occupied: 242, artifactEligible: true, naturalThresholds: true })],
 ]);
 export const regionalAetherwildsGateway = edition => regionalGateways.get(edition) ?? null;
 // These four exact descriptors come from the pinned Aetherwilds material port.

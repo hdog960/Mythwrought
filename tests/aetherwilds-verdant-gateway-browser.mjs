@@ -71,7 +71,9 @@ try {
     localStorage.setItem(key,save);
   },prior);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4316/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+plan.edition,{waitUntil:'domcontentloaded'});
+  const query=new URLSearchParams('alpha-preview');
+  if(plan.edition)query.set('aetherwilds-qualification',plan.edition);
+  await page.goto(origin+'?'+query,{waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await page.locator('#menu').tap();
   await page.locator('#seedInput').fill(String(seed));

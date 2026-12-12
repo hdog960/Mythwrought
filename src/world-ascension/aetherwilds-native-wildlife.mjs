@@ -4,9 +4,10 @@ import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WI
   WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
 import { ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED,
-  VERDANT_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+  OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED, VERDANT_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
 import { batch4Intent } from '../aetherwilds/native-batch-four.mjs';
@@ -100,6 +101,7 @@ function surveyedAnimal(id, template, home, intent, wings = []) {
 const surveyedMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [315.5, 31, 1224.5], nativeIntent, [1, 2]);
 const verdantMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [353.5, 32, -583.5], nativeIntent, [1, 2]);
 const alternateVerdantMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [480.5, 24, -445.5], nativeIntent, [1, 2]);
+const outerVerdantMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [882.5, 25, 149.5], nativeIntent, [1, 2]);
 const surveyedVerdantAnimals = [surveyedMeadow,
   surveyedAnimal('aw:clover-doe', 'deer', [293.5, 18, 1198.5], batch4Intent),
   surveyedAnimal('aw:thorn-maw', 'ashfang', [298.5, 16, 1185.5], batch2Intent),
@@ -149,6 +151,9 @@ const surveyedRegionalAnimals = new Map([
 
 let seed19Actors;
 function sourceAnimals(seed, generator) {
+  if (seed === OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED &&
+      generator === WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR)
+    return [outerVerdantMeadow];
   if (seed === ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED &&
       generator === WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR)
     return [alternateVerdantMeadow];
@@ -319,6 +324,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
       if (existingId) {
         // A cold reopen stages nearby surveyed bodies through the same owner stream as the arrival.
         const existing = (animal === surveyedMeadow || animal === verdantMeadow || animal === alternateVerdantMeadow ||
+          animal === outerVerdantMeadow ||
           regionalWildlife) && engine.get(existingId);
         if (existing && Math.hypot(player.x - existing.position[0], player.feet - existing.position[1],
           player.z - existing.position[2]) < 24) {

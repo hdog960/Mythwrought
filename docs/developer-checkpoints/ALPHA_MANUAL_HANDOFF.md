@@ -825,3 +825,7 @@ Use seed 27206 with Alpha Preview `frontier-botany=windfold-chain`. Collect Clif
 ## v847 the eight original ancient cutstone materials
 
 In Alpha Preview choose seed 27206 and the original `frontier-structure` ID listed in the native report. Use `frontier-material=windfold-frame` for the Windfold Beam Tenon. Craft and equip a Bound Wedge, stand on the recorded ground, aim at the original signature, and use Mine to recover the fitting. The original terrain stays in place and the exact fitting reopens in inventory offline. [Original structures, ingredients and stances](evidence/2026-12-12/v847-native-ancient-frontier-materials.json) · [Installed replays](evidence/2026-12-12/v847-ancient-frontier-material-stock)
+
+## v850 third Verdant gateway
+
+Create unused seed −941 through New World in Alpha Preview. The original gateway sits at `[137,-28,115]` and both entrances are naturally supported. Claim the Aetherheart, mine three Veil Metal and two Luminal Stone from the listed exposed cells, craft and pair the Lightning Rod, and enter. The original Meadow Glider appears near the Verdant landing. Save the position to reopen the same actor and return rod while offline. [Native routes and supports](evidence/2026-12-12/v850-native-outer-verdant-gateway.json) · [Physical recipe and rod positions](evidence/2026-12-12/v850-native-outer-verdant-plan.json) · [Installed stock playthrough](evidence/2026-12-12/v850-outer-verdant-gateway-stock.json)
