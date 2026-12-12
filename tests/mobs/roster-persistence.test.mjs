@@ -215,3 +215,46 @@ test('owned-pair gestation reserves both parents and cold-recovers exactly one b
   assert.deepEqual(recovered.animals.gestationCheckpoint(),[]);
   assert.equal(tick(recovered,10,()=>assert.fail('Birth repeated')),null);
 });
+
+test('a blocked calf does not monopolize the owned growth retry',()=>{
+  const fixture=runtime();
+  const {base,query,engine}=fixture;
+  const blocked=engine.spawn('cow',[.5,-2,.5],{juvenile:true,scaledJuvenile:true});
+  const clear=engine.spawn('cow',[2.5,-2,.5],{juvenile:true,scaledJuvenile:true});
+  assert.ok(blocked&&clear);
+  assert.ok(base.set(0,-1,0,3));
+  fixture.animals=AnimalInteractions.fromCheckpoint(engine,query,[[blocked,owner.id],[clear,owner.id]],[],[],
+    [[blocked,120000,120000,59800],[clear,120000,120000,59800]]);
+  let saved;
+  let writes=0;
+  for(let i=0;i<6;i++){
+    fixture.animals.advance(.2);
+    fixture.animals.advanceOwnedGrowth(.2,owner,()=>{writes++;saved=serializeRoster(fixture);return true;});
+  }
+  assert.equal(writes,1);
+  const reopened=restoreRoster(saved,query);
+  assert.equal(reopened.engine.get(blocked).scaledJuvenile,true);
+  assert.equal(reopened.animals.careState(blocked).growth,60000);
+  assert.equal(reopened.engine.get(clear).juvenile,false);
+  assert.equal(reopened.animals.isTamed(clear,owner),true);
+});
+
+test('a durable birth saves elapsed gestation for all eligible pairs in the same tick',()=>{
+  const fixture=runtime();
+  const {query,engine}=fixture;
+  const cow=engine.spawn('cow',[.5,-2,.5]);
+  const cowMate=engine.spawn('cow',[.5,-2,1.5]);
+  const horse=engine.spawn('horse',[-1.5,-2,.5]);
+  const horseMate=engine.spawn('horse',[-1.5,-2,-.5]);
+  assert.ok(cow&&cowMate&&horse&&horseMate);
+  fixture.animals=AnimalInteractions.fromCheckpoint(engine,query,
+    [cow,cowMate,horse,horseMate].map(id=>[id,owner.id]),[],[],[],[[cow,cowMate,200],[horse,horseMate,1000]]);
+  fixture.animals.advance(.2);
+  let saved;
+  const child=fixture.animals.advanceGestation(.2,owner,()=>{saved=serializeRoster(fixture);return true;});
+  assert.ok(child);
+  const reopened=restoreRoster(saved,query);
+  assert.deepEqual(reopened.animals.gestationCheckpoint(),[[horse,horseMate,800]]);
+  assert.equal(reopened.animals.isTamed(child,owner),true);
+  assert.equal(serializeRoster(reopened),saved);
+});

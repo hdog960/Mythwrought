@@ -20,6 +20,7 @@ export class AnimalInteractions {
   #mounts = new Map();
   #timeMs = 0;
   #nextGrowthCheck = 0;
+  #lastGrowthAttempt = null;
   #nextBirthCheck = 0;
 
   constructor(engine, world) {
@@ -160,38 +161,47 @@ export class AnimalInteractions {
   }
 
   advanceGestation(seconds,owner,persist) {
+    const elapsed=Math.min(.2,seconds)*1000;
+    let ready;
     for(const [id,record] of this.#gestations){
       const first=this.#engine.get(id),second=this.#engine.get(record.mate);
       if(!this.#fitOwnedParent(first,owner)||!this.#fitOwnedParent(second,owner)||
         distanceTo(first.position,second.position)>2.4)continue;
-      record.remaining=Math.max(0,record.remaining-Math.min(.2,seconds)*1000);
-      if(record.remaining>0||this.#timeMs<this.#nextBirthCheck)continue;
-      this.#nextBirthCheck=this.#timeMs+1000;
-      this.#gestations.delete(id);
-      const child=this.breed(id,record.mate,{owner,saveBirth:persist});
-      if(child)return child;
-      this.#gestations.set(id,record);
-      break;
+      record.remaining=Math.max(0,record.remaining-elapsed);
+      if(record.remaining===0)ready??=id;
     }
-    return null;
+    if(ready===undefined||this.#timeMs<this.#nextBirthCheck)return null;
+
+    // A birth can persist the entire roster. Advance every attended pair first.
+    const record=this.#gestations.get(ready);
+    this.#nextBirthCheck=this.#timeMs+1000;
+    this.#gestations.delete(ready);
+    const child=this.breed(ready,record.mate,{owner,saveBirth:persist});
+    if(!child)this.#gestations.set(ready,record);
+    return child;
   }
 
   advanceOwnedGrowth(seconds,owner,persist) {
     if(!this.#care.size||!eligibleTarget(owner))return;
     const elapsed=Math.min(.2,seconds)*1000;
+    const ready=this.#timeMs>=this.#nextGrowthCheck?[]:null;
     for(const [id,care] of this.#care){
       if(care.graze<=this.#timeMs||care.drink<=this.#timeMs||!this.isTamed(id,owner))continue;
       const mob=this.#engine.get(id);
       if(!mob?.scaledJuvenile||!isAwake(mob)||!mob.grounded||mob.health<=0||
         !this.#world.residentAt(mob.position)||this.#world.environment(mob.position).hazard)continue;
       care.growth=Math.min(CARE_TO_MATURE_MS,(care.growth??0)+elapsed);
-      if(care.growth<CARE_TO_MATURE_MS||this.#timeMs<this.#nextGrowthCheck)continue;
-      this.#nextGrowthCheck=this.#timeMs+1000;
-      const reached=care.growth;
-      care.growth=0;
-      if(!this.#engine.matureJuvenile(id,owner,persist))care.growth=reached;
-      break;
+      if(care.growth===CARE_TO_MATURE_MS)ready?.push(id);
     }
+    if(!ready?.length)return;
+
+    // Keep the same retry budget while giving each ready animal a turn.
+    const id=ready[(ready.indexOf(this.#lastGrowthAttempt)+1)%ready.length];
+    const care=this.#care.get(id);
+    this.#lastGrowthAttempt=id;
+    this.#nextGrowthCheck=this.#timeMs+1000;
+    care.growth=0;
+    if(!this.#engine.matureJuvenile(id,owner,persist))care.growth=CARE_TO_MATURE_MS;
   }
 
   #near(mob, owner, allowOwnedJuvenile = false) {
