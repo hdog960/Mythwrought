@@ -81,6 +81,7 @@ import {mountainV8Storage,mountainV8DatabaseFactory,V8_ACTIVE_KEY,setMountainV8A
 import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} from './mirror.mjs';
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
+import {readWindcutLift} from './veilreach-expansion/windcut-lift.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -4023,6 +4024,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     message('Returned to a safe surface near spawn (prototype void recovery)');
   }
   function jump(){if(!g2Active()&&help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost)jumpQueued=true;}
+  let windcutPrompt=null;
   function move(dt){
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
@@ -4043,7 +4045,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }else{
       ordinaryMotion=true;
       const beforeX=player.x,beforeZ=player.z,beforeFeet=player.feet,wasGrounded=player.onGround;
-      const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt);
+      const lift=!g2CreativeEnabled&&world.base?.celestialFrontierGate?point=>readWindcutLift(world,point):null;
+      const wind=lift?.(player);
+      const prompt=wind&&(Math.abs(player.feet-wind.lower)<.04?'Windcut Updraft · Jump to ascend':
+        Math.abs(player.feet-wind.upper)<.04?'Windcut Updraft · Move toward the arch, or Jump to descend':null);
+      if(prompt&&prompt!==windcutPrompt)message(prompt);
+      windcutPrompt=prompt;
+      const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
       jumpQueued=false;
       const landed=result.landed&&!result.stepped;
       if(landed)

@@ -193,7 +193,9 @@ export function sweptPlayerDisplacement(world,player,toward,maxDistance){
   return [probe.x,probe.feet,probe.z];
 }
 
-export function stepPlayer(world,p,input,dt){
+const windRides=new WeakMap();
+
+export function stepPlayer(world,p,input,dt,readWind=null){
   if(!Number.isFinite(dt)||dt<0)throw Error('Invalid physics delta');
   if(!Number.isFinite(p.x)||!Number.isFinite(p.z)||!Number.isFinite(p.feet))throw Error('Invalid player position');
   const out={stepped:false,landed:false,jumped:false,hitWall:false,ceiling:false};
@@ -204,7 +206,15 @@ export function stepPlayer(world,p,input,dt){
   const frameStart={x:p.x,feet:p.feet,z:p.z};
   const elapsed=Math.min(MAX_FRAME_DT,dt);
   const climbAt=()=>world?.stagedNonblockClimb?.(p)===true;
-  if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
+  const entry=readWind?.(p);
+  let ride=windRides.get(p);
+  if(ride?.world!==world||!entry)ride=null;
+  if(entry&&input.jump&&!climbAt()){
+    const direction=ride?-ride.direction:p.feet>=entry.upper-.4?-1:1;
+    ride={world,direction};
+    windRides.set(p,ride);
+  }else if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
+  if(!ride)windRides.delete(p);
   // dt subdivision limits every physics step: never tunnel through a cube on a slow frame.
   const count=Math.max(1,Math.ceil(elapsed/MAX_PHYSICS_DT));
   const h=elapsed/count;
@@ -232,7 +242,7 @@ export function stepPlayer(world,p,input,dt){
     p.jumpBuffer=Math.max(0,(p.jumpBuffer||0)-h);
     if(swimming){p.jumpBuffer=0;p.coyote=0;}
     let jumpedNow=false;
-    if(!climbing&&!swimming&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
+    if(!ride&&!climbing&&!swimming&&p.jumpBuffer>0&&(p.onGround||p.coyote>0)){
       p.vY=JUMP_VELOCITY;p.onGround=false;p.coyote=0;p.jumpBuffer=0;out.jumped=true;jumpedNow=true;
     }
     // Two-thumb release must stop promptly; gradual build-up is pleasant but
@@ -260,6 +270,12 @@ export function stepPlayer(world,p,input,dt){
     const wetAfter=attached?0:(climbing||p.x!==startX||p.z!==startZ||p.feet!==startFeet
       ?waterImmersion(world,p):immersion);
     const swimAfter=wetAfter>=SWIM_THRESHOLD;
+    const wind=ride&&!attached&&!swimAfter?readWind?.(p):null;
+    if(ride&&!wind){
+      ride=null;
+      windRides.delete(p);
+      if(!attached&&!swimAfter)p.vY=0;
+    }
     if(swimAfter){p.jumpBuffer=0;p.coyote=0;}
     // Don't repeatedly accelerate downward when standing on a stable surface.
     if(attached){
@@ -278,11 +294,24 @@ export function stepPlayer(world,p,input,dt){
       p.vY=Math.max(-4,Math.min(3,p.vY));
       p.vY+=(target-p.vY)*Math.min(1,8*h);
       if(p.onGround&&p.vY<0)p.vY=0;
+    }else if(wind){
+      const remaining=(ride.direction>0?wind.upper:wind.lower)-p.feet;
+      p.vY=ride.direction*Math.max(0,Math.min(8,remaining*ride.direction/h));
+      p.jumpBuffer=0;p.coyote=0;
+      if(p.vY>0)p.onGround=false;
     }else if(p.onGround&&p.vY<=0)p.vY=0;
     else p.vY=Math.max(-28,p.vY-GRAVITY*h);
     if(p.vY!==0){
       const vertical=resolveY(world,p,h);
       out.landed ||=vertical.landed;out.ceiling ||=vertical.ceiling;
+    }
+    if(wind&&ride.direction<0&&p.feet<=wind.lower+.002){
+      if(collides(world,p.x,p.feet-.002,p.z)){
+        out.landed ||= !p.onGround;
+        p.onGround=true;
+      }
+      windRides.delete(p);
+      ride=null;
     }
     if(attached&&p.vY!==0){
       if(climbAt())climbMomentum.set(p,{world,x:p.x,z:p.z,feet:p.feet,vY:p.vY});

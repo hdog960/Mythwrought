@@ -7,6 +7,7 @@ import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 
 const seed=27206;
+const surfaceLaunch=process.argv.includes('--surface-launch');
 const {x,z,floor}=createCelestialFrontierSource(seed).gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
@@ -35,58 +36,83 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created native v53 using the ordinary seed control',report.build);
   await menu();
-  await page.evaluate(([x,feet,z])=>{
-    window.__mythwroughtTest.teleportCave(x,feet,z);
-    window.__mythwroughtTest.setOrientation(0,0);
-  },[x,floor+1,z-9]);
-  const section=runtimeSectionForY(floor+1);
-  const buttress=runtimeMeshKey(Math.floor((x+8)/16),Math.floor(z/16),section);
-  await wait(key=>window.__mythwroughtTest.flightInfo().resident&&
-    document.querySelector('#scene').dataset.veilreachVisibleOwners?.split(';').includes(key),buttress);
-  await page.locator('#closeHelp').click();
-  await page.keyboard.down('w');
-  try{await wait(goal=>window.__mythwroughtTest.m5ObservedPose().z>=goal,z+1);}
-  finally{await page.keyboard.up('w');}
-  const reached=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-  assert.equal(reached.onGround,true);
-  assert.ok(Math.abs(reached.feet-floor-1)<.03);
-  const standingFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
-  await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+16,standingFrame);
-  const openMap=()=>page.locator('#miniMapButton').click();
-  const marker=page.locator('#navLandmarkList option[value="windcut-gate"]');
-  await openMap();
-  assert.equal(await marker.textContent({timeout:10000}),'Windcut Gate');
-  await page.locator('#closeExploration').click();
-  report.landmark='Windcut Gate';
-  const edit=await page.evaluate(()=>{
-    const game=window.__mythwroughtTest;
-    game.setOrientation(Math.PI/2,0);
-    return game.heightTarget().hit;
-  });
-  assert.ok(edit);
-  await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),edit);
-  await page.locator('#dig').click();
-  await wait(cell=>window.__mythwroughtTest.block(...cell)===0,edit);
-  report.edit=edit;
-  report.reached=reached;
-  await menu();
-  if(!await page.locator('#advancedMenu').evaluate(details=>details.open))
-    await page.locator('#advancedMenu summary').click();
-  await page.locator('#save').click();
-  const legacy=()=>page.evaluate(key=>localStorage.getItem(key),oldKey);
-  assert.equal(await legacy(),oldSave);
-  await context.setOffline(true);
-  const response=await page.reload({waitUntil:'domcontentloaded'});
-  assert.ok(response.fromServiceWorker());
-  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
-  assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),edit),0);
-  assert.equal(await legacy(),oldSave);
-  await openMap();
-  assert.equal(await marker.textContent({timeout:10000}),'Windcut Gate');
-  assert.deepEqual(report.errors,[]);
-  report.pass=true;
-  report.offline=true;
-  console.log('Walked through the generated arch, mined its buttress and reopened the edit offline');
+  if(surfaceLaunch){
+    await page.evaluate(([x,z])=>{
+      window.__mythwroughtTest.teleportCave(x,8,z-21,{offsetZ:.3});
+      window.__mythwroughtTest.setOrientation(0,0);
+    },[x,z]);
+    await wait(()=>window.__mythwroughtTest.flightInfo().resident);
+    await page.locator('#closeHelp').click();
+    await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+    await page.locator('#scene').focus();
+    await page.keyboard.press('Space');
+    await wait(()=>window.__mythwroughtTest.m5ObservedPose().feet>=20);
+    const airborne=await page.evaluate(()=>window.__mythwroughtTest.flightInfo());
+    assert.equal(airborne.creativeEnabled,false);
+    assert.equal(airborne.active,false);
+    await page.keyboard.press('Space');
+    await wait(()=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround&&Math.abs(pose.feet-8)<.025;
+    });
+    report.launch={heightReached:airborne.position.y,survival:true,returnedToGround:true};
+    report.pass=true;
+    assert.deepEqual(report.errors,[]);
+    console.log('Stock Survival jump rode the natural lift and returned to the original terrain');
+  }else{
+    await page.evaluate(([x,feet,z])=>{
+      window.__mythwroughtTest.teleportCave(x,feet,z);
+      window.__mythwroughtTest.setOrientation(0,0);
+    },[x,floor+1,z-9]);
+    const section=runtimeSectionForY(floor+1);
+    const buttress=runtimeMeshKey(Math.floor((x+8)/16),Math.floor(z/16),section);
+    await wait(key=>window.__mythwroughtTest.flightInfo().resident&&
+      document.querySelector('#scene').dataset.veilreachVisibleOwners?.split(';').includes(key),buttress);
+    await page.locator('#closeHelp').click();
+    await page.keyboard.down('w');
+    try{await wait(goal=>window.__mythwroughtTest.m5ObservedPose().z>=goal,z+1);}
+    finally{await page.keyboard.up('w');}
+    const reached=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    assert.equal(reached.onGround,true);
+    assert.ok(Math.abs(reached.feet-floor-1)<.03);
+    const standingFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+    await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+16,standingFrame);
+    const openMap=()=>page.locator('#miniMapButton').click();
+    const marker=page.locator('#navLandmarkList option[value="windcut-gate"]');
+    await openMap();
+    assert.equal(await marker.textContent({timeout:10000}),'Windcut Gate');
+    await page.locator('#closeExploration').click();
+    report.landmark='Windcut Gate';
+    const edit=await page.evaluate(()=>{
+      const game=window.__mythwroughtTest;
+      game.setOrientation(Math.PI/2,0);
+      return game.heightTarget().hit;
+    });
+    assert.ok(edit);
+    await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),edit);
+    await page.locator('#dig').click();
+    await wait(cell=>window.__mythwroughtTest.block(...cell)===0,edit);
+    report.edit=edit;
+    report.reached=reached;
+    await menu();
+    if(!await page.locator('#advancedMenu').evaluate(details=>details.open))
+      await page.locator('#advancedMenu summary').click();
+    await page.locator('#save').click();
+    const legacy=()=>page.evaluate(key=>localStorage.getItem(key),oldKey);
+    assert.equal(await legacy(),oldSave);
+    await context.setOffline(true);
+    const response=await page.reload({waitUntil:'domcontentloaded'});
+    assert.ok(response.fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),edit),0);
+    assert.equal(await legacy(),oldSave);
+    await openMap();
+    assert.equal(await marker.textContent({timeout:10000}),'Windcut Gate');
+    assert.deepEqual(report.errors,[]);
+    report.pass=true;
+    report.offline=true;
+    console.log('Walked through the generated arch, mined its buttress and reopened the edit offline');
+  }
 }finally{
   await writeFile(process.env.WINDCUT_REPORT??'/tmp/mythwrought-v513-windcut-browser.json',JSON.stringify(report,null,2)+'\n');
   await browser.close();
