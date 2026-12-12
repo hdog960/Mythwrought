@@ -2,20 +2,25 @@ import {BLOCK,worldKey} from '../voxel.mjs';
 import {UPPER_SECTION_COUNT,runtimeSectionBounds,runtimeSectionForY} from '../world-height.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {disconnectedTreeCells,planFrontierTrees} from './frontier-trees.mjs';
+import {planGleamstepLens} from './gleamstep-lens.mjs';
 import {planNeedlewatchRelay} from './needlewatch-relay.mjs';
 import {planNeedlewalkVault} from './needlewalk-vault.mjs';
 import {openSurveyedCelestialFrontierSource} from './surveyed-source.mjs';
 
 export function openNeedlewatchSource(seed,natural,allowSite){
-  return openNeedlewatchTerrain(seed,natural,allowSite,false);
+  return openNeedlewatchTerrain(seed,natural,allowSite,'needlewatch-v1');
 }
 
 export function openNeedlewatchForestSource(seed,natural,allowSite){
-  return openNeedlewatchTerrain(seed,natural,allowSite,true);
+  return openNeedlewatchTerrain(seed,natural,allowSite,'needlewatch-forest-v1');
 }
 
-function openNeedlewatchTerrain(seed,natural,allowSite,plantTrees){
-  const identity=plantTrees?'needlewatch-forest-v1':'needlewatch-v1';
+export function openGleamstepLensSource(seed,natural,allowSite){
+  return openNeedlewatchTerrain(seed,natural,allowSite,'gleamstep-lens-v1');
+}
+
+function openNeedlewatchTerrain(seed,natural,allowSite,identity){
+  const plantTrees=identity!=='needlewatch-v1',cutLens=identity==='gleamstep-lens-v1';
   const generator='mythwrought-upper-veilreach-frontier-'+identity;
   const sourceVersion='celestial-frontier-'+identity;
   const terrain=openSurveyedCelestialFrontierSource(seed,natural,allowSite,{needlewalk:true});
@@ -36,6 +41,8 @@ function openNeedlewatchTerrain(seed,natural,allowSite,plantTrees){
   for(const cell of vault?.air??[])if(!hidden.has(worldKey(...cell)))put(...cell,BLOCK.AIR);
 
   const get=(x,y,z)=>cells.get(worldKey(x,y,z))??terrain.get(x,y,z);
+  const lens=cutLens?planGleamstepLens({...terrain,get}):null;
+  for(const cell of lens?.cells??[])put(...cell,BLOCK.AIR);
   const trees=plantTrees?planFrontierTrees({...terrain,get}):null;
   const treeCells=new Map();
   for(const tree of trees??[]){
@@ -48,7 +55,8 @@ function openNeedlewatchTerrain(seed,natural,allowSite,plantTrees){
 
   function supportedCells(x,y,z){
     const tree=treeCells.get(worldKey(x,y,z));
-    return tree?disconnectedTreeCells(tree,x,y,z):terrain.supportedCells(x,y,z);
+    const cells=tree?disconnectedTreeCells(tree,x,y,z):terrain.supportedCells(x,y,z);
+    return cells.filter(cell=>get(...cell)!==BLOCK.AIR);
   }
   function sectionMask(cx,cz,cachedOnly=false){
     const key=cx+','+cz;
@@ -83,5 +91,5 @@ function openNeedlewatchTerrain(seed,natural,allowSite,plantTrees){
   }));
   const source=registry.open({kind:'mythwrought-upper-source-profile',version:1,generator,sourceVersion,seed});
   return Object.freeze({...source,gate:terrain.gate,ravine:terrain.ravine,needlewalk:terrain.needlewalk,relay,vault,
-    ...(trees?{trees}:{}),supportedCells,sectionMask});
+    ...(trees?{trees}:{}),...(cutLens?{lens}:{}),supportedCells,sectionMask});
 }

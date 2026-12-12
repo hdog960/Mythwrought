@@ -90,3 +90,11 @@ The stone panel remains sealed in this rehearsal. Canonical trap/disarm, puzzle/
 Bind `readFrontierHabitat` to the original bounded world query and current upper-section residency. The returned habitat supplies content references for flora, creature placements and environmental resources. Shared admission still validates collision, source provenance and non-player terrain before a spawn.
 
 Bind `qualifyGleamstepCrossing` to a single active route attempt in the existing movement and journal owners. Supply contiguous committed poses and a callback which verifies their current world, actor, Survival controls and source revision. Consume only the returned direction and endpoints in the appropriate quest objective. Reusing an old map marker alone cannot authorize a crossing receipt.
+
+## CF-09 · Gleamstep Lens mount and discovery
+
+**Owner** UNI world generation and Navigation. **Status** Requested in the Frontier branch.
+
+Mount `openGleamstepLensSource` only under a fresh world profile. Preserve the two mapped surface updrafts, both exits from the ravine, the existing harvest receipt owner and all earlier source identities. The Lens is inside the surveyed ravine footprint. Its layout omits original rush cells only when the corresponding original support is cut in the new source. Qualify the normal supported-cell edit projection and leave earlier saves pinned to their original terrain.
+
+Use `observeGleamstepLens` from the ordinary exploration map with the current Survival and residency guards. Require the live supported floor, chamber air and roof. Verify both paths back to their native surface exits, unedited marker provenance and offline map/save recovery. The native fixture is `node --test tests/veilreach-expansion-gleamstep-lens.test.mjs`.
