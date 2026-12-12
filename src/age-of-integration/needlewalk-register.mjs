@@ -1,10 +1,12 @@
 import { applyPuzzle, initialPuzzleState } from '../forgotten-depths/puzzles.mjs';
+import { awardNeedlewalkLevel, surveyorsSpiritLevel } from '../age-of-artifice/lr/needlewalk-surveyors-level.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 
 const actorId = 'player:forgotten-depths';
 const puzzleSource = 'dungeon:puzzle:interact';
 const doorSource = 'dungeon:concealed-door:reveal';
+const rewardSource = 'artifice:loot:dungeon-site';
 const panelId = 'concealed-stone';
 
 export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, resident, isCurrent, onOpen }) {
@@ -17,13 +19,22 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
   const native = (...point) => base.naturalAndLandmarkBlock(...point);
   const read = (...point) => resident(point) ? world.get(...point) : null;
   const doorStance = [vault.hiddenDoor[0], vault.hiddenDoor[1], vault.hiddenDoor[2] - 1];
+  const aerie = base.celestialFrontierNeedlewalk;
+  const chamber = vault.rooms.find(room => room.id === vault.reward.source);
+  if (!aerie || !chamber || chamber.role !== 'secret') return null;
+  const [minX, minZ, maxX, maxZ] = chamber.bounds;
+  const relicStance = [aerie.x + Math.floor((minX + maxX) / 2), doorStance[1], aerie.z + Math.floor((minZ + maxZ) / 2)];
+  const award = awardNeedlewalkLevel(base.seed, vault);
+  if (!award) return null;
   const feetOf = body => [Math.floor(body[0]), Math.floor(body[1] + .025), Math.floor(body[2])];
   const pointIs = (a, b) => a.length === b.length && a.every((value, axis) => value === b[axis]);
 
   function validState(raw) {
     try {
       const state = JSON.parse(raw), p = state?.progress;
-      return Object.keys(state).length === 2 && Object.keys(p).length === 5 && p.id === spec.id && p.step === 0 &&
+      return Object.keys(state).length === (state.inventory ? 3 : 2) &&
+        (!state.inventory || state.openDoors.length === 1 && JSON.stringify(state.inventory) === JSON.stringify(award.inventory)) &&
+        Object.keys(p).length === 5 && p.id === spec.id && p.step === 0 &&
         Number.isSafeInteger(p.revision) && p.revision >= 0 && p.dials.length === spec.target.length &&
         p.dials.every(value => Number.isInteger(value) && value >= 0 && value <= 3) &&
         typeof p.solved === 'boolean' && p.solved === pointIs(p.dials, spec.target) &&
@@ -55,13 +66,20 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
       const station = spec.stations[index];
       return { source: puzzleSource, station: station.id, clue: spec.clues[index], body };
     }
-    if (state.openDoors.length || !pointIs(stance, doorStance) || Math.abs(body[1] - doorStance[1]) >= .035 ||
+    if (state.openDoors.length) {
+      if (state.inventory || !pointIs(stance, relicStance) || Math.abs(body[1] - relicStance[1]) >= .035 ||
+          [stance,[stance[0],stance[1]+1,stance[2]]].some(cell=>read(...cell)!==BLOCK.AIR||
+            native(...cell)!==BLOCK.AIR||world.edits?.has(worldKey(...cell)))) return null;
+      return { source: rewardSource, station: chamber.id, item: surveyorsSpiritLevel, body };
+    }
+    if (!pointIs(stance, doorStance) || Math.abs(body[1] - doorStance[1]) >= .035 ||
         vault.hiddenPanel.some(cell => read(...cell) === BLOCK.AIR || read(...cell) !== native(...cell) ||
           world.edits?.has(worldKey(...cell)))) return null;
     return { source: doorSource, station: panelId, body };
   }
 
-  const attemptId = (action, state) => action.source === doorSource ? panelId : spec.id + '/' + (state.progress.revision + 1);
+  const attemptId = (action, state) => action.source === rewardSource ? vault.id + ':' + chamber.id :
+    action.source === doorSource ? panelId : spec.id + '/' + (state.progress.revision + 1);
   function transition(state, operation, readCell) {
     const { source, station, body } = operation;
     if (!Array.isArray(body) || body.length !== 3 || !body.every(Number.isFinite)) return null;
@@ -73,6 +91,12 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
       if (next.state.revision === state.progress.revision) return null;
       return { state: { ...state, progress: next.state },
         outcome: { kind: next.solvedNow ? 'dungeon-puzzle-solved' : 'dungeon-puzzle-progress', station, progress: next.state } };
+    }
+    if (source === rewardSource) {
+      if (station !== chamber.id || state.inventory || !state.progress.solved || !state.openDoors.includes(panelId) ||
+          !pointIs(feetOf(body), relicStance) || Math.abs(body[1] - relicStance[1]) >= .035) return null;
+      return { state: { ...state, inventory: award.inventory },
+        outcome: { kind: 'dungeon-reward-taken', room: chamber.id, awards: award.awards } };
     }
     if (source !== doorSource || station !== panelId || !state.progress.solved || state.openDoors.length ||
         !pointIs(feetOf(body), doorStance) || Math.abs(body[1] - doorStance[1]) >= .035) return null;
@@ -135,6 +159,7 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
   const interaction = () => !pending && current ? observe(current.state) : null;
   return Object.freeze({
     interaction, read: () => current?.state ?? null,
+    level: () => current?.state.inventory?.stock[surveyorsSpiritLevel.id] === 1 ? surveyorsSpiritLevel : null,
     async use() {
       const live = interaction();
       if (!live) return null;

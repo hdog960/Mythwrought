@@ -1458,13 +1458,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(alphaPreview)canvas.parentElement.append(needlewalkRegisterControls);
   needlewalkRegisterAction.onclick=async event=>{
     const owner=needlewalkRegister;
-    if(!owner?.interaction())return;
+    if(!owner)return;
+    if(!owner.interaction()){
+      if(!owner.level()||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround)return;
+      const target=inspectBlockTarget(world,eye(),facing(),selected,player);
+      if(!target.canPlace||!target.adjacent){message('Aim at an open step placement to read its level.');return;}
+      const level=target.adjacent[1],footing=Math.floor(player.feet+.025)-1;
+      const difference=level-footing;
+      message('Placement level '+level+' · '+(difference===0?'even with your footing':
+        Math.abs(difference)+(Math.abs(difference)===1?' block ':' blocks ')+(difference>0?'above':'below')+' your footing'));
+      return;
+    }
     needlewalkRegisterAction.disabled=true;
     try{
       const result=await owner.use();
       if(owner!==needlewalkRegister||!result)return;
       if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
       else if(result.kind==='dungeon-puzzle-solved')message('Wind Register solved');
+      else if(result.kind==='dungeon-reward-taken')message('Surveyor’s Spirit Level recovered');
       else message('Wind Register · '+result.progress.dials.join(' '));
     }catch{if(owner===needlewalkRegister)message('The Wind Register record could not be saved.');}
     finally{needlewalkRegisterAction.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
@@ -2052,9 +2063,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const action=needlewalkRegister?.interaction();
-    needlewalkRegisterControls.hidden=!action;
+    const level=action||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround?null:needlewalkRegister?.level();
+    needlewalkRegisterControls.hidden=!action&&!level;
     if(action){
-      const label=action.clue?'Turn '+action.station+' dial · '+action.clue:'Open concealed stone panel';
+      const label=action.clue?'Turn '+action.station+' dial · '+action.clue:
+        action.item?'Take '+action.item.name:'Open concealed stone panel';
+      if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
+    }else if(level){
+      const label='Read '+level.name;
       if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
     }
   }

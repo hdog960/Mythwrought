@@ -663,3 +663,7 @@ The original Needlewalk counterweight triggers the shared Dungeon spike-floor be
 ## v590 Garden-Court treatment
 
 Installed Survival took an actual seven-point Goblin hit and recovered the seven missing points through the staffed Garden-Court treatment action. The neighboring cell offered no treatment, and full health issued no second receipt. The health aggregate, healer and librarian workdays, and ordinary save reopened byte-for-byte offline with nineteen original residents and fourteen commissioned buildings. [Original treatment evidence](evidence/2026-12-12/v590-garden-court-authored-treatment.json) · [Integrated treatment and cold restore](evidence/2026-12-12/v590-garden-court-treatment-combined-browser.json)
+
+## v600 Needlewalk Surveyor’s Spirit Level
+
+Installed Survival solved the original Wind Register, opened the concealed panel and collected the original Surveyor’s Spirit Level at the false-sounding chamber. Its contextual action read a real planned placement one block above the player’s footing. Going cold offline recovered the open panel, the single artifact and all eight exact receipts. [Native shared loot receipt and refusals](evidence/2026-12-12/v600-needlewalk-level-native-receipts.json) · [Installed reward, measurement and cold replay](evidence/2026-12-12/v600-needlewalk-level-browser.json)

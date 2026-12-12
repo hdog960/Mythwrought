@@ -50,6 +50,7 @@ const vaultArg=process.argv.find(argument=>argument.startsWith('--needlewalk-vau
 const vault=vaultArg!==undefined;
 const verifyVaultTrap=vault&&process.argv.includes('--vault-trap');
 const verifyVaultRegister=vault&&process.argv.includes('--vault-register');
+const verifyVaultRelic=verifyVaultRegister&&process.argv.includes('--vault-relic');
 const relay=vault||relayArg!==undefined;
 const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewalk='));
 const needlewalk=relay||needlewalkArg!==undefined;
@@ -731,6 +732,29 @@ try{
           assert.ok(secret.onGround&&!secret.creative);
           report.register.secret=secret;
           report.register.record=bytes;
+          if(verifyVaultRelic){
+            report.stage='take the original Surveyor’s Spirit Level and read a real placement';
+            const name='Surveyor’s Spirit Level',itemId='veilreach:artifact:surveyors-spirit-level';
+            const take=page.getByRole('button',{name:'Take '+name,exact:true});
+            await take.tap();
+            await wait(id=>window.__mythwroughtTest.needlewalkRegisterState()?.inventory?.stock[id]===1,itemId);
+            await take.waitFor({state:'hidden'});
+            const actual=await readVaultRecord();
+            const receipt=JSON.parse(actual).receipts.at(-1);
+            assert.equal(receipt.request.source,'artifice:loot:dungeon-site');
+            assert.deepEqual(JSON.parse(receipt.outcome).awards,[{itemId,quantity:1}]);
+            await page.evaluate(([px,py,pz])=>window.__mythwroughtTest.aimAtStagedPoint(px,py,pz),
+              [secret.x,Math.floor(secret.feet)-.4,secret.z+1.4]);
+            await wait(()=>document.querySelector('#scene').dataset.canPlace==='true');
+            await page.getByRole('button',{name:'Read '+name,exact:true}).tap();
+            const measurement=await wait(()=>{const status=document.querySelector('#status')?.textContent;
+              return status?.startsWith('Placement level ')?status:null;}).then(handle=>handle.jsonValue());
+            assert.equal(await readVaultRecord(),actual);
+            report.register.record=actual;
+            report.relic={itemId,receipt,measurement};
+            // The measurement button retains keyboard focus until the player returns to the scene.
+            await page.evaluate(()=>document.activeElement?.blur());
+          }
         }
         await walk('z',z+.45,Math.PI);
         await walk('x',x+.55,Math.PI/2);
@@ -787,6 +811,11 @@ try{
       await wait(()=>window.__mythwroughtTest.needlewalkRegisterState()?.openDoors.includes('concealed-stone'));
       assert.ok((await page.evaluate(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),source.vault.hiddenPanel)));
       report.register.exactColdReceipts=true;
+      if(verifyVaultRelic){
+        assert.equal(await page.evaluate(id=>window.__mythwroughtTest.needlewalkRegisterState().inventory.stock[id],
+          report.relic.itemId),1);
+        report.relic.exactColdInventory=true;
+      }
     }
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
