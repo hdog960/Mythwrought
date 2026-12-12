@@ -63,7 +63,8 @@ const housing = await inspectSavedVillageStage(bundle.paved, async world => {
         .find(([x, feet, z]) => !reservedStanding.has([x, feet, z].join(',')) &&
           traverseRetainedDescent(world, [{ x, feet, z }]).ok);
       if (standing) reservedStanding.add(standing.join(','));
-      return { room: cell.room, anchor, variant, ...(standing ? { standing } : {}) };
+      return { room: cell.room, anchor, variant, ...(village ? { rotation: mounted.rotation } : {}),
+        ...(standing ? { standing } : {}) };
     });
     if (checkRoutes && beds.length) {
       const routes = traceOriginalHearthRoutes(world, original, positions, beds.flatMap(bed => bed.standing ? [bed.standing] : []), doors);

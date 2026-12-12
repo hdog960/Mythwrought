@@ -423,6 +423,9 @@ assert.ok(!oasisRedwash || placementIdentities && (surveyedVillage?.layout === '
   'The surveyed Redwash counter requires the typed desert village receipt');
 const surveyedSunshale = surveyedTownLife || oasisSunshale;
 const surveyedRedwash = surveyedTownLife || oasisRedwash;
+const surveyedVillageResidents = process.argv.includes('--surveyed-village-residents');
+assert.ok(!surveyedVillageResidents || surveyedGeneratedVillage && placementIdentities,
+  'Village population requires the exact generated desert village placement and paving.');
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
 const cityResidenceArg = process.argv.find(arg => arg.startsWith('--city-residence='));
 const cityResidence = Boolean(cityResidenceArg);
@@ -3048,6 +3051,56 @@ try {
     return { itemId, entry, panel, feedback, review, read };
   }
 
+  async function verifyVillageResidents(page) {
+    const { desertVillageHomes } = await import('../assets/civilization/seed27206-v55-desert-village/residents.mjs');
+    const ids = desertVillageHomes.map(({ id }) => id);
+    const { id, route } = desertVillageHomes[0];
+    const home = route.at(-1);
+    const visit = target => target.evaluate(([x, feet, z]) => {
+      window.__mythwroughtTest.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x),
+        offsetZ: z - Math.floor(z) });
+    }, route[0]);
+    const read = target => target.evaluate(() => window.__mythwroughtTest.desertCityResidents?.() ?? []);
+    await visit(page);
+    const moving = await page.waitForFunction(({ id, home }) => {
+      const citizen = window.__mythwroughtTest.desertCityResidents?.().find(row => row.id === id);
+      const position = citizen?.actor?.position;
+      return citizen?.actor?.grounded && citizen.intent === 'walk-to-home-door' &&
+        Math.hypot(position[0] - home[0], position[2] - home[2]) > 1 ? citizen : null;
+    }, { id, home }, { timeout: 55000 }).then(handle => handle.jsonValue());
+    const registered = (await read(page)).map(({ id, registrationRevision, placementRevision }) =>
+      ({ id, registrationRevision, placementRevision }));
+    assert.deepEqual(registered.map(row => row.id).sort(), ids.toSorted());
+    assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === 1));
+    const awake = await page.evaluate(() => window.__mythwroughtTest.mobStatus().counts.awake);
+    assert.ok(awake > 0 && awake <= DEFAULT_ACTIVE_MOBS);
+
+    await page.locator('#menu').tap();
+    const saved = (await read(page)).find(row => row.id === id);
+    assert.ok(saved?.actor?.grounded);
+    await page.locator('#advancedMenu summary').tap();
+    await page.locator('#save').tap({ timeout: 65000 });
+    assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+    const readSavedWorkday = () => setup.evaluate(id => window.fixture.readDesertResidentWorkday(id), id);
+    const savedWorkday = await readSavedWorkday();
+    assert.deepEqual(JSON.parse(JSON.parse(savedWorkday).payload).movement.position, saved.actor.position);
+    await page.close();
+
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    await visit(reopened);
+    const restored = await reopened.waitForFunction(id => {
+      const row = window.__mythwroughtTest.desertCityResidents?.().find(row => row.id === id);
+      return row?.restored && row.actor?.grounded ? row : null;
+    }, id, { timeout: 40000 }).then(handle => handle.jsonValue());
+    assert.equal(restored.registrationRevision, saved.registrationRevision);
+    assert.equal(restored.placementRevision, saved.placementRevision);
+    assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - saved.actor.position[axis])) < 1.5);
+    assert.equal(await readSavedWorkday(), savedWorkday);
+    assert.deepEqual((await read(reopened)).map(row => row.id).sort(), ids.toSorted());
+    return { reopened, proof: { registered, awake, moving, saved, restored, exactColdWorkday: true } };
+  }
+
   async function verifyRedwashMap(page, point, { itemId, entry, panel, feedback, review, read }) {
     const label = 'Redwash Provision House';
     assert.deepEqual(await readCivicLandmark(page, 'redwash'), []);
@@ -4389,7 +4442,7 @@ try {
       ['r2:temple:desert:small:03', 'r2:butcher:desert:small:01'].includes(id));
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
-    else if (surveyedRedwash || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
+    else if (surveyedRedwash || surveyedVillageResidents || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
     else if (surveyedSnowInnkeeper) entrances = entrances.filter(({ id }) => id === 'r1:tavern:snow:small:001');
     else if (surveyedMountainVillage && !mountainVisuals) entrances = entrances.filter(({ id }) => id === 'r1:bathhouse:mountain:small:001');
     else if (surveyedWoodland && !woodlandVisuals) entrances = entrances.filter(({ id }) => id ===
@@ -4446,7 +4499,7 @@ try {
     assert.equal(cold.witness, false);
     assert.equal(cold.ordinaryPrimary, 'ordinary-seed sentinel');
     const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge, hearthVillage, relocatedInnkeeper;
+    let sunshale, redwash, destruction, cinnabar, townIdentity, cinnabarQuest, bridge, hearthVillage, relocatedInnkeeper, residents;
     if (placementIdentities) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary(undefined, false)), { ok: false, state: 'busy' });
@@ -4488,6 +4541,11 @@ try {
         const result = await verifySunshaleWorkday(currentPage, { ...workday, placementRevision: primaryReceipt.revision });
         currentPage = result.reopened;
         sunshale = result.workday;
+      }
+      if (surveyedVillageResidents) {
+        const result = await verifyVillageResidents(currentPage);
+        currentPage = result.reopened;
+        residents = result.proof;
       }
       if (surveyedRedwash) {
         const { readRedwashWorkday } = await import('../src/civilization/redwash-citizen.mjs');
@@ -4574,7 +4632,8 @@ try {
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,
         foreignStageRefused: true } } : {}),
       ...(placementIdentities ? { primaryPlacementIdentities: { recordedPlacements, foreignPoseRefused: true,
-        exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}), ...(redwash ? { redwash } : {}) }, null, 2));
+        exactLegacyRetry: true } } : {}), ...(sunshale ? { sunshale } : {}), ...(redwash ? { redwash } : {}),
+      ...(residents ? { residents } : {}) }, null, 2));
   } else if (woodland) {
     await first.close();
     const active = await openApp();

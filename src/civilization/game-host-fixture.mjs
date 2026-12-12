@@ -228,6 +228,15 @@ export async function mountCivGameFixture({ storage, indexedDB, locks, hostname,
       const originalSunshale = slot === 19 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
       const primaryPlacement = placements.find(receipt => receipt.request.source === 'civ:placement');
       let connectDesertCityResidents = null, connectDesertCityPublicanCounter = null;
+      if (slot === 27206 && primaryPlacement && saves.isCurrent()) {
+        const { desertVillageRoadReference, openReviewedDesertVillageResidents } = await import('./desert-village-residents.mjs');
+        const road = await readCommittedReceipt(databaseFactory, slot, generator, desertVillageRoadReference);
+        if (road?.ok && road.replayed && saves.isCurrent()) {
+          connectDesertCityResidents = world => openReviewedDesertVillageResidents({ indexedDB: databaseFactory,
+            storage: worldStorage, getWorld: () => world, isCurrent: saves.isCurrent },
+          { placement: primaryPlacement, paving: road.receipt }).catch(() => []);
+        }
+      }
       if (slot === -88 && generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR && primaryPlacement && saves.isCurrent()) {
         const { openDesertCityResidents, openDesertCityPublicanCounter, readDesertCityBathhouseLandmark, readDesertCityHomes,
           saffroncupCommuteReference } = await import('./desert-city-resident.mjs');

@@ -35,13 +35,16 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
   if (!authority) return null;
   const currentPorts = { ...ports, isCurrent: authority.current };
-  const [desert, snow, readAnimalShelter] = await Promise.all([
+  const [desert, snow, readAnimalShelter, residents] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
     openIcetrailAnimalShelter(currentPorts).catch(() => null),
+    world.seed === 27206 ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
+      openReviewedDesertVillageResidents({ ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) },
+        authority.receipts)).catch(() => []) : [],
   ]);
-  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter)) return null;
-  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? [])],
+  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
+  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter, readAnimalShelter };
 }
 
