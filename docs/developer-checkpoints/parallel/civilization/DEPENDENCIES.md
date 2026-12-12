@@ -98,6 +98,8 @@ The receiving patches apply to canonical v570 `10d7c5117017cc677ab956ae142a0842c
 
 Apply both patches in a disposable receiving checkout, use a unique local cache release and regenerate the manifest with `node scripts/ci/build-stage-cache-manifest.mjs`. Set `MW_TOWN_ORIGIN` to the local offline-capable app server and run `node tests/civ-eastern-saffroncup-workday-rehearsal-browser.mjs --east` with Playwright and Chromium available. The runtime patch only adds cache asset paths. UNI owns the release change and canonical adoption.
 
+Canonical v587 now owns the original Eastern publican schedule and staffed access. The incremental commerce patch applies on exact v587 `198166132aa4863b6c178f83994f4f00481fe534`. It uses the existing Adventure trade owner and original Saffroncup terms, plus the current counter witness and the publican’s saved completed-cycle count. The separate v570 commerce rehearsal verified two purchases, one sale and exact cold recovery. [v587 commerce patch](v587-eastern-saffroncup-commerce-runtime.patch) · [Buy, sell and offline recovery](v570-civ-eastern-saffroncup-commerce-rehearsal-offline.json)
+
 ## Garden-Court treatment on the ordinary world health owner
 
 The Garden-Court clinic now exposes a treatment capability pinned to its original staffed examination floor. The existing `createPlayerTreatment` adapter handles validation, durable treatment, recovery and duplicate refusal. The new receiving patch includes the reviewed clinic actor and applies to exact v566 `26fd260182353e3c8d0128199944c1823a944fcb`. UNI can supply its current world health transaction scope, actor ID and patient presence check through `createTemperateTreatment`. Route `civ:garden-court-aid` through the existing owner’s guarded commit and refresh the current health projection after a successful treatment. The browser probe uses an isolated patient record alongside the original stock town. [Runtime patch](v566-garden-court-treatment-runtime.patch) · [Browser probe](v566-garden-court-treatment-probe.patch) · [Cold receipt evidence](v566-civ-garden-court-treatment-rehearsal-offline.json)
@@ -109,6 +111,8 @@ Canonical v581 already includes the reviewed healer and librarian. Its increment
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
+
+The exact catalogue also has 15 small city walls across the five biomes. All 15 have original foundations and two declared openings. Each requires an original physical gate assembly record before the same planner can qualify its clearance and entrances. [Small-wall source inventory](v55-original-small-wall-source-survey.json)
 
 ## Reproduce focused evidence
 

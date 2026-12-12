@@ -1,0 +1,122 @@
+diff --git a/src/civilization/desert-city-resident.mjs b/src/civilization/desert-city-resident.mjs
+index 9a1a2f0a0..f2cfb2c1a 100644
+--- a/src/civilization/desert-city-resident.mjs
++++ b/src/civilization/desert-city-resident.mjs
+@@ -24,7 +24,7 @@ const reference = villagePlacementReceiptReference(scope, digest);
+ export const saffroncupCommuteReference = villagePlacementReceiptReference(scope, saffroncupCommute.pavedStageSha256, 'road');
+ const workRoad = villagePlacementReceiptRoute(saffroncupCommuteReference);
+ export const saffroncupLedgerWorkdaySuffix = ':saffroncup-ledger-publican';
+-const saffroncupTradeTerms = Object.freeze({
++export const saffroncupTradeTerms = Object.freeze({
+   itemId: 'artifice:material:dry-twig',
+   currencyRef: 'adventure:coin',
+   currencyLabel: 'coins',
+@@ -40,13 +40,13 @@ const saffroncupTradeTerms = Object.freeze({
+   regionBps: 10000,
+   rarityBps: 10000,
+   conditionBps: 10000,
+-  productionFunding: Object.freeze({
+-    recipeId: 'artifice:recipe:splitwood-slat',
+-    revision: 'adventure:ad7:saffroncup-v1',
+-    fundRef: 'civ:saffroncup:production-treasury',
+-    treasury: 50,
+-    units: 50,
+-  }),
++});
++const saffroncupCityProduction = Object.freeze({
++  recipeId: 'artifice:recipe:splitwood-slat',
++  revision: 'adventure:ad7:saffroncup-v1',
++  fundRef: 'civ:saffroncup:production-treasury',
++  treasury: 50,
++  units: 50,
+ });
+ const existingGenerations = new Map([
+   ['citizen:desert-city:-88:-3:-1:medium-011-bedroom-west', 'civ-desert-city-resident-bedroom-west'],
+@@ -283,7 +283,8 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
+     if (!access) return null;
+     // The counter verifies both signed city receipts, the original ledger,
+     // the grounded publican and the player's exact public stance.
+-    const terms = { ...saffroncupTradeTerms, merchantId: access.canonicalId, placementVersion: access.sourceVersion };
++    const terms = { ...saffroncupTradeTerms, productionFunding: saffroncupCityProduction,
++      merchantId: access.canonicalId, placementVersion: access.sourceVersion };
+     const admitted = await economy.adoptSharedMerchantOffer({ ...commercePorts, terms, placementReference: reference });
+     if (!admitted.ok || !current()) return null;
+     commerce = await economy.openSharedMerchantCommerce(commercePorts);
+diff --git a/src/civilization/reviewed-eastern-town-publican.mjs b/src/civilization/reviewed-eastern-town-publican.mjs
+index bec4bd470..6cb1d35c6 100644
+--- a/src/civilization/reviewed-eastern-town-publican.mjs
++++ b/src/civilization/reviewed-eastern-town-publican.mjs
+@@ -1,14 +1,17 @@
+ import { review } from '../../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs';
+ import { easternDesertTownHomes as townHomes } from '../../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs';
+ import { tavernWorkday as tavern } from '../../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs';
++import { adoptSharedMerchantOffer, openSharedMerchantCommerce } from '../age-of-integration/private-roster-adoption.mjs';
+ import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
+ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+ import { createWorldQuery } from '../mobs/world-query.mjs';
+ import { BLOCK } from '../voxel.mjs';
+ import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
++import { saffroncupTradeTerms } from './desert-city-resident.mjs';
+ import { observeGroundedService } from './grounded-service-visit.mjs';
+ import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+ import { openReviewedSettlementResidents } from './reviewed-settlement-residents.mjs';
++import { combinedVillagePlacementScope } from './service-placement.mjs';
+
+ const label = 'Saffroncup Shade Tavern';
+ const workplace = tavern.residentId + ':saffroncup-ledger';
+@@ -17,7 +20,7 @@ const samePoint = (a, b) => a.every((value, axis) => value === b[axis]);
+ const shifts = [tavern.route.slice(1), tavern.route.slice(0, -1).reverse()];
+ const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
+
+-export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }, receipts) {
++export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, canTrade, isCurrent }, receipts) {
+   const world = getWorld();
+   const { scope, placementSha256, pavedStageSha256 } = review;
+   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
+@@ -76,5 +79,32 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
+     const [cx, cy, cz] = tavern.counter;
+     return Math.abs(y - cy) <= .025 && Math.hypot(x - cx, z - cz) <= .2 ? publicFloor() : null;
+   }
+-  return { citizens, readPublican, observe };
++  if (!nativeTavern) return { citizens, readPublican, observe };
++  const merchantId = tavern.tavern.canonicalId;
++  const terms = { ...saffroncupTradeTerms, merchantId, placementVersion: tavern.tavern.sourceVersion };
++  function readCounter() {
++    if (canTrade?.() !== true) return null;
++    const access = observe();
++    return access ? { ...access, canonicalId: merchantId } : null;
++  }
++  const merchant = { indexedDB, scope: combinedVillagePlacementScope(scope), seed: scope.seed, isCurrent: current,
++    readCounter, readSupplyCycle: () => readPublican()?.completedCycles ?? null };
++  let commerce = await openSharedMerchantCommerce(merchant).catch(() => null), opening;
++  if (!current()) return null;
++
++  async function openCommerce() {
++    if (!readCounter()) return null;
++    if (commerce) return commerce;
++    opening ??= admit().finally(() => { opening = null; });
++    return opening;
++  }
++  async function admit() {
++    const result = await adoptSharedMerchantOffer({ ...merchant, terms, placementReference });
++    if (!result.ok || !current()) return null;
++    commerce = await openSharedMerchantCommerce(merchant);
++    return current() ? commerce : null;
++  }
++
++  return { citizens, readPublican, observe, label, get commerce() { return commerce; }, openCommerce,
++    isTradeAvailable: () => (commerce?.isAvailable() ?? Boolean(readCounter())) };
+ }
+diff --git a/src/civilization/town-citizens.mjs b/src/civilization/town-citizens.mjs
+index 165dc6553..29ae88623 100644
+--- a/src/civilization/town-citizens.mjs
++++ b/src/civilization/town-citizens.mjs
+@@ -59,7 +59,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
+   ]);
+   const residents = [...(housing?.citizens ?? []), ...(school?.citizens ?? [])];
+   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
+-  const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
++  const commerce = easternTown ? housing : world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
+     ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
+       openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
+         ? desert.readStaffedCounter(ports.readCitizen) : null,
