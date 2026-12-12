@@ -16,6 +16,8 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
+import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 
 const harborsArg=process.argv.find(argument=>argument.startsWith('--harbors-underquay='));
 const harbors=harborsArg!==undefined;
@@ -47,6 +49,7 @@ const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
+const firstAscent=surveyed&&process.argv.includes('--first-ascent');
 const hollow=hollowArg!==undefined;
 const seed=harbors?Number(harborsArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
@@ -658,53 +661,113 @@ try{
       const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
       await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
     };
-    if(surveyedMapOnly){
-      for(const point of [windcut,...ravineVents])await placeAt(point,0);
-    }else{
+    if(firstAscent){
+      const journal=page.getByRole('button',{name:'Adventure Journal',exact:true});
+      const firstAscentRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The First Ascent'})});
+      const closeJournal=()=>page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).click();
+      const scope=[GAMEPLAY_DB,GAMEPLAY_STORE,V8_ACTIVE_KEY,V8_STORAGE_PREFIX,
+        JSON.stringify(['world:'+seed,generator,'adventure:windcut-first-ascent'])];
+      const readRecord=([name,store,activeKey,storagePrefix,key,revision])=>new Promise((resolve,reject)=>{
+        const request=indexedDB.open((localStorage.getItem(activeKey)==='1'?storagePrefix:'')+name);
+        request.onerror=()=>reject(request.error);
+        request.onsuccess=()=>{
+          const db=request.result;
+          if(!db.objectStoreNames.contains(store)){db.close();resolve(null);return;}
+          const read=db.transaction(store,'readonly').objectStore(store).get(key);
+          read.onerror=()=>{db.close();reject(read.error);};
+          read.onsuccess=()=>{
+            db.close();
+            const record=read.result?JSON.parse(read.result):null;
+            resolve(record?.revision===revision?read.result:null);
+          };
+        };
+      });
+      const recordAt=async revision=>(await wait(readRecord,[...scope,revision],60000)).jsonValue();
+      const closer=page.locator('#closeHelp');
+      if(await closer.isVisible())await closer.click();
+      await journal.click({timeout:30000});
+      await page.getByRole('button',{name:'Begin The First Ascent',exact:true}).click();
+      await firstAscentRow.getByText('active',{exact:true}).waitFor();
+      await recordAt(1);
+      await closeJournal();
       await placeAt(windcut,0);
+      await recordAt(2);
+      report.firstAscent={launch:await pose()};
       await ascend(windcut);
-      await jump();
-      await awaitLanding(windcut);
-      report.windcutLanded=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-      console.log('Windcut touch ascent and descent passed');
-      report.gleamstepCrossings=[];
-      for(const [index,from] of ravineVents.entries()){
-        const to=ravineVents[1-index],direction=index===0?1:-1;
-        await placeAt(from,index===0?0:Math.PI);
-        await ascend(from);
-        await page.keyboard.down('w');
-        try{await page.waitForFunction(({z,direction})=>direction*(window.__mythwroughtTest.m5ObservedPose().z-z)>=-.18,
-          {z:to.z,direction},{timeout:120000});}
-        finally{await page.keyboard.up('w');}
-        const crossing=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-        assert.equal(crossing.creative,false);
-        const witness={from,to,crossing};
-        report.gleamstepCrossings.push(witness);
-        assert.ok(Math.hypot(crossing.x-to.x,crossing.z-to.z)<.32&&crossing.feet>floor+.75);
-        await page.keyboard.press('Space');
-        try{await awaitLanding(to);}
-        finally{
-          witness.lastPose=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+      await walk('z',gate.z+.48,0);
+      await recordAt(3);
+      report.firstAscent.sill=await pose();
+      assert.ok(report.firstAscent.sill.onGround&&!report.firstAscent.sill.creative);
+      await journal.click();
+      await page.getByRole('button',{name:'Complete The First Ascent',exact:true}).click();
+      await firstAscentRow.getByText('completed',{exact:true}).waitFor();
+      const settled=await recordAt(4);
+      report.firstAscent.receipts=JSON.parse(settled).receipts.map(({claim,outcome})=>[claim,JSON.parse(outcome)]);
+      assert.deepEqual(report.firstAscent.receipts.map(([claim])=>claim),[
+        'discovery:quest:frontier-survey-first-ascent','windcut-updraft','windcut-gate','discovery:quest:frontier-survey-first-ascent:complete']);
+      await closeJournal();
+      await context.setOffline(true);
+      assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+      await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+      await journal.waitFor({state:'visible',timeout:30000});
+      if(await closer.isVisible())await closer.click();
+      await journal.click();
+      await firstAscentRow.getByText('completed',{exact:true}).waitFor();
+      assert.equal(await recordAt(4),settled);
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+      assert.deepEqual(report.errors,[]);
+      report.offline=true;
+      report.pass=true;
+      console.log('Completed the original First Ascent in stock Survival and reopened the same four receipts offline');
+    }else{
+      if(surveyedMapOnly){
+        for(const point of [windcut,...ravineVents])await placeAt(point,0);
+      }else{
+        await placeAt(windcut,0);
+        await ascend(windcut);
+        await jump();
+        await awaitLanding(windcut);
+        report.windcutLanded=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+        console.log('Windcut touch ascent and descent passed');
+        report.gleamstepCrossings=[];
+        for(const [index,from] of ravineVents.entries()){
+          const to=ravineVents[1-index],direction=index===0?1:-1;
+          await placeAt(from,index===0?0:Math.PI);
+          await ascend(from);
+          await page.keyboard.down('w');
+          try{await page.waitForFunction(({z,direction})=>direction*(window.__mythwroughtTest.m5ObservedPose().z-z)>=-.18,
+            {z:to.z,direction},{timeout:120000});}
+          finally{await page.keyboard.up('w');}
+          const crossing=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+          assert.equal(crossing.creative,false);
+          const witness={from,to,crossing};
+          report.gleamstepCrossings.push(witness);
+          assert.ok(Math.hypot(crossing.x-to.x,crossing.z-to.z)<.32&&crossing.feet>floor+.75);
+          await page.keyboard.press('Space');
+          try{await awaitLanding(to);}
+          finally{
+            witness.lastPose=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+          }
+          console.log('Gleamstep direction',direction,'passed');
         }
-        console.log('Gleamstep direction',direction,'passed');
       }
+      await context.setOffline(true);
+      const response=await page.reload({waitUntil:'domcontentloaded'});
+      assert.ok(response.fromServiceWorker());
+      await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+      await page.locator('#miniMapButton').click();
+      for(const id of ['windcut-updraft','gleamstep-north-updraft','gleamstep-south-updraft']){
+        const option=page.locator('#navLandmarkList option[value="'+id+'"]');
+        assert.ok(await option.textContent({timeout:10000}));
+      }
+      assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+      assert.deepEqual(report.errors,[]);
+      report.routes={windcut,gleamstep:ravineVents};
+      report.offline=true;
+      report.pass=true;
+      console.log(surveyedMapOnly?'All three surveyed surface markers recovered offline':
+        'Surveyed Windcut and both Gleamstep directions passed and all surface markers recovered offline');
     }
-    await context.setOffline(true);
-    const response=await page.reload({waitUntil:'domcontentloaded'});
-    assert.ok(response.fromServiceWorker());
-    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
-    await page.locator('#miniMapButton').click();
-    for(const id of ['windcut-updraft','gleamstep-north-updraft','gleamstep-south-updraft']){
-      const option=page.locator('#navLandmarkList option[value="'+id+'"]');
-      assert.ok(await option.textContent({timeout:10000}));
-    }
-    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
-    assert.deepEqual(report.errors,[]);
-    report.routes={windcut,gleamstep:ravineVents};
-    report.offline=true;
-    report.pass=true;
-    console.log(surveyedMapOnly?'All three surveyed surface markers recovered offline':
-      'Surveyed Windcut and both Gleamstep directions passed and all surface markers recovered offline');
   }else if(updraftMap&&gleamstep){
     const marker=page.locator('#navLandmarkList option[value="gleamstep-north-updraft"]');
     const from=gleamstepVent(source.ravine,-1);

@@ -1,5 +1,5 @@
 import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnderworldGenerator,isFullUnderworldGenerator,
-  isGeneratedDungeonGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
+  isGeneratedDungeonGenerator,isSurveyedFrontierGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
@@ -2070,6 +2070,49 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const observedInstitutions=new Set();
   let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null,closeStockCinnabar=null;
   let stockTemple=null;
+  let windcutAdventureWorld=null,windcutAdventure=null,windcutJournal=null,windcutMount=null;
+  function updateWindcutAdventure(){
+    const currentWorld=world;
+    if(windcutAdventureWorld!==currentWorld){
+      windcutJournal?.dispose();windcutJournal=null;
+      windcutAdventure?.dispose();windcutAdventure=null;
+      windcutAdventureWorld=currentWorld;
+      windcutMount=null;
+    }
+    const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&
+      !g2CreativeEnabled&&!g2Active()&&!nativeDimension&&mobWriter?.isCurrent()===true;
+    const profile=currentWorld.base?.generationProfile;
+    if(!windcutMount&&!windcutAdventure&&isCurrent()&&isSurveyedFrontierGenerator(profile?.generator)&&
+       Number.isSafeInteger(currentWorld.base?.celestialFrontierGate?.launch)){
+      const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+      const readPlayer=()=>isCurrent()&&help.hidden&&!exploration.isOpen()?player:null;
+      const mount=Promise.all([import('./age-of-integration/first-ascent-quest.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!isCurrent())return;
+        const owner=await adventure.openFirstAscent({indexedDB:databaseFactory,world:currentWorld,readPlayer,resident,isCurrent});
+        if(!owner)return;
+        if(world!==currentWorld){owner.dispose();return;}
+        windcutAdventure=owner;
+        const {id,name}=adventure.firstAscentQuest;
+        windcutJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,
+          pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure,questId:id,questName:name,
+          trackingHint:'Follow the survey crew from the lower Windcut launch.',
+          trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Windcut survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{
+        if(windcutMount===mount&&result!==false)windcutMount=null;
+      });
+      windcutMount=mount;
+    }
+    const owner=windcutAdventure;
+    if(owner&&help.hidden&&!exploration.isOpen())void Promise.resolve(owner.advance()).catch(()=>{});
+  }
+  window.addEventListener('pagehide',()=>{windcutJournal?.dispose();windcutAdventure?.dispose();},{once:true});
+
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
     if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
@@ -4286,7 +4329,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(mountForgottenDepths)updateDungeonDiscovery(now);
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
-      if(frame%12===0&&(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine))exploration.observeFrontier();
+      if(frame%12===0){
+        if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine)exploration.observeFrontier();
+        updateWindcutAdventure();
+      }
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
         if(!g2CreativeEnabled)exploration.observeUnderworldLanding();

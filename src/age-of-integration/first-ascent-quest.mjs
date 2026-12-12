@@ -1,0 +1,141 @@
+import { buildAdventureJournal } from '../age-of-discovery/discovery-journal.mjs';
+import { applyQuestReceipt, confirmQuestCompletion, questCompletionPlan, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
+import { worldKey } from '../voxel.mjs';
+import { openGameplayTransactions } from './gameplay-transactions.mjs';
+import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
+import { observeWindcutGate } from '../veilreach-expansion/windcut-gate.mjs';
+import { observeFrontierUpdraft, windcutVent } from '../veilreach-expansion/windcut-lift.mjs';
+
+const definition = frontierSurveyQuests[0];
+const actorId = 'player:veilreach';
+const generation = 'adventure:windcut-first-ascent';
+const initial = JSON.stringify({ run:null });
+const accepted = 'adventure:quest:accept';
+const completed = 'adventure:quest:complete';
+const orderedSources = [accepted, ...definition.stages.map(([objective])=>objective.kind), completed];
+const claims = [definition.id, ...definition.stages.map(([objective])=>objective.sourceRef), definition.id+':complete'];
+const comparable = value=>JSON.stringify(value);
+
+export const firstAscentQuest = Object.freeze({ id:definition.id, name:definition.name });
+
+export async function openFirstAscent({ indexedDB, world, readPlayer, resident, isCurrent }) {
+  const base=world.base??world;
+  const profile=base.generationProfile, gate=base.celestialFrontierGate;
+  const terrainVersion=base.upperSourceProfile?.sourceVersion;
+  if(!gate||!Number.isSafeInteger(gate.launch)||!profile?.generator||!terrainVersion||!isCurrent())return null;
+  const vent=windcutVent(gate);
+  const scope={worldId:'world:'+base.seed,profileId:profile.generator,generation};
+  const actorScope={...scope,actorId};
+  const sites=[{id:claims[1],point:[Math.floor(vent.x),gate.launch,Math.floor(vent.z)]},
+    {id:claims[2],point:[gate.x,gate.floor+1,gate.z]}];
+
+  function witnessed(step){
+    const pose=isCurrent()?readPlayer():null;
+    if(!pose)return null;
+    if(step===1)return observeFrontierUpdraft(world,pose,resident);
+    const point=observeWindcutGate(world,pose,(x,y,z)=>{
+      const cell=[x,y,z];
+      return resident(...cell)&&!world.edits?.has(worldKey(...cell))&&
+        !world.pack3Runtime?.get?.(cell)&&!world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
+    });
+    return point?{id:sites[1].id,point}:null;
+  }
+
+  function sourceRevision(step){
+    return step>0&&step<orderedSources.length-1?terrainVersion+':'+claims[step]:String(definition.version);
+  }
+
+  function validateState(raw){
+    const state=JSON.parse(raw);
+    if(raw===initial)return true;
+    const run=state.run;
+    return Object.keys(state).length===1&&run?.attempt===1&&
+      Object.entries(actorScope).every(([key,value])=>run.scope?.[key]===value)&&
+      validateQuestRun(definition,run);
+  }
+
+  function evidenceFor(step, run, live) {
+    if(step===0)return {quest:definition.id};
+    if(step===orderedSources.length-1)return run?.status==='ready'?questCompletionPlan(definition,run):null;
+    if(run?.status!=='active'||run.stage!==step-1)return null;
+    return live?witnessed(step):sites[step-1];
+  }
+
+  function settle(step, request, before, live) {
+    const evidence=evidenceFor(step,before,live);
+    if(!evidence||request.actorId!==actorId||request.source!==orderedSources[step]||
+      request.attemptId!==claims[step]||request.expectedRevision!==step||
+      request.sourceRevision!==sourceRevision(step)||request.evidence!==comparable(evidence))return null;
+    let run;
+    if(step===0){
+      if(before)return null;
+      const history={completed:[],acceptedAfterRevision:1};
+      run=startQuest(definition,actorScope,1,history,proof=>proof===history);
+    }else if(step===orderedSources.length-1){
+      const receipt={claim:claims[step],receiptRevision:step+1};
+      run=confirmQuestCompletion(definition,before,receipt,proof=>proof===receipt).run;
+    }else{
+      if(comparable(evidence)!==comparable(sites[step-1]))return null;
+      const objective=definition.stages[step-1][0];
+      const event={scope:actorScope,id:evidence.id,kind:objective.kind,sourceRef:evidence.id,quantity:1,revision:step+1};
+      const result=applyQuestReceipt(definition,before,event,proof=>proof===event);
+      if(!result.ok)return null;
+      run=result.run;
+    }
+    return { claim:claims[step],state:comparable({run}),outcome:comparable(evidence) };
+  }
+
+  let projected=null, revision=0, busy=false;
+  const context=()=>({...actorScope,mode:'survival',active:isCurrent(),writable:isCurrent()});
+  const owner=await openGameplayTransactions({indexedDB,scope,readContext:context,
+    canInitialize:isCurrent,initialState:initial,validateState,
+    plan:(request,before)=>settle(request.expectedRevision,request,JSON.parse(before).run,true)});
+  async function refresh(){
+    const snapshot=await owner.snapshot();
+    if(!snapshot.ok)return false;
+    const {state,receipts}=JSON.parse(snapshot.raw);
+    if(receipts.length>orderedSources.length)return false;
+    let run=null;
+    for(const [step,receipt] of receipts.entries()){
+      const resolution=settle(step,receipt.request,run,false);
+      if(!resolution||receipt.revision!==step+1||receipt.claim!==resolution.claim||receipt.outcome!==resolution.outcome)return false;
+      run=JSON.parse(resolution.state).run;
+    }
+    if(state!==comparable({run}))return false;
+    projected=run;
+    revision=receipts.length;
+    return true;
+  }
+  try{
+    const read=await owner.read();
+    if(!read.ok&&read.reason==='missing-profile')await owner.initialize();
+    if(!await refresh())throw Error('Windcut survey records could not be recovered');
+  }catch(error){owner.close();throw error;}
+
+  async function commit(step){
+    if(busy||step!==revision||!isCurrent())return false;
+    busy=true;
+    try{
+      const evidence=evidenceFor(step,projected,true);
+      if(!evidence)return false;
+      const request={actorId,source:orderedSources[step],sourceRevision:sourceRevision(step),
+        attemptId:claims[step],expectedRevision:step,evidence:comparable(evidence)};
+      let result;
+      try{result=await owner.commit(request);}catch{result=await owner.recover(request);}
+      return await refresh()&&result.ok;
+    }finally{busy=false;}
+  }
+
+  return Object.freeze({
+    status:()=>projected?.status??'available',
+    nextLandmark:()=>sites[projected?.stage??0].id,
+    accept:()=>commit(0),
+    advance:()=>projected?.status==='active'?commit(revision):false,
+    complete:()=>commit(orderedSources.length-1),
+    readJournal(filter){
+      const rows=projected?[{definition,run:projected}]:[];
+      return buildAdventureJournal(actorScope,rows,row=>row===rows[0],filter);
+    },
+    dispose:owner.close,
+  });
+}
