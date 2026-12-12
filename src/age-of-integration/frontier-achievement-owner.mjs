@@ -11,16 +11,21 @@ const gatheringGeneration = 'frontier-survival-v1';
 const mineralAward = 'veilreach:achievement:weathered-seams';
 const treeAward = 'veilreach:achievement:green-return';
 const treeGeneration = 'frontier-tree-renewal';
+const dungeonActor = 'player:forgotten-depths';
 const questSources = new Map([
   ['discovery:quest:frontier-survey-return-route', 'adventure:gleamstep-return-route'],
   ['discovery:quest:frontier-survey-needlewatch-level', 'adventure:needlewatch-level'],
 ]);
 const gatheringKinds = new Set(['native-mineral-recovered', 'frontier-mineral-acquired', 'frontier-plant-harvest-verified']);
+const dungeonKinds = ['dungeon-puzzle-inspected-verified', 'dungeon-reward-inspected-verified'];
+const isDungeonAward = ({ requires }) => requires.length === dungeonKinds.length &&
+  requires.every(({ kind }, index) => kind === dungeonKinds[index]);
 const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAchievements]
   .filter(({ requires }) => requires.every(({ kind }) => gatheringKinds.has(kind)))
   .map(({ id }) => [id, id === mineralAward ? 'minerals' : 'resources']));
 const definitions = [...frontierAchievements, ...frontierProgressAchievements]
-  .filter(({ id, requires }) => id === treeAward || gatheringAwards.has(id) || questSources.has(requires[0].source));
+  .filter(definition => definition.id === treeAward || gatheringAwards.has(definition.id) ||
+    questSources.has(definition.requires[0].source) || isDungeonAward(definition));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
 
 function gatheringReference(definition, field, rows) {
@@ -40,10 +45,12 @@ function gatheringReference(definition, field, rows) {
 function sourceRevision(reference) {
   const gathered = reference.minerals ?? reference.resources;
   if (reference.trees) return reference.sourceGeneration + ':' + reference.trees.map(row => row.renewedAt).join('.');
+  if (reference.dungeonId) return reference.sourceGeneration + ':' + reference.puzzle.revision + '.' + reference.reward.revision;
   return reference.sourceGeneration + ':' + (gathered ? gathered.map(row => row.revision).join('.') : reference.revision);
 }
 
-export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources }) {
+export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources,
+  readDungeonSettlement }) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
@@ -71,6 +78,20 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       requirements: trees.map(({ id }) => treeGeneration + ':' + id) };
   }
 
+  function dungeonReference(definition, sourceGeneration, dungeonId, puzzle, reward) {
+    const plan = base.celestialFrontierDungeon;
+    const [puzzleNeed, rewardNeed] = definition.requires;
+    if (!plan || sourceGeneration !== base.upperSourceProfile?.sourceVersion || dungeonId !== plan.id ||
+        puzzleNeed.source !== plan.puzzle.id || rewardNeed.source !== plan.reward.item ||
+        !Number.isSafeInteger(puzzle?.revision) || puzzle.revision < 1 ||
+        puzzle.claim !== plan.puzzle.id + '/' + puzzle.revision ||
+        !Number.isSafeInteger(reward?.revision) || reward.revision <= puzzle.revision + 1 ||
+        reward.claim !== plan.id + ':' + plan.reward.room) return null;
+    return { sourceGeneration, dungeonId, puzzle: { revision: puzzle.revision, claim: puzzle.claim },
+      reward: { revision: reward.revision, claim: reward.claim },
+      requirements: [puzzle, reward].map(row => sourceGeneration + ':' + row.revision) };
+  }
+
   function proposal(definition) {
     const source = definition.requires[0].source;
     const field = gatheringAwards.get(definition.id);
@@ -83,6 +104,11 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
     } else if (definition.id === treeAward) {
       const evidence = base.frontierTreeRenewalEvidence?.();
       reference = treeReference(definition, evidence?.sourceVersion, evidence?.renewals);
+    } else if (isDungeonAward(definition)) {
+      const evidence = readDungeonSettlement?.(), ownerScope = evidence?.scope;
+      if (ownerScope?.worldId !== scope.worldId || ownerScope.profileId !== profileId || ownerScope.actorId !== dungeonActor)
+        return null;
+      reference = dungeonReference(definition, ownerScope.generation, evidence.dungeonId, evidence.puzzle, evidence.reward);
     } else {
       reference = questReference(definition, readQuestSettlement?.(source));
     }
@@ -131,6 +157,7 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
       const field = gatheringAwards.get(definition.id);
       const canonical = field ? gatheringReference(definition, field, saved?.[field]) :
         definition.id === treeAward ? treeReference(definition, saved?.sourceVersion, saved?.trees) :
+          isDungeonAward(definition) ? dungeonReference(definition, saved?.sourceGeneration, saved?.dungeonId, saved?.puzzle, saved?.reward) :
           questReference(definition, { ...saved, scope: { ...actorScope, generation: saved?.sourceGeneration } });
       if (receipt.claim !== definition.id || receipt.revision !== index + 1 ||
           JSON.stringify(saved) !== JSON.stringify(canonical) ||

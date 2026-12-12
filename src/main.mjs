@@ -2740,8 +2740,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }).catch(()=>{});
     }
     const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
+    const readDungeonSettlement=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.settlementEvidence?.():null;
     if(!frontierAchievementMount&&!frontierAchievementOwner&&isCurrent()&&
-       (returnAdventure?.status()==='completed'||readResources()?.events.length||
+       (returnAdventure?.status()==='completed'||readResources()?.events.length||readDungeonSettlement()||
         currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
       const readQuestSettlement=id=>{
         for(const chapter of [returnAdventure,settlesNeedleAdventure]){
@@ -2752,7 +2753,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       };
       const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
         if(!isCurrent())return;
-        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources});
+        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources,readDungeonSettlement});
         if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierAchievementOwner=owner;
       }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { extname, resolve } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { GAME_RELEASE } from '../src/app-update.mjs';
 import { worldSlotKey } from '../src/seeds.mjs';
 
@@ -43,7 +43,7 @@ const server = createServer(async (request, response) => {
   const directory = resolve(deployed ? process.cwd() : previous);
   const relative = ['/', '/_old-redirected-shell'].includes(url.pathname) ? 'index.html' : url.pathname.slice(1);
   const file = resolve(directory, relative);
-  if (!file.startsWith(directory + '/')) return response.writeHead(404).end();
+  if (!file.startsWith(directory + sep)) return response.writeHead(404).end();
   try {
     const bytes = await readFile(file);
     response.writeHead(200, { 'Content-Type': mime[extname(file)] ?? 'application/octet-stream', 'Cache-Control': 'no-store' });
@@ -54,7 +54,7 @@ const server = createServer(async (request, response) => {
 });
 await new Promise(ready => server.listen(0, '127.0.0.1', ready));
 const origin = 'http://127.0.0.1:' + server.address().port;
-const browser = await webkit.launch();
+const browser = await webkit.launch({ executablePath: process.env.WEBKIT_EXECUTABLE_PATH || undefined });
 const context = await browser.newContext({ viewport: { width: 956, height: 440 }, hasTouch: true, isMobile: true });
 const page = await context.newPage();
 const cacheName = release => 'mythwrought-m5-shell-' + release;
@@ -173,6 +173,9 @@ try {
     realLegacyRedirects: legacy, legacyNavigationError: failedNavigation, authenticatedRecoveryWithoutReinstall: true,
     newCache: corrected, authenticationWasNativeNavigation: true, verifiedCanonicalUpdateAction: true,
     indexedDBAndWorldSaveExact: true, exactOfflineLaunch: true }, null, 2));
+} catch (error) {
+  console.error('Recovery status', await page.locator('#recoveryStatus').textContent({ timeout: 1500 }).catch(() => null));
+  throw error;
 } finally {
   await browser.close();
   await new Promise(closed => server.close(closed));

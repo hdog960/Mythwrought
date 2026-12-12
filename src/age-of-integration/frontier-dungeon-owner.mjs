@@ -162,14 +162,23 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
     if (!saved.ok || !isCurrent()) return false;
     const aggregate = JSON.parse(saved.raw);
     let state = initial;
-    for (const { request, claim, outcome } of aggregate.receipts) {
+    let puzzleReceipt = null, rewardReceipt = null;
+    for (const { request, claim, outcome, revision } of aggregate.receipts) {
       const action = requestAction(request), applied = transition(state, action, native);
       if (!applied || request.actorId !== actorId || request.sourceRevision !== profile.sourceVersion ||
           request.attemptId !== claim || claim !== operationId(action, state) || JSON.stringify(applied.outcome) !== outcome) return false;
+      if (applied.outcome.kind === 'dungeon-puzzle-solved') puzzleReceipt = Object.freeze({ revision, claim });
+      if (applied.outcome.kind === 'dungeon-reward-taken') rewardReceipt = Object.freeze({ revision, claim });
       state = applied.state;
     }
     if (JSON.stringify(state) !== aggregate.state) return false;
-    current = { state, revision: saved.revision };
+    const evidence = puzzleReceipt && rewardReceipt ? Object.freeze({
+      scope: Object.freeze({ ...scope, actorId }),
+      dungeonId: plan.id,
+      puzzle: puzzleReceipt,
+      reward: rewardReceipt,
+    }) : null;
+    current = { state, revision: saved.revision, evidence };
     const removals = plan.projectDoors(state.openDoors);
     if (removals.length) onOpen(removals);
     return true;
@@ -189,6 +198,7 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
   const interaction = () => current && !pending ? actionAt(current.state) : null;
   return Object.freeze({
     interaction, read: () => current?.state ?? null,
+    settlementEvidence: () => isCurrent() ? current?.evidence ?? null : null,
     async use() {
       const action = interaction();
       if (!action) return null;
