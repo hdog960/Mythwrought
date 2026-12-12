@@ -107,7 +107,8 @@ import {needlebeakMoltPerch,surveyedFrontierFauna} from './veilreach-expansion/m
 import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
 import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
-import {frontierFieldVial,meadowDewResource,observeFrontierAtmosphere} from './veilreach-expansion/frontier-field-vial.mjs';
+import {frontierFieldVial,lightDustMarker,meadowDewResource,observeFrontierAtmosphere,
+  observeLightDustSurveyPoint} from './veilreach-expansion/frontier-field-vial.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -1858,6 +1859,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
   let frontierEquippedTool=null,frontierMoltAction=null,frontierWindReaderAction=null,frontierAtmosphereAction=null;
+  let frontierMarkerAction=null;
   const frontierToolButtons=new Map();
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
@@ -1866,6 +1868,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frontierMoltAction?.remove();frontierMoltAction=null;
     frontierWindReaderAction?.remove();frontierWindReaderAction=null;
     frontierAtmosphereAction?.actions.remove();frontierAtmosphereAction=null;
+    frontierMarkerAction?.actions.remove();frontierMarkerAction=null;
     frontierRenewalCheck=0;
   }
   function showFrontierInventory(owner){
@@ -1884,6 +1887,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
        nativeDimension||g2CreativeEnabled)return null;
     const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
     return observeFrontierWindReading(world,player,resident);
+  }
+  function readLightDustMarker(owner){
+    if(frontierHarvest!==owner||frontierEquippedTool!==lightDustMarker.id||!owner?.inventory().stock[lightDustMarker.id]||
+       !help.hidden||exploration.isOpen()||document.hidden||graphicsLost||nativeDimension||g2CreativeEnabled||
+       storageReadOnly||g2Active())return null;
+    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    const mark=observeLightDustSurveyPoint(world,player,resident);
+    const action=mark&&exploration.readTrailMark(mark);
+    return action?{mark,action}:null;
   }
   function updateFrontierHarvest(){
     const generator=world.base?.generationProfile?.generator;
@@ -1941,6 +1953,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const equipment=[];
           if(next.base?.celestialFrontierBotany)equipment.push([boundWedgeTool,'Bound Wedge']);
           if(owner.supportsFieldVial)equipment.push([frontierFieldVial.id,frontierFieldVial.name]);
+          if(owner.supportsLightDustMarker)equipment.push([lightDustMarker.id,lightDustMarker.name]);
           for(const [id,label] of equipment){
             const button=document.createElement('button');
             button.type='button';
@@ -2014,6 +2027,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             canvas.parentElement.append(actions);
             frontierAtmosphereAction={actions,collect};
           }
+          if(owner.supportsLightDustMarker){
+            const actions=document.createElement('div'),use=document.createElement('button');
+            actions.className='world-context-actions';
+            actions.hidden=true;
+            use.type='button';
+            use.className='action';
+            use.onclick=()=>{
+              const observation=readLightDustMarker(owner);
+              if(!observation)return;
+              const {mark,action}=observation;
+              if(exploration.changeTrailMark(mark,action))
+                message(action==='remove'?'Light dust mark removed':'Light dust mark saved on the exploration map');
+            };
+            actions.append(use);
+            canvas.parentElement.append(actions);
+            frontierMarkerAction={actions,use};
+          }
           showFrontierInventory(owner);
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
@@ -2027,6 +2057,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(sample){
         const label=sample.resourceId===meadowDewResource?'Collect dawn dew':'Collect '+sample.item.name;
         if(collect.textContent!==label)collect.textContent=label;
+      }
+    }
+    if(frontierMarkerAction){
+      const {actions,use}=frontierMarkerAction;
+      const mark=readLightDustMarker(owner);
+      actions.hidden=!mark;
+      if(mark){
+        const label=mark.action==='remove'?'Remove survey mark':'Mark survey point';
+        if(use.textContent!==label)use.textContent=label;
       }
     }
     const now=performance.now();

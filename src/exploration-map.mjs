@@ -379,6 +379,18 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
   window.addEventListener('pagehide',flushAll);
   return {
     isOpen:()=>!overlay.hidden,
+    readTrailMark({id,x,z}){
+      syncSeed();
+      if(!overlay.hidden||nav.navigator.readOnly||!map.has(x,z))return null;
+      return nav.navigator.visiblePins().some(pin=>pin.id===id)?'remove':'mark';
+    },
+    changeTrailMark(mark,action){
+      syncSeed();
+      if(!overlay.hidden||nav.navigator.readOnly||!map.has(mark.x,mark.z)||!flushAll())return false;
+      const changed=action==='remove'?nav.navigator.unpin(mark.id):nav.navigator.pin(mark);
+      if(changed)needsPaint=true;
+      return changed;
+    },
     tick(now){
       syncSeed();
       const player=pose(),world=getWorld();

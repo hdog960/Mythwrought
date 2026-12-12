@@ -817,3 +817,7 @@ Use seed 27206 and the Alpha Preview `frontier-scenario` parameter with one of t
 ## v843 original wildlife, cavern, and dungeon watches
 
 Use seed 27206 and the Alpha Preview `frontier-scenario` parameter with `springhare-dusk`, `harbor-shadow-circuit`, `runnel-gauge-check`, `keeper-last-lamp` or `keel-shift-tally`. Open the watch at the original island anchor during the listed hours. Watch the Springhare move on the saddle around sunset, follow the supported Underquay passage, solve the original Runnel reference, recover the Keeper’s relic through the concealed panel, or reach the Shipping Table by the stern stair. Frontier watches in the Adventure Journal recovers the exact original recognition offline. [Native anchors and approaches](evidence/2026-12-12/v843-native-final-frontier-watch-sites.json) · [Installed replays](evidence/2026-12-12/v843-final-frontier-watch-stock)
+
+## v845 original Light Dust Marker
+
+Use seed 27206 with Alpha Preview `frontier-botany=windfold-chain`. Collect Cliff Light Dust with the equipped Field Vial, then make Stone Grit and Lichen Mordant from the original flint and Windcut lichen. Craft and equip Light Dust Marker. At the listed Windfold survey point choose Mark survey point. Remove the gold waypoint on site or from the stock map marker list, including offline. [Original ingredient and survey positions](evidence/2026-12-12/v845-native-light-dust-marker.json) · [Installed offline use](evidence/2026-12-12/v845-windfold-light-dust-stock.json)

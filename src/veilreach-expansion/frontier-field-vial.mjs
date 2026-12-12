@@ -2,11 +2,16 @@ import { collides } from '../voxel.mjs';
 import { frontierFieldBindings, frontierFieldRecipes } from './frontier-field-recipes.mjs';
 import { aerialFrontierMaterials, observeAerialFrontierMaterial, sampleAerialFrontierMaterial } from './frontier-rare-materials.mjs';
 import { worldGeneratorForArchipelagoBotany } from './frontier-botany-catalog.mjs';
+import { observeExpeditionIsland } from './frontier-expedition-quests.mjs';
 import { WINDFOLD_FRAME_GENERATOR } from './frontier-structure-catalog.mjs';
 
 export const frontierFieldVialRecipe = frontierFieldRecipes.find(recipe => recipe.id === 'artifice:recipe:frontier-field-vial');
 export const frontierFieldVial = Object.freeze({
   id: frontierFieldVialRecipe.outputs[0].itemId, name: 'Field Vial', stackMax: 1,
+});
+export const lightDustMarkerRecipe = frontierFieldRecipes.find(recipe => recipe.id === 'artifice:recipe:frontier-light-dust-marker');
+export const lightDustMarker = Object.freeze({
+  id: lightDustMarkerRecipe.outputs[0].itemId, name: 'Light Dust Marker', stackMax: 1,
 });
 export const meadowDewResource = 'veilreach:resource:meadow-dawn-dew';
 export const frontierAtmosphereBindings = Object.freeze(aerialFrontierMaterials.map(({ id, name, reliefs }) => {
@@ -30,6 +35,17 @@ function atmosphereSource(world) {
 }
 
 export const hasFrontierFieldVial = world => Boolean(atmosphereSource(world));
+
+export function observeLightDustSurveyPoint(world, player, residentAt) {
+  const source = atmosphereSource(world);
+  if (source?.archipelago.id !== 'windfold-chain') return null;
+  const surveyed = observeExpeditionIsland(source, world, player, residentAt);
+  if (!surveyed) return null;
+  const island = surveyed.id.slice('veilreach:island:'.length);
+  const title = island.split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
+  return { id: 'light-dust-' + island, x: surveyed.point[0] + .5, z: surveyed.point[2] + .5,
+    label: 'Light Dust · ' + title };
+}
 
 export function frontierAtmosphereItems(world) {
   const source = atmosphereSource(world);

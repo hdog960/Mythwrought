@@ -6,7 +6,7 @@ import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { WINDFOLD_FRAME_GENERATOR } from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
-import { frontierAtmosphereBindings } from '../src/veilreach-expansion/frontier-field-vial.mjs';
+import { frontierAtmosphereBindings, lightDustMarker, lightDustMarkerRecipe } from '../src/veilreach-expansion/frontier-field-vial.mjs';
 import { SKY_DAY_MS } from '../src/world-clock.mjs';
 
 const native = JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
@@ -17,10 +17,12 @@ const dew = process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.en
 const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
 const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
 const samples = atmosphericPlan?.results.filter(row => row.layout === layout);
+const markPlan = process.env.FRONTIER_LIGHT_DUST_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_LIGHT_DUST_PLAN, 'utf8')) : null;
 const generator = samples?.[0]?.generator ?? WINDFOLD_FRAME_GENERATOR;
 if (dew) assert.deepEqual([dew.seed, dew.generator], [seed, WINDFOLD_FRAME_GENERATOR]);
 if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
   'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
+if (markPlan) assert.ok(layout === 'windfold-chain' && markPlan.generator === generator && markPlan.lichen.length >= 2);
 const slot = { key: worldSlotKey(179), save: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
@@ -298,6 +300,86 @@ async function verifyAtmosphere() {
     digest: exact.map(raw => createHash('sha256').update(raw).digest('hex')) });
 }
 
+async function verifyLightDustMarker() {
+  const vial = await craftFieldVial();
+  harvestRevision = vial.craft.revision;
+  // Use two different original lichen patches and the original flint exposure.
+  for (const witness of [shards[0], ...markPlan.lichen.slice(0, 2)]) await gather(witness);
+  const dust = samples.find(({ id }) => id === 'veilreach:resource:cliff-light-dust');
+  await place(dust.cells[0].stance);
+  await selectSky('#skySetNight');
+  await page.clock.fastForward(dust.phaseMs);
+  await page.getByRole('button', { name: 'Collect Cliff Light Dust', exact: true }).tap();
+  const sample = await receipt(gathering, row => row.request.source === 'harvest:foraging:cliff-light-dust');
+  const site = markPlan.surveyPoints[0];
+  await place(site.stance);
+  const inventory = page.locator('#frontierInventory'), advanced = page.locator('#advancedMenu');
+  const openInventory = async () => {
+    await menu();
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  };
+  report.stage = 'craft the original marker from live survey materials';
+  await openInventory();
+  await inventory.getByText('1 × Cliff Light Dust', { exact: true }).waitFor();
+  for (const [name, id] of [
+    ['Stone Grit','artifice:recipe:stone-grit'], ['Lichen Mordant','artifice:recipe:frontier-lichen-dye'],
+    [lightDustMarker.name,lightDustMarkerRecipe.id],
+  ]) {
+    report.stage = 'craft ' + name + ' from the exact live ingredients';
+    await inventory.getByRole('button', { name: 'Craft ' + name, exact: true }).tap();
+    await inventory.getByText('Crafted ' + name + '.', { exact: true }).waitFor();
+    await receipt(gathering, row => row.request.source === id);
+  }
+  const craft = await receipt(gathering, row => row.request.source === lightDustMarkerRecipe.id);
+  const { ingredients, outputs } = JSON.parse(craft.outcome);
+  assert.deepEqual(ingredients, lightDustMarkerRecipe.ingredients);
+  assert.deepEqual(outputs, [{ itemId: lightDustMarker.id, quantity: 1 }]);
+  await closeHelp();
+  const tool = page.getByRole('button', { name: 'Mark survey point', exact: true });
+  await place(site.stance);
+  assert.equal(await tool.isVisible(), false);
+  await openInventory();
+  await inventory.getByRole('button', { name: 'Equip Light Dust Marker', exact: true }).tap();
+  await closeHelp();
+  await place(dust.cells[0].stance);
+  assert.equal(await tool.isVisible(), false);
+  await place(site.stance);
+  const terrainKey = V8_STORAGE_PREFIX + worldSlotKey(seed), navKey = V8_STORAGE_PREFIX + 'mythwrought-navigation00-v1-' + seed;
+  const local = key => page.evaluate(key => localStorage.getItem(key), key);
+  const terrain = await local(terrainKey), inventoryBytes = await read(gathering);
+  report.stage = 'mark the original survey point in the stock exploration map';
+  await tool.tap();
+  await page.getByRole('button', { name: 'Remove survey mark', exact: true }).waitFor();
+  const nav = await local(navKey);
+  const { id, label } = site.mark;
+  assert.deepEqual(JSON.parse(nav).pins, [site.mark]);
+  assert.equal(await local(terrainKey), terrain);
+
+  report.stage = 'recover and remove the same mark offline';
+  await context.setOffline(true);
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await active();
+  assert.equal(await local(navKey), nav);
+  assert.equal(await read(gathering), inventoryBytes);
+  await page.locator('#miniMapButton').tap();
+  const markers = page.locator('#navMarkerList');
+  assert.equal(await markers.locator('option[value="' + id + '"]').textContent(), label);
+  await markers.selectOption(id);
+  await page.locator('#navMarkerRemove').tap();
+  assert.deepEqual(JSON.parse(await local(navKey)).pins, []);
+  assert.equal(await local(terrainKey), terrain);
+  await page.locator('#closeExploration').tap();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await active();
+  assert.deepEqual(JSON.parse(await local(navKey)).pins, []);
+  assert.equal(await read(gathering), inventoryBytes);
+  assert.equal(await page.evaluate(key => localStorage.getItem(key), slot.key), slot.save);
+  assert.deepEqual(report.errors, []);
+  Object.assign(report, { stage: 'complete', pass: true, craft, vial: vial.craft, sample, mark: site.mark,
+    unequippedRefused: true, outsideSurveyRefused: true, exactOfflineRecovery: true, stockRemoval: true,
+    terrainBytesExact: true, digest: createHash('sha256').update(inventoryBytes).digest('hex') });
+}
+
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
@@ -318,7 +400,8 @@ try {
   await active();
   await wait(() => Boolean(navigator.serviceWorker.controller));
   report.build = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  if (samples) await verifyAtmosphere();
+  if (markPlan) await verifyLightDustMarker();
+  else if (samples) await verifyAtmosphere();
   else if (dew) await verifyDew();
   else await verifyFrame();
 } catch (error) {

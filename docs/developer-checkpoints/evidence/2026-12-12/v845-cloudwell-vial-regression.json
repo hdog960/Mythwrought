@@ -1,0 +1,71 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-cloudwell-ring",
+  "ancientCell": [
+    612,
+    144,
+    514
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-light-dust-rc3",
+  "pass": true,
+  "layout": "cloudwell-ring",
+  "craft": {
+    "revision": 10,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-field-vial",
+      "attemptId": "699f8041-fa79-4042-a71b-4a042dfe3662",
+      "expectedRevision": 9,
+      "sourceRevision": "9",
+      "evidence": "{\"elapsedTicks\":23,\"worldRevision\":7,\"pose\":[278.5,165.00099625,529.5]}"
+    },
+    "claim": "craft:699f8041-fa79-4042-a71b-4a042dfe3662",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-field-vial\",\"ingredients\":[{\"itemId\":\"artifice:material:clay-blank\",\"quantity\":1},{\"itemId\":\"artifice:material:cordage\",\"quantity\":1},{\"itemId\":\"artifice:material:wooden-peg\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:tool:frontier-field-vial\",\"quantity\":1}],\"inventoryRevision\":10}"
+  },
+  "recovered": [
+    {
+      "source": "veilreach:resource:rime-needle-cluster",
+      "receipt": {
+        "revision": 11,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:rime-needle-cluster",
+          "attemptId": "rime-needle-cluster:564:151:505:1",
+          "sourceRevision": "8",
+          "expectedRevision": 10,
+          "evidence": "{\"cell\":[564,151,505],\"phaseMs\":210568,\"sourceVersion\":\"celestial-frontier-botany-cloudwell-ring-v1\",\"takenAt\":1797101523567,\"cycle\":1}"
+        },
+        "claim": "rime-needle-cluster:564:151:505:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[564,151,505],\"itemId\":\"artifice:material:frontier-rime-needle-cluster\",\"quantity\":1,\"readyAt\":1797102963567}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    },
+    {
+      "source": "veilreach:resource:basin-nightfall-grit",
+      "receipt": {
+        "revision": 12,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "harvest:foraging:basin-nightfall-grit",
+          "attemptId": "basin-nightfall-grit:562:159:567:1",
+          "sourceRevision": "9",
+          "expectedRevision": 11,
+          "evidence": "{\"cell\":[562,159,567],\"phaseMs\":1230601,\"sourceVersion\":\"celestial-frontier-botany-cloudwell-ring-v1\",\"takenAt\":1797102755735,\"cycle\":1}"
+        },
+        "claim": "basin-nightfall-grit:562:159:567:1",
+        "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[562,159,567],\"itemId\":\"artifice:material:frontier-basin-nightfall-grit\",\"quantity\":1,\"readyAt\":1797104195735}"
+      },
+      "wrongHourRefused": true,
+      "unequippedRefused": true,
+      "duplicateRefused": true
+    }
+  ],
+  "exactOfflineRecovery": true,
+  "digest": [
+    "1e25cc5a281b705b9fd603e5361b59f9f3f62ecd2dd5113acbce808c5ecab9e5"
+  ]
+}
