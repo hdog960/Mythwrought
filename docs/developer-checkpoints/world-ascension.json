@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "8e3387a82872ab695b0845121a613e220d3c50bb",
+  "head": "4a595b7cd048d93efee6ff52f60510ef65eac96f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,36 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 original Cloudveil and Stormshard wildlife v809",
+  "phase": "Alpha 1.0 original timed Frontier watches v815",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Mounted two exact original Cloudveil birds and the original Stormshard glider and Bristleclamp on two fresh profiles with unchanged island geometry and original MOB assets. Installed play earned both original wildlife achievements, verified the three flyers physically airborne, and recovered all four observation receipts offline. The original Windfold grade route passed on this exact build.",
-  "blocker": "Physical iPhone Home Screen qualification and Share, creator production authorization and exact final deployment verification.",
-  "remaining": "Finish nine remaining original Frontier achievements and their underlying encounters, scenarios and material owners, ordinary Civilization qualifications and services, remaining UNI, World Ascension and Aetherwilds, and exact device and production checks.",
-  "next": "Integrate the three original timed Frontier scenarios and their native routes, Ringbat and inscriptions. Continue Snow village placement and remaining ordinary Civilization qualification.",
+  "done": "Mounted all 24 source-exact Frontier scenario definitions. Installed play completed the authored South Wall span watch, the Long Call Yard inscription route, and the Ringbat watch with a native flying actor. It rejected direct endpoint staging, expired and retried the South Wall scenario, recovered the active watch, and reopened the three completed Adventure receipts and original awards offline. Both prior fauna awards passed.",
+  "blocker": "Physical iPhone Home Screen qualification and Share, creator authorization and exact deployment verification.",
+  "remaining": "Finish six remaining Frontier awards for native encounter and material owners, and continue ordinary Civilization qualifications, UNI, World Ascension, Aetherwilds, and exact device and production checks.",
+  "next": "Mount and verify the second reviewed Snow village without fixture staging, then continue the original Frontier material and encounter owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native four original habitat coordinates, unloaded refusal and unchanged original archipelago geometry",
-    "Four actual installed observations and two exact offline Journal recoveries",
-    "Exact Windfold route regression",
-    "35 focused native and cache tests, plus source-verified stage cache"
+    "Frozen source identity for all 24 definitions",
+    "Native South Wall physics in both directions, native alternate Ringbat ledge, and original Long Call Yard approach",
+    "Three installed stock watches with offline receipts",
+    "Two exact earlier fauna regressions",
+    "Source-verified 1174-asset stage cache"
   ],
   "files": [
-    "src/age-of-integration/frontier-fauna-observation.mjs",
-    "src/age-of-integration/frontier-achievement-owner.mjs",
-    "src/veilreach-expansion/frontier-archipelago-catalog.mjs",
-    "src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs",
-    "src/mobs/live-game.mjs",
-    "src/main.mjs",
-    "tests/frontier-fauna-achievements-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v809-frontier-fauna-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v809-windfold-chain-fauna-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v809-storm-outworks-fauna-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v809-windfold-route-regression.json",
+    "src/age-of-integration/frontier-timed-scenario.mjs",
+    "src/veilreach-expansion/frontier-events.mjs",
+    "src/veilreach-expansion/frontier-scenario-profiles.mjs",
+    "tests/frontier-timed-scenario-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v812-frontier-native-scenarios.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v815-native-ringbat-ledge.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v815-bell-ravine-ringbat-scenario-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v815-four-gates-south-scenario-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v815-oldstone-two-calls-scenario-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v815-storm-outworks-fauna-regression.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v815-windfold-chain-fauna-regression.json",
     "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md"
   ],
   "recovery": [
-    "Run tests/frontier-fauna-achievements-browser.mjs with FRONTIER_FAUNA_PLAN pointing to the exact v809 native habitats. Use FRONTIER_FAUNA_LAYOUT=windfold-chain or storm-outworks. Installed testing used the native time control, grounded test approaches and the live camera aim against the actual actors."
+    "Run tests/frontier-timed-scenario-browser.mjs with FRONTIER_SCENARIO_PLAN pointing to the native survey and FRONTIER_SCENARIO selected. Use the separate native Ringbat ledge plan with the Bell Ravine alternate."
   ]
 }
