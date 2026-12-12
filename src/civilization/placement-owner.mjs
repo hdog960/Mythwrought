@@ -172,7 +172,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (status.state !== 'prior') return status;
         // Keep headroom for the native primary, backup and journal. The
         // original stage remains the receipt input and recovery authority.
-        const pack = pavingRecord !== undefined || isDerivedVillageRoadStage(record) || villagePlacementIncludesPack3(record);
+        const pack = pavingRecord !== undefined || isDerivedVillageRoadStage(record) ||
+          villagePlacementStageExtension(record).kind === 'extension' || villagePlacementIncludesPack3(record);
         const packed = pack ? await packWitness(record) : record;
         if (await uncompressWitness(packed) !== record) throw Error('Village witness packing failed');
         let candidatePair = null;
@@ -201,8 +202,11 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (typeof writeNative !== 'function') throw TypeError('Expected native placement writer');
         if (writing || live) return { state: 'busy' };
         const staged = read();
-        if (staged.state !== 'prior' && !(resumeReviewed && pair?.active === 'placement' &&
-            ['partial', 'journal-recoverable', 'unknown-bytes'].includes(staged.state))) return staged;
+        const pairedPlacement = pair?.active === 'placement' &&
+          ['partial', 'journal-recoverable', 'unknown-bytes'].includes(staged.state);
+        const reviewedExtension = !pair && staged.record && villagePlacementStageExtension(staged.record).kind === 'extension' &&
+          ['partial', 'journal-recoverable'].includes(staged.state);
+        if (staged.state !== 'prior' && !(resumeReviewed && (pairedPlacement || reviewedExtension))) return staged;
         const writerKeys = villagePlacementIncludesPack3(staged.record) ? liveKeys : keys;
         const witnessBytes = storage.getItem(witnessKey);
         let activeWriter = true;

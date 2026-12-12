@@ -79,6 +79,42 @@ export function placeCombinedVillagePaving({ indexedDB, record, scope, placement
   }));
 }
 
+export function placeCombinedReviewedExtension({ indexedDB, record, scope, placementReference, pavingReference,
+  extensionReference, recoverOnly = false, ...host }) {
+  const { stage } = openVillagePlacementStage(record, scope);
+  if (!stage?.extension) return { ok: false, state: 'unmatched-stage' };
+  const options = { ...host, scope, isolated: true };
+  return withVillagePlacementOwner(options, async owner => {
+    const pending = owner.read();
+    if (pending.state !== 'empty' && pending.record !== record) return { ok: false, state: 'unmatched-stage' };
+    if (recoverOnly && pending.state === 'empty') return { ok: false, state: 'no-reviewed-extension' };
+    const status = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: owner.isCurrent });
+    const paving = await readCombinedVillagePlacementReceipt({ indexedDB, reference: pavingReference, isCurrent: owner.isCurrent });
+    if (!status.ok || status.state !== 'placed' || status.receipt.request.evidence !== placementReference ||
+        !paving?.ok || !paving.replayed || paving.receipt.revision !== 2)
+      return { ok: false, state: 'missing-predecessor' };
+    const commit = () => commitStagedVillageBuilding('extension', { ...options, record,
+      indexedDB: mountainV8DatabaseFactory(indexedDB), transactionScope: combinedVillagePlacementScope(scope),
+      predecessors: [status.receipt.request, paving.receipt.request] }, run => run(owner));
+    if (status.revision !== 2) {
+      const prior = await readCombinedVillagePlacementReceipt({ indexedDB, reference: extensionReference, isCurrent: owner.isCurrent });
+      if (!prior?.ok || !prior.replayed || prior.receipt.revision !== 3)
+        return { ok: false, state: 'stale-predecessor' };
+      if (pending.state === 'empty') return prior;
+    }
+    let prepared = pending.state === 'empty' ? await owner.prepare(record) : pending;
+    if (['prior', 'partial', 'journal-recoverable'].includes(prepared.state)) {
+      prepared = await owner.apply(storage => {
+        if (!writeReviewedVillageSave(storage, stage)) throw Error('Reviewed extension source changed');
+      }, { resumeReviewed: true });
+    }
+    if (prepared.state !== 'staged') return { ok: false, state: prepared.state };
+    const committed = await commit();
+    if (!committed.ok) return committed;
+    return finalizeCombinedVillageStage(owner, indexedDB, committed.receipt);
+  });
+}
+
 function openCombinedPlacementReader({ indexedDB, identity, isCurrent, allowEmpty = false }) {
   const scope = combinedVillagePlacementScope(identity);
   return openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope, existingOnly: true,

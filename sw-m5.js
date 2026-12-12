@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-temperate-residents-combined-rc1';
-const ASSET_RELEASE='20261212-temperate-residents-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-desert-schoolhouse-combined-rc1';
+const ASSET_RELEASE='20261212-desert-schoolhouse-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -362,6 +362,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/cohort-placement.mjs",
   "./src/civilization/combined-settlement-region.mjs",
   "./src/civilization/reviewed-settlement-startup.mjs",
+  "./src/civilization/reviewed-desert-school.mjs",
   "./src/civilization/reviewed-authored-construction.mjs",
   "./src/civilization/reviewed-authored-import.mjs",
   "./src/civilization/reviewed-authored-placement-proof.mjs",
@@ -465,6 +466,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed32231-v55-desert-city/eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/review.mjs",
+  "./assets/civilization/seed32231-v55-desert-city/saffrongate-school.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978.json.gz",

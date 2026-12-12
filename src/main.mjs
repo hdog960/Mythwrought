@@ -166,6 +166,7 @@ const alphaReviewedWesternTownSeed=-1247;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const alphaReviewedTemperateTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-temperate-town';
 const requestedSettlementReview=alphaReviewedTemperateTown?'temperate-town':undefined;
+const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get('civ-extension')==='desert-schoolhouse';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 async function unusedCombinedSeed(storage,currentSeed){
@@ -315,6 +316,14 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       notice.setAttribute('role','alert');
     }
   }
+  if(alphaReviewedDesertSchool&&seed===alphaReviewedGleamstepCitySeed&&
+     readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR){
+    const {openReviewedDesertSchool}=await import('./civilization/reviewed-desert-school.mjs');
+    const extended=await withReviewedSettlementStartup(seed,()=>openReviewedDesertSchool({
+      storage:raw,indexedDB:globalThis.indexedDB,verifyWriteAuthority:()=>verifyCurrent(),
+    }));
+    if(!extended.ok)throw Error('Original schoolhouse preparation paused ('+extended.state+'). The reviewed city is still available');
+  }
   if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
   const lease=await openCombinedVillagePlayLease({storage:raw,seed});
   try{
@@ -353,6 +362,11 @@ async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,wi
     const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
       verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
     let result=await recoverCombinedVillagePlacement(host);
+    if(!result.ok&&seed===alphaReviewedGleamstepCitySeed&&generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR){
+      const {openReviewedDesertSchool}=await import('./civilization/reviewed-desert-school.mjs');
+      const recovered=await openReviewedDesertSchool({...host,recoverOnly:true});
+      if(recovered.ok)result=recovered;
+    }
     if(!result.ok&&(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR||isGeneratedDungeonGenerator(generator))){
       const {recoverNewReviewedSettlement}=reviewed??await import('./civilization/reviewed-settlement-startup.mjs');
       const resumed=await recoverNewReviewedSettlement(host);

@@ -607,3 +607,7 @@ The third original Windcut Survey chapter opens after Under the Crown. Each dire
 ## v566 Original Temperate Town resident workdays
 
 The exact v55 Temperate Town receipt pair admits nineteen original bed-linked workdays. Each matching Builder house, plot transform and Pack 5 bed gates its own resident. All nineteen native routes passed in both directions. Installed Survival registered all nineteen, observed the grounded east-bedroom resident and recovered the exact saved workday offline. The same run walked the original library and recovered the ordinary Town save. [Native workdays and source pins](evidence/2026-12-12/v566-temperate-native-residents.json) · [Installed offline recovery](evidence/2026-12-12/v566-temperate-residents-browser.json)
+
+## v567 Saffrongate Caravan Astronomy School
+
+The original five-room school is available as the third reviewed v55 Desert City receipt on seed 32231. The stage matches the previously commissioned twenty-building City and its paving receipts. The installed Survival replay entered through the original school door and recovered all forty original fixtures and the same three City receipts from an offline cold restart. The original 33-position teacher route passed native qualification in both directions. [Pinned Builder and Civilization review](evidence/2026-12-12/v567-desert-schoolhouse-intake.json) · [Original entrance capture](evidence/2026-12-12/v567-desert-schoolhouse-original-entrance.png) · [Installed offline replay](evidence/2026-12-12/v567-desert-schoolhouse-browser.json)
