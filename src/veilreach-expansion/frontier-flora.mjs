@@ -3,7 +3,7 @@ import {BLOCK} from '../voxel.mjs';
 import {veilreachSeedRoll} from '../veilreach/generation.mjs';
 import {SKY_DAY_MS} from '../world-clock.mjs';
 
-function species(id,name,boxes,palette,harvest){
+export function defineFrontierPlant(id,name,boxes,palette,harvest){
   return Object.freeze({
     id:'veilreach:flora:'+id,name,solid:false,
     boxes:Object.freeze(boxes.map(box=>Object.freeze(box))),
@@ -12,21 +12,21 @@ function species(id,name,boxes,palette,harvest){
   });
 }
 
-const lanterncap=species('hollow-lanterncap','Hollow Lanterncap',[
+const lanterncap=defineFrontierPlant('hollow-lanterncap','Hollow Lanterncap',[
   [.29,0,.3,.36,.32,.38],[.14,.27,.15,.52,.35,.54],[.2,.35,.2,.46,.4,.46],
   [.66,0,.59,.72,.21,.66],[.55,.17,.49,.85,.24,.78]
 ],[[.54,.41,.26],[.87,.65,.38]],{
   resource:'lanterncap-spores',renewAfter:2*SKY_DAY_MS,use:'Propagate a cave-grown lamp culture'
 });
 
-const sillLichen=species('windcut-sill-lichen','Windcut Sill Lichen',[
+const sillLichen=defineFrontierPlant('windcut-sill-lichen','Windcut Sill Lichen',[
   [.1,0,.29,.35,.055,.53],[.27,0,.35,.55,.07,.7],
   [.49,0,.24,.78,.045,.47],[.57,0,.44,.87,.06,.73],[.2,0,.67,.42,.035,.85]
 ],[[.34,.49,.32],[.54,.61,.29]],{
   resource:'sill-lichen-flakes',renewAfter:2*SKY_DAY_MS,use:'Prepare a mordant for weather-resistant dyed cloth'
 });
 
-const faultFern=species('gleamstep-fault-fern','Gleamstep Fault Fern',[
+const faultFern=defineFrontierPlant('gleamstep-fault-fern','Gleamstep Fault Fern',[
   [.45,0,.46,.54,.49,.54],[.18,.21,.47,.81,.29,.54],
   [.27,.3,.25,.33,.37,.48],[.58,.32,.52,.64,.4,.76],
   [.47,.38,.35,.55,.43,.65],[.48,.48,.44,.53,.54,.57]
@@ -34,7 +34,7 @@ const faultFern=species('gleamstep-fault-fern','Gleamstep Fault Fern',[
   resource:'fault-fern-curled-fronds',renewAfter:SKY_DAY_MS,use:'Prepare a binding dressing for exposure recovery'
 });
 
-const crownCushion=species('gleamstep-crown-cushion','Gleamstep Crown Cushion',[
+const crownCushion=defineFrontierPlant('gleamstep-crown-cushion','Gleamstep Crown Cushion',[
   [.26,0,.28,.73,.13,.77],[.15,.02,.43,.85,.17,.62],
   [.37,.1,.34,.61,.28,.67],[.43,.21,.42,.54,.37,.54]
 ],[[.34,.5,.43],[.65,.72,.54]],{

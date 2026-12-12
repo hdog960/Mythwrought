@@ -114,3 +114,11 @@ Attach `readArchipelagoLift` to the existing wind callback after the surveyed Ga
 Use `openFrontierCavern(seed,natural,id,allowSite)` only for a receiving profile that explicitly selects a cavern edition of the applicable archipelago. Preserve the original archipelago identity and inherited terrain in earlier profiles. The three cave plans are guarded native cuts with supported floors and retained overhead stone, and the provider can decline a plan when eligible host geometry is absent. Use the ordinary archipelago wind callback for the approach and the existing world edit owner for modifications to rock and air.
 
 Bind `observeFrontierCavern` to the grounded Survival and resident-source gates of the exploration map. Validate the three routes and the native floor and roof witnesses, including the refusal cases for missing or player-edited supports. Reopen the earlier and new profile slots offline with their original identities. The native fixture is `node --test tests/veilreach-expansion-frontier-caverns.test.mjs`.
+
+## CF-12 · Ecosystem distributions, archipelago forest and botanical harvest
+
+**Owner** UNI world profiles, Gathering and Artifice. **Status** Requested in the Frontier branch.
+
+Open the optional `openArchipelagoForest` source under a pinned forest profile. Preserve the prior Needlewatch tree plans and all earlier source identities. Use the projected native dependent cells during ordinary tree harvest and the existing `planFrontierTreeRenewal` guard. Test resident original roots, leaf removal and offline edit replay before admitting the profile.
+
+Use the twelve terrain-backed `frontierEcosystems` and bounded `planArchipelagoFlora` patches for admission. The existing plant registry owns numeric blocks. Use `sampleArchipelagoFlora` to validate native geometry, including the original support, along with the selected patch plan to identify admitted cells. Map the confirmed symbolic material to the canonical inventory registry and consume the original harvest receipt when requesting `planArchipelagoPlantRenewal`. Verify ownership, timing, reload, occupancy refusal and settlement replay through Gathering. The source contributes original placement and renewal eligibility. Canonical owners settle and persist all action results.

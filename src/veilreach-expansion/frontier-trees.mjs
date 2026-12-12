@@ -30,7 +30,7 @@ export const frontierTrees=Object.freeze([
     [[-3,5,-1,-1,6,1],[-2,7,0,-1,7,0],[0,6,-1,2,7,1],[1,8,0,1,8,0]],5)
 ]);
 
-function treeCells(spec,x,y,z){
+export function buildFrontierTreeCells(spec,x,y,z){
   const cells=new Map();
   function put(dx,dy,dz,id){
     const cell=[x+dx,y+dy,z+dz];
@@ -57,7 +57,7 @@ export function planFrontierTrees(source){
       while(rootY>=site.floor&&source.get(x,rootY,z)===BLOCK.AIR)rootY--;
       if(rootY<site.floor||!rootRock.has(source.get(x,rootY,z))||
          source.get(x,rootY-1,z)===BLOCK.AIR)continue;
-      const cells=treeCells(spec,x,rootY,z);
+      const cells=buildFrontierTreeCells(spec,x,rootY,z);
       if(cells.some(([px,py,pz])=>py>PHYSICAL_MAX_Y||source.get(px,py,pz)!==BLOCK.AIR||
          occupied.has(worldKey(px,py,pz))))continue;
       for(const [px,py,pz] of cells)occupied.add(worldKey(px,py,pz));
