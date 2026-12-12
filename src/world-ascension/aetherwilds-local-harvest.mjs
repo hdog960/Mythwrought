@@ -4,7 +4,8 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR, WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR }
+import { WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR, WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR }
   from '../environment-ground.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
@@ -40,7 +41,8 @@ const surveyedVerdantStone = '24:41:1058';
 export function aetherwildsMiningFamily(seed, cell, generator) {
   const key = cellKey(cell);
   if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED) {
-    const withStone = generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
+    const withStone = generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR ||
+      generator === WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if ((withStone || generator === WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR) && key === surveyedDreamwood)
       return miningFamilies.get('verdant-timber');
     if (withStone && key === surveyedVerdantStone) return miningFamilies.get('verdant-stone');
@@ -62,7 +64,7 @@ export function observeAetherwildsHarvest(terrain, player, eye, facing, resident
   if (!material) return null;
   const family = aetherwildsMiningFamily(terrain.world.seed, target.cell, terrain.generator);
   const [x, y, z] = target.cell;
-  const renewal = aetherwildsFloraRenewal(terrain.world.seed, target.cell, material.id);
+  const renewal = aetherwildsFloraRenewal(terrain.world.seed, target.cell, material.id, terrain.generator);
   if (renewal && !terrain.isNaturalRenewal(x, y, z, material.id)) return null;
   if (!family && !renewal && !mature.has(material.id)) return null;
   if (material.solid) {
@@ -87,7 +89,7 @@ export function createAetherwildsHarvestOwner(site, actorId, seed, readPlant, { 
   const key = observation => site.id + (observation.resource ? ':resource:' : ':flora:') + cellKey(observation.cell);
   const revision = observation => (observation.resource ? 'mining:' : 'flora:') + observation.revision;
   const evidence = observation => JSON.stringify(observation);
-  const renewing = observation => aetherwildsFloraRenewal(seed, observation.cell, observation.plant);
+  const renewing = observation => aetherwildsFloraRenewal(seed, observation.cell, observation.plant, generator);
   function matches(request) {
     const observation = readPlant();
     return observation && !renewing(observation) && request.source === action(observation) && request.attemptId === key(observation) &&

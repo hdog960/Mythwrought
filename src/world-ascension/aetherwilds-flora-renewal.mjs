@@ -1,7 +1,8 @@
 import { ACQUISITION16 } from '../aetherwilds/harvest-sixteen.mjs';
 import { BOUNDS, DIMENSION } from '../aetherwilds/provider.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
-import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR } from '../environment-ground.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const recordKeys = ['cell', 'plant', 'item', 'count', 'readyAt'];
 const exact = (row, keys) => row && Object.keys(row).length === keys.length && keys.every(key => Object.hasOwn(row, key));
@@ -17,26 +18,28 @@ function renewal(field, sites, plant, observation, source, claim) {
 }
 
 export const AETHERWILDS_FLORA_RENEWALS = Object.freeze([
-  renewal('willowCuttings', { 19: [-1932, 43, -1914], [GENERATED_AETHERWILDS_GATEWAY_SEED]: [260, 31, -538] },
+  renewal('willowCuttings', { 19: [-1932, 43, -1914], [GENERATED_AETHERWILDS_GATEWAY_SEED]: [260, 31, -538],
+    [SURVEYED_AETHERWILDS_GATEWAY_SEED]: [310, 30, 1236] },
     'aw:silver-willow-leaves', 'cutting', 'aetherwilds:renewable-cutting', 'willow'),
   renewal('rosebellHarvests', null, 'aw:rosebell', 'regrowth', 'aetherwilds:renewable-harvest', 'rosebell'),
 ]);
 
-export function aetherwildsFloraRenewal(seed, cell, material) {
+export function aetherwildsFloraRenewal(seed, cell, material, generator) {
   return AETHERWILDS_FLORA_RENEWALS.find(entry => entry.plant === material &&
-    (!entry.cellsBySeed || sameCell(entry.cellsBySeed[seed], cell)));
+    (!entry.cellsBySeed || (seed !== SURVEYED_AETHERWILDS_GATEWAY_SEED ||
+      generator === WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR) && sameCell(entry.cellsBySeed[seed], cell)));
 }
 
 export function aetherwildsRenewalRecords(saved) {
   return Array.isArray(saved) ? saved : saved ? [saved] : [];
 }
 
-export function createAetherwildsFloraRenewalOwner(site, actorId, seed, readTarget, readTime, renewal) {
+export function createAetherwildsFloraRenewalOwner(site, actorId, seed, readTarget, readTime, renewal, { generator } = {}) {
   const { source, field, claim: claimPrefix } = renewal;
   let pending = null;
   const observe = () => {
     const sighting = readTarget();
-    return sighting?.[renewal.observation] === true && aetherwildsFloraRenewal(seed, sighting.cell, sighting.plant) === renewal ? sighting : null;
+    return sighting?.[renewal.observation] === true && aetherwildsFloraRenewal(seed, sighting.cell, sighting.plant, generator) === renewal ? sighting : null;
   };
   const key = (point, count) => site.id + ':' + claimPrefix + ':' + (renewal.cellsBySeed ? '' : point.join(':') + ':') + count;
   function validate(saved) {
@@ -46,7 +49,7 @@ export function createAetherwildsFloraRenewalOwner(site, actorId, seed, readTarg
       if (!exact(record, recordKeys) || !Array.isArray(record.cell) || record.cell.length !== 3 ||
           !record.cell.every(value => Number.isSafeInteger(value) && Math.abs(value) < 2 ** 30 - 1) ||
           record.cell[1] < BOUNDS.minY || record.cell[1] > BOUNDS.maxY ||
-          aetherwildsFloraRenewal(seed, record.cell, record.plant) !== renewal ||
+          aetherwildsFloraRenewal(seed, record.cell, record.plant, generator) !== renewal ||
           record.item !== renewal.item || !Number.isSafeInteger(record.count) || record.count < 1 ||
           !safeTime(record.readyAt) || cells.has(record.cell.join(','))) return false;
       cells.add(record.cell.join(','));

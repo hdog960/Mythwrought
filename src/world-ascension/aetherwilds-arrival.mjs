@@ -84,7 +84,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
       source.cell(x, y, z) === material && workplaces?.cell(x, y, z) === undefined;
   }
   const isNaturalBloom = (x, y, z) => originalFlora(x, y, z, 'aw:lantern-lily-bloom');
-  const isNaturalRenewal = (x, y, z, plant) => Boolean(aetherwildsFloraRenewal(seed, [x, y, z], plant)) &&
+  const isNaturalRenewal = (x, y, z, plant) => Boolean(aetherwildsFloraRenewal(seed, [x, y, z], plant, generator)) &&
     originalFlora(x, y, z, plant);
   function hasOriginalSeedSoil(plot) {
     const [x, y, z] = plot.cell;

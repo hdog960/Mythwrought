@@ -9,6 +9,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -192,6 +193,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='surveyed')return WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
     if(aetherwilds==='wildlife')return WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR;
     if(aetherwilds==='dreamwood')return WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR;
+    if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
   }
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||seed===alphaReviewedGleamstepSnowSeed))

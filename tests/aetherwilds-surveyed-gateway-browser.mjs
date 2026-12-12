@@ -3,16 +3,19 @@ import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
+const withWillow=process.argv.includes('--silver-willow');
 const withStone=process.argv.includes('--verdant-stone');
 const withDreamwood=process.argv.includes('--dreamwood');
 const withWildlife=withDreamwood||process.argv.includes('--wildlife');
-const generator=withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const generator=withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
 const waitForGlider=()=>wait(home=>{
@@ -145,6 +148,84 @@ async function sampleVerdantStone({ready}){
   report.verdantStone={deposit,stagedCaveStance:purePose,receipt,exactOfflineDepletion:true};
   console.log('Mined the original exposed Verdant Stone, and reopened the exhausted cell offline');
 }
+async function walkWillowLeg(axis, target, feet) {
+  const before = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  const sign = Math.sign(target - before[axis]);
+  const yaw = axis === 'x' ? sign * Math.PI / 2 : sign < 0 ? Math.PI : 0;
+  await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, 0), yaw);
+  await page.keyboard.down('w');
+  try {
+    await page.waitForFunction(({axis,target,sign}) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return (target - pose[axis]) * sign < .105;
+    }, {axis,target,sign}, {timeout:45000});
+  } finally {
+    await page.keyboard.up('w');
+  }
+  await wait(({axis,target,feet}) => {
+    const pose = window.__mythwroughtTest.m5ObservedPose();
+    return pose.onGround && Math.abs(pose.feet - feet) < .04 && Math.abs(pose[axis] - target) < .32;
+  }, {axis,target,feet});
+}
+
+async function sampleSilverWillow({ready}) {
+  const cell = [310,30,1236], plant = 'aw:silver-willow-leaves', item = 'silver-willow-cutting';
+  const label = 'Silver Willow Leaves · Cut with Mine';
+  const aim = () => page.evaluate(([x,y,z]) => window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5), cell);
+  const targetVisible = expected => wait(({label,expected}) =>
+    (document.querySelector('#targetInfo').textContent === label) === expected, {label,expected});
+  async function cut(previous, count) {
+    await targetVisible(true);
+    await page.locator('#dig').tap();
+    await status('Cut Silver Willow Cutting');
+    await targetVisible(false);
+    const saved = JSON.parse(await readReceipt()), state = JSON.parse(saved.state);
+    const receipt = saved.receipts.at(-1);
+    const readyAt = JSON.parse(receipt.request.evidence).time + SKY_DAY_MS;
+    assert.equal(saved.revision, previous.revision + 1);
+    assert.deepEqual(saved.receipts.slice(0, previous.revision), previous.receipts);
+    assert.deepEqual(state.willowCuttings, {cell,plant,item,count,readyAt});
+    assert.equal(state.inventory[item], count);
+    assert.deepEqual(JSON.parse(receipt.outcome), {cell,plant,item,quantity:1,readyAt});
+    return {receipt,readyAt};
+  }
+  async function coldOpen() {
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+    await aim();
+    await wait(key => JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners ?? '{}').keys?.includes(key),
+      physicalRegionAt(...cell).key);
+  }
+  report.stage = 'walk from the rod to the original Silver Willow';
+  await walkWillowLeg('x',308.5,27);
+  await walkWillowLeg('z',1233.5,27);
+  await aim();
+  const first = await cut(JSON.parse(await readReceipt()), 1);
+  await menu();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved = await readReceipt();
+  report.stage = 'reopen the original unexpired cutting offline';
+  await coldOpen();
+  await targetVisible(false);
+  await page.locator('#dig').tap();
+  assert.equal(await readReceipt(), saved);
+  report.stage = 'harvest the original leaf after one world day';
+  await page.clock.setFixedTime(new Date(first.readyAt + 1000));
+  await coldOpen();
+  const second = await cut(JSON.parse(saved), 2);
+  assert.notEqual(first.receipt.claim, second.receipt.claim);
+  assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()), 0);
+  await walkWillowLeg('z',1225.5,27);
+  await walkWillowLeg('x',296.5,23);
+  report.silverWillow = {cell,first:first.receipt,second:second.receipt,walkedFromAndToRod:true,
+    unexpiredHarvestRefused:true,exactOfflineRecovery:true,originalGrowthMs:SKY_DAY_MS};
+  console.log('Walked to the original Silver Willow, recovered its unexpired cut offline and gathered a second cutting after one day');
+}
+
 async function expedition(){
   report.stage='mine the original recipe materials';
   const ore=[
@@ -207,6 +288,7 @@ async function expedition(){
     await sampleVerdantStone({ready});
     return;
   }
+  if(withWillow)await sampleSilverWillow({ready});
   if(withWildlife){
     report.stage='observe the resident Meadow Glider at its original generated habitat';
     await waitForGlider();
@@ -281,7 +363,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill(String(seed));
@@ -315,7 +397,7 @@ try{
   await page.getByRole('button',{name:/^(Claim Aetherheart|Inspect pedestal)$/}).tap({timeout:90000});
   await wait(()=>document.querySelector('#status').textContent==='Aetherheart already collected');
   assert.equal(await readReceipt(),saved);
-  if(withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];
