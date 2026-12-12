@@ -82,6 +82,8 @@ import {GAME_RELEASE,installGameUpdater} from './app-update.mjs';
 import {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
   from './civilization/placement-owner.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
+import {createNeedlewatchLiveEncounter} from './age-of-integration/needlewatch-live-encounter.mjs';
+import {buildNeedlewatchWardenModel} from './veilreach-expansion/needlewatch-warden.mjs';
 import {openLeasedLiveMobSession} from './mobs/leased-live-game.mjs';
 import {adoptOrdinaryCreatureRoster,readOrdinaryCreatureRoster} from './age-of-integration/ordinary-roster-adoption.mjs';
 import {createLiveMobRenderer} from './mobs/live-render.mjs';
@@ -905,6 +907,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const player=newPlayer(world);
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
   let dungeonEncounterRuntime=null;
+  let needlewatchEncounter=null;
   let mobAcceptanceFrozen=false,mobAcceptanceHidden=false,mobRuntimeError=null;
   let mobWriter=null,mobWriterPending=null,mobWriterEpoch=0,mobAdoptionPending=false;
   const usesMobWriterLease=()=>!developmentHost&&isolatedMountain&&!caveSession&&
@@ -940,6 +943,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
     nativeFauna=openLatticeWildlife(world);
     const dungeonEncounter=dungeonEncounterRuntime?.world===world?dungeonEncounterRuntime:null;
+    const ownerWorld=world;
+    const sourceRevision=dungeonEncounter?.readRevision??createMobSourceRevision(world);
+    const frontierEncounter=alphaPreview?createNeedlewatchLiveEncounter({
+      world:ownerWorld,
+      readPlayer:()=>world===ownerWorld&&!g2CreativeEnabled&&!nativeDimension?shrinePlayer():null,
+      readRegister:()=>needlewalkRegisterWorld===ownerWorld?needlewalkRegister?.read():null,
+      readEngine:()=>world===ownerWorld?mobSession?.engine:null,
+      readRevision:sourceRevision,notify:message,
+      resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+    }):null;
+    needlewatchEncounter=frontierEncounter;
     if(world.forgottenDepthsLayout&&!dungeonEncounter){
       canvas.dataset.mobWriter='pending';
       return;
@@ -949,19 +963,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
-      sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
+      sourceRevision,frontierEncounter,persistEncounterActors:!dungeonEncounter&&!frontierEncounter,
       allowLivestockGrowth:()=>alphaPreview&&!g2CreativeEnabled&&!nativeDimension,
       onLivestockBirth:name=>message('New '+name+' offspring born'),
       consumeDungeonTrap:apply=>needlewalkTrap?.consumeDamage(apply)===true||
         (dungeonEncounterRuntime===dungeonEncounter&&dungeonDiscovery?.consumeTrapDamage(apply)===true),
       ...(dungeonEncounter?{
-        encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false,
+        encounterAuthority:dungeonEncounter.authority,
         readEquipment:()=>dungeonDiscovery?.read().equipment??null,
         onWeaponImpact:hit=>message(hit.weapon+' hit '+hit.name+' · '+(hit.downed?'downed':Math.ceil(hit.health)+' health')),
       }:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
-      resident:(cx,cz,section)=>chunks.has(nativeFauna?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
+      resident:(cx,cz,section)=>chunks.has(nativeFauna||frontierEncounter?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
       biomeAt:point=>{
         // Every genuine deep mined shaft is underground, not just the
         // separately saved opt-in Cave World profile.
@@ -1004,7 +1018,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       return;
     }
 
-    const epoch=mobWriterEpoch, ownerWorld=world;
+    const epoch=mobWriterEpoch;
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
@@ -1125,6 +1139,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{
       const scopedModels=new Map(dungeonModels);
+      if(needlewatchEncounter)scopedModels.set('frontier-needlewatch-warden',buildNeedlewatchWardenModel());
       if(nativeFauna)scopedModels.set(nativeFauna.species.id,nativeFauna.mesh);
       for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
       for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
@@ -1495,6 +1510,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const result=await owner.use();
       if(owner!==needlewalkRegister||!result)return;
       if(result.kind==='needlewatch-inscription-read')message(result.text);
+      else if(result.kind==='needlewatch-warden-defeated')message('Warden Vane recovered');
       else if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
       else if(result.kind==='dungeon-puzzle-solved')message(world.base?.celestialFrontierDungeon?'Dungeon puzzle solved':'Wind Register solved');
       else if(result.kind==='dungeon-reward-taken'){
@@ -2114,6 +2130,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         void loadOwner.then(async openOwner=>{
           const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
             resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+            readWardenDefeat:()=>world===next?needlewatchEncounter?.downed():null,
             onOpen(cells){
               if(!cells.length||!current())return;
               const [[x,y,z]]=cells;
@@ -5172,12 +5189,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const alarm=showHazards?dungeonDiscovery?.alarmPicture():null;
       const boss=showHazards?mobSession?.dungeonBossPicture?.():null;
       const encounter=showHazards&&!mobAcceptanceHidden?mobSession?.dungeonEncounterPicture?.():null;
+      if(mountForgottenDepths||needlewatchEncounter)canvas.dataset.dungeonEncounterVertices=String((encounter?.vertices.length??0)/9);
       if(mountForgottenDepths){
         canvas.dataset.dungeonTrapVertices=String((trap?.vertices.length??0)/9);
         canvas.dataset.dungeonGravityVertices=String((gravity?.vertices.length??0)/9);
         canvas.dataset.dungeonAlarmVertices=String((alarm?.vertices.length??0)/9);
         canvas.dataset.dungeonBossVertices=String((boss?.vertices.length??0)/9);
-        canvas.dataset.dungeonEncounterVertices=String((encounter?.vertices.length??0)/9);
       }
       const nextOutlineKey=focusKey+'|'+placeKey+'|'+echo.key+'|'+(trap?.key??'')+'|'+(gravity?.key??'')+'|'+(alarm?.key??'')+'|'+(boss?.key??'')+'|'+(encounter?.key??'');
       if(nextOutlineKey!==outlineKey){
@@ -7302,6 +7319,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       needlewalkTrapStatus(){return needlewalkTrap?.status()??null;},
       needlewalkRegisterState(){return needlewalkRegister?.read()??null;},
+      needlewatchEncounterStatus(){return needlewatchEncounter?.status()??null;},
       stockEasternDesertTownResidents(){
         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:2:3:'))
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);

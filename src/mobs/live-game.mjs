@@ -74,7 +74,8 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
+  encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
+  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -86,6 +87,7 @@ export function createLiveMobSession({
     throw TypeError('Invalid canonical health lease');
   if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
     throw TypeError('Missing dungeon world for creature encounter authority');
+  const authorityFor=id=>id===frontierEncounter?.actorId?frontierEncounter.authority:encounterAuthority;
   const weapon=encounterAuthority&&typeof readEquipment==='function'?createForgottenDepthsWeaponAction(readEquipment):null;
   const key=mobSaveKey(seed,worldKind);
   // null is the original world's not-yet-persisted roster. Do not
@@ -100,7 +102,12 @@ export function createLiveMobSession({
   const engineOptions={
     ...(citizens.size||nativeFauna?{resolveSpecies:id=>nativeFauna?.species.id===id?nativeFauna.species:
       citizens.get(id)?.owner.species??getSpecies(id)}:{}),
-    encounterAuthority
+    encounterAuthority:frontierEncounter?{
+      profile:(id,model)=>authorityFor(id)?.profile(id,model),
+      authorize:request=>authorityFor(request.id)?.authorize(request),
+      restore:row=>authorityFor(row.id)?.restore(row),
+      lifecycle:(mob,state)=>authorityFor(mob.id)?.lifecycle?.(mob,state),
+    }:encounterAuthority
   };
   const trackBirth=trackNaturalStarter===true&&!projection&&typeof sourceRevision==='function';
   if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
@@ -131,7 +138,7 @@ export function createLiveMobSession({
   // The fallback alone is NOT proof of source edit consistency.
   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
     throw new TypeError('Invalid live mob source revision authority');
-  const mobSectionAt=nativeFauna?runtimeSectionForY:sectionForY;
+  const mobSectionAt=nativeFauna||frontierEncounter?runtimeSectionForY:sectionForY;
   const query=createMobHostView(collisionWorld,{
     sectionAt:mobSectionAt,
     // The committed snapshot is restored before GPU chunks exist. Validate it
@@ -494,6 +501,7 @@ export function createLiveMobSession({
     }
     elapsed+=dt;
     encounterAuthority?.reconcile?.();
+    frontierEncounter?.reconcile();
     if(weapon&&player.alive)weapon.advance(dt,player.position,applyWeaponImpact);
     else weapon?.cancel();
     if(dungeonSound&&elapsed>=dungeonSound.until)dungeonSound=null;
@@ -523,10 +531,12 @@ export function createLiveMobSession({
       m.state==='active'&&Math.hypot(...m.position.map((x,i)=>x-player.position[i]))<8);
     combat.advance(dt,player,{
       ...(drawDungeon?{encounterStrike,encounterMovement}:{}),
-      ...(bossBattle?{encounterExposure}:{}),
+      ...(bossBattle||frontierEncounter?{
+        encounterExposure:target=>frontierEncounter?.step(elapsed,target)??(bossBattle?encounterExposure(target):null),
+      }:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
-      override:mob=>mob.id===bossBattle?.actorId?{state:'arena',heading:[0,0]}:
+      override:mob=>mob.id===bossBattle?.actorId||mob.id===frontierEncounter?.actorId?{state:'arena',heading:[0,0]}:
         mob.id===faunaActorId?nativeFauna.directive(mob,query,elapsed):animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
         // An owned animal must not run from its own player as though the
@@ -564,6 +574,10 @@ export function createLiveMobSession({
     })??[];
     const warnings=dungeon.filter(actor=>actor.visual==='prepare-attack')
       .map(actor=>encounterHazard(engine.get(actor.id),player.position)).filter(Boolean);
+    const frontier=frontierEncounter?.draw();
+    if(frontier)dungeon.push(frontier);
+    const frontierWarning=frontierEncounter?.warning();
+    if(frontierWarning)warnings.push(frontierWarning);
     if(!warnings.length)encounterPicture=null;
     else{
       const key=warnings.map(warning=>warning.actorId+'/'+warning.revision+'/'+warning.cells.join(';')).join('|');
@@ -578,7 +592,8 @@ export function createLiveMobSession({
   function aimedMob(eye,forward,dungeonReach){
     if(disposed||!player.alive)return null;
     const dungeonIds=drawDungeon?new Set(drawDungeon().map(mob=>mob.id)):null;
-    const actors=engine.all().filter(mob=>(mob.encounter!==true||dungeonIds?.has(mob.id))&&
+    const visibleFrontier=frontierEncounter?.draw()?.id;
+    const actors=engine.all().filter(mob=>(mob.encounter!==true||dungeonIds?.has(mob.id)||mob.id===visibleFrontier)&&
       !citizenActors.has(mob.id)&&['active','idle'].includes(mob.state)&&
       (!projection||queryResident(mob.position)));
     return aimedCreature(actors,query,eye,forward,dungeonReach);
@@ -881,6 +896,8 @@ export function createLiveMobSession({
       reconcileDungeonEncounters:()=>canAct()?encounterAuthority.reconcile?.()??0:0,
       dungeonBossPicture:()=>bossBattle?.picture()??null,
       dungeonBossStatus:()=>bossBattle?.status()??null,
+    }:{}),
+    ...(encounterAuthority||frontierEncounter?{
       dungeonEncounterPicture:()=>encounterPicture,
       cancelWeaponAction:()=>weapon?.cancel(),
     }:{}),

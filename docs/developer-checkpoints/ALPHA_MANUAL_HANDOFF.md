@@ -711,3 +711,7 @@ Installed Survival collected the original Milkcup Clover through the existing ti
 ## v648 original Needlewatch Relay inscription
 
 Installed Survival reached the original Needlewatch sighting line and read its authored inscription. A second reading left the ledger at one inscription receipt. The same world retained its original trap, four-dial register, concealed panel and Surveyor’s Spirit Level. All nine receipts and the exact inscription recovered offline. [Native receipt and unloaded refusal](evidence/2026-12-12/v648-native-needlewatch-inscription.json) · [Installed Relay and Survey Vault](evidence/2026-12-12/v648-needlewatch-inscription-vault-browser.json)
+
+## v652 original Needlewatch Warden
+
+The original Relay inscription activates Needlewatch Warden on the authored east shelf. Installed Survival saw both attack warnings, took lunge damage, stepped inside the ward pulse, retreated east, and defeated the Warden through the normal attack control. One Warden Vane and its exact receipt recovered offline. The signed encounter reuses Forgotten Knight health and damage, since the Warden source specifies its body, model, actions and timing. [Native arena and route](evidence/2026-12-12/v652-needlewatch-warden-native-arena.json) · [Native award](evidence/2026-12-12/v652-native-needlewatch-warden-reward.json) · [Installed encounter and reward](evidence/2026-12-12/v652-needlewatch-warden-vault-browser.json)

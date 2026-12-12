@@ -70,6 +70,7 @@ const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-re
 const vaultArg=process.argv.find(argument=>argument.startsWith('--needlewalk-vault='));
 const vault=vaultArg!==undefined;
 const verifyRelayInscription=vault&&process.argv.includes('--relay-inscription');
+const verifyWarden=verifyRelayInscription&&process.argv.includes('--needlewatch-warden');
 const verifyVaultTrap=vault&&process.argv.includes('--vault-trap');
 const verifyVaultRegister=vault&&process.argv.includes('--vault-register');
 const verifyVaultRelic=verifyVaultRegister&&process.argv.includes('--vault-relic');
@@ -1141,6 +1142,72 @@ try{
         await wait(feet=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-feet)<.035,spur.floor+1);
         report.vault.returned=await pose();
       }
+      if(verifyWarden){
+        const actorId='veilreach:'+source.vault.sourceVersion+':'+seed+'/encounter:needlewatch-warden:boss';
+        const itemId='veilreach:artifact:warden-vane',anchor=[source.spur.x+7.5,source.spur.floor+1,source.spur.z+.5];
+        const health=()=>page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+        const actor=()=>page.evaluate(id=>window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked,actorId);
+        const before=await health();
+        report.stage='walk onto the original Warden shelf and observe the rendered lunge warning';
+        await walk('x',anchor[0]-2,Math.PI/2);
+        const lunge=await wait(id=>{
+          const game=window.__mythwroughtTest, status=game.needlewatchEncounterStatus(),draw=game.mobAcceptanceSnapshot(id);
+          const vertices=Number(document.querySelector('#scene').dataset.dungeonEncounterVertices);
+          return status?.ability==='guarded-lunge'&&status.mode==='warning'&&draw.tracked?.encounter&&draw.drawCalls>0&&
+            vertices>0?{status,position:draw.tracked.position,vertices}:null;
+        },actorId).then(handle=>handle.jsonValue());
+        assert.deepEqual(lunge.position,anchor);
+        assert.equal(lunge.status.cells,6);
+        await wait(initial=>window.__mythwroughtTest.mobStatus().health<initial,before);
+        const struck=await health();
+        assert.equal(before-struck,8);
+
+        report.stage='step within the ward pulse ring and avoid the original floor pattern';
+        await walk('x',anchor[0]-.7,Math.PI/2);
+        const dodging=await pose();
+        assert.ok(dodging.onGround&&dodging.x>anchor[0]-1.15&&Math.abs(dodging.z-anchor[2])<.55);
+        const pulse=await wait(()=>{
+          const status=window.__mythwroughtTest.needlewatchEncounterStatus();
+          const vertices=Number(document.querySelector('#scene').dataset.dungeonEncounterVertices);
+          return status?.ability==='ward-pulse'&&status.mode==='warning'&&vertices>0?{status,vertices}:null;
+        }).then(handle=>handle.jsonValue());
+        assert.equal(pulse.status.cells,16);
+        const exposed=await wait(()=>{
+          const last=window.__mythwroughtTest.needlewatchEncounterStatus()?.lastStrike;
+          return last?.ability==='ward-pulse'?last:null;
+        }).then(handle=>handle.jsonValue());
+        report.warden={lunge,pulse,exposed,dodging,before,struck,afterPulse:await health()};
+        assert.equal(exposed.hit,false,JSON.stringify(report.warden));
+
+        report.stage='leave through the original east retreat and approach the Warden again';
+        await walk('x',anchor[0]+7,Math.PI/2);
+        assert.ok((await pose()).onGround);
+        assert.equal(await actor(),null);
+        await walk('x',anchor[0]+2,-Math.PI/2);
+        await wait(id=>window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked?.health>0,actorId);
+        await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y+1.16,z),anchor);
+        report.stage='defeat and claim the Warden Vane using the normal controls';
+        const take=page.getByRole('button',{name:'Take Warden Vane',exact:true});
+        assert.equal(await take.isVisible(),false);
+        const hits=[];
+        for(let index=0;index<5;index++){
+          await page.locator('#dig').tap();
+          hits.push((await actor())?.health);
+        }
+        assert.deepEqual(hits,[30,22,14,6,0]);
+        await take.tap();
+        await wait(id=>window.__mythwroughtTest.needlewalkRegisterState()?.wardenReward?.stock[id]===1,itemId);
+        await take.waitFor({state:'hidden'});
+        await page.evaluate(()=>document.activeElement?.blur());
+        assert.equal(await actor(),null);
+        const record=await readVaultRecord(),receipt=JSON.parse(record).receipts.at(-1);
+        assert.equal(receipt.request.source,'artifice:loot:needlewatch-warden');
+        assert.deepEqual(JSON.parse(receipt.outcome).awards,[{itemId,quantity:1}]);
+        if(report.register)report.register.record=record;
+        report.warden={...report.warden,itemId,actorId,hits,receipt,record};
+        await walk('x',source.spur.x+.5,-Math.PI/2);
+        console.log('Defeated the original Needlewatch Warden and recovered its Vane');
+      }
       assert.ok(report.aerie.onGround&&Math.abs(report.aerie.feet-gate.floor-1)<.035);
       await page.locator('#miniMapButton').click();
       assert.equal(await marker.textContent({timeout:10000}),label);
@@ -1190,6 +1257,11 @@ try{
       assert.deepEqual(replayed.receipts.filter(row=>row.claim==='needlewatch-relay:inscription'),[report.relayInscription.receipt]);
       assert.equal(JSON.parse(replayed.state).relayInscription,report.relayInscription.text);
       report.relayInscription.exactColdReceipt=true;
+    }
+    if(verifyWarden){
+      assert.equal(await readVaultRecord(),report.warden.record);
+      await wait(id=>window.__mythwroughtTest.needlewalkRegisterState()?.wardenReward?.stock[id]===1,report.warden.itemId);
+      report.warden.exactColdReceipt=true;
     }
     if(verifyVaultRegister){
       assert.equal(await readVaultRecord(),report.register.record);

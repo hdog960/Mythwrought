@@ -1,0 +1,203 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v84",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-original-needlewatch-warden-rc2",
+  "ascended": {
+    "x": 272.5,
+    "z": 251.3,
+    "feet": 145.12,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": false
+  },
+  "aerie": {
+    "x": 219.5985489528941,
+    "z": 272.4233387478142,
+    "feet": 144.99999002521514,
+    "yaw": -1.5707963267948966,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "relay": {
+    "x": 214.72256528083426,
+    "z": 264.57340231270723,
+    "feet": 147.00077029865264,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "relayStream": {
+    "loadedChunks": 25,
+    "upperGpuOwners": 8,
+    "upperGpuBytes": 547992
+  },
+  "stage": "defeat and claim the Warden Vane using the normal controls",
+  "relayInscription": {
+    "text": "Sight along the open pins. When the lower mark disappears, descend through Windcut before the weather closes.",
+    "point": [
+      214,
+      147,
+      264
+    ],
+    "receipt": {
+      "revision": 1,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:inscription:needlewatch-relay",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "needlewatch-relay:inscription",
+        "expectedRevision": 0,
+        "evidence": "{\"station\":\"needlewatch-relay\",\"body\":[214.72256528083426,147.00077029865264,264.573402169384]}"
+      },
+      "claim": "needlewatch-relay:inscription",
+      "outcome": "{\"kind\":\"needlewatch-inscription-read\",\"landmark\":\"needlewatch-relay\",\"text\":\"Sight along the open pins. When the lower mark disappears, descend through Windcut before the weather closes.\",\"point\":[214,147,264]}"
+    },
+    "exactColdReceipt": true
+  },
+  "vault": {
+    "id": "veilreach:needlewalk-survey-vault",
+    "rooms": [
+      "survey-vestibule",
+      "counterweight-crossing",
+      "lamp-workshop",
+      "draft-instruments",
+      "false-sounding",
+      "wind-refuge"
+    ],
+    "vestibule": {
+      "x": 219.47736682234623,
+      "z": 279.50119871414296,
+      "feet": 140.00057430858618,
+      "yaw": 0,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "protectedCells": 9,
+    "returned": {
+      "x": 219.42084182435931,
+      "z": 272.5118917014709,
+      "feet": 145.00079891796116,
+      "yaw": 3.141592653589793,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "warden": {
+    "lunge": {
+      "status": {
+        "ability": "guarded-lunge",
+        "mode": "warning",
+        "cells": 6,
+        "lastStrike": {
+          "ability": "ward-pulse",
+          "hit": true,
+          "cells": 16,
+          "body": [
+            224.4881180147637,
+            145.00079891796116,
+            272.51189169910424
+          ]
+        }
+      },
+      "position": [
+        226.5,
+        145,
+        272.5
+      ],
+      "vertices": 144
+    },
+    "pulse": {
+      "status": {
+        "ability": "ward-pulse",
+        "mode": "warning",
+        "cells": 16,
+        "lastStrike": {
+          "ability": "guarded-lunge",
+          "hit": true,
+          "cells": 6,
+          "body": [
+            225.7591868167237,
+            145.00079891796116,
+            272.51189169910424
+          ]
+        }
+      },
+      "vertices": 384
+    },
+    "exposed": {
+      "ability": "ward-pulse",
+      "hit": false,
+      "cells": 16,
+      "body": [
+        225.7591868167237,
+        145.00079891796116,
+        272.51189169910424
+      ]
+    },
+    "dodging": {
+      "x": 225.7591868167175,
+      "z": 272.51189169910424,
+      "feet": 145.00079891796116,
+      "yaw": 1.5707963267948966,
+      "seed": 27206,
+      "creative": false,
+      "onGround": true
+    },
+    "before": 93,
+    "struck": 85,
+    "afterPulse": 77,
+    "itemId": "veilreach:artifact:warden-vane",
+    "actorId": "veilreach:needlewalk-survey-vault-v1:27206/encounter:needlewatch-warden:boss",
+    "hits": [
+      30,
+      22,
+      14,
+      6,
+      0
+    ],
+    "receipt": {
+      "revision": 2,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "artifice:loot:needlewatch-warden",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "veilreach:needlewalk-survey-vault:frontier-needlewatch-warden",
+        "expectedRevision": 1,
+        "evidence": "{\"station\":\"frontier-needlewatch-warden\",\"body\":[228.51964482706896,145.00079891796116,272.51189169910424],\"defeated\":\"veilreach:needlewalk-survey-vault-v1:27206/encounter:needlewatch-warden:boss\"}"
+      },
+      "claim": "veilreach:needlewalk-survey-vault:frontier-needlewatch-warden",
+      "outcome": "{\"kind\":\"needlewatch-warden-defeated\",\"defeated\":\"veilreach:needlewalk-survey-vault-v1:27206/encounter:needlewatch-warden:boss\",\"awards\":[{\"itemId\":\"veilreach:artifact:warden-vane\",\"quantity\":1}]}"
+    },
+    "record": "{\"version\":1,\"scope\":\"[\\\"world:27206\\\",\\\"mythwrought-world-ascension-v84\\\",\\\"needlewalk-survey-vault-v1\\\"]\",\"revision\":2,\"state\":\"{\\\"progress\\\":{\\\"id\\\":\\\"puzzle:wind-register\\\",\\\"step\\\":0,\\\"dials\\\":[0,0,0,0],\\\"solved\\\":false,\\\"revision\\\":0},\\\"openDoors\\\":[],\\\"relayInscription\\\":\\\"Sight along the open pins. When the lower mark disappears, descend through Windcut before the weather closes.\\\",\\\"wardenReward\\\":{\\\"revision\\\":1,\\\"stock\\\":{\\\"veilreach:artifact:warden-vane\\\":1},\\\"capacity\\\":{\\\"veilreach:artifact:warden-vane\\\":1},\\\"claimed\\\":[\\\"veilreach:needlewalk-survey-vault:frontier-needlewatch-warden\\\"]}}\",\"receipts\":[{\"revision\":1,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"adventure:inscription:needlewatch-relay\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"needlewatch-relay:inscription\",\"expectedRevision\":0,\"evidence\":\"{\\\"station\\\":\\\"needlewatch-relay\\\",\\\"body\\\":[214.72256528083426,147.00077029865264,264.573402169384]}\"},\"claim\":\"needlewatch-relay:inscription\",\"outcome\":\"{\\\"kind\\\":\\\"needlewatch-inscription-read\\\",\\\"landmark\\\":\\\"needlewatch-relay\\\",\\\"text\\\":\\\"Sight along the open pins. When the lower mark disappears, descend through Windcut before the weather closes.\\\",\\\"point\\\":[214,147,264]}\"},{\"revision\":2,\"request\":{\"actorId\":\"player:forgotten-depths\",\"source\":\"artifice:loot:needlewatch-warden\",\"sourceRevision\":\"needlewalk-survey-vault-v1\",\"attemptId\":\"veilreach:needlewalk-survey-vault:frontier-needlewatch-warden\",\"expectedRevision\":1,\"evidence\":\"{\\\"station\\\":\\\"frontier-needlewatch-warden\\\",\\\"body\\\":[228.51964482706896,145.00079891796116,272.51189169910424],\\\"defeated\\\":\\\"veilreach:needlewalk-survey-vault-v1:27206/encounter:needlewatch-warden:boss\\\"}\"},\"claim\":\"veilreach:needlewalk-survey-vault:frontier-needlewatch-warden\",\"outcome\":\"{\\\"kind\\\":\\\"needlewatch-warden-defeated\\\",\\\"defeated\\\":\\\"veilreach:needlewalk-survey-vault-v1:27206/encounter:needlewatch-warden:boss\\\",\\\"awards\\\":[{\\\"itemId\\\":\\\"veilreach:artifact:warden-vane\\\",\\\"quantity\\\":1}]}\"}]}",
+    "exactColdReceipt": true
+  },
+  "crossedBothWays": true,
+  "returned": {
+    "x": 272.43728322901984,
+    "z": 251.3982494593513,
+    "feet": 8,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "stream": {
+    "loadedChunks": 25,
+    "upperGpuOwners": 0,
+    "upperGpuBytes": 0
+  },
+  "offline": true,
+  "pass": true
+}
