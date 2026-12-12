@@ -1,3 +1,5 @@
+import {archipelagoGroundcover} from '../veilreach-expansion/frontier-groundcover-catalog.mjs';
+
 // Compact two-blade ground cover. Collision and selection share these boxes
 // with the live chunk mesher, using the existing native shape pipeline.
 export const VEILREACH_GRASS_ID=420;
@@ -27,7 +29,10 @@ const gleamstepRush=Object.freeze({
   ])
 });
 
-const plants=new Map([[VEILREACH_GRASS_ID,veilreachGrass],[GLEAMSTEP_RUSH_ID,gleamstepRush]]);
+const groundcoverIds=new Map(archipelagoGroundcover.map((plant,index)=>[plant.id,422+index]));
+const plants=new Map([[VEILREACH_GRASS_ID,veilreachGrass],[GLEAMSTEP_RUSH_ID,gleamstepRush],
+  ...archipelagoGroundcover.map(plant=>[groundcoverIds.get(plant.id),plant])]);
+export const veilreachGroundcoverId=id=>groundcoverIds.get(id);
 export const VEILREACH_PLANT_IDS=Object.freeze([...plants.keys()]);
 export const veilreachPlant=id=>plants.get(id);
 export const veilreachPlantColor=(plant,x,y,z,face)=>plant.palette[(x^y^z^face)&1];

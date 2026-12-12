@@ -40,7 +40,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
@@ -73,6 +73,7 @@ import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/survey
 import {openMountedGleamstepLensSource,openNeedlewatchRelaySource} from '../veilreach-expansion/needlewatch-source.mjs';
 import {openFrontierArchipelago} from '../veilreach-expansion/frontier-archipelago.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
+import {mountArchipelagoGroundcover} from '../veilreach-expansion/mounted-groundcover.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admission.mjs';
@@ -178,7 +179,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -430,7 +431,8 @@ export class FourRegionWorld extends VoxelWorld{
         });
         const cavern=identity.generator===WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR;
         const windfold=cavern||identity.generator===WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR;
-        const lattice=identity.generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
+        const groundcover=identity.generator===WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR;
+        const lattice=groundcover||identity.generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
         const archipelago=windfold?'windfold-chain':lattice?'lattice-sound':null;
         const lens=archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
         const relay=lens||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
@@ -448,6 +450,7 @@ export class FourRegionWorld extends VoxelWorld{
         if(archipelago){
           this.#upperSource=openFrontierArchipelago(this.#upperSource,natural,archipelago,site=>this.#clearsPeakTiles(site,true));
           if(this.#upperSource&&cavern)this.#upperSource=mountFrontierCavern(this.#upperSource,'lee-root-gallery');
+          if(this.#upperSource&&groundcover)this.#upperSource=mountArchipelagoGroundcover(this.#upperSource,(x,y,z)=>this.get(x,y,z));
           if(!this.#upperSource)throw new MissingSurveyedFrontierError();
         }
       }
@@ -872,6 +875,7 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierLens(){return this.#upperSource?.lens;}
   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}
+  get celestialFrontierGroundcover(){return this.#upperSource?.groundcover;}
   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
