@@ -486,6 +486,7 @@ export function createLiveMobSession({
         }
         slot.actorId=null;
         slot.admitted=false;
+        slot.defeat=null;
         continue;
       }
       const live=actorId&&engine.get(actorId);
@@ -678,7 +679,13 @@ export function createLiveMobSession({
       return {name:best.species.displayName,weapon:action.item.name,pending:true};
     }
     const amount=best.species.classification==='hostile'?8:4;
-    if(!engine.damage(best.id,amount))return null;
+    const slot=faunaActors.get(best.id);
+    const encounterPoint=best.health<=amount&&allowNativeFauna()===true&&slot?.owner.readEncounterPoint?.(best,query);
+    if(!engine.damage(best.id,amount,encounterPoint?{recoverable:true}:undefined))return null;
+    if(encounterPoint&&engine.get(best.id)?.state==='downed')slot.defeat=Object.freeze({
+      species:best.species.id,actorId:best.id,origin:best.origin,point:encounterPoint,healthBefore:best.health,
+      revision:query.revision(),
+    });
     return {name:best.species.displayName,health:engine.get(best.id)?.health??0,
       downed:engine.get(best.id)?.state==='downed'};
   }
@@ -955,6 +962,17 @@ export function createLiveMobSession({
     ...(faunaSlots.length?{
       nativeFaunaStatus:()=>engine.get(faunaSlots[0].actorId)??null,
       nativeFaunaActors:speciesId=>engine.all().filter(mob=>faunaActors.has(mob.id)&&mob.species.id===speciesId),
+      observeNativeFaunaYield(eye,forward){
+        if(!climbFauna||!canAct()||!player.alive||allowNativeFauna()!==true||!validPoint(eye)||!validPoint(forward))return null;
+        for(const {owner,actorId,defeat} of faunaSlots){
+          if(!defeat||defeat.revision!==query.revision())continue;
+          const mob=engine.get(actorId);
+          if(mob?.state!=='downed'||mob.health!==0||!aimedCreature([mob],query,eye,forward))continue;
+          const point=owner.readEncounterPoint(mob,query);
+          if(point&&point.every((value,axis)=>value===defeat.point[axis]))return defeat;
+        }
+        return null;
+      },
       observeNativeFauna(eye,forward){
         if(!canAct()||!player.alive||allowNativeFauna()!==true||!validPoint(eye)||!validPoint(forward))return [];
         const sightings=[];

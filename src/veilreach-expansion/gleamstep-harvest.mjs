@@ -6,7 +6,7 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   frontierWindWindow, frontierLichenDye, frontierRimeSightWindow, frontierLichenMordant,
   frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
   frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
-  grantPrivateFrontierAtmosphere,
+  frontierWallrunnerPadScale, grantPrivateWallrunnerPadScale, wallrunnerPadScaleResource, grantPrivateFrontierAtmosphere,
   frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
@@ -14,7 +14,8 @@ import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs'
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
 import { windcutKitePerches } from './mounted-windcut-kite.mjs';
-import { NEEDLEBEAK_MOLT_SPECIES, needlebeakMoltPerch } from './mounted-surveyed-frontier-fauna.mjs';
+import { NEEDLEBEAK_MOLT_SPECIES, WALLRUNNER_SPECIES, needlebeakMoltPerch,
+  wallrunnerEncounterPerch } from './mounted-surveyed-frontier-fauna.mjs';
 import { frontierAncientItem, frontierAncientSource, frontierClayLump, frontierMineralItems, frontierNativeMaterial,
   frontierStarterItems } from './frontier-material-sources.mjs';
 import { observeAncientFrontierMaterial, observeArchipelagoOrganic } from './frontier-rare-materials.mjs';
@@ -32,6 +33,7 @@ const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:g
   block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
 const initialState = '{}';
 const needlebeakResource='veilreach:resource:needlebeak-flight-feather';
+const padScaleSource='harvest:encounter:wallrunner-pad-scale';
 const atmosphereBySource=new Map(frontierAtmosphereBindings.map(binding=>[binding.source,binding]));
 const atmosphereByResource=new Map(frontierAtmosphereBindings.map(binding=>[binding.resourceId,binding]));
 const atmosphereKey=(binding,cell)=>binding.slug+':'+worldKey(...cell);
@@ -97,6 +99,7 @@ export function frontierInventoryCatalog(world) {
       ...(boundWedge?frontierStarterItems:[]),
       ...(mining?[...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
+      ...(wallrunnerEncounterPerch(world)?[frontierWallrunnerPadScale]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
       ...(marker?[lightDustMarker]:[]),
@@ -147,7 +150,7 @@ export function observeGleamstepFiber(options) {
 }
 
 export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime,
-  canRenewBotany=()=>false,readEquipped=()=>null,readNearbyMolts=()=>[],readAtmosphere=()=>null}) {
+  canRenewBotany=()=>false,readEquipped=()=>null,readNearbyMolts=()=>[],readEncounterYield=()=>null,readAtmosphere=()=>null}) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany && !base.celestialFrontierLanterncaps) || !isCurrent())
@@ -162,11 +165,14 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     ...(readyAt===null?{}:{readyAt})});
   let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
   const kitePerches=windcutKitePerches(world), needlebeak=needlebeakMoltPerch(world);
+  const wallrunner=wallrunnerEncounterPerch(world);
+  const actorPattern=new RegExp('^mob-'+(base.seed>>>0).toString(36)+'-[1-9a-z][0-9a-z]*$');
   const molt=kitePerches.length?{perches:kitePerches,source:'harvest:foraging:windcut-kite-molt',prefix:'kite-molt',
     item:frontierKiteQuill,grant:grantPrivateWindcutQuill,label:'Collect molted quill'}:
     needlebeak?{perches:[needlebeak],source:'harvest:foraging:needlebeak-flight-feather',prefix:'needlebeak-flight-feather',
       item:frontierNeedlebeakFeather,grant:grantPrivateNeedlebeakFeather,label:'Collect Flight Feather',resourceId:needlebeakResource}:null;
   let quills=new Map(),pendingMolt=null;
+  let settledEncounters=new Set(),pendingEncounter=null;
   let atmosphereSamples=new Map(),pendingAtmosphere=null;
   const hasFieldVial=recipes.has(frontierFieldVialRecipe.id);
   let adventureEvents=Object.freeze([]);
@@ -242,6 +248,40 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     return readNearbyMolts().some(proof=>proof.bird===bird&&proof.landedAt===landedAt&&
       (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===NEEDLEBEAK_MOLT_SPECIES)&&
       proof.origin.every((value,axis)=>value===origin[axis]));
+  }
+  function padScaleProof(witness){
+    const {species,actorId:creature,origin,point,healthBefore,revision}=witness??{};
+    // The creature host can use the active dungeon's opaque source revision.
+    // The Gathering transaction checks its own voxel epoch independently.
+    const validRevision=Number.isSafeInteger(revision)&&revision>=0||
+      typeof revision==='string'&&revision.length>0&&revision.length<=64;
+    if(!wallrunner||species!==WALLRUNNER_SPECIES||typeof creature!=='string'||!actorPattern.test(creature)||
+       !Array.isArray(origin)||origin.length!==3||!wallrunner.every((value,axis)=>value===origin[axis])||
+       !Array.isArray(point)||point.length!==3||!point.every(Number.isFinite)||
+       !Number.isFinite(healthBefore)||healthBefore<=0||healthBefore>4||!validRevision)return null;
+    return {species,actorId:creature,origin,point,healthBefore,revision,sourceVersion:base.upperSourceProfile.sourceVersion};
+  }
+  function readPadScale(){
+    if(!wallrunner||!available()||(inventory.stock[frontierWallrunnerPadScale.id]??0)>=frontierWallrunnerPadScale.stackMax)return null;
+    const proof=padScaleProof(readEncounterYield());
+    if(!proof||settledEncounters.has(proof.actorId))return null;
+    const source={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago};
+    const receipt={kind:'verified-encounter-yield',mode:'survival',profile:source.profile,species:proof.species};
+    return observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt})?.id===wallrunnerPadScaleResource?proof:null;
+  }
+  function atEncounter(request){
+    return Boolean(pendingEncounter&&JSON.stringify(request)===JSON.stringify(pendingEncounter)&&
+      request.sourceRevision===String(readRevision())&&request.evidence===JSON.stringify(readPadScale()));
+  }
+  function planPadScale(request,raw,known){
+    const proof=padScaleProof(JSON.parse(request.evidence)),gatheringEpoch=Number(request.sourceRevision);
+    if(!proof||known.has(proof.actorId)||request.actorId!==actorId||request.attemptId!==proof.actorId||
+       !Number.isSafeInteger(gatheringEpoch)||gatheringEpoch<0||request.sourceRevision!==String(gatheringEpoch)||
+       request.evidence!==JSON.stringify(proof))return null;
+    const inventory=grantPrivateWallrunnerPadScale(readPrivateInventory(raw,actorId));
+    const state=inventory&&replacePrivateInventory(raw,actorId,inventory);
+    return state&&{proof,claim:'wallrunner-pad-scale:'+proof.actorId,state,
+      outcome:JSON.stringify({kind:'harvest-collected',creature:proof.actorId,itemId:frontierWallrunnerPadScale.id,quantity:1})};
   }
   function currentAtmosphere(){
     if(!hasFieldVial||!available()||readEquipped()!==frontierFieldVial.id||!inventory.stock[frontierFieldVial.id])return null;
@@ -328,9 +368,14 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     },
     commitGuard(_prior,_next,request){
       if(atmosphereBySource.has(request?.source))return atAtmosphere(request);
+      if(request?.source===padScaleSource)return atEncounter(request);
       return !molt||request?.source!==molt.source||atMolt(request);
     },
     plan(request,raw) {
+      if(request.source===padScaleSource){
+        const planned=atEncounter(request)&&planPadScale(request,raw,settledEncounters);
+        return planned&&{claim:planned.claim,state:planned.state,outcome:planned.outcome};
+      }
       const atmosphere=atmosphereBySource.get(request.source);
       if(atmosphere){
         const planned=atAtmosphere(request)&&planAtmosphere(request,raw,atmosphereSamples,atmosphere);
@@ -359,11 +404,23 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   async function refresh() {
     const snapshot = await owner.snapshot();
     if (!snapshot.ok || !available()) return false;
-    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), knownAtmosphere=new Map(), activities=[], sources=new Map();
+    const saved = JSON.parse(snapshot.raw), known = new Map(), knownQuills=new Map(), knownAtmosphere=new Map(),
+      knownEncounters=new Set(),activities=[],sources=new Map();
     const witnesses=new Map();
     let replayed = initialState;
     for (const receipt of saved.receipts) {
       const {request} = receipt;
+      if(request.source===padScaleSource){
+        const planned=planPadScale(request,replayed,knownEncounters);
+        if(!planned||planned.claim!==receipt.claim||planned.outcome!==receipt.outcome)return false;
+        replayed=planned.state;
+        knownEncounters.add(planned.proof.actorId);
+        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,kind:'gathering-harvested',sourceRef:padScaleSource}));
+        if(!sources.has(wallrunnerPadScaleResource))sources.set(wallrunnerPadScaleResource,Object.freeze({
+          resourceId:wallrunnerPadScaleResource,revision:receipt.revision,claim:receipt.claim,
+        }));
+        continue;
+      }
       const atmosphere=atmosphereBySource.get(request.source);
       if(atmosphere){
         const planned=planAtmosphere(request,replayed,knownAtmosphere,atmosphere);
@@ -415,6 +472,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if (replayed !== saved.state || !available()) return false;
     harvested = known;
     quills=knownQuills;
+    settledEncounters=knownEncounters;
     atmosphereSamples=knownAtmosphere;
     revision = saved.revision;
     inventory = readPrivateInventory(saved.state,actorId);
@@ -437,6 +495,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     resourceEvidence:()=>available()?{scope:{...scope,actorId},events:sourceEvents}:null,
     readGatheringWitness:resourceId=>available()?gatheringWitnesses.get(resourceId)??null:null,
     moltActionLabel:molt?.label??null,
+    encounterYieldLabel:wallrunner?'Collect '+frontierWallrunnerPadScale.name:null,
     supportsWindReading:kitePerches.length>0,
     supportsFieldVial:hasFieldVial,
     supportsBoundWedge:recipes.has('artifice:recipe:bound-wedge'),
@@ -457,6 +516,24 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         return {ok:await refresh()&&result.ok,item:molt.item.name};
       }finally{
         pendingMolt=null;
+        inFlight=false;
+      }
+    },
+    encounterYieldAvailable:()=>!inFlight&&!crafting&&!activity.snapshot()&&readPadScale()!==null,
+    async collectEncounterYield(){
+      if(inFlight||crafting||activity.snapshot())return {ok:false};
+      const proof=readPadScale();
+      if(!proof)return {ok:false};
+      const request={actorId,source:padScaleSource,attemptId:proof.actorId,sourceRevision:String(readRevision()),
+        expectedRevision:revision,evidence:JSON.stringify(proof)};
+      inFlight=true;
+      pendingEncounter=request;
+      try{
+        const committed=await owner.commit(request).catch(()=>null);
+        const result=committed?.ok?committed:await owner.recover(request);
+        return {ok:await refresh()&&result.ok,item:frontierWallrunnerPadScale.name};
+      }finally{
+        pendingEncounter=null;
         inFlight=false;
       }
     },

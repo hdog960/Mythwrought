@@ -7,7 +7,7 @@ import {stepPlayer,waterImmersion} from '../src/physics.mjs';
 import {collides,worldKey} from '../src/voxel.mjs';
 import {createM7MobCollisionReader} from '../src/mobs/ecosystem-world-geometry.mjs';
 import {createMobHostView} from '../src/mobs/host-view.mjs';
-import {BehaviorController} from '../src/mobs/behavior.mjs';
+import {aimedCreature,BehaviorController} from '../src/mobs/behavior.mjs';
 import {MobCombat} from '../src/mobs/combat.mjs';
 import {FIXED_STEP,MobEngine} from '../src/mobs/engine.mjs';
 import {runtimeSectionForY} from '../src/world-height.mjs';
@@ -117,11 +117,39 @@ test('Cloudwell Wallrunner is admitted on original snowline support by day',t=>{
   assert.equal(atLip.health,20);
   for(let tick=0;tick<15;tick++)combat.advance(FIXED_STEP,target,context);
   assert.deepEqual(engine.get(actor).position,atLip.position);
+  assert.deepEqual(owner.readEncounterPoint(atLip,climbView),atLip.position);
+  const player={x:575.5,feet:152,z:521.5,yaw:0,pitch:0,onGround:true,vX:0,vY:0,vZ:0,coyote:.09,jumpBuffer:0};
+  const sights=()=>{
+    const eye=[player.x,player.feet+1.55,player.z];
+    const center=[atLip.position[0],atLip.position[1]+owner.species.body.height*.58,atLip.position[2]];
+    const ray=center.map((value,axis)=>value-eye[axis]),reach=Math.hypot(...ray);
+    const visible=aimedCreature([atLip],climbView,eye,ray.map(value=>value/reach))?.id===actor;
+    return {reach,visible};
+  };
+  assert.equal(sights().visible,false);
+  const course=[[577.5,152,521.5],[577.5,151,522.5],[577.5,153,524.5]];
+  let frames=0,contacts=0;
+  for(const [x,feet,z] of course){
+    const range=()=>Math.hypot(x-player.x,z-player.z);
+    for(let tick=0;tick<110;tick++){
+      if(range()>.07)player.yaw=Math.atan2(x-player.x,z-player.z);
+      const move=stepPlayer(world,player,{forward:range()>.07?1:0},1/60);
+      contacts+=Number(Boolean(move.hitWall));frames++;
+      assert.equal(collides(world,player.x,player.feet,player.z),false);
+      assert.equal(Boolean(move.jumped),false);
+      if(range()<=.12&&Math.abs(player.feet-feet)<=.025&&player.onGround)break;
+    }
+    for(let tick=0;tick<4;tick++){stepPlayer(world,player,{},1/60);frames++;}
+    assert.ok(range()<.19&&Math.abs(player.feet-feet)<=.025&&player.onGround);
+  }
+  assert.equal(contacts,0);
+  assert.equal(sights().visible,true);
   assert.deepEqual(base.save().edits,[]);
   t.diagnostic(JSON.stringify({seed,generator,sourceVersion:base.upperSourceProfile.sourceVersion,
     species:owner.species.id,perch,stance,support:[...support,world.get(...support)],
     nightAdmitted:false,unloadedAdmitted:false,editedSupportAdmitted:false,
-    retreat:{face,climbTicks,landing:atLip.position,grounded:atLip.grounded,health:atLip.health,windup,playerHealth}}));
+    retreat:{face,climbTicks,landing:atLip.position,grounded:atLip.grounded,health:atLip.health,windup,playerHealth},
+    stockMeleeRoute:{course,frames,contacts,reach:sights().reach,final:[player.x,player.feet,player.z]}}));
 });
 
 for(const [seed,connection,socket] of cohort)test(`surveyed source admits three dry, bidirectional Survival approaches in seed ${seed}`,t=>{

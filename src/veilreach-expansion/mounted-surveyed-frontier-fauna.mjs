@@ -10,6 +10,7 @@ import {frontierScenarioForGenerator} from './frontier-scenario-profiles.mjs';
 
 const cloudwell='cloudwell-ring';
 const cloudwellGenerator=worldGeneratorForArchipelagoBotany(cloudwell);
+export const WALLRUNNER_SPECIES='frontier-frostcrown-wallrunner';
 const wallrunnerRetreat=Object.freeze({
   foot:[576.5,152,521.5],lip:[576.5,155,522.5],
   face:[[576,152,522],[576,153,522],[576,154,522]],
@@ -30,7 +31,7 @@ const layouts=new Map([
     {id:'frontier-skyroot-springhare',island:'skyroot-saddle',perch:[546.5,156,527.5],phase:'dusk'},
   ]],
   [cloudwell,[
-    {id:'frontier-frostcrown-wallrunner',island:'cloudwell-terraces',perch:[577.5,152,521.5],retreat:wallrunnerRetreat},
+    {id:WALLRUNNER_SPECIES,island:'cloudwell-terraces',perch:[577.5,152,521.5],retreat:wallrunnerRetreat},
   ]],
 ]);
 const catalog=new Map(archipelagoWildlife.map(row=>[row.species.id,row]));
@@ -45,6 +46,12 @@ export function needlebeakMoltPerch(world){
   if(base.seed!==FRONTIER_FAUNA_SEED||base.celestialFrontierArchipelago?.id!=='windfold-chain'||
      frontierFaunaLayoutForGenerator(base.generationProfile?.generator)!=='windfold-chain')return null;
   return layouts.get('windfold-chain').find(row=>row.id===NEEDLEBEAK_MOLT_SPECIES).perch;
+}
+
+export function wallrunnerEncounterPerch(world){
+  const base=world.base??world;
+  return base.seed===FRONTIER_FAUNA_SEED&&base.generationProfile?.generator===cloudwellGenerator&&
+    base.celestialFrontierArchipelago?.id===cloudwell?layouts.get(cloudwell)[0].perch:null;
 }
 
 export function surveyedFrontierFauna(world,{readTime=Date.now}={}){
@@ -91,7 +98,15 @@ function openResident(profile,perch,originalSupport,readTime,retreatPlan){
     },
     ...(flyer?{resumeAtPerch(){molt?.clearAirborne();}}:{}),
     ...(molt?{afterMovement:molt.afterMovement,nearbyMolt:molt.nearbyMolt}:{}),
-    ...(retreat?{territorialCombat:true,climbableAt:retreat.climbableAt}:{}),
+    ...(retreat?{
+      territorialCombat:true,climbableAt:retreat.climbableAt,
+      readEncounterPoint(mob,query){
+        if(mob.species!==species||!samePoint(mob.origin,perch)||!canPerch(query)||
+          !query.grounded(mob.position,species.body))return null;
+        const [x,y,z]=mob.position,support=[Math.floor(x),Math.floor(y-.035),Math.floor(z)];
+        return originalSupport(...support)?mob.position:null;
+      },
+    }:{}),
     readObservation(mob,query,observer,eye,forward){
       if(!samePoint(mob.origin,perch)||!canPerch(query)||mob.health<=0||
         flyer&&(mob.grounded||mob.motionMode!=='fly'||mob.position[1]<py+1))return null;

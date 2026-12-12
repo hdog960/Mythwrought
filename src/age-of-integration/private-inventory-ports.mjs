@@ -11,6 +11,7 @@ import { frontierMaterialBindings, frontierRecipes } from '../veilreach-expansio
 import { frontierAncientItems, frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
 import { frontierAtmosphereBindings, frontierFieldVial, frontierFieldVialRecipe, lightDustMarker,
   lightDustMarkerRecipe } from '../veilreach-expansion/frontier-field-vial.mjs';
+import { frontierFieldBindings } from '../veilreach-expansion/frontier-field-recipes.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -54,6 +55,10 @@ export const frontierKiteQuill=Object.freeze({
 export const frontierNeedlebeakFeather=Object.freeze({
   id:'artifice:material:frontier-needlebeak-flight-feather',name:'Needlebeak Flight Feather',stackMax:32,
 });
+export const wallrunnerPadScaleResource='veilreach:resource:wallrunner-pad-scale';
+export const frontierWallrunnerPadScale=Object.freeze({
+  id:frontierFieldBindings[wallrunnerPadScaleResource],name:'Wallrunner Pad Scale',stackMax:32,
+});
 export const frontierVaneFletching=Object.freeze({id:frontierKiteVane.outputs[0].itemId,name:'Vane Fletching',stackMax:32});
 export const frontierRimeSightWindow=Object.freeze({
   id:frontierWindWindow.outputs[0].itemId,name:'Rime Sight Window',stackMax:32,
@@ -65,7 +70,7 @@ const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKit
   frontierSparBearing,frontierFieldVial,lightDustMarker];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
-const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,...atmosphereItems.values()];
+const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierWallrunnerPadScale,...atmosphereItems.values()];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
   ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
@@ -136,6 +141,10 @@ export function grantPrivateWindcutQuill(inventory) {
 
 export function grantPrivateNeedlebeakFeather(inventory) {
   return grantPrivateSourceItem(inventory,frontierNeedlebeakFeather);
+}
+
+export function grantPrivateWallrunnerPadScale(inventory) {
+  return grantPrivateSourceItem(inventory,frontierWallrunnerPadScale);
 }
 
 export function grantPrivateFrontierAtmosphere(inventory,resourceId) {

@@ -1889,14 +1889,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
   let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
-  let frontierEquippedTool=null,frontierMoltAction=null,frontierWindReaderAction=null,frontierAtmosphereAction=null;
+  let frontierEquippedTool=null,frontierFaunaYieldAction=null,frontierWindReaderAction=null,frontierAtmosphereAction=null;
   let frontierMarkerAction=null;
   const frontierToolButtons=new Map();
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
     frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
     frontierEquippedTool=null;frontierToolButtons.clear();
-    frontierMoltAction?.remove();frontierMoltAction=null;
+    frontierFaunaYieldAction?.actions.remove();frontierFaunaYieldAction=null;
     frontierWindReaderAction?.remove();frontierWindReaderAction=null;
     frontierAtmosphereAction?.actions.remove();frontierAtmosphereAction=null;
     frontierMarkerAction?.actions.remove();frontierMarkerAction=null;
@@ -1968,6 +1968,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             readEquipped:()=>frontierEquippedTool,
             readNearbyMolts:()=>canGather()&&player.onGround?mobSession?.nearbyFaunaMolt?.()??[]:[],
+            readEncounterYield:()=>canGather()&&player.onGround?mobSession?.observeNativeFaunaYield?.(eye(),facing()):null,
             readAtmosphere:()=>canGather()?observeFrontierAtmosphere({world:next,player,tool:frontierEquippedTool,residentAt,
               phaseMs:sampleSkyClock(skyClock,performance.now())}):null,
             canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
@@ -1996,27 +1997,31 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             frontierToolButtons.set(id,{button,label});
             document.getElementById('frontierInventory').append(button);
           }
-          if(owner.moltActionLabel){
+          const faunaYieldLabel=owner.encounterYieldLabel??owner.moltActionLabel;
+          if(faunaYieldLabel){
+            const encounter=Boolean(owner.encounterYieldLabel);
+            const collectYield=encounter?owner.collectEncounterYield:owner.collectMolt;
+            const available=encounter?owner.encounterYieldAvailable:owner.moltAvailable;
             const actions=document.createElement('div'),collect=document.createElement('button');
             actions.className='world-context-actions';
             actions.hidden=true;
             collect.type='button';
             collect.className='action';
-            collect.textContent=owner.moltActionLabel;
+            collect.textContent=faunaYieldLabel;
             collect.onclick=async()=>{
               if(frontierHarvest!==owner)return;
               collect.disabled=true;
               try{
-                const result=await owner.collectMolt();
+                const result=await collectYield();
                 if(frontierHarvest!==owner)return;
                 showFrontierInventory(owner);
                 if(result.ok)message('Collected '+result.item);
-              }catch{if(frontierHarvest===owner)message('The molt could not be saved.');}
+              }catch{if(frontierHarvest===owner)message(encounter?'The encounter yield could not be saved.':'The molt could not be saved.');}
               finally{collect.disabled=false;}
             };
             actions.append(collect);
             canvas.parentElement.append(actions);
-            frontierMoltAction=actions;
+            frontierFaunaYieldAction={actions,available};
           }
           if(owner.supportsWindReading){
             const reading=document.createElement('div'),read=document.createElement('button');
@@ -2079,7 +2084,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
     const owner=frontierHarvest;
-    if(frontierMoltAction)frontierMoltAction.hidden=!owner?.moltAvailable();
+    if(frontierFaunaYieldAction)frontierFaunaYieldAction.actions.hidden=!frontierFaunaYieldAction.available();
     if(frontierWindReaderAction)frontierWindReaderAction.hidden=!readWindReader(owner);
     if(frontierAtmosphereAction){
       const {actions,collect}=frontierAtmosphereAction;

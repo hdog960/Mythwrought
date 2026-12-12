@@ -9,7 +9,8 @@ import {FRONTIER_FAUNA_SEED} from '../src/veilreach-expansion/frontier-archipela
 import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/frontier-botany-catalog.mjs';
 import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
 
-const testRetreat=process.argv.includes('--cloudwell-retreat');
+const testPadScale=process.argv.includes('--cloudwell-pad-scale');
+const testRetreat=testPadScale||process.argv.includes('--cloudwell-retreat');
 const cloudwell=testRetreat||process.argv.includes('--cloudwell-wallrunner');
 const plan=cloudwell?{seed:FRONTIER_FAUNA_SEED,results:[{
   layout:'cloudwell-ring',generator:worldGeneratorForArchipelagoBotany('cloudwell-ring'),
@@ -150,6 +151,63 @@ async function witnessRetreat(id){
   }
 }
 
+async function collectPadScale(id){
+  const generation='frontier-survival-v1',itemId='artifice:material:frontier-wallrunner-pad-scale';
+  const collect=page.getByRole('button',{name:'Collect Wallrunner Pad Scale',exact:true});
+  assert.equal(await collect.isVisible(),false);
+  const course=[[577.5,152,521.5],[577.5,151,522.5],[577.5,153,524.5]],landings=[];
+  report.padScaleApproach={course,landings};
+  for(const [index,point] of course.entries()){
+    await page.evaluate(([x,_feet,z])=>{
+      const game=window.__mythwroughtTest;
+      game.aimAtStagedPoint(x,game.m5ObservedPose().feet+1.55,z);
+    },point);
+    await page.keyboard.down('w');
+    try{
+      await page.waitForFunction(({axis,target})=>{
+        const pose=window.__mythwroughtTest.m5ObservedPose();
+        return pose[axis]>=target-.12;
+      },{axis:index===0?'x':'z',target:point[index===0?0:2]},{timeout:6000,polling:'raf'});
+    }finally{await page.keyboard.up('w');}
+    await wait(([x,y,z])=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround&&Math.abs(pose.feet-y)<.04&&Math.hypot(pose.x-x,pose.z-z)<.25;
+    },point,3500);
+    landings.push(await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose()));
+  }
+  for(const health of [16,12,8,4,0]){
+    await page.evaluate(id=>{
+      const game=window.__mythwroughtTest,actor=game.frontierWildlife(id)[0];
+      const [x,y,z]=actor.position;
+      game.aimAtStagedPoint(x,y+actor.species.body.height*.58,z);
+    },id);
+    await page.locator('#dig').tap();
+    await wait(({id,health})=>window.__mythwroughtTest.frontierWildlife(id)[0]?.health===health,{id,health},10000);
+    if(health)assert.equal(await collect.isVisible(),false);
+  }
+  const downed=await page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id)[0],id);
+  assert.equal(downed.state,'downed');
+  assert.equal(downed.id,report.retreat.actorId);
+  report.downed={id:downed.id,origin:downed.origin,position:downed.position};
+  await collect.tap({timeout:12000});
+  const receipt=await waitReceipt(generation,'wallrunner-pad-scale:'+downed.id);
+  const raw=await records(generation),saved=JSON.parse(raw);
+  assert.equal(saved.receipts.length,1);
+  assert.equal(JSON.parse(saved.state).inventory.stock[itemId],1);
+  assert.deepEqual(JSON.parse(receipt.outcome),{kind:'harvest-collected',creature:downed.id,itemId,quantity:1});
+  assert.equal(receipt.request.source,'harvest:encounter:wallrunner-pad-scale');
+  const proof=JSON.parse(receipt.request.evidence);
+  assert.equal(proof.actorId,downed.id);
+  assert.equal(proof.healthBefore,4);
+  assert.deepEqual(proof.origin,downed.origin);
+  assert.deepEqual(proof.point,downed.position);
+  await collect.waitFor({state:'hidden'});
+  assert.equal(await records(generation),raw);
+  report.padScale={receipt,landings,quantity:1,duplicateRefused:true};
+  console.log('Collected one original Pad Scale after the grounded route and verified encounter');
+  return {generation,raw};
+}
+
 async function reopen(){
   await context.setOffline(true);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -189,6 +247,7 @@ try{
       assert.equal(await records(frontierFaunaGeneration),bytes);
     }
   }
+  let scale=null;
   if(award){
     const badge=await waitReceipt(achievements,award.id);
     assert.equal(JSON.parse(badge.outcome).fauna.length,2);
@@ -196,6 +255,10 @@ try{
     if(testRetreat){
       report.stage='guarded retreat';
       await witnessRetreat(habitat.observed[0].id);
+    }
+    if(testPadScale){
+      report.stage='walk to the retreated creature and collect within stock reach';
+      scale=await collectPadScale(habitat.observed[0].id);
     }
     await setSky('skySetNight');
     await wait(id=>window.__mythwroughtTest.frontierWildlife(id).length===0,habitat.observed[0].id);
@@ -212,6 +275,10 @@ try{
     await journal.getByRole('heading',{name:award.name,exact:true}).waitFor();
   }
   assert.deepEqual(await Promise.all(generations.map(records)),snapshots);
+  if(scale){
+    assert.equal(await records(scale.generation),scale.raw);
+    report.padScale.exactOfflineRecovery=true;
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',pass:true,badge:award?.id??null,exactOfflineRecovery:true,priorSavePreserved:true});
