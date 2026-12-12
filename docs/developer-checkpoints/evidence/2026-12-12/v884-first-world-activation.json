@@ -1,0 +1,147 @@
+{
+  "candidateRelease": "20261212-first-world-activation-rc1",
+  "baseline": {
+    "publishedHead": "8f19e3c66907a8837fcc0cdcdd1e3def81f598ee",
+    "build": "20261212-reviewed-settlement-startup-rc1",
+    "command": "node tests/world-ascension-peaks-offline-browser.mjs --alpha-preview-creation --concurrent-first-launch --delay-first-launch-activation",
+    "testOnlyStimulus": "Delay visibility of the true V8 activation key for 250 ms in the second tab after the exact scoped selection is visible. Preserve the first tab and its world writes.",
+    "exitCode": 1,
+    "states": [
+      {
+        "notice": "Preparing settlement 1 of 5…",
+        "preparation": [
+          "Preparing settlement 1 of 5…"
+        ]
+      },
+      {
+        "profile": null,
+        "notice": "",
+        "saveProtection": "SAVE PROTECTION: Use NEW WORLD to create the current combined generator Choose a different seed or import backup.",
+        "selection": {
+          "mythwrought-v002-selected-seed": null,
+          "mythwrought-mountain-v8-isolated-v1:mythwrought-v002-selected-seed": "180",
+          "mythwrought-mountain-v8-active-v1": null
+        },
+        "preparation": []
+      }
+    ]
+  },
+  "installedDelayedActivation": {
+    "release": "20261212-first-world-activation-rc1",
+    "chromium": "159.0.8154.58",
+    "generator": "mythwrought-world-ascension-v45",
+    "simultaneousFirstLaunches": 2,
+    "selectedSeed": 180,
+    "competingSeedUnclaimed": true,
+    "writers": [
+      "active",
+      "busy"
+    ],
+    "startupMs": 81437,
+    "initialTerrainEdits": 160346,
+    "reviewedSettlement": {
+      "digest": "7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272",
+      "buildings": 36,
+      "receiptRevisions": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "reservation": null,
+      "witness": null
+    },
+    "settlementPreparingTabs": 1,
+    "coldOfflineSaveExact": true,
+    "archiveWarnings": [],
+    "delayedActivationReplayed": true,
+    "firstLaunchErrors": []
+  },
+  "installedOrdinaryCreationAndLegacyReplay": {
+    "release": "20261212-first-world-activation-rc1",
+    "chromium": "159.0.8154.58",
+    "offlineAssets": 1243,
+    "historicSeed": 2026,
+    "peaksSeed": 180,
+    "generator": "mythwrought-world-ascension-v41",
+    "firstRunCreatedCurrent": true,
+    "normalNewWorldCreatedCurrent": true,
+    "stairCell": [
+      404,
+      -177,
+      124
+    ],
+    "creatureWriterLeaseActive": true,
+    "offlineCreatedWorldBytesPreserved": true,
+    "historicalV1BytesPreserved": true,
+    "startupTimeout": 180000,
+    "startupTimings": [
+      {
+        "phase": "first-run fresh World Ascension creation",
+        "seed": 180,
+        "elapsedMs": 8354
+      },
+      {
+        "phase": "ordinary New World and shell installation",
+        "seed": 2026,
+        "elapsedMs": 4982
+      },
+      {
+        "phase": "ordinary New World and shell installation",
+        "seed": 180,
+        "elapsedMs": 11694
+      },
+      {
+        "phase": "offline new world and historical profile reopening",
+        "seed": 180,
+        "elapsedMs": 7574
+      },
+      {
+        "phase": "offline new world and historical profile reopening",
+        "seed": 2026,
+        "elapsedMs": 4444
+      }
+    ],
+    "ordinaryReservedSeed": 10301,
+    "ordinarySavePreserved": true
+  },
+  "unmatchedActivation": {
+    "setup": "One clean installed Chrome page with only scoped selected seed 180 supplied. The activation marker and every save are absent.",
+    "browser": "159.0.8154.58",
+    "notice": "World creation refused: Initial world activation is still pending. Reload after the selected world opens. Existing saves were not replaced.",
+    "state": {
+      "storage": {
+        "legacy": null,
+        "isolated": "180",
+        "active": null
+      },
+      "keys": [
+        "mythwrought-mountain-v8-isolated-v1:mythwrought-v002-selected-seed"
+      ]
+    },
+    "keyCount": 1,
+    "primaryCreated": false
+  },
+  "native": {
+    "passed": 2,
+    "failed": 0,
+    "command": "node --test --test-name-pattern='initial world admission|M0: legacy' tests/manual-biomes/profile-world.test.mjs"
+  },
+  "manifestAssets": 1245
+}

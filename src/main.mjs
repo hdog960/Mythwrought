@@ -511,6 +511,25 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
           settlements.reserveNewReviewedSettlement(storage,seed,generator,undefined,requestedSettlementReview(seed)):undefined,storage:raw});
       if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
     }
+    const awaitingActivation=()=>raw.getItem(V8_ACTIVE_KEY)!=='1'&&
+      raw.getItem(SELECTED_SEED_KEY)===null&&scope.getItem(SELECTED_SEED_KEY)!==null;
+    if(awaitingActivation()&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
+      // Another first launch may have published the verified slot while this
+      // tab is still waiting for the separate activation marker to arrive.
+      await new Promise(resolve=>{
+        const deadline=setTimeout(finish,1000);
+        function finish(){
+          clearTimeout(deadline);
+          window.removeEventListener('storage',changedSelection);
+          resolve();
+        }
+        function changedSelection(){if(!awaitingActivation())finish();}
+        window.addEventListener('storage',changedSelection);
+        changedSelection();
+      });
+      if(awaitingActivation()&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED))
+        throw Error('Initial world activation is still pending. Reload after the selected world opens');
+    }
     if(raw.getItem(V8_ACTIVE_KEY)==='1'){
       const selected=scope.getItem(SELECTED_SEED_KEY);
       if(selected===null)throw Error('No combined world selected');

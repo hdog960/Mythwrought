@@ -98,10 +98,12 @@ const alphaPreview = alphaReviewedStonebridle || alphaReviewedV55Snow || alphaRe
   process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
+const delayFirstLaunchActivation = process.argv.includes('--delay-first-launch-activation');
 const singleReviewedStartup = process.argv.includes('--single-reviewed-startup');
 const reviewedStageFallback = process.argv.includes('--reviewed-stage-fallback');
 assert.ok(!singleReviewedStartup || alphaPreview && !concurrentFirstLaunch);
 assert.ok(!reviewedStageFallback || singleReviewedStartup);
+assert.ok(!delayFirstLaunchActivation || concurrentFirstLaunch);
 const createdSeed = alphaPreview ? -743 : peaksSeed;
 const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
@@ -727,6 +729,25 @@ async function verifyFirstLaunch(appUrl) {
       return request(name, ...args);
     };
   });
+  if (delayFirstLaunchActivation) await competing.addInitScript(({ active, scopedSelection }) => {
+    const read = Storage.prototype.getItem;
+    let delayed = false;
+    let delivered = false;
+    Storage.prototype.getItem = function (key) {
+      const value = read.call(this, key);
+      if (this !== localStorage || key !== active || value !== '1' || delivered ||
+          read.call(this, scopedSelection) === null) return value;
+      if (!delayed) {
+        delayed = true;
+        window.observedActivationDelay = true;
+        setTimeout(() => {
+          delivered = true;
+          window.dispatchEvent(new StorageEvent('storage', { storageArea: localStorage, key: active, newValue: value }));
+        }, 250);
+      }
+      return null;
+    };
+  }, { active: V8_ACTIVE_KEY, scopedSelection: V8_STORAGE_PREFIX + SELECTED_SEED_KEY });
   let started;
   await primary.goto(appUrl, { waitUntil: 'domcontentloaded' });
   if (competing) {
@@ -766,6 +787,7 @@ async function verifyFirstLaunch(appUrl) {
     Array.from({ length: tabs.length }, () => ({ seed: peaksSeed, generator: createdGenerator })));
   const writers = await Promise.all(tabs.map(tab => tab.locator('#scene').getAttribute('data-mob-writer')));
   assert.deepEqual(writers.toSorted(), competing ? ['active', 'busy'] : ['active']);
+  if (delayFirstLaunchActivation) assert.equal(await competing.evaluate(() => window.observedActivationDelay), true);
   assert.deepEqual(await (competing ?? primary).evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(-743)), [null, null]);
   const initial = await save(peaksSeed);
   const initialTerrain = JSON.parse(expandTerrainStorage(initial[0]));
@@ -821,7 +843,8 @@ async function verifyFirstLaunch(appUrl) {
     simultaneousFirstLaunches: tabs.length, selectedSeed: peaksSeed, competingSeedUnclaimed: true, writers, startupMs,
     exactInitialSave: alphaPreview ? undefined : initialTerrain,
     initialTerrainEdits: alphaPreview ? initialTerrain.edits.length : undefined,
-    reviewedSettlement, settlementPreparingTabs, coldOfflineSaveExact, archiveWarnings, firstLaunchErrors: errors }, null, 2));
+    reviewedSettlement, settlementPreparingTabs, coldOfflineSaveExact, archiveWarnings,
+    delayedActivationReplayed: delayFirstLaunchActivation || undefined, firstLaunchErrors: errors }, null, 2));
   await context.close();
 }
 
