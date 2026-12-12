@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gunzip } from 'node:zlib';
 import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
@@ -83,10 +87,55 @@ for (const { name } of directories.filter(entry => entry.isDirectory())) {
     indexSha256: review.indexSha256, approvalSha256: review.approvalSha256 });
 }
 
+async function inspectFrozenFixtures() {
+  const root = resolve(builder, 'docs/building-pool/unified');
+  const { rows } = JSON.parse(await readFile(resolve(root, 'qualification/fixture-placement-candidates.json'), 'utf8'));
+  assert.equal(rows.length, 200);
+  const { createPlacementContract } = await import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs')));
+  const evidenceHashes = new Map();
+  const fixtureVersions = new Set();
+  const superseded = [];
+  let alreadyScoped = 0;
+  for (const { canonicalId, sourceVersion, qualification, placement, testedSite } of rows) {
+    const contract = createPlacementContract(placement);
+    assert.equal(contract.canonicalId, canonicalId);
+    assert.equal(contract.sourceVersion, sourceVersion);
+    assert.equal(qualification, 'provisional');
+    const version = canonicalId + ':' + sourceVersion;
+    assert.ok(!fixtureVersions.has(version));
+    fixtureVersions.add(version);
+    const catalogEntry = inherited.get(canonicalId);
+    assert.ok(catalogEntry, canonicalId);
+    if (catalogEntry.sourceVersion !== sourceVersion)
+      superseded.push({ canonicalId, fixtureVersion: sourceVersion, currentVersion: catalogEntry.sourceVersion });
+    if (effectiveVersions.has(version)) alreadyScoped++;
+
+    const evidence = testedSite.evidence;
+    if (!evidenceHashes.has(evidence)) {
+      // Use Git blob bytes so checkout line-ending conversion cannot change a receipt digest.
+      const blob = builderHead + ':docs/building-pool/unified/' + evidence;
+      const evidenceBytes = execFileSync('git', ['show', blob], { cwd: builder, maxBuffer: 16 * 1024 * 1024 });
+      evidenceHashes.set(evidence, createHash('sha256').update(evidenceBytes).digest('hex'));
+    }
+    assert.equal(evidenceHashes.get(evidence), testedSite.evidenceSha256, canonicalId);
+    assert.ok(contract.orientations.includes(testedSite.turns));
+    assert.ok(testedSite.foundationFill <= contract.maxFoundationCells);
+  }
+  const outstanding = rows.filter(({ canonicalId, sourceVersion }) =>
+    inherited.get(canonicalId).sourceVersion === sourceVersion && !effectiveVersions.has(canonicalId + ':' + sourceVersion));
+  const awaitingByBiome = Object.fromEntries(Object.entries(Object.groupBy(outstanding, row => inherited.get(row.canonicalId).biome))
+    .map(([biome, fixtures]) => [biome, fixtures.length]));
+  return { records: rows.length, evidenceFiles: evidenceHashes.size, alreadyScoped, awaitingByBiome, superseded };
+}
+
+const frozenFixtures = await inspectFrozenFixtures();
+
 const frozenClassification = Object.fromEntries(Object.entries(Object.groupBy(frozenEntries, entry => entry.disposition))
   .map(([disposition, entries]) => [disposition, entries.length]));
 console.log(JSON.stringify({
   builderHead, builderTree, frozenGeometries: frozenEntries.length, frozenClassification,
+  frozenCategories: new Set(frozenEntries.map(entry => entry.category)).size,
+  frozenFixtures,
   productionCatalogApprovals: frozenEntries.filter(entry => entry.settlements.length > 0).length,
   reviewedScopeCount: packets.length,
   reviewedPlacementApprovals: packets.reduce((count, packet) => count + packet.buildings, 0),

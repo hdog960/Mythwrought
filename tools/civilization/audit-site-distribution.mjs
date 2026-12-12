@@ -8,13 +8,14 @@ import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs
 
 const args = process.argv.slice(2);
 const surveyAlternates = args.includes('--mountain-alternates');
-const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates');
+const radiusFlag = args.find(arg => /^--radius=\d+$/.test(arg));
+const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates' && arg !== radiusFlag);
 const connectedGalleries = profile === '--connected-galleries';
 const generatedDungeon = profile === '--generated-dungeon';
 const currentAlpha = profile === '--current-alpha';
 const extendedDungeon = profile === '--extended-dungeon';
 assert.ok(args.length === new Set(args).size && !extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon || currentAlpha),
-  'Use --connected-galleries for v45, --generated-dungeon for v47 or --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates to include bounded foothill sites.');
+  'Use --connected-galleries for v45, --generated-dungeon for v47, --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates or --radius=N.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
   generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
@@ -26,7 +27,8 @@ const biomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
 const kinds = ['village', 'town', 'city'];
 const groups = new Map(biomes.flatMap(biome => kinds.map(kind => [`${biome}/${kind}`, []])));
 const includeMountainAlternates = currentAlpha || surveyAlternates;
-const reach = includeMountainAlternates ? 12 : 4;
+const reach = radiusFlag ? Number(radiusFlag.slice('--radius='.length)) : 4;
+assert.ok(reach <= 12, 'Survey radius must be at most 12 regions');
 const bounds = Object.freeze({ minX: -reach, maxX: reach, minZ: -reach, maxZ: reach });
 const surveyOptions = { includeMountainAlternates };
 assert.equal(openSettlementSiteSurvey(() => null, { ...bounds, maxX: 40 }), null);
@@ -68,6 +70,7 @@ const fields = seeds.map(seed => {
     assert.deepEqual(changed.read(5), { ok: false, reason: 'stale-source' });
     assert.deepEqual(world.save(), original);
   }
+  if (currentAlpha || surveyAlternates || radiusFlag) console.error('Seed ' + seed + ': ' + sites.length + ' sites in ' + surveyed + ' regions');
   return { seed, surveyed, sites: sites.length };
 });
 const counts = Object.fromEntries([...groups].map(([group, sites]) => [group, sites.length]));

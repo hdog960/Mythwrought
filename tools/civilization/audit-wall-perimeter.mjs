@@ -17,12 +17,13 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 const [builder, ...flags] = process.argv.slice(2);
 const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
+const outerDistrict = flags.includes('--outer-district');
 const generatedSite = flags.find(flag => flag.startsWith('--v52-site='));
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => flag === generatedSite || ['--connected-galleries', '--all-center-positions'].includes(flag)) &&
+  flags.every(flag => flag === generatedSite || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
   (!generatedSite || !connectedGalleries && /^--v52-site=-?\d+,-?\d+$/.test(generatedSite)) &&
-  (!allCenterPositions || connectedGalleries || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries or --v52-site=X,Z and optionally --all-center-positions');
+  (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
+  'Pass the pinned Builder checkout with --connected-galleries or --v52-site=X,Z and optionally --all-center-positions or --outer-district for a v52 site');
 const generator = generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
@@ -86,7 +87,12 @@ function orient(x, z, width, depth, turns) {
 
 function survey(world, site, contract, kind) {
   const completeOffsets = allCenterPositions && Array.from({ length: 2 * site.radius + 1 }, (_, index) => index - site.radius);
-  const candidateCenters = completeOffsets ? completeOffsets.flatMap(z => completeOffsets.map(x => [x, z])) : centers;
+  const outerStride = 8, outerRadius = site.radius * 4;
+  const outerOffsets = outerDistrict && Array.from({ length: 2 * outerRadius / outerStride + 1 },
+    (_, index) => index * outerStride - outerRadius);
+  const candidateCenters = completeOffsets ? completeOffsets.flatMap(z => completeOffsets.map(x => [x, z])) :
+    outerOffsets ? outerOffsets.flatMap(z => outerOffsets.filter(x => Math.max(Math.abs(x), Math.abs(z)) > site.radius)
+      .map(x => [x, z])) : centers;
   const [width, , depth] = contract.placement.dimensions;
   const [cx, , cz] = site.center;
   const contacts = orderedContacts(contract.placement.foundations);
@@ -151,7 +157,9 @@ function survey(world, site, contract, kind) {
       refusals[reason] = (refusals[reason] ?? 0) + 1;
     }
   }
-  return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}), distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
+  return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}),
+    ...(outerDistrict ? { outerDistrict: { innerRadiusExcluded: site.radius, outerRadius, stride: outerStride } } : {}),
+    distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
 }
 
 const results = [];
@@ -185,5 +193,5 @@ for (const { canonicalId, sourceVersion, criteria } of rows) {
 }
 assert.ok(results.length, 'There is no original medium wall source for this biome');
 console.log(JSON.stringify({ builderHead, generator,
-  ...(allCenterPositions ? { allCenterPositions: true } : { offsets,
+  ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));
