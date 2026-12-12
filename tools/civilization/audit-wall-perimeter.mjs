@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -18,13 +19,15 @@ const [builder, ...flags] = process.argv.slice(2);
 const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
-const generatedSite = flags.find(flag => flag.startsWith('--v52-site='));
+const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
+const currentAlpha = generatedSite?.startsWith('--v55-site=');
 assert.ok(builder && flags.length === new Set(flags).size &&
   flags.every(flag => flag === generatedSite || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
-  (!generatedSite || !connectedGalleries && /^--v52-site=-?\d+,-?\d+$/.test(generatedSite)) &&
+  (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries or --v52-site=X,Z and optionally --all-center-positions or --outer-district for a v52 site');
-const generator = generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable.');
+const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
+  generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const { createWallPlacementContract, planWallPlacement } = await import(pathToFileURL(
@@ -50,11 +53,12 @@ const digest = value => createHash('sha256').update(JSON.stringify(value)).diges
 
 let selected;
 if (generatedSite) {
-  const [rx, rz] = generatedSite.slice('--v52-site='.length).split(',').map(Number);
-  const seed = GENERATED_AETHERWILDS_GATEWAY_SEED;
+  const coordinates = generatedSite.slice(generatedSite.indexOf('=') + 1).split(',').map(Number);
+  const [seed, rx, rz] = currentAlpha ? coordinates : [GENERATED_AETHERWILDS_GATEWAY_SEED, ...coordinates];
+  assert.equal(seed, seed | 0, 'Expected a signed native world seed');
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
   const site = discoverSettlementSite(world, rx, rz);
-  assert.equal(site?.classification, 'city', 'The selected v52 region must have a native city');
+  assert.equal(site?.classification, 'city', 'The selected region must have a native city');
   selected = { site, world };
 }
 

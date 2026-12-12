@@ -36,5 +36,9 @@ export async function openPinnedBuilderSources(builder) {
   assert.equal(sources.size, 3030);
   assert.equal(inherited.query().length, sources.size);
   const eager = [...sources.values()].filter(source => source.sourceSelection === 'array' || source.sourceSelection === 'object');
-  return { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager };
+  // Evidence hashes describe the original Git blobs across checkout configurations.
+  const readSourceBlob = path => execFileSync('git', ['show', builderHead + ':' + path], {
+    cwd: builder, maxBuffer: 16 * 1024 * 1024,
+  });
+  return { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager, readSourceBlob };
 }

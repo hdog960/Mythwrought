@@ -9,14 +9,14 @@ import { discoverSettlementSite } from '../../src/civilization/site-discovery.mj
 import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR }
+  WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR }
   from '../../src/environment-ground.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { createNativeHearthSurvey } from './native-hearth-survey.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { openPavedSettlementSource, probeNaturalHearthEntrance,
+import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTradeEntrance,
   replaySurveyedOasisAccess, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
 const [builder, completedFixture, ...flags] = process.argv.slice(2);
@@ -32,9 +32,11 @@ const useGeneratedIntake = completedFixture === '--generated-desert-intake';
 const useExtendedDungeon = flags.includes('--extended-dungeon');
 const useSporeProfile = flags.includes('--generated-spore-profile');
 const useRootProfile = flags.includes('--generated-root-profile');
-const useAlternateProfile = useExtendedDungeon || useSporeProfile || useRootProfile;
-const generatedSeed = useSporeProfile || useRootProfile ? 27193 : useExtendedDungeon ? 27070 : 27051;
-const generatedProfile = useRootProfile ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
+const useCurrentAlpha = flags.includes('--current-alpha');
+const useAlternateProfile = useExtendedDungeon || useSporeProfile || useRootProfile || useCurrentAlpha;
+const generatedSeed = useCurrentAlpha ? 27206 : useSporeProfile || useRootProfile ? 27193 : useExtendedDungeon ? 27070 : 27051;
+const generatedProfile = useCurrentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
+  useRootProfile ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   useSporeProfile ? WORLD_ASCENSION_GENERATED_SPORE_GENERATOR :
     useExtendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR : WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
 const generatedRegionFlag = flags.find(flag => flag.startsWith('--generated-region='));
@@ -67,7 +69,7 @@ const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
   (!useAlternateProfile || useGeneratedIntake || useGeneratedSnow && natural && predecessorPath) &&
-  [useExtendedDungeon, useSporeProfile, useRootProfile].filter(Boolean).length <= 1 &&
+  (!useCurrentAlpha || useGeneratedIntake) && [useExtendedDungeon, useSporeProfile, useRootProfile, useCurrentAlpha].filter(Boolean).length <= 1 &&
   (useGeneratedIntake || useGeneratedSnow ? /^-?(?:[0-9]|1[0-2]),-?(?:[0-9]|1[0-2])$/.test(generatedRegion ?? '') &&
     !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
@@ -86,10 +88,10 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === barnQuadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag || flag === snowScoutCategoryFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon',
-      '--generated-spore-profile', '--generated-root-profile', '--snow-roof-scout', '--snow-plot-scout',
+      '--generated-spore-profile', '--generated-root-profile', '--current-alpha', '--snow-roof-scout', '--snow-plot-scout',
       '--snow-greenhouse-first', '--snow-foundation-first', '--snow-road-detour'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
-    'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, or --generated-root-profile for v52. ' +
+    'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, --generated-root-profile for v52, or --current-alpha for v55. ' +
     'Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --after-paving=PATH with --paved-road for archived Brookmere or a generated Snow intake, ' +
@@ -110,7 +112,7 @@ const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/',
 const intakeName = useTownIntake ? 'civ-v45-seed19-desert-town-admission.json' : useSnowIntake ? 'v316-snow-village-admission.json' :
   brookmereSource ? 'v292-three-settlements-services-native.json' :
   useGeneratedIntake ? 'v294-natural-oasis-village-native.json' : null;
-const [{ builderHead, inherited }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
+const [{ builderHead, inherited, readSourceBlob }, fixtureBundle, sourceProof, { createPlacementContract, planBuildingPlacement }] =
   await Promise.all([openPinnedBuilderSources(builder), parse(intakeName ? new URL(intakeName, archive) : completedFixture),
     parse(new URL(sourceEvidence, archive)),
   load('src/building-pool/unified/placement.mjs')]);
@@ -201,7 +203,7 @@ for (const plot of originalPlots) {
   offered.push({ ...entry, settlements: [classification], placement });
   blueprints.set(plot.canonicalId, blueprint);
   if (!snowSource && (!woodlandSource || entry.canonicalId.startsWith('r2:')) && entry.category !== 'house') {
-    const bytes = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+    const bytes = readSourceBlob('docs/building-pool/unified/' + fixture.testedSite.evidence);
     assert.equal(createHash('sha256').update(bytes).digest('hex'), fixture.testedSite.evidenceSha256);
     const { replay } = JSON.parse(bytes).rows.find(row => row.canonicalId === plot.canonicalId);
     assert.equal(replay.snapshotDigest ?? replay.snapshotSha256, fixture.testedSite.snapshotSha256);
@@ -242,10 +244,10 @@ const plotOptions = entry => {
   };
 };
 let buildDoorOverlay, hearthsDoorCrossing, traceTradeNavigation, snowOverlays;
-if (stagePath || naturalSnow) {
+if (stagePath || naturalSnow || useCurrentAlpha) {
   const [hearths, navigation, regionalRepairs, snowBuilder, cottageProof] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
-    stagePath ? load('tools/building-pool/trace-trade-navigation.mjs') : null,
+    stagePath || useCurrentAlpha ? load('tools/building-pool/trace-trade-navigation.mjs') : null,
     townSource ? load('src/building-pool/unified/regional-service-furnishing-repairs.mjs') : null,
     snowSource ? load('src/building-pool/roadmap-1a/m1-physical-sources.mjs') : null,
     snowSource ? parse(new URL('../../docs/developer-checkpoints/evidence/2026-12-04/v311-snow-cottage-native.json', import.meta.url)) : null,
@@ -340,7 +342,22 @@ if (snowRoofScout) {
 // The native survey can allocate the large original glazing footprint before
 // the smaller buildings reserve nearby terrain or share its physical sections.
 const snowPlotPriority = { greenhouse: 3, tavern: 2, house: 1 };
+const entranceRefusals = new Map();
+const verifyNativeEntrance = (entry, candidate) => {
+  const { canonicalId } = entry;
+  const blueprint = blueprints.get(canonicalId);
+  const remember = reason => {
+    const prior = entranceRefusals.get(canonicalId);
+    entranceRefusals.set(canonicalId, { count: (prior?.count ?? 0) + 1,
+      first: prior?.first ?? { origin: candidate.plan.origin, turns: candidate.plan.turns, reason } });
+  };
+  if (Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable))
+    return probeNaturalHearthEntrance(world, buildDoorOverlay(blueprint), candidate, hearthsDoorCrossing, remember);
+  return probeNaturalTradeEntrance(world, { blueprint, traceTradeNavigation,
+    expectedNavigation: expectedTradePositions.get(canonicalId) }, candidate, remember);
+};
 const surveyOptions = { ...options, catalog: fixtureCatalog, preserveOasisAccess,
+  ...(useCurrentAlpha ? { verifyPlot: verifyNativeEntrance } : {}),
   ...(snowGreenhouseFirst ? { plotPriority: entry => snowPlotPriority[entry.category] ?? 0 } : {}),
   ...(naturalSnow ? { plotOptions: snowSurvey.plotOptions } : natural ? {} : { plotOptions }) };
 let yields = 0;
@@ -358,7 +375,8 @@ const started = performance.now();
 const result = batched ? await surveySettlementBatched(surveyOptions, scheduler === 'default' ? undefined : customHost) :
   surveySettlement(surveyOptions);
 const elapsedMs = Math.round(performance.now() - started);
-assert.equal(result.ok, true, JSON.stringify(naturalSnow ? { ...result, survey: snowSurvey.evidence() } : result));
+assert.equal(result.ok, true, JSON.stringify(naturalSnow ? { ...result, survey: snowSurvey.evidence() } :
+  useCurrentAlpha ? { ...result, entranceRefusals: Object.fromEntries(entranceRefusals) } : result));
 assert.equal(result.site.id, scope.site);
 assert.equal(result.plots.length, townSource ? 12 : 6);
 assert.equal(result.links.length, result.plots.length - 1);
@@ -434,6 +452,7 @@ assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
 console.log(JSON.stringify({ builderHead, scope, productionAdmissionRefused: true, ...(predecessor ? { predecessor } : {}),
   ...(natural ? { center: result.site.center, surveyedWithoutWitnessCoordinates: true } : {}),
   ...(naturalSnow ? { snowSurvey: snowSurvey.evidence() } : {}),
+  ...(useCurrentAlpha ? { nativeEntrancePreflight: { refusedPoses: Object.fromEntries(entranceRefusals) } } : {}),
   ...(result.oasisAccess ? { oasisSurvey: { sourceCells: result.oasisAccess.sourceCells,
     approachPositions: result.oasisAccess.route.length, shore: result.oasisAccess.shore } } : {}),
   ...(batched ? { batchedSearch: { ...(scheduler ? { scheduler, elapsedMs } : {}),

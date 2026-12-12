@@ -1,5 +1,4 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -12,7 +11,7 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, ...extra] = process.argv.slice(2);
 assert.ok(builder && !extra.length, 'Pass the detached Builder source checkout');
-const { builderHead, builderTree, inherited, createBuildingCatalog } = await openPinnedBuilderSources(builder);
+const { builderHead, builderTree, inherited, createBuildingCatalog, readSourceBlob } = await openPinnedBuilderSources(builder);
 const frozenEntries = inherited.query();
 const bytesFromGzip = promisify(gunzip);
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -112,9 +111,7 @@ async function inspectFrozenFixtures() {
 
     const evidence = testedSite.evidence;
     if (!evidenceHashes.has(evidence)) {
-      // Use Git blob bytes so checkout line-ending conversion cannot change a receipt digest.
-      const blob = builderHead + ':docs/building-pool/unified/' + evidence;
-      const evidenceBytes = execFileSync('git', ['show', blob], { cwd: builder, maxBuffer: 16 * 1024 * 1024 });
+      const evidenceBytes = readSourceBlob('docs/building-pool/unified/' + evidence);
       evidenceHashes.set(evidence, createHash('sha256').update(evidenceBytes).digest('hex'));
     }
     assert.equal(evidenceHashes.get(evidence), testedSite.evidenceSha256, canonicalId);

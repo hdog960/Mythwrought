@@ -124,7 +124,7 @@ export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoo
   }
 }
 
-export function probeNaturalTradeEntrance(world, source, candidate) {
+export function probeNaturalTradeEntrance(world, source, candidate, onRefusal) {
   const { blueprint, traceTradeNavigation, expectedNavigation } = source;
   const { plan, approaches } = candidate;
   const draft = new Pack2LiveWorld(new FourRegionWorld(world.seed, world.base.generationProfile));
@@ -135,7 +135,10 @@ export function probeNaturalTradeEntrance(world, source, candidate) {
     verifyTradeTravel(draft, { blueprint, plan, approaches, orient, ...doors }, traceTradeNavigation, expectedNavigation);
     return true;
   } catch (error) {
-    if (error.code === 'ERR_ASSERTION' && error.message.startsWith('Native approach ')) return false;
+    if (error.code === 'ERR_ASSERTION' && error.message.startsWith('Native approach ')) {
+      onRefusal?.(error.message);
+      return false;
+    }
     throw error;
   }
 }
