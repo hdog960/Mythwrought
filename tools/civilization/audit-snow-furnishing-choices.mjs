@@ -6,14 +6,16 @@ import { PACK5_BUILDER_CATALOG } from '../../src/pack5-integration/catalog.mjs';
 import { BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, district, ...extra] = process.argv.slice(2);
-assert.ok(builder && district && !extra.length, 'Pass pinned Builder and an exact city survey report.');
+const [builder, district, mode, ...extra] = process.argv.slice(2);
+assert.ok(builder && district && !extra.length && [undefined, '--summary'].includes(mode),
+  'Pass pinned Builder and an exact Snow town or city survey report. Use --summary for per-variant counts.');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [districtBytes, { inherited, builderHead }] = await Promise.all([readFile(district), openPinnedBuilderSources(builder)]);
 const survey = JSON.parse(districtBytes);
 assert.equal(survey.builderHead, builderHead);
-assert.equal(survey.site.classification, 'city');
-const ids = survey.sourceRefusals.filter(row => row.reason === 'Pack 5 requires an explicit authored variant').map(row => row.id);
+assert.ok(['town', 'city'].includes(survey.site.classification));
+assert.equal(survey.site.biome, 'snow');
+const ids = new Set(survey.sourceRefusals.filter(row => row.reason === 'Pack 5 requires an explicit authored variant').map(row => row.id));
 const catalog = new Map(PACK5_BUILDER_CATALOG.map(asset => [asset.symbolicId, asset.variants]));
 
 function inspectVariant(blueprint, cell, variant, byCell) {
@@ -45,6 +47,12 @@ for (const id of ids) {
   rows.push({ id, sourceVersion, title: blueprint.title, unresolved });
 }
 const unresolved = rows.flatMap(row => row.unresolved);
+const evidence = mode === '--summary' ? rows.map(row => ({ ...row, unresolved: row.unresolved.map(cell => ({
+  ...cell, variants: cell.variants.map(({ variant, occupied, missingBacking, obstructed, viable }) => ({
+    variant, occupied: occupied.length, missingBacking: missingBacking.length, obstructed: obstructed.length, viable,
+  })),
+})) })) : rows;
 console.log(JSON.stringify({ builderHead, surveySha256: sha(districtBytes), selectedVersions: rows.length, placements: unresolved.length,
   unambiguous: unresolved.filter(row => row.viable === 1).length, ambiguous: unresolved.filter(row => row.viable > 1).length,
-  noCandidates: unresolved.filter(row => row.viable === 0).length, individualFitOnly: true, productionAdmitted: false, rows }, null, 2));
+  noCandidates: unresolved.filter(row => row.viable === 0).length, individualFitOnly: true, productionAdmitted: false,
+  rows: evidence }, null, 2));

@@ -1,0 +1,97 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:-4:4",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "alternateScope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "releases": [
+    {
+      "version": "20261212-v560",
+      "entries": 1064,
+      "head": "3c212975679f9735b10189fa9f458433c34329a7"
+    },
+    {
+      "version": "20261212-v570",
+      "entries": 1106,
+      "head": "10d7c5117017cc677ab956ae142a0842cd3ad0a0"
+    }
+  ],
+  "stage": "verify original Western map markers and historical save",
+  "build": "20261212-reviewed-western-town-combined-rc1",
+  "exactAfterSameSeedEastSelection": true,
+  "westernNativeSha256": "e06071326a350b11dc5084b9831adb347909df357a497d65e220a9cbbd989cf5",
+  "placementSha256": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344",
+  "pavedStageSha256": "2b9ce8b339ba2f7ad84fec415d38af56cacab7f9ec2072f14e3efbf5faf3897d",
+  "placements": 13,
+  "questReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:accept",
+        "attemptId": "discovery:quest:cinnabar-town",
+        "sourceRevision": "1",
+        "evidence": "{\"id\":\"settlement--1247--4-4\",\"label\":\"Cinnabar Town\",\"sourceRevision\":1,\"point\":[-2705,15,3505],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}",
+        "expectedRevision": 0
+      },
+      "claim": "discovery:quest:cinnabar-town",
+      "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-town\",\"townId\":\"settlement--1247--4-4\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:cinnabar:market",
+        "attemptId": "cinnabar-market--1247--4-4",
+        "sourceRevision": "2",
+        "evidence": "{\"id\":\"cinnabar-market--1247--4-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-2695,15,3495],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}",
+        "expectedRevision": 1
+      },
+      "claim": "cinnabar-market--1247--4-4",
+      "outcome": "{\"id\":\"cinnabar-market--1247--4-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-2695,15,3495],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "adventure:quest:complete",
+        "attemptId": "discovery:quest:cinnabar-town:complete",
+        "sourceRevision": "2",
+        "evidence": "{\"questId\":\"discovery:quest:cinnabar-town\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:-1247\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"civ-adventure:settlement--1247--4-4\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+        "expectedRevision": 2
+      },
+      "claim": "discovery:quest:cinnabar-town:complete",
+      "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-town\",\"marketId\":\"cinnabar-market--1247--4-4\"}"
+    }
+  ],
+  "marketPose": {
+    "x": -2694.053765342882,
+    "z": 3495.488984520491,
+    "feet": 15.000996249999998,
+    "yaw": 1.588091268067658,
+    "seed": -1247,
+    "creative": false,
+    "onGround": true
+  },
+  "groundedMarketWitness": {
+    "id": "cinnabar-market--1247--4-4",
+    "label": "Cinnabar Split Yard Exchange",
+    "sourceRevision": 2,
+    "point": [
+      -2695,
+      15,
+      3495
+    ],
+    "digest": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344"
+  },
+  "browserAppliedNativeCohort": true,
+  "exactColdOrdinarySave": true,
+  "pass": true
+}
