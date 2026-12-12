@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "831853c33b636e76cd48b3b3417cc47aba08a2eb",
+  "head": "885d3472f1d9fa23b37b206bd0c339e86d1c61b8",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,26 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Celestial Frontier timed, native Gleamstep rush renewal",
+  "phase": "Celestial Frontier normal map discovery of native surface updrafts",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Timestamped harvest receipts now qualify a natural renewal cycle after one existing 24-minute world day. Regrowth restores the original plant only over its original intact terrace and on an empty, previously cut cell. Older undated receipts retain their finite depletion and inventory. Stock Chromium advanced its clock by one world day, reopened offline, restored the rush without awarding anything, and earned a second fiber only after using Mine again.",
-  "blocker": "Private renderer acceptance is recorded. Full Alpha content, the integrated target iPhone Home Screen run and exact-head production release remain open.",
-  "remaining": "Make Surface Updrafts discoverable through the normal map, broaden the verified native seed cohort, and continue the remaining Frontier, regional and CIV scope.",
-  "next": "Register Windcut and the two Gleamstep updrafts as ordinary landmarks only when a grounded Survival player actually stands on the original resident surface. Preserve earlier map records and replay the normal map in the stock game.",
+  "done": "Windcut and both Gleamstep surface updrafts now appear on the existing exploration map after a grounded Survival player stands on verified resident original terrain. Native checked the marker identities, source refusals, original movement and catalog persistence. Stock Chromium found Gleamstep Updraft North and recovered it in the ordinary installed map after a cold offline reopen with earlier save bytes exact. The creator requested a pause after this verified checkpoint.",
+  "blocker": "The renderer has creator acceptance. A read-only native screen preserved the original dungeon on seeds 27070 and 27193 and exposed the fixed approach limits. Full scope, the integrated physical iPhone Home Screen run and exact-head production release remain open.",
+  "remaining": "Broaden original Survival approaches across complete native world seeds, add the outstanding Celestial Frontier and CIV content, and finish integrated Alpha qualification.",
+  "next": "After the creator resumes development, qualify terrain-aware Gleamstep and Windcut surface approaches in a fresh profile across the existing complete Underworld-to-dungeon seed cohort. Use the recorded approach refusals and preserve current v53, v54 and v55 saves. The stock covered seed remains 27206.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native checks refused renewal over changed support or inside a player replacement.",
-    "Installed Chromium restored the plant after a simulated 24-minute world day and cold offline reopen, retained the first fiber and awarded exactly one more following a new Mine action.",
+    "Seventeen focused native route and navigation catalog checks passed, including unloaded and altered support.",
+    "Stock Chromium found the native launch in its ordinary map, recovered it offline and kept the previous save byte-exact.",
     "993 release-pinned cache assets verified."
   ],
   "files": [
-    "src/veilreach-expansion/gleamstep-harvest.mjs",
-    "src/main.mjs",
-    "tests/veilreach-expansion-gleamstep-rush.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v524-gleamstep-renewal-browser.json"
+    "src/exploration-map.mjs",
+    "src/navigation00/navigation-observation-catalog.mjs",
+    "src/veilreach-expansion/windcut-lift.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v525-updraft-browser.json"
   ],
   "recovery": [
-    "Use node --test tests/veilreach-expansion-gleamstep-rush.test.mjs and tests/veilreach-expansion-windcut-browser.mjs --rush --renew. The stock test advances the browser's Date clock at reopen and never adjusts the in-game sky time."
+    "Use tests/veilreach-expansion-windcut-browser.mjs --gleamstep --updraft-map in the stock loopback game. Inspect v525-frontier-approach-screen.jsonl before choosing wider native approach candidates. Retain the active Personal writer unless formally transferred."
   ]
 }
