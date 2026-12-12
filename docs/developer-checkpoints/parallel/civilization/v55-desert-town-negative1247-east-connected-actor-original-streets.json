@@ -1,0 +1,534 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "placementSha256": "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025",
+  "pavedStageSha256": "3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4",
+  "body": {
+    "radius": 0.29,
+    "height": 1.68,
+    "collision": "aabb"
+  },
+  "routes": 15,
+  "passedBothWays": 1,
+  "streetStepHeight": 1.01,
+  "results": [
+    {
+      "from": "r1:house:desert:medium:011",
+      "to": "r1:bathhouse:desert:medium:001",
+      "waypoints": 74,
+      "pathSha256": "a9301419212e468a2e2e2860c0762e821cc35b83403ba342aee163f983757043",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 74,
+        "ticks": 2464,
+        "position": [
+          1858.3979758445669,
+          11.000039713541648,
+          2747.511228631207
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 2,
+        "ticks": 482,
+        "position": [
+          1857.5000000000007,
+          10.920034722222223,
+          2748.0800084160855
+        ],
+        "grounded": true,
+        "next": [
+          1857.5,
+          10.93017578125,
+          2748.5
+        ]
+      }
+    },
+    {
+      "from": "r1:bathhouse:desert:medium:001",
+      "to": "r2:butcher:desert:small:01",
+      "waypoints": 50,
+      "pathSha256": "979e1c7f2fb826da955d30dd2298e7f383ac801ad5763d5c1d9b0601de27ecff",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 50,
+        "ticks": 1686,
+        "position": [
+          1812.599282714758,
+          6.000014756944431,
+          2744.5011409967397
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 3,
+        "ticks": 526,
+        "position": [
+          1814.0499974528884,
+          6.92001388888889,
+          2745.4999999999986
+        ],
+        "grounded": true,
+        "next": [
+          1814.5,
+          6.93017578125,
+          2745.5
+        ]
+      }
+    },
+    {
+      "from": "r2:butcher:desert:small:01",
+      "to": "r2:theater:desert:small:01",
+      "waypoints": 75,
+      "pathSha256": "16105efb67bbd627425e81455538360db5f93b0111ea19bb08aa1de79e1fd1cb",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 75,
+        "ticks": 2482,
+        "position": [
+          1799.6053900723632,
+          10.00001388888889,
+          2683.5000000000005
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 14,
+        "ticks": 900,
+        "position": [
+          1812.4999999999993,
+          8.92005642361111,
+          2684.080006012924
+        ],
+        "grounded": true,
+        "next": [
+          1812.5,
+          8.93017578125,
+          2684.5
+        ]
+      }
+    },
+    {
+      "from": "r2:theater:desert:small:01",
+      "to": "r1:house:desert:small:016",
+      "waypoints": 78,
+      "pathSha256": "e8376c412775d7ba89e140772ba17628b870e67985af344deed6437dd1d5f83c",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 78,
+        "ticks": 2610,
+        "position": [
+          1848.4999999999998,
+          8.99999739583332,
+          2655.5832424104474
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": true,
+        "reached": 78,
+        "ticks": 2600,
+        "position": [
+          1799.6051793554243,
+          10.000010416666656,
+          2683.4999999999995
+        ],
+        "grounded": true
+      }
+    },
+    {
+      "from": "r2:bookshop:desert:medium:04",
+      "to": "r1:house:desert:small:016",
+      "waypoints": 47,
+      "pathSha256": "b99f799fdc64a9a38752a0940731eec024436a7af9e258e9d3a9140d96073101",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 47,
+        "ticks": 1530,
+        "position": [
+          1848.5000000000002,
+          9.000034722222225,
+          2655.4066703679214
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 16,
+        "ticks": 978,
+        "position": [
+          1849.049996485839,
+          6.920057291666666,
+          2640.5000000000014
+        ],
+        "grounded": true,
+        "next": [
+          1849.5,
+          6.93017578125,
+          2640.5
+        ]
+      }
+    },
+    {
+      "from": "r2:bookshop:desert:medium:04",
+      "to": "r1:house:desert:small:015",
+      "waypoints": 34,
+      "pathSha256": "cf940fda2618176853c427996eccb4e3cfe583e389639deb1efe3bb9b537c127",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 34,
+        "ticks": 1112,
+        "position": [
+          1855.499033817765,
+          10.000072048611107,
+          2587.4889323147354
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 1,
+        "ticks": 128,
+        "position": [
+          1855.5,
+          10,
+          2587.290005208333
+        ],
+        "grounded": true,
+        "next": [
+          1855.5,
+          10.93017578125,
+          2586.5
+        ]
+      }
+    },
+    {
+      "from": "r1:house:desert:medium:011",
+      "to": "r2:market-square:desert:medium:04",
+      "waypoints": 82,
+      "pathSha256": "f2265ecbdafef044c874ac16cd29c9039cef219e9994d18656d9bf766426a191",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 82,
+        "ticks": 2734,
+        "position": [
+          1871.4999999999998,
+          11.000044053819446,
+          2752.5928910983944
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 69,
+        "ticks": 2430,
+        "position": [
+          1847.2500143986363,
+          9.910045138888888,
+          2796.4999999999995
+        ],
+        "grounded": true,
+        "next": [
+          1846.5,
+          9.93017578125,
+          2796.5
+        ]
+      }
+    },
+    {
+      "from": "r1:greenhouse:desert:medium:001",
+      "to": "r1:house:desert:small:015",
+      "waypoints": 91,
+      "pathSha256": "cf7b4ace37f3423d6ccf827e6618e721f793c77dabf7402edf00cec8bdfb11b4",
+      "homeToDoor": {
+        "ok": false,
+        "reached": 1,
+        "ticks": 128,
+        "position": [
+          1790.7099947916665,
+          8,
+          2568.5
+        ],
+        "grounded": true,
+        "next": [
+          1791.5,
+          8.93017578125,
+          2568.5
+        ]
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 1,
+        "ticks": 128,
+        "position": [
+          1855.5,
+          10,
+          2587.290005208333
+        ],
+        "grounded": true,
+        "next": [
+          1855.5,
+          10.93017578125,
+          2586.5
+        ]
+      }
+    },
+    {
+      "from": "r2:market-square:desert:medium:04",
+      "to": "r1:tavern:desert:medium:001",
+      "waypoints": 92,
+      "pathSha256": "1b0b350fd5f151114e98fb1ea28fd4a763ee0f093c9ccd7b507940fe69767827",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 92,
+        "ticks": 3070,
+        "position": [
+          1939.3984920942808,
+          10.000041449652759,
+          2729.5111881282287
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 2,
+        "ticks": 482,
+        "position": [
+          1938.5000000000007,
+          9.920034722222223,
+          2730.0800084160855
+        ],
+        "grounded": true,
+        "next": [
+          1938.5,
+          9.93017578125,
+          2730.5
+        ]
+      }
+    },
+    {
+      "from": "r1:tavern:desert:medium:001",
+      "to": "r1:house:desert:medium:010",
+      "waypoints": 106,
+      "pathSha256": "29ca9d1e066068b54c0faac634a45042faf085f36f76ba62094df65879bf10fc",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 106,
+        "ticks": 3538,
+        "position": [
+          1985.3980293448515,
+          9.000023003472203,
+          2670.5117762399327
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 2,
+        "ticks": 482,
+        "position": [
+          1984.5000000000007,
+          8.920034722222223,
+          2671.0800084160855
+        ],
+        "grounded": true,
+        "next": [
+          1984.5,
+          8.93017578125,
+          2671.5
+        ]
+      }
+    },
+    {
+      "from": "r2:bookshop:desert:medium:04",
+      "to": "r2:jeweler:desert:large:03",
+      "waypoints": 139,
+      "pathSha256": "6f9939205bab2e231c6a2e9f0e7bdbc965fa3c3f5d86f05e2e8a6d4a087e976b",
+      "homeToDoor": {
+        "ok": false,
+        "reached": 2,
+        "ticks": 172,
+        "position": [
+          1855.0499620138887,
+          8.920034722222223,
+          2616.5
+        ],
+        "grounded": true,
+        "next": [
+          1855.5,
+          8.93017578125,
+          2616.5
+        ]
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 138,
+        "ticks": 4728,
+        "position": [
+          1854.5900030229775,
+          8.920001736111077,
+          2616.4999999999995
+        ],
+        "grounded": true,
+        "next": [
+          1853.5,
+          9,
+          2616.5
+        ]
+      }
+    },
+    {
+      "from": "r1:inn:desert:small:003",
+      "to": "r2:jeweler:desert:large:03",
+      "waypoints": 119,
+      "pathSha256": "abb180ef1488afa75082e547909a0821ca200f5b91b8d6824c8b10d7ba8ff180",
+      "homeToDoor": {
+        "ok": false,
+        "reached": 19,
+        "ticks": 738,
+        "position": [
+          2039.5,
+          8.910012152777778,
+          2568.2499913306483
+        ],
+        "grounded": true,
+        "next": [
+          2039.5,
+          8.93017578125,
+          2567.5
+        ]
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 4,
+        "ticks": 564,
+        "position": [
+          1944.0500054146312,
+          8.919993055555556,
+          2567.5000000000014
+        ],
+        "grounded": true,
+        "next": [
+          1944.5,
+          8.93017578125,
+          2567.5
+        ]
+      }
+    },
+    {
+      "from": "r2:temple:desert:medium:04",
+      "to": "r1:tavern:desert:medium:001",
+      "waypoints": 166,
+      "pathSha256": "dd5c52532e7e23a458b8e5631103b945a8f6e5e8907c9014cdc0995b95aeaf9f",
+      "homeToDoor": {
+        "ok": false,
+        "reached": 162,
+        "ticks": 5546,
+        "position": [
+          1943.5900281318302,
+          10.920024956597219,
+          2729.5000000000005
+        ],
+        "grounded": true,
+        "next": [
+          1942.5,
+          10.93017578125,
+          2729.5
+        ]
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 5,
+        "ticks": 272,
+        "position": [
+          1944.0500029727286,
+          10.919993055555556,
+          2729.5
+        ],
+        "grounded": true,
+        "next": [
+          1944.5,
+          10.93017578125,
+          2729.5
+        ]
+      }
+    },
+    {
+      "from": "r2:temple:desert:medium:04",
+      "to": "r1:stable:desert:medium:001",
+      "waypoints": 73,
+      "pathSha256": "b0056f791bd1e7a4cdca3b0cf00d11a9d4d7d51c4923a639563c8c49152804eb",
+      "homeToDoor": {
+        "ok": false,
+        "reached": 71,
+        "ticks": 3056,
+        "position": [
+          2057.2500464507098,
+          7.910055338541669,
+          2796.5000000000027
+        ],
+        "grounded": true,
+        "next": [
+          2056.5,
+          7.93017578125,
+          2796.5
+        ]
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 3,
+        "ticks": 488,
+        "position": [
+          2057.4999999999986,
+          6.920043402777776,
+          2797.079954392075
+        ],
+        "grounded": true,
+        "next": [
+          2057.5,
+          6.93017578125,
+          2797.5
+        ]
+      }
+    },
+    {
+      "from": "r1:stable:desert:medium:001",
+      "to": "r1:house:desert:medium:019",
+      "waypoints": 87,
+      "pathSha256": "4294ffaf090113e5a8447c0457e5d6a0f8aadd05b8d63eab48fd0829f0f9f2ba",
+      "homeToDoor": {
+        "ok": true,
+        "reached": 87,
+        "ticks": 2894,
+        "position": [
+          2089.3980306300405,
+          9.000035373263886,
+          2744.511774843182
+        ],
+        "grounded": true
+      },
+      "doorToHome": {
+        "ok": false,
+        "reached": 2,
+        "ticks": 472,
+        "position": [
+          2088.5000000000014,
+          8.920034722222223,
+          2745.0800084160855
+        ],
+        "grounded": true,
+        "next": [
+          2088.5,
+          8.93017578125,
+          2745.5
+        ]
+      }
+    }
+  ]
+}

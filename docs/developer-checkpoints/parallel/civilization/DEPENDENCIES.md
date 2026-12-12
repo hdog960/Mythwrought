@@ -115,6 +115,7 @@ node tools/civilization/audit-settlement-survey.mjs BUILDER_CHECKOUT --generated
 node tools/civilization/audit-city-housing.mjs BUILDER_CHECKOUT STAGE NATIVE_REPORT --village --routes > HOUSING_REPORT
 node tools/civilization/audit-city-housing.mjs BUILDER_CHECKOUT TOWN_STAGE TOWN_REPORT --town --routes > TOWN_HOUSING
 node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING --town
+node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING --town --street-routes=TOWN_STREETS --all-streets
 node tools/civilization/audit-city-institutions.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_REPORT TEMPERATE_TOWN_STAGE
 node tools/civilization/audit-athenaeum-librarian.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_STAGE --native-town=TEMPERATE_TOWN_REPORT
 node tools/civilization/audit-city-resident-routes.mjs STAGE HOUSING_REPORT --village > MOB_REPORT
