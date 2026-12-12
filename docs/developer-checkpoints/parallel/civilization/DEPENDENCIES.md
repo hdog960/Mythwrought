@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..44562a55bd1bc8312dcc36d482f045c4394b4095`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..41de0933031bfe13cad54e21feedec188c91f2e8`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -26,7 +26,7 @@ After both owners' increments land, enumerate the added module, source and fixtu
 
 ## CIV-UNI-4 Exact v55 receiving scope
 
-The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json) · [Disposable ordinary startup](v55-desert-ordinary-browser.json) · [Installed offline rehearsal](v55-desert-offline-browser.json)
+The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json) · [Disposable ordinary startup](v55-desert-ordinary-browser.json) · [Installed offline rehearsal](v55-desert-offline-browser.json) · [Stock offline services](v55-desert-offline-services.json)
 
 Acceptance. Test New World under that exact v55 profile, preserve previously selected v55 and v56 saves, complete the paired write exactly once, then check the Redwash counter and Sunshale court through their existing owners. Confirm eight unique residents register, the active limit holds, and the same home workday resumes after a cold save. If the release adopts a newer generator for this site, recalculate the native stages and obtain a new exact scoped approval before registering it there.
 
@@ -57,7 +57,7 @@ For the offline run, add the following existing and new source paths to the rece
 ./assets/civilization/seed27206-v55-desert-village/review.mjs
 ```
 
-Use a distinct local release and cache prefix version in the receiving checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and repeat with `--check` there. In the Civilization checkout, repeat the Chromium command above with `--offline`. It installs the original worker, disconnects the origin before world creation, and verifies that the same worker serves the cold reload. Physical-device and canonical release qualification remain with UNI.
+Use a distinct local release and cache prefix version in the receiving checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and repeat with `--check` there. In the Civilization checkout, repeat the Chromium command above with `--offline`. It installs the original worker, disconnects the origin before world creation, and verifies that the same worker serves the cold reload. Add `--services` to visit the Sunshale court and Redwash counter and verify both native workdays through a second cold reopen. Physical-device and canonical release qualification remain with UNI.
 
 ## Reproduce focused evidence
 
@@ -79,6 +79,7 @@ node tools/civilization/audit-supported-town-layout.mjs BUILDER_CHECKOUT --v55-m
 node tests/civ-closed-game-browser.mjs --mountain-town=MOUNTAIN_STAGE --mountain-town-evidence=MOUNTAIN_REPORT --supported-residences
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-village-residents
+node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash-restock
 ```
 
 [Canonical coordination register](https://github.com/hdog960/Mythwrought/blob/dff44816e7a11e2ef3a372c9bba46e3530e0872e/docs/developer-checkpoints/parallel/README.md) · [Integration discussion](https://github.com/hdog960/Mythwrought/pull/564)
