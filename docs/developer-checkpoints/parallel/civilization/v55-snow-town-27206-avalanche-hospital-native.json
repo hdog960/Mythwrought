@@ -1,0 +1,187 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "site": {
+    "id": "civ:surface-v1:27206:2:-3",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      1949,
+      10,
+      -1976
+    ],
+    "radius": 30,
+    "minY": 7,
+    "maxY": 11,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "generator": "mythwrought-world-ascension-v55",
+  "canonicalId": "r4:healers-house:snow:medium:01",
+  "sourceVersion": "f5654e160395cad937d5ff7e5d638368097dbe771819088442c9ad5a8ec43495",
+  "origin": [
+    1786,
+    9,
+    -2027
+  ],
+  "turns": 0,
+  "foundationCells": 706,
+  "stageSha256": "7b14329c5212cfa7b9e0fffa0f60daed8758ae1be65b6852a62b5ac8c80e65d9",
+  "priorRouteStageSha256": "5d028939a1f62cdf1b93741b7c310870fce7ec83a0321484d1d63ef9505a2981",
+  "course": [
+    [
+      1798.5,
+      11,
+      -2021.5
+    ],
+    [
+      1798.5,
+      11,
+      -2020.5
+    ],
+    [
+      1797.5,
+      11,
+      -2020.5
+    ],
+    [
+      1796.5,
+      11,
+      -2020.3999999999996
+    ],
+    [
+      1795.5,
+      11,
+      -2020.5
+    ],
+    [
+      1794.5,
+      11,
+      -2020.5
+    ],
+    [
+      1793.5,
+      11,
+      -2020.5
+    ],
+    [
+      1792.5,
+      11,
+      -2020.5
+    ],
+    [
+      1791.5,
+      11,
+      -2020.5
+    ]
+  ],
+  "treatmentPoint": [
+    1792,
+    11,
+    -2021
+  ],
+  "native": {
+    "schema": 1,
+    "baseEdits": 2607,
+    "pack2Cells": 6,
+    "manual14Cells": 8,
+    "pack5Instances": 0,
+    "pack5ReplaySource": "journal",
+    "walkableCellsChecked": 335,
+    "doorPairsChecked": 3,
+    "exteriorWalk": {
+      "frames": 81,
+      "stepUps": 3,
+      "from": [
+        1798.6,
+        8,
+        -2030.5
+      ],
+      "to": [
+        1798.6,
+        11.000923828125002,
+        -2024.977083333329
+      ]
+    },
+    "snapshotSha256": "4624f492836b8f44ea13989b5d31fb360697f9466d21fd95199f3578ce2f02d8",
+    "exactLeasedWrite": true
+  },
+  "rooms": [
+    {
+      "kind": "treatment",
+      "entranceToRoom": 13,
+      "forward": 13,
+      "reverse": 13
+    },
+    {
+      "kind": "recovery",
+      "entranceToRoom": 13,
+      "forward": 13,
+      "reverse": 13
+    },
+    {
+      "kind": "waiting",
+      "entranceToRoom": 5,
+      "forward": 5,
+      "reverse": 5
+    },
+    {
+      "kind": "cold-weather-recovery",
+      "entranceToRoom": 26,
+      "forward": 26,
+      "reverse": 26
+    },
+    {
+      "kind": "insulated-stockroom",
+      "entranceToRoom": 26,
+      "forward": 26,
+      "reverse": 26
+    }
+  ],
+  "fixtures": 8,
+  "player": [
+    {
+      "ok": true,
+      "frames": 120,
+      "reached": 9,
+      "reason": null
+    },
+    {
+      "ok": true,
+      "frames": 123,
+      "reached": 9,
+      "reason": null
+    }
+  ],
+  "healer": [
+    {
+      "ok": true,
+      "reached": 9,
+      "ticks": 262,
+      "position": [
+        1791.6131597770084,
+        11,
+        -2020.499999158716
+      ],
+      "grounded": true
+    },
+    {
+      "ok": true,
+      "reached": 9,
+      "ticks": 270,
+      "position": [
+        1798.4879011263831,
+        11,
+        -2021.3973414917127
+      ],
+      "grounded": true
+    }
+  ],
+  "protectedEditPreserved": true,
+  "sourceSavePreserved": true,
+  "productionAdmitted": false
+}
