@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-cloudwell-rim-fall-rc1';
-const ASSET_RELEASE='20261212-cloudwell-rim-fall-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-32231-desert-city-rc1';
+const ASSET_RELEASE='20261212-reviewed-32231-desert-city-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -420,6 +420,29 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27206-v55-desert-village/catalog.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/review.mjs",
   "./assets/civilization/seed27206-v55-desert-village/residents.mjs",
+  "./assets/civilization/seed32231-v55-desert-city/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/approvals.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/catalog.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
+  "./assets/civilization/seed32231-v55-desert-city/review.mjs",
   "./assets/civilization/seed27070-desert-village/approvals.json.gz",
   "./assets/civilization/seed27070-desert-village/catalog.json.gz",
   "./assets/civilization/seed27070-desert-village/review.mjs",
@@ -515,8 +538,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/private-inventory-view.mjs",
   "./src/civilization/private-oasis-fishing.mjs",
   "./src/civilization/oasis-shore-access.mjs",
-  "./src/liquids/water/natural-spillway.mjs",
   "./src/liquids/water/content/fishing-observation.mjs",
+  "./src/liquids/water/natural-spillway.mjs",
   "./src/liquids/water/content/original-oasis-fishing.mjs",
   "./src/age-of-harvest/activity.mjs",
   "./src/age-of-harvest/fishing-owner-observer.mjs",

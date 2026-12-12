@@ -159,6 +159,7 @@ const alphaReviewedVillageSeed=27051;
 const alphaReviewedExtendedVillageSeed=27070;
 const alphaReviewedGleamstepVillageSeed=27206;
 const alphaReviewedGleamstepSnowSeed=27193;
+const alphaReviewedGleamstepCitySeed=32231;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
@@ -198,7 +199,8 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
   }
-  if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||seed===alphaReviewedGleamstepSnowSeed))
+  if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
+      seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
