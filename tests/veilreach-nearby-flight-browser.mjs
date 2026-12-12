@@ -77,11 +77,14 @@ const observeNativeCoverage = async () => {
     const startFrame = Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
     await page.evaluate(({ yaw, pitch }) => window.__mythwroughtTest.setOrientation(yaw, pitch), view);
     try {
-      await wait(expectedOwners => {
+      await wait(({ expectedOwners, yaw, pitch, afterFrame }) => {
         const { dataset } = document.querySelector('#scene');
+        if (Number(dataset.renderedFrames) <= afterFrame ||
+            Math.abs(Number(dataset.cameraYaw) - yaw) > 1e-6 ||
+            Math.abs(Number(dataset.cameraPitch) - pitch) > 1e-6) return false;
         const visible = new Set((dataset.veilreachVisibleOwners ?? '').split(';'));
         return expectedOwners.every(key => visible.has(key));
-      }, nearKeys, 100000);
+      }, { expectedOwners: nearKeys, yaw: view.yaw, pitch: view.pitch, afterFrame: startFrame }, 100000);
     } catch (error) {
       const visible = new Set(await drawnCoverage());
       const uncovered = expected.near.filter(owner => !visible.has(owner.key));
