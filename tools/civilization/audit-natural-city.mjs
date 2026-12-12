@@ -3,18 +3,21 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { review as snowFixtureReview } from '../../assets/civilization/seed27193-v55-snow/review.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { isHearthLiveMaterial } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
+import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
-import { hearthPlotReservation, surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
+import { hearthPlotReservation, surveyHearthCityPlot, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
+import { rankFoundationCenters } from './foundation-survey-centers.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
@@ -46,6 +49,7 @@ const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
 const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
 const housingTarget = housingFlag ? Number(housingFlag.slice('--housing-target='.length)) : 0;
 const scoutHomes = scoutFlag?.slice('--scout-homes='.length).split(',');
+const scoutFoundationContacts = flags.includes('--scout-foundation-contacts');
 const scoutCenters = scoutCentersFlag ? Number(scoutCentersFlag.slice('--scout-centers='.length)) : 8;
 const reserveHomes = flags.includes('--reserve-homes');
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
@@ -61,16 +65,16 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
   (!housingFlag || (adaptiveCitySearch || resumeFlag) && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
-  (!scoutHomes || !startsWithDistricts && !compareCitySearch && !stageFlag && !posePath &&
-    new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(medium|large):\d+$/.test(id))) &&
+  (!scoutHomes || (!startsWithDistricts || adaptiveTownSearch) && !connectTownPlots && !compareCitySearch && !stageFlag && !posePath &&
+    new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(small|medium|large):\d+$/.test(id))) &&
   (!scoutCentersFlag || scoutHomes && Number.isSafeInteger(scoutCenters) && scoutCenters >= 8 && scoutCenters <= 32) &&
-  (!reserveHomes || scoutHomes) &&
+  (!(reserveHomes || scoutFoundationContacts) || scoutHomes) &&
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes'].includes(flag) ||
+  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes', '--scout-foundation-contacts'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag, scoutCentersFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -199,6 +203,7 @@ if (biome !== 'desert') {
   for (const type of ['healers-house', 'library', 'schoolhouse']) institutions.add('r4:' + type + ':' + biome + ':medium:01');
 }
 const entries = new Map(), geometry = new Map(), expectedTradePositions = new Map(), sourceRefusals = [];
+const reusedFixtureSources = new Map();
 const candidates = inherited.query({ biome: site.biome }).filter(entry => extraHearths.has(entry.canonicalId) ||
   institutions.has(entry.canonicalId) ||
   (adaptiveTownSearch || entry.size !== 'small') && categories.has(entry.category) &&
@@ -266,7 +271,12 @@ for (const item of candidates) {
     expectedTradePositions.set(id, expected);
   } else {
     try {
-      overlay = blueprint.placements.some(cell => cell.role === 'door') ? buildHearthsDoorSuccessor(blueprint) :
+      const reviewed = scoutFoundationContacts && biome === 'snow' && snowFixtureReview.builderHead === builderHead &&
+        snowFixtureReview.fixtureOverlays?.[id]?.sourceVersion === version;
+      if (reviewed) {
+        overlay = buildReviewedHearthOverlay(blueprint, version, snowFixtureReview, buildHearthsDoorSuccessor);
+        reusedFixtureSources.set(id, snowFixtureReview.scope);
+      } else overlay = blueprint.placements.some(cell => cell.role === 'door') ? buildHearthsDoorSuccessor(blueprint) :
         { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
     } catch (error) {
       const unsupportedPortal = ['Unknown historical jamb material', 'No authentic portal approach',
@@ -372,7 +382,7 @@ function prepareCensus() {
   }
   censusReady = true;
 }
-if (!startsWithDistricts) prepareCensus();
+if (!startsWithDistricts || scoutHomes) prepareCensus();
 
 
 // Use only the natural columns captured at the start of this survey. The
@@ -468,16 +478,22 @@ function exactPlotOptions({ canonicalId: id, placement }) {
 }
 
 if (scoutHomes) {
+  const scanHome = adaptiveTownSearch ? surveyHearthTownPlot : surveyHearthCityPlot;
+  const foundationSamples = new Map();
   const reserved = (x, z) => reservedDistrict(x, z) || reserveHomes && reservations.some(covers => covers(x, z));
   const screened = scoutHomes.map(id => {
     const entry = entries.get(id);
     if (!entry) return { id, state: 'source-unavailable', sourceRefusal: sourceRefusals.find(row => row.id === id) };
-    const options = exactPlotOptions(entry);
+    const options = scoutFoundationContacts ? {
+      centers: rankFoundationCenters(world, site, entry.placement, foundationSamples,
+        { reach: Math.min(256, size / 2 - 16), separation: 32, limit: scoutCenters, isReserved: reserved }),
+      radius: 6, stride: 1, supportApproach: true, detourApproach: true,
+    } : exactPlotOptions(entry);
     let candidate = null, attempts = 0;
     const refusals = {}, nativeRefusals = {};
     // Submit each ranked batch within the native planner's eight-center limit.
     for (let offset = 0; offset < options.centers.length && !candidate; offset += 8) {
-      const result = surveyHearthCityPlot(world, site, entry.placement, planBuildingPlacement, {
+      const result = scanHome(world, site, entry.placement, planBuildingPlacement, {
         ...options, centers: options.centers.slice(offset, offset + 8),
         isReserved: reserved, bearingColumnAt: (x, z) => observeBearingColumn(world, x, z),
         acceptPlacement(plot) {
@@ -497,12 +513,14 @@ if (scoutHomes) {
     }
     if (candidate && reserveHomes) reserveCandidate(candidate);
     return { id, sourceVersion: entry.sourceVersion, centers: options.centers.length, attempts, refusals,
+      ...(reusedFixtureSources.has(id) ? { fixtureGeometryReview: reusedFixtureSources.get(id) } : {}),
       ...(Object.keys(nativeRefusals).length ? { nativeRefusals } : {}), candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns,
         foundationCells: candidate.plan.foundationCells, approach: candidate.approaches[0] } : null };
   });
   assert.deepEqual(world.save(), before);
   console.log(JSON.stringify({ builderHead, generator, site, district: { minX, minZ, size, usable: usable.at(-1) },
-    reservedTogether: reserveHomes, scoutCenters, screened, productionAdmitted: false }, null, 2));
+    reservedTogether: reserveHomes, scoutCenters, ...(scoutFoundationContacts ? { rankOriginalFoundationContacts: true } : {}),
+    screened, productionAdmitted: false }, null, 2));
   process.exit(0);
 }
 
