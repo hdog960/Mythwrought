@@ -833,3 +833,7 @@ Create unused seed −941 through New World in Alpha Preview. The original gatew
 ## v855 the three original Brassfan inns
 
 Create an unused seed 28473, 29705 or 30231 in Alpha Preview. Follow the reported paved approach to the Brassfan Caravan Court Inn. Each site contains the original west, middle and east guest rooms with their authored bed fittings. The same reviewed inn and road reopen offline. [Approaches and original fixtures](evidence/2026-12-12/v855-native-brassfan-approaches.json) · [Installed verification and visuals](evidence/2026-12-12/v855-brassfan)
+
+## v857 Icehook Snow village and Brassfan inn
+
+Create unused seed 30231 in Alpha Preview. The normal startup first recovers the Brassfan district at region `−4,1` and then composes the Snow village at region `−3,1`. The native report gives each plot and five connected Snow roads. The same world reopens both regions and their own placement and paving receipts offline. [Source survey, views and installed replay](evidence/2026-12-12/v857-icehook)

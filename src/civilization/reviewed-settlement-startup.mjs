@@ -65,6 +65,8 @@ const gleamstepProceduralSnow = [{ directory: 'seed27193-v55-snow', payloadDirec
   read: () => import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs') }];
 const alternateProceduralSnow = [{ directory: 'seed38612-v55-snow',
   read: () => import('../../assets/civilization/seed38612-v55-snow/review.mjs') }];
+const icehookSnowVillage = { directory: 'seed30231-v55-icehook',
+  read: () => import('../../assets/civilization/seed30231-v55-icehook/review.mjs') };
 
 const stonebridleHousing = [{ directory: 'seed28473-v55-stonebridle',
   read: () => import('../../assets/civilization/seed28473-v55-stonebridle/review.mjs') }];
@@ -98,6 +100,7 @@ function reviewedSettlementsFor(seed, generator, choice) {
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === -1247) return gleamstepEcologyWesternTown;
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) {
     const brassfan = reviewedBrassfanCatalog(seed);
+    if (brassfan && seed === 30231) return [brassfan, icehookSnowVillage];
     if (brassfan) return [brassfan];
   }
 }

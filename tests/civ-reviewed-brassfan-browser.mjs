@@ -23,6 +23,17 @@ const { scope, placementSha256, pavedStageSha256 } = review;
 const record = gunzipSync(await readFile(new URL('paving.json.gz', directory))).toString('utf8');
 assert.equal(createHash('sha256').update(record).digest('hex'), pavedStageSha256);
 const { stage } = openVillagePlacementStage(record, scope);
+let snow = null;
+if (seed === 30231) {
+  const [{ review: snowReview }, witness, views] = await Promise.all([
+    import(new URL('assets/civilization/seed30231-v55-icehook/review.mjs', root)),
+    readFile(new URL('v857-icehook/native-witness.json.gz', evidence)).then(gunzipSync).then(JSON.parse),
+    readFile(new URL('v857-icehook/visual-positions.json', evidence), 'utf8').then(JSON.parse),
+  ]);
+  assert.equal(createHash('sha256').update(witness.paving).digest('hex'), snowReview.pavedStageSha256);
+  snow = { review: snowReview, views, stage: openVillagePlacementStage(witness.paving, snowReview.scope).stage };
+}
+const finalStage = snow?.stage ?? stage;
 const source = JSON.parse(await readFile(new URL('v855-native-brassfan-approaches.json', evidence), 'utf8')).results.find(row => row.scope.seed === seed);
 assert.equal(source.pavingSha256, pavedStageSha256);
 const expectedPlacement = villagePlacementReceiptReference(scope, placementSha256);
@@ -47,17 +58,36 @@ const active = async () => {
   }, scope, 150000);
   assert.equal(await result.jsonValue(), true);
 };
-const readReceipts = () => page.evaluate(async scope => {
+const readReceipts = (region = scope) => page.evaluate(async scope => {
   const { readReviewedSettlementReceipts } = await import('/src/civilization/reviewed-settlement-startup.mjs');
   return readReviewedSettlementReceipts({ ...scope, indexedDB, verifyCurrent: () => true });
-}, scope);
+}, region);
 const readTerrain = () => page.evaluate(async ({ seed, includePack3 }) => {
   const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
     import('/src/civilization/placement-save-repair.mjs'),
     import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
   ]);
   return readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3 });
-}, { seed, includePack3: review.includePack3 });
+}, { seed, includePack3: Object.hasOwn(finalStage.staged, 'pack3') });
+
+async function observeSnowBuildings(views) {
+  const observed = [];
+  for (const { canonicalId, title, views: [view] } of views) {
+    await page.evaluate(({ stance: [x, feet, z], aim }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(x), Math.ceil(feet), Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+      game.aimAtStagedPoint(...aim);
+    }, view);
+    await wait(({ stance: [x, feet, z], sight }) => {
+      const game = window.__mythwroughtTest, pose = game.m5ObservedPose(), scene = document.querySelector('#scene');
+      const [sx, sy, sz] = sight;
+      return pose.onGround && !pose.creative && Math.hypot(pose.x - x, pose.feet - feet, pose.z - z) < .05 &&
+        scene.dataset.pendingChunks === '0' && game.block(sx, sy, sz) !== 0;
+    }, view);
+    observed.push({ canonicalId, title, stance: view.stance, sight: view.sight });
+  }
+  return observed;
+}
 
 async function observeRoom(room) {
   const { standing, anchor, floor, variant, rotation } = room;
@@ -106,10 +136,25 @@ try {
   assert.equal(receipts.placement.request.evidence, expectedPlacement);
   assert.equal(receipts.paving.request.evidence, expectedPaving);
   assert.equal(receipts.paving.outcome, expectedPaving);
-  assert.deepEqual(await readTerrain(), stage.staged);
+  assert.deepEqual(await readTerrain(), finalStage.staged);
   const paved = await page.evaluate(road => road.filter(row => window.__mythwroughtTest.block(...row.at) === row.state.id).length, stage.road);
   assert.equal(paved, stage.road.length);
   report.paved = paved;
+  let snowReceipts;
+  if (snow) {
+    report.stage = 'verify the Snow village and retained Brassfan receipt';
+    const { review: snowReview, views } = snow;
+    snowReceipts = await readReceipts(snowReview.scope);
+    assert.deepEqual(snowReceipts.scope, snowReview.scope);
+    assert.deepEqual([snowReceipts.placement.revision, snowReceipts.paving.revision], [1, 2]);
+    assert.equal(snowReceipts.placement.request.evidence,
+      villagePlacementReceiptReference(snowReview.scope, snowReview.placementSha256));
+    assert.equal(snowReceipts.paving.outcome, villagePlacementReceiptReference(snowReview.scope, snowReview.pavedStageSha256, 'road'));
+    const cobbles = await page.evaluate(road => road.filter(row => window.__mythwroughtTest.block(...row.at) === row.state.id).length,
+      finalStage.road);
+    assert.equal(cobbles, finalStage.road.length);
+    report.snow = { scope: snowReview.scope, cobbles, buildings: await observeSnowBuildings(views) };
+  }
 
   report.stage = 'verify every original guest bed from grounded Survival';
   for (const room of rooms) report.rooms.push({ id: room.room, ...await observeRoom(room) });
@@ -118,7 +163,8 @@ try {
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await active();
   assert.deepEqual(await readReceipts(), receipts);
-  assert.deepEqual(await readTerrain(), stage.staged);
+  assert.deepEqual(await readTerrain(), finalStage.staged);
+  if (snow) assert.deepEqual(await readReceipts(snow.review.scope), snowReceipts);
   for (const room of rooms) assert.equal((await observeRoom(room)).variant, room.variant);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), historical.key), historical.save);
   assert.deepEqual(report.errors, []);

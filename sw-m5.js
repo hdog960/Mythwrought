@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-brassfan-inn-rc1';
-const ASSET_RELEASE='20261212-brassfan-inn-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-icehook-brassfan-rc1';
+const ASSET_RELEASE='20261212-icehook-brassfan-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -512,6 +512,15 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed30231-v55-brassfan/paving.json.gz",
   "./assets/civilization/seed30231-v55-brassfan/placement.json.gz",
   "./assets/civilization/seed30231-v55-brassfan/review.mjs",
+  "./assets/civilization/seed30231-v55-icehook/438a9edaf85228ba2942ed2fa185a4fb71b389f559cba6e7595f6041369bdcfb.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/approvals.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/c028d2b485f1eec54b4e0490ba38820f93a39c09aa4309ffc09f69ee789f1c8a.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/catalog.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da.json.gz",
+  "./assets/civilization/seed30231-v55-icehook/review.mjs",
   "./assets/civilization/seed28473-v55-stonebridle/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
   "./assets/civilization/seed28473-v55-stonebridle/approvals.json.gz",
   "./assets/civilization/seed28473-v55-stonebridle/catalog.json.gz",
