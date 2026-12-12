@@ -164,6 +164,8 @@ const alphaReviewedGleamstepSnowSeed=27193;
 const alphaReviewedGleamstepCitySeed=32231;
 const alphaReviewedWesternTownSeed=-1247;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
+const alphaReviewedTemperateTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-temperate-town';
+const requestedSettlementReview=alphaReviewedTemperateTown?'temperate-town':undefined;
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 async function unusedCombinedSeed(storage,currentSeed){
@@ -171,6 +173,9 @@ async function unusedCombinedSeed(storage,currentSeed){
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
   if(alphaPreview){
+    if(alphaReviewedTemperateTown&&available(alphaReviewedGleamstepSnowSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedGleamstepSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedGleamstepSnowSeed;
     if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepVillageSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedGleamstepVillageSeed;
@@ -203,6 +208,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
   }
+  if(alphaReviewedTemperateTown&&seed===alphaReviewedGleamstepSnowSeed)return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
       seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
@@ -384,7 +390,8 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
         alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
       ]);
       const initialized=await initializeFirstMountainV8World({generator:newWorldGeneratorFor,chooseSeed:unusedCombinedSeed,
-        beforeSelection:settlements?.reserveNewReviewedSettlement,storage:raw});
+        beforeSelection:settlements?(storage,seed,generator)=>
+          settlements.reserveNewReviewedSettlement(storage,seed,generator,undefined,(seed===alphaReviewedGleamstepSnowSeed?requestedSettlementReview:undefined)):undefined,storage:raw});
       if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
     }
     if(raw.getItem(V8_ACTIVE_KEY)==='1'){
@@ -6301,7 +6308,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    city?.reserveNewReviewedSettlement(scoped,next,generator);
+    city?.reserveNewReviewedSettlement(scoped,next,generator,undefined,(next===alphaReviewedGleamstepSnowSeed?requestedSettlementReview:undefined));
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
     setMountainV8Active(rawStorage,true);

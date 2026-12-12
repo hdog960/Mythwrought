@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-windcut-lanterncap-combined-rc1';
-const ASSET_RELEASE='20261212-windcut-lanterncap-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-temperate-town-combined-rc1';
+const ASSET_RELEASE='20261212-reviewed-temperate-town-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -419,6 +419,23 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27193-v55-snow/approvals.json.gz",
   "./assets/civilization/seed27193-v55-snow/catalog.json.gz",
   "./assets/civilization/seed27193-v55-snow/review.mjs",
+  "./assets/civilization/seed27193-v55-temperate-town/1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/7cca532102b693c767bb6ff81ca8e45bcddc6eb00cf44378454214fc728d67c1.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/841d225a4010f9808d7ffa0531e68ec1ada2a896fdf5978989a1d4350c4df125.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/893a80460b38404c5dd02bd7a0538a0ad4d9cfddd333aacc46dcac8ccde18da5.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/924e2f3cf5c0bd59a772473b5cce5fc01d80980e809eb2dd9bd1b47f46fe3708.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/approvals.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/baa129ad11cc77d79c9512f1803cc66c998f64757290a49e18dca697cb6e5127.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/bb395fc10401ef8f2161badabf276de75dcb4e0c234dda502e2f81ef871f593e.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/bb41fcde7b7581216f5b602cd6fce60af2827858e730f4a48b6004a5fdebd850.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/catalog.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/e4f0fa10104fe8f78bef2f4c31d0ddd94c8b8b95b4a3187f497e2ccbd201075d.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7.json.gz",
+  "./assets/civilization/seed27193-v55-temperate-town/review.mjs",
   "./assets/civilization/seed27206-v55-desert-village/approvals.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/catalog.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/review.mjs",

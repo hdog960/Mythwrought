@@ -52,10 +52,15 @@ const gleamstepEcologyWesternTown = [{ directory: 'negative1247-v55-western-dese
 const gleamstepEcologyCity = [{ directory: 'seed32231-v55-desert-city',
   read: () => import('../../assets/civilization/seed32231-v55-desert-city/review.mjs') }];
 
+const gleamstepEcologyTemperateTown = [{ directory: 'seed27193-v55-temperate-town',
+  read: () => import('../../assets/civilization/seed27193-v55-temperate-town/review.mjs') }];
+
 const gleamstepEcologySnow = [{ directory: 'seed27193-v55-snow', payloadDirectory: 'seed180-snow',
   read: () => import('../../assets/civilization/seed27193-v55-snow/review.mjs') }];
 
-function reviewedSettlementsFor(seed, generator) {
+function reviewedSettlementsFor(seed, generator, choice) {
+  if (choice === 'temperate-town') return seed === 27193 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+    ? gleamstepEcologyTemperateTown : undefined;
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
   if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
   if (generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR && seed === 27070) return extendedVillages;
@@ -75,19 +80,29 @@ function reservedCatalogCount(catalogs, generator, reservation) {
   return catalogs.findIndex((_, index) => reservation === reservationValue(generator, index + 1)) + 1;
 }
 
-export function reviewedSettlementReservationValue(seed, generator) {
+export function reviewedSettlementReservationValue(seed, generator, choice) {
+  const catalogs = reviewedSettlementsFor(seed, generator, choice);
+  if (!catalogs) return null;
+  return choice === 'temperate-town' ? generator + ':temperate-town' : reservationValue(generator, catalogs.length);
+}
+
+function reservedSettlements(seed, generator, reservation) {
+  if (typeof reservation !== 'string') return [];
+  if (reservation === reviewedSettlementReservationValue(seed, generator, 'temperate-town'))
+    return gleamstepEcologyTemperateTown;
   const catalogs = reviewedSettlementsFor(seed, generator);
-  return catalogs ? reservationValue(generator, catalogs.length) : null;
+  // Earlier reservations still own their original prefix of reviewed regions.
+  return catalogs?.slice(0, reservedCatalogCount(catalogs, generator, reservation)) ?? [];
 }
 
 export function matchesReviewedSettlementReservation(seed, generator, reservation) {
-  const catalogs = reviewedSettlementsFor(seed, generator);
-  return Boolean(catalogs && reservedCatalogCount(catalogs, generator, reservation));
+  return reservedSettlements(seed, generator, reservation).length > 0;
 }
 
 /** Call only after the original new-world save has been verified. */
-export function reserveNewReviewedSettlement(storage, seed, generator, authoredVersion = 2) {
-  const reservation = reviewedAuthoredReservationValue(seed, generator, authoredVersion) ?? reviewedSettlementReservationValue(seed, generator);
+export function reserveNewReviewedSettlement(storage, seed, generator, authoredVersion = 2, choice) {
+  const reservation = reviewedAuthoredReservationValue(seed, generator, authoredVersion) ??
+    reviewedSettlementReservationValue(seed, generator, choice);
   if (!reservation) return;
   const key = reviewedSettlementReservationKey(seed);
   if (storage.getItem(key) !== null) throw Error('New settlement reservation already exists');
@@ -116,12 +131,12 @@ async function fetchCompressedSource(url, options) {
 }
 
 async function openStartupReviews(seed, generator, reservation) {
-  const catalogs = reviewedSettlementsFor(seed, generator);
-  if (!catalogs) return null;
-  // Earlier reservations still own the original prefix of reviewed regions.
-  const count = reservation === null ? catalogs.length : reservedCatalogCount(catalogs, generator, reservation);
-  if (!count) return null;
-  const reviews = await Promise.all(catalogs.slice(0, count).map(catalog => openReview(catalog, seed, generator)));
+  const catalogs = reservation === null ? [
+    ...(reviewedSettlementsFor(seed, generator) ?? []),
+    ...(reviewedSettlementsFor(seed, generator, "temperate-town") ?? []),
+  ] : reservedSettlements(seed, generator, reservation);
+  if (!catalogs.length) return null;
+  const reviews = await Promise.all(catalogs.map(catalog => openReview(catalog, seed, generator)));
   return reviews.every(Boolean) ? reviews : null;
 }
 
@@ -138,7 +153,8 @@ export async function recoverNewReviewedSettlement(host) {
 export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent }) {
   const catalogs = reviewedSettlementsFor(seed, generator);
   if (!catalogs || !verifyCurrent()) return null;
-  for (const catalog of site ? catalogs : catalogs.slice(0, 1)) {
+  const alternate = site ? reviewedSettlementsFor(seed, generator, 'temperate-town') ?? [] : [];
+  for (const catalog of site ? [...catalogs, ...alternate] : catalogs.slice(0, 1)) {
     const resolved = await openReview(catalog, seed, generator);
     if (resolved && (!site || resolved.review.scope.site === site))
       return readScopedReceipts(indexedDB, resolved.review, verifyCurrent);
