@@ -131,7 +131,8 @@ function openSettlementHostYield() {
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
-  observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true }) {
+  observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
+  requireFunctionalComposition = false }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -144,7 +145,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const site = discoverProceduralSettlementSite(world, regionX, regionZ);
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
-  const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible });
+  const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition });
   if (!offer.ok) return { ...offer, site };
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
 
@@ -226,6 +227,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   if (plots.length < offer.minimum) {
     return { ok: false, state: 'incomplete-settlement', site, plotsFound: plots.length, minimum: offer.minimum };
   }
+  const missing = offer.missingFunctions?.(selected);
+  if (missing?.length) return { ok: false, state: 'incomplete-settlement-functions', site, missing };
   const links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
   if (!isCurrent()) return { ok: false, state: 'stale-world' };
   if (!links) return { ok: false, state: 'disconnected-settlement', site, plotsFound: plots.length };

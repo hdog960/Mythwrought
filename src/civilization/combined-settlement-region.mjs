@@ -4,6 +4,7 @@ import { draftVillagePlacementStorage, writeReviewedVillageSave } from './placem
 import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
+import { describeProceduralSettlement } from './settlement-identity.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
@@ -78,9 +79,14 @@ export function prepareCombinedSettlementRegion(host, scheduling) {
   return prepareSettlementRegion(host, scheduling, false);
 }
 
+/** Prepare a new procedural region through the same staged placement and paving owners. */
+export function prepareProceduralSettlementRegion(host, scheduling) {
+  return prepareSettlementRegion({ ...host, requireFunctionalComposition: true, verifyPavedNavigation: true }, scheduling, false);
+}
+
 // Run before admitting a normal gameplay lease for this slot.
 async function prepareSettlementRegion({
-  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, ...surveyOptions
+  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, verifyPavedNavigation = false, ...surveyOptions
 }, scheduling, reviewed) {
   const { getWorld, regionX, regionZ, catalog } = surveyOptions;
   const world = getWorld();
@@ -104,7 +110,8 @@ async function prepareSettlementRegion({
   let readback;
   const draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
   if (!draft.ok) return draft;
-  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved, verifyNavigation: !reviewed }, readback);
+  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,
+    verifyNavigation: verifyPavedNavigation }, readback);
   if (!road.ok) return road;
   const writeNative = reviewed ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
@@ -114,5 +121,6 @@ async function prepareSettlementRegion({
     writeNative, verifyWriteAuthority: isCurrent });
   const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
     storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });
-  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place, pave });
+  const named = surveyOptions.requireFunctionalComposition ? { settlementIdentity: describeProceduralSettlement(survey.site) } : {};
+  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, ...named, place, pave });
 }
