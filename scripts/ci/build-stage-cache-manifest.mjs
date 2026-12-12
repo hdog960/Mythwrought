@@ -55,6 +55,15 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
     if(!updatePins)throw new Error('Stale game updater release');
     await writeFile(updaterPath,updater.replace(releasePattern,()=>pinnedDeclaration));
   }
+  const recoveryPath=resolve(root,'recover.html');
+  const recovery=await readFile(recoveryPath,'utf8');
+  const recoveryPin=/data-mw-release="[^"]+"/;
+  const expectedRecovery='data-mw-release="'+release+'"';
+  if(!recoveryPin.test(recovery))throw new Error('Missing recovery release');
+  if(recovery.match(recoveryPin)[0]!==expectedRecovery){
+    if(!updatePins)throw new Error('Stale recovery release');
+    await writeFile(recoveryPath,recovery.replace(recoveryPin,()=>expectedRecovery));
+  }
   const assets=await Promise.all(paths.map(async path=>{
     const bytes=await readFile(resolve(root,path==='./'?'index.html':path));
     return [path,createHash('sha256').update(bytes).digest('hex')];

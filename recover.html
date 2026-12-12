@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en" data-mw-release="20261211-veilreach-recovery-rec20-rc3">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182b2e">
+<title>Mythwrought Recovery</title>
+<style>
+  html { color-scheme: dark; background: #182b2e; color: #f0e1b8; font: 1rem/1.5 system-ui, sans-serif; }
+  main { max-width: 28rem; margin: 12vh auto; padding: 1.5rem; }
+  a, button { color: #f0e1b8; background: #284044; border: 1px solid #b19b63; border-radius: .35rem;
+    display: inline-block; font: inherit; padding: .55rem .9rem; }
+  [hidden] { display: none; }
+</style>
+<main>
+  <h1>Mythwrought Recovery</h1>
+  <p id="recoveryStatus" role="status">Checking the installed game. Your saves stay on this device.</p>
+  <button id="retryRecovery" type="button" hidden>Try again</button>
+  <a id="openGame" href="./" hidden>Open Mythwrought</a>
+</main>
+<script type="module" src="./recover.mjs"></script>
+</html>

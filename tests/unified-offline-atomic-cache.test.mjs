@@ -20,7 +20,7 @@ assert.equal(new Set(expectedPublic).size,expectedPublic.length);
 assert.ok(source.includes("const ASSET_RELEASE='"+RELEASE+"'"));
 assert.ok(source.includes("const CACHE_NAME=CACHE_PREFIX+'"+RELEASE+"'"));
 
-function stage({missing=null}={}){
+function stage({missing=null,authRedirect=null,authHtml=null}={}){
   const all=new Map(),events={},seen=new Set();
   let waiting=null,skipped=0,active=0,peak=0;
   const original=new Map([[ROOT+'index.html',new Response('PREVIOUS GOOD ORIGINAL SHELL')]]);
@@ -54,6 +54,7 @@ function stage({missing=null}={}){
     assert.equal(url.searchParams.get('mw-cache-install'),CACHE,
       'Worker must bypass previous cache with pinned fresh-source request');
     assert.equal(request.cache,'reload');
+    assert.equal(request.redirect,'manual');
     seen.add(url.pathname);
     active++;peak=Math.max(peak,active);
     // Independent pending fetches prove streaming and concurrency bounds.
@@ -61,11 +62,14 @@ function stage({missing=null}={}){
     active--;
     if(missing&&url.pathname.endsWith(missing))
       return new Response('NOT FOUND',{status:404});
-    return new Response(url.pathname.endsWith('/index.html')?
-      '<html data-mw-release="'+RELEASE+'"><button id="captureToggle">REC</button></html>':
-      'public source bytes for '+url.pathname,{status:200});
+    if(url.pathname===authRedirect)return Response.redirect(new URL('signin',ROOT),302);
+    const document=url.pathname===new URL(ROOT).pathname;
+    const html=document||url.pathname===authHtml;
+    return new Response(document?
+      '<html data-mw-release="'+RELEASE+'"><button id="captureToggle">REC</button><script src="./src/main.mjs?mw-release='+RELEASE+'"></script></html>':
+      html?'Sign in':'public source bytes for '+url.pathname,{status:200,headers:{'Content-Type':html?'text/html':'text/plain'}});
   }
-  runInNewContext(source,{self,caches,fetch:fetchFresh,URL,Request,Response,console,
+  runInNewContext(source,{self,caches,fetch:fetchFresh,URL,Request,Response,Headers,console,
     Promise,Set,Map,Error,String,Number,Math,Array,Object},
     {filename:'sw-m5.js'});
   function install(){
@@ -77,7 +81,13 @@ function stage({missing=null}={}){
     events.activate({waitUntil(p){task=p;}});
     return task;
   }
-  return {install,activate,all,seen,get skipped(){return skipped;},
+  function navigate(path,online=true){
+    self.navigator.onLine=online;
+    let intercepted;
+    events.fetch({request:{url:new URL(path,ROOT).href,method:'GET',mode:'navigate'},respondWith(value){intercepted=value;}});
+    return intercepted;
+  }
+  return {install,activate,navigate,all,seen,get skipped(){return skipped;},
     get peak(){return peak;}};
 }
 
@@ -89,8 +99,8 @@ test('complete unified original Home Screen shell installs source-exact and leav
     'Worker must stream no more than six concurrent origin requests');
   const entries=candidate.all.get(CACHE);
   assert.deepEqual([...entries.keys()].sort(),expectedPublic,'Exact combined source shell required');
-  assert.equal(candidate.seen.size,entries.size,
-    'Every cached source must be freshly fetched from origin');
+  assert.equal(candidate.seen.size,entries.size-1,
+    'Every source is freshly fetched, with both launch aliases sharing the direct root document');
   assert.ok(entries.has(ROOT+'src/mobs/live-game.mjs'));
   assert.ok(entries.has(ROOT+'src/mobs/live-render.mjs'));
   assert.ok(entries.has(ROOT+'src/manual-caves/c6-far-wall-gpu.mjs'));
@@ -110,6 +120,30 @@ test('complete unified original Home Screen shell installs source-exact and leav
   await candidate.activate();
   assert.equal(candidate.all.get(PREVIOUS).size,1,
     'Old original Home Screen cache must survive activation');
+});
+
+test('authentication navigations bypass the worker and offline returns a clean document',async()=>{
+  const candidate=stage();
+  await candidate.install();
+  assert.equal(candidate.navigate('recover.html'),undefined);
+  assert.equal(candidate.navigate('?mw-refresh='+RELEASE),undefined);
+  assert.equal(candidate.navigate('?code=code&state=state'),undefined);
+  for(const path of ['./','index.html?mw-refresh='+RELEASE]){
+    const response=await candidate.navigate(path,false);
+    assert.equal(response.redirected,false);
+    assert.equal(response.url,'');
+    assert.match(await response.text(),/captureToggle/);
+  }
+});
+
+test('a sign-in redirect or HTML sign-in page cannot replace an installed cache',async()=>{
+  for(const failure of [{authRedirect:new URL(ROOT).pathname},{authHtml:'/Mythwrought/src/main.mjs'}]){
+    const candidate=stage(failure);
+    await assert.rejects(candidate.install(),/Non-direct source response|Unexpected HTML/);
+    assert.equal(candidate.skipped,0);
+    assert.equal(candidate.all.has(CACHE),false);
+    assert.equal(candidate.all.get(PREVIOUS).size,1);
+  }
 });
 
 test('missing source aborts atomic install without replacing previous-good app',async()=>{

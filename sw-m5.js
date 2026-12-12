@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-forgotten-depths-relics-rc1';
-const ASSET_RELEASE='20261211-forgotten-depths-relics-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261211-veilreach-recovery-rec20-rc3';
+const ASSET_RELEASE='20261211-veilreach-recovery-rec20-rc3';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -989,6 +989,38 @@ const SOURCE_ASSETS=[
 ];
 const assetUrls=SOURCE_ASSETS.map(p=>new URL(p,self.registration.scope).href);
 const allowed=new Set(assetUrls);
+const root=new URL('./',self.registration.scope);
+const index=new URL('index.html',root);
+const recovery=new URL('recover.html',root);
+const isShell=url=>url===root.href||url===index.href;
+const direct=response=>response?.ok&&!response.redirected&&
+  !['opaque','opaqueredirect','error'].includes(response.type)&&!response.headers.has('Location');
+
+async function verifiedDocument(response){
+  if(!direct(response)||!response.headers.get('Content-Type')?.startsWith('text/html'))return false;
+  const html=await response.clone().text();
+  return html.includes('data-mw-release="'+ASSET_RELEASE+'"')&&html.includes('id="captureToggle"')&&
+    html.includes('src/main.mjs?mw-release='+ASSET_RELEASE+'"');
+}
+
+async function fetchSource(url){
+  const fresh=new URL(url);
+  fresh.searchParams.set('mw-cache-install',CACHE_NAME);
+  const response=await fetch(new Request(fresh.href,{
+    cache:'reload',credentials:'same-origin',redirect:'manual'
+  }));
+  if(!direct(response))throw Error('Non-direct source response (HTTP '+response.status+')');
+  return response;
+}
+
+function navigationResponse(response){
+  // A fetched or cached response can carry its install URL and redirect
+  // history. A new response keeps the browser on its original launch URL.
+  const headers=new Headers(response.headers);
+  headers.delete('Content-Encoding');
+  headers.delete('Content-Length');
+  return new Response(response.body,{status:200,headers});
+}
 
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
@@ -1007,18 +1039,22 @@ self.addEventListener('install',event=>{
       // preserving the exact full-shell and previous-good atomic contracts.
       // Do NOT allow an incomplete shell to activate or mix with older code.
       const batchWidth=6;
+      let documentSource;
       for(let i=0;i<assetUrls.length;i+=batchWidth){
         const written=await Promise.allSettled(
           assetUrls.slice(i,i+batchWidth).map(async url=>{
             try{
-              const freshUrl=new URL(url);
-              freshUrl.searchParams.set('mw-cache-install',CACHE_NAME);
-              const response=await fetch(new Request(freshUrl.href,{
-                cache:'reload',credentials:'same-origin'
-              }));
-              if(!response.ok||response.type==='opaque')
-                throw Error('HTTP '+response.status);
-              await cache.put(url,response);
+              if(isShell(url)){
+                // The root is the actual launch document. Hosts may redirect
+                // the index.html alias, so neither cache key fetches that alias.
+                const response=(await (documentSource??=fetchSource(root.href))).clone();
+                if(!await verifiedDocument(response))throw Error('Unexpected launch document');
+                await cache.put(url,navigationResponse(response));
+              }else{
+                const response=await fetchSource(url);
+                if(response.headers.get('Content-Type')?.startsWith('text/html'))throw Error('Unexpected HTML for a game asset');
+                await cache.put(url,response);
+              }
             }catch(error){
               throw Error('Cannot verify/cache original source '+url+
                 ' in batch '+Math.floor(i/batchWidth)+': '+String(error));
@@ -1030,14 +1066,10 @@ self.addEventListener('install',event=>{
       // Cache existence is not installation success. Prove the entire atomic
       // shell, including authentic REC and same-install release marker, first.
       const files=await cache.keys();
-      const index=await cache.match(new URL('index.html',self.registration.scope).href);
-      const html=index?await index.text():'';
       if(files.length!==allowed.size||
-          !html.includes('data-mw-release="'+ASSET_RELEASE+'"')||
-          !html.includes('id="captureToggle"'))
-        throw Error('Incomplete/mismatched PWA shell: cached='+
-          files.length+' expected='+allowed.size+
-          ' index='+Boolean(index));
+          !await verifiedDocument(await cache.match(index.href))||
+          !await verifiedDocument(await cache.match(root.href)))
+        throw Error('Incomplete/mismatched PWA shell: cached='+files.length+' expected='+allowed.size);
       // Only a fully verified new shell can replace the previous-good worker.
       await self.skipWaiting();
     }catch(error){
@@ -1050,11 +1082,8 @@ self.addEventListener('install',event=>{
         const current=await caches.open(CACHE_NAME);
         const keys=await current.keys();
         if(keys.length===allowed.size){
-          const response=await current.match(new URL('index.html',
-            self.registration.scope).href);
-          const html=response?await response.text():'';
-          complete=html.includes('data-mw-release="'+ASSET_RELEASE+'"')&&
-            html.includes('id="captureToggle"');
+          complete=await verifiedDocument(await current.match(index.href))&&
+            await verifiedDocument(await current.match(root.href));
         }
       }catch(verifyError){
         console.error('MYTHWROUGHT PWA FAILED CACHE VERIFICATION',
@@ -1076,33 +1105,31 @@ self.addEventListener('activate',event=>{
     await self.clients.claim();
   })());
 });
+self.addEventListener('message',event=>{
+  if(event.data==='mythwrought-worker-release')event.ports[0]?.postMessage(ASSET_RELEASE);
+});
 self.addEventListener('fetch',event=>{
   const req=event.request,url=new URL(req.url);
-  if(req.method!=='GET'||url.origin!==self.location.origin||
+  if(req.method!=='GET'||url.origin!==root.origin||
       !url.href.startsWith(self.registration.scope))return;
-  const root=new URL('./',self.registration.scope);
-  const index=new URL('index.html',root);
   const canonical=new URL(url.href);
   canonical.search='';canonical.hash='';
-  // Ordinary Home Screen boot uses ONLY the atomically verified cache;
-  // never attempt a network request during an offline M5 reload.
-  // Explicit user-initiated ?mw-refresh=release is online-first.
-  if(req.mode==='navigate'&&(canonical.href===root.href||
-      canonical.href===index.href)){
-    const explicitRefresh=url.searchParams.size===1&&
-      url.searchParams.get('mw-refresh')===ASSET_RELEASE;
+  if(req.mode==='navigate'){
+    // Unclaimed navigations, sign-in callbacks and online refreshes use the
+    // browser's network navigation, which can follow an authentication redirect.
+    if(!isShell(canonical.href))return;
+    const authentication=[...url.searchParams.keys()].some(key=>
+      /^(?:code|state|session_state|error|error_description|auth|auth_callback|callback|ticket|signin)$/i.test(key));
+    if(authentication||(url.searchParams.has('mw-refresh')&&self.navigator.onLine!==false))return;
     event.respondWith((async()=>{
       const cache=await caches.open(CACHE_NAME);
-      const cached=async()=>await cache.match(index.href)||
-        await cache.match(root.href)||Response.error();
-      if(explicitRefresh){
-        if(self.navigator.onLine===false)return cached();
-        try{
-          const fresh=await fetch(req,{cache:'no-store'});
-          if(fresh.ok&&fresh.type!=='opaque')return fresh;
-        }catch(_){}
+      for(const path of [canonical.href,canonical.href===root.href?index.href:root.href]){
+        const cached=await cache.match(path);
+        // Only this worker's verified bank can serve a navigation. Never
+        // fall back to an earlier bank that may contain a followed redirect.
+        if(direct(cached))return navigationResponse(cached);
       }
-      return await cached();
+      return Response.redirect(recovery.href,302);
     })());return;
   }
   // All release-pinned game modules and CSS map to the same cache bank
@@ -1114,6 +1141,9 @@ self.addEventListener('fetch',event=>{
   if(!allowed.has(canonical.href))return;
   event.respondWith((async()=>{
     const cache=await caches.open(CACHE_NAME);
-    return await cache.match(canonical.href,{ignoreVary:false})||fetch(req);
+    const cached=await cache.match(canonical.href);
+    if(direct(cached))return cached;
+    const response=await fetch(req,{redirect:'manual'});
+    return direct(response)&&!response.headers.get('Content-Type')?.startsWith('text/html')?response:Response.error();
   })());
 });

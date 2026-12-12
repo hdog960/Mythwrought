@@ -1,6 +1,6 @@
 // Same-install PWA refresh support. No world storage, cache deletion, or worker replacement.
 // Existing M5 registrations are checked across all world profiles; registration remains opt-in.
-export const GAME_RELEASE='20261211-forgotten-depths-relics-rc1';
+export const GAME_RELEASE='20261211-veilreach-recovery-rec20-rc3';
 export const GAME_REFRESH_PARAM='mw-refresh';
 export const ASSET_RELEASE_PARAM='mw-release';
 
@@ -71,8 +71,14 @@ export function installGameUpdater({
       // probe fetches the live release without touching CacheStorage or saves.
       const probe=new URL('index.html',root);
       probe.searchParams.set(GAME_REFRESH_PARAM,GAME_RELEASE);
-      const response=await fetchLatest(probe.href,{cache:'no-store'});
-      if(!response?.ok)throw Error('Current online game could not be reached');
+      const response=await fetchLatest(probe.href,{cache:'no-store',redirect:'manual'});
+      if(response&&(response.type==='opaqueredirect'||response.status===401||response.status===403)){
+        if(hasUnsavedChanges())throw Error('Unsaved game edits; SAVE and try again');
+        setStatus('Opening Mythwrought sign-in and repair…');
+        locationObject.assign(new URL('recover.html',root).href);
+        return;
+      }
+      if(!response?.ok||response.redirected)throw Error('Current online game could not be reached');
       const html=await response.text();
       const release=html.match(/data-mw-release="([a-z0-9][a-z0-9-]*)"/)?.[1];
       if(!release||!expectedGameShell(html,release))

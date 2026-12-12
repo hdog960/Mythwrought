@@ -72,6 +72,7 @@ test('same-app update verifies live shell before navigating and leaves saves unm
   assert.equal(new URL(assigned).searchParams.get('mw-refresh'),GAME_RELEASE);
   assert.equal(new URL(fetchOptions.url).searchParams.get('mw-refresh'),GAME_RELEASE);
   assert.equal(fetchOptions.options.cache,'no-store');
+  assert.equal(fetchOptions.options.redirect,'manual');
   assert.equal(persistent.world,oldWorld);
   assert.equal(button.disabled,false);
 });
@@ -105,4 +106,15 @@ test('invalid online response fails closed, no forced navigation',async()=>{
   });
   await button.click();
   assert.equal(navigations,0);assert.match(status.textContent,/not applied/);
+});
+
+test('an expired sign-in opens the recovery page as a browser navigation',async()=>{
+  const button=fakeButton(),status={textContent:''};
+  let target;
+  installGameUpdater({button,status,baseUrl:'https://x/app/',serviceWorker:undefined,
+    navigatorObject:{onLine:true},fetchLatest:async()=>({ok:false,type:'opaqueredirect'}),
+    locationObject:{href:'https://x/app/',assign:url=>{target=url;}}
+  });
+  await button.click();
+  assert.equal(target,'https://x/app/recover.html');
 });
