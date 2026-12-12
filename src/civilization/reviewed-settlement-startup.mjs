@@ -62,11 +62,14 @@ const gleamstepEcologySnow = [{ directory: 'seed27193-v55-snow', payloadDirector
   read: () => import('../../assets/civilization/seed27193-v55-snow/review.mjs') }];
 const gleamstepProceduralSnow = [{ directory: 'seed27193-v55-snow', payloadDirectory: 'seed180-snow',
   read: () => import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs') }];
+const alternateProceduralSnow = [{ directory: 'seed38612-v55-snow',
+  read: () => import('../../assets/civilization/seed38612-v55-snow/review.mjs') }];
 
 const alternateReviews = new Map([
   ['temperate-town', { seed: 27193, catalogs: gleamstepEcologyTemperateTown }],
   ['eastern-desert-town', { seed: -1247, catalogs: gleamstepEcologyEasternTown }],
   ['procedural-snow', { seed: 27193, catalogs: gleamstepProceduralSnow }],
+  ['procedural-snow-38612', { seed: 38612, catalogs: alternateProceduralSnow }],
 ]);
 
 function reviewedSettlementsFor(seed, generator, choice) {
@@ -173,8 +176,8 @@ export async function recoverNewReviewedSettlement(host) {
 }
 
 export async function readReviewedSettlementReceipts({ indexedDB, seed, generator, site, verifyCurrent }) {
-  const catalogs = reviewedSettlementsFor(seed, generator);
-  if (!catalogs || !verifyCurrent()) return null;
+  if (!verifyCurrent()) return null;
+  const catalogs = reviewedSettlementsFor(seed, generator) ?? [];
   const alternate = site ? alternateSettlementsFor(seed, generator) : [];
   for (const catalog of site ? [...catalogs, ...alternate] : catalogs.slice(0, 1)) {
     const resolved = await openReview(catalog, seed, generator);

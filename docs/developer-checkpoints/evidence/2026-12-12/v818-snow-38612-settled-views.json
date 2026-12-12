@@ -1,0 +1,292 @@
+{
+  "release": "20261212-second-snow-village-rc1",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "site": "civ:surface-v1:38612:-4:2",
+    "seed": 38612,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "confirmations": [
+    "CREATE NEW ALPHA PREVIEW WORLD for unused seed 38612? Existing worlds stay intact."
+  ],
+  "reviewedStageBytes": true,
+  "buildings": 6,
+  "pavingCells": 233,
+  "pavingSample": [
+    -2782,
+    11,
+    1781
+  ],
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "dungeon": {
+    "id": "fd:v1:38612:0:-1",
+    "graph": "fd1:baf0bfc200cb8c7b",
+    "entrance": [
+      523,
+      -170,
+      -118
+    ],
+    "hub": [
+      553,
+      -170,
+      -118
+    ],
+    "socket": [
+      512,
+      -170,
+      -118
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 9
+  },
+  "services": null,
+  "historicalSaveExact": true,
+  "createdOfflineThroughStockSeedControl": true,
+  "exactColdOffline": true,
+  "views": [
+    {
+      "canonicalId": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "file": "house-snow-small-001.png",
+      "sha256": "76718c0a229b47253b097c2b7c1489e7b977cbe19532646b30338155d76e6898",
+      "bytes": 195502,
+      "view": {
+        "side": "north",
+        "stance": [
+          -2776.5,
+          12,
+          1772.5
+        ],
+        "aim": [
+          -2784,
+          14.85,
+          1786.3
+        ],
+        "originalHits": 15,
+        "unobstructed": 20,
+        "score": 49.44
+      },
+      "render": {
+        "stance": {
+          "x": -2776.5,
+          "z": 1772.5,
+          "feet": 12.001469247000001,
+          "yaw": -0.4978223326170026,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "loadedChunks": 25,
+        "target": "-174,111",
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "canonicalId": "r1:farm-barn:snow:small:001",
+      "sourceVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+      "file": "farm-barn-snow-small-001.png",
+      "sha256": "a265a8d29e71f045a533341489af701c22e41d8346e0b5bd05ffb024862330f3",
+      "bytes": 277857,
+      "view": {
+        "side": "west",
+        "stance": [
+          -2765.5,
+          7,
+          1812.5
+        ],
+        "aim": [
+          -2747.7,
+          11.25,
+          1805.5
+        ],
+        "originalHits": 15,
+        "unobstructed": 20,
+        "score": 46.64
+      },
+      "render": {
+        "stance": {
+          "x": -2765.5,
+          "z": 1812.5,
+          "feet": 7.00099625,
+          "yaw": 1.9454775270776694,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "loadedChunks": 25,
+        "target": "-172,112",
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "canonicalId": "r1:stable:snow:small:004",
+      "sourceVersion": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+      "file": "stable-snow-small-004.png",
+      "sha256": "3ca59a7519f10fb831fe7139df1985fabf6cf8c7629d6f4c5886cf6969fbe15b",
+      "bytes": 264802,
+      "view": {
+        "side": "south",
+        "stance": [
+          -2710.5,
+          7,
+          1831.5
+        ],
+        "aim": [
+          -2710.5,
+          12.899999999999999,
+          1816.7
+        ],
+        "originalHits": 15,
+        "unobstructed": 20,
+        "score": 47
+      },
+      "render": {
+        "stance": {
+          "x": -2710.5,
+          "z": 1831.5,
+          "feet": 7.00099625,
+          "yaw": 3.141592653589793,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "loadedChunks": 25,
+        "target": "-170,113",
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "canonicalId": "r1:tavern:snow:small:001",
+      "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "file": "tavern-snow-small-001.png",
+      "sha256": "0fd54d2570fe03c1143ffe2873a9a618b889d166d5dbd17bd640bac9c7851424",
+      "bytes": 243065,
+      "view": {
+        "side": "north",
+        "stance": [
+          -2694.5,
+          7,
+          1787.5
+        ],
+        "aim": [
+          -2688,
+          9.85,
+          1801.3
+        ],
+        "originalHits": 15,
+        "unobstructed": 20,
+        "score": 49.44
+      },
+      "render": {
+        "stance": {
+          "x": -2694.5,
+          "z": 1787.5,
+          "feet": 7.00099625,
+          "yaw": 0.44019150115468325,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "loadedChunks": 25,
+        "target": "-168,112",
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "canonicalId": "r1:bathhouse:snow:small:001",
+      "sourceVersion": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+      "file": "bathhouse-snow-small-001.png",
+      "sha256": "7c06b96fefcbcd3023ef8e2e6743fd0fc507107ec3c183cc5f480d72118dc06e",
+      "bytes": 257492,
+      "view": {
+        "side": "north",
+        "stance": [
+          -2621.5,
+          8,
+          1778.5
+        ],
+        "aim": [
+          -2614.5,
+          12.55,
+          1792.3
+        ],
+        "originalHits": 15,
+        "unobstructed": 20,
+        "score": 48.94
+      },
+      "render": {
+        "stance": {
+          "x": -2621.5,
+          "z": 1778.5,
+          "feet": 8.000996249999998,
+          "yaw": 0.46942789144446917,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "loadedChunks": 25,
+        "target": "-164,112",
+        "glError": 0,
+        "contextLost": false
+      }
+    },
+    {
+      "canonicalId": "r1:house:snow:small:011",
+      "sourceVersion": "26186b81b1124c2c0e90ae9e8c4734a9a14c6d24a80f28ac98948ebbeebe05b4",
+      "file": "house-snow-small-011.png",
+      "sha256": "4f0b53ca3659e3139d4f957dc8eca792f3d7807c327c8db37f281f7a6b024f81",
+      "bytes": 307999,
+      "view": {
+        "side": "north",
+        "stance": [
+          -2575.5,
+          6,
+          1766.5
+        ],
+        "aim": [
+          -2582.5,
+          12.2,
+          1776.3
+        ],
+        "originalHits": 15,
+        "unobstructed": 17,
+        "score": 44.14
+      },
+      "render": {
+        "stance": {
+          "x": -2575.5,
+          "z": 1766.5,
+          "feet": 6.001601743,
+          "yaw": -0.6202494859828237,
+          "seed": 38612,
+          "creative": false,
+          "onGround": true
+        },
+        "loadedChunks": 25,
+        "target": "-162,111",
+        "glError": 0,
+        "contextLost": false
+      }
+    }
+  ],
+  "startupTimings": [
+    {
+      "phase": "create the exact reviewed Snow village with the origin disconnected",
+      "seed": 38612,
+      "elapsedMs": 26013
+    },
+    {
+      "phase": "reopen the procedural Snow layout without an active placement reservation",
+      "seed": 38612,
+      "elapsedMs": 10248
+    }
+  ]
+}

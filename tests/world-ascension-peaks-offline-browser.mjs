@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
@@ -42,9 +43,16 @@ const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coff
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
-const proceduralSnowStage = process.argv.find(arg => arg.startsWith('--procedural-snow-stage='))?.slice('--procedural-snow-stage='.length);
+const alternateSnowStage = process.argv.find(arg => arg.startsWith('--alternate-snow-stage='))?.slice('--alternate-snow-stage='.length);
+const alternateSnowViews = process.argv.find(arg => arg.startsWith('--alternate-snow-views='))?.slice('--alternate-snow-views='.length);
+const alternateSnowPictures = process.argv.find(arg => arg.startsWith('--alternate-snow-pictures='))?.slice('--alternate-snow-pictures='.length);
+assert.ok(!alternateSnowViews && !alternateSnowPictures || alternateSnowStage && alternateSnowViews && alternateSnowPictures,
+  'Snow captures need the exact alternate stage, native camera survey and output directory');
+const proceduralSnowStage = alternateSnowStage ??
+  process.argv.find(arg => arg.startsWith('--procedural-snow-stage='))?.slice('--procedural-snow-stage='.length);
 const proceduralSnowShelter = process.argv.includes('--procedural-snow-shelter');
-assert.ok(!proceduralSnowShelter || proceduralSnowStage, 'The animal shelter requires the exact procedural Snow stage');
+assert.ok(!proceduralSnowShelter || proceduralSnowStage && !alternateSnowStage,
+  'The animal shelter requires the exact seed 27193 procedural Snow stage');
 const alphaReviewedV55Snow = Boolean(proceduralSnowStage) || process.argv.includes('--alpha-reviewed-v55-snow');
 const alphaReviewedV55Residents = process.argv.includes('--alpha-reviewed-v55-residents');
 const alphaReviewedV55Supply = process.argv.includes('--alpha-reviewed-v55-supply');
@@ -1153,8 +1161,10 @@ async function verifyAlphaReviewedV55Village(appUrl) {
 
 
 async function verifyAlphaReviewedV55Snow(appUrl) {
-  const seed = 27193, generator = WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
-  const identity = { site: 'civ:surface-v1:27193:-8:-5', seed, generator };
+  const seed = alternateSnowStage ? 38612 : 27193;
+  const generator = WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const site = alternateSnowStage ? 'civ:surface-v1:38612:-4:2' : 'civ:surface-v1:27193:-8:-5';
+  const identity = { site, seed, generator };
   const stagePath = proceduralSnowStage ?? new URL(
     '../docs/developer-checkpoints/evidence/2026-12-11/v535-v55-reviewed-snow-stage.json.gz', import.meta.url);
   const stageBytes = await readFile(stagePath);
@@ -1166,7 +1176,9 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   const historical = await occupyOriginalSeeds([179]);
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
-  const reviewedUrl = appUrl + '&civ-qualification=' + (proceduralSnowStage ? 'reviewed-procedural-snow' : 'reviewed-v55');
+  const qualification = alternateSnowStage ? 'reviewed-procedural-snow-38612' :
+    proceduralSnowStage ? 'reviewed-procedural-snow' : 'reviewed-v55';
+  const reviewedUrl = appUrl + '&civ-qualification=' + qualification;
   await page.goto(reviewedUrl);
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3, null, { timeout: startupTimeout });
   await installCandidateCache();
@@ -1183,15 +1195,16 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   assert.deepEqual(snow.receipts.scope, identity);
   assert.deepEqual([snow.receipts.placement.revision, snow.receipts.paving.revision], [1, 2]);
   assert.equal(stage.plots.length, 6);
-  assert.equal(stage.road.length, proceduralSnowStage ? 457 : 552);
+  assert.equal(stage.road.length, alternateSnowStage ? 233 : proceduralSnowStage ? 457 : 552);
   const sample = stage.road[0].at;
   const block = cell => page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell);
   assert.equal(await block(sample), 71);
   const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
   const dungeon = await dungeonSource();
 
-  const services = await verifyGeneratedFrostmug(identity, snow.receipts.placement);
-  const residence = proceduralSnowStage ? await verifyProceduralSnowResident(identity) : null;
+  const views = alternateSnowViews ? await captureAlternateSnowViews(stage.plots) : null;
+  const services = alternateSnowStage ? null : await verifyGeneratedFrostmug(identity, snow.receipts.placement);
+  const residence = proceduralSnowStage && !alternateSnowStage ? await verifyProceduralSnowResident(identity) : null;
   const shelter = proceduralSnowShelter ? await verifyProceduralSnowShelter(identity) : null;
   if (proceduralSnowStage) {
     startPhase('reopen the procedural Snow layout without an active placement reservation');
@@ -1209,10 +1222,49 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, confirmations,
     reviewedStageBytes: true, buildings: stage.plots.length, pavingCells: stage.road.length,
     pavingSample: sample, receiptRevisions: [1, 2], dungeon, services, historicalSaveExact: true,
-    createdOfflineThroughStockSeedControl: true, ...(residence ? { residence, exactColdOffline: true } : {}),
+    createdOfflineThroughStockSeedControl: true, ...(proceduralSnowStage ? { exactColdOffline: true } : {}),
+    ...(views ? { views } : {}),
+    ...(residence ? { residence } : {}),
     ...(shelter ? { shelter } : {}),
     startupTimings }, null, 2));
   await context.close();
+}
+
+async function captureAlternateSnowViews(plots) {
+  const views = JSON.parse(await readFile(alternateSnowViews, 'utf8'));
+  await mkdir(alternateSnowPictures, { recursive: true });
+  assert.deepEqual(views.map(({ canonicalId, sourceVersion }) => ({ canonicalId, sourceVersion })),
+    plots.map(({ canonicalId, sourceVersion }) => ({ canonicalId, sourceVersion })));
+  startPhase('capture all six buildings in the installed game from surveyed ground');
+  const captures = [];
+  for (const { canonicalId, sourceVersion, views: [view] } of views) {
+    const lastFrame = await page.evaluate(({ stance: [x, feet, z], aim }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+      game.aimAtStagedPoint(...aim);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, view);
+    const center = [view.stance[0], view.stance[2]].map(value => Math.floor(value / 16)).join(',');
+    const target = physicalRegionAt(...view.aim).key;
+    const render = await page.waitForFunction(({ stance: [x, feet, z], center, target, lastFrame }) => {
+      const game = window.__mythwroughtTest, stance = game.m5ObservedPose();
+      const { loadedChunks, pendingChunks, skyDrawn, chunkCenter, renderedFrames } = document.querySelector('#scene').dataset;
+      if (!stance.onGround || stance.creative || Math.hypot(stance.x - x, stance.feet - feet, stance.z - z) >= .06 ||
+          chunkCenter?.split('|')[0] !== center || Number(renderedFrames) < lastFrame + 3 ||
+          Number(loadedChunks) < 18 || pendingChunks !== '0' || skyDrawn !== 'true' ||
+          !game.snapshot().chunks.includes(target)) return null;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { stance, loadedChunks: Number(loadedChunks), target, glError, contextLost };
+    }, { stance: view.stance, center, target, lastFrame }, { timeout: startupTimeout }).then(handle => handle.jsonValue());
+    assert.equal(render.glError, 0);
+    assert.equal(render.contextLost, false);
+    const photo = await page.screenshot();
+    const file = canonicalId.split(':').slice(1).join('-') + '.png';
+    await writeFile(resolve(alternateSnowPictures, file), photo, { flag: 'wx' });
+    captures.push({ canonicalId, sourceVersion, file, sha256: createHash('sha256').update(photo).digest('hex'),
+      bytes: photo.length, view, render });
+  }
+  return captures;
 }
 
 async function verifyAlphaReviewedCreation(appUrl) {

@@ -182,16 +182,19 @@ const alphaReviewedVillageSeed=27051;
 const alphaReviewedExtendedVillageSeed=27070;
 const alphaReviewedGleamstepVillageSeed=27206;
 const alphaReviewedGleamstepSnowSeed=27193;
+const alphaReviewedAlternateSnowSeed=38612;
 const alphaReviewedGleamstepCitySeed=32231;
 const alphaReviewedWesternTownSeed=-1247;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const alphaReviewedTemperateTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-temperate-town';
 const alphaReviewedEasternTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-eastern-desert-town';
 const alphaReviewedProceduralSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow';
+const alphaReviewedAlternateSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow-38612';
 function requestedSettlementReview(seed){
   if(alphaReviewedTemperateTown&&seed===alphaReviewedGleamstepSnowSeed)return 'temperate-town';
   if(alphaReviewedEasternTown&&seed===alphaReviewedWesternTownSeed)return 'eastern-desert-town';
   if(alphaReviewedProceduralSnow&&seed===alphaReviewedGleamstepSnowSeed)return 'procedural-snow';
+  if(alphaReviewedAlternateSnow&&seed===alphaReviewedAlternateSnowSeed)return 'procedural-snow-38612';
 }
 const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get('civ-extension')==='desert-schoolhouse';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
@@ -222,6 +225,9 @@ async function unusedCombinedSeed(storage,currentSeed){
     if((alphaReviewedTemperateTown||alphaReviewedProceduralSnow)&&available(alphaReviewedGleamstepSnowSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedGleamstepSnowSeed;
+    if(alphaReviewedAlternateSnow&&available(alphaReviewedAlternateSnowSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedAlternateSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedAlternateSnowSeed;
     if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepVillageSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedGleamstepVillageSeed;

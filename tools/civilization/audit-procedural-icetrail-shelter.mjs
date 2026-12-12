@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
-import { review } from '../../assets/civilization/seed27193-v55-snow/procedural-review.mjs';
 import { observeIcetrailRoof } from '../../src/civilization/icetrail-animal-shelter.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
@@ -10,8 +9,11 @@ import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { inspectSavedVillageStage, storageForVillageImage } from './village-plot-replay.mjs';
 
-const [stagePath, ...extra] = process.argv.slice(2);
-assert.ok(stagePath && !extra.length, 'Pass the exact reviewed v55 Snow stage.');
+const [stagePath, option, ...extra] = process.argv.slice(2);
+assert.ok(stagePath && !extra.length && (!option || option === '--alternate-snow'),
+  'Pass the exact reviewed v55 Snow stage and optionally --alternate-snow.');
+const { review } = await (option === '--alternate-snow' ? import('../../assets/civilization/seed38612-v55-snow/review.mjs')
+  : import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs'));
 const bytes = await readFile(stagePath);
 const { placement, paved } = JSON.parse(stagePath.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 const sha = body => createHash('sha256').update(body).digest('hex');
