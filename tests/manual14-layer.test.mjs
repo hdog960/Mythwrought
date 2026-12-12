@@ -106,6 +106,19 @@ test('unloaded 128-piece dense construction fails before any source overlay or s
  assert.match(result.reason,/pre-save GPU chunk vertex budget exceeded/);
  assert.equal(storage.getItem(bridge.key),null);
 });
+
+test('incremental mesh preflight counts the existing shapes in a touched offscreen section',()=>{
+ const world=new VoxelWorld(179),layer=createManual14Layer(world),asset=selected(1,9);
+ const sameSection=Array.from({length:21},(_,i)=>({
+  asset:asset.symbol,numericId:asset.numericId,at:[512+i%8,19,512+Math.floor(i/8)]
+ }));
+ assert.equal(layer.placeMany(sameSection.slice(0,20)),20);
+ const prior=layer.entriesInSection(32,32,0);
+ assert.throws(()=>layer.placeMany([sameSection[20]]),/pre-save GPU chunk vertex budget exceeded: 32,32,0/);
+ assert.equal(layer.size(),20);
+ assert.equal(layer.entriesInSection(32,32,0),prior);
+});
+
 test('512 properly distributed Pack1/4 objects pass source-owned chunk budget, save and reload deterministically',()=>{
  const world=new VoxelWorld(179),storage=store(),bridge=createManual14SavedBridge(world,storage);
  const assets=[selected(1,9),selected(4,159)];

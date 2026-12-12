@@ -9,6 +9,11 @@ import {pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
 
 export const MANUAL14_VERTICES_PER_CHUNK=12000;
 export class Manual14ChunkBudgetExceeded extends RangeError {}
+export function manual14ChunkKey([x,y,z]){
+ const section=sectionForY(y);
+ if(section===null)throw RangeError('Manual1/4 object is outside playable vertical sections');
+ return [Math.floor(x/CHUNK_SIZE),Math.floor(z/CHUNK_SIZE),section].join(',');
+}
 const MATERIAL_COLOR=0; // Preserve source RGB without legacy terrain-specific art.
 const MATERIAL_ALPHA=20; // Existing blended, source-alpha Pack 2 shader path.
 const FACE_LIGHT={west:.78,east:.91,bottom:.54,top:1,north:.84,south:.94};
@@ -119,7 +124,8 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  const {minY,maxY}=sectionBounds(section),worldX=cx*CHUNK_SIZE,worldZ=cz*CHUNK_SIZE;
  const opaque=[],transparent=[];
  let included=0,vertexCount=0;
- for(const asset of layer.entries()){
+ const entries=layer.entriesInSection?.(cx,cz,section)??layer.entries();
+ for(const asset of entries){
   const [x,y,z]=asset.at;
   if(x<worldX||x>=worldX+CHUNK_SIZE||z<worldZ||z>=worldZ+CHUNK_SIZE||
      y<minY||y>maxY)continue;
@@ -153,10 +159,7 @@ export function validateManual14ChunkBudgets(entries,{
  for(const entry of entries){
   if(!entry||!Array.isArray(entry.at)||entry.at.length!==3||
      !entry.at.every(Number.isSafeInteger))throw TypeError('Invalid physical preflight coordinate');
-  const section=sectionForY(entry.at[1]);
-  if(section===null)throw RangeError('Manual1/4 object is outside playable vertical sections');
-  const name=[Math.floor(entry.at[0]/CHUNK_SIZE),
-    Math.floor(entry.at[2]/CHUNK_SIZE),section].join(',');
+  const name=manual14ChunkKey(entry.at);
   const shape=geometry(entry);
   const vertices=(shape.opaque.length+shape.transparent.length)/9;
   const current=(buckets.get(name)??0)+vertices;

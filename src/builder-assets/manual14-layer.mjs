@@ -11,7 +11,7 @@ import {raycastShapes} from '../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {saveFingerprint} from '../persistence.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './manual-five-pack.mjs';
-import {validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
+import {manual14ChunkKey,validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
 export const MANUAL14_MAX_CELLS=2048;
@@ -22,6 +22,7 @@ if(choices.size!==53)throw Error('Expected all 30 Pack1 + 23 Pack4 authored nume
 const key=c=>c.join(',');
 const coordinate=c=>Array.isArray(c)&&c.length===3&&c.every(Number.isSafeInteger);
 const bounded=c=>coordinate(c)&&c[1]>=WORLD_MIN_Y&&c[1]<=WORLD_MAX_Y;
+const emptySection=Object.freeze([]);
 const pointIn=(body,box)=>[0,1,2].every(i=>body[i]<box[i+3]-1e-8&&body[i+3]>box[i]+1e-8);
 const worldBox=(box,at)=>box.map((v,i)=>v+at[i%3]);
 const isBody=body=>Array.isArray(body)&&body.length===6&&body.every(Number.isFinite)&&
@@ -55,17 +56,28 @@ function decodeRecord(row){
 function asRecord(e){return {asset:e.asset,numericId:e.numericId,at:[...e.at],
  orientation:e.orientation,...(e.sourcePack===1?{variant:e.variant}:{}),
  ...(e.supportAt?{supportAt:[...e.supportAt]}:{})};}
+function groupSections(entries){
+ const groups=new Map();
+ for(const entry of entries){
+  const name=manual14ChunkKey(entry.at);
+  let rows=groups.get(name);
+  if(!rows)groups.set(name,rows=[]);
+  rows.push(entry);
+ }
+ return groups;
+}
 export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalCell=null}={}){
  if(!world||!Number.isSafeInteger(world.seed)||typeof world.get!=='function'||
    !Number.isSafeInteger(maxCells)||maxCells<1||maxCells>MANUAL14_MAX_CELLS||
    (externalCell!==null&&typeof externalCell!=='function'))
    throw TypeError('Invalid manual 1/4 layer host');
- let placed=new UpperIndexedMap(),upperRevision=0;
- function commitPlaced(next){
+ let placed=new UpperIndexedMap(),sections=new Map(),upperRevision=0;
+ function commitPlaced(next,nextSections){
   // New map snapshots are atomic; monotonic revision survives replacement.
   if([...placed.values()].some(e=>e.at[1]>19)||[...next.values()].some(e=>e.at[1]>19))upperRevision++;
   markMobSourceMutation(world);
   placed=next;
+  sections=nextSections;
  }
  const externalAt=at=>Boolean(externalCell?.([...at]))||
    Boolean(world.pack3Runtime?.get?.(at))||
@@ -103,15 +115,23 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
  function placeMany(records,options={}){
   if(!Array.isArray(records)||!records.length||placed.size+records.length>maxCells)
    throw RangeError('Invalid manual 1/4 blueprint batch');
-  const future=new UpperIndexedMap(placed);
+  const future=new UpperIndexedMap(placed),added=[];
   for(const raw of records){
    const entry=decodeRecord(raw),k=key(entry.at);
    if(future.has(k))throw Error('Overlapping manually authored construction '+k);
    future.set(k,entry);
+   added.push(entry);
   }
   verifyEntries(future,options); // fail closed before any mutation
-  validateManual14ChunkBudgets([...future.values()]); // even UNLOADED deep/GPU chunks
-  commitPlaced(future);
+  const nextSections=new Map(sections);
+  for(const [name,rows] of groupSections(added)){
+   const updated=[...(sections.get(name)??emptySection),...rows];
+   // All shapes in a touched section contribute to the same GPU limit,
+   // including existing placements and sections outside the stream window.
+   validateManual14ChunkBudgets(updated);
+   nextSections.set(name,Object.freeze(updated));
+  }
+  commitPlaced(future,nextSections);
   return records.length;
  }
  function remove(at){
@@ -120,7 +140,13 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
   if(!found)return false;
   for(const entry of placed.values())if(entry!==found&&entry.supports.some(c=>key(c)===k))
    throw Error('Remove mounted dependent objects before their backing block');
-  const next=new UpperIndexedMap(placed);next.delete(k);commitPlaced(next);return true;
+  const next=new UpperIndexedMap(placed),nextSections=new Map(sections);
+  const name=manual14ChunkKey(at),remaining=sections.get(name).filter(entry=>entry!==found);
+  if(remaining.length)nextSections.set(name,Object.freeze(remaining));
+  else nextSections.delete(name);
+  next.delete(k);
+  commitPlaced(next,nextSections);
+  return true;
  }
  function get(at){if(!coordinate(at))throw TypeError('Invalid physical cell');return placed.get(key(at))??null;}
  function readShape(x,y,z,kind='selection'){
@@ -153,12 +179,15 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
   }
   verifyEntries(rebuilt);
   validateManual14ChunkBudgets([...rebuilt.values()]); // corrupt/dense saved scenes stay protected
-  commitPlaced(rebuilt);return rebuilt.size;
+  const restoredSections=groupSections(rebuilt.values());
+  for(const rows of restoredSections.values())Object.freeze(rows);
+  commitPlaced(rebuilt,restoredSections);return rebuilt.size;
  }
  return Object.freeze({world,placeMany,remove,get,target,collision,readShape,
    snapshot,restore,supportsLegacyCell,size:()=>placed.size,
    upperOccupied:key=>placed.upperOccupied(key),get upperRevision(){return upperRevision;},
-   entries:()=>Object.freeze([...placed.values()])});
+   entries:()=>Object.freeze([...placed.values()]),
+   entriesInSection:(cx,cz,section)=>sections.get([cx,cz,section].join(','))??emptySection});
 }
 
 // Stronger than an unverified localStorage write: stale-tab detection,

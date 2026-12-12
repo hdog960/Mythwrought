@@ -76,6 +76,26 @@ test('all rotating authored manual parts are isolated to their seed, depth and 1
  assert.equal(meshManual14Chunk(layer,31,31,-1).vertices,0);
 });
 
+test('streaming reads the indexed section and preserves exact opaque and translucent meshes',()=>{
+ const {world,layer}=sample();
+ const reference=()=>meshManual14Chunk({entries:layer.entries},31,31,0);
+ const indexed={
+  entries(){throw Error('Streaming attempted a whole-layer read');},
+  entriesInSection:layer.entriesInSection,
+ };
+ const surface=layer.entriesInSection(31,31,0);
+ assert.deepEqual(meshManual14Chunk(indexed,31,31,0),reference());
+ assert.equal(layer.placeMany([placed(9,[-1,20,-1])]),1);
+ assert.equal(layer.entriesInSection(31,31,0),surface);
+ assert.equal(meshManual14Chunk(indexed,-1,-1,1).instances,1);
+ assert.equal(meshManual14Chunk(indexed,-1,-1,0).instances,0);
+ assert.ok(layer.remove([-1,20,-1]));
+ assert.equal(meshManual14Chunk(indexed,-1,-1,1).instances,0);
+ const reopened=createManual14Layer(world);
+ reopened.restore(layer.snapshot());
+ assert.deepEqual(meshManual14Chunk(reopened,31,31,0),reference());
+});
+
 // Cover every source-owned Pack 1 / Pack 4 numeric variant in four rotations.
 // Each candidate is rendered independently to avoid inventing physical mounts
 // or falsely failing the intentional 12k total chunk vertex cap.
