@@ -258,3 +258,9 @@ Review the 42 separate landform providers from `openFrontierLandform` through th
 **Owner** UNI Navigation, Survival, Adventure and Dungeon. **Status** Requested in the Frontier branch.
 
 Bind all twelve authored challenges to ordered directional observations from CF-18. Use the physical side exposure read with authored route directions through the canonical Survival owner. Preserve movement, damage and edit authority in the host. Bind each hidden discovery to current original cave or room verification, preserving the individually released panels. Settle completed proposals in the canonical journal with the host save scope. Verify cross-generation, wrong actor, incorrect order and restart cases.
+
+## CF-33 · Complete natural cave catalog
+
+**Owner** UNI world profiles, World Ascension, Navigation and Adventure. **Status** Requested in the Frontier branch.
+
+Use the CF-19 receiving contract for the 31 additional original native cave editions. New passes use both signs of the survey axes and permit individually stepped gallery beds. Mount each exact provider only in its authorized profile registration. Preserve the previous Windcut, Lens and Lee-root admissions. Verify the grounded native cave observation, real descent, route exit, loaded section and edited-floor rejection in the canonical runtime. The scoped stock native fixture checks 46 archipelago caves with the original seed 27206 lower source.

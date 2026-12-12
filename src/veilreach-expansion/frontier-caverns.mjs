@@ -3,6 +3,8 @@ import {ENVIRONMENT_GROUND as rock} from '../environment-ground.mjs';
 import {runtimeSectionBounds,runtimeSectionForY,UPPER_SECTION_COUNT} from '../world-height.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {openFrontierArchipelago} from './frontier-archipelago.mjs';
+import {supplementalFrontierCaverns} from './frontier-extra-caverns.mjs';
+import {steppedFrontierCaverns} from './frontier-stepped-caverns.mjs';
 
 const nativeRock=new Set([BLOCK.DEEPSTONE,rock.gneiss,rock.slate,rock.scree]);
 const cavern=(id,layout,island,depth,mouths,bounds,piers,discoveryIndex,walk)=>Object.freeze({
@@ -59,7 +61,9 @@ export const frontierCaverns=Object.freeze([
     [[9,0],[3,0],[3,9],[9,9],[9,4],[9,9],[0,9],[0,18]]),
   cavern('whiteglass-needle','whiteglass-loom','loom-east-eye',7,
     [[13,0]],[[2,-1,6,1,3],[1,0,3,5,3],[-4,4,2,6,4],[-5,0,-3,5,3]],[[1,4]],4,
-    [[6,0],[2,0],[2,5],[-4,5],[-4,0],[-4,5],[2,5],[2,0],[14,0]])
+    [[6,0],[2,0],[2,5],[-4,5],[-4,0],[-4,5],[2,5],[2,0],[14,0]]),
+  ...supplementalFrontierCaverns(cavern),
+  ...steppedFrontierCaverns(cavern)
 ]);
 
 function definition(id){
@@ -89,22 +93,22 @@ export function planFrontierCavern(source,id){
   for(const [mx,mz] of design.mouths){
     const alongX=mx!==0;
     for(let step=0;step<=design.depth;step++)for(let offset=-1;offset<=1;offset++){
-      const dx=alongX?mx-step:offset,dz=alongX?offset:mz-step;
+      const dx=alongX?mx-Math.sign(mx)*step:offset,dz=alongX?offset:mz-Math.sign(mz)*step;
       const support=floor-step;
       if(!open(dx,dz,support,4,step===design.depth))return null;
       rampSupports.set(dx+','+dz,support);
     }
   }
-  for(const [left,near,right,far,height] of design.bounds)
+  for(const [left,near,right,far,height,level=0] of design.bounds)
     for(let dx=left;dx<=right;dx++)for(let dz=near;dz<=far;dz++){
       if(rampSupports.get(dx+','+dz)>bed||design.piers.some(([px,pz])=>px===dx&&pz===dz))continue;
-      if(!open(dx,dz,bed,height,true))return null;
+      if(!open(dx,dz,bed+level,height,true))return null;
     }
 
   // Refuse an intersecting cut which would remove a surveyed route's support.
   const at=(dx,dz,support)=>Object.freeze([x+dx,support+1,z+dz]);
-  const approaches=design.mouths.map(([mx,mz])=>at(mx+(mx!==0),mz+(mz!==0),floor));
-  const slice=design.walk.map(([dx,dz],index)=>at(dx,dz,index===design.walk.length-1?floor:bed));
+  const approaches=design.mouths.map(([mx,mz])=>at(mx+Math.sign(mx),mz+Math.sign(mz),floor));
+  const slice=design.walk.map(([dx,dz,level=0],index)=>at(dx,dz,index===design.walk.length-1?floor:bed+level));
   for(const [px,feet,pz] of [...approaches,...slice])
     if(!nativeRock.has(source.get(px,feet-1,pz))||cuts.has(worldKey(px,feet-1,pz)))return null;
   const point=slice[design.discoveryIndex];
