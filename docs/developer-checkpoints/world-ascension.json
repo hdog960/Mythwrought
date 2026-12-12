@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "96e19fb80e2772ef88cbf9376d75bb00e3ce332a",
+  "head": "f3add5f66627f3b05f605b809f59340bf12f053f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 all original Frontier arena fights v831",
+  "phase": "Alpha 1.0 two original Stonebridle districts and stock services v834",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Integrated and qualified all 29 original actor encounters across 21 native layouts with stock controls. Authored warnings, physical escapes, stock Mine damage, exact relic receipts and cold offline recovery passed. The three pairs retain their separate achievements. Warned cells remain authoritative while new terrain loads, and the stock journal refreshes after asynchronous owner restoration.",
-  "blocker": "Physical iPhone Home Screen qualification and Share, independent creator production authorization and exact deployed verification.",
-  "remaining": "Other original Frontier field recipes and regional content, ordinary Civilization 150-settlement cohort, UNI, World Ascension, Aetherwilds, and final hardware and production qualification.",
-  "next": "Mount the reviewed Stonebridle housing and stable district through the existing placement, road, citizen and MOB owners, then continue the ordinary settlement and other roadmap gates.",
+  "done": "Stock New World created both exact native reviewed Stonebridle housing and stable districts offline on seeds 28473 and -757. All 505 cobblestones and both paired placement and paving receipts recovered unchanged from the usual preview entry. All eight authored resident workdays and grounded beds, both cows, and both horses passed installed Chromium cold recovery. Untamed animals did not qualify for shelter. Earlier native proofs verified withdrawal of shelter after damage to each original stall roof. Both three-plot districts are scope-bound and excluded from the 150 ordinary settlement count.",
+  "blocker": "Physical target iPhone Home Screen REC and Share, independent creator confirmation for production, and exact deployed Home Screen verification.",
+  "remaining": "Ordinary Civilization source admission, natural generation and class cohorts, other original Frontier watches and field materials, UNI, World Ascension, Aetherwilds and exact device and release qualification.",
+  "next": "Complete the six additional original Frontier timed inscription watches already in installed qualification, then their original route-based watches and field material owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "21 installed Survival profiles on one exact release and 29 individually matched native original fights",
-    "Exact offline recovery on all 21 profiles",
-    "9 focused engine, encounter, achievement, cache tests and 1192 staged assets verified"
+    "Four exact installed offline New World runs with frozen original terrain images and paired receipts",
+    "Eight grounded original beds and exact workday reopen; two cows, two horses and untamed refusal using stock MOB controls",
+    "Native two-way routes and roof checks plus six inspected original building views",
+    "15 focused placement, physical MOB and staged-cache tests; 1209 staged assets"
   ],
   "files": [
-    "src/age-of-integration/frontier-achievement-owner.mjs",
-    "src/age-of-integration/frontier-live-arena.mjs",
+    "assets/civilization/seed28473-v55-stonebridle",
+    "assets/civilization/negative757-v55-stonebridle",
+    "src/civilization/reviewed-settlement-startup.mjs",
+    "src/civilization/stonebridle-services.mjs",
+    "src/civilization/town-citizens.mjs",
     "src/main.mjs",
-    "src/veilreach-expansion/frontier-encounter-profiles.mjs",
-    "tests/frontier-live-arenas-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v831-native-original-arena-cohort.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v831-original-arena-stock-cohort.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v831-frontier-arenas"
+    "tests/world-ascension-peaks-offline-browser.mjs",
+    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
   ],
   "recovery": [
-    "Set FRONTIER_ARENA_PLAN to the native cohort report, then pass an original FRONTIER_ARENA_LAYOUT to tests/frontier-live-arenas-browser.mjs. The installed driver uses native terrain to reach each engagement, then the stock warning, attack and relic controls."
+    "Run tests/world-ascension-peaks-offline-browser.mjs with --alpha-reviewed-stonebridle or --alpha-reviewed-stonebridle-west and --stonebridle-animal=cow or horse. The cow mode checks the four original resident workdays as well as the short stall. The horse mode checks the long stall."
   ]
 }
