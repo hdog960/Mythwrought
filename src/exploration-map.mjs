@@ -16,6 +16,7 @@ import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-height.mjs';
 import {observeNeedlewalk,observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
+import {observeMountedRarePlant} from './veilreach-expansion/mounted-groundcover.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
 import {observeMountedFrontierDungeon} from './veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {observeMountedFrontierCavern} from './veilreach-expansion/frontier-caverns.mjs';
@@ -458,6 +459,18 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       syncSeed();
       const acquired=map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE));
       if(!acquired||!catalog.observeLandmark({id,label,kind:'institution',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+      needsPaint=true;
+      return flushAll();
+    },
+    observeFrontierBotany(eye,direction){
+      if(!overlay.hidden||!canOpen()||!canDiscoverFrontier())return false;
+      const observation=observeMountedRarePlant(getWorld(),getPlayer(),eye,direction,residentAt);
+      if(!observation)return false;
+      syncSeed();
+      const {id,point:[x,y,z]}=observation;
+      if(catalog.visible().some(marker=>marker.id===id))return true;
+      if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||
+         !catalog.observeLandmark({id,kind:'botany',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
       needsPaint=true;
       return flushAll();
     },

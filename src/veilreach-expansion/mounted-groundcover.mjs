@@ -1,8 +1,9 @@
-import {HOLLOW_LANTERNCAP_ID,veilreachGroundcoverId} from '../veilreach/flora.mjs';
-import {BLOCK,worldKey} from '../voxel.mjs';
+import {HOLLOW_LANTERNCAP_ID,veilreachBotanicalId,veilreachGroundcoverId} from '../veilreach/flora.mjs';
+import {BLOCK,raycast,worldKey} from '../voxel.mjs';
 import {runtimeSectionForY} from '../world-height.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {planArchipelagoGroundcover} from './frontier-groundcover.mjs';
+import {planArchipelagoFlora} from './frontier-archipelago-flora.mjs';
 import {sampleFrontierFlora} from './frontier-flora.mjs';
 
 export const WINDCUT_LANTERNCAP_SOURCE='celestial-frontier-windcut-lanterncap-v1';
@@ -25,6 +26,47 @@ export function mountArchipelagoGroundcover(prior,readRoot){
   const source=mountRootedPlants(prior,readRoot,plants,{blockId:plant=>veilreachGroundcoverId(plant.id),
     generator:'mythwrought-upper-veilreach-frontier-lattice-groundcover-v1',sourceVersion:'celestial-frontier-lattice-groundcover-v1'});
   return source?Object.freeze({...source,groundcover:plants}):null;
+}
+
+function sampleLegacyPlants(prior){
+  const rows=[];
+  function scan({x,z,floor},minX,maxX,maxZ,minY,maxY){
+    for(let dx=minX;dx<=maxX;dx++)for(let dz=-maxZ;dz<=maxZ;dz++)for(let dy=minY;dy<=maxY;dy++){
+      const cell=[x+dx,floor+dy,z+dz],plant=sampleFrontierFlora(prior,...cell);
+      if(plant)rows.push(Object.freeze({plant,cell:Object.freeze(cell)}));
+    }
+  }
+  if(prior.gate)scan(prior.gate,-6,20,14,1,1);
+  if(prior.ravine)scan(prior.ravine,-22,22,13,3,22);
+  return rows;
+}
+
+export function mountArchipelagoBotany(prior,readRoot){
+  const {id}=prior.archipelago;
+  const groundcover=planArchipelagoGroundcover(prior);
+  const botany=Object.freeze([...planArchipelagoFlora(prior),...sampleLegacyPlants(prior)]);
+  const source=mountRootedPlants(prior,readRoot,[...groundcover,...botany],{
+    blockId:plant=>veilreachBotanicalId(plant.id),generator:'mythwrought-upper-veilreach-frontier-botany-'+id+'-v1',
+    sourceVersion:'celestial-frontier-botany-'+id+'-v1',
+  });
+  return source?Object.freeze({...source,botany,groundcover}):null;
+}
+
+export function observeMountedRarePlant(world,player,eye,direction,isResident){
+  const base=world.base??world,botany=base.celestialFrontierBotany;
+  if(!botany?.length||!player?.onGround)return null;
+  const cell=raycast(world,eye,direction,4)?.hit;
+  if(!cell)return null;
+  const [x,y,z]=cell,root=[x,y-1,z];
+  const observed=botany.find(row=>row.plant.rare&&row.cell.every((coordinate,axis)=>coordinate===cell[axis]));
+  if(!observed||world.get(...cell)!==veilreachBotanicalId(observed.plant.id))return null;
+  for(const point of [cell,root]){
+    if(!isResident(...point)||world.edits?.has(worldKey(...point))||
+       world.getPack2State?.(...point)||world.pack3Runtime?.get?.(point)||
+       world.manual14Layer?.get?.(point)||world.pack5Layer?.cell?.(point)||
+       world.get(...point)!==base.naturalAndLandmarkBlock(...point))return null;
+  }
+  return {id:observed.plant.id.replace('veilreach:flora:','plant-'),point:cell};
 }
 
 function mountRootedPlants(prior,readRoot,plants,{blockId,generator,sourceVersion}){

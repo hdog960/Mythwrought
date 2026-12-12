@@ -699,3 +699,7 @@ Twenty-three original archipelago dungeons passed the native geometry cohort wit
 ## v632 original Step Birch renewal
 
 A complete original Step Birch basal cut stores its 36-cell footprint and deadline in the ordinary voxel save. The native test reopened the cut before its deadline and confirmed that renewal waits for clear placement. Installed Survival kept the tree absent through the original three-day interval, restored every original block, and reopened the renewed tree offline. [Installed renewal and recovery](evidence/2026-12-12/v632-rooted-step-birch-renewal-combined-browser.json) · [Native save and deadline test](../../tests/frontier-tree-renewal.test.mjs)
+
+## v636 original Frontier botany and Milkcup Clover
+
+The v92 editions mounted 59 original botanical forms across 24 archipelago profiles. Their 6,239 rooted cells cover all twelve original rare species. The inherited Gleamstep rush completes the 60-form catalog. Installed Survival inspected the original Windfold Milkcup Clover and recovered its map marker offline. [Native botanical cohort](evidence/2026-12-12/v636-native-botany-cohort.json) · [Installed Milkcup Clover discovery](evidence/2026-12-12/v636-milkcup-clover-combined-browser.json) · [Original course](evidence/2026-12-12/v636-windfold-native-rare-plant-route.json) · [Earlier Gleamstep rush](evidence/2026-12-11/v522-gleamstep-fiber-browser.json)

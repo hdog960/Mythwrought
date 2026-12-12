@@ -124,6 +124,7 @@ import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-ca
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
 import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
+import {worldGeneratorForArchipelagoBotany} from './veilreach-expansion/frontier-botany-catalog.mjs';
 import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
@@ -237,6 +238,8 @@ function newWorldGeneratorFor(seed){
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
       seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const botanyGenerator=worldGeneratorForArchipelagoBotany(launchOptions.get('frontier-botany'));
+  if(botanyGenerator)return botanyGenerator;
   const forestGenerator=worldGeneratorForArchipelagoForest(launchOptions.get('frontier-forest'));
   if(forestGenerator)return forestGenerator;
   const cavernGenerator=worldGeneratorForFrontierCavern(launchOptions.get('frontier-cavern'));
@@ -4731,6 +4734,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(frame%12===0){
         if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine||world.base?.celestialFrontierArchipelago)
           exploration.observeFrontier();
+        if(!nativeDimension&&world.base?.celestialFrontierBotany)exploration.observeFrontierBotany(eye(),facing());
         updateWindcutAdventure();
         updateFrontierInscription();
       }

@@ -20,6 +20,7 @@ import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {raycast} from '../src/voxel.mjs';
+import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/frontier-botany-catalog.mjs';
 import {worldGeneratorForArchipelago} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {frontierDungeonForGenerator,frontierDungeonMapName,worldGeneratorForFrontierDungeon} from '../src/veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {frontierCavernForGenerator,frontierCavernName,worldGeneratorForFrontierCavern} from '../src/veilreach-expansion/frontier-cavern-catalog.mjs';
@@ -37,7 +38,10 @@ const landform=process.argv.find(arg=>arg.startsWith('--frontier-landform='))?.s
 const structureId=process.argv.find(argument=>argument.startsWith('--frontier-structure='))?.split('=')[1]??null;
 const frontierCave=process.argv.find(arg=>arg.startsWith('--frontier-cavern='))?.split('=')[1]??null;
 const frontierDungeon=process.argv.find(arg=>arg.startsWith('--frontier-dungeon='))?.split('=')[1]??null;
-const catalogGenerator=worldGeneratorForFrontierDungeon(frontierDungeon)??worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
+const botany=process.argv.find(argument=>argument.startsWith('--frontier-botany='))?.split('=')[1]??null;
+const botanyRoute=botany?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v636-windfold-native-rare-plant-route.json',import.meta.url),'utf8')):null;
+if(botanyRoute)assert.equal(botanyRoute.layout,botany);
+const catalogGenerator=worldGeneratorForArchipelagoBotany(botany)??worldGeneratorForFrontierDungeon(frontierDungeon)??worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
 if(forest)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
@@ -190,7 +194,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch=catalogGenerator?(frontierDungeon?'?alpha-preview&frontier-dungeon='+encodeURIComponent(frontierDungeon):
+  const launch=catalogGenerator?(botany?'?alpha-preview&frontier-botany='+encodeURIComponent(botany):
+    frontierDungeon?'?alpha-preview&frontier-dungeon='+encodeURIComponent(frontierDungeon):
     frontierCave?'?alpha-preview&frontier-cavern='+encodeURIComponent(frontierCave):
     structureId?'?alpha-preview&frontier-structure='+encodeURIComponent(structureId):
     landform?'?alpha-preview&frontier-landform='+encodeURIComponent(landform):
@@ -727,6 +732,37 @@ try{
           for(const point of surface.slice(0,-1).reverse())await dungeonPoint(point);
           report.frontierDungeon.originalSurfaceReturn=true;
         }
+        if(botanyRoute?.witness.island===island.id&&!report.botany){
+          report.stage='inspect original rooted rare botany';
+          const {witness}=botanyRoute;
+          const plantMarker=page.locator('#navLandmarkList option[value="'+witness.marker+'"]');
+          async function nativeBotanyTrail(points){
+            for(const {x,feet,z} of points){
+              const current=await pose(),dx=x-current.x,dz=z-current.z,distance=Math.hypot(dx,dz);
+              if(distance>.13){
+                await turn(Math.atan2(dx,dz));
+                assert.ok(await holdForwardTo({x,z,ux:dx/distance,uz:dz/distance,margin:.07}));
+              }
+              await wait(({x,feet,z})=>{
+                const current=window.__mythwroughtTest.m5ObservedPose();
+                return current.onGround&&Math.abs(current.feet-feet)<.055&&Math.hypot(current.x-x,current.z-z)<.32;
+              },{x,feet,z});
+            }
+          }
+          await page.locator('#miniMapButton').click();
+          assert.equal(await plantMarker.count(),0);
+          await page.locator('#closeExploration').click();
+          await nativeBotanyTrail(witness.route.slice(1));
+          await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
+          await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell);
+          const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+          await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+36,frame);
+          await page.locator('#miniMapButton').click();
+          assert.equal(await plantMarker.textContent({timeout:15000}),witness.name);
+          await page.locator('#closeExploration').click();
+          report.botany={id:witness.plant,name:witness.name,cell:witness.cell,marker:witness.marker,route:witness.route.length};
+          await nativeBotanyTrail(witness.route.slice(0,-1).reverse());
+        }
         if(cavern&&island===islands.at(-1))await visitCavern();
         if(obsidian&&island===islands[1]&&!report.fault)await visitObsidianFault();
         if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
@@ -822,6 +858,11 @@ try{
         assert.equal(await page.locator('#navLandmarkList option[value="'+frontierCave+'"]').textContent({timeout:15000}),report.frontierCave.name);
         report.frontierCave.exactColdLandmark=true;
       }
+      if(botanyRoute){
+        const {witness}=botanyRoute;
+        assert.equal(await page.locator('#navLandmarkList option[value="'+witness.marker+'"]').textContent({timeout:15000}),witness.name);
+        report.botany.exactColdMarker=true;
+      }
       if(tube)assert.equal(await page.locator('#navLandmarkList option[value="cloudwell-tube"]').textContent({timeout:10000}),
         'Cloudwell Tube');
       if(obsidian)assert.equal(await page.locator('#navLandmarkList option[value="steps-fault"]').textContent({timeout:10000}),
@@ -832,7 +873,7 @@ try{
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform??structureId??frontierCave??frontierDungeon,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
+      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform??structureId??frontierCave??frontierDungeon??botany,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
       console.log(catalogGenerator?'Walked all spans in both directions and reopened the original '+catalogLayout+' profile offline':
         obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
         cloudwell?'Walked all four Cloudwell spans in both directions and recovered its original updraft offline':

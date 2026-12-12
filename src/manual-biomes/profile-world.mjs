@@ -89,12 +89,13 @@ import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilre
 import {frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {mountArchipelagoDungeon} from '../veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
+import {archipelagoBotanyForGenerator,archipelagoBotanyGenerators} from '../veilreach-expansion/frontier-botany-catalog.mjs';
 import {archipelagoForestForGenerator,archipelagoForestGenerators} from '../veilreach-expansion/frontier-forest-catalog.mjs';
 import {mountArchipelagoForest} from '../veilreach-expansion/frontier-archipelago-trees.mjs';
 import {planFrontierTreeRenewal} from '../veilreach-expansion/frontier-trees.mjs';
 import {SKY_DAY_MS} from '../world-clock.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
-import {mountArchipelagoGroundcover,mountWindcutLanterncaps} from '../veilreach-expansion/mounted-groundcover.mjs';
+import {mountArchipelagoBotany,mountArchipelagoGroundcover,mountWindcutLanterncaps} from '../veilreach-expansion/mounted-groundcover.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admission.mjs';
@@ -196,6 +197,7 @@ const ACCEPTED_GENERATORS=new Set([
   ...landformWorldGenerators,
   ...structureWorldGenerators,
   ...archipelagoForestGenerators,
+  ...archipelagoBotanyGenerators,
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
@@ -480,10 +482,11 @@ export class FourRegionWorld extends VoxelWorld{
         const obsidian=identity.generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const forest=archipelagoForestForGenerator(identity.generator);
+        const botany=archipelagoBotanyForGenerator(identity.generator);
         const structure=structureForWorldGenerator(identity.generator);
         const frontierCavern=frontierCavernForGenerator(identity.generator);
         const frontierDungeon=frontierDungeonForGenerator(identity.generator);
-        const archipelago=frontierDungeon?.layout??frontierCavern?.layout??structure?.layout??forest??archipelagoForWorldGenerator(identity.generator)??
+        const archipelago=frontierDungeon?.layout??frontierCavern?.layout??structure?.layout??botany??forest??archipelagoForWorldGenerator(identity.generator)??
           (harbors?'twin-harbors':obsidian?'obsidian-steps':windfold?'windfold-chain':lattice?'lattice-sound':cloudwell?'cloudwell-ring':null);
         const landform=landformForWorldGenerator(identity.generator);
         const lens=landform!==null||archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
@@ -519,6 +522,7 @@ export class FourRegionWorld extends VoxelWorld{
           }
           if(this.#upperSource&&forest)this.#upperSource=mountArchipelagoForest(this.#upperSource);
           if(this.#upperSource&&frontierDungeon)this.#upperSource=mountArchipelagoDungeon(this.#upperSource,frontierDungeon.id);
+          if(this.#upperSource&&botany)this.#upperSource=mountArchipelagoBotany(this.#upperSource,(x,y,z)=>this.get(x,y,z));
           if(this.#upperSource&&groundcover)this.#upperSource=mountArchipelagoGroundcover(this.#upperSource,(x,y,z)=>this.get(x,y,z));
           if(this.#upperSource&&spillway){
             this.#frontierSpillway=planFrontierSpillway(this.#upperSource,'veilreach:watercourse:cloudwell-rim');
@@ -1037,6 +1041,7 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierStructure(){return this.#upperSource?.structure;}
   get celestialFrontierTrees(){return this.#upperSource?.trees??null;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}
+  get celestialFrontierBotany(){return this.#upperSource?.botany??null;}
   get celestialFrontierGroundcover(){return this.#upperSource?.groundcover;}
   get celestialFrontierLanterncaps(){return this.#upperSource?.lanterncaps;}
   get celestialFrontierSpillway(){return this.#frontierSpillway;}

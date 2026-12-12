@@ -12,7 +12,7 @@ The creator assigned a temporary three-developer program on December 11, 2026 Ce
 
 | Developer | Exclusive scope | Branch | Latest authenticated checkpoint | Integration and terminal status | Freeze SHA |
 | --- | --- | --- | --- | --- | --- |
-| UNI / World Ascension / Aetherwilds | Original UNI workstreams, native terrain and shared generation, Aetherwilds, canonical settlement and player state, inventory and rewards, MOB and animal husbandry, shared Adventure and Religion authorities, shared runtime and final integration | `dev/business/mythwrought-alpha-civilization-20261203` | v632 implementation and qualification status in the [live checkpoint](../world-ascension.json) | Active canonical writer. Review the integration receipts below for landed work. | — |
+| UNI / World Ascension / Aetherwilds | Original UNI workstreams, native terrain and shared generation, Aetherwilds, canonical settlement and player state, inventory and rewards, MOB and animal husbandry, shared Adventure and Religion authorities, shared runtime and final integration | `dev/business/mythwrought-alpha-civilization-20261203` | v636 implementation and qualification status in the [live checkpoint](../world-ascension.json) | Active canonical writer. Review the integration receipts below for landed work. | — |
 | Celestial Frontier | Veilreach expansion content, geography, routes, species, encounters, quests and scoped qualification. Requests changes to shared owners through the register. | `dev/personal/alpha-celestial-frontier` | `bd89a261478e4cba4106f0cbce967bd8e53ef03f` is the frozen branch head. The authored and tested source is `9a50aa0e038efe3cea24316f92fa630419d39d04`. | DEPENDENCY BLOCKED. Terminal handoff published and writes relinquished. | [Frozen handoff](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/docs/developer-checkpoints/parallel/celestial-frontier/HANDOFF.md) |
 | Civilization | CIV roadmaps, reviewed Builder intake, settlement composition, roads, citizen behavior, economy, services, and institutions. Requests changes to shared owners through the register. | `dev/personal/alpha-civilization` | `53bae0ce68f879aef37cfa982690675aeae0890d`. Civilization subsequently advanced to `ae28629299d8abc5e04d28506ac2995e9f108b3b` with the nineteen-bed Temperate Town and service routes. | Active. Procedural activation depends on CIV1 approval. Terminal handoff and freeze remain open. | — |
 
@@ -146,6 +146,8 @@ The creator assigned a temporary three-developer program on December 11, 2026 Ce
 - v616 mounts the original Frontier dungeon profiles and mechanisms. [Installed Cloudwell Sounding Vault](../evidence/2026-12-12/v616-cloudwell-dungeon-combined-browser.json)
 
 - v632 uses the voxel save for original Frontier tree renewal. [Installed Step Birch renewal](../evidence/2026-12-12/v632-rooted-step-birch-renewal-combined-browser.json)
+
+- v636 mounts the original Frontier flora and resident rare botany observations. [Installed Milkcup Clover](../evidence/2026-12-12/v636-milkcup-clover-combined-browser.json)
 
 The Frontier branch has frozen at bd89a261478e4cba4106f0cbce967bd8e53ef03f. Its source and evidence parent is 9a50aa0e038efe3cea24316f92fa630419d39d04. The handoff relinquishes Frontier writes and lists CF-01 through CF-40 for canonical receiving. The Civilization handoff remains open. [Remaining work](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/docs/developer-checkpoints/parallel/celestial-frontier/INTEGRATION.md)
 
