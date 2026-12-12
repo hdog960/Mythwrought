@@ -171,6 +171,8 @@ The native stream harness checked sparse islands, dense spans, monumental relief
 
 UNI v542 admitted the original Verdant Driftstilt through the live Mob and renderer owners in the fresh v69 profile. Stock Survival observed grounded movement and night inactivity. The installed offline game reobserved the same species and home. This is the first admitted native actor from the new Lattice catalog. [v542 mount](https://github.com/hdog960/Mythwrought/commit/4d68f7ff8) · [Browser evidence](https://github.com/hdog960/Mythwrought/blob/4d68f7ff8/docs/developer-checkpoints/evidence/2026-12-11/v542-lattice-wildlife-browser.json)
 
+Four watercourse candidates identify original rim lips, clear falling columns and native receiving shelves or bounded open outlets on Cloudwell, Lattice Sound, Cradle and Storm Outworks. The fixture verifies the physical spillway and preserves the dry launch. Using the existing Pack 2 writer, it checks a water source and three representative flow cells, water immersion, cold restore and interrupted sidecar recovery while preserving exact old slot bytes. Natural flow, draining and normal world admission require the shared Liquid owner. [CF-40](DEPENDENCIES.md#cf-40--natural-watercourse-sites)
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |

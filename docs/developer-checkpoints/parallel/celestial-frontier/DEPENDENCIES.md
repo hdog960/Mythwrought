@@ -300,3 +300,9 @@ Apply CF-31 and CF-37 and bind the sixty exact `frontierGeologicalFormations` to
 **Owner** UNI world profiles, Gathering, Mob and Artifice. **Status** Requested in the Frontier branch.
 
 Review `openFrontierHabitat` and `findFrontierHabitatPerch` alongside CF-12, CF-16, CF-20 and CF-21. They retain the current forest source identity and choose rooted patch candidates and perches in the exact same island. Groundcover excludes the original harvest patch cells. Perch proposals require current collision, residency, active phase and original support. The twelve native representatives have stock engine grounding witnesses with explicit spawning in the fixture. Admit actual natural populations, normal plant blocks, gathering, renewal and same-profile restore through the existing owners.
+
+## CF-40 · Natural watercourse sites
+
+**Owner** UNI Liquid, World Ascension and Rendering. **Status** Requested in the Frontier branch.
+
+Evaluate the four deterministic `frontierWatercourses` through original world generation and the shared Liquid authority. `observeFrontierSpillway` requires the exact native supporting bed, original clear feed and fall cells, and unedited resident conditions. Preserve dry route axes and historical saves. The specimen fixture uses existing Pack 2 physical water cells and the original interrupted sidecar writer. Natural sources, actual gravity-driven flow, drainage and renderer qualification require the shared authority.
