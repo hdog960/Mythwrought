@@ -18,6 +18,7 @@ import {observeNeedlewalk,observeWindcutGate,observeWindcutHollow} from './veilr
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
 import {observeMountedFrontierCavern} from './veilreach-expansion/frontier-caverns.mjs';
+import {observeMountedFrontierFormation} from './veilreach-expansion/frontier-formations.mjs';
 import {observeMountedGleamstepLens,observeNeedlewatchRelay} from './veilreach-expansion/needlewatch-source.mjs';
 
 export const MAP_CELL_SIZE=4;
@@ -160,7 +161,7 @@ export function paintExploration(canvas,map,world,player,{expanded=false,panX=0,
     ctx.font='bold 15px system-ui';ctx.fillStyle='#f7e5b7';ctx.fillText('N',12,22);
   }
 }
-export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1,readDungeonMap=()=>null,canDiscoverFrontier=()=>false}){
+export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1,readDungeonMap=()=>null,canDiscoverFrontier=()=>false,frontierFormationResidentAt=residentAt}){
   const mini=document.getElementById('miniMap');
   const openButton=document.getElementById('miniMapButton');
   const overlay=document.getElementById('explorationOverlay');
@@ -466,7 +467,7 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
         observeWindcutHollow(world,player,residentAt)??observeNeedlewalk(world,player,residentAt)??
         observeNeedlewatchRelay(world,player,residentAt)??observeMountedGleamstepLens(world,player,residentAt)??
-        observeMountedFrontierCavern(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
+        observeMountedFrontierCavern(world,player,residentAt)??observeMountedFrontierFormation(world,player,frontierFormationResidentAt)??observeFrontierUpdraft(world,player,residentAt);
       if(!observation)return false;
       syncSeed();
       const {id,point}=observation;

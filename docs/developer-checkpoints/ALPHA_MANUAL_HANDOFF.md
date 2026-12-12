@@ -679,3 +679,7 @@ The fresh v89 Aetherwilds profile admitted the original Sand Sailer and Suncrest
 ## v608 Frontier forests and rooted Step Birch harvest
 
 All twenty-four original tree identities have native rooted placements across the twenty-four v88 forest profiles on seed 27206. The twelve original ecosystem profiles admitted the twenty-one archipelago species, and the three original Frontier landmark trees retained their own footing. Installed Survival cut the original Step Birch at the basal trunk and recovered all thirty-six removed cells offline. [Native forest cohort](evidence/2026-12-12/v608-native-forest-cohort.json) · [Original harvest route](evidence/2026-12-12/v608-native-tree-harvest-route.json) · [Installed harvest and cold recovery](evidence/2026-12-12/v608-step-birch-browser.json)
+
+## v596 Frontier sculpted profiles and geological observations
+
+The original Frontier terrain catalog contains 102 sculpted profiles and eighteen archipelago relief models. The mounted v86 cohort walked each sculpted island’s native lift and ground route in both directions on seed 27206. Sixty original geological configurations passed the native formation checks. Installed Survival observed the Crossed Rill Slit’s original footing, crest and underside, then recovered its map marker offline. [Native formation and terrain cohort](evidence/2026-12-12/v596-native-landform-cohort.json) · [Installed Crossed Rill Slit map marker](evidence/2026-12-12/v596-crossed-rill-slit-browser.json)

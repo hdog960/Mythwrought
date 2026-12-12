@@ -5,7 +5,9 @@ import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2,veilreachSeedRoll} from '../veilreach/generation.mjs';
 import {surveyFrontierLaunch} from './surveyed-source.mjs';
 
-import {archipelagoLayouts,island} from './frontier-archipelago-catalog.mjs';
+import {archipelagoLayouts,island,layout} from './frontier-archipelago-catalog.mjs';
+import {originalLandform} from './frontier-landform-catalog.mjs';
+import {sculptedColumn} from './frontier-sculpted-columns.mjs';
 export {archipelagoLayouts} from './frontier-archipelago-catalog.mjs';
 
 // Ring shoulders, skewed shelves, and tiered relief are separate geological
@@ -16,6 +18,7 @@ function islandColumn(site,x,z){
   const norm=Math.hypot(u,v);
   if(norm>1)return null;
   const offPath=Math.min(Math.abs(dx),Math.abs(dz));
+  if(site.sculpted)return sculptedColumn(site,u,v,offPath,norm);
   let rise=0,underside=6;
   switch(site.relief){
     case 'meadow':
@@ -141,7 +144,8 @@ function findArchipelago(prior,natural,layout,allowSite,inherited){
     candidates.push([x,z,veilreachSeedRoll(prior.profile.seed,x,z,730)]);
   candidates.sort((a,b)=>a[2]-b[2]);
   for(const [x0,z0] of candidates){
-    const islands=layout.nodes.map(row=>island(row.id,x0+row.x,z0+row.z,row.floor,row.radius,row.radiusZ,row.relief,row.size));
+    const islands=layout.nodes.map(row=>row.sculpted?Object.freeze({...row,x:x0+row.x,z:z0+row.z}):
+      island(row.id,x0+row.x,z0+row.z,row.floor,row.radius,row.radiusZ,row.relief,row.size));
     const spans=layout.links.map(([a,b])=>spanBetween(islands[a],islands[b]));
     const unavailable=piece=>[...reserved,...inherited.nearby(piece.x,piece.z,piece.radius+205)]
       .some(other=>Math.max(Math.abs(piece.x-other.x),Math.abs(piece.z-other.z))<=
@@ -165,10 +169,21 @@ function findArchipelago(prior,natural,layout,allowSite,inherited){
 export {readArchipelagoLift} from './windcut-lift.mjs';
 
 export function openFrontierArchipelago(prior,natural,id,allowSite){
-  const seed=prior.profile.seed;
-  const layout=archipelagoLayouts.find(row=>row.id===id);
-  if(!layout)throw Error('Unknown Frontier archipelago');
-  const archipelago=findArchipelago(prior,natural,layout,allowSite,createSkylands(seed,VEILREACH_SOURCE_V2));
+  const edition=archipelagoLayouts.find(row=>row.id===id);
+  if(!edition)throw Error('Unknown Frontier archipelago');
+  return openLayout(prior,natural,edition,allowSite);
+}
+
+export function openFrontierLandform(prior,natural,id,allowSite){
+  const form=originalLandform(id);
+  if(!form)throw Error('Unknown Frontier landform');
+  const node=Object.freeze({...island(id,0,0,form.floor,form.radius,form.radiusZ,'sculpted',form.size),sculpted:form});
+  return openLayout(prior,natural,layout('landform-'+id,[node],[]),allowSite);
+}
+
+function openLayout(prior,natural,edition,allowSite){
+  const seed=prior.profile.seed, {id}=edition;
+  const archipelago=findArchipelago(prior,natural,edition,allowSite,createSkylands(seed,VEILREACH_SOURCE_V2));
   if(!archipelago)return null;
   const chunks=new Map(),masks=new Map();
   function index(piece,column,rx,rz){

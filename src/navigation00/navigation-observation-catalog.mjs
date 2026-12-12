@@ -1,3 +1,5 @@
+import {frontierFormationMapName} from '../veilreach-expansion/frontier-formations.mjs';
+
 // Persistent, bounded observations; painting never invokes world generation.
 export const OBSERVATION_LIMIT=32768, LANDMARK_LIMIT=128, SAMPLE_LIMIT=6;
 const OBSERVATION_BYTE_LIMIT=2500000;
@@ -73,7 +75,7 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    marks.set(p.id,landmarkData(p));dirty=true;return true;
   },
   visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,
-   label:p.label??(legacyLandmark(p)?namedNaturalLandmarks.get(p.id):undefined)??landmarkTitles[p.kind]}));},
+   label:p.label??(legacyLandmark(p)?namedNaturalLandmarks.get(p.id)??frontierFormationMapName(p.id):undefined)??landmarkTitles[p.kind]}));},
   flush(){
    if(readOnly)return false;
    if(!dirty)return true;

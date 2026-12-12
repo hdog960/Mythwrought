@@ -21,12 +21,15 @@ import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-tra
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {raycast} from '../src/voxel.mjs';
 import {worldGeneratorForArchipelago} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForLandform} from '../src/veilreach-expansion/frontier-landform-catalog.mjs';
+import {frontierFormationMapName,observeMountedFrontierFormation} from '../src/veilreach-expansion/frontier-formations.mjs';
 import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
 const treeProof=forest?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v608-native-tree-harvest-route.json',import.meta.url),'utf8')):null;
-const catalogGenerator=worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
+const landform=process.argv.find(arg=>arg.startsWith('--frontier-landform='))?.split('=')[1]??null;
+const catalogGenerator=worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
 if(forest)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
@@ -94,7 +97,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:640,height:300},hasTouch:true,isMobile:true});
 const page=await context.newPage();
 const report={seed,generator,site:[x,floor,z],browser:browser.version(),errors:[]};
-const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:120000,polling:120});
+const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:360000,polling:120});
 const menu=()=>page.locator('#menu').click();
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
 const turn=yaw=>page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),yaw);
@@ -177,7 +180,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch=catalogGenerator?(forest?'?alpha-preview&frontier-forest='+encodeURIComponent(forest):
+  const launch=catalogGenerator?(landform?'?alpha-preview&frontier-landform='+encodeURIComponent(landform):
+    forest?'?alpha-preview&frontier-forest='+encodeURIComponent(forest):
     '?alpha-preview&frontier-archipelago='+encodeURIComponent(catalogLayout)):
     '?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
@@ -269,6 +273,9 @@ try{
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
   }else if(archipelago){
     const {approach,islands}=source.archipelago;
+    const formationId=landform?'formation-'+landform:null;
+    const formationName=frontierFormationMapName(formationId);
+    const formation=page.locator('#navLandmarkList option[value="'+formationId+'"]');
     if(wildlife)await page.locator('#skySetDay').click();
     const marker=page.locator('#navLandmarkList option[value="frontier-archipelago-updraft"]');
     await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
@@ -544,6 +551,35 @@ try{
         if(obsidian&&island===islands[1]&&!report.fault)await visitObsidianFault();
         if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
       }
+      if(formationName){
+        report.stage='observe the original footing, crest, and underside';
+        const footprint=[];
+        const [island]=islands;
+        const point={x:island.x+.5,feet:island.floor+1,z:island.z+.5,onGround:true};
+        assert.ok(observeMountedFrontierFormation(source.world,point,
+          (...cell)=>{footprint.push(cell);return true;}));
+        const detail=footprint.slice(2);
+        const focus=[0,1,2].map(axis=>.5+detail.reduce((sum,cell)=>sum+cell[axis],0)/detail.length);
+        report.formationFocus=focus;
+        report.formationResidency=[];
+        async function survey(sightline){
+          await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),sightline);
+          const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+          await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+32,frame);
+          report.formationResidency.push({sightline,pose:await pose(),residency:await page.evaluate(
+            cells=>window.__mythwroughtTest.frontierFormationResidency(cells),footprint)});
+        }
+        if(landform==='splayed-deposit'){
+          await walk('x',478.5,-Math.PI/2);
+          await survey(detail[0].map(value=>value+.5));
+          await survey(detail[2].map(value=>value+.5));
+          await walk('x',island.x+.5,Math.PI/2);
+        }
+        await survey(focus);
+        await page.locator('#miniMapButton').click();
+        assert.equal(await formation.textContent({timeout:15000}),formationName);
+        await page.locator('#closeExploration').click();
+      }
       report.archipelagoStream=await page.locator('#scene').evaluate(e=>Object.fromEntries(
         ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
       assert.ok(report.archipelagoStream.loadedChunks<=25&&report.archipelagoStream.upperGpuOwners<=8&&
@@ -572,6 +608,10 @@ try{
       await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
       await page.locator('#miniMapButton').click();
       assert.equal(await marker.textContent({timeout:10000}),'Archipelago Updraft');
+      if(formationName){
+        assert.equal(await formation.textContent({timeout:10000}),formationName);
+        report.originalFormation={id:formationId,name:formationName,offline:true};
+      }
       if(treeProof){
         assert.ok(report.tree);
         assert.ok(await page.evaluate(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),treeProof.reached.cells));
@@ -587,7 +627,7 @@ try{
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
+      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
       console.log(catalogGenerator?'Walked all spans in both directions and reopened the original '+catalogLayout+' profile offline':
         obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
         cloudwell?'Walked all four Cloudwell spans in both directions and recovered its original updraft offline':

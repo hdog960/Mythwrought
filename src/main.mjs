@@ -119,6 +119,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
@@ -236,6 +237,8 @@ function newWorldGeneratorFor(seed){
   if(forestGenerator)return forestGenerator;
   const archipelagoGenerator=worldGeneratorForArchipelago(launchOptions.get('frontier-archipelago'));
   if(archipelagoGenerator)return archipelagoGenerator;
+  const landformGenerator=worldGeneratorForLandform(launchOptions.get('frontier-landform'));
+  if(landformGenerator)return landformGenerator;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
   if(frontier==='hollow')return WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
@@ -1489,6 +1492,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
     canDiscoverFrontier:()=>!g2CreativeEnabled&&!storageReadOnly,
+    frontierFormationResidentAt:(x,y,z)=>{
+      const section=runtimeSectionForY(y);
+      if(section===null)return false;
+      const key=runtimeMeshKey(chunkCoord(x),chunkCoord(z),section);
+      return chunks.has(key)||nearbyIslandTerrain.entries.has(key);
+    },
     onOpen:()=>{worldEditSound?.suspend();worldEditParticles?.pause();cancelAllPointers();},
     canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
@@ -4634,7 +4643,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
       if(frame%12===0){
-        if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine)exploration.observeFrontier();
+        if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine||world.base?.celestialFrontierArchipelago)
+          exploration.observeFrontier();
         updateWindcutAdventure();
       }
       // Low-frequency real-cave check: no synthetic map markers or geometry.
@@ -6899,6 +6909,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       fourBiomeProfile(){return world.base instanceof FourRegionWorld?world.base.generationProfile:null;},
       environmentEntrances(){return world.base?.environmentCaves?.entranceSites??[];},
       // M5 read-only local browser acceptance: no displacement/rotation methods.
+      frontierFormationResidency(cells){return cells.map(([x,y,z])=>{
+        const section=runtimeSectionForY(y),key=runtimeMeshKey(chunkCoord(x),chunkCoord(z),section);
+        return {cell:[x,y,z],key,resident:chunks.has(key),nearbyResident:nearbyIslandTerrain.entries.has(key),value:world.get(x,y,z)};
+      });},
       nearbyIslandStatus(){return {ready:[...nearbyIslandTerrain.entries.keys()],...nearbyIslandTerrain.stats(),...nearbyIslandTerrain.debug()};},
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
