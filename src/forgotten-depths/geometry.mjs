@@ -1,6 +1,8 @@
 // FD4 detached symbolic voxel source. No material registration, runtime mount, world edits or new renderer.
 import {validateGraph} from './graph.mjs';
 const SPACE=30, HALF=11, LEVEL=12, MAX_BUCKETS=2048, MAX_BUCKET_REFS=12000, MAX_LOCAL_REFS=32;
+const STAIR_CLEARANCE = 3;
+const stairSupportY = (stair, x) => stair.y + x - stair.outer.x0;
 export const CELLS=Object.freeze({outside:0,masonry:1,air:2});
 function box(x0,y0,z0,x1,y1,z1){return Object.freeze({x0,y0,z0,x1,y1,z1});}
 
@@ -69,13 +71,50 @@ function compileGeometry(candidate,graph){
   for(const i of list){
    const p=primitives[i];if(!inside(p.outer,x,y,z))continue;
    if(p.kind==="stair"){
-    const support=p.y+x-(p.x-7);
+    const support=stairSupportY(p,x);
     if(y<=support)return CELLS.masonry;
-    if(y<=support+3)return CELLS.air;
+    if(y<=support+STAIR_CLEARANCE)return CELLS.air;
     // Higher cells retain their underlying room/roof classification.
    }else if(inside(p.inner,x,y,z))air=true;else solid=true;
   }
   return air?CELLS.air:solid?CELLS.masonry:CELLS.outside;
+ }
+ function* occupiedRuns() {
+  // Emit the exact union visited by cell(), in world Y/Z/X order. Rooms and
+  // corridors own their shell and interior. A stair only owns cubes through
+  // its tread and three cells of clearance, even where its box extends higher.
+  for (let y = reservation.y0; y <= reservation.y1; y++) {
+   const rows = new Map();
+   for (const primitive of primitives) {
+    const { x0, x1, y0, y1, z0, z1 } = primitive.outer;
+    if (y < y0 || y > y1) continue;
+    const start = primitive.kind === 'stair' ?
+     Math.max(x0, x0 + y - stairSupportY(primitive, x0) - STAIR_CLEARANCE) : x0;
+    if (start > x1) continue;
+    for (let z = z0; z <= z1; z++) {
+     let intervals = rows.get(z);
+     if (!intervals) rows.set(z, intervals = []);
+     intervals.push([start, x1]);
+    }
+   }
+   for (let z = reservation.z0; z <= reservation.z1; z++) {
+    const intervals = rows.get(z);
+    if (!intervals) continue;
+    intervals.sort(([a], [b]) => a - b);
+    let [low, high] = intervals[0];
+    for (let index = 1; index < intervals.length; index++) {
+     const [start, end] = intervals[index];
+     if (start > high + 1) {
+      yield [low, high, y, z];
+      low = start;
+      high = end;
+     } else {
+      high = Math.max(high, end);
+     }
+    }
+    yield [low, high, y, z];
+   }
+  }
  }
  function page(cx,cz,sy){
   if(![cx,cz,sy].every(Number.isSafeInteger)||sy> -1||sy< -13||!Number.isSafeInteger(cx*16+15)||!Number.isSafeInteger(cz*16+15))throw Error("invalid physical section");
@@ -86,7 +125,7 @@ function compileGeometry(candidate,graph){
   return bytes;
  }
  const stats=Object.freeze({rooms:rooms.length,corridors:corridors.length,stairs:stairs.length,indexedSections:buckets.size,primitiveRefs:refs,maxLocalRefs:Math.max(0,...[...buckets.values()].map(a=>a.length)),pageBytes:4096});
- return Object.freeze({version:1,geometryVersion:2,dungeonId:graph.dungeonId,layoutDigest:graph.digest,reservation,rooms:Object.freeze(rooms),corridors:Object.freeze(corridors),stairs:Object.freeze(stairs),entrySocket,stats,cell,page});
+ return Object.freeze({version:1,geometryVersion:2,dungeonId:graph.dungeonId,layoutDigest:graph.digest,reservation,rooms:Object.freeze(rooms),corridors:Object.freeze(corridors),stairs:Object.freeze(stairs),entrySocket,stats,cell,page,occupiedRuns});
 }
 
 export function verifyGeometry(geo){

@@ -3,7 +3,7 @@ import { WORLD_MIN_Y as DEEP_WORLD_MIN_Y, LEGACY_WORLD_MIN_Y } from '../depth.mj
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { candidateAt } from './foundation.mjs';
 import { buildGraph } from './graph.mjs';
-import { buildDungeonGeometry, CELLS } from './geometry.mjs';
+import { buildDungeonGeometry } from './geometry.mjs';
 import { furnishDungeon } from './interior.mjs';
 
 const originalLengths = [44];
@@ -32,9 +32,8 @@ function passageFits(world,[cx,y,z],passageLength) {
 }
 
 function fitsOriginalVolume(world,geometry) {
-  const {x0,y0,z0,x1,y1,z1}=geometry.reservation;
-  for (let y=y0;y<=y1;y++) for (let z=z0;z<=z1;z++) for (let x=x0;x<=x1;x++) {
-    if (geometry.cell(x,y,z)!==CELLS.outside&&!originalDeepstone(world,x,y,z)) return false;
+  for (const [low,high,y,z] of geometry.occupiedRuns()) {
+    for (let x=low;x<=high;x++) if (!originalDeepstone(world,x,y,z)) return false;
   }
   return true;
 }
