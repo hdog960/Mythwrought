@@ -1,0 +1,36 @@
+# Civilization integration requests for UNI
+
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..b2dddfda4c881b24e84f8f5500459ddcfb2975d7`.
+
+## CIV-UNI-1 Ordinary procedural regions
+
+UNI owns the active world lease and normal creation and exploration entry points in `src/main.mjs`. The current settlement path binds reviewed regions to fixed reservation scopes and exact generations in `src/civilization/reviewed-settlement-startup.mjs`. A Civilization adapter now exposes `prepareProceduralSettlementRegion(host, scheduling)` in `src/civilization/combined-settlement-region.mjs`. The adapter uses the original combined placement and paving receipts and reports a failure before writing if catalog capacity, core functions, plot fit, road connectivity, or draft navigation fail.
+
+Proposed receiving integration. Under the existing world owner, enumerate newly discovered eligible surface regions against the active profile. Pass the current `getWorld`, real storage, `indexedDB`, original lock and write-authority ports, authoritative geography and occupancy observations, and a genuinely production-admitted versioned catalog. Bind the same owner's authority through `ready.place()` and `ready.pave(placementReceipt)`. Read the final paired receipts before exposing placement to the exploration map or registering citizens. Keep the reviewed startup and recovery flow for older reservations. Preserve v53–v55 and older saves. Do not activate on any new profile while CIV1 approval is absent.
+
+Acceptance. Use ordinary New World and map exploration on fresh complete-world seeds. Verify that the map reveals stable site labels only for admitted sites and that ground routes remain reachable both ways under stock controls after cold reopen. Reject stale leases, missing catalog approvals, altered or obstructed draft routes, and natural cave, landmark and shoreline conflicts. Interrupt between construction and paving and confirm the original write owner recovers exactly once. Reopen historical saves without adding a settlement retroactively.
+
+## CIV-UNI-2 Map, actors, economy, quests and institutions
+
+Provide the phase-one placement and paving receipts from the ordinary owner to the existing actor and service adapters. Keep `src/mobs/engine.mjs`, the canonical gameplay transactions under `src/age-of-integration/`, and the existing inventory, Adventure and Religion owners as the sole runtime authorities. Adopt occupation/home/workplace assignments only after both real route directions and original construction are verified. Use the implementation's site identity as a display name in the existing `src/exploration-map.mjs` and navigation catalog via UNI's owner interfaces.
+
+Acceptance. Demonstrate a surface site clear of protected caves and water, one real residence and work commute, one merchant buying/selling and replenishing from a saved workday without repeat credits, one existing Adventure contract and one existing institution in the stock journey. Rerun the historical Saffroncup commute and mixed-receipt tests applicable to the adopted source. On interruption recover the same resident identity, economy, receipts and edited terrain with no duplicate owner.
+
+## CIV-UNI-3 Common generator and release evidence
+
+The v55 generator correctly refuses seeds without a complete Underworld route or native dungeon binding. CIV accepts its canonical guard. The first arbitrary v55 cohort attempt stopped at an existing Underworld refusal. The geography audit's default v55 cohort uses the three existing proven seeds 27070, 27193 and 27206. A ten-seed eligible v55 cohort and receiving-world fixtures are still needed for broad qualification. Share additional eligible seeds via the existing UNI generator screen. The current site papers do not qualify construction.
+
+After both owners' increments land, enumerate the added module, source and fixture assets through the existing cache manifest and release checks. Verify clean stock installs on current profiles and previous saves before the physical iPhone landscape and installed offline gates. Civilization has not reserved production CI or deployment.
+
+## Reproduce focused evidence
+
+```sh
+node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-identity.test.mjs tests/civ-village-connection.test.mjs tests/civ-site-survey.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-plot-surface-kind.test.mjs
+node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT
+node tools/civilization/audit-settlement-catalog-offer.mjs BUILDER_CHECKOUT
+node tools/civilization/audit-site-distribution.mjs --current-alpha
+node tools/civilization/audit-wall-perimeter.mjs BUILDER_CHECKOUT --v52-site=7,-8 --all-center-positions
+node tools/civilization/audit-wall-perimeter.mjs BUILDER_CHECKOUT --v52-site=7,-8 --outer-district
+```
+
+[Canonical coordination register](https://github.com/hdog960/Mythwrought/blob/dff44816e7a11e2ef3a372c9bba46e3530e0872e/docs/developer-checkpoints/parallel/README.md) · [Integration discussion](https://github.com/hdog960/Mythwrought/pull/564)
