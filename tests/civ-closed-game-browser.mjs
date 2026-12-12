@@ -387,6 +387,8 @@ const seed42SchoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-
 const nativeSchoolhousePath = process.argv.find(arg => arg.startsWith('--native-schoolhouse='))?.slice('--native-schoolhouse='.length);
 const nativeSchoolhouseEvidencePath = process.argv.find(arg => arg.startsWith('--native-schoolhouse-evidence='))?.slice('--native-schoolhouse-evidence='.length);
 const schoolhousePath = nativeSchoolhousePath ?? seed42SchoolhousePath;
+const nativeSchoolhouseVisuals = process.argv.find(arg => arg.startsWith('--native-schoolhouse-visuals='))
+  ?.slice('--native-schoolhouse-visuals='.length);
 assert.equal(Boolean(nativeSchoolhousePath), Boolean(nativeSchoolhouseEvidencePath));
 assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities &&
   (nativeSchoolhousePath ? surveyedV55City && !seed42SchoolhousePath : !surveyedV55City),
@@ -395,6 +397,8 @@ const schoolhouse = schoolhousePath ? JSON.parse(await readFile(schoolhousePath,
 const schoolhouseEvidence = schoolhouse ? JSON.parse(await readFile(nativeSchoolhouseEvidencePath ?? resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-native.json'), 'utf8')) : null;
 const schoolhouseExtension = nativeSchoolhousePath ? 'schoolhouse-' + schoolhouseEvidence.id.split(':').at(-1) : 'seed42-schoolhouse';
+assert.ok(nativeSchoolhouseVisuals === undefined || nativeSchoolhousePath && nativeSchoolhouseVisuals,
+  'Native schoolhouse captures require the exact extension and its evidence.');
 if (nativeSchoolhousePath) {
   assert.equal(schoolhouseEvidence.builderHead, surveyedEvidence.builderHead);
   assert.match(schoolhouseEvidence.id, /^r4:schoolhouse:desert:(?:medium|large):\d+$/);
@@ -2754,7 +2758,7 @@ try {
     }, { player: [x, feet, z], at: anchor.at });
     const render = await civicRenderAtCurrentPose(page,
       nativeCityVisuals || woodlandVisuals || mountainVisuals || brookmereVisuals || dunefluteVisuals ||
-      generatedVillageVisuals || surveyedGeneratedSnow || nativeTownVisuals ? 55000 : undefined);
+      generatedVillageVisuals || surveyedGeneratedSnow || nativeTownVisuals || nativeSchoolhouseVisuals ? 55000 : undefined);
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
@@ -4283,10 +4287,11 @@ try {
     await expectHost(active, 'active');
     const entrances = signedSnowOwnerEdits || saffroncupGuard ? [] : focusedSnowProposals.length ?
       focusedSnowProposals.map(({ evidence }) => evidence.stockEntrance) : focusedSnowBuilding ? [focusedSnowBuilding.stockEntrance] :
+      nativeSchoolhousePath ? [{ canonicalId: schoolhouseEvidence.id, ...schoolhouseEvidence.stockEntrance }] :
       [...(surveyedEvidence.stockEntrances ?? [schoolhouseEvidence?.stockEntrance ?? surveyedEvidence.stockEntrance]),
         ...signedSnowStages.flatMap(({ building }) => building ? [building.stockEntrance] : [])];
     const discovered = [];
-    let northernWard, workplace, workplaceReceipt;
+    let schoolhouseCapture, northernWard, workplace, workplaceReceipt;
     if (signedSnowLibrarian || signedSnowInnkeeper || saffroncupPublican) {
       const readWorkday = saffroncupPublican ? (await import('../src/civilization/saffroncup-publican.mjs')).readSaffroncupWorkday :
         signedSnowLibrarian ?
@@ -4322,6 +4327,13 @@ try {
         assert.deepEqual(await readCivicLandmark(active, northernWard.landmark.id), []);
       }
       for (const { canonicalId, anchor, from, openPortal = false } of entrances) {
+        if (nativeSchoolhouseVisuals && canonicalId === schoolhouseEvidence.id) {
+          await mkdir(nativeSchoolhouseVisuals, { recursive: true });
+          const { stage: extension } = openVillagePlacementStage(schoolhouse.record, identity);
+          const plot = extension.plots.find(plot => plot.canonicalId === canonicalId);
+          assert.equal(plot?.sourceVersion, schoolhouseEvidence.sourceVersion);
+          schoolhouseCapture = await captureSettlementEntrance(active, plot, anchor, from, nativeSchoolhouseVisuals);
+        }
         const landmark = canonicalId === 'r4:healers-house:snow:medium:01' ? northernWard?.landmark : workplace?.landmark;
         await enterService(active, entranceWitness(anchor, from), landmark?.point,
           { openPortal, timeout: stockCityWalkTimeout });
@@ -4333,6 +4345,7 @@ try {
         }
       }
     }
+    if (nativeSchoolhouseVisuals) assert.ok(schoolhouseCapture);
     if (schoolhouseEvidence) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
       window.__mythwroughtTest.block(...at) === id), schoolhouseEvidence.fixtures));
     if (signedSnowLibrary && !signedSnowBarn) assert.ok(await active.evaluate(fixtures => fixtures.every(({ at, id }) =>
@@ -4471,7 +4484,8 @@ try {
             signedSnowLibrary ? { libraryFixturesVerified: signedSnowLibraryEvidence.materials.fixtures.length } : {}) } :
           entrances.length ? { stockEntrance: schoolhouseEvidence?.id ?? entrances[0].canonicalId } : {}),
       ...(schoolhouseEvidence ? { schoolhouseFixtures: schoolhouseEvidence.fixtures.length,
-        schoolhouseReceiptRevision: schoolhouseReceipt.revision } : {}),
+        schoolhouseReceiptRevision: schoolhouseReceipt.revision,
+        ...(schoolhouseCapture ? { schoolhouseCapture } : {}) } : {}),
       ...(saffroncupPublican ? { publican: workplaceProof, discoveredInstitutions: discovered } : {}),
       ...(guardProof ? { streetGuard: guardProof } : {}),
       ...(ownerEdits ? { stockPlayerEdits: { table: ownerEdits.table, cobble: ownerEdits.cobble,
