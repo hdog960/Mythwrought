@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..251c579fe2187c63538dbb4d691666322c4bb0b1`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..2f87af890fd3ae6af40285435dc074b20230b303`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -20,7 +20,7 @@ The v55 seed 27206 village has eight receipt-bound home assignments. `openCombin
 
 ## CIV-UNI-3 Common generator and release evidence
 
-The v55 generator correctly refuses seeds without a complete Underworld route or native dungeon binding. CIV accepts its canonical guard. The first arbitrary v55 cohort attempt stopped at an existing Underworld refusal. The geography audit's default v55 cohort uses the three existing proven seeds 27070, 27193 and 27206. UNI's v526 screen verified an additional seed, −757. Its v530 screen and the Civilization twelve-seed screen added no eligible seed. A ten-seed eligible v55 cohort and receiving-world fixtures are still needed for broad qualification. Continue to share eligible seeds using the existing UNI generator screen. The current site papers do not qualify construction.
+The v55 generator correctly refuses seeds without a complete Underworld route or native dungeon binding. CIV accepts its canonical guard. The first arbitrary v55 cohort attempt stopped at an existing Underworld refusal. The geography audit's default v55 cohort uses the three existing proven seeds 27070, 27193 and 27206. UNI's v526 screen verified an additional seed, −757. Its v530 screen and the Civilization twelve-seed screen added no eligible seed. UNI v533 now reports 12 admissible v55 seeds. The independently guard-verified seed −1247 brings the available cohort to 13. Civilization site surveys now cover seven of those seeds. Continue receiving-world verification through the existing native owners. Full procedural construction witnesses remain pending. [v533 canonical seed screen](https://github.com/hdog960/Mythwrought/blob/e8e3edac09b2c9b045c9cd75eec4f705d4d52cf4/docs/developer-checkpoints/evidence/2026-12-11/v533-v55-ranked-expanded-cohort.jsonl) · [Seed −1247](v55-seed-negative1247-native.json)
 
 After both owners' increments land, enumerate the added module, source and fixture assets through the existing cache manifest and release checks. Verify clean stock installs on current profiles and previous saves before the physical iPhone landscape and installed offline gates. Civilization has not reserved production CI or deployment.
 
