@@ -1,0 +1,289 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "reopen the same town and library save offline",
+  "build": "20261212-temperate-town-services-combined-rc1",
+  "libraryPose": {
+    "x": -890.542125833777,
+    "z": -2469.5000001034086,
+    "feet": 11.000996249999998,
+    "yaw": 1.570794898787484,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "services": {
+    "library": {
+      "neighboring": {
+        "citizen": {
+          "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-room",
+          "restored": false,
+          "actor": {
+            "id": "mob-kzd-1",
+            "position": [
+              -890.6138451141836,
+              11,
+              -2469.4999994298178
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "witness": null
+      },
+      "staffed": {
+        "citizen": {
+          "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-room",
+          "restored": false,
+          "actor": {
+            "id": "mob-kzd-1",
+            "position": [
+              -890.6138451141836,
+              11,
+              -2469.4999994298178
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "witness": {
+          "id": "temperate-town-athenaeum",
+          "label": "Twin-Wing Athenaeum",
+          "sourceRevision": 0,
+          "point": [
+            -891,
+            11,
+            -2470
+          ]
+        }
+      }
+    },
+    "treatment": {
+      "neighboring": {
+        "citizen": {
+          "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-treatment",
+          "restored": false,
+          "actor": {
+            "id": "mob-kzd-2",
+            "position": [
+              -1077.583211216815,
+              11,
+              -2681.50000805311
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "witness": null
+      },
+      "staffed": {
+        "citizen": {
+          "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "staff-treatment",
+          "restored": false,
+          "actor": {
+            "id": "mob-kzd-2",
+            "position": [
+              -1077.583211216815,
+              11,
+              -2681.50000805311
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "witness": {
+          "clinic": "r4:healers-house:temperate:medium:01",
+          "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+          "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+          "registrationRevision": 1,
+          "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+          "sourceRevision": 0,
+          "point": [
+            -1079,
+            11,
+            -2682
+          ]
+        }
+      }
+    },
+    "workdays": {
+      "library": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town-library:27193:-2:-4:librarian\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":7,\\\"wait\\\":0.6,\\\"position\\\":[-890.6138451141836,11,-2469.4999994298178]}}\",\"checksum\":\"01b20795\"}",
+      "treatment": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town:27193:-2:-4:garden-court-healer\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":6,\\\"wait\\\":1.700000000000002,\\\"position\\\":[-1077.583211216815,11,-2681.50000805311]}}\",\"checksum\":\"191cd5ca\"}"
+    },
+    "restored": {
+      "library": {
+        "neighboring": {
+          "citizen": {
+            "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "tend-reading-room",
+            "restored": true,
+            "actor": {
+              "id": "mob-kzd-7",
+              "position": [
+                -890.6138451141836,
+                11,
+                -2469.4999994298178
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": null
+        },
+        "staffed": {
+          "citizen": {
+            "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "tend-reading-room",
+            "restored": true,
+            "actor": {
+              "id": "mob-kzd-7",
+              "position": [
+                -890.6138451141836,
+                11,
+                -2469.4999994298178
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": {
+            "id": "temperate-town-athenaeum",
+            "label": "Twin-Wing Athenaeum",
+            "sourceRevision": 0,
+            "point": [
+              -891,
+              11,
+              -2470
+            ]
+          }
+        }
+      },
+      "treatment": {
+        "neighboring": {
+          "citizen": {
+            "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "staff-treatment",
+            "restored": true,
+            "actor": {
+              "id": "mob-kzd-9",
+              "position": [
+                -1077.583211216815,
+                11,
+                -2681.50000805311
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": null
+        },
+        "staffed": {
+          "citizen": {
+            "id": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+            "registrationRevision": 1,
+            "placementRevision": 1,
+            "intent": "staff-treatment",
+            "restored": true,
+            "actor": {
+              "id": "mob-kzd-9",
+              "position": [
+                -1077.583211216815,
+                11,
+                -2681.50000805311
+              ],
+              "state": "idle",
+              "grounded": true
+            }
+          },
+          "witness": {
+            "clinic": "r4:healers-house:temperate:medium:01",
+            "sourceVersion": "95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e",
+            "healerId": "citizen:temperate-town:27193:-2:-4:garden-court-healer",
+            "registrationRevision": 1,
+            "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+            "sourceRevision": 0,
+            "point": [
+              -1079,
+              11,
+              -2682
+            ]
+          }
+        }
+      }
+    },
+    "exactColdWorkdays": true
+  },
+  "residents": {
+    "registered": 19,
+    "awake": 2,
+    "moving": {
+      "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-3",
+        "position": [
+          -1046.4010622247076,
+          9,
+          -2675.678906891627
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east\\\",\\\"placement\\\":\\\"990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":9,\\\"wait\\\":0,\\\"position\\\":[-1047.3957176372587,9,-2675.505816943928]}}\",\"checksum\":\"e77d0fe2\"}",
+    "savedPosition": [
+      -1047.3957176372587,
+      9,
+      -2675.505816943928
+    ],
+    "restored": {
+      "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-a",
+        "position": [
+          -1047.3957176372587,
+          9,
+          -2675.505816943928
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "placements": 14,
+  "exactColdOrdinarySave": true,
+  "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+  "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+  "pass": true
+}

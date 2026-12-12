@@ -75,15 +75,38 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
   if (seed !== 27193 || generator !== WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) return null;
   const authority = await readReviewedServiceAuthority(ports, { seed, generator, site: 'civ:surface-v1:27193:-2:-4' });
   if (!authority) return null;
-  const [{ review }, { temperateTownHomes }, { openReviewedSettlementResidents }] = await Promise.all([
+  const [{ review }, { temperateTownHomes }, { openReviewedSettlementResidents },
+    { openReviewedTemperateTownLibrary }, { openReviewedTemperateTownClinic }] = await Promise.all([
     import('../../assets/civilization/seed27193-v55-temperate-town/review.mjs'),
     import('../../assets/civilization/seed27193-v55-temperate-town/residents.mjs'),
     import('./reviewed-settlement-residents.mjs'),
+    import('./temperate-town-library.mjs'),
+    import('./temperate-town-clinic.mjs'),
   ]);
-  const citizens = await openReviewedSettlementResidents({
+  const residentPorts = {
     ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB), isCurrent: authority.current,
-  }, authority.receipts, { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' });
-  return citizens.length ? { citizens } : null;
+  };
+  const [residents, library, clinic] = await Promise.all([
+    openReviewedSettlementResidents(residentPorts, authority.receipts,
+      { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' }),
+    openReviewedTemperateTownLibrary(residentPorts, authority.receipts).catch(() => null),
+    openReviewedTemperateTownClinic(residentPorts, authority.receipts).catch(() => null),
+  ]);
+  const staff = [library, clinic].filter(Boolean).map(service => service.citizen);
+  const citizens = [...residents, ...staff];
+  if (!authority.current() || !citizens.length) return null;
+  return {
+    citizens, temperateTownResidents: residents,
+    observe() {
+      const readingRoom = library?.observe();
+      if (readingRoom) return readingRoom;
+      const treatment = clinic?.readTreatment();
+      return treatment ? { ...treatment, id: 'temperate-town-garden-court', label: 'Garden-Court Clinic' } : null;
+    },
+    readTemperateLibrary: library?.observe,
+    readTemperateTreatment: clinic?.readTreatment,
+    temperateTownStaff: staff,
+  };
 }
 
 async function openEasternDesertResidents(ports, receipts) {

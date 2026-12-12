@@ -7,7 +7,8 @@ import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {DEFAULT_ACTIVE_MOBS} from '../src/mobs/engine.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 
-const verifyResidents=process.argv.includes('--residents');
+const verifyServices=process.argv.includes('--services');
+const verifyResidents=verifyServices||process.argv.includes('--residents');
 const homes=verifyResidents?(await import('../assets/civilization/seed27193-v55-temperate-town/residents.mjs')).temperateTownHomes:[];
 const observed=homes[0];
 const workdayKey=observed?V8_STORAGE_PREFIX+'mythwrought-civ-'+observed.id+'-workday-v1:'+review.scope.seed:null;
@@ -25,6 +26,53 @@ const wait=(fn,args,timeout=180000)=>page.waitForFunction(fn,args,{timeout,polli
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
 const statuses=()=>page.evaluate(()=>window.__mythwroughtTest.stockTemperateTownResidents());
 const readWorkday=()=>page.evaluate(key=>localStorage.getItem(key),workdayKey);
+const staff={
+  library:{id:'citizen:temperate-town-library:27193:-2:-4:librarian',intent:'tend-reading-room',point:[-890.5,11,-2469.5]},
+  treatment:{id:'citizen:temperate-town:27193:-2:-4:garden-court-healer',intent:'staff-treatment',point:[-1078.5,11,-2681.5]},
+};
+const readStaffWorkdays=()=>page.evaluate(keys=>Object.fromEntries(keys.map(([role,key])=>
+  [role,localStorage.getItem(key)])),Object.entries(staff).map(([role,{id}])=>
+  [role,V8_STORAGE_PREFIX+'mythwrought-civ-'+id+'-workday-v1:'+review.scope.seed]));
+
+async function arriveAt([x,y,z]){
+  if(!await page.locator('#closeHelp').isVisible())await menu();
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),y,Math.floor(z),
+    {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),[x,y,z]);
+  await page.locator('#closeHelp').tap();
+  await wait(([x,y,z])=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&!p.creative&&Math.abs(p.feet-y)<.035&&Math.hypot(p.x-x,p.z-z)<.3;
+  },[x,y,z]);
+}
+
+async function verifyStaffRole(role,restored=false){
+  const {id,intent,point}=staff[role];
+  const neighbor=[point[0]-1,point[1],point[2]];
+  await arriveAt(neighbor);
+  const read=async ready=>wait(({role,id,intent,restored,ready})=>{
+    const api=window.__mythwroughtTest;
+    const citizen=api.stockTemperateTownStaff().find(row=>row.id===id);
+    if(!citizen?.actor?.grounded||citizen.intent!==intent||(restored&&!citizen.restored))return null;
+    const witness=api.stockTemperateTownService()[role];
+    return Boolean(witness)===ready?{citizen,witness}:null;
+  },{role,id,intent,restored,ready},90000).then(handle=>handle.jsonValue());
+  const neighboring=await read(false);
+  await walkLibraryTo(point);
+  const staffed=await read(true);
+  assert.deepEqual(staffed.witness.point,point.map(Math.floor));
+  assert.equal(staffed.citizen.registrationRevision,1);
+  assert.equal(staffed.citizen.placementRevision,1);
+  return {neighboring,staffed};
+}
+
+async function saveStaffRole(role){
+  const present=await verifyStaffRole(role);
+  await menu();
+  if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
+  await page.locator('#save').tap();
+  assert.ok((await readStaffWorkdays())[role],role+' workday was saved at the staffed stance');
+  return present;
+}
 async function registered(){
   await wait(n=>window.__mythwroughtTest.stockTemperateTownResidents().length===n,homes.length);
   const all=await statuses();
@@ -132,12 +180,19 @@ try{
   },[x,y,z]);
   for(const point of evidence.course.slice(1))await walkLibraryTo(point);
   report.libraryPose=await pose();
+  if(verifyServices){
+    report.stage='observe the original librarian and clinician at their public stances';
+    const ids=await wait(()=>window.__mythwroughtTest.stockTemperateTownStaff().length===2&&
+      window.__mythwroughtTest.stockTemperateTownStaff().map(row=>row.id),null).then(handle=>handle.jsonValue());
+    assert.deepEqual(ids.sort(),Object.values(staff).map(row=>row.id).sort());
+    report.services={library:await saveStaffRole('library'),treatment:await saveStaffRole('treatment')};
+  }
   if(verifyResidents){
     report.stage='load all nineteen original residents and walk one native home route';
     const all=await registered();
     const awake=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().counts.awake);
     assert.ok(awake<=DEFAULT_ACTIVE_MOBS);
-    await visitResidence();
+    await visitResidence(!(await page.locator('#closeHelp').isVisible()));
     const moving=await wait(({id,home})=>{
       const row=window.__mythwroughtTest.stockTemperateTownResidents().find(candidate=>candidate.id===id);
       const position=row?.actor?.position;
@@ -151,6 +206,14 @@ try{
   await page.locator('#save').tap();
   const sealed=await readTown();
   assert.deepEqual(sealed.town,commissioned.town);
+  if(verifyServices){
+    report.services.workdays=await readStaffWorkdays();
+    for(const [role,bytes] of Object.entries(report.services.workdays)){
+      const workday=JSON.parse(JSON.parse(bytes).payload);
+      assert.equal(workday.id,staff[role].id);
+      assert.equal(workday.placement,review.placementSha256);
+    }
+  }
   if(verifyResidents){
     report.residents.workday=await readWorkday();
     assert.ok(report.residents.workday);
@@ -164,6 +227,11 @@ try{
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await ready();
   assert.deepEqual(await readTown(),sealed);
+  if(verifyServices){
+    assert.deepEqual(await readStaffWorkdays(),report.services.workdays);
+    report.services.restored={library:await verifyStaffRole('library',true),treatment:await verifyStaffRole('treatment',true)};
+    report.services.exactColdWorkdays=true;
+  }
   if(verifyResidents){
     await registered();
     assert.equal(await readWorkday(),report.residents.workday);

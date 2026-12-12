@@ -7023,8 +7023,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
       },
       stockTemperateTownResidents(){
-        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:'))
+        return (stockSettlement?.temperateTownResidents??[])
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+      },
+      stockTemperateTownStaff(){
+        return (stockSettlement?.temperateTownStaff??[])
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+      },
+      stockTemperateTownService(){
+        return { library:stockSettlement?.readTemperateLibrary?.()??null,
+          treatment:stockSettlement?.readTemperateTreatment?.()??null };
       },
       stockDunefluteCityPublican(){return stockSettlement?.readDunefluteCityPublican?.()??null;},
       stockDesertCityPublican(){
