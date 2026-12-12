@@ -95,7 +95,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
       site, actorId, seed, rodHost.readPlant, rodHost.readGrowthTime, renewal, { generator: generation })]) : []);
   const renewalForSource = source => renewalOwners.get(AETHERWILDS_FLORA_RENEWALS.find(renewal => renewal.source === source));
   const propagation = rodHost?.readSeedPlot && rodHost.readGrowthTime &&
-    createAetherwildsSeedPropagationOwner(site, actorId, seed, rodHost.readSeedPlot, rodHost.readGrowthTime);
+    createAetherwildsSeedPropagationOwner(site, actorId, seed, rodHost.readSeedPlot, rodHost.readGrowthTime, { generator: generation });
   const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
     rodHost.readWildlife ?? (() => null), rodHost.readStrike, rodHost.readSkyRoute, { generator: generation });
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });

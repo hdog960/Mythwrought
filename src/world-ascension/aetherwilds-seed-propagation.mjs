@@ -2,7 +2,8 @@ import { ACQUISITION16 } from '../aetherwilds/harvest-sixteen.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
-import { GENERATED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR } from '../environment-ground.mjs';
+import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const source = 'aetherwilds:seed-propagation';
 const sameCell = (a, b) => Array.isArray(a) && a.length === 3 && a.every((value, index) => value === b[index]);
@@ -16,45 +17,54 @@ const plotsBySeed = new Map([
     [[229, 26, -553], 'aw:sun-grass'],
     [[222, 27, -553], 'aw:cloud-clover'],
   ]],
+  [SURVEYED_AETHERWILDS_GATEWAY_SEED, [
+    [[293, 22, 1223], 'aw:sun-grass'],
+    [[297, 23, 1222], 'aw:cloud-clover'],
+  ]],
 ].map(([seed, sites]) => [seed, sites.map(([cell, plant]) => Object.freeze({
   cell: Object.freeze(cell), soil: 'aw:dreamwood', plant, item: recipes.find(({ source }) => source === plant).item,
 }))]));
 const safeTime = value => Number.isSafeInteger(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER - SKY_DAY_MS;
 
-export function aetherwildsSeedPlot(seed, cell) {
-  return plotsBySeed.get(seed)?.find(plot => sameCell(cell, plot.cell));
+function plotsFor(seed, generator) {
+  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator !== WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR) return;
+  return plotsBySeed.get(seed);
+}
+
+export function aetherwildsSeedPlot(seed, cell, generator) {
+  return plotsFor(seed, generator)?.find(plot => sameCell(cell, plot.cell));
 }
 
 export function observeAetherwildsSeedPlot(terrain, pose, eye, facing, resident) {
-  const { seed } = terrain.world;
-  if (!pose?.onGround || !plotsBySeed.get(seed)?.some(({ cell: [x, y, z] }) =>
+  const { seed } = terrain.world, { generator } = terrain;
+  if (!pose?.onGround || !plotsFor(seed, generator)?.some(({ cell: [x, y, z] }) =>
     Math.abs(pose.x - x - .5) <= 6 && Math.abs(pose.z - z - .5) <= 6 && Math.abs(pose.feet - y) <= 5)) return null;
   const revision = terrain.harvestRevision();
   const hit = raycastShapes(eye, facing, (x, y, z) => resident(x, y, z) ?
     terrain.material(terrain.getVisual(x, y, z)) ?? null : FULL_CUBE, 4.5);
   if (!hit || terrain.harvestRevision() !== revision) return null;
   const [x, y, z] = hit.cell;
-  const crop = aetherwildsSeedPlot(seed, hit.cell);
+  const crop = aetherwildsSeedPlot(seed, hit.cell, generator);
   if (crop && resident(x, y, z) && terrain.seedPlotReady(crop) && terrain.hasOriginalSeedSoil(crop))
     return { action: 'harvest', ...crop, revision };
   if (hit.normal[1] !== 1) return null;
-  const plot = aetherwildsSeedPlot(seed, [x, y + 1, z]);
+  const plot = aetherwildsSeedPlot(seed, [x, y + 1, z], generator);
   if (!plot || !resident(x, y, z) || !resident(x, y + 1, z) || !terrain.hasOriginalSeedSoil(plot)) return null;
   const action = terrain.seedPlotReady(plot) ? 'mature' : terrain.seedPlotOccupied(plot) ? 'growing' : 'plant';
   return { action, ...plot, revision };
 }
 
-export function createAetherwildsSeedPropagationOwner(site, actorId, seed, readPlot, readTime) {
+export function createAetherwildsSeedPropagationOwner(site, actorId, seed, readPlot, readTime, { generator } = {}) {
   let pending = null;
   const key = (action, plant, cycles) => site.id + ':seed:' + plant + ':' + action + ':' + cycles;
-  const limit = plotsBySeed.get(seed)?.length ?? 0;
+  const limit = plotsFor(seed, generator)?.length ?? 0;
   function validate(records) {
     if (!Array.isArray(records) || records.length > limit) return false;
     const cells = new Set();
     return records.every(record => {
       const fields = ['cell', 'plant', 'item', 'cycles', 'readyAt'];
       if (!record || Object.keys(record).length !== fields.length || !fields.every(field => Object.hasOwn(record, field))) return false;
-      const plot = aetherwildsSeedPlot(seed, record.cell);
+      const plot = aetherwildsSeedPlot(seed, record.cell, generator);
       if (!plot || cells.has(plot) || record.plant !== plot.plant || record.item !== plot.item ||
           !Number.isSafeInteger(record.cycles) || record.cycles < 1 ||
           (record.readyAt !== null && !safeTime(record.readyAt))) return false;

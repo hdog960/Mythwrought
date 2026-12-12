@@ -96,7 +96,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   function hasOriginalSeedSoil(plot) {
     const [x, y, z] = plot.cell;
     const surface = composed.surface(x, z);
-    return aetherwildsSeedPlot(seed, plot.cell) === plot && surface.biome === 'verdant-highlands' &&
+    return aetherwildsSeedPlot(seed, plot.cell, generator) === plot && surface.biome === 'verdant-highlands' &&
       y === surface.height + 1 && source.cell(x, y, z) === 'aw:air' && composed.cell(x, y, z) === 'aw:air' &&
       source.cell(x, y - 1, z) === plot.soil && composed.cell(x, y - 1, z) === plot.soil;
   }
@@ -105,7 +105,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   function applySeedPropagation(records, now) {
     const changed = [];
     for (const record of records) {
-      const plot = aetherwildsSeedPlot(seed, record.cell);
+      const plot = aetherwildsSeedPlot(seed, record.cell, generator);
       if (!plot || !hasOriginalSeedSoil(plot)) throw Error('Saved crop no longer matches its original soil');
       const key = record.cell.join(','), previous = seedPlots.get(key);
       if (record.readyAt === null) {
