@@ -425,6 +425,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #explorationOverlay{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 .exploration-panel{width:min(650px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,200px);grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:4px 10px}
 .exploration-heading,.map-coordinates{grid-column:1/-1}
+.exploration-heading{grid-row:1;position:sticky;top:0;z-index:1;background:#253e39}
+.map-coordinates{grid-row:2}
 #expandedMap{grid-column:1;grid-row:3;justify-self:center;width:min(100%,54dvh,320px);max-height:none}
 .map-summary{grid-column:1;grid-row:4}
 .map-controls{grid-column:1;grid-row:5}
