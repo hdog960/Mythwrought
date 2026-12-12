@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..259901ed9a47f8f0a8a95b1a67cac91490528c76`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..a46bcf9a069ffeee77c6819a104b5f08d31c1fd7`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -16,7 +16,7 @@ Provide the phase-one placement and paving receipts from the ordinary owner to t
 
 Acceptance. Demonstrate a surface site clear of protected caves and water, one real residence and work commute, one merchant buying/selling and replenishing from a saved workday without repeat credits, one existing Adventure contract and one existing institution in the stock journey. Rerun the historical Saffroncup commute and mixed-receipt tests applicable to the adopted source. On interruption recover the same resident identity, economy, receipts and edited terrain with no duplicate owner.
 
-The v55 seed 27206 village now has eight receipt-bound home assignments available for this receiving integration. Its cold housing and physical creature proofs require the exact construction and subsequent paving receipts. Coordinate with the existing loaded and unloaded actor budget, which must also accommodate incumbents Redwash and Sunshale. [Home routes](v55-desert-resident-routes.json) · [Assignment plan](v55-desert-resident-plan.json)
+The v55 seed 27206 village has eight receipt-bound home assignments. `openCombinedGeneratedVillageCitizens` passes recovered construction and paving receipts to `openReviewedDesertVillageResidents`, which checks the original furnishing at each bed and registers the homes through the existing workplace citizen owner. Chromium registered all eight and restored a native mid-walk schedule. The scoped startup and release asset registration are still required for ordinary worlds. The active budget also covers Redwash and Sunshale. [Home routes](v55-desert-resident-routes.json) · [Assignment plan](v55-desert-resident-plan.json) · [Chromium population](v55-desert-population-browser.json)
 
 ## CIV-UNI-3 Common generator and release evidence
 
@@ -26,9 +26,9 @@ After both owners' increments land, enumerate the added module, source and fixtu
 
 ## CIV-UNI-4 Exact v55 receiving scope
 
-The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json)
+The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json)
 
-Acceptance. Test New World under that exact v55 profile, preserve previously selected v55 and v56 saves, complete the paired write exactly once, then check the Redwash counter and Sunshale court through their existing owners. If the release adopts a newer generator for this site, recalculate the native stages and obtain a new exact scoped approval before registering it there.
+Acceptance. Test New World under that exact v55 profile, preserve previously selected v55 and v56 saves, complete the paired write exactly once, then check the Redwash counter and Sunshale court through their existing owners. Confirm eight unique residents register, the active limit holds, and the same home workday resumes after a cold save. If the release adopts a newer generator for this site, recalculate the native stages and obtain a new exact scoped approval before registering it there.
 
 ## Reproduce focused evidence
 
@@ -48,6 +48,7 @@ node tools/civilization/plan-city-residents.mjs STAGE HOUSING_REPORT --village -
 node tools/civilization/audit-supported-town-layout.mjs BUILDER_CHECKOUT --v55-mountain-town --rank-mountain-plots --stage=MOUNTAIN_STAGE > MOUNTAIN_REPORT
 node tests/civ-closed-game-browser.mjs --mountain-town=MOUNTAIN_STAGE --mountain-town-evidence=MOUNTAIN_REPORT --supported-residences
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash
+node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-village-residents
 ```
 
 [Canonical coordination register](https://github.com/hdog960/Mythwrought/blob/dff44816e7a11e2ef3a372c9bba46e3530e0872e/docs/developer-checkpoints/parallel/README.md) · [Integration discussion](https://github.com/hdog960/Mythwrought/pull/564)

@@ -1,0 +1,195 @@
+{
+  "release": "20261212-frontier-updraft-map-rc1",
+  "chromium": "159.0.8154.58",
+  "site": "civ:surface-v1:27206:-1:-3",
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v55",
+  "placementSha256": "4069d14fee4d9f8fa7803021f09d90d3a597a5c645fb31b842bf79f8e2eeca71",
+  "placementReceiptRevision": 1,
+  "entrances": [],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 293,
+    "walk": {
+      "from": [
+        -471,
+        10,
+        -1838
+      ],
+      "to": [
+        -472,
+        10,
+        -1838
+      ]
+    }
+  },
+  "generatedVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:house:desert:small:011",
+        "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+        "origin": [
+          -465,
+          14,
+          -1858
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+        "origin": [
+          -504,
+          8,
+          -1859
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "origin": [
+          -506,
+          8,
+          -1892
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r2:temple:desert:small:03",
+        "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+        "origin": [
+          -470,
+          11,
+          -1949
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:small:012",
+        "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+        "origin": [
+          -499,
+          11,
+          -1951
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:016",
+        "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+        "origin": [
+          -457,
+          11,
+          -1911
+        ],
+        "turns": 1
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  },
+  "residents": {
+    "registered": [
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-011-south-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-012-east-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-012-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-015-east-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-015-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-016-east-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      },
+      {
+        "id": "citizen:desert-village:27206:-1:-3:small-016-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1
+      }
+    ],
+    "awake": 4,
+    "moving": {
+      "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzq-4",
+        "position": [
+          -440.5,
+          15,
+          -1849.4753244444446
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "saved": {
+      "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzq-4",
+        "position": [
+          -440.5,
+          15,
+          -1849.168657777778
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:desert-village:27206:-1:-3:small-011-family-room",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-home-door",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzq-6",
+        "position": [
+          -440.5,
+          15,
+          -1849.168657777778
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  }
+}
