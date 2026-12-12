@@ -147,7 +147,7 @@ let network;
 if (roadNetwork) {
   const routes = [...residenceRoutes, ...service.connections.map(link => link.route)];
   network = await replayTownRoadNetwork({ sourceRecord: stages.placement, site,
-    plots: plots.map(plot => plot.plan), routes, service,
+    plots: plots.map(plot => plot.plan), routes, service, retainNaturalApproaches: Boolean(desertSite),
     reserved: (x, z) => reserved(x, z) || serviceReserved(x, z),
     capture: record => { stages.roadNetwork = record; }, captureService: records => Object.assign(stages, records),
   });

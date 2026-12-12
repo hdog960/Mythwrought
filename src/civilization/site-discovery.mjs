@@ -37,6 +37,24 @@ export function settlementClassAtRegion(seed, regionX, regionZ) {
   return roll < 7 ? 'city' : roll < 28 ? 'town' : 'village';
 }
 
+function primarySettlementCenter(seed, regionX, regionZ) {
+  const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
+  return [regionX * spacing + spacing / 2 + offset(9553), regionZ * spacing + spacing / 2 + offset(21991)];
+}
+
+function mountainSettlementCenters(regionX, regionZ) {
+  const centerX = regionX * spacing + spacing / 2, centerZ = regionZ * spacing + spacing / 2;
+  return mountainCenterOffsets.map(([dx, dz]) => [centerX + dx, centerZ + dz]);
+}
+
+/** A biome-only prefilter for a survey that still runs the native terrain and precedence checks. */
+export function mayHaveSettlementBiome(seed, regionX, regionZ, biome, includeMountainAlternates) {
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
+  return settlementBiomeAt(x, z, seed) === biome || biome === 'mountain' && includeMountainAlternates &&
+    settlementClassAtRegion(seed, regionX, regionZ) !== 'village' &&
+    mountainSettlementCenters(regionX, regionZ).some(([x, z]) => settlementBiomeAt(x, z, seed) === biome);
+}
+
 export function settlementBiomeAt(x, z, seed) {
   const name = v6BiomeAt(x, z, seed)?.name;
   return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
@@ -82,9 +100,7 @@ export function discoverSettlementSite(world, regionX, regionZ) {
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
 
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
-  const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
-  const x = regionX * spacing + spacing / 2 + offset(9553);
-  const z = regionZ * spacing + spacing / 2 + offset(21991);
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
   return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
 }
 
@@ -107,9 +123,7 @@ function readMountainAlternate(world, regionX, regionZ) {
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
   if (classification === 'village') return null;
 
-  const centerX = regionX * spacing + spacing / 2, centerZ = regionZ * spacing + spacing / 2;
-  for (const [dx, dz] of mountainCenterOffsets) {
-    const x = centerX + dx, z = centerZ + dz;
+  for (const [x, z] of mountainSettlementCenters(regionX, regionZ)) {
     if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
     const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
     if (candidate) return candidate;

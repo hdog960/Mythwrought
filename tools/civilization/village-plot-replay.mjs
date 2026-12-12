@@ -790,7 +790,8 @@ export async function replayVillageRoad({ world, plots, site, route, reserved, d
 }
 
 // Use the original player-body collider to read the authored cobble height.
-export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes, reserved, service, capture, captureService }) {
+export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes, reserved, service, capture, captureService,
+  retainNaturalApproaches = false }) {
   const scope = villagePlacementStageScope(sourceRecord);
   assert.equal(scope?.site, site.id);
   const { seed } = scope;
@@ -799,19 +800,27 @@ export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes,
   const storage = storageForVillageImage(seed, houses.staged, mountainV8Storage(raw));
   const open = () => openM2World(storage, planM2WorldChoice(String(seed))).world;
   const world = open();
-  const standalone = routes.map(route => prepareTownRoad(world, { site, route, reserved }));
-  assert.ok(standalone.every(plan => plan?.isCurrent()));
-  const tail = routes[1].slice(Math.floor(routes[1].length / 2));
-  assert.ok(prepareTownRoad(world, { site, route: tail, reserved }));
-  assert.equal(prepareTownRoad(world, { site, routes: [routes[0], tail], reserved }), null);
-  const prepared = prepareTownRoadPlacement({ getWorld: () => world, site, routes, reserved, plots, storage });
-  assert.ok(prepared.ok, prepared.state);
+  const standalone = retainNaturalApproaches ? [] : routes.map(route => prepareTownRoad(world, { site, route, reserved }));
+  if (!retainNaturalApproaches) {
+    assert.ok(standalone.every(plan => plan?.isCurrent()));
+    const tail = routes[1].slice(Math.floor(routes[1].length / 2));
+    assert.ok(prepareTownRoad(world, { site, route: tail, reserved }));
+    assert.equal(prepareTownRoad(world, { site, routes: [routes[0], tail], reserved }), null);
+  }
+  const prepared = prepareTownRoadPlacement({ getWorld: () => world, site, routes, reserved, plots, storage,
+    retainNaturalApproaches, verifyNavigation: retainNaturalApproaches });
+  assert.ok(prepared.ok, JSON.stringify(prepared));
   const { record } = prepared;
   const { stage } = openVillagePlacementStage(record, scope);
   const roadKeys = new Set(stage.road.map(cell => cell.at.join(',')));
-  const keysFromRoutes = new Set(standalone.flatMap(path => path.cells).map(cell => cell.at.join(',')));
-  assert.deepEqual(roadKeys, keysFromRoutes);
-  assert.deepEqual(stage.road.slice(0, standalone[0].cells.length), standalone[0].cells);
+  if (retainNaturalApproaches) {
+    const natural = new Set(routes.flatMap(route => [route[0], route.at(-1)]).map(([x, y, z]) => [x, y - 1, z].join(',')));
+    assert.ok([...roadKeys].every(key => !natural.has(key)));
+  } else {
+    const keysFromRoutes = new Set(standalone.flatMap(path => path.cells).map(cell => cell.at.join(',')));
+    assert.deepEqual(roadKeys, keysFromRoutes);
+    assert.deepEqual(stage.road.slice(0, standalone[0].cells.length), standalone[0].cells);
+  }
 
   const result = await prepared.place({ record, storage: raw, isolated: true,
     verifyWriteAuthority: identity => identity.seed === seed && identity.generator === scope.generator && identity.isolated });
@@ -838,8 +847,11 @@ export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes,
     pavedRoadPosition(loaded, x, feet, z) : { x, feet, z });
   const serviceReplay = replayRoadService(world, { storage, staged: loaded, layers: mountConstruction(loaded, storage) },
     service, mainRoad, null, { scope, plans: plots, capture: captureService }, roadKeys);
-  return { roadCells: roadKeys.size, sharedPavingCells: standalone.reduce((count, path) => count + path.cells.length, 0) - roadKeys.size,
-    stageSha256: createHash('sha256').update(record).digest('hex'), walks, disconnectedRouteRefused: true,
+  return { roadCells: roadKeys.size,
+    ...(retainNaturalApproaches ? { nativeApproachesPreserved: true } : {
+      sharedPavingCells: standalone.reduce((count, path) => count + path.cells.length, 0) - roadKeys.size, disconnectedRouteRefused: true,
+    }),
+    stageSha256: createHash('sha256').update(record).digest('hex'), walks,
     service: serviceReplay.report };
 }
 

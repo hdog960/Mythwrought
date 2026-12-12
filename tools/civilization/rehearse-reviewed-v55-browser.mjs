@@ -14,9 +14,10 @@ const snow = flags.includes('--snow');
 const streaming = flags.includes('--streaming');
 const shelter = flags.includes('--shelter');
 const staffed = flags.includes('--staffed-counter');
-assert.ok(checkout && stagePath && (!shelter || snow) && (!staffed || services && !snow) &&
-  flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming) + Number(shelter) + Number(staffed),
-  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, --streaming for paved traversal, --shelter with --snow, or --staffed-counter with the desert services.');
+const unloaded = flags.includes('--unloaded-resident');
+assert.ok(checkout && stagePath && (!shelter || snow) && (!staffed || services && !snow) && (!unloaded || !snow) &&
+  flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming) + Number(shelter) + Number(staffed) + Number(unloaded),
+  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, --streaming for paved traversal, --shelter with --snow, --staffed-counter with the desert services, or --unloaded-resident for the desert schedule.');
 const root = resolve(checkout);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { openVillagePlacementStage } = await import(pathToFileURL(resolve(root, 'src/civilization/placement-stage.mjs')));
@@ -70,6 +71,46 @@ const approvedPaving = staged.road[0].at;
 const waitGame = () => wait(({ generator, paving }) => window.__mythwroughtTest?.fourBiomeProfile()?.generator === generator &&
   window.__mythwroughtTest.block(...paving) === 71, { generator: identity.generator, paving: approvedPaving });
 const readResident = () => page.evaluate(() => window.__mythwroughtTest.stockGeneratedVillageResidents?.() ?? []);
+async function rehearseUnloadedResidence({ id, route }) {
+  const visitHome = () => page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(Math.floor(x), y, Math.floor(z),
+    { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) }), route[0]);
+  const observe = (phase, previous) => wait(({ id, phase, previous }) => {
+    const resident = window.__mythwroughtTest.stockGeneratedVillageResidents().find(row => row.id === id);
+    if (phase === 'physical') return resident?.actor?.grounded && !resident.distant ? resident : null;
+    if (!resident?.distant || resident.actor) return null;
+    if (phase === 'reopened' && !resident.restored) return null;
+    const [x, , z] = resident.distant.position;
+    return !previous || Math.hypot(x - previous[0], z - previous[2]) >= 1 ? resident : null;
+  }, { id, phase, previous }).then(handle => handle.jsonValue());
+  const savedBytes = () => page.evaluate(async ({ scope, id, seed }) => {
+    const { mountainV8Storage } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    return mountainV8Storage(localStorage).getItem('mythwrought-civ-' + id + '-workday-v1:' + seed);
+  }, { scope, id, seed: identity.seed });
+  await visitHome();
+  const actor = await observe('physical');
+  await page.evaluate(([x, , z]) => window.__mythwroughtTest.teleport(Math.floor(x) + 224, Math.floor(z)), route.at(-1));
+  const left = await observe('distant');
+  const advanced = await observe('distant', left.distant.position);
+  await page.locator('#menu').tap();
+  const saved = await observe('distant');
+  if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  const bytes = await savedBytes();
+  assert.deepEqual(JSON.parse(JSON.parse(bytes).payload).movement.position, saved.distant.position);
+  const reload = await page.reload({ waitUntil: 'domcontentloaded' });
+  if (offline) assert.equal(reload.fromServiceWorker(), true);
+  await waitGame();
+  const restored = await observe('reopened');
+  assert.equal(await savedBytes(), bytes);
+  await visitHome();
+  const returned = await observe('physical');
+  assert.equal(returned.id, actor.id);
+  assert.equal(returned.registrationRevision, actor.registrationRevision);
+  assert.equal(returned.placementRevision, actor.placementRevision);
+  return { actor, left, advanced, saved, restored, returned, exactColdWorkday: true };
+}
+
 async function rehearseServices(placement) {
   const { readSunshaleCourt, readSunshaleWorkday } = await import(pathToFileURL(resolve(root, 'src/civilization/sunshale-citizen.mjs')));
   const { readRedwashWorkday } = await import(pathToFileURL(resolve(root, 'src/civilization/redwash-citizen.mjs')));
@@ -298,6 +339,7 @@ try {
     assert.deepEqual(registered.map(({ id }) => id).sort(), ids.toSorted());
     assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === 1));
     report.stockResidents = registered.map(({ id, registrationRevision, placementRevision }) => ({ id, registrationRevision, placementRevision }));
+    if (unloaded) report.unloadedResident = await rehearseUnloadedResidence(desertVillageHomes[0]);
   }
   if (services) report.services = await (snow ? rehearseFrostmug : rehearseServices)(opened.receipts.placement);
   if (streaming) report.streaming = await measurePavedRoad(page, staged.road);

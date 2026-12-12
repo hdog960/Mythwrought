@@ -5,7 +5,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs';
-import { settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 
 const args = process.argv.slice(2);
 const surveyAlternates = args.includes('--mountain-alternates');
@@ -13,13 +13,15 @@ const radiusFlag = args.find(arg => /^--radius=\d+$/.test(arg));
 const seedFlag = args.find(arg => /^--seed=-?\d+$/.test(arg));
 const classFlag = args.find(arg => /^--class=(city|town|village)$/.test(arg));
 const targetClass = classFlag?.slice('--class='.length);
-const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates' && arg !== radiusFlag && arg !== seedFlag && arg !== classFlag);
+const biomeFlag = args.find(arg => /^--biome=(temperate|mountain|desert|snow|enchanted-forest)$/.test(arg));
+const targetBiome = biomeFlag?.slice('--biome='.length);
+const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates' && arg !== radiusFlag && arg !== seedFlag && arg !== classFlag && arg !== biomeFlag);
 const connectedGalleries = profile === '--connected-galleries';
 const generatedDungeon = profile === '--generated-dungeon';
 const currentAlpha = profile === '--current-alpha';
 const extendedDungeon = profile === '--extended-dungeon';
 assert.ok(args.length === new Set(args).size && !extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon || currentAlpha),
-  'Use --connected-galleries for v45, --generated-dungeon for v47, --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates or --radius=N. For v55, --seed=N surveys one previously admitted seed. Use --class=city|town|village to survey the matching regional class.');
+  'Use --connected-galleries for v45, --generated-dungeon for v47, --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates or --radius=N. For v55, --seed=N surveys one previously admitted seed. Use --class=city|town|village and --biome=mountain to restrict the terrain survey.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
   generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
@@ -29,7 +31,7 @@ assert.ok(!seedFlag || currentAlpha && exactSeed === (exactSeed | 0), 'A v55 see
 const seeds = seedFlag ? [exactSeed] : currentAlpha ? [27070, 27193, 27206] :
   extendedDungeon ? [27070] : generatedDungeon ? [27051] :
   [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
-const biomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
+const biomes = targetBiome ? [targetBiome] : ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
 const kinds = targetClass ? [targetClass] : ['village', 'town', 'city'];
 const groups = new Map(biomes.flatMap(biome => kinds.map(kind => [`${biome}/${kind}`, []])));
 const includeMountainAlternates = currentAlpha || surveyAlternates;
@@ -44,10 +46,12 @@ const fields = seeds.map(seed => {
   let active = world, surveyed = 0;
   const sites = [];
   const windows = [];
-  if (targetClass) {
+  if (targetClass || targetBiome) {
     for (let rz = bounds.minZ; rz <= bounds.maxZ; rz++) {
       for (let rx = bounds.minX; rx <= bounds.maxX; rx++) {
-        if (settlementClassAtRegion(seed, rx, rz) === targetClass) windows.push({ minX: rx, maxX: rx, minZ: rz, maxZ: rz });
+        if ((!targetClass || settlementClassAtRegion(seed, rx, rz) === targetClass) &&
+          (!targetBiome || mayHaveSettlementBiome(seed, rx, rz, targetBiome, includeMountainAlternates)))
+          windows.push({ minX: rx, maxX: rx, minZ: rz, maxZ: rz });
       }
     }
   } else windows.push(bounds);
@@ -59,7 +63,7 @@ const fields = seeds.map(seed => {
       assert.ok(batch.ok && batch.surveyed > 0 && batch.surveyed <= 16);
       inWindow += batch.surveyed;
       assert.equal(batch.remaining, survey.total - inWindow);
-      sites.push(...batch.sites);
+      sites.push(...(targetBiome ? batch.sites.filter(site => site.biome === targetBiome) : batch.sites));
     }
     assert.equal(survey.read().surveyed, 0);
     surveyed += inWindow;
@@ -93,9 +97,9 @@ const fields = seeds.map(seed => {
 });
 const counts = Object.fromEntries([...groups].map(([group, sites]) => [group, sites.length]));
 const totals = Object.fromEntries(kinds.map(kind => [kind, biomes.reduce((total, biome) => total + counts[`${biome}/${kind}`], 0)]));
-if (!seedFlag && !targetClass) assert.ok(totals.village > totals.town && totals.town > totals.city);
+if (!seedFlag && !targetClass && !targetBiome) assert.ok(totals.village > totals.town && totals.town > totals.city);
 const belowTen = Object.fromEntries(Object.entries(counts).filter(([, count]) => count < 10));
-console.log(JSON.stringify({ generator, bounds, ...(targetClass ? { targetClass } : {}), seeds: fields, totals, counts, belowTen,
+console.log(JSON.stringify({ generator, bounds, ...(targetClass ? { targetClass } : {}), ...(targetBiome ? { targetBiome } : {}), seeds: fields, totals, counts, belowTen,
   firstWitnesses: Object.fromEntries([...groups].map(([group, sites]) => [group, sites.slice(0, 10)])),
   ...(includeMountainAlternates ? { evidenceKind: 'native-site-shortlist', includeMountainAlternates } : {}),
   sourceRevocationVerified: true, savePreserved: true }, null, 2));

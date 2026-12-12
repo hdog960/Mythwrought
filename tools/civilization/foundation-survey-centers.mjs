@@ -1,10 +1,12 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 
 // Shortlist contact areas. The placement planner still reads every bearing and clearance cell.
-export function rankFoundationCenters(world, site, contract, plotSamples = new Map()) {
+export function rankFoundationCenters(world, site, contract, plotSamples = new Map(), {
+  reach = site.radius * 5, isReserved = () => false, separation = 0,
+} = {}) {
   const [width, , depth] = contract.dimensions;
   const [cx, cy, cz] = site.center;
-  const reach = site.radius * 5, stride = 16;
+  const stride = 16;
   const ranked = [];
   const sample = (x, z) => {
     const key = x + ',' + z;
@@ -27,10 +29,12 @@ export function rankFoundationCenters(world, site, contract, plotSamples = new M
   for (let dz = -reach; dz <= reach; dz += stride) {
     for (let dx = -reach; dx <= reach; dx += stride) {
       const x = cx + dx, z = cz + dz;
+      if (isReserved(x, z)) continue;
       const center = sample(x, z);
       if (!center || center.water) continue;
       let relief = Infinity;
       for (const contacts of shapes) {
+        if (contacts.some(([a, b]) => isReserved(x + a, z + b))) continue;
         const bearing = [center, ...contacts.map(([a, b]) => sample(x + a, z + b))];
         if (!bearing.every(point => point && !point.water)) continue;
         const heights = bearing.map(point => point.topY);
@@ -39,5 +43,10 @@ export function rankFoundationCenters(world, site, contract, plotSamples = new M
       if (Number.isFinite(relief)) ranked.push({ center: [x, cy, z], relief, distance: Math.abs(dx) + Math.abs(dz) });
     }
   }
-  return ranked.sort((a, b) => a.relief - b.relief || a.distance - b.distance).slice(0, 8).map(row => row.center);
+  const centers = [];
+  for (const { center } of ranked.sort((a, b) => a.relief - b.relief || a.distance - b.distance)) {
+    if (centers.every(([x, , z]) => Math.abs(x - center[0]) + Math.abs(z - center[2]) >= separation)) centers.push(center);
+    if (centers.length === 8) break;
+  }
+  return centers;
 }

@@ -331,8 +331,8 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine || nativeHouse) || process.argv.includes('--placement-identities');
 const surveyedTouch = process.argv.includes('--surveyed-touch');
-assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
-  'The touch movement fixture requires a typed surveyed city.');
+assert.ok(!surveyedTouch || (surveyedNaturalCity || surveyedGeneratedSnow) && placementIdentities,
+  'The touch movement fixture requires a typed surveyed city or generated Snow village.');
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityStreetGuard = process.argv.includes('--desert-city-street-guard');
@@ -1753,7 +1753,7 @@ try {
   const openApp = async (route = app) => {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(route, { waitUntil: 'domcontentloaded' });
+    await page.goto(route, { waitUntil: 'domcontentloaded', ...(surveyedTouch ? { timeout: 90000 } : {}) });
     return page;
   };
   const expectHost = (page, status) => page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status,
@@ -4709,6 +4709,7 @@ try {
     console.log(JSON.stringify({ release,
       chromium: browser.version(), ...identity, placementSha256: sha256, placementReceiptRevision: primaryReceipt.revision,
       entrances: entrances.map(({ id, anchor }) => ({ id, anchor })), exactColdWorld: true,
+      ...(surveyedTouch ? { movementControl: 'touch', physicalDevice: false } : {}),
       ...(surveyedRoad ? { road: surveyedRoad } : {}), ...(surveyedOasis ? { oasis: surveyedOasis } : {}),
       ...(destruction ? { destruction } : {}), ...(cinnabar ? { cinnabar } : {}),
       ...(townIdentity ? { townIdentity } : {}),
