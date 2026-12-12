@@ -1,0 +1,192 @@
+{
+  "builderCommit": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "canonicalId": "r1:house:temperate:medium:016",
+  "sourceVersion": "d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859",
+  "fixture": {
+    "evidence": "qualification/temperate-medium-dwellings-native.json",
+    "evidenceSha256": "e82874d296a35878a7f6dcf6da75c2b7b4db6b598be96976a0cfd25b84c18dea",
+    "snapshotSha256": "33211372dc64e5983dc65ee143fcdd616e59a9bfef2c27e1c9bc36f05f0d7215"
+  },
+  "seed": 27070,
+  "generator": "mythwrought-world-ascension-v55",
+  "site": "civ:surface-v1:27070:-4:-2",
+  "origin": [
+    -2631,
+    11,
+    -1164
+  ],
+  "sitesTried": [
+    {
+      "site": "civ:surface-v1:27070:-4:-2",
+      "attempts": 1015,
+      "refusals": {
+        "plot-surface": 924,
+        "foundation-depth": 90
+      },
+      "centers": [
+        [
+          -2712,
+          7,
+          -1196
+        ],
+        [
+          -2632,
+          7,
+          -1180
+        ],
+        [
+          -2616,
+          7,
+          -1180
+        ],
+        [
+          -2584,
+          7,
+          -1180
+        ],
+        [
+          -2616,
+          7,
+          -1148
+        ],
+        [
+          -2632,
+          7,
+          -1132
+        ],
+        [
+          -2696,
+          7,
+          -1164
+        ],
+        [
+          -2680,
+          7,
+          -1148
+        ]
+      ]
+    }
+  ],
+  "witness": {
+    "site": {
+      "id": "civ:surface-v1:27070:-4:-2",
+      "classification": "village",
+      "biome": "temperate",
+      "center": [
+        -2632,
+        7,
+        -1212
+      ],
+      "radius": 16,
+      "minY": 4,
+      "maxY": 9,
+      "bearingSamples": 22,
+      "surfaceMaterials": [
+        1
+      ],
+      "waterSamples": 0
+    },
+    "ok": true,
+    "canonicalId": "r1:house:temperate:medium:016",
+    "sourceVersion": "d17ee7cac759a3bb70d804be80bb1895b0f729a4f382e59db56830cfd341f859",
+    "origin": [
+      -2631,
+      11,
+      -1164
+    ],
+    "turns": 0,
+    "bounds": {
+      "min": [
+        -2632,
+        11,
+        -1165
+      ],
+      "max": [
+        -2599,
+        23,
+        -1118
+      ]
+    },
+    "foundationCells": 1399,
+    "entrances": [
+      {
+        "at": [
+          -2623,
+          12,
+          -1163
+        ],
+        "facing": "north",
+        "road": true
+      }
+    ],
+    "foundationColumns": 869,
+    "approaches": [
+      [
+        [
+          -2623,
+          11,
+          -1165
+        ],
+        [
+          -2623,
+          11,
+          -1166
+        ],
+        [
+          -2623,
+          11,
+          -1167
+        ],
+        [
+          -2623,
+          11,
+          -1168
+        ],
+        [
+          -2623,
+          10,
+          -1169
+        ]
+      ]
+    ]
+  },
+  "protection": {
+    "playerBlock": [
+      -2631,
+      22,
+      -1164
+    ],
+    "originalPlotRefused": true,
+    "editPreserved": true
+  },
+  "stageSha256": "a5f3fd80fbea443cd62b9d6bcbe0c97ade4ac0c505114c30897bbcac21dd7edc",
+  "replay": {
+    "schema": 1,
+    "baseEdits": 7736,
+    "pack2Cells": 26,
+    "manual14Cells": 17,
+    "pack5Instances": 2,
+    "pack5ReplaySource": "journal",
+    "walkableCellsChecked": 669,
+    "doorPairsChecked": 10,
+    "exteriorWalk": {
+      "frames": 95,
+      "stepUps": 2,
+      "from": [
+        -2622.4,
+        10,
+        -1168.5
+      ],
+      "to": [
+        -2622.4,
+        12.0007802734375,
+        -1161.9854166666662
+      ]
+    },
+    "snapshotSha256": "13d45df6381dcf7cc47f22ead68d0ed5b2a2b5b96cab12a0eb8095f1eb192904",
+    "exactLeasedWrite": true
+  },
+  "productionAdmitted": false,
+  "worldSaveChanged": false
+}

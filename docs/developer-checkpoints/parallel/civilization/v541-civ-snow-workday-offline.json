@@ -1,0 +1,90 @@
+{
+  "release": "20261212-lattice-groundcover-rc1",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "site": "civ:surface-v1:27193:-8:-5",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "confirmations": [
+    "CREATE NEW ALPHA PREVIEW WORLD for unused seed 27193? Existing worlds stay intact."
+  ],
+  "reviewedStageBytes": true,
+  "buildings": 6,
+  "pavingCells": 552,
+  "pavingSample": [
+    -5868,
+    5,
+    -3462
+  ],
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "dungeon": {
+    "id": "fd:v1:27193:0:0",
+    "graph": "fd1:f264a80017c0f541",
+    "entrance": [
+      507,
+      -158,
+      127
+    ],
+    "hub": [
+      537,
+      -158,
+      127
+    ],
+    "socket": [
+      496,
+      -158,
+      127
+    ],
+    "theme": "drowned-kingdom",
+    "architecture": 6,
+    "closedGates": 16
+  },
+  "services": {
+    "landmark": {
+      "id": "frostmug-hearth-27193--8--5",
+      "label": "Frostmug Hearth",
+      "point": [
+        -5857,
+        8,
+        -3429
+      ],
+      "floor": 4
+    },
+    "innkeeper": {
+      "id": "citizen:frostmug:27193:-8:-5:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-4",
+        "position": [
+          -5858.499342794711,
+          8,
+          -3427.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactOfflineWorkday": true
+  },
+  "historicalSaveExact": true,
+  "createdOfflineThroughStockSeedControl": true,
+  "startupTimings": [
+    {
+      "phase": "create the exact reviewed Snow village with the origin disconnected",
+      "seed": 27193,
+      "elapsedMs": 43925
+    },
+    {
+      "phase": "restore the original Frostmug workday offline",
+      "seed": 27193,
+      "elapsedMs": 15938
+    }
+  ]
+}
