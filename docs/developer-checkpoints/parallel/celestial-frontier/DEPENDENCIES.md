@@ -122,3 +122,11 @@ Bind `observeFrontierCavern` to the grounded Survival and resident-source gates 
 Open the optional `openArchipelagoForest` source under a pinned forest profile. Preserve the prior Needlewatch tree plans and all earlier source identities. Use the projected native dependent cells during ordinary tree harvest and the existing `planFrontierTreeRenewal` guard. Test resident original roots, leaf removal and offline edit replay before admitting the profile.
 
 Use the twelve terrain-backed `frontierEcosystems` and bounded `planArchipelagoFlora` patches for admission. The existing plant registry owns numeric blocks. Use `sampleArchipelagoFlora` to validate native geometry, including the original support, along with the selected patch plan to identify admitted cells. Map the confirmed symbolic material to the canonical inventory registry and consume the original harvest receipt when requesting `planArchipelagoPlantRenewal`. Verify ownership, timing, reload, occupancy refusal and settlement replay through Gathering. The source contributes original placement and renewal eligibility. Canonical owners settle and persist all action results.
+
+## CF-13 · Archipelago minerals and resource processing
+
+**Owner** UNI Gathering, Artifice and Navigation. **Status** Requested in the Frontier branch.
+
+Use `sampleArchipelagoMineral` and `observeArchipelagoMineral` on the selected original archipelago source. Each of the nine new seams binds its authored host geology, deposition band, seed roll, dry accessible surface and tool. The existing action owner must verify the original resident block, reject player substitutes, settle the registered material once and preserve the saved edit. Retain the prior three mineral candidates and compare the twelve authored mineral identities against the receiving catalog before assignment.
+
+Register `archipelagoMaterialBindings` and evaluate `archipelagoRecipes` with the earlier preview-reviewed Frontier recipes. Verify one eligible mineral and one plant through the ordinary inventory, processing and offline reopen path before enabling the rest. Admit the proposed scriber, graded sight and compass through the existing canonical tool and Navigation owners. Scope and owner evidence remain separate from the local preview count.

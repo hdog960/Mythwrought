@@ -42,13 +42,13 @@ export function sampleFrontierMineral(source,x,y,z){
   return directions.some(([dx,dy,dz])=>source.get(x+dx,y+dy,z+dz)===BLOCK.AIR)?deposit:null;
 }
 
-export function observeFrontierMineral({source,world,player,eye,direction,isResident,creative,tool}){
+export function observeFrontierMineral({source,world,player,eye,direction,isResident,creative,tool,sample=sampleFrontierMineral}){
   if(creative!==false||!player?.onGround||
      !collides(world,player.x,player.feet-.025,player.z))return null;
   const hit=raycast(world,eye,direction,6);
   if(!hit?.hit)return null;
   const cell=hit.hit,key=worldKey(...cell);
-  const deposit=sampleFrontierMineral(source,...cell);
+  const deposit=sample(source,...cell);
   if(!deposit||tool!==deposit.requiredTool||!isResident(...cell)||
      world.get(...cell)!==source.get(...cell)||world.edits?.has(key)||world.pack2Cells?.has(key)||
      world.pack3Runtime?.get?.(cell)||world.manual14Layer?.get?.(cell)||world.pack5Layer?.cell?.(cell))return null;
