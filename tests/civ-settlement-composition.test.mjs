@@ -41,6 +41,28 @@ test('a bounded procedural offer allocates essential functions before residentia
   assert.deepEqual(offer.missingFunctions(selected.slice(0, 2)), ['rural-production', 'local-service']);
 });
 
+test('a crowded role keeps a place for another building category within the same probe limit', () => {
+  const small = catalogFor(['house', 'house', 'house', 'house', 'bakery', 'tavern', 'greenhouse',
+    ...Array(96).fill('farm-barn')]).query();
+  const medium = catalogFor(Array(8).fill('farm-barn'), site, 'medium').query();
+  const entries = [...small, ...medium];
+  const catalog = { query: () => entries, get: id => entries.find(entry => entry.canonicalId === id),
+    planPlacement() {} };
+  const offer = openSettlementCatalogOffer({ catalog, site, requireFunctionalComposition: true,
+    isGeographicallyEligible: () => true });
+  assert.ok(offer.ok);
+  const selected = [offer.candidates(0, [], 1)[0].canonicalId];
+  const full = offer.candidates(1, selected);
+  assert.ok(full.findIndex(entry => entry.category === 'greenhouse') >= 16);
+  const bounded = offer.candidates(1, selected, 16);
+  assert.equal(bounded.length, 16);
+  assert.equal(new Set(bounded).size, 16);
+  assert.equal(bounded[0], full[0]);
+  assert.ok(bounded.some(entry => entry.category === 'greenhouse'));
+  assert.deepEqual(new Set(bounded.map(entry => entry.size)), new Set(['small', 'medium']));
+  assert.deepEqual(offer.candidates(1, selected, 16), bounded);
+});
+
 test('towns offer lodging and specialized trade while cities reserve education and government', () => {
   const town = { id: 'civ:surface-v1:180:3:3', biome: 'desert', classification: 'town' };
   const city = { id: 'civ:surface-v1:2026:-3:-2', biome: 'temperate', classification: 'city' };

@@ -110,16 +110,38 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
       weightedSize(fallbackWeights, roll(id, slot, 'available-size', total));
     const order = [first, ...availableSizes.filter(size => size !== first)];
     const considered = order.slice(0, limit);
+    const starts = new Map(order.map(size => [size, roll(id, slot, size, available.get(size).length)]));
     let remaining = limit;
-    return considered.flatMap((size, index) => {
+    const choices = considered.flatMap((size, index) => {
       const bucket = available.get(size);
-      const start = roll(id, slot, size, bucket.length);
       // Preserve the preferred size's first choices while keeping at least
       // one attempt for each later eligible size when the budget permits it.
       const attempts = Math.min(bucket.length, remaining - (considered.length - index - 1));
       remaining -= attempts;
-      return Array.from({ length: attempts }, (_, offset) => bucket[(start + offset) % bucket.length]);
+      return Array.from({ length: attempts }, (_, offset) => bucket[(starts.get(size) + offset) % bucket.length]);
     });
+    if (!required || choices.length < 2 || limit === Infinity) return choices;
+
+    // Several categories may satisfy a required role. Give each a chance
+    // to fit before spending the entire limit on variants of one category.
+    const represented = new Set(choices.map(entry => entry.category));
+    const missingCategories = new Set(order.flatMap(size => available.get(size)
+      .map(entry => entry.category)).filter(category => !represented.has(category)));
+    for (const size of order) {
+      if (!missingCategories.size) break;
+      const bucket = available.get(size), start = starts.get(size);
+      for (let offset = 0; offset < bucket.length && missingCategories.size; offset++) {
+        const candidate = bucket[(start + offset) % bucket.length];
+        if (!missingCategories.has(candidate.category)) continue;
+        const replacement = choices.findLastIndex((entry, index) =>
+          choices.findIndex(other => other.category === entry.category) < index &&
+          (entry.size === size || choices.some((other, otherIndex) => otherIndex !== index && other.size === entry.size)));
+        if (replacement < 0) continue;
+        choices[replacement] = candidate;
+        missingCategories.delete(candidate.category);
+      }
+    }
+    return choices;
   }
 
   function plan(candidate, { origin, turns } = {}, terrain) {
