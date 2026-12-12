@@ -120,16 +120,20 @@ function readMountainAlternate(world, regionX, regionZ) {
 function readSettlementSite(world, seed, regionX, regionZ, classification, x, z) {
   const { radius, relief } = siteLimits[classification];
   const biome = settlementBiomeAt(x, z, seed);
-  const center = readSettlementBearingColumn(world, x, z);
-  if (!center || center.water) return null;
-
   const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
-  const samples = [];
+  const positions = [];
   for (const dz of offsets) for (const dx of offsets) {
     const sx = x + dx, sz = z + dz;
     if (settlementBiomeAt(sx, sz, seed) !== biome) return null;
-    const column = dx === 0 && dz === 0 ? center : readSettlementBearingColumn(world, sx, sz);
-    if (column) samples.push({ x: sx, z: sz, ...column });
+    positions.push([sx, sz]);
+  }
+
+  const center = readSettlementBearingColumn(world, x, z);
+  if (!center || center.water) return null;
+  const samples = [];
+  for (const [sx, sz] of positions) {
+    const column = sx === x && sz === z ? center : readSettlementBearingColumn(world, sx, sz);
+    if (column) samples.push(column);
   }
   const bearing = samples.filter(column => !column.water);
   if (bearing.length < 19) return null;

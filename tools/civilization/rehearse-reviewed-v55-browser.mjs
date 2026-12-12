@@ -12,8 +12,10 @@ const offline = flags.includes('--offline');
 const services = flags.includes('--services');
 const snow = flags.includes('--snow');
 const streaming = flags.includes('--streaming');
-assert.ok(checkout && stagePath && flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming),
-  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, or --streaming for paved traversal.');
+const shelter = flags.includes('--shelter');
+assert.ok(checkout && stagePath && (!shelter || snow) &&
+  flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming) + Number(shelter),
+  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, --streaming for paved traversal, or --shelter with --snow.');
 const root = resolve(checkout);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { openVillagePlacementStage } = await import(pathToFileURL(resolve(root, 'src/civilization/placement-stage.mjs')));
@@ -188,6 +190,54 @@ async function rehearseFrostmug(placement) {
   return { landmark, saved, restored, exactColdWorkday: true };
 }
 
+async function rehearseIcetrail() {
+  const stable = review.selection.find(({ canonicalId }) => canonicalId === 'r1:stable:snow:small:004');
+  assert.ok(stable?.turns === 0);
+  const [x, y, z] = stable.origin;
+  const start = [x + 15, y + 1, z + 6];
+  const putPlayerInPen = () => page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), start);
+  const pinAim = position => page.evaluate(([x, y, z]) =>
+    window.__mythwroughtTest.aimAtStagedPoint(x, y + .65, z), position);
+  const openCreatureMenu = async () => {
+    await page.locator('#menu').tap();
+    if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
+    await page.locator('#mobStatus').waitFor({state: 'visible'});
+  };
+  const readStatus = async () => {
+    await page.locator('#mobStatus').tap();
+    return page.locator('#mobInfo').textContent();
+  };
+  const label = 'Cow sheltered at Icetrail Hollow Windbreak Stable';
+  await putPlayerInPen();
+  await pinAim([x + 15.5, y + 1, z + 5.5]);
+  await wait(() => {
+    const status = window.__mythwroughtTest.mobAcceptanceSnapshot();
+    return status.counts && status.scene && !status.readonly && document.querySelector('#scene').dataset.mobWriter === 'active';
+  });
+  const cow = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('cow', { freeze: false }));
+  assert.deepEqual(cow.position.map(Math.floor), [x + 15, y + 1, z + 5]);
+  await openCreatureMenu();
+  assert.ok(!(await readStatus()).includes(label));
+  await page.locator('#mobInteract').tap();
+  assert.equal(await page.locator('#mobInfo').textContent(), 'Cow tamed');
+  await pinAim(cow.position);
+  await page.locator('#mobStay').tap();
+  const sheltered = await readStatus();
+  assert.ok(sheltered.includes(label), sheltered);
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  const reload = await page.reload({ waitUntil: 'domcontentloaded' });
+  if (offline) assert.equal(reload.fromServiceWorker(), true);
+  await waitGame();
+  await putPlayerInPen();
+  const restored = await wait(id => window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked, cow.entityId).then(handle => handle.jsonValue());
+  await pinAim(restored.position);
+  await openCreatureMenu();
+  const cold = await readStatus();
+  assert.ok(cold.includes(label), cold);
+  return { stable, cow, restored: { id: restored.id, position: restored.position }, coldShelterVerified: true, untamedShelterRefused: true };
+}
+
 try {
   await page.addInitScript(({ selection, key, bytes }) => {
     if (localStorage.getItem(selection) === null) {
@@ -238,6 +288,7 @@ try {
   }
   if (services) report.services = await (snow ? rehearseFrostmug : rehearseServices)(opened.receipts.placement);
   if (streaming) report.streaming = await measurePavedRoad(page, staged.road);
+  if (shelter) report.shelter = await rehearseIcetrail();
   assert.deepEqual(await readVillage(), opened);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), historical.key), historical.bytes);
   assert.deepEqual(report.errors, []);

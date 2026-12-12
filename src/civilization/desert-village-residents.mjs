@@ -39,6 +39,7 @@ export async function openReviewedDesertVillageResidents({ indexedDB, storage, g
     return openWorkplaceCitizen({ indexedDB, storage, scope: residentScope, placement: { scope, digest },
       placementReceipt: placement, reference: placementReference, isCurrent: atOriginalBed,
       registryGeneration: id, workplace: id, displayName: 'Desert Village Resident', appearance: 'aw:seed-trader', biome: 'desert',
+      continueUnloaded: true,
       assignment: { id, occupation: 'resident', home, bed, room, placement: digest },
       shifts: [route.toReversed().slice(1), route.slice(1)],
       intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] } });

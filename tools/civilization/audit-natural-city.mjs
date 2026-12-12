@@ -10,7 +10,7 @@ import { openVillagePlacementStage } from '../../src/civilization/placement-stag
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
 import { hearthPlotReservation, surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
@@ -20,6 +20,7 @@ import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTrad
 
 const [builder, region, ...flags] = process.argv.slice(2);
 const [seed, regionX, regionZ] = (region ?? '').split(',').map(Number);
+const generator = flags.includes('--current-alpha') ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const poseFlag = flags.find(flag => flag.startsWith('--poses='));
 const priorFlag = flags.find(flag => flag.startsWith('--after-paving='));
@@ -61,14 +62,14 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease', '--reserve-homes'].includes(flag) ||
+  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease', '--reserve-homes'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag, scoutCentersFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const [{ builderHead, inherited, eager, createBuildingCatalog, ledger, sources }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
+const [{ builderHead, inherited, eager, createBuildingCatalog, ledger, sources, readSourceBlob }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution }] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'),
@@ -247,7 +248,7 @@ for (const item of candidates) {
   const trade = Array.isArray(blueprint.voxels);
   let overlay, placement;
   if (trade) {
-    const raw = await readFile(resolve(builder, 'docs/building-pool/unified', fixture.testedSite.evidence));
+    const raw = readSourceBlob('docs/building-pool/unified/' + fixture.testedSite.evidence);
     assert.equal(sha(raw), fixture.testedSite.evidenceSha256);
     const native = JSON.parse(raw).rows.find(row => row.canonicalId === id);
     const expected = native.replay.navigation?.reachedPositions;

@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
@@ -440,6 +440,8 @@ assert.ok(!oasisRedwash || placementIdentities && (surveyedVillage?.layout === '
 const surveyedSunshale = surveyedTownLife || oasisSunshale;
 const surveyedRedwash = surveyedTownLife || oasisRedwash;
 const surveyedVillageResidents = process.argv.includes('--surveyed-village-residents');
+const surveyedUnloadedResidents = process.argv.includes('--surveyed-unloaded-residents');
+assert.ok(!surveyedUnloadedResidents || surveyedVillageResidents, 'Unloaded residence evidence requires the original v55 resident fixture');
 assert.ok(!surveyedVillageResidents || surveyedGeneratedVillage && placementIdentities,
   'Village population requires the exact generated desert village placement and paving.');
 const cityProfile = currentAlphaCity ? 'v45' : alphaCity ? 'v43' : 'v41';
@@ -489,11 +491,16 @@ const secondTown = secondTownArg ? JSON.parse(await readFile(secondTownArg.slice
 const desertTownArg = process.argv.find(arg => arg.startsWith('--desert-town='));
 const mountainTownArg = process.argv.find(arg => arg.startsWith('--mountain-town='));
 const mountainTownEvidencePath = process.argv.find(arg => arg.startsWith('--mountain-town-evidence='))?.slice('--mountain-town-evidence='.length);
+const exactTownEvidencePath = process.argv.find(arg => arg.startsWith('--natural-town-evidence='))?.slice('--natural-town-evidence='.length);
 assert.ok(!mountainTownEvidencePath || mountainTownArg, 'Mountain evidence requires a matching Mountain town fixture');
 const temperateJewelerArg = process.argv.find(arg => arg.startsWith('--temperate-jeweler-town='));
 assert.ok([desertTownArg, mountainTownArg, temperateJewelerArg].filter(Boolean).length <= 1, 'Choose one natural town fixture');
 const naturalTownArg = desertTownArg ?? mountainTownArg ?? temperateJewelerArg;
-const naturalTown = naturalTownArg ? JSON.parse(await readFile(naturalTownArg.slice(naturalTownArg.indexOf('=') + 1), 'utf8')) : null;
+assert.ok(!exactTownEvidencePath || naturalTownArg && !mountainTownEvidencePath, 'Exact town evidence requires one matching town fixture');
+const naturalTownEvidencePath = exactTownEvidencePath ?? mountainTownEvidencePath;
+const naturalTownPath = naturalTownArg?.slice(naturalTownArg.indexOf('=') + 1);
+const naturalTownBytes = naturalTownPath ? await readFile(naturalTownPath) : null;
+const naturalTown = naturalTownBytes ? JSON.parse(naturalTownPath.endsWith('.gz') ? gunzipSync(naturalTownBytes) : naturalTownBytes) : null;
 const generatedResidences = process.argv.includes('--generated-residences');
 const supportedResidences = Boolean(temperateJewelerArg) || process.argv.includes('--supported-residences');
 const retainServicePlacement = Boolean(temperateJewelerArg) || process.argv.includes('--service-placement-outcome');
@@ -517,7 +524,7 @@ if (networkRoadRecord) naturalTownEvidenceName = 'civ-v45-seed42-town-road-netwo
 if (mountainTownArg) naturalTownEvidenceName = 'civ-v45-mountain-foothill-town-native.json';
 if (temperateJewelerArg) naturalTownEvidenceName = networkRoadRecord ?
   'civ-v45-temperate-jeweler-town-network-native.json' : 'civ-v45-temperate-jeweler-town-native.json';
-const naturalTownEvidence = naturalTown ? JSON.parse(await readFile(mountainTownEvidencePath ?? resolve(root,
+const naturalTownEvidence = naturalTown ? JSON.parse(await readFile(naturalTownEvidencePath ?? resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04', naturalTownEvidenceName), 'utf8')) : null;
 const v39Arg = process.argv.find(arg => arg.startsWith('--v39-village='));
 const v39Village = v39Arg ? JSON.parse(await readFile(v39Arg.slice('--v39-village='.length), 'utf8')) : null;
@@ -628,9 +635,10 @@ if (surveyedGeneratedVillage || surveyedGeneratedSnow) {
   assert.deepEqual(identity, surveyedEvidence.scope);
 } else if (nativeHouse) {
   assert.equal(identity.generator, nativeHouseEvidence.generator);
-} else if (mountainTownEvidencePath) {
+} else if (naturalTownEvidencePath) {
   assert.equal(identity.seed, naturalTownEvidence.seed);
   assert.equal(identity.generator, naturalTownEvidence.generator);
+  if (exactTownEvidencePath) assert.equal(identity.site, naturalTownEvidence.site);
 } else if (naturalTown || singlePlotEvidence || surveyedEvidence) {
   assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
 }
@@ -1736,7 +1744,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || nativeHouse || mountainTownEvidencePath ?
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || nativeHouse || naturalTownEvidencePath ?
       WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -3095,13 +3103,48 @@ try {
     const awake = await page.evaluate(() => window.__mythwroughtTest.mobStatus().counts.awake);
     assert.ok(awake > 0 && awake <= DEFAULT_ACTIVE_MOBS);
 
+    const readSavedWorkday = () => setup.evaluate(id => window.fixture.readDesertResidentWorkday(id), id);
+    if (surveyedUnloadedResidents) {
+      const observed = target => target.waitForFunction(id => {
+        const row = window.__mythwroughtTest.desertCityResidents?.().find(row => row.id === id);
+        return row?.distant && !row.actor ? row : null;
+      }, id, { timeout: 60000 }).then(handle => handle.jsonValue());
+      await page.evaluate(([x, , z]) => window.__mythwroughtTest.teleport(Math.floor(x) + 224, Math.floor(z)), home);
+      const left = await observed(page);
+      const advanced = await page.waitForFunction(({ id, previous }) => {
+        const row = window.__mythwroughtTest.desertCityResidents?.().find(row => row.id === id);
+        const current = row?.distant?.position;
+        return current && Math.hypot(current[0] - previous[0], current[2] - previous[2]) >= 1 ? row : null;
+      }, { id, previous: left.distant.position }, { timeout: 60000 }).then(handle => handle.jsonValue());
+      await page.locator('#menu').tap();
+      const saved = await observed(page);
+      await page.locator('#advancedMenu summary').tap();
+      await page.locator('#save').tap({ timeout: 65000 });
+      assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+      const bytes = await readSavedWorkday();
+      assert.deepEqual(JSON.parse(JSON.parse(bytes).payload).movement.position, saved.distant.position);
+      await page.close();
+      const reopened = await openApp();
+      await expectHost(reopened, 'active');
+      const restoredDistant = await observed(reopened);
+      assert.equal(restoredDistant.restored, true);
+      assert.equal(await readSavedWorkday(), bytes);
+      await visit(reopened);
+      const returned = await reopened.waitForFunction(id => {
+        const row = window.__mythwroughtTest.desertCityResidents?.().find(row => row.id === id);
+        return row?.actor?.grounded && !row.distant ? row : null;
+      }, id, { timeout: 60000 }).then(handle => handle.jsonValue());
+      assert.equal(returned.registrationRevision, 1);
+      assert.equal(returned.placementRevision, 1);
+      assert.deepEqual((await read(reopened)).map(row => row.id).sort(), ids.toSorted());
+      return { reopened, proof: { registered, awake, moving, left, advanced, saved, restoredDistant, returned, exactColdWorkday: true } };
+    }
     await page.locator('#menu').tap();
     const saved = (await read(page)).find(row => row.id === id);
     assert.ok(saved?.actor?.grounded);
     await page.locator('#advancedMenu summary').tap();
     await page.locator('#save').tap({ timeout: 65000 });
     assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
-    const readSavedWorkday = () => setup.evaluate(id => window.fixture.readDesertResidentWorkday(id), id);
     const savedWorkday = await readSavedWorkday();
     assert.deepEqual(JSON.parse(JSON.parse(savedWorkday).payload).movement.position, saved.actor.position);
     await page.close();

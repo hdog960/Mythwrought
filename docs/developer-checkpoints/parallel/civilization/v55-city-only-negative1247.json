@@ -1,0 +1,69 @@
+{
+  "generator": "mythwrought-world-ascension-v55",
+  "bounds": {
+    "minX": -4,
+    "maxX": 4,
+    "minZ": -4,
+    "maxZ": 4
+  },
+  "targetClass": "city",
+  "seeds": [
+    {
+      "seed": -1247,
+      "surveyed": 5,
+      "sites": 2
+    }
+  ],
+  "totals": {
+    "city": 2
+  },
+  "counts": {
+    "temperate/city": 1,
+    "mountain/city": 0,
+    "desert/city": 0,
+    "snow/city": 1,
+    "enchanted-forest/city": 0
+  },
+  "belowTen": {
+    "temperate/city": 1,
+    "mountain/city": 0,
+    "desert/city": 0,
+    "snow/city": 1,
+    "enchanted-forest/city": 0
+  },
+  "firstWitnesses": {
+    "temperate/city": [
+      {
+        "id": "civ:surface-v1:-1247:-1:-4",
+        "center": [
+          -454,
+          11,
+          -2691
+        ],
+        "minY": 3,
+        "maxY": 10,
+        "waterSamples": 0
+      }
+    ],
+    "mountain/city": [],
+    "desert/city": [],
+    "snow/city": [
+      {
+        "id": "civ:surface-v1:-1247:-1:-2",
+        "center": [
+          -390,
+          9,
+          -1111
+        ],
+        "minY": 3,
+        "maxY": 11,
+        "waterSamples": 0
+      }
+    ],
+    "enchanted-forest/city": []
+  },
+  "evidenceKind": "native-site-shortlist",
+  "includeMountainAlternates": true,
+  "sourceRevocationVerified": true,
+  "savePreserved": true
+}
