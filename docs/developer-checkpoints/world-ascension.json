@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "e4cbdf048ecd50d8daf9446131779cd0def7e53d",
+  "head": "fdf54fc96f62e3b0a216c04852b41e699d140f3a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Celestial Frontier Gleamstep Ravine native geometry and v54 admission",
+  "phase": "Celestial Frontier Gleamstep Ravine discovery and installed observation recovery",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Added a source-cleared aerial fault valley with folded and terraced ridges in the fresh local v54 profile. Retained original Windcut, inherited underground and earlier world identities. Native verified both traversal directions, exact occupied sections, meshing limits and edit recovery. Stock Chromium created seed 27206 using the regular seed control, drew both ridges and walked the valley floor in Survival from a test setup position.",
-  "blocker": "Full Alpha scope, the final integrated physical iPhone test and the exact-head production release gate remain open. The creator has accepted the private renderer.",
-  "remaining": "Add normal discovery and physical access for the ravine, expand the remaining Celestial Frontier, CIV and regional Alpha scope, then qualify the exact integrated release.",
-  "next": "Register the Gleamstep Ravine in the existing exploration map after an actual native Survival discovery. Preserve legacy markers and persistence. Find a qualified natural approach to the ravine using the original motion owner.",
+  "done": "The regular map now records Gleamstep Ravine through its existing observations owner. Grounded Survival must witness the native fault and both original ridges in resident terrain. Stock Chromium used real movement from a local test setup, found the landmark in the normal map and recovered it from the installed app offline. Earlier save bytes and the Windcut marker schema are preserved.",
+  "blocker": "The creator accepted the private floating-island renderer. Full Alpha scope, another integrated iPhone Home Screen check and exact-head release remain open.",
+  "remaining": "Qualify access to the ravine from ordinary ground and advance other unfinished Celestial Frontier, regional, and CIV requirements.",
+  "next": "Connect the two ravine mouths to original Frostbound surfaces in seed 27206 with reversible updrafts using the existing Survival motion owner. Qualify a north-to-south and south-to-north ground-to-ground route.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Four focused native geometry and save checks passed.",
-    "Stock Chromium admitted v54, crossed the original ravine floor and preserved a legacy save.",
-    "All 992 release-pinned cache assets verified."
+    "Native rejected the ravine observation for an earlier profile, airborne witness, unloaded ridge and modified rock. Fifteen original navigation catalog tests passed.",
+    "Installed Chromium reopened the discovered landmark offline and retained raw earlier save bytes.",
+    "992 release-pinned assets verified."
   ],
   "files": [
+    "src/exploration-map.mjs",
+    "src/navigation00/navigation-observation-catalog.mjs",
     "src/veilreach-expansion/gleamstep-ravine.mjs",
-    "src/veilreach-expansion/source.mjs",
-    "tests/veilreach-expansion-gleamstep.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v518-gleamstep-native.log",
-    "docs/developer-checkpoints/evidence/2026-12-11/v518-gleamstep-browser.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v519-gleamstep-discovery-browser.json"
   ],
   "recovery": [
-    "Run node --test tests/veilreach-expansion-gleamstep.test.mjs. The loopback stock witness is tests/veilreach-expansion-windcut-browser.mjs --gleamstep. The next task uses the existing exploration map and native terrain witness."
+    "Run node --test tests/veilreach-expansion-gleamstep.test.mjs tests/navigation00-observation-catalog.test.mjs and use tests/veilreach-expansion-windcut-browser.mjs --gleamstep --discover in stock Chromium. Use the existing Player controller for follow-up rather than creating a movement owner."
   ]
 }
