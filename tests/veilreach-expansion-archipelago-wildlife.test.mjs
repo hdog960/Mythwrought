@@ -9,15 +9,20 @@ import {createWorldQuery} from '../src/mobs/world-query.mjs';
 import {getSpecies} from '../src/mobs/species.mjs';
 import {spawnEligible} from '../src/mobs/ecology.mjs';
 import {archipelagoLayouts,openFrontierArchipelago} from '../src/veilreach-expansion/frontier-archipelago.mjs';
+import {frontierWildlife} from '../src/veilreach-expansion/frontier-wildlife.mjs';
 import {archipelagoWildlife,createArchipelagoWildlifeModels,findArchipelagoWildlifeSite} from '../src/veilreach-expansion/frontier-archipelago-wildlife.mjs';
 
 const soil={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 const seed=27206;
 const nativeStone=new Set([rock.gneiss,rock.slate,rock.scree]);
 
-test('twenty-four animals in twelve ecosystems have original models and supported native perches',()=>{
-  assert.equal(archipelagoWildlife.length,24);
+test('forty-five animals in twelve ecosystems have original models and supported native perches',()=>{
+  assert.equal(archipelagoWildlife.length,45);
   assert.equal(new Set(archipelagoWildlife.map(row=>row.ecosystem)).size,12);
+  assert.equal(frontierWildlife.length+archipelagoWildlife.length,48);
+  assert.ok(archipelagoWildlife.filter(row=>row.species.movement.capabilities.includes('fly')).length+1>=12);
+  for(const group of ['passive','hostile','territorial'])
+    assert.ok(archipelagoWildlife.filter(row=>row.temperament===group).length+1>=12,group);
   const models=createArchipelagoWildlifeModels(),silhouettes=new Set(),verified=new Set();
   for(const row of archipelagoWildlife){
     const {id,body,render}=row.species;
@@ -33,7 +38,7 @@ test('twenty-four animals in twelve ecosystems have original models and supporte
     if(render.animation==='winged')assert.ok(joints.has(-4)&&joints.has(4),id);
     silhouettes.add(JSON.stringify(geometry));
   }
-  assert.equal(silhouettes.size,24);
+  assert.equal(silhouettes.size,45);
   for(const {id} of archipelagoLayouts){
     if(verified.size===archipelagoWildlife.length)break;
     const source=openFrontierArchipelago(seed,soil,id);

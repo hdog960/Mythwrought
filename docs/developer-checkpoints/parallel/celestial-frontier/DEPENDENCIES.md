@@ -176,3 +176,9 @@ Only evaluate `proposeFrontierScenarioOutcome` with current-world authoritative 
 **Owner** UNI world profiles and Navigation. **Status** Requested in the Frontier branch.
 
 Apply the CF-11 admission contract to the fifteen `frontierCaverns` definitions. The twelve additional native cuts are versioned under their own candidate source identities. Preserve the first three cave identities and previously admitted Windcut and Gleamstep terrain. Confirm ordinary cave entry and exit, original floor and roof, an edited or unloaded refusal, and exact offline slot recovery in the chosen edition. The native traversal fixture covers the whole current cave catalog through the original movement and source contracts.
+
+## CF-20 · Complete authored Frontier wildlife catalog
+
+**Owner** UNI MOB, ecology, Gathering and Animation. **Status** Requested in the Frontier branch.
+
+The CF-16 host contract applies to the complete combined catalog of `frontierWildlife` and `archipelagoWildlife`. The 21 additional species exercise the same original supported-perch, health, native collision and animation interfaces. They add distinct diets, inactive windows and territory ranges. Validate each species against the canonical resident limits, actual movement in its original habitat, reward acquisition and offline recovery. The isolated species fixture exercised 45 stock engine bodies and their scoped locomotion without registering a new runtime authority.

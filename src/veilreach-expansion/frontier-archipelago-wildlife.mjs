@@ -2,6 +2,7 @@ import {model} from '../../mob-preview/models.mjs';
 import {BLOCK} from '../voxel.mjs';
 import {veilreachSeedRoll} from '../veilreach/generation.mjs';
 import {normalizeSpecies} from '../mobs/species.mjs';
+import {supplementalFrontierFauna} from './frontier-extra-wildlife.mjs';
 import {archipelagoEcosystemFor,archipelagoSiteDistance,readArchipelagoEcosystem} from './frontier-ecosystems.mjs';
 
 function inhabitant(slug,displayName,ecosystem,temperament,body,speed,mode,animation,biomes,social,active,band,
@@ -390,7 +391,8 @@ export const archipelagoWildlife=Object.freeze([
   inhabitant('astral-dusk-basin-cerat','Astral Dusk Basin Cerat','astral-bloom-sanctuaries','passive',[.32,.86],1.65,
     ['walk'],'quadruped',['alpine'],'herd',['dusk','night'],[.30,.74],18,0,
     ['veilreach:flora:nightwell-threadcup'],'basin-cerat-horn-sheath',
-    'Browses around the inner bowl in a loose herd when the center has cooled.',duskBasinCerat)
+    'Browses around the inner bowl in a loose herd when the center has cooled.',duskBasinCerat),
+  ...supplementalFrontierFauna.map(row=>inhabitant(...row))
 ]);
 
 export const createArchipelagoWildlifeModels=()=>new Map(archipelagoWildlife.map(row=>[row.species.id,model(row.shape)]));
