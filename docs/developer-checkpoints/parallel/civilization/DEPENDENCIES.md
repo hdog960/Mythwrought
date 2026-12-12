@@ -97,6 +97,7 @@ node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-ident
 node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-settlement-catalog-offer.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-city-actor-step.mjs CITY_STAGE ACTOR_STREET_REPORT
+node tools/civilization/audit-original-schoolhouse-workday.mjs BUILDER_CHECKOUT SCHOOLHOUSE_STAGE SCHOOLHOUSE_REPORT
 node tools/civilization/audit-craft-placement-budgets.mjs BUILDER_CHECKOUT desert 10
 node tools/civilization/audit-city-catalog-path.mjs BUILDER_CHECKOUT BOUNDED_TOWN_DIR --desert-town --lease --native-report=TOWN_REPORT --admission-report=TOWN_INTAKE --candidate-sheet=UNSIGNED_CANDIDATES
 node tools/civilization/audit-village-plot.mjs BUILDER_CHECKOUT --v55-seed=27206 --building=r1:house:desert:small:015 --rank-native-plots --replay --stage=HOUSE_STAGE

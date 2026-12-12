@@ -49,7 +49,8 @@ export function prepareOriginalDesertCivicHall(blueprint, sourceVersion, createP
   return { entries, materials: materials.filter(row => row.sourcePack === 4), contract, overlay };
 }
 
-export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay }, plan, doorCrossing) {
+export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay }, plan, doorCrossing,
+  { includeWaypoints = false } = {}) {
   const { at, playerAt } = housePositions(overlay, plan);
   const materialIds = new Map(materials.map(({ ref, numericId }) => [ref, numericId]));
   const fixtures = overlay.staticPlacements.filter(({ asset }) => materialIds.has(asset))
@@ -84,7 +85,9 @@ export function verifyOriginalInstitution(world, blueprint, { entries, materials
     const forward = traverseRetainedDescent(world, route.toReversed());
     const reverse = traverseRetainedDescent(world, route);
     assert.ok(forward.ok && reverse.ok, JSON.stringify({ kind, forward, reverse }));
-    return { kind, entranceToRoom: route.length, forward: forward.reached, reverse: reverse.reached };
+    const waypoints = includeWaypoints ? route.toReversed().map(({ x, feet, z }) => [x + .5, feet, z + .5]) : null;
+    return { kind, entranceToRoom: route.length, forward: forward.reached, reverse: reverse.reached,
+      ...(waypoints ? { waypoints } : {}) };
   });
   return { rooms, fixtures };
 }
