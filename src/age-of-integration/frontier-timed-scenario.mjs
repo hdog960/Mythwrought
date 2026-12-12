@@ -1,7 +1,8 @@
 import {SKY_DAY_MS} from '../world-clock.mjs';
 import {proposeFrontierScenarioOutcome} from '../veilreach-expansion/frontier-events.mjs';
 import {FRONTIER_SCENARIO_SEED,frontierScenarioForGenerator} from '../veilreach-expansion/frontier-scenario-profiles.mjs';
-import {observeExpeditionIsland} from '../veilreach-expansion/frontier-expedition-quests.mjs';
+import {observeExpeditionIsland,observeExpeditionRoom} from '../veilreach-expansion/frontier-expedition-quests.mjs';
+import {observeMountedFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
 import {mountedArchipelagoStructure,observeArchipelagoStructure} from '../veilreach-expansion/frontier-archipelago-structures.mjs';
 import {createFrontierSpanWitness} from './frontier-route-owner.mjs';
 import {openGameplayTransactions} from './gameplay-transactions.mjs';
@@ -10,19 +11,22 @@ export const frontierScenarioGeneration='adventure:frontier-scenarios';
 const actorId='player:veilreach';
 const openingKind='frontier-scenario-opened',endingKind='frontier-scenario-completed',expiryKind='frontier-scenario-expired';
 const visit='frontier-site-visited',structureKind='frontier-structure-observed',wildlifeKind='frontier-wildlife-observed';
+const cavernKind='frontier-cavern-observed',roomKind='dungeon-room-visited-verified';
+const puzzleKind='dungeon-puzzle-inspected-verified',relicKind='dungeon-reward-inspected-verified';
 const initial={opening:null,completed:null};
 const text=JSON.stringify;
 const validMoment=({committedMs,phaseMs})=>Number.isSafeInteger(committedMs)&&committedMs>=0&&
   Number.isFinite(phaseMs)&&phaseMs>=0&&phaseMs<SKY_DAY_MS;
 
 export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readPlayer,resident,
-  readPhase,readTime=Date.now,readSightings,readGathering,fauna}){
+  readPhase,readTime=Date.now,readSightings,readGathering,readDungeon,fauna}){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago,profile=base.upperSourceProfile;
   const profileId=base.generationProfile?.generator,edition=frontierScenarioForGenerator(profileId);
   if(base.seed!==FRONTIER_SCENARIO_SEED||!edition||archipelago?.id!==edition.layout||!profile||!isCurrent())return null;
   const {scenario}=edition;
   const {kind:goalKind,sourceRef:goal}=scenario.complete;
-  const source={archipelago,profile,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
+  const dungeon=base.celestialFrontierDungeon;
+  const source={archipelago,profile,dungeon,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
   const islandPoint=id=>{
     const island=archipelago.islands.find(row=>'veilreach:island:'+row.id===id);
     return island?[island.x,island.floor+1,island.z]:null;
@@ -33,8 +37,14 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
   const spans=route?.slice(1).map((next,index)=>createFrontierSpanWitness(world,route[index]+':'+next,resident));
   const masonry=goalKind===structureKind?mountedArchipelagoStructure(world):null;
   const creature=goalKind===wildlifeKind?fauna.find(owner=>owner.species.id===goal):null;
+  const cavern=goalKind===cavernKind?base.celestialFrontierCavern?.landmark:null;
+  const room=goalKind===roomKind?dungeon?.rooms.find(({id})=>dungeon.id+':'+id===goal):null;
+  const needsDungeon=goalKind===puzzleKind||goalKind===relicKind;
   if(!start||(goalKind===visit&&(!destination||!spans?.length||spans.some(witness=>!witness)))||
      (goalKind===structureKind&&masonry?.structure.id!==goal)||(goalKind===wildlifeKind&&!creature)||
+     (goalKind===cavernKind&&cavern?.id!==goal)||(goalKind===roomKind&&!room)||
+     (goalKind===puzzleKind&&dungeon?.puzzle.id!==goal)||(goalKind===relicKind&&dungeon?.reward.item!==goal)||
+     (needsDungeon&&typeof readDungeon!=='function')||
      (edition.gathering&&typeof readGathering!=='function'))return null;
   const scope={worldId:'world:'+base.seed,profileId,generation:frontierScenarioGeneration};
   const actorScope={...scope,actorId};
@@ -62,10 +72,26 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
       const {resourceId,revision,claim,takenAt}=proof;
       return {resourceId,revision,claim,takenAt};
     }
+    if(cavern)return text(proof)===text({id:goal,point:cavern.point})?proof:null;
+    if(room)return text(proof)===text({id:goal,point:room.point})?proof:null;
+    if(needsDungeon){
+      if(!Number.isSafeInteger(proof?.revision)||proof.revision<1||typeof proof.claim!=='string')return null;
+      const {revision,claim}=proof;
+      if(goalKind===puzzleKind){
+        const prefix=dungeon.puzzle.id+'/';
+        if(claim!==prefix+revision&&(dungeon.id!=='veilreach:cradle-refuge'||revision<2||claim!==prefix+(revision-1)))
+          return null;
+      }else if(claim!==dungeon.id+':'+dungeon.reward.room)return null;
+      return {id:goal,revision,claim};
+    }
     const id=proof?.actorId;
     if(typeof id!=='string'||!id.startsWith(actorPrefix)||!/^[1-9a-z][0-9a-z]*$/.test(id.slice(actorPrefix.length))||
-       text(proof.perch)!==text(creature.perch)||proof.airborne!==true)return null;
-    return {actorId:id,perch:creature.perch,airborne:true};
+       text(proof.perch)!==text(creature.perch)||proof.airborne!==creature.flyer)return null;
+    if(creature.flyer)return {actorId:id,perch:creature.perch,airborne:true};
+    const position=proof.position;
+    if(proof.grounded!==true||position?.length!==3||!position.every(Number.isFinite))return null;
+    const distance=Math.hypot(...position.map((value,axis)=>value-creature.perch[axis]));
+    return distance>=.28&&distance<2.5?{actorId:id,perch:creature.perch,airborne:false,grounded:true,position}:null;
   }
   function observation(input,revision,kind,sourceRef){
     return {mode:'survival',id:scenario.id+':'+revision,scope:observedScope,revision,kind,sourceRef,
@@ -78,14 +104,22 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
     if(text(input)!==text(expected))return null;
     const hour=phaseMs*24/SKY_DAY_MS;
     if(action===openingKind){
-      if(state.opening||hour<scenario.opensAt||hour>=scenario.closesAt||text(proof)!==text(start))return null;
-      return {opening:observation(input,nextRevision,visit,scenario.anchor),completed:null};
+      if(state.opening||hour<scenario.opensAt||hour>=scenario.closesAt)return null;
+      const opening=observation(input,nextRevision,visit,scenario.anchor);
+      if(needsDungeon){
+        const dungeonRevision=proof?.dungeonRevision;
+        if(!Number.isSafeInteger(dungeonRevision)||dungeonRevision<0||
+           text(proof)!==text({point:start,dungeonRevision}))return null;
+        return {opening:{...opening,dungeonRevision},completed:null};
+      }
+      return text(proof)===text(start)?{opening,completed:null}:null;
     }
     const open=state.opening;
     if(!open)return null;
     if(action===expiryKind)return proof===null&&committedMs-open.committedMs>scenario.durationMs?initial:null;
     if(action!==endingKind||text(proof)!==text(canonicalGoal(proof))||proof===null)return null;
     if(edition.gathering&&(proof.takenAt<=open.committedMs||proof.takenAt>committedMs))return null;
+    if(needsDungeon&&proof.revision<=open.dungeonRevision)return null;
     const finish=observation(input,nextRevision,goalKind,goal);
     const result=proposeFrontierScenarioOutcome({source,id:scenario.id,open,finish,
       verifyObservation:witness=>witness===open||witness===finish});
@@ -155,8 +189,16 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
       return observed?.id===goal?{point:masonry.structure.point,signature:masonry.structure.signature}:null;
     }
     if(edition.gathering)return canonicalGoal(readGathering(goal));
+    if(cavern)return canonicalGoal(observeMountedFrontierCavern(world,player,resident));
+    if(room)return canonicalGoal(observeExpeditionRoom(source,world,player,resident));
+    if(needsDungeon){
+      const evidence=readDungeon()?.evidence;
+      if(evidence?.dungeonId!==dungeon.id||evidence.scope.profileId!==profileId||
+         evidence.scope.worldId!==scope.worldId||evidence.scope.generation!==profile.sourceVersion)return null;
+      return canonicalGoal(goalKind===puzzleKind?evidence.puzzle:evidence.reward);
+    }
     const live=readSightings?.().find(row=>row.source===goal);
-    return canonicalGoal(live&&{actorId:live.actorId,perch:live.perch,airborne:live.airborne});
+    return canonicalGoal(live);
   }
 
   function advance(inspecting=false){
@@ -166,7 +208,10 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
     if(!latest.opening){
       if(inspecting)return null;
       const at=observeExpeditionIsland(source,world,player,resident);
-      return at?.id===scenario.anchor?record(openingKind,start,moment):null;
+      if(at?.id!==scenario.anchor)return null;
+      if(!needsDungeon)return record(openingKind,start,moment);
+      const progress=readDungeon();
+      return progress?record(openingKind,{point:start,dungeonRevision:progress.revision},moment):null;
     }
     if(moment.committedMs-latest.opening.committedMs>scenario.durationMs)return record(expiryKind,null,moment);
     const proof=mountedGoal(player,inspecting);

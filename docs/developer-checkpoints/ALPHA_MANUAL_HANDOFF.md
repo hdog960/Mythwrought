@@ -813,3 +813,7 @@ Use seed 27206 with `?alpha-preview&frontier-material=windfold-frame`, `?alpha-p
 ## v839 original timed Gathering watches
 
 Use seed 27206 and the Alpha Preview `frontier-scenario` parameter with one of the six original IDs in the native report. Reach the original opening point during the authored hours, then gather the required material from intact ground before time expires. The four mineral watches use the equipped Bound Wedge. The Adventure Journal recovers the authenticated watch offline. [Original anchors and specimens](evidence/2026-12-12/v839-frontier-original-gathering-watch-sources.json) · [Installed watch replays](evidence/2026-12-12/v839-frontier-gathering-watches)
+
+## v843 original wildlife, cavern, and dungeon watches
+
+Use seed 27206 and the Alpha Preview `frontier-scenario` parameter with `springhare-dusk`, `harbor-shadow-circuit`, `runnel-gauge-check`, `keeper-last-lamp` or `keel-shift-tally`. Open the watch at the original island anchor during the listed hours. Watch the Springhare move on the saddle around sunset, follow the supported Underquay passage, solve the original Runnel reference, recover the Keeper’s relic through the concealed panel, or reach the Shipping Table by the stern stair. Frontier watches in the Adventure Journal recovers the exact original recognition offline. [Native anchors and approaches](evidence/2026-12-12/v843-native-final-frontier-watch-sites.json) · [Installed replays](evidence/2026-12-12/v843-final-frontier-watch-stock)

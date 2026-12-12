@@ -1054,7 +1054,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const under=point[1]<-3.5;
         return {light:under?.29:Math.max(.42,Math.min(1,sunlight.daylight)),
           dayPhase:sunlight.daylight>.8?'day':sunlight.daylight<.17?'night':
-            sunlight.elevation>=0?'dawn':'dusk'};
+            sunlight.sunDirection[0]>0?'dawn':'dusk'};
       },
       playerAt:()=>[player.x,player.feet,player.z],
       allowWrites:()=>!storageReadOnly&&(!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
@@ -2717,6 +2717,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([scenarios,journal])=>{
         const owner=await scenarios.openFrontierTimedScenario({...ports,fauna:nativeFauna,readSightings,
           readGathering:id=>frontierHarvestWorld===currentWorld?frontierHarvest?.readGatheringWitness(id):null,
+          readDungeon:()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.watchProgress?.():null,
           readPhase:()=>sampleSkyClock(skyClock,performance.now())});
         if(frontierScenarioMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierScenarioResolved=true;

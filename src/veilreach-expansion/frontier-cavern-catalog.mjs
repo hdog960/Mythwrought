@@ -1,5 +1,6 @@
 import {supplementalFrontierCaverns} from './frontier-extra-caverns.mjs';
 import {steppedFrontierCaverns} from './frontier-stepped-caverns.mjs';
+import {frontierScenarioProfiles} from './frontier-scenario-profiles.mjs';
 
 const cavern=(id,layout,island,depth,mouths,bounds,piers,discoveryIndex,walk)=>Object.freeze({
   id,layout,island,depth,discoveryIndex,mouths:Object.freeze(mouths.map(Object.freeze)),
@@ -63,6 +64,8 @@ export const frontierCaverns=Object.freeze([
 const prefix='mythwrought-world-ascension-v91-';
 const caveByGenerator=new Map(frontierCaverns.map(spec=>[prefix+spec.id,spec]));
 const caveById=new Map(frontierCaverns.map(spec=>[spec.id,spec]));
+for(const {generator,cavern} of frontierScenarioProfiles)
+  if(cavern)caveByGenerator.set(generator,caveById.get(cavern));
 export const frontierCavernGenerators=Object.freeze([...caveByGenerator.keys()]);
 
 export function frontierCavernForGenerator(generator){return caveByGenerator.get(generator)??null;}

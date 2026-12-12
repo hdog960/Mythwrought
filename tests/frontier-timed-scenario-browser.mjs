@@ -144,6 +144,49 @@ async function prepareBoundWedge(){
   await page.locator('#closeHelp').tap();
 }
 
+async function dungeonControl(label,source){
+  const generation=plan.sourceVersion;
+  const previous=JSON.parse(await records(generation))?.revision??0;
+  await tap(label);
+  return waitReceipt(generation,row=>row.revision>previous&&row.request.source===source);
+}
+
+async function finishDungeonWatch(){
+  const {dungeon}=plan;
+  await place(dungeon.approach);
+  await walkTo(dungeon.entry);
+  if(dungeon.room){
+    await walkTo(dungeon.room);
+    return;
+  }
+  for(const index of dungeon.solution){
+    await place(dungeon.puzzle.stations[index].cell);
+    const label=dungeon.puzzle.kind==='paired-switches'?'Flip switch '+(index+1):'Turn '+(index+1)+' dial';
+    await dungeonControl(new RegExp('^'+label+' · '),'dungeon:puzzle:interact');
+  }
+  if(scenario.complete.kind!=='dungeon-reward-inspected-verified')return;
+  await place(dungeon.doorStand.map(Math.floor));
+  await dungeonControl('Open concealed stone panel','dungeon:concealed-door:reveal');
+  await place(dungeon.rewardStand.map(Math.floor));
+  const title=dungeon.reward.item.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+  report.dungeonReward=await dungeonControl('Take '+title,'artifice:loot:dungeon-site');
+}
+
+async function observeSpringhare(){
+  await place(plan.hare.stances[0].at.map(Math.floor));
+  await page.evaluate(id=>{
+    function follow(){
+      const game=window.__mythwroughtTest,animal=game.frontierWildlife(id).find(row=>row.grounded);
+      if(animal){
+        const [x,y,z]=animal.position;
+        game.aimAtStagedPoint(x,y+animal.species.body.height*.6,z);
+      }
+      requestAnimationFrame(follow);
+    }
+    requestAnimationFrame(follow);
+  },plan.goal);
+}
+
 async function reopen(){
   if(!offline){await context.setOffline(true);offline=true;}
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -182,7 +225,7 @@ try{
   assert.equal(JSON.parse(await records(frontierScenarioGeneration)).revision,0);
   report.outsideIntervalRefused=true;
   await setSky(true);
-  const openingHour=ringbat?19:scenario.opensAt+.25;
+  const openingHour=plan.hare?17.45:ringbat?19:scenario.opensAt+.25;
   const advanceMinutes=(openingHour-12+24)%24;
   if(advanceMinutes)await page.clock.fastForward(advanceMinutes*60000);
   await place(plan.start);
@@ -237,6 +280,11 @@ try{
     for(const leg of plan.legs)await walkTo(point(leg.course.at(-1)));
   }else if(plan.found)report.newGathering=await gatherOriginal(plan.found[1]);
   else if(plan.end)await walkTo(plan.end);
+  else if(plan.hare)await observeSpringhare();
+  else if(plan.cavern){
+    await place(plan.cavern.approach);
+    for(const cell of plan.cavern.course.slice(1))await walkTo(cell);
+  }else if(plan.dungeon)await finishDungeonWatch();
   else if(plan.structure){
     const readingRoute=plan.path?.slice(1)??plan.structure.walk.toReversed();
     for(const cell of readingRoute)await walkTo(cell);
@@ -266,6 +314,14 @@ try{
     assert.equal(finishProof.takenAt,JSON.parse(report.newGathering.request.evidence).time);
     assert.ok(finishProof.takenAt>completion.open.committedMs);
   }
+  if(plan.hare){
+    assert.equal(finishProof.grounded,true);
+    assert.equal(finishProof.airborne,false);
+    assert.deepEqual(finishProof.perch,plan.hare.perch);
+  }
+  if(plan.cavern)assert.deepEqual(finishProof.point,plan.cavern.point);
+  if(plan.dungeon?.room)assert.deepEqual(finishProof.point,plan.dungeon.room);
+  if(report.dungeonReward)assert.equal(finishProof.claim,report.dungeonReward.claim);
   if(plan.legs){
     const spans=finishProof.spans??[finishProof.span];
     assert.deepEqual(spans.map(({source})=>source),plan.legs.map(({from,to})=>from+':'+to));
@@ -276,6 +332,7 @@ try{
   assert.ok(completion.finish.committedMs-completion.open.committedMs<=scenario.durationMs);
   const generations=[frontierScenarioGeneration];
   if(plan.found)generations.push(gathering);
+  if(plan.dungeon)generations.push(plan.sourceVersion);
   if(award){
     const badge=await waitReceipt(awards,row=>row.claim===award.id);
     assert.equal(JSON.parse(badge.outcome).revision,result.revision);

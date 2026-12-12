@@ -25,11 +25,20 @@ for(const {id,complete} of frontierScenarios){
   const slug=id.slice('veilreach:event:'.length);
   sourceProfiles.push([slug,'mythwrought-world-ascension-v117-'+slug,null]);
 }
+const remainingLayouts=new Map([
+  ['springhare-dusk',{}],
+  ['harbor-shadow-circuit',{cavern:'harbors-underquay'}],
+  ['runnel-gauge-check',{dungeon:'cradle-refuge'}],
+  ['keeper-last-lamp',{dungeon:'lantern-basin-archive'}],
+  ['keel-shift-tally',{dungeon:'keel-ballast-vault'}],
+]);
+for(const slug of remainingLayouts.keys())
+  sourceProfiles.push([slug,'mythwrought-world-ascension-v118-'+slug,null]);
 export const frontierScenarioProfiles=Object.freeze(sourceProfiles.map(([slug,generator,structure])=>{
   const scenario=frontierScenarios.find(({id})=>id==='veilreach:event:'+slug);
   const route=originalVisitRoutes.get(slug);
   return Object.freeze({slug,generator,structure,scenario,layout:scenario.layout,
-    ...(route?{route:Object.freeze(route)}:{}),gathering:resourceKinds.has(scenario.complete.kind)});
+    ...(route?{route:Object.freeze(route)}:{}),gathering:resourceKinds.has(scenario.complete.kind),...remainingLayouts.get(slug)});
 }));
 const scenarioBySlug=new Map(frontierScenarioProfiles.map(row=>[row.slug,row]));
 const scenarioByGenerator=new Map(frontierScenarioProfiles.map(row=>[row.generator,row]));

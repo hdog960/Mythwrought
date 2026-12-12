@@ -1,0 +1,63 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v118-springhare-dusk",
+  "scenario": "veilreach:event:springhare-dusk",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [],
+  "build": "20261212-frontier-final-watches-rc2",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:springhare-dusk:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-springhare-dusk",
+        "generation": "celestial-frontier-skyroot-fork-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:skyroot-saddle",
+      "committedMs": 1797106745199,
+      "phaseMs": 1047319
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:springhare-dusk:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-springhare-dusk",
+        "generation": "celestial-frontier-skyroot-fork-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-wildlife-observed",
+      "sourceRef": "frontier-skyroot-springhare",
+      "committedMs": 1797106753698,
+      "phaseMs": 1055818
+    },
+    "recognition": "Observed an original Springhare on its evening route."
+  },
+  "proof": {
+    "actorId": "mob-kzq-5",
+    "perch": [
+      546.5,
+      156,
+      527.5
+    ],
+    "airborne": false,
+    "grounded": true,
+    "position": [
+      546.5207333047391,
+      156,
+      527.8290341629628
+    ]
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

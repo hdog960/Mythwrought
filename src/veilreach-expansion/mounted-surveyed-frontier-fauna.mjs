@@ -19,6 +19,9 @@ const layouts=new Map([
   ['bell-ravine',[
     {id:'frontier-hollowstone-ringbat',island:'bell-ledge',perch:[600.5,152,587.5],phase:'dusk'},
   ]],
+  ['skyroot-fork',[
+    {id:'frontier-skyroot-springhare',island:'skyroot-saddle',perch:[546.5,156,527.5],phase:'dusk'},
+  ]],
 ]);
 const catalog=new Map(archipelagoWildlife.map(row=>[row.species.id,row]));
 const samePoint=(a,b)=>Boolean(a?.length===3&&b?.length===3&&a.every((value,axis)=>value===b[axis]));
@@ -83,7 +86,8 @@ function openResident(profile,perch,originalSupport,readTime){
       if(range<1||range>16||Math.hypot(observer[0]-px,observer[2]-pz)>20||
         delta.reduce((dot,value,axis)=>dot+value*forward[axis],0)<.9*range||
         query.volume(mob.position,species.body)!=='clear'||!query.lineOfSight(eye,center))return null;
-      return {source:species.id,actorId:mob.id,perch,airborne:flyer};
+      return {source:species.id,actorId:mob.id,perch,airborne:flyer,
+        ...(flyer?{}:{grounded:mob.grounded,position:mob.position})};
     },
     directive(mob,query,age,observer){
       const [x,y,z]=mob.position;

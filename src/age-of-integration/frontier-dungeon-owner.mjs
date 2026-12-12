@@ -236,6 +236,7 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
     interaction, read: () => current?.state ?? null,
     settlementEvidence: () => isCurrent() && (current?.evidence?.reward || current?.evidence?.warning) ? current.evidence : null,
     questEvidence: () => isCurrent() ? current?.evidence ?? null : null,
+    watchProgress: () => isCurrent() && current ? { revision: current.revision, evidence: current.evidence } : null,
     recordTrapWarning() {
       if (!warningTrap || !current || current.warned || pending || !isCurrent()) return null;
       const warning = readTrapWarning?.();

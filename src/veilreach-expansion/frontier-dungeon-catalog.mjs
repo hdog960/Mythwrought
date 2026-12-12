@@ -1,6 +1,7 @@
 import {supplementalArchipelagoDungeons} from './frontier-extra-dungeons.mjs';
 import {lateArchipelagoDungeons} from './frontier-late-dungeons.mjs';
 import {GLEAMSTEP_EXPEDITION_GENERATOR} from './frontier-botany-catalog.mjs';
+import {frontierScenarioProfiles} from './frontier-scenario-profiles.mjs';
 
 const room=(id,role,x,z,halfX=2,halfZ=2,height=3,level=0)=>Object.freeze({id,role,x,z,halfX,halfZ,height,level});
 function dungeon(slug,layout,island,mouth,depth,rooms,edges,secretRoute,kind,target,solution,relic,clue,extraSecretRoutes=[]){
@@ -70,6 +71,8 @@ const expeditions=new Map([
 ]);
 const expeditionByGenerator=new Map([...expeditions.values()].map(([generator,id])=>[generator,byGenerator.get(prefix+id)]));
 for(const [generator,spec] of expeditionByGenerator)byGenerator.set(generator,spec);
+for(const {generator,dungeon} of frontierScenarioProfiles)
+  if(dungeon)byGenerator.set(generator,byGenerator.get(prefix+dungeon));
 export const frontierDungeonGenerators=Object.freeze([...byGenerator.keys()]);
 
 export const worldGeneratorForFrontierExpedition=id=>id==='gleamstep'?GLEAMSTEP_EXPEDITION_GENERATOR:expeditions.get(id)?.[0]??null;

@@ -271,6 +271,10 @@ async function verifyAtmosphere() {
     assert.ok(proof.phaseMs >= SKY_DAY_MS * opens / 24 && proof.phaseMs < SKY_DAY_MS * closes / 24);
     assert.deepEqual([found.itemId, found.quantity], [binding.item.id, 1]);
     await sample.waitFor({ state: 'hidden' });
+    await menu();
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await page.locator('#frontierInventory').getByText('1 × ' + binding.item.name, { exact: true }).waitFor();
+    await closeHelp();
     recovered.push({ source: row.id, receipt: recovery, wrongHourRefused: true, unequippedRefused: true, duplicateRefused: true });
   }
   const generations = [gathering];

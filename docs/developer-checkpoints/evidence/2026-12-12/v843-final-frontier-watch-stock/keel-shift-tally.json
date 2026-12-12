@@ -1,0 +1,67 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v118-keel-shift-tally",
+  "scenario": "veilreach:event:keel-shift-tally",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      663,
+      139,
+      578
+    ],
+    [
+      663,
+      139,
+      570
+    ]
+  ],
+  "build": "20261212-frontier-final-watches-rc2",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:keel-shift-tally:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-keel-shift-tally",
+        "generation": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:keel-sheltered-stern",
+      "committedMs": 1797107581412,
+      "phaseMs": 375207
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:keel-shift-tally:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v118-keel-shift-tally",
+        "generation": "celestial-frontier-dungeon-keel-ballast-vault-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "dungeon-room-visited-verified",
+      "sourceRef": "veilreach:keel-ballast-vault:shipping-table",
+      "committedMs": 1797107593376,
+      "phaseMs": 387170
+    },
+    "recognition": "Read the preserved shipping table under the sheltered stern."
+  },
+  "proof": {
+    "id": "veilreach:keel-ballast-vault:shipping-table",
+    "point": [
+      663,
+      139,
+      570
+    ]
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

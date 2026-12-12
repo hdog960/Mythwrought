@@ -1,6 +1,5 @@
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
 import { ENVIRONMENT_GROUND } from '../environment-ground.mjs';
-import { LIVE_DISTRICT_SIZE } from '../live-voxel-world.mjs';
 import { M3_DESERT_IDS } from '../manual-biomes/desert-m3.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { archipelagoMinerals, sampleArchipelagoMineral } from './frontier-archipelago-minerals.mjs';
@@ -62,8 +61,7 @@ export function frontierNativeMaterial(world,cell) {
      !base.surfaceLandmarkReserved?.(x,z)&&get(x,y+1,z)===BLOCK.AIR&&get(x,y-1,z)!==BLOCK.AIR)
     return {...clay,witness:[[x,y+1,z],[x,y-1,z]]};
   if(block===BLOCK.WOOD&&y<=19){
-    const district=base.liveDistrictCache.get(Math.floor(x/LIVE_DISTRICT_SIZE)+','+Math.floor(z/LIVE_DISTRICT_SIZE));
-    const tree=district?.fallenGiant;
+    const tree=base.liveDistrictAt(x,z).fallenGiant;
     if(!tree||y!==tree.origin[1]+2||!tree.cells.some(original=>original[3]===BLOCK.WOOD&&same(cell,original)))return null;
     const across=tree.axis==='x'?2:0;
     if(Math.abs(cell[across]-tree.origin[across])!==2)return null;

@@ -196,6 +196,9 @@ export class VoxelWorld{
     // every buried rock queried by the 16-block vertical mesh slices.
     if(![x,y,z].every(Number.isInteger)||y<DEEP_WORLD_MIN_Y||y>WORLD_MAX_Y||
        y<LEGACY_WORLD_MIN_Y)return ordinary;
+    return this.liveDistrictAt(x,z).get(x,y,z,ordinary);
+  }
+  liveDistrictAt(x,z){
     const dx=Math.floor(x/LIVE_DISTRICT_SIZE),dz=Math.floor(z/LIVE_DISTRICT_SIZE);
     const districtKey=dx+','+dz;
     let district=this.liveDistrictCache.get(districtKey);
@@ -205,7 +208,7 @@ export class VoxelWorld{
       if(this.liveDistrictCache.size>LIVE_DISTRICT_CACHE_LIMIT)
         this.liveDistrictCache.delete(this.liveDistrictCache.keys().next().value);
     }
-    return district.get(x,y,z,ordinary);
+    return district;
   }
 
   get(x,y,z){
