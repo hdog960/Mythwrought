@@ -130,3 +130,11 @@ Use the twelve terrain-backed `frontierEcosystems` and bounded `planArchipelagoF
 Use `sampleArchipelagoMineral` and `observeArchipelagoMineral` on the selected original archipelago source. Each of the nine new seams binds its authored host geology, deposition band, seed roll, dry accessible surface and tool. The existing action owner must verify the original resident block, reject player substitutes, settle the registered material once and preserve the saved edit. Retain the prior three mineral candidates and compare the twelve authored mineral identities against the receiving catalog before assignment.
 
 Register `archipelagoMaterialBindings` and evaluate `archipelagoRecipes` with the earlier preview-reviewed Frontier recipes. Verify one eligible mineral and one plant through the ordinary inventory, processing and offline reopen path before enabling the rest. Admit the proposed scriber, graded sight and compass through the existing canonical tool and Navigation owners. Scope and owner evidence remain separate from the local preview count.
+
+## CF-14 · Frontier architecture and grounded inscriptions
+
+**Owner** UNI world profiles, Master Builder and Navigation. **Status** Requested in the Frontier branch.
+
+Review the twenty-one original `archipelagoStructures` definitions against reserved Master Builder identities and their authored locations. Select `openArchipelagoStructure` under an explicitly pinned receiving profile that preserves the base archipelago and all prior source versions. Each blueprint has a supported build footprint, a physical approach and a safe return route. Placement declines when the original terrain or host reservation fails.
+
+Pass `observeArchipelagoStructure` through ordinary grounded map and inscription discovery. Confirm original resident footings and the blueprint's signature block, then use the verified receipt in the canonical journal. Reopen a pristine slot and a deliberately edited slot to verify geometry, recovery and map provenance. The scoped native fixture is `node --test tests/veilreach-expansion-archipelago-structures.test.mjs`.
