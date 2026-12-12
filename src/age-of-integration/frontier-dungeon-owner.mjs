@@ -207,7 +207,7 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
       state = applied.state;
     }
     if (JSON.stringify(state) !== aggregate.state) return false;
-    const evidence = puzzleReceipt && (rewardReceipt || warningReceipt) ? Object.freeze({
+    const evidence = puzzleReceipt ? Object.freeze({
       scope: Object.freeze({ ...scope, actorId }),
       dungeonId: plan.id,
       puzzle: puzzleReceipt,
@@ -234,7 +234,8 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
   const interaction = () => current && !pending ? actionAt(current.state) : null;
   return Object.freeze({
     interaction, read: () => current?.state ?? null,
-    settlementEvidence: () => isCurrent() ? current?.evidence ?? null : null,
+    settlementEvidence: () => isCurrent() && (current?.evidence?.reward || current?.evidence?.warning) ? current.evidence : null,
+    questEvidence: () => isCurrent() ? current?.evidence ?? null : null,
     recordTrapWarning() {
       if (!warningTrap || !current || current.warned || pending || !isCurrent()) return null;
       const warning = readTrapWarning?.();

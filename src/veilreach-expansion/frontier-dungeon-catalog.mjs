@@ -59,6 +59,9 @@ export const archipelagoDungeons=Object.freeze([
 
 const prefix='mythwrought-world-ascension-v90-';
 const byGenerator=new Map(archipelagoDungeons.map(spec=>[prefix+spec.id.slice('veilreach:'.length),spec]));
+export const CLOUDWELL_EXPEDITION_GENERATOR='mythwrought-world-ascension-v99-cloudwell-expedition';
+export const CLOUDWELL_EXPEDITION_SEED=27206;
+byGenerator.set(CLOUDWELL_EXPEDITION_GENERATOR,byGenerator.get(prefix+'cloudwell-sounding-vault'));
 export const frontierDungeonGenerators=Object.freeze([...byGenerator.keys()]);
 
 const dungeonNames=new Map(archipelagoDungeons.map(spec=>{

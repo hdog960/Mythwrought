@@ -16,6 +16,7 @@ const trapAward = 'veilreach:achievement:quiet-sill-and-warning';
 const questSources = new Map([
   ['discovery:quest:frontier-survey-return-route', 'adventure:gleamstep-return-route'],
   ['discovery:quest:frontier-survey-needlewatch-level', 'adventure:needlewatch-level'],
+  ['discovery:quest:frontier-expedition-carry-the-sounding', 'adventure:cloudwell-soundings'],
 ]);
 const gatheringKinds = new Set(['native-mineral-recovered', 'frontier-mineral-acquired', 'frontier-plant-harvest-verified']);
 const dungeonKinds = ['dungeon-puzzle-inspected-verified', 'dungeon-reward-inspected-verified'];

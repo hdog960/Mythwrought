@@ -30,11 +30,14 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
   }
 
   function readLore() {
+    const books = new Map();
     for (const quest of quests.values()) {
-      const book = quest.readLore?.();
-      if (book?.entries.length) return book;
+      const lore = quest.readLore?.();
+      for (const book of Array.isArray(lore) ? lore : [lore]) {
+        if (book?.entries?.length && !books.has(book.name)) books.set(book.name, book);
+      }
     }
-    return null;
+    return [...books.values()];
   }
 
   function readAchievements() {

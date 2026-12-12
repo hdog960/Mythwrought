@@ -126,7 +126,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
-import {worldGeneratorForFrontierDungeon} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
+import {CLOUDWELL_EXPEDITION_GENERATOR,CLOUDWELL_EXPEDITION_SEED,worldGeneratorForFrontierDungeon} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
@@ -195,11 +195,15 @@ const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 const alphaVerdantGateway=alphaPreview&&launchOptions.get('aetherwilds-qualification')==='verdant-gateway';
+const alphaCloudwellExpedition=alphaPreview&&launchOptions.get('frontier-expedition')==='cloudwell';
 async function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
   if(alphaPreview){
+    if(alphaCloudwellExpedition&&available(CLOUDWELL_EXPEDITION_SEED)&&
+       canAdmitCombinedRandomSeed(CLOUDWELL_EXPEDITION_SEED,CLOUDWELL_EXPEDITION_GENERATOR))
+      return CLOUDWELL_EXPEDITION_SEED;
     if(alphaVerdantGateway&&available(VERDANT_AETHERWILDS_GATEWAY_SEED)&&
        canAdmitCombinedRandomSeed(VERDANT_AETHERWILDS_GATEWAY_SEED,WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR))
       return VERDANT_AETHERWILDS_GATEWAY_SEED;
@@ -231,6 +235,7 @@ async function unusedCombinedSeed(storage,currentSeed){
 }
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
+  if(alphaCloudwellExpedition&&seed===CLOUDWELL_EXPEDITION_SEED)return CLOUDWELL_EXPEDITION_GENERATOR;
   if(alphaVerdantGateway&&seed===VERDANT_AETHERWILDS_GATEWAY_SEED)
     return WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR;
   if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED){
@@ -2497,11 +2502,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let readingNeedleAdventure=null,readingNeedleJournal=null,readingNeedleMount=null;
   let sealedRegisterAdventure=null,sealedRegisterJournal=null,sealedRegisterMount=null;
   let settlesNeedleAdventure=null,settlesNeedleJournal=null,settlesNeedleMount=null;
+  let frontierExpedition=null,frontierExpeditionMount=null,frontierExpeditionJournals=[];
   let frontierAchievementOwner=null,frontierAchievementMount=null;
   let visibleFrontierAchievements='';
   function disposeWindcutAdventure(){
     frontierAchievementOwner?.dispose();frontierAchievementOwner=null;frontierAchievementMount=null;
     visibleFrontierAchievements='';
+    for(const entry of frontierExpeditionJournals)entry.dispose();
+    frontierExpeditionJournals=[];
+    frontierExpedition?.dispose();frontierExpedition=null;frontierExpeditionMount=null;
     settlesNeedleJournal?.dispose();settlesNeedleJournal=null;
     settlesNeedleAdventure?.dispose();settlesNeedleAdventure=null;settlesNeedleMount=null;
     sealedRegisterJournal?.dispose();sealedRegisterJournal=null;
@@ -2536,6 +2545,29 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure,questId:id,questName:name,trackingHint,
       trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
     const profile=currentWorld.base?.generationProfile;
+    const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
+    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&profile?.generator===CLOUDWELL_EXPEDITION_GENERATOR){
+      const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openFrontierExpedition({...ports,readResources,
+          readDungeon:()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.questEvidence?.():null});
+        if(!owner)return;
+        if(frontierExpeditionMount!==mount||!isCurrent()){owner.dispose();return;}
+        frontierExpedition=owner;
+        frontierExpeditionJournals=owner.chapters.map(({definition,owner:chapter})=>
+          journalFor(journal.mountCandidateAdventureJournal,chapter,definition,definition.description,owner.readLore));
+      }).catch(()=>{if(isCurrent())message('Cloudwell expedition records are unavailable');})
+        .finally(()=>{if(frontierExpeditionMount===mount)frontierExpeditionMount=null;});
+      frontierExpeditionMount=mount;
+    }
+    if(frontierExpedition&&isCurrent()){
+      for(const {owner} of frontierExpedition.chapters){
+        const progressed=owner.advance();
+        if(!progressed)continue;
+        void progressed.then(updated=>{if(updated)frontierExpeditionJournals[0]?.refresh();}).catch(()=>{});
+        break;
+      }
+    }
     if(!windcutMount&&!windcutAdventure&&isCurrent()&&isSurveyedFrontierGenerator(profile?.generator)&&
        Number.isSafeInteger(currentWorld.base?.celestialFrontierGate?.launch)){
       const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
@@ -2743,13 +2775,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&settlesNeedleAdventure===owner)settlesNeedleJournal?.refresh();
       }).catch(()=>{});
     }
-    const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
     const readDungeonSettlement=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.settlementEvidence?.():null;
+    const expeditionChapters=frontierExpedition?.chapters??[];
     if(!frontierAchievementMount&&!frontierAchievementOwner&&isCurrent()&&
        (returnAdventure?.status()==='completed'||readResources()?.events.length||readDungeonSettlement()||
+        expeditionChapters.some(({owner})=>owner.status()==='completed')||
         currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
       const readQuestSettlement=id=>{
-        for(const chapter of [returnAdventure,settlesNeedleAdventure]){
+        for(const chapter of [returnAdventure,settlesNeedleAdventure,...(frontierExpedition?.chapters??[]).map(row=>row.owner)]){
           const evidence=chapter?.settlementEvidence();
           if(evidence?.questId===id)return evidence;
         }
@@ -2769,7 +2802,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const visible=achievement.read().map(definition=>definition.id).join(',');
       if(visible!==visibleFrontierAchievements){
         visibleFrontierAchievements=visible;
-        (returnJournal??windcutJournal)?.refresh();
+        (returnJournal??windcutJournal??frontierExpeditionJournals[0])?.refresh();
       }
     }
     const award=achievement?.advance();

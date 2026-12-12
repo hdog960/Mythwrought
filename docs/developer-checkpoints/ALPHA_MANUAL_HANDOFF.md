@@ -737,3 +737,7 @@ Installed Survival used the crafted Bound Wedge on two original Windcut Banded S
 ## v672 Windcut chapters on botanical Windfold
 
 On the botanical Windfold Chain profile, installed Survival completed The First Ascent and Under the Crown. It used the original Windcut lift, walked the authored passage, examined a rooted Hollow Lanterncap and recovered all eight Adventure receipts offline. The native replay verified the same chapter claims and the two original lore unlocks. [Native chapter and lore verification](evidence/2026-12-12/v672-native-botanical-windcut-chapters.json) · [Installed Survival and offline recovery](evidence/2026-12-12/v672-botanical-windcut-chapters-combined-browser.json)
+
+## v782 original Cloudwell Soundings
+
+On the loopback Alpha Preview, open `?alpha-preview&frontier-expedition=cloudwell` with unused seed `27206`. Start Two Rim Marks in the Adventure Journal. The six chapters follow the original rim, quarry and archive trail through Carry the Sounding Home. Stock testing used grounded stages for distant sites and recovered all chapters and both lore collections offline. [Native placement and resource witnesses](evidence/2026-12-12/v782-cloudwell-expedition-plan.json) · [Installed expedition and achievement](evidence/2026-12-12/v782-cloudwell-expedition-stock.json)

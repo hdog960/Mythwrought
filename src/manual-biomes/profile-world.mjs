@@ -89,7 +89,7 @@ import {mountArchipelagoStructure} from '../veilreach-expansion/frontier-archipe
 import {structureForWorldGenerator,structureWorldGenerators} from '../veilreach-expansion/frontier-structure-catalog.mjs';
 import {landformForWorldGenerator,landformWorldGenerators} from '../veilreach-expansion/frontier-landform-catalog.mjs';
 import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilreach-expansion/frontier-archipelago-catalog.mjs';
-import {frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
+import {CLOUDWELL_EXPEDITION_GENERATOR,frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {mountArchipelagoDungeon} from '../veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
 import {archipelagoBotanyForGenerator,archipelagoBotanyGenerators,WINDFOLD_NEEDLEWALK_GENERATOR} from '../veilreach-expansion/frontier-botany-catalog.mjs';
@@ -489,7 +489,7 @@ export class FourRegionWorld extends VoxelWorld{
         const obsidian=identity.generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const forest=archipelagoForestForGenerator(identity.generator);
-        const botany=archipelagoBotanyForGenerator(identity.generator);
+        const botany=identity.generator===CLOUDWELL_EXPEDITION_GENERATOR?'cloudwell-ring':archipelagoBotanyForGenerator(identity.generator);
         const structure=structureForWorldGenerator(identity.generator);
         const frontierCavern=frontierCavernForGenerator(identity.generator);
         const frontierDungeon=frontierDungeonForGenerator(identity.generator);
@@ -529,8 +529,8 @@ export class FourRegionWorld extends VoxelWorld{
             this.#upperSource=mountFrontierCavern(this.#upperSource,cave);
           }
           if(this.#upperSource&&forest)this.#upperSource=mountArchipelagoForest(this.#upperSource);
-          if(this.#upperSource&&frontierDungeon)this.#upperSource=mountArchipelagoDungeon(this.#upperSource,frontierDungeon.id);
           if(this.#upperSource&&botany)this.#upperSource=mountArchipelagoBotany(this.#upperSource,(x,y,z)=>this.get(x,y,z));
+          if(this.#upperSource&&frontierDungeon)this.#upperSource=mountArchipelagoDungeon(this.#upperSource,frontierDungeon.id);
           if(this.#upperSource&&groundcover)this.#upperSource=mountArchipelagoGroundcover(this.#upperSource,(x,y,z)=>this.get(x,y,z));
           if(this.#upperSource&&spillway){
             this.#frontierSpillway=planFrontierSpillway(this.#upperSource,'veilreach:watercourse:cloudwell-rim');

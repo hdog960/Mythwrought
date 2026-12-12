@@ -28,7 +28,7 @@ export function mountAdventureJournal(root,{readJournal,readLore,readAchievement
  const close=doc.createElement("button");close.type="button";close.textContent="Close";close.addEventListener("click",()=>onClose());
  const nav=doc.createElement("nav");nav.setAttribute("aria-label","Quest filter");
  const body=doc.createElement("div");body.className="adventure-journal-rows";body.setAttribute("aria-live","polite");
- const lore=doc.createElement("section");lore.className="adventure-journal-lore";lore.hidden=true;
+ const lore=doc.createElement("div");lore.hidden=true;
  const achievements=doc.createElement("section");achievements.className="adventure-journal-lore";
  achievements.setAttribute("aria-label","Frontier achievements");
  const buttons=new Map();let filter="all",disposed=false;
@@ -46,8 +46,13 @@ export function mountAdventureJournal(root,{readJournal,readLore,readAchievement
  const refresh=()=>{
  if(disposed)return;
  body.replaceChildren();
- const book=readLore?.();
- refreshNotes(lore,book?.name,book?.entries);
+ const readBooks=readLore?.(),books=(Array.isArray(readBooks)?readBooks:[readBooks]).filter(book=>book?.entries?.length);
+ lore.replaceChildren();
+ lore.hidden=!books.length;
+ for(const book of books){
+   const section=doc.createElement("section");section.className="adventure-journal-lore";
+   refreshNotes(section,book.name,book.entries);lore.append(section);
+ }
  refreshNotes(achievements,"Frontier achievements",readAchievements?.());
  for(const [id,b] of buttons)b.setAttribute("aria-pressed",String(id===filter));
  let result;try{result=readJournal(filter);}catch{result=null;}
