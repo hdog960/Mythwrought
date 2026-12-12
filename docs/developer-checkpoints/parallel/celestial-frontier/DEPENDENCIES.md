@@ -270,3 +270,9 @@ Use the CF-19 receiving contract for the 31 additional original native cave edit
 **Owner** UNI world profiles, Master Builder, Navigation and Adventure. **Status** Requested in the Frontier branch.
 
 Apply CF-14 and CF-29 to the additional 24 native blueprints, including the three-level Whiteglass deck. Register each original support geometry under its exact source version. Bind the selected 36 `frontierMajorLandmarks` to their original structure sources and `observeFrontierMajorLandmark` through the existing map owner. The marker requires the original grounded stance and two separated resident signature cells. Preserve owner scope, prevent edited or nonresident duplicates and verify the original marker after offline restart.
+
+## CF-35 · Additional erosion terrain
+
+**Owner** UNI world profiles, World Ascension, Navigation and Rendering. **Status** Requested in the Frontier branch.
+
+Apply CF-31 to the new twenty deterministic erosion field profiles. Their physical shapes include multiple separated caps, incised relief and arches with native bearing columns. The scoped seed 27206 fixture confirms dry continuous round trips and checks one occupied section per authored island. Preserve the complete original profile identities and geometry. Qualify broader cohort, engine admission and intended visual scenes in the canonical scope.

@@ -1,6 +1,7 @@
 import {BLOCK} from '../voxel.mjs';
 import {ENVIRONMENT_GROUND as rock} from '../environment-ground.mjs';
 import {additionalSculptedTerrain} from './frontier-extra-landforms.mjs';
+import {erosionFieldTerrain} from './frontier-erosion-landforms.mjs';
 
 function terrain(id,name,formation,size,floor,radius,radiusZ,rows){
   const width=Math.max(...rows.map(row=>row.length));
@@ -59,7 +60,8 @@ export const sculptedTerrainForms=Object.freeze([
     ['..r....','.srv...','sdvvrc.','ssssssg','..vrcc.','..v.cc.','...c...']),
   terrain('ridge-stone-tail','Ridge Stone Tail','A compact high ridge ends in a trailing root mass','small',144,14,12,
     ['....p..','..rpp..','.grpr..','sssssss','.uurm..','...uur.','....u..']),
-  ...additionalSculptedTerrain(terrain)
+  ...additionalSculptedTerrain(terrain),
+  ...erosionFieldTerrain(terrain)
 ]);
 
 // Surface relief inside the tile is continuous except at an authored scarp.
@@ -82,6 +84,11 @@ function motif(glyph,u,v){
     case 'b':return [10+10*(1-Math.abs(u*v)),11+19*(1-radius),rock.gneiss];
     case 'k':return [24*Math.max(0,1-radius),10+13*(1-radius),rock.scree];
     case 'h':return [8+10*Math.max(0,1-Math.abs(u-v)),7+12*(1-radius),rock.gneiss];
+    case 'q':return [-5+16*radius*radius,9+14*radius,rock.scree];
+    case 'l':return [4+5*Math.floor(2.9*(u+1)/2)+2.5*v,7+10*(1-radius),rock.scree];
+    case 'e':return [13+7*(1-radius),8-19*(1-Math.abs(u))*(1-Math.abs(v)),rock.slate];
+    case 'j':return [5+13*Math.min(1,2.5*Math.abs(u-.34*v)),7+9*Math.abs(u),rock.gneiss];
+    case 'n':return [radius<.58?24:9,11+16*(1-radius),rock.gneiss];
     default:return null;
   }
 }
