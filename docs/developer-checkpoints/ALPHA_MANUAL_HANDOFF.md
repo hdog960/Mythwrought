@@ -741,3 +741,7 @@ On the botanical Windfold Chain profile, installed Survival completed The First 
 ## v782 original Cloudwell Soundings
 
 On the loopback Alpha Preview, open `?alpha-preview&frontier-expedition=cloudwell` with unused seed `27206`. Start Two Rim Marks in the Adventure Journal. The six chapters follow the original rim, quarry and archive trail through Carry the Sounding Home. Stock testing used grounded stages for distant sites and recovered all chapters and both lore collections offline. [Native placement and resource witnesses](evidence/2026-12-12/v782-cloudwell-expedition-plan.json) · [Installed expedition and achievement](evidence/2026-12-12/v782-cloudwell-expedition-stock.json)
+
+## v791 original Gleamstep Two Readings
+
+On the loopback Alpha Preview, open `?alpha-preview&frontier-expedition=gleamstep` and start a fresh seed `27206`. Begin The Line Into Gleamstep in the Adventure Journal. Jump at the original lower lift, cross the ravine on its upper path, and jump into the opposite lift to descend. The last chapter records both fresh directions. The replay recovered both original lore collections and A Paired Gleamstep Record offline. [Native route and materials](evidence/2026-12-12/v791-gleamstep-expedition-plan.json) · [Installed replay](evidence/2026-12-12/v791-gleamstep-expedition-stock.json)

@@ -20,6 +20,7 @@ const questSources = new Map([
   ['discovery:quest:frontier-expedition-ledger-by-basin', 'adventure:lantern-ledger'],
   ['discovery:quest:frontier-expedition-trace-on-surface', 'adventure:cradle-safe-line'],
   ['discovery:quest:frontier-expedition-last-sill', 'adventure:keel-trim-ledger'],
+  ['discovery:quest:frontier-expedition-pair-of-readings', 'adventure:gleamstep-two-readings'],
 ]);
 const gatheringKinds = new Set(['native-mineral-recovered', 'frontier-mineral-acquired', 'frontier-plant-harvest-verified']);
 const dungeonKinds = ['dungeon-puzzle-inspected-verified', 'dungeon-reward-inspected-verified'];

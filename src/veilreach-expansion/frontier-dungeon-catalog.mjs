@@ -1,5 +1,6 @@
 import {supplementalArchipelagoDungeons} from './frontier-extra-dungeons.mjs';
 import {lateArchipelagoDungeons} from './frontier-late-dungeons.mjs';
+import {GLEAMSTEP_EXPEDITION_GENERATOR} from './frontier-botany-catalog.mjs';
 
 const room=(id,role,x,z,halfX=2,halfZ=2,height=3,level=0)=>Object.freeze({id,role,x,z,halfX,halfZ,height,level});
 function dungeon(slug,layout,island,mouth,depth,rooms,edges,secretRoute,kind,target,solution,relic,clue,extraSecretRoutes=[]){
@@ -71,8 +72,9 @@ const expeditionByGenerator=new Map([...expeditions.values()].map(([generator,id
 for(const [generator,spec] of expeditionByGenerator)byGenerator.set(generator,spec);
 export const frontierDungeonGenerators=Object.freeze([...byGenerator.keys()]);
 
-export const worldGeneratorForFrontierExpedition=id=>expeditions.get(id)?.[0]??null;
+export const worldGeneratorForFrontierExpedition=id=>id==='gleamstep'?GLEAMSTEP_EXPEDITION_GENERATOR:expeditions.get(id)?.[0]??null;
 export const expeditionForGenerator=generator=>expeditionByGenerator.get(generator)??null;
+export const isFrontierExpeditionGenerator=generator=>generator===GLEAMSTEP_EXPEDITION_GENERATOR||expeditionByGenerator.has(generator);
 
 const dungeonNames=new Map(archipelagoDungeons.map(spec=>{
   const id=spec.id.slice('veilreach:'.length);

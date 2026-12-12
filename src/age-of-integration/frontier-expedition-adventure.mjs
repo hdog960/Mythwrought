@@ -2,6 +2,11 @@ import {buildAdventureJournal} from '../age-of-discovery/discovery-journal.mjs';
 import {applyQuestReceipt,confirmQuestCompletion,questCompletionPlan,startQuest,validateQuestRun} from '../age-of-discovery/quest-engine.mjs';
 import {frontierNativeMaterial} from '../veilreach-expansion/frontier-material-sources.mjs';
 import {frontierExpeditionChains,frontierExpeditionLore,observeExpeditionIsland,observeExpeditionRoom} from '../veilreach-expansion/frontier-expedition-quests.mjs';
+import {GLEAMSTEP_EXPEDITION_GENERATOR} from '../veilreach-expansion/frontier-botany-catalog.mjs';
+import {createGleamstepCrossingWitness} from '../veilreach-expansion/gleamstep-crossing.mjs';
+import {observeGleamstepRavine} from '../veilreach-expansion/gleamstep-ravine.mjs';
+import {observeMountedGleamstepLens} from '../veilreach-expansion/needlewatch-source.mjs';
+import {worldKey} from '../voxel.mjs';
 import {openGameplayTransactions} from './gameplay-transactions.mjs';
 import {privateCivilizationActor} from './private-inventory-ports.mjs';
 
@@ -15,20 +20,36 @@ const revisionNumber=value=>Number.isSafeInteger(value)&&value>0;
 const islandKind='frontier-site-visited',roomKind='dungeon-room-visited-verified';
 const oreKind='frontier-mineral-acquired',plantKind='frontier-plant-harvest-verified';
 const puzzleKind='dungeon-puzzle-inspected-verified',relicKind='dungeon-reward-inspected-verified';
+const crossingKind='frontier-crossing-completed';
 
 export async function openFrontierExpedition({indexedDB,world,readPlayer,resident,isCurrent,readResources,readDungeon}) {
   const base=world.base??world,plan=base.celestialFrontierDungeon,archipelago=base.celestialFrontierArchipelago;
   const sourceVersion=base.upperSourceProfile?.sourceVersion,profileId=base.generationProfile?.generator;
-  const chain=frontierExpeditionChains.find(row=>row.profile===sourceVersion&&row.dungeonId===plan?.id&&row.layout===archipelago?.id);
-  if(!chain||!profileId||!base.celestialFrontierBotany||!isCurrent())return null;
+  const readings=profileId===GLEAMSTEP_EXPEDITION_GENERATOR;
+  const chain=frontierExpeditionChains.find(row=>readings?row.id==='gleamstep-two-readings':
+    row.profile===sourceVersion&&row.dungeonId===plan?.id&&row.layout===archipelago?.id);
+  if(!chain||!profileId||!sourceVersion||!base.celestialFrontierBotany||!isCurrent())return null;
+  const ravine=base.celestialFrontierRavine,lens=base.celestialFrontierLens;
+  const naturalResident=(x,y,z)=>{
+    const point=[x,y,z],key=worldKey(...point);
+    return resident(x,y,z)&&!world.edits?.has(key)&&!world.getPack2State?.(...point)&&
+      !world.pack3Runtime?.get?.(point)&&!world.manual14Layer?.get?.(point)&&!world.pack5Layer?.cell?.(point);
+  };
+  const crossing=readings?createGleamstepCrossingWitness(world,naturalResident):null;
+  if(readings&&(!crossing||!ravine||!lens))return null;
+  let crossingProof=null;
   const definitions=new Map(chain.quests.map(row=>[row.id,row]));
   const scope={worldId:'world:'+base.seed,profileId,generation:'adventure:'+chain.id};
   const actorScope={...scope,actorId};
   const geography={archipelago,dungeon:plan,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
   const knownSites=new Map([
-    ...archipelago.islands.map(({id,x,floor,z})=>['veilreach:island:'+id,[x,floor+1,z]]),
-    ...plan.rooms.map(room=>[plan.id+':'+room.id,room.point]),
+    ...(archipelago?.islands??[]).map(({id,x,floor,z})=>['veilreach:island:'+id,[x,floor+1,z]]),
+    ...(plan?.rooms??[]).map(room=>[plan.id+':'+room.id,room.point]),
   ]);
+  if(readings){
+    knownSites.set('gleamstep-ravine',[ravine.x,ravine.floor+1,ravine.z]);
+    knownSites.set('gleamstep-lens',lens.chamber);
+  }
   const prerequisitesMet=(definition,runs)=>definition.prerequisites.every(id=>runs[id]?.status==='completed');
 
   function resourceReference(objective,row) {
@@ -57,12 +78,25 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
 
   function objectiveEvidence(objective,saved=null) {
     const {kind,sourceRef}=objective;
+    if(kind===crossingKind){
+      const proof=crossing?.expected.find(row=>row.id===sourceRef);
+      if(!proof)return null;
+      if(saved)return text(saved)===text(proof)?proof:null;
+      return crossingProof?.objectiveId===objective.id?proof:null;
+    }
     if(kind===islandKind||kind===roomKind){
       const point=knownSites.get(sourceRef);
       if(!point)return null;
       const canonical={id:sourceRef,point};
       if(saved)return text(saved)===text(canonical)?canonical:null;
-      const player=readPlayer(),observe=kind===islandKind?observeExpeditionIsland:observeExpeditionRoom;
+      const player=readPlayer();
+      if(readings){
+        if(!player)return null;
+        const witness=sourceRef==='gleamstep-ravine'?observeGleamstepRavine(world,player,naturalResident):
+          observeMountedGleamstepLens(world,player,naturalResident)?.point;
+        return witness&&text(witness)===text(point)?canonical:null;
+      }
+      const observe=kind===islandKind?observeExpeditionIsland:observeExpeditionRoom;
       return observe(geography,world,player,resident)?.id===sourceRef?canonical:null;
     }
     if(kind===oreKind||kind===plantKind){
@@ -169,6 +203,12 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
       complete:()=>runs[quest]?.status==='ready'?
         commit(quest,completeSource,quest+':complete',questCompletionPlan(definition,runs[quest])):false,
       nextLandmark:()=>{
+        if(readings){
+          const required=outstanding()[0]?.sourceRef;
+          if(required==='gleamstep-north-to-south')return 'gleamstep-north-updraft';
+          if(required==='gleamstep-south-to-north')return 'gleamstep-south-updraft';
+          return knownSites.has(required)?required:'gleamstep-ravine';
+        }
         const target=outstanding().find(row=>row.kind===islandKind)?.sourceRef;
         return target?.slice('veilreach:island:'.length)??plan.id.slice('veilreach:'.length);
       },
@@ -191,8 +231,23 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
       },
     });
   }
+  function resetMovement() {
+    crossing?.reset();
+    crossingProof=null;
+  }
+  function sampleMovement(before,after,result) {
+    const definition=chain.quests.find(row=>runs[row.id]?.status==='active');
+    const run=definition&&runs[definition.id];
+    const objectives=run?definition.stages[run.stage].filter(row=>row.kind===crossingKind&&run.counts[row.id]<row.target):[];
+    if(!isCurrent()||!objectives.length){resetMovement();return;}
+    const proof=crossing.sample(before,after,result);
+    const objective=proof&&objectives.find(row=>row.sourceRef===proof.id);
+    if(objective)crossingProof={objectiveId:objective.id};
+  }
   const chapters=Object.freeze(chain.quests.map(definition=>Object.freeze({definition,owner:chapter(definition)})));
   return Object.freeze({chapters,
+    resetMovement,
+    ...(crossing?{sampleMovement}:{}),
     readLore:()=>frontierExpeditionLore.flatMap(book=>{
       const entries=book.entries.filter(row=>runs[row.unlockedBy]?.status==='completed');
       return entries.length?[{name:book.name,entries:entries.map(({title,text})=>({name:title,text}))}]:[];

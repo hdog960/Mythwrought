@@ -126,7 +126,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
-import {expeditionForGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
+import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
   worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
@@ -2547,7 +2547,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
     const profile=currentWorld.base?.generationProfile;
     const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
-    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&expeditionForGenerator(profile?.generator)){
+    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&isFrontierExpeditionGenerator(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
         const owner=await adventure.openFrontierExpedition({...ports,readResources,
@@ -2620,7 +2620,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }).then(result=>{if(hollowMount===mount&&result!==false)hollowMount=null;});
       hollowMount=mount;
     }
-    if(!isCurrent())returnAdventure?.resetMovement();
+    if(!isCurrent()){
+      returnAdventure?.resetMovement();
+      frontierExpedition?.resetMovement();
+    }
     const hollow=hollowAdventure;
     if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
       const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
@@ -2823,7 +2826,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
   }
   window.addEventListener('pagehide',disposeWindcutAdventure,{once:true});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)returnAdventure?.resetMovement();});
+  document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden)return;
+    returnAdventure?.resetMovement();
+    frontierExpedition?.resetMovement();
+  });
 
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
@@ -4966,9 +4973,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
       if(prompt&&prompt!==windcutPrompt)message(prompt);
       windcutPrompt=prompt;
-      const prior=returnAdventure?{x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
+      const prior=returnAdventure||frontierExpedition?.sampleMovement?{x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
-      if(prior) returnAdventure.sampleMovement(prior,player,result);
+      if(prior){
+        returnAdventure?.sampleMovement(prior,player,result);
+        frontierExpedition?.sampleMovement?.(prior,player,result);
+      }
       jumpQueued=false;
       const landed=result.landed&&!result.stepped;
       if(landed)

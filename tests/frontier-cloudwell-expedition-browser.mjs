@@ -13,7 +13,8 @@ import {BLOCK,collides,raycast} from '../src/voxel.mjs';
 const plan=JSON.parse(await readFile(process.env.FRONTIER_EXPEDITION_PLAN??process.env.CLOUDWELL_EXPEDITION_PLAN,'utf8'));
 const {seed,generator,sourceVersion,dungeon}=plan;
 const slug=plan.slug??'cloudwell';
-const chain=frontierExpeditionChains.find(row=>row.profile===sourceVersion&&row.dungeonId===dungeon.id);
+const chain=frontierExpeditionChains.find(row=>slug==='gleamstep'?row.id==='gleamstep-two-readings':
+  row.profile===sourceVersion&&row.dungeonId===dungeon.id);
 const finalAward=frontierProgressAchievements.find(row=>row.requires.some(need=>
   need.kind==='quest-settled'&&need.source===chain.quests.at(-1).id));
 assert.ok(finalAward);
@@ -108,6 +109,46 @@ const island=id=>visit('veilreach:island:'+id,plan.islands);
 const room=id=>visit(dungeon.id+':'+id,plan.rooms);
 const centered=([x,y,z])=>[x+.5,y,z+.5];
 
+async function crossRavine(id) {
+  const index=plan.crossings.findIndex(row=>row.id===id);
+  assert.ok(index>=0);
+  const from=plan.vents[index],to=plan.vents[1-index];
+  await stage([from.x,from.lower,from.z]);
+  await page.evaluate(heading=>{
+    if(document.activeElement instanceof HTMLElement)document.activeElement.blur();
+    window.__mythwroughtTest.setOrientation(heading,0);
+  },index===0?0:Math.PI);
+  await page.keyboard.press('Space');
+  await wait(({x,z,upper})=>{
+    const pose=window.__mythwroughtTest.m5ObservedPose();
+    return Math.hypot(pose.x-x,pose.z-z)<.36&&Math.abs(pose.feet-upper)<.035;
+  },from);
+  await page.keyboard.down('w');
+  try {
+    const arrived=await page.evaluate(({x,z,upper})=>new Promise(resolve=>{
+      const deadline=performance.now()+60000;
+      const key=(type,key,code)=>document.dispatchEvent(new KeyboardEvent(type,{key,code,bubbles:true}));
+      function travel(){
+        const pose=window.__mythwroughtTest.m5ObservedPose();
+        const reached=Math.hypot(pose.x-x,pose.z-z)<.265&&Math.abs(pose.feet-upper)<.25;
+        if(!reached&&performance.now()<deadline){requestAnimationFrame(travel);return;}
+        key('keyup','w','KeyW');
+        if(reached){key('keydown',' ','Space');key('keyup',' ','Space');}
+        resolve(reached);
+      }
+      requestAnimationFrame(travel);
+    }),to);
+    assert.ok(arrived,'The player must cross the upper ravine before descending');
+  }finally{await page.keyboard.up('w');}
+  await wait(({x,z,lower})=>{
+    const pose=window.__mythwroughtTest.m5ObservedPose();
+    return pose.onGround&&Math.hypot(pose.x-x,pose.z-z)<.35&&Math.abs(pose.feet-lower)<.04;
+  },to);
+  const record=await receipt(scope,++questRevision);
+  assert.deepEqual(JSON.parse(record.outcome).proof,plan.crossings[index]);
+  (report.crossings??=[]).push({revision:record.revision,...plan.crossings[index]});
+}
+
 async function craftWedge() {
   if(wedge)return;
   for(const source of plan.starter)await gather(source);
@@ -168,7 +209,9 @@ async function solvePuzzle() {
 }
 
 async function doObjective({kind,sourceRef}) {
-  if(kind==='frontier-site-visited')return island(sourceRef.slice('veilreach:island:'.length));
+  if(kind==='frontier-crossing-completed')return crossRavine(sourceRef);
+  if(kind==='frontier-site-visited')return sourceRef.startsWith('veilreach:island:')?
+    island(sourceRef.slice('veilreach:island:'.length)):visit(sourceRef,plan.sites);
   if(kind==='dungeon-room-visited-verified'){
     if(sourceRef===dungeon.id+':'+dungeon.reward.room&&!opened){
       await stage(dungeon.doorStand??[561.5,144,596.5]);
@@ -218,7 +261,7 @@ try {
   for(const [index,definition] of chain.quests.entries())await chapter(index,async()=>{
     for(const [order,objective] of definition.stages.flat().entries()){
       await doObjective(objective);
-      if(index===2&&order===1){
+      if(slug==='gleamstep'?index===5&&order===0:index===2&&order===1){
         const midway=await read(scope);
         await reopenOffline();
         assert.equal(await read(scope),midway);
@@ -232,7 +275,8 @@ try {
     assert.ok(Date.now()<deadline,'Missing final achievement '+finalAward.id);
     if(!badge)await page.waitForTimeout(100);
   }
-  const snapshots=await Promise.all([scope,harvestScope,sourceVersion,awardScope].map(read));
+  const generations=[scope,harvestScope,awardScope,...(dungeon?[sourceVersion]:[])];
+  const snapshots=await Promise.all(generations.map(read));
   await reopenOffline();
   await tap('Adventure Journal');
   await journal.getByRole('heading',{name:finalAward.name,exact:true}).waitFor();
@@ -241,10 +285,11 @@ try {
     await region.waitFor();
     for(const entry of book.entries)await region.getByRole('heading',{name:entry.title,exact:true}).waitFor();
   }
-  assert.deepEqual(await Promise.all([scope,harvestScope,sourceVersion,awardScope].map(read)),snapshots);
+  assert.deepEqual(await Promise.all(generations.map(read)),snapshots);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
-  Object.assign(report,{stage:'complete',pass:true,questRevision,harvestRevision,dungeonRevision:JSON.parse(snapshots[2]).revision,badge,
+  Object.assign(report,{stage:'complete',pass:true,questRevision,harvestRevision,
+    ...(dungeon?{dungeonRevision:JSON.parse(snapshots[3]).revision}:{}),badge,
     recoveredLoreEntries:6,exactOfflineRecovery:true,priorSavePreserved:true});
   console.log('Recovered all six original chapters, both lore collections and',finalAward.name,'offline');
 }catch(error){
