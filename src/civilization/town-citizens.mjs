@@ -46,7 +46,9 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
         openReviewedDesertVillageResidents(residentPorts, authority.receipts)).then(citizens => ({ citizens })).catch(() => null)
-      : reviewedCity
+      : authority.receipts.scope.site === 'civ:surface-v1:-1247:2:3'
+        ? openEasternDesertResidents(residentPorts, authority.receipts).then(citizens => ({ citizens })).catch(() => null)
+        : reviewedCity
         ? import('./duneflute-city-workday.mjs').then(({ openReviewedDesertCity }) =>
           openReviewedDesertCity(currentPorts, authority.receipts)).catch(() => null)
         : null,
@@ -82,6 +84,16 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
     ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB), isCurrent: authority.current,
   }, authority.receipts, { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' });
   return citizens.length ? { citizens } : null;
+}
+
+async function openEasternDesertResidents(ports, receipts) {
+  const [{ review }, { easternDesertTownHomes }, { openReviewedSettlementResidents }] = await Promise.all([
+    import('../../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'),
+    import('../../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs'),
+    import('./reviewed-settlement-residents.mjs'),
+  ]);
+  return openReviewedSettlementResidents(ports, receipts,
+    { review, homes: easternDesertTownHomes, displayName: 'Eastern Desert Town Resident' });
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {

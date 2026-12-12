@@ -87,9 +87,12 @@ export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR='mythwrought-wor
 export const WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR='mythwrought-world-ascension-v79';
 export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR='mythwrought-world-ascension-v80';
 export const WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR='mythwrought-world-ascension-v81';
+export const WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR='mythwrought-world-ascension-v82';
+export const usesSurveyedAetherwildsSeedPropagation=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR||
+  generator===WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR;
 export const usesSurveyedAetherwildsFungalTrial=generator=>generator===WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR;
+  usesSurveyedAetherwildsSeedPropagation(generator);
 export const WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR='mythwrought-world-ascension-v78';
 export const WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR='mythwrought-world-ascension-v77';
 export const usesSurveyedAetherwildsWillow=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR||

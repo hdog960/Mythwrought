@@ -10,18 +10,23 @@ const regions = {
   facet: { biome: 4, anchor: [-1309, -48, -2047], extent: [-1308, -1257, -2060, -2034, -49, -39] },
   counterweight: { biome: 5, anchor: [-520, -65, -2528], extent: [-519, -474, -2542, -2514, -66, -58] },
 };
-export const REGIONAL_TRIALS = Object.freeze(Object.fromEntries(Object.entries(regions).map(([region, config]) => {
-  const [edge, galleryEdge, sanctumEdge] = dungeonGraph12(config.biome).edges;
-  return [region, Object.freeze({ biome: config.biome, site: 'aw:underground25:entry-trial:2082165618:' +
-    config.anchor.join(':') + ':3', edge, galleryEdge, sanctumEdge })];
-})));
+function regionalTrialDefinition({ biome, anchor }, sourceSeed) {
+  const [edge, galleryEdge, sanctumEdge] = dungeonGraph12(biome).edges;
+  return Object.freeze({ biome, site: 'aw:underground25:entry-trial:' + sourceSeed + ':' + anchor.join(':') + ':3',
+    edge, galleryEdge, sanctumEdge });
+}
+
+export const REGIONAL_TRIALS = Object.freeze(Object.fromEntries(Object.entries(regions).map(([region, config]) =>
+  [region, regionalTrialDefinition(config, 2082165618)])));
 const boundKeys = ['L', 'R', 'F', 'B', 'minY', 'maxY'];
 const matches = (cell, p) => cell[0] === p.x && cell[1] === p.y && cell[2] === p.z;
 
-export function createAetherwildsRegionalTrials(composed) {
-  function createTrial(region, { biome, anchor, extent }) {
+export function createAetherwildsRegionalTrials(composed, { configurations = regions, roomLayouts } = {}) {
+  function createTrial(region, configuration) {
+    const { biome, anchor, extent } = configuration;
+    const definition = regionalTrialDefinition(configuration, composed.metadata.seed);
     const [anchorX, anchorY, anchorZ] = anchor, [left, right, front, back, floor, roof] = extent;
-    const { site, edge, galleryEdge, sanctumEdge } = REGIONAL_TRIALS[region], title = dungeonRoom12(biome, 1).name;
+    const { site, edge, galleryEdge, sanctumEdge } = definition, title = dungeonRoom12(biome, 1).name;
     let view, prepared, gallery, preparedGallery, sanctum, preparedSanctum;
     function originalView() {
       if (view) return view;
@@ -54,7 +59,7 @@ export function createAetherwildsRegionalTrials(composed) {
         dimension: DIMENSION, resident: true, pending: false, revision,
         ownerProof: puzzle.result === 'request-owner-puzzle-verification' })) return false;
       preparedGallery ??= createAetherwildsRegionalRoom(composed, region, biome, 'gallery',
-        { exit: right, floor, z: anchorZ, cell });
+        { exit: right, floor, z: anchorZ, cell }, roomLayouts);
       return true;
     }
     function openGallery(puzzle, revision) {
@@ -66,7 +71,7 @@ export function createAetherwildsRegionalTrials(composed) {
     function prepareSanctum(revision) {
       if (!gallery || !dungeonAdvance12(biome, { ...sanctumEdge, dimension: DIMENSION, resident: true,
         pending: false, revision, ownerProof: true })) return false;
-      preparedSanctum ??= createAetherwildsRegionalRoom(composed, region, biome, 'sanctum', gallery);
+      preparedSanctum ??= createAetherwildsRegionalRoom(composed, region, biome, 'sanctum', gallery, roomLayouts);
       return true;
     }
     function openSanctum(revision) {
@@ -121,16 +126,16 @@ export function createAetherwildsRegionalTrials(composed) {
         weightObserved: Boolean(weight), weight: weight ? 1 : null,
         dimension: DIMENSION, room: edge.to, resident: true, pending: false });
     }
-    return Object.freeze({ cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
+    return Object.freeze({ definition, cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
       observe, step, contains,
       nameAt: player => sanctum?.nameAt(player) ?? gallery?.nameAt(player) ??
         (player.onGround && contains(player) && Math.abs(player.feet - anchorY) <= .1 ? title : null) });
   }
-  const trials = Object.freeze(Object.fromEntries(Object.entries(regions).map(([region, spec]) => [region, createTrial(region, spec)])));
+  const trials = Object.freeze(Object.fromEntries(Object.entries(configurations).map(([region, spec]) => [region, createTrial(region, spec)])));
   const entries = Object.entries(trials);
   return Object.freeze({ trials,
-    cell: (x, y, z) => trials.shadow.cell(x, y, z) ?? trials.facet.cell(x, y, z) ?? trials.counterweight.cell(x, y, z),
-    nameAt: pose => trials.shadow.nameAt(pose) ?? trials.facet.nameAt(pose) ?? trials.counterweight.nameAt(pose),
+    cell: (x, y, z) => trials.shadow?.cell(x, y, z) ?? trials.facet?.cell(x, y, z) ?? trials.counterweight?.cell(x, y, z),
+    nameAt: pose => trials.shadow?.nameAt(pose) ?? trials.facet?.nameAt(pose) ?? trials.counterweight?.nameAt(pose),
     observe: (pose, eye, facing, resident, terrain, state = {}) => {
       for (const [region, trial] of entries) {
         const target = trial.observe(pose, eye, facing, resident, terrain, state[region]?.puzzle);

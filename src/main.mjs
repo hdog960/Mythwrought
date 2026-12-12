@@ -14,6 +14,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -216,6 +217,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='verdant-wildlife')return WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR;
     if(aetherwilds==='fungal-wildlife')return WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR;
     if(aetherwilds==='seed-propagation')return WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR;
+    if(aetherwilds==='golden-counterweight')return WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR;
     if(aetherwilds==='wind-reliquary')return WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
     if(aetherwilds==='silver-willow')return WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR;
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
@@ -7014,6 +7016,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockSaffrongateTeacher(){
         const teacher=stockSettlement?.citizens?.find(owner=>owner.id==='citizen:saffrongate-school:32231:teacher');
         return teacher?mobSession?.citizenStatus?.(teacher.id)??null:null;
+      },
+      stockEasternDesertTownResidents(){
+        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:2:3:'))
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
       },
       stockTemperateTownResidents(){
         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:'))

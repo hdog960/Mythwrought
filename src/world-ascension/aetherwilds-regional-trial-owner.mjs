@@ -1,22 +1,22 @@
 import { puzzle22, puzzleStart22 } from '../aetherwilds/puzzles-twentytwo.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
-import { REGIONAL_TRIALS } from './aetherwilds-regional-trials.mjs';
 
 const source = 'aetherwilds:regional-trial';
-const initial = Object.fromEntries(Object.entries(REGIONAL_TRIALS).map(([name, trial]) => [name, puzzleStart22(trial.biome, 0)]));
-const fields = Object.keys(initial.shadow);
+const fields = Object.keys(puzzleStart22(3, 0));
 const exact = (value, names) => value && Object.keys(value).length === names.length &&
   names.every(name => Object.hasOwn(value, name));
 const crossingId = state => state.crossing?.player.dimension === DIMENSION && !state.crossing.pending &&
   state.crossing.lastCrossingId;
 
 export function createAetherwildsRegionalTrialOwner(actorId, { observe, trials, readTick }) {
+  const initial = Object.fromEntries(Object.entries(trials).map(([region, {definition}]) =>
+    [region, puzzleStart22(definition.biome, 0)]));
   let activeAction;
   function validate(records) {
     if (!records || typeof records !== 'object' || !Object.keys(records).length) return false;
     return Object.entries(records).every(([region, record]) => {
-      if (!Object.hasOwn(REGIONAL_TRIALS, region)) return false;
-      const { site, edge, biome, galleryEdge, sanctumEdge } = REGIONAL_TRIALS[region], start = initial[region];
+      if (!Object.hasOwn(trials, region)) return false;
+      const { site, edge, biome, galleryEdge, sanctumEdge } = trials[region].definition, start = initial[region];
       if (!record) return false;
       const gallery = Object.hasOwn(record, 'gallery'), sanctum = Object.hasOwn(record, 'sanctum');
       if (!exact(record, ['site', 'gate', 'puzzle', ...(gallery ? ['gallery'] : []), ...(sanctum ? ['sanctum'] : [])]) ||
@@ -46,7 +46,9 @@ export function createAetherwildsRegionalTrialOwner(actorId, { observe, trials, 
     if (!target || !crossing || !activeAction || request.source !== source || request.sourceRevision !== crossing ||
         request.attemptId !== String(request.expectedRevision + 1) ||
         request.evidence !== JSON.stringify({ target, tick: activeAction.tick })) return null;
-    const { region } = target, { site, edge, galleryEdge, sanctumEdge } = REGIONAL_TRIALS[region], trial = trials[region];
+    const { region } = target;
+    if (!Object.hasOwn(trials, region)) return null;
+    const trial = trials[region], { site, edge, galleryEdge, sanctumEdge } = trial.definition;
     const prior = state.regionalTrials?.[region];
     let record;
     if (target.kind === 'regional-entry') {

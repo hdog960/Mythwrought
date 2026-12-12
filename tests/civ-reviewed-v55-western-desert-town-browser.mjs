@@ -6,12 +6,16 @@ import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
-const east=process.argv.includes('--east');
+const withResidents=process.argv.includes('--east-residents');
+const east=withResidents||process.argv.includes('--east');
 const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
   await import('../assets/civilization/negative1247-v55-western-desert-town/review.mjs');
 const market=review.selection.find(row=>row.canonicalId==='r2:market-square:desert:medium:04');
 const route=originalCinnabarMarketCourse(market), court=route.at(-1).map(Math.floor);
 const qualification=east?'reviewed-eastern-desert-town':'reviewed-v55';
+const homes=withResidents?(await import('../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs')).easternDesertTownHomes:[];
+const resident=homes[0];
+const workdayKey=resident?V8_STORAGE_PREFIX+'mythwrought-civ-'+resident.id+'-workday-v1:'+review.scope.seed:null;
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
@@ -59,6 +63,16 @@ async function visit([x,feet,z]){
     const p=window.__mythwroughtTest.m5ObservedPose();
     return p.onGround&&!p.creative&&Math.abs(p.feet-y)<.035&&Math.hypot(p.x-x,p.z-z)<.25;
   },[x,feet,z]);
+}
+
+const readWorkday=()=>page.evaluate(key=>localStorage.getItem(key),workdayKey);
+const readResidents=()=>page.evaluate(()=>window.__mythwroughtTest.stockEasternDesertTownResidents());
+async function registerResidents(){
+  await wait(size=>window.__mythwroughtTest.stockEasternDesertTownResidents().length===size,homes.length);
+  const all=await readResidents();
+  assert.deepEqual(all.map(row=>row.id).sort(),homes.map(row=>row.id).sort());
+  assert.ok(all.every(row=>row.registrationRevision===1&&row.placementRevision===1));
+  return all;
 }
 
 async function walkMarket(){
@@ -134,12 +148,43 @@ try{
   const run=await readQuest();
   assert.deepEqual(JSON.parse(run).receipts.map(row=>row.claim),[questId,marketId,questId+':complete']);
   await page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).tap();
+  if(withResidents){
+    report.stage='observe an original Eastern Desert resident leaving the authenticated bedside';
+    const registered=await registerResidents();
+    await visit(resident.route.at(-5));
+    const moving=await wait(({id,home})=>{
+      const row=window.__mythwroughtTest.stockEasternDesertTownResidents().find(actor=>actor.id===id);
+      const position=row?.actor?.position;
+      return row?.intent==='walk-to-home-door'&&row.actor?.grounded&&
+        Math.hypot(position[0]-home[0],position[2]-home[2])>.8?row:null;
+    },{id:resident.id,home:resident.route.at(-1)}).then(handle=>handle.jsonValue());
+    await menu();
+    if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
+    await page.locator('#save').tap();
+    const workday=await readWorkday();
+    assert.ok(workday);
+    const {id,placement,movement}=JSON.parse(JSON.parse(workday).payload);
+    assert.equal(id,resident.id);
+    assert.equal(placement,review.placementSha256);
+    report.residents={registered:registered.length,moving,workday,savedPosition:movement.position};
+  }
   report.stage='reopen the original town and completed quest offline';
   assert.ok((await page.goto(origin+'?alpha-preview',{waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   assert.equal(await readQuest(),run);
   assert.deepEqual(await settled(),town);
   assert.equal(await settled(otherScope),null);
+  if(withResidents){
+    await registerResidents();
+    assert.equal(await readWorkday(),report.residents.workday);
+    if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+    await visit(resident.route.at(-5));
+    const restored=await wait(id=>window.__mythwroughtTest.stockEasternDesertTownResidents().find(row=>
+      row.id===id&&row.restored&&row.actor?.grounded),resident.id).then(handle=>handle.jsonValue());
+    assert.ok(Math.hypot(...restored.actor.position.map((value,axis)=>value-report.residents.savedPosition[axis]))<1.5);
+    report.residents.restored=restored;
+    report.residents.exactColdWorkday=true;
+  }
   await page.locator('#miniMapButton').tap();
   for(const [id,label] of [[arrivalId,'Cinnabar Town'],[marketId,'Cinnabar Split Yard Exchange']]){
     assert.equal(await page.locator('#navLandmarkList option[value="'+id+'"]').textContent({timeout:15000}),label);

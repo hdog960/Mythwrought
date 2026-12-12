@@ -2,7 +2,7 @@ import { ACQUISITION16 } from '../aetherwilds/harvest-sixteen.mjs';
 import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR } from '../environment-ground.mjs';
+import { usesSurveyedAetherwildsSeedPropagation } from '../environment-ground.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const source = 'aetherwilds:seed-propagation';
@@ -27,7 +27,7 @@ const plotsBySeed = new Map([
 const safeTime = value => Number.isSafeInteger(value) && value >= 0 && value <= Number.MAX_SAFE_INTEGER - SKY_DAY_MS;
 
 function plotsFor(seed, generator) {
-  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator !== WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR) return;
+  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && !usesSurveyedAetherwildsSeedPropagation(generator)) return;
   return plotsBySeed.get(seed);
 }
 

@@ -36,8 +36,8 @@ function corridorColumns(turns) {
   return result;
 }
 
-export function createAetherwildsRegionalRoom(world, region, biome, kind, prior) {
-  const { center: [cx, floor, cz], turns } = sites[region][kind];
+export function createAetherwildsRegionalRoom(world, region, biome, kind, prior, layout = sites) {
+  const { center: [cx, floor, cz], turns } = layout[region][kind];
   const gallery = kind === 'gallery', room = dungeonRoom12(biome, gallery ? 2 : 3);
   const arrival = world.arrival(), shell = allocation17()[biome].ids.at(-1);
   const roof = Math.max(...room.cells.map(cell => cell.y));
