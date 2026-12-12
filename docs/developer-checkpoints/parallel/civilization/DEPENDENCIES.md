@@ -184,3 +184,11 @@ node tools/civilization/audit-v55-icetrail-shelter.mjs docs/developer-checkpoint
 ```
 
 [Canonical coordination register](https://github.com/hdog960/Mythwrought/blob/dff44816e7a11e2ef3a372c9bba46e3530e0872e/docs/developer-checkpoints/parallel/README.md) · [Integration discussion](https://github.com/hdog960/Mythwrought/pull/564)
+
+## Native Mountain terrain in the creature owner
+
+The v55 creature collision reader returned unknown for native Alpine slate (504) and Mountain terrain block 502 at the two Stonebridle road endpoints on seed 28473. The player already used the original Mountain geometry there. Failures on the same save also occurred beside unrecognized terrain 500 at two cobble transitions. Use the existing usesMountainV8Terrain capability to expose the original Mountain descriptors to the creature reader.
+
+After the patch all seven focused geometry tests passed. The exact v598 rehearsal passed both directions of the 112- and 227-position routes on seed 28473 and retained both seed −757 streets. Both controllers passed the 110- and 103-position routes to the original stalls in both directions on seed −757. The same owned cow and horse recovered at both sites. The development trials retained all paving and original terrain.
+
+Apply the patch and run node --test tests/mob-ecosystem-current-mountain-v8.test.mjs. With the CIV tools available, use audit-v55-stonebridle-shelter.mjs with the connected bundle, original geometry and --connected=28473 or --connected=-757. Run audit-v55-stonebridle-stall-commutes.mjs with the −757 bundle and the same geometry. The patch applied to canonical checkpoint 72bcfe54d. [Receiving patch](civ-v55-mountain-creature-owner.patch) · [Native rehearsal](v55-stonebridle-mountain-creature-owner-rehearsal.json)

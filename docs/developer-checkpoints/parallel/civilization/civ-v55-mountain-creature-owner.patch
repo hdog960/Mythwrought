@@ -1,0 +1,64 @@
+diff --git a/src/mobs/ecosystem-world-geometry.mjs b/src/mobs/ecosystem-world-geometry.mjs
+index cc3fece95..a890c85ab 100644
+--- a/src/mobs/ecosystem-world-geometry.mjs
++++ b/src/mobs/ecosystem-world-geometry.mjs
+@@ -2,8 +2,8 @@
+ // Source-established player physics treats registered M7 terrain ID 400-410
+ // as full-cube solid; world-query.mjs currently treats those IDs as unknown.
+ import {BLOCK} from '../voxel.mjs';
+-import {environmentGround} from '../environment-ground.mjs';
+-import {isEnvironmentGenerator,M8_MOUNTAIN_GENERATOR} from '../manual-biomes/profile-world.mjs';
++import {environmentGround,usesMountainV8Terrain} from '../environment-ground.mjs';
++import {isEnvironmentGenerator} from '../manual-biomes/profile-world.mjs';
+ import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
+
+ export function createM7MobCollisionReader(world){
+@@ -39,7 +39,7 @@ export function createM7MobCollisionReader(world){
+     },
+     // The V8 owner defines partial solid trunks and non-solid flora. Keep
+     // their actual descriptors rather than silently treating them as cubes.
+-    mobMountainShape:generator===M8_MOUNTAIN_GENERATOR?mountainV8Material:undefined,
++    mobMountainShape:usesMountainV8Terrain(generator)?mountainV8Material:undefined,
+     getPack2State:typeof world.getPack2State==='function'?
+       (...args)=>world.getPack2State(...args):undefined,
+     rotationAt:typeof world.rotationAt==='function'?
+diff --git a/tests/mob-ecosystem-current-mountain-v8.test.mjs b/tests/mob-ecosystem-current-mountain-v8.test.mjs
+index 40ed80ca8..e34532cba 100644
+--- a/tests/mob-ecosystem-current-mountain-v8.test.mjs
++++ b/tests/mob-ecosystem-current-mountain-v8.test.mjs
+@@ -3,7 +3,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {BLOCK} from '../src/voxel.mjs';
+-import {ENVIRONMENT_GROUND} from '../src/environment-ground.mjs';
++import {ENVIRONMENT_GROUND,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
+ import {FourRegionWorld,fourRegionProfile,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,
+   SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR} from '../src/manual-biomes/profile-world.mjs';
+ import {MOUNTAIN_V8_MATERIAL_IDS,MOUNTAIN_V8_MATERIAL as M,mountainV8Material}
+@@ -11,6 +11,7 @@ import {MOUNTAIN_V8_MATERIAL_IDS,MOUNTAIN_V8_MATERIAL as M,mountainV8Material}
+ import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+ import {createM7MobCollisionReader} from '../src/mobs/ecosystem-world-geometry.mjs';
+ import {createLiveMobSession} from '../src/mobs/live-game.mjs';
++import {createWorldQuery} from '../src/mobs/world-query.mjs';
+ const body=Object.freeze({radius:.08,height:.12});
+ const profiles=[M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR];
+ const session=world=>createLiveMobSession({world,seed:179,
+@@ -63,3 +64,18 @@ test('actual owner seed179 natural V8 pine retains partial trunk, registered gro
+   }finally{live.dispose();}
+   assert.equal(JSON.stringify(base.save()),before);assert.equal(JSON.stringify(world.pack2Snapshot()),beforePack);
+ });
++test('native v55 Mountain street endpoints share the original Mountain ground descriptors',()=>{
++  const seed=28473;
++  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR)));
++  const originalSave=world.save();
++  const reader=createM7MobCollisionReader(world);
++  const query=createWorldQuery(reader,{resident:()=>true});
++  for(const [x,y,z] of [[-294,17,289],[-295,17,375]]){
++    const id=world.get(x,y-1,z);
++    const expected=mountainV8Material(id);
++    assert.ok(expected?.terrain);
++    assert.equal(reader.mobMountainShape?.(id),expected);
++    assert.equal(query.grounded([x+.5,y,z+.5],{radius:.29,height:1.68}),true);
++  }
++  assert.deepEqual(world.save(),originalSave);
++});
