@@ -781,3 +781,7 @@ Use `?alpha-preview&frontier-material=windfold-frame` with fresh seed `27206` in
 ## v824 Cloudveil Needlebeak Flight Feather
 
 Use the reviewed Windfold fauna profile with seed `27206`. Watch from the original meadow until the Needlebeak flies and returns to its perch at `[499.5,142,521.5]`. Approach the perch and use Collect Flight Feather. The Adventure Journal recovers A Natural Feather from its original inventory receipt. [Native flight and grounded return](evidence/2026-12-12/v824-native-needlebeak-molt.json) · [Installed feather and award](evidence/2026-12-12/v824-needlebeak-molt-stock.json) · [Prior Cloudveil sightings](evidence/2026-12-12/v824-cloudveil-fauna-regression.json) · [Windcut quill regression](evidence/2026-12-12/v824-windcut-quill-regression.json)
+
+## v826 Field Vial and Meadow Dawn Dew
+
+In the reviewed Windfold Frame profile on seed `27206`, gather the common ingredients and craft the original Field Vial. Equip it and visit the native meadow at dawn from 04:00 to 08:00. One verified stance is `[487.5,142,519.5]`. The Adventure Journal keeps Filled at Dawn after the exact crafting and collection receipts are recovered. [Native mud and dew observations](evidence/2026-12-12/v826-native-frontier-field-owner.json) · [Installed Field Vial and award](evidence/2026-12-12/v826-field-vial-dawn-dew-stock.json) · [Installed Windfold frame regression](evidence/2026-12-12/v826-windfold-frame-regression.json)

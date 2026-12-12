@@ -1,6 +1,7 @@
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
 import { ENVIRONMENT_GROUND } from '../environment-ground.mjs';
 import { LIVE_DISTRICT_SIZE } from '../live-voxel-world.mjs';
+import { M3_DESERT_IDS } from '../manual-biomes/desert-m3.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { archipelagoMinerals, sampleArchipelagoMineral } from './frontier-archipelago-minerals.mjs';
 import { frontierMinerals, sampleFrontierMineral } from './frontier-minerals.mjs';
@@ -44,6 +45,9 @@ const twig=Object.freeze({slug:'fallen-bough',item:dryTwig,source:'harvest:woodc
   kind:'woodcutting',sourceClass:'timber',block:BLOCK.WOOD,renewal:null,tool:null});
 const flint=Object.freeze({slug:'surface-flint',item:flintShard,source:'harvest:mining:surface-flint',
   kind:'mining',sourceClass:'stone',block:ENVIRONMENT_GROUND.scree,renewal:null,tool:null});
+export const frontierClayLump=starterItem('clay-lump');
+const clay=Object.freeze({slug:'desert-mud-clay',item:frontierClayLump,source:'harvest:mining:desert-mud-clay',
+  kind:'mining',sourceClass:'stone',block:M3_DESERT_IDS.mud,renewal:null,tool:null});
 const same=(a,b)=>a.every((value,i)=>value===b[i]);
 
 export function frontierNativeMaterial(world,cell) {
@@ -53,6 +57,9 @@ export function frontierNativeMaterial(world,cell) {
   const block=get(x,y,z);
   const ancient=frontierAncientSource(world);
   if(ancient&&same(cell,ancient.structure.signature))return {...ancientBindings.get(ancient.structure.id),block};
+  if(base.generationProfile?.generator===WINDFOLD_FRAME_GENERATOR&&block===clay.block&&
+     !base.surfaceLandmarkReserved?.(x,z)&&get(x,y+1,z)===BLOCK.AIR&&get(x,y-1,z)!==BLOCK.AIR)
+    return {...clay,witness:[[x,y+1,z],[x,y-1,z]]};
   if(block===BLOCK.WOOD&&y<=19){
     const district=base.liveDistrictCache.get(Math.floor(x/LIVE_DISTRICT_SIZE)+','+Math.floor(z/LIVE_DISTRICT_SIZE));
     const tree=district?.fallenGiant;

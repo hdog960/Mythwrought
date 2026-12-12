@@ -9,6 +9,7 @@ import { archipelagoFlora } from '../veilreach-expansion/frontier-archipelago-fl
 import { frontierFlora } from '../veilreach-expansion/frontier-flora-catalog.mjs';
 import { frontierMaterialBindings, frontierRecipes } from '../veilreach-expansion/frontier-recipes.mjs';
 import { frontierAncientItems, frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
+import { frontierFieldVial, frontierFieldVialRecipe, meadowDawnDew } from '../veilreach-expansion/frontier-field-vial.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -59,9 +60,10 @@ export const frontierRimeSightWindow=Object.freeze({
 export const frontierLichenMordant=Object.freeze({
   id:frontierLichenDye.outputs[0].itemId,name:'Lichen Mordant',stackMax:32,
 });
-const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,frontierSparBearing];
+const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,
+  frontierSparBearing,frontierFieldVial];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
-const gatheredItems=[...extractedItems,frontierNeedlebeakFeather];
+const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,meadowDawnDew];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
   ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
@@ -71,7 +73,8 @@ export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingReci
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
-const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe]
+const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,
+  frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe,frontierFieldVialRecipe]
   .map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
@@ -131,6 +134,10 @@ export function grantPrivateWindcutQuill(inventory) {
 
 export function grantPrivateNeedlebeakFeather(inventory) {
   return grantPrivateSourceItem(inventory,frontierNeedlebeakFeather);
+}
+
+export function grantPrivateMeadowDew(inventory) {
+  return grantPrivateSourceItem(inventory,meadowDawnDew);
 }
 
 export function grantPrivateBotanicalHarvest(inventory, plantId) {
