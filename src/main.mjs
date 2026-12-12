@@ -7907,6 +7907,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:frostmug:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockBrassfanReception(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:brassfan:'));
+        return citizen?{workday:mobSession?.citizenStatus?.(citizen.id)??null,access:stockSettlement.observe?.()??null}:null;
+      },
       stockRimepineResident(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:snow-village:')&&id.includes(':rimepine-shelter:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;

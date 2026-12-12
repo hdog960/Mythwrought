@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
+import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 
 const seed = Number(process.env.BRASSFAN_SEED);
 const output = process.env.BRASSFAN_STOCK_REPORT;
@@ -35,9 +36,15 @@ if (seed === 30231) {
 }
 const finalStage = snow?.stage ?? stage;
 const source = JSON.parse(await readFile(new URL('v855-native-brassfan-approaches.json', evidence), 'utf8')).results.find(row => row.scope.seed === seed);
+const receptionPath = process.env.BRASSFAN_RECEPTION_PLAN;
+const reception = receptionPath ? JSON.parse(await readFile(receptionPath,'utf8')).evidence
+  .find(row => row.scope.seed===seed) : null;
+if(receptionPath)assert.ok(reception,'Native Brassfan reception witness is required for this seed');
 assert.equal(source.pavingSha256, pavedStageSha256);
 const expectedPlacement = villagePlacementReceiptReference(scope, placementSha256);
 const expectedPaving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+const readWorkday = () => page.evaluate(key=>localStorage.getItem(key),
+  V8_STORAGE_PREFIX+'mythwrought-civ-brassfan-innkeeper-workday-v1:'+seed);
 const historical = { selection: SELECTED_SEED_KEY, key: worldSlotKey(179), save: JSON.stringify({
   schema: 1, seed: 179, edits: [[42, 64, -42, 3]],
 }) };
@@ -106,6 +113,54 @@ async function observeRoom(room) {
   }, { standing, anchor, floor, variant, rotation })).jsonValue();
 }
 
+async function enterReception(){
+  const point=reception.plan.publicStance;
+  const station=reception.plan.route.at(-1);
+  await page.evaluate(({point,station})=>{
+    const game=window.__mythwroughtTest;
+    game.teleportCave(...point);
+    game.aimAtStagedPoint(station[0],station[1]+1.05,station[2]);
+  },{point,station});
+  if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+  await wait(([x,y,z])=>{
+    const game=window.__mythwroughtTest,pose=game.m5ObservedPose();
+    return pose.onGround&&!pose.creative&&game.flightInfo().resident&&
+      Math.hypot(pose.x-x-.5,pose.feet-y,pose.z-z-.5)<.08;
+  },point);
+}
+
+async function observeReception(){
+  report.stage='walk the original innkeeper workday and service the reception';
+  await enterReception();
+  const moving=await (await wait(()=>{
+    const live=window.__mythwroughtTest.stockBrassfanReception();
+    return live?.workday?.intent==='walk-to-brassfan-reception'&&live.workday.actor?.grounded&&live.workday;
+  })).jsonValue();
+  assert.equal(moving.id,reception.plan.id);
+  assert.equal(moving.registrationRevision,1);
+  assert.equal(moving.placementRevision,1);
+  const serving=await (await wait(seed=>{
+    const live=window.__mythwroughtTest.stockBrassfanReception();
+    return live?.workday?.intent==='staff-brassfan-reception'&&live.workday.actor?.grounded&&
+      live.access?.id==='brassfan-reception-'+seed&&live;
+  },seed)).jsonValue();
+  assert.deepEqual(serving.access.point,reception.plan.publicStance);
+  assert.equal(serving.workday.id,moving.id);
+  const capture=process.env.BRASSFAN_RECEPTION_CAPTURE;
+  if(capture)await page.screenshot({path:capture});
+
+  await page.locator('#menu').tap();
+  if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
+  await page.locator('#save').tap();
+  const bytes=await readWorkday();
+  assert.ok(bytes);
+  const saved=JSON.parse(JSON.parse(bytes).payload);
+  assert.equal(saved.id,reception.plan.id);
+  assert.equal(saved.placement,placementSha256);
+  report.reception={moving,serving,saved,samePlacementAndPaving:true};
+  return bytes;
+}
+
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
@@ -158,6 +213,7 @@ try {
 
   report.stage = 'verify every original guest bed from grounded Survival';
   for (const room of rooms) report.rooms.push({ id: room.room, ...await observeRoom(room) });
+  const workday = reception ? await observeReception() : null;
 
   report.stage = 'reopen exact construction, roads and rooms offline';
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
@@ -165,6 +221,17 @@ try {
   assert.deepEqual(await readReceipts(), receipts);
   assert.deepEqual(await readTerrain(), finalStage.staged);
   if (snow) assert.deepEqual(await readReceipts(snow.review.scope), snowReceipts);
+  if(reception){
+    assert.equal(await readWorkday(),workday);
+    await enterReception();
+    const restored=await (await wait(()=>{
+      const live=window.__mythwroughtTest.stockBrassfanReception();
+      return live?.workday?.restored&&live.workday.actor?.grounded&&live.workday;
+    })).jsonValue();
+    assert.equal(restored.id,reception.plan.id);
+    report.reception.restored=restored;
+    report.reception.exactColdWorkday=true;
+  }
   for (const room of rooms) assert.equal((await observeRoom(room)).variant, room.variant);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), historical.key), historical.save);
   assert.deepEqual(report.errors, []);

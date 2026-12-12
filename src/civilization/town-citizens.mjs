@@ -1,6 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { reviewedBrassfanCatalog } from './brassfan-sites.mjs';
 import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
@@ -32,6 +33,28 @@ export async function openCombinedSeed19TownCitizens(ports) {
 export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
+  const existingServices = openGeneratedTownServices(ports, world, generator);
+  const brassfan = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && reviewedBrassfanCatalog(world.seed);
+  if (!brassfan) return existingServices;
+  const [existing, reception] = await Promise.all([
+    existingServices, openReviewedBrassfanReception(ports, brassfan).catch(() => null),
+  ]);
+  if (!existing || !reception) return existing ?? reception;
+  return { ...existing, citizens: [...existing.citizens, ...reception.citizens],
+    observe: () => existing.observe?.() ?? reception.observe(),
+    get commerce() { return existing.commerce; },
+  };
+}
+
+async function openReviewedBrassfanReception(ports, catalog) {
+  const [{ review }, { openBrassfanReception }] = await Promise.all([
+    catalog.read(), import('./brassfan-reception.mjs'),
+  ]);
+  const authority = await readReviewedServiceAuthority(ports, review.scope);
+  return authority ? openBrassfanReception({ ...ports, isCurrent: authority.current }, review, authority.receipts) : null;
+}
+
+async function openGeneratedTownServices(ports, world, generator) {
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && stonebridleSites.has(world.seed)) {
     const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: stonebridleSites.get(world.seed) });
     if (!authority) return null;

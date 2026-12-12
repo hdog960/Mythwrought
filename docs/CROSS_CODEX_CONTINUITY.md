@@ -9,12 +9,12 @@ On December 11, the creator designated Personal Codex to finish Alpha 1.0 and di
 ## Start a fresh workspace
 
 ```sh
-git clone --branch dev/business/mythwrought-alpha-civilization-20261203 --single-branch https://github.com/hdog960/Mythwrought.git mythwrought
+git clone -c core.autocrlf=false --branch dev/business/mythwrought-alpha-civilization-20261203 --single-branch https://github.com/hdog960/Mythwrought.git mythwrought
 cd mythwrought
 node tools/devkit/continuity.mjs status
 ```
 
-For an existing checkout, preserve local changes and fast-forward the canonical branch to the reported remote HEAD. Use Node 24, Git and GitHub write access for publication. Use Chromium with Playwright and Python 3 for the existing browser and catalog checks. Check Git authentication with the configured workspace connection before changing ownership. No operator's credentials belong in the repository.
+For an existing checkout, preserve local changes and fast-forward the canonical branch to the reported remote HEAD. The offline manifest checks the exact committed asset bytes, so use the shown clone setting before checking out source. If an existing checkout has converted line endings, preserve local changes and rehearse in a fresh clone with the shown setting. Use Node 24 or later, Git and GitHub write access for publication. Use Chromium with Playwright for browser checks and Python 3 for any existing tools that explicitly need it. Check Git authentication with the configured workspace connection before changing ownership. Keep credentials in the workspace's authorized authentication provider.
 
 Read the [current checkpoint](developer-checkpoints/world-ascension.json), [active owner record](developer-checkpoints/active-development.json), [consolidated roadmap and dependency register](civilization/CONTINUATION.md), and [architecture and evidence index](developer-checkpoints/ARCHITECTURE_AND_EVIDENCE.md). The status command reads the checkpoint and owner record from the exact remote Git revision. Its outer `head` is the current published commit. The checkpoint's own `head` is the implementation commit being attested. Ownership and evidence commits can follow it without changing the tested game source.
 
