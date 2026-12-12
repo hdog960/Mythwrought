@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-golden-counterweight-eastern-residents-combined-rc1';
-const ASSET_RELEASE='20261212-golden-counterweight-eastern-residents-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-dreadmire-shadow-combined-rc1';
+const ASSET_RELEASE='20261212-dreadmire-shadow-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -179,6 +179,7 @@ const SOURCE_ASSETS=[
   "./src/world-ascension/aetherwilds-spore-trial.mjs",
   "./src/world-ascension/aetherwilds-regional-trials.mjs",
   "./src/world-ascension/surveyed-golden-counterweight.mjs",
+  "./src/world-ascension/surveyed-dreadmire-shadow.mjs",
   "./src/world-ascension/aetherwilds-regional-crossings.mjs",
   "./src/world-ascension/aetherwilds-regional-reservoirs.mjs",
   "./src/world-ascension/aetherwilds-dungeon-return.mjs",

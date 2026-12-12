@@ -6,13 +6,15 @@ import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWI
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
+const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
 const withGoldenCounterweight=process.argv.includes('--golden-counterweight');
 const withPropagation=process.argv.includes('--seed-propagation');
 const withFungal=process.argv.includes('--fungal-trial');
@@ -23,7 +25,7 @@ const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const generator=withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const habitats=withVerdantWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
@@ -388,9 +390,19 @@ async function sampleWindReliquary({ready}) {
   console.log('Walked the original Wind Reliquary progression, solved its bells, and reopened the completed Cloud Gallery return offline');
 }
 
-async function sampleGoldenCounterweight({ready,entry}) {
-  const native=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v575-golden-counterweight-native.json',
+async function sampleSurveyedRegionalTrial({ready,entry}) {
+  const trial=withDreadmireShadow?{
+    region:'shadow', name:'Shadow trial', status:'Shadow timing', action:ordinal=>'Pulse '+ordinal+' shadow rune',
+    gallery:'Mourning Gallery', sanctum:'Eclipse Sanctum', stepsPerDevice:1, record:'dreadmireShadow',
+    evidence:'v580-dreadmire-shadow-native.json',
+  }:{
+    region:'counterweight', name:'Sandstone trial', status:'Sun counterweights', action:ordinal=>'Set '+ordinal+' counterweight',
+    gallery:'Bone Gallery', sanctum:'Sun Sanctum', stepsPerDevice:2, record:'goldenCounterweight',
+    evidence:'v575-golden-counterweight-native.json',
+  };
+  const native=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/'+trial.evidence,
     import.meta.url),'utf8').then(JSON.parse);
+  const roomMarker=native.rooms.at(-1).name;
   const positions=rows=>rows.map(([x,feet,z])=>[x+.5,feet,z+.5]);
   const cave=native.caveApproach.map(({x,feet,z})=>[x,feet,z]);
   const [gallery,sanctum]=native.chamberRoutes.map(route=>route.rows);
@@ -406,53 +418,64 @@ async function sampleGoldenCounterweight({ready,entry}) {
     await followWildlifeTrail(positions(stations.slice(1)));
   }
   const before=JSON.parse(await readReceipt());
-  report.stage='reach the original Sandstone trial gate through its native cave';
+  report.stage='reach the original '+trial.name+' gate through its native cave';
   await stageNativePosition(positions(cave)[0]);
   await walk(cave);
   await walk(native.entranceApproach);
   await aim(native.entryAim);
-  await tap('Open Sandstone trial gate');
-  await status('Sandstone trial gate opened');
+  await tap('Open '+trial.name+' gate');
+  await status(trial.name+' gate opened');
 
-  report.stage='set all six original Sun counterweights';
+  report.stage='solve the original '+trial.name+' devices';
+  const ticks=[];
   let from=0;
   for(const [index,ordinal] of ['first','second','third'].entries()){
-    const {station,aim:deviceAim}=native.activations[index*2];
+    const {station,aim:deviceAim}=native.activations[index*trial.stepsPerDevice];
     const at=native.walkTrial.findIndex(point=>point.every((coordinate,axis)=>coordinate===station[axis]));
     assert.ok(at>from);
     await walk(native.walkTrial.slice(from,at+1));
     from=at;
     await aim(deviceAim);
-    for(const plan of native.activations.slice(index*2,index*2+2)){
-      await tap('Set '+ordinal+' counterweight');
-      await status('Sun counterweights'+(plan.state.complete?' verified':' · '+plan.state.values.join(' ')));
+    for(const plan of native.activations.slice(index*trial.stepsPerDevice,(index+1)*trial.stepsPerDevice)){
+      await tap(trial.action(ordinal));
+      const progress=withDreadmireShadow?plan.state.progress+'/3':plan.state.values.join(' ');
+      await status(trial.status+(plan.state.complete?' verified':' · '+progress));
       const accepted=JSON.parse(await readReceipt()).receipts.at(-1);
-      assert.deepEqual(JSON.parse(accepted.request.evidence).target.weight,plan.weight);
-      assert.deepEqual(JSON.parse(accepted.outcome).puzzle,plan.state);
+      const puzzle=JSON.parse(accepted.outcome).puzzle;
+      if(withDreadmireShadow){
+        assert.deepEqual({...puzzle,lastTick:plan.state.lastTick},plan.state);
+        ticks.push(puzzle.lastTick);
+      }else{
+        assert.deepEqual(JSON.parse(accepted.request.evidence).target.weight,plan.weight);
+        assert.deepEqual(puzzle,plan.state);
+      }
     }
   }
 
-  report.stage='open Bone Gallery and traverse the original descent into Sun Sanctum';
+  assert.ok(ticks.slice(1).every((tick,index)=>tick>ticks[index]&&tick-ticks[index]<=4));
+  report.stage='open '+trial.gallery+' and traverse the original passage into '+trial.sanctum;
   await walk(native.walkTrial.slice(from));
   await aim(native.galleryAim);
-  await tap('Open Bone Gallery');
-  await status('Bone Gallery opened');
+  await tap('Open '+trial.gallery);
+  await status(trial.gallery+' opened');
   await walk(gallery);
-  await tap('Inspect Bone Gallery');
-  await status('Sun Sanctum opened');
+  await tap('Inspect '+trial.gallery);
+  await status(trial.sanctum+' opened');
   await walk(sanctum);
-  await wait(()=>document.querySelector('#targetInfo').textContent==='Sun sanctum');
+  await wait(label=>document.querySelector('#targetInfo').textContent===label,roomMarker);
   const reached=await readPose();
   assert.ok(reached.onGround&&!reached.creative);
 
   const completed=JSON.parse(await readReceipt()), state=JSON.parse(completed.state);
   const receipts=completed.receipts.slice(before.revision);
-  assert.equal(receipts.length,9);
+  assert.equal(receipts.length,native.activations.length+3);
   assert.ok(receipts.every(row=>row.request.source==='aetherwilds:regional-trial'));
-  assert.deepEqual(state.regionalTrials.counterweight.puzzle.values,[2,2,2]);
-  assert.equal(state.regionalTrials.counterweight.site,native.site);
-  assert.equal(state.regionalTrials.counterweight.gallery,'trial-verified');
-  assert.equal(state.regionalTrials.counterweight.sanctum,'gallery-verified');
+  const record=state.regionalTrials[trial.region];
+  assert.deepEqual(record.puzzle.values,native.activations.at(-1).state.values);
+  assert.equal(record.puzzle.complete,true);
+  assert.equal(record.site,native.site);
+  assert.equal(record.gallery,'trial-verified');
+  assert.equal(record.sanctum,'gallery-verified');
 
   await menu();
   const advanced=page.locator('#advancedMenu');
@@ -460,12 +483,12 @@ async function sampleGoldenCounterweight({ready,entry}) {
   await page.locator('#save').tap();
   await status('Aetherwilds position saved');
   const saved=await readReceipt();
-  report.stage='reopen the same original Golden chambers and receipts offline';
+  report.stage='reopen the same original '+trial.sanctum+' and receipts offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await ready();
   await status('Restored your Aetherwilds position');
   assert.equal(await readReceipt(),saved);
-  await wait(()=>document.querySelector('#targetInfo').textContent==='Sun sanctum');
+  await wait(label=>document.querySelector('#targetInfo').textContent===label,roomMarker);
   const restored=await readPose();
   assert.ok(restored.onGround&&Math.hypot(restored.x-reached.x,restored.z-reached.z)<.1);
   await walk(sanctum.toReversed());
@@ -473,7 +496,7 @@ async function sampleGoldenCounterweight({ready,entry}) {
   await walk(native.walkTrial.toReversed());
   await walk(native.entranceApproach.toReversed());
   await walk(cave.toReversed());
-  report.goldenCounterweight={site:native.site,rooms:native.rooms,reached,restored,nativeReturn:true,
+  report[trial.record]={site:native.site,rooms:native.rooms,reached,restored,nativeReturn:true,ticks,
     receipts,exactOfflineRecovery:true};
   await stageNativePosition([entry.x,entry.feet,entry.z]);
   await aim([entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5]);
@@ -721,8 +744,8 @@ async function expedition(){
   const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
   assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
   assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
-  if(withGoldenCounterweight){
-    await sampleGoldenCounterweight({ready,entry:expected});
+  if(withDreadmireShadow||withGoldenCounterweight){
+    await sampleSurveyedRegionalTrial({ready,entry:expected});
     return;
   }
   if(withPropagation){
@@ -871,7 +894,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
     {waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
@@ -914,7 +937,7 @@ try{
   await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
   await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
   assert.equal(await readReceipt(),saved);
-  if(withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];

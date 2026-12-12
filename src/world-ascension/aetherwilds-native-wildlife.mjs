@@ -1,6 +1,6 @@
 import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
@@ -106,6 +106,7 @@ const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR, surveyedFungalAnimals],
   [WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, surveyedFungalAnimals],
+  [WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, surveyedFungalAnimals],
 ]);
 
 let seed19Actors;
