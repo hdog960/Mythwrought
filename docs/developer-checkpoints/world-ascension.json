@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a720feb4bd2c2f36660fa84b56c1dd96f11e8142",
+  "head": "8d424b452d6b9d79a290167e928f2e30a5525021",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 lead integration v656 original Frontier botanical materials",
+  "phase": "Alpha 1.0 lead integration v660 original Frontier Wax Seal",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "The Frontier owner now handles the 28 original botanical forms with authored material yields and renewal intervals. Native qualification harvested Rill Lace, Sill Lichen Flakes and Fault Fern Curled Fronds, then recovered four receipts. Installed Survival harvested the original Rill Lace twice after its two-day renewal and recovered both receipts, both units, and the terrain edit offline. The same installed build still gathers Gleamstep plant fiber and recovers crafted Cordage.",
+  "done": "Installed Survival took the original Gleamstep lift and gathered one unit of Plant Fiber and two units of Crown Cushion Wax from three natural sources. The original 16-tick Wax Seal recipe consumed those ingredients and produced one Weather Sealant. The exact receipt and all three terrain edits recovered offline. The native test also interrupted a craft by moving and verified that the inventory was unchanged.",
   "blocker": "Exact integrated physical iPhone Home Screen qualification, separate creator release approval and Civilization terminal relinquishment remain open.",
-  "remaining": "Original Frontier handcraft items and mineral extraction, Warden-linked and regional adventures, and outstanding lead roadmap work.",
-  "next": "Work through native Grounded Artifice recipes, original tool gating and adventure progression.",
+  "remaining": "Authentic Bound Wedge material acquisition, original mineral extraction and other Adventure and Artifice work. Confirm the Civilization terminal handoff before reconsolidation.",
+  "next": "Bind the native broken-bough and surface scree material sources and recover the original Bound Wedge and mineral receipt.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native original resource identity and cold replay for three rooted botanical yields",
-    "Installed original Rill Lace and two-day renewal in the integrated candidate",
-    "Installed v55 original Gleamstep Rush and Cordage regression",
-    "1151 source-verified cache assets"
+    "Native grounded paths to both original Crown Cushions and native Gleamstep Rush",
+    "Native original craft, movement abort, insufficient-input refusal and exact cold receipt",
+    "Installed native gathering, original craft, exact offline output and terrain edits",
+    "1152 source-verified cache assets"
   ],
   "files": [
     "src/main.mjs",
     "src/age-of-integration/private-inventory-ports.mjs",
     "src/veilreach-expansion/gleamstep-harvest.mjs",
+    "src/veilreach-expansion/frontier-recipes.mjs",
     "tests/veilreach-expansion-windcut-browser.mjs"
   ],
   "recovery": [
-    "Keep prior Clover and Gleamstep receipt identities unchanged",
-    "Keep the verified Warden checkpoint in the shared candidate"
+    "Retain the exact Frontier authored recipe source",
+    "Preserve old materials and receipt identities"
   ]
 }
