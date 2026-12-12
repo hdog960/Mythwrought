@@ -3,11 +3,13 @@ import test from 'node:test';
 import {traverseRetainedDescent} from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connectors.mjs';
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
-import {WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {BLOCK,collides} from '../src/voxel.mjs';
 import {createAetherwildsArrival} from '../src/world-ascension/aetherwilds-arrival.mjs';
+import {createAetherwildsWildlife,validAetherwildsWildlife} from '../src/world-ascension/aetherwilds-native-wildlife.mjs';
+import {createAetherwildsPositionOwner} from '../src/world-ascension/aetherwilds-position.mjs';
 import {observeAetherwildsPedestal} from '../src/world-ascension/aetherwilds-relic-claim.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair} from '../src/world-ascension/aetherwilds-rod.mjs';
 
@@ -75,4 +77,60 @@ test('surveyed seed -757 mounts the native gateway and stable rod pair without r
   assert.equal(reopened.get(...cell),BLOCK.STONE);
   assert.deepEqual(reopened.aetherwildsGatewaySite,site);
   assert.deepEqual(reopened.save(),saved);
+});
+
+test('native wildlife waits for the exact resident habitat and restores only through the new profile',()=>{
+  const seed=-757,generator=WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR;
+  const prof=fourRegionProfile(seed,generator);
+  assert.equal(new FourRegionWorld(seed,prof).aetherwildsGatewaySite.id,'aw:gateway:v2:-757:96:-28:155');
+
+  const terrain=createAetherwildsArrival(seed,{generator});
+  const at=terrain.arrival,pose={x:at.x,feet:at.feet,z:at.z,yaw:0,pitch:0};
+  const home=[315.5,31,1224.5],handle=()=>({}),noop=()=>{};
+  const gl={
+    createProgram:handle,createShader:handle,deleteProgram:noop,deleteShader:noop,compileShader:noop,
+    shaderSource:noop,attachShader:noop,linkProgram:noop,getUniformLocation:handle,
+    getProgramParameter:()=>true,getShaderParameter:()=>true,drawArraysInstanced:noop,isContextLost:()=>false,
+  };
+  let resident=false,requested;
+  const view={
+    resident:()=>resident,
+    requestHabitat:(_pose,cells)=>{requested=cells;},
+  };
+  const animals=createAetherwildsWildlife(gl,terrain,view);
+  assert.equal(animals.checkpoint(),null);
+  animals.advance(pose,1/30);
+  assert.ok(requested?.length);
+  assert.equal(animals.snapshot().meadowGlider,null);
+  resident=true;
+  animals.advance({x:home[0],feet:home[1],z:home[2]},1/30);
+  assert.equal(animals.snapshot().meadowGlider,null);
+  animals.advance(pose,1/30);
+  const glider=animals.snapshot().meadowGlider,checkpoint=animals.checkpoint();
+  assert.deepEqual(glider.originalHome,home);
+  assert.equal(glider.clearance,'clear');
+  assert.equal(checkpoint.entities.length,1);
+  assert.equal(validAetherwildsWildlife(checkpoint,seed),false);
+  assert.equal(validAetherwildsWildlife(checkpoint,seed,generator),true);
+
+  const owner=createAetherwildsPositionOwner('player',seed,()=>pose,()=>checkpoint,undefined,undefined,{generator});
+  const record={crossingId:'crossing:1',pose,wildlife:checkpoint};
+  assert.equal(owner.validate(record),true);
+  const forged=structuredClone(record);
+  forged.wildlife.entities[0].origin[0]+=1;
+  assert.equal(owner.validate(forged),false);
+  const reopened=createAetherwildsWildlife(gl,terrain,view,checkpoint);
+  assert.equal(reopened.snapshot().meadowGlider.id,glider.id);
+  assert.deepEqual(reopened.checkpoint(),checkpoint);
+  requested=undefined;
+  resident=false;
+  reopened.advance(pose,1/30);
+  assert.ok(requested?.length);
+  assert.notEqual(reopened.snapshot().meadowGlider.clearance,'clear');
+  resident=true;
+  reopened.advance(pose,1/30);
+  assert.equal(reopened.snapshot().meadowGlider.clearance,'clear');
+  assert.equal(reopened.checkpoint().entities.length,1);
+  reopened.close();
+  animals.close();
 });

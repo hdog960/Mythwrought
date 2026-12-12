@@ -6,7 +6,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
-  WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,isGleamstepHarvestGenerator} from './environment-ground.mjs';
+  WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
@@ -152,6 +152,7 @@ const alphaSignedSeeds=[180,-743,19,-88];
 const alphaReviewedVillageSeed=27051;
 const alphaReviewedExtendedVillageSeed=27070;
 const alphaReviewedGleamstepVillageSeed=27206;
+const alphaReviewedGleamstepSnowSeed=27193;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
@@ -182,9 +183,13 @@ async function unusedCombinedSeed(storage,currentSeed){
 }
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
-  if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&launchOptions.get('aetherwilds-qualification')==='surveyed')
-    return WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
-  if(alphaReviewedGleamstepVillage&&seed===alphaReviewedGleamstepVillageSeed)return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED){
+    const aetherwilds=launchOptions.get('aetherwilds-qualification');
+    if(aetherwilds==='surveyed')return WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+    if(aetherwilds==='wildlife')return WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR;
+  }
+  if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||seed===alphaReviewedGleamstepSnowSeed))
+    return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
   if(frontier==='hollow')return WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;

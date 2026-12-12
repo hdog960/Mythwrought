@@ -2,10 +2,21 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
+
+const withWildlife=process.argv.includes('--wildlife');
+const generator=withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const gliderHome=[315.5,31,1224.5];
+const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
+const waitForGlider=()=>wait(home=>{
+  const wildlife=JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}');
+  const glider=wildlife.meadowGlider;
+  return !wildlife.error&&glider?.species==='aw:meadow-glider'&&glider.clearance==='clear'&&
+    glider.originalHome.every((value,index)=>value===home[index]);
+},gliderHome);
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
@@ -101,16 +112,37 @@ async function expedition(){
   const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
   assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
   assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
+  if(withWildlife){
+    report.stage='observe the resident Meadow Glider at its original generated habitat';
+    await waitForGlider();
+    report.glider=await readGlider();
+    assert.ok(report.glider.modelVertices>0);
+    console.log('Observed the resident Meadow Glider from the original arrival');
+  }
   await menu();
   const advanced=page.locator('#advancedMenu');
   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
   await page.locator('#save').tap();
   await status('Aetherwilds position saved');
   const saved=await readReceipt();
+  if(withWildlife){
+    const {wildlife}=JSON.parse(JSON.parse(saved).state).aetherwildsPosition;
+    assert.equal(wildlife.entities.length,1);
+    const [glider]=wildlife.entities;
+    assert.equal(glider.id,report.glider.id);
+    assert.deepEqual(glider.origin,gliderHome);
+    report.savedWildlife=wildlife;
+  }
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await ready();
   await status('Restored your Aetherwilds position');
   assert.equal(await readReceipt(),saved);
+  if(withWildlife){
+    await waitForGlider();
+    const restored=await readGlider();
+    assert.equal(restored.id,report.glider.id);
+    report.gliderRecoveredOffline=true;
+  }
 
   report.stage='return through the paired rod';
   await page.evaluate(({x,y,z})=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.72,z+.5),expected.rod);
@@ -133,7 +165,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification=surveyed');
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withWildlife?'wildlife':'surveyed'));
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill(String(seed));
@@ -159,7 +191,7 @@ try{
   await page.getByRole('button',{name:/^(Claim Aetherheart|Inspect pedestal)$/}).tap({timeout:90000});
   await wait(()=>document.querySelector('#status').textContent==='Aetherheart already collected');
   assert.equal(await readReceipt(),saved);
-  if(process.argv.includes('--expedition'))await expedition();
+  if(withWildlife||process.argv.includes('--expedition'))await expedition();
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];
@@ -169,7 +201,7 @@ try{
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({target:document.querySelector('#scene')?.dataset.targetBlock,
-    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+    status:document.querySelector('#status')?.textContent,wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
   await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');

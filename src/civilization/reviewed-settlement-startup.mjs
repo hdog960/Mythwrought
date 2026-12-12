@@ -46,6 +46,9 @@ const rootMazeWorldVillages = [
 const gleamstepEcologyVillage = [{ directory: 'seed27206-v55-desert-village', payloadDirectory: 'seed27051-desert-village',
   read: () => import('../../assets/civilization/seed27206-v55-desert-village/review.mjs') }];
 
+const gleamstepEcologySnow = [{ directory: 'seed27193-v55-snow', payloadDirectory: 'seed180-snow',
+  read: () => import('../../assets/civilization/seed27193-v55-snow/review.mjs') }];
+
 function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
   if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
@@ -53,6 +56,7 @@ function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_GENERATED_SPORE_GENERATOR && seed === 27193) return sporeWorldVillage;
   if (generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR && seed === 27193) return rootMazeWorldVillages;
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 27206) return gleamstepEcologyVillage;
+  if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 27193) return gleamstepEcologySnow;
 }
 
 function reservationValue(generator, count) {

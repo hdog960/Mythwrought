@@ -1,3 +1,5 @@
+import { WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
+import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
 import { NATIVE_CREATURES, nativeIntent } from '../aetherwilds/native-creatures.mjs';
@@ -87,8 +89,11 @@ function surveyedAnimal(id, template, home, intent, wings = []) {
   return nativeAnimal(id, name, template, home, wings.length > 0, { model: nativeModel17(id), intent, wings });
 }
 
+const surveyedMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [315.5, 31, 1224.5], nativeIntent, [1, 2]);
+
 let seed19Actors;
-function sourceAnimals(seed) {
+function sourceAnimals(seed, generator) {
+  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR) return [surveyedMeadow];
   if (seed !== 19) return [meadow];
   return seed19Actors ??= [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn,
     ...NATIVE_HABITAT_GROUPS.flatMap(({ sites, intent }) =>
@@ -109,8 +114,8 @@ function validCreatureHealth(row, animal) {
     Number.isInteger((maximum - row.health) / NATIVE_CREATURE_STRIKE);
 }
 
-export function validAetherwildsWildlife(checkpoint, seed) {
-  const animals = sourceAnimals(seed), capacity = checkpoint?.maxEntities;
+export function validAetherwildsWildlife(checkpoint, seed, generator) {
+  const animals = sourceAnimals(seed, generator), capacity = checkpoint?.maxEntities;
   const legacyCapacity = seed === 19 && [2, 3, 4, 6, 10, 12, 22, 34, 58].includes(capacity);
   if (!exact(checkpoint, sceneFields) || checkpoint.seed !== (seed | 0) ||
       !legacyCapacity && capacity !== animals.length || checkpoint.maxActive !== activeCapacity(capacity) || !Array.isArray(checkpoint.entities) ||
@@ -143,7 +148,8 @@ const unit = (x, z) => {
 export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, health = null) {
   // Only the authored solid cells take part in creature navigation.
   const world = { get: (x, y, z) => terrain.world.get(x, y, z) === BLOCK.AIR ? BLOCK.AIR : BLOCK.STONE };
-  const seed = terrain.world.seed, animals = sourceAnimals(seed);
+  const seed = terrain.world.seed, animals = sourceAnimals(seed, terrain.generator);
+  const meadowSource = animals[0];
   const query = createWorldQuery(world, {
     sectionAt: runtimeSectionForY,
     resident: (cx, cz, section) => view.resident(cx * 16, runtimeSectionBounds(section).minY, cz * 16),
@@ -152,7 +158,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   });
   const definitions = new Map(animals.map(animal => [animal.id, animal]));
   const resolveSpecies = id => definitions.get(id)?.species ?? null;
-  if (checkpoint && !validAetherwildsWildlife(checkpoint, seed)) throw Error('Invalid saved native wildlife');
+  if (checkpoint && !validAetherwildsWildlife(checkpoint, seed, terrain.generator)) throw Error('Invalid saved native wildlife');
   const capacity = { maxEntities: definitions.size, maxActive: activeCapacity(definitions.size) };
   const engine = checkpoint ? MobEngine.fromCheckpoint(query, { ...checkpoint, ...capacity }, { resolveSpecies }) :
     new MobEngine(query, seed, { ...capacity, resolveSpecies });
@@ -161,14 +167,16 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
     return terrain.biomeAt(x, z) === biome && query.grounded(home, species.body) &&
       (!workplace || terrain.nearbyLandmark({ x, feet, z, onGround: true }) === workplace);
   }
-  const gliderId = checkpoint ? checkpoint.entities[0].id : validHabitat(meadow) && engine.spawn(meadow.id, meadow.home);
-  if (!gliderId) {
-    engine.dispose();
-    throw Error('Original Meadow Glider habitat is not clear and resident');
+  const actorIds = new Map(checkpoint?.entities.map(actor => [actor.species, actor.id]));
+  if (!checkpoint && meadowSource === meadow) {
+    const gliderId = validHabitat(meadow) && engine.spawn(meadow.id, meadow.home);
+    if (!gliderId) {
+      engine.dispose();
+      throw Error('Original Meadow Glider habitat is not clear and resident');
+    }
+    actorIds.set(meadow.id, gliderId);
   }
   const renderer = createLiveMobRenderer(gl, new Map([...definitions.values()].map(animal => [animal.id, animal.mesh])));
-  const actorIds = new Map(checkpoint?.entities.map(actor => [actor.species, actor.id]));
-  actorIds.set(meadow.id, gliderId);
   const behavior = new Map(animals.map(animal => [animal.id,
     { tick: 0, intent: animal.route ? 'travel-to-workplace' : animal.hostile ? 'patrol' : 'forage', elapsed: 0, cooldown: 0, phase: null }]));
   const hold = { direction: [0, 0], mode: 'fly', vertical: 0 };
@@ -244,7 +252,18 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
       const { id, home, habitat } = animal;
       const [x, feet, z] = home, horizontal = Math.hypot(player.x - x, player.z - z);
       const distance = Math.hypot(horizontal, player.feet - feet);
-      if (actorIds.has(id) || horizontal >= 24 || habitat && (distance < 12 || distance >= 24)) continue;
+      const existingId = actorIds.get(id);
+      if (existingId) {
+        // A cold reopen stages the arrival first. Restore the nearby glider's body owners through the same stream.
+        const existing = animal === surveyedMeadow && engine.get(existingId);
+        if (existing && Math.hypot(player.x - existing.position[0], player.feet - existing.position[1],
+          player.z - existing.position[2]) < 24) {
+          const witnesses = habitatWitnesses(existing.position, animal.species.body);
+          if (!witnesses.every(point => view.resident(...point))) view.requestHabitat?.(player, witnesses);
+        }
+        continue;
+      }
+      if (horizontal >= 24 || habitat && (distance < 12 || distance >= 24)) continue;
       const loaded = habitat ? habitat.every(point => view.resident(...point)) : view.resident(...home);
       if (!loaded) {
         if (habitat) view.requestHabitat?.(player, habitat);
@@ -357,14 +376,14 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
       }), camera);
     },
     snapshot() {
-      return { meadowGlider: observed(meadow) ?? null, barkLantern: observed(lantern) ?? null,
+      return { meadowGlider: observed(meadowSource) ?? null, barkLantern: observed(lantern) ?? null,
         prismHopper: observed(hopper) ?? null, sporeSkitter: observed(skitter) ?? null,
         mireWraithling: observed(wraithling) ?? null, duneHornback: observed(hornback) ?? null,
       petalRunner: observed(petal) ?? null, thornMaw: observed(thorn) ?? null,
       surveyedAnimals: animals.filter(animal => animal.habitat).map(observed).filter(Boolean),
       workplaceActors: animals.filter(animal => animal.route).map(observed).filter(Boolean) };
     },
-    checkpoint: () => engine.checkpoint(),
+    checkpoint: () => actorIds.size ? engine.checkpoint() : null,
     close() { combat.clearProjectiles(); engine.dispose(); renderer.dispose(); },
   });
 }

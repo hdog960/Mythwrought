@@ -97,7 +97,7 @@ export async function openPrivateAetherwildsRelic({ indexedDB, site, seed, readP
   const propagation = rodHost?.readSeedPlot && rodHost.readGrowthTime &&
     createAetherwildsSeedPropagationOwner(site, actorId, seed, rodHost.readSeedPlot, rodHost.readGrowthTime);
   const position = rodHost?.readPosition && createAetherwildsPositionOwner(actorId, seed, rodHost.readPosition,
-    rodHost.readWildlife ?? (() => null), rodHost.readStrike, rodHost.readSkyRoute);
+    rodHost.readWildlife ?? (() => null), rodHost.readStrike, rodHost.readSkyRoute, { generator: generation });
   const firstPair = rodHost?.firstPair && createAetherwildsFirstPairOwner({ pair: rodHost.pair, actorId, ...rodHost.firstPair });
   const windTrial = rodHost?.windTrial && createAetherwildsWindTrialOwner(actorId, rodHost.windTrial);
   const rootMaze = rodHost?.rootMaze && createAetherwildsRootMazeOwner(actorId, rodHost.rootMaze);

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-windfold-archipelago-rc1';
-const ASSET_RELEASE='20261212-windfold-archipelago-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-snow-wildlife-rc1';
+const ASSET_RELEASE='20261212-reviewed-snow-wildlife-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -402,6 +402,9 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27051-desert-village/d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0.json.gz",
   "./assets/civilization/seed27051-desert-village/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
   "./assets/civilization/seed27051-desert-village/review.mjs",
+  "./assets/civilization/seed27193-v55-snow/approvals.json.gz",
+  "./assets/civilization/seed27193-v55-snow/catalog.json.gz",
+  "./assets/civilization/seed27193-v55-snow/review.mjs",
   "./assets/civilization/seed27206-v55-desert-village/approvals.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/catalog.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/review.mjs",

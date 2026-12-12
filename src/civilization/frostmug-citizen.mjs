@@ -1,6 +1,7 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
 import { review as extendedSnow } from '../../assets/civilization/seed27070-snow/review.mjs';
 import { review as rootMazeSnow } from '../../assets/civilization/seed27193-v52-snow/review.mjs';
+import { review as gleamstepSnow } from '../../assets/civilization/seed27193-v55-snow/review.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
@@ -14,8 +15,9 @@ const placement = Object.freeze({
   digest: '6ff450dd830043414fba2f851cad0e8b202ed1d52a2819d069f946d0eed357ef',
 });
 export const frostmugInnkeeperReference = villagePlacementReceiptReference(placement.scope, placement.digest, 'extension', 'frostmug-hearth');
-const extendedFrostmugReference = villagePlacementReceiptReference(extendedSnow.scope, extendedSnow.placementSha256);
-const rootMazeFrostmugReference = villagePlacementReceiptReference(rootMazeSnow.scope, rootMazeSnow.placementSha256);
+const generatedSnowRegions = [extendedSnow, rootMazeSnow, gleamstepSnow];
+const generatedFrostmugReferences = new Set(generatedSnowRegions.map(({ scope, placementSha256 }) =>
+  villagePlacementReceiptReference(scope, placementSha256)));
 const tavern = Object.freeze({
   canonicalId: 'r1:tavern:snow:small:001',
   sourceVersion: 'b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224',
@@ -58,7 +60,7 @@ export function readFrostmugWorkday(receipt) {
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
   if ((generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR &&
-      reference !== extendedFrostmugReference && reference !== rootMazeFrostmugReference) || receipt.claim !== site ||
+      !generatedFrostmugReferences.has(reference)) || receipt.claim !== site ||
       !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site)) return null;
   const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
   if (seed !== siteSeed || seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
@@ -91,7 +93,7 @@ export function openFrostmugInnkeeper(ports) {
 export async function openCombinedFrostmugInnkeeper({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
-  const region = [placement, extendedSnow, rootMazeSnow].find(({ scope }) =>
+  const region = [placement, ...generatedSnowRegions].find(({ scope }) =>
     world?.seed === scope.seed && generator === scope.generator);
   if (!region || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();

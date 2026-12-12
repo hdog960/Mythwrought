@@ -279,7 +279,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
     return Boolean(entrance && Math.abs(feet - (entrance.from + 1)) <= 3);
   }
 
-  const terrain = Object.freeze({ world, arrival, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
+  const terrain = Object.freeze({ world, arrival, generator, material: id => byId.get(id), getVisual, meshChunk, stageArrival,
     applyHarvest, applyFloraRenewal, refreshFlora, isNaturalBloom, isNaturalDeposit, isNaturalRenewal,
     hasOriginalSeedSoil, seedPlotReady, seedPlotOccupied, applySeedPropagation, refreshSeedPropagation,
     hasPlantedCrop: (x, y, z) => seedPlots.get(x + ',' + y + ',' + z)?.mature === true,

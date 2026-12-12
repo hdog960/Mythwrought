@@ -42,6 +42,7 @@ const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coff
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
+const alphaReviewedV55Snow = process.argv.includes('--alpha-reviewed-v55-snow');
 const alphaReviewedV55Residents = process.argv.includes('--alpha-reviewed-v55-residents');
 const alphaReviewedV55Village = alphaReviewedV55Residents || process.argv.includes('--alpha-reviewed-v55-village');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
@@ -73,7 +74,7 @@ const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair ||
   alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch || Boolean(alphaBossRelic);
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
-const alphaPreview = alphaReviewedV55Village || alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
+const alphaPreview = alphaReviewedV55Snow || alphaReviewedV55Village || alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
   process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -82,7 +83,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaReviewedV55Village || alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
+const viewport = alphaReviewedV55Snow || alphaReviewedV55Village || alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
   { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
@@ -956,6 +957,56 @@ async function verifyAlphaReviewedV55Village(appUrl) {
   await existing.close();
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, receiptRevisions: [1, 2],
     paving, dungeon, services, residents, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
+}
+
+
+async function verifyAlphaReviewedV55Snow(appUrl) {
+  const seed = 27193, generator = WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const identity = { site: 'civ:surface-v1:27193:-8:-5', seed, generator };
+  const { paved } = JSON.parse(gunzipSync(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v535-v55-reviewed-snow-stage.json.gz', import.meta.url))));
+  const { stage } = openVillagePlacementStage(paved, identity);
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const historical = await occupyOriginalSeeds([179]);
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+  await page.goto(appUrl + '&civ-qualification=reviewed-v55');
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3, null, { timeout: startupTimeout });
+  await installCandidateCache();
+  await context.setOffline(true);
+
+  startPhase('create the exact reviewed Snow village with the origin disconnected');
+  await page.locator('#menu').tap();
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').tap();
+  await settle(page, seed, generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  const snow = await readGeneratedVillage(identity, true);
+  assert.deepEqual(snow.bytes, stage.staged);
+  assert.deepEqual(snow.receipts.scope, identity);
+  assert.deepEqual([snow.receipts.placement.revision, snow.receipts.paving.revision], [1, 2]);
+  assert.equal(stage.plots.length, 6);
+  assert.equal(stage.road.length, 552);
+  const sample = stage.road[0].at;
+  const block = cell => page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell);
+  assert.equal(await block(sample), 71);
+  const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const dungeon = await dungeonSource();
+
+  const services = await verifyGeneratedFrostmug(identity, snow.receipts.placement);
+  assert.deepEqual(await readGeneratedVillage(identity, true), snow);
+  assert.equal(await block(sample), 71);
+  assert.deepEqual(await dungeonSource(), dungeon);
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+    historical.map(([, bytes]) => bytes));
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, confirmations,
+    reviewedStageBytes: true, buildings: stage.plots.length, pavingCells: stage.road.length,
+    pavingSample: sample, receiptRevisions: [1, 2], dungeon, services, historicalSaveExact: true,
+    createdOfflineThroughStockSeedControl: true, startupTimings }, null, 2));
+  await context.close();
 }
 
 async function verifyAlphaReviewedCreation(appUrl) {
@@ -2619,7 +2670,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
-  if (alphaReviewedV55Village) await verifyAlphaReviewedV55Village(appUrl);
+  if (alphaReviewedV55Snow) await verifyAlphaReviewedV55Snow(appUrl);
+  else if (alphaReviewedV55Village) await verifyAlphaReviewedV55Village(appUrl);
   else if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
   else if (alphaGeneratedGateway) await verifyGeneratedGateway(appUrl);

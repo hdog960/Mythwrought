@@ -14,17 +14,17 @@ const eligible = pose => exact(pose, keys) && keys.every(key => Number.isFinite(
   Math.abs(pose.pitch) < Math.PI / 2;
 const id = value => typeof value === 'string' && /^crossing:[0-9]+$/.test(value);
 
-export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, readWildlife, readStrike = () => null, readSkyRoute = () => null) {
+export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, readWildlife, readStrike = () => null, readSkyRoute = () => null, { generator } = {}) {
   function validate(record) {
     const hasWildlife = record && Object.hasOwn(record, 'wildlife');
     return exact(record, hasWildlife ? ['crossingId', 'pose', 'wildlife'] : ['crossingId', 'pose']) &&
-      id(record.crossingId) && eligible(record.pose) && (!hasWildlife || validAetherwildsWildlife(record.wildlife, seed));
+      id(record.crossingId) && eligible(record.pose) && (!hasWildlife || validAetherwildsWildlife(record.wildlife, seed, generator));
   }
   function observe() {
     const pose = readGroundedPose();
     if (!eligible(pose)) return null;
     const wildlife = readWildlife();
-    if (wildlife && !validAetherwildsWildlife(wildlife, seed)) return null;
+    if (wildlife && !validAetherwildsWildlife(wildlife, seed, generator)) return null;
     return wildlife ? { pose, wildlife } : { pose };
   }
   let pendingSave = null;
