@@ -107,7 +107,10 @@ if (sheet) {
 }
 const poseBytes = posePath && await readFile(posePath);
 const qualifiedPoses = poseBytes && JSON.parse(poseBytes);
-const resumedSurvey = resumeFlag && qualifiedPoses?.defaultCitySearch === true ? qualifiedPoses : null;
+const priorReplay = Number.isSafeInteger(qualifiedPoses?.requestedPrefixPlots) &&
+  qualifiedPoses.requestedPrefixPlots === qualifiedPoses.replayedPrefixPlots;
+const resumedSurvey = resumeFlag && (qualifiedPoses?.defaultCitySearch === true ||
+  qualifiedPoses?.productionAdmitted === false && (qualifiedPoses.adaptiveCitySearch || priorReplay)) ? qualifiedPoses : null;
 const resumedHomes = resumeFlag && qualifiedPoses?.reservedTogether === true ? qualifiedPoses : null;
 if (resumedHomes) {
   assert.ok(housingTarget && Array.isArray(resumedHomes.screened) && resumedHomes.screened.every(row => row.candidate),
