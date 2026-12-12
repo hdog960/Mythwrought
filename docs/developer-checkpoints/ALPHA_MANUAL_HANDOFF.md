@@ -837,3 +837,7 @@ Create an unused seed 28473, 29705 or 30231 in Alpha Preview. Follow the reporte
 ## v857 Icehook Snow village and Brassfan inn
 
 Create unused seed 30231 in Alpha Preview. The normal startup first recovers the Brassfan district at region `−4,1` and then composes the Snow village at region `−3,1`. The native report gives each plot and five connected Snow roads. The same world reopens both regions and their own placement and paving receipts offline. [Source survey, views and installed replay](evidence/2026-12-12/v857-icehook)
+
+## v866 First Descent and Cave Surveyor
+
+Enter unused seed 30248 using the normal Alpha Preview world selector. Begin First Descent from the Adventure Journal. Its verified chamber entrance runs from `[648,-34,115]` into `[648,-34,114]`. Complete First Descent and begin Cave Surveyor. The native report lists three distinct grounded cave observations and the original lowest Underworld landing. Save and reopen offline to verify the eight journal receipts. [Native positions and installed verification](evidence/2026-12-12/v866-world-ascension-ordinary-adventure-stock.json)

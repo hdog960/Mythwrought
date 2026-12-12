@@ -158,6 +158,12 @@ test('the generated starting-region Underworld route is walkable and uses schema
   const chamberPose = { x: 150.5, feet: -31, z: 128.5 };
   assert.equal(naturalCaveCorridor(world, chamberPose), true);
   assert.equal(naturalCaveCorridor(historic, chamberPose), false);
+  const floor = world.get(150, -32, 128);
+  assert.notEqual(floor, BLOCK.WOOD);
+  assert.ok(world.set(150, -32, 128, BLOCK.WOOD));
+  assert.equal(naturalCaveCorridor(world, chamberPose), false);
+  assert.ok(world.set(150, -32, 128, floor));
+  assert.equal(naturalCaveCorridor(world, chamberPose), true);
   assert.ok(world.set(150, -31, 128, BLOCK.STONE));
   assert.equal(naturalCaveCorridor(world, chamberPose), false);
   assert.ok(world.set(150, -31, 128, BLOCK.AIR));
