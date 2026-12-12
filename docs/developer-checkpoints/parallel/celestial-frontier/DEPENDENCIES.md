@@ -246,3 +246,15 @@ Apply CF-14 to the additional 24 `archipelagoStructures` definitions. They fit n
 **Owner** UNI Artifice, Gathering, Adventure, Navigation and Combat. **Status** Requested in the Frontier branch.
 
 Review `frontierSpecialistRecipes` through the existing Artifice and tool effect authorities. The 26 specialists have bounded effects, original inputs and capability types. Verify each actual use and settled recipe under the ordinary inventory and edit path. Register the six `frontierCaveRelics` only in their named source editions. Use `observeFrontierCaveRelic` against the original supported resident cavern and an authenticated inspection before awarding its original bound item. Preserve dungeon and encounter relics as separate artifact identities.
+
+## CF-31 · Sculpted island forms and geology
+
+**Owner** UNI world profiles, World Ascension, Navigation and Rendering. **Status** Requested in the Frontier branch.
+
+Review the 42 separate landform providers from `openFrontierLandform` through the existing profile owner. Each has its own deterministic authored footprint, upper section occupancy and surveyed dry approach. Preserve its exact source version and historic archipelago layouts, sections and saved edits. The stock fixture covers seed 27206 and one resident mesh section per form. Authenticate individually eligible geological formations. Broader seed, browser, v512 renderer budget and physical device results remain open.
+
+## CF-32 · Traversal challenges, hazards and hidden discoveries
+
+**Owner** UNI Navigation, Survival, Adventure and Dungeon. **Status** Requested in the Frontier branch.
+
+Bind all twelve authored challenges to ordered directional observations from CF-18. Use the physical side exposure read with authored route directions through the canonical Survival owner. Preserve movement, damage and edit authority in the host. Bind each hidden discovery to current original cave or room verification, preserving the individually released panels. Settle completed proposals in the canonical journal with the host save scope. Verify cross-generation, wrong actor, incorrect order and restart cases.

@@ -7,6 +7,7 @@ import {openGleamstepLensSource} from './needlewatch-source.mjs';
 import {surveyFrontierLaunch} from './surveyed-source.mjs';
 
 import {extendedArchipelagos,island,layout} from './frontier-archipelago-catalog.mjs';
+import {sculptedColumn,sculptedTerrainForms} from './frontier-landform-catalog.mjs';
 
 export const archipelagoLayouts=Object.freeze([
   layout('windfold-chain',[
@@ -81,6 +82,7 @@ function islandColumn(site,x,z){
   const norm=Math.hypot(u,v);
   if(norm>1)return null;
   const offPath=Math.min(Math.abs(dx),Math.abs(dz));
+  if(site.sculpted)return sculptedColumn(site,u,v,offPath,norm);
   let rise=0,underside=6;
   switch(site.relief){
     case 'meadow':
@@ -206,7 +208,7 @@ function findArchipelago(prior,natural,layout,allowSite,inherited){
     candidates.push([x,z,veilreachSeedRoll(prior.profile.seed,x,z,730)]);
   candidates.sort((a,b)=>a[2]-b[2]);
   for(const [x0,z0] of candidates){
-    const islands=layout.nodes.map(row=>island(row.id,x0+row.x,z0+row.z,row.floor,row.radius,row.radiusZ,row.relief,row.size));
+    const islands=layout.nodes.map(row=>Object.freeze({...row,x:x0+row.x,z:z0+row.z}));
     const spans=layout.links.map(([a,b])=>spanBetween(islands[a],islands[b]));
     const unavailable=piece=>[...reserved,...inherited.nearby(piece.x,piece.z,piece.radius+205)]
       .some(other=>Math.max(Math.abs(piece.x-other.x),Math.abs(piece.z-other.z))<=
@@ -236,6 +238,18 @@ export function readArchipelagoLift(source,pose){
 export function openFrontierArchipelago(seed,natural,id,allowSite=()=>true){
   const layout=archipelagoLayouts.find(row=>row.id===id);
   if(!layout)throw Error('Unknown Frontier archipelago');
+  return openLayout(seed,natural,layout,allowSite);
+}
+
+export function openFrontierLandform(seed,natural,id,allowSite=()=>true){
+  const form=sculptedTerrainForms.find(row=>row.id===id);
+  if(!form)throw Error('Unknown Frontier landform');
+  const node=Object.freeze({...island(id,0,0,form.floor,form.radius,form.radiusZ,'sculpted',form.size),sculpted:form});
+  return openLayout(seed,natural,layout('landform-'+id,[node],[]),allowSite);
+}
+
+function openLayout(seed,natural,layout,allowSite){
+  const {id}=layout;
   const prior=openGleamstepLensSource(seed,natural,allowSite);
   const archipelago=findArchipelago(prior,natural,layout,allowSite,createSkylands(seed,VEILREACH_SOURCE_V2));
   const chunks=new Map(),masks=new Map();
