@@ -7556,6 +7556,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:frostmug:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockRimepineResident(){
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:snow-village:'));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
       stockRedwashMerchant(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;

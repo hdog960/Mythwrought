@@ -43,6 +43,8 @@ const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const proceduralSnowStage = process.argv.find(arg => arg.startsWith('--procedural-snow-stage='))?.slice('--procedural-snow-stage='.length);
+const proceduralSnowShelter = process.argv.includes('--procedural-snow-shelter');
+assert.ok(!proceduralSnowShelter || proceduralSnowStage, 'The animal shelter requires the exact procedural Snow stage');
 const alphaReviewedV55Snow = Boolean(proceduralSnowStage) || process.argv.includes('--alpha-reviewed-v55-snow');
 const alphaReviewedV55Residents = process.argv.includes('--alpha-reviewed-v55-residents');
 const alphaReviewedV55Supply = process.argv.includes('--alpha-reviewed-v55-supply');
@@ -461,6 +463,97 @@ async function verifyGeneratedFrostmug(identity, receipt) {
   const innkeeper = await observeWorker(worker, probe, intent, true);
   assert.deepEqual(innkeeper.actor.position, JSON.parse(JSON.parse(closing).payload).movement.position);
   return { landmark: worker.landmark, innkeeper, exactOfflineWorkday: true };
+}
+
+async function verifyProceduralSnowResident(identity) {
+  const { proceduralSnowHomes: [home] } = await import('../assets/civilization/seed27193-v55-snow/procedural-residents.mjs');
+  const [x, y, z] = home.route[0];
+  const worker = { id: home.id, view: [Math.floor(x), y, Math.floor(z) - 6], at: home.route[0] };
+  const probe = 'stockRimepineResident', intent = 'pause-at-home-door';
+  const key = V8_STORAGE_PREFIX + 'mythwrought-civ-' + home.id + '-workday-v1:' + identity.seed;
+  startPhase('observe the Rimepine Shelter resident reach the original front door');
+  const first = await observeWorker(worker, probe, intent);
+  const saved = await saveServingWorker(probe, intent);
+  assert.ok(Math.hypot(saved[0] - x, saved[2] - z) < .15);
+  const closingSnapshot = 'mythwrought-test-closing-rimepine';
+  await page.evaluate(({ closingSnapshot, key }) => {
+    window.addEventListener('pagehide', () => sessionStorage.setItem(closingSnapshot, localStorage.getItem(key)), { once: true });
+  }, { closingSnapshot, key });
+  startPhase('recover the same Rimepine Shelter resident workday from the installed cache');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  const [closing, reopened] = await page.evaluate(({ closingSnapshot, key }) =>
+    [sessionStorage.getItem(closingSnapshot), localStorage.getItem(key)], { closingSnapshot, key });
+  assert.ok(closing);
+  assert.equal(reopened, closing);
+  const resident = await observeWorker(worker, probe, intent, true);
+  assert.equal(resident.id, first.id);
+  assert.deepEqual(resident.actor.position, JSON.parse(JSON.parse(closing).payload).movement.position);
+  return { bed: home.bed, originalRoutePositions: home.route.length, resident, exactOfflineWorkday: true };
+}
+
+async function verifyProceduralSnowShelter(identity) {
+  const [{ review }, { mobSaveKey }] = await Promise.all([
+    import('../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
+    import('../src/mobs/live-game.mjs'),
+  ]);
+  const stable = review.selection.find(plot => plot.canonicalId === 'r1:stable:snow:small:004');
+  const [x, y, z] = stable.origin;
+  const stance = [x + 15, y + 1, z + 7];
+  const key = V8_STORAGE_PREFIX + mobSaveKey(identity.seed);
+  const menu = page.locator('#menu');
+  const advanced = page.locator('#advancedMenu');
+  const openMenu = async () => {
+    await menu.tap();
+    if (!await advanced.evaluate(node => node.open)) await advanced.locator('summary').tap();
+  };
+  const status = async () => {
+    await page.locator('#mobStatus').tap();
+    return page.locator('#mobInfo').textContent();
+  };
+  const reachPen = async () => {
+    await moveToDungeonStation(stance);
+    await page.waitForFunction(() => {
+      const game = window.__mythwroughtTest;
+      return game.m5ObservedPose().onGround && game.flightInfo().resident;
+    });
+  };
+  const sheltered = /Cow sheltered at Icetrail Hollow Windbreak Stable/;
+  startPhase('verify ordinary shelter recognition in the original Icetrail pen');
+  await reachPen();
+  await openMenu();
+  const cow = await page.evaluate(() => {
+    window.__mythwroughtTest.setOrientation(Math.PI, 0);
+    return window.__mythwroughtTest.mobAcceptanceFixture('cow', { freeze: false, preserveCitizens: true });
+  });
+  assert.equal(cow.position[1], y + 1);
+  assert.ok(cow.position[0] >= x + 12 && cow.position[0] < x + 17 &&
+    cow.position[2] >= z + 3 && cow.position[2] < z + 9);
+  assert.doesNotMatch(await status(), sheltered);
+  await page.locator('#mobInteract').tap();
+  assert.match(await page.locator('#mobInfo').textContent(), /Cow tamed/);
+  await page.locator('#mobStay').tap();
+  assert.match(await page.locator('#mobInfo').textContent(), /Cow ordered to stay/);
+  assert.match(await status(), sheltered);
+  const record = await page.evaluate(key => JSON.parse(JSON.parse(localStorage.getItem(key)).payload), key);
+  assert.ok(record.stayingTames.includes(cow.entityId));
+
+  startPhase('recover the same owned cow and shelter acknowledgement offline');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  await reachPen();
+  const actor = await page.waitForFunction(id => window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked,
+    cow.entityId).then(handle => handle.jsonValue());
+  assert.equal(actor.id, cow.entityId);
+  await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, feet + .65, z), actor.position);
+  await openMenu();
+  assert.match(await status(), sheltered);
+  const reopened = await page.evaluate(key => JSON.parse(JSON.parse(localStorage.getItem(key)).payload), key);
+  assert.deepEqual(reopened.stayingTames, record.stayingTames);
+  assert.deepEqual(reopened.tamed, record.tamed);
+  await page.locator('#closeHelp').tap();
+  return { stable, cow, recoveredId: actor.id, untamedRefused: true, exactOfflineOwnership: true };
 }
 
 async function verifyFirstPreview(page) {
@@ -1098,6 +1191,8 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   const dungeon = await dungeonSource();
 
   const services = await verifyGeneratedFrostmug(identity, snow.receipts.placement);
+  const residence = proceduralSnowStage ? await verifyProceduralSnowResident(identity) : null;
+  const shelter = proceduralSnowShelter ? await verifyProceduralSnowShelter(identity) : null;
   if (proceduralSnowStage) {
     startPhase('reopen the procedural Snow layout without an active placement reservation');
     const response = await page.goto(appUrl + '&civ-qualification=reviewed-v55', { waitUntil: 'domcontentloaded' });
@@ -1114,7 +1209,8 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, confirmations,
     reviewedStageBytes: true, buildings: stage.plots.length, pavingCells: stage.road.length,
     pavingSample: sample, receiptRevisions: [1, 2], dungeon, services, historicalSaveExact: true,
-    createdOfflineThroughStockSeedControl: true, ...(proceduralSnowStage ? { exactColdOffline: true } : {}),
+    createdOfflineThroughStockSeedControl: true, ...(residence ? { residence, exactColdOffline: true } : {}),
+    ...(shelter ? { shelter } : {}),
     startupTimings }, null, 2));
   await context.close();
 }

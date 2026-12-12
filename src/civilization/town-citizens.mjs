@@ -49,6 +49,8 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
         openReviewedDesertVillageResidents(residentPorts, authority.receipts)).then(citizens => ({ citizens })).catch(() => null)
+      : snowSite
+        ? openReviewedProceduralSnowResidents(residentPorts, authority.receipts).catch(() => null)
       : easternTown
         ? import('./reviewed-eastern-town-publican.mjs').then(({ openReviewedEasternTownPublican }) =>
           openReviewedEasternTownPublican(residentPorts, authority.receipts)).catch(() => null)
@@ -75,6 +77,17 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
     get commerce() { return commerce?.commerce; },
     openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
+}
+
+async function openReviewedProceduralSnowResidents(ports, receipts) {
+  const [{ review }, { proceduralSnowHomes }, { openReviewedSettlementResidents }] = await Promise.all([
+    import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs'),
+    import('../../assets/civilization/seed27193-v55-snow/procedural-residents.mjs'),
+    import('./reviewed-settlement-residents.mjs'),
+  ]);
+  const citizens = await openReviewedSettlementResidents(ports, receipts,
+    { review, homes: proceduralSnowHomes, displayName: 'Rimepine Shelter Resident', biome: 'snow' });
+  return { citizens };
 }
 
 async function openAlternateReviewedTownResidents(ports, seed, generator) {
