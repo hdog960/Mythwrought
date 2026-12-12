@@ -12,12 +12,13 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {raycast} from '../src/voxel.mjs';
 
 const harborsArg=process.argv.find(argument=>argument.startsWith('--harbors-underquay='));
 const harbors=harborsArg!==undefined;
@@ -49,7 +50,8 @@ const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
-const firstAscent=surveyed&&process.argv.includes('--first-ascent');
+const underCrown=surveyed&&process.argv.includes('--under-crown');
+const firstAscent=surveyed&&(underCrown||process.argv.includes('--first-ascent'));
 const hollow=hollowArg!==undefined;
 const seed=harbors?Number(harborsArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
@@ -59,14 +61,15 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=harbors?WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=underCrown?WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR:harbors?WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk,
     relay:base.celestialFrontierNeedlewatchRelay,lens:base.celestialFrontierLens,archipelago:base.celestialFrontierArchipelago,
-    cavern:base.celestialFrontierCavern,groundcover:base.celestialFrontierGroundcover};
+    cavern:base.celestialFrontierCavern,groundcover:base.celestialFrontierGroundcover,
+    lanterncaps:base.celestialFrontierLanterncaps,world:base};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
 const {x,z,floor}=gleamstep||ecology||lens?source.ravine:source.gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -101,7 +104,7 @@ async function holdForwardTo({x,z,ux,uz,margin=.15}){
 const walk=async(axis,target,yaw)=>{
   const initial=await pose(),sign=Math.sign(target-initial[axis]);
   await turn(yaw);
-  if(archipelago){
+  if(archipelago||underCrown){
     const ended=await holdForwardTo({x:axis==='x'?target:initial.x,z:axis==='z'?target:initial.z,
       ux:axis==='x'?sign:0,uz:axis==='z'?sign:0});
     const ending=await pose();
@@ -129,7 +132,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(harbors?'=harbors-underquay':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(underCrown?'=hollow-lanterncap':harbors?'=harbors-underquay':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -665,8 +668,8 @@ try{
       const journal=page.getByRole('button',{name:'Adventure Journal',exact:true});
       const firstAscentRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The First Ascent'})});
       const closeJournal=()=>page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).click();
-      const scope=[GAMEPLAY_DB,GAMEPLAY_STORE,V8_ACTIVE_KEY,V8_STORAGE_PREFIX,
-        JSON.stringify(['world:'+seed,generator,'adventure:windcut-first-ascent'])];
+      const scope=[GAMEPLAY_DB,GAMEPLAY_STORE,V8_ACTIVE_KEY,V8_STORAGE_PREFIX];
+      const ascentScope='adventure:windcut-first-ascent', hollowScope='adventure:windcut-under-crown';
       const readRecord=([name,store,activeKey,storagePrefix,key,revision])=>new Promise((resolve,reject)=>{
         const request=indexedDB.open((localStorage.getItem(activeKey)==='1'?storagePrefix:'')+name);
         request.onerror=()=>reject(request.error);
@@ -682,10 +685,16 @@ try{
           };
         };
       });
-      const recordAt=async revision=>(await wait(readRecord,[...scope,revision],60000)).jsonValue();
+      const recordAt=async (revision,chapter=ascentScope)=>{
+        const key=JSON.stringify(['world:'+seed,generator,chapter]);
+        return (await wait(readRecord,[...scope,key,revision])).jsonValue();
+      };
+      const underCrownRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Under the Crown',exact:true})});
+      let hollowSettled=null;
       const closer=page.locator('#closeHelp');
       if(await closer.isVisible())await closer.click();
       await journal.click({timeout:30000});
+      if(underCrown)assert.equal(await page.getByRole('button',{name:'Begin Under the Crown',exact:true}).count(),0);
       await page.getByRole('button',{name:'Begin The First Ascent',exact:true}).click();
       await firstAscentRow.getByText('active',{exact:true}).waitFor();
       await recordAt(1);
@@ -706,6 +715,50 @@ try{
       assert.deepEqual(report.firstAscent.receipts.map(([claim])=>claim),[
         'discovery:quest:frontier-survey-first-ascent','windcut-updraft','windcut-gate','discovery:quest:frontier-survey-first-ascent:complete']);
       await closeJournal();
+      if(underCrown){
+        report.stage='accept Under the Crown and walk the original side passage';
+        await journal.click();
+        await page.getByRole('button',{name:'Begin Under the Crown',exact:true}).click();
+        await underCrownRow.getByText('active',{exact:true}).waitFor();
+        await recordAt(1,hollowScope);
+        await closeJournal();
+        const examine=page.getByRole('button',{name:'Examine Hollow Lanterncap',exact:true});
+        assert.equal(await examine.isVisible(),false);
+        await walk('z',gate.z-6.65,Math.PI);
+        await walk('x',gate.x+15.35,Math.PI/2);
+        await walk('z',gate.z+.35,0);
+        await recordAt(2,hollowScope);
+        const chamber=await pose();
+        assert.ok(chamber.onGround&&!chamber.creative);
+        await walk('x',gate.x+17.5,Math.PI/2);
+        await walk('z',gate.z+3.5,0);
+        const stance=await pose();
+        assert.ok(stance.onGround&&!stance.creative);
+        const eye=[stance.x,stance.feet+1.55,stance.z];
+        const specimen=source.lanterncaps.map(({cell,plant})=>{
+          const box=plant.boxes[1];
+          const point=cell.map((coord,i)=>coord+(box[i]+box[i+3])/2);
+          const vector=point.map((axis,i)=>axis-eye[i]);
+          return {cell,point,vector,range:Math.hypot(...vector)};
+        }).filter(({range})=>range<=4).sort((a,b)=>a.range-b.range).find(({cell,vector})=>
+          raycast(source.world,eye,vector,4)?.hit?.every((value,i)=>value===cell[i]));
+        assert.ok(specimen,'The original side aisle must have a visible native Lanterncap');
+        report.stage='examine the grounded original Lanterncap';
+        await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),specimen.point);
+        await examine.tap();
+        await recordAt(3,hollowScope);
+        await journal.click();
+        await page.getByRole('button',{name:'Complete Under the Crown',exact:true}).click();
+        await underCrownRow.getByText('completed',{exact:true}).waitFor();
+        hollowSettled=await recordAt(4,hollowScope);
+        report.underCrown={chamber,stance,cell:specimen.cell,receipts:JSON.parse(hollowSettled).receipts.map(({claim,outcome})=>[claim,JSON.parse(outcome)])};
+        assert.deepEqual(report.underCrown.receipts.map(([claim])=>claim),[
+          'discovery:quest:frontier-survey-hollow-record','windcut-hollow','veilreach:flora:hollow-lanterncap',
+          'discovery:quest:frontier-survey-hollow-record:complete']);
+        assert.deepEqual(report.underCrown.receipts[2][1].point,specimen.cell);
+        await closeJournal();
+      }
+      report.stage='reopen the same Adventure receipts offline';
       await context.setOffline(true);
       assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
       await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
@@ -714,11 +767,20 @@ try{
       await journal.click();
       await firstAscentRow.getByText('completed',{exact:true}).waitFor();
       assert.equal(await recordAt(4),settled);
+      if(underCrown){
+        if(!await underCrownRow.isVisible()){
+          await closeJournal();
+          await journal.click();
+        }
+        await underCrownRow.getByText('completed',{exact:true}).waitFor();
+        assert.equal(await recordAt(4,hollowScope),hollowSettled);
+      }
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      console.log('Completed the original First Ascent in stock Survival and reopened the same four receipts offline');
+      console.log(underCrown?'Completed both original Windcut Adventures and reopened all eight receipts offline':
+        'Completed the original First Ascent in stock Survival and reopened the same four receipts offline');
     }else{
       if(surveyedMapOnly){
         for(const point of [windcut,...ravineVents])await placeAt(point,0);

@@ -107,7 +107,7 @@ export function observeWindcutGate(world,player,isResident){
 
 export function observeWindcutHollow(world,player,isResident){
   const base=world.base??world,gate=base.celestialFrontierGate;
-  if(!gate||!['celestial-frontier-windcut-hollow-v1','celestial-frontier-needlewalk-v1','celestial-frontier-needlewatch-relay-v1','celestial-frontier-gleamstep-lens-v1','celestial-frontier-windfold-chain-v1'].includes(base.upperSourceProfile?.sourceVersion)||
+  if(!gate||!['celestial-frontier-windcut-hollow-v1','celestial-frontier-windcut-lanterncap-v1','celestial-frontier-needlewalk-v1','celestial-frontier-needlewatch-relay-v1','celestial-frontier-gleamstep-lens-v1','celestial-frontier-windfold-chain-v1'].includes(base.upperSourceProfile?.sourceVersion)||
     !player.onGround||Math.abs(player.feet-gate.floor-1)>.025||
     Math.abs(player.x-gate.x-15.5)>1.4||Math.abs(player.z-gate.z-.5)>2.5)return null;
 

@@ -1,24 +1,36 @@
 import { buildAdventureJournal } from '../age-of-discovery/discovery-journal.mjs';
 import { applyQuestReceipt, confirmQuestCompletion, questCompletionPlan, startQuest, validateQuestRun } from '../age-of-discovery/quest-engine.mjs';
-import { worldKey } from '../voxel.mjs';
+import { HOLLOW_LANTERNCAP_ID } from '../veilreach/flora.mjs';
+import { raycast, worldKey } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
-import { observeWindcutGate } from '../veilreach-expansion/windcut-gate.mjs';
+import { observeWindcutGate, observeWindcutHollow } from '../veilreach-expansion/windcut-gate.mjs';
 import { observeFrontierUpdraft, windcutVent } from '../veilreach-expansion/windcut-lift.mjs';
 
-const definition = frontierSurveyQuests[0];
-const actorId = 'player:veilreach';
-const generation = 'adventure:windcut-first-ascent';
+const [ascentDefinition,hollowDefinition]=frontierSurveyQuests;
+const actorId='player:veilreach';
 const initial = JSON.stringify({ run:null });
 const accepted = 'adventure:quest:accept';
 const completed = 'adventure:quest:complete';
-const orderedSources = [accepted, ...definition.stages.map(([objective])=>objective.kind), completed];
-const claims = [definition.id, ...definition.stages.map(([objective])=>objective.sourceRef), definition.id+':complete'];
 const comparable = value=>JSON.stringify(value);
 
-export const firstAscentQuest = Object.freeze({ id:definition.id, name:definition.name });
+export const firstAscentQuest=Object.freeze({id:ascentDefinition.id,name:ascentDefinition.name});
+export const underCrownQuest=Object.freeze({id:hollowDefinition.id,name:hollowDefinition.name});
 
-export async function openFirstAscent({ indexedDB, world, readPlayer, resident, isCurrent }) {
+export function openFirstAscent(ports){
+  return openWindcutChapter(ports,ascentDefinition,'adventure:windcut-first-ascent');
+}
+
+export function openUnderCrown(ports,hasCompletedAscent){
+  const isCurrent=()=>ports.isCurrent()&&hasCompletedAscent();
+  if(!(ports.world.base??ports.world).celestialFrontierLanterncaps?.length||!isCurrent())return null;
+  return openWindcutChapter({...ports,isCurrent},hollowDefinition,'adventure:windcut-under-crown');
+}
+
+async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent }, definition,generation) {
+  const hollow=definition===hollowDefinition;
+  const orderedSources=[accepted,...definition.stages.map(([objective])=>objective.kind),completed];
+  const claims=[definition.id,...definition.stages.map(([objective])=>objective.sourceRef),definition.id+':complete'];
   const base=world.base??world;
   const profile=base.generationProfile, gate=base.celestialFrontierGate;
   const terrainVersion=base.upperSourceProfile?.sourceVersion;
@@ -26,18 +38,39 @@ export async function openFirstAscent({ indexedDB, world, readPlayer, resident, 
   const vent=windcutVent(gate);
   const scope={worldId:'world:'+base.seed,profileId:profile.generator,generation};
   const actorScope={...scope,actorId};
-  const sites=[{id:claims[1],point:[Math.floor(vent.x),gate.launch,Math.floor(vent.z)]},
-    {id:claims[2],point:[gate.x,gate.floor+1,gate.z]}];
+  const sites=hollow?[{id:claims[1],point:[gate.x+15,gate.floor+1,gate.z]}]:
+    [{id:claims[1],point:[Math.floor(vent.x),gate.launch,Math.floor(vent.z)]},
+     {id:claims[2],point:[gate.x,gate.floor+1,gate.z]}];
+  const plants=base.celestialFrontierLanterncaps??[];
+  const nativeResident=(x,y,z)=>{
+    const cell=[x,y,z],key=worldKey(...cell);
+    return resident(...cell)&&!world.edits?.has(key)&&!world.pack2Cells?.has(key)&&
+      !world.pack3Runtime?.get?.(cell)&&!world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
+  };
+
+  function nativePlant(evidence){
+    return evidence?.id===claims[2]&&plants.find(plant=>comparable(evidence)===comparable({id:claims[2],point:plant.cell}));
+  }
+
+  function inspectLanterncap(pose){
+    if(!pose.onGround)return null;
+    const sight=readSight?.();
+    if(!sight)return null;
+    const hit=raycast(world,sight.eye,sight.direction,4);
+    if(!hit?.hit)return null;
+    const evidence={id:claims[2],point:hit.hit}, native=nativePlant(evidence);
+    if(!native)return null;
+    const [x,y,z]=native.cell;
+    return nativeResident(x,y,z)&&nativeResident(x,y-1,z)&&world.get(x,y-1,z)===native.root&&
+      world.get(x,y,z)===HOLLOW_LANTERNCAP_ID?evidence:null;
+  }
 
   function witnessed(step){
     const pose=isCurrent()?readPlayer():null;
     if(!pose)return null;
+    if(hollow)return step===1?observeWindcutHollow(world,pose,nativeResident):inspectLanterncap(pose);
     if(step===1)return observeFrontierUpdraft(world,pose,resident);
-    const point=observeWindcutGate(world,pose,(x,y,z)=>{
-      const cell=[x,y,z];
-      return resident(...cell)&&!world.edits?.has(worldKey(...cell))&&
-        !world.pack3Runtime?.get?.(cell)&&!world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
-    });
+    const point=observeWindcutGate(world,pose,nativeResident);
     return point?{id:sites[1].id,point}:null;
   }
 
@@ -54,28 +87,29 @@ export async function openFirstAscent({ indexedDB, world, readPlayer, resident, 
       validateQuestRun(definition,run);
   }
 
-  function evidenceFor(step, run, live) {
+  function evidenceFor(step, run, live, saved) {
     if(step===0)return {quest:definition.id};
     if(step===orderedSources.length-1)return run?.status==='ready'?questCompletionPlan(definition,run):null;
     if(run?.status!=='active'||run.stage!==step-1)return null;
+    if(hollow&&step===2)return live?witnessed(step):nativePlant(saved)?saved:null;
     return live?witnessed(step):sites[step-1];
   }
 
   function settle(step, request, before, live) {
-    const evidence=evidenceFor(step,before,live);
+    const evidence=evidenceFor(step,before,live,live?null:JSON.parse(request.evidence));
     if(!evidence||request.actorId!==actorId||request.source!==orderedSources[step]||
       request.attemptId!==claims[step]||request.expectedRevision!==step||
       request.sourceRevision!==sourceRevision(step)||request.evidence!==comparable(evidence))return null;
     let run;
     if(step===0){
       if(before)return null;
-      const history={completed:[],acceptedAfterRevision:1};
+      const history={completed:hollow?[ascentDefinition.id]:[],acceptedAfterRevision:1};
       run=startQuest(definition,actorScope,1,history,proof=>proof===history);
     }else if(step===orderedSources.length-1){
       const receipt={claim:claims[step],receiptRevision:step+1};
       run=confirmQuestCompletion(definition,before,receipt,proof=>proof===receipt).run;
     }else{
-      if(comparable(evidence)!==comparable(sites[step-1]))return null;
+      if(hollow&&step===2?!nativePlant(evidence):comparable(evidence)!==comparable(sites[step-1]))return null;
       const objective=definition.stages[step-1][0];
       const event={scope:actorScope,id:evidence.id,kind:objective.kind,sourceRef:evidence.id,quantity:1,revision:step+1};
       const result=applyQuestReceipt(definition,before,event,proof=>proof===event);
@@ -128,9 +162,11 @@ export async function openFirstAscent({ indexedDB, world, readPlayer, resident, 
 
   return Object.freeze({
     status:()=>projected?.status??'available',
-    nextLandmark:()=>sites[projected?.stage??0].id,
+    nextLandmark:()=>sites[projected?.stage??0]?.id??sites[0].id,
     accept:()=>commit(0),
-    advance:()=>projected?.status==='active'?commit(revision):false,
+    advance:()=>projected?.status==='active'&&!(hollow&&revision===2)?commit(revision):false,
+    canInspect:()=>hollow&&projected?.status==='active'&&revision===2&&Boolean(witnessed(2)),
+    inspect:()=>hollow&&revision===2?commit(2):false,
     complete:()=>commit(orderedSources.length-1),
     readJournal(filter){
       const rows=projected?[{definition,run:projected}]:[];

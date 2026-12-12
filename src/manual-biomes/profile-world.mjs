@@ -44,7 +44,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
-  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,
+  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR,
   WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
@@ -79,7 +79,7 @@ import {openMountedGleamstepLensSource,openNeedlewatchRelaySource} from '../veil
 import {planFrontierSpillway} from '../veilreach-expansion/frontier-watercourses.mjs';
 import {openFrontierArchipelago} from '../veilreach-expansion/frontier-archipelago.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
-import {mountArchipelagoGroundcover} from '../veilreach-expansion/mounted-groundcover.mjs';
+import {mountArchipelagoGroundcover,mountWindcutLanterncaps} from '../veilreach-expansion/mounted-groundcover.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admission.mjs';
@@ -189,7 +189,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
-  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,
+  WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR,
   WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
@@ -456,11 +456,13 @@ export class FourRegionWorld extends VoxelWorld{
         const lens=archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
         const relay=lens||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
         const needlewalk=relay||identity.generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
-        const windcutHollow=needlewalk||identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
+        const lanterncaps=identity.generator===WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR;
+        const windcutHollow=lanterncaps||needlewalk||identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
         const surveyed=openSurveyedCelestialFrontierSource(seed,natural,
           {allowSite:site=>this.#clearsPeakTiles(site,windcutHollow),windcutHollow,needlewalk});
         if(!surveyed.gate||!surveyed.ravine||needlewalk&&!surveyed.needlewalk)throw new MissingSurveyedFrontierError();
-        this.#upperSource=relay?openNeedlewatchRelaySource(surveyed):surveyed;
+        this.#upperSource=relay?openNeedlewatchRelaySource(surveyed):lanterncaps?
+          mountWindcutLanterncaps(surveyed,(x,y,z)=>this.get(x,y,z)):surveyed;
         if(!this.#upperSource)throw new MissingSurveyedFrontierError();
         if(lens){
           this.#upperSource=openMountedGleamstepLensSource(this.#upperSource);
@@ -904,6 +906,7 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}
   get celestialFrontierGroundcover(){return this.#upperSource?.groundcover;}
+  get celestialFrontierLanterncaps(){return this.#upperSource?.lanterncaps;}
   get celestialFrontierSpillway(){return this.#frontierSpillway;}
   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
