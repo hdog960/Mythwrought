@@ -2,7 +2,7 @@ import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activi
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
   grantPrivateBotanicalHarvest, grantPrivateMineralHarvest, privateBotanicalItem, privateHandcraftRecipe, privateInventoryItems,
-  privateWaxSeal, privateWeatherSealant,
+  privateWaxSeal, privateWeatherSealant, privateSplitSlate, privateSurveyMarkerPlates,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
@@ -13,6 +13,8 @@ import { frontierMineralItems, frontierNativeMaterial, frontierStarterItems } fr
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
 export const gleamstepCordage = privateInventoryItems.find(item => item.id === gleamstepCordageRecipe.outputs[0].itemId);
+const flintFlakeRecipe=privateHandcraftRecipe('artifice:recipe:flint-flake');
+const flintFlake=privateInventoryItems.find(item=>item.id===flintFlakeRecipe.outputs[0].itemId);
 const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:gleamstep-rush',
   block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
 const initialState = '{}';
@@ -63,9 +65,9 @@ export function frontierInventoryCatalog(world) {
   const mining=Boolean(base.celestialFrontierBotany);
   return {
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
-      ...(mining?[...frontierStarterItems,...frontierMineralItems]:[])],
+      ...(mining?[...frontierStarterItems,...frontierMineralItems,flintFlake,privateSurveyMarkerPlates]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
-      ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge')]:[])],
+      ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge'),flintFlakeRecipe,privateSplitSlate]:[])],
   };
 }
 

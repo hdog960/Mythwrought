@@ -42,7 +42,9 @@ const botany=process.argv.find(argument=>argument.startsWith('--frontier-botany=
 const botanicalYield=process.argv.find(argument=>argument.startsWith('--botanical-yield='))?.split('=')[1]??null;
 const waxSealRoute=process.argv.includes('--frontier-wax-seal')?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v660-native-original-wax-seal-routes.json',import.meta.url),'utf8')):null;
-const wedgeCourse=process.argv.includes('--frontier-bound-wedge')?JSON.parse(await readFile(new URL(
+const plateCourse=process.argv.includes('--frontier-slate-plates')?JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v668-native-slate-plate-ingredients.json',import.meta.url),'utf8')):null;
+const wedgeCourse=process.argv.includes('--frontier-bound-wedge')||plateCourse?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8')):null;
 const harvestBotany=botany!==null&&(process.argv.includes('--harvest-botany')||botanicalYield!==null);
 const botanistEvidence='../docs/developer-checkpoints/evidence/2026-12-12/';
@@ -312,13 +314,14 @@ try{
       const [x,feet,z]=witness.stance??[witness.body.x,witness.body.feet,witness.body.z];
       await page.evaluate(({x,feet,z})=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
         {offsetZ:z-Math.floor(z)}),{x,feet,z});
-      await wait(({x,feet,z})=>{
+      await page.waitForFunction(({x,feet,z})=>{
         const p=window.__mythwroughtTest.m5ObservedPose();
         return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.035&&Math.hypot(p.x-x,p.z-z)<.17&&
           window.__mythwroughtTest.flightInfo().resident;
-      },{x,feet,z});
+      },{x,feet,z},{timeout:120000,polling:120});
       await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
-      await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell);
+      await page.waitForFunction(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell,
+        {timeout:120000,polling:120});
     };
     const collect=async witness=>{
       await positionAt(witness);
@@ -359,19 +362,49 @@ try{
     await page.locator('#closeHelp').click();
 
     report.stage='extract original Gleamstep Rime Quartz with the equipped Wedge';
-    const extracted=await collect(ore),record=await readVaultRecord('frontier-survival-v1'),data=JSON.parse(record);
-    assert.equal(data.receipts.length,8);
+    const extracted=await collect(ore);
+    const expectedStock={[tool]:1,[quartz]:1},checkedCells=[twig,...shards,fiber,ore].map(witness=>witness.cell);
+    if(plateCourse){
+      report.stage='extract two original Windcut Banded Slate deposits and an extra flint shard';
+      const {knapping,markSlates}=plateCourse;
+      assert.equal(plateCourse.generator,generator);
+      for(const witness of [knapping,...markSlates]){
+        await collect(witness);
+        checkedCells.push(witness.cell);
+      }
+      report.stage='knap two Flint Flakes and cut one set of Survey Marker Plates';
+      await menu();
+      if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+      await inventory.getByText('2 × Windcut Banded Slate',{exact:true}).waitFor();
+      await inventory.getByRole('button',{name:'Craft Flint Flake',exact:true}).tap();
+      await inventory.getByText('2 × Flint Flake',{exact:true}).waitFor();
+      await inventory.getByRole('button',{name:'Craft Survey Marker Plates',exact:true}).tap();
+      await inventory.getByText('1 × Survey Marker Plates',{exact:true}).waitFor();
+      await inventory.getByText('1 × Flint Flake',{exact:true}).waitFor();
+      expectedStock['artifice:material:flint-flake']=1;
+      expectedStock['artifice:material:frontier-survey-marker-plates']=1;
+    }
+    const record=await readVaultRecord('frontier-survival-v1'),data=JSON.parse(record);
+    assert.equal(data.receipts.length,plateCourse?13:8);
     assert.equal(data.receipts[6].request.source,'artifice:recipe:bound-wedge');
     assert.equal(JSON.parse(data.receipts[6].request.evidence).elapsedTicks,16);
     assert.equal(extracted.request.source,'harvest:mining:gleamstep-rime-quartz');
-    assert.deepEqual(JSON.parse(data.state).inventory.stock,{[tool]:1,[quartz]:1});
+    assert.deepEqual(JSON.parse(data.state).inventory.stock,expectedStock);
+    if(plateCourse){
+      const [flake,plates]=data.receipts.slice(-2);
+      assert.equal(flake.request.source,'artifice:recipe:flint-flake');
+      assert.equal(plates.request.source,'artifice:recipe:frontier-split-slate-marks');
+      assert.equal(JSON.parse(flake.request.evidence).elapsedTicks,8);
+      assert.equal(JSON.parse(plates.request.evidence).elapsedTicks,20);
+      report.slatePlates={flake,plates,expectedStock};
+    }
     // Exercise the terrain save performed by the harvest owner.
     await context.setOffline(true);
     assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
     assert.equal(await readVaultRecord('frontier-survival-v1'),record);
     assert.ok(await page.evaluate(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),
-      [twig,...shards,fiber,ore].map(witness=>witness.cell)));
+      checkedCells));
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.boundWedge={tool,quartz,extracted,record,stagedGroundedVisits:true,exactColdRecord:true};

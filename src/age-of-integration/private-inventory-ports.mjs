@@ -30,19 +30,23 @@ const botanicalMaterials = new Map([...frontierFlora,...archipelagoFlora].map(pl
 export const privateBotanicalItem = id => botanicalMaterials.get(id);
 const botanicalItems=Object.freeze([...botanicalMaterials.values()]);
 export const privateWaxSeal = frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-wax-seal');
+export const privateSplitSlate = frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-split-slate-marks');
 export const privateWeatherSealant = Object.freeze({
   id:privateWaxSeal.outputs[0].itemId,name:'Weather Sealant',stackMax:32,
 });
+export const privateSurveyMarkerPlates = Object.freeze({
+  id:privateSplitSlate.outputs[0].itemId,name:'Survey Marker Plates',stackMax:32,
+});
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
-  ...botanicalItems, privateWeatherSealant, ...frontierMineralItems]);
+  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...frontierMineralItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
-  ...botanicalItems.map(item=>item.id),privateWeatherSealant.id,...frontierMineralItems.map(item=>item.id)]);
+  ...botanicalItems.map(item=>item.id),privateWeatherSealant.id,privateSurveyMarkerPlates.id,...frontierMineralItems.map(item=>item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
-const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe].map(recipe => [recipe.id, recipe]));
+const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate].map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
