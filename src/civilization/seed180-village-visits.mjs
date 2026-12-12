@@ -1,8 +1,15 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
+
+const pearvesperId = 'pearvesper-orchard-door-shrine';
+// Pearvesper is a garden shrine. Use the existing covenant for cultivation and restoration.
+const pearvesperTemple = Object.freeze({ actorId: 'player:divinity', claim: 'civ:pearvesper-inscription',
+  religionScope: 'world:180:divinity-v1', covenant: 'divinity:covenant:verdant-covenant',
+  mappingRevision: 'civ:pearvesper:1', discoveryKey: 'pearvesper', hasCourt: false });
 
 const villages = [
   {
@@ -42,7 +49,7 @@ const villages = [
         canonicalId: 'r2:temple:temperate:small:03',
         sourceVersion: '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1',
         turns: 2,
-        source: { id: 'pearvesper-orchard-door-shrine', label: 'Pearvesper Orchard Door Shrine' },
+        source: { id: pearvesperId, label: 'Pearvesper Orchard Door Shrine' },
         entryOffset: [23, 2, 24],
         floor: BLOCK.WOOD,
       },
@@ -69,14 +76,16 @@ export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, re
     const { placement } = receipts;
     const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
     if (!plots) return [];
+    const { digest } = JSON.parse(placement.request.evidence);
     return landmarks.flatMap(({ canonicalId, sourceVersion, turns, source, entryOffset, floor }) => {
       const plot = plots.find(plot => plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion && plot.turns === turns);
-      return plot ? [{ source, floor, point: entryOffset.map((value, axis) => value + plot.origin[axis]) }] : [];
+      return plot ? [{ source, floor, canonicalId, sourceVersion, digest,
+        point: entryOffset.map((value, axis) => value + plot.origin[axis]) }] : [];
     });
   }));
   const verified = available.flatMap(result => result.status === 'fulfilled' ? result.value : []);
   if (!verified.length || !current()) return null;
-  return { observe() {
+  function observe() {
     const pose = readPlayer();
     if (pose?.onGround !== true) return null;
     const x = Math.floor(pose.x), z = Math.floor(pose.z);
@@ -84,5 +93,27 @@ export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, re
     if (!landmark) return null;
     const { point, source, floor } = landmark;
     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source })?.read() ?? null;
+  }
+  const shrine = verified.find(landmark => landmark.source.id === pearvesperId);
+  if (!shrine) return { observe };
+  const { canonicalId, sourceVersion, digest, point, floor, source } = shrine;
+  const placement = { canonicalId, sourceVersion, digest, point };
+  const read = () => {
+    const pose = readPlayer();
+    if (pose?.onGround !== true || Math.floor(pose.x) !== point[0] || Math.floor(pose.z) !== point[2]) return null;
+    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point, floor, source })?.read() ?? null;
+  };
+  return { observe, temple: {
+    read,
+    async connect(verifyLease) {
+      const { openPrivateTempleDiscovery } = await import('../age-of-integration/private-temple-discovery.mjs');
+      return openPrivateTempleDiscovery({ indexedDB: mountainV8DatabaseFactory(indexedDB),
+        scope: { worldId: 'world:180', profileId: generator, generation: 'divinity-v1' },
+        placement, temple: pearvesperTemple, verifyLease: () => current() && verifyLease(),
+        readVisit: () => {
+          const visit = read();
+          return visit ? { ...visit, canonicalId, sourceVersion, placementDigest: digest } : null;
+        } });
+    },
   } };
 }

@@ -1,0 +1,48 @@
+{
+  "build": "20261211-veilreach-wide-rec20-rc1",
+  "sourceCommit": "0aa3e4a437785387b06c35ec326ca56b58b554f0",
+  "observedAt": "2026-12-12T00:51:15.105Z",
+  "source": "Creator-supplied iPhone diagnostic and uploaded recording on December 11, 2026 CST",
+  "device": {
+    "iOS": "18.7",
+    "standalone": "Reported by browser",
+    "displayCssPixels": [956, 381],
+    "worldCssPixels": [532, 306],
+    "dpr": 3,
+    "framebufferPixels": [798, 459],
+    "geometry": "PASS"
+  },
+  "world": { "seed": 180, "generator": "mythwrought-world-ascension-v41", "primarySaveMatches": true, "temporaryStoragePass": true },
+  "rendering": {
+    "webgl2": true,
+    "loadedChunks": 25,
+    "meshUploads": 588,
+    "deferredFrames": 89,
+    "longestMeasuredMeshMs": 43,
+    "gpuUploadRetryFaults": 0,
+    "gpuUploadRetryPending": 0,
+    "play": { "frames": 360, "approxFps": 59, "p50Ms": 17, "p95Ms": 21, "p99Ms": 31, "worstMs": 50, "framesOver33Ms": 2 },
+    "flight": {
+      "renderer": "resident-chunks",
+      "foregroundFrameIntervals": { "frames": 3296, "durationMs": 56180, "p50Ms": 17, "p95Ms": 23, "p99Ms": 33, "worstMs": 69, "approxFps": 59, "slowFrames": 30 },
+      "framesWithVisibleUpper": 2347,
+      "peaks": { "physicalOwners": 8, "physicalGpuBytes": 2679480, "visibleUpperVertices": 70290, "maxUpperUploadBytes": 507816 },
+      "uploadedUpperBytes": 38499624,
+      "contextLosses": 0,
+      "stream": { "predicted": 2, "served": 39, "swapped": 180, "bodyWaiting": 0, "flightWaits": 0, "rangeProbes": 115, "slowestRangeProbeMs": 15 },
+      "position": { "x": 75.43742405441486, "feet": 9.999990950445099, "z": 117.66137750785826, "yaw": -1.4029259869231243, "pitch": -0.8091296601282301 },
+      "graphicsLossCount": 0
+    }
+  },
+  "recording": {
+    "fileName": "mythwrought-2026-12-12T00-49-50-053Z.mp4",
+    "durationSeconds": 20,
+    "framePixels": [798, 458],
+    "observations": [
+      "Native rock, arch, rim, vegetation and crystals are visible during the approach.",
+      "The downward view at 16–19 seconds shows pale chunks of the ground below through a gap in the island view."
+    ]
+  },
+  "creatorAssessment": "Ran great, with a vertical loading defect. The creator reported seeing the ground begin to render through a missing section of floating island.",
+  "acceptance": "Physical performance sampled. Visual acceptance remains open pending the vertical owner repair and focused creator replay."
+}

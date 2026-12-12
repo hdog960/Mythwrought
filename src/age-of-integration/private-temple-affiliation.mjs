@@ -12,7 +12,8 @@ const equal = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 const actions = ['join', 'leave'];
 const budget = Object.freeze({ receipts: 3, maxAdditionalChars: 32768 });
 
-export function createPrivateTempleAffiliation({ scope, current, visit, covenant, religionScope, validateState, discoveryClaim }) {
+export function createPrivateTempleAffiliation({ scope, current, visit, covenant, religionScope, validateState, discoveryClaim,
+  discoveryKey = 'willowchoir' }) {
   const { actorId } = scope;
   let committed, owner, gi, controller, busy = false;
   const verified = snapshot => current() && snapshot?.ok && snapshot.raw === committed?.raw && snapshot.revision === committed.revision;
@@ -33,8 +34,8 @@ export function createPrivateTempleAffiliation({ scope, current, visit, covenant
     } catch { return null; }
   }
   function maySwitch(raw, kind) {
-    const { divinity, willowchoir } = JSON.parse(raw);
-    return willowchoir.known && divinity.core.records.some(row => row.id === covenant) &&
+    const { divinity, [discoveryKey]: discovery } = JSON.parse(raw);
+    return discovery.known && divinity.core.records.some(row => row.id === covenant) &&
       (kind === 'join' ? divinity.core.active === null : divinity.core.active === covenant);
   }
   function pendingFor(reservation) {
@@ -54,7 +55,7 @@ export function createPrivateTempleAffiliation({ scope, current, visit, covenant
     prepareReservation(command, snapshot) {
       const at = visit();
       if (!at || !verified(snapshot) || !exactDiscovery(snapshot)) return null;
-      const reservation = request(reserveSource, 'willowchoir:' + snapshot.revision + ':' + command.kind,
+      const reservation = request(reserveSource, discoveryKey + ':' + snapshot.revision + ':' + command.kind,
         snapshot.revision, 'terrain:' + at.sourceRevision, JSON.stringify({ kind: command.kind, visit: at }));
       return { request: reservation, pending: pendingFor(reservation) };
     },
@@ -83,7 +84,7 @@ export function createPrivateTempleAffiliation({ scope, current, visit, covenant
     },
     verifyEffect: (pending, result, raw) => {
       const prior = JSON.parse(raw), after = JSON.parse(result.state);
-      return equal(prior.willowchoir, after.willowchoir) &&
+      return equal(prior[discoveryKey], after[discoveryKey]) &&
         after.divinity.core.active === (pending.action === 'join' ? covenant : null) &&
         prior.divinity.core.records[0].devotion === after.divinity.core.records[0].devotion;
     },

@@ -38,6 +38,7 @@ const courtWorkday = sunshale || cinnabar;
 const mountainVisit = process.argv.includes('--mountain-visit');
 const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const brookmereVisit = process.argv.includes('--brookmere-visit');
+const pearvesperCovenant = process.argv.includes('--pearvesper-covenant');
 const athenaeum = process.argv.includes('--athenaeum');
 const publican = process.argv.includes('--publican');
 assert.ok([offline && !reviewedArchive, historical, retrySetup, initialFallback, firstLaunch, reviewedArchive].filter(Boolean).length <= 1);
@@ -56,6 +57,8 @@ assert.ok(!forgottenDepths || (snow || woodland) && reviewedArchive,
   'Use --forgotten-depths with --reviewed-archive and --snow or --woodland');
 assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firstLaunch || offline),
   'Use a Snow village visit with --first-launch or --offline');
+assert.ok(!pearvesperCovenant || brookmereVisit && reviewedArchive,
+  'Use --pearvesper-covenant with --brookmere-visit and --reviewed-archive');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
@@ -67,7 +70,8 @@ assert.ok(!reviewedArchive || snow || town || woodland, 'Use --reviewed-archive 
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
   '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper',
-  '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--forgotten-depths', '--mountain-visit', '--larkhollow-visit', '--brookmere-visit', '--athenaeum', '--publican'].includes(argument)));
+  '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--forgotten-depths', '--mountain-visit', '--larkhollow-visit',
+  '--brookmere-visit', '--pearvesper-covenant', '--athenaeum', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
@@ -110,7 +114,7 @@ const brookmere = brookmereReview && await readRegion(brookmereReview,
 const dunefluteReview = snow && (await import('../../assets/civilization/seed180-duneflute/review.mjs')).review;
 const duneflute = dunefluteReview && await readRegion(dunefluteReview,
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz'));
-const regions = snow ? [first, mountain, larkhollow, brookmere, duneflute] : [first];
+const regions = pearvesperCovenant ? [brookmere] : snow ? [first, mountain, larkhollow, brookmere, duneflute] : [first];
 for (let index = 1; index < regions.length; index++)
   assert.deepEqual(regions[index].city.before, regions[index - 1].road.staged);
 const last = regions.at(-1);
@@ -199,7 +203,7 @@ async function recoverReviewedArchive(page) {
         verifyReview: ({ scope, record, pavingRecord }) => matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord }) });
       if (!result.ok) throw Error('Could not recover ' + scope.site + ' ' + result.state);
     }
-  }, { archives: regions.map(({ review, placement, paved }) => ({ review, placement, paved })), previous: first.city.before });
+  }, { archives: regions.map(({ review, placement, paved }) => ({ review, placement, paved })), previous: regions[0].city.before });
 }
 
 async function disconnectInstalledShell(page, context) {
@@ -338,8 +342,11 @@ async function prepareVillageVisits(page) {
       from: [3405.4, 9, -1115.5],
     },
   );
-  for (const { marker, from } of visits) {
+  let readCovenantReopen;
+  const visited = pearvesperCovenant ? visits.filter(visit => visit.result === 'pearvesperShrine') : visits;
+  for (const { result, marker, from } of visited) {
     await discoverStockInstitution(page, marker, from);
+    if (pearvesperCovenant && result === 'pearvesperShrine') readCovenantReopen = await preparePearvesperCovenant(page);
     await showStockInstitution(page, marker);
   }
   await page.locator('#menu').click();
@@ -348,11 +355,64 @@ async function prepareVillageVisits(page) {
   assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
   return async () => {
     const reopened = {};
-    for (const { marker, result } of visits) {
+    for (const { marker, result } of visited) {
       assert.deepEqual(await readStockInstitutionMarker(page, marker.id), marker);
       reopened[result] = { marker, discoveredThroughOriginalEntrance: true, selectedOnStockMap: true, savedMarkerExact: true };
     }
+    if (readCovenantReopen) reopened.pearvesperCovenant = await readCovenantReopen();
     return reopened;
+  };
+}
+
+async function preparePearvesperCovenant(page) {
+  const c = 'divinity:covenant:verdant-covenant';
+  const inscription = page.getByRole('button', { name: 'Read inscription', exact: true });
+  const join = page.getByRole('button', { name: 'Join The Verdant Covenant', exact: true });
+  const leave = page.getByRole('button', { name: 'Leave The Verdant Covenant', exact: true });
+  const visit = x => page.evaluate(x => window.__mythwroughtTest.teleportCave(x, 10, -1092), x);
+  const read = () => page.evaluate(async ({ prefix, generator }) => {
+    const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import('/src/age-of-integration/gameplay-transactions.mjs');
+    const db = await new Promise((resolve, reject) => {
+      const req = indexedDB.open(prefix + GAMEPLAY_DB, 1);
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+    try {
+      return await new Promise((resolve, reject) => {
+        const key = JSON.stringify(['world:180', generator, 'divinity-v1']);
+        const req = db.transaction(GAMEPLAY_STORE, 'readonly').objectStore(GAMEPLAY_STORE).get(key);
+        req.onsuccess = () => {
+          try { resolve(JSON.parse(req.result)); }
+          catch (error) { reject(error); }
+        };
+        req.onerror = () => reject(req.error);
+      });
+    } finally { db.close(); }
+  }, { prefix: V8_STORAGE_PREFIX, generator: scope.generator });
+  await visit(3441);
+  console.error('At the original Pearvesper inscription');
+  await inscription.click();
+  await join.click();
+  await leave.waitFor();
+  const joined = await read();
+  console.error('Read the committed Pearvesper affiliation');
+  assert.deepEqual(joined.receipts.map(row => row.request.source), ['divinity-discovery', 'divinity-reserve', 'divinity', 'divinity-clear']);
+  const state = JSON.parse(joined.state);
+  assert.equal(state.divinity.core.active, c);
+  assert.deepEqual(state.pearvesper, { known: true, revision: 1 });
+  assert.equal(state.divinityPending, null);
+  assert.ok(state.divinity.core.records.every(record => record.devotion === 0));
+  return async () => {
+    assert.deepEqual(await read(), joined);
+    await visit(3441);
+    await leave.click();
+    await join.waitFor();
+    const departed = await read();
+    assert.equal(departed.revision, 7);
+    assert.deepEqual(departed.receipts.slice(0, 4), joined.receipts);
+    assert.equal(JSON.parse(departed.state).divinity.core.active, null);
+    return { covenant: c, exactColdAffiliation: true, originalDiscoveryPreserved: true,
+      leftThroughOriginalOwner: true, noDevotionGranted: true, revisions: [joined.revision, departed.revision] };
   };
 }
 
@@ -740,10 +800,12 @@ try {
     if (firstLaunch || reviewedArchive) {
       original = [];
       if (reviewedArchive) await recoverReviewedArchive(page);
+      if (pearvesperCovenant) console.error('Recovered exact Brookmere placement and paving archive');
       await page.goto(launch, { waitUntil: 'domcontentloaded' });
       if (reviewedArchive && offline) {
         await enterSeed(page, scope.seed);
         await disconnectInstalledShell(page, context);
+        if (pearvesperCovenant) console.error('Disconnected the installed Alpha shell');
         await page.reload({ waitUntil: 'domcontentloaded' });
       }
     } else if (initialFallback) {

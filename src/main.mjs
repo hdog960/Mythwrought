@@ -1920,6 +1920,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   const observedInstitutions=new Set();
   let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null,closeStockCinnabar=null;
+  let stockTemple=null;
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
     if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
@@ -1927,6 +1928,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockInstitutionWorld=active;
       readStockInstitution=null;
       closeStockCinnabar?.();closeStockCinnabar=null;
+      stockTemple?.close();stockTemple=null;
       institutionPresent=null;
       observedInstitutions.clear();
       if(active.base?.generationProfile?.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
@@ -1940,6 +1942,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             if(!stock||!current())return;
             readStockInstitution=stock.observe;
             if(stock.connectCinnabarQuest)closeStockCinnabar=mountCinnabarQuest(stock.connectCinnabarQuest,stock.observe,current);
+            if(stock.temple){
+              const available=()=>current()&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
+              let ownerPromise;
+              const open=()=>ownerPromise??=stock.temple.connect(available).catch(error=>{ownerPromise=null;throw error;});
+              stockTemple=mountTempleControls({open,readVisit:()=>available()?stock.temple.read():null,
+                closeOwner:()=>void ownerPromise?.then(owner=>owner.close(),()=>{})});
+            }
           }).catch(()=>{});
       }
     }
@@ -2096,9 +2105,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(()=>message('Choir court discovery could not be recorded. Return to try again.'));
     courtPresent=atCourt;
   }
-  let templeControls=null,refreshTempleControls=null;
-  if(developmentHost?.connectTempleDiscovery){
-    templeControls=document.createElement('div');
+  function mountTempleControls({open,readVisit,onDiscovery,closeOwner}){
+    const templeControls=document.createElement('div');
     templeControls.className='world-context-actions';
     templeControls.hidden=true;
     const inscriptionButton=document.createElement('button');
@@ -2118,27 +2126,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const kind=state.divinity.core.active?'leave':'join';
       affiliationButton.dataset.action=kind;
       affiliationButton.textContent=(kind==='join'?'Join ':'Leave ')+owner.covenantName;
-      affiliationButton.hidden=!state.willowchoir.known||Boolean(state.divinityPending);
-    };
-    refreshTempleControls=()=>{
-      void openTempleDiscovery().then(showAffiliation).catch(()=>{});
+      affiliationButton.hidden=!state[owner.discoveryKey].known||Boolean(state.divinityPending);
     };
     inscriptionButton.onclick=async event=>{
-      const visit=readWillowchoirVisit(), templeWorld=world;
+      const visit=readVisit(), templeWorld=world;
       if(!visit)return;
       inscriptionButton.disabled=true;
       try{
-        const owner=await openTempleDiscovery();
+        const owner=await open();
         const result=await owner.discover();
         if(!result.ok){
           message('The inscription must be read at the altar.');
           return;
         }
-        if(world===templeWorld)
-          exploration.observeInstitution({id:'willowchoir',label:'Willowchoir',point:visit.point});
-        const questRecorded=willowchoirQuest?.status()==='active'&&await willowchoirQuest.recordVisit(result.receipt,owner.recover);
-        message(questRecorded?'Inscription recorded · report to the Hillwood Scholar':
-          result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName);
+        if(world!==templeWorld)return;
+        const response=await onDiscovery?.(visit,result.receipt,owner);
+        message(response??(
+          result.replayed?'Inscription recorded · '+owner.covenantName:'Discovered '+owner.covenantName));
         await showAffiliation(owner);
       }catch{
         message('The inscription could not be recorded. Try again.');
@@ -2148,11 +2152,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     };
     affiliationButton.onclick=async event=>{
-      if(!readWillowchoirVisit())return;
+      if(!readVisit())return;
       const kind=affiliationButton.dataset.action;
       affiliationButton.disabled=true;
       try{
-        const owner=await openTempleDiscovery();
+        const owner=await open();
         const result=await owner.changeAffiliation(kind);
         if(result.ok)message((kind==='join'?'Joined ':'Left ')+owner.covenantName);
         else message('Affiliation could not be changed. Try again.');
@@ -2164,10 +2168,28 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(event.detail>0)canvas.focus({preventScroll:true});
       }
     };
-    window.addEventListener('pagehide',()=>{
-      void templeOwnerPromise?.then(owner=>owner.close(),()=>{});
-    },{once:true});
+    const close=()=>{
+      window.removeEventListener('pagehide',close);
+      templeControls.remove();
+      closeOwner();
+    };
+    window.addEventListener('pagehide',close,{once:true});
+    return {close,update(){
+      const hidden=!readVisit();
+      if(templeControls.hidden===hidden)return;
+      templeControls.hidden=hidden;
+      if(!hidden)void open().then(showAffiliation).catch(()=>{});
+    }};
   }
+  const willowchoirTemple=developmentHost?.connectTempleDiscovery?mountTempleControls({
+    open:openTempleDiscovery,readVisit:readWillowchoirVisit,
+    async onDiscovery(visit,receipt,owner){
+      exploration.observeInstitution({id:'willowchoir',label:'Willowchoir',point:visit.point});
+      if(willowchoirQuest?.status()==='active'&&await willowchoirQuest.recordVisit(receipt,owner.recover))
+        return 'Inscription recorded · report to the Hillwood Scholar';
+    },
+    closeOwner:()=>void templeOwnerPromise?.then(owner=>owner.close(),()=>{}),
+  }):null;
   let relicRuntime=null,relicRuntimeWorld=null;
   function syncRelicRuntime(){
     if(!loopback||!isolatedMountain||relicRuntimeWorld===world)return;
@@ -4024,6 +4046,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     syncRelicRuntime();
     relicRuntime?.refresh(dt);
     if(nativeDimension){
+      stockTemple?.update();
       if(!document.hidden&&!graphicsLost){
         if(help.hidden&&!exploration.isOpen()&&!relicRuntime?.playerDown&&!relicRuntime?.creatureStrikeBusy)move(dt);
         updateCompass();
@@ -4045,14 +4068,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockDesertCity?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     updateWillowchoirQuestControls?.();
-    if(templeControls){
-      updateCourtDiscovery();
-      const hidden=!readWillowchoirVisit();
-      if(templeControls.hidden!==hidden){
-        templeControls.hidden=hidden;
-        if(!hidden)refreshTempleControls();
-      }
-    }
+    stockTemple?.update();
+    willowchoirTemple?.update();
+    if(willowchoirTemple)updateCourtDiscovery();
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
