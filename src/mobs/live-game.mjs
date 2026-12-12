@@ -549,6 +549,13 @@ export function createLiveMobSession({
       (!projection||queryResident(mob.position)));
     return aimedCreature(actors,query,eye,forward,dungeonReach);
   }
+  function ownedAnimalShelter(eye,forward,readShelter){
+    if(typeof readShelter!=='function'||!canAct()||!player.alive)return null;
+    const mob=aimedMob(eye,forward);
+    if(!mob||mob.health<=0||!animals.isTamed(mob.id,player)||!queryResident(mob.position))return null;
+    const shelter=readShelter(mob,query);
+    return shelter?{animal:mob.species.displayName,shelter:shelter.label}:null;
+  }
   function attack(eye,forward){
     if(!canAct())return null;
     const action=weapon?.equipped();
@@ -805,7 +812,7 @@ export function createLiveMobSession({
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
-  const session={advance,drawEntities,attack,aimedMob,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
+  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
     ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
       citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),
     ...(encounterAuthority?{

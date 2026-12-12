@@ -1056,11 +1056,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   mobActions.querySelector('#mobStatus').onclick=()=>{
     const state=mobSession?.status();
+    const shelter=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
+      mobSession?.ownedAnimalShelter(eye(),facing(),stockSettlement?.readAnimalShelter):null;
     mobInfo.textContent=mobRuntimeError?'Creature system paused: '+mobRuntimeError:state?
       '40 authored species · '+state.counts.total+' present · '+state.counts.awake+
         ' active · '+state.companions+' companions · health '+Math.ceil(state.health)+
         '/100'+(state.mounted?' · RIDING':'')+
-        (state.readonly?' · protected read-only save':''):
+        (state.readonly?' · protected read-only save':'')+
+        (shelter?' · '+shelter.animal+' sheltered at '+shelter.shelter:''):
       'Creature runtime not available';
   };
   const manual14Ids=new Set(MANUAL_FIVE_PACK_CATALOG.filter(x=>x.pack===1||x.pack===4).map(x=>x.numericId));

@@ -4,6 +4,7 @@ import { BLOCK } from '../voxel.mjs';
 import { openCinnabarWorker, readCinnabarMarket, readCinnabarTown, readCinnabarWorkday } from './cinnabar-citizen.mjs';
 import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
+import { openIcetrailAnimalShelter } from './icetrail-animal-shelter.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openRedwashCitizen, readRedwashWorkday } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
@@ -34,13 +35,14 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
   if (!authority) return null;
   const currentPorts = { ...ports, isCurrent: authority.current };
-  const [desert, snow] = await Promise.all([
+  const [desert, snow, readAnimalShelter] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
+    openIcetrailAnimalShelter(currentPorts).catch(() => null),
   ]);
-  if (!currentPorts.isCurrent() || (!desert && !snow)) return null;
+  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter)) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? [])],
-    observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter };
+    observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter, readAnimalShelter };
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
