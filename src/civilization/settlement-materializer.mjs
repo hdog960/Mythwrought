@@ -10,11 +10,11 @@ import { placeVillageTrade, tradePlacementTransform } from './trade-materializer
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
-export function mountSettlementConstruction(world, storage, { includePack3 = false } = {}) {
+export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false } = {}) {
   const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
     createPack3LiveBridge(world, storage) : null;
   if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
-  const manual14 = createManual14SavedBridge(world, storage);
+  const manual14 = createManual14SavedBridge(world, storage, { allowCompactPack1 });
   if (manual14.blocked) throw Error('Stored Manual 1–4 construction is damaged');
   world.manual14Layer = manual14.layer;
   world.manual14Collision = manual14.collision;
@@ -49,6 +49,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   }
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
   const includePack3 = mixedOwners || Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
+  const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
   const { seed, generationProfile: { generator } } = world.base;
   function place(candidateWorld, layers) {
     requireCurrent();
@@ -79,12 +80,12 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   function writeNative(storage) {
     requireCurrent();
     const candidate = openSource(storage);
-    saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3 }));
+    saveNative(storage, candidate, mountSettlementConstruction(candidate, storage, { includePack3, allowCompactPack1 }));
   }
 
   function stage(storage, takeReadback) {
     requireCurrent();
-    const owners = { includePack3: includePack3 || Boolean(world.pack3Runtime?.size()) ||
+    const owners = { allowCompactPack1, includePack3: includePack3 || Boolean(world.pack3Runtime?.size()) ||
       storage.getItem(pack3OverlayKey(seed)) !== null };
     const before = readVillagePlacementSave(storage, seed, owners);
     const pack2 = world.pack2Snapshot();
@@ -106,7 +107,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const scope = Object.freeze({ seed, generator, site: site.id });
     const staged = readVillagePlacementSave(draft, seed, owners);
     const record = encodeVillagePlacementStage({ ...scope, plans: positioned.map(plot => plot.plan), before, staged });
-    takeReadback?.({ storage: draft, reopened });
+    takeReadback?.({ storage: draft, reopened, allowCompactPack1 });
     return Object.freeze({ ok: true, record, scope });
   }
 

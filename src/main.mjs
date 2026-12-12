@@ -119,6 +119,7 @@ import {inspectG2Landing,commitG2Landing} from './creative-integration/g2-landin
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './builder-assets/manual-five-pack.mjs';
 import {createManual14SavedBridge} from './builder-assets/manual14-layer.mjs';
 import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
+import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder} from './builder-assets/manual-five-pack-live.mjs';
 import {createPack3LiveBridge,combinePack3ChunkMesh,isPack3BlockId} from './builder-assets/pack3-live.mjs';
 import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
@@ -895,7 +896,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     'vPack2Alpha=fract(aMat); }'
   ].join('\n');
   // Reserved transparent-water material 20; legacy materials stay unchanged.
-  const FS=STORYBOOK_MATERIAL_FRAGMENT_SHADER
+  const terrainFragment=STORYBOOK_MATERIAL_FRAGMENT_SHADER
     .replace('uniform vec3 uFog;',
       'uniform vec3 uFog; uniform vec3 uSkyLight; uniform float uCaveHaze,uIslandView; in vec3 vSkyWorld;'+
       'flat in int vVeilreachSky;'+
@@ -927,6 +928,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       'if(vMat==23){ float f=smoothstep(14.0,24.0,vDistance);'+
       'outColor=vec4(vColor,vPack2Alpha*(1.0-f)); return; }'
     ).replaceAll('smoothstep(29.0,68.0,vDistance)','worldFog(vDistance)');
+  const FS=alphaPreview?withCompactPack1Sampling(terrainFragment):terrainFragment;
   let program,skyProgram,atPos,atColor,atUv,atMat,U,skyU,outlineBuffer,skyVao;
   function initializeGpuPipeline(){
     const lunarFragment=refineLunarShader(SKY_FRAGMENT_SHADER,{enabled:true});
@@ -943,6 +945,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     U=resources.uniforms;skyU=resources.skyUniforms;
     U.uVeilreachWorld=gl.getUniformLocation(program,'uVeilreachWorld');
     U.uIslandView=gl.getUniformLocation(program,'uIslandView');
+    if(alphaPreview){
+      uploadCompactPack1Atlas(gl);
+      gl.useProgram(program);
+      gl.uniform1i(gl.getUniformLocation(program,'uCompactPack1Samples'),0);
+    }
     outlineBuffer=resources.outlineBuffer;
     // The fullscreen sky uses gl_VertexID, never the terrain attribute state.
     skyVao=gl.createVertexArray();
@@ -1304,7 +1311,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // No mutation of legacy world ID storage: all authored manual 1/4 pieces
     // reside in their own checked, seed-scoped construction sidecar.
     manual14MeshCache.clear();
-    manual14=createManual14SavedBridge(world,localStorage,{rebuild:refreshManual14Cells});
+    manual14=createManual14SavedBridge(world,localStorage,{rebuild:refreshManual14Cells,allowCompactPack1:alphaPreview});
     world.manual14Layer=manual14.layer;
     world.manual14Collision=box=>manual14.collision(box);
     const stat=document.getElementById('manual14Status');

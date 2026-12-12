@@ -4,6 +4,8 @@ import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from '../src/builder-assets/manual-five-pack.mjs';
 import {createManual14Layer} from '../src/builder-assets/manual14-layer.mjs';
 import {meshManual14Chunk,MANUAL14_VERTICES_PER_CHUNK} from '../src/builder-assets/manual14-mesh.mjs';
+import {COMPACT_PACK1_MATERIAL,uploadCompactPack1Atlas} from '../src/builder-assets/manual-pack1-compact.mjs';
+import {runtimeSectionForY} from '../src/world-height.mjs';
 import {candidateSurface,candidateFaceTexture} from '../src/block-packs/pack-1/webgl2-candidates.mjs';
 import {pack4BuilderAsset} from '../src/block-packs/pack-4/builder-handoff.mjs';
 
@@ -94,6 +96,59 @@ test('streaming reads the indexed section and preserves exact opaque and translu
  const reopened=createManual14Layer(world);
  reopened.restore(layer.snapshot());
  assert.deepEqual(meshManual14Chunk(reopened,31,31,0),reference());
+});
+
+test('dense authored Pack 1 sections retain their shape and use original samples within the same GPU limit',()=>{
+ const world=new VoxelWorld(179),options={allowCompactPack1:true};
+ const records=Array.from({length:334},(_,i)=>placed(9,
+  [496+i%16,34+Math.floor(i/256),496+Math.floor(i/16)%16]));
+ const before=world.save();
+ const layer=createManual14Layer(world,options);
+ const legacy=createManual14Layer(world);
+ assert.throws(()=>legacy.placeMany(records),/pre-save GPU chunk vertex budget exceeded/);
+ assert.equal(layer.placeMany(records.slice(0,333)),333);
+ const section=runtimeSectionForY(34);
+ const gpu=meshManual14Chunk(layer,31,31,section);
+ assert.equal(gpu.instances,333);
+ assert.equal(gpu.vertices,333*36);
+ assert.equal(gpu.compactPack1,true);
+ assert.equal(gpu.transparent.length,0);
+ assert.ok(gpu.opaque.every((value,i)=>i%9!==8||value===COMPACT_PACK1_MATERIAL));
+ const first=layer.get(records[0].at);
+ assert.deepEqual(first.shape.collisionBoxes,[[0,0,0,1,1,1]]);
+ assert.throws(()=>layer.placeMany(records.slice(333)),/pre-save GPU chunk vertex budget exceeded/);
+ assert.equal(layer.size(),333);
+ const reopened=createManual14Layer(world,options);
+ assert.equal(reopened.restore(layer.snapshot()),333);
+ assert.deepEqual(reopened.snapshot(),layer.snapshot());
+ assert.deepEqual(meshManual14Chunk(reopened,31,31,section),gpu);
+ assert.deepEqual(world.save(),before);
+});
+
+test('compact stone shapes preserve all original face color samples in every turn',()=>{
+ let pixels,width;
+ uploadCompactPack1Atlas({
+  TEXTURE0:0,createTexture:()=>({}),getParameter:()=>0,activeTexture(){},bindTexture(){},
+  texParameteri(){},texImage2D(_target,_level,_format,w,_height,_border,_source,_type,data){width=w;pixels=data;},
+ });
+ for(let id=9;id<=20;id++)for(let orientation=0;orientation<4;orientation++){
+  const meta=byId.get(id),shape=resolveManualFivePackAsset(meta.symbol,{numericId:id,orientation});
+  const asset={...placed(id,[0,0,0],orientation),sourcePack:1,shape};
+  const entries=()=>[asset];
+  const legacy=meshManual14Chunk({entries},0,0,0);
+  const compact=meshManual14Chunk({entries,allowCompactPack1:true},0,0,0,{maxVertices:legacy.vertices-1});
+  assert.equal(legacy.vertices,compact.vertices*16);
+  assert.equal(legacy.transparent.length+compact.transparent.length,0);
+  for(let triangle=0;triangle<compact.vertices/3;triangle++){
+   const row=compact.opaque[triangle*27+3],origin=(Math.floor(row/16)*width+row%16*19)*4;
+   let source=triangle*16*27;
+   for(let i=0;i<4;i++)for(let j=0;j<4-i;j++)for(const upper of (i+j<3?[0,1]:[0])){
+    const sample=3+2*(4*j+i)-j*j+upper;
+    assert.deepEqual(pixels.slice(origin+sample*4,origin+sample*4+3),legacy.opaque.slice(source+3,source+6));
+    source+=27;
+   }
+  }
+ }
 });
 
 // Cover every source-owned Pack 1 / Pack 4 numeric variant in four rotations.

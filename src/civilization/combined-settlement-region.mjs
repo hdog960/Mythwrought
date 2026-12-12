@@ -31,7 +31,7 @@ export function prepareCombinedSettlementRoad(request) {
   return prepareSettlementRoad(request);
 }
 
-function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNavigation }, readback) {
+function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNavigation, allowCompactPack1 = false }, readback) {
   if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
   const { stage } = openVillagePlacementStage(record, scope);
   if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
@@ -41,7 +41,8 @@ function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNaviga
   const { world, source } = readback?.reopened ?? openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
     return { ok: false, state: 'unsaved-source' };
-  mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
+  mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
+    allowCompactPack1: readback?.allowCompactPack1 ?? allowCompactPack1 });
   const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true,
     verifyNavigation, isReserved });
   return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;

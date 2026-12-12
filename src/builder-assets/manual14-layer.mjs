@@ -66,10 +66,10 @@ function groupSections(entries){
  }
  return groups;
 }
-export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalCell=null}={}){
+export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalCell=null,allowCompactPack1=false}={}){
  if(!world||!Number.isSafeInteger(world.seed)||typeof world.get!=='function'||
    !Number.isSafeInteger(maxCells)||maxCells<1||maxCells>MANUAL14_MAX_CELLS||
-   (externalCell!==null&&typeof externalCell!=='function'))
+   (externalCell!==null&&typeof externalCell!=='function')||typeof allowCompactPack1!=='boolean')
    throw TypeError('Invalid manual 1/4 layer host');
  let placed=new UpperIndexedMap(),sections=new Map(),upperRevision=0;
  function commitPlaced(next,nextSections){
@@ -128,7 +128,7 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
    const updated=[...(sections.get(name)??emptySection),...rows];
    // All shapes in a touched section contribute to the same GPU limit,
    // including existing placements and sections outside the stream window.
-   validateManual14ChunkBudgets(updated);
+   validateManual14ChunkBudgets(updated,{allowCompactPack1});
    nextSections.set(name,Object.freeze(updated));
   }
   commitPlaced(future,nextSections);
@@ -178,12 +178,12 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
    rebuilt.set(k,item);
   }
   verifyEntries(rebuilt);
-  validateManual14ChunkBudgets([...rebuilt.values()]); // corrupt/dense saved scenes stay protected
+  validateManual14ChunkBudgets([...rebuilt.values()],{allowCompactPack1});
   const restoredSections=groupSections(rebuilt.values());
   for(const rows of restoredSections.values())Object.freeze(rows);
   commitPlaced(rebuilt,restoredSections);return rebuilt.size;
  }
- return Object.freeze({world,placeMany,remove,get,target,collision,readShape,
+ return Object.freeze({world,allowCompactPack1,placeMany,remove,get,target,collision,readShape,
    snapshot,restore,supportsLegacyCell,size:()=>placed.size,
    upperOccupied:key=>placed.upperOccupied(key),get upperRevision(){return upperRevision;},
    entries:()=>Object.freeze([...placed.values()]),

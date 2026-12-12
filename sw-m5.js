@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-natural-foraging-rc1';
-const ASSET_RELEASE='20261212-natural-foraging-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-pack1-opaque-render-rc1';
+const ASSET_RELEASE='20261212-pack1-opaque-render-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -1061,6 +1061,7 @@ const SOURCE_ASSETS=[
   "./src/builder-assets/manual-five-pack.mjs",
   "./src/builder-assets/manual14-layer.mjs",
   "./src/builder-assets/manual14-mesh.mjs",
+  "./src/builder-assets/manual-pack1-compact.mjs",
   "./src/builder-assets/pack2.mjs",
   "./src/builder-assets/pack3-live.mjs",
   "./src/builder-assets/pack3-palette.mjs",
