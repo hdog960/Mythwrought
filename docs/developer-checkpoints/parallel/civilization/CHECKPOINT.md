@@ -14,6 +14,8 @@ The same Temperate city’s 19 poses replayed again with two original civic hall
 
 The compact Temperate civic hall variant retained all 276 original bottom-level contacts, including its Deepstone floor and masonry step. The native survey preserved all 19 city poses and found no accepted site for this hall under zero fill and zero rise. [Compact civic hall search](v55-temperate-city-27193-compact-hall-native.json)
 
+A separate level-footing survey checked all authored contacts across 66,564 rotated poses within 256 blocks of that city’s center, sampled every four blocks. It reproduced all 19 original building poses. No sampled footing met the civic hall’s unchanged level, dry and unreserved contact requirements. [Complete contact survey](v55-temperate-city-27193-level-hall-native.json)
+
 The housing-prioritized eastern Desert city survey at seed 32231 region `[4,−2]` found 17 plots and 17 authored beds against minimums of 20 plots and 32 beds. The six unplaced large house versions account for the remaining 17 offered beds. [Eastern city housing survey](v55-desert-city-32231-east-housing32-native.json)
 
 ## Builder catalog

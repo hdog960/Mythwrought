@@ -17,7 +17,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTE
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
-import { rankFoundationCenters } from './foundation-survey-centers.mjs';
+import { rankFoundationCenters, rankLevelFoundationCenters } from './foundation-survey-centers.mjs';
 import { prepareOriginalCivicHall, prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
@@ -56,6 +56,7 @@ const civicHalls = new Set(civicHallFlag?.slice('--supplemental-civic-halls='.le
 const supplementalPlots = new Set([...supplementalHomes, ...civicHalls]);
 const scoutFoundationContacts = flags.includes('--scout-foundation-contacts');
 const contactResume = scoutFoundationContacts && supplementalPlots.size > 0;
+const exactLevelContacts = flags.includes('--exact-level-contacts');
 const scoutCenters = scoutCentersFlag ? Number(scoutCentersFlag.slice('--scout-centers='.length)) : 8;
 const reserveHomes = flags.includes('--reserve-homes');
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
@@ -79,13 +80,14 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
     [...civicHalls].every(id => /^r4:civic-hall:[a-z-]+:(medium|large):\d+$/.test(id) && id.split(':')[2] === biome)) &&
   (!scoutCentersFlag || scoutHomes && Number.isSafeInteger(scoutCenters) && scoutCenters >= 8 && scoutCenters <= 32) &&
   (!reserveHomes || scoutHomes) && (!scoutFoundationContacts || scoutHomes || contactResume) &&
+  (!exactLevelContacts || contactResume && civicHalls.size > 0 && !supplementalHomes.length) &&
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes', '--scout-foundation-contacts'].includes(flag) ||
+  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes', '--scout-foundation-contacts', '--exact-level-contacts'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag,
       scoutCentersFlag, supplementalHomesFlag, civicHallFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing.');
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing. Add --scout-foundation-contacts and --exact-level-contacts to check all authored contacts at each shortlisted center.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -420,7 +422,7 @@ function observeBearingColumn(observed, x, z) {
 }
 
 const ranked = new Map(), selected = [], reservations = [], refused = {};
-const supplementBearing = new Map(), supplementCenters = {};
+const supplementBearing = new Map(), supplementCenters = {}, levelContacts = {};
 const occupied = new Uint8Array(size * size);
 const occupancy = new Int32Array(edge * edge);
 const distance = ([x, , z]) => Math.abs(x - cx) + Math.abs(z - cz);
@@ -494,12 +496,15 @@ function exactPlotOptions({ canonicalId: id, placement }) {
   const exactTurn = poseTurns.get(id);
   if (contactResume && !pose) {
     if (!supplementalPlots.has(id)) return { centers: [] };
-    const centers = rankFoundationCenters(world, site, placement, supplementBearing, {
-      reach: Math.min(320, size / 2 - 16), separation: 32,
-      isReserved: (x, z) => reservedDistrict(x, z) || reservations.some(covers => covers(x, z)),
-    });
+    const isReserved = (x, z) => reservedDistrict(x, z) || reservations.some(covers => covers(x, z));
+    const reach = Math.min(exactLevelContacts ? 256 : 320, size / 2 - 16);
+    const criteria = { reach, separation: 32, isReserved };
+    const level = exactLevelContacts && rankLevelFoundationCenters(site, placement,
+      (x, z) => observeBearingColumn(world, x, z), criteria);
+    const centers = level ? level.centers : rankFoundationCenters(world, site, placement, supplementBearing, criteria);
+    if (level) levelContacts[id] = { tested: level.tested, eligible: level.eligible, columns: level.columns, reach, stride: 4 };
     supplementCenters[id] = centers;
-    return { centers, radius: 6, stride: 1, supportApproach: !institution, tradeApproach: Boolean(institution),
+    return { centers, radius: level ? 2 : 6, stride: 1, supportApproach: !institution, tradeApproach: Boolean(institution),
       detourApproach: !institution };
   }
   const centers = pose ? placement.orientations.map(turn => {
@@ -648,6 +653,7 @@ const evidence = { builderHead, generator, site, ...(predecessor ? { predecessor
   ...(supplementalHomes.length ? { supplementalHomes } : {}),
   ...(civicHalls.size ? { supplementalCivicHalls: [...civicHalls] } : {}),
   ...(contactResume ? { supplementCenters } : {}),
+  ...(exactLevelContacts ? { levelContacts } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots } : {}),
   ...(connectTownPlots ? { townPlotConnections: { admitted: townLinks, refused: townRouteRefusals } } : {}),
   selected, refused, sourceRefusals, productionAdmitted: false };
