@@ -1,0 +1,81 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "releases": [
+    {
+      "version": "20261212-v563",
+      "entries": 1082,
+      "head": "984b2e77636e8fa46f9fe36bdc6dbbf7e0a6d09f"
+    },
+    {
+      "version": "20261212-v566",
+      "entries": 1085,
+      "head": "26fd260182353e3c8d0128199944c1823a944fcb"
+    }
+  ],
+  "stage": "cold recover the updated population and original town",
+  "registered": 19,
+  "resident": {
+    "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-home-door",
+    "restored": false,
+    "actor": {
+      "id": "mob-kzd-1",
+      "position": [
+        -1049.3773333333334,
+        9,
+        -2679.5
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "restored": {
+    "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-home-door",
+    "restored": true,
+    "actor": {
+      "id": "mob-kzd-3",
+      "position": [
+        -1048.7026666666668,
+        9,
+        -2679.5
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "workday": {
+    "version": 1,
+    "id": "citizen:temperate-town:27193:-2:-4:medium-011-bedroom-east",
+    "placement": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+    "movement": {
+      "shift": 0,
+      "waypoint": 0,
+      "wait": 0,
+      "position": [
+        -1048.8253333333334,
+        9,
+        -2679.5
+      ]
+    }
+  },
+  "receipts": [
+    1,
+    2
+  ],
+  "placementSha256": "990c7049c2b2edd5526eccd4334af02846e254e6f19ad1c6ad37ba8563e3dfe9",
+  "pavedStageSha256": "9617b12d022b4e16e1d84fdf3618b51dd9a98c30dcd683b3de1c0d59aade2dfb",
+  "exactInstalledTownAndHistoricalSave": true,
+  "exactColdWorkday": true,
+  "pass": true
+}
