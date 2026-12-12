@@ -212,6 +212,7 @@ export function stepPlayer(world,p,input,dt,readWind=null){
   if(entry&&input.jump&&!climbAt()){
     const direction=ride?-ride.direction:p.feet>=entry.upper-.4?-1:1;
     ride={world,direction};
+    out.windStart={direction};
     windRides.set(p,ride);
   }else if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
   if(!ride)windRides.delete(p);

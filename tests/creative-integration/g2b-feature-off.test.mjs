@@ -36,7 +36,7 @@ test('G2B source never creates independent mesh upload on flight',()=>{
  assert.ok(slice.includes('pending.set(key,coords)'));
 });
 test('G2B disabled default retains ordinary movement and action bindings',()=>{
- assert.match(main,/else if\(g2Active\(\)\)\{jumpQueued=false;g2Move\(dt\);\}\s*else if\(mobSession\?\.steerMount[^\n]*\{[^}]*\}else\{\s*ordinaryMotion=true;[^}]*stepPlayer\(world,player,/);
+ assert.match(main,/else if\(g2Active\(\)\)\{jumpQueued=false;g2Move\(dt\);\}\s*else if\(mobSession\?\.steerMount[^\n]*\{[^}]*\}else\{\s*ordinaryMotion=true;[\s\S]*?\n      const result=stepPlayer\(world,player,/);
  assert.ok(main.includes('g2BindJumpToggle()'));
  assert.ok(main.includes('if(!g2Active())jump()'));
  assert.ok(main.includes("else if(e.code==='Space'&&!e.repeat)jump()"));

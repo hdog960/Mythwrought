@@ -599,3 +599,7 @@ The reviewed Temperate Town uses seed 27193 v55 at region [−2,−4]. Its 14 or
 ## v564 Clover Doe and Thorn Maw in the surveyed Verdant Highlands
 
 The fresh v79 profile on seed −757 keeps the original Meadow Glider, Wind Reliquary and Fungal trial. The native creature owner admits the original Clover Doe and Thorn Maw only at their surveyed Verdant Highlands homes with their authored bodies and behavior. The native controller walked both ways across the 22-position Clover Doe route and the 34-position Thorn Maw route from the paired rod. Installed stock traveled from the real rod to both habitats, recovered all three original creature records offline, reobserved the same models and returned through the original paired rod. [Native habitat routes](evidence/2026-12-12/v564-verdant-wildlife-native.json) · [Exact stock wildlife replay](evidence/2026-12-12/v564-verdant-wildlife-browser.json)
+
+## v565 The Return Route at Gleamstep
+
+The third original Windcut Survey chapter opens after Under the Crown. Each direction starts on the original lower landing using the native wind control, crosses the original supported Gleamstep path, and ends on the opposite lower landing after a native descent. Same-side returns and teleports earn no direction receipt. Installed Survival on seed 27206 completed both crossings and recovered all twelve exact Adventure receipts offline. [Installed three-chapter replay](evidence/2026-12-12/v565-gleamstep-return-route-browser.json)

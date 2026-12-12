@@ -2082,7 +2082,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let stockTemple=null;
   let windcutAdventureWorld=null,windcutAdventure=null,windcutJournal=null,windcutMount=null;
   let hollowAdventure=null,hollowJournal=null,hollowMount=null,lanterncapAction=null;
+  let returnAdventure=null,returnJournal=null,returnMount=null;
   function disposeWindcutAdventure(){
+    returnJournal?.dispose();returnJournal=null;
+    returnAdventure?.dispose();returnAdventure=null;returnMount=null;
     hollowJournal?.dispose();hollowJournal=null;
     hollowAdventure?.dispose();hollowAdventure=null;hollowMount=null;
     lanterncapAction?.remove();lanterncapAction=null;
@@ -2106,7 +2109,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const profile=currentWorld.base?.generationProfile;
     if(!windcutMount&&!windcutAdventure&&isCurrent()&&isSurveyedFrontierGenerator(profile?.generator)&&
        Number.isSafeInteger(currentWorld.base?.celestialFrontierGate?.launch)){
-      const mount=Promise.all([import('./age-of-integration/first-ascent-quest.mjs'),
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
         if(!isCurrent())return;
         const owner=await adventure.openFirstAscent(ports);
@@ -2128,7 +2131,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const ascent=windcutAdventure;
     if(!hollowMount&&!hollowAdventure&&isCurrent()&&ascent?.status()==='completed'&&
        currentWorld.base?.celestialFrontierLanterncaps?.length){
-      const mount=Promise.all([import('./age-of-integration/first-ascent-quest.mjs'),
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
         const owner=await adventure.openUnderCrown(ports,()=>windcutAdventure===ascent&&ascent.status()==='completed');
         if(!owner)return;
@@ -2154,17 +2157,38 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }).then(result=>{if(hollowMount===mount&&result!==false)hollowMount=null;});
       hollowMount=mount;
     }
+    if(!isCurrent())returnAdventure?.resetMovement();
+    const hollow=hollowAdventure;
+    if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openReturnRoute(ports,()=>hollowAdventure===hollow&&hollow.status()==='completed');
+        if(!owner)return;
+        if(returnMount!==mount||!isCurrent()){owner.dispose();return;}
+        returnAdventure=owner;
+        returnJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.returnRouteQuest,
+          'Start at the original north Gleamstep landing.');
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Gleamstep survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(returnMount===mount&&result!==false)returnMount=null;});
+      returnMount=mount;
+    }
     if(!readPlayer()){
       if(lanterncapAction)lanterncapAction.hidden=true;
       return;
     }
     if(ascent)void Promise.resolve(ascent.advance()).catch(()=>{});
+    if(returnAdventure)void Promise.resolve(returnAdventure.advance()).catch(()=>{});
     if(hollowAdventure){
       void Promise.resolve(hollowAdventure.advance()).catch(()=>{});
       lanterncapAction.hidden=!hollowAdventure.canInspect();
     }
   }
   window.addEventListener('pagehide',disposeWindcutAdventure,{once:true});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)returnAdventure?.resetMovement();});
 
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
@@ -4283,7 +4307,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
       if(prompt&&prompt!==windcutPrompt)message(prompt);
       windcutPrompt=prompt;
+      const prior=returnAdventure?{x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
+      if(prior) returnAdventure.sampleMovement(prior,player,result);
       jumpQueued=false;
       const landed=result.landed&&!result.stepped;
       if(landed)

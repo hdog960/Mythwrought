@@ -3,11 +3,12 @@ import { applyQuestReceipt, confirmQuestCompletion, questCompletionPlan, startQu
 import { HOLLOW_LANTERNCAP_ID } from '../veilreach/flora.mjs';
 import { raycast, worldKey } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
+import { createGleamstepCrossingWitness } from '../veilreach-expansion/gleamstep-crossing.mjs';
 import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { observeWindcutGate, observeWindcutHollow } from '../veilreach-expansion/windcut-gate.mjs';
 import { observeFrontierUpdraft, windcutVent } from '../veilreach-expansion/windcut-lift.mjs';
 
-const [ascentDefinition,hollowDefinition]=frontierSurveyQuests;
+const [ascentDefinition,hollowDefinition,returnDefinition]=frontierSurveyQuests;
 const actorId='player:veilreach';
 const initial = JSON.stringify({ run:null });
 const accepted = 'adventure:quest:accept';
@@ -16,6 +17,7 @@ const comparable = value=>JSON.stringify(value);
 
 export const firstAscentQuest=Object.freeze({id:ascentDefinition.id,name:ascentDefinition.name});
 export const underCrownQuest=Object.freeze({id:hollowDefinition.id,name:hollowDefinition.name});
+export const returnRouteQuest=Object.freeze({id:returnDefinition.id,name:returnDefinition.name});
 
 export function openFirstAscent(ports){
   return openWindcutChapter(ports,ascentDefinition,'adventure:windcut-first-ascent');
@@ -27,8 +29,14 @@ export function openUnderCrown(ports,hasCompletedAscent){
   return openWindcutChapter({...ports,isCurrent},hollowDefinition,'adventure:windcut-under-crown');
 }
 
+export function openReturnRoute(ports,hasCompletedHollow){
+  const isCurrent=()=>ports.isCurrent()&&hasCompletedHollow();
+  if(!isCurrent())return null;
+  return openWindcutChapter({...ports,isCurrent},returnDefinition,'adventure:gleamstep-return-route');
+}
+
 async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent }, definition,generation) {
-  const hollow=definition===hollowDefinition;
+  const hollow=definition===hollowDefinition, crossing=definition===returnDefinition;
   const orderedSources=[accepted,...definition.stages.map(([objective])=>objective.kind),completed];
   const claims=[definition.id,...definition.stages.map(([objective])=>objective.sourceRef),definition.id+':complete'];
   const base=world.base??world;
@@ -48,6 +56,10 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       !world.pack3Runtime?.get?.(cell)&&!world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
   };
 
+  const survey=crossing?createGleamstepCrossingWitness(world,nativeResident):null;
+  if(crossing&&!survey)return null;
+  let crossingProof=null;
+
   function nativePlant(evidence){
     return evidence?.id===claims[2]&&plants.find(plant=>comparable(evidence)===comparable({id:claims[2],point:plant.cell}));
   }
@@ -66,6 +78,7 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
   }
 
   function witnessed(step){
+    if(crossing)return crossingProof?.id===claims[step]?crossingProof:null;
     const pose=isCurrent()?readPlayer():null;
     if(!pose)return null;
     if(hollow)return step===1?observeWindcutHollow(world,pose,nativeResident):inspectLanterncap(pose);
@@ -92,7 +105,7 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     if(step===orderedSources.length-1)return run?.status==='ready'?questCompletionPlan(definition,run):null;
     if(run?.status!=='active'||run.stage!==step-1)return null;
     if(hollow&&step===2)return live?witnessed(step):nativePlant(saved)?saved:null;
-    return live?witnessed(step):sites[step-1];
+    return live?witnessed(step):(survey?.expected??sites)[step-1];
   }
 
   function settle(step, request, before, live) {
@@ -103,13 +116,13 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     let run;
     if(step===0){
       if(before)return null;
-      const history={completed:hollow?[ascentDefinition.id]:[],acceptedAfterRevision:1};
+      const history={completed:definition.prerequisites,acceptedAfterRevision:1};
       run=startQuest(definition,actorScope,1,history,proof=>proof===history);
     }else if(step===orderedSources.length-1){
       const receipt={claim:claims[step],receiptRevision:step+1};
       run=confirmQuestCompletion(definition,before,receipt,proof=>proof===receipt).run;
     }else{
-      if(hollow&&step===2?!nativePlant(evidence):comparable(evidence)!==comparable(sites[step-1]))return null;
+      if(hollow&&step===2?!nativePlant(evidence):comparable(evidence)!==comparable((survey?.expected??sites)[step-1]))return null;
       const objective=definition.stages[step-1][0];
       const event={scope:actorScope,id:evidence.id,kind:objective.kind,sourceRef:evidence.id,quantity:1,revision:step+1};
       const result=applyQuestReceipt(definition,before,event,proof=>proof===event);
@@ -162,11 +175,19 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
 
   return Object.freeze({
     status:()=>projected?.status??'available',
-    nextLandmark:()=>sites[projected?.stage??0]?.id??sites[0].id,
+    nextLandmark:()=>crossing?['gleamstep-north-updraft','gleamstep-south-updraft'][projected?.stage??0]:
+      sites[projected?.stage??0]?.id??sites[0].id,
     accept:()=>commit(0),
     advance:()=>projected?.status==='active'&&!(hollow&&revision===2)?commit(revision):false,
     canInspect:()=>hollow&&projected?.status==='active'&&revision===2&&Boolean(witnessed(2)),
     inspect:()=>hollow&&revision===2?commit(2):false,
+    resetMovement(){survey?.reset();crossingProof=null;},
+    sampleMovement(before,after,result){
+      if(!survey)return;
+      if(!isCurrent()||projected?.status!=='active'){survey.reset();return;}
+      const proof=survey.sample(before,after,result);
+      if(proof?.id===claims[revision])crossingProof=proof;
+    },
     complete:()=>commit(orderedSources.length-1),
     readJournal(filter){
       const rows=projected?[{definition,run:projected}]:[];

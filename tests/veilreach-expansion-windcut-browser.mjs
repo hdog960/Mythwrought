@@ -50,7 +50,8 @@ const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
-const underCrown=surveyed&&process.argv.includes('--under-crown');
+const returnRoute=surveyed&&process.argv.includes('--return-route');
+const underCrown=surveyed&&(returnRoute||process.argv.includes('--under-crown'));
 const firstAscent=surveyed&&(underCrown||process.argv.includes('--first-ascent'));
 const hollow=hollowArg!==undefined;
 const seed=harbors?Number(harborsArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
@@ -670,6 +671,7 @@ try{
       const closeJournal=()=>page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).click();
       const scope=[GAMEPLAY_DB,GAMEPLAY_STORE,V8_ACTIVE_KEY,V8_STORAGE_PREFIX];
       const ascentScope='adventure:windcut-first-ascent', hollowScope='adventure:windcut-under-crown';
+      const gleamstepScope='adventure:gleamstep-return-route';
       const readRecord=([name,store,activeKey,storagePrefix,key,revision])=>new Promise((resolve,reject)=>{
         const request=indexedDB.open((localStorage.getItem(activeKey)==='1'?storagePrefix:'')+name);
         request.onerror=()=>reject(request.error);
@@ -690,7 +692,8 @@ try{
         return (await wait(readRecord,[...scope,key,revision])).jsonValue();
       };
       const underCrownRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Under the Crown',exact:true})});
-      let hollowSettled=null;
+      const returnRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The Return Route',exact:true})});
+      let hollowSettled=null,returnSettled=null;
       const closer=page.locator('#closeHelp');
       if(await closer.isVisible())await closer.click();
       await journal.click({timeout:30000});
@@ -718,6 +721,7 @@ try{
       if(underCrown){
         report.stage='accept Under the Crown and walk the original side passage';
         await journal.click();
+        if(returnRoute)assert.equal(await page.getByRole('button',{name:'Begin The Return Route',exact:true}).count(),0);
         await page.getByRole('button',{name:'Begin Under the Crown',exact:true}).click();
         await underCrownRow.getByText('active',{exact:true}).waitFor();
         await recordAt(1,hollowScope);
@@ -758,6 +762,42 @@ try{
         assert.deepEqual(report.underCrown.receipts[2][1].point,specimen.cell);
         await closeJournal();
       }
+      if(returnRoute){
+        report.stage='accept the original Return Route';
+        await journal.click();
+        await page.getByRole('button',{name:'Begin The Return Route',exact:true}).click();
+        await returnRow.getByText('active',{exact:true}).waitFor();
+        await recordAt(1,gleamstepScope);
+        await closeJournal();
+        await placeAt(ravineVents[0],0);
+        const landings=[];
+        for(const [index,from] of ravineVents.entries()){
+          const heading=index===0?0:Math.PI, to=ravineVents[1-index];
+          report.stage=index===0?'complete the original north-to-south return':
+            'complete the original south-to-north return';
+          await turn(heading);
+          await ascend(from);
+          await walk('z',to.z-index*.08,heading);
+          await wait(({x,z,upper})=>{
+            const p=window.__mythwroughtTest.m5ObservedPose();
+            return Math.hypot(p.x-x,p.z-z)<.30&&Math.abs(p.feet-upper)<.27;
+          },to);
+          await page.keyboard.press('Space');
+          await awaitLanding(to);
+          const landing=await pose();
+          landings.push(landing);
+          await recordAt(index+2,gleamstepScope);
+        }
+        await journal.click();
+        await page.getByRole('button',{name:'Complete The Return Route',exact:true}).click();
+        await returnRow.getByText('completed',{exact:true}).waitFor();
+        returnSettled=await recordAt(4,gleamstepScope);
+        report.returnRoute={landings,receipts:JSON.parse(returnSettled).receipts.map(({claim,outcome})=>[claim,JSON.parse(outcome)])};
+        assert.deepEqual(report.returnRoute.receipts.map(([claim])=>claim),[
+          'discovery:quest:frontier-survey-return-route','gleamstep-north-to-south','gleamstep-south-to-north',
+          'discovery:quest:frontier-survey-return-route:complete']);
+        await closeJournal();
+      }
       report.stage='reopen the same Adventure receipts offline';
       await context.setOffline(true);
       assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -775,11 +815,20 @@ try{
         await underCrownRow.getByText('completed',{exact:true}).waitFor();
         assert.equal(await recordAt(4,hollowScope),hollowSettled);
       }
+      if(returnRoute){
+        if(!await returnRow.isVisible()){
+          await closeJournal();
+          await journal.click();
+        }
+        await returnRow.getByText('completed',{exact:true}).waitFor();
+        assert.equal(await recordAt(4,gleamstepScope),returnSettled);
+      }
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      console.log(underCrown?'Completed both original Windcut Adventures and reopened all eight receipts offline':
+      console.log(returnRoute?'Completed the original north and south Gleamstep crossings and reopened twelve Adventure receipts':
+        underCrown?'Completed both original Windcut Adventures and reopened all eight receipts offline':
         'Completed the original First Ascent in stock Survival and reopened the same four receipts offline');
     }else{
       if(surveyedMapOnly){
