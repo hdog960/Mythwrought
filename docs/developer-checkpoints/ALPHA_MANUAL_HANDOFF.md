@@ -531,3 +531,5 @@ The creator's physical v507 run succeeded on performance and 20-second recording
 ## Downward renderer candidate
 
 The owner-private test icon now updates to `20261211-veilreach-downward-rec20-rc1` on the same origin. Turning down reserves the real original island chunks along the view after collision-critical owners. The browser drew the natural rock that v507 omitted, while retaining the extended view, original landing and offline save. An installed v507 worker updated cleanly in WebKit. Await the creator's focused downward replay and acceptance before Celestial Frontier. [Candidate evidence](evidence/2026-12-11/v509-veilreach-downward-browser.json) · [iPhone steps](FLOATING_FIX_IPHONE_ACCEPTANCE.md)
+
+v510 closes the owned calf Follow and Stay interaction using the standard Adventure command and native roster. Replay with `node --test tests/live-five-system-mobs.test.mjs tests/mobs/roster-persistence.test.mjs`. Continue with verified shelter, feed, water and later care inputs. The deployed renderer candidate and focused iPhone check are still v509. [Native orders and roster evidence](evidence/2026-12-11/v510-owned-juvenile-orders.log)

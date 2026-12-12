@@ -76,8 +76,8 @@ export class AnimalInteractions {
     for (const [owner, mount] of this.#mounts) if (!isAwake(this.#engine.get(mount.id))) this.#mounts.delete(owner);
   }
 
-  #near(mob, owner) {
-    if (!isAwake(mob) || !eligibleTarget(owner) || mob.juvenile ||
+  #near(mob, owner, allowOwnedJuvenile = false) {
+    if (!isAwake(mob) || !eligibleTarget(owner) || (mob.juvenile && !(allowOwnedJuvenile && mob.scaledJuvenile === true)) ||
         distanceTo(mob.position, owner.position) > 2) return false;
     const [x, y, z] = mob.position;
     const [ox, oy, oz] = owner.position;
@@ -109,7 +109,8 @@ export class AnimalInteractions {
   command(id, owner, command, scope, { confirmed = false, persistRelease } = {}) {
     if (scope?.actorId !== owner?.id || !this.isTamed(id, owner)) return false;
     const mob = this.#engine.get(id);
-    if (!this.#near(mob, owner) || this.#world.environment(mob.position).hazard) return false;
+    const guideJuvenile = command === 'follow' || command === 'stay';
+    if (!this.#near(mob, owner, guideJuvenile) || this.#world.environment(mob.position).hazard) return false;
     const revision = this.#world.revision();
     const sourceRevision = String(revision);
     const request = { scope, animalId: id, command, confirmed, attemptId: id + ':' + command, expectedSourceRevision: sourceRevision };
@@ -118,7 +119,7 @@ export class AnimalInteractions {
       safeStay: command === 'stay' && this.#world.grounded(mob.position, mob.species.body), followAllowed: true,
       safeRelease: command === 'release' && this.releaseReady(id, owner), ownerReleaseAllowed: typeof persistRelease === 'function' };
     const reviewed = planAnimalCommand(request, frame, () => this.#world.revision() === revision &&
-      this.isTamed(id, owner) && this.#near(this.#engine.get(id), owner) &&
+      this.isTamed(id, owner) && this.#near(this.#engine.get(id), owner, guideJuvenile) &&
       (command !== 'release' || this.releaseReady(id, owner)));
     if (!reviewed.ok) return false;
     if (reviewed.plan.ownerMutation === 'release') {
