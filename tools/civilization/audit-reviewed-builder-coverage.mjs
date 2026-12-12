@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { gunzip } from 'node:zlib';
@@ -9,12 +10,19 @@ import { openReviewedBoundedSettlementCatalog } from '../../src/civilization/bou
 import { settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, ...extra] = process.argv.slice(2);
-assert.ok(builder && !extra.length, 'Pass the detached Builder source checkout');
+const [builder, receivingFlag, ...extra] = process.argv.slice(2);
+const receiving = receivingFlag?.startsWith('--receiving=') && receivingFlag.slice('--receiving='.length);
+assert.ok(builder && !extra.length && (receivingFlag === undefined || receiving),
+  'Pass the detached Builder source checkout and optionally --receiving=CHECKOUT for the review packets.');
+const gitReceiving = (...args) => execFileSync('git', ['-C', receiving, ...args], { encoding: 'utf8' }).trim();
+const receivingHead = receiving && gitReceiving('rev-parse', 'HEAD');
+if (receiving) assert.equal(gitReceiving('status', '--porcelain', '--untracked-files=all', '--', 'assets/civilization'), '',
+  'Use the unchanged receiving review packets');
 const { builderHead, builderTree, inherited, createBuildingCatalog, readSourceBlob } = await openPinnedBuilderSources(builder);
 const frozenEntries = inherited.query();
 const bytesFromGzip = promisify(gunzip);
-const assets = new URL('../../assets/civilization/', import.meta.url);
+const assets = receiving ? pathToFileURL(resolve(receiving, 'assets', 'civilization') + sep) :
+  new URL('../../assets/civilization/', import.meta.url);
 const auditOrigin = new URL('http://civilization-audit.invalid/');
 const payloads = new Map([
   ['seed27070-desert-village', 'seed27051-desert-village'],
@@ -132,7 +140,7 @@ const frozenFixtures = await inspectFrozenFixtures();
 const frozenClassification = Object.fromEntries(Object.entries(Object.groupBy(frozenEntries, entry => entry.disposition))
   .map(([disposition, entries]) => [disposition, entries.length]));
 console.log(JSON.stringify({
-  builderHead, builderTree, frozenGeometries: frozenEntries.length, frozenClassification,
+  ...(receivingHead ? { receivingHead } : {}), builderHead, builderTree, frozenGeometries: frozenEntries.length, frozenClassification,
   frozenCategories: new Set(frozenEntries.map(entry => entry.category)).size,
   frozenFixtures,
   productionCatalogApprovals: frozenEntries.filter(entry => entry.settlements.length > 0).length,
