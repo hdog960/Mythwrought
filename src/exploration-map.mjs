@@ -17,6 +17,7 @@ import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-h
 import {observeNeedlewalk,observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
+import {observeNeedlewatchRelay} from './veilreach-expansion/needlewatch-source.mjs';
 
 export const MAP_CELL_SIZE=4;
 export const MAP_REVEAL_RADIUS=3;
@@ -463,7 +464,7 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const ravine=gate?null:observeGleamstepRavine(world,player,residentAt);
       const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
         observeWindcutHollow(world,player,residentAt)??observeNeedlewalk(world,player,residentAt)??
-        observeFrontierUpdraft(world,player,residentAt);
+        observeNeedlewatchRelay(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
       if(!observation)return false;
       syncSeed();
       const {id,point}=observation;

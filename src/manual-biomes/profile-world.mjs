@@ -37,6 +37,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
@@ -66,6 +67,7 @@ import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
 import {createVeilreachSource} from '../veilreach/source.mjs';
 import {openCelestialFrontierSource} from '../veilreach-expansion/source.mjs';
 import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/surveyed-source.mjs';
+import {openNeedlewatchRelaySource} from '../veilreach-expansion/needlewatch-source.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admission.mjs';
@@ -104,50 +106,55 @@ export function canAdmitCombinedRandomSeed(seed,generator){
     return true;
   }
   catch(error){
-    if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError||
-      error instanceof MissingNativeGatewayError||error instanceof MissingSurveyedFrontierError)return false;
-    if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
-      const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
-      if(Array.isArray(failures)&&failures.length>0&&failures.every(f=>
-        typeof f.name==='string'&&Array.isArray(f.attempts)&&f.attempts.length===4&&
-        f.attempts.every(reason=>['HEIGHT_LIMIT','WORLD_BOUNDS','OTHER_ENTRANCE_COLLISION',
-          'AUTHORED_SOURCE_COLLISION','PLAYER_EDIT_PROTECTION','PROTECTED_EXISTING_LANDMARK',
-          'INTERNAL_PORTAL_CONFLICT','NO_SUPPORTED_SURFACE_MOUTH'].includes(reason))))return false;
-    }
-    // The existing spiral planner also refuses a seed when its verified
-    // surface collar conflicts with an entrance support or authored source.
-    // Recognize only that structured topology refusal; never ignore a
-    // storage failure, malformed report or unexpected exception.
-    const prefix='Historical deep spiral surface seam is unsafe: ';
-    if(error instanceof Error&&error.message.startsWith(prefix)){
-      const conflicts=JSON.parse(error.message.slice(prefix.length));
-      if(Array.isArray(conflicts)&&conflicts.length>0&&conflicts.length<=3&&conflicts.every(c=>
-        typeof c.k==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(c.k)&&
-        ((c.reason==='SURFACE_PORTAL_SUPPORT_COLLISION'||c.reason==='OTHER_CAVE_SOURCE_OVERLAP')&&Number.isInteger(c.existing)||
-         c.reason==='EXISTING_LIVE_CAVE_OR_LANDMARK'&&Number.isInteger(c.id))))return false;
-    }
-    // The original East Gallery can exhaust all candidate sites due to
-    // seed-specific protected natural landmarks. Do not relax its planner.
-    const eastPrefix='Historical East Gallery has no safe new-world site: ';
-    if(error instanceof Error&&error.message.startsWith(eastPrefix)){
-      const sites=JSON.parse(error.message.slice(eastPrefix.length));
-      if(Array.isArray(sites)&&sites.length===3&&sites.every(s=>
-        s&&s.origin&&['x','z','length','width'].every(k=>Number.isInteger(s.origin[k]))&&
-        Array.isArray(s.errors)&&s.errors.length>0&&
-        s.errors.every(e=>['EXISTING_SOURCE_LANDMARK_OR_PLAYER_EDIT_CONFLICT',
-          'COMPOSED_EAST_PATH_PHYSICALLY_BLOCKED'].includes(e))&&
-        Number.isInteger(s.conflictCount)&&s.conflictCount>=0&&
-        Array.isArray(s.examples)&&s.examples.length<=3&&
-        s.examples.every(c=>c&&c.reason==='PREEXISTING_LIVE_CAVE_OR_LANDMARK'&&
-          typeof c.key==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(c.key)&&
-          Number.isInteger(c.original)&&Number.isInteger(c.id))&&
-        Array.isArray(s.badWalk)&&s.badWalk.length<=3&&
-        s.badWalk.every(c=>c&&['x','z','feet'].every(k=>Number.isFinite(c[k]))&&
-          ['supported','headroom','body'].every(k=>typeof c[k]==='boolean'))&&
-        (s.examples.length>0||s.badWalk.length>0)))return false;
-    }
+    if(isCombinedSeedAdmissionRefusal(error))return false;
     throw error;
   }
+}
+
+export function isCombinedSeedAdmissionRefusal(error){
+  if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError||
+    error instanceof MissingNativeGatewayError||error instanceof MissingSurveyedFrontierError)return true;
+  if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
+    const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
+    if(Array.isArray(failures)&&failures.length>0&&failures.every(f=>
+      typeof f.name==='string'&&Array.isArray(f.attempts)&&f.attempts.length===4&&
+      f.attempts.every(reason=>['HEIGHT_LIMIT','WORLD_BOUNDS','OTHER_ENTRANCE_COLLISION',
+        'AUTHORED_SOURCE_COLLISION','PLAYER_EDIT_PROTECTION','PROTECTED_EXISTING_LANDMARK',
+        'INTERNAL_PORTAL_CONFLICT','NO_SUPPORTED_SURFACE_MOUTH'].includes(reason))))return true;
+  }
+  // The existing spiral planner also refuses a seed when its verified
+  // surface collar conflicts with an entrance support or authored source.
+  // Recognize only that structured topology refusal; never ignore a
+  // storage failure, malformed report or unexpected exception.
+  const prefix='Historical deep spiral surface seam is unsafe: ';
+  if(error instanceof Error&&error.message.startsWith(prefix)){
+    const conflicts=JSON.parse(error.message.slice(prefix.length));
+    if(Array.isArray(conflicts)&&conflicts.length>0&&conflicts.length<=3&&conflicts.every(c=>
+      typeof c.k==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(c.k)&&
+      ((c.reason==='SURFACE_PORTAL_SUPPORT_COLLISION'||c.reason==='OTHER_CAVE_SOURCE_OVERLAP')&&Number.isInteger(c.existing)||
+       c.reason==='EXISTING_LIVE_CAVE_OR_LANDMARK'&&Number.isInteger(c.id))))return true;
+  }
+  // The original East Gallery can exhaust all candidate sites due to
+  // seed-specific protected natural landmarks. Do not relax its planner.
+  const eastPrefix='Historical East Gallery has no safe new-world site: ';
+  if(error instanceof Error&&error.message.startsWith(eastPrefix)){
+    const sites=JSON.parse(error.message.slice(eastPrefix.length));
+    if(Array.isArray(sites)&&sites.length===3&&sites.every(s=>
+      s&&s.origin&&['x','z','length','width'].every(k=>Number.isInteger(s.origin[k]))&&
+      Array.isArray(s.errors)&&s.errors.length>0&&
+      s.errors.every(e=>['EXISTING_SOURCE_LANDMARK_OR_PLAYER_EDIT_CONFLICT',
+        'COMPOSED_EAST_PATH_PHYSICALLY_BLOCKED'].includes(e))&&
+      Number.isInteger(s.conflictCount)&&s.conflictCount>=0&&
+      Array.isArray(s.examples)&&s.examples.length<=3&&
+      s.examples.every(c=>c&&c.reason==='PREEXISTING_LIVE_CAVE_OR_LANDMARK'&&
+        typeof c.key==='string'&&/^-?\d+,-?\d+,-?\d+$/.test(c.key)&&
+        Number.isInteger(c.original)&&Number.isInteger(c.id))&&
+      Array.isArray(s.badWalk)&&s.badWalk.length<=3&&
+      s.badWalk.every(c=>c&&['x','z','feet'].every(k=>Number.isFinite(c[k]))&&
+        ['supported','headroom','body'].every(k=>typeof c[k]==='boolean'))&&
+      (s.examples.length>0||s.badWalk.length>0)))return true;
+  }
+  return false;
 }
 const environmentalProfile=isEnvironmentGenerator;
 export const M6_BALANCED_GENERATOR='mythwrought-five-surface-regions-v6';
@@ -163,6 +170,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -412,12 +420,14 @@ export class FourRegionWorld extends VoxelWorld{
           get:(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
           getPack2State:(x,y,z)=>this.environmentWaterState(x,y,z)
         });
-        const needlewalk=identity.generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
+        const relay=identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
+        const needlewalk=relay||identity.generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
         const windcutHollow=needlewalk||identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
         const surveyed=openSurveyedCelestialFrontierSource(seed,natural,
           {allowSite:site=>this.#clearsPeakTiles(site,windcutHollow),windcutHollow,needlewalk});
         if(!surveyed.gate||!surveyed.ravine||needlewalk&&!surveyed.needlewalk)throw new MissingSurveyedFrontierError();
-        this.#upperSource=surveyed;
+        this.#upperSource=relay?openNeedlewatchRelaySource(surveyed):surveyed;
+        if(!this.#upperSource)throw new MissingSurveyedFrontierError();
       }
     }
   }
@@ -836,6 +846,7 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierGate(){return this.#upperSource?.gate;}
   get celestialFrontierRavine(){return this.#upperSource?.ravine;}
   get celestialFrontierNeedlewalk(){return this.#upperSource?.needlewalk;}
+  get celestialFrontierNeedlewatchRelay(){return this.#upperSource?.relay;}
   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}

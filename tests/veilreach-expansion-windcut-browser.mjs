@@ -7,19 +7,21 @@ import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-wo
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
+const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
+const relay=relayArg!==undefined;
 const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewalk='));
-const needlewalk=needlewalkArg!==undefined;
+const needlewalk=relay||needlewalkArg!==undefined;
 const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const hollow=hollowArg!==undefined;
-const seed=needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -27,12 +29,13 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
-  return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk};
+  return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk,
+    relay:base.celestialFrontierNeedlewatchRelay};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
 const {x,z,floor}=gleamstep||ecology?source.ravine:source.gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -52,7 +55,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -137,9 +140,9 @@ try{
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
   }else if(hollow||needlewalk){
     const {gate}=source,vent=windcutVent(gate),lower=gate.launch;
-    const label=needlewalk?'Needlewalk':'Windcut Hollow';
-    const marker=page.locator(needlewalk?'#navLandmarkList option[value="needlewalk"]':
-      '#navLandmarkList option[value="windcut-hollow"]');
+    const label=relay?'Needlewatch Relay':needlewalk?'Needlewalk':'Windcut Hollow';
+    const markerId=relay?'needlewatch-relay':needlewalk?'needlewalk':'windcut-hollow';
+    const marker=page.locator('#navLandmarkList option[value="'+markerId+'"]');
     const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
     const turn=yaw=>page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),yaw);
     const walk=async(axis,target,yaw)=>{
@@ -174,6 +177,22 @@ try{
       await walk('x',spur.x+.5,-Math.PI/2);
       report.aerie=await pose();
       console.log('Walked the supported span to the Needlewalk aerie');
+      if(relay){
+        const relay=source.relay;
+        await walk('x',relay.entrance[0]+.65,-Math.PI/2);
+        await walk('z',relay.sightingLine[2]+.52,Math.PI);
+        report.relay=await pose();
+        assert.ok(report.relay.onGround&&Math.abs(report.relay.feet-relay.sightingLine[1])<.035);
+        report.relayStream=await page.locator('#scene').evaluate(e=>Object.fromEntries(
+          ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
+        assert.ok(report.relayStream.loadedChunks<=25&&report.relayStream.upperGpuOwners<=8&&
+          report.relayStream.upperGpuBytes<=7077888);
+        const relayFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+        await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+24,relayFrame);
+        await walk('z',spur.z+.45,0);
+        await walk('x',spur.x+.5,Math.PI/2);
+        console.log('Reached the original Needlewatch sighting line and returned to the aerie');
+      }
       assert.ok(report.aerie.onGround&&Math.abs(report.aerie.feet-gate.floor-1)<.035);
       await page.locator('#miniMapButton').click();
       assert.equal(await marker.textContent({timeout:10000}),label);

@@ -1,3 +1,5 @@
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {canAdmitCombinedRandomSeed,FourRegionWorld,fourRegionProfile} from '../../src/manual-biomes/profile-world.mjs';
@@ -53,4 +55,16 @@ test('actual East Gallery protected source refusal is skipped only during random
  assert.throws(()=>new FourRegionWorld(rejected,fourRegionProfile(rejected,VEILREACH_GENERATOR)),/Historical East Gallery has no safe new-world site/);
  assert.equal(canAdmitCombinedRandomSeed(rejected),false);
  console.log('EAST_REJECTED_SEED='+rejected);
+});
+
+test('the batch cohort records a real cave seam refusal and continues to the next seed',()=>{
+ const tool=fileURLToPath(new URL('../../tools/world-ascension/survey-alpha-world-cohort.mjs',import.meta.url));
+ const output=execFileSync(process.execPath,[tool,'--profile=v55','--','30466','27206'],{encoding:'utf8'});
+ const [refused,admitted]=output.trim().split(/\r?\n/).map(line=>JSON.parse(line));
+ assert.equal(refused.seed,30466);
+ assert.equal(refused.admitted,false);
+ assert.match(refused.error,/SURFACE_PORTAL_SUPPORT_COLLISION/);
+ assert.equal(admitted.seed,27206);
+ assert.equal(admitted.admitted,true);
+ assert.deepEqual(admitted.socket,[556,-182,390]);
 });
