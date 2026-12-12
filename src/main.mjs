@@ -119,6 +119,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
@@ -231,6 +232,8 @@ function newWorldGeneratorFor(seed){
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
       seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const forestGenerator=worldGeneratorForArchipelagoForest(launchOptions.get('frontier-forest'));
+  if(forestGenerator)return forestGenerator;
   const archipelagoGenerator=worldGeneratorForArchipelago(launchOptions.get('frontier-archipelago'));
   if(archipelagoGenerator)return archipelagoGenerator;
   const frontier=launchOptions.get('frontier-qualification');

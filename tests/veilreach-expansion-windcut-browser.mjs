@@ -21,9 +21,13 @@ import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-tra
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {raycast} from '../src/voxel.mjs';
 import {worldGeneratorForArchipelago} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
-const catalogGenerator=catalogLayout===null?null:worldGeneratorForArchipelago(catalogLayout);
+const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
+const treeProof=forest?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v608-native-tree-harvest-route.json',import.meta.url),'utf8')):null;
+const catalogGenerator=worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
+if(forest)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
 const obsidian=obsidianArg!==undefined;
@@ -173,7 +177,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch=catalogGenerator?'?alpha-preview&frontier-archipelago='+encodeURIComponent(catalogLayout):
+  const launch=catalogGenerator?(forest?'?alpha-preview&frontier-forest='+encodeURIComponent(forest):
+    '?alpha-preview&frontier-archipelago='+encodeURIComponent(catalogLayout)):
     '?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch,{waitUntil:'domcontentloaded',timeout:240000});
@@ -509,6 +514,32 @@ try{
         assert.ok(reached.onGround&&Math.abs(reached.feet-island.floor-1)<.04);
         report.islands.push({id:island.id,pose:reached});
         console.log('Reached archipelago island',island.id);
+        if(treeProof?.reached.island===island.id&&!report.tree){
+          report.stage='harvest the original rooted Step Birch';
+          const tree=treeProof.reached;
+          async function trunkTrail(points){
+            for(const [x,feet,z] of points){
+              const current=await pose(),dx=x-current.x,dz=z-current.z,length=Math.hypot(dx,dz);
+              if(length>.13){
+                await turn(Math.atan2(dx,dz));
+                assert.ok(await holdForwardTo({x,z,ux:dx/length,uz:dz/length,margin:.08}));
+              }
+              await wait(([x,feet,z])=>{const p=window.__mythwroughtTest.m5ObservedPose();
+                return p.onGround&&Math.abs(p.feet-feet)<.055&&Math.hypot(x-p.x,z-p.z)<.3;
+              },[x,feet,z]);
+            }
+          }
+          await trunkTrail(tree.trail.slice(1));
+          await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),tree.aim);
+          await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),tree.basal);
+          assert.deepEqual(await page.evaluate(cells=>cells.map(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)),tree.cells),
+            tree.cells.map(cell=>cell[3]));
+          await page.locator('#dig').tap();
+          await wait(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),tree.cells);
+          await page.evaluate(()=>document.activeElement?.blur());
+          await trunkTrail(tree.trail.slice(0,-1).reverse());
+          report.tree={id:tree.id,basal:tree.basal,cells:tree.cells.length,trail:tree.trail.length};
+        }
         if(cavern&&island===islands.at(-1))await visitCavern();
         if(obsidian&&island===islands[1]&&!report.fault)await visitObsidianFault();
         if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
@@ -522,9 +553,12 @@ try{
         const clearMouth=await holdForwardTo({x:approach.x-.15,z:approach.z,ux:-1,uz:0,margin:.03});
         assert.ok(clearMouth,JSON.stringify(await pose()));
       }else await walk('x',approach.x-.09,-Math.PI/2);
-      await page.waitForFunction(()=>document.querySelector('#status').textContent===
-        'Archipelago Updraft · Move toward the island, or Jump to descend',null,{timeout:20000});
-      await page.keyboard.press('Space');
+      const liftState=await page.waitForFunction(({lower,x,z})=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        if(document.querySelector('#status').textContent==='Archipelago Updraft · Move toward the island, or Jump to descend')return 'upper';
+        if(p.onGround&&Math.abs(p.feet-lower)<.03&&Math.hypot(p.x-x,p.z-z)<.4)return 'lower';
+      },approach,{timeout:25000}).then(handle=>handle.jsonValue());
+      if(liftState==='upper')await page.keyboard.press('Space');
       await wait(({lower,x,z})=>{
         const p=window.__mythwroughtTest.m5ObservedPose();
         return p.onGround&&Math.abs(p.feet-lower)<.03&&Math.hypot(p.x-x,p.z-z)<.4;
@@ -538,6 +572,11 @@ try{
       await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
       await page.locator('#miniMapButton').click();
       assert.equal(await marker.textContent({timeout:10000}),'Archipelago Updraft');
+      if(treeProof){
+        assert.ok(report.tree);
+        assert.ok(await page.evaluate(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),treeProof.reached.cells));
+        report.tree.exactColdHarvest=true;
+      }
       if(tube)assert.equal(await page.locator('#navLandmarkList option[value="cloudwell-tube"]').textContent({timeout:10000}),
         'Cloudwell Tube');
       if(obsidian)assert.equal(await page.locator('#navLandmarkList option[value="steps-fault"]').textContent({timeout:10000}),
@@ -548,7 +587,7 @@ try{
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      if(catalogGenerator)report.originalLayout={id:catalogLayout,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
+      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
       console.log(catalogGenerator?'Walked all spans in both directions and reopened the original '+catalogLayout+' profile offline':
         obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
         cloudwell?'Walked all four Cloudwell spans in both directions and recovered its original updraft offline':

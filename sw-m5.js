@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-aetherwilds-regional-wildlife-combined-rc1';
-const ASSET_RELEASE='20261212-aetherwilds-regional-wildlife-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-original-forests-combined-rc1';
+const ASSET_RELEASE='20261212-frontier-original-forests-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -35,6 +35,9 @@ const SOURCE_ASSETS=[
   "./src/veilreach-expansion/frontier-extra-wildlife.mjs",
   "./src/veilreach-expansion/mounted-wildlife.mjs",
   "./src/veilreach-expansion/frontier-archipelago-catalog.mjs",
+  "./src/veilreach-expansion/frontier-trees.mjs",
+  "./src/veilreach-expansion/frontier-archipelago-trees.mjs",
+  "./src/veilreach-expansion/frontier-forest-catalog.mjs",
   "./src/veilreach-expansion/gleamstep-ravine.mjs",
   "./src/veilreach-expansion/gleamstep-harvest.mjs",
   "./src/civilization/livestock-care-source.mjs",

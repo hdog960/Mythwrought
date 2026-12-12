@@ -675,3 +675,7 @@ The native Eastern Saffroncup publican offered trade from the original signed le
 ## v612 Golden Savannah and Dreadmire wildlife
 
 The fresh v89 Aetherwilds profile admitted the original Sand Sailer and Suncrest Hunter in Golden Savannah and the original Fen Turtle and Mire Wraithling in Dreadmire. Native physics verified each observation route in both directions. Installed Survival observed and recovered the four original actor identities offline before returning through the paired rod. Both existing regional trial geometries remain mounted. [Golden Savannah habitats](evidence/2026-12-12/v612-golden-original-aetherwilds-habitats.json) · [Dreadmire habitats](evidence/2026-12-12/v612-dreadmire-original-aetherwilds-habitats.json) · [Installed wildlife and cold return](evidence/2026-12-12/v612-regional-aetherwilds-browser.json)
+
+## v608 Frontier forests and rooted Step Birch harvest
+
+All twenty-four original tree identities have native rooted placements across the twenty-four v88 forest profiles on seed 27206. The twelve original ecosystem profiles admitted the twenty-one archipelago species, and the three original Frontier landmark trees retained their own footing. Installed Survival cut the original Step Birch at the basal trunk and recovered all thirty-six removed cells offline. [Native forest cohort](evidence/2026-12-12/v608-native-forest-cohort.json) · [Original harvest route](evidence/2026-12-12/v608-native-tree-harvest-route.json) · [Installed harvest and cold recovery](evidence/2026-12-12/v608-step-birch-browser.json)
