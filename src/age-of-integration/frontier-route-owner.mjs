@@ -14,6 +14,16 @@ const definitions=frontierProgressAchievements.filter(({id})=>frontierRouteAward
 const samePose=(a,b)=>a.x===b.x&&a.feet===b.feet&&a.z===b.z;
 const text=JSON.stringify;
 
+function spanSource(archipelago,islands,source){
+  const [from,to]=source.split(':');
+  const span=archipelago.spans.find(row=>row.from===from&&row.to===to||row.from===to&&row.to===from);
+  if(!span)return null;
+  const direction=Math.sign(islands.get(to)[span.axis]-islands.get(from)[span.axis]);
+  const point=along=>span.axis==='x'?[along,span.constant]:[span.constant,along];
+  const start=direction===1?span.start:span.stop,end=direction===1?span.stop:span.start;
+  return {source,kind:spanKind,from:point(start),to:point(end),span,start,end,direction};
+}
+
 function routeSources(archipelago,cavernId){
   const sources=new Map();
   if(!archipelago)return sources;
@@ -28,13 +38,7 @@ function routeSources(archipelago,cavernId){
         const island=islands.get(source.replace('veilreach:island:',''));
         return island?{source,kind,point:[island.x,island.floor+1,island.z]}:null;
       }
-      const [from,to]=source.split(':');
-      const span=archipelago.spans.find(row=>row.from===from&&row.to===to||row.from===to&&row.to===from);
-      if(!span)return null;
-      const direction=Math.sign(islands.get(to)[span.axis]-islands.get(from)[span.axis]);
-      const point=along=>span.axis==='x'?[along,span.constant]:[span.constant,along];
-      const start=direction===1?span.start:span.stop,end=direction===1?span.stop:span.start;
-      return {source,kind,from:point(start),to:point(end),span,start,end,direction};
+      return spanSource(archipelago,islands,source);
     });
     if(rows.every(Boolean)){
       for(const [index,row] of rows.entries()){
@@ -117,6 +121,19 @@ function createRouteWitness(world,base,sources,resident,canClaim){
       return null;
     },
   };
+}
+
+export function createFrontierSpanWitness(world,source,resident){
+  const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
+  if(!archipelago)return null;
+  const row=spanSource(archipelago,new Map(archipelago.islands.map(island=>[island.id,island])),source);
+  if(!row)return null;
+  const witness=createRouteWitness(world,base,new Map([[source,row]]),resident,()=>true);
+  return Object.freeze({
+    proof:Object.freeze(routeProof(row)),
+    sample:(before,after,result,dt)=>witness.sample(before,after,result,dt)?.source===source,
+    reset:witness.reset,
+  });
 }
 
 export async function openFrontierRouteOwner({indexedDB,world,readPlayer,resident,isCurrent}){

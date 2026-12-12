@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-native-fauna-rc1';
-const ASSET_RELEASE='20261212-frontier-native-fauna-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-scenarios-rc2';
+const ASSET_RELEASE='20261212-frontier-scenarios-rc2';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -27,6 +27,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/frontier-route-owner.mjs",
   "./src/age-of-integration/frontier-landmark-owner.mjs",
   "./src/age-of-integration/frontier-fauna-observation.mjs",
+  "./src/age-of-integration/frontier-timed-scenario.mjs",
   "./src/age-of-integration/frontier-dungeon-traps.mjs",
   "./src/age-of-integration/needlewalk-register.mjs",
   "./src/age-of-artifice/lr/needlewalk-surveyors-level.mjs",
@@ -59,6 +60,8 @@ const SOURCE_ASSETS=[
   "./src/veilreach-expansion/frontier-wildlife.mjs",
   "./src/veilreach-expansion/mounted-windcut-kite.mjs",
   "./src/veilreach-expansion/frontier-archipelago-catalog.mjs",
+  "./src/veilreach-expansion/frontier-events.mjs",
+  "./src/veilreach-expansion/frontier-scenario-profiles.mjs",
   "./src/veilreach-expansion/frontier-dungeon-catalog.mjs",
   "./src/veilreach-expansion/frontier-archipelago-dungeons.mjs",
   "./src/veilreach-expansion/frontier-extra-dungeons.mjs",

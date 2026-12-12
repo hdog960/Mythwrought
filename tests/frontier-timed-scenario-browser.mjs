@@ -1,0 +1,202 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readFile,writeFile} from 'node:fs/promises';
+import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {frontierScenarioGeneration} from '../src/age-of-integration/frontier-timed-scenario.mjs';
+import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
+import {frontierScenarioForGenerator,worldGeneratorForFrontierScenario} from '../src/veilreach-expansion/frontier-scenario-profiles.mjs';
+
+const slug=process.env.FRONTIER_SCENARIO_SLUG,generator=worldGeneratorForFrontierScenario(slug);
+const {scenario}=frontierScenarioForGenerator(generator);
+const {seed,output}=JSON.parse(await readFile(process.env.FRONTIER_SCENARIO_PLAN,'utf8'));
+const plan=output.find(row=>row.id===slug);
+const ringbat=plan.ringbat?JSON.parse(await readFile(process.env.FRONTIER_SCENARIO_RINGBAT,'utf8')).paths[0]:null;
+const award=frontierProgressAchievements.find(({requires})=>requires.some(({source})=>source===scenario.id));
+assert.ok(plan&&award);
+const prior={key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
+const context=await browser.newContext({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
+const page=await context.newPage();
+const report={seed,generator,scenario:scenario.id,errors:[],groundedStartStaging:true,waypoints:[]};
+const awards='adventure:frontier-achievements';
+const openKind='frontier-scenario-opened',finishKind='frontier-scenario-completed',expiryKind='frontier-scenario-expired';
+const wait=(predicate,arg,timeout=45000)=>page.waitForFunction(predicate,arg,{timeout,polling:80});
+const ready=()=>wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected&&
+  document.querySelector('#scene')?.dataset.mobWriter==='active',generator);
+const journal=page.locator('dialog.adventure-fixture-dialog');
+const tap=(name,root=page)=>root.getByRole('button',{name,exact:true}).tap();
+let offline=false;
+
+function records(generation){
+  return page.evaluate(({database,store,key})=>new Promise((resolve,reject)=>{
+    const open=indexedDB.open(database);
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>{
+      const db=open.result;
+      if(!db.objectStoreNames.contains(store)){db.close();resolve(null);return;}
+      const tx=db.transaction(store),get=tx.objectStore(store).get(key);
+      tx.oncomplete=()=>{db.close();resolve(get.result??null);};
+      tx.onabort=()=>{db.close();reject(tx.error);};
+    };
+  }),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,key:JSON.stringify(['world:'+seed,generator,generation])});
+}
+async function waitReceipt(generation,accept){
+  for(let attempt=0;attempt<420;attempt++){
+    const saved=JSON.parse(await records(generation))?.receipts.find(accept);
+    if(saved)return saved;
+    await page.waitForTimeout(100);
+  }
+  assert.fail('Missing scenario receipt in '+generation);
+}
+const event=(kind,after=0)=>waitReceipt(frontierScenarioGeneration,
+  row=>row.request.source===kind&&row.revision>after);
+const point=({x,feet,z})=>[x,feet,z];
+const onGround=([x,y,z])=>wait(([x,y,z])=>{
+  const game=window.__mythwroughtTest,pose=game.m5ObservedPose();
+  return pose.onGround&&game.flightInfo().resident&&Math.abs(y-pose.feet)<.04&&Math.hypot(x+.5-pose.x,z+.5-pose.z)<.34;
+},[x,y,z],15000);
+
+async function place(cell){
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(x,y,z),cell);
+  await onGround(cell);
+}
+
+async function walkTo(cell){
+  const [a,,b]=cell,x=a+.5,z=b+.5;
+  const from=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const dx=x-from.x,dz=z-from.z,length=Math.hypot(dx,dz);
+  if(length>.12){
+    await page.evaluate(yaw=>{
+      document.activeElement?.blur();
+      window.__mythwroughtTest.setOrientation(yaw,0);
+    },Math.atan2(dx,dz));
+    await page.keyboard.down('w');
+    try{
+      assert.ok(await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
+        const deadline=performance.now()+30000;
+        function sample(){
+          const at=window.__mythwroughtTest.m5ObservedPose();
+          const arrived=(x-at.x)*ux+(z-at.z)*uz<=.08;
+          if(!arrived&&performance.now()<deadline){requestAnimationFrame(sample);return;}
+          document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
+          resolve(arrived);
+        }
+        requestAnimationFrame(sample);
+      }),{x,z,ux:dx/length,uz:dz/length}),'Native walking missed '+JSON.stringify(cell));
+    }finally{await page.keyboard.up('w');}
+  }
+  await onGround(cell);
+  report.waypoints.push(cell);
+}
+
+async function setSky(day){
+  await page.locator('#menu').tap();
+  await page.locator(day?'#skySetDay':'#skySetNight').tap();
+  await page.locator('#closeHelp').tap();
+}
+
+async function reopen(){
+  if(!offline){await context.setOffline(true);offline=true;}
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  await ready();
+  await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
+}
+
+page.on('pageerror',error=>report.errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+try{
+  await page.clock.install();
+  await page.addInitScript(({selection,key,save})=>{
+    if(localStorage.getItem(selection)!==null)return;
+    localStorage.setItem(selection,'179');
+    localStorage.setItem(key,save);
+  },{...prior,selection:SELECTED_SEED_KEY});
+  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4326/')+'?alpha-preview&frontier-scenario='+slug,
+    {waitUntil:'domcontentloaded'});
+  await wait(()=>Boolean(window.__mythwroughtTest));
+  await page.locator('#menu').tap();
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').tap();
+  await ready();
+  await wait(()=>Boolean(navigator.serviceWorker.controller));
+  await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
+  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  report.stage='refuse opening outside the authored interval';
+  await setSky(false);
+  await place(plan.start);
+  await page.waitForTimeout(350);
+  assert.equal(JSON.parse(await records(frontierScenarioGeneration)).revision,0);
+  report.outsideIntervalRefused=true;
+  await setSky(true);
+  if(ringbat)await page.clock.fastForward(7*60000);
+  await place(plan.start);
+  report.stage='open the timed scenario';
+  let opening=await event(openKind);
+  if(slug==='four-gates-south'){
+    report.stage='refuse a staged shortcut and expire the uncompleted attempt';
+    await place(plan.end);
+    await page.waitForTimeout(350);
+    assert.equal(JSON.parse(await records(frontierScenarioGeneration)).revision,1);
+    report.shortcutRefused=true;
+    await page.clock.fastForward(scenario.durationMs+1200);
+    const expired=await event(expiryKind,opening.revision);
+    assert.deepEqual(JSON.parse(expired.outcome),{opening:null,completed:null});
+    report.expiredRevision=expired.revision;
+    await place(plan.start);
+    opening=await event(openKind,expired.revision);
+  }
+  const started=await records(frontierScenarioGeneration);
+  await reopen();
+  assert.equal(await records(frontierScenarioGeneration),started);
+  await place(plan.start);
+  report.stage=scenario.complete.sourceRef;
+  if(plan.end)await walkTo(plan.end);
+  else if(plan.structure){
+    for(const cell of plan.structure.walk.toReversed())await walkTo(cell);
+    await tap('Read inscription');
+  }else{
+    for(const cell of ringbat.route.slice(1).map(point))await walkTo(cell);
+    await page.evaluate(id=>{
+      function follow(){
+        const game=window.__mythwroughtTest,actors=game.frontierWildlife(id);
+        const animal=actors.find(row=>row.motionMode==='fly'&&!row.grounded);
+        if(animal){
+          const [x,y,z]=animal.position;
+          game.aimAtStagedPoint(x,y+animal.species.body.height*.6,z);
+        }
+        requestAnimationFrame(follow);
+      }
+      requestAnimationFrame(follow);
+    },plan.goal);
+  }
+  const result=await event(finishKind,opening.revision);
+  const completion=JSON.parse(result.outcome).completed;
+  assert.equal(completion.open.revision,opening.revision);
+  assert.equal(completion.finish.sourceRef,scenario.complete.sourceRef);
+  assert.ok(completion.finish.committedMs-completion.open.committedMs<=scenario.durationMs);
+  const badge=await waitReceipt(awards,row=>row.claim===award.id);
+  assert.equal(JSON.parse(badge.outcome).revision,result.revision);
+  const generations=[frontierScenarioGeneration,awards],snapshots=await Promise.all(generations.map(records));
+  await reopen();
+  await tap('Adventure Journal');
+  await journal.getByRole('heading',{name:award.name,exact:true}).waitFor();
+  assert.deepEqual(await Promise.all(generations.map(records)),snapshots);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
+  assert.deepEqual(report.errors,[]);
+  Object.assign(report,{stage:'complete',pass:true,completion,proof:JSON.parse(result.request.evidence).proof,
+    badge:award.id,exactOfflineRecovery:true,priorSavePreserved:true});
+  console.log('Recovered',award.name,'and the original timed observations offline');
+}catch(error){
+  report.failure=error.message;
+  report.observed=await page.evaluate(id=>({status:document.querySelector('#status')?.textContent,
+    sky:document.querySelector('#scene')?.dataset.skyClockTime,pose:window.__mythwroughtTest?.m5ObservedPose(),
+    animals:window.__mythwroughtTest?.frontierWildlife(id)??[]}),plan.goal).catch(()=>null);
+  throw error;
+}finally{
+  await writeFile(process.env.FRONTIER_SCENARIO_REPORT,JSON.stringify(report,null,2)+'\n');
+  await browser.close();
+}

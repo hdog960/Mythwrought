@@ -2,6 +2,7 @@ import {supplementalArchipelagoStructures} from './frontier-extra-structures.mjs
 import {expandedArchipelagoStructures} from './frontier-expanded-structures.mjs';
 import {upperArchipelagoStructures} from './frontier-upper-structures.mjs';
 import {finalArchipelagoStructures} from './frontier-final-structures.mjs';
+import {frontierScenarioProfiles} from './frontier-scenario-profiles.mjs';
 
 function blueprint(id,classification,family,layout,island,rows,walk,inscription,side='east'){
   return Object.freeze({
@@ -82,7 +83,8 @@ export const archipelagoStructures=Object.freeze([
 
 const prefix='mythwrought-world-ascension-v87-';
 const byId=new Map(archipelagoStructures.map(row=>[row.id,row]));
-const byGenerator=new Map(archipelagoStructures.map(row=>[prefix+row.id,row]));
+const byGenerator=new Map([...archipelagoStructures.map(row=>[prefix+row.id,row]),
+  ...frontierScenarioProfiles.filter(row=>row.structure).map(({generator,structure})=>[generator,byId.get(structure)])]);
 export const structureWorldGenerators=Object.freeze([...byGenerator.keys()]);
 export const structureForWorldGenerator=generator=>byGenerator.get(generator)??null;
 export const worldGeneratorForStructure=id=>byId.has(id)?prefix+id:null;

@@ -125,7 +125,8 @@ import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnv
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
-import {FRONTIER_FAUNA_SEED,worldGeneratorForArchipelago,worldGeneratorForFrontierFauna} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator,worldGeneratorForArchipelago,worldGeneratorForFrontierFauna} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {FRONTIER_SCENARIO_SEED,frontierScenarioForGenerator,worldGeneratorForFrontierScenario} from './veilreach-expansion/frontier-scenario-profiles.mjs';
 import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
   worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
@@ -198,6 +199,7 @@ const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WO
 const alphaVerdantGateway=alphaPreview?regionalAetherwildsGateway(launchOptions.get('aetherwilds-qualification')):null;
 const alphaFrontierExpedition=alphaPreview?worldGeneratorForFrontierExpedition(launchOptions.get('frontier-expedition')):null;
 const alphaFrontierFauna=alphaPreview?worldGeneratorForFrontierFauna(launchOptions.get('frontier-fauna')):null;
+const alphaFrontierScenario=alphaPreview?worldGeneratorForFrontierScenario(launchOptions.get('frontier-scenario')):null;
 async function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
@@ -208,6 +210,9 @@ async function unusedCombinedSeed(storage,currentSeed){
       return FRONTIER_EXPEDITION_SEED;
     if(alphaFrontierFauna&&available(FRONTIER_FAUNA_SEED)&&canAdmitCombinedRandomSeed(FRONTIER_FAUNA_SEED,alphaFrontierFauna))
       return FRONTIER_FAUNA_SEED;
+    if(alphaFrontierScenario&&available(FRONTIER_SCENARIO_SEED)&&
+       canAdmitCombinedRandomSeed(FRONTIER_SCENARIO_SEED,alphaFrontierScenario))
+      return FRONTIER_SCENARIO_SEED;
     if(alphaVerdantGateway&&available(alphaVerdantGateway.seed)&&
        canAdmitCombinedRandomSeed(alphaVerdantGateway.seed,alphaVerdantGateway.generator))
       return alphaVerdantGateway.seed;
@@ -241,6 +246,7 @@ function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
   if(alphaFrontierExpedition&&seed===FRONTIER_EXPEDITION_SEED)return alphaFrontierExpedition;
   if(alphaFrontierFauna&&seed===FRONTIER_FAUNA_SEED)return alphaFrontierFauna;
+  if(alphaFrontierScenario&&seed===FRONTIER_SCENARIO_SEED)return alphaFrontierScenario;
   if(alphaVerdantGateway?.seed===seed)return alphaVerdantGateway.generator;
   if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED){
     const aetherwilds=launchOptions.get('aetherwilds-qualification');
@@ -2312,6 +2318,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           message(inscription);
           const inspected=frontierLandmarkOwner?.inspect();
           if(inspected)void inspected.catch(()=>message('The Frontier inscription could not be saved'));
+          const recorded=frontierScenarioOwner?.inspect();
+          if(recorded)void recorded.then(reading=>{if(reading)message(reading);})
+            .catch(()=>message('The Frontier watch record could not be saved'));
         }
         if(event.detail>0)canvas.focus({preventScroll:true});
       };
@@ -2515,6 +2524,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let frontierRouteOwner=null,frontierRouteMount=null,frontierRouteResolved=false,frontierProgressJournal=null;
   let frontierLandmarkOwner=null,frontierLandmarkMount=null,frontierLandmarkResolved=false;
   let frontierFaunaOwner=null,frontierFaunaMount=null,frontierFaunaResolved=false;
+  let frontierScenarioOwner=null,frontierScenarioMount=null,frontierScenarioResolved=false;
   let frontierAchievementOwner=null,frontierAchievementMount=null;
   let visibleFrontierAchievements='';
   function disposeWindcutAdventure(){
@@ -2522,6 +2532,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frontierRouteOwner?.dispose();frontierRouteOwner=null;frontierRouteMount=null;frontierRouteResolved=false;
     frontierLandmarkOwner?.dispose();frontierLandmarkOwner=null;frontierLandmarkMount=null;frontierLandmarkResolved=false;
     frontierFaunaOwner?.dispose();frontierFaunaOwner=null;frontierFaunaMount=null;frontierFaunaResolved=false;
+    frontierScenarioOwner?.dispose();frontierScenarioOwner=null;frontierScenarioMount=null;frontierScenarioResolved=false;
     frontierAchievementOwner?.dispose();frontierAchievementOwner=null;frontierAchievementMount=null;
     visibleFrontierAchievements='';
     for(const entry of frontierExpeditionJournals)entry.dispose();
@@ -2563,6 +2574,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const profile=currentWorld.base?.generationProfile;
     const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
     const readRoutes=()=>frontierRouteOwner?.readEvidence();
+    const readSightings=()=>readPlayer()?mobSession?.observeNativeFauna?.(eye(),facing())??[]:[];
     function openAchievementJournal(journal){
       frontierProgressJournal??=journal.mountFrontierAchievementJournal({root:status.parentElement,
         readAchievements:()=>frontierAchievementOwner?.read()??[],
@@ -2605,11 +2617,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const landmarkAdvance=frontierLandmarkOwner?.advance();
     if(landmarkAdvance)void landmarkAdvance.catch(()=>{if(isCurrent())message('The Frontier landmark could not be saved');});
-    if(!frontierFaunaResolved&&!frontierFaunaMount&&isCurrent()&&nativeFauna.some(owner=>owner.readObservation)){
+    if(!frontierFaunaResolved&&!frontierFaunaMount&&isCurrent()&&frontierFaunaLayoutForGenerator(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-fauna-observation.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([fauna,journal])=>{
-        const owner=await fauna.openFrontierFaunaObservation({...ports,fauna:nativeFauna,
-          readSightings:()=>readPlayer()?mobSession?.observeNativeFauna?.(eye(),facing())??[]:[]});
+        const owner=await fauna.openFrontierFaunaObservation({...ports,fauna:nativeFauna,readSightings});
         if(frontierFaunaMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierFaunaResolved=true;
         if(!owner)return;
@@ -2626,6 +2637,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(faunaAdvance)void faunaAdvance.then(id=>{
       if(id&&isCurrent())message('Wildlife recorded · '+nativeFauna.find(owner=>owner.species.id===id)?.species.displayName);
     }).catch(()=>{if(isCurrent())message('The Frontier wildlife sighting could not be saved');});
+    if(!frontierScenarioResolved&&!frontierScenarioMount&&isCurrent()&&frontierScenarioForGenerator(profile?.generator)){
+      const mount=Promise.all([import('./age-of-integration/frontier-timed-scenario.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([scenarios,journal])=>{
+        const owner=await scenarios.openFrontierTimedScenario({...ports,fauna:nativeFauna,readSightings,
+          readPhase:()=>sampleSkyClock(skyClock,performance.now())});
+        if(frontierScenarioMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierScenarioResolved=true;
+        if(!owner)return;
+        frontierScenarioOwner=owner;
+        openAchievementJournal(journal);
+      }).catch(()=>{
+        if(frontierScenarioMount!==mount||!isCurrent())return;
+        frontierScenarioResolved=true;
+        message('Frontier watch records are unavailable');
+      }).finally(()=>{if(frontierScenarioMount===mount)frontierScenarioMount=null;});
+      frontierScenarioMount=mount;
+    }
+    const scenarioAdvance=frontierScenarioOwner?.advance();
+    if(scenarioAdvance)void scenarioAdvance.then(reading=>{if(reading&&isCurrent())message(reading);})
+      .catch(()=>{if(isCurrent())message('The Frontier watch record could not be saved');});
     if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&isFrontierExpeditionGenerator(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
@@ -2703,6 +2734,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       returnAdventure?.resetMovement();
       frontierExpedition?.resetMovement();
       frontierRouteOwner?.resetMovement();
+      frontierScenarioOwner?.resetMovement();
     }
     const hollow=hollowAdventure;
     if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
@@ -2867,6 +2899,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         frontierRouteOwner?.readEvidence()?.receipts.length||
         frontierLandmarkOwner?.readEvidence()?.receipts.length||
         frontierFaunaOwner?.readEvidence()?.receipts.length||
+        frontierScenarioOwner?.readEvidence()||
         currentWorld.base?.frontierTreeRenewalEvidence?.()?.renewals.length)){
       const readQuestSettlement=id=>{
         for(const chapter of [returnAdventure,settlesNeedleAdventure,...(frontierExpedition?.chapters??[]).map(row=>row.owner)]){
@@ -2879,7 +2912,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!isCurrent())return;
         const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement,readResources,readDungeonSettlement,
           readRoutes,readLandmarks:()=>frontierLandmarkOwner?.readEvidence(),
-          readFauna:()=>frontierFaunaOwner?.readEvidence()});
+          readFauna:()=>frontierFaunaOwner?.readEvidence(),readScenario:()=>frontierScenarioOwner?.readEvidence()});
         if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierAchievementOwner=owner;
       }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})
@@ -2916,6 +2949,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     returnAdventure?.resetMovement();
     frontierExpedition?.resetMovement();
     frontierRouteOwner?.resetMovement();
+    frontierScenarioOwner?.resetMovement();
   });
 
   function updateInstitutionDiscovery(){
@@ -5059,13 +5093,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
       if(prompt&&prompt!==windcutPrompt)message(prompt);
       windcutPrompt=prompt;
-      const prior=returnAdventure||frontierRouteOwner||frontierExpedition?.sampleMovement?
+      const prior=returnAdventure||frontierRouteOwner||frontierExpedition?.sampleMovement||frontierScenarioOwner?.sampleMovement?
         {x:beforeX,feet:beforeFeet,z:beforeZ,onGround:wasGrounded}:null;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
       if(prior){
         returnAdventure?.sampleMovement(prior,player,result);
         frontierExpedition?.sampleMovement?.(prior,player,result);
         frontierRouteOwner?.sampleMovement(prior,player,result,dt);
+        frontierScenarioOwner?.sampleMovement?.(prior,player,result,dt);
       }
       jumpQueued=false;
       const landed=result.landed&&!result.stepped;

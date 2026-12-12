@@ -5,6 +5,7 @@ import {runtimeSectionForY} from '../world-height.mjs';
 import {model} from '../../mob-preview/models.mjs';
 import {archipelagoWildlife,findArchipelagoWildlifeSite} from './frontier-archipelago-wildlife.mjs';
 import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator} from './frontier-archipelago-catalog.mjs';
+import {frontierScenarioForGenerator} from './frontier-scenario-profiles.mjs';
 
 const layouts=new Map([
   ['windfold-chain',[
@@ -15,6 +16,9 @@ const layouts=new Map([
     {id:'frontier-storm-gale-glider',island:'storm-northwest-turn',perch:[555.5,157,454.5]},
     {id:'frontier-storm-bristleclamp',island:'storm-northwest-turn',perch:[558.5,165,465.5]},
   ]],
+  ['bell-ravine',[
+    {id:'frontier-hollowstone-ringbat',island:'bell-ledge',perch:[600.5,152,587.5],phase:'dusk'},
+  ]],
 ]);
 const catalog=new Map(archipelagoWildlife.map(row=>[row.species.id,row]));
 const samePoint=(a,b)=>Boolean(a?.length===3&&b?.length===3&&a.every((value,axis)=>value===b[axis]));
@@ -22,7 +26,8 @@ const isFlyer=profile=>profile.species.movement.capabilities.includes('fly');
 
 export function surveyedFrontierFauna(world){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
-  const layout=frontierFaunaLayoutForGenerator(base.generationProfile?.generator);
+  const generator=base.generationProfile?.generator;
+  const layout=frontierFaunaLayoutForGenerator(generator)??frontierScenarioForGenerator(generator)?.layout;
   const rows=base.seed===FRONTIER_FAUNA_SEED?layouts.get(layout):null;
   if(!rows||layout!==archipelago?.id)return [];
   const source={archipelago,profile:base.upperSourceProfile,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
@@ -35,16 +40,13 @@ export function surveyedFrontierFauna(world){
       !world.getPack2State?.(...cell)&&!world.pack3Runtime?.get?.(cell)&&
       !world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
   };
-  const previous=[];
   return rows.flatMap(row=>{
     const profile=catalog.get(row.id),island=archipelago.islands.find(({id})=>id===row.island);
     if(!island)return [];
-    const allowedSupport=(x,y,z)=>source.get(x,y,z)!==BLOCK.AIR&&
-      !previous.some(point=>point[0]===x+.5&&point[2]===z+.5);
+    const allowedSupport=(x,y,z)=>row.perch[0]===x+.5&&row.perch[2]===z+.5&&source.get(x,y,z)!==BLOCK.AIR;
     const selected=findArchipelagoWildlifeSite({...source,archipelago:{...archipelago,islands:[island]}},row.id,
-      physical,'day',allowedSupport);
+      physical,row.phase??'day',allowedSupport);
     if(!samePoint(selected?.point,row.perch))return [];
-    previous.push(selected.point);
     return [openResident(profile,selected.point,originalSupport)];
   });
 }
