@@ -82,7 +82,7 @@ import {mountainV8Storage,mountainV8DatabaseFactory,V8_ACTIVE_KEY,setMountainV8A
 import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} from './mirror.mjs';
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
-import {readWindcutLift} from './veilreach-expansion/windcut-lift.mjs';
+import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -4048,10 +4048,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }else{
       ordinaryMotion=true;
       const beforeX=player.x,beforeZ=player.z,beforeFeet=player.feet,wasGrounded=player.onGround;
-      const lift=!g2CreativeEnabled&&world.base?.celestialFrontierGate?point=>readWindcutLift(world,point):null;
+      const hasFrontier=world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine;
+      const lift=!g2CreativeEnabled&&hasFrontier?point=>readFrontierLift(world,point):null;
       const wind=lift?.(player);
-      const prompt=wind&&(Math.abs(player.feet-wind.lower)<.04?'Windcut Updraft · Jump to ascend':
-        Math.abs(player.feet-wind.upper)<.04?'Windcut Updraft · Move toward the arch, or Jump to descend':null);
+      const name=wind?.name??'Windcut Updraft';
+      const exit=wind?.name?'the ravine':'the arch';
+      const prompt=wind&&(Math.abs(player.feet-wind.lower)<.04?name+' · Jump to ascend':
+        Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
       if(prompt&&prompt!==windcutPrompt)message(prompt);
       windcutPrompt=prompt;
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);

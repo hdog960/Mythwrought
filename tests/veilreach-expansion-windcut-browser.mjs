@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
+import {gleamstepVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
@@ -40,7 +41,34 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created',generator,'using the ordinary seed control',report.build);
   await menu();
-  if(surfaceLaunch){
+  if(surfaceLaunch&&gleamstep){
+    const from=gleamstepVent(source.ravine,-1),to=gleamstepVent(source.ravine,1);
+    await page.evaluate(({x,z})=>{
+      window.__mythwroughtTest.teleportCave(Math.floor(x),9,Math.floor(z),{offsetZ:z-Math.floor(z)});
+      window.__mythwroughtTest.setOrientation(0,0);
+    },from);
+    await page.locator('#closeHelp').click();
+    await wait(()=>document.querySelector('#status').textContent.includes('Gleamstep Updraft · Jump to ascend'));
+    await page.locator('#scene').focus();
+    await page.keyboard.press('Space');
+    await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.01,from.upper);
+    await page.keyboard.down('w');
+    try{await wait(exit=>window.__mythwroughtTest.m5ObservedPose().z>=exit-.22,to.z);}
+    finally{await page.keyboard.up('w');}
+    const crossing=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    assert.equal(crossing.creative,false);
+    assert.ok(Math.abs(crossing.z-to.z)<.32&&crossing.feet>floor+.75);
+    await page.keyboard.press('Space');
+    await wait(exit=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround&&Math.abs(pose.feet-9)<.025&&Math.abs(pose.z-exit)<.4;
+    },to.z);
+    report.route={from,crossing,landed:await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose())};
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.pass=true;
+    console.log('Stock Survival crossed from the northern snow landing to the southern snow landing');
+  }else if(surfaceLaunch){
     await page.evaluate(([x,z])=>{
       window.__mythwroughtTest.teleportCave(x,8,z-21,{offsetZ:.3});
       window.__mythwroughtTest.setOrientation(0,0);

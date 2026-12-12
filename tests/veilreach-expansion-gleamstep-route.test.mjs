@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {stepPlayer,waterImmersion} from '../src/physics.mjs';
+import {collides} from '../src/voxel.mjs';
+import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {WORLD_ASCENSION_GLEAMSTEP_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {gleamstepVent,readFrontierLift} from '../src/veilreach-expansion/windcut-lift.mjs';
+
+test('Survival crosses the entire ravine between the two original snow surfaces',()=>{
+  const seed=27206,world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const site=world.celestialFrontierRavine;
+  const wind=p=>readFrontierLift(world,p);
+  for(const side of [-1,1]){
+    const from=gleamstepVent(site,side),to=gleamstepVent(site,-side);
+    const player={x:from.x,z:from.z,feet:9,yaw:side<0?0:Math.PI,onGround:true,vX:0,vY:0,vZ:0};
+    const step=input=>{
+      const result=stepPlayer(world,player,input,1/60,wind);
+      assert.equal(result.ceiling,false);
+      assert.equal(collides(world,player.x,player.feet,player.z),false);
+    };
+    assert.deepEqual(wind(player),{...from,lower:9});
+    assert.equal(waterImmersion(world,player),0);
+    step({jump:true});
+    for(let frame=0;frame<1300&&player.feet<from.upper-.001;frame++)step({});
+    assert.ok(Math.abs(player.feet-from.upper)<.002);
+    for(let frame=0;frame<850&&-side*(player.z-to.z)<-.18;frame++)step({forward:1});
+    assert.ok(Math.abs(player.z-to.z)<.3);
+    assert.ok(player.feet>site.floor+.75);
+    assert.deepEqual(wind(player),{...to,lower:9});
+    step({jump:true});
+    for(let frame=0;frame<1300&&player.feet>9+.001;frame++)step({});
+    assert.ok(Math.abs(player.feet-9)<.002&&player.onGround);
+    assert.equal(waterImmersion(world,player),0);
+  }
+  assert.deepEqual(world.save().edits,[]);
+});
