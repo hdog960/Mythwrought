@@ -2,7 +2,7 @@
 
 ## CF-01 · Register the surveyed upper provider in a fresh world profile
 
-**Owner** UNI. **Status** The route-only v4 source is integrated as v56 at canonical checkpoint `5247b1abe71fd68cd8cbbe7127701ea63dedb3e0`. Later upper-source profiles await admission. **Source** `src/veilreach-expansion/surveyed-source.mjs`.
+**Owner** UNI. **Status** The route-only v4 source is integrated as v56 at canonical checkpoint `5247b1abe71fd68cd8cbbe7127701ea63dedb3e0`. Windcut Hollow is also mounted in v57 at `58150498ade235dbd2c500f012f7b7d1b9ab59ea`. Needlewalk and later upper-source profiles await admission. **Source** `src/veilreach-expansion/surveyed-source.mjs`.
 
 - Reserve a fresh world-generator identity in `src/environment-ground.mjs`. Keep v53, v54 and v55 routed to their existing profiles, regardless of save age. Keep current public profile selection in place until the coordinated admission.
 - In `src/manual-biomes/profile-world.mjs`, compose the lower natural source and original V2 upper terrain before selecting Frontier sites. Call `openSurveyedCelestialFrontierSource(seed, natural)` with a read-only, edit-free terrain view that supplies `get` and canonical `getPack2State`. Preserve existing generated dungeon/Underworld authorities, authored terrain handling and Peaks sky-clearance requirements. Keep the resulting upper provider and route sites stable for the lifetime of the world.
@@ -22,7 +22,7 @@ Use fresh integration checks before shipping. The rehearsal mounts Frontier afte
 
 **Owner** UNI Adventure and Navigation. **Status** Requested in the Frontier branch.
 
-- Call `observeWindcutHollow` from `src/exploration-map.mjs` under the same Survival, residency and normal map policy as the inherited landmarks. Reserve the label and bounded marker in `src/navigation00/navigation-observation-catalog.mjs`. Test a grounded chamber visit, prior slot preservation, and refusal of removed roof, player-built substitutes and unloaded voxels.
+- v57 calls `observeWindcutHollow` from `src/exploration-map.mjs` under the same Survival, residency and normal map policy as the inherited landmarks. It reserves the label and bounded marker in `src/navigation00/navigation-observation-catalog.mjs`. Test a grounded chamber visit, prior slot preservation, and refusal of removed roof, player-built substitutes and unloaded voxels.
 - Admit `frontierSurveyQuests` with the existing Quest and Gameplay Transactions owners. Publish the actual source bindings for verified Survival site visits, examined rooted plants, complete route traversal and Artifice receipts. The visit events require a current native witness even when the map already contains the landmark. A crossing must start and end at opposite original landings in a single Survival run. A crafted item in inventory and a stale map marker are insufficient without their respective live owner evidence.
 - Unlock each lore entry through the normal journal only after verified quest settlement. Replay and wrong-source rejection remain under the existing quest engine. The fourth quest consumes existing Plant Fiber through its ordinary Artifice recipe.
 
@@ -67,3 +67,26 @@ Admit the symbolic-to-candidate bindings and `frontierRecipes` in `src/veilreach
 Use disposable canonical checkout `5247b1abe71fd68cd8cbbe7127701ea63dedb3e0`. Overlay only the six Frontier modules `source.mjs`, `surveyed-source.mjs`, `windcut-gate.mjs`, `needlewatch-source.mjs`, `needlewatch-relay.mjs` and `needlewalk-vault.mjs` from satellite commit `ca5d4107422fe5cd021719e3b38d614fe72ce0c0`. Apply [needlewatch-mount-rehearsal.patch](needlewatch-mount-rehearsal.patch), SHA-256 `332d3a09d9683317078d4d6b5cb438650139de7fa00de3344169128fe8848da3`, in that disposable checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and the same command with `--check`. Both report 997 assets. Install `playwright@1.58.2` without saving it to the project, then run `node <path-to-rehearse-needlewatch-browser.mjs> <rehearsal-checkout> 27206` with Chrome available. [Exact rehearsal result](browser-rehearsal-needlewatch-27206.json)
 
 The stone panel remains sealed in this rehearsal. Canonical trap/disarm, puzzle/door admission and artifact settlement need a further mounted gameplay witness before dungeon qualification.
+
+## CF-06 · Forest planting, protected regrowth and the Needlewatch mystery
+
+**Owner** UNI world generation, Gathering, Adventure and Artifice. **Status** Requested in the Frontier branch.
+
+- Use `openNeedlewatchForestSource` only for a fresh world profile with its separate upper identity. Follow the same site clearance signature as v56 and add the Frontier tree module to the receiving profile's normal cache inventory. Existing Needlewatch terrain stays available through its own upper-source identity.
+- Let the ordinary block action and native supported-cell projection handle the cut. The Frontier planner computes only connected vegetation and a refill candidate. Bind regrowth to the existing owner-verified harvest receipt, exact profile identity and world-day clock. The owner must verify fresh terrain and actor occupancy again when it applies the projection. Preserve earlier explicit edits and refuse removal of unowned or replaced cells.
+- Admit `needlewatchMysteryQuests` after the original survey chain. The puzzle and reward inspection steps need an owner-confirmed record in the current vault and profile. A player who completed the puzzle earlier should still be able to inspect its settled state from the actual room. Register the chapter texts through the canonical journal after verified quest completion.
+
+## CF-07 · Warden encounter and achievement settlement
+
+**Owner** UNI MOB, Combat, Adventure and Artifice. **Status** Requested in the Frontier branch.
+
+- Register the Needlewatch Warden after a verified original Relay inscription visit. Admit its arena and scoped model through the existing actor owner and physical upper-section residency. Treat the guarded lunge and ward pulse as proposals to the canonical damage authority. Preserve the safe retreat lane, original health and defeat ownership, and a single persistent vane reward.
+- Register the achievement definitions only against the listed owner-confirmed receipts in the correct world generation and actor scope. For Weathered Seams, require all three distinct original mineral resource IDs. For Green Return, require completed native renewal from each tree species. Journal display, one-time settlement and replay remain with the canonical owner.
+
+## CF-08 · Native habitat input and the measured return-route witness
+
+**Owner** UNI MOB, Adventure and movement admission. **Status** Requested in the Frontier branch.
+
+Bind `readFrontierHabitat` to the original bounded world query and current upper-section residency. The returned habitat supplies content references for flora, creature placements and environmental resources. Shared admission still validates collision, source provenance and non-player terrain before a spawn.
+
+Bind `qualifyGleamstepCrossing` to a single active route attempt in the existing movement and journal owners. Supply contiguous committed poses and a callback which verifies their current world, actor, Survival controls and source revision. Consume only the returned direction and endpoints in the appropriate quest objective. Reusing an old map marker alone cannot authorize a crossing receipt.

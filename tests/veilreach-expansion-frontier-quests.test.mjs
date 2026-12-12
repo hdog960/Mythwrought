@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {applyQuestReceipt,confirmQuestCompletion,startQuest,validateQuest} from '../src/age-of-discovery/quest-engine.mjs';
-import {frontierSurveyQuests,windcutSurveyorLore} from '../src/veilreach-expansion/frontier-quests.mjs';
+import {frontierRecipes} from '../src/veilreach-expansion/frontier-recipes.mjs';
+import {frontierSurveyQuests,needlewatchMysteryQuests,needlewatchRegisterLore,windcutSurveyorLore} from '../src/veilreach-expansion/frontier-quests.mjs';
 
 test('the survey chain has valid ordering and advances through owner-verified receipts',()=>{
   const scope={worldId:'world:27070',profileId:'frontier-rehearsal',generation:'frontier-survey-v1',actorId:'surveyor'};
   const completed=[];
-  for(const quest of frontierSurveyQuests){
+  for(const quest of [...frontierSurveyQuests,...needlewatchMysteryQuests]){
     assert.ok(validateQuest(quest));
     assert.ok(quest.prerequisites.every(id=>completed.includes(id)));
     const history={completed,acceptedAfterRevision:10};
@@ -27,7 +28,13 @@ test('the survey chain has valid ordering and advances through owner-verified re
     assert.equal(confirmQuestCompletion(quest,run,reward,witness=>witness===reward).run.status,'completed');
     completed.push(quest.id);
   }
-  assert.equal(completed.length,4);
+  assert.equal(completed.length,8);
   assert.equal(new Set(windcutSurveyorLore.entries.map(entry=>entry.id)).size,3);
   assert.ok(windcutSurveyorLore.entries.every(entry=>completed.includes(entry.unlockedBy)));
+  assert.equal(needlewatchMysteryQuests[0].prerequisites[0],frontierSurveyQuests.at(-1).id);
+  for(const quest of needlewatchMysteryQuests)
+    for(const objective of quest.stages.flat().filter(row=>row.kind==='artifice-crafted'))
+      assert.ok(frontierRecipes.some(recipe=>recipe.id===objective.sourceRef));
+  assert.ok(needlewatchRegisterLore.entries.every(entry=>completed.includes(entry.unlockedBy)));
+  assert.equal(new Set([...windcutSurveyorLore.entries,...needlewatchRegisterLore.entries].map(entry=>entry.id)).size,6);
 });

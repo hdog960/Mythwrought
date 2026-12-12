@@ -6,6 +6,7 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier minerals and Needlewatch browser checkpoint | `13762fadfc05761f8a0fe7ae117ea7e3d4b294dc` |
 | Prior Frontier upper-source checkpoint | `ca5d4107422fe5cd021719e3b38d614fe72ce0c0` |
 | Prior Frontier Needlewalk and Artifice checkpoint | `418f36b7540d48f3d9bd999b081b747b117d2609` |
 | Prior Frontier content and rehearsal checkpoint | `a467ecf6cb65b80655061a9076fec389d9880800` |
@@ -62,21 +63,33 @@ A second disposable browser rehearsal on seed 27206 used canonical 5247b1ab plus
 
 Three mineral candidates have original deterministic host-rock seams in Windcut, Gleamstep and Needlewalk. The seed 27206 candidate source exposed 46, 34 and 5 possible physical cells respectively. A native ray witness on the sill verified the original supported slate seam with the proposed Bound Wedge. The observer rejected Creative, bare hands, unloaded cells and edited substitutes. The symbolic catalog now has ten proposed material inputs, thirteen Artifice recipes and thirty ingredient-to-recipe relationships. The reducer checks do not grant live resources or equipment.
 
+The separate Needlewatch forest provider adds Windcut Shelf Juniper, Gleamstep Fan Pine and Needlewalk Fork Cedar with connected wood and crowns on their original native substrates. Its exact source version is `celestial-frontier-needlewatch-forest-v1`. Native tests verified section masks, model size limits, a real block action on one trunk, preservation of a player replacement and exact edit replay. The regeneration planner waits the authored world days, verifies the harvest through the receiving owner and refuses an edited root or obstructed footprint. Actual renewal settlement remains with Gathering and the canonical world owner.
+
+Four new quest definitions continue the first survey chain at Needlewatch. The second three-entry lore collection follows the worn markers, wind register and recovered Spirit Level. All eight definitions passed canonical Adventure transition checks using fixture receipts. The recovered level and journal are still pending production admission.
+
+UNI mounted Windcut Hollow source `b047197df057a33638982b5134b74cea58fa41ac` and its observation from `a467ecf6cb65b80655061a9076fec389d9880800` in v57 commit `58150498ade235dbd2c500f012f7b7d1b9ab59ea`. The canonical register at `90dd0147424d015d92daeb1d2476df91320e0a41` confirms stock browser traversal, the grounded map marker and offline recovery on seed 27070. The Frontier adapter accepts both canonical forms of the site-clearance guard. [Canonical register](https://github.com/hdog960/Mythwrought/blob/90dd0147424d015d92daeb1d2476df91320e0a41/docs/developer-checkpoints/parallel/README.md) · [v527 browser evidence](https://github.com/hdog960/Mythwrought/blob/90dd0147424d015d92daeb1d2476df91320e0a41/docs/developer-checkpoints/evidence/2026-12-11/v527-windcut-hollow-browser.json)
+
+The Needlewatch Warden has one supported, bounded miniboss arena, two authored telegraphs using existing Dungeon hazard projections, a visible retreat lane, a scoped model and one proposed vane relic. Native checks distinguish its attack footprints and reject stale or outside-arena observations. It still requires actual actor lifecycle, damage, defeat and reward admission. Four achievement proposals reference exact quest settlements, mineral acquisitions and tree renewal receipts.
+
+Six source-derived habitats describe the exposed sill, protected Hollow, Gleamstep floor and terraces, Needlewalk Aerie and sealed Survey Vault on grounded native positions. This qualifies local ecology placement interfaces and resource relationships. The twelve complete ecosystem target remains open.
+
+The read-only Gleamstep crossing adapter prepared both ordered quest observations from actual native controller traces. It requires owner-verified contiguous Survival poses, original dry landings, ascent, a supported ravine visit and arrival at the opposite upper vent before descent. The fixture rejects skipped poses, Creative transitions and unverified trajectories.
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
 | --- | --- |
 | VR00 | Exact canonical and renderer baseline authenticated. Detailed inherited catalog and runtime evidence mapping remain open. |
 | VR01 | Two new physical formations inherited. Needlewalk adds a source-qualified satellite, stone span and second route off the original Windcut sill. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
-| VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Four additional species have native source placement definitions. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
+| VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Four additional non-tree species have native source placement definitions. Three original tree species have a separate native provider. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
 | VR03 | Three scoped species have geometry and habitat definitions. Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
 | VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Ten new resource proposals link to plant, creature or mineral sources. Thirteen preview-tested recipes define 30 ingredient relationships. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
 | VR05 | Needlewatch Relay has one physically tested blueprint. Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
 | VR06 | Windcut Hollow has one native composition cave witness. A Needlewalk Survey Vault layout with six authored rooms, one hidden chamber, a native fixture-tested trap and puzzle and one reward profile is prepared. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
 | VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Needlewalk supplies a supported inter-island route in the v6 source. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
-| VR08 | Four quest definitions and one lore collection are authored. Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
-| VR09 | Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
-| VR10 | Three equipment/tool proposals and one independent vault artifact proposal are prepared. Finish 60 artifacts, 48 equipment identities and 40 achievements. |
+| VR08 | Eight quest definitions and two lore collections are authored. Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
+| VR09 | One miniboss proposal has a native arena and scoped hazard tests. Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
+| VR10 | Three equipment/tool proposals and two independent artifact proposals and four receipt-bound achievement proposals are prepared. Finish 60 artifacts, 48 equipment identities and 40 achievements. |
 | VR11 | UNI mounts and qualifies every system through one normal world creation flow. |
 | VR12 | Preserve v512 budgets. Representative full-scope performance and target-device evidence remain open. |
 | VR13 | Final Alpha qualification and creator acceptance remain open. |
@@ -87,4 +100,4 @@ Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492)
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. See the most recent test results in the branch commit and the receipts above. Continue extending physical geography and content while UNI evaluates production admission. The canonical v56 receipt below applies to the surveyed approach increment. Hollow, Needlewalk and the Needlewatch content await later profile admission.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. See the most recent test results in the branch commit and the receipts above. Continue extending physical geography and content while UNI evaluates production admission. The canonical v56 receipt below applies to the surveyed approach increment. Needlewalk, Needlewatch, and the forest provider await later profile admission.

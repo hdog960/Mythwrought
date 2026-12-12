@@ -89,4 +89,10 @@ test('UNI can reserve Peaks tiles independently of the optional Needlewalk footp
   const reserved=openSurveyedCelestialFrontierSource(27206,ground,()=>false);
   assert.equal(reserved.gate,null);
   assert.equal(reserved.ravine,null);
+  const hollowReserved=openSurveyedCelestialFrontierSource(27206,ground,{
+    allowSite:()=>false,windcutHollow:true
+  });
+  assert.equal(hollowReserved.gate,null);
+  assert.equal(hollowReserved.ravine,null);
+  assert.equal(hollowReserved.profile.sourceVersion,'celestial-frontier-windcut-hollow-v1');
 });

@@ -50,9 +50,8 @@ function findSite(sites,place,launches,allowSite){
 // Pass the original world before installation of this provider (native terrain,
 // canonical liquid state, no player edits). The selected layout is seed-derived.
 export function openSurveyedCelestialFrontierSource(seed,natural,sitePolicy=()=>true,features={}){
-  const guarded=typeof sitePolicy==='function';
-  const allowSite=guarded?sitePolicy:()=>true;
-  const {windcutHollow=false,needlewalk=false}=guarded?features:sitePolicy;
+  const options=typeof sitePolicy==='function'?{...features,allowSite:sitePolicy}:sitePolicy;
+  const {allowSite=()=>true,windcutHollow=false,needlewalk=false}=options;
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
   const gatePlan=findSite(windcutSites,point=>placeWindcutGate(inherited,[point]),
     site=>[surveyLaunch(natural,windcutVent(site),false)],allowSite);
