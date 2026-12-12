@@ -1,0 +1,244 @@
+diff --git a/src/main.mjs b/src/main.mjs
+index 8534fd94f..76fa65a61 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -6955,8 +6955,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:twin-wing-athenaeum:'));
+         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+       },
++      stockTemperateTownClinic(){
++        const healer=stockSettlement?.citizens.find(({id})=>id.endsWith(':garden-court-healer'));
++        return healer?{citizen:mobSession?.citizenStatus?.(healer.id)??null,witness:stockSettlement.readTemperateTreatment()} : null;
++      },
++      createStockGardenCourtTreatment(ports){return stockSettlement?.createTemperateTreatment?.(ports)??null;},
+       stockTemperateTownResidents(){
+-        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:'))
++        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:')&&!owner.id.endsWith(':garden-court-healer'))
+           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+       },
+       stockDunefluteCityPublican(){return stockSettlement?.readDunefluteCityPublican?.()??null;},
+diff --git a/tests/civ-temperate-town-clinic-rehearsal-browser.mjs b/tests/civ-temperate-town-clinic-rehearsal-browser.mjs
+new file mode 100644
+index 000000000..fbd043aca
+--- /dev/null
++++ b/tests/civ-temperate-town-clinic-rehearsal-browser.mjs
+@@ -0,0 +1,219 @@
++import assert from 'node:assert/strict';
++import {createRequire} from 'node:module';
++import {readFile,writeFile} from 'node:fs/promises';
++import {review} from '../assets/civilization/seed27193-v55-temperate-town/review.mjs';
++import {review as snow} from '../assets/civilization/seed27193-v55-snow/review.mjs';
++import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
++
++const evidence=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v563-temperate-library-route.json',import.meta.url),'utf8').then(JSON.parse);
++const {chromium}=createRequire(import.meta.url)('playwright');
++const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
++  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
++const context=await browser.newContext({viewport:{width:720,height:360},isMobile:true,hasTouch:true});
++const page=await context.newPage();
++const report={scope:review.scope,chromium:browser.version(),errors:[]};
++const history={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
++const origin=process.env.MW_TEMPERATE_ORIGIN??'http://127.0.0.1:4232/';
++const menu=()=>page.locator('#menu').tap();
++const wait=(fn,args,timeout=180000)=>page.waitForFunction(fn,args,{timeout,polling:125});
++const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
++const initialHealth={health:93,healthMax:100,healthRevision:'health:0',lastActiveMs:750,cooldownUntilMs:1450};
++
++async function rehearseTreatment({ initialize=false, treat=false }={}){
++  return page.evaluate(async ({initialize,treat,initialHealth})=>{
++    const [{openGameplayTransactions},{validWorldHealth},{mountainV8DatabaseFactory}]=await Promise.all([
++      import('/src/age-of-integration/gameplay-transactions.mjs'),
++      import('/src/age-of-integration/world-health-owner.mjs'),
++      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
++    ]);
++    const scope={worldId:'world:27193',profileId:'mythwrought-world-ascension-v55',generation:'civ-clinic-health-probe'};
++    const actorId='garden-court-test-patient';
++    const isPresent=state=>state.patient===actorId;
++    const therapy=window.__mythwroughtTest.createStockGardenCourtTreatment({scope,actorId,isPresent});
++    if(!therapy?.handles('civ:garden-court-aid'))throw Error('The original clinic treatment capability is unavailable');
++    const owner=await openGameplayTransactions({indexedDB:mountainV8DatabaseFactory(window.indexedDB),scope,
++      readContext:()=>({...scope,actorId,mode:'survival',active:true,writable:true}),
++      canInitialize:()=>initialize,initialState:JSON.stringify({patient:actorId,health:initialHealth}),
++      validateState:raw=>{const state=JSON.parse(raw);return isPresent(state)&&validWorldHealth(state);},
++      plan:therapy.plan,
++      commitGuard(before,_after,request){return Boolean(request&&therapy.plan(request,JSON.parse(before).state));},
++      existingOnly:!initialize});
++    if(!owner)throw Error('The rehearsal transaction owner is unavailable');
++    try{
++      if(initialize){
++        const seeded=await owner.initialize();
++        if(!seeded.ok)throw Error('Cannot initialize the isolated treatment rehearsal');
++      }
++      const result=treat?await therapy.treat(owner):null;
++      const snapshot=await owner.snapshot();
++      if(!snapshot.ok)throw Error('Cannot read the treatment snapshot');
++      return {result,record:JSON.parse(snapshot.raw)};
++    }finally{owner.close();}
++  },{initialize,treat,initialHealth});
++}
++
++async function ready(){
++  const result=await wait(({seed,generator})=>{
++    const notice=document.querySelector('#notice')?.textContent;
++    if(notice?.startsWith('World creation refused'))return notice;
++    return window.__mythwroughtTest?.fourBiomeProfile()?.generator===generator&&
++      window.__mythwroughtTest?.m5ObservedPose()?.seed===seed;
++  },review.scope,480000).then(handle=>handle.jsonValue());
++  assert.equal(result,true);
++  await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:480000});
++}
++
++const readTown=()=>page.evaluate(async ({scope,snowScope})=>{
++  const [{readReviewedSettlementReceipts},{readVillagePlacementSave},{mountainV8Storage}]=await Promise.all([
++    import('/src/civilization/reviewed-settlement-startup.mjs'),
++    import('/src/civilization/placement-save-repair.mjs'),
++    import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
++  ]);
++  const get=target=>readReviewedSettlementReceipts({...target,indexedDB,verifyCurrent:()=>true});
++  return {town:await get(scope),snow:await get(snowScope),
++    save:readVillagePlacementSave(mountainV8Storage(localStorage),scope.seed,{includePack3:false})};
++},{scope:review.scope,snowScope:snow.scope});
++
++async function walkLibraryTo(point){
++  const initial=await pose();
++  const [x,y,z]=point;
++  const dx=x-initial.x,dz=z-initial.z,distance=Math.hypot(dx,dz);
++  if(distance<.15)return;
++  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y+1.55,z),point);
++  await page.keyboard.down('w');
++  try{
++    const reached=await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
++      const end=performance.now()+20000;
++      function sample(){
++        const p=window.__mythwroughtTest.m5ObservedPose();
++        const arrived=(x-p.x)*ux+(z-p.z)*uz<=.12;
++        if(arrived||performance.now()>=end){
++          document.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyW',key:'w',bubbles:true}));
++          resolve(arrived);
++        }else requestAnimationFrame(sample);
++      }
++      requestAnimationFrame(sample);
++    }),{x,z,ux:dx/distance,uz:dz/distance});
++    const arrived=await pose();
++    assert.ok(reached&&arrived.onGround&&!arrived.creative&&Math.abs(arrived.feet-y)<.04&&
++      Math.hypot(arrived.x-x,arrived.z-z)<.4,JSON.stringify({point,arrived}));
++  }finally{await page.keyboard.up('w');}
++}
++
++page.on('pageerror',error=>report.errors.push(error.message));
++page.on('dialog',dialog=>dialog.accept());
++try{
++  await page.addInitScript(({selection,key,save})=>{
++    if(localStorage.getItem(selection)!==null)return;
++    localStorage.setItem(selection,'179');
++    localStorage.setItem(key,save);
++  },history);
++  report.stage='install the exact Alpha worker';
++  await page.goto(origin+'?alpha-preview&frontier-qualification=cloudwell-tube',{waitUntil:'domcontentloaded'});
++  await wait(()=>Boolean(window.__mythwroughtTest));
++  await menu();
++  await page.locator('#seedInput').fill('27206');
++  await page.locator('#switchWorld').tap();
++  await wait(()=>window.__mythwroughtTest?.fourBiomeProfile()?.generator==='mythwrought-world-ascension-v73'&&
++    Boolean(navigator.serviceWorker.controller));
++  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
++  await context.setOffline(true);
++  assert.ok((await page.goto(origin+'?alpha-preview&civ-qualification=reviewed-temperate-town',{waitUntil:'domcontentloaded'})).fromServiceWorker());
++  await wait(()=>Boolean(window.__mythwroughtTest));
++  report.stage='commission the reviewed Temperate Town offline';
++  await menu();
++  await page.locator('#seedInput').fill(String(review.scope.seed));
++  await page.locator('#switchWorld').tap();
++  await ready();
++  const commissioned=await readTown();
++  assert.deepEqual(commissioned.town.scope,review.scope);
++  assert.equal(commissioned.snow,null);
++  assert.deepEqual([commissioned.town.placement.revision,commissioned.town.paving.revision],[1,2]);
++  assert.deepEqual(JSON.parse(commissioned.town.placement.outcome).placements,review.selection);
++  console.log('Stock offline startup commissioned the exact fourteen Building versions');
++
++  report.stage='observe Garden-Court staffing from the neighboring floor';
++  const patient=[-1078.5,11,-2681.5];
++  const neighbor=[-1079.5,11,-2681.5];
++  const residentIds=()=>page.evaluate(()=>window.__mythwroughtTest.stockTemperateTownResidents().map(row=>row.id).sort());
++  await wait(()=>window.__mythwroughtTest.stockTemperateTownResidents().length===19);
++  const residents=await residentIds();
++  assert.equal(new Set(residents).size,19);
++  report.registeredResidents=residents.length;
++  async function standAt(target){
++    await menu();
++    await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),y,Math.floor(z),
++      {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),target);
++    await page.locator('#closeHelp').tap();
++    await wait(([x,y,z])=>{
++      const p=window.__mythwroughtTest.m5ObservedPose();
++      return p.onGround&&!p.creative&&Math.abs(p.feet-y)<.035&&Math.hypot(p.x-x,p.z-z)<.2;
++    },target);
++  }
++  const staff=(witness)=>wait(witness=>{
++    const row=window.__mythwroughtTest.stockTemperateTownClinic();
++    return row?.citizen?.intent==='staff-treatment'&&row.citizen.actor?.grounded&&
++      Boolean(row.witness)===witness?row:null;
++  },witness,240000).then(handle=>handle.jsonValue());
++  await standAt(neighbor);
++  report.neighbor=await staff(false);
++  assert.equal(report.neighbor.witness,null);
++  const denied=await rehearseTreatment({initialize:true,treat:true});
++  assert.deepEqual(denied.result,{ok:false,reason:'healer-unavailable'});
++  assert.equal(denied.record.revision,0);
++  assert.deepEqual(denied.record.receipts,[]);
++  report.stage='observe the staffed original examination position and use stock Save';
++  await standAt(patient);
++  report.treatment=await staff(true);
++  assert.deepEqual(report.treatment.witness.point,[-1079,11,-2682]);
++  assert.equal(report.treatment.witness.placement,review.placementSha256);
++  assert.equal(report.treatment.witness.sourceVersion,'95a5f967619ca2426bafbf546e3797b785eb384672bc62efd0841353a2457e9e');
++  const healed=await rehearseTreatment({treat:true});
++  assert.equal(healed.result.ok,true);
++  assert.equal(healed.result.replayed,false);
++  assert.equal(healed.result.receipt.request.evidence,JSON.stringify(report.treatment.witness));
++  assert.deepEqual(JSON.parse(healed.record.state).health,{...initialHealth,health:100,healthRevision:'health:1'});
++  assert.deepEqual(healed.record.receipts,[healed.result.receipt]);
++  const repeated=await rehearseTreatment({treat:true});
++  assert.deepEqual(repeated.result,{ok:false,reason:'full-health'});
++  assert.deepEqual(repeated.record,healed.record);
++  await menu();
++  if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
++  await page.locator('#save').tap({timeout:90000});
++  await page.getByText('World edits verified and saved',{exact:true}).waitFor({timeout:90000});
++  const sealed=await readTown();
++  assert.deepEqual(sealed.town,commissioned.town);
++
++  report.stage='reopen the exact town offline and recover the same grounded healer';
++  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
++  await ready();
++  assert.deepEqual(await readTown(),sealed);
++  await standAt(patient);
++  report.cold=await staff(true);
++  assert.deepEqual(await residentIds(),residents);
++  assert.equal(report.cold.citizen.id,report.treatment.citizen.id);
++  assert.equal(report.cold.citizen.registrationRevision,1);
++  assert.equal(report.cold.witness.placement,report.treatment.witness.placement);
++  const restoredHealth=await rehearseTreatment({treat:true});
++  assert.deepEqual(restoredHealth.result,{ok:false,reason:'full-health'});
++  assert.deepEqual(restoredHealth.record,healed.record);
++  report.isolatedHealthRehearsal={neighbor:denied.result,receipt:healed.result.receipt,
++    health:JSON.parse(restoredHealth.record.state).health,repeated:repeated.result,exactColdReceipt:true};
++  report.groundedStaffedAccess=true;
++  assert.equal(await page.evaluate(key=>localStorage.getItem(key),history.key),history.save);
++  assert.deepEqual(report.errors,[]);
++  report.placements=review.selection.length;
++  report.exactColdOrdinarySave=true;
++  report.placementSha256=review.placementSha256;
++  report.pavedStageSha256=review.pavedStageSha256;
++  report.pass=true;
++  console.log('Observed grounded Garden-Court staffing and reopened the exact Temperate Town save offline');
++}catch(error){
++  report.failure=error.message;
++  report.observed=await page.evaluate(()=>({notice:document.querySelector('#notice')?.textContent,
++    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
++  throw error;
++}finally{
++  await writeFile(process.env.MW_TEMPERATE_REPORT??'civ-reviewed-v55-temperate-town-browser.json',JSON.stringify(report,null,2)+'\n');
++  await browser.close();
++}

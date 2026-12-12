@@ -1,3 +1,4 @@
+import { createPlayerTreatment } from '../age-of-integration/player-health-lifecycle.mjs';
 import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
@@ -61,5 +62,11 @@ export async function openReviewedTemperateTownClinic({ indexedDB, storage, getW
     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point: patientPoint, floor: BLOCK.WOOD,
       source: { clinic: canonicalId, sourceVersion, healerId, registrationRevision: healer.registrationRevision, placement: digest } })?.read() ?? null;
   }
-  return Object.freeze({ citizen, readTreatment });
+  function createTreatment({ scope: healthScope, actorId, isPresent }) {
+    if (typeof isPresent !== 'function') throw new TypeError('A current patient in the world health owner is required');
+    return createPlayerTreatment({ scope: healthScope, actorId, source: 'civ:garden-court-aid',
+      observe: readTreatment, isPresent });
+  }
+
+  return Object.freeze({ citizen, readTreatment, createTreatment });
 }

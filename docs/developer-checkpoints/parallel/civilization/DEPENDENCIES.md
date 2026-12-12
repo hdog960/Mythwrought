@@ -98,6 +98,12 @@ The receiving patches apply to canonical v570 `10d7c5117017cc677ab956ae142a0842c
 
 Apply both patches in a disposable receiving checkout, use a unique local cache release and regenerate the manifest with `node scripts/ci/build-stage-cache-manifest.mjs`. Set `MW_TOWN_ORIGIN` to the local offline-capable app server and run `node tests/civ-eastern-saffroncup-workday-rehearsal-browser.mjs --east` with Playwright and Chromium available. The runtime patch only adds cache asset paths. UNI owns the release change and canonical adoption.
 
+## Garden-Court treatment on the ordinary world health owner
+
+The Garden-Court clinic now exposes a treatment capability pinned to its original staffed examination floor. The existing `createPlayerTreatment` adapter handles validation, durable treatment, recovery and duplicate refusal. The new receiving patch includes the reviewed clinic actor and applies to exact v566 `26fd260182353e3c8d0128199944c1823a944fcb`. UNI can supply its current world health transaction scope, actor ID and patient presence check through `createTemperateTreatment`. Route `civ:garden-court-aid` through the existing owner’s guarded commit and refresh the current health projection after a successful treatment. The browser probe uses an isolated patient record alongside the original stock town. [Runtime patch](v566-garden-court-treatment-runtime.patch) · [Browser probe](v566-garden-court-treatment-probe.patch) · [Cold receipt evidence](v566-civ-garden-court-treatment-rehearsal-offline.json)
+
+Apply both patches in a disposable v566 checkout, use a unique local cache release and rebuild the manifest. Set `MW_TEMPERATE_ORIGIN` to the local app server and run `node tests/civ-temperate-town-clinic-rehearsal-browser.mjs` with Playwright and Chromium. The expected result is one 93-to-100 treatment receipt only from the original floor, an unchanged damage cooldown, full-health refusal and byte-identical cold recovery.
+
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
