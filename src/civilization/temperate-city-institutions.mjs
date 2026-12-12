@@ -5,6 +5,7 @@ import { openAthenaeumLibrarian } from './athenaeum-librarian.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
+import { openReviewedTemperateClinic } from './temperate-town-clinic.mjs';
 
 const temperateCitySite = 'civ:surface-v1:-88:3:1';
 const temperateCityPlacement = {
@@ -38,7 +39,8 @@ export function openPlacedTemperateLibrarian(ports) {
     reference: temperateCityReference });
 }
 
-export async function openCombinedTemperateCityCitizens({ indexedDB, storage, getWorld, readPlayer, isCurrent }) {
+export async function openCombinedTemperateCityCitizens({ indexedDB, storage, getWorld, readPlayer, readCitizen,
+  enableTreatment, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
   if (world?.seed !== -88 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
@@ -52,9 +54,14 @@ export async function openCombinedTemperateCityCitizens({ indexedDB, storage, ge
   const port = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + world.seed, profileId: generator }, placementReceipt: receipts.placement,
     isCurrent: current, registryGeneration: 'civ-stock-athenaeum-librarian' };
-  const librarian = await openPlacedTemperateLibrarian(port).catch(() => null);
+  const [librarian, clinic] = await Promise.all([
+    openPlacedTemperateLibrarian(port).catch(() => null),
+    enableTreatment ? openReviewedTemperateClinic({ ...port, getWorld, readPlayer, readCitizen }, receipts).catch(() => null) : null,
+  ]);
   if (!current()) return null;
-  return { citizens: librarian ? [librarian] : [], observe() {
+  return { citizens: [librarian, clinic?.citizen].filter(Boolean),
+    readTemperateTreatment: clinic?.readTreatment, createTemperateTreatment: clinic?.createTreatment,
+    temperateHealthSite: clinic?.healthSite, observe() {
     const pose = readPlayer();
     if (pose?.onGround !== true) return null;
     const x = Math.floor(pose.x), z = Math.floor(pose.z);

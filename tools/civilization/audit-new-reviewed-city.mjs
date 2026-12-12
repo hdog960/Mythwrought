@@ -7,6 +7,9 @@ import { tmpdir } from 'node:os';
 import { extname, resolve, sep } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../../src/age-of-integration/gameplay-transactions.mjs';
+import { temperateCityHealthScope } from '../../src/civilization/garden-court-health.mjs';
+import { readReviewedTemperateClinicPlan } from '../../src/civilization/temperate-town-clinic.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { reviewedSettlementReservationValue } from '../../src/civilization/reviewed-settlement-startup.mjs';
@@ -40,6 +43,7 @@ const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const brookmereVisit = process.argv.includes('--brookmere-visit');
 const pearvesperCovenant = process.argv.includes('--pearvesper-covenant');
 const athenaeum = process.argv.includes('--athenaeum');
+const gardenCourt = process.argv.includes('--garden-court');
 const publican = process.argv.includes('--publican');
 assert.ok([offline && !reviewedArchive, historical, retrySetup, initialFallback, firstLaunch, reviewedArchive].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
@@ -60,18 +64,21 @@ assert.ok(!(mountainVisit || larkhollowVisit || brookmereVisit) || snow && (firs
 assert.ok(!pearvesperCovenant || brookmereVisit && reviewedArchive,
   'Use --pearvesper-covenant with --brookmere-visit and --reviewed-archive');
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
+assert.ok(!gardenCourt || temperate && offline && reviewedArchive,
+  'Use --temperate --offline --reviewed-archive with --garden-court');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
 assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, cinnabarQuest, forgottenDepths, mountainVisit,
-  larkhollowVisit, brookmereVisit, athenaeum, publican].filter(Boolean).length <= 1);
+  larkhollowVisit, brookmereVisit, athenaeum, gardenCourt, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
-assert.ok(!reviewedArchive || snow || town || woodland, 'Use --reviewed-archive with --snow, --town or --woodland');
+assert.ok(!reviewedArchive || snow || town || woodland || gardenCourt,
+  'Use --reviewed-archive with --snow, --town, --woodland or the reviewed Temperate ward');
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
   '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper',
   '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--forgotten-depths', '--mountain-visit', '--larkhollow-visit',
-  '--brookmere-visit', '--pearvesper-covenant', '--athenaeum', '--publican'].includes(argument)));
+  '--brookmere-visit', '--pearvesper-covenant', '--athenaeum', '--garden-court', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
@@ -307,6 +314,102 @@ async function showStockInstitution(page, marker) {
   await list.selectOption(marker.id);
   await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), marker.label);
   await page.locator('#closeExploration').click();
+}
+
+async function prepareGardenCourtReopen(page) {
+  const plan = readReviewedTemperateClinicPlan(scope.seed, scope.generator);
+  assert.ok(plan);
+  const readHealth = () => page.evaluate(({ database, store, scope }) => new Promise((resolve, reject) => {
+    const request = indexedDB.open(database);
+    request.onerror = () => reject(request.error);
+    request.onsuccess = () => {
+      const db = request.result;
+      const transaction = db.transaction(store);
+      const record = transaction.objectStore(store).get(JSON.stringify([scope.worldId, scope.profileId, scope.generation]));
+      transaction.oncomplete = () => { db.close(); resolve(record.result ? JSON.parse(record.result) : null); };
+      transaction.onabort = () => { db.close(); reject(transaction.error); };
+    };
+  }), { database: V8_STORAGE_PREFIX + GAMEPLAY_DB, store: GAMEPLAY_STORE, scope: temperateCityHealthScope });
+  const stageAt = async ([x, y, z]) => {
+    await page.evaluate(([x, y, z]) => window.__mythwroughtTest.teleportCave(Math.floor(x), y, Math.floor(z),
+      { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) }), [x, y, z]);
+    await page.waitForFunction(([x, y, z]) => {
+      const game = window.__mythwroughtTest;
+      const player = game.m5ObservedPose();
+      return game.flightInfo().resident && player.onGround && !player.creative && Math.abs(player.feet - y) < .035 &&
+        Math.hypot(player.x - x, player.z - z) < .18;
+    }, [x, y, z], { timeout: 60000 });
+  };
+  const aid = page.getByRole('button', { name: 'Ask Garden-Court Healer for aid' });
+  const patient = plan.patientPoint.map((cell, axis) => axis === 1 ? cell : cell + .5);
+  const neighbor = plan.course.at(-3);
+  const reachPatient = async () => {
+    await stageAt(neighbor);
+    assert.equal(await aid.isVisible(), false);
+    await page.waitForFunction(({ healerId, treatment }) => {
+      const game = window.__mythwroughtTest;
+      const listed = game.mobRoster().find(actor => actor.species === healerId);
+      const healer = listed && game.mobAcceptanceSnapshot(listed.id).tracked;
+      return healer?.grounded && ['active', 'idle'].includes(healer.state) &&
+        Math.hypot(...healer.position.map((value, axis) => value - treatment[axis])) <= .18;
+    }, { healerId: plan.healerId, treatment: plan.course.at(-1) }, { timeout: workdayTimeout, polling: 100 });
+    const closeHelp = page.locator('#closeHelp');
+    if (await closeHelp.isVisible()) await closeHelp.click();
+    await page.evaluate(([x, y, z]) => {
+      document.activeElement?.blur();
+      window.__mythwroughtTest.aimAtStagedPoint(x, y + 1.55, z);
+    }, patient);
+    await page.keyboard.down('w');
+    try {
+      await page.waitForFunction(({ healerId, patientPoint }) => {
+        const witness = window.__mythwroughtTest.stockTemperateTownService().treatment;
+        return witness?.healerId === healerId && witness.point.every((value, axis) => value === patientPoint[axis]);
+      }, { healerId: plan.healerId, patientPoint: plan.patientPoint }, { timeout: workdayTimeout, polling: 100 });
+    } finally { await page.keyboard.up('w'); }
+    await aid.waitFor({ state: 'visible', timeout: workdayTimeout });
+  };
+
+  await page.waitForFunction(() => window.__mythwroughtTest?.mobStatus()?.healthAuthority === 'canonical',
+    null, { timeout: 60000 });
+  const initial = await readHealth();
+  assert.ok(initial);
+  await stageAt([2801.5, 9, 1502.5]);
+  const hostile = await page.evaluate(() => {
+    const game = window.__mythwroughtTest;
+    game.setOrientation(-Math.PI / 2, 0);
+    return game.mobAcceptanceFixture('goblin', { freeze: false, preserveCitizens: true });
+  });
+  assert.ok(hostile?.entityId, 'The original Goblin must be admitted at the library stance');
+  await page.waitForFunction(() => {
+    const health = window.__mythwroughtTest?.mobStatus()?.health;
+    return health > 0 && health < 100;
+  }, null, { timeout: 55000 });
+  await reachPatient();
+  const harmed = await readHealth();
+  const hit = harmed.receipts.slice(initial.revision).find(row => row.request.source === 'health:event');
+  assert.equal(JSON.parse(hit.request.evidence).source, hostile.entityId);
+  assert.equal(JSON.parse(hit.outcome).healthAfter, 93);
+  await aid.click();
+  await page.waitForFunction(() => window.__mythwroughtTest?.mobStatus()?.health === 100);
+  const healed = await readHealth();
+  const receipts = healed.receipts.filter(row => row.request.source === 'civ:garden-court-aid');
+  assert.equal(receipts.length, 1);
+  assert.deepEqual(healed.receipts.slice(0, harmed.revision), harmed.receipts);
+  const treatment = JSON.parse(receipts[0].outcome);
+  assert.deepEqual([treatment.kind, treatment.healthBefore, treatment.healthAfter],
+    ['heal', JSON.parse(harmed.state).health.health, 100]);
+  assert.equal(treatment.cooldownUntilMs, JSON.parse(harmed.state).health.cooldownUntilMs);
+  await aid.click();
+  await page.waitForFunction(() => document.querySelector('#status')?.textContent.includes('already full'));
+  assert.deepEqual(await readHealth(), healed);
+  return async () => {
+    assert.deepEqual(await readHealth(), healed);
+    await reachPatient();
+    const witness = await page.evaluate(() => window.__mythwroughtTest.stockTemperateTownService().treatment);
+    assert.equal(witness.healerId, plan.healerId);
+    return { patientPoint: plan.patientPoint, hit: JSON.parse(hit.outcome), treatment,
+      receipt: receipts[0], witness, neighboringStanceRefused: true, duplicateAidRefused: true, exactOfflineHealth: true };
+  };
 }
 
 async function prepareVillageVisits(page) {
@@ -900,6 +1003,7 @@ try {
     assert.deepEqual(result, { seed: scope.seed, generator: scope.generator, digest: expected.exact,
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
+    const readClinicReopen = gardenCourt ? await prepareGardenCourtReopen(page) : null;
     const readQuestReopen = cinnabarQuest ? await prepareCinnabarQuestReopen(page) : null;
     const readDepthsReopen = forgottenDepths ? await prepareForgottenDepthsReopen(page) : null;
     const readVillageReopen = mountainVisit || larkhollowVisit || brookmereVisit ? await prepareVillageVisits(page) : null;
@@ -912,6 +1016,7 @@ try {
     await enterSeed(page, scope.seed);
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
+    if (readClinicReopen) report.gardenCourt = await readClinicReopen();
     if (readQuestReopen) report.cinnabarQuest = await readQuestReopen();
     if (readDepthsReopen) report.forgottenDepths = await readDepthsReopen();
     if (readVillageReopen) Object.assign(report, await readVillageReopen());

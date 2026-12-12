@@ -138,7 +138,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
   const authority = await readReviewedServiceAuthority(ports, { seed, generator, site: 'civ:surface-v1:27193:-2:-4' });
   if (!authority) return null;
   const [{ review }, { temperateTownHomes }, { openReviewedSettlementResidents },
-    { openReviewedTemperateTownLibrary }, { openReviewedTemperateTownClinic }] = await Promise.all([
+    { openReviewedTemperateTownLibrary }, { openReviewedTemperateClinic }] = await Promise.all([
     import('../../assets/civilization/seed27193-v55-temperate-town/review.mjs'),
     import('../../assets/civilization/seed27193-v55-temperate-town/residents.mjs'),
     import('./reviewed-settlement-residents.mjs'),
@@ -152,7 +152,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
     openReviewedSettlementResidents(residentPorts, authority.receipts,
       { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' }),
     openReviewedTemperateTownLibrary(residentPorts, authority.receipts).catch(() => null),
-    openReviewedTemperateTownClinic(residentPorts, authority.receipts).catch(() => null),
+    openReviewedTemperateClinic(residentPorts, authority.receipts).catch(() => null),
   ]);
   const staff = [library, clinic].filter(Boolean).map(service => service.citizen);
   const citizens = [...residents, ...staff];
@@ -168,6 +168,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
     readTemperateLibrary: library?.observe,
     readTemperateTreatment: clinic?.readTreatment,
     createTemperateTreatment: clinic?.createTreatment,
+    temperateHealthSite: clinic?.healthSite,
     temperateTownStaff: staff,
   };
 }

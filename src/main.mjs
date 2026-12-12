@@ -1130,7 +1130,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
-            readCitizen:id=>mobSession?.citizenStatus?.(id),
+            readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
           if(isGeneratedDungeonGenerator(generator)){
             const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
@@ -2558,7 +2558,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {openGardenCourtHealth}=await import('./civilization/garden-court-health.mjs');
       if(!isCurrent())return;
       const owner=await openGardenCourtHealth({
-        indexedDB:databaseFactory,createTreatment:settlement.createTemperateTreatment,
+        indexedDB:databaseFactory,site:settlement.temperateHealthSite,createTreatment:settlement.createTemperateTreatment,
         readTreatment:()=>readPlayer()?settlement.readTemperateTreatment():null,isPatientPresent:()=>Boolean(readPlayer()),
         isCurrent,legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
         authorizeDamage(event){

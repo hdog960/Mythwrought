@@ -1,15 +1,24 @@
-import { review } from '../../assets/civilization/seed27193-v55-temperate-town/review.mjs';
+import { review as city } from '../../assets/civilization/negative88-temperate/review.mjs';
+import { review as town } from '../../assets/civilization/seed27193-v55-temperate-town/review.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { createWorldHealthHost, validWorldHealth } from '../age-of-integration/world-health-owner.mjs';
 
-const { site, seed, generator } = review.scope;
-export const temperateHealthScope = Object.freeze({
-  worldId: 'world:' + seed, profileId: generator, generation: 'civ:temperate-town-player-health',
+const healthScope = ({ scope: { seed, generator } }, namespace) => Object.freeze({
+  worldId: 'world:' + seed, profileId: generator, generation: 'civ:' + namespace + '-player-health',
 });
+export const temperateHealthScope = healthScope(town, 'temperate-town');
+export const temperateCityHealthScope = healthScope(city, 'temperate-city');
+const reviewedWards = new Map([
+  [town.scope.site, { scope: temperateHealthScope, namespace: 'temperate-town' }],
+  [city.scope.site, { scope: temperateCityHealthScope, namespace: 'temperate-city' }],
+]);
 const actorId = 'ordinary-player';
 
-export async function openGardenCourtHealth({ indexedDB, createTreatment, readTreatment, isCurrent, isPatientPresent, ...ports }) {
-  const scope = temperateHealthScope;
+export async function openGardenCourtHealth({ indexedDB, site = town.scope.site, createTreatment, readTreatment,
+  isCurrent, isPatientPresent, ...ports }) {
+  const ward = reviewedWards.get(site);
+  if (!ward) return null;
+  const { scope, namespace } = ward;
   const isPresent = state => state.settlement === site && isCurrent() && isPatientPresent();
   const treatment = createTreatment({ scope, actorId, isPresent });
   const validateState = raw => {
@@ -28,7 +37,7 @@ export async function openGardenCourtHealth({ indexedDB, createTreatment, readTr
       return treatment.handles(request.source) && Boolean(treatment.plan(request, JSON.parse(before).state));
     },
   };
-  const { host, bind } = createWorldHealthHost(base, { ...ports, namespace: 'temperate-town', actorId });
+  const { host, bind } = createWorldHealthHost(base, { ...ports, namespace, actorId });
   const owner = await openGameplayTransactions({ indexedDB, ...host });
   if (!owner) return null;
   let health;
