@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..6f7ba563158e690b0ced86f95742977d0ab2a912`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..0d0e07c4f1e615fbb810412ce03074e4735f80d0`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -75,6 +75,10 @@ For the offline run, add the following existing and new source paths to the rece
 ```
 
 Use a distinct local release and cache prefix version in the receiving checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and repeat with `--check` there. In the Civilization checkout, repeat the Chromium command above with `--offline`. It installs the original worker, disconnects the origin before world creation, and verifies that the same worker serves the cold reload. Add `--services` to visit the Sunshale court and Redwash counter and verify both native workdays through a second cold reopen. Physical-device and canonical release qualification remain with UNI.
+
+## Mountain wall source evidence
+
+The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
 
 ## Reproduce focused evidence
 
