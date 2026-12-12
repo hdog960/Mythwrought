@@ -21,7 +21,7 @@ import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED }
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
 import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR } from '../environment-ground.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -48,12 +48,15 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   const generatedTrial = seed === GENERATED_AETHERWILDS_GATEWAY_SEED && isGeneratedReliquaryGenerator(generator);
   const generatedSpore = generatedTrial && isGeneratedSporeGenerator(generator);
   const generatedRoot = generatedTrial && generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
-  const surveyedTrial = seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
+  const surveyedSpore = seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
+  const surveyedTrial = surveyedSpore || seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
   const reliquary = seed === 19 || generatedTrial || surveyedTrial ? createAetherwildsWindReliquary(composed, {
     generated: generatedTrial || surveyedTrial, surveyed: surveyedTrial,
   }) : null;
   const rootMaze = seed === 19 || generatedRoot ? createAetherwildsRootMaze(composed, { generated: generatedRoot }) : null;
-  const sporeTrial = seed === 19 || generatedSpore ? createAetherwildsSporeTrial(composed, { generated: generatedSpore }) : null;
+  const sporeTrial = seed === 19 || generatedSpore || surveyedSpore ? createAetherwildsSporeTrial(composed, {
+    generated: generatedSpore, surveyed: surveyedSpore,
+  }) : null;
   const regionalTrials = seed === 19 ? createAetherwildsRegionalTrials(composed) : null;
   const localRooms = (x, y, z) => regionalTrials.cell(x, y, z) ?? sporeTrial.cell(x, y, z) ?? rootMaze.cell(x, y, z);
   const regionalCrossings = seed === 19 ? createAetherwildsRegionalCrossings(composed, localRooms) : null;
@@ -64,7 +67,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
     regionalRoomCells(x, y, z) ?? reliquary.cell(x, y, z);
   const undergroundCatalog = seed === 19 ? createAetherwildsUndergroundCatalog(composed, previousCell) : null;
   const source = undergroundCatalog ? { ...reliquary,
-    cell: (x, y, z) => undergroundCatalog.cell(x, y, z) ?? previousCell(x, y, z) } : generatedSpore ? { ...reliquary,
+    cell: (x, y, z) => undergroundCatalog.cell(x, y, z) ?? previousCell(x, y, z) } : generatedSpore || surveyedSpore ? { ...reliquary,
     cell: (x, y, z) => rootMaze?.cell(x, y, z) ?? sporeTrial.cell(x, y, z) ?? reliquary.cell(x, y, z) } : reliquary ?? composed;
   const mapping = Object.fromEntries(SYMBOLS.map((symbol, index) => [symbol, index ? 799 + index : BLOCK.AIR]));
   const reader = createNumericReader(source, mapping, { approved: true });

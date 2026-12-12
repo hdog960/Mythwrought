@@ -3,7 +3,7 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { undergroundDeviceStep27, undergroundPuzzle27 } from '../aetherwilds/regional-underground-twentyseven.mjs';
 import { diagnoseUnderground25 } from '../aetherwilds/underground-admission-twentyfive.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
-import { GENERATED_MYCELIAL_GATE, MYCELIAL_GATE, createAetherwildsMycelialGallery, createAetherwildsBloomSanctum } from './aetherwilds-fungal-rooms.mjs';
+import { GENERATED_MYCELIAL_GATE, MYCELIAL_GATE, createAetherwildsMycelialGallery, createAetherwildsBloomSanctum, surveyedFungalLayout } from './aetherwilds-fungal-rooms.mjs';
 
 const title = dungeonRoom12(2, 1).name;
 const matches = (cell, p) => cell[0] === p.x && cell[1] === p.y && cell[2] === p.z;
@@ -12,11 +12,14 @@ const signedSite = { id: SPORE_TRIAL_SITE, anchor: { x: -1821, y: -45, z: -3271 
   bounds: { L: -1820, R: -1763, F: -3282, B: -3260, minY: -46, maxY: -38 } };
 const generatedSite = { id: 'aw:underground25:entry-trial:3456462574:-31:-40:57:3', anchor: { x: -31, y: -40, z: 57 },
   bounds: { L: -30, R: 27, F: 46, B: 68, minY: -41, maxY: -33 } };
+const surveyedSite = { id: 'aw:underground25:entry-trial:3009692879:1251:-45:1082:3', anchor: { x: 1251, y: -45, z: 1082 },
+  bounds: { L: 1252, R: 1309, F: 1071, B: 1093, minY: -46, maxY: -38 } };
 export const [SPORE_TRIAL_ENTRY, MYCELIAL_GALLERY, BLOOM_SANCTUM] = dungeonGraph12(2).edges;
 
-export function createAetherwildsSporeTrial(composed, { generated = false } = {}) {
-  const { id: site, anchor, bounds } = generated ? generatedSite : signedSite;
-  const portal = generated ? GENERATED_MYCELIAL_GATE : MYCELIAL_GATE;
+export function createAetherwildsSporeTrial(composed, { generated = false, surveyed = false } = {}) {
+  const { id: site, anchor, bounds } = surveyed ? surveyedSite : generated ? generatedSite : signedSite;
+  const portal = surveyed ? surveyedFungalLayout.gate : generated ? GENERATED_MYCELIAL_GATE : MYCELIAL_GATE;
+  const successor = { generated: generated || surveyed, layout: surveyed ? surveyedFungalLayout : undefined };
   let view, prepared, gallery, preparedGallery, sanctum, preparedSanctum;
   function originalView() {
     if (view) return view;
@@ -48,7 +51,7 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
     if (!view?.open || relays?.complete !== true || !dungeonAdvance12(2, { ...MYCELIAL_GALLERY,
       dimension: DIMENSION, resident: true, pending: false, revision,
       ownerProof: relays.result === 'request-owner-puzzle-verification' })) return false;
-    preparedGallery ??= createAetherwildsMycelialGallery(composed, view, { generated });
+    preparedGallery ??= createAetherwildsMycelialGallery(composed, view, successor);
     return true;
   }
   function openGallery(relays, revision) {
@@ -60,7 +63,7 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
   function prepareSanctum(revision) {
     if (!gallery || !dungeonAdvance12(2, { ...BLOOM_SANCTUM, dimension: DIMENSION, resident: true,
       pending: false, revision, ownerProof: true })) return false;
-    preparedSanctum ??= createAetherwildsBloomSanctum(composed, gallery, { generated });
+    preparedSanctum ??= createAetherwildsBloomSanctum(composed, gallery, successor);
     return true;
   }
   function openSanctum(revision) {
@@ -103,7 +106,7 @@ export function createAetherwildsSporeTrial(composed, { generated = false } = {}
       (onGround && x >= anchor.x - 3 && x <= bounds.R + 1 && z >= bounds.F && z <= bounds.B + 1 &&
       Math.abs(feet - anchor.y) <= .1 ? title : null);
   }
-  if (generated) originalView();
+  if (generated || surveyed) originalView();
   return Object.freeze({ site, cell, prepareTrial, openTrial, prepareGallery, openGallery, prepareSanctum, openSanctum,
     observe, toggle, nameAt });
 }

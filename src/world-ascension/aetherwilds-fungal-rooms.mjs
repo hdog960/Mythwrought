@@ -30,6 +30,38 @@ export const BLOOM_PASSAGE_TURNS = Object.freeze([
   [-1698, -3275], [-1693, -3275], [-1693, -3271],
 ].map(Object.freeze));
 
+const defaultGeneratedFungalLayout = {
+  gate: GENERATED_MYCELIAL_GATE, gallery: generatedGallery, galleryRoute: generatedGalleryRoute,
+  bloom: generatedBloom, bloomRoute: generatedBloomRoute, bloomMinX: 52, bloomMinY: -58,
+};
+
+// Original authored rooms positioned on the surveyed fungal descent.
+export const surveyedFungalLayout = {
+  gate: {"x":1306,"z":1092,"fromX":1306,"fromZ":1091},
+  gallery: {"x":1345,"y":-60,"z":1094},
+  galleryRoute: [
+    [1306,-46,1094], [1307,-46,1094], [1308,-46,1094], [1309,-46,1094], [1310,-45,1094],
+    [1311,-45,1094], [1312,-45,1094], [1313,-45,1094], [1314,-45,1094], [1315,-46,1094],
+    [1316,-47,1094], [1317,-48,1094], [1318,-49,1094], [1319,-50,1094], [1320,-51,1094],
+    [1321,-52,1094], [1322,-53,1094], [1323,-54,1094], [1324,-55,1094], [1325,-56,1094],
+    [1326,-57,1094], [1327,-58,1094], [1328,-59,1094], [1329,-60,1094],
+  ],
+  bloom: {"x":1361,"y":-73,"z":1094},
+  bloomRoute: [
+    [1361,-60,1094], [1361,-61,1095], [1361,-62,1096], [1361,-63,1097], [1361,-64,1098],
+    [1361,-64,1099], [1361,-64,1100], [1361,-64,1101], [1361,-64,1102], [1361,-64,1103],
+    [1361,-64,1104], [1361,-65,1105], [1360,-66,1105], [1359,-67,1105], [1358,-68,1105],
+    [1357,-69,1105], [1356,-70,1105], [1355,-71,1105], [1354,-72,1105], [1353,-73,1105],
+    [1352,-74,1105], [1351,-75,1105], [1350,-75,1105], [1349,-75,1105], [1348,-75,1105],
+    [1347,-75,1105], [1346,-75,1105], [1345,-75,1105], [1344,-75,1105], [1343,-75,1105],
+    [1343,-75,1104], [1343,-75,1103], [1343,-75,1102], [1343,-75,1101], [1343,-75,1100],
+    [1343,-75,1099], [1343,-75,1098], [1343,-75,1097], [1343,-75,1096], [1343,-74,1095],
+    [1343,-73,1094],
+  ],
+  bloomMinX: 1342,
+  bloomMinY: -75,
+};
+
 function authorRoom(world, ordinal, { x: centerX, y: floor, z: centerZ }) {
   const room = dungeonRoom12(2, ordinal), arrival = world.arrival();
   const roof = Math.max(...room.cells.map(point => point.y));
@@ -62,7 +94,7 @@ function authorRoom(world, ordinal, { x: centerX, y: floor, z: centerZ }) {
       },
     });
   }
-  return { put, materials, protectedColumn, finish };
+  return { put, materials, protectedColumn, finish, roof };
 }
 
 function appendGeneratedPassage(world, route, { put, materials }, priorCell, joins) {
@@ -70,7 +102,7 @@ function appendGeneratedPassage(world, route, { put, materials }, priorCell, joi
   const walked = new Set(route.map(([x, , z]) => x + ',' + z));
   function requireNatural(X, floor, Z) {
     if (protectedAetherwildsRoomColumn(world, arrival, { biome: 'fungal-expanse', x: X, z: Z, floor, top: floor + 4 }))
-      throw Error('Generated Fungal passage conflicts with protected native terrain');
+      throw Error('Generated Fungal passage conflicts with protected native terrain at '+key(X,floor,Z));
   }
   for (const [X, floor, Z] of route) {
     requireNatural(X, floor, Z);
@@ -98,24 +130,26 @@ function appendGeneratedPassage(world, route, { put, materials }, priorCell, joi
   }
 }
 
-function createGeneratedMycelialGallery(world, trial) {
-  const { x, z, fromZ } = GENERATED_MYCELIAL_GATE, trialFloor = trial.plan.bounds.minY;
+function createGeneratedMycelialGallery(world, trial, layout) {
+  const { x, z, fromZ } = layout.gate, trialFloor = trial.plan.bounds.minY;
   const doors = [1, 2, 3].map(dy => trialFloor + dy);
   if (!trial.open || doors.some(y => trial.cell(x, y, fromZ) !== air ||
       trial.cell(x, y, z) !== 'aw:spore-brick' || trial.cell(x, y, z + 1) !== shell))
     throw Error('Generated Mycelial Gallery requires both original Spore Lantern walls');
-  const room = authorRoom(world, 2, generatedGallery), { L, R, F, B } = trial.plan.bounds;
+  const room = authorRoom(world, 2, layout.gallery), { L, R, F, B } = trial.plan.bounds;
   const priorCell = (X, y, Z) => X >= L && X <= R && Z >= F && Z <= B ? trial.cell(X, y, Z) : undefined;
-  appendGeneratedPassage(world, generatedGalleryRoute, room, priorCell, (X, Z) => X === x && Z === z + 1);
+  appendGeneratedPassage(world, layout.galleryRoute, room, priorCell, (X, Z) => X === x && Z === z + 1);
   for (const y of doors) {
     room.put(x, y, z, air);
     room.put(x, y, z + 1, air);
   }
-  return room.finish(x - 1);
+  const highest = Math.max(layout.gallery.y + room.roof, trialFloor + 3,
+    ...layout.galleryRoute.map(([, floor]) => floor + 4));
+  return room.finish(x - 1, { highest });
 }
 
-export function createAetherwildsMycelialGallery(world, trial, { generated = false } = {}) {
-  if (generated) return createGeneratedMycelialGallery(world, trial);
+export function createAetherwildsMycelialGallery(world, trial, { generated = false, layout = defaultGeneratedFungalLayout } = {}) {
+  if (generated) return createGeneratedMycelialGallery(world, trial, layout);
   const { x, z } = MYCELIAL_GATE;
   if (!trial.open || opening.some(y => trial.cell(x, y, z) !== shell || trial.cell(x - 1, y, z) !== air))
     throw Error('Mycelial Gallery requires the original protected Spore Lantern wall');
@@ -124,19 +158,19 @@ export function createAetherwildsMycelialGallery(world, trial, { generated = fal
   return finish(x);
 }
 
-function createGeneratedBloomSanctum(world, gallery) {
-  const [x, floor, z] = generatedBloomRoute[0];
+function createGeneratedBloomSanctum(world, gallery, layout) {
+  const [x, floor, z] = layout.bloomRoute[0];
   const opening = [-1, 0, 1];
   if (gallery.exit !== x - 1 || opening.some(dz => [1, 2, 3].some(dy =>
     gallery.cell(x - 1, floor + dy, z + dz) !== air || world.cell(x, floor + dy, z + dz) !== stone)))
     throw Error('Generated Bloom Sanctum requires the original sealed Mycelial Gallery exit');
-  const room = authorRoom(world, 3, generatedBloom);
-  appendGeneratedPassage(world, generatedBloomRoute, room, gallery.cell, (X, Z) => X === x - 1 && Math.abs(Z - z) <= 1);
-  return room.finish(52, { lowest: -58, highest: floor + 4 });
+  const room = authorRoom(world, 3, layout.bloom);
+  appendGeneratedPassage(world, layout.bloomRoute, room, gallery.cell, (X, Z) => X === x - 1 && Math.abs(Z - z) <= 1);
+  return room.finish(layout.bloomMinX, { lowest: layout.bloomMinY, highest: floor + 4 });
 }
 
-export function createAetherwildsBloomSanctum(world, gallery, { generated = false } = {}) {
-  if (generated) return createGeneratedBloomSanctum(world, gallery);
+export function createAetherwildsBloomSanctum(world, gallery, { generated = false, layout = defaultGeneratedFungalLayout } = {}) {
+  if (generated) return createGeneratedBloomSanctum(world, gallery, layout);
   const [startX, startZ] = BLOOM_PASSAGE_TURNS[0];
   if (gallery.exit !== startX - 1 || opening.some(y =>
     gallery.cell(gallery.exit, y, startZ) !== air || world.cell(startX, y, startZ) !== stone))

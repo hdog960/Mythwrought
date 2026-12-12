@@ -83,8 +83,9 @@ export const WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR='mythwrought-world-ascensi
 export const WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR='mythwrought-world-ascension-v73';
 export const WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR='mythwrought-world-ascension-v75';
 export const WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR='mythwrought-world-ascension-v74';
+export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR='mythwrought-world-ascension-v76';
 export const usesSurveyedAetherwildsWillow=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
+  generator===WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
 export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR||
   usesSurveyedAetherwildsWillow(generator);
