@@ -1,0 +1,70 @@
+{
+  "release": "20261211-forgotten-depths-relics-rc1",
+  "chromium": "156.0.8078.79",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v49",
+  "generation": "fd-v48-generated-site-r1",
+  "controlledDefeatSetup": true,
+  "originalKeyGates": [
+    "e119",
+    "e47",
+    "e70",
+    "e95"
+  ],
+  "lockedBeforeDefeat": true,
+  "reward": {
+    "id": "reward:r4.9",
+    "claimId": "fd-claim:75907e43b4bfc866d8bbb82f2157cd03",
+    "fullKey": "[27193,\"mythwrought-world-ascension-v49\",\"fd-v48-generated-site-r1\",\"fd:v1:27193:0:0\",1,\"fd1:f264a80017c0f541\",\"reward:r4.9\"]",
+    "sourceRef": "fd:boss:drowned-monarch",
+    "roomId": "r4.9",
+    "kind": "boss",
+    "defeat": "encounter:r4.9",
+    "tier": "legendary",
+    "cell": [
+      569,
+      -206,
+      159
+    ],
+    "head": [
+      569,
+      -205,
+      159
+    ],
+    "support": [
+      569,
+      -207,
+      159
+    ],
+    "seed": "fd-seed:5558b3a6938e3d74ac243d71ea4f5f25"
+  },
+  "itemId": "artifice:material:undertow-crown",
+  "claim": {
+    "revision": 34,
+    "request": {
+      "actorId": "player:forgotten-depths",
+      "source": "artifice:loot:dungeon-site",
+      "sourceRevision": "fd1:f264a80017c0f541",
+      "attemptId": "reward:r4.9",
+      "evidence": "{\"authority\":\"dungeon-proposal\",\"identity\":{\"seed\":27193,\"profile\":\"mythwrought-world-ascension-v49\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:27193:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:f264a80017c0f541\"},\"claimId\":\"fd-claim:75907e43b4bfc866d8bbb82f2157cd03\",\"fullKey\":\"[27193,\\\"mythwrought-world-ascension-v49\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:27193:0:0\\\",1,\\\"fd1:f264a80017c0f541\\\",\\\"reward:r4.9\\\"]\",\"sourceRef\":\"fd:boss:drowned-monarch\",\"seed\":\"fd-seed:5558b3a6938e3d74ac243d71ea4f5f25\",\"rewardId\":\"reward:r4.9\",\"sourceRevision\":\"fd1:f264a80017c0f541/1\"}",
+      "expectedRevision": 33
+    },
+    "claim": "fd-claim:75907e43b4bfc866d8bbb82f2157cd03",
+    "outcome": "{\"kind\":\"dungeon-reward-taken\",\"rewardId\":\"reward:r4.9\",\"tableId\":\"artifice:loot:drowned-monarch\",\"receipt\":{\"claimId\":\"fd-claim:75907e43b4bfc866d8bbb82f2157cd03\",\"fullKey\":\"[27193,\\\"mythwrought-world-ascension-v49\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:27193:0:0\\\",1,\\\"fd1:f264a80017c0f541\\\",\\\"reward:r4.9\\\"]\",\"sourceRef\":\"fd:boss:drowned-monarch\",\"sourceRevision\":\"fd1:f264a80017c0f541/1\",\"status\":\"committed\",\"receiptId\":\"gi2:34\"},\"awards\":[{\"itemId\":\"artifice:material:undertow-crown\",\"quantity\":1}]}"
+  },
+  "exactOfflineColdRecovery": true,
+  "decodedInventoryIcon": true,
+  "unchangedTerrain": true,
+  "startupTimings": [
+    {
+      "phase": "prepare the exact native generated save",
+      "seed": 27193,
+      "elapsedMs": 31379
+    },
+    {
+      "phase": "reopen Undertow Crown from the exact offline dungeon save",
+      "seed": 27193,
+      "elapsedMs": 17028
+    }
+  ]
+}
