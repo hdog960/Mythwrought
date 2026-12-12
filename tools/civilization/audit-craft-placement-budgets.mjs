@@ -10,12 +10,13 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, biome = 'desert', y = '10', ...extra] = process.argv.slice(2);
 const baseY = Number(y);
+const largeOnly = extra[0] === '--large';
 assert.ok(builder && /^[a-z-]+$/.test(biome) && y.trim() === String(baseY) &&
-  Number.isSafeInteger(baseY) && runtimeSectionForY(baseY) !== null && !extra.length,
-  'Pass the pinned Builder checkout, optional biome and optional footing height.');
+  Number.isSafeInteger(baseY) && runtimeSectionForY(baseY) !== null && extra.length === Number(largeOnly),
+  'Pass the pinned Builder checkout, optional biome and optional footing height. Add --large for city-size original craft sources.');
 const { builderHead, inherited } = await openPinnedBuilderSources(builder);
 const categories = ['armorer', 'blacksmith', 'carpenter', 'lumberyard', 'mill', 'mining-workshop', 'stonemason'];
-const entries = categories.flatMap(category => inherited.query({ biome, category }).filter(({ size }) => size !== 'large'));
+const entries = categories.flatMap(category => inherited.query({ biome, category }).filter(({ size }) => largeOnly ? size === 'large' : size !== 'large'));
 assert.ok(entries.length);
 const checked = [];
 for (const { canonicalId, sourceVersion } of entries) {
@@ -66,6 +67,6 @@ for (const { canonicalId, sourceVersion } of entries) {
     roofCells: roofs.length, pack3Phases: roofPhases, phasesPassingBothOwners: bothPhases.length,
     sample: bothPhases.toSorted((a, b) => Math.max(a.manual14Peak, a.pack3Peak) - Math.max(b.manual14Peak, b.pack3Peak)).slice(0, 3) });
 }
-console.log(JSON.stringify({ builderHead, biome, baseY, horizontalChunkPhases: CHUNK_SIZE ** 2,
+console.log(JSON.stringify({ builderHead, biome, baseY, ...(largeOnly ? { sizeFilter: 'large' } : {}), horizontalChunkPhases: CHUNK_SIZE ** 2,
   pack3VerticesPerChunkSection: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, manual14VerticesPerChunkSection: MANUAL14_VERTICES_PER_CHUNK,
   manual14TotalCells: MANUAL14_MAX_CELLS, checked, productionAdmitted: false }, null, 2));
