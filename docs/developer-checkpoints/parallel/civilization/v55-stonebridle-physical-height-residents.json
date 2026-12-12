@@ -1,0 +1,639 @@
+{
+  "canonicalPatchBase": "72bcfe54d95da96b713f0fed10ca72ae588a309d",
+  "receivingRehearsalBase": "149febff4446fb3ffc06a7dd45447764cde40628",
+  "patchSha256": "acf7053625595944c1c6497735910bc2bfed5205349dc63f67447724e1e50061",
+  "focusedOwnerRegression": {
+    "before": "unsupported-height",
+    "after": "passed-real-section",
+    "residentFeet": 19,
+    "requiredBodyCell": 20
+  },
+  "east": {
+    "control": {
+      "scope": {
+        "site": "civ:surface-v1:28473:-1:0",
+        "seed": 28473,
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "placementSha256": "e5511e1a7f386c5f2c303da3b2d3c46c8d31b2f7b9837df0232d2f36f638c6df",
+      "pavedStageSha256": "69be689266ad8831623e09395bc3861c81752fb638b659579534accde69b57de",
+      "body": {
+        "radius": 0.29,
+        "height": 1.68,
+        "collision": "aabb"
+      },
+      "routes": 4,
+      "passedBothWays": 2,
+      "results": [
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "west-bedroom",
+          "anchor": [
+            -318,
+            19,
+            289
+          ],
+          "pathSha256": "126d861d5647006630f4c8071aad58ba7aad8bf9815e6ec5def3015e3b5a83ab",
+          "homeToDoor": {
+            "ok": false,
+            "reason": "unsupported-start",
+            "position": [
+              -317.5,
+              19,
+              288.5
+            ]
+          },
+          "doorToHome": {
+            "ok": false,
+            "reason": "unsupported-start",
+            "position": [
+              -299.5,
+              19,
+              289.6
+            ]
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "east-bedroom",
+          "anchor": [
+            -318,
+            19,
+            304
+          ],
+          "pathSha256": "dcdc5fd96f8f2917f065347e335503021d8de4d228c5c3c8f8ff4b94728cd1c8",
+          "homeToDoor": {
+            "ok": false,
+            "reason": "unsupported-start",
+            "position": [
+              -317.5,
+              19,
+              303.5
+            ]
+          },
+          "doorToHome": {
+            "ok": false,
+            "reason": "unsupported-start",
+            "position": [
+              -299.5,
+              19,
+              289.6
+            ]
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "west-bedroom",
+          "anchor": [
+            -263,
+            10,
+            243
+          ],
+          "pathSha256": "cf906b33b0b544ce92ab7e039e314d6016b2f1fe7705ae1d1d95c9da5ef880ed",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 47,
+            "ticks": 1216,
+            "position": [
+              -261.39985285407363,
+              10,
+              216.60380692020402
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 47,
+            "ticks": 1210,
+            "position": [
+              -262.4992967303118,
+              10,
+              242.41315050958474
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "east-bedroom",
+          "anchor": [
+            -253,
+            10,
+            244
+          ],
+          "pathSha256": "177e65105587dd8e3cd3cd3cbb8284c14149ef839d48a3f5a310c87c55f85133",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 52,
+            "ticks": 1378,
+            "position": [
+              -261.39985285407363,
+              10,
+              216.60380692020402
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 52,
+            "ticks": 1376,
+            "position": [
+              -253.50000662423952,
+              10,
+              244.40594587820976
+            ],
+            "grounded": true
+          }
+        }
+      ]
+    },
+    "rehearsal": {
+      "scope": {
+        "site": "civ:surface-v1:28473:-1:0",
+        "seed": 28473,
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "placementSha256": "e5511e1a7f386c5f2c303da3b2d3c46c8d31b2f7b9837df0232d2f36f638c6df",
+      "pavedStageSha256": "69be689266ad8831623e09395bc3861c81752fb638b659579534accde69b57de",
+      "body": {
+        "radius": 0.29,
+        "height": 1.68,
+        "collision": "aabb"
+      },
+      "routes": 4,
+      "passedBothWays": 4,
+      "physicalSections": true,
+      "results": [
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "west-bedroom",
+          "anchor": [
+            -318,
+            19,
+            289
+          ],
+          "pathSha256": "126d861d5647006630f4c8071aad58ba7aad8bf9815e6ec5def3015e3b5a83ab",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 33,
+            "ticks": 898,
+            "position": [
+              -299.60203423521034,
+              19,
+              289.6000058178715
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 33,
+            "ticks": 884,
+            "position": [
+              -317.5864176039956,
+              19,
+              288.50068238038244
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "east-bedroom",
+          "anchor": [
+            -318,
+            19,
+            304
+          ],
+          "pathSha256": "dcdc5fd96f8f2917f065347e335503021d8de4d228c5c3c8f8ff4b94728cd1c8",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 42,
+            "ticks": 1052,
+            "position": [
+              -299.59799987555124,
+              19,
+              289.5996125318715
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 42,
+            "ticks": 1062,
+            "position": [
+              -317.49348783607735,
+              19,
+              303.40538671878176
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "west-bedroom",
+          "anchor": [
+            -263,
+            10,
+            243
+          ],
+          "pathSha256": "cf906b33b0b544ce92ab7e039e314d6016b2f1fe7705ae1d1d95c9da5ef880ed",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 47,
+            "ticks": 1216,
+            "position": [
+              -261.39985285407363,
+              10,
+              216.60380692020402
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 47,
+            "ticks": 1210,
+            "position": [
+              -262.4992967303118,
+              10,
+              242.41315050958474
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "east-bedroom",
+          "anchor": [
+            -253,
+            10,
+            244
+          ],
+          "pathSha256": "177e65105587dd8e3cd3cd3cbb8284c14149ef839d48a3f5a310c87c55f85133",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 52,
+            "ticks": 1378,
+            "position": [
+              -261.39985285407363,
+              10,
+              216.60380692020402
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 52,
+            "ticks": 1376,
+            "position": [
+              -253.50000662423952,
+              10,
+              244.40594587820976
+            ],
+            "grounded": true
+          }
+        }
+      ]
+    },
+    "residentPlan": {
+      "scope": {
+        "site": "civ:surface-v1:28473:-1:0",
+        "seed": 28473,
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "placementSha256": "e5511e1a7f386c5f2c303da3b2d3c46c8d31b2f7b9837df0232d2f36f638c6df",
+      "pavedStageSha256": "69be689266ad8831623e09395bc3861c81752fb638b659579534accde69b57de",
+      "logicalPopulation": 4,
+      "existingLiveEngineActiveLimit": 8,
+      "residents": [
+        {
+          "id": "citizen:mountain-town:28473:-1:0:small-013-east-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "east-bedroom",
+          "bed": [
+            -253,
+            10,
+            244
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            -253.5,
+            10,
+            244.5
+          ],
+          "homeRouteSha256": "177e65105587dd8e3cd3cd3cbb8284c14149ef839d48a3f5a310c87c55f85133"
+        },
+        {
+          "id": "citizen:mountain-town:28473:-1:0:small-013-west-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "west-bedroom",
+          "bed": [
+            -263,
+            10,
+            243
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            -262.5,
+            10,
+            242.5
+          ],
+          "homeRouteSha256": "cf906b33b0b544ce92ab7e039e314d6016b2f1fe7705ae1d1d95c9da5ef880ed"
+        },
+        {
+          "id": "citizen:mountain-town:28473:-1:0:small-016-east-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "east-bedroom",
+          "bed": [
+            -318,
+            19,
+            304
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            -317.5,
+            19,
+            303.5
+          ],
+          "homeRouteSha256": "dcdc5fd96f8f2917f065347e335503021d8de4d228c5c3c8f8ff4b94728cd1c8"
+        },
+        {
+          "id": "citizen:mountain-town:28473:-1:0:small-016-west-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "west-bedroom",
+          "bed": [
+            -318,
+            19,
+            289
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            -317.5,
+            19,
+            288.5
+          ],
+          "homeRouteSha256": "126d861d5647006630f4c8071aad58ba7aad8bf9815e6ec5def3015e3b5a83ab"
+        }
+      ]
+    }
+  },
+  "west": {
+    "rehearsal": {
+      "scope": {
+        "site": "civ:surface-v1:-757:1:-1",
+        "seed": -757,
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "placementSha256": "943765877c1dcf301bf86fa818fae480d516b2cdcdb1cf6212f05a06b4b12cf3",
+      "pavedStageSha256": "a7e84a4d14edb188095eee1df315bb53668dccdd1e6b9bb01c4b289802e551a2",
+      "body": {
+        "radius": 0.29,
+        "height": 1.68,
+        "collision": "aabb"
+      },
+      "routes": 4,
+      "passedBothWays": 4,
+      "physicalSections": true,
+      "results": [
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "west-bedroom",
+          "anchor": [
+            1131,
+            11,
+            -253
+          ],
+          "pathSha256": "ba4a4592d9c388f4501f3fc76f7b7b6f72851e24c3c73bf022017012e4212f33",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 33,
+            "ticks": 898,
+            "position": [
+              1149.3979657647906,
+              11,
+              -252.39999418212855
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 33,
+            "ticks": 884,
+            "position": [
+              1131.413582396006,
+              11,
+              -253.49931761961756
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "east-bedroom",
+          "anchor": [
+            1131,
+            11,
+            -238
+          ],
+          "pathSha256": "eac24071bf3918aa67c0cc8a2ea9f75dd79908c7bc50d5bd813bcf19c2d51251",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 42,
+            "ticks": 1052,
+            "position": [
+              1149.4020001244476,
+              11,
+              -252.40038746812854
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 42,
+            "ticks": 1062,
+            "position": [
+              1131.506512163923,
+              11,
+              -238.59461328121847
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "west-bedroom",
+          "anchor": [
+            1244,
+            11,
+            -229
+          ],
+          "pathSha256": "2028de92ea895b4cd69e53808d904c6536c2fb756f6c1882ff8649b24a3403ab",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 47,
+            "ticks": 1216,
+            "position": [
+              1245.6001471459263,
+              11,
+              -255.39619307979603
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 47,
+            "ticks": 1210,
+            "position": [
+              1244.5007032696883,
+              11,
+              -229.58684949041526
+            ],
+            "grounded": true
+          }
+        },
+        {
+          "canonicalId": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "east-bedroom",
+          "anchor": [
+            1254,
+            11,
+            -228
+          ],
+          "pathSha256": "c3f167378d8350cb9c386b20d49dba2bca4a08f3c256f768fc3fff310268ea5f",
+          "homeToDoor": {
+            "ok": true,
+            "reached": 52,
+            "ticks": 1378,
+            "position": [
+              1245.6001471459263,
+              11,
+              -255.39619307979603
+            ],
+            "grounded": true
+          },
+          "doorToHome": {
+            "ok": true,
+            "reached": 52,
+            "ticks": 1376,
+            "position": [
+              1253.4999933757606,
+              11,
+              -227.59405412179024
+            ],
+            "grounded": true
+          }
+        }
+      ]
+    },
+    "residentPlan": {
+      "scope": {
+        "site": "civ:surface-v1:-757:1:-1",
+        "seed": -757,
+        "generator": "mythwrought-world-ascension-v55"
+      },
+      "placementSha256": "943765877c1dcf301bf86fa818fae480d516b2cdcdb1cf6212f05a06b4b12cf3",
+      "pavedStageSha256": "a7e84a4d14edb188095eee1df315bb53668dccdd1e6b9bb01c4b289802e551a2",
+      "logicalPopulation": 4,
+      "existingLiveEngineActiveLimit": 8,
+      "residents": [
+        {
+          "id": "citizen:mountain-town:-757:1:-1:small-013-east-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "east-bedroom",
+          "bed": [
+            1254,
+            11,
+            -228
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            1253.5,
+            11,
+            -227.5
+          ],
+          "homeRouteSha256": "c3f167378d8350cb9c386b20d49dba2bca4a08f3c256f768fc3fff310268ea5f"
+        },
+        {
+          "id": "citizen:mountain-town:-757:1:-1:small-013-west-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:013",
+          "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+          "room": "west-bedroom",
+          "bed": [
+            1244,
+            11,
+            -229
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            1244.5,
+            11,
+            -229.5
+          ],
+          "homeRouteSha256": "2028de92ea895b4cd69e53808d904c6536c2fb756f6c1882ff8649b24a3403ab"
+        },
+        {
+          "id": "citizen:mountain-town:-757:1:-1:small-016-east-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "east-bedroom",
+          "bed": [
+            1131,
+            11,
+            -238
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            1131.5,
+            11,
+            -238.5
+          ],
+          "homeRouteSha256": "eac24071bf3918aa67c0cc8a2ea9f75dd79908c7bc50d5bd813bcf19c2d51251"
+        },
+        {
+          "id": "citizen:mountain-town:-757:1:-1:small-016-west-bedroom",
+          "occupation": "resident",
+          "building": "r1:house:mountain:small:016",
+          "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+          "room": "west-bedroom",
+          "bed": [
+            1131,
+            11,
+            -253
+          ],
+          "bedVariant": "wanderer-quilt",
+          "home": [
+            1131.5,
+            11,
+            -253.5
+          ],
+          "homeRouteSha256": "ba4a4592d9c388f4501f3fc76f7b7b6f72851e24c3c73bf022017012e4212f33"
+        }
+      ]
+    }
+  },
+  "settlementQualified": false,
+  "productionAdmissions": 0
+}

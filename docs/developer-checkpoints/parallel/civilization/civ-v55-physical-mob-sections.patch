@@ -1,0 +1,83 @@
+diff --git a/src/main.mjs b/src/main.mjs
+index 2830383f3..2064ad47a 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -959,8 +959,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+       canvas.dataset.mobWriter='pending';
+       return;
+     }
++    const physicalSections=Boolean(nativeFauna||frontierEncounter)||!nativeDimension&&
++      (world.base?.generationProfile??world.generationProfile)?.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+     const options={
+-      world,seed:world.seed,storage:localStorage,nativeFauna,
++      world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
+       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
+       canonicalRoster:committedMobRoster,
+       protectedCitizens:civCitizens,
+@@ -976,7 +978,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+       }:{}),
+       worldKind:caveSession?'cave':'normal',
+       spawnOnFirstVisit:combinedWorld(),
+-      resident:(cx,cz,section)=>chunks.has(nativeFauna||frontierEncounter?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
++      resident:(cx,cz,section)=>chunks.has(physicalSections?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
+       biomeAt:point=>{
+         // Every genuine deep mined shaft is underground, not just the
+         // separately saved opt-in Cave World profile.
+diff --git a/src/mobs/live-game.mjs b/src/mobs/live-game.mjs
+index 44a77e50b..2a7702d6a 100644
+--- a/src/mobs/live-game.mjs
++++ b/src/mobs/live-game.mjs
+@@ -72,7 +72,7 @@ export function classifyLiveBiome(name,feet,cave){
+
+ export function createLiveMobSession({
+   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
+-  worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
++  worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
+   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
+   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
+   consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
+@@ -138,7 +138,7 @@ export function createLiveMobSession({
+   // The fallback alone is NOT proof of source edit consistency.
+   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
+     throw new TypeError('Invalid live mob source revision authority');
+-  const mobSectionAt=nativeFauna||frontierEncounter?runtimeSectionForY:sectionForY;
++  const mobSectionAt=physicalSections||nativeFauna||frontierEncounter?runtimeSectionForY:sectionForY;
+   const query=createMobHostView(collisionWorld,{
+     sectionAt:mobSectionAt,
+     // The committed snapshot is restored before GPU chunks exist. Validate it
+diff --git a/tests/mob-v55-physical-height.test.mjs b/tests/mob-v55-physical-height.test.mjs
+new file mode 100644
+index 000000000..8fd7f12a1
+--- /dev/null
++++ b/tests/mob-v55-physical-height.test.mjs
+@@ -0,0 +1,30 @@
++import assert from 'node:assert/strict';
++import test from 'node:test';
++import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../src/environment-ground.mjs';
++import { createLiveMobSession } from '../src/mobs/live-game.mjs';
++import { BLOCK } from '../src/voxel.mjs';
++import { runtimeSectionForY } from '../src/world-height.mjs';
++
++test('ordinary v55 residents use the streamed physical section above the legacy surface', () => {
++  const body = { radius: .29, height: 1.68 };
++  const position = [.5, 19, .5];
++  const section = runtimeSectionForY(20);
++  const observed = new Set();
++  assert.ok(section > 0);
++  const world = {
++    seed: 28473,
++    base: { generationProfile: { generator: WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } },
++    get: (_x, y) => y === 18 ? BLOCK.WOOD : BLOCK.AIR,
++  };
++  const live = createLiveMobSession({
++    world, seed: world.seed, physicalSections: true,
++    storage: { getItem: () => null, setItem: () => assert.fail('Read-only fixture was written') },
++    resident: (_x, _z, section) => { observed.add(section); return section === 0 || section === runtimeSectionForY(20); },
++    biomeAt: () => 'mountain', caveAt: () => ({ underground: false }), skyAt: () => ({ light: 1, dayPhase: 'day' }),
++    playerAt: () => position, allowWrites: () => false,
++  });
++  try {
++    assert.equal(live.query.grounded(position, body), true);
++    assert.deepEqual([...observed].sort(), [0, section]);
++  } finally { live.dispose(); }
++});
