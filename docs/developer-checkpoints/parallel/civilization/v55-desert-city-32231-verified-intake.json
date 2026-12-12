@@ -1,0 +1,521 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "cityStageSha256": "f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41",
+  "pavedStageSha256": "a019af298e60f858f1866f49454806ec9ff8774f05c1a2ec068bc86364d91e8c",
+  "exactBuilderNativeVersions": 17,
+  "exactBuilderVisualVersions": 17,
+  "versionsWithArchivedVisuals": 20,
+  "additionalStockCaptures": 3,
+  "archivedCaptures": 102,
+  "cityAdmissions": 0,
+  "buildings": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        2659,
+        8,
+        3287
+      ],
+      "turns": 2,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/medium-dwellings-native.json",
+        "sha256": "8dd5c4d441398fe83efcc3a19475930838f7d2bd650c685194e3e47e5ba89d03",
+        "snapshot": "956ce96c8cad3a518f74d6bf986811fd83cf6736cac1f48541085db258d9afdc"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/clayarch-visuals/manifest.json",
+          "sha256": "f15ff393f46ee33dca5562150f6c858d9691db4662bf5b8ae088cc267304c23b",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "origin": [
+        2755,
+        12,
+        3195
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/desert-and-woodland-dwellings-native.json",
+        "sha256": "88ee7850f00fe48332ab383a2b809476a721ed6435a72f928ab066f5c56de42c",
+        "snapshot": "257d02f45fca1aa9c427d5b856da5bf0d7c39b941791bc2256fef0cefa95cd1b"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/datecourt-visuals/manifest.json",
+          "sha256": "8615fd553a87353491afe3b61eb77b10c51e7ee102aaf7b636a822e55ad048e4",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:015",
+      "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+      "origin": [
+        2631,
+        9,
+        3423
+      ],
+      "turns": 1,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/desert-and-woodland-dwellings-native.json",
+        "sha256": "88ee7850f00fe48332ab383a2b809476a721ed6435a72f928ab066f5c56de42c",
+        "snapshot": "746a69e2c23a4992fac08e52030566b759efa5a9fd396f632c55cc6fcf195af9"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/clayrill-visuals/manifest.json",
+          "sha256": "8e71588d713a9cb35ca67de71dc1f3c3a2ffa264cec862c5bbb250c85139f12d",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "origin": [
+        2551,
+        12,
+        3413
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/desert-and-woodland-large-houses-native.json",
+        "sha256": "e31a29ed8c8ec5f5010bb9f04fa0fedfe8007afea4e11593177e3d090044e4ce",
+        "snapshot": "d9e4642448ee513f916c4bb76421d04d9ddc8f1728c526743d4a591ad2a3040d"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sandvault-visuals/manifest.json",
+          "sha256": "b2906616aa3903ea22cacce5209b86ff50749d648f6cd2cba93a5d7d26a978cc",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:large:013",
+      "sourceVersion": "84804de0a1a0978e241d8e4c8db3a0899211882ad4944092f63e09f3c2b5870d",
+      "origin": [
+        2655,
+        11,
+        3579
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/desert-and-woodland-large-houses-native.json",
+        "sha256": "e31a29ed8c8ec5f5010bb9f04fa0fedfe8007afea4e11593177e3d090044e4ce",
+        "snapshot": "7e3118bd25e64da231e3653d8cddb8e3d5d53ad4b3607a99b691209fb5dc6ae9"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/ochreland-visuals/manifest.json",
+          "sha256": "5f77c5751f74f5bfadc730d55cc377d3c97817ad5f3e1ff37d6320b3065aa7a6",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "origin": [
+        2743,
+        10,
+        3327
+      ],
+      "turns": 3,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/desert-and-woodland-dwellings-native.json",
+        "sha256": "88ee7850f00fe48332ab383a2b809476a721ed6435a72f928ab066f5c56de42c",
+        "snapshot": "e0eedae3fba7bb4b1799cb7c91d06b808c53dedacb6491c5fdcf53687fd5e88d"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sandglass-visuals/manifest.json",
+          "sha256": "541fefac4dbee5b117af9528020e2227d7272e4b84fdddbd1ffaa39124f88580",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "origin": [
+        2675,
+        11,
+        3383
+      ],
+      "turns": 2,
+      "size": "medium",
+      "category": "jeweler",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/regional-jewelers-native.json",
+        "sha256": "2f47151c84633de4b7e06f3b6c571682d8dc25a92a45b7a2eb67b67a8d2d31c1",
+        "snapshot": "789c2b3d3439a7bc418a353acc3be87e652395064a2ee4afb620f41ea1c69fd9"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/ochrefacet-visuals/manifest.json",
+          "sha256": "db1240809f9f9206548fd056115e49f750318736d5fc26f30d78386c3c19ef01",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:019",
+      "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+      "origin": [
+        2543,
+        13,
+        3203
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/desert-and-woodland-dwellings-native.json",
+        "sha256": "88ee7850f00fe48332ab383a2b809476a721ed6435a72f928ab066f5c56de42c",
+        "snapshot": "485c7ee21d07170296ab1993316420b5facd603e91360c547e42b30092482859"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/coppershade-visuals/manifest.json",
+          "sha256": "5ce2ac93be0d19f6824e93535bc3a4be94206046b9c6c7bbefd735af80fe6215",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:05",
+      "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+      "origin": [
+        2673,
+        10,
+        3335
+      ],
+      "turns": 3,
+      "size": "medium",
+      "category": "temple",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/released-temples-native.json",
+        "sha256": "7fae5faefff913423494538d1bd68cdb6b8a8ec463f415a464d688ec727f7a86",
+        "snapshot": "bde4db5ed274bdc600a70c06eed04b57ffc6ea88d4d39b3d4f1ac9984ab4fe3e"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/duskglass-visuals/manifest.json",
+          "sha256": "c578f8bb29fed633d23b9acc3687c7e59ce3762901131dd1413feb84e7e50088",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:greenhouse:desert:medium:001",
+      "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "origin": [
+        2573,
+        11,
+        3115
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "greenhouse",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "..\\..\\..\\..\\Documents\\Codex\\2026-12-11\\wait-until-i-send-you-a\\work\\v55-desert-city-32231-visuals\\greenhouse-desert-medium-001.png",
+        "sha256": "1cb86f64496dc8d42e2588fd17f3c962d19b94d0be6c1045814bde78862fbd3d",
+        "origin": [
+          2573,
+          11,
+          3115
+        ],
+        "turns": 0,
+        "release": "20261212-frontier-updraft-map-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:stable:desert:large:001",
+      "sourceVersion": "eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007",
+      "origin": [
+        2551,
+        9,
+        3295
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "stable",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/last-regional-services-native.json",
+        "sha256": "0ebe0b25c396b81270e98a58a0097d612155e95e12df8388f137c0bf04256fe7",
+        "snapshot": "a6c534d6aa6385afcd8f0c5f96f48c499c8ba8d223a5882eac68e20b471b90e9"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sandhalter-visuals/manifest.json",
+          "sha256": "f064b58dc0c4b93dca1e3190fb9a4879c9edf1ebacd84efede86cad35bbf1fdd",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:tailor:desert:large:03",
+      "sourceVersion": "0ed399b39aeb380e5cd52e238b23cfc087fb28879d9dde78e1a0d1619f510639",
+      "origin": [
+        2607,
+        10,
+        3159
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "tailor",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/regional-tailors-native.json",
+        "sha256": "24694587cdee545b79525301c9c0e9aa47e253d86e933d8a2eda6c936125e231",
+        "snapshot": "f4f06cd0831a7e11a455a380de9ad4a53653e87f8dd93afdd04fc6de5264a432"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sandhem-visuals/manifest.json",
+          "sha256": "473dce6a138538fc9e7692ca7067aa9b3d11685b34f6f1a87f7b39c44b197877",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:tavern:desert:large:002",
+      "sourceVersion": "bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04",
+      "origin": [
+        2779,
+        10,
+        3427
+      ],
+      "turns": 0,
+      "size": "large",
+      "category": "tavern",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/guesthouses-and-taprooms-native.json",
+        "sha256": "5d1cded6e3f356fce497b613ddfffcebcac342c56223b39e7f973368d3842a53",
+        "snapshot": "9164cae3d2b6720b82c3e97e43aa0b50c440f458587174c882df7049816dafe5"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/duneflute-visuals/manifest.json",
+          "sha256": "d783ff389a23543c95111f7966f91380b8af1b5653232b87b66bfaee728be479",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:bookshop:desert:large:03",
+      "sourceVersion": "40b64ff1de62f7367694ce1d67c8e882ae63141bdcbe6beae4ab7de9b799df2c",
+      "origin": [
+        2747,
+        8,
+        3575
+      ],
+      "turns": 2,
+      "size": "large",
+      "category": "bookshop",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/bookshops-and-butchers-native.json",
+        "sha256": "3961d65bb47d0bd669a9fe71ceaed93aee1ed52b22e5beb3b967afcb502051e1",
+        "snapshot": "460c259407f0e3cb4277a909d0477e27c496d3297184f8f2dfaf0829852fadaf"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/duneleaf-visuals/manifest.json",
+          "sha256": "221fdae9cbdea10647fa598b9394fd51b1bf070f4f4b51f5178b515d33f078a3",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:large:001",
+      "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+      "origin": [
+        2807,
+        13,
+        3315
+      ],
+      "turns": 0,
+      "size": "large",
+      "category": "bathhouse",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "..\\..\\..\\..\\Documents\\Codex\\2026-12-11\\wait-until-i-send-you-a\\work\\v55-desert-city-32231-visuals\\bathhouse-desert-large-001.png",
+        "sha256": "ad1a767aae59a0d97df391ce67f47cb9d6e0af8d9c67ef34a4f30013fada490b",
+        "origin": [
+          2807,
+          13,
+          3315
+        ],
+        "turns": 0,
+        "release": "20261212-frontier-updraft-map-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:market-square:desert:large:03",
+      "sourceVersion": "13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2",
+      "origin": [
+        2467,
+        12,
+        3523
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "market-square",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/regional-markets-native.json",
+        "sha256": "596374a83be926a859063a210f39d37f477f0d6bff87f56b606985f5b75ce783",
+        "snapshot": "e7d4f68d2423594dab4b4c929de8b9cf8ab3691a7faffd95e4a12d70db037bef"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sunbarter-visuals/manifest.json",
+          "sha256": "0ad7d3433c1eab9d1ab5d2bba8f0fff10356a756a72321502d279f3b2b25d3c6",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:farm-barn:desert:medium:001",
+      "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+      "origin": [
+        2483,
+        8,
+        3259
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "farm-barn",
+      "builderNative": null,
+      "builderVisuals": [],
+      "stockVisual": {
+        "path": "..\\..\\..\\..\\Documents\\Codex\\2026-12-11\\wait-until-i-send-you-a\\work\\v55-desert-city-32231-visuals\\farm-barn-desert-medium-001.png",
+        "sha256": "668faf9bbde29ef32ba248be506e6cf1f873d3e968ee49d0aff8d21731975e0a",
+        "origin": [
+          2483,
+          8,
+          3259
+        ],
+        "turns": 0,
+        "release": "20261212-frontier-updraft-map-rc1"
+      },
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:010",
+      "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+      "origin": [
+        2695,
+        10,
+        3295
+      ],
+      "turns": 0,
+      "size": "medium",
+      "category": "house",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/medium-dwellings-native.json",
+        "sha256": "8dd5c4d441398fe83efcc3a19475930838f7d2bd650c685194e3e47e5ba89d03",
+        "snapshot": "f5fee174d8004beb1b9ab2099679a324b388e5545b5ad3b52cb074632e4102b5"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sundrift-visuals/manifest.json",
+          "sha256": "71852544b6ab7671b211f54368aea770b8c172a8652fc4b550839649748ddfd4",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:butcher:desert:large:03",
+      "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+      "origin": [
+        2525,
+        10,
+        3593
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "butcher",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/bookshops-and-butchers-native.json",
+        "sha256": "3961d65bb47d0bd669a9fe71ceaed93aee1ed52b22e5beb3b967afcb502051e1",
+        "snapshot": "edd7c7590e0ea758abd847a307a04203231f5aeec43995a40cf12bfcb170f6a9"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/carmineford-visuals/manifest.json",
+          "sha256": "e97669c0181527ab74c957df2bc831f1f2dd60c072bcd3a02c6a520882148a22",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:theater:desert:large:02",
+      "sourceVersion": "99ad8c844665ba8393eedadbbd0b9d7fa64ec0af757f4bc3a2c4f7a6433eb83b",
+      "origin": [
+        2715,
+        13,
+        3527
+      ],
+      "turns": 1,
+      "size": "large",
+      "category": "theater",
+      "builderNative": {
+        "path": "docs/building-pool/unified/qualification/regional-theaters-native.json",
+        "sha256": "9c74b1cbc9afbf6781e53095ac937e5d99bc30eb59f77829be98e9f6f42dfbc9",
+        "snapshot": "76c7aaefe73919f99d26a453fb814292e0be06566322cbfddef887658729dff4"
+      },
+      "builderVisuals": [
+        {
+          "path": "docs/building-pool/unified/qualification/sunfold-visuals/manifest.json",
+          "sha256": "3c74dcb9e1037d300be4dbfa4d163405b5a21d5b191d72ae537de2b7ee1a2e0c",
+          "captures": 6
+        }
+      ],
+      "approvedSettlementClasses": []
+    }
+  ]
+}

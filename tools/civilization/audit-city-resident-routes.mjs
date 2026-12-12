@@ -13,8 +13,10 @@ import { walkResidentRoute } from './resident-route-traversal.mjs';
 const [stagePath, routePath, ...extra] = process.argv.slice(2);
 const streetPath = extra.find(flag => flag.startsWith('--street-routes='))?.slice('--street-routes='.length);
 const village = extra.includes('--village');
-assert.ok(stagePath && routePath && extra.length === Number(Boolean(streetPath)) + Number(village),
-  'Pass the exact settlement bundle and verified home routes. Add --village for a desert village or --street-routes=PATH for tavern links.');
+const allStreets = extra.includes('--all-streets');
+assert.ok(stagePath && routePath && (!allStreets || streetPath) &&
+  extra.length === Number(Boolean(streetPath)) + Number(village) + Number(allStreets),
+  'Pass the exact settlement bundle and verified home routes. Use --village for a desert village and --street-routes=PATH for tavern links. Add --all-streets to walk every link.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -40,8 +42,9 @@ const results = await inspectSavedVillageStage(bundle.paved, world => {
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
   if (street) {
     const roadWalker = { ...species, movement: { ...species.movement, stepHeight: 1.01 } };
-    return street.routes.filter(({ from, to }) =>
-      from.includes(':house:') && to.includes(':tavern:') || to.includes(':house:') && from.includes(':tavern:'))
+    const links = allStreets ? street.routes : street.routes.filter(({ from, to }) =>
+      from.includes(':house:') && to.includes(':tavern:') || to.includes(':house:') && from.includes(':tavern:'));
+    return links
       .map(({ from, to, positions }) => {
         const points = positions.map(([x, feet, z]) => {
           const y = world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID ? pavedRoadPosition(world, x, feet, z).feet : feet;

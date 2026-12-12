@@ -28,8 +28,12 @@ const [builder, stagePath, homePath, streetPath, ...extra] = process.argv.slice(
 const runtimeSource = extra.find(flag => flag.startsWith('--runtime-source='))?.slice('--runtime-source='.length);
 const checkLiveService = extra.includes('--live-service');
 const checkServiceCounter = extra.includes('--service-counter') || checkLiveService;
-assert.ok(builder && stagePath && homePath && streetPath && extra.length === Number(Boolean(runtimeSource)) + Number(checkServiceCounter),
-  'Pass pinned Builder, city bundle, home routes and street approaches. Add --runtime-source=PATH, --service-counter or --live-service.');
+const surveyedFlag = extra.find(flag => flag.startsWith('--surveyed-tavern='));
+const surveyedTavern = surveyedFlag?.slice('--surveyed-tavern='.length);
+assert.ok(builder && stagePath && homePath && streetPath &&
+  (!surveyedFlag || /^r1:tavern:desert:(?:medium|large):\d+$/.test(surveyedTavern) && !runtimeSource && !checkServiceCounter) &&
+  extra.length === Number(Boolean(runtimeSource)) + Number(checkServiceCounter) + Number(Boolean(surveyedFlag)),
+  'Pass pinned Builder, city bundle, home routes and street approaches. Add --runtime-source=PATH, --service-counter or --live-service for Saffroncup, or --surveyed-tavern=ID for an original tavern in an unsigned city.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -52,11 +56,29 @@ const reference = villagePlacementReceiptReference(scope, placementSha256);
 const placementReceipt = { claim: scope.site, revision: 1, request: { source: 'civ:placement', evidence: reference },
   outcome: JSON.stringify({ reference, placements: stage.plots }) };
 const work = readSaffroncupWorkday(placementReceipt);
-assert.ok(work, 'Expected the exact original Saffroncup placement');
+assert.ok(surveyedTavern || work, 'Expected the exact original Saffroncup placement');
 
-const houseId = 'r1:house:desert:large:014', tavernId = 'r1:tavern:desert:medium:001';
-const house = homes.homes.find(({ canonicalId }) => canonicalId === houseId);
-const bed = house?.beds.find(({ room }) => room === 'west-bedroom');
+const tavernId = surveyedTavern ?? 'r1:tavern:desert:medium:001';
+const pathToTavern = new Map([[tavernId, []]]);
+if (surveyedTavern) {
+  const queue = [tavernId];
+  for (const current of queue) {
+    for (const { from, to, positions } of streets.routes) {
+      const next = from === current ? to : to === current ? from : null;
+      if (!next || pathToTavern.has(next)) continue;
+      const towardTavern = to === current ? positions : positions.toReversed();
+      pathToTavern.set(next, [towardTavern, ...pathToTavern.get(current)]);
+      queue.push(next);
+    }
+  }
+}
+const house = surveyedTavern ?
+  [...homes.homes].filter(home => home.beds.length && pathToTavern.has(home.canonicalId))
+    .sort((a, b) => pathToTavern.get(a.canonicalId).flat().length - pathToTavern.get(b.canonicalId).flat().length)[0] :
+  homes.homes.find(({ canonicalId }) => canonicalId === 'r1:house:desert:large:014');
+assert.ok(house, 'Expected an authored residence connected to the tavern');
+const houseId = house.canonicalId;
+const bed = surveyedTavern ? house.beds[0] : house.beds.find(({ room }) => room === 'west-bedroom');
 const housePlot = stage.plots.find(({ canonicalId }) => canonicalId === houseId);
 const tavernPlot = stage.plots.find(({ canonicalId }) => canonicalId === tavernId);
 assert.equal(house?.sourceVersion, housePlot?.sourceVersion);
@@ -65,13 +87,19 @@ const houseApproach = streets.approaches.find(({ canonicalId }) => canonicalId =
 const tavernApproach = streets.approaches.find(({ canonicalId }) => canonicalId === tavernId);
 assert.equal(houseApproach?.sourceVersion, housePlot.sourceVersion);
 assert.equal(tavernApproach?.sourceVersion, tavernPlot.sourceVersion);
-const street = streets.routes.find(({ from, to }) => from === houseId && to === tavernId);
-assert.ok(street);
+const directStreet = streets.routes.find(({ from, to }) => from === houseId && to === tavernId);
+const streetsToTavern = surveyedTavern ? pathToTavern.get(houseId) : [directStreet?.positions];
+assert.ok(streetsToTavern?.length && streetsToTavern.every(Boolean));
+const streetPositions = streetsToTavern.flatMap((positions, index) => {
+  if (!index) return positions;
+  assert.deepEqual(streetsToTavern[index - 1].at(-1), positions[0]);
+  return positions.slice(1);
+});
 const tavern = await inherited.inspectBlueprint(tavernId, tavernPlot.sourceVersion);
 assert.equal(sha(JSON.stringify(tavern)), tavernPlot.sourceVersion);
 const tavernPositions = housePositions({ original: tavern }, { ...tavernPlot, entrances: [tavernApproach.entrance] });
 const ledger = tavern.placements.find(({ room, asset, variant }) =>
-  room === 'taproom' && asset === 'pack5:086' && variant === 'ledger-service');
+  (surveyedTavern || room === 'taproom') && asset === 'pack5:086' && variant === 'ledger-service');
 assert.equal(ledger?.orientation, 'north');
 const [lx, ly, lz] = ledger.at;
 // The ledger geometry exposes the vendor side at -Z and the public fascia at +Z.
@@ -111,7 +139,7 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
   }
   const home = bed.route.waypoints.toReversed();
   const outsideHome = approach(houseApproach, home.at(-1));
-  const paved = street.positions.map(surface);
+  const paved = streetPositions.map(surface);
   const outsideTavern = approach(tavernApproach, indoor.waypoints[0]).reverse();
   const route = [...home, ...outsideHome, ...paved, ...outsideTavern, ...indoor.waypoints];
   const outbound = walkResidentRoute(query, route, scope.seed, actor);
@@ -245,4 +273,5 @@ if (runtimeSource) {
   await writeFile(runtimeSource, source, { flag: 'wx' });
 }
 console.log(JSON.stringify({ scope, placementSha256, pavedStageSha256, houseId, room: bed.room, tavernId,
-  residentBody: actor.body, stepHeight: actor.movement.stepHeight, ...result }, null, 2));
+  residentBody: actor.body, stepHeight: actor.movement.stepHeight,
+  ...(surveyedTavern ? { connectedStreetLinks: streetsToTavern.length, productionAdmitted: false } : {}), ...result }, null, 2));

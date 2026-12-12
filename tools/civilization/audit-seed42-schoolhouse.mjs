@@ -16,9 +16,15 @@ import { prepareOriginalInstitution, verifyOriginalInstitution } from './origina
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntrance, replayVillageExtension } from './village-plot-replay.mjs';
 
-const [builder, directory, cityStage, output, ...extra] = process.argv.slice(2);
-assert.ok(builder && directory && cityStage && !extra.length,
-  'Pass the pinned Builder checkout, bounded schoolhouse artifact directory, exact city stage and optional output path.');
+const [builder, directory, cityStage, ...args] = process.argv.slice(2);
+const nativeFlag = args.find(arg => arg.startsWith('--native-report='));
+const idFlag = args.find(arg => arg.startsWith('--institution='));
+const [output, ...extra] = args.filter(arg => arg !== nativeFlag && arg !== idFlag);
+const nativeReport = nativeFlag?.slice('--native-report='.length);
+const id = idFlag?.slice('--institution='.length) ?? 'r4:schoolhouse:desert:medium:01';
+assert.ok(builder && directory && cityStage && !extra.length && (!nativeFlag || nativeReport) &&
+  (!idFlag || nativeReport && /^r4:[a-z-]+:desert:(?:medium|large):\d+$/.test(id)) && (directory !== '-' || nativeReport),
+  'Pass the pinned Builder, bounded institution directory or -, exact city stage and optional output. Use --native-report=PATH for a new city and --institution=ID for an original Desert institution.');
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -27,13 +33,16 @@ const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildin
   { validateBlueprint }, manifest, { paved: record }, city] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'), load('src/building-pool/roadmap-4b/schema.mjs'),
-  read(resolve(directory, 'manifest.json')), read(cityStage), read(new URL('v323-seed42-twenty-building-city-native.json', archive)),
+  directory === '-' ? null : read(resolve(directory, 'manifest.json')), read(cityStage),
+  read(nativeReport ?? new URL('v323-seed42-twenty-building-city-native.json', archive)),
 ]);
-const id = 'r4:schoolhouse:desert:medium:01', meta = inherited.get(id);
+const meta = inherited.get(id);
+assert.equal(meta.biome, 'desert');
 const source = eager.find(row => row.canonicalId === id);
-const loadBounded = createBoundedBuildingSource(manifest, { expectedBuilderHead: builderHead,
+const loadBounded = manifest && createBoundedBuildingSource(manifest, { expectedBuilderHead: builderHead,
   readBytes: path => readFile(resolve(directory, path)) });
-const blueprint = await loadBounded({ ...source, sourceSelection: 'bounded' });
+const blueprint = loadBounded ? await loadBounded({ ...source, sourceSelection: 'bounded' }) :
+  await inherited.inspectBlueprint(id, meta.sourceVersion);
 assert.equal(sha(JSON.stringify(blueprint)), meta.sourceVersion);
 validateBlueprint(blueprint);
 assert.equal(await inherited.loadBlueprint(id, { settlement: 'city', version: meta.sourceVersion }), null);
@@ -43,7 +52,8 @@ const { stage } = openVillagePlacementStage(record, scope);
 assert.equal(sha(JSON.stringify(stage.staged)), city.pavedSaveSha256);
 const world = await inspectSavedVillageStage(record, world => world);
 const natural = new Pack2LiveWorld(new FourRegionWorld(scope.seed, fourRegionProfile(scope.seed, scope.generator)));
-const site = discoverSettlementSite(natural, -9, -10);
+const [, , , regionX, regionZ] = scope.site.split(':').map(Number);
+const site = discoverSettlementSite(natural, regionX, regionZ);
 assert.deepEqual(site, city.site);
 assert.ok(site?.id === scope.site && site.classification === 'city');
 
@@ -61,8 +71,8 @@ const footprints = stage.plots.map(({ canonicalId, origin: [x, , z], turns }) =>
 });
 const [cx, , cz] = site.center;
 const size = 640, edge = size + 1;
-const minX = Math.max(-9 * 768, Math.min(cx - size / 2, -8 * 768 - size));
-const minZ = Math.max(-10 * 768, Math.min(cz - size / 2, -9 * 768 - size));
+const minX = Math.max(regionX * 768, Math.min(cx - size / 2, (regionX + 1) * 768 - size));
+const minZ = Math.max(regionZ * 768, Math.min(cz - size / 2, (regionZ + 1) * 768 - size));
 const outside = (x, z) => x < minX || x >= minX + size || z < minZ || z >= minZ + size;
 const reserved = (x, z) => outside(x, z) || occupied.has(key(x, z)) || footprints.some(overlaps => overlaps(x, z));
 const heights = new Int16Array(size * size), terrainMaterials = new Uint16Array(heights.length);
@@ -157,7 +167,8 @@ let fixture;
 const replay = replayVillageExtension({ sourceFixture: { record }, expectedSourceSha256: city.native.paved.stageSha256,
   seed: scope.seed, site, additions: [{ blueprint, contract, candidate, reserved, links: [{ route: link }] }],
   planBuildingPlacement, buildHearthsDoorSuccessor: () => overlay, hearthsDoorCrossing, preparePlot: prepareCityServicePlacement,
-  extension: 'seed42-schoolhouse', measureStage: true, captureStage: stage => { fixture = stage; } });
+  extension: nativeReport ? meta.category + '-' + id.split(':').at(-1) : 'seed42-schoolhouse',
+  measureStage: true, captureStage: stage => { fixture = stage; } });
 assert.equal(replay.schema, 1);
 assert.equal(replay.priorConstructionRetained, true);
 assert.deepEqual(world.save(), base);

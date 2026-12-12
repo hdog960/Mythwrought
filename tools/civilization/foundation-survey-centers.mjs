@@ -2,7 +2,7 @@ import { readSettlementBearingColumn, settlementBiomeAt } from '../../src/civili
 
 // Shortlist contact areas. The placement planner still reads every bearing and clearance cell.
 export function rankFoundationCenters(world, site, contract, plotSamples = new Map(), {
-  reach = site.radius * 5, isReserved = () => false, separation = 0,
+  reach = site.radius * 5, isReserved = () => false, separation = 0, limit = 8,
 } = {}) {
   const [width, , depth] = contract.dimensions;
   const [cx, cy, cz] = site.center;
@@ -46,7 +46,7 @@ export function rankFoundationCenters(world, site, contract, plotSamples = new M
   const centers = [];
   for (const { center } of ranked.sort((a, b) => a.relief - b.relief || a.distance - b.distance)) {
     if (centers.every(([x, , z]) => Math.abs(x - center[0]) + Math.abs(z - center[2]) >= separation)) centers.push(center);
-    if (centers.length === 8) break;
+    if (centers.length === limit) break;
   }
   return centers;
 }

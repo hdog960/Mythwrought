@@ -319,6 +319,8 @@ assert.ok(!surveyedGeneratedVillage || surveyedEvidencePath, 'A generated villag
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(surveyedEvidencePath ??
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', surveyedEvidenceName), 'utf8')) : null;
 const surveyedGeneratedSnow = surveyedNaturalSnow && isGeneratedDungeonGenerator(surveyedEvidence.scope.generator);
+const surveyedV55City = surveyedNaturalCity && surveyedEvidencePath &&
+  surveyedEvidence.scope.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
 const standaloneSnow = surveyedGeneratedSnow && surveyedEvidence.scope.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR &&
   !surveyedEvidence.predecessor;
 assert.equal(Boolean(surveyedPredecessorPath), Boolean(surveyedGeneratedSnow && !standaloneSnow),
@@ -358,12 +360,24 @@ assert.ok(!saffroncupGuard || surveyedNaturalDesertCity && placementIdentities &
 assert.ok(!surveyedProtectedOasis || placementIdentities, 'The protected oasis requires typed placement identities.');
 assert.ok(!signedSnowOwnerEdits || westernSnowStreets && !signedSnowStable && placementIdentities,
   'Signed Snow owner edits require the full typed western district.');
-const schoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
-assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities,
-  'The original Schoolhouse requires the typed seed 42 city');
+const seed42SchoolhousePath = process.argv.find(arg => arg.startsWith('--seed42-schoolhouse='))?.slice('--seed42-schoolhouse='.length);
+const nativeSchoolhousePath = process.argv.find(arg => arg.startsWith('--native-schoolhouse='))?.slice('--native-schoolhouse='.length);
+const nativeSchoolhouseEvidencePath = process.argv.find(arg => arg.startsWith('--native-schoolhouse-evidence='))?.slice('--native-schoolhouse-evidence='.length);
+const schoolhousePath = nativeSchoolhousePath ?? seed42SchoolhousePath;
+assert.equal(Boolean(nativeSchoolhousePath), Boolean(nativeSchoolhouseEvidencePath));
+assert.ok(!schoolhousePath || surveyedNaturalDesertCity && placementIdentities &&
+  (nativeSchoolhousePath ? surveyedV55City && !seed42SchoolhousePath : !surveyedV55City),
+  'Use the exact typed Desert city and matching Schoolhouse stage and evidence.');
 const schoolhouse = schoolhousePath ? JSON.parse(await readFile(schoolhousePath, 'utf8')) : null;
-const schoolhouseEvidence = schoolhouse ? JSON.parse(await readFile(resolve(root,
+const schoolhouseEvidence = schoolhouse ? JSON.parse(await readFile(nativeSchoolhouseEvidencePath ?? resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v323-seed42-schoolhouse-native.json'), 'utf8')) : null;
+const schoolhouseExtension = nativeSchoolhousePath ? 'schoolhouse-' + schoolhouseEvidence.id.split(':').at(-1) : 'seed42-schoolhouse';
+if (nativeSchoolhousePath) {
+  assert.equal(schoolhouseEvidence.builderHead, surveyedEvidence.builderHead);
+  assert.match(schoolhouseEvidence.id, /^r4:schoolhouse:desert:(?:medium|large):\d+$/);
+  assert.deepEqual(schoolhouseEvidence.scope, surveyedEvidence.scope);
+  assert.equal(schoolhouseEvidence.productionAdmitted, false);
+}
 const seed42CityVisuals = process.argv.find(arg => arg.startsWith('--seed42-city-visuals='))?.slice('--seed42-city-visuals='.length);
 const nativeCityVisuals = process.argv.find(arg => arg.startsWith('--city-native-visuals='))?.slice('--city-native-visuals='.length);
 const nativeCityIntake = process.argv.find(arg => arg.startsWith('--city-native-intake='))?.slice('--city-native-intake='.length);
@@ -632,7 +646,7 @@ const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
-if (surveyedGeneratedVillage || surveyedGeneratedSnow) {
+if (surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedV55City) {
   assert.ok(isGeneratedDungeonGenerator(identity.generator));
   assert.deepEqual(identity, surveyedEvidence.scope);
 } else if (nativeHouse) {
@@ -1748,24 +1762,34 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || nativeHouse || naturalTownEvidencePath ?
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedV55City || nativeHouse || naturalTownEvidencePath ?
       WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
   const openApp = async (route = app) => {
     const page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
-    await page.goto(route, { waitUntil: 'domcontentloaded', ...(surveyedTouch ? { timeout: 90000 } : {}) });
+    await page.goto(route, { waitUntil: 'domcontentloaded', ...(surveyedTouch || surveyedV55City ? { timeout: 90000 } : {}) });
     return page;
   };
-  const expectHost = (page, status) => page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status,
-    status, { timeout: 60000 });
+  async function expectHost(page, status) {
+    if (!surveyedV55City) {
+      await page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status, status, { timeout: 60000 });
+      return;
+    }
+    try {
+      await page.waitForFunction(status => document.querySelector('#scene').dataset.civHost === status, status, { timeout: 110000 });
+    } catch (error) {
+      const observed = await page.locator('#scene').getAttribute('data-civ-host', { timeout: 5000 });
+      throw new Error('Expected Civilization host state ' + status + ', observed ' + observed, { cause: error });
+    }
+  }
   if (temperateJewelerArg) {
     const unstaged = await setup.evaluate(() => window.fixture.commitPrimary());
     assert.deepEqual(unstaged, { ok: false, state: 'unmatched-stage' });
   }
   let first, primaryReceipt;
-  if (generatedRecovery || snowFocused || nativeCityVisuals || desertCityResident || desertCityCinnabarQuest) {
+  if (generatedRecovery || snowFocused || nativeCityVisuals || surveyedV55City || desertCityResident || desertCityCinnabarQuest) {
     const pending = await state();
     assert.ok(pending.witness && !pending.physicalRecovered);
     if (generatedRecovery) {
@@ -1859,10 +1883,11 @@ try {
     assert.equal(await setup.evaluate(args => window.fixture.stageFollowing(...args), [record, previous]), 'journal-recoverable');
     const finalSnowStage = snowDistrictStreets?.records.at(-1) ?? rimeglass?.record ?? avalancheHospital?.record ?? snowHouseRoad;
     const finalNorthernStage = signedSnowStages.at(-1)?.record;
-    if (snowFocused || (nativeCityVisuals || desertCityResident || desertCityCinnabarQuest) && record === surveyedVillage.paved ||
+    if (snowFocused || (nativeCityVisuals || surveyedV55City || desertCityResident || desertCityCinnabarQuest) && record === surveyedVillage.paved ||
         finalSnowStage && record !== finalSnowStage || finalNorthernStage && record !== finalNorthernStage ||
         (duneclaspGates || schoolhouse || surveyedNaturalTemperateCity) && record === surveyedVillage.paved ||
-        duneclaspTrade && record === duneclaspGates.record || seed42CityVisuals && record === schoolhouse.record) {
+        duneclaspTrade && record === duneclaspGates.record ||
+        (seed42CityVisuals || nativeSchoolhousePath) && record === schoolhouse.record) {
       assert.deepEqual(await setup.evaluate(() => window.fixture.repairSecondary()),
         { ok: true, state: 'staged', repaired: true });
     } else {
@@ -2030,12 +2055,12 @@ try {
     assert.ok(committed.ok && !committed.replayed, JSON.stringify(committed));
     assert.equal(committed.receipt.revision, 3);
     const { stage } = openVillagePlacementStage(schoolhouse.record, identity);
-    const reference = villagePlacementReceiptReference(identity, digest, 'extension', 'seed42-schoolhouse');
+    const reference = villagePlacementReceiptReference(identity, digest, 'extension', schoolhouseExtension);
     assert.deepEqual(JSON.parse(committed.receipt.outcome), { reference, placements: [...recordedPlacements, {
       canonicalId: schoolhouseEvidence.id, sourceVersion: schoolhouseEvidence.sourceVersion,
       origin: schoolhouseEvidence.origin, turns: schoolhouseEvidence.turns,
     }] });
-    assert.equal(stage.extension, 'seed42-schoolhouse');
+    assert.equal(stage.extension, schoolhouseExtension);
     schoolhouseReceipt = committed.receipt;
   }
   let duneclaspGatesReceipt;
@@ -4221,7 +4246,7 @@ try {
     let expectedSave = snowSave ? createHash('sha256').update(JSON.stringify(snowSave)).digest('hex') :
       schoolhouseEvidence?.saveSha256 ?? surveyedEvidence.pavedSaveSha256;
     assert.equal(await hashSave(), expectedSave);
-    await first.close();
+    await first?.close();
     const active = await openApp();
     await expectHost(active, 'active');
     const entrances = signedSnowOwnerEdits || saffroncupGuard ? [] : focusedSnowProposals.length ?

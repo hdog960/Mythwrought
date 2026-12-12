@@ -76,6 +76,12 @@ For the offline run, add the following existing and new source paths to the rece
 
 Use a distinct local release and cache prefix version in the receiving checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and repeat with `--check` there. In the Civilization checkout, repeat the Chromium command above with `--offline`. It installs the original worker, disconnects the origin before world creation, and verifies that the same worker serves the cold reload. Add `--services` to visit the Sunshale court and Redwash counter and verify both native workdays through a second cold reopen. Physical-device and canonical release qualification remain with UNI.
 
+## CIV-UNI-7 Creature movement on original cobbles
+
+The v55 Desert city has a player-walkable network of 19 original links. The same cold collision world passed two of those links in both directions using the existing creature controller. Twenty blocked directions reproduced a nearby fit between the owner’s 0.05-block step samples. One native transition allows supported rises of 0.010–0.044 blocks with the same creature body. The original sample sequence skips that interval. Existing world collision and grounded checks reproduce the difference without changing terrain or the actor owner. [Exact street failures](v55-desert-city-32231-all-street-actor-routes.json) · [Collision diagnosis](v55-desert-city-32231-actor-step-diagnostic.json)
+
+UNI owns the shared movement solver. Verify the step search against the attached world, preserving the configured maximum rise, collision sweep and grounded requirement. Then rerun all 19 street links, the Duneflute commute, and the existing actor route suite on the same paved stage. [Exact city stage](v55-desert-city-32231-native-stage.json.gz) · [Original street positions](v55-desert-city-32231-streets.json.gz) · [Duneflute commute](v55-desert-city-32231-original-tavern-commute.json)
+
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
@@ -88,6 +94,7 @@ The partial native Desert town network on seed −1247 has both original Redwash
 node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-identity.test.mjs tests/civ-village-connection.test.mjs tests/civ-site-survey.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-plot-surface-kind.test.mjs
 node tools/civilization/audit-reviewed-builder-coverage.mjs BUILDER_CHECKOUT
 node tools/civilization/audit-settlement-catalog-offer.mjs BUILDER_CHECKOUT
+node tools/civilization/audit-city-actor-step.mjs CITY_STAGE ACTOR_STREET_REPORT
 node tools/civilization/audit-village-plot.mjs BUILDER_CHECKOUT --v55-seed=27206 --building=r1:house:desert:small:015 --rank-native-plots --replay --stage=HOUSE_STAGE
 node tools/civilization/audit-site-distribution.mjs --current-alpha
 node tools/civilization/audit-site-distribution.mjs --current-alpha --seed=-757
