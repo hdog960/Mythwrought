@@ -4,7 +4,7 @@ import {traverseRetainedDescent} from '../src/living-underworld/retained-switchb
 import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connectors.mjs';
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
 import {WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
@@ -23,6 +23,8 @@ test('surveyed seed -757 mounts the native gateway and stable rod pair without r
   const oldProfile=fourRegionProfile(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR);
   const ordinary=new FourRegionWorld(seed,oldProfile);
   const base=new FourRegionWorld(seed,profile),world=new Pack2LiveWorld(base);
+  const reviewed=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR));
+  const reviewedWorld=new Pack2LiveWorld(reviewed);
   const site=base.aetherwildsGatewaySite;
   assert.equal(site.id,'aw:gateway:v2:-757:96:-28:155');
   assert.equal(site.artifactEligible,true);
@@ -30,10 +32,16 @@ test('surveyed seed -757 mounts the native gateway and stable rod pair without r
   assert.deepEqual(base.lowestUnderworldLanding,ordinary.lowestUnderworldLanding);
   assert.deepEqual(base.generatedDungeonSite,ordinary.generatedDungeonSite);
   assert.deepEqual(base.save().edits,[]);
+  assert.deepEqual(reviewed.aetherwildsGatewaySite,site);
+  assert.deepEqual(reviewed.lowestUnderworldLanding,ordinary.lowestUnderworldLanding);
+  assert.deepEqual(reviewed.generatedDungeonSite,ordinary.generatedDungeonSite);
+  assert.deepEqual(reviewed.save().edits,[]);
 
   for(const {x,y,z,material} of gatewayBlueprint().cells){
     const cell=[site.origin.x+x,site.origin.y+y,site.origin.z+z];
-    assert.equal(base.aetherwildsGatewayMaterial(world.get(...cell))?.symbol,'aw:'+material);
+    const original=world.get(...cell),current=reviewedWorld.get(...cell);
+    assert.equal(base.aetherwildsGatewayMaterial(original)?.symbol,'aw:'+material);
+    assert.equal(current,original);
   }
   const blueprint=gatewayBlueprint();
   const materials=[...new Set(blueprint.cells.map(cell=>'aw:'+cell.material))]

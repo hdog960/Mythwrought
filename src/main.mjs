@@ -332,6 +332,8 @@ function newWorldGeneratorFor(seed){
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
   const outerVerdant=regionalAetherwildsGateway('outer-verdant-gateway');
   if(frontier===null&&outerVerdant.seed===seed)return outerVerdant.generator;
+  if(frontier===null&&seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&
+     !launchOptions.has('aetherwilds-qualification'))return WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
   if(frontier===null&&reviewedBrassfanCatalog(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;

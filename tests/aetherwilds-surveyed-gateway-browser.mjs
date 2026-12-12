@@ -9,7 +9,8 @@ import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWI
   WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR,WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -20,7 +21,8 @@ import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/
 const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
-const withPrismAndMire=process.argv.includes('--prism-and-mire');
+const plainPreview=process.argv.includes('--plain-preview');
+const withPrismAndMire=plainPreview||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
 const withRegionalWildlife=withPrismAndMire||withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
@@ -88,6 +90,50 @@ const waitForWorld=async()=>{
   await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
   await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:180000});
 };
+
+async function verifyExistingSameSeed(origin){
+  const previousGenerator=WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const existing=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
+  try{
+    const historicalPage=await existing.newPage();
+    historicalPage.on('pageerror',error=>report.errors.push(error.message));
+    const icon=new URL('assets/icon.svg',origin).href;
+    await historicalPage.goto(icon,{waitUntil:'domcontentloaded'});
+    assert.equal(await historicalPage.evaluate(()=>document.documentElement.localName),'svg');
+    const fixture=await historicalPage.evaluate(async ({root,seed,generator})=>{
+      const [{createMountainV8IsolatedWorld},{saveM2World},{mountainV8Storage,setMountainV8Active,V8_STORAGE_PREFIX},
+        {BIOME_PROFILE_SUFFIX},{worldSlotKey,SELECTED_SEED_KEY},{BLOCK}]=await Promise.all([
+        import(root+'src/manual-biomes/mountain-v8-new-world-admission.mjs'),
+        import(root+'src/manual-biomes/m2-runtime-bridge.mjs'),
+        import(root+'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+        import(root+'src/manual-biomes/profile-storage.mjs'),import(root+'src/seeds.mjs'),import(root+'src/voxel.mjs'),
+      ]);
+      const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator,storage:localStorage});
+      const storage=mountainV8Storage(localStorage),edit=[42,240,-42,BLOCK.STONE];
+      if(!world.set(...edit)||!saveM2World(storage,world,{select:false}).ok)throw Error('Could not stage the existing v48 save');
+      storage.setItem(SELECTED_SEED_KEY,String(seed));
+      setMountainV8Active(localStorage,true);
+      const key=V8_STORAGE_PREFIX+worldSlotKey(seed),keys=[key,key+BIOME_PROFILE_SUFFIX];
+      return {keys,bytes:keys.map(key=>localStorage.getItem(key)),edit};
+    },{root:origin,seed,generator:previousGenerator});
+    assert.ok(fixture.bytes.every(Boolean));
+    const check=async()=>{
+      await historicalPage.waitForFunction(({expected,seed})=>
+        window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected&&
+        window.__mythwroughtTest?.m5ObservedPose()?.seed===seed&&document.querySelector('#scene')?.dataset.mobWriter==='active',
+      {expected:previousGenerator,seed},{timeout:180000,polling:120});
+      assert.deepEqual(await historicalPage.evaluate(keys=>keys.map(key=>localStorage.getItem(key)),fixture.keys),fixture.bytes);
+    };
+    await historicalPage.goto(origin+'?alpha-preview',{waitUntil:'domcontentloaded',timeout:180000});
+    await check();
+    await historicalPage.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
+    await existing.setOffline(true);
+    assert.ok((await historicalPage.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await check();
+    report.existingSameSeed={generator:previousGenerator,edit:fixture.edit,exactSaveAndProfileOffline:true};
+  }finally{await existing.close();}
+}
+
 const approach=async()=>{
   await menu();
   await page.evaluate(()=>{
@@ -1030,8 +1076,10 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withPrismAndMire||floraCohort?'prism-and-mire':wildlifeRegion?wildlifeRegion+'-wildlife':
-    withRegionalWildlife?'regional-wildlife':withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'),
+  const qualification=withPrismAndMire||floraCohort?'prism-and-mire':wildlifeRegion?wildlifeRegion+'-wildlife':
+    withRegionalWildlife?'regional-wildlife':withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed';
+  const entry=plainPreview?'?alpha-preview':'?alpha-preview&aetherwilds-qualification='+qualification;
+  await page.goto(origin+entry,
     {waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
@@ -1039,6 +1087,8 @@ try{
   await page.locator('#switchWorld').tap();
   await waitForWorld();
   await wait(()=>Boolean(navigator.serviceWorker.controller));
+  if(plainPreview)assert.equal(new URL(page.url()).search,entry);
+  report.entry=entry;
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
 
@@ -1075,6 +1125,7 @@ try{
   await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
   assert.equal(await readReceipt(),saved);
   if(floraCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(plainPreview){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];
