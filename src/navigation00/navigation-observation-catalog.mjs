@@ -1,6 +1,7 @@
 import {frontierFormationMapName} from '../veilreach-expansion/frontier-formations.mjs';
 import {frontierMajorLandmarkMapName} from '../veilreach-expansion/frontier-major-landmarks.mjs';
 
+import {frontierDungeonMapName} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {frontierCavernName} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
 
 // Persistent, bounded observations; painting never invokes world generation.
@@ -78,7 +79,7 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    marks.set(p.id,landmarkData(p));dirty=true;return true;
   },
   visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,
-   label:p.label??(legacyLandmark(p)?namedNaturalLandmarks.get(p.id)??frontierFormationMapName(p.id)??frontierMajorLandmarkMapName(p.id)??frontierCavernName(p.id):undefined)??landmarkTitles[p.kind]}));},
+   label:p.label??(legacyLandmark(p)?namedNaturalLandmarks.get(p.id)??frontierFormationMapName(p.id)??frontierMajorLandmarkMapName(p.id)??frontierCavernName(p.id)??frontierDungeonMapName(p.id):undefined)??landmarkTitles[p.kind]}));},
   flush(){
    if(readOnly)return false;
    if(!dirty)return true;

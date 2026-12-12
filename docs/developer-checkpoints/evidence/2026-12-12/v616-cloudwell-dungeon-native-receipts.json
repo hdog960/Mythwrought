@@ -1,0 +1,230 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v90-cloudwell-sounding-vault",
+  "doorStand": [
+    561,
+    144,
+    596
+  ],
+  "locked": true,
+  "unloaded": true,
+  "physicallyOpen": true,
+  "duplicate": true,
+  "restored": true,
+  "withdrawn": true,
+  "projected": 18,
+  "rune": [
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-2",
+      "progress": {
+        "id": "puzzle:resonance-table",
+        "step": 1,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 1
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-0",
+      "progress": {
+        "id": "puzzle:resonance-table",
+        "step": 2,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 2
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-progress",
+      "station": "station-3",
+      "progress": {
+        "id": "puzzle:resonance-table",
+        "step": 3,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": false,
+        "revision": 3
+      }
+    },
+    {
+      "kind": "dungeon-puzzle-solved",
+      "station": "station-1",
+      "progress": {
+        "id": "puzzle:resonance-table",
+        "step": 4,
+        "dials": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "solved": true,
+        "revision": 4
+      }
+    }
+  ],
+  "opened": {
+    "kind": "dungeon-concealed-door-revealed",
+    "edgeId": "fifth-sounding",
+    "remove": [
+      [
+        560,
+        144,
+        595
+      ],
+      [
+        560,
+        145,
+        595
+      ],
+      [
+        560,
+        146,
+        595
+      ],
+      [
+        560,
+        144,
+        596
+      ],
+      [
+        560,
+        145,
+        596
+      ],
+      [
+        560,
+        146,
+        596
+      ],
+      [
+        560,
+        144,
+        597
+      ],
+      [
+        560,
+        145,
+        597
+      ],
+      [
+        560,
+        146,
+        597
+      ]
+    ],
+    "layoutDigest": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1"
+  },
+  "reward": {
+    "kind": "dungeon-reward-taken",
+    "room": "fifth-sounding",
+    "awards": [
+      {
+        "itemId": "veilreach:artifact:cloudwell-resonator",
+        "quantity": 1
+      }
+    ]
+  },
+  "aggregate": {
+    "version": 1,
+    "scope": "[\"world:27206\",\"mythwrought-world-ascension-v90-cloudwell-sounding-vault\",\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1\"]",
+    "revision": 6,
+    "state": "{\"progress\":{\"id\":\"puzzle:resonance-table\",\"step\":4,\"dials\":[0,0,0,0],\"solved\":true,\"revision\":4},\"openDoors\":[\"fifth-sounding\"],\"inventory\":{\"revision\":1,\"stock\":{\"veilreach:artifact:cloudwell-resonator\":1},\"capacity\":{\"veilreach:artifact:cloudwell-resonator\":1},\"claimed\":[\"veilreach:cloudwell-sounding-vault:fifth-sounding\"]}}",
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+          "attemptId": "puzzle:resonance-table/1",
+          "expectedRevision": 0,
+          "evidence": "{\"station\":\"station-2\",\"body\":[568.5,144,604.5]}"
+        },
+        "claim": "puzzle:resonance-table/1",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-2\",\"progress\":{\"id\":\"puzzle:resonance-table\",\"step\":1,\"dials\":[0,0,0,0],\"solved\":false,\"revision\":1}}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+          "attemptId": "puzzle:resonance-table/2",
+          "expectedRevision": 1,
+          "evidence": "{\"station\":\"station-0\",\"body\":[562.5,144,604.5]}"
+        },
+        "claim": "puzzle:resonance-table/2",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-0\",\"progress\":{\"id\":\"puzzle:resonance-table\",\"step\":2,\"dials\":[0,0,0,0],\"solved\":false,\"revision\":2}}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+          "attemptId": "puzzle:resonance-table/3",
+          "expectedRevision": 2,
+          "evidence": "{\"station\":\"station-3\",\"body\":[565.5,144,607.5]}"
+        },
+        "claim": "puzzle:resonance-table/3",
+        "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"station-3\",\"progress\":{\"id\":\"puzzle:resonance-table\",\"step\":3,\"dials\":[0,0,0,0],\"solved\":false,\"revision\":3}}"
+      },
+      {
+        "revision": 4,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:puzzle:interact",
+          "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+          "attemptId": "puzzle:resonance-table/4",
+          "expectedRevision": 3,
+          "evidence": "{\"station\":\"station-1\",\"body\":[565.5,144,601.5]}"
+        },
+        "claim": "puzzle:resonance-table/4",
+        "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"station-1\",\"progress\":{\"id\":\"puzzle:resonance-table\",\"step\":4,\"dials\":[0,0,0,0],\"solved\":true,\"revision\":4}}"
+      },
+      {
+        "revision": 5,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "dungeon:concealed-door:reveal",
+          "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+          "attemptId": "concealed:fifth-sounding",
+          "expectedRevision": 4,
+          "evidence": "{\"station\":\"fifth-sounding\",\"body\":[561.5,144,596.5]}"
+        },
+        "claim": "concealed:fifth-sounding",
+        "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"edgeId\":\"fifth-sounding\",\"remove\":[[560,144,595],[560,145,595],[560,146,595],[560,144,596],[560,145,596],[560,146,596],[560,144,597],[560,145,597],[560,146,597]],\"layoutDigest\":\"celestial-frontier-dungeon-cloudwell-sounding-vault-v1\"}"
+      },
+      {
+        "revision": 6,
+        "request": {
+          "actorId": "player:forgotten-depths",
+          "source": "artifice:loot:dungeon-site",
+          "sourceRevision": "celestial-frontier-dungeon-cloudwell-sounding-vault-v1",
+          "attemptId": "veilreach:cloudwell-sounding-vault:fifth-sounding",
+          "expectedRevision": 5,
+          "evidence": "{\"station\":\"fifth-sounding\",\"body\":[556.5,144,596.5]}"
+        },
+        "claim": "veilreach:cloudwell-sounding-vault:fifth-sounding",
+        "outcome": "{\"kind\":\"dungeon-reward-taken\",\"room\":\"fifth-sounding\",\"awards\":[{\"itemId\":\"veilreach:artifact:cloudwell-resonator\",\"quantity\":1}]}"
+      }
+    ]
+  }
+}

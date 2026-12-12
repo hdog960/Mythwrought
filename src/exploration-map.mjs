@@ -17,6 +17,7 @@ import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-h
 import {observeNeedlewalk,observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
+import {observeMountedFrontierDungeon} from './veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {observeMountedFrontierCavern} from './veilreach-expansion/frontier-caverns.mjs';
 import {observeMountedFrontierFormation} from './veilreach-expansion/frontier-formations.mjs';
 import {observeMountedFrontierMajorLandmark} from './veilreach-expansion/frontier-major-landmarks.mjs';
@@ -468,7 +469,7 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
         observeWindcutHollow(world,player,residentAt)??observeNeedlewalk(world,player,residentAt)??
         observeNeedlewatchRelay(world,player,residentAt)??observeMountedGleamstepLens(world,player,residentAt)??
-        observeMountedFrontierCavern(world,player,residentAt)??observeMountedFrontierFormation(world,player,frontierFormationResidentAt)??
+        observeMountedFrontierDungeon(world,player,residentAt)??observeMountedFrontierCavern(world,player,residentAt)??observeMountedFrontierFormation(world,player,frontierFormationResidentAt)??
         observeMountedFrontierMajorLandmark(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
       if(!observation)return false;
       syncSeed();
@@ -476,7 +477,7 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       if(catalog.visible().some(marker=>marker.id===id))return true;
       const [x,y,z]=point;
       const vault=id===world.base?.celestialFrontierNeedlewalkVault?.landmark.id;
-      const cave=vault||id==='windcut-hollow'||id==='gleamstep-lens'||id===world.base?.celestialFrontierCavern?.id;
+      const cave=vault||id==='windcut-hollow'||id==='gleamstep-lens'||id===world.base?.celestialFrontierCavern?.id||world.base?.celestialFrontierDungeon?.id==='veilreach:'+id;
       if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||
         !catalog.observeLandmark({id,kind:cave?'cave':'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
       needsPaint=true;

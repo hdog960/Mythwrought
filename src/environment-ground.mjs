@@ -1,4 +1,5 @@
 import {archipelagoForWorldGenerator} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {frontierDungeonForGenerator} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {frontierCavernForGenerator} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {landformForWorldGenerator} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {structureForWorldGenerator} from './veilreach-expansion/frontier-structure-catalog.mjs';
@@ -121,7 +122,7 @@ export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_
   generator===WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR||generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR||
   generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR||generator===WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR||
   generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR||generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR||
-  generator===WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR||archipelagoForWorldGenerator(generator)!==null||archipelagoForestForGenerator(generator)!==null||landformForWorldGenerator(generator)!==null||structureForWorldGenerator(generator)!==null||frontierCavernForGenerator(generator)!==null;
+  generator===WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR||archipelagoForWorldGenerator(generator)!==null||archipelagoForestForGenerator(generator)!==null||landformForWorldGenerator(generator)!==null||structureForWorldGenerator(generator)!==null||frontierCavernForGenerator(generator)!==null||frontierDungeonForGenerator(generator)!==null;
 export const isGleamstepHarvestGenerator=generator=>generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
   isSurveyedFrontierGenerator(generator);
 export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR||

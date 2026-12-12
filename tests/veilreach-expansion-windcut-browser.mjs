@@ -21,6 +21,7 @@ import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-tra
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {raycast} from '../src/voxel.mjs';
 import {worldGeneratorForArchipelago} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {frontierDungeonForGenerator,frontierDungeonMapName,worldGeneratorForFrontierDungeon} from '../src/veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {frontierCavernForGenerator,frontierCavernName,worldGeneratorForFrontierCavern} from '../src/veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from '../src/veilreach-expansion/frontier-landform-catalog.mjs';
 import {structureForWorldGenerator,worldGeneratorForStructure} from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
@@ -34,7 +35,8 @@ const treeProof=forest?JSON.parse(await readFile(new URL('../docs/developer-chec
 const landform=process.argv.find(arg=>arg.startsWith('--frontier-landform='))?.split('=')[1]??null;
 const structureId=process.argv.find(argument=>argument.startsWith('--frontier-structure='))?.split('=')[1]??null;
 const frontierCave=process.argv.find(arg=>arg.startsWith('--frontier-cavern='))?.split('=')[1]??null;
-const catalogGenerator=worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
+const frontierDungeon=process.argv.find(arg=>arg.startsWith('--frontier-dungeon='))?.split('=')[1]??null;
+const catalogGenerator=worldGeneratorForFrontierDungeon(frontierDungeon)??worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
 if(forest)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
 const obsidianArg=process.argv.find(argument=>argument.startsWith('--obsidian-steps='));
@@ -53,6 +55,7 @@ const groundcoverArg=process.argv.find(argument=>argument.startsWith('--lattice-
 const groundcover=groundcoverArg!==undefined;
 const wildlifeArg=process.argv.find(argument=>argument.startsWith('--lattice-wildlife='));
 const wildlife=wildlifeArg!==undefined;
+const frontierSurface=frontierDungeon?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v616-cloudwell-original-surface-route.json',import.meta.url),'utf8')):null;
 const lattice=wildlife||groundcover||latticeArg!==undefined;
 const archipelago=catalogGenerator!==null||obsidian||cloudwell||lattice||cavern||archipelagoArg!==undefined;
 const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
@@ -93,6 +96,7 @@ const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
     relay:base.celestialFrontierNeedlewatchRelay,vault:base.celestialFrontierNeedlewalkVault,
     lens:base.celestialFrontierLens,archipelago:base.celestialFrontierArchipelago,
     structure:base.celestialFrontierStructure,cavern:base.celestialFrontierCavern,groundcover:base.celestialFrontierGroundcover,
+    dungeon:base.celestialFrontierDungeon,dungeonSource:base.upperSourceProfile,
     lanterncaps:base.celestialFrontierLanterncaps,world:base};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
 const {x,z,floor}=gleamstep||ecology||lens?source.ravine:source.gate;
@@ -116,7 +120,7 @@ const readVaultRecord=()=>page.evaluate(({database,table,key})=>new Promise((res
     transaction.onabort=()=>{db.close();reject(transaction.error);};
   };
 }),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
-  key:JSON.stringify(['world:'+seed,generator,source.vault?.sourceVersion])});
+  key:JSON.stringify(['world:'+seed,generator,(source.dungeon?source.dungeonSource:source.vault)?.sourceVersion])});
 
 function archipelagoRoundTrip({islands,spans}){
   const byId=new Map(islands.map(island=>[island.id,island])),covered=new Set();
@@ -185,7 +189,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch=catalogGenerator?(frontierCave?'?alpha-preview&frontier-cavern='+encodeURIComponent(frontierCave):
+  const launch=catalogGenerator?(frontierDungeon?'?alpha-preview&frontier-dungeon='+encodeURIComponent(frontierDungeon):
+    frontierCave?'?alpha-preview&frontier-cavern='+encodeURIComponent(frontierCave):
     structureId?'?alpha-preview&frontier-structure='+encodeURIComponent(structureId):
     landform?'?alpha-preview&frontier-landform='+encodeURIComponent(landform):
     forest?'?alpha-preview&frontier-forest='+encodeURIComponent(forest):
@@ -633,6 +638,76 @@ try{
           }else await cavePoint([island.x,island.floor+1,island.z]);
           report.frontierCave.originalSurfaceReturn=true;
         }
+        if(source.dungeon&&!report.frontierDungeon&&frontierDungeonForGenerator(generator).island===island.id){
+          const plan=source.dungeon;
+          assert.equal(plan.puzzle.kind,'rune-sequence');
+          report.stage='walk the original Cloudwell Sounding Vault and solve the rune sequence';
+          const lookup=new Map(plan.rooms.map(room=>[room.id,room]));
+          const entry=lookup.get(plan.entrance), chamber=lookup.get(plan.secret), puzzle=lookup.get(plan.puzzle.roomId);
+          const records=plan.secretApproach.map(id=>lookup.get(id));
+          async function dungeonPoint([x,feet,z]){
+            const current=await pose(),dx=x+.5-current.x,dz=z+.5-current.z;
+            const length=Math.hypot(dx,dz);
+            if(length>.15){
+              await turn(Math.atan2(dx,dz));
+              assert.ok(await holdForwardTo({x:x+.5,z:z+.5,ux:dx/length,uz:dz/length,margin:.08}));
+            }
+            await wait(([x,feet,z])=>{const p=window.__mythwroughtTest.m5ObservedPose();
+              return p.onGround&&Math.abs(p.feet-feet)<.055&&Math.hypot(x+.5-p.x,z+.5-p.z)<.35;
+            },[x,feet,z]);
+          }
+          const surface=frontierSurface.turns.map(([x,feet,z])=>[Math.floor(x),feet,Math.floor(z)]);
+          assert.equal(frontierSurface.generator,generator);
+          for(const point of surface.slice(1))await dungeonPoint(point);
+          await dungeonPoint(entry.point);
+          await wait(()=>Number(document.querySelector('#scene').dataset.renderedFrames)>0);
+          await page.waitForTimeout(1500);
+          await page.locator('#miniMapButton').click();
+            assert.equal(await page.locator('#navLandmarkList option[value="'+frontierDungeon+'"]').textContent({timeout:15000}),frontierDungeonMapName(frontierDungeon));
+          await page.locator('#closeExploration').click();
+          const bench=plan.rooms.find(room=>room.role==='gallery'), workshop=plan.rooms.find(room=>room.role==='workshop');
+          await dungeonPoint(bench.point);
+          await dungeonPoint(workshop.point);
+          await dungeonPoint(puzzle.point);
+          for(const index of plan.puzzle.target){
+            await dungeonPoint(plan.puzzle.stations[index].cell);
+            await page.getByRole('button',{name:new RegExp('^Activate rune '+(index+1)+' · ')}).tap();
+            await page.evaluate(()=>document.activeElement?.blur());
+            await dungeonPoint(puzzle.point);
+          }
+          const solved=JSON.parse(await readVaultRecord());
+          assert.equal(solved.receipts.length,4);
+          assert.ok(JSON.parse(solved.state).progress.solved);
+          report.stage='open the original panel and recover the Cloudwell Resonator';
+          const parent=records.at(-1);
+          await dungeonPoint(parent.point);
+          const mid=[0,1,2].map(axis=>Math.floor((Math.min(...plan.door.map(cell=>cell[axis]))+
+            Math.max(...plan.door.map(cell=>cell[axis])))/2));
+          mid[1]=Math.min(...plan.door.map(cell=>cell[1]));
+          mid[0]-=Math.sign(chamber.x-parent.x);
+          mid[2]-=Math.sign(chamber.z-parent.z);
+          await dungeonPoint(mid);
+          assert.ok(await page.evaluate(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)!==0),plan.door));
+          await page.getByRole('button',{name:'Open concealed stone panel',exact:true}).tap();
+          await wait(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),plan.door);
+          await page.evaluate(()=>document.activeElement?.blur());
+          await dungeonPoint(chamber.point);
+          const take=page.getByRole('button',{name:'Take Cloudwell Resonator',exact:true});
+          await take.tap();
+          await take.waitFor({state:'hidden'});
+          await page.evaluate(()=>document.activeElement?.blur());
+          const record=await readVaultRecord(),settled=JSON.parse(record);
+          assert.equal(settled.receipts.length,6);
+          assert.deepEqual(JSON.parse(settled.receipts.at(-1).outcome).awards,[{itemId:plan.reward.item,quantity:1}]);
+          report.frontierDungeon={id:plan.id,record,item:plan.reward.item,opened:plan.door.length};
+          report.stage='return around the original Cloudwell entrance on its supported surface route';
+          await dungeonPoint(parent.point);
+          await dungeonPoint(bench.point);
+          await dungeonPoint(entry.point);
+          await dungeonPoint(plan.approach);
+          for(const point of surface.slice(0,-1).reverse())await dungeonPoint(point);
+          report.frontierDungeon.originalSurfaceReturn=true;
+        }
         if(cavern&&island===islands.at(-1))await visitCavern();
         if(obsidian&&island===islands[1]&&!report.fault)await visitObsidianFault();
         if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
@@ -670,7 +745,7 @@ try{
         ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
       assert.ok(report.archipelagoStream.loadedChunks<=25&&report.archipelagoStream.upperGpuOwners<=8&&
         report.archipelagoStream.upperGpuBytes<=7077888);
-      if(tube||obsidian){
+      if(tube||obsidian||frontierDungeon){
         await turn(-Math.PI/2);
         const clearMouth=await holdForwardTo({x:approach.x-.15,z:approach.z,ux:-1,uz:0,margin:.03});
         assert.ok(clearMouth,JSON.stringify(await pose()));
@@ -715,6 +790,13 @@ try{
         assert.equal(await major.textContent({timeout:10000}),majorName);
         report.structure.exactColdLandmark=true;
       }
+      if(source.dungeon){
+        assert.equal(await readVaultRecord(),report.frontierDungeon.record);
+        await wait(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),source.dungeon.door);
+            assert.equal(await page.locator('#navLandmarkList option[value="'+frontierDungeon+'"]').textContent({timeout:15000}),frontierDungeonMapName(frontierDungeon));
+        report.frontierDungeon.exactColdRecovery=true;
+        report.frontierDungeon.exactColdLandmark=true;
+      }
       if(frontierCave){
         assert.equal(await page.locator('#navLandmarkList option[value="'+frontierCave+'"]').textContent({timeout:15000}),report.frontierCave.name);
         report.frontierCave.exactColdLandmark=true;
@@ -729,7 +811,7 @@ try{
       assert.deepEqual(report.errors,[]);
       report.offline=true;
       report.pass=true;
-      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform??structureId??frontierCave,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
+      if(catalogGenerator)report.originalLayout={id:catalogLayout??forest??landform??structureId??frontierCave??frontierDungeon,spans:source.archipelago.spans.length,reopenedWithoutSelection:true};
       console.log(catalogGenerator?'Walked all spans in both directions and reopened the original '+catalogLayout+' profile offline':
         obsidian?'Walked all four original Obsidian Steps spans and recovered both markers offline':
         cloudwell?'Walked all four Cloudwell spans in both directions and recovered its original updraft offline':

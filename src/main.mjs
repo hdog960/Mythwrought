@@ -119,6 +119,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForFrontierDungeon} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
@@ -240,6 +241,8 @@ function newWorldGeneratorFor(seed){
   if(forestGenerator)return forestGenerator;
   const cavernGenerator=worldGeneratorForFrontierCavern(launchOptions.get('frontier-cavern'));
   if(cavernGenerator)return cavernGenerator;
+  const frontierDungeonGenerator=worldGeneratorForFrontierDungeon(launchOptions.get('frontier-dungeon'));
+  if(frontierDungeonGenerator)return frontierDungeonGenerator;
   const archipelagoGenerator=worldGeneratorForArchipelago(launchOptions.get('frontier-archipelago'));
   if(archipelagoGenerator)return archipelagoGenerator;
   const landformGenerator=worldGeneratorForLandform(launchOptions.get('frontier-landform'));
@@ -1475,7 +1478,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const owner=needlewalkRegister;
     if(!owner)return;
     if(!owner.interaction()){
-      if(!owner.level()||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround)return;
+      if(!owner.level?.()||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround)return;
       const target=inspectBlockTarget(world,eye(),facing(),selected,player);
       if(!target.canPlace||!target.adjacent){message('Aim at an open step placement to read its level.');return;}
       const level=target.adjacent[1],footing=Math.floor(player.feet+.025)-1;
@@ -1489,8 +1492,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const result=await owner.use();
       if(owner!==needlewalkRegister||!result)return;
       if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
-      else if(result.kind==='dungeon-puzzle-solved')message('Wind Register solved');
-      else if(result.kind==='dungeon-reward-taken')message('Surveyor’s Spirit Level recovered');
+      else if(result.kind==='dungeon-puzzle-solved')message(world.base?.celestialFrontierDungeon?'Dungeon puzzle solved':'Wind Register solved');
+      else if(result.kind==='dungeon-reward-taken'){
+        const name=result.awards[0].itemId.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+        message(world.base?.celestialFrontierDungeon?'Recovered '+name:'Surveyor’s Spirit Level recovered');
+      }
       else message('Wind Register · '+result.progress.dials.join(' '));
     }catch{if(owner===needlewalkRegister)message('The Wind Register record could not be saved.');}
     finally{needlewalkRegisterAction.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
@@ -2041,22 +2047,25 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
   }
   function updateNeedlewalkTrap(){
-    const next=world.base?.celestialFrontierNeedlewalkVault?world:null;
+    const next=world.base?.celestialFrontierNeedlewalkVault||world.base?.celestialFrontierDungeon?world:null;
     if(next!==needlewalkTrapWorld){
       needlewalkTrapWorld=next;
       needlewalkTrap=null;
       if(!next)return;
       const current=()=>world===next&&needlewalkTrapWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
-      void import('./age-of-integration/needlewalk-vault-traps.mjs').then(({mountNeedlewalkVaultTrap})=>{
+      const loadTrap=next.base.celestialFrontierDungeon?
+        import('./age-of-integration/frontier-dungeon-traps.mjs').then(module=>module.mountArchipelagoDungeonTrap):
+        import('./age-of-integration/needlewalk-vault-traps.mjs').then(module=>module.mountNeedlewalkVaultTrap);
+      void loadTrap.then(mountTrap=>{
         if(world!==next||needlewalkTrapWorld!==next)return;
-        needlewalkTrap=mountNeedlewalkVaultTrap({world:next,readPlayer:shrinePlayer,isCurrent:current,notify:message,
+        needlewalkTrap=mountTrap({world:next,readPlayer:shrinePlayer,isCurrent:current,notify:message,
           resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))});
-      }).catch(()=>{if(current())message('The Survey Vault trap mechanism is unavailable.');});
+      }).catch(()=>{if(current())message('The dungeon trap mechanism is unavailable.');});
     }
     needlewalkTrap?.step();
   }
   function updateNeedlewalkRegister(){
-    const next=alphaPreview&&world.base?.celestialFrontierNeedlewalkVault?world:null;
+    const next=alphaPreview&&(world.base?.celestialFrontierNeedlewalkVault||world.base?.celestialFrontierDungeon)?world:null;
     if(next!==needlewalkRegisterWorld){
       needlewalkRegister?.dispose();
       needlewalkRegister=null;
@@ -2064,8 +2073,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(next){
         const current=()=>world===next&&needlewalkRegisterWorld===next&&!storageReadOnly;
         const readPlayer=()=>g2CreativeEnabled||nativeDimension?null:shrinePlayer();
-        void import('./age-of-integration/needlewalk-register.mjs').then(async ({openNeedlewalkRegister})=>{
-          const owner=await openNeedlewalkRegister({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
+        const loadOwner=next.base.celestialFrontierDungeon?
+          import('./age-of-integration/frontier-dungeon-owner.mjs').then(module=>module.openFrontierDungeon):
+          import('./age-of-integration/needlewalk-register.mjs').then(module=>module.openNeedlewalkRegister);
+        void loadOwner.then(async openOwner=>{
+          const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
             resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
             onOpen(cells){
               if(!cells.length||!current())return;
@@ -2084,11 +2096,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const action=needlewalkRegister?.interaction();
-    const level=action||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround?null:needlewalkRegister?.level();
+    const level=action||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround?null:needlewalkRegister?.level?.();
     needlewalkRegisterControls.hidden=!action&&!level;
     if(action){
-      const label=action.clue?'Turn '+action.station+' dial · '+action.clue:
-        action.item?'Take '+action.item.name:'Open concealed stone panel';
+      const frontier=world.base?.celestialFrontierDungeon;
+      const kind=frontier?.puzzle.kind;
+      const station=frontier&&frontier.puzzle.stations.findIndex(row=>row.id===action.station)+1;
+      const item=action.item?.name??action.item?.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+      const control=kind==='rune-sequence'?'Activate rune '+station:kind==='paired-switches'?'Flip switch '+station:
+        kind==='weighted-pedestals'?'Inspect weighted pedestals':'Turn '+(frontier?station:action.station)+' dial';
+      const label=item?'Take '+item:action.clue?control+' · '+action.clue:'Open concealed stone panel';
       if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
     }else if(level){
       const label='Read '+level.name;
@@ -4227,7 +4244,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const physicalState=inspectBlockTarget(world,eye(),facing(),selected,player,
       isPack3BlockId(selected)?pack3Yaw:selectedRotation);
-    if(world.base?.celestialFrontierNeedlewalkVault?.protectsCell(mode==='mine'?physicalState.hit:physicalState.adjacent)){
+    const editedGateCell=mode==='mine'?physicalState.hit:physicalState.adjacent;
+    const frontierDoors=world.base?.celestialFrontierDungeon?.secretRooms;
+    if(editedGateCell&&frontierDoors?.some(room=>room.door.some(cell=>cell.every((value,axis)=>value===editedGateCell[axis])))){
+      message('The concealed stone panel can only be opened by the dungeon mechanism.');
+      return;
+    }
+    if(world.base?.celestialFrontierNeedlewalkVault?.protectsCell(editedGateCell)){
       message('The Survey Vault’s concealed stone panel is sealed.');
       return;
     }
