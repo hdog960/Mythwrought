@@ -44,12 +44,15 @@ function sampleLegacyPlants(prior){
 export function mountArchipelagoBotany(prior,readRoot){
   const {id}=prior.archipelago;
   const groundcover=planArchipelagoGroundcover(prior);
-  const botany=Object.freeze([...planArchipelagoFlora(prior),...sampleLegacyPlants(prior)]);
+  const legacyPlants=sampleLegacyPlants(prior);
+  const botany=Object.freeze([...planArchipelagoFlora(prior),...legacyPlants]);
+  const lanterncaps=Object.freeze(legacyPlants.filter(({plant})=>plant.id==='veilreach:flora:hollow-lanterncap')
+    .map(({plant,cell})=>Object.freeze({plant,cell,root:prior.get(cell[0],cell[1]-1,cell[2])})));
   const source=mountRootedPlants(prior,readRoot,[...groundcover,...botany],{
     blockId:plant=>veilreachBotanicalId(plant.id),generator:'mythwrought-upper-veilreach-frontier-botany-'+id+'-v1',
     sourceVersion:'celestial-frontier-botany-'+id+'-v1',
   });
-  return source?Object.freeze({...source,botany,groundcover}):null;
+  return source?Object.freeze({...source,botany,groundcover,lanterncaps}):null;
 }
 
 export function observeMountedRarePlant(world,player,eye,direction,isResident){

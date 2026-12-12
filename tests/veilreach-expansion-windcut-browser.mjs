@@ -91,7 +91,7 @@ const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewal
 const needlewalk=relay||needlewalkArg!==undefined;
 const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
-const surveyed=surveyedArg!==undefined;
+const surveyed=surveyedArg!==undefined||botany!==null&&process.argv.includes('--frontier-survey');
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const crewCordage=surveyed&&process.argv.includes('--crew-cordage');
 const surveyorLore=surveyed&&process.argv.includes('--surveyor-lore');
@@ -397,8 +397,9 @@ try{
       assert.equal(JSON.parse(flake.request.evidence).elapsedTicks,8);
       assert.equal(JSON.parse(plates.request.evidence).elapsedTicks,20);
       report.slatePlates={flake,plates,expectedStock};
-    }
-    // Exercise the terrain save performed by the harvest owner.
+    }else await menu();
+    if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+    await page.locator('#save').click();
     await context.setOffline(true);
     assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
@@ -482,7 +483,7 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Crafted the original Weather Sealant and recovered it offline');
-  }else if(archipelago){
+  }else if(archipelago&&!firstAscent){
     const {approach,islands}=source.archipelago;
     const formationId=landform?'formation-'+landform:null;
     const formationName=frontierFormationMapName(formationId);

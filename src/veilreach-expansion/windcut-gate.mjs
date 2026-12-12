@@ -1,6 +1,7 @@
 import {ENVIRONMENT_GROUND as material} from '../environment-ground.mjs';
 import {BLOCK,worldKey} from '../voxel.mjs';
 import {SKY_REGION_SIZE} from '../veilreach/generation.mjs';
+import {archipelagoBotanyForGenerator} from './frontier-botany-catalog.mjs';
 
 export const WINDCUT_GATE_ID='veilreach:windcut-gate';
 export const windcutSites=Object.freeze([[272,272],[498,274],[292,492],[506,496],[386,344],[388,465]].map(Object.freeze));
@@ -107,7 +108,9 @@ export function observeWindcutGate(world,player,isResident){
 
 export function observeWindcutHollow(world,player,isResident){
   const base=world.base??world,gate=base.celestialFrontierGate;
-  if(!gate||!['celestial-frontier-windcut-hollow-v1','celestial-frontier-windcut-lanterncap-v1','celestial-frontier-needlewalk-v1','celestial-frontier-needlewatch-relay-v1','celestial-frontier-gleamstep-lens-v1','celestial-frontier-windfold-chain-v1','celestial-frontier-needlewalk-survey-vault-v1'].includes(base.upperSourceProfile?.sourceVersion)||
+  const layout=archipelagoBotanyForGenerator(base.generationProfile?.generator),version=base.upperSourceProfile?.sourceVersion;
+  const botanicalHollow=layout!==null&&version==='celestial-frontier-botany-'+layout+'-v1'&&base.celestialFrontierLanterncaps?.length;
+  if(!gate||!botanicalHollow&&!['celestial-frontier-windcut-hollow-v1','celestial-frontier-windcut-lanterncap-v1','celestial-frontier-needlewalk-v1','celestial-frontier-needlewatch-relay-v1','celestial-frontier-gleamstep-lens-v1','celestial-frontier-windfold-chain-v1','celestial-frontier-needlewalk-survey-vault-v1'].includes(version)||
     !player.onGround||Math.abs(player.feet-gate.floor-1)>.025||
     Math.abs(player.x-gate.x-15.5)>1.4||Math.abs(player.z-gate.z-.5)>2.5)return null;
 

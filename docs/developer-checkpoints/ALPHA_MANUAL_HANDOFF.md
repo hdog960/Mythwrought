@@ -731,3 +731,7 @@ The original Fallen Giant bough supplies a Dry Twig. Exposed native Gleamstep sc
 ## v668 original Windcut Survey Marker Plates
 
 Installed Survival used the crafted Bound Wedge on two original Windcut Banded Slate deposits. The original eight-tick Flint Flake recipe consumed one Flint Shard and produced two flakes. The original 20-tick slate recipe consumed one flake and both pieces of slate. One set of Survey Marker Plates, the unused flake and all thirteen receipts recovered offline. [Native flint and slate sites](evidence/2026-12-12/v668-native-slate-plate-ingredients.json) · [Native craft receipts](evidence/2026-12-12/v668-native-original-slate-plates-owner.json) · [Installed processing and offline recovery](evidence/2026-12-12/v668-original-slate-plates-combined-browser.json)
+
+## v672 Windcut chapters on botanical Windfold
+
+On the botanical Windfold Chain profile, installed Survival completed The First Ascent and Under the Crown. It used the original Windcut lift, walked the authored passage, examined a rooted Hollow Lanterncap and recovered all eight Adventure receipts offline. The native replay verified the same chapter claims and the two original lore unlocks. [Native chapter and lore verification](evidence/2026-12-12/v672-native-botanical-windcut-chapters.json) · [Installed Survival and offline recovery](evidence/2026-12-12/v672-botanical-windcut-chapters-combined-browser.json)
