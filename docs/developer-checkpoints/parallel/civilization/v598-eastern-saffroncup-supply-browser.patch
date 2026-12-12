@@ -1,9 +1,9 @@
 diff --git a/tests/civ-eastern-saffroncup-supply-browser.mjs b/tests/civ-eastern-saffroncup-supply-browser.mjs
 new file mode 100644
-index 0000000000000000000000000000000000000000..a5108fff600e03225467e30da443d7f52cee54ed
+index 000000000..1f17bb8bc
 --- /dev/null
 +++ b/tests/civ-eastern-saffroncup-supply-browser.mjs
-@@ -0,0 +1,326 @@
+@@ -0,0 +1,331 @@
 +import assert from 'node:assert/strict';
 +import { createRequire } from 'node:module';
 +import { writeFile } from 'node:fs/promises';
@@ -204,11 +204,11 @@ index 0000000000000000000000000000000000000000..a5108fff600e03225467e30da443d7f5
 +  console.log('The original publican staffed the grounded ledger');
 +
 +  report.stage='trade with the staffed Eastern Saffroncup through the stock Adventure panel';
-+  const panel=page.getByRole('dialog',{name:'Trade at Saffroncup Shade Tavern'});
++  const panel=page.getByRole('dialog',{name:'Trade at Saffroncup',exact:true});
 +  const twig='artifice:material:dry-twig';
 +  async function trade(name,price){
 +    await tradeButton.tap({timeout:90000});
-+    await panel.waitFor({state:'visible'});
++    await panel.waitFor({state:'visible',timeout:90000});
 +    await panel.locator('article').filter({hasText:name}).getByRole('button',{name:'Review offer',exact:true}).tap({timeout:90000});
 +    await panel.getByText(price+' coins — confirm to trade.',{exact:true}).waitFor({timeout:90000});
 +    await panel.getByRole('button',{name:'Confirm trade',exact:true}).tap({timeout:90000});
@@ -290,6 +290,9 @@ index 0000000000000000000000000000000000000000..a5108fff600e03225467e30da443d7f5
 +    assert.deepEqual(supplied.receipts.slice(0,finalTrade.revision),finalTrade.receipts);
 +    assert.equal(receipt.request.source,'civ:commerce:restock');
 +    assert.equal(Number(receipt.request.evidence),completed);
++    assert.equal(receipt.claim,'supply:'+completed+':restock');
++    assert.deepEqual(JSON.parse(receipt.outcome),{kind:'adventure-merchant-restock',
++      merchantId:tavernWorkday.tavern.canonicalId,itemId:twig,cycle:completed,quantity:1});
 +    assert.equal(after.merchantAccount.stock,Math.min(finalState.merchantOffer.terms.stock,finalState.merchantAccount.stock+2));
 +    assert.equal(after.merchantAccount.lastSupplyCycle,completed);
 +    assert.deepEqual([after.merchantAccount.wallet,after.merchantAccount.funds],
@@ -301,6 +304,8 @@ index 0000000000000000000000000000000000000000..a5108fff600e03225467e30da443d7f5
 +    assert.equal(await readCommerce(),suppliedBytes);
 +    assert.deepEqual(await settled(),town);
 +    assert.equal(await readQuest(),run);
++    await wait(()=>window.__mythwroughtTest.stockEasternDesertTownResidents().length===11,null,300000);
++    assert.deepEqual(await registered(),identities);
 +    report.commerce.supply={completed,receipt,account:after.merchantAccount,exactColdSupply:true};
 +  }
 +  if(!supplyOnly){
