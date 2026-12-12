@@ -73,7 +73,7 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null,allowLivestockGrowth=()=>false
+  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -474,7 +474,11 @@ export function createLiveMobSession({
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     if(canonicalHealth===null&&encounterAuthority)consumeDungeonTrap?.(amount=>player.damage(amount));
     companions.advance(dt);animals.advance(dt);
-    if(allowLivestockGrowth()===true&&canAct())animals.advanceOwnedGrowth(dt,player,save);
+    if(allowLivestockGrowth()===true&&canAct()){
+      animals.advanceOwnedGrowth(dt,player,save);
+      const child=animals.advanceGestation(dt,player,save);
+      if(child)onLivestockBirth(engine.get(child).species.displayName);
+    }
     const observer=player.position;
     const revision=trackBirth?query.revision():null;
     const {spawned}=ecology.advance(dt,observer,regions);
@@ -640,14 +644,14 @@ export function createLiveMobSession({
     const dz=Math.cos(yaw)*forward-Math.sin(yaw)*strafe;
     return animals.steer(player,[dx,dz],run===true);
   }
-  function breedNearby({requireOwnership=false,survival=true}={}){
+  function breedNearby({requireOwnership=false,gestation=false,survival=true}={}){
     if(!canAct()||!player.alive||!survival)return 'Breeding unavailable in protected mode';
     const eligible=engine.all().filter(m=>
       ['idle','active'].includes(m.state)&&
       m.species.breeding.eligible&&!m.juvenile&&
       (!requireOwnership||animals.isTamed(m.id,player))&&
       Math.hypot(...m.position.map((v,i)=>v-player.position[i]))<=3);
-    let saveFailed=false;
+    let saveFailed=false,needsCare=false;
     const birthOptions=requireOwnership?{owner:player,saveBirth:()=>{
       saveFailed=true;
       if(!save())return false;
@@ -658,10 +662,18 @@ export function createLiveMobSession({
       const first=eligible[i],second=eligible[j];
       if(first.species.id!==second.species.id||
         Math.hypot(...first.position.map((v,k)=>v-second.position[k]))>2.4)continue;
+      if(gestation&&['cow','horse'].includes(first.species.id)){
+        const result=animals.startGestation(first.id,second.id,player,save);
+        if(result==='reserved')return first.species.displayName+' pair is expecting offspring';
+        if(result==='save-failed')return 'Gestation could not be saved';
+        if(result==='care-needed')needsCare=true;
+        continue;
+      }
       const child=animals.breed(first.id,second.id,birthOptions);
       if(saveFailed)return 'Offspring could not be saved';
       if(child)return 'New '+first.species.displayName+' offspring born';
     }
+    if(needsCare)return 'Graze and water both adults before breeding';
     return requireOwnership?'Breeding needs two nearby healthy matching adults you own and a clear habitat':
       'Breeding needs two nearby healthy matching adults and clear habitat';
   }

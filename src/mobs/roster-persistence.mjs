@@ -26,6 +26,8 @@ export function serializeRoster({engine,companions,animals,creativeSpawnIds=[]})
   if(stayingTames?.length)state.stayingTames=stayingTames;
   const livestockCare=animals.careCheckpoint?.().filter(([id])=>live.has(id));
   if(livestockCare?.length)state.livestockCare=livestockCare;
+  const gestations=animals.gestationCheckpoint?.().filter(([id,mate])=>live.has(id)&&live.has(mate));
+  if(gestations?.length)state.gestations=gestations;
   const payload = JSON.stringify(state);
   const text=JSON.stringify({schema:SCHEMA,payload,checksum:saveFingerprint(payload)});
   if (text.length>MAX_LENGTH) throw RangeError('Mob snapshot exceeds staging bounds');
@@ -49,6 +51,6 @@ export function restoreRoster(text,world,objectAccess=null,combatOptions=undefin
   const behavior=new BehaviorController(engine,world);
   const combat=new MobCombat(engine,world,behavior,objectAccess,combatOptions);
   const companions=CompanionManager.fromCheckpoint(engine,world,combat,snapshot.companions);
-  const animals=AnimalInteractions.fromCheckpoint(engine,world,snapshot.tamed,snapshot.breedingCooldowns,snapshot.stayingTames,snapshot.livestockCare);
+  const animals=AnimalInteractions.fromCheckpoint(engine,world,snapshot.tamed,snapshot.breedingCooldowns,snapshot.stayingTames,snapshot.livestockCare,snapshot.gestations);
   return {engine,behavior,combat,companions,animals,creativeSpawnIds:Object.freeze([...marked])};
 }

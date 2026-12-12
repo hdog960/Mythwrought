@@ -6,6 +6,7 @@ const isAwake = mob => mob && ['idle', 'active'].includes(mob.state);
 const BREEDING_COOLDOWN_MS = 18_000;
 const CARE_WINDOW_MS = 120_000;
 const CARE_TO_MATURE_MS = 60_000;
+const GESTATION_MS = 90_000;
 const livestock = mob => mob?.species.id==='cow' || mob?.species.id==='horse';
 
 export class AnimalInteractions {
@@ -14,10 +15,12 @@ export class AnimalInteractions {
   #tamed = new Map();
   #staying = new Set();
   #care = new Map();
+  #gestations = new Map();
   #recentParents = new Map();
   #mounts = new Map();
   #timeMs = 0;
   #nextGrowthCheck = 0;
+  #nextBirthCheck = 0;
 
   constructor(engine, world) {
     this.#engine = engine;
@@ -58,7 +61,7 @@ export class AnimalInteractions {
     return rows;
   }
 
-  static fromCheckpoint(engine,world,records,breedingCooldowns=[],stayingTames=[],careRecords=[]) {
+  static fromCheckpoint(engine,world,records,breedingCooldowns=[],stayingTames=[],careRecords=[],gestationRecords=[]) {
     if (!Array.isArray(records) || records.length>128) throw TypeError('Invalid tame checkpoint');
     if (!Array.isArray(breedingCooldowns) || breedingCooldowns.length>128) throw TypeError('Invalid breeding cooldown checkpoint');
     if (!Array.isArray(stayingTames) || stayingTames.length>records.length) throw TypeError('Invalid saved tame order');
@@ -95,6 +98,18 @@ export class AnimalInteractions {
         throw TypeError('Invalid saved livestock care row');
       animals.#care.set(id,{graze,drink,growth});
     }
+    if(!Array.isArray(gestationRecords)||gestationRecords.length>64)throw TypeError('Invalid saved gestation');
+    for(const row of gestationRecords){
+      if(!Array.isArray(row)||row.length!==3)throw TypeError('Invalid saved gestation row');
+      const [id,mate,remaining]=row;
+      const first=engine.get(id),second=engine.get(mate),owner=animals.#tamed.get(id);
+      if(id===mate||!livestock(first)||!livestock(second)||first.species!==second.species||
+        first.juvenile||second.juvenile||!owner||owner!==animals.#tamed.get(mate)||
+        animals.#reservedParent(id)||animals.#reservedParent(mate)||
+        !Number.isSafeInteger(remaining)||remaining<0||remaining>GESTATION_MS)
+        throw TypeError('Invalid saved gestation row');
+      animals.#gestations.set(id,{mate,remaining});
+    }
     return animals;
   }
 
@@ -108,7 +123,57 @@ export class AnimalInteractions {
     }
     for (const [id, care] of this.#care)if(!care.growth&&care.graze<=this.#timeMs&&care.drink<=this.#timeMs)this.#care.delete(id);
     for (const [id, until] of this.#recentParents) if (this.#timeMs >= until) this.#recentParents.delete(id);
+    for(const [id, {mate}] of this.#gestations)
+      if(!this.#tamed.has(id)||!this.#tamed.has(mate)||!this.#engine.get(id)?.health||!this.#engine.get(mate)?.health)
+        this.#gestations.delete(id);
     for (const [owner, mount] of this.#mounts) if (!isAwake(this.#engine.get(mount.id))) this.#mounts.delete(owner);
+  }
+
+  gestationCheckpoint() {
+    return [...this.#gestations].map(([id,row])=>[id,row.mate,Math.ceil(row.remaining)]);
+  }
+
+  #reservedParent(id) {
+    return this.#gestations.has(id)||[...this.#gestations.values()].some(row=>row.mate===id);
+  }
+
+  #fitOwnedParent(mob,owner) {
+    return this.isTamed(mob?.id,owner)&&this.#near(mob,owner)&&mob.health>0&&
+      this.#world.residentAt(mob.position)&&!this.#world.environment(mob.position).hazard&&
+      this.#world.grounded(mob.position,mob.species.body);
+  }
+
+  startGestation(id,mate,owner,persist) {
+    const first=this.#engine.get(id),second=this.#engine.get(mate);
+    if(id===mate||!livestock(first)||first.species!==second?.species||first.juvenile||second.juvenile||
+      this.#reservedParent(id)||this.#reservedParent(mate)||this.#recentParents.has(id)||this.#recentParents.has(mate)||
+      !this.#fitOwnedParent(first,owner)||!this.#fitOwnedParent(second,owner)||
+      distanceTo(first.position,second.position)>2.4||typeof persist!=='function')return 'ineligible';
+    if(![id,mate].every(parent=>{
+      const {graze,drink}=this.careState(parent);
+      return graze>0&&drink>0;
+    }))return 'care-needed';
+    this.#gestations.set(id,{mate,remaining:GESTATION_MS});
+    try{if(persist()===true)return 'reserved';}catch{}
+    this.#gestations.delete(id);
+    return 'save-failed';
+  }
+
+  advanceGestation(seconds,owner,persist) {
+    for(const [id,record] of this.#gestations){
+      const first=this.#engine.get(id),second=this.#engine.get(record.mate);
+      if(!this.#fitOwnedParent(first,owner)||!this.#fitOwnedParent(second,owner)||
+        distanceTo(first.position,second.position)>2.4)continue;
+      record.remaining=Math.max(0,record.remaining-Math.min(.2,seconds)*1000);
+      if(record.remaining>0||this.#timeMs<this.#nextBirthCheck)continue;
+      this.#nextBirthCheck=this.#timeMs+1000;
+      this.#gestations.delete(id);
+      const child=this.breed(id,record.mate,{owner,saveBirth:persist});
+      if(child)return child;
+      this.#gestations.set(id,record);
+      break;
+    }
+    return null;
   }
 
   advanceOwnedGrowth(seconds,owner,persist) {
@@ -155,7 +220,7 @@ export class AnimalInteractions {
 
   releaseReady(id, owner) {
     const mob = this.#engine.get(id);
-    return this.isTamed(id, owner) && this.#near(mob, owner) && !this.#world.environment(mob.position).hazard &&
+    return !this.#reservedParent(id) && this.isTamed(id, owner) && this.#near(mob, owner) && !this.#world.environment(mob.position).hazard &&
       this.#world.grounded(mob.position, mob.species.body) && ![...this.#mounts.values()].some(mount => mount.id === id);
   }
 
@@ -262,7 +327,7 @@ export class AnimalInteractions {
   breed(firstId, secondId, { owner = null, saveBirth = null } = {}) {
     const first = this.#engine.get(firstId);
     const second = this.#engine.get(secondId);
-    if (firstId === secondId || !isAwake(first) || !isAwake(second) || first.species !== second.species ||
+    if (firstId === secondId || this.#reservedParent(firstId) || this.#reservedParent(secondId) || !isAwake(first) || !isAwake(second) || first.species !== second.species ||
         first.juvenile || second.juvenile || !first.species.breeding.eligible ||
         this.#recentParents.has(firstId) || this.#recentParents.has(secondId) ||
         distanceTo(first.position, second.position) > 2.4) return null;

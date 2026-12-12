@@ -833,6 +833,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       protectedCitizens:civCitizens,
       sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
       allowLivestockGrowth:()=>alphaPreview&&!g2CreativeEnabled&&!nativeDimension,
+      onLivestockBirth:name=>message('New '+name+' offspring born'),
       ...(dungeonEncounter?{
         encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false,
         readEquipment:()=>dungeonDiscovery?.read().equipment??null,
@@ -1047,7 +1048,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   mobActions.querySelector('#mobBreed').onclick=()=>{
     const alpha=isConnectedUnderworldGenerator(world.base?.generationProfile?.generator);
     const result=mobSession&&!mobRuntimeError&&mobRenderer?
-      mobSession.breedNearby({requireOwnership:alpha,survival:!alpha||!g2CreativeEnabled}):'Creature interaction is unavailable';
+      mobSession.breedNearby({requireOwnership:alpha||alphaPreview,gestation:alphaPreview,survival:!(alpha||alphaPreview)||!g2CreativeEnabled}):'Creature interaction is unavailable';
     if(!alpha&&mobSession&&!mobSession.status().readonly)mobSession.save();
     mobInfo.textContent=result;message(result);
   };
