@@ -21,6 +21,7 @@ const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
 const regionalLarge = flags.includes('--regional-large');
 const biomePrefilter = flags.includes('--biome-prefilter');
+const qualifyBiomeMatches = flags.includes('--qualify-biome-matches');
 const archiveFlag = flags.find(flag => flag.startsWith('--archive='));
 const archive = archiveFlag?.slice('--archive='.length);
 const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
@@ -30,14 +31,15 @@ const siteMediumFlag = flags.find(flag => /^--derive-site-medium=(?:[1-3]|all)$/
 const derivedWallFlag = mountainFlag ?? siteMediumFlag;
 assert.ok(builder && flags.length === new Set(flags).size &&
   flags.every(flag => flag === generatedSite || flag === derivedWallFlag || flag === archiveFlag ||
-    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large', '--biome-prefilter'].includes(flag)) &&
+    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large', '--biome-prefilter',
+      '--qualify-biome-matches'].includes(flag)) &&
   (!derivedWallFlag || currentAlpha) &&
   (!regionalLarge || currentAlpha && !derivedWallFlag) &&
-  (!biomePrefilter || currentAlpha) &&
+  (!(biomePrefilter || qualifyBiomeMatches) || currentAlpha && !(biomePrefilter && qualifyBiomeMatches)) &&
   (!archiveFlag || archive && regionalLarge) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city. Add --archive=DIR with --regional-large to read the original version from a verified archive. Use --biome-prefilter on a v55 site to count footprints with all authored footings in the native biome.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city. Add --archive=DIR with --regional-large to read the original version from a verified archive. On v55, --biome-prefilter counts footprints with all footings in the native biome and --qualify-biome-matches runs native placement checks on those footprints.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
@@ -102,13 +104,23 @@ function orient(x, z, width, depth, turns) {
   }
 }
 
-function countBiomeFootprints(seed, site, placement, contacts, centers) {
+function countBiomeFootprints(seed, site, placement, contacts, centers, onMatch) {
   const [cx, , cz] = site.center, [width, , depth] = placement.dimensions;
-  const columns = new Map();
+  const half = Math.floor(Math.max(width, depth) / 2);
+  const minX = cx + Math.min(...centers.map(([x]) => x)) - half;
+  const minZ = cz + Math.min(...centers.map(([, z]) => z)) - half;
+  const maxX = cx + Math.max(...centers.map(([x]) => x)) + half;
+  const maxZ = cz + Math.max(...centers.map(([, z]) => z)) + half;
+  const spanX = maxX - minX + 1;
+  const columns = new Uint8Array(spanX * (maxZ - minZ + 1));
+  let checked = 0;
   const standsInBiome = (x, z) => {
-    const key = x + ',' + z;
-    if (!columns.has(key)) columns.set(key, settlementBiomeAt(x, z, seed) === site.biome);
-    return columns.get(key);
+    const index = x - minX + (z - minZ) * spanX;
+    if (!columns[index]) {
+      columns[index] = settlementBiomeAt(x, z, seed) === site.biome ? 1 : 2;
+      checked++;
+    }
+    return columns[index] === 1;
   };
   let matchingBiome = 0, firstMatchingPose;
   for (const turns of placement.orientations) {
@@ -119,10 +131,11 @@ function countBiomeFootprints(seed, site, placement, contacts, centers) {
       if (!placed.every(([a, b]) => standsInBiome(x + a, z + b))) continue;
       matchingBiome++;
       firstMatchingPose ??= { originXZ: [x, z], turns };
+      onMatch?.(x, z, turns);
     }
   }
   return { attempted: centers.length * placement.orientations.length, matchingBiome,
-    firstMatchingPose: firstMatchingPose ?? null, biomeColumnsChecked: columns.size };
+    firstMatchingPose: firstMatchingPose ?? null, biomeColumnsChecked: checked };
 }
 
 function survey(world, site, contract, kind) {
@@ -137,6 +150,9 @@ function survey(world, site, contract, kind) {
   const [cx, , cz] = site.center;
   const contacts = orderedContacts(contract.placement.foundations);
   if (biomePrefilter) return countBiomeFootprints(world.seed, site, contract.placement, contacts, candidateCenters);
+  const inBiome = qualifyBiomeMatches ? new Set() : null;
+  const biomeScreen = inBiome && countBiomeFootprints(world.seed, site, contract.placement, contacts, candidateCenters,
+    (x, z, turns) => inBiome.add([x, z, turns].join(',')));
   const surfaces = new Map(), refusals = {};
   let attempted = 0, flat = 0;
   let candidate;
@@ -175,6 +191,7 @@ function survey(world, site, contract, kind) {
     const [extentX, extentZ] = turns % 2 ? [depth, width] : [width, depth];
     for (const [dx, dz] of candidateCenters) {
       const ox = cx + dx - Math.floor(extentX / 2), oz = cz + dz - Math.floor(extentZ / 2);
+      if (inBiome && !inBiome.has([ox, oz, turns].join(','))) continue;
       attempted++;
       let top, reason;
       for (const [x, z] of placed) {
@@ -200,6 +217,7 @@ function survey(world, site, contract, kind) {
   }
   return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}),
     ...(outerDistrict ? { outerDistrict: { innerRadiusExcluded: site.radius, outerRadius, stride: outerStride } } : {}),
+    ...(biomeScreen ? { biomeScreen } : {}),
     distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
 }
 

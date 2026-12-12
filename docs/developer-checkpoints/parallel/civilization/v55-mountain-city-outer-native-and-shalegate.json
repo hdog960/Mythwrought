@@ -1,0 +1,232 @@
+{
+  "generator": "mythwrought-world-ascension-v55",
+  "previousNativeMountainCitySites": 7,
+  "currentNativeMountainCitySites": 9,
+  "nativeSiteSurveys": [
+    {
+      "bounds": {
+        "minX": -12,
+        "maxX": 12,
+        "minZ": 13,
+        "maxZ": 37
+      },
+      "seeds": [
+        {
+          "seed": -1247,
+          "surveyed": 28,
+          "sites": 1
+        }
+      ],
+      "siteCandidates": [
+        {
+          "id": "civ:surface-v1:-1247:12:33",
+          "center": [
+            9625,
+            12,
+            25710
+          ],
+          "minY": 7,
+          "maxY": 17,
+          "waterSamples": 0
+        }
+      ],
+      "sourceRevocationVerified": true,
+      "savePreserved": true
+    },
+    {
+      "bounds": {
+        "minX": -12,
+        "maxX": 12,
+        "minZ": -37,
+        "maxZ": -13
+      },
+      "seeds": [
+        {
+          "seed": 30231,
+          "surveyed": 16,
+          "sites": 0
+        }
+      ],
+      "siteCandidates": [],
+      "sourceRevocationVerified": true,
+      "savePreserved": true
+    },
+    {
+      "bounds": {
+        "minX": 13,
+        "maxX": 37,
+        "minZ": -12,
+        "maxZ": 12
+      },
+      "seeds": [
+        {
+          "seed": 28473,
+          "surveyed": 18,
+          "sites": 1
+        }
+      ],
+      "siteCandidates": [
+        {
+          "id": "civ:surface-v1:28473:15:-1",
+          "center": [
+            11904,
+            17,
+            -504
+          ],
+          "minY": 7,
+          "maxY": 17,
+          "waterSamples": 0
+        }
+      ],
+      "sourceRevocationVerified": true,
+      "savePreserved": true
+    }
+  ],
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "placementEvidenceSha256": "176f67580ed23ab9e0786db842ceddc3c4ca899b04c445d54b885fbfca771a0d",
+  "wall": {
+    "canonicalId": "r3:city-wall:mountain:large:2",
+    "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+    "dimensions": [
+      431,
+      19,
+      322
+    ],
+    "contacts": 11530,
+    "criteria": {
+      "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+      "orientations": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "surfaceKinds": [
+        "mountain"
+      ],
+      "maxFoundationDepth": 1,
+      "maxFoundationCells": 11530,
+      "maxSurfaceRise": 0
+    },
+    "authoredGateAssemblies": 2,
+    "cases": [
+      {
+        "id": "civ:surface-v1:38612:-16:4",
+        "seed": 38612,
+        "center": [
+          -11904,
+          9,
+          3336
+        ],
+        "attempted": 277,
+        "flat": 0,
+        "centerWindowRadius": 48,
+        "biomeScreen": {
+          "attempted": 37636,
+          "matchingBiome": 277,
+          "firstMatchingPose": {
+            "originXZ": [
+              -12017,
+              3118
+            ],
+            "turns": 1
+          },
+          "biomeColumnsChecked": 124219
+        },
+        "distinctColumnReads": 536,
+        "refusals": {
+          "surface-rise": 249,
+          "surface": 28
+        },
+        "candidate": null
+      },
+      {
+        "id": "civ:surface-v1:38612:-21:11",
+        "seed": 38612,
+        "center": [
+          -15864,
+          8,
+          8712
+        ],
+        "attempted": 13219,
+        "flat": 0,
+        "centerWindowRadius": 48,
+        "biomeScreen": {
+          "attempted": 37636,
+          "matchingBiome": 13219,
+          "firstMatchingPose": {
+            "originXZ": [
+              -16101,
+              8503
+            ],
+            "turns": 0
+          },
+          "biomeColumnsChecked": 225880
+        },
+        "distinctColumnReads": 25520,
+        "refusals": {
+          "surface": 1370,
+          "surface-rise": 11849
+        },
+        "candidate": null
+      },
+      {
+        "id": "civ:surface-v1:-1247:12:33",
+        "seed": -1247,
+        "center": [
+          9625,
+          12,
+          25710
+        ],
+        "attempted": 0,
+        "flat": 0,
+        "centerWindowRadius": 48,
+        "biomeScreen": {
+          "attempted": 37636,
+          "matchingBiome": 0,
+          "firstMatchingPose": null,
+          "biomeColumnsChecked": 101582
+        },
+        "distinctColumnReads": 0,
+        "refusals": {},
+        "candidate": null
+      },
+      {
+        "id": "civ:surface-v1:28473:15:-1",
+        "seed": 28473,
+        "center": [
+          11904,
+          17,
+          -504
+        ],
+        "attempted": 26216,
+        "flat": 0,
+        "centerWindowRadius": 48,
+        "biomeScreen": {
+          "attempted": 37636,
+          "matchingBiome": 26216,
+          "firstMatchingPose": {
+            "originXZ": [
+              11641,
+              -713
+            ],
+            "turns": 0
+          },
+          "biomeColumnsChecked": 240137
+        },
+        "distinctColumnReads": 42104,
+        "refusals": {
+          "surface-rise": 24049,
+          "surface": 2167
+        },
+        "candidate": null
+      }
+    ]
+  },
+  "totalWallPoses": 150544,
+  "fullBiomePoses": 39712,
+  "placementCandidates": 0,
+  "compactCacheMatchedDenseControl": true,
+  "settlementQualified": false,
+  "productionAdmitted": false
+}
