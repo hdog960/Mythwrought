@@ -222,3 +222,9 @@ Apply CF-15 to the twelve `archipelagoDungeons` and preserve Needlewalk Survey V
 Use `observeAncientFrontierMaterial` against the matching mounted structure and its original signature block. Use `observeAerialFrontierMaterial` on the current original terrain with the authenticated Sky clock phase, supported resident cell and an admitted Field Vial action. Use `observeArchipelagoOrganic` with the original inhabitant, source generation and trusted shed or encounter yield. Settle each acquisition through the original inventory and world-edit owner.
 
 Mount `frontierFieldBindings` and `frontierFieldRecipes` after reviewing the earlier Artifice receipts. The Field Vial is the common-material entry to the environmental path. Verify fresh and reopened worlds, authentic Mining or Gathering, exactly-once material settlement and the proposed tool effects through the ordinary authority.
+
+## CF-27 · Forty Frontier achievements
+
+**Owner** UNI Adventure, Progression and the contributing activity owners. **Status** Requested in the Frontier branch.
+
+Register the initial `frontierAchievements` and the 36 `frontierProgressAchievements` through the original progression owner. Resolve all required receipts in the current world, profile, generation and actor scope. Use `proposeFrontierAchievement` with the authenticated canonical receipt and prior-claim readers, then settle the achievement and optional notification transactionally in the host. Verify stale and wrong-scope receipts, multiple independent witnesses, existing saves and offline idempotence.
