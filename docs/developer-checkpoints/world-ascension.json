@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "d8ea2d2581caa75750973764ccd162af51bc3c63",
+  "head": "a7645d5f3bebcffb75aca73a0bebd25cfb3335b1",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,34 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 v870 – exact finer Civilization foundation alignments",
+  "phase": "Alpha packaging checkpoint – complete verified offline handoff",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Added default procedural fallback across the remaining one-cell phases only after the usual two-cell sweep fails. On the original Icehook native replay with an intentionally offset center, the coarse sweep found two plots and the fine sweep found exactly all six original plots and five traversable roads with both original scoped stage digests.",
-  "blocker": "No creator action is required for the current in-scope work. Completely qualifying missing original gate and material choices still requires authentic evidence.",
-  "remaining": "Ordinary CIV production remains zero of 150. Remaining original geometry and materials, natural settlement generation, services, World Ascension, UNI, Frontier, Aetherwilds and final physical installed Alpha acceptance continue.",
-  "next": "Finish batch qualification of original Frontier cavern approaches while continuing structural draft selection, authentic source approvals and original service plumbing at the canonical owners.",
+  "done": "Fixed the canonical ZIP exporter to include every manifest runtime asset from the exact published Git tree. It verifies all runtime SHA-256 values, avoids Windows path-argument limits and protects the previous ZIP on validation failures. A corrected 2206-file export compared byte-for-byte and booted from the extracted directory. Ordinary seed 30248 completed both Adventure quests and recovered all eight receipts, the map landmark, and old schema-1 save offline.",
+  "blocker": "No creator action is needed for current development. The only final external release requirements remain physical iPhone verification and separate production authorization, after full integration.",
+  "remaining": "Continue original Civil settlement qualification, World Ascension and UNI, Frontier cavern installed cohort, Aetherwilds and final exact physical iPhone qualification. The corrected ZIP is a candidate handoff.",
+  "next": "Continue the physical cavern observation cohort and shared Civilization decisions at the original construction owner. Use the canonical ZIP export on every checkpoint to keep the installed preview complete.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "12 focused Civilization settlement and plot tests",
-    "Read-only native paired Icehook alignment replay with identical unchanged original source, exact placement/paving digests and five native roads",
-    "1238 source-verified v870 assets"
+    "Independent archive byte comparison for 2206 files and 1238 runtime paths",
+    "Extracted official v870 ZIP on isolated loopback with stock offline login, two completed adventures, eight exact receipts, preserved landmark and historical save",
+    "Cross-Codex test covers 512 runtime assets beyond Windows argument length and rejects digest mismatch while retaining the old ZIP"
   ],
   "files": [
     "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
     "docs/developer-checkpoints/alpha-handoff-files.txt",
-    "docs/developer-checkpoints/evidence/2026-12-12/v870-native-foundation-alignment.json",
-    "index.html",
-    "nonblock-stage-assets.json",
-    "recover.html",
-    "src/app-update.mjs",
-    "src/civilization/village-plot.mjs",
-    "src/civilization/settlement-survey.mjs",
-    "sw-m5.js",
-    "sw-nonblock-stage.js",
-    "tests/civ-plot-surface-kind.test.mjs"
+    "docs/developer-checkpoints/evidence/2026-12-12/v871-official-handoff-offline.json",
+    "tools/devkit/continuity.mjs",
+    "tests/cross-codex-continuity.test.mjs"
   ],
   "recovery": [
-    "The v870 alignment evidence records the shifted control, verified full six-building draft, exact stage digests, and no production admission changes."
+    "Run tools/devkit/continuity.mjs handoff with --handoff-zip to rebuild from the published checkpoint. The offline manifest is mandatory when the release shell is present and the old artifact remains if validation fails."
   ]
 }
