@@ -67,7 +67,7 @@ export function createObservationCatalog({seed,discovery,storage=null}){
    if(marks.size>=LANDMARK_LIMIT){warning='Landmark capacity reached';return false;}
    marks.set(p.id,landmarkData(p));dirty=true;return true;
   },
-  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.label??landmarkTitles[p.kind]}));},
+  visible(){return [...marks.values()].filter(p=>discovery.has(p.x,p.z)).map(p=>({...p,label:p.label??(p.kind==='alpine'&&p.id==='windcut-gate'?'Windcut Gate':landmarkTitles[p.kind])}));},
   flush(){
    if(readOnly)return false;
    if(!dirty)return true;

@@ -6,6 +6,7 @@ import {runtimeSectionBounds,runtimeSectionForY} from '../src/world-height.mjs';
 import {validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
 import {createSkylands,VEILREACH_SOURCE_V2} from '../src/veilreach/generation.mjs';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
+import {observeWindcutGate} from '../src/veilreach-expansion/windcut-gate.mjs';
 
 class GateWitness extends VoxelWorld{
   constructor(source){super(source.seed);this.source=source;}
@@ -86,6 +87,12 @@ test('v53 registers the arch without changing v48 terrain or restoring edits aga
     for(const [px,pz] of [[0,0],[33,42],[x+64,z+64]])
       assert.equal(frontier.get(px,y,pz),inherited.get(px,y,pz));
   }
+  const witness={x:x+.5,feet:floor+1,z:z+.5,onGround:true};
+  assert.deepEqual(observeWindcutGate(frontier,witness,()=>true),[x,floor+1,z]);
+  assert.equal(observeWindcutGate(frontier,{...witness,onGround:false},()=>true),null);
+  assert.equal(observeWindcutGate(frontier,witness,()=>false),null);
+  assert.ok(frontier.set(x,floor+17,z,BLOCK.AIR));
+  assert.equal(observeWindcutGate(frontier,witness,()=>true),null);
   assert.ok(frontier.set(x+8,floor+5,z,BLOCK.AIR));
   const restored=restoreFourRegionWorld(frontier.save(),profile);
   assert.deepEqual(restored.save(),frontier.save());

@@ -1,5 +1,5 @@
 import {ENVIRONMENT_GROUND as material} from '../environment-ground.mjs';
-import {BLOCK} from '../voxel.mjs';
+import {BLOCK,worldKey} from '../voxel.mjs';
 import {SKY_REGION_SIZE} from '../veilreach/generation.mjs';
 
 export const WINDCUT_GATE_ID='veilreach:windcut-gate';
@@ -38,4 +38,18 @@ export function windcutGateBlock(gate,x,y,z){
   if(y<=bottom+2)return BLOCK.DEEPSTONE;
   const bedding=y+Math.floor(.34*dx+.23*dz);
   return bedding%9<3?material.slate:material.gneiss;
+}
+
+export function observeWindcutGate(world,player,isResident){
+  const gate=(world.base??world).celestialFrontierGate;
+  if(!gate||!player.onGround||Math.abs(player.feet-(gate.floor+1))>.025||
+    Math.abs(player.x-gate.x-.5)>2||Math.abs(player.z-gate.z-.5)>4)return null;
+  const x=Math.floor(player.x),z=Math.floor(player.z);
+  const floor=[x,gate.floor,z],crown=[x,gate.floor+17,z];
+  for(const cell of [floor,crown]){
+    const key=worldKey(...cell),source=windcutGateBlock(gate,...cell);
+    if(!isResident(...cell)||!source||world.get(...cell)!==source||
+      world.edits?.has(key)||world.pack2Cells?.has(key))return null;
+  }
+  return [gate.x,gate.floor+1,gate.z];
 }

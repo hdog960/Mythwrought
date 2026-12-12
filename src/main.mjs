@@ -1344,6 +1344,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
+    canDiscoverFrontier:()=>!g2CreativeEnabled&&!storageReadOnly,
     onOpen:()=>{worldEditSound?.suspend();worldEditParticles?.pause();cancelAllPointers();},
     canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
@@ -4139,6 +4140,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(mountForgottenDepths)updateDungeonDiscovery(now);
       // Map owns its independent bounded paint, survey and save clocks.
       exploration.tick(now);
+      if(frame%12===0&&world.base?.celestialFrontierGate)exploration.observeFrontier();
       // Low-frequency real-cave check: no synthetic map markers or geometry.
       if(help.hidden&&!exploration.isOpen()&&frame%24===0){
         if(!g2CreativeEnabled)exploration.observeUnderworldLanding();

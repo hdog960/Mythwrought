@@ -14,6 +14,7 @@ import {createPhysicalNavigationReader,observePhysicalNavigationSurface,flightDi
 import {MOUNTAIN_V8_MATERIAL,mountainV8Material} from './manual-biomes/mountain-v8-materials.mjs';
 import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-height.mjs';
+import {observeWindcutGate} from './veilreach-expansion/windcut-gate.mjs';
 
 export const MAP_CELL_SIZE=4;
 export const MAP_REVEAL_RADIUS=3;
@@ -155,7 +156,7 @@ export function paintExploration(canvas,map,world,player,{expanded=false,panX=0,
     ctx.font='bold 15px system-ui';ctx.fillStyle='#f7e5b7';ctx.fillText('N',12,22);
   }
 }
-export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1,readDungeonMap=()=>null}){
+export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen,residentAt=()=>false,upperOccupiedAt=()=>true,upperResidentAt=()=>false,readUpper=()=>1,readDungeonMap=()=>null,canDiscoverFrontier=()=>false}){
   const mini=document.getElementById('miniMap');
   const openButton=document.getElementById('miniMapButton');
   const overlay=document.getElementById('explorationOverlay');
@@ -450,6 +451,19 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       syncSeed();
       const acquired=map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE));
       if(!acquired||!catalog.observeLandmark({id,label,kind:'institution',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+      needsPaint=true;
+      return flushAll();
+    },
+    observeFrontier(){
+      if(!overlay.hidden||!canOpen()||!canDiscoverFrontier())return false;
+      const point=observeWindcutGate(getWorld(),getPlayer(),residentAt);
+      if(!point)return false;
+      syncSeed();
+      const id='windcut-gate';
+      if(catalog.visible().some(marker=>marker.id===id))return true;
+      const [x,y,z]=point;
+      if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||
+        !catalog.observeLandmark({id,kind:'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
       needsPaint=true;
       return flushAll();
     },

@@ -798,6 +798,7 @@ export class FourRegionWorld extends VoxelWorld{
   generatedUnderworldCutKeys(){return this.#ascensionMiddleEntrance?.cutKeys()??[];}
   get generatedDungeonSite(){return this.#generatedDungeonSite??null;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
+  get celestialFrontierGate(){return this.#upperSource?.gate;}
   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}

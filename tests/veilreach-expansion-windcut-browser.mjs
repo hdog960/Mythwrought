@@ -50,6 +50,14 @@ try{
   const reached=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
   assert.equal(reached.onGround,true);
   assert.ok(Math.abs(reached.feet-floor-1)<.03);
+  const standingFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+  await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+16,standingFrame);
+  const openMap=()=>page.locator('#miniMapButton').click();
+  const marker=page.locator('#navLandmarkList option[value="windcut-gate"]');
+  await openMap();
+  assert.equal(await marker.textContent({timeout:10000}),'Windcut Gate');
+  await page.locator('#closeExploration').click();
+  report.landmark='Windcut Gate';
   const edit=await page.evaluate(()=>{
     const game=window.__mythwroughtTest;
     game.setOrientation(Math.PI/2,0);
@@ -73,6 +81,8 @@ try{
   await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
   assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),edit),0);
   assert.equal(await legacy(),oldSave);
+  await openMap();
+  assert.equal(await marker.textContent({timeout:10000}),'Windcut Gate');
   assert.deepEqual(report.errors,[]);
   report.pass=true;
   report.offline=true;
