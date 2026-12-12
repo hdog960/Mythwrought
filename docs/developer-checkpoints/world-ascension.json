@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "85a98ebee2143408d0d68bccabdc206e3d85d288",
+  "head": "8e3387a82872ab695b0845121a613e220d3c50bb",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,35 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 v805 confirming the Snow survey count",
+  "phase": "Alpha 1.0 original Cloudveil and Stormshard wildlife v809",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Corrected the roadmap to match the archived native survey. The report contains fifty terrain-classified Snow village sites across ten completed v55 seeds. The following trial on seed 19 stopped at the native Underworld completeness gate. The v805 gateway and all stock qualifications are unchanged.",
-  "blocker": "Physical target iPhone Home Screen qualification and Share, creator production authorization, and final deployment verification.",
-  "remaining": "Continue original Frontier wildlife and remaining achievements, ordinary Civilization settlements and service owners, remaining UNI, World Ascension and Aetherwilds, and exact device and production qualification.",
-  "next": "Mount the original Cloudveil and Stormshard wildlife with native terrain and real live MOB observation witnesses.",
+  "done": "Mounted two exact original Cloudveil birds and the original Stormshard glider and Bristleclamp on two fresh profiles with unchanged island geometry and original MOB assets. Installed play earned both original wildlife achievements, verified the three flyers physically airborne, and recovered all four observation receipts offline. The original Windfold grade route passed on this exact build.",
+  "blocker": "Physical iPhone Home Screen qualification and Share, creator production authorization and exact final deployment verification.",
+  "remaining": "Finish nine remaining original Frontier achievements and their underlying encounters, scenarios and material owners, ordinary Civilization qualifications and services, remaining UNI, World Ascension and Aetherwilds, and exact device and production checks.",
+  "next": "Integrate the three original timed Frontier scenarios and their native routes, Ringbat and inscriptions. Continue Snow village placement and remaining ordinary Civilization qualification.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Archived report has ten completed seeds and fifty distinct native Snow village sites",
-    "v805 checked cache assets"
+    "Native four original habitat coordinates, unloaded refusal and unchanged original archipelago geometry",
+    "Four actual installed observations and two exact offline Journal recoveries",
+    "Exact Windfold route regression",
+    "35 focused native and cache tests, plus source-verified stage cache"
   ],
   "files": [
-    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
-    "docs/developer-checkpoints/evidence/2026-12-12/v799-ordinary-snow-native-sites.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v805-alternate-verdant-gateway-stock.json"
+    "src/age-of-integration/frontier-fauna-observation.mjs",
+    "src/age-of-integration/frontier-achievement-owner.mjs",
+    "src/veilreach-expansion/frontier-archipelago-catalog.mjs",
+    "src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs",
+    "src/mobs/live-game.mjs",
+    "src/main.mjs",
+    "tests/frontier-fauna-achievements-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v809-frontier-fauna-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v809-windfold-chain-fauna-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v809-storm-outworks-fauna-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v809-windfold-route-regression.json",
+    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md"
   ],
   "recovery": [
-    "The runtime remains v805. The ten-seed count describes geographically valid sites before production placement, services or release qualification."
+    "Run tests/frontier-fauna-achievements-browser.mjs with FRONTIER_FAUNA_PLAN pointing to the exact v809 native habitats. Use FRONTIER_FAUNA_LAYOUT=windfold-chain or storm-outworks. Installed testing used the native time control, grounded test approaches and the live camera aim against the actual actors."
   ]
 }
