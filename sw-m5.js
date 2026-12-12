@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-saffrongate-teacher-combined-rc1';
-const ASSET_RELEASE='20261212-saffrongate-teacher-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-windcut-crew-and-lore-combined-rc1';
+const ASSET_RELEASE='20261212-windcut-crew-and-lore-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -18,6 +18,7 @@ const SOURCE_ASSETS=[
   "./src/veilreach-expansion/frontier-quests.mjs",
   "./src/age-of-integration/windcut-survey-adventure.mjs",
   "./src/veilreach-expansion/gleamstep-crossing.mjs",
+  "./src/veilreach-expansion/gleamstep-crew-cordage-quest.mjs",
   "./src/veilreach-expansion/frontier-watercourses.mjs",
   "./src/veilreach-expansion/frontier-ecosystems.mjs",
   "./src/veilreach-expansion/frontier-archipelago-flora.mjs",

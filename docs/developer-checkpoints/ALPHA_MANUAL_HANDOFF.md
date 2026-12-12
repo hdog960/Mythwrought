@@ -623,3 +623,9 @@ The fresh v81 profile on seed −757 enables the original propagation owner at t
 ## v572 Saffrongate teacher workday
 
 The commissioned Saffrongate School’s third City receipt admits the teacher and the original 33-position route from the teacher area to the classroom and back. Registration uses the exact school version and its original physical fixture. Installed Survival observed the grounded teacher walking and teaching, saved the workday, and resumed the same workday offline with all forty school fixtures and the exact City receipts. [Original workday](evidence/2026-12-12/v567-desert-schoolhouse-native-workday.json) · [Installed teacher replay](evidence/2026-12-12/v572-saffrongate-teacher-browser.json)
+
+## v577 A Line for the Next Crew and Surveyors’ Lore
+
+The fourth original Windcut Survey chapter follows The Return Route. The Adventure Journal records three original Gleamstep rush harvests and one Cordage crafted through the existing stock owner. The first three chapter completions each unlock their original lore entry. The installed Survival build recovered all eighteen Adventure receipts, all three notes, and the same Cordage offline. [Grounded rush sources](evidence/2026-12-12/v568-crew-cordage-native.json) · [Installed chapter and lore replay](evidence/2026-12-12/v577-windcut-crew-and-lore-browser.json)
+
+The native v78 survey verified both directions of the original Gleamstep crossing, supported lower Underworld descent and the original Lanterncaps on seeds 32050, 32231, 38612 and 39092. Seed 38131 failed the native approach requirement. [Seed survey and refusal](evidence/2026-12-12/v576-frontier-native-cohort.json)

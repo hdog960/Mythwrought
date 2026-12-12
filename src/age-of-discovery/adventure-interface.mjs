@@ -20,7 +20,7 @@ export function readCivilizationOffers(host,scope,providerId){
  return {ok:true,providerId,sourceRevision:p.sourceRevision,offers:p.offers.map(o=>({...o}))};
  }catch{return fail("unavailable");}
 }
-export function mountAdventureJournal(root,{readJournal,onTrack,onClose}={}){
+export function mountAdventureJournal(root,{readJournal,readLore,onTrack,onClose}={}){
  if(!root||!root.ownerDocument||typeof readJournal!=="function"||typeof onTrack!=="function"||typeof onClose!=="function")throw Error("Missing journal host");
  const doc=root.ownerDocument,section=doc.createElement("section");
  section.className="adventure-journal";section.setAttribute("aria-label","Adventure journal");
@@ -28,10 +28,24 @@ export function mountAdventureJournal(root,{readJournal,onTrack,onClose}={}){
  const close=doc.createElement("button");close.type="button";close.textContent="Close";close.addEventListener("click",()=>onClose());
  const nav=doc.createElement("nav");nav.setAttribute("aria-label","Quest filter");
  const body=doc.createElement("div");body.className="adventure-journal-rows";body.setAttribute("aria-live","polite");
+ const lore=doc.createElement("section");lore.className="adventure-journal-lore";lore.hidden=true;
  const buttons=new Map();let filter="all",disposed=false;
+ function refreshLore(){
+   const book=readLore?.();
+   lore.replaceChildren();
+   lore.hidden=!book?.entries.length;
+   if(lore.hidden)return;
+   lore.setAttribute("aria-label",book.name);
+   const title=doc.createElement("h2");title.textContent=book.name;lore.append(title);
+   for(const {name,text} of book.entries){
+     const item=doc.createElement("article"), heading=doc.createElement("h3"), paragraph=doc.createElement("p");
+     heading.textContent=name;paragraph.textContent=text;item.append(heading,paragraph);lore.append(item);
+   }
+ }
  const refresh=()=>{
  if(disposed)return;
  body.replaceChildren();
+ refreshLore();
  for(const [id,b] of buttons)b.setAttribute("aria-pressed",String(id===filter));
  let result;try{result=readJournal(filter);}catch{result=null;}
  if(!result?.ok||!Array.isArray(result.rows)||result.rows.length>256){body.textContent="Journal unavailable.";return;}
@@ -58,6 +72,6 @@ export function mountAdventureJournal(root,{readJournal,onTrack,onClose}={}){
  for(const id of ["all","active","ready","completed","abandoned"]){
  const b=doc.createElement("button");b.type="button";b.textContent=id[0].toUpperCase()+id.slice(1);b.addEventListener("click",()=>{filter=id;refresh();});buttons.set(id,b);nav.append(b);
  }
- section.append(heading,close,nav,body);root.append(section);refresh();
+ section.append(heading,close,nav,body,lore);root.append(section);refresh();
  return {refresh,dispose:()=>{disposed=true;section.remove();}};
 }

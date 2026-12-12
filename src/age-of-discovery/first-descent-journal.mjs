@@ -29,6 +29,14 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
     return { ok: true, rows };
   }
 
+  function readLore() {
+    for (const quest of quests.values()) {
+      const book = quest.readLore?.();
+      if (book?.entries.length) return book;
+    }
+    return null;
+  }
+
   function close() {
     if (!dialog.open) return;
     panel?.dispose();
@@ -74,7 +82,7 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
     dialog.showModal();
     feedback = document.createElement('p');
     feedback.setAttribute('role', 'status');
-    panel = mountAdventureJournal(dialog, { readJournal, onClose: close, onTrack: ({ questId }) => {
+    panel = mountAdventureJournal(dialog, { readJournal, readLore, onClose: close, onTrack: ({ questId }) => {
       const quest = quests.get(questId);
       if (!quest?.trackLandmark?.(close) && dialog.open) feedback.textContent = quest?.trackingHint ?? '';
     } });
@@ -87,7 +95,7 @@ function createJournal({ root, pauseWorld, resumeWorld }) {
     if (quests.has(questId)) throw Error('Adventure quest already mounted');
     quests.set(questId, entry);
     refresh();
-    return { close, dispose() {
+    return { close, refresh, dispose() {
       if (quests.get(questId) !== entry) return;
       quests.delete(questId);
       if (quests.size) { refresh(); return; }

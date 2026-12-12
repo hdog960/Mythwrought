@@ -66,6 +66,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   const outcome = (cell,readyAt) => JSON.stringify({kind:'harvest-collected',cell,itemId:gleamstepFiber.id,quantity:1,
     ...(readyAt===null?{}:{readyAt})});
   let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
+  let adventureEvents=Object.freeze([]);
   let pending = null, pendingTime = null, crafting = null, inFlight = false, disposed = false;
   const available = () => !disposed && isCurrent() === true;
   function observation(attempt) {
@@ -145,7 +146,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   async function refresh() {
     const snapshot = await owner.snapshot();
     if (!snapshot.ok || !available()) return false;
-    const saved = JSON.parse(snapshot.raw), known = new Map();
+    const saved = JSON.parse(snapshot.raw), known = new Map(), activities=[];
     let replayed = initialState;
     for (const receipt of saved.receipts) {
       const {request} = receipt;
@@ -153,11 +154,15 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         const plan = planCraft(request,replayed);
         if (!plan || plan.claim !== receipt.claim || plan.outcome !== receipt.outcome) return false;
         replayed = plan.state;
+        activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
+          kind:'artifice-crafted',sourceRef:recipe.id}));
         continue;
       }
       const record=recordHarvest(request,known);
       if (!record || receipt.claim!==request.attemptId || receipt.outcome!==outcome(record.cell,record.readyAt)) return false;
       known.set(worldKey(...record.cell),record);
+      activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
+        kind:'gathering-harvested',sourceRef:source}));
       replayed = grant(replayed);
       if (!replayed) return false;
     }
@@ -165,6 +170,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     harvested = known;
     revision = saved.revision;
     inventory = readPrivateInventory(saved.state,actorId);
+    adventureEvents=Object.freeze(activities);
     return project();
   }
   try {
@@ -177,6 +183,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   }
   return Object.freeze({
     inventory:() => inventory,
+    adventureEvidence:()=>available()?{revision,events:adventureEvents}:null,
     dispose() { disposed = true; owner.close(); },
     renew() { if (!inFlight&&!crafting) return project(); },
     start(now) {

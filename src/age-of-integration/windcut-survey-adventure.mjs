@@ -4,7 +4,7 @@ import { HOLLOW_LANTERNCAP_ID } from '../veilreach/flora.mjs';
 import { raycast, worldKey } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { createGleamstepCrossingWitness } from '../veilreach-expansion/gleamstep-crossing.mjs';
-import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
+import { frontierSurveyQuests, windcutSurveyorLore } from '../veilreach-expansion/frontier-quests.mjs';
 import { observeWindcutGate, observeWindcutHollow } from '../veilreach-expansion/windcut-gate.mjs';
 import { observeFrontierUpdraft, windcutVent } from '../veilreach-expansion/windcut-lift.mjs';
 
@@ -18,6 +18,13 @@ const comparable = value=>JSON.stringify(value);
 export const firstAscentQuest=Object.freeze({id:ascentDefinition.id,name:ascentDefinition.name});
 export const underCrownQuest=Object.freeze({id:hollowDefinition.id,name:hollowDefinition.name});
 export const returnRouteQuest=Object.freeze({id:returnDefinition.id,name:returnDefinition.name});
+
+export function readWindcutSurveyorLore(firstAscent,underCrown,returnRoute){
+  const completed=[firstAscent,underCrown,returnRoute].flatMap((owner,index)=>
+    owner?.status()==='completed'?[frontierSurveyQuests[index].id]:[]);
+  const entries=windcutSurveyorLore.entries.filter(entry=>completed.includes(entry.unlockedBy));
+  return entries.length?{name:windcutSurveyorLore.name,entries}:null;
+}
 
 export function openFirstAscent(ports){
   return openWindcutChapter(ports,ascentDefinition,'adventure:windcut-first-ascent');

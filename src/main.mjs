@@ -2107,7 +2107,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let windcutAdventureWorld=null,windcutAdventure=null,windcutJournal=null,windcutMount=null;
   let hollowAdventure=null,hollowJournal=null,hollowMount=null,lanterncapAction=null;
   let returnAdventure=null,returnJournal=null,returnMount=null;
+  let crewAdventure=null,crewJournal=null,crewMount=null;
   function disposeWindcutAdventure(){
+    crewJournal?.dispose();crewJournal=null;
+    crewAdventure?.dispose();crewAdventure=null;crewMount=null;
     returnJournal?.dispose();returnJournal=null;
     returnAdventure?.dispose();returnAdventure=null;returnMount=null;
     hollowJournal?.dispose();hollowJournal=null;
@@ -2127,7 +2130,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const readPlayer=()=>isCurrent()&&help.hidden&&!exploration.isOpen()?player:null;
     const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
     const ports={indexedDB:databaseFactory,world:currentWorld,readPlayer,resident,isCurrent,readSight:()=>({eye:eye(),direction:facing()})};
-    const journalFor=(mount,owner,{id,name},trackingHint)=>mount({root:status.parentElement,owner,
+    const journalFor=(mount,owner,{id,name},trackingHint,readLore)=>mount({root:status.parentElement,owner,readLore,
       pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure,questId:id,questName:name,trackingHint,
       trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
     const profile=currentWorld.base?.generationProfile;
@@ -2141,7 +2144,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(windcutMount!==mount||!isCurrent()){owner.dispose();return;}
         windcutAdventure=owner;
         windcutJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.firstAscentQuest,
-          'Follow the survey crew from the lower Windcut launch.');
+          'Follow the survey crew from the lower Windcut launch.',()=>isCurrent()&&
+            adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure));
       }).catch(()=>{
         if(isCurrent()){
           message('Windcut survey records are unavailable');
@@ -2199,6 +2203,34 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }
       }).then(result=>{if(returnMount===mount&&result!==false)returnMount=null;});
       returnMount=mount;
+    }
+    const route=returnAdventure;
+    const readHarvest=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null;
+    if(!crewMount&&!crewAdventure&&isCurrent()&&route?.status()==='completed'&&readHarvest()){
+      const mount=Promise.all([import('./veilreach-expansion/gleamstep-crew-cordage-quest.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const current=()=>isCurrent()&&returnAdventure===route&&route.status()==='completed'&&Boolean(readHarvest());
+        if(!current())return;
+        const owner=await adventure.openCrewCordageQuest({indexedDB:databaseFactory,world:currentWorld,
+          isCurrent:current,readHarvest});
+        if(crewMount!==mount||!current()){owner.dispose();return;}
+        crewAdventure=owner;
+        crewJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.crewCordageQuest,
+          'Gather Plant Fiber from the rooted rush on the Gleamstep terraces.');
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Gleamstep crew records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(crewMount===mount&&result!==false)crewMount=null;});
+      crewMount=mount;
+    }
+    const crew=crewAdventure;
+    if(crew&&isCurrent()){
+      const advance=crew.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&crewAdventure===crew)crewJournal?.refresh();
+      }).catch(()=>{});
     }
     if(!readPlayer()){
       if(lanterncapAction)lanterncapAction.hidden=true;
