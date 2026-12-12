@@ -847,14 +847,14 @@ export async function replayTownRoadNetwork({ sourceRecord, site, plots, routes,
   capture?.(record);
   const mainRoad = routes[0].map(([x, feet, z]) => roadKeys.has([x, feet - 1, z].join(',')) ?
     pavedRoadPosition(loaded, x, feet, z) : { x, feet, z });
-  const serviceReplay = replayRoadService(world, { storage, staged: loaded, layers: mountConstruction(loaded, storage) },
+  const serviceReplay = service && replayRoadService(world, { storage, staged: loaded, layers: mountConstruction(loaded, storage) },
     service, mainRoad, null, { scope, plans: plots, capture: captureService }, roadKeys);
   return { roadCells: roadKeys.size,
     ...(retainNaturalApproaches ? { nativeApproachesPreserved: true } : {
       sharedPavingCells: standalone.reduce((count, path) => count + path.cells.length, 0) - roadKeys.size, disconnectedRouteRefused: true,
     }),
     stageSha256: createHash('sha256').update(record).digest('hex'), walks,
-    service: serviceReplay.report };
+    ...(serviceReplay ? { service: serviceReplay.report } : {}) };
 }
 
 export async function replaySettlementRoad({ sourceRecord, expectedSourceSha256, predecessorExtension,

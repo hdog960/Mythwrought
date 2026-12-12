@@ -1,0 +1,440 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "seed": -757,
+  "site": "civ:surface-v1:-757:1:-1",
+  "center": [
+    1201,
+    10,
+    -314
+  ],
+  "surveys": [
+    {
+      "canonicalId": "r1:house:mountain:small:016",
+      "attempts": 419,
+      "refusals": {
+        "foundation-depth": 51,
+        "plot-surface": 362,
+        "road": 5
+      }
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "attempts": 1293,
+      "refusals": {
+        "plot-surface": 1185,
+        "plot-reserved": 89,
+        "foundation-depth": 18
+      }
+    }
+  ],
+  "sources": [
+    {
+      "canonicalId": "r1:house:mountain:small:016",
+      "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+      "origin": [
+        1127,
+        10,
+        -266
+      ],
+      "turns": 1,
+      "approachFill": [
+        {
+          "x": 1151,
+          "z": -253,
+          "fromY": 8,
+          "toYExclusive": 10
+        },
+        {
+          "x": 1152,
+          "z": -253,
+          "fromY": 8,
+          "toYExclusive": 9
+        }
+      ]
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        1232,
+        10,
+        -257
+      ],
+      "turns": 0,
+      "approachFill": []
+    },
+    {
+      "canonicalId": "r1:stable:mountain:small:003",
+      "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+      "origin": [
+        1085,
+        12,
+        -266
+      ],
+      "turns": 0,
+      "approachFill": [
+        {
+          "x": 1102,
+          "z": -267,
+          "fromY": 11,
+          "toYExclusive": 12
+        },
+        {
+          "x": 1102,
+          "z": -268,
+          "fromY": 11,
+          "toYExclusive": 12
+        }
+      ]
+    }
+  ],
+  "stageHashes": {
+    "placement": "943765877c1dcf301bf86fa818fae480d516b2cdcdb1cf6212f05a06b4b12cf3",
+    "road": "671ea73e5789da29e35d0911ed87ca9bfc9b2f7ff72bbba511c2bf18a6f48a0c"
+  },
+  "replay": {
+    "schema": 1,
+    "baseEdits": 15254,
+    "pack2Cells": 154,
+    "manual14Cells": 46,
+    "pack5Instances": 4,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "8635c10f27a9bbb6474fbf06a479a0fe320ed6407f0aa1b8e72429f937868834",
+    "paving": "limestone-cobbled-walk",
+    "roadCells": 98,
+    "roadSha256": "61ff7bf95ba36fcf174f471e37989b8047a1f7f7f53de1529c311c4fd264444c",
+    "roadEnds": [
+      {
+        "at": [
+          1155,
+          6,
+          -253
+        ],
+        "id": 1
+      },
+      {
+        "at": [
+          1245,
+          9,
+          -262
+        ],
+        "id": 1
+      }
+    ],
+    "houses": [
+      {
+        "canonicalId": "r1:house:mountain:small:016",
+        "walkableCellsChecked": 351,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 4,
+          "from": [
+            1155.5,
+            7,
+            -252.4
+          ],
+          "to": [
+            1148.9854166666662,
+            11.000574218750002,
+            -252.4
+          ]
+        }
+      },
+      {
+        "canonicalId": "r1:house:mountain:small:013",
+        "walkableCellsChecked": 402,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            1245.6,
+            10,
+            -261.5
+          ],
+          "to": [
+            1245.6,
+            11.00063671875,
+            -254.98541666666603
+          ]
+        }
+      },
+      {
+        "canonicalId": "r1:stable:mountain:small:003",
+        "walkableCellsChecked": 484,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 1,
+          "from": [
+            1102.5,
+            13,
+            -270.5
+          ],
+          "to": [
+            1102.5,
+            13.000627454969619,
+            -263.98901625538326
+          ]
+        }
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 1600,
+      "reached": 100,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 1647,
+      "reached": 100,
+      "reason": null
+    },
+    "originalConstructionPreserved": true,
+    "reservedAndStaleRefused": true
+  },
+  "network": {
+    "roadCells": 172,
+    "nativeApproachesPreserved": true,
+    "stageSha256": "a7e84a4d14edb188095eee1df315bb53668dccdd1e6b9bb01c4b289802e551a2",
+    "walks": [
+      {
+        "length": 100,
+        "from": {
+          "x": 1155,
+          "feet": 7,
+          "z": -253
+        },
+        "to": {
+          "x": 1245,
+          "feet": 10,
+          "z": -262
+        },
+        "forward": {
+          "ok": true,
+          "frames": 1600,
+          "reached": 100,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1647,
+          "reached": 100,
+          "reason": null
+        }
+      },
+      {
+        "length": 76,
+        "from": {
+          "x": 1155,
+          "feet": 7,
+          "z": -253
+        },
+        "to": {
+          "x": 1102,
+          "feet": 13,
+          "z": -271
+        },
+        "forward": {
+          "ok": true,
+          "frames": 1215,
+          "reached": 76,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 1309,
+          "reached": 76,
+          "reason": null
+        }
+      }
+    ]
+  },
+  "stableSurvey": {
+    "canonicalId": "r1:stable:mountain:small:003",
+    "centers": [
+      [
+        1211,
+        10,
+        -256
+      ],
+      [
+        1275,
+        10,
+        -240
+      ],
+      [
+        1099,
+        10,
+        -256
+      ],
+      [
+        1115,
+        10,
+        -240
+      ],
+      [
+        1259,
+        10,
+        -208
+      ],
+      [
+        1099,
+        10,
+        -240
+      ],
+      [
+        1131,
+        10,
+        -208
+      ],
+      [
+        1099,
+        10,
+        -208
+      ]
+    ],
+    "attempts": 603,
+    "refusals": {
+      "plot-surface": 397,
+      "plot-reserved": 201,
+      "foundation-depth": 4
+    },
+    "approachFailures": 0,
+    "connectionFailures": 0
+  },
+  "rankedCenters": {
+    "r1:house:mountain:small:016": [
+      [
+        1227,
+        10,
+        -368
+      ],
+      [
+        1147,
+        10,
+        -240
+      ],
+      [
+        1195,
+        10,
+        -464
+      ],
+      [
+        1099,
+        10,
+        -240
+      ],
+      [
+        1147,
+        10,
+        -192
+      ],
+      [
+        1211,
+        10,
+        -272
+      ],
+      [
+        1147,
+        10,
+        -304
+      ],
+      [
+        1195,
+        10,
+        -256
+      ]
+    ],
+    "r1:house:mountain:small:013": [
+      [
+        1147,
+        10,
+        -256
+      ],
+      [
+        1067,
+        10,
+        -176
+      ],
+      [
+        1227,
+        10,
+        -304
+      ],
+      [
+        1211,
+        10,
+        -256
+      ],
+      [
+        1227,
+        10,
+        -256
+      ],
+      [
+        1243,
+        10,
+        -240
+      ],
+      [
+        1195,
+        10,
+        -432
+      ],
+      [
+        1131,
+        10,
+        -256
+      ]
+    ],
+    "r1:stable:mountain:small:003": [
+      [
+        1211,
+        10,
+        -256
+      ],
+      [
+        1275,
+        10,
+        -240
+      ],
+      [
+        1099,
+        10,
+        -256
+      ],
+      [
+        1115,
+        10,
+        -240
+      ],
+      [
+        1259,
+        10,
+        -208
+      ],
+      [
+        1099,
+        10,
+        -240
+      ],
+      [
+        1131,
+        10,
+        -208
+      ],
+      [
+        1099,
+        10,
+        -208
+      ]
+    ]
+  },
+  "observedColumns": 3526,
+  "productionAdmitted": false,
+  "originalSavePreserved": true
+}

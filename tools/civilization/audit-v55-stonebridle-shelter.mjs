@@ -5,38 +5,61 @@ import { gunzipSync } from 'node:zlib';
 import { speciesEligibility } from '../../src/age-of-discovery/owner-observations.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
+import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { inspectSavedVillageStage, storageForVillageImage } from './village-plot-replay.mjs';
 
+const [stagePath, sourcePath, mode, ...extra] = process.argv.slice(2);
+const connected = new Map([
+  ['--connected=-757', {
+    seed: -757, site: 'civ:surface-v1:-757:1:-1', origin: [1085, 12, -266], roadCells: 172,
+    stage: 'a7e84a4d14edb188095eee1df315bb53668dccdd1e6b9bb01c4b289802e551a2',
+    road: '671ea73e5789da29e35d0911ed87ca9bfc9b2f7ff72bbba511c2bf18a6f48a0c',
+  }],
+  ['--connected=28473', {
+    seed: 28473, site: 'civ:surface-v1:28473:-1:0', origin: [-312, 17, 380], roadCells: 333,
+    stage: '69be689266ad8831623e09395bc3861c81752fb638b659579534accde69b57de',
+    road: 'cd4414fe0ba6d2ba4bc34d22328da85625fd1b009f202e4a6c6088e1550fdc28',
+  }],
+]).get(mode);
+assert.ok(stagePath && sourcePath && (mode === undefined || connected) && !extra.length,
+  'Pass the exact native stage and original Stonebridle stable geometry. Use --connected=-757 or --connected=28473 for the corresponding three-plot town bundle.');
 const scope = {
-  seed: -757,
+  seed: connected?.seed ?? -757,
   generator: WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
-  site: 'civ:surface-v1:-757:1:-1',
+  site: connected?.site ?? 'civ:surface-v1:-757:1:-1',
 };
 const placement = {
   canonicalId: 'r1:stable:mountain:small:003',
   sourceVersion: 'f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012',
-  origin: [1245, 10, -254],
+  origin: connected?.origin ?? [1245, 10, -254],
   turns: 0,
 };
-const stageSha256 = '29e54f91b07fc267c75f54a5f6f2696b5c729b0cd470ee22be27ae74fb876762';
+const stageSha256 = connected?.stage ??
+  '29e54f91b07fc267c75f54a5f6f2696b5c729b0cd470ee22be27ae74fb876762';
 
-const [stagePath, sourcePath, ...extra] = process.argv.slice(2);
-assert.ok(stagePath && sourcePath && !extra.length, 'Pass the exact native stage and original Stonebridle stable geometry.');
 const [stageFile, sourceBytes] = await Promise.all([readFile(stagePath), readFile(sourcePath)]);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const stageBytes = stagePath.endsWith('.gz') ? gunzipSync(stageFile) : stageFile;
-assert.equal(sha(stageBytes), stageSha256);
+const bundle = connected && JSON.parse(stageBytes);
+const record = connected ? bundle.roadNetwork : stageBytes.toString('utf8');
+assert.equal(sha(record), stageSha256);
 assert.equal(sha(sourceBytes), placement.sourceVersion);
-const record = stageBytes.toString('utf8');
 const source = JSON.parse(sourceBytes);
 const opened = openVillagePlacementStage(record, scope);
 assert.ok(opened.stage, opened.state);
 const { stage } = opened;
-assert.deepEqual(stage.plots, [placement]);
+const residences = connected ? stage.plots.filter(plot => plot.canonicalId.startsWith('r1:house:mountain:')) : [];
+assert.equal(residences.length, connected ? 2 : 0);
+assert.deepEqual(stage.plots, [...residences, placement]);
+if (connected) assert.equal(sha(JSON.stringify(bundle.road)), connected.road);
 
 const { at, playerAt } = housePositions({ original: source }, { ...placement, entrances: [{ facing: 'north' }] });
 const stone = new Set(source.placements.filter(cell => cell.role === 'foundation' && cell.asset === 'live:stone')
@@ -114,5 +137,23 @@ const observations = await inspectSavedVillageStage(record, world => {
       revokedMissingRoof: true, exactOwnedReopen: true };
   });
 });
+const streetActors = connected && await inspectSavedVillageStage(record, world => {
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
+  const walker = { ...species, movement: { ...species.movement, stepHeight: 1.01 } };
+  const paved = new Set(stage.road.map(({ at }) => at.join(',')));
+  assert.equal(paved.size, connected.roadCells);
+  return bundle.road.routes.map(path => {
+    const positions = path.map(([x, feet, z]) => {
+      const covered = paved.has([x, feet - 1, z].join(','));
+      if (covered) assert.equal(world.get(x, feet - 1, z), VILLAGE_ROAD_PAVING_ID);
+      return [x + .5, covered ? pavedRoadPosition(world, x, feet, z).feet : feet, z + .5];
+    });
+    return { length: positions.length, from: positions[0], to: positions.at(-1), waypointsSha256: sha(JSON.stringify(positions)),
+      forward: walkResidentRoute(query, positions, scope.seed, walker),
+      reverse: walkResidentRoute(query, positions.toReversed(), scope.seed, walker) };
+  });
+});
 console.log(JSON.stringify({ scope, placement, stageSha256, observations, exactWorldAfterRestore: true,
+  ...(connected ? { residences, roadCells: stage.road.length, streetActors } : {}),
   settlementQualified: false, productionAdmitted: false }, null, 2));

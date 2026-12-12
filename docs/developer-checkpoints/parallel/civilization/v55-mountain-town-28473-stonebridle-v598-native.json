@@ -1,0 +1,162 @@
+{
+  "scope": {
+    "seed": 28473,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:28473:-1:0"
+  },
+  "placement": {
+    "canonicalId": "r1:stable:mountain:small:003",
+    "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+    "origin": [
+      -312,
+      17,
+      380
+    ],
+    "turns": 0
+  },
+  "stageSha256": "69be689266ad8831623e09395bc3861c81752fb638b659579534accde69b57de",
+  "observations": [
+    {
+      "room": "short-stall",
+      "position": [
+        -307.5,
+        18,
+        396.5
+      ],
+      "roof": [
+        -308,
+        23,
+        396
+      ],
+      "animal": "Cow",
+      "shelter": "Stonebridle Switch Yard Stable",
+      "refusedUntamed": true,
+      "revokedMissingRoof": true,
+      "exactOwnedReopen": true
+    },
+    {
+      "room": "long-stall",
+      "position": [
+        -300.5,
+        18,
+        396.5
+      ],
+      "roof": [
+        -301,
+        23,
+        396
+      ],
+      "animal": "Horse",
+      "shelter": "Stonebridle Switch Yard Stable",
+      "refusedUntamed": true,
+      "revokedMissingRoof": true,
+      "exactOwnedReopen": true
+    }
+  ],
+  "exactWorldAfterRestore": true,
+  "residences": [
+    {
+      "canonicalId": "r1:house:mountain:small:016",
+      "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+      "origin": [
+        -322,
+        18,
+        276
+      ],
+      "turns": 1
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        -275,
+        9,
+        215
+      ],
+      "turns": 0
+    }
+  ],
+  "roadCells": 333,
+  "streetActors": [
+    {
+      "length": 112,
+      "from": [
+        -293.5,
+        17,
+        289.5
+      ],
+      "to": [
+        -261.5,
+        7,
+        210.5
+      ],
+      "waypointsSha256": "d54ac1144e2a1bbe6d78688c1d3eebe9197999eb9c02b1a287d3b2532e6e0f83",
+      "forward": {
+        "ok": false,
+        "reason": "unsupported-start",
+        "position": [
+          -293.5,
+          17,
+          289.5
+        ]
+      },
+      "reverse": {
+        "ok": false,
+        "reached": 71,
+        "ticks": 2470,
+        "position": [
+          -276.49999999999994,
+          11.930041666666657,
+          265.7099881488705
+        ],
+        "grounded": true,
+        "next": [
+          -276.5,
+          12.93017578125,
+          266.5
+        ]
+      }
+    },
+    {
+      "length": 227,
+      "from": [
+        -261.5,
+        7,
+        210.5
+      ],
+      "to": [
+        -294.5,
+        17,
+        375.5
+      ],
+      "waypointsSha256": "7e62d75c1cf52a658ec26e9f5c7bb916ba57711b486471911fa99348ebf6bd30",
+      "forward": {
+        "ok": false,
+        "reached": 77,
+        "ticks": 2664,
+        "position": [
+          -282.49999999999994,
+          10.930057291666655,
+          265.7099610713912
+        ],
+        "grounded": true,
+        "next": [
+          -282.5,
+          11.93017578125,
+          266.5
+        ]
+      },
+      "reverse": {
+        "ok": false,
+        "reason": "unsupported-start",
+        "position": [
+          -294.5,
+          17,
+          375.5
+        ]
+      }
+    }
+  ],
+  "settlementQualified": false,
+  "productionAdmitted": false
+}

@@ -5,8 +5,8 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverProceduralSettlementSite, discoverSettlementSite,
   surveyMountainSettlementAlternate } from '../../src/civilization/site-discovery.mjs';
-import { surveyTownResidenceLayout } from '../../src/civilization/town-residence-layout.mjs';
-import { hearthPlotReservation, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
+import { findTownPavingRoute, surveyTownResidenceLayout } from '../../src/civilization/town-residence-layout.mjs';
+import { hearthPlotReservation, prepareHearthTownPlacement, surveyHearthTownPlot } from '../../src/civilization/village-plot.mjs';
 import { prepareTownRoad } from '../../src/civilization/village-road.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -14,7 +14,7 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { rankFoundationCenters } from './foundation-survey-centers.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { connectTownService, hasDescendingApproaches, openTownService, townServiceCenters } from './town-service-survey.mjs';
-import { replayTownRoadNetwork, replayVillageRoad } from './village-plot-replay.mjs';
+import { probeNaturalHearthEntrance, replayTownRoadNetwork, replayVillageRoad } from './village-plot-replay.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const stageFlag = flags.find(flag => flag.startsWith('--stage='));
@@ -34,12 +34,14 @@ const rankMountainPlots = flags.includes('--rank-mountain-plots');
 const mountainButcher = flags.includes('--mountain-butcher');
 const mountainTailor = flags.includes('--mountain-tailor');
 const mountainService = mountainButcher || mountainTailor;
+const mountainStable = flags.includes('--mountain-stable');
 assert.ok(builder && (!stageFlag || stagePath) && (!mountainSiteFlag || !flags.includes('--v55-mountain-town')) &&
   (!(desertSiteFlag || mountainSiteFlag) || /^-?\d+,-?\d+,-?\d+$/.test(desertSite ?? mountainSite) &&
   requestedSeed === (requestedSeed | 0) && Number.isSafeInteger(requestedRegionX) && Number.isSafeInteger(requestedRegionZ)) && (!rankMountainPlots || currentMountainTown) && (!mountainService || rankMountainPlots && !(mountainButcher && mountainTailor)) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
   [currentMountainTown, Boolean(desertSite), flags.includes('--mountain-foothill'), provisionHouse && !desertSite, temperateJeweler].filter(Boolean).length <= 1 &&
-  flags.every(flag => [stageFlag, desertSiteFlag, mountainSiteFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor'].includes(flag)),
-  'Pass the pinned Builder checkout with --mountain-foothill, --v55-mountain-town[=SEED,X,Z], --v55-desert-town=SEED,X,Z, --provision-house or --temperate-jeweler. Add --provision-house to look for the original butcher in a v55 desert town.');
+  (!mountainStable || currentMountainTown && rankMountainPlots && !mountainService) &&
+  flags.every(flag => [stageFlag, desertSiteFlag, mountainSiteFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor', '--mountain-stable'].includes(flag)),
+  'Pass the pinned Builder checkout with --mountain-foothill, --v55-mountain-town[=SEED,X,Z], --v55-desert-town=SEED,X,Z, --provision-house or --temperate-jeweler. Add --provision-house to look for the original butcher in a v55 desert town. Add --rank-mountain-plots --mountain-stable to connect the original Stonebridle stable to a v55 Mountain town.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited, readSourceBlob }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -57,7 +59,7 @@ const pins = mountainFoothill ? [
   ['r1:house:desert:small:015', '691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78'],
 ];
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-async function openResidence([id, version]) {
+async function openHearth([id, version]) {
   const { blueprint, fixture } = await inherited.inspectPlacementSource(id, version);
   assert.equal(hash(JSON.stringify(blueprint)), version);
   assert.equal(fixture.qualification, 'provisional');
@@ -70,7 +72,7 @@ async function openResidence([id, version]) {
 }
 const sources = [];
 for (let index = 0; index < pins.length; index += 2) {
-  sources.push(...await Promise.all(pins.slice(index, index + 2).map(openResidence)));
+  sources.push(...await Promise.all(pins.slice(index, index + 2).map(openHearth)));
 }
 
 const generator = currentAlphaTown ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
@@ -118,6 +120,47 @@ const stages = {};
 const residenceRoutes = layout.links.map(({ route }) => route);
 const [route] = residenceRoutes;
 const reserved = (x, z) => reservations.some(check => check(x, z));
+let stable, stableSurvey;
+if (mountainStable) {
+  const { blueprint, contract } = await openHearth([
+    'r1:stable:mountain:small:003', 'f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012',
+  ]);
+  assert.ok(blueprint.placements.every(cell => cell.role !== 'door'));
+  const overlay = { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
+  const road = new Set(residenceRoutes.flat().map(([x, , z]) => x + ',' + z));
+  const centers = rankNativeFootprints(contract);
+  let link, approachFailures = 0, connectionFailures = 0;
+  const options = {
+    centers, radius: 16, stride: 2, supportApproach: true, detourApproach: true,
+    isReserved: (x, z) => reserved(x, z) || road.has(x + ',' + z),
+    acceptPlacement(candidate) {
+      const own = hearthPlotReservation(candidate);
+      const end = candidate.approaches[0].at(-1);
+      for (const route of residenceRoutes) {
+        for (const start of [route[0], route.at(-1)]) {
+          link = findTownPavingRoute(world, site, start, end, (x, z) => reserved(x, z) || own(x, z));
+          if (!link) continue;
+          if (probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing)) return true;
+          approachFailures++;
+          return false;
+        }
+      }
+      connectionFailures++;
+      return false;
+    },
+  };
+  const { candidate, attempts, refusals } = surveyHearthTownPlot(world, site, contract, planBuildingPlacement, options);
+  stableSurvey = { canonicalId: contract.canonicalId, centers, attempts, refusals, approachFailures, connectionFailures };
+  if (candidate) {
+    const { plan, approaches, approachFill } = candidate;
+    const checked = prepareHearthTownPlacement(() => world, site, contract, planBuildingPlacement, candidate, options);
+    assert.ok(checked.ok && checked.recheck().ok);
+    stable = { plan, approach: approaches[0], approachFill, overlay };
+    plots.push(stable);
+    reservations.push(hearthPlotReservation(candidate));
+    residenceRoutes.push(link.route);
+  }
+}
 let service, centers;
 if (provisionHouse || temperateJeweler || mountainService) {
   let pin = ['r2:butcher:desert:small:01', 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b'];
@@ -145,13 +188,14 @@ const supportedCohort = temperateJeweler && roadNetwork ? { planBuildingPlacemen
   plots: layout.plots.map((candidate, i) => ({ candidate, contract: sources[i].contract })) } : undefined;
 const replay = await replayVillageRoad({ world, plots, site, route, reserved, prepareRoad: prepareTownRoad,
   doorCrossing: hearthsDoorCrossing, service, supportedCohort, capture: records => Object.assign(stages, records) });
-const serviceReserved = roadNetwork ? hearthPlotReservation(service.candidate) : null;
 let network;
-if (roadNetwork) {
-  const routes = [...residenceRoutes, ...service.connections.map(link => link.route)];
+if (roadNetwork || stable) {
+  const serviceReserved = service && hearthPlotReservation(service.candidate);
+  const routes = service ? [...residenceRoutes, ...service.connections.map(link => link.route)] : residenceRoutes;
   network = await replayTownRoadNetwork({ sourceRecord: stages.placement, site,
-    plots: plots.map(plot => plot.plan), routes, service, retainNaturalApproaches: Boolean(desertSite),
-    reserved: (x, z) => reserved(x, z) || serviceReserved(x, z),
+    plots: plots.map(plot => plot.plan), routes, service,
+    reserved: serviceReserved ? (x, z) => reserved(x, z) || serviceReserved(x, z) : reserved,
+    retainNaturalApproaches: Boolean(desertSite || stable),
     capture: record => { stages.roadNetwork = record; }, captureService: records => Object.assign(stages, records),
   });
   stages.road.routes = routes;
@@ -164,5 +208,7 @@ console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center
   })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(service ? { service: hash(stages.service.record) } : {}) },
   ...(service ? { [mountainService ? 'mountainServiceSurvey' : provisionHouse ? 'provisionSurvey' : 'jewelerSurvey']: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
-  replay, ...(network ? { network } : {}), ...(rankNativePlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
+  replay, ...(network ? { network } : {}), ...(stableSurvey ? { stableSurvey } : {}),
+  ...(rankNativePlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
   productionAdmitted: false, originalSavePreserved: true }, null, 2));
+if (mountainStable && !stable) process.exitCode = 1;
