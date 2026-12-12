@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "f3add5f66627f3b05f605b809f59340bf12f053f",
+  "head": "1b00b3fae7f6ac3b6364a2e5a9c15912f518226a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,32 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 two original Stonebridle districts and stock services v834",
+  "phase": "Alpha 1.0 all seven original inscription watches v835",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Stock New World created both exact native reviewed Stonebridle housing and stable districts offline on seeds 28473 and -757. All 505 cobblestones and both paired placement and paving receipts recovered unchanged from the usual preview entry. All eight authored resident workdays and grounded beds, both cows, and both horses passed installed Chromium cold recovery. Untamed animals did not qualify for shelter. Earlier native proofs verified withdrawal of shelter after damage to each original stall roof. Both three-plot districts are scope-bound and excluded from the 150 ordinary settlement count.",
-  "blocker": "Physical target iPhone Home Screen REC and Share, independent creator confirmation for production, and exact deployed Home Screen verification.",
-  "remaining": "Ordinary Civilization source admission, natural generation and class cohorts, other original Frontier watches and field materials, UNI, World Ascension, Aetherwilds and exact device and release qualification.",
-  "next": "Complete the six additional original Frontier timed inscription watches already in installed qualification, then their original route-based watches and field material owners.",
+  "done": "Connected six additional original timed inspection scenarios to the original Dry Survey Rack, Sundial Probe Recess, Whiteglass Loomhouse, Outer Watch Works, Three Vanes Marker and Open Crown Storm Rest. All six opened only in their authored time windows, followed original grounded approaches, used the stock Read inscription control, and recovered exact opening and completion receipts offline. The original Oldstone watch and achievement passed the same build. The existing Adventure Journal now shows each active briefing and completed recognition from the original watch owner.",
+  "blocker": "Physical target iPhone Home Screen, REC and Share, independent creator confirmation for production, and exact deployed verification.",
+  "remaining": "Original span, harvesting, mineral, wildlife, cavern and dungeon timed watches; other Frontier materials and recipes; ordinary Civilization, UNI, World Ascension and Aetherwilds qualification; exact hardware and production acceptance.",
+  "next": "Mount and exercise paired-spurs, Pilgrim, Lockwater and Haregate timed walks across all original directed sections, then connect the eight native atmospheric sample sources.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Four exact installed offline New World runs with frozen original terrain images and paired receipts",
-    "Eight grounded original beds and exact workday reopen; two cows, two horses and untamed refusal using stock MOB controls",
-    "Native two-way routes and roof checks plus six inspected original building views",
-    "15 focused placement, physical MOB and staged-cache tests; 1209 staged assets"
+    "Native terrain and World Physics proof for all seven authored inscription approaches",
+    "Seven installed Chromium runs refused the wrong time and recovered exact receipts and journal notes offline",
+    "Original Oldstone achievement recovered on the same candidate",
+    "Two focused achievement and cache checks and 1209 source-verified assets"
   ],
   "files": [
-    "assets/civilization/seed28473-v55-stonebridle",
-    "assets/civilization/negative757-v55-stonebridle",
-    "src/civilization/reviewed-settlement-startup.mjs",
-    "src/civilization/stonebridle-services.mjs",
-    "src/civilization/town-citizens.mjs",
+    "src/age-of-integration/frontier-timed-scenario.mjs",
+    "src/veilreach-expansion/frontier-scenario-profiles.mjs",
     "src/main.mjs",
-    "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
-    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md"
+    "tests/frontier-timed-scenario-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v835-frontier-watch-native-approaches.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v835-frontier-inscription-watches"
   ],
   "recovery": [
-    "Run tests/world-ascension-peaks-offline-browser.mjs with --alpha-reviewed-stonebridle or --alpha-reviewed-stonebridle-west and --stonebridle-animal=cow or horse. The cow mode checks the four original resident workdays as well as the short stall. The horse mode checks the long stall."
+    "Set FRONTIER_SCENARIO_PLAN to v835-frontier-watch-native-approaches.json and FRONTIER_SCENARIO_SLUG to an original scenario listed there to replay the supported walk, stock inscription and offline journal."
   ]
 }
