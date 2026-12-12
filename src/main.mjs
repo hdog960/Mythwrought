@@ -1633,13 +1633,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         .then(async ([harvest,{mountPrivateInventory}])=>{
           if(!current())return;
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,removeHarvested,
+            readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
               !exploration.isOpen()?harvest.observeGleamstepFiber({world:next,player,eye:eye(),direction:facing(),
                 residentAt,creative:false,revision:readRevision()}):null});
           if(!current()){owner.dispose();return;}
           frontierHarvest=owner;
-          frontierInventoryView=mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),null,null,
-            {id:'frontierInventory',items:[harvest.gleamstepFiber],recipes:[]});
+          frontierInventoryView=mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),async recipe=>{
+            const crafted=await owner.craft(recipe);
+            if(frontierHarvest===owner)frontierInventoryView?.(owner.inventory());
+            return crafted;
+          },null,{id:'frontierInventory',items:[harvest.gleamstepFiber,harvest.gleamstepCordage],recipes:[harvest.gleamstepCordageRecipe]});
         }).catch(()=>{if(current())message('Gleamstep gathering records unavailable');});
     }
     const owner=frontierHarvest;

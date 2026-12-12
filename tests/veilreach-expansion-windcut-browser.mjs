@@ -13,6 +13,7 @@ const seed=27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
+const cordage=process.argv.includes('--cordage');
 const gleamstep=process.argv.includes('--gleamstep');
 const generator=ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
@@ -49,22 +50,31 @@ try{
   if(ecology){
     const plant=[277,167,517];
     const inventory=page.locator('#frontierInventory');
-    if(fiber)await inventory.waitFor({state:'attached',timeout:30000});
-    assert.equal(source.get(...plant),GLEAMSTEP_RUSH_ID);
-    report.target=await page.evaluate(({x,feet,plant})=>{
-      const game=window.__mythwroughtTest;
-      const pose=game.teleportCave(x,feet,plant[2]);
-      const dx=plant[0]+.42-pose.x,dy=plant[1]+.5-pose.feet-1.55,dz=plant[2]+.47-pose.z;
-      game.setOrientation(Math.atan2(dx,dz),Math.atan2(dy,Math.hypot(dx,dz)));
-      return game.heightTarget();
-    },{x,feet:floor+1,plant});
-    assert.deepEqual(report.target.hit,plant);
-    await page.locator('#closeHelp').click();
-    await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),plant);
-    await page.locator('#dig').click();
-    await wait(cell=>window.__mythwroughtTest.block(...cell)===0,plant);
+    if(fiber||cordage)await inventory.waitFor({state:'attached',timeout:30000});
+    const expectedStock=(item,quantity)=>wait(label=>document.querySelector('#frontierInventory li')?.textContent===label,
+      `${quantity} × ${item}`);
+    const plants=cordage?[plant,[277,166,520],[287,166,501]]:[plant];
+    const targets=[];
+    for(const cell of plants){
+      assert.equal(source.get(...cell),GLEAMSTEP_RUSH_ID);
+      const target=await page.evaluate(({x,feet,cell})=>{
+        const game=window.__mythwroughtTest;
+        const pose=game.teleportCave(x,feet,cell[2]);
+        const dx=cell[0]+.42-pose.x,dy=cell[1]+.5-pose.feet-1.55,dz=cell[2]+.47-pose.z;
+        game.setOrientation(Math.atan2(dx,dz),Math.atan2(dy,Math.hypot(dx,dz)));
+        return game.heightTarget();
+      },{x,feet:floor+1,cell});
+      assert.deepEqual(target.hit,cell);
+      if(targets.length===0)await page.locator('#closeHelp').click();
+      targets.push(target);
+      await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(',')&&
+        window.__mythwroughtTest.flightInfo().resident,cell);
+      await page.locator('#dig').click();
+      await wait(cell=>window.__mythwroughtTest.block(...cell)===0,cell);
+      if(fiber||cordage)await expectedStock('Plant Fiber',targets.length);
+    }
+    report.target=targets[0];
     if(fiber){
-      await wait(()=>document.querySelector('#frontierInventory li')?.textContent==='1 × Plant Fiber');
       // Reproduce an interruption after the inventory receipt, before terrain save.
       assert.equal(await page.evaluate(({plant,id})=>{
         window.__mythwroughtTest.placeFixture(...plant,id);
@@ -74,17 +84,26 @@ try{
     await menu();
     if(!await page.locator('#advancedMenu').evaluate(details=>details.open))
       await page.locator('#advancedMenu summary').click();
+    if(cordage){
+      const craft=inventory.getByRole('button',{name:'Craft Cordage'});
+      await craft.click();
+      await expectedStock('Cordage',1);
+      assert.equal(await craft.isDisabled(),true);
+      assert.equal(await inventory.locator('li').count(),1);
+    }
     await page.locator('#save').click();
     await context.setOffline(true);
     const response=await page.reload({waitUntil:'domcontentloaded'});
     assert.ok(response.fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
-    if(fiber)await wait(()=>document.querySelector('#frontierInventory li')?.textContent==='1 × Plant Fiber');
-    assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),plant),0);
+    if(fiber)await expectedStock('Plant Fiber',1);
+    if(cordage)await expectedStock('Cordage',1);
+    for(const cell of plants)assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),cell),0);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.plant=plant;
     if(fiber)report.fiberReceipt={quantity:1,recoveredMissingTerrainEdit:true};
+    if(cordage)report.cordageReceipt={plants,quantity:1,fiberRemaining:0,recovered:true};
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
