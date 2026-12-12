@@ -3,7 +3,7 @@
 // Legacy VoxelWorld remains unchanged. Schema-1 edit deltas keep their original shape.
 import {VoxelWorld,BLOCK,baseBlock,chunkCoord,terrainHeight,worldKey,replayWithNaturalMemo} from '../voxel.mjs';
 import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y,WORLD_MIN_Y} from '../depth.mjs';
-import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeMeshKey} from '../world-height.mjs';
+import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeMeshKey,runtimeSectionForY} from '../world-height.mjs';
 import {isBiome130BlockId} from '../biome130-registry.mjs';
 import {surfaceBiomeFreshColumn,surfaceBiomeAt} from '../surface-regions/regions.mjs';
 import {m3DesertFreshColumn,M3_XERIC_IDS} from './desert-m3.mjs';
@@ -44,6 +44,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
+  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
@@ -74,6 +75,7 @@ import {createVeilreachSource} from '../veilreach/source.mjs';
 import {openCelestialFrontierSource} from '../veilreach-expansion/source.mjs';
 import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/surveyed-source.mjs';
 import {openMountedGleamstepLensSource,openNeedlewatchRelaySource} from '../veilreach-expansion/needlewatch-source.mjs';
+import {planFrontierSpillway} from '../veilreach-expansion/frontier-watercourses.mjs';
 import {openFrontierArchipelago} from '../veilreach-expansion/frontier-archipelago.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
 import {mountArchipelagoGroundcover} from '../veilreach-expansion/mounted-groundcover.mjs';
@@ -186,6 +188,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
+  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -239,6 +242,8 @@ export function validateFourRegionProfile(input,seed){
 export class FourRegionWorld extends VoxelWorld{
   #authoredTerrain;
   #upperSource;
+  #frontierSpillway;
+  #frontierWaterSections;
   #ascensionEntrance;
   #ascensionNearbyEntrance;
   #ascensionMiddleEntrance;
@@ -440,7 +445,8 @@ export class FourRegionWorld extends VoxelWorld{
         const groundcover=identity.generator===WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR||
           identity.generator===WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
         const lattice=groundcover||identity.generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
-        const tube=identity.generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
+        const spillway=identity.generator===WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR;
+        const tube=spillway||identity.generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
         const cloudwell=tube||identity.generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
         const archipelago=windfold?'windfold-chain':lattice?'lattice-sound':cloudwell?'cloudwell-ring':null;
         const lens=archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
@@ -460,6 +466,12 @@ export class FourRegionWorld extends VoxelWorld{
           this.#upperSource=openFrontierArchipelago(this.#upperSource,natural,archipelago,site=>this.#clearsPeakTiles(site,true));
           if(this.#upperSource&&(cavern||tube))this.#upperSource=mountFrontierCavern(this.#upperSource,tube?'cloudwell-tube':'lee-root-gallery');
           if(this.#upperSource&&groundcover)this.#upperSource=mountArchipelagoGroundcover(this.#upperSource,(x,y,z)=>this.get(x,y,z));
+          if(this.#upperSource&&spillway){
+            this.#frontierSpillway=planFrontierSpillway(this.#upperSource,'veilreach:watercourse:cloudwell-rim');
+            if(!this.#frontierSpillway)throw new MissingSurveyedFrontierError();
+            this.#frontierWaterSections=new Set([this.#frontierSpillway.feed,...this.#frontierSpillway.drop]
+              .map(([x,y,z])=>runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))));
+          }
           if(!this.#upperSource)throw new MissingSurveyedFrontierError();
         }
       }
@@ -885,9 +897,10 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}
   get celestialFrontierGroundcover(){return this.#upperSource?.groundcover;}
+  get celestialFrontierSpillway(){return this.#frontierSpillway;}
   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
-  upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
+  upperNaturalOccupied(key){return this.#frontierWaterSections?.has(key)||this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
   surfaceApproachUpperOccupied(key){return this.#peaksDiscoveries?.occupied(key)||this.#frostboundForest?.occupied(key)||this.#ascensionPeaks?.occupied(key)||this.#wildsLandmarks?.occupied(key)||
     this.#frostboundLandmarks?.occupied(key)||this.#wildsCanopies?.occupied(key)||this.#wildsUncommonLandmarks?.occupied(key)||
     this.#wildsObservatories?.occupied(key)||this.#wildsStarfallAltars?.occupied(key)||false;}

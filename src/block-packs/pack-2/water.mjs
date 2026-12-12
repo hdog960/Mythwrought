@@ -48,17 +48,20 @@ export const WATER_ASSET=freeze({
     engineUpgrade:'engine-required; atomic and backwards-safe'
   })
 });
-export function waterCell({level=0,flow='still',source=level===0}={}){
+export function waterCell({level=0,flow='still',source=level===0,falling=false}={}){
   if(!Number.isInteger(level)||level<0||level>7)throw new RangeError('Water level must be an integer 0..7');
   if(!WATER_FLOW_DIRECTIONS.includes(flow))throw new RangeError('Invalid water flow direction');
   if(typeof source!=='boolean'||source!==(level===0)||
     (level===0&&flow!=='still'))
     throw new RangeError('Water source must be full-height and still');
-  return freeze({id:WATER_CANDIDATE_ID,level,flow,source});
+  if(typeof falling!=='boolean'||falling&&(source||level!==1||flow==='still'))
+    throw new RangeError('Invalid falling water state');
+  return freeze({id:WATER_CANDIDATE_ID,level,flow,source,...(falling?{falling:true}:{})});
 }
-export function parseWaterCell(value){
+export function parseWaterCell(value,{allowFalling=false}={}){
+  const keys=allowFalling&&value?.falling===true?'falling,flow,id,level,source':'flow,id,level,source';
   if(!value||Array.isArray(value)||typeof value!=='object'||
-    Object.keys(value).sort().join(',')!=='flow,id,level,source'||
+    Object.keys(value).sort().join(',')!==keys||
     value.id!==WATER_CANDIDATE_ID)throw new TypeError('Invalid water fixture record');
   return waterCell(value);
 }
@@ -66,6 +69,7 @@ export function waterSurfaceHeight(state,x,z){
   const cell=waterCell(state);
   if(!finite(x)||!finite(z)||x<0||x>1||z<0||z>1)
     throw new RangeError('Surface coordinate outside a unit fluid cell');
+  if(cell.falling)return 1;
   const base=(8-cell.level)/8; // 1.0 for source, 0.125 for thinnest valid flow
   const [dx,dz]=direction[cell.flow];
   return base-.0625*((x-.5)*dx+(z-.5)*dz);

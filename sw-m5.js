@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-cloudwell-tube-rc1';
-const ASSET_RELEASE='20261212-cloudwell-tube-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-cloudwell-rim-fall-rc1';
+const ASSET_RELEASE='20261212-cloudwell-rim-fall-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -15,6 +15,7 @@ const SOURCE_ASSETS=[
   "./src/veilreach-expansion/gleamstep-lens.mjs",
   "./src/veilreach-expansion/frontier-archipelago.mjs",
   "./src/veilreach-expansion/frontier-caverns.mjs",
+  "./src/veilreach-expansion/frontier-watercourses.mjs",
   "./src/veilreach-expansion/frontier-ecosystems.mjs",
   "./src/veilreach-expansion/frontier-archipelago-flora.mjs",
   "./src/veilreach-expansion/frontier-flora.mjs",
@@ -514,6 +515,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/private-inventory-view.mjs",
   "./src/civilization/private-oasis-fishing.mjs",
   "./src/civilization/oasis-shore-access.mjs",
+  "./src/liquids/water/natural-spillway.mjs",
   "./src/liquids/water/content/fishing-observation.mjs",
   "./src/liquids/water/content/original-oasis-fishing.mjs",
   "./src/age-of-harvest/activity.mjs",

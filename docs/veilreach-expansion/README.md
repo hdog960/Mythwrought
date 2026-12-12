@@ -99,3 +99,9 @@ Stock Survival on seed 27206 used that launch, traversed each span in both direc
 The original Cloudwell Tube cuts 453 cells through the Crown and links two native mouths. Its chamber observation sits at [578,144,605] below the original stone roof. The existing map records the chamber when a grounded player witnesses resident original terrain. The v72 profile retains the earlier uncut Crown.
 
 Native Survival followed 83 supported positions around the surface and through both mouths in both directions. Stock Survival used the original updraft and spans, crossed the tube both ways, descended to dry ground and recovered the Tube and Updraft markers offline. [Native route and chamber](../developer-checkpoints/evidence/2026-12-11/v547-cloudwell-tube-native.json) · [Stock traversal and offline map](../developer-checkpoints/evidence/2026-12-11/v547-cloudwell-tube-browser.json)
+
+## Cloudwell Rim Fall in the v74 development profile
+
+The original Cloudwell Rim Fall draws from the Crown's stone bed at [572,151,630]. The shared Liquid runtime carries the fall through sixteen original cells. The existing Pack 2 renderer and physics handle the water. Native play verified a dry 34-position approach, actual immersion under the fall, drainage and reflow after a terrain obstruction, and a cold reopen of the obstruction through the ordinary save. The fall is regenerated from the current terrain on launch.
+
+Stock Survival used the dry updraft and crossed the two original spans to Crown. Chromium rendered two water sections and observed the surface, first falling cell and bottom falling cell before and after a cold offline launch. [Stock witness](../developer-checkpoints/evidence/2026-12-12/v549-cloudwell-rim-browser.json) · [Native terrain and route](../developer-checkpoints/evidence/2026-12-12/v549-cloudwell-rim-native.json) · [Original source](https://github.com/hdog960/Mythwrought/commit/b5ab85308310e370dd2fb933a997315216d444dd)

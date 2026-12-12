@@ -7,6 +7,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
+  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
@@ -209,6 +210,7 @@ function newWorldGeneratorFor(seed){
   if(frontier==='windfold-cavern')return WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR;
   if(frontier==='lattice-sound')return WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
   if(frontier==='lattice-groundcover')return WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR;
+  if(frontier==='cloudwell-rim-fall')return WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR;
   if(frontier==='cloudwell-tube')return WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
   if(frontier==='cloudwell-ring')return WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
@@ -4255,6 +4257,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frameHistory.frame(now,!document.hidden&&help.hidden&&!exploration.isOpen()&&!graphicsLost);
     if(!document.hidden&&!graphicsLost){
       paintSkyClock(now);
+      const wetCells=world.advanceNaturalWater?.(dt);
+      if(wetCells?.length){
+        const [x,y,z]=wetCells[0];
+        refreshEditedMeshes(x,z,y,wetCells);
+      }
       worldEditParticles?.begin(world,help.hidden&&!exploration.isOpen(),dt);
       cameraMotion=null;
       frame++;

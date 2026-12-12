@@ -37,7 +37,7 @@ function waterFraction(world,p,base,height){
    if(y>=top)break;
    const raw=world.getPack2State(x,y,z);
    if(raw?.id!==WATER_CANDIDATE_ID)continue;
-   const cell=parseWaterCell(raw),lo=Math.max(base,y),hi=Math.min(top,y+1);
+   const cell=parseWaterCell(raw,{allowFalling:true}),lo=Math.max(base,y),hi=Math.min(top,y+1);
    if(hi<=lo)continue;
    const a=y+waterSurfaceHeight(cell,left,back),b=y+waterSurfaceHeight(cell,right,front);
    volume+=area*(positiveMean(a-lo,b-lo)-positiveMean(a-hi,b-hi));
