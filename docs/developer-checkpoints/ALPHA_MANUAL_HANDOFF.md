@@ -707,3 +707,7 @@ The v92 editions mounted 59 original botanical forms across 24 archipelago profi
 ## v640 original Milkcup Clover harvest and renewal
 
 Installed Survival collected the original Milkcup Clover through the existing timed Gathering owner. The plant remained cut until its original four-day deadline. A second harvest settled under its own claim. Both receipts, two original Clover units, the cut cell and the landmark recovered offline. The same installed build retained original Gleamstep fiber recovery and one-day renewal. Clover uses the 32-item capacity of comparable Harvest materials. [Installed Clover harvest](evidence/2026-12-12/v640-milkcup-clover-harvest-renewal-browser.json) · [Native owner recovery and refusal checks](evidence/2026-12-12/v640-native-milkcup-clover-owner.json) · [Gleamstep regression](evidence/2026-12-12/v640-original-gleamstep-gathering-regression.json)
+
+## v648 original Needlewatch Relay inscription
+
+Installed Survival reached the original Needlewatch sighting line and read its authored inscription. A second reading left the ledger at one inscription receipt. The same world retained its original trap, four-dial register, concealed panel and Surveyor’s Spirit Level. All nine receipts and the exact inscription recovered offline. [Native receipt and unloaded refusal](evidence/2026-12-12/v648-native-needlewatch-inscription.json) · [Installed Relay and Survey Vault](evidence/2026-12-12/v648-needlewatch-inscription-vault-browser.json)

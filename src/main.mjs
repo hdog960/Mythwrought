@@ -1494,7 +1494,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       const result=await owner.use();
       if(owner!==needlewalkRegister||!result)return;
-      if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
+      if(result.kind==='needlewatch-inscription-read')message(result.text);
+      else if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
       else if(result.kind==='dungeon-puzzle-solved')message(world.base?.celestialFrontierDungeon?'Dungeon puzzle solved':'Wind Register solved');
       else if(result.kind==='dungeon-reward-taken'){
         const name=result.awards[0].itemId.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
@@ -2139,7 +2140,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const item=action.item?.name??action.item?.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
       const control=kind==='rune-sequence'?'Activate rune '+station:kind==='paired-switches'?'Flip switch '+station:
         kind==='weighted-pedestals'?'Inspect weighted pedestals':'Turn '+(frontier?station:action.station)+' dial';
-      const label=item?'Take '+item:action.clue?control+' · '+action.clue:'Open concealed stone panel';
+      const label=action.inscription?'Read Needlewatch inscription':item?'Take '+item:
+        action.clue?control+' · '+action.clue:'Open concealed stone panel';
       if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
     }else if(level){
       const label='Read '+level.name;

@@ -69,6 +69,7 @@ const lens=lensArg!==undefined;
 const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
 const vaultArg=process.argv.find(argument=>argument.startsWith('--needlewalk-vault='));
 const vault=vaultArg!==undefined;
+const verifyRelayInscription=vault&&process.argv.includes('--relay-inscription');
 const verifyVaultTrap=vault&&process.argv.includes('--vault-trap');
 const verifyVaultRegister=vault&&process.argv.includes('--vault-register');
 const verifyVaultRelic=verifyVaultRegister&&process.argv.includes('--vault-relic');
@@ -1003,6 +1004,21 @@ try{
           report.relayStream.upperGpuBytes<=7077888);
         const relayFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
         await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+24,relayFrame);
+        if(verifyRelayInscription){
+          report.stage='read the original Needlewatch sighting-line inscription';
+          const read=page.getByRole('button',{name:'Read Needlewatch inscription',exact:true});
+          await read.tap();
+          await wait(text=>document.querySelector('#status').textContent===text,relay.inscription);
+          const first=JSON.parse(await readVaultRecord()),receipt=first.receipts[0];
+          assert.equal(first.receipts.length,1);
+          assert.equal(JSON.parse(first.state).progress.revision,0);
+          assert.equal(JSON.parse(first.state).relayInscription,relay.inscription);
+          assert.equal(receipt.claim,'needlewatch-relay:inscription');
+          await read.tap();
+          await wait(text=>document.querySelector('#status').textContent===text,relay.inscription);
+          assert.equal(JSON.parse(await readVaultRecord()).receipts.length,1);
+          report.relayInscription={text:relay.inscription,point:relay.sightingLine,receipt};
+        }
         await walk('z',spur.z+.45,0);
         await walk('x',spur.x+.5,Math.PI/2);
         console.log('Reached the original Needlewatch sighting line and returned to the aerie');
@@ -1088,7 +1104,7 @@ try{
           await page.getByRole('button',{name:'Open concealed stone panel',exact:true}).tap();
           await wait(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),plan.hiddenPanel);
           const bytes=await readVaultRecord(),settled=JSON.parse(bytes);
-          assert.equal(settled.receipts.length,7);
+          assert.equal(settled.receipts.length,verifyRelayInscription?8:7);
           assert.equal(settled.receipts.at(-1).request.source,'dungeon:concealed-door:reveal');
           await walk('z',panel[2]+2.45,0);
           const secret=await pose();
@@ -1169,6 +1185,12 @@ try{
     await page.locator('#miniMapButton').click();
     assert.equal(await marker.textContent({timeout:10000}),label);
     if(vault)assert.equal(await vaultMarker.textContent({timeout:10000}),'Needlewalk Survey Vault');
+    if(verifyRelayInscription){
+      const replayed=JSON.parse(await readVaultRecord());
+      assert.deepEqual(replayed.receipts.filter(row=>row.claim==='needlewatch-relay:inscription'),[report.relayInscription.receipt]);
+      assert.equal(JSON.parse(replayed.state).relayInscription,report.relayInscription.text);
+      report.relayInscription.exactColdReceipt=true;
+    }
     if(verifyVaultRegister){
       assert.equal(await readVaultRecord(),report.register.record);
       await wait(()=>window.__mythwroughtTest.needlewalkRegisterState()?.openDoors.includes('concealed-stone'));
