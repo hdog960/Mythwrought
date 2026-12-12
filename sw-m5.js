@@ -3,12 +3,13 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-celestial-windcut-rc1';
-const ASSET_RELEASE='20261212-celestial-windcut-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-pasture-livestock-rc1';
+const ASSET_RELEASE='20261212-pasture-livestock-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
   "./src/veilreach-expansion/source.mjs",
+  "./src/civilization/livestock-care-source.mjs",
   "./src/veilreach-expansion/windcut-gate.mjs",
   "./src/veilreach/distance.mjs",
   "./src/veilreach/native-volume-appearance.mjs",
