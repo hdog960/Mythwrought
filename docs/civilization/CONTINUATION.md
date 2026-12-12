@@ -2163,3 +2163,9 @@ The stock preview New World control creates the exact v55 reservation for civ:su
 Chrome observed Redwash at the grounded original counter and recorded the Sunshale Court of the Five Lamps from its physical court. Both saved workdays and the village receipts reopened offline. Pre-existing v55 and v56 slots and the unrelated historical save remained byte-exact. General procedural settlement activation and production commerce qualification remain open. [Stock startup and workday replay](../developer-checkpoints/evidence/2026-12-11/v529-reviewed-v55-village-browser.json)
 
 The seed 27234 scratch sweep retained the original native safeguards. In region [0,-2] each of the four qualified deep approaches evaluated 1,190 lowest shapes. Strict stair geometry refused 1,109 candidates and native Deepstone clearance refused the other 81 before any join or budget test. The canonical generator still refuses this seed. [Lowest connector geometry census](../developer-checkpoints/evidence/2026-12-11/v529-underworld-27234-lowest-geometry-probe.jsonl)
+
+### Reviewed v55 village residents
+
+The scoped stock settlement now registers eight original residents from the verified placement and paving receipts and the surviving furnishings at their home stations. The existing creature owner controls residency, movement and the workday save. Chrome registered all eight once, observed a grounded trip away from the original bedside and cold reopened the exact saved workday offline. Two actors were awake during the sample. Earlier v55 and v56 slots remained byte-exact. [Stock resident evidence](../developer-checkpoints/evidence/2026-12-11/v530-reviewed-v55-residents-browser.json)
+
+The unchanged v55 native screen evaluated 20 more seeds. Nine had no eligible dungeon region and eleven had no complete Underworld route. The eligible cohort stays at four. [Native screen](../developer-checkpoints/evidence/2026-12-11/v530-v55-seed-cohort.jsonl)

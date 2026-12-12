@@ -6758,6 +6758,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       stockRedwashCounter(){return stockSettlement?.readCounter?.()??null;},
+      stockDesertVillageResidents(){
+        return (stockSettlement?.citizens??[]).filter(({id})=>id.startsWith('citizen:desert-village:'))
+          .map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
+      },
       stockSunshaleAttendant(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:sunshale:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;

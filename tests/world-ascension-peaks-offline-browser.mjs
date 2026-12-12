@@ -18,6 +18,7 @@ import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
 import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../src/world-ascension/aetherwilds-gateway.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
+import { DEFAULT_ACTIVE_MOBS } from '../src/mobs/engine.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = process.cwd();
@@ -41,7 +42,8 @@ const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coff
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
-const alphaReviewedV55Village = process.argv.includes('--alpha-reviewed-v55-village');
+const alphaReviewedV55Residents = process.argv.includes('--alpha-reviewed-v55-residents');
+const alphaReviewedV55Village = alphaReviewedV55Residents || process.argv.includes('--alpha-reviewed-v55-village');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaRootSnowServices = process.argv.includes('--alpha-v52-snow-services');
@@ -818,6 +820,58 @@ async function occupyOriginalSeeds(seeds) {
   }, { scope, seeds });
 }
 
+async function verifyReviewedVillageResidents(seed, generator) {
+  const { desertVillageHomes } = await import('../assets/civilization/seed27206-v55-desert-village/residents.mjs');
+  const ids = desertVillageHomes.map(({ id }) => id).sort();
+  const { id, route } = desertVillageHomes[0];
+  const home = route.at(-1);
+  const visit = () => page.evaluate(([x, feet, z]) => {
+    window.__mythwroughtTest.teleportCave(Math.floor(x), feet, Math.floor(z),
+      { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+  }, route[0]);
+  const read = () => page.evaluate(() => window.__mythwroughtTest.stockDesertVillageResidents());
+  const key = V8_STORAGE_PREFIX + 'mythwrought-civ-' + id + '-workday-v1:' + seed;
+  const readWorkday = () => page.evaluate(key => localStorage.getItem(key), key);
+  startPhase('verify eight stock resident registrations and observe an original home route');
+  await visit();
+  const moving = await page.waitForFunction(({ id, home }) => {
+    const citizen = window.__mythwroughtTest.stockDesertVillageResidents().find(row => row.id === id);
+    const position = citizen?.actor?.position;
+    return citizen?.actor?.grounded && citizen.intent === 'walk-to-home-door' &&
+      Math.hypot(position[0] - home[0], position[2] - home[2]) > 1 ? citizen : null;
+  }, { id, home }, { timeout: 90000, polling: 125 }).then(handle => handle.jsonValue());
+  const registered = (await read()).map(({ id, registrationRevision, placementRevision }) =>
+    ({ id, registrationRevision, placementRevision }));
+  assert.deepEqual(registered.map(row => row.id).sort(), ids);
+  assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === 1));
+  const awake = await page.evaluate(() => window.__mythwroughtTest.mobStatus().counts.awake);
+  assert.ok(awake > 0 && awake <= DEFAULT_ACTIVE_MOBS);
+
+  await page.locator('#menu').tap();
+  const saved = (await read()).find(row => row.id === id);
+  assert.ok(saved?.actor?.grounded);
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  const savedWorkday = await readWorkday();
+  assert.deepEqual(JSON.parse(JSON.parse(savedWorkday).payload).movement.position, saved.actor.position);
+  startPhase('restore the exact resident workday from the same cold offline world');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await visit();
+  const restored = await page.waitForFunction(id => {
+    const row = window.__mythwroughtTest.stockDesertVillageResidents().find(row => row.id === id);
+    return row?.restored && row.actor?.grounded ? row : null;
+  }, id, { timeout: 90000, polling: 125 }).then(handle => handle.jsonValue());
+  assert.equal(restored.registrationRevision, saved.registrationRevision);
+  assert.equal(restored.placementRevision, saved.placementRevision);
+  assert.ok(Math.hypot(...restored.actor.position.map((value, axis) => value - saved.actor.position[axis])) < 1.5);
+  assert.equal(await readWorkday(), savedWorkday);
+  assert.deepEqual((await read()).map(row => row.id).sort(), ids);
+  return { registered, awake, moving, saved, restored, exactColdWorkday: true };
+}
+
 async function verifyAlphaReviewedV55Village(appUrl) {
   const seed = 27206, generator = WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const identity = { site: 'civ:surface-v1:27206:-1:-3', seed, generator };
@@ -848,7 +902,8 @@ async function verifyAlphaReviewedV55Village(appUrl) {
   assert.deepEqual(dungeon.socket, [556, -182, 390]);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
-  const services = await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  const services = alphaReviewedV55Residents ? null : await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  const residents = alphaReviewedV55Residents ? await verifyReviewedVillageResidents(seed, generator) : null;
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, bytes]) => bytes));
   await context.close();
@@ -891,7 +946,7 @@ async function verifyAlphaReviewedV55Village(appUrl) {
   assert.deepEqual(errors, []);
   await existing.close();
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, receiptRevisions: [1, 2],
-    paving, dungeon, services, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
+    paving, dungeon, services, residents, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
 }
 
 async function verifyAlphaReviewedCreation(appUrl) {
