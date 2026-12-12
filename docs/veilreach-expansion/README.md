@@ -59,3 +59,9 @@ On seed 27206, Chrome rode the Windcut updraft, crossed the span, reached the si
 The original Lens cave is mounted behind the eastern ravine terrace. The v61 upper source removes 411 verified cells on seed 27206 and retains the native chamber floor, roof, stone pier and both original dry updraft approaches. The canonical supported-cell path excludes foliage whose source support was removed. The v60 Relay remains in the new profile, and its earlier profile retains its original ravine and geometry.
 
 On seed 27206, Chromium started at the normal north launch, walked through both cave mouths, descended to the south dry ground, and completed the reverse route. A fresh offline reopen recovered the grounded chamber marker and the earlier historical save. [Stock cave witness](../developer-checkpoints/evidence/2026-12-11/v533-gleamstep-lens-browser.json)
+
+## Windfold Chain in the v62 development profile
+
+Windfold Chain preserves the inherited Gleamstep Lens, Peaks landscapes and native dungeon. Its three original stone landforms are connected by two dry spans. A dry Archipelago Updraft takes the player to the chain and returns them to the original ground. The return refuses the lip when the player's body would clip native stone beneath the mouth.
+
+Stock Survival climbed from seed 27206, walked both spans in both directions and descended to dry ground. The regular map restored its updraft marker during a cold offline reopen, and the historical save stayed byte-exact. The crossing observed 25 loaded chunks, eight upper GPU owners and 479,952 upper GPU bytes. [Stock Windfold witness](../developer-checkpoints/evidence/2026-12-11/v534-windfold-browser.json)

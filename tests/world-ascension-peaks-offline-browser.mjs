@@ -297,7 +297,8 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   startPhase('observe the grounded butcher and save both generated workdays');
   await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter');
   const readCounter = () => page.evaluate(() => window.__mythwroughtTest.stockRedwashCounter());
-  const counter = await readCounter();
+  const counter = await page.waitForFunction(() => window.__mythwroughtTest.stockRedwashCounter(), null,
+    { timeout: 20000, polling: 125 }).then(handle => handle.jsonValue());
   assert.equal(counter.canonicalId, service.counter.id);
   assert.deepEqual(counter.point, service.counter.point);
   const savedMerchant = await saveServingWorker('stockRedwashMerchant', 'staff-counter');
@@ -319,13 +320,21 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   startPhase('verify the exact restored Redwash workday');
   const merchant = await observeWorker(service.merchant, 'stockRedwashMerchant', 'staff-counter', true);
   assert.deepEqual(merchant.actor.position, savedMerchant);
+  assert.deepEqual(await readCounter(), counter);
+  if (identity.seed === 27206) {
+    const [x, y, z] = service.counter.point;
+    await moveToDungeonStation([x + 1, y, z]);
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    assert.equal(await readCounter(), null);
+  }
   startPhase('verify the exact restored Sunshale workday');
   const attendant = await observeWorker(service.attendant, 'stockSunshaleAttendant', 'attend-lamp-court', true);
   assert.deepEqual(attendant.actor.position, savedAttendant);
   await observeCourtOnMap();
   assert.deepEqual(await readGeneratedVillage(identity, includePack3), village);
   assert.equal((await dungeonSource()).graph, graph);
-  return { court: service.court, counter, attendant, merchant, exactOfflineWorkdays: true };
+  return { court: service.court, counter, attendant, merchant, exactOfflineWorkdays: true,
+    ...(identity.seed === 27206 ? { neighboringCounterRefused: true } : {}) };
 }
 
 async function verifyGeneratedFrostmug(identity, receipt) {

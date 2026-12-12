@@ -5,7 +5,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
@@ -191,6 +191,7 @@ function newWorldGeneratorFor(seed){
   if(frontier==='needlewalk')return WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
   if(frontier==='needlewatch-relay')return WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
   if(frontier==='gleamstep-lens')return WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
+  if(frontier==='windfold-archipelago')return WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
@@ -4140,7 +4141,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const lift=!g2CreativeEnabled&&hasFrontier?point=>readFrontierLift(world,point):null;
       const wind=lift?.(player);
       const name=wind?.name??'Windcut Updraft';
-      const exit=wind?.name?'the ravine':'the arch';
+      const exit=wind?.name==='Archipelago Updraft'?'the island':wind?.name?'the ravine':'the arch';
       const prompt=wind&&(Math.abs(player.feet-wind.lower)<.04?name+' · Jump to ascend':
         Math.abs(player.feet-wind.upper)<.04?name+' · Move toward '+exit+', or Jump to descend':null);
       if(prompt&&prompt!==windcutPrompt)message(prompt);
@@ -6761,7 +6762,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
-      stockRedwashCounter(){return stockSettlement?.readCounter?.()??null;},
+      stockRedwashCounter(){return stockSettlement?.readStaffedCounter?.(id=>mobSession?.citizenStatus?.(id))??null;},
       stockDesertVillageResidents(){
         return (stockSettlement?.citizens??[]).filter(({id})=>id.startsWith('citizen:desert-village:'))
           .map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);

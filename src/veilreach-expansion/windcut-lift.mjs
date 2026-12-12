@@ -24,13 +24,25 @@ export function gleamstepVent(site,side){
   return {x:site.x+.5,z:site.z+side*22.7,upper:site.floor+1.12,name:'Gleamstep Updraft'};
 }
 
+export function readArchipelagoLift(source,pose){
+  const vent=source.archipelago?.approach;
+  return vent&&Math.hypot(vent.x-pose.x,vent.z-pose.z)<=.32&&
+    pose.feet>=vent.lower-.03&&pose.feet<=vent.upper+.4?vent:null;
+}
+
 export function readFrontierLift(world,player){
   const gate=readWindcutLift(world,player);
   if(gate)return gate;
   const base=world.base??world,ravine=base.celestialFrontierRavine;
-  if(!ravine)return null;
-  const side=player.z<ravine.z?-1:1;
-  return readLift(world,base,player,side,gleamstepVent(ravine,side),ravineGround,ravine.launches?.[side<0?0:1]);
+  if(ravine){
+    const side=player.z<ravine.z?-1:1;
+    const lift=readLift(world,base,player,side,gleamstepVent(ravine,side),ravineGround,ravine.launches?.[side<0?0:1]);
+    if(lift)return lift;
+  }
+  const archipelago=base.celestialFrontierArchipelago;
+  const wind=archipelago?readArchipelagoLift({archipelago},player):null;
+  if(wind&&player.feet>=wind.upper-.4&&collides(world,player.x,wind.upper-.22,player.z))return null;
+  return wind;
 }
 
 export function observeFrontierUpdraft(world,player,isResident){
@@ -43,7 +55,7 @@ export function observeFrontierUpdraft(world,player,isResident){
   if(!isResident(x,y,z)||!isResident(...support)||world.edits?.has(key)||world.pack2Cells?.has(key)||
      world.pack3Runtime?.get?.(support)||world.manual14Layer?.get?.(support)||world.pack5Layer?.cell?.(support)||
      world.get(...support)!==base.naturalAndLandmarkBlock(...support))return null;
-  const id=!wind.name?'windcut-updraft':
+  const id=wind===base.celestialFrontierArchipelago?.approach?'frontier-archipelago-updraft':!wind.name?'windcut-updraft':
     wind.z<base.celestialFrontierRavine.z?'gleamstep-north-updraft':'gleamstep-south-updraft';
   return {id,point:[x,y,z]};
 }

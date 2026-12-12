@@ -21,7 +21,7 @@ function drySupport(world,x,feet,z,gleamstep){
     !collides(world,x,feet,z)&&waterImmersion(world,{x,z,feet})===0;
 }
 
-function surveyLaunch(world,{x,z,upper},gleamstep){
+export function surveyFrontierLaunch(world,{x,z,upper},gleamstep){
   if(collides(world,x,upper,z))return null;
   // The first solid body overlap below the vent must be its landing surface.
   // A ceiling, tree, or upper shelf must never admit a floor underneath it.
@@ -53,10 +53,10 @@ export function openSurveyedCelestialFrontierSource(seed,natural,options={}){
   const {allowSite=()=>true,windcutHollow=false,needlewalk=false}=typeof options==='function'?{allowSite:options}:options;
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
   const gatePlan=findSite(windcutSites,point=>placeWindcutGate(inherited,[point]),
-    site=>[surveyLaunch(natural,windcutVent(site),false)],allowSite);
+    site=>[surveyFrontierLaunch(natural,windcutVent(site),false)],allowSite);
   const gate=gatePlan&&Object.freeze({...gatePlan.site,launch:gatePlan.supports[0]});
   const ravinePlan=findSite(gleamstepSites,point=>placeGleamstepRavine(inherited,gate,[point]),
-    site=>[-1,1].map(side=>surveyLaunch(natural,gleamstepVent(site,side),true)),allowSite);
+    site=>[-1,1].map(side=>surveyFrontierLaunch(natural,gleamstepVent(site,side),true)),allowSite);
   const ravine=ravinePlan&&Object.freeze({...ravinePlan.site,launches:Object.freeze(ravinePlan.supports)});
   const spur=needlewalk?placeNeedlewalk(inherited,gate,ravine):null;
   return openCelestialFrontierSource(seed,{rushes:true,
