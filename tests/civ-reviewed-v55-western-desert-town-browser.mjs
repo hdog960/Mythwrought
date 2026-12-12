@@ -1,20 +1,25 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { readFile, writeFile } from 'node:fs/promises';
-import { review } from '../assets/civilization/negative1247-v55-western-desert-town/review.mjs';
+import { writeFile } from 'node:fs/promises';
+import { originalCinnabarMarketCourse } from '../src/civilization/cinnabar-citizen.mjs';
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
-const { route, court } = JSON.parse(await readFile(new URL(
-  '../docs/developer-checkpoints/evidence/2026-12-12/v560-western-cinnabar-route.json', import.meta.url)));
+const east=process.argv.includes('--east');
+const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
+  await import('../assets/civilization/negative1247-v55-western-desert-town/review.mjs');
+const market=review.selection.find(row=>row.canonicalId==='r2:market-square:desert:medium:04');
+const route=originalCinnabarMarketCourse(market), court=route.at(-1).map(Math.floor);
+const qualification=east?'reviewed-eastern-desert-town':'reviewed-v55';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const context = await browser.newContext({ viewport:{width:720,height:360}, isMobile:true, hasTouch:true });
 const page = await context.newPage(), report={ scope:review.scope, chromium:browser.version(), errors:[] };
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
-const arrivalId='settlement--1247--4-4', marketId='cinnabar-market--1247--4-4';
+const location=review.scope.site.split(':').slice(2).join('-');
+const arrivalId='settlement-'+location, marketId='cinnabar-market-'+location;
 const quest='Explore Cinnabar Town', questId='discovery:quest:cinnabar-town';
 const menu=()=>page.locator('#menu').tap();
 const tap=name=>page.getByRole('button',{name,exact:true}).tap();
@@ -29,10 +34,10 @@ const active=async ()=>{
   assert.equal(ready,true);
   await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:480000});
 };
-const settled=()=>page.evaluate(async scope=>{
+const settled=(scope=review.scope)=>page.evaluate(async scope=>{
   const {readReviewedSettlementReceipts}=await import('/src/civilization/reviewed-settlement-startup.mjs');
   return readReviewedSettlementReceipts({...scope,indexedDB,verifyCurrent:()=>true});
-},review.scope);
+},scope);
 const readQuest=()=>page.evaluate(({database,table,key})=>new Promise((resolve,reject)=>{
   const open=indexedDB.open(database);
   open.onerror=()=>reject(open.error);
@@ -93,9 +98,9 @@ try{
   await wait(()=>window.__mythwroughtTest?.fourBiomeProfile()?.generator==='mythwrought-world-ascension-v73'&&Boolean(navigator.serviceWorker.controller));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   await context.setOffline(true);
-  assert.ok((await page.goto(origin+'?alpha-preview&civ-qualification=reviewed-v55',{waitUntil:'domcontentloaded'})).fromServiceWorker());
+  assert.ok((await page.goto(origin+'?alpha-preview&civ-qualification='+qualification,{waitUntil:'domcontentloaded'})).fromServiceWorker());
   await wait(()=>Boolean(window.__mythwroughtTest));
-  report.stage='commission the exact native Western town offline';
+  report.stage='commission the exact native Desert town offline';
   await menu();
   await page.locator('#seedInput').fill(String(review.scope.seed));
   await page.locator('#switchWorld').tap();
@@ -104,7 +109,9 @@ try{
   assert.deepEqual(town.scope,review.scope);
   assert.deepEqual([town.placement.revision,town.paving.revision],[1,2]);
   assert.deepEqual(JSON.parse(town.placement.outcome).placements,review.selection);
-  console.log('The stock owner commissioned all thirteen Western Desert buildings offline');
+  const otherScope={...review.scope,site:east?'civ:surface-v1:-1247:-4:4':'civ:surface-v1:-1247:2:3'};
+  assert.equal(await settled(otherScope),null);
+  console.log('The stock owner commissioned '+review.selection.length+' original Desert buildings offline');
 
   report.stage='accept the original Cinnabar quest and walk to the market';
   await visit(route[1]);
@@ -128,10 +135,11 @@ try{
   assert.deepEqual(JSON.parse(run).receipts.map(row=>row.claim),[questId,marketId,questId+':complete']);
   await page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).tap();
   report.stage='reopen the original town and completed quest offline';
-  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  assert.ok((await page.goto(origin+'?alpha-preview',{waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   assert.equal(await readQuest(),run);
   assert.deepEqual(await settled(),town);
+  assert.equal(await settled(otherScope),null);
   await page.locator('#miniMapButton').tap();
   for(const [id,label] of [[arrivalId,'Cinnabar Town'],[marketId,'Cinnabar Split Yard Exchange']]){
     assert.equal(await page.locator('#navLandmarkList option[value="'+id+'"]').textContent({timeout:15000}),label);
@@ -147,7 +155,7 @@ try{
   report.browserAppliedNativeCohort=true;
   report.exactColdOrdinarySave=true;
   report.pass=true;
-  console.log('Walked the original Western Desert Cinnabar route and recovered the completed Adventure quest offline');
+  console.log('Walked the original Desert Cinnabar route and recovered the completed Adventure quest offline');
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,

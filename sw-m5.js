@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-desert-schoolhouse-combined-rc1';
-const ASSET_RELEASE='20261212-desert-schoolhouse-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-eastern-desert-town-combined-rc1';
+const ASSET_RELEASE='20261212-eastern-desert-town-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -466,6 +466,25 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed32231-v55-desert-city/eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/review.mjs",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/586794cc6570ca112d5a1cd1ca4cd78d9271b694dfa5fae8f025d3316875d81d.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/938d47d21100f8ba1a9ae14271ba0524a11e4680e241ec2cd29cb812cb64f8e4.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/approvals.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/catalog.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/d7bb48c36fb0d6ddcd626468380217b9741044378cda9f87a2831b3257ba1cc4.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637.json.gz",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/review.mjs",
   "./assets/civilization/seed32231-v55-desert-city/saffrongate-school.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38.json.gz",

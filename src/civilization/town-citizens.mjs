@@ -32,7 +32,9 @@ export async function openCombinedSeed19TownCitizens(ports) {
 export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
-  const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
+  const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator }) ??
+    (world.seed === -1247 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+      ? await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: 'civ:surface-v1:-1247:2:3' }) : null);
   if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);
   const currentPorts = { ...ports, isCurrent: authority.current };
   const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
@@ -94,9 +96,10 @@ export function openCombinedCinnabarTownVisits(ports) {
   return openCinnabarTownVisits(ports, { seed: 19, generator: WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR });
 }
 
-export function openReviewedWesternCinnabarTownVisits(ports) {
-  return openCinnabarTownVisits(ports, { seed: -1247, generator: WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
-    site: 'civ:surface-v1:-1247:-4:4' });
+export async function openReviewedDesertCinnabarTownVisits(ports) {
+  const expected = { seed: -1247, generator: WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR };
+  return await openCinnabarTownVisits(ports, { ...expected, site: 'civ:surface-v1:-1247:-4:4' }) ??
+    openCinnabarTownVisits(ports, { ...expected, site: 'civ:surface-v1:-1247:2:3' });
 }
 
 async function openCinnabarTownVisits(ports, expected) {
