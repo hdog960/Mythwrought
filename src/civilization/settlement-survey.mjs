@@ -210,6 +210,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
+          includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
             return !skippedForEntry?.has(poseKey(candidate)) && Boolean(candidate.approaches[0]?.length) &&
               (options.acceptPlacement?.(candidate) ?? true) &&

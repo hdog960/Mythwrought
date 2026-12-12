@@ -1,0 +1,171 @@
+{
+  "scope": {
+    "seed": 30231,
+    "site": "civ:surface-v1:30231:-3:1",
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "shiftedCenterXZ": [
+    1,
+    1
+  ],
+  "lodge": {
+    "site": "civ:surface-v1:30231:-3:1",
+    "id": "r1:fishing-lodge:snow:small:001",
+    "sourceVersion": "438a9edaf85228ba2942ed2fa185a4fb71b389f559cba6e7595f6041369bdcfb",
+    "width": 26,
+    "depth": 31,
+    "foundation": 456,
+    "placementMethod": "pinned authored geometry fixture",
+    "rejected": {
+      "Pack 3 physical chunk GPU budget exceeded": 3
+    },
+    "level": {
+      "eligible": 0,
+      "tested": 5929
+    },
+    "centers": 12,
+    "surveys": [
+      {
+        "attempts": 1577,
+        "refusals": {
+          "plot-surface": 1569,
+          "foundation-depth": 4,
+          "unconnected-plot": 3
+        }
+      }
+    ],
+    "found": {
+      "origin": [
+        -1963,
+        10,
+        1307
+      ],
+      "turns": 0,
+      "entrances": [
+        [
+          [
+            -1952,
+            10,
+            1306
+          ],
+          [
+            -1952,
+            10,
+            1305
+          ],
+          [
+            -1952,
+            10,
+            1304
+          ],
+          [
+            -1952,
+            11,
+            1303
+          ],
+          [
+            -1952,
+            12,
+            1302
+          ]
+        ]
+      ]
+    }
+  },
+  "standardGrid": {
+    "state": "incomplete-settlement",
+    "plotsFound": 2
+  },
+  "fineGrid": {
+    "state": "draft-ready",
+    "plotsFound": 6,
+    "roads": [
+      54,
+      88,
+      58,
+      40,
+      89
+    ],
+    "placementSha256": "f382094367815e10d5dc59b549ab6850929575f11f1a1696ea9bcd0e55ca2369",
+    "pavingSha256": "3d27e5caa32afa8f59a4bd7d2a3ac03473e8711f36e8f783b2472c1d00291b6d"
+  },
+  "placements": [
+    {
+      "canonicalId": "r1:house:snow:small:014",
+      "sourceVersion": "c028d2b485f1eec54b4e0490ba38820f93a39c09aa4309ffc09f69ee789f1c8a",
+      "origin": [
+        -2071,
+        9,
+        1303
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:farm-barn:snow:small:001",
+      "sourceVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+      "origin": [
+        -1926,
+        11,
+        1312
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:fishing-lodge:snow:small:001",
+      "sourceVersion": "438a9edaf85228ba2942ed2fa185a4fb71b389f559cba6e7595f6041369bdcfb",
+      "origin": [
+        -1963,
+        10,
+        1307
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:bathhouse:snow:small:001",
+      "sourceVersion": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+      "origin": [
+        -1998,
+        9,
+        1324
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:tavern:snow:small:001",
+      "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+      "origin": [
+        -1846,
+        11,
+        1321
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "origin": [
+        -2038,
+        13,
+        1292
+      ],
+      "turns": 0
+    }
+  ],
+  "nativePreview": [
+    {
+      "plotCount": 6,
+      "routes": [
+        54,
+        88,
+        58,
+        40,
+        89
+      ],
+      "recheckedEveryPlot": true,
+      "nativePavedNavigation": true
+    }
+  ],
+  "sourceStageExact": true,
+  "productionAdmitted": false
+}

@@ -35,6 +35,10 @@ test('Enchanted Forest plots use the original Builder surface kind', () => {
   const alternate = surveyHearthTownPlot(world, site, contract, planBuilding, { radius: 2, stride: 1, acceptPlacement });
   assert.deepEqual(alternate.candidate?.plan.origin, [1194, 6, 390]);
   assert.equal(surveyHearthTownPlot(world, site, contract, planBuilding, { radius: 2, stride: 2, acceptPlacement }).candidate, null);
+  const fineOptions = { radius: 2, stride: 2, includeFineAlignments: true };
+  assert.equal(surveyHearthTownPlot(world, site, contract, planBuilding, fineOptions).attempts, 1);
+  assert.deepEqual(surveyHearthTownPlot(world, site, contract, planBuilding,
+    { ...fineOptions, acceptPlacement }).candidate?.plan.origin, alternate.candidate.plan.origin);
 });
 
 test('overlapping plot searches invalidate clearance after a source edit', () => {

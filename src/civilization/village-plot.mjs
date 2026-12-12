@@ -233,7 +233,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
-  centers = [site.center], acceptPlacement = () => true, bearingColumnAt,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, includeFineAlignments = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -245,27 +245,33 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
     { isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt });
-  const offsets = [];
-  for (let dz = -radius; dz <= radius; dz += stride) {
-    for (let dx = -radius; dx <= radius; dx += stride) offsets.push([dx, dz]);
-  }
-  offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
   const tried = new Set();
-  for (const [centerX, , centerZ] of centers) for (const [dx, dz] of offsets) for (const turns of contract.orientations) {
-    const [w, d] = orientedFootprint(contract, turns);
-    const x = centerX + dx - Math.floor(w / 2), z = centerZ + dz - Math.floor(d / 2);
-    const key = [x, z, turns].join(',');
-    if (tried.has(key)) continue;
-    tried.add(key);
-    const plot = tryPlot(x, z, turns);
-    result.attempts++;
-    if (plot.ok && acceptPlacement(plot.candidate) === true) {
-      result.candidate = plot.candidate;
-      return result;
+  // Keep the normal sparse sweep first. A fine pass uses the same centers,
+  // footprint, natural foundation limits and approved turns.
+  for (const spacing of includeFineAlignments && stride === 2 ? [stride, 1] : [stride]) {
+    const offsets = [];
+    for (let dz = -radius; dz <= radius; dz += spacing) {
+      for (let dx = -radius; dx <= radius; dx += spacing) {
+        if (spacing === stride || dx % stride || dz % stride) offsets.push([dx, dz]);
+      }
     }
-    const reason = plot.ok ? 'unconnected-plot' : plot.reason;
-    result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
-    yield;
+    offsets.sort(([ax, az], [bx, bz]) => ax * ax + az * az - bx * bx - bz * bz || az - bz || ax - bx);
+    for (const [centerX, , centerZ] of centers) for (const [dx, dz] of offsets) for (const turns of contract.orientations) {
+      const [w, d] = orientedFootprint(contract, turns);
+      const x = centerX + dx - Math.floor(w / 2), z = centerZ + dz - Math.floor(d / 2);
+      const key = [x, z, turns].join(',');
+      if (tried.has(key)) continue;
+      tried.add(key);
+      const plot = tryPlot(x, z, turns);
+      result.attempts++;
+      if (plot.ok && acceptPlacement(plot.candidate) === true) {
+        result.candidate = plot.candidate;
+        return result;
+      }
+      const reason = plot.ok ? 'unconnected-plot' : plot.reason;
+      result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
+      yield;
+    }
   }
   return result;
 }
