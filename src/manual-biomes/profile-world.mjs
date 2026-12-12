@@ -91,6 +91,8 @@ import {mountArchipelagoDungeon} from '../veilreach-expansion/frontier-archipela
 import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
 import {archipelagoForestForGenerator,archipelagoForestGenerators} from '../veilreach-expansion/frontier-forest-catalog.mjs';
 import {mountArchipelagoForest} from '../veilreach-expansion/frontier-archipelago-trees.mjs';
+import {planFrontierTreeRenewal} from '../veilreach-expansion/frontier-trees.mjs';
+import {SKY_DAY_MS} from '../world-clock.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
 import {mountArchipelagoGroundcover,mountWindcutLanterncaps} from '../veilreach-expansion/mounted-groundcover.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
@@ -267,6 +269,8 @@ export function validateFourRegionProfile(input,seed){
 export class FourRegionWorld extends VoxelWorld{
   #authoredTerrain;
   #upperSource;
+  #forestHarvests=new Map();
+  #forestHarvestWitnesses=new WeakSet();
   #frontierSpillway;
   #frontierWaterSections;
   #ascensionEntrance;
@@ -881,7 +885,90 @@ export class FourRegionWorld extends VoxelWorld{
   save(){
     if(this.experimentalEnchantedTrees)
       throw Error('Experimental enchanted tree candidate cannot be saved as historical M7');
-    return super.save();
+    const payload=super.save();
+    const harvests=[];
+    for(const [key,receipt] of this.#forestHarvests){
+      if(this.#cutFrontierTree(receipt))harvests.push(receipt);
+      else this.#forestHarvests.delete(key);
+    }
+    if(harvests.length)payload.frontierTreeHarvests=harvests.sort((a,b)=>
+      a.root[0]-b.root[0]||a.root[1]-b.root[1]||a.root[2]-b.root[2]);
+    return payload;
+  }
+
+  #cutFrontierTree(receipt){
+    const tree=this.#upperSource?.archipelagoTrees?.find(tree=>tree.id===receipt.id&&
+      tree.root.every((coordinate,axis)=>coordinate===receipt.root[axis]));
+    if(!tree||receipt.sourceVersion!==this.upperSourceProfile.sourceVersion||
+       !Number.isSafeInteger(receipt.harvestedAt+tree.renewDays*SKY_DAY_MS)||
+       this.edits.has(worldKey(...tree.root)))return null;
+    return tree.cells.every(([x,y,z])=>this.edits.get(worldKey(x,y,z))===BLOCK.AIR)?tree:null;
+  }
+
+  observeFrontierTreeHarvest(world,cell,harvestedAt){
+    if(!this.#upperSource?.archipelagoTrees||!cell||!Number.isSafeInteger(harvestedAt)||harvestedAt<0)return null;
+    const [x,y,z]=cell;
+    const tree=this.#upperSource.archipelagoTrees.find(({root})=>root[0]===x&&root[1]+1===y&&root[2]===z);
+    if(!tree||this.edits.has(worldKey(...tree.root)))return null;
+    for(const [px,py,pz,id] of tree.cells){
+      const point=[px,py,pz];
+      if(this.edits.has(worldKey(...point))||world.get(...point)!==id||
+         world.getPack2State?.(...point)||world.pack3Runtime?.get?.(point)||
+         world.manual14Layer?.get?.(point)||world.pack5Layer?.cell?.(point))return null;
+    }
+    const witness=Object.freeze({id:tree.id,root:tree.root,sourceVersion:this.upperSourceProfile.sourceVersion,harvestedAt});
+    this.#forestHarvestWitnesses.add(witness);
+    return witness;
+  }
+
+  recordFrontierTreeHarvest(receipt){
+    if(!this.#forestHarvestWitnesses.delete(receipt)||!this.#cutFrontierTree(receipt))return false;
+    const key=worldKey(...receipt.root);
+    if(this.#forestHarvests.has(key))return false;
+    this.#forestHarvests.set(key,receipt);
+    return true;
+  }
+
+  restoreFrontierTreeHarvests(rows){
+    const capacity=this.#upperSource?.archipelagoTrees?.length??0;
+    if(!Array.isArray(rows)||!rows.length||rows.length>capacity||this.#forestHarvests.size)
+      throw Error('Invalid Frontier tree harvest record');
+    for(const row of rows){
+      if(!row||Object.keys(row).sort().join(',')!=='harvestedAt,id,root,sourceVersion'||
+         !Array.isArray(row.root)||row.root.length!==3||!row.root.every(Number.isSafeInteger)||
+         !Number.isSafeInteger(row.harvestedAt)||row.harvestedAt<0||!this.#cutFrontierTree(row))
+        throw Error('Invalid Frontier tree harvest');
+      const key=worldKey(...row.root);
+      if(this.#forestHarvests.has(key))throw Error('Duplicate Frontier tree harvest');
+      const {id,sourceVersion,harvestedAt}=row;
+      this.#forestHarvests.set(key,Object.freeze({id,root:Object.freeze([...row.root]),sourceVersion,harvestedAt}));
+    }
+  }
+
+  renewFrontierTree(world,now,canPlace,rebuild=()=>{}){
+    if(!this.#forestHarvests.size)return null;
+    const source={profile:this.upperSourceProfile,trees:this.#upperSource.archipelagoTrees,
+      get:(...cell)=>this.naturalAndLandmarkBlock(...cell)};
+    for(const [key,receipt] of this.#forestHarvests){
+      const plan=planFrontierTreeRenewal({source,world,now,canPlace,
+        receipt:{...receipt,profile:source.profile},verifyHarvest:()=>Boolean(this.#cutFrontierTree(receipt))});
+      if(!plan)continue;
+      const written=[];
+      try{
+        for(const [x,y,z,id] of plan.cells){
+          if(!world.set(x,y,z,id))throw Error('Frontier tree renewal was refused');
+          written.push([x,y,z]);
+        }
+        rebuild(written);
+      }catch(error){
+        for(const cell of written)
+          if(!world.set(...cell,BLOCK.AIR))throw Error('Frontier tree renewal rollback failed',{cause:error});
+        throw error;
+      }
+      this.#forestHarvests.delete(key);
+      return written;
+    }
+    return null;
   }
   // Gameplay-only support query. Keep set()/restore() single-cell so saved
   // schema-1 AIR rows remain canonical and do not trigger a second tree fall.
@@ -1016,7 +1103,8 @@ export function restoreFourRegionWorld(payload,profile,{authoredTerrain}={}){
       world.rotations.set(key,row[3]);
     }
   }
-  if(Object.keys(payload).some(k=>!['schema','seed','edits','rotations'].includes(k)))
+  if(payload.frontierTreeHarvests!==undefined)world.restoreFrontierTreeHarvests(payload.frontierTreeHarvests);
+  if(Object.keys(payload).some(k=>!['schema','seed','edits','rotations','frontierTreeHarvests'].includes(k)))
     throw Error('Unexpected biome world save fields');
   return world;
 }

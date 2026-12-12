@@ -31,6 +31,7 @@ import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/fro
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
+const treeRenewal=forest!==null&&process.argv.includes('--tree-renewal');
 const treeProof=forest?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v608-native-tree-harvest-route.json',import.meta.url),'utf8')):null;
 const landform=process.argv.find(arg=>arg.startsWith('--frontier-landform='))?.split('=')[1]??null;
 const structureId=process.argv.find(argument=>argument.startsWith('--frontier-structure='))?.split('=')[1]??null;
@@ -558,9 +559,27 @@ try{
             tree.cells.map(cell=>cell[3]));
           await page.locator('#dig').tap();
           await wait(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),tree.cells);
+          report.tree={id:tree.id,basal:tree.basal,cells:tree.cells.length,trail:tree.trail.length};
+          if(treeRenewal){
+            report.stage='wait out the original Step Birch renewal interval';
+            const key=V8_STORAGE_PREFIX+worldSlotKey(seed);
+            const receipt=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).frontierTreeHarvests?.[0],key);
+            assert.equal(receipt.id,tree.id);
+            assert.deepEqual(receipt.root,tree.root);
+            const native=source.world.celestialFrontierTrees.find(row=>row.id===tree.id&&row.root.every((coordinate,i)=>coordinate===tree.root[i]));
+            const due=receipt.harvestedAt+native.renewDays*SKY_DAY_MS;
+            await page.clock.setFixedTime(new Date(due-1));
+            await page.waitForTimeout(1800);
+            assert.ok(await page.evaluate(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),tree.cells));
+            await page.clock.setFixedTime(new Date(due));
+            await wait(cells=>cells.every(([x,y,z,id])=>window.__mythwroughtTest.block(x,y,z)===id),tree.cells);
+            const renewed=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+            assert.equal(renewed.frontierTreeHarvests,undefined);
+            assert.ok(tree.cells.every(cell=>!renewed.edits.some(edit=>cell.slice(0,3).every((coordinate,i)=>coordinate===edit[i]))));
+            report.tree.renewal={harvestedAt:receipt.harvestedAt,due,days:native.renewDays,cells:tree.cells.length};
+          }
           await page.evaluate(()=>document.activeElement?.blur());
           await trunkTrail(tree.trail.slice(0,-1).reverse());
-          report.tree={id:tree.id,basal:tree.basal,cells:tree.cells.length,trail:tree.trail.length};
         }
         if(source.structure&&!report.structure&&structureForWorldGenerator(generator).island===island.id){
           report.stage='walk the original structure and read its inscription';
@@ -783,8 +802,10 @@ try{
       }
       if(treeProof){
         assert.ok(report.tree);
-        assert.ok(await page.evaluate(cells=>cells.every(([x,y,z])=>window.__mythwroughtTest.block(x,y,z)===0),treeProof.reached.cells));
-        report.tree.exactColdHarvest=true;
+        assert.ok(await page.evaluate(({cells,renewed})=>cells.every(([x,y,z,id])=>
+          window.__mythwroughtTest.block(x,y,z)===(renewed?id:0)),{cells:treeProof.reached.cells,renewed:treeRenewal}));
+        if(treeRenewal)report.tree.renewal.exactColdRestoration=true;
+        else report.tree.exactColdHarvest=true;
       }
       if(majorName){
         assert.equal(await major.textContent({timeout:10000}),majorName);

@@ -1822,6 +1822,32 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message(result.ok?'Collected Plant Fiber':'Gleamstep gathering stopped');
     }).catch(()=>{if(frontierHarvest===owner)message('Gleamstep gathering could not be saved');});
   }
+  let lastFrontierTreeCheck=-Infinity;
+  function updateFrontierTrees(now){
+    if(storageReadOnly||nativeDimension||g2CreativeEnabled||!help.hidden||exploration.isOpen()||
+       now-lastFrontierTreeCheck<1000)return;
+    const base=world.base;
+    if(!base?.celestialFrontierTrees)return;
+    lastFrontierTreeCheck=now;
+    try{
+      const cells=base.renewFrontierTree(world,Date.now(),cell=>{
+        const [x,y,z]=cell,section=runtimeSectionForY(y);
+        return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section))&&
+          !manual14.supportsLegacyCell(cell)&&!pack5Builder?.supportsLegacyCell(cell)&&
+          !intersectsPlayerBlock(player,cell,base.naturalAndLandmarkBlock(...cell))&&
+          !(hasLiveScenery()&&stagedScene()?.bodyIntersects([...cell,x+1,y+1,z+1]));
+      },cells=>{
+        const [[x,y,z]]=cells;
+        refreshEditedMeshes(x,z,y,cells);
+      });
+      if(!cells)return;
+      changed=true;
+      if(!save())storageReadOnly=true;
+    }catch{
+      storageReadOnly=true;
+      message('Tree regrowth needs a verified save');
+    }
+  }
   let redwashCommerceView=null;
   if(civGameFixture&&developmentHost?.connectRedwashCommerce&&
      new URLSearchParams(location.search).has('redwash-commerce-ui-fixture')){
@@ -4393,11 +4419,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       allowAffectedCell:c=>!manual14.supportsLegacyCell(c)&&!pack5Builder?.supportsLegacyCell(c)
     });
     function commitVoxel(){
+      const forestBase=world.base;
+      const treeWitness=mode==='mine'&&!g2CreativeEnabled?
+        forestBase?.observeFrontierTreeHarvest?.(world,physicalState.hit,Date.now()):null;
       const result=traceMeasure?traceMeasure('applyBlockAction',apply):apply();
       miningTrace?.mark(result.ok?'voxelApplied':'voxelRejected',{block:result.block??null});
       if(result.requiresRecovery){storageReadOnly=true;clearCreativeHistory();}
       editFeedback=recordWorldEditFeedback(editFeedback,result,performance.now(),inspection);
       if(!result.ok){message(result.reason);return;}
+      if(treeWitness)forestBase.recordFrontierTreeHarvest(treeWitness);
       changed=true;
       const persisted=save();
       if(persisted){
@@ -4691,6 +4721,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       updateButtonForaging();
       updateFrontierHarvest();
+      updateFrontierTrees(now);
       updateFirstDescent(now);
       if(mountForgottenDepths)updateDungeonDiscovery(now);
       updateNeedlewalkTrap();
