@@ -7,7 +7,7 @@ import { discoverSettlementSite, surveyMountainSettlementAlternate } from '../sr
 import { openSettlementSiteSurvey } from '../src/civilization/site-survey.mjs';
 import { surveySettlement, surveySettlementBatched } from '../src/civilization/settlement-survey.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
-import { BLOCK } from '../src/voxel.mjs';
+import { BLOCK, chunkCoord } from '../src/voxel.mjs';
 
 test('procedural discovery reports the same native mountain site that placement uses', () => {
   for (const [seed, rx, rz, kind] of [[-2026, 0, 10, 'town'], [9502, -4, -10, 'city']]) {
@@ -41,7 +41,7 @@ test('procedural discovery leaves a suitable primary site first and unique', () 
   assert.deepEqual(survey.read(1).sites, [primary]);
 });
 
-function obstructedVillage({ spareLots = 1 } = {}) {
+function obstructedVillage({ spareLots = 1, houseAlternate = false } = {}) {
   const regionX = 4, regionZ = -2;
   const world = {
     seed: 180, generationProfile: { generator }, edits: new Map(), environmentCaves: new Map(),
@@ -51,6 +51,7 @@ function obstructedVillage({ spareLots = 1 } = {}) {
   const site = discoverSettlementSite(world, regionX, regionZ);
   assert.equal(site?.classification, 'village');
   const [cx, y, cz] = site.center;
+  const alternateHouseZ = cz + 16;
   const spareCenters = Array.from({ length: spareLots }, (_, index) => cx + 20 + index * 12);
   const plots = [
     ['house', cx - 24], ['greenhouse', cx - 16], ['bakery', cx - 8],
@@ -81,9 +82,10 @@ function obstructedVillage({ spareLots = 1 } = {}) {
     isGeographicallyEligible: () => true,
     plotOptions(entry) {
       const [, x] = plots.find(([category]) => entry.category === category);
-      const centers = entry.category === 'tailor' || entry.category === 'bookshop'
-        ? [[x, y, cz], ...spareCenters.map(center => [center, y, cz])]
-        : [[x, y, cz]];
+      const centers = [[x, y, cz]];
+      if (houseAlternate && entry.category === 'house') centers.push([x, y, alternateHouseZ]);
+      if (entry.category === 'tailor' || entry.category === 'bookshop')
+        centers.push(...spareCenters.map(center => [center, y, cz]));
       return { centers, radius: 1, stride: 1 };
     },
     verifyPlot(entry, { plan }) {
@@ -94,7 +96,8 @@ function obstructedVillage({ spareLots = 1 } = {}) {
       if (entry.category === 'tailor' || entry.category === 'bookshop')
         return plan.origin[2] === cz - 1 &&
           (centerX === x || spareCenters.includes(centerX) && entry.category === alternateTrade);
-      return centerX === x && plan.origin[2] === cz - 1;
+      return centerX === x && (plan.origin[2] === cz - 1 ||
+        houseAlternate && entry.category === 'house' && plan.origin[2] === alternateHouseZ - 1);
     },
   };
   // Determine the seed's first trade preference without steering production
@@ -152,6 +155,25 @@ test('a native paving refusal lets the survey offer a different complete layout'
   assert.equal(result, proposed[1]);
   const origin = layout => layout.plots.find(({ entry }) => entry.category === alternateTrade).candidate.plan.origin;
   assert.notDeepEqual(origin(proposed[0]), origin(result));
+  assert.equal(world.edits.size, 0);
+});
+
+test('a native mesh budget refusal reconsiders the plot in the reported section', async () => {
+  const { host, world } = obstructedVillage({ houseAlternate: true });
+  const houses = [];
+  const result = await surveySettlementBatched({ ...host, retryObstructedLayouts: true }, {
+    yieldToHost: () => {},
+    verifyLayout(layout) {
+      const [x, , z] = layout.plots.find(({ entry }) => entry.category === 'house').candidate.plan.origin;
+      const sectionKey = [chunkCoord(x), chunkCoord(z), 0].join(',');
+      houses.push(sectionKey);
+      if (houses.length === 1) return { ok: false, state: 'construction-layout-refused', sectionKey, retry: true };
+      return { ok: true };
+    },
+  });
+  assert.equal(result.ok, true);
+  assert.equal(houses.length, 2);
+  assert.notEqual(houses[0], houses[1]);
   assert.equal(world.edits.size, 0);
 });
 

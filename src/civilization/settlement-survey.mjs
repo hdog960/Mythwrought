@@ -1,4 +1,6 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { chunkCoord } from '../voxel.mjs';
+import { runtimeSectionForY } from '../world-height.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
@@ -17,6 +19,17 @@ const townDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [1, 1]
 const maxSurveyBearingColumns = 32768;
 const layoutRewindDepths = [1, 1, 2, 1, 2, 3, 1, 4];
 const poseKey = ({ plan: { origin, turns } }) => origin.join(',') + ':' + turns;
+
+function lastPlotInSection(plots, sectionKey) {
+  if (typeof sectionKey !== 'string' || !/^-?\d+,-?\d+,-?\d+$/.test(sectionKey)) return -1;
+  const [cx, cz, section] = sectionKey.split(',').map(Number);
+  return plots.findLastIndex(({ candidate: { plan: { bounds: { min, max } } } }) => {
+    const bottom = runtimeSectionForY(min[1]), top = runtimeSectionForY(max[1] - 1);
+    return bottom !== null && top !== null && bottom <= section && top >= section &&
+      chunkCoord(min[0]) <= cx && chunkCoord(max[0] - 1) >= cx &&
+      chunkCoord(min[2]) <= cz && chunkCoord(max[2] - 1) >= cz;
+  });
+}
 
 function defaultPlotOptions(entry, site) {
   const town = site.classification === 'town';
@@ -248,8 +261,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return { ok: true, site, plots: proposedPlots, links, isCurrent, preparePlacement, ...(oasisAccess ? { oasisAccess } : {}) };
   }
 
-  let searchOptions = plotOptions, firstFailure, nativeRefusal;
+  let searchOptions = plotOptions, firstFailure, nativeRefusal, fallbackAttempt = 0;
   const rewinds = retryObstructedLayouts ? layoutRewindDepths : [];
+  const targetedSections = new Set();
   for (let attempt = 0; ; attempt++) {
     while (plots.length < offer.count) {
       const placed = yield* scanSlot(plots.length, searchOptions);
@@ -292,7 +306,15 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     }
     // Keep the verified prefix. A replacement may need the ground or lane
     // held by any of the withdrawn plots. Drop their reservations together.
-    const rewind = Math.max(0, plots.length - rewinds[attempt]);
+    const sectionKey = failure.state === 'construction-layout-refused' ? failure.sectionKey : undefined;
+    const conflictingPlot = sectionKey && !targetedSections.has(sectionKey) ? lastPlotInSection(plots, sectionKey) : -1;
+    // Try replacing a contributor to the exact overfull render section
+    // before moving unrelated lots. Later refusals can visit earlier plots.
+    if (conflictingPlot >= 0) {
+      targetedSections.add(sectionKey);
+      fallbackAttempt = 0;
+    }
+    const rewind = conflictingPlot >= 0 ? conflictingPlot : Math.max(0, plots.length - rewinds[fallbackAttempt++]);
     const { entry, candidate } = plots[rewind];
     const refused = skippedPoses[rewind] ?? new Map();
     const poses = refused.get(entry.canonicalId) ?? new Set();

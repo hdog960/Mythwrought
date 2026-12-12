@@ -16,7 +16,12 @@ export const PACK3_RUNTIME_FORMAT='mythwrought.pack3-construction-overlay.v1';
 export const PACK3_RUNTIME_LIMIT=4096;
 // Equal to the Pack 3 live chunk GPU vertex budget; checked before any write.
 export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=12000;
-export class Pack3ChunkBudgetExceeded extends RangeError {}
+export class Pack3ChunkBudgetExceeded extends RangeError {
+  constructor(sectionKey){
+    super('Pack 3 physical chunk GPU budget exceeded');
+    this.sectionKey=sectionKey;
+  }
+}
 export const PACK3_RUNTIME_LIVE=false; // Explicitly NOT wired into production world/renderer.
 const KEY=/^-?(0|[1-9]\d*),-?(0|[1-9]\d*),-?(0|[1-9]\d*)$/;
 const LIGHTS=[[.73,.77],[.48,1],[.67,.85]];
@@ -121,7 +126,7 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined){
     const bucket=bucketKey(entry.at);
     const count=(added.get(bucket)??0)+meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
     if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
-      throw new Pack3ChunkBudgetExceeded('Pack 3 physical chunk GPU budget exceeded');
+      throw new Pack3ChunkBudgetExceeded(bucket);
     added.set(bucket,count);
   }
   for(const [bucket,additional] of added){
@@ -129,7 +134,7 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined){
     for(const entry of existingInBucket(bucket)?.values()??[]){
       count+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
       if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
-        throw new Pack3ChunkBudgetExceeded('Pack 3 physical chunk GPU budget exceeded');
+        throw new Pack3ChunkBudgetExceeded(bucket);
     }
   }
 }

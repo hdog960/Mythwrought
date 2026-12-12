@@ -113,7 +113,8 @@ async function prepareSettlementRegion({
       draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
     } catch (error) {
       if (!surveyOptions.retryObstructedLayouts || !(error instanceof SettlementLayoutRefusal)) throw error;
-      return { ok: false, state: 'construction-layout-refused', reason: error.message };
+      return { ok: false, state: 'construction-layout-refused', reason: error.message,
+        ...(error.sectionKey ? { sectionKey: error.sectionKey } : {}) };
     }
     if (!draft.ok) return draft;
     const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,

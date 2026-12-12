@@ -89,7 +89,12 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       }
       const layoutConstraint=!blocked&&!added&&
         (error instanceof Pack3ChunkBudgetExceeded||error instanceof Pack3UncertifiedRotation);
-      return {ok:false,reason:blocked||String(error?.message||error),...(layoutConstraint?{layoutConstraint}:{})};
+      const refusal={ok:false,reason:blocked||String(error?.message||error)};
+      if(layoutConstraint){
+        refusal.layoutConstraint=true;
+        if(error.sectionKey)refusal.sectionKey=error.sectionKey;
+      }
+      return refusal;
     }
   }
   function mutate({mode,cell,id=null,orientation=0,player=null,rebuild}){

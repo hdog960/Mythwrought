@@ -103,6 +103,7 @@ test('unloaded 128-piece dense construction fails before any source overlay or s
  const result=bridge.placeMany(dense);
  assert.equal(result.ok,false);
  assert.equal(result.layoutConstraint,true);
+ assert.equal(result.sectionKey,'32,32,0');
  assert.match(result.reason,/pre-save GPU chunk vertex budget exceeded/);
  assert.equal(storage.getItem(bridge.key),null);
 });

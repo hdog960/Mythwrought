@@ -49,7 +49,8 @@ test('over-budget offscreen structure cannot be accepted or serialized, even wit
   asset:symbol,orientation:yaw,at:[i%16,10,Math.floor(i/16)]
  }));
  const empty=rt.serialize();
- assert.throws(()=>validatePack3ChunkVertexBudget(cells),/GPU budget/);
+ assert.throws(()=>validatePack3ChunkVertexBudget(cells),
+  error=>error.sectionKey==='0,0,0'&&/GPU budget/.test(error.message));
  assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(cells.slice(0,count-1)));
  assert.throws(()=>rt.placeMany(cells),/GPU budget/);
  assert.equal(rt.size(),0,'Rejected placement must be atomic');

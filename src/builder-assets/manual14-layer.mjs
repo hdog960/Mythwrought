@@ -262,7 +262,8 @@ export function createManual14SavedBridge(world,storage,opts={}){
     readOnly='Manual 1/4 rollback cannot be verified; editing disabled: '+String(rollback);
    }
    const layoutConstraint=!readOnly&&!primaryWriteAttempted&&err instanceof Manual14ChunkBudgetExceeded;
-   return {ok:false,reason:readOnly??String(err?.message||err),...(layoutConstraint?{layoutConstraint}:{})};
+   return {ok:false,reason:readOnly??String(err?.message||err),
+    ...(layoutConstraint?{layoutConstraint,sectionKey:err.sectionKey}:{})};
   }
  }
  return Object.freeze({layer,key:id,

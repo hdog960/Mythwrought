@@ -8,7 +8,12 @@ import {candidateSurface,candidateFaceTexture} from '../block-packs/pack-1/webgl
 import {pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
 
 export const MANUAL14_VERTICES_PER_CHUNK=12000;
-export class Manual14ChunkBudgetExceeded extends RangeError {}
+export class Manual14ChunkBudgetExceeded extends RangeError {
+ constructor(sectionKey){
+  super('Manual 1/4 pre-save GPU chunk vertex budget exceeded: '+sectionKey);
+  this.sectionKey=sectionKey;
+ }
+}
 export function manual14ChunkKey([x,y,z]){
  const section=sectionForY(y);
  if(section===null)throw RangeError('Manual1/4 object is outside playable vertical sections');
@@ -164,7 +169,7 @@ export function validateManual14ChunkBudgets(entries,{
   const vertices=(shape.opaque.length+shape.transparent.length)/9;
   const current=(buckets.get(name)??0)+vertices;
   if(current>maxVertices)
-   throw new Manual14ChunkBudgetExceeded('Manual 1/4 pre-save GPU chunk vertex budget exceeded: '+name);
+   throw new Manual14ChunkBudgetExceeded(name);
   buckets.set(name,current);
   busiest=Math.max(busiest,current);
  }
