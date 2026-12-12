@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "297e1aec9077ca9573578e1b8a0cbd959b929411",
+  "head": "f8d028ca42d97eafd79328181b98d5a0983c442d",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 all eight original native atmosphere materials v838",
+  "phase": "Alpha 1.0 all six original timed Gathering watches v839",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "The original Field Vial can collect all eight native atmospheric samples across the reviewed Windfold, Cloudwell and Lattice botany profiles. Each installed Survival replay crafted the vessel from natural clay, a twig and renewable fiber, and collected each original sample only in its authored time window while equipped. All eight rejected an immediate repeat and recovered exact inventory receipts offline. Windfold preserved Filled at Dawn and the original Bound Wedge and Beam Tenon playthrough. Native checks covered 96 supported positions, unloaded and unequipped refusal, and small collision-solver offsets around whole-cell ground.",
-  "blocker": "Exact target iPhone Home Screen REC and Share, independent creator deployment authorization, and exact deployed Home Screen verification.",
-  "remaining": "Other original Frontier field recipes and progression, remaining original timed watches, production Civilization source and settlement cohorts, UNI, World Ascension, Aetherwilds and physical device and release qualification.",
-  "next": "Integrate the six original timed plant and mineral scenarios with the canonical Gathering receipts. Continue the original Light Dust Marker recipe and survey marks in Windfold.",
+  "done": "Installed stock Survival qualified both original botanical and all four mineral watches. Each native scenario refused an identical gathering source already collected before the watch, then completed from a distinct original action performed after opening. The exact timed scenario, Gathering receipt and Adventure Journal note recovered offline in every profile. Nineteen of the twenty-four original timed scenarios now have installed qualification.",
+  "blocker": "Physical target creator iPhone Home Screen REC and Share, independent creator approval for deployment and exact deployed verification.",
+  "remaining": "Original Springhare, Harbor underquay and three dungeon watches, other Frontier tool uses and progression, ordinary Civilization, UNI, World Ascension, Aetherwilds and physical Alpha qualification.",
+  "next": "Finish Light Dust Marker use and offline reversal, then integrate the remaining wildlife, cavern and dungeon timed watches through the original owners.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "96 original sample locations across three native layouts, grounded height tolerance, unloaded and unequipped refusal",
-    "Three installed Survival replays crafted a vial and recovered all eight original source receipts and Windfold's Filled at Dawn offline",
-    "Original Windfold Bound Wedge, Beam Tenon and cutstone regression; three focused and 1209 cache asset proofs"
+    "Six native source surveys with original grounded anchor and repeated distinct gathering cells",
+    "Six installed journeys verified pre-watch gathering refusal, original time, fresh herb or ore collection, canonical receipt comparison and cold journal recovery",
+    "Focused candidate artifice, achievement and staged-cache tests, 1209 assets"
   ],
   "files": [
-    "src/age-of-integration/private-inventory-ports.mjs",
+    "src/age-of-integration/frontier-timed-scenario.mjs",
     "src/main.mjs",
-    "src/veilreach-expansion/frontier-field-vial.mjs",
-    "src/veilreach-expansion/frontier-material-sources.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "src/veilreach-expansion/frontier-scenario-profiles.mjs",
     "src/veilreach-expansion/gleamstep-harvest.mjs",
-    "tests/frontier-frame-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v838-native-frontier-atmosphere-materials.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v838-frontier-atmosphere-stock"
+    "tests/frontier-timed-scenario-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v839-frontier-original-gathering-watch-sources.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v839-frontier-gathering-watches"
   ],
   "recovery": [
-    "Run tests/frontier-frame-browser.mjs with FRONTIER_ATMOSPHERE_LAYOUT set to the Windfold, Cloudwell or Lattice report's original layout. Supply the v838 mounted source plan, the v822 Windfold layout and the v826 physical mud plan."
+    "Use v839-frontier-original-gathering-watch-sources.json as FRONTIER_SCENARIO_PLAN and the original ID suffix as FRONTIER_SCENARIO_SLUG for tests/frontier-timed-scenario-browser.mjs. Ore scenarios require the original Bound Wedge."
   ]
 }
