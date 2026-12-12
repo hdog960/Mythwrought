@@ -19,26 +19,29 @@ const [builder, ...flags] = process.argv.slice(2);
 const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
+const regionalLarge = flags.includes('--regional-large');
 const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
 const currentAlpha = generatedSite?.startsWith('--v55-site=');
 const mountainFlag = flags.find(flag => /^--derive-mountain-medium=[1-3]$/.test(flag));
 const siteMediumFlag = flags.find(flag => /^--derive-site-medium=(?:[1-3]|all)$/.test(flag));
 const derivedWallFlag = mountainFlag ?? siteMediumFlag;
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => flag === generatedSite || flag === derivedWallFlag || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
+  flags.every(flag => flag === generatedSite || flag === derivedWallFlag || ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large'].includes(flag)) &&
   (!derivedWallFlag || currentAlpha) &&
+  (!regionalLarge || currentAlpha && !derivedWallFlag) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls for that site with the existing medium-wall support rules.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
-const { builderHead, inherited } = await openPinnedBuilderSources(builder);
+const { builderHead, inherited, readSourceBlob } = await openPinnedBuilderSources(builder);
 const { createWallPlacementContract, planWallPlacement } = await import(pathToFileURL(
   resolve(builder, 'src/building-pool/unified/wall-placement.mjs')));
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
-const { rows } = await readJson(resolve(builder,
-  'docs/building-pool/unified/qualification/session58-medium-walls-placement.json'));
+const placementEvidence = readSourceBlob('docs/building-pool/unified/qualification/' +
+  (regionalLarge ? 'regional-city-wall-placement.json' : 'session58-medium-walls-placement.json'));
+const { rows } = JSON.parse(placementEvidence);
 const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
 const distribution = generatedSite ? null : await readJson(new URL(connectedGalleries ?
   '2026-12-04/civ-v45-site-distribution.json' : '2026-12-04/civ-site-distribution.json', evidence));
@@ -206,6 +209,10 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
     continue;
   }
   const contract = createWallPlacementContract(blueprint, criteria);
+  if (regionalLarge) {
+    assert.deepEqual(blueprint.gateAssemblies.map(gate => gate.openingId).sort(), blueprint.openings.map(gate => gate.id).sort());
+    assert.ok(blueprint.gateAssemblies.every(gate => gate.cells.length && gate.defaultState.open));
+  }
   const [kind] = contract.placement.surfaceKinds;
   const cases = [];
   const sites = selected ? [selected.site.id] : distribution.firstWitnesses[entry.biome + '/city'].map(({ id }) => id);
@@ -225,9 +232,11 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
     assert.deepEqual(world.save(), prior);
   }
   results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
-    contacts: contract.placement.foundations.length, criteria, cases });
+    contacts: contract.placement.foundations.length, criteria,
+    ...(regionalLarge ? { authoredGateAssemblies: blueprint.gateAssemblies.length } : {}), cases });
 }
-assert.ok(results.length, 'There is no reviewed medium wall fixture for this biome');
+assert.ok(results.length, 'There is no matching wall placement contract for this biome');
 console.log(JSON.stringify({ builderHead, generator, ...(derivedWallFlag ? { technicalScreen: 'derived-from-original-' + selected.site.biome + '-geometry' } : {}),
+  ...(regionalLarge ? { regionalLarge: true, placementEvidenceSha256: createHash('sha256').update(placementEvidence).digest('hex') } : {}),
   ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));
