@@ -32,6 +32,9 @@ const server = createServer(async (request, response) => {
   if (deployed && !request.headers.cookie?.includes(cookie + '=1')) {
     return response.writeHead(302, { Location: '/_sign-in', 'Cache-Control': 'no-store' }).end();
   }
+  if (deployed && url.pathname === '/index.html') {
+    return response.writeHead(307, { Location: '/' + url.search, 'Cache-Control': 'no-store' }).end();
+  }
   if (!deployed && url.searchParams.get('mw-cache-install') === 'mythwrought-m5-shell-' + before &&
       ['/', '/index.html'].includes(url.pathname)) {
     return response.writeHead(302, { Location: '/_old-redirected-shell', 'Cache-Control': 'no-store' }).end();
@@ -130,6 +133,18 @@ try {
   assert.equal(game.fromServiceWorker(), true);
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), GAME_RELEASE);
   assert.deepEqual(await saveSnapshot(false), [save, idb]);
+  await page.waitForFunction(() => document.querySelector('#gameBuild')?.textContent === 'Build ' +
+    document.querySelector('meta[name="mythwrought-release"]')?.content, null, { timeout: 60000 });
+  await page.locator('#menu').click();
+  await page.locator('#advancedMenu > summary').click();
+  const [explicit] = await Promise.all([
+    page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 60000 }),
+    page.locator('#checkGameUpdate').click(),
+  ]);
+  assert.equal(explicit.fromServiceWorker(), false);
+  assert.equal(explicit.url(), origin + '/?mw-refresh=' + GAME_RELEASE);
+  assert.equal(requests.some(path => path === '/index.html?mw-refresh=' + GAME_RELEASE), false);
+  await page.goto(origin + '/', { waitUntil: 'domcontentloaded' });
 
   // Playwright's WPE offline emulation also blocks service-worker navigation.
   // Disconnect the origin itself while leaving the installed worker reachable.
@@ -154,7 +169,7 @@ try {
   assert.ok(requests.some(path => path === '/_old-redirected-shell'));
   console.log(JSON.stringify({ webkit: browser.version(), previousRelease: before, release: GAME_RELEASE,
     realLegacyRedirects: legacy, legacyNavigationError: failedNavigation, authenticatedRecoveryWithoutReinstall: true,
-    newCache: corrected, authenticationWasNativeNavigation: true,
+    newCache: corrected, authenticationWasNativeNavigation: true, verifiedCanonicalUpdateAction: true,
     indexedDBAndWorldSaveExact: true, exactOfflineLaunch: true }, null, 2));
 } finally {
   await browser.close();

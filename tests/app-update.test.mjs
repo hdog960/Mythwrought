@@ -70,6 +70,7 @@ test('same-app update verifies live shell before navigating and leaves saves unm
   assert.equal(registered,0);
   assert.equal(new URL(assigned).pathname,'/Mythwrought/');
   assert.equal(new URL(assigned).searchParams.get('mw-refresh'),GAME_RELEASE);
+  assert.equal(new URL(fetchOptions.url).pathname,'/Mythwrought/');
   assert.equal(new URL(fetchOptions.url).searchParams.get('mw-refresh'),GAME_RELEASE);
   assert.equal(fetchOptions.options.cache,'no-store');
   assert.equal(fetchOptions.options.redirect,'manual');

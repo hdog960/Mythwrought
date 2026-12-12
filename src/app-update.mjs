@@ -1,6 +1,6 @@
 // Same-install PWA refresh support. No world storage, cache deletion, or worker replacement.
 // Existing M5 registrations are checked across all world profiles; registration remains opt-in.
-export const GAME_RELEASE='20261211-veilreach-recovery-rec20-rc3';
+export const GAME_RELEASE='20261211-veilreach-recovery-rec20-rc4';
 export const GAME_REFRESH_PARAM='mw-refresh';
 export const ASSET_RELEASE_PARAM='mw-release';
 
@@ -69,7 +69,7 @@ export function installGameUpdater({
     try{
       // Old service workers intentionally bypass query-string requests. This
       // probe fetches the live release without touching CacheStorage or saves.
-      const probe=new URL('index.html',root);
+      const probe=new URL(root);
       probe.searchParams.set(GAME_REFRESH_PARAM,GAME_RELEASE);
       const response=await fetchLatest(probe.href,{cache:'no-store',redirect:'manual'});
       if(response&&(response.type==='opaqueredirect'||response.status===401||response.status===403)){
