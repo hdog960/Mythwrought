@@ -64,6 +64,8 @@ export const WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR='mythwrought-world-asc
 export const WORLD_ASCENSION_GLEAMSTEP_GENERATOR='mythwrought-world-ascension-v54';
 export const WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR='mythwrought-world-ascension-v55';
 export const WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR='mythwrought-world-ascension-v56';
+export const isGleamstepHarvestGenerator=generator=>generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
+  generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
 export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR||
   generator===WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
 export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR||

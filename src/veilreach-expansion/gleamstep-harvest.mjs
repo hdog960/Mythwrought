@@ -2,7 +2,7 @@ import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activi
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
   privateHandcraftRecipe, privateInventoryItems, readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
-import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR as profileId } from '../environment-ground.mjs';
+import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID } from '../veilreach/flora.mjs';
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
@@ -26,7 +26,7 @@ function nextCycle(previous,time) {
 
 function naturalRush(world, cell) {
   const base = world.base ?? world;
-  return base.generationProfile?.generator === profileId && validCell(cell) &&
+  return isGleamstepHarvestGenerator(base.generationProfile?.generator) && validCell(cell) &&
     base.naturalAndLandmarkBlock(...cell) === GLEAMSTEP_RUSH_ID;
 }
 
@@ -58,7 +58,8 @@ export function observeGleamstepFiber({world,player,eye,direction,residentAt,cre
 
 export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime}) {
   const base = world.base ?? world;
-  if (base.generationProfile?.generator !== profileId || !isCurrent()) throw Error('Gleamstep gathering is unavailable');
+  const profileId = base.generationProfile?.generator;
+  if (!isGleamstepHarvestGenerator(profileId) || !isCurrent()) throw Error('Gleamstep gathering is unavailable');
   const scope = {worldId:'world:'+base.seed,profileId,generation:'frontier-survival-v1'};
   const identify = (cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,attempt:claim(cell,cycle),source,kind:'foraging',cell});
   const evidence = (cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(cell,cycle),expectedRevision:epoch,outcome:'harvest-request'});

@@ -4,7 +4,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
-  WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR} from './environment-ground.mjs';
+  WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
@@ -175,10 +175,10 @@ async function unusedCombinedSeed(storage,currentSeed){
 }
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
-  if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
-  if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+  if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
+  if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
   if(frontier==='gleamstep-ecology')return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   return frontier==='gleamstep'?
@@ -1607,8 +1607,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function updateFrontierHarvest(){
     const generator=world.base?.generationProfile?.generator;
-    const next=alphaPreview&&!storageReadOnly&&(generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
-      generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR)?world:null;
+    const next=alphaPreview&&!storageReadOnly&&isGleamstepHarvestGenerator(generator)?world:null;
     if(next!==frontierHarvestWorld){
       closeFrontierHarvest();
       frontierHarvestWorld=next;

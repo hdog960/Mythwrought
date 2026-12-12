@@ -157,18 +157,28 @@ try{
     await ascend(windcut);
     await jump();
     await awaitLanding(windcut);
+    report.windcutLanded=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    console.log('Windcut touch ascent and descent passed');
+    report.gleamstepCrossings=[];
     for(const [index,from] of ravineVents.entries()){
       const to=ravineVents[1-index],direction=index===0?1:-1;
       await placeAt(from,index===0?0:Math.PI);
       await ascend(from);
       await page.keyboard.down('w');
-      try{await wait(({z,direction})=>direction*(window.__mythwroughtTest.m5ObservedPose().z-z)>=-.22,{z:to.z,direction});}
+      try{await page.waitForFunction(({z,direction})=>direction*(window.__mythwroughtTest.m5ObservedPose().z-z)>=-.18,
+        {z:to.z,direction},{timeout:120000});}
       finally{await page.keyboard.up('w');}
       const crossing=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
       assert.equal(crossing.creative,false);
-      assert.ok(Math.abs(crossing.z-to.z)<.32&&crossing.feet>floor+.75);
-      await jump();
-      await awaitLanding(to);
+      const witness={from,to,crossing};
+      report.gleamstepCrossings.push(witness);
+      assert.ok(Math.hypot(crossing.x-to.x,crossing.z-to.z)<.32&&crossing.feet>floor+.75);
+      await page.keyboard.press('Space');
+      try{await awaitLanding(to);}
+      finally{
+        witness.lastPose=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+      }
+      console.log('Gleamstep direction',direction,'passed');
     }
     await context.setOffline(true);
     const response=await page.reload({waitUntil:'domcontentloaded'});

@@ -5,7 +5,9 @@ import {WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_SURVEYED_FRON
   from '../src/environment-ground.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {waterImmersion} from '../src/physics.mjs';
-import {BLOCK} from '../src/voxel.mjs';
+import {BLOCK,raycast} from '../src/voxel.mjs';
+import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
+import {canRenewGleamstepRush,observeGleamstepFiber} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
 import {gleamstepVent,observeFrontierUpdraft,readFrontierLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 
@@ -49,6 +51,35 @@ for(const [seed,connection,socket] of [
   assert.deepEqual(reopened.celestialFrontierGate,gate);
   assert.deepEqual(reopened.celestialFrontierRavine,ravine);
   assert.equal(JSON.stringify(reopened.save()),saved);
+});
+
+test('a surveyed terrace supplies the original resident rush harvest and renewal observations',()=>{
+  const seed=27070;
+  const world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const site=world.celestialFrontierRavine;
+  let target;
+  outer: for(let z=site.z-15;z<=site.z+15;z++){
+    const player={x:site.x+.5,feet:site.floor+1,z:z+.5,onGround:true};
+    const eye=[player.x,player.feet+1.55,player.z];
+    for(let x=site.x-7;x<=site.x+7;x++){
+      for(let y=site.floor+1;y<=site.floor+6;y++){
+        if(world.get(x,y,z)!==GLEAMSTEP_RUSH_ID)continue;
+        const offset=[x+.42-eye[0],y+.5-eye[1],z+.47-eye[2]];
+        const length=Math.hypot(...offset),direction=offset.map(component=>component/length);
+        const cell=[x,y,z];
+        if(raycast(world,eye,direction,6)?.hit?.every((value,index)=>value===cell[index])){
+          target={player,eye,direction,cell};
+          break outer;
+        }
+      }
+    }
+  }
+  assert.ok(target,'A native rush must be reachable from the surveyed fault floor');
+  const observed={world,...target,creative:false,revision:0,residentAt:()=>true};
+  assert.deepEqual(observeGleamstepFiber(observed)?.cell,target.cell);
+  assert.equal(observeGleamstepFiber({...observed,creative:true}),null);
+  assert.ok(world.set(...target.cell,BLOCK.AIR));
+  assert.equal(canRenewGleamstepRush(world,target.cell),true);
 });
 
 test('legacy v53, v54 and v55 restore their exact fixed formation coordinates and edit bytes',()=>{
