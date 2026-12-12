@@ -39,8 +39,14 @@ const structureId=process.argv.find(argument=>argument.startsWith('--frontier-st
 const frontierCave=process.argv.find(arg=>arg.startsWith('--frontier-cavern='))?.split('=')[1]??null;
 const frontierDungeon=process.argv.find(arg=>arg.startsWith('--frontier-dungeon='))?.split('=')[1]??null;
 const botany=process.argv.find(argument=>argument.startsWith('--frontier-botany='))?.split('=')[1]??null;
-const harvestBotany=botany!==null&&process.argv.includes('--harvest-botany');
-const botanyRoute=botany?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v636-windfold-native-rare-plant-route.json',import.meta.url),'utf8')):null;
+const botanicalYield=process.argv.find(argument=>argument.startsWith('--botanical-yield='))?.split('=')[1]??null;
+const harvestBotany=botany!==null&&(process.argv.includes('--harvest-botany')||botanicalYield!==null);
+const botanistEvidence='../docs/developer-checkpoints/evidence/2026-12-12/';
+const sourceBotanyRoute=botany?JSON.parse(await readFile(new URL(botanistEvidence+
+  (botanicalYield?'v656-original-botanical-yields-native-routes.json':'v636-windfold-native-rare-plant-route.json'),import.meta.url),'utf8')):null;
+const authoredYield=sourceBotanyRoute?.witnesses?.find(row=>row.resource==='veilreach:resource:'+botanicalYield);
+if(botanicalYield)assert.ok(authoredYield?.route,'Expected a mounted native path to the selected botanical material');
+const botanyRoute=authoredYield?{layout:'windfold-chain',witness:{...authoredYield,plant:authoredYield.id}}:sourceBotanyRoute;
 if(botanyRoute)assert.equal(botanyRoute.layout,botany);
 const catalogGenerator=worldGeneratorForArchipelagoBotany(botany)??worldGeneratorForFrontierDungeon(frontierDungeon)??worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
 if(forest)assert.equal(treeProof.id,forest);
@@ -736,7 +742,7 @@ try{
           report.frontierDungeon.originalSurfaceReturn=true;
         }
         if(botanyRoute?.witness.island===island.id&&!report.botany){
-          report.stage='inspect original rooted rare botany';
+          report.stage='inspect original rooted botany';
           const {witness}=botanyRoute;
           const plantMarker=page.locator('#navLandmarkList option[value="'+witness.marker+'"]');
           async function nativeBotanyTrail(points){
@@ -752,26 +758,30 @@ try{
               },{x,feet,z});
             }
           }
-          await page.locator('#miniMapButton').click();
-          assert.equal(await plantMarker.count(),0);
-          await page.locator('#closeExploration').click();
+          if(witness.marker){
+            await page.locator('#miniMapButton').click();
+            assert.equal(await plantMarker.count(),0);
+            await page.locator('#closeExploration').click();
+          }
           await nativeBotanyTrail(witness.route.slice(1));
           await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
           await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell);
           const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
           await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+36,frame);
-          await page.locator('#miniMapButton').click();
-          assert.equal(await plantMarker.textContent({timeout:15000}),witness.name);
-          await page.locator('#closeExploration').click();
+          if(witness.marker){
+            await page.locator('#miniMapButton').click();
+            assert.equal(await plantMarker.textContent({timeout:15000}),witness.name);
+            await page.locator('#closeExploration').click();
+          }
           report.botany={id:witness.plant,name:witness.name,cell:witness.cell,marker:witness.marker,route:witness.route.length};
           if(harvestBotany){
-            report.stage='gather and regrow the exact original Milkcup Clover';
+            report.stage='gather and regrow the original '+witness.name;
             const block=await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),witness.cell);
-            const item='artifice:material:frontier-milkcup-clover';
+            const item='artifice:material:frontier-'+(botanicalYield??'milkcup-clover');
             async function collect(){
               await page.locator('#dig').tap();
               await wait(cell=>window.__mythwroughtTest.block(...cell)===0,witness.cell);
-              await page.waitForFunction(()=>document.querySelector('#status').textContent==='Collected Milkcup Clover');
+              await wait(name=>document.querySelector('#status').textContent==='Collected '+name,witness.name);
               return readVaultRecord('frontier-survival-v1');
             }
             const first=JSON.parse(await collect()), receipt=JSON.parse(first.receipts[0].outcome);
@@ -781,7 +791,7 @@ try{
             assert.equal(first.receipts.length,1);
             assert.equal(JSON.parse(first.state).inventory.stock[item],1);
             const began=JSON.parse(first.receipts[0].request.evidence).time;
-            assert.equal(receipt.readyAt-began,4*SKY_DAY_MS);
+            assert.equal(receipt.readyAt-began,witness.renewAfter??4*SKY_DAY_MS);
             await page.clock.setFixedTime(new Date(receipt.readyAt-1));
             await page.waitForTimeout(1800);
             assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),witness.cell),0);
@@ -835,7 +845,7 @@ try{
         ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
       assert.ok(report.archipelagoStream.loadedChunks<=25&&report.archipelagoStream.upperGpuOwners<=8&&
         report.archipelagoStream.upperGpuBytes<=7077888);
-      if(tube||obsidian||frontierDungeon){
+      if(tube||obsidian||frontierDungeon||harvestBotany){
         await turn(-Math.PI/2);
         const clearMouth=await holdForwardTo({x:approach.x-.15,z:approach.z,ux:-1,uz:0,margin:.03});
         assert.ok(clearMouth,JSON.stringify(await pose()));
@@ -895,8 +905,10 @@ try{
       }
       if(botanyRoute){
         const {witness}=botanyRoute;
-        assert.equal(await page.locator('#navLandmarkList option[value="'+witness.marker+'"]').textContent({timeout:15000}),witness.name);
-        report.botany.exactColdMarker=true;
+        if(witness.marker){
+          assert.equal(await page.locator('#navLandmarkList option[value="'+witness.marker+'"]').textContent({timeout:15000}),witness.name);
+          report.botany.exactColdMarker=true;
+        }
         if(harvestBotany){
           assert.equal(await readVaultRecord('frontier-survival-v1'),report.botany.harvest.raw);
           assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),witness.cell),0);

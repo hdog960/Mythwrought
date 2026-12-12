@@ -100,7 +100,7 @@ import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budge
 import {installExplorationMap} from './exploration-map.mjs';
 import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
-import {GLEAMSTEP_RUSH_ID,veilreachBotanicalId} from './veilreach/flora.mjs';
+import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -1785,7 +1785,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function updateFrontierHarvest(){
     const generator=world.base?.generationProfile?.generator;
-    const botany=!!world.base?.celestialFrontierBotany;
+    const botany=Boolean(world.base?.celestialFrontierBotany||world.base?.celestialFrontierLanterncaps);
     const label=botany?'Frontier':'Gleamstep';
     const next=alphaPreview&&!storageReadOnly&&(isGleamstepHarvestGenerator(generator)||botany)?world:null;
     if(next!==frontierHarvestWorld){
@@ -1830,7 +1830,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             const crafted=await owner.craft(recipe);
             if(frontierHarvest===owner)frontierInventoryView?.(owner.inventory());
             return crafted;
-          },null,{id:'frontierInventory',items:botany?[harvest.milkcupClover]:[harvest.gleamstepFiber,harvest.gleamstepCordage],
+          },null,{id:'frontierInventory',items:botany?harvest.frontierBotanicalItems(next):[harvest.gleamstepFiber,harvest.gleamstepCordage],
             recipes:botany?[]:[harvest.gleamstepCordageRecipe]});
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
@@ -4307,8 +4307,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message('The Survey Vault’s concealed stone panel is sealed.');
       return;
     }
-    const gatherName=physicalState.block===GLEAMSTEP_RUSH_ID?'Gleamstep rush':
-      physicalState.block===veilreachBotanicalId('veilreach:flora:milkcup-clover')?'Milkcup Clover':null;
+    const plant=veilreachPlant(physicalState.block);
+    const harvestablePlant=plant?.harvest&&(world.base?.celestialFrontierBotany||world.base?.celestialFrontierLanterncaps);
+    const gatherName=physicalState.block===GLEAMSTEP_RUSH_ID?'Gleamstep rush':harvestablePlant?plant.name:null;
     if(mode==='mine'&&gatherName&&alphaPreview&&!g2CreativeEnabled){
       const collecting=frontierHarvest?.start(Math.floor(performance.now()));
       message(collecting?'Gathering '+gatherName+'…':'Stand within reach of an uncut '+gatherName);

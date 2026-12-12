@@ -1,0 +1,73 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-windfold-chain",
+  "collected": [
+    {
+      "id": "veilreach:flora:rill-lace",
+      "item": "artifice:material:frontier-rill-lace",
+      "cell": [
+        500,
+        142,
+        513
+      ],
+      "renewAfter": 2880000
+    },
+    {
+      "id": "veilreach:flora:windcut-sill-lichen",
+      "item": "artifice:material:frontier-sill-lichen-flakes",
+      "cell": [
+        266,
+        145,
+        283
+      ],
+      "renewAfter": 2880000
+    },
+    {
+      "id": "veilreach:flora:gleamstep-fault-fern",
+      "item": "artifice:material:frontier-fault-fern-curled-fronds",
+      "cell": [
+        292,
+        172,
+        506
+      ],
+      "renewAfter": 1440000
+    }
+  ],
+  "stock": {
+    "artifice:material:frontier-rill-lace": 2,
+    "artifice:material:frontier-sill-lichen-flakes": 1,
+    "artifice:material:frontier-fault-fern-curled-fronds": 1
+  },
+  "evidence": {
+    "revision": 4,
+    "events": [
+      {
+        "revision": 1,
+        "claim": "rill-lace:500:142:513:1",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:rill-lace"
+      },
+      {
+        "revision": 2,
+        "claim": "windcut-sill-lichen:266:145:283:1",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:windcut-sill-lichen"
+      },
+      {
+        "revision": 3,
+        "claim": "gleamstep-fault-fern:292:172:506:1",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:gleamstep-fault-fern"
+      },
+      {
+        "revision": 4,
+        "claim": "rill-lace:500:142:513:2",
+        "kind": "gathering-harvested",
+        "sourceRef": "harvest:foraging:rill-lace"
+      }
+    ]
+  },
+  "unloaded": true,
+  "blockedRegrowth": true,
+  "cold": true
+}

@@ -5,6 +5,8 @@ import { forgottenDepthsRelics } from '../age-of-artifice/lr/forgotten-depths-re
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
 import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
 import { harvestRecipes } from '../age-of-harvest/starter-recipes.mjs';
+import { archipelagoFlora } from '../veilreach-expansion/frontier-archipelago-flora-catalog.mjs';
+import { frontierFlora } from '../veilreach-expansion/frontier-flora-catalog.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -17,12 +19,17 @@ const fishingRecipeIds = new Set(['artifice:recipe:fiber-lure', 'artifice:recipe
 const fishingRecipes = harvestRecipes.filter(recipe => fishingRecipeIds.has(recipe.id));
 const fishingItems = fishingRecipes.flatMap(recipe => recipe.outputs.map(({ itemId }) => findHarvestItem(itemId)));
 export const privateOasisPerch = findHarvestItem('artifice:material:oasis-perch');
-export const privateMilkcupClover = Object.freeze({
-  id: 'artifice:material:frontier-milkcup-clover', name: 'Milkcup Clover', stackMax: 32,
-});
-export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch, privateMilkcupClover]);
+const botanicalMaterials = new Map([...frontierFlora,...archipelagoFlora].map(plant=>[plant.id,Object.freeze({
+  id:'artifice:material:frontier-'+plant.harvest.resource.slice('veilreach:resource:'.length),
+  name:plant.harvest.resource.endsWith(plant.id.slice('veilreach:flora:'.length))?plant.name:
+    plant.harvest.resource.split(':').at(-1).split('-').map(word=>word[0].toUpperCase()+word.slice(1)).join(' '),
+  stackMax:32,
+})]));
+export const privateBotanicalItem = id => botanicalMaterials.get(id);
+const botanicalItems=Object.freeze([...botanicalMaterials.values()]);
+export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch, ...botanicalItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
-const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id)]);
+const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id), ...botanicalItems.map(item=>item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
@@ -30,7 +37,7 @@ const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, re
 const outputLimits = new Map(privateHandcraftRecipes.flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
-outputLimits.set(privateMilkcupClover.id, privateMilkcupClover.stackMax);
+for (const { id, stackMax } of botanicalItems) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 
@@ -79,9 +86,10 @@ export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta 
 export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
 
 export function grantPrivateBotanicalHarvest(inventory, plantId) {
-  if (plantId !== 'veilreach:flora:milkcup-clover' || !inventory ||
+  const item=privateBotanicalItem(plantId);
+  if (!item || !inventory ||
       (inventory !== emptyStarterInventory && !validPrivateInventory(inventory))) return null;
-  const { id, stackMax } = privateMilkcupClover;
+  const { id, stackMax } = item;
   if (Object.hasOwn(inventory.capacity, id))
     return applyPrivateInventoryDelta(inventory, { itemId: id, playerItemDelta: 1 });
   if (inventory.revision >= Number.MAX_SAFE_INTEGER) return null;

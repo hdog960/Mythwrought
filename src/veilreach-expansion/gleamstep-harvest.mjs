@@ -1,7 +1,7 @@
 import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activity.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
-  grantPrivateBotanicalHarvest, privateHandcraftRecipe, privateInventoryItems, privateMilkcupClover,
+  grantPrivateBotanicalHarvest, privateBotanicalItem, privateHandcraftRecipe, privateInventoryItems,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
@@ -11,11 +11,8 @@ import { SKY_DAY_MS } from '../world-clock.mjs';
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
 export const gleamstepCordage = privateInventoryItems.find(item => item.id === gleamstepCordageRecipe.outputs[0].itemId);
-export { privateMilkcupClover as milkcupClover };
 const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:gleamstep-rush',
   block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
-const cloverId = 'veilreach:flora:milkcup-clover';
-const cloverBlock = veilreachBotanicalId(cloverId);
 const recipe = gleamstepCordageRecipe;
 const initialState = '{}';
 const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every(Number.isSafeInteger);
@@ -42,9 +39,18 @@ function bindingAt(world, cell) {
   if (naturalRush(world, cell)) return rush;
   if (!validCell(cell)) return null;
   const base = world.base ?? world;
-  const row = base.celestialFrontierBotany?.find(row => row.plant.id === cloverId && sameCell(row.cell, cell));
-  return row ? { slug: 'milkcup-clover', source: 'harvest:foraging:milkcup-clover', block: cloverBlock,
-    item: privateMilkcupClover, renewal: row.plant.harvest.renewAfter, sourceClass: 'herb', plantId: row.plant.id } : null;
+  const row = (base.celestialFrontierBotany??base.celestialFrontierLanterncaps)?.find(row => sameCell(row.cell,cell));
+  if(!row)return null;
+  const {plant}=row,item=privateBotanicalItem(plant.id);
+  if(!item)return null;
+  const slug=plant.id.slice('veilreach:flora:'.length);
+  return {slug,source:'harvest:foraging:'+slug,block:veilreachBotanicalId(plant.id),item,
+    renewal:plant.harvest.renewAfter,sourceClass:slug==='hollow-lanterncap'?'fungal':'herb',plantId:plant.id};
+}
+
+export function frontierBotanicalItems(world) {
+  const base=world.base??world, sources=base.celestialFrontierBotany??base.celestialFrontierLanterncaps??[];
+  return [...new Set(sources.map(({plant})=>privateBotanicalItem(plant.id)).filter(Boolean))];
 }
 
 function originalCell(world, cell) {
@@ -83,7 +89,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   canRenewBotany=()=>false}) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
-  if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany) || !isCurrent())
+  if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany && !base.celestialFrontierLanterncaps) || !isCurrent())
     throw Error('Frontier gathering is unavailable');
   const scope = {worldId:'world:'+base.seed,profileId,generation:'frontier-survival-v1'};
   const identify = (binding,cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,
