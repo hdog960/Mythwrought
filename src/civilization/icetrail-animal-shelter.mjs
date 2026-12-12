@@ -1,5 +1,5 @@
 import { speciesEligibility } from '../age-of-discovery/owner-observations.mjs';
-import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
@@ -17,7 +17,8 @@ const penRows = z => z >= 3 && z < 9 || z >= 10 && z < 17;
 export async function openIcetrailAnimalShelter({ indexedDB, getWorld, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
-  if (world?.seed !== 27193 || generator !== WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR || !isCurrent()) return null;
+  if (world?.seed !== 27193 || ![WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR]
+    .includes(generator) || !isCurrent()) return null;
   const current = () => getWorld() === world && isCurrent();
   const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator,
     site: 'civ:surface-v1:27193:-8:-5', verifyCurrent: current });

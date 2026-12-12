@@ -9,7 +9,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { discoverProceduralSettlementSite, discoverSettlementSite } from '../../src/civilization/site-discovery.mjs';
-import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
+import { prepareHearthTownPlacement, prepareHearthVillagePlacement, surveyHearthTownPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { rankFoundationCenters } from './foundation-survey-centers.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
@@ -26,16 +26,20 @@ const validCoordinate = value => /^-?\d+$/.test(value) && Number.isSafeInteger(N
 const canonicalId = buildingFlag?.slice('--building='.length) ?? 'r1:house:desert:small:015';
 const stagePath = stageFlag?.slice('--stage='.length);
 const rankPlots = args.includes('--rank-native-plots');
-const modes = args.filter(arg => !['--generated-dungeon', '--rank-native-plots', siteFlag, seedFlag, buildingFlag, stageFlag].includes(arg));
+const town = args.includes('--town');
+const settlement = town ? 'town' : 'village';
+const surveyPlot = town ? surveyHearthTownPlot : surveyHearthVillagePlot;
+const preparePlot = town ? prepareHearthTownPlacement : prepareHearthVillagePlacement;
+const modes = args.filter(arg => !['--generated-dungeon', '--rank-native-plots', '--town', siteFlag, seedFlag, buildingFlag, stageFlag].includes(arg));
 const [mode] = modes;
 assert.ok(sourceRoot, 'Pass the detached Builder source checkout');
 assert.ok(new Set(args).size === args.length && modes.length <= 1 &&
   [undefined, '--replay', '--preflight', '--save-failure', '--recovery'].includes(mode) &&
   (!currentAlpha || !generatedDungeon && !(seedFlag && siteFlag) && validCoordinate(v55Seed)) &&
   (!region || region.length === 3 && region.every(validCoordinate)) &&
-  (!buildingFlag || currentAlpha && /^r1:house:[a-z-]+:(small|medium):\d+$/.test(canonicalId)) && (!rankPlots || currentAlpha) &&
+  (!buildingFlag || currentAlpha && /^r1:house:[a-z-]+:(small|medium):\d+$/.test(canonicalId)) && (!rankPlots || currentAlpha) && (!town || currentAlpha && mode !== '--preflight') &&
   (!stageFlag || stagePath && mode === '--replay'),
-  'Use --v55-site=SEED,RX,RZ or --v55-seed=SEED with --building=HOUSE to check a provisional original house. --replay accepts --stage=PATH.');
+  'Use --v55-site=SEED,RX,RZ or --v55-seed=SEED with --building=HOUSE to check a provisional original house. Use --town for a town site or --stage=PATH with --replay.');
 const source = path => import(pathToFileURL(resolve(sourceRoot, path)).href);
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead: builderCommit, builderTree, inherited: catalog, readSourceBlob },
@@ -64,7 +68,7 @@ assert.deepEqual(contract.foundations, blueprint.placements.filter(cell => cell.
   .map(({ at: [x, , z] }) => [x, z]));
 assert.deepEqual(contract.entrances.map(portal => portal.at), blueprint.portals
   .filter(portal => portal.from === 'outside').map(portal => portal.at));
-const requested = { settlement: 'village', version: sourceVersion };
+const requested = { settlement, version: sourceVersion };
 assert.equal(await catalog.loadBlueprint(canonicalId, requested), null);
 assert.equal(catalog.planPlacement(canonicalId, requested, {}), null);
 
@@ -81,13 +85,13 @@ let qualification = null, stage;
 const regions = region ? [region.slice(1).map(Number)] : Array.from({ length: 81 }, (_, index) => [index % 9 - 4, Math.floor(index / 9) - 4]);
 for (const [rx, rz] of regions) {
   const site = (currentAlpha ? discoverProceduralSettlementSite : discoverSettlementSite)(world, rx, rz);
-  if (site?.classification !== 'village' || site.biome !== entry.biome) continue;
+  if (site?.classification !== settlement || site.biome !== entry.biome) continue;
   const centers = rankPlots ? rankFoundationCenters(world, site, contract) : undefined;
   const options = centers ? { centers, radius: 16, stride: 2 } : undefined;
-  const { candidate, ...summary } = surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, options);
+  const { candidate, ...summary } = surveyPlot(world, site, contract, planBuildingPlacement, options);
   sitesTried.push({ site: site.id, ...summary, ...(centers ? { centers } : {}) });
   if (candidate) {
-    assert.deepEqual(surveyHearthVillagePlot(world, site, contract, planBuildingPlacement, options).candidate, candidate);
+    assert.deepEqual(surveyPlot(world, site, contract, planBuildingPlacement, options).candidate, candidate);
     const { plan, approaches } = candidate;
     assert.equal(plan.canonicalId, canonicalId);
     assert.equal(plan.sourceVersion, sourceVersion);
@@ -100,7 +104,7 @@ for (const [rx, rz] of regions) {
     assert.equal(edited.get(...at), BLOCK.AIR);
     assert.equal(edited.set(...at, BLOCK.STONE), true);
     const editedSave = edited.save();
-    const retry = surveyHearthVillagePlot(edited, site, contract, planBuildingPlacement, options);
+    const retry = surveyPlot(edited, site, contract, planBuildingPlacement, options);
     assert.ok(['clearance', 'plot-surface'].some(reason => (retry.refusals[reason] ?? 0) > (summary.refusals[reason] ?? 0)));
     assert.notDeepEqual(retry.candidate?.plan.origin, plan.origin);
     assert.deepEqual(edited.save(), editedSave);
@@ -111,7 +115,7 @@ for (const [rx, rz] of regions) {
       const overlay = buildHearthsDoorSuccessor(blueprint);
       const { auditVillageRecovery, auditVillageWriteFailures, replayVillagePlot } = await import('./village-plot-replay.mjs');
       if (mode === '--replay') {
-        const placementPreflight = currentAlpha ? prepareHearthVillagePlacement(() => world, site,
+        const placementPreflight = currentAlpha ? preparePlot(() => world, site,
           contract, planBuildingPlacement, candidate) : undefined;
         qualification = await replayVillagePlot({ world, overlay, plan,
           approach: approaches[0], doorCrossing: hearthsDoorCrossing, site, placementPreflight,
@@ -143,7 +147,7 @@ const report = mode ? {
 };
 console.log(JSON.stringify({
   ...report,
-  productionAdmitted: false, worldSaveChanged: false,
+  ...(town ? { settlement } : {}), productionAdmitted: false, worldSaveChanged: false,
 }, null, 2));
 assert.ok(witness, 'No provisional plot passed the inherited placement contract');
 if (stagePath) await writeFile(stagePath, stage, { flag: 'wx' });
