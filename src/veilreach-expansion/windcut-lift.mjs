@@ -17,7 +17,7 @@ export function windcutVent(gate){
 export function readWindcutLift(world,player){
   const base=world.base??world,gate=base.celestialFrontierGate;
   if(!gate)return null;
-  return readLift(world,base,player,'windcut',windcutVent(gate),ordinaryGround);
+  return readLift(world,base,player,'windcut',windcutVent(gate),ordinaryGround,gate.launch);
 }
 
 export function gleamstepVent(site,side){
@@ -30,7 +30,7 @@ export function readFrontierLift(world,player){
   const base=world.base??world,ravine=base.celestialFrontierRavine;
   if(!ravine)return null;
   const side=player.z<ravine.z?-1:1;
-  return readLift(world,base,player,side,gleamstepVent(ravine,side),ravineGround);
+  return readLift(world,base,player,side,gleamstepVent(ravine,side),ravineGround,ravine.launches?.[side<0?0:1]);
 }
 
 export function observeFrontierUpdraft(world,player,isResident){
@@ -48,10 +48,11 @@ export function observeFrontierUpdraft(world,player,isResident){
   return {id,point:[x,y,z]};
 }
 
-function readLift(world,base,player,key,vent,ground){
+function readLift(world,base,player,key,vent,ground,surveyedLower){
   if(Math.hypot(player.x-vent.x,player.z-vent.z)>radius||player.feet>vent.upper+.4)return null;
   if(!routes.has(world))routes.set(world,new Map());
   const cache=routes.get(world);
+  if(!cache.has(key)&&surveyedLower!==undefined)cache.set(key,Object.freeze({...vent,lower:surveyedLower}));
   if(!cache.has(key)){
     // Recover the ordinary surface at this one natural column without
     // treating a build, cave floor or generated crown as a launch surface.

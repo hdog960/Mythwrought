@@ -2,25 +2,31 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
-import {gleamstepVent} from '../src/veilreach-expansion/windcut-lift.mjs';
+import {gleamstepVent,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
+import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
-const seed=27206;
+const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
+const surveyed=surveyedArg!==undefined;
+const seed=surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
 const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
-const gleamstep=process.argv.includes('--gleamstep');
-const generator=ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
+const gleamstep=process.argv.includes('--gleamstep')||surveyed;
+const generator=surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
-const source=createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
+const source=surveyed?(()=>{
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine};
+})():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
 const {x,z,floor}=gleamstep||ecology?source.ravine:source.gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
@@ -39,7 +45,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
+  const launch='?alpha-preview&frontier-qualification'+(surveyed?'=surveyed':ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
   await menu();
@@ -121,6 +127,64 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(surveyed){
+    const {gate,ravine}=source;
+    const windcut={...windcutVent(gate),lower:gate.launch};
+    const ravineVents=[-1,1].map((side,index)=>({...gleamstepVent(ravine,side),lower:ravine.launches[index]}));
+    const awaitLanding=point=>wait(({x,z,lower})=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround&&Math.abs(pose.feet-lower)<.025&&Math.hypot(pose.x-x,pose.z-z)<.4;
+    },point);
+    const jump=()=>page.locator('#jump').tap();
+    const ascend=async point=>{
+      await jump();
+      await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.01,point.upper);
+    };
+    const placeAt=async(point,heading)=>{
+      await page.evaluate(({point,heading})=>{
+        const {x,z,lower}=point;
+        window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),{offsetZ:z-Math.floor(z)});
+        window.__mythwroughtTest.setOrientation(heading,0);
+      },{point,heading});
+      const closer=page.locator('#closeHelp');
+      if(await closer.isVisible())await closer.click();
+      await awaitLanding(point);
+      await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+      const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+      await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
+    };
+    await placeAt(windcut,0);
+    await ascend(windcut);
+    await jump();
+    await awaitLanding(windcut);
+    for(const [index,from] of ravineVents.entries()){
+      const to=ravineVents[1-index],direction=index===0?1:-1;
+      await placeAt(from,index===0?0:Math.PI);
+      await ascend(from);
+      await page.keyboard.down('w');
+      try{await wait(({z,direction})=>direction*(window.__mythwroughtTest.m5ObservedPose().z-z)>=-.22,{z:to.z,direction});}
+      finally{await page.keyboard.up('w');}
+      const crossing=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+      assert.equal(crossing.creative,false);
+      assert.ok(Math.abs(crossing.z-to.z)<.32&&crossing.feet>floor+.75);
+      await jump();
+      await awaitLanding(to);
+    }
+    await context.setOffline(true);
+    const response=await page.reload({waitUntil:'domcontentloaded'});
+    assert.ok(response.fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await page.locator('#miniMapButton').click();
+    for(const id of ['windcut-updraft','gleamstep-north-updraft','gleamstep-south-updraft']){
+      const option=page.locator('#navLandmarkList option[value="'+id+'"]');
+      assert.ok(await option.textContent({timeout:10000}));
+    }
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.routes={windcut,gleamstep:ravineVents};
+    report.offline=true;
+    report.pass=true;
+    console.log('Surveyed Windcut and both Gleamstep directions passed and all surface markers recovered offline');
   }else if(updraftMap&&gleamstep){
     const marker=page.locator('#navLandmarkList option[value="gleamstep-north-updraft"]');
     const from=gleamstepVent(source.ravine,-1);

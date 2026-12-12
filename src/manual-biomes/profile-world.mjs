@@ -3,7 +3,7 @@
 // Legacy VoxelWorld remains unchanged. Schema-1 edit deltas keep their original shape.
 import {VoxelWorld,BLOCK,baseBlock,chunkCoord,terrainHeight,worldKey,replayWithNaturalMemo} from '../voxel.mjs';
 import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y,WORLD_MIN_Y} from '../depth.mjs';
-import {PHYSICAL_MAX_Y} from '../world-height.mjs';
+import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeMeshKey} from '../world-height.mjs';
 import {isBiome130BlockId} from '../biome130-registry.mjs';
 import {surfaceBiomeFreshColumn,surfaceBiomeAt} from '../surface-regions/regions.mjs';
 import {m3DesertFreshColumn,M3_XERIC_IDS} from './desert-m3.mjs';
@@ -35,7 +35,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
@@ -63,6 +63,7 @@ import {MOUNTAIN_V8_PLANT_PATTERNS} from './mountain-v8-vegetation-cells.mjs';
 import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
 import {createVeilreachSource} from '../veilreach/source.mjs';
 import {openCelestialFrontierSource} from '../veilreach-expansion/source.mjs';
+import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/surveyed-source.mjs';
 import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {planGeneratedDungeonSite} from '../forgotten-depths/generated-site-admission.mjs';
@@ -89,6 +90,9 @@ class MissingNativeDungeonSiteError extends Error {
 class MissingNativeGatewayError extends Error {
   constructor(){super('No verified native Aetherwilds gateway is available for this seed');}
 }
+class MissingSurveyedFrontierError extends Error {
+  constructor(){super('No complete surveyed Celestial Frontier approach is available for this seed');}
+}
 export function canAdmitCombinedRandomSeed(seed,generator){
   try{
     if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return false;
@@ -99,7 +103,7 @@ export function canAdmitCombinedRandomSeed(seed,generator){
   }
   catch(error){
     if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError||
-      error instanceof MissingNativeGatewayError)return false;
+      error instanceof MissingNativeGatewayError||error instanceof MissingSurveyedFrontierError)return false;
     if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
       const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
       if(Array.isArray(failures)&&failures.length>0&&failures.every(f=>
@@ -155,7 +159,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -399,7 +403,27 @@ export class FourRegionWorld extends VoxelWorld{
         if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
         if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
       }
+      if(identity.generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR){
+        // Survey the original terrain before replacing the V2 upper source.
+        const natural=Object.freeze({
+          get:(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
+          getPack2State:(x,y,z)=>this.environmentWaterState(x,y,z)
+        });
+        const surveyed=openSurveyedCelestialFrontierSource(seed,natural,site=>this.#clearsPeakTiles(site));
+        if(!surveyed.gate||!surveyed.ravine)throw new MissingSurveyedFrontierError();
+        this.#upperSource=surveyed;
+      }
     }
+  }
+  #clearsPeakTiles({x,z,radius}){
+    for(let cx=chunkCoord(x-radius);cx<=chunkCoord(x+radius);cx++){
+      for(let cz=chunkCoord(z-radius);cz<=chunkCoord(z+radius);cz++){
+        for(let section=1;section<=UPPER_SECTION_COUNT;section++){
+          if(this.#ascensionPeaks.occupied(runtimeMeshKey(cx,cz,section)))return false;
+        }
+      }
+    }
+    return true;
   }
   _columnPlan(x,z){
     const key=x+','+z;
