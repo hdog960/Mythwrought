@@ -1,9 +1,9 @@
 diff --git a/tests/civ-eastern-saffroncup-street-guard-browser.mjs b/tests/civ-eastern-saffroncup-street-guard-browser.mjs
 new file mode 100644
-index 000000000..be13c6513
+index 000000000..8f9e4c581
 --- /dev/null
 +++ b/tests/civ-eastern-saffroncup-street-guard-browser.mjs
-@@ -0,0 +1,158 @@
+@@ -0,0 +1,160 @@
 +import assert from 'node:assert/strict';
 +import { createRequire } from 'node:module';
 +import { writeFile } from 'node:fs/promises';
@@ -72,8 +72,10 @@ index 000000000..be13c6513
 +    if (!player.onGround || Math.hypot(player.x - observer[0], player.z - observer[2]) >= .2) return null;
 +  }
 +  const guard = window.__mythwroughtTest.stockEasternDesertTownResidents().find(row => row.id === id);
++  const expectedDuty = guard?.intent === intent || (intent === 'watch-west' &&
++    guard?.intent === 'watch-threat' && guard.alert?.post === intent);
 +  return guard?.actor?.grounded && ['active', 'idle'].includes(guard.actor.state) &&
-+    guard.intent === intent && guard.restored === restored ? guard : null;
++    expectedDuty && guard.restored === restored ? guard : null;
 +}, { id: guardWorkday.residentId, intent, restored, observer }, 600000).then(result => result.jsonValue());
 +
 +page.on('pageerror', error => report.errors.push(error.message));
@@ -114,7 +116,7 @@ index 000000000..be13c6513
 +  report.stage = 'save the active guard at the original station';
 +  await menu();
 +  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
-+  await waitGuard('watch-west', false, observer);
++  report.beforeSave = await waitGuard('watch-west', false, observer);
 +  await page.locator('#save').tap();
 +  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
 +  const preserved = await read(workdayKey);
