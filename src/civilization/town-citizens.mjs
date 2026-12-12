@@ -32,6 +32,12 @@ export async function openCombinedSeed19TownCitizens(ports) {
 export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
+  if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && stonebridleSites.has(world.seed)) {
+    const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: stonebridleSites.get(world.seed) });
+    if (!authority) return null;
+    const { openStonebridleServices } = await import('./stonebridle-services.mjs');
+    return openStonebridleServices({ ...ports, isCurrent: authority.current }, authority.receipts);
+  }
   const snowSite = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR ? proceduralSnowSites.get(world.seed) : undefined;
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: snowSite }) ??
     (world.seed === -1247 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
@@ -79,6 +85,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
 }
 
 const proceduralSnowSites = new Map([[27193, 'civ:surface-v1:27193:-8:-5'], [38612, 'civ:surface-v1:38612:-4:2']]);
+const stonebridleSites = new Map([[28473, 'civ:surface-v1:28473:-1:0'], [-757, 'civ:surface-v1:-757:1:-1']]);
 
 async function openReviewedProceduralSnowResidents(ports, receipts) {
   const alternate = receipts.scope.seed === 38612;

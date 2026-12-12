@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-arenas-rc3';
-const ASSET_RELEASE='20261212-frontier-arenas-rc3';
+const CACHE_NAME=CACHE_PREFIX+'20261212-stonebridle-housing-rc3';
+const ASSET_RELEASE='20261212-stonebridle-housing-rc3';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -487,6 +487,23 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27193-v55-snow/procedural-residents.mjs",
   "./assets/civilization/seed27193-v55-snow/procedural-review.mjs",
   "./assets/civilization/seed27193-v55-snow/review.mjs",
+  "./assets/civilization/negative757-v55-stonebridle/approvals.json.gz",
+  "./assets/civilization/negative757-v55-stonebridle/catalog.json.gz",
+  "./assets/civilization/negative757-v55-stonebridle/paving.json.gz",
+  "./assets/civilization/negative757-v55-stonebridle/placement.json.gz",
+  "./assets/civilization/negative757-v55-stonebridle/residents.mjs",
+  "./assets/civilization/negative757-v55-stonebridle/review.mjs",
+  "./assets/civilization/seed28473-v55-stonebridle/198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/approvals.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/catalog.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/paving.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/placement.json.gz",
+  "./assets/civilization/seed28473-v55-stonebridle/residents.mjs",
+  "./assets/civilization/seed28473-v55-stonebridle/review.mjs",
+  "./assets/civilization/seed28473-v55-stonebridle/shelter.mjs",
+  "./src/civilization/stonebridle-services.mjs",
   "./assets/civilization/seed38612-v55-snow/26186b81b1124c2c0e90ae9e8c4734a9a14c6d24a80f28ac98948ebbeebe05b4.json.gz",
   "./assets/civilization/seed38612-v55-snow/6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec.json.gz",
   "./assets/civilization/seed38612-v55-snow/7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703.json.gz",

@@ -43,6 +43,11 @@ const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coff
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
+const westernStonebridle = process.argv.includes('--alpha-reviewed-stonebridle-west');
+const alphaReviewedStonebridle = westernStonebridle || process.argv.includes('--alpha-reviewed-stonebridle');
+const stonebridleAnimal = process.argv.find(arg => arg.startsWith('--stonebridle-animal='))?.slice('--stonebridle-animal='.length);
+assert.ok(!stonebridleAnimal || alphaReviewedStonebridle && ['cow', 'horse'].includes(stonebridleAnimal),
+  'Choose the original Stonebridle cow or horse shelter in the reviewed district test');
 const alternateSnowStage = process.argv.find(arg => arg.startsWith('--alternate-snow-stage='))?.slice('--alternate-snow-stage='.length);
 const alternateSnowViews = process.argv.find(arg => arg.startsWith('--alternate-snow-views='))?.slice('--alternate-snow-views='.length);
 const alternateSnowPictures = process.argv.find(arg => arg.startsWith('--alternate-snow-pictures='))?.slice('--alternate-snow-pictures='.length);
@@ -89,7 +94,7 @@ const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair ||
   alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch || Boolean(alphaBossRelic);
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
-const alphaPreview = alphaReviewedV55Snow || alphaReviewedV55Village || alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
+const alphaPreview = alphaReviewedStonebridle || alphaReviewedV55Snow || alphaReviewedV55Village || alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
   process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -98,7 +103,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaReviewedV55Snow || alphaReviewedV55Village || alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
+const viewport = alphaReviewedStonebridle || alphaReviewedV55Snow || alphaReviewedV55Village || alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
   { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
@@ -1197,6 +1202,170 @@ async function verifyAlphaReviewedV55Village(appUrl) {
     paving, dungeon, services, residents, trade, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
 }
 
+
+async function verifyReviewedStonebridle(appUrl) {
+  const directory = westernStonebridle ? 'negative757-v55-stonebridle' : 'seed28473-v55-stonebridle';
+  const assets = new URL('../assets/civilization/' + directory + '/', import.meta.url);
+  const { review } = await import(new URL('review.mjs', assets));
+  const identity = review.scope;
+  const { seed, generator } = identity;
+  const stageAsset = new URL('paving.json.gz', assets);
+  const paved = gunzipSync(await readFile(stageAsset)).toString();
+  assert.equal(createHash('sha256').update(paved).digest('hex'), review.pavedStageSha256);
+  const { stage } = openVillagePlacementStage(paved, identity);
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const historical = await occupyOriginalSeeds([179]);
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+  const qualification = westernStonebridle ? 'reviewed-stonebridle-west-housing' : 'reviewed-stonebridle-housing';
+  await page.goto(appUrl + '&civ-qualification=' + qualification);
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3, null, { timeout: startupTimeout });
+  await installCandidateCache();
+  await context.setOffline(true);
+
+  startPhase('create the original Stonebridle Mountain district with the origin disconnected');
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
+  await settle(page, seed, generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  assert.deepEqual(confirmations, [`CREATE NEW ALPHA PREVIEW WORLD for unused seed ${seed}? Existing worlds stay intact.`]);
+  const district = await readGeneratedVillage(identity);
+  assert.deepEqual(district.bytes, stage.staged);
+  assert.deepEqual(district.receipts.scope, identity);
+  assert.deepEqual([district.receipts.placement.revision, district.receipts.paving.revision], [1, 2]);
+  assert.equal(stage.plots.length, 3);
+  assert.equal(stage.road.length, westernStonebridle ? 172 : 333);
+  const roadCells = stage.road.map(({ at }) => at);
+  const readRoad = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), roadCells);
+  assert.ok((await readRoad()).every(id => id === 71));
+
+  startPhase('recover the exact three-building Mountain stage in the ordinary installed preview');
+  const reopened = await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  assert.ok(reopened.fromServiceWorker());
+  await settle(page, seed, generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  assert.deepEqual(await readGeneratedVillage(identity), district);
+  assert.ok((await readRoad()).every(id => id === 71));
+  const services = stonebridleAnimal ? {
+    residents: stonebridleAnimal === 'cow' ? await verifyStonebridleResidents(identity, assets) : null,
+    shelter: await verifyStonebridleShelter(review),
+  } : null;
+  assert.deepEqual(await readGeneratedVillage(identity), district);
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+    historical.map(([, bytes]) => bytes));
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity,
+    buildings: review.selection, pavingCells: stage.road.length, receiptRevisions: [1, 2],
+    exactColdOffline: true, reviewedStageBytes: true, historicalSaveExact: true,
+    createdOfflineThroughStockNewWorld: true, services, startupTimings }, null, 2));
+  await context.close();
+}
+
+async function verifyStonebridleResidents(identity, assets) {
+  const { stonebridleHomes } = await import(new URL('residents.mjs', assets));
+  const views = westernStonebridle
+    ? [[1129,11,-255],[1129,11,-240],[1245,11,-232],[1251,11,-229]]
+    : [[-320,19,287],[-320,19,302],[-262,10,244],[-256,10,243]];
+  const probe = 'stockStonebridleResident', intent = 'rest-at-bedside';
+  const residents = [];
+  for (const [index, home] of stonebridleHomes.entries()) {
+    startPhase('observe Stonebridle ' + home.house + ' ' + home.room + ' on its original bedside route');
+    const worker = { id: home.id, view: views[index], at: home.route.at(-1) };
+    await moveToDungeonStation(worker.view);
+    const mounted = await page.waitForFunction(id => window.__mythwroughtTest.stockStonebridleResident(id),
+      home.id, { timeout: startupTimeout }).then(handle => handle.jsonValue());
+    const rested = await observeWorker(worker, probe, intent, mounted.restored);
+    assert.ok(Math.hypot(...rested.actor.position.map((value, axis) => value - worker.at[axis])) < .14);
+    await saveServingWorker(probe, intent, home.id);
+    residents.push({ room: home.room, bed: home.bed, originalRoutePositions: home.route.length,
+      id: home.id, groundedRest: rested.actor.position, registrationRevision: rested.registrationRevision });
+  }
+  const keys = stonebridleHomes.map(({ id }) => V8_STORAGE_PREFIX + 'mythwrought-civ-' + id + '-workday-v1:' + identity.seed);
+  const snapshot = 'mythwrought-test-stonebridle-workdays';
+  await page.evaluate(({ keys, snapshot }) => {
+    window.addEventListener('pagehide', () => sessionStorage.setItem(snapshot,
+      JSON.stringify(keys.map(key => localStorage.getItem(key)))), { once: true });
+  }, { keys, snapshot });
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  const [closing, reopened] = await page.evaluate(({ keys, snapshot }) => [
+    JSON.parse(sessionStorage.getItem(snapshot)), keys.map(key => localStorage.getItem(key)),
+  ], { keys, snapshot });
+  assert.ok(closing.every(Boolean));
+  assert.deepEqual(reopened, closing);
+  for (const [index, home] of stonebridleHomes.entries()) {
+    await moveToDungeonStation(views[index]);
+    const recovered = await page.waitForFunction(id => {
+      const citizen = window.__mythwroughtTest.stockStonebridleResident(id);
+      return citizen?.restored && citizen.actor?.grounded ? citizen : null;
+    }, home.id, { timeout: startupTimeout }).then(handle => handle.jsonValue());
+    assert.equal(recovered.id, home.id);
+    assert.equal(recovered.placementRevision, 1);
+    residents[index].exactOfflineWorkday = true;
+  }
+  return residents;
+}
+
+async function verifyStonebridleShelter(review) {
+  const identity = review.scope;
+  const { mobSaveKey } = await import('../src/mobs/live-game.mjs');
+  const cow = stonebridleAnimal === 'cow';
+  const animal = cow ? 'Cow' : 'Horse', room = cow ? 'short-stall' : 'long-stall';
+  const [x, y, z] = review.selection.find(({ canonicalId }) => canonicalId === 'r1:stable:mountain:small:003').origin;
+  const stance = [x + (cow ? 4 : 11), y + 1, z + 15];
+  const key = V8_STORAGE_PREFIX + mobSaveKey(identity.seed);
+  const sheltered = new RegExp(animal + ' sheltered at Stonebridle Switch Yard Stable');
+  async function reachPen() {
+    await moveToDungeonStation(stance);
+    await page.waitForFunction(() => {
+      const game = window.__mythwroughtTest;
+      return game.m5ObservedPose().onGround && game.flightInfo().resident;
+    });
+  }
+  async function openMenu() {
+    await page.locator('#menu').tap();
+    const advanced = page.locator('#advancedMenu');
+    if (!await advanced.evaluate(node => node.open)) await advanced.locator('summary').tap();
+  }
+  async function status() {
+    await page.locator('#mobStatus').tap();
+    return page.locator('#mobInfo').textContent();
+  }
+  startPhase('authenticate an owned ' + animal + ' in the original Stonebridle ' + room);
+  await reachPen();
+  await openMenu();
+  const placed = await page.evaluate(species => {
+    window.__mythwroughtTest.setOrientation(0, 0);
+    return window.__mythwroughtTest.mobAcceptanceFixture(species, { freeze: false, preserveCitizens: true });
+  }, stonebridleAnimal);
+  assert.deepEqual(placed.position, [stance[0] + .5, stance[1], stance[2] + 1.5]);
+  assert.doesNotMatch(await status(), sheltered);
+  await page.locator('#mobInteract').tap();
+  assert.match(await page.locator('#mobInfo').textContent(), new RegExp(animal + ' tamed'));
+  await page.locator('#mobStay').tap();
+  assert.match(await page.locator('#mobInfo').textContent(), new RegExp(animal + ' ordered to stay'));
+  assert.match(await status(), sheltered);
+  const saved = () => page.evaluate(key => JSON.parse(JSON.parse(localStorage.getItem(key)).payload), key);
+  const before = await saved();
+  assert.ok(before.stayingTames.includes(placed.entityId));
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  await reachPen();
+  const recovered = await page.waitForFunction(id => window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked,
+    placed.entityId).then(handle => handle.jsonValue());
+  assert.equal(recovered.id, placed.entityId);
+  await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x, feet + .65, z), recovered.position);
+  await openMenu();
+  assert.match(await status(), sheltered);
+  const after = await saved();
+  assert.deepEqual(after.stayingTames, before.stayingTames);
+  assert.deepEqual(after.tamed, before.tamed);
+  await page.locator('#closeHelp').tap();
+  return { room, placed, recoveredId: recovered.id, untamedRefused: true, exactOfflineOwnership: true };
+}
 
 async function verifyAlphaReviewedV55Snow(appUrl) {
   const seed = alternateSnowStage ? 38612 : 27193;
@@ -2967,9 +3136,11 @@ async function verifyGeneratedFirstDescent(appUrl) {
 
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
-    args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
+    args: alphaReviewedStonebridle ? [] :
+      ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
-  if (alphaReviewedV55Snow) await verifyAlphaReviewedV55Snow(appUrl);
+  if (alphaReviewedStonebridle) await verifyReviewedStonebridle(appUrl);
+  else if (alphaReviewedV55Snow) await verifyAlphaReviewedV55Snow(appUrl);
   else if (alphaReviewedV55Village) await verifyAlphaReviewedV55Village(appUrl);
   else if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);

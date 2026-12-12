@@ -1,0 +1,165 @@
+{
+  "release": "20261212-stonebridle-housing-rc3",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "seed": 28473,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:28473:-1:0"
+  },
+  "buildings": [
+    {
+      "canonicalId": "r1:house:mountain:small:016",
+      "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+      "origin": [
+        -322,
+        18,
+        276
+      ],
+      "turns": 1
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        -275,
+        9,
+        215
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:stable:mountain:small:003",
+      "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+      "origin": [
+        -312,
+        17,
+        380
+      ],
+      "turns": 0
+    }
+  ],
+  "pavingCells": 333,
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "exactColdOffline": true,
+  "reviewedStageBytes": true,
+  "historicalSaveExact": true,
+  "createdOfflineThroughStockNewWorld": true,
+  "services": {
+    "residents": [
+      {
+        "room": "west-bedroom",
+        "bed": [
+          -318,
+          19,
+          289
+        ],
+        "originalRoutePositions": 33,
+        "id": "citizen:mountain-town:28473:-1:0:small-016-west-bedroom",
+        "groundedRest": [
+          -317.5864176039954,
+          19,
+          288.5006823803825
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      },
+      {
+        "room": "east-bedroom",
+        "bed": [
+          -318,
+          19,
+          304
+        ],
+        "originalRoutePositions": 42,
+        "id": "citizen:mountain-town:28473:-1:0:small-016-east-bedroom",
+        "groundedRest": [
+          -317.49348783607735,
+          19,
+          303.40538671878176
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      },
+      {
+        "room": "west-bedroom",
+        "bed": [
+          -263,
+          10,
+          243
+        ],
+        "originalRoutePositions": 47,
+        "id": "citizen:mountain-town:28473:-1:0:small-013-west-bedroom",
+        "groundedRest": [
+          -262.4992967303118,
+          10,
+          242.41315050958474
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      },
+      {
+        "room": "east-bedroom",
+        "bed": [
+          -253,
+          10,
+          244
+        ],
+        "originalRoutePositions": 52,
+        "id": "citizen:mountain-town:28473:-1:0:small-013-east-bedroom",
+        "groundedRest": [
+          -253.50000662423952,
+          10,
+          244.40594587820976
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      }
+    ],
+    "shelter": {
+      "room": "short-stall",
+      "placed": {
+        "speciesId": "cow",
+        "entityId": "mob-lyx-n",
+        "position": [
+          -307.5,
+          18,
+          396.5
+        ],
+        "camera": [
+          0,
+          -0.5984069143341545
+        ],
+        "worldSeed": 28473,
+        "schema": 1
+      },
+      "recoveredId": "mob-lyx-n",
+      "untamedRefused": true,
+      "exactOfflineOwnership": true
+    }
+  },
+  "startupTimings": [
+    {
+      "phase": "create the original Stonebridle Mountain district with the origin disconnected",
+      "seed": 28473,
+      "elapsedMs": 18224
+    },
+    {
+      "phase": "recover the exact three-building Mountain stage in the ordinary installed preview",
+      "seed": 28473,
+      "elapsedMs": 9317
+    },
+    {
+      "phase": "observe Stonebridle r1:house:mountain:small:013 east-bedroom on its original bedside route",
+      "seed": 28473,
+      "elapsedMs": 9261
+    },
+    {
+      "phase": "authenticate an owned Cow in the original Stonebridle short-stall",
+      "seed": 28473,
+      "elapsedMs": 9662
+    }
+  ]
+}

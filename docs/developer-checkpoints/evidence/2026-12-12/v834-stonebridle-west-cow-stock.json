@@ -1,0 +1,165 @@
+{
+  "release": "20261212-stonebridle-housing-rc3",
+  "chromium": "159.0.8154.58",
+  "identity": {
+    "seed": -757,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:-757:1:-1"
+  },
+  "buildings": [
+    {
+      "canonicalId": "r1:house:mountain:small:016",
+      "sourceVersion": "e447bb6f0de9743facd1fb2b43540a5cadee45ce51ba2efb3d26ac2529d21c6b",
+      "origin": [
+        1127,
+        10,
+        -266
+      ],
+      "turns": 1
+    },
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        1232,
+        10,
+        -257
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:stable:mountain:small:003",
+      "sourceVersion": "f234f2b3d6b06c9d6493288428f74f1e5dad77503b066d4e176af5aca3b7c012",
+      "origin": [
+        1085,
+        12,
+        -266
+      ],
+      "turns": 0
+    }
+  ],
+  "pavingCells": 172,
+  "receiptRevisions": [
+    1,
+    2
+  ],
+  "exactColdOffline": true,
+  "reviewedStageBytes": true,
+  "historicalSaveExact": true,
+  "createdOfflineThroughStockNewWorld": true,
+  "services": {
+    "residents": [
+      {
+        "room": "west-bedroom",
+        "bed": [
+          1131,
+          11,
+          -253
+        ],
+        "originalRoutePositions": 33,
+        "id": "citizen:mountain-town:-757:1:-1:small-016-west-bedroom",
+        "groundedRest": [
+          1131.413582396006,
+          11,
+          -253.4993176196175
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      },
+      {
+        "room": "east-bedroom",
+        "bed": [
+          1131,
+          11,
+          -238
+        ],
+        "originalRoutePositions": 42,
+        "id": "citizen:mountain-town:-757:1:-1:small-016-east-bedroom",
+        "groundedRest": [
+          1131.506512163923,
+          11,
+          -238.59461328121847
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      },
+      {
+        "room": "west-bedroom",
+        "bed": [
+          1244,
+          11,
+          -229
+        ],
+        "originalRoutePositions": 47,
+        "id": "citizen:mountain-town:-757:1:-1:small-013-west-bedroom",
+        "groundedRest": [
+          1244.5007032696883,
+          11,
+          -229.58684949041526
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      },
+      {
+        "room": "east-bedroom",
+        "bed": [
+          1254,
+          11,
+          -228
+        ],
+        "originalRoutePositions": 52,
+        "id": "citizen:mountain-town:-757:1:-1:small-013-east-bedroom",
+        "groundedRest": [
+          1253.4999933757606,
+          11,
+          -227.59405412179024
+        ],
+        "registrationRevision": 1,
+        "exactOfflineWorkday": true
+      }
+    ],
+    "shelter": {
+      "room": "short-stall",
+      "placed": {
+        "speciesId": "cow",
+        "entityId": "mob-1z141e3-j",
+        "position": [
+          1089.5,
+          13,
+          -249.5
+        ],
+        "camera": [
+          0,
+          -0.5978575857127603
+        ],
+        "worldSeed": -757,
+        "schema": 1
+      },
+      "recoveredId": "mob-1z141e3-j",
+      "untamedRefused": true,
+      "exactOfflineOwnership": true
+    }
+  },
+  "startupTimings": [
+    {
+      "phase": "create the original Stonebridle Mountain district with the origin disconnected",
+      "seed": -757,
+      "elapsedMs": 16475
+    },
+    {
+      "phase": "recover the exact three-building Mountain stage in the ordinary installed preview",
+      "seed": -757,
+      "elapsedMs": 16692
+    },
+    {
+      "phase": "observe Stonebridle r1:house:mountain:small:013 east-bedroom on its original bedside route",
+      "seed": -757,
+      "elapsedMs": 23338
+    },
+    {
+      "phase": "authenticate an owned Cow in the original Stonebridle short-stall",
+      "seed": -757,
+      "elapsedMs": 17056
+    }
+  ]
+}

@@ -5,9 +5,9 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATE
   WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
-import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
+import { reviewedSettlementReservationKey, villagePlacementWitnessKey, withVillagePlacementOwner } from './placement-owner.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
-import { villagePlacementReceiptReference } from './placement-stage.mjs';
+import { matchesVillagePlacementPlans, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
@@ -65,11 +65,19 @@ const gleamstepProceduralSnow = [{ directory: 'seed27193-v55-snow', payloadDirec
 const alternateProceduralSnow = [{ directory: 'seed38612-v55-snow',
   read: () => import('../../assets/civilization/seed38612-v55-snow/review.mjs') }];
 
+const stonebridleHousing = [{ directory: 'seed28473-v55-stonebridle',
+  read: () => import('../../assets/civilization/seed28473-v55-stonebridle/review.mjs') }];
+
+const westernStonebridleHousing = [{ directory: 'negative757-v55-stonebridle', payloadDirectory: 'seed28473-v55-stonebridle',
+  read: () => import('../../assets/civilization/negative757-v55-stonebridle/review.mjs') }];
+
 const alternateReviews = new Map([
   ['temperate-town', { seed: 27193, catalogs: gleamstepEcologyTemperateTown }],
   ['eastern-desert-town', { seed: -1247, catalogs: gleamstepEcologyEasternTown }],
   ['procedural-snow', { seed: 27193, catalogs: gleamstepProceduralSnow }],
   ['procedural-snow-38612', { seed: 38612, catalogs: alternateProceduralSnow }],
+  ['stonebridle-housing', { seed: 28473, catalogs: stonebridleHousing }],
+  ['stonebridle-west-housing', { seed: -757, catalogs: westernStonebridleHousing }],
 ]);
 
 function reviewedSettlementsFor(seed, generator, choice) {
@@ -229,7 +237,8 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
   return { ok: true, state: 'complete' };
 }
 
-async function placeReviewedRegion({ storage, native, indexedDB, seed, generator, current, directory, payloadDirectory, review }) {
+async function placeReviewedRegion(host) {
+  const { storage, native, indexedDB, seed, generator, current, directory, payloadDirectory, review } = host;
   const state = await inspectCombinedVillagePlacement({ indexedDB, identity: review.scope, isCurrent: current });
   if (!state.ok || state.state !== 'empty') return state;
   if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review))
@@ -247,6 +256,9 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
     approvalName: review.approvalName, createBuildingCatalog, payloadDirectory, fetchGeometry: fetchCompressedSource,
   });
   if (!current()) return;
+  if (review.scopeKind === 'mountain-housing-and-stable')
+    return placeReviewedStonebridleDistrict(host, reviewed);
+
   const [, , , regionX, regionZ] = review.scope.site.split(':').map(Number);
   const poses = new Map(review.selection.map(plot => [plot.canonicalId, plot]));
   const { district } = review;
@@ -278,4 +290,33 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
   });
   if (prepared.state !== 'ready') return prepared;
   return prepared.place();
+}
+
+async function placeReviewedStonebridleDistrict(host, reviewed) {
+  const { storage, indexedDB, seed, generator, verifyWriteAuthority, directory, review } = host;
+  const { scope, selection } = review;
+  const readStage = async name => {
+    const response = await fetchCompressedSource(new URL(name + '.json', directory));
+    return response.ok ? response.text() : null;
+  };
+  const [record, pavingRecord] = await Promise.all([readStage('placement'), readStage('paving')]);
+  const approved = ({ scope, record, pavingRecord }) =>
+    matchesReviewedSettlementDraft(reviewed, { scope, record, roadRecord: pavingRecord });
+  if (!matchesVillagePlacementPlans(record, scope, selection) || !await approved({ scope, record, pavingRecord }))
+    return { ok: false, state: 'unverified-reviewed-district' };
+  for (const { canonicalId, sourceVersion } of selection) {
+    if (!await reviewed.catalog.loadBlueprint(canonicalId, { settlement: 'town', version: sourceVersion }))
+      return { ok: false, state: 'unverified-reviewed-district-source' };
+  }
+  const authority = identity => identity.site === scope.site && verifyWriteAuthority(identity);
+  const prepared = await withVillagePlacementOwner({ storage, isolated: true, scope, verifyWriteAuthority: authority },
+    async owner => {
+      const status = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: owner.isCurrent });
+      if (!status.ok || status.state !== 'empty') return status;
+      const witness = await owner.prepare(record, { pavingRecord });
+      return { ok: witness.state === 'prior', state: witness.state };
+    });
+  if (!prepared.ok) return prepared;
+  return recoverReviewedVillagePlacement({ storage, indexedDB, seed, generator, verifyWriteAuthority: authority,
+    verifyReview: approved });
 }

@@ -193,11 +193,17 @@ const alphaReviewedTemperateTown=alphaPreview&&launchOptions.get('civ-qualificat
 const alphaReviewedEasternTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-eastern-desert-town';
 const alphaReviewedProceduralSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow';
 const alphaReviewedAlternateSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow-38612';
+const reviewedStonebridleProfiles=new Map([
+  ['reviewed-stonebridle-housing',{seed:28473,choice:'stonebridle-housing'}],
+  ['reviewed-stonebridle-west-housing',{seed:-757,choice:'stonebridle-west-housing'}],
+]);
+const alphaReviewedStonebridle=alphaPreview?reviewedStonebridleProfiles.get(launchOptions.get('civ-qualification')):null;
 function requestedSettlementReview(seed){
   if(alphaReviewedTemperateTown&&seed===alphaReviewedGleamstepSnowSeed)return 'temperate-town';
   if(alphaReviewedEasternTown&&seed===alphaReviewedWesternTownSeed)return 'eastern-desert-town';
   if(alphaReviewedProceduralSnow&&seed===alphaReviewedGleamstepSnowSeed)return 'procedural-snow';
   if(alphaReviewedAlternateSnow&&seed===alphaReviewedAlternateSnowSeed)return 'procedural-snow-38612';
+  if(alphaReviewedStonebridle&&seed===alphaReviewedStonebridle.seed)return alphaReviewedStonebridle.choice;
 }
 const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get('civ-extension')==='desert-schoolhouse';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
@@ -235,6 +241,9 @@ async function unusedCombinedSeed(storage,currentSeed){
     if(alphaReviewedAlternateSnow&&available(alphaReviewedAlternateSnowSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedAlternateSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedAlternateSnowSeed;
+    if(alphaReviewedStonebridle&&available(alphaReviewedStonebridle.seed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedStonebridle.seed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedStonebridle.seed;
     if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepVillageSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedGleamstepVillageSeed;
@@ -7841,6 +7850,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       stockSnowVillageResident(id){
         if(!id?.startsWith('citizen:snow-village:')||!stockSettlement?.citizens.some(citizen=>citizen.id===id))return null;
+        return mobSession?.citizenStatus?.(id)??null;
+      },
+      stockStonebridleResident(id){
+        if(!id?.startsWith('citizen:mountain-town:'+world.seed+':')||
+           !stockSettlement?.citizens.some(citizen=>citizen.id===id))return null;
         return mobSession?.citizenStatus?.(id)??null;
       },
       stockRedwashMerchant(){
