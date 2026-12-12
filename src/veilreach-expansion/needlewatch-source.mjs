@@ -84,7 +84,7 @@ export function observeMountedGleamstepLens(world,player,isResident){
   return lens?observeGleamstepLens({lens,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)},world,player,isResident):null;
 }
 
-export function openMountedNeedlewalkVaultSource(terrain){
+export function openMountedNeedlewalkVaultSource(terrain,{preserveTerrain=false}={}){
   const plan=planNeedlewalkVault(terrain);
   if(!plan)return null;
   const sealed=new Set(plan.hiddenPanel.map(cell=>worldKey(...cell)));
@@ -104,7 +104,7 @@ export function openMountedNeedlewalkVaultSource(terrain){
   const source=openFrontierOverlay(terrain,vaultGenerator,NEEDLEWALK_VAULT_SOURCE_VERSION,excavation,
     {relay:terrain.relay,vault});
   if(!source)return null;
-  return Object.freeze({...source,
+  return Object.freeze({...(preserveTerrain?terrain:{}),...source,
     get:(x,y,z)=>doorOpen&&sealed.has(worldKey(x,y,z))?BLOCK.AIR:source.get(x,y,z),
     revision:()=>doorOpen?2:1,
   });

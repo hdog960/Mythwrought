@@ -55,7 +55,7 @@ const sourceBotanyRoute=botany?JSON.parse(await readFile(new URL(botanistEvidenc
 const authoredYield=sourceBotanyRoute?.witnesses?.find(row=>row.resource==='veilreach:resource:'+botanicalYield);
 if(botanicalYield)assert.ok(authoredYield?.route,'Expected a mounted native path to the selected botanical material');
 const botanyRoute=authoredYield?{layout:'windfold-chain',witness:{...authoredYield,plant:authoredYield.id}}:sourceBotanyRoute;
-if(botanyRoute)assert.equal(botanyRoute.layout,botany);
+if(botanyRoute)assert.equal(botanyRoute.layout,botany==='windfold-needlewalk'?'windfold-chain':botany);
 const catalogGenerator=worldGeneratorForArchipelagoBotany(botany)??worldGeneratorForFrontierDungeon(frontierDungeon)??worldGeneratorForFrontierCavern(frontierCave)??worldGeneratorForStructure(structureId)??worldGeneratorForLandform(landform)??worldGeneratorForArchipelagoForest(forest)??worldGeneratorForArchipelago(catalogLayout);
 if(forest)assert.equal(treeProof.id,forest);
 if(catalogLayout!==null)assert.ok(catalogGenerator,'Expected an original archipelago layout');
@@ -778,7 +778,7 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Crafted the original Weather Sealant and recovered it offline');
-  }else if(archipelago&&!firstAscent){
+  }else if(archipelago&&!firstAscent&&!vault){
     const {approach,islands}=source.archipelago;
     const formationId=landform?'formation-'+landform:null;
     const formationName=frontierFormationMapName(formationId);

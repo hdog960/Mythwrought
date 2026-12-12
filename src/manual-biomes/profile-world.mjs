@@ -89,7 +89,7 @@ import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilre
 import {frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {mountArchipelagoDungeon} from '../veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
-import {archipelagoBotanyForGenerator,archipelagoBotanyGenerators} from '../veilreach-expansion/frontier-botany-catalog.mjs';
+import {archipelagoBotanyForGenerator,archipelagoBotanyGenerators,WINDFOLD_NEEDLEWALK_GENERATOR} from '../veilreach-expansion/frontier-botany-catalog.mjs';
 import {archipelagoForestForGenerator,archipelagoForestGenerators} from '../veilreach-expansion/frontier-forest-catalog.mjs';
 import {mountArchipelagoForest} from '../veilreach-expansion/frontier-archipelago-trees.mjs';
 import {planFrontierTreeRenewal} from '../veilreach-expansion/frontier-trees.mjs';
@@ -491,6 +491,7 @@ export class FourRegionWorld extends VoxelWorld{
         const landform=landformForWorldGenerator(identity.generator);
         const lens=landform!==null||archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
         const vault=identity.generator===WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR;
+        const botanicalVault=identity.generator===WINDFOLD_NEEDLEWALK_GENERATOR;
         const relay=vault||lens||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
         const needlewalk=relay||identity.generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
         const lanterncaps=identity.generator===WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR;
@@ -530,6 +531,10 @@ export class FourRegionWorld extends VoxelWorld{
             this.#frontierWaterSections=new Set([this.#frontierSpillway.feed,...this.#frontierSpillway.drop]
               .map(([x,y,z])=>runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))));
           }
+          if(!this.#upperSource)throw new MissingSurveyedFrontierError();
+        }
+        if(botanicalVault){
+          this.#upperSource=openMountedNeedlewalkVaultSource(this.#upperSource,{preserveTerrain:true});
           if(!this.#upperSource)throw new MissingSurveyedFrontierError();
         }
       }
