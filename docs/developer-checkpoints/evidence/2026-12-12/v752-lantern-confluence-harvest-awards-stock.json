@@ -1,0 +1,33 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v92-lantern-confluence",
+  "site": [
+    272,
+    144,
+    272
+  ],
+  "browser": "159.0.8154.58",
+  "errors": [],
+  "build": "20261212-frontier-harvest-awards-rc2",
+  "stage": "recover the original harvest achievements from the installed cache",
+  "harvestAwards": {
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "player:veilreach",
+          "source": "adventure:achievement:claim",
+          "attemptId": "veilreach:achievement:two-basin-blooms",
+          "expectedRevision": 0,
+          "sourceRevision": "frontier-survival-v1:1.2",
+          "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:basin-star\",\"revision\":1,\"claim\":\"basin-star:626:142:601:1\"},{\"resourceId\":\"veilreach:flora:nightwell-threadcup\",\"revision\":2,\"claim\":\"nightwell-threadcup:598:153:585:1\"}],\"requirements\":[\"frontier-survival-v1:1\",\"frontier-survival-v1:2\"]}"
+        },
+        "claim": "veilreach:achievement:two-basin-blooms",
+        "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:flora:basin-star\",\"revision\":1,\"claim\":\"basin-star:626:142:601:1\"},{\"resourceId\":\"veilreach:flora:nightwell-threadcup\",\"revision\":2,\"claim\":\"nightwell-threadcup:598:153:585:1\"}],\"requirements\":[\"frontier-survival-v1:1\",\"frontier-survival-v1:2\"]}"
+      }
+    ],
+    "exactCold": true
+  },
+  "offline": true,
+  "pass": true
+}

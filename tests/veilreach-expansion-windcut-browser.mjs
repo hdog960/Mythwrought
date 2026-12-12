@@ -40,6 +40,9 @@ const structureId=process.argv.find(argument=>argument.startsWith('--frontier-st
 const frontierCave=process.argv.find(arg=>arg.startsWith('--frontier-cavern='))?.split('=')[1]??null;
 const frontierDungeon=process.argv.find(arg=>arg.startsWith('--frontier-dungeon='))?.split('=')[1]??null;
 const botany=process.argv.find(argument=>argument.startsWith('--frontier-botany='))?.split('=')[1]??null;
+const harvestAwardPlanPath=process.argv.find(argument=>argument.startsWith('--frontier-harvest-awards='))?.split('=')[1];
+const harvestAwardPlan=harvestAwardPlanPath?JSON.parse(await readFile(harvestAwardPlanPath,'utf8')):null;
+if(harvestAwardPlan)assert.equal(harvestAwardPlan.layout,botany);
 const botanicalYield=process.argv.find(argument=>argument.startsWith('--botanical-yield='))?.split('=')[1]??null;
 const waxSealRoute=process.argv.includes('--frontier-wax-seal')?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v660-native-original-wax-seal-routes.json',import.meta.url),'utf8')):null;
@@ -51,7 +54,7 @@ const wedgeCourse=process.argv.includes('--frontier-bound-wedge')||plateCourse||
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8')):null;
 const harvestBotany=botany!==null&&(process.argv.includes('--harvest-botany')||botanicalYield!==null);
 const botanistEvidence='../docs/developer-checkpoints/evidence/2026-12-12/';
-const sourceBotanyRoute=botany?JSON.parse(await readFile(new URL(botanistEvidence+
+const sourceBotanyRoute=botany&&!harvestAwardPlan?JSON.parse(await readFile(new URL(botanistEvidence+
   (botanicalYield?'v656-original-botanical-yields-native-routes.json':'v636-windfold-native-rare-plant-route.json'),import.meta.url),'utf8')):null;
 const authoredYield=sourceBotanyRoute?.witnesses?.find(row=>row.resource==='veilreach:resource:'+botanicalYield);
 if(botanicalYield)assert.ok(authoredYield?.route,'Expected a mounted native path to the selected botanical material');
@@ -293,7 +296,58 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created',generator,'using the ordinary seed control',report.build);
   await menu();
-  if(ecology){
+  if(harvestAwardPlan){
+    const {starter=[],courses}=harvestAwardPlan;
+    await page.locator('#closeHelp').click();
+    if(starter.length){
+      report.stage='craft the original Bound Wedge from its native ingredients';
+      for(const source of starter)await gatherAtNativeSite(source);
+      await menu();
+      const advanced=page.locator('#advancedMenu');
+      if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+      const inventory=page.locator('#frontierInventory');
+      await inventory.getByRole('button',{name:'Craft Bound Wedge',exact:true}).tap();
+      await inventory.getByText('1 × Bound Wedge',{exact:true}).waitFor();
+      await inventory.getByRole('button',{name:'Equip Bound Wedge',exact:true}).tap();
+      await page.locator('#closeHelp').click();
+    }
+    for(const {name,sources} of courses){
+      report.stage='collect the two original sources for '+name;
+      for(const source of sources)await gatherAtNativeSite(source);
+    }
+    const journal=page.getByRole('button',{name:'Adventure Journal',exact:true});
+    const awards=page.getByRole('region',{name:'Frontier achievements'});
+    const confirmAwards=async()=>{
+      await journal.click();
+      for(const {name} of courses)await awards.getByRole('heading',{name,exact:true}).waitFor();
+    };
+    await confirmAwards();
+    const resourceGeneration='frontier-survival-v1', awardGeneration='adventure:frontier-achievements';
+    const rawAwards=await readVaultRecord(awardGeneration), rawHarvest=await readVaultRecord(resourceGeneration);
+    const {receipts}=JSON.parse(rawAwards), harvestReceipts=JSON.parse(rawHarvest).receipts;
+    for(const {id,sources} of courses){
+      const receipt=receipts.find(row=>row.claim==='veilreach:achievement:'+id);
+      const {resources}=JSON.parse(receipt.outcome);
+      assert.equal(resources.length,sources.length);
+      for(const [index,row] of resources.entries()){
+        assert.equal(row.claim,harvestReceipts[row.revision-1].claim);
+        assert.deepEqual(JSON.parse(harvestReceipts[row.revision-1].outcome).cell,sources[index].cell);
+      }
+    }
+    report.stage='recover the original harvest achievements from the installed cache';
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await confirmAwards();
+    assert.equal(await readVaultRecord(awardGeneration),rawAwards);
+    assert.equal(await readVaultRecord(resourceGeneration),rawHarvest);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.harvestAwards={receipts,exactCold:true};
+    report.offline=true;
+    report.pass=true;
+    console.log('Recovered the exact original harvest achievements through stock Survival offline');
+  }else if(ecology){
     const plant=[277,167,517];
     const inventory=page.locator('#frontierInventory');
     if(fiber||cordage||renewal)await inventory.waitFor({state:'attached',timeout:30000});

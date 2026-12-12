@@ -1,5 +1,5 @@
 import { frontierAchievements } from '../veilreach-expansion/frontier-achievements.mjs';
-import { proposeFrontierAchievement } from '../veilreach-expansion/frontier-progress-achievements.mjs';
+import { frontierProgressAchievements, proposeFrontierAchievement } from '../veilreach-expansion/frontier-progress-achievements.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor } from './private-inventory-ports.mjs';
 
@@ -7,34 +7,40 @@ const actorId = 'player:veilreach';
 const generation = 'adventure:frontier-achievements';
 const achievementSource = 'adventure:achievement:claim';
 const initial = '[]';
-const mineralGeneration = 'frontier-survival-v1';
+const gatheringGeneration = 'frontier-survival-v1';
 const mineralAward = 'veilreach:achievement:weathered-seams';
 const questSources = new Map([
   ['discovery:quest:frontier-survey-return-route', 'adventure:gleamstep-return-route'],
   ['discovery:quest:frontier-survey-needlewatch-level', 'adventure:needlewatch-level'],
 ]);
-const definitions = frontierAchievements.filter(({ id, requires }) =>
-  id === mineralAward || questSources.has(requires[0].source));
+const gatheringKinds = new Set(['native-mineral-recovered', 'frontier-mineral-acquired', 'frontier-plant-harvest-verified']);
+const gatheringAwards = new Map([...frontierAchievements, ...frontierProgressAchievements]
+  .filter(({ requires }) => requires.every(({ kind }) => gatheringKinds.has(kind)))
+  .map(({ id }) => [id, id === mineralAward ? 'minerals' : 'resources']));
+const definitions = [...frontierAchievements, ...frontierProgressAchievements]
+  .filter(({ id, requires }) => gatheringAwards.has(id) || questSources.has(requires[0].source));
 const definitionById = new Map(definitions.map(definition => [definition.id, definition]));
 
-function completeMineralReference(definition, rows) {
+function gatheringReference(definition, field, rows) {
   if (!Array.isArray(rows)) return null;
   const recovered = definition.requires.map(({ source }) => rows.find(row => row?.resourceId === source));
   for (const row of recovered) {
     if (!Number.isSafeInteger(row?.revision) || row.revision < 1 || typeof row.claim !== 'string') return null;
-    const prefix = row.resourceId.slice('veilreach:resource:'.length) + ':';
+    const prefix = row.resourceId.replace(/^veilreach:(?:flora|resource):/, '') + ':';
     if (!row.claim.startsWith(prefix) || !/^-?[0-9]+:-?[0-9]+:-?[0-9]+:1$/.test(row.claim.slice(prefix.length))) return null;
   }
   if (new Set(recovered.map(row => row.revision)).size !== recovered.length) return null;
-  const minerals = recovered.map(({ resourceId, revision, claim }) => ({ resourceId, revision, claim }));
-  return { sourceGeneration: mineralGeneration, minerals,
-    requirements: minerals.map(row => mineralGeneration + ':' + row.revision) };
+  const selected = recovered.map(({ resourceId, revision, claim }) => ({ resourceId, revision, claim }));
+  return { sourceGeneration: gatheringGeneration, [field]: selected,
+    requirements: selected.map(row => gatheringGeneration + ':' + row.revision) };
 }
 
-const sourceRevision = reference => reference.sourceGeneration + ':' +
-  (reference.minerals ? reference.minerals.map(row => row.revision).join('.') : reference.revision);
+function sourceRevision(reference) {
+  const gathered = reference.minerals ?? reference.resources;
+  return reference.sourceGeneration + ':' + (gathered ? gathered.map(row => row.revision).join('.') : reference.revision);
+}
 
-export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readMinerals }) {
+export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent, readQuestSettlement, readResources }) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if (!profileId || !base.celestialFrontierGate || !isCurrent()) return null;
@@ -54,12 +60,13 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
 
   function proposal(definition) {
     const source = definition.requires[0].source;
+    const field = gatheringAwards.get(definition.id);
     let reference;
-    if (definition.id === mineralAward) {
-      const evidence = readMinerals?.(), ownerScope = evidence?.scope;
+    if (field) {
+      const evidence = readResources?.(), ownerScope = evidence?.scope;
       if (ownerScope?.worldId !== scope.worldId || ownerScope.profileId !== scope.profileId ||
-          ownerScope.generation !== mineralGeneration || ownerScope.actorId !== privateCivilizationActor) return null;
-      reference = completeMineralReference(definition, evidence.events);
+          ownerScope.generation !== gatheringGeneration || ownerScope.actorId !== privateCivilizationActor) return null;
+      reference = gatheringReference(definition, field, evidence.events);
     } else {
       reference = questReference(definition, readQuestSettlement?.(source));
     }
@@ -105,7 +112,8 @@ export async function openFrontierAchievementOwner({ indexedDB, world, isCurrent
     for (const [index, receipt] of receipts.entries()) {
       const definition = definitionById.get(ids[index]);
       const saved = JSON.parse(receipt.outcome);
-      const canonical = definition.id === mineralAward ? completeMineralReference(definition, saved?.minerals) :
+      const field = gatheringAwards.get(definition.id);
+      const canonical = field ? gatheringReference(definition, field, saved?.[field]) :
         questReference(definition, { ...saved, scope: { ...actorScope, generation: saved?.sourceGeneration } });
       if (receipt.claim !== definition.id || receipt.revision !== index + 1 ||
           JSON.stringify(saved) !== JSON.stringify(canonical) ||
