@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "88adae9b6f2873098068998497a6435967580f89",
+  "head": "a21ae375054465ba3a73c868a82f8fa8164ba472",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,24 +48,25 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 / Native Follow and Stay for owned newborns",
+  "phase": "Web Alpha 1.0 / Owned livestock shelter in the original native Snow stable",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "An owned calf can now receive the existing Follow and Stay orders when reachable. The original Adventure command verifies the actual owned body and the ordinary creature roster persists the order. The native regression checks follow, stay, exact restored ownership and body and safe release refusal.",
-  "blocker": "The physical downward replay and creator acceptance of the separately deployed v509 private renderer remain open before Celestial Frontier.",
-  "remaining": "Continue shelter, feed, water, reservation, timed maturation and livestock production under their original owners. Complete the remaining independent settlement and integration work while waiting for the device response.",
-  "next": "Bind the original native stable and barn geometry to verified animal shelter observations, then qualify the existing Adventure care input mappings.",
+  "done": "Recognize owned cattle and horses taking shelter in the four original Icetrail Hollow Windbreak Stable pens. Creature Status uses the live animal owner, exact reviewed v52 placement and paving, real body grounding and intact source roof columns. The original provision barn remains a storage building.",
+  "blocker": "The creator's focused replay and acceptance of the separately published v509 downward renderer still gate Celestial Frontier.",
+  "remaining": "Complete the original feed, water, reservations, timed maturation and production through live owners. Continue the other independent settlement and Alpha requirements and collect target-iPhone v509 acceptance.",
+  "next": "Use the original Adventure care input authority to connect legitimate stock feed and water acquisition to the live owned animals.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "All 19 focused live MOB and existing roster tests passed, including an actual owned calf that followed, stayed, and restored the same save bytes."
+    "Opened the exact reviewed Snow placement in the native runtime. All four original pens gave shelter to owned cows. The unowned, open-roof and aisle cases refused. Restoring the roof restored the observation.",
+    "All 19 live creature and roster tests and the 986-asset cache manifest check passed."
   ],
   "files": [
-    "src/mobs/animal-interactions.mjs",
-    "tests/live-five-system-mobs.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v510-owned-juvenile-orders.log"
+    "src/civilization/icetrail-animal-shelter.mjs",
+    "src/civilization/town-citizens.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v511-icetrail-animal-shelter.json"
   ],
   "recovery": [
-    "Replay node --test tests/live-five-system-mobs.test.mjs tests/mobs/roster-persistence.test.mjs.",
-    "The physical test Site remains v509 20261211-veilreach-downward-rec20-rc1 on the existing icon."
+    "The exact Snow placement and paving archive is v503-v52-snow-village-stage.json.gz with the approved stable source 6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec.",
+    "The private renderer remains v509. Test it from the existing icon and use the same Safari recovery URL if the update gets stuck."
   ]
 }
