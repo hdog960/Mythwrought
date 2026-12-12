@@ -179,6 +179,10 @@ UNI authenticated the Frontier through CF-39 at exact source 40f85f82a594dd27c08
 
 A ten-seed native cohort verified twenty additional dry stock Survival round trips across ten archipelago approaches and ten sculpted islands. It compared the original Windcut, Gleamstep and Needlewalk geometry to the earlier saved-profile source on every seed. Where a prior generator declined a historical site, the expanded source retained the same decision. The run used the original Pack 2 lower world and preserved original support and collision. [Cohort results](native-cohort.md)
 
+The exact canonical v542 Git source was served from a detached loopback fixture. The original cache-manifest checker verified 1,018 assets. Chromium created the v69 profile through the ordinary seed control, stood at the original dry lift for setup, observed a drawn grounded Driftstilt, crossed all seven original Lattice spans, returned to dry Y7 and reopened through the installed offline worker. The original native cell and exact old and new slot bytes survived. Software WebGL measured 4,624 frames at 19.03 FPS, 50 ms p50, 100 ms p95, 150 ms p99 and 266.6 ms worst. Peak residency was 25 total owners, eight upper owners and 968,328 upper bytes. The physical phone target remains open. [Browser record](v542-exact-frame-and-offline.json) · [Reproduction](verify-v542-browser.mjs)
+
+The full Frontier suite passed all 66 tests, including the extended cohort. The eight-minute cohort fixture now has its own explicit invocation alongside the 65 regular tests. The cumulative branch diff through the cohort checkpoint contained 121 files within the Frontier namespaces. The shared renderer, voxel and main entry point paths retained their canonical starting bytes. [Verification commands](INTEGRATION.md#verification-commands)
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |

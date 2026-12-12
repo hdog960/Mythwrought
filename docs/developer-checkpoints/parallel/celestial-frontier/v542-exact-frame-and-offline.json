@@ -1,0 +1,173 @@
+{
+  "canonical": "4d68f7ff859b359c6f0b008b8c521e4c959a89c8",
+  "generator": "mythwrought-world-ascension-v69",
+  "upper": {
+    "kind": "mythwrought-upper-source-profile",
+    "version": 1,
+    "generator": "mythwrought-upper-veilreach-frontier-lattice-groundcover-v1",
+    "sourceVersion": "celestial-frontier-lattice-groundcover-v1",
+    "seed": 27206
+  },
+  "seed": 27206,
+  "route": "lattice-sound",
+  "scope": "Exact unmodified canonical v542 source on loopback, software WebGL, one setup at the original dry launch",
+  "approach": {
+    "x": 483.7,
+    "z": 516.5,
+    "upper": 144.12,
+    "name": "Archipelago Updraft",
+    "lower": 7
+  },
+  "crossings": [
+    {
+      "from": "lattice-entrance",
+      "to": "lattice-pillars",
+      "pose": {
+        "x": 547.5901757525871,
+        "z": 516.5,
+        "feet": 152.0006452986526,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "lattice-pillars",
+      "to": "sound-mesa",
+      "pose": {
+        "x": 547.5934645160249,
+        "z": 573.521648596673,
+        "feet": 154.0009324080276,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-mesa",
+      "to": "lattice-pillars",
+      "pose": {
+        "x": 547.5934645160249,
+        "z": 516.5331735966945,
+        "feet": 151.99999045828216,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "lattice-pillars",
+      "to": "lattice-breakwater",
+      "pose": {
+        "x": 600.4999132730743,
+        "z": 516.5281852984798,
+        "feet": 146.99999015097035,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "lattice-breakwater",
+      "to": "sound-bastion",
+      "pose": {
+        "x": 600.4999134163974,
+        "z": 573.4858751761195,
+        "feet": 159.0007264790953,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-bastion",
+      "to": "sound-mesa",
+      "pose": {
+        "x": 547.4277704143394,
+        "z": 573.4906306557872,
+        "feet": 153.99999001792207,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-mesa",
+      "to": "sound-sill",
+      "pose": {
+        "x": 496.5034100927127,
+        "z": 573.4906306557872,
+        "feet": 148.99999034691172,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-sill",
+      "to": "lattice-entrance",
+      "pose": {
+        "x": 496.5001214022365,
+        "z": 516.4089052914835,
+        "feet": 143.99999037107483,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "errors": [],
+  "requestsFailed": [],
+  "browser": "159.0.8154.58",
+  "stage": "Save and recover both slots from the installed worker",
+  "release": "20261212-lattice-native-wildlife-rc1",
+  "ascent": {
+    "x": 483.7,
+    "z": 516.5,
+    "feet": 144.12,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": false
+  },
+  "actor": {
+    "species": "frontier-verdant-driftstilt",
+    "origin": [
+      499.5,
+      145,
+      521.5
+    ]
+  },
+  "returned": {
+    "x": 483.60359806279615,
+    "z": 516.4089052914835,
+    "feet": 7,
+    "yaw": -1.5707963267948966,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "performance": {
+    "frames": 4624,
+    "measuredFps": 19.02857537999526,
+    "p50": 50,
+    "p95": 100,
+    "p99": 150,
+    "worst": 266.5999999999767,
+    "owners": 25,
+    "upperOwners": 8,
+    "upperBytes": 968328,
+    "actorDraws": 1
+  },
+  "saveHealth": "Verified biome-generation profile, schema-1 edits and Pack 2 sidecar; use profile-safe WORLD EXPORT for off-device backup.",
+  "offline": true,
+  "pass": true
+}

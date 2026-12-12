@@ -28,3 +28,7 @@ node scripts/ci/build-stage-cache-manifest.mjs --check
 ```
 
 The authored procedures compose original sources with stock physics. Grounded observations and owner-backed settlements require the actual integrated runtime. Measured browser and native stream results retain their hardware, source, application edition and profile scope. The v512 result remains the renderer baseline for the physical phone.
+
+### Exact v542 browser replay
+
+The recorded harness uses Chrome with software WebGL and Playwright. Serve an extracted Git archive of exact commit `4d68f7ff859b359c6f0b008b8c521e4c959a89c8` on loopback. Disable Git newline conversion for the archive on Windows so the generated cache assets match their authenticated bytes. Run the original `node scripts/ci/build-stage-cache-manifest.mjs --check` in the extracted tree. Run the [harness](verify-v542-browser.mjs) from a directory with Playwright available, passing the extracted tree path as its first argument. It writes the measured browser record next to the harness by default.
