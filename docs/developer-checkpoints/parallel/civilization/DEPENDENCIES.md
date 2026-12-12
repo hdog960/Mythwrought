@@ -26,7 +26,7 @@ After both owners' increments land, enumerate the added module, source and fixtu
 
 ## CIV-UNI-4 Exact v55 receiving scope
 
-The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json) · [Disposable ordinary startup](v55-desert-ordinary-browser.json)
+The new seed 27206 village package is in `assets/civilization/seed27206-v55-desert-village/`. It uses the six exact geometry files under `assets/civilization/seed27051-desert-village/`. Native and Chromium placement, paving, lease recovery and the original work routes passed for `civ:surface-v1:27206:-1:-3`. The proposed startup patch adds that exact review under v55 and registers the original Sunshale workday reference. Its scope excludes existing v55 saves without a reservation and newer generator profiles. Apply it only together with the matching release asset registration and UNI's integrated verification. Include `src/civilization/desert-village-residents.mjs` and `assets/civilization/seed27206-v55-desert-village/residents.mjs` in the applicable nonblock release index. [Startup patch](uni-v55-reviewed-startup.patch) · [Stock regional writer](v55-desert-stock-reviewed.json) · [Redwash Chromium commerce](v55-desert-redwash-browser.json) · [Disposable ordinary startup](v55-desert-ordinary-browser.json) · [Installed offline rehearsal](v55-desert-offline-browser.json)
 
 Acceptance. Test New World under that exact v55 profile, preserve previously selected v55 and v56 saves, complete the paired write exactly once, then check the Redwash counter and Sunshale court through their existing owners. Confirm eight unique residents register, the active limit holds, and the same home workday resumes after a cold save. If the release adopts a newer generator for this site, recalculate the native stages and obtain a new exact scoped approval before registering it there.
 
@@ -45,6 +45,19 @@ stockGeneratedVillageResidents() {
 ```sh
 node tools/civilization/rehearse-reviewed-v55-browser.mjs RECEIVING_CHECKOUT docs/developer-checkpoints/parallel/civilization/v55-desert-stage.json.gz
 ```
+
+For the offline run, add the following existing and new source paths to the receiving checkout’s `SOURCE_ASSETS` in `sw-m5.js`. The six geometry payloads for seed 27051 are already installed from the original release source.
+
+```text
+./src/civilization/settlement-identity.mjs
+./src/civilization/desert-village-residents.mjs
+./assets/civilization/seed27206-v55-desert-village/approvals.json.gz
+./assets/civilization/seed27206-v55-desert-village/catalog.json.gz
+./assets/civilization/seed27206-v55-desert-village/residents.mjs
+./assets/civilization/seed27206-v55-desert-village/review.mjs
+```
+
+Use a distinct local release and cache prefix version in the receiving checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and repeat with `--check` there. In the Civilization checkout, repeat the Chromium command above with `--offline`. It installs the original worker, disconnects the origin before world creation, and verifies that the same worker serves the cold reload. Physical-device and canonical release qualification remain with UNI.
 
 ## Reproduce focused evidence
 
