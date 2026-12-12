@@ -137,16 +137,59 @@ test('an aimed tamed animal receives an order without changing a nearby bonded c
   assert.match(live.interact(),/Horse tamed/);
   const aim={eye:[.5,-1,2.5],forward:[0,0,-1]};
   const roster=()=>JSON.parse(JSON.parse(storage.getItem(mobSaveKey(seed))).payload);
+  assert.deepEqual(roster().tamed,[[horse,'player']]);
+  assert.deepEqual(roster().companions.slots.map(({id,mode})=>[id,mode]),[[wolf,'follow']]);
   assert.equal(live.companionOrder('stay',{aim}),'Horse ordered to stay');
-  assert.equal(live.save(),true);
   assert.deepEqual(roster().stayingTames,[horse]);
   assert.deepEqual(roster().companions.slots.map(({id,mode})=>[id,mode]),[[wolf,'follow']]);
   assert.equal(live.companionOrder('stay',{aim,allowTamed:false}),'Wolf ordered to stay');
   assert.equal(live.companionOrder('follow',{aim}),'Horse ordered to follow');
-  assert.equal(live.save(),true);
   assert.equal(Object.hasOwn(roster(),'stayingTames'),false);
   assert.deepEqual(roster().companions.slots.map(({id,mode})=>[id,mode]),[[wolf,'stay']]);
   live.dispose({save:false});
+});
+
+test('live taming and befriending report failure when the verified roster refuses the write',()=>{
+  for(const [seed,species] of [[390,'horse'],[391,'wolf']]){
+    const world=arena({seed,floor:-3}),storage=memoryStorage(),key=mobSaveKey(seed);
+    const build=()=>createLiveMobSession({world,seed,storage,resident:()=>true,
+      biomeAt:()=> 'forest',skyAt:()=>({light:.8,dayPhase:'day'}),caveAt:()=>({underground:false}),
+      playerAt:()=>[.5,-2,1.5]});
+    const live=build(),id=live.engine.spawn(species,[.5,-2,.5]);
+    assert.ok(id);
+    assert.equal(live.save(),true);
+    const prior=storage.getItem(key),write=storage.setItem;
+    storage.setItem=(name,bytes)=>{
+      if(name===key)throw Error('Interrupted creature roster write');
+      write(name,bytes);
+    };
+    assert.equal(live.interact(),'Creature interaction could not be saved');
+    assert.equal(live.engine.get(id).important,false);
+    assert.equal(live.status().companions,0);
+    assert.equal(storage.getItem(key),prior);
+    assert.equal(storage.getItem(key+'.backup'),prior);
+    live.dispose();
+    storage.setItem=write;
+
+    const retry=build();
+    assert.match(retry.interact(),species==='horse'?/Horse tamed/:/Wolf joined/);
+    assert.notEqual(storage.getItem(key),prior);
+    const accepted=storage.getItem(key);
+    storage.setItem=(name,bytes)=>{
+      if(name===key)throw Error('Interrupted creature order write');
+      write(name,bytes);
+    };
+    assert.equal(retry.companionOrder('stay'),'Creature order could not be saved');
+    assert.equal(storage.getItem(key),accepted);
+    retry.dispose();
+    storage.setItem=write;
+    const restored=build();
+    assert.equal(restored.companionOrder('stay'),species==='horse'?'Horse ordered to stay':'Wolf ordered to stay');
+    const roster=JSON.parse(JSON.parse(storage.getItem(key)).payload);
+    if(species==='horse')assert.deepEqual(roster.stayingTames,[id]);
+    else assert.deepEqual(roster.companions.slots.map(slot=>[slot.id,slot.mode]),[[id,'stay']]);
+    restored.dispose();
+  }
 });
 
 test('all 40 authored creatures have at least one actually reachable V6/cave habitat',()=>{

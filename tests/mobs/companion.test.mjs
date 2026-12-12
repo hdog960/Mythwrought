@@ -89,3 +89,19 @@ test('a companion downed while falling lands before it can be rescued', () => {
   assert.ok(Math.abs(landed.position[1] + 34) < .001);
   assert.ok(companions.rescue(id, owner));
 });
+
+test('a refused rescue restores the downed actor, active capacity and exact companion slot', () => {
+  const { engine, companions, id, owner, run } = setup();
+  assert.ok(companions.befriend(id, owner));
+  assert.ok(companions.command(id, owner, 'stay'));
+  assert.ok(companions.hurt(id, 50));
+  run(40);
+  const before = engine.checkpoint(), slot = companions.checkpoint(), counts = engine.counts();
+  assert.equal(companions.rescue(id, owner, () => false), false);
+  assert.deepEqual(engine.checkpoint(), before);
+  assert.deepEqual(companions.checkpoint(), slot);
+  assert.deepEqual(engine.counts(), counts);
+  assert.equal(companions.rescue(id, owner, () => true), true);
+  assert.equal(engine.get(id).state, 'idle');
+  assert.equal(companions.slots()[0].mode, 'follow');
+});

@@ -212,12 +212,14 @@ export class AnimalInteractions {
     return this.#world.lineOfSight([x, y + mob.species.body.height * .6, z], [ox, oy + owner.height * .5, oz]);
   }
 
-  tame(id, owner) {
+  tame(id, owner, persist = () => true) {
     const mob = this.#engine.get(id);
     if (!mob?.species.taming.eligible || !this.#near(mob, owner) || this.#tamed.has(id) ||
         this.#world.environment(mob.position).hazard) return false;
     this.#tamed.set(id, owner.id);
-    return true;
+    try { if (persist() === true) return true; } catch {}
+    this.#tamed.delete(id);
+    return false;
   }
 
   isTamed(id, owner) {
@@ -257,7 +259,7 @@ export class AnimalInteractions {
     return 'save-failed';
   }
 
-  command(id, owner, command, scope, { confirmed = false, persistRelease } = {}) {
+  command(id, owner, command, scope, { confirmed = false, persistRelease, persistOrder = () => true } = {}) {
     if (scope?.actorId !== owner?.id || !this.isTamed(id, owner)) return false;
     const mob = this.#engine.get(id);
     const guideJuvenile = command === 'follow' || command === 'stay';
@@ -288,9 +290,13 @@ export class AnimalInteractions {
       this.#care = previousCare;
       return false;
     }
+    const previous = this.#staying;
+    this.#staying = new Set(previous);
     if (reviewed.plan.command === 'stay') this.#staying.add(id);
     else this.#staying.delete(id);
-    return true;
+    try { if (persistOrder() === true) return true; } catch {}
+    this.#staying = previous;
+    return false;
   }
 
   mount(id, owner) {

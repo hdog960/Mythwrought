@@ -694,13 +694,20 @@ export function createLiveMobSession({
     })).filter(x=>x.d<=1.8).sort((a,b)=>a.d-b.d);
     if(!near.length)return 'No creature within reach';
     const {mob}=near[0];
-    if(mob.state==='downed'&&companions.rescue(mob.id,player))
+    let saveFailed=false;
+    const persist=()=>{
+      saveFailed=!save();
+      return !saveFailed;
+    };
+    if(mob.state==='downed'&&companions.rescue(mob.id,player,persist))
       return mob.species.displayName+' rescued';
-    if(companions.befriend(mob.id,player))
+    if(saveFailed)return 'Creature interaction could not be saved';
+    if(companions.befriend(mob.id,player,persist))
       return mob.species.displayName+' joined as a recoverable companion';
-    if(animals.tame(mob.id,player))
+    if(saveFailed)return 'Creature interaction could not be saved';
+    if(animals.tame(mob.id,player,persist))
       return mob.species.displayName+' tamed';
-    return 'No eligible interaction with '+mob.species.displayName;
+    return saveFailed?'Creature interaction could not be saved':'No eligible interaction with '+mob.species.displayName;
   }
   function toggleMount(){
     if(!canAct()||!player.alive)return 'Creature riding unavailable in protected mode';
@@ -793,19 +800,29 @@ export function createLiveMobSession({
         Math.hypot(...b.mob.position.map((v,i)=>v-player.position[i])));
     const selected=allowTamed===true&&mode!=='return'&&validPoint(aim?.eye)&&validPoint(aim?.forward)?
       aimedMob(aim.eye,aim.forward):null;
+    let saveFailed=false;
+    const persistOrder=()=>{
+      saveFailed=!save();
+      return !saveFailed;
+    };
+    const failedMessage='Creature order could not be saved';
     if(selected&&animals.isTamed(selected.id,player)&&!slots.some(({slot})=>slot.id===selected.id))
-      return animals.command(selected.id,player,mode,tameScope)?
-        selected.species.displayName+' ordered to '+mode:'Selected tamed animal cannot receive that order here';
+      return animals.command(selected.id,player,mode,tameScope,{persistOrder})?
+        selected.species.displayName+' ordered to '+mode:
+        saveFailed?failedMessage:'Selected tamed animal cannot receive that order here';
     if(!slots.length){
       if(allowTamed===true&&mode!=='return'){
-        for(const {mob} of nearbyTames())if(animals.command(mob.id,player,mode,tameScope))
-          return mob.species.displayName+' ordered to '+mode;
+        for(const {mob} of nearbyTames()){
+          if(animals.command(mob.id,player,mode,tameScope,{persistOrder}))
+            return mob.species.displayName+' ordered to '+mode;
+          if(saveFailed)return failedMessage;
+        }
       }
       return 'No awake bonded companion or eligible tamed animal within command range';
     }
     const {slot,mob}=slots[0];
-    return companions.command(slot.id,player,mode)?
-      mob.species.displayName+' ordered to '+mode:'Companion order rejected safely';
+    return companions.command(slot.id,player,mode,persistOrder)?
+      mob.species.displayName+' ordered to '+mode:saveFailed?failedMessage:'Companion order rejected safely';
   }
   function spawnCreative(speciesId,point){
     // Permission providers can fail independently of the roster's own state.

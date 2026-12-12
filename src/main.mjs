@@ -1246,7 +1246,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   mobActions.querySelector('#mobInteract').onclick=()=>{
     const result=mobRuntimeError||(!mobRenderer?'Creature simulation paused for GPU safety':
       mobSession?.interact()??'Creature runtime not available');
-    mobInfo.textContent=result;mobSession?.save();message(result);
+    mobInfo.textContent=result;message(result);
   };
   for(const [id,action] of [
     ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
@@ -1257,7 +1257,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const result=mobSession&&!mobRuntimeError&&mobRenderer?
         action(mobSession):'Creature interaction is unavailable';
       mobInfo.textContent=result;
-      if(mobSession&&!mobSession.status().readonly)mobSession.save();
+      if(id==='mobMount'&&mobSession&&!mobSession.status().readonly)mobSession.save();
       message(result);
     };
   }

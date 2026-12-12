@@ -191,11 +191,14 @@ export class MobEngine {
     return mob.randomState / 2 ** 32;
   }
 
-  protectIdentity(id) {
+  protectIdentity(id, persist = () => true) {
     const mob = this.#entities.get(id);
     if (!mob?.species.bonding.eligible) return false;
+    const previous = mob.important;
     mob.important = true;
-    return true;
+    try { if (persist() === true) return true; } catch {}
+    mob.important = previous;
+    return false;
   }
 
   // Wake/recovery reads must finish before the engine publishes an awake
@@ -269,16 +272,25 @@ export class MobEngine {
     return true;
   }
 
-  recover(id, fraction = .5) {
+  recover(id, fraction = .5, persist = () => true) {
     const mob = this.#entities.get(id);
     if (mob?.encounter === true || mob?.state !== 'downed' || !Number.isFinite(fraction) || fraction <= 0 || fraction > 1 ||
         !this.#canWake(mob, true))
       return false;
+    const healthBefore = mob.health;
     mob.health = mob.species.combat.health * fraction;
     mob.state = 'idle';
     this.#awake++;
-    this.#emit({ type: 'state', id, state: 'idle' });
-    return true;
+    try {
+      if (persist() === true) {
+        this.#emit({ type: 'state', id, state: 'idle' });
+        return true;
+      }
+    } catch {}
+    this.#awake--;
+    mob.state = 'downed';
+    mob.health = healthBefore;
+    return false;
   }
 
   advance(seconds, controller, onlyId = null) {
