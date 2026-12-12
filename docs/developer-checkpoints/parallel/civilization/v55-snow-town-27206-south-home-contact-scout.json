@@ -1,0 +1,86 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "site": {
+    "id": "civ:surface-v1:27206:2:-4",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      1873,
+      7,
+      -2621
+    ],
+    "radius": 30,
+    "minY": 4,
+    "maxY": 10,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "district": {
+    "minX": 1585,
+    "minZ": -2909,
+    "size": 576,
+    "usable": 155420
+  },
+  "reservedTogether": true,
+  "scoutCenters": 16,
+  "rankOriginalFoundationContacts": true,
+  "screened": [
+    {
+      "id": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "centers": 16,
+      "attempts": 2704,
+      "refusals": {
+        "plot-surface": 2682,
+        "unconnected-plot": 22
+      },
+      "fixtureGeometryReview": {
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v55",
+        "site": "civ:surface-v1:27193:-8:-5"
+      },
+      "nativeRefusals": {
+        "House approach is occupied": 6,
+        "Pack 3 physical chunk GPU budget exceeded": 16
+      },
+      "candidate": null
+    },
+    {
+      "id": "r1:house:snow:small:011",
+      "sourceVersion": "26186b81b1124c2c0e90ae9e8c4734a9a14c6d24a80f28ac98948ebbeebe05b4",
+      "centers": 16,
+      "attempts": 2704,
+      "refusals": {
+        "plot-surface": 2704
+      },
+      "candidate": null
+    },
+    {
+      "id": "r1:house:snow:medium:008",
+      "sourceVersion": "451ac11fa72f79c1ded2cfd48726b41fe3bec77a76d1aa63a3c9cfa7ea699d2a",
+      "centers": 16,
+      "attempts": 2704,
+      "refusals": {
+        "plot-surface": 2704
+      },
+      "candidate": null
+    },
+    {
+      "id": "r1:house:snow:medium:013",
+      "sourceVersion": "178359830f61e19cc31b092f4a8627ffdfafd57d3eecd42dcc343a2fe3bd6771",
+      "centers": 16,
+      "attempts": 2704,
+      "refusals": {
+        "plot-surface": 2704
+      },
+      "candidate": null
+    }
+  ],
+  "productionAdmitted": false
+}
