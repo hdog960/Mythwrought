@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-obsidian-steps-rc1';
-const ASSET_RELEASE='20261212-obsidian-steps-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-32231-residents-rc1';
+const ASSET_RELEASE='20261212-reviewed-32231-residents-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -443,6 +443,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed32231-v55-desert-city/eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/seed32231-v55-desert-city/review.mjs",
+  "./assets/civilization/seed32231-v55-desert-city/residents.mjs",
   "./assets/civilization/seed27070-desert-village/approvals.json.gz",
   "./assets/civilization/seed27070-desert-village/catalog.json.gz",
   "./assets/civilization/seed27070-desert-village/review.mjs",

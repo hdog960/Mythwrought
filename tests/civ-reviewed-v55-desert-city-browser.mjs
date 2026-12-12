@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { writeFile } from 'node:fs/promises';
 import { review } from '../assets/civilization/seed32231-v55-desert-city/review.mjs';
+import { DEFAULT_ACTIVE_MOBS } from '../src/mobs/engine.mjs';
+import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -13,6 +15,24 @@ const report={scope:review.scope,chromium:browser.version(),errors:[]};
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),value:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const wait=(callback,arg,timeout=180000)=>page.waitForFunction(callback,arg,{timeout,polling:200});
 const menu=()=>page.locator('#menu').tap();
+const verifyResidents=process.argv.includes('--residents');
+const homes=verifyResidents?(await import('../assets/civilization/seed32231-v55-desert-city/residents.mjs')).desertCityHomes:[];
+const first=homes[0];
+const workdayKey=first?V8_STORAGE_PREFIX+'mythwrought-civ-'+first.id+'-workday-v1:'+review.scope.seed:null;
+const residentStates=()=>page.evaluate(()=>window.__mythwroughtTest.stockDesertCityResidents());
+const readWorkday=()=>page.evaluate(key=>localStorage.getItem(key),workdayKey);
+
+async function visitHome(openMenu=true){
+  if(openMenu)await menu();
+  await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
+    {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),first.route.at(-5));
+  await page.locator('#closeHelp').tap();
+}
+
+function assertRegistered(rows){
+  assert.deepEqual(rows.map(({id})=>id).sort(),homes.map(({id})=>id).sort());
+  assert.ok(rows.every(({registrationRevision,placementRevision})=>registrationRevision===1&&placementRevision===1));
+}
 
 async function readWorld(){
   return page.evaluate(async scope=>{
@@ -87,17 +107,54 @@ try{
 
   report.stage='walk a native city street and save through the stock menu';
   report.streetPose=await stockStreet();
+  if(verifyResidents){
+    report.stage='observe registered residents at original City beds';
+    await wait(count=>window.__mythwroughtTest.stockDesertCityResidents().length===count,homes.length);
+    assertRegistered(await residentStates());
+    await visitHome();
+    const moving=await wait(({id,home})=>{
+      const row=window.__mythwroughtTest.stockDesertCityResidents().find(row=>row.id===id);
+      const position=row?.actor?.position;
+      return row?.actor?.grounded&&row.intent==='walk-to-home-door'&&
+        Math.hypot(position[0]-home[0],position[2]-home[2])>1?row:null;
+    },{id:first.id,home:first.route.at(-1)}).then(handle=>handle.jsonValue());
+    const awake=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().counts.awake);
+    assert.ok(awake>0&&awake<=DEFAULT_ACTIVE_MOBS);
+    report.residents={registered:homes.length,awake,moving};
+  }
   await menu();
   const advanced=page.locator('#advancedMenu');
   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
   await page.locator('#save').tap();
   await page.getByText('World edits verified and saved',{exact:true}).waitFor({timeout:90000});
+  if(verifyResidents){
+    report.residents.savedWorkday=await readWorkday();
+    assert.ok(report.residents.savedWorkday);
+    const payload=JSON.parse(JSON.parse(report.residents.savedWorkday).payload);
+    assert.equal(payload.id,first.id);
+    assert.equal(payload.placement,review.placementSha256);
+    report.residents.savedPosition=payload.movement.position;
+  }
   const saved=await readWorld();
   assert.deepEqual(saved,placed);
   report.stage='cold reopen the exact city and historical slot offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   assert.deepEqual(await readWorld(),saved);
+  if(verifyResidents){
+    report.stage='recover the original resident workday offline';
+    await wait(count=>window.__mythwroughtTest.stockDesertCityResidents().length===count,homes.length);
+    assertRegistered(await residentStates());
+    assert.equal(await readWorkday(),report.residents.savedWorkday);
+    await visitHome(!(await page.locator('#closeHelp').isVisible()));
+    const restored=await wait(id=>{
+      const row=window.__mythwroughtTest.stockDesertCityResidents().find(row=>row.id===id);
+      return row?.restored&&row.actor?.grounded?row:null;
+    },first.id).then(handle=>handle.jsonValue());
+    assert.ok(Math.hypot(...restored.actor.position.map((coordinate,axis)=>coordinate-report.residents.savedPosition[axis]))<1.5);
+    report.residents.restored=restored;
+    report.residents.exactColdWorkday=true;
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.value);
   assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
   assert.deepEqual(report.errors,[]);

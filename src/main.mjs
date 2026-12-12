@@ -6845,7 +6845,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           unpaid:production.unpaid??null,refused:production.refused??production.state??null}:null;
       },
       stockDesertCityResidents(){
-        return (stockDesertCity?.residents??[]).map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
+        const residents=stockDesertCity?.residents??stockSettlement?.citizens.filter(({id})=>id.startsWith('citizen:desert-city:'));
+        return (residents??[]).map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
       },
       stockDesertCityRoles(){
         return {

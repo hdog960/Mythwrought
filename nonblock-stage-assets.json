@@ -1,5 +1,5 @@
 {
-  "version": "20261212-v551",
+  "version": "20261212-v552",
   "assets": {
     "./src/veilreach/generation.mjs": "c10ef757af309af54924798a1009fb9129f4f28b3d9e810328aff84a2d36b51d",
     "./src/veilreach/source.mjs": "7a1f3de5bfe4be40cfedb9ead230fcbe618af26c32bca0f0e4552c3502f26b0b",
@@ -438,6 +438,7 @@
     "./assets/civilization/seed32231-v55-desert-city/eedbf7c0f7a4d11b94fe57ade55e1c9ae845ebf1233458b6071adebe0c513007.json.gz": "3c0c5dba5a6c1d82270932939fe44e056f27ff38555467d1db374f1050a9917c",
     "./assets/civilization/seed32231-v55-desert-city/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz": "2f348a67d0c1c319fb570f0ad58e32270e11db61c2117ea44c0e593e5063391f",
     "./assets/civilization/seed32231-v55-desert-city/review.mjs": "2c9dc18172b3399e10dd438f2c0852361a40af7f53c2012d08b212f1ce3798e6",
+    "./assets/civilization/seed32231-v55-desert-city/residents.mjs": "5bbdcb9aeef0e91d44e5e0b5b9c9b8bef9b2373d0669343e7b8ac555a398170d",
     "./assets/civilization/seed27070-desert-village/approvals.json.gz": "02f9a5e5b793cf7e154e370e97135677b625c2c1eaf43b6747b7cbd5ce187c3f",
     "./assets/civilization/seed27070-desert-village/catalog.json.gz": "99c5778714b5e2b74c5a4bd05feba63796e6d0991c703fec92057999b1953b17",
     "./assets/civilization/seed27070-desert-village/review.mjs": "87d2d0f75216e2f7ec71fce0cc62d2fad5f4d606d035ffa21ff8337355d13960",
@@ -541,8 +542,8 @@
     "./src/civilization/redwash-counter.mjs": "8656fe13c9ce794a8fdbe82bad656068d916e6a9f54173f6f19fc7540c25c1b2",
     "./src/civilization/redwash-citizen.mjs": "e190fc60044c5ce9b2ac42eece7ee49ad22d6918ce4f5b6c774cc6f0a6dfaad0",
     "./src/civilization/redwash-stock-commerce.mjs": "2d7f9bfb9529445b1d3e932e2ec073d2c44cc7ba27d46760e7474ae18c8ffa22",
-    "./src/civilization/town-citizens.mjs": "59c010652fce2488663e51e8030406f0ecbee4c606de9a8a98c1eaafa696fffa",
-    "./src/civilization/desert-village-residents.mjs": "8858b083149d44b3af74889ba384c6175bad625cc05040ff12e12bf8cd27f0e1",
+    "./src/civilization/town-citizens.mjs": "caaf551ad277c667ee4d75f66829038accfb1754614927bb390945f3052a373d",
+    "./src/civilization/desert-village-residents.mjs": "f24dc95cd9aba9065d058b81e657fc1dba118988bd55a8fbdc7614815b5763e8",
     "./src/civilization/icetrail-animal-shelter.mjs": "658baec54c8262820d4e5b443c2e6d745c7900581904ac861eaa02fc119d718e",
     "./src/civilization/seed180-village-visits.mjs": "82b81a4678aa4b91be5e3744a3759766bcc16d2f334df4ffbf2250e5a3f21b33",
     "./src/civilization/temperate-city-institutions.mjs": "9ba7dca50cec91f36a34325fd633055910793d17368b92997f479512a669bb33",
@@ -752,9 +753,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "cc246e92b3cd63804dc91d685dd6c07f41b2a2a5572b46c7246b786250d923eb",
+    "./": "1b998f1218b563d1b8a623a3272e8835f64c76a5859d2901dd04c536602a7b4f",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "cc246e92b3cd63804dc91d685dd6c07f41b2a2a5572b46c7246b786250d923eb",
+    "./index.html": "1b998f1218b563d1b8a623a3272e8835f64c76a5859d2901dd04c536602a7b4f",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -900,9 +901,9 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "c4b33d2f27cd7bd2b79b7bc42cc2d8c200790615e76b23c818e3f770a85d396c",
+    "./src/app-update.mjs": "41798328d252337d9637b1c54269e510d69326eb1b171304226c03ecf29256f4",
     "./src/gameplay-recorder.mjs": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165",
-    "./src/main.mjs": "de38d1d0f829264cb380e42b6d1d6fe7b00a921370dc2cbafa26eade406ea899",
+    "./src/main.mjs": "762003b04cc11bf408dbb37ff39f09360bdc66a059cdd7f14da96807ecb09652",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
     "./src/manual-biomes/desert-bilateral-rgb.mjs": "7819c6a5ada37da04267dd774e994649c874d891268fd80b71ecd4c7515b6b5e",
     "./src/manual-biomes/desert-seam-vertex-tint.mjs": "4eff1be29be0a18f87050f496d50fb07892b52bf4d69133160ba2a62e9e7ab0f",
@@ -1012,7 +1013,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "163123899bd94b125c1013241aacf6c7c6a089c80e605b3a9fef7f07937fe823",
-    "./sw-m5.js": "21059532625b8a7c581f3fdfafbae2c2ab0ccac8837a9098446a4d0abb7a257e",
+    "./sw-m5.js": "b7c3217a4e6b86ec361a8e5a91ba5d71624914df7912c77b1bd0c7c8c62c2cec",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -1043,6 +1044,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "66945198971e795b429fc4fe49268e9cbb7d382c1c803a8b8ece16b7451636d6"
+    "./sw-nonblock-stage.js": "dc4e16b915334c2e6a3884a29b34cd6179e9e75d48b160058df883392da550f3"
   }
 }

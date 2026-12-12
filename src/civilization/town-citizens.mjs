@@ -35,15 +35,24 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
   if (!authority) return null;
   const currentPorts = { ...ports, isCurrent: authority.current };
+  const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   const [desert, snow, readAnimalShelter, residents] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
     openIcetrailAnimalShelter(currentPorts).catch(() => null),
     world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
-        openReviewedDesertVillageResidents({ ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) },
-          authority.receipts)).catch(() => [])
-      : [],
+        openReviewedDesertVillageResidents(residentPorts, authority.receipts)).catch(() => [])
+      : world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+        ? Promise.all([
+          import('./desert-village-residents.mjs'),
+          import('../../assets/civilization/seed32231-v55-desert-city/review.mjs'),
+          import('../../assets/civilization/seed32231-v55-desert-city/residents.mjs'),
+        ]).then(([{ openReviewedDesertResidents }, { review }, { desertCityHomes }]) =>
+          openReviewedDesertResidents(residentPorts, authority.receipts, {
+            review, homes: desertCityHomes, displayName: 'Desert City Resident',
+          })).catch(() => [])
+        : [],
   ]);
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
   const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
