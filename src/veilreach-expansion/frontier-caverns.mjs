@@ -85,8 +85,13 @@ export function openFrontierCavern(seed,natural,id,allowSite){
   const design=definition(id);
   const prior=openFrontierArchipelago(seed,natural,design.layout,allowSite);
   const cavern=planFrontierCavern(prior,id);
+  const source=mountArchipelagoCuts(prior,'cavern-'+id,cavern?.cuts??[]);
+  return Object.freeze({...source,cavern});
+}
+
+export function mountArchipelagoCuts(prior,edition,cutCells){
   const cuts=new Set(),changed=new Map(),masks=new Map();
-  for(const [x,y,z] of cavern?.cuts??[]){
+  for(const [x,y,z] of cutCells){
     cuts.add(worldKey(x,y,z));
     const chunk=Math.floor(x/16)+','+Math.floor(z/16);
     changed.set(chunk,(changed.get(chunk)??0)|1<<(runtimeSectionForY(y)-1));
@@ -112,8 +117,8 @@ export function openFrontierCavern(seed,natural,id,allowSite){
     return mask;
   }
 
-  const generator='mythwrought-upper-veilreach-frontier-cavern-'+id+'-v1';
-  const sourceVersion='celestial-frontier-cavern-'+id+'-v1';
+  const generator='mythwrought-upper-veilreach-frontier-'+edition+'-v1';
+  const sourceVersion='celestial-frontier-'+edition+'-v1';
   const registry=createUpperNaturalRegistry();
   registry.register(generator,sourceVersion,profile=>({
     ...profile,get,revision:()=>1,occupied(key){
@@ -121,8 +126,8 @@ export function openFrontierCavern(seed,natural,id,allowSite){
       return Boolean(sectionMask(cx,cz)&1<<section);
     }
   }));
-  const source=registry.open({kind:'mythwrought-upper-source-profile',version:1,generator,sourceVersion,seed});
-  return Object.freeze({...prior,...source,cavern,sectionMask});
+  const source=registry.open({kind:'mythwrought-upper-source-profile',version:1,generator,sourceVersion,seed:prior.profile.seed});
+  return Object.freeze({...prior,...source,sectionMask});
 }
 
 export function observeFrontierCavern(source,world,player,isResident){

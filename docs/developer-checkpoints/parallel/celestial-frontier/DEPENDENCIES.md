@@ -138,3 +138,11 @@ Register `archipelagoMaterialBindings` and evaluate `archipelagoRecipes` with th
 Review the twenty-one original `archipelagoStructures` definitions against reserved Master Builder identities and their authored locations. Select `openArchipelagoStructure` under an explicitly pinned receiving profile that preserves the base archipelago and all prior source versions. Each blueprint has a supported build footprint, a physical approach and a safe return route. Placement declines when the original terrain or host reservation fails.
 
 Pass `observeArchipelagoStructure` through ordinary grounded map and inscription discovery. Confirm original resident footings and the blueprint's signature block, then use the verified receipt in the canonical journal. Reopen a pristine slot and a deliberately edited slot to verify geometry, recovery and map provenance. The scoped native fixture is `node --test tests/veilreach-expansion-archipelago-structures.test.mjs`.
+
+## CF-15 · Native archipelago dungeon editions
+
+**Owner** UNI world profiles, Dungeon, Adventure and Artifice. **Status** Requested in the Frontier branch.
+
+Select `openArchipelagoDungeon` under a fresh pinned source profile. Retain original stone at the hidden panel until the Dungeon owner settles the associated puzzle. The supplied plans contain supported room coordinates, authored corridors, retained door cells, the canonical trap definition, puzzle stations and a unique relic request. Use the existing dungeon runtime for applied hazards, puzzle state, panel projection and persistent reward delivery.
+
+Use `observeArchipelagoDungeonReward` only after the existing authenticated Survival, profile and residency checks. Resolve its puzzle settlement against the current owner state and require the resident projected panel and original room floor. The detached fixture exercises all 24 rooms, four trap behavior configurations and the four stock puzzle reducers. It simulates door projection after settlement and leaves the production door and item claims with their owners. Verify ordinary play and offline reload before admitting each layout.
