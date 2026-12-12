@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "a21ae375054465ba3a73c868a82f8fa8164ba472",
+  "head": "2d943416859bc98580c11ab9c6c1408bfb0b3186",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,25 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Web Alpha 1.0 / Owned livestock shelter in the original native Snow stable",
+  "phase": "Floating Fix / Continuous nearby Veilreach terrain and private iPhone retest",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Recognize owned cattle and horses taking shelter in the four original Icetrail Hollow Windbreak Stable pens. Creature Status uses the live animal owner, exact reviewed v52 placement and paving, real body grounding and intact source roof columns. The original provision barn remains a storage building.",
-  "blocker": "The creator's focused replay and acceptance of the separately published v509 downward renderer still gate Celestial Frontier.",
-  "remaining": "Complete the original feed, water, reservations, timed maturation and production through live owners. Continue the other independent settlement and Alpha requirements and collect target-iPhone v509 acceptance.",
-  "next": "Use the original Adventure care input authority to connect legitimate stock feed and water acquisition to the live owned animals.",
+  "done": "Replaced v509's five-ray workaround with the original nearby terrain meshes across the viewport. Verified the downward and sideways defect and a normal flight, landing, mining and offline reopen. Published 20261212-veilreach-continuous-rec20-rc1 from e2bd0b7ad0f030d82a934cf43f72e33aca5c7fe4 to the existing owner-private Renderer Check Site; verified hosted assets and owner-only access.",
+  "blocker": "A physical iPhone retest and explicit creator acceptance remain necessary for Floating Fix and Celestial Frontier. The creator explicitly paused other Alpha development during the Ultra renderer fix.",
+  "remaining": "Collect the target-iPhone appearance and frame results against the exact private build, then record explicit creator acceptance. The intended first independent engineering task after the creator lifts the pause is Adventure-owned feed and water acquisition for live livestock.",
+  "next": "Replay the close island rim turn and descent on seed 180 from the existing Renderer Check Home Screen icon. Record appearance, actual iPhone performance and the creator's decision. Wait for the creator to lift the Alpha development pause.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Opened the exact reviewed Snow placement in the native runtime. All four original pens gave shelter to owned cows. The unowned, open-roof and aisle cases refused. Restoring the roof restored the observation.",
-    "All 19 live creature and roster tests and the 986-asset cache manifest check passed."
+    "Eleven focused native mesh, anchor, seam and resource tests passed. Cache manifest verified 987 release-pinned assets.",
+    "Installed Chromium drew every sampled native first-hit section through 48 blocks in the reproduced downward, diagonal, steep, sideways and cross-rim views. The 63.5-block native approach still rendered. Combined upper GPU residency peaked at 7,073,484 of 7,077,888 bytes with zero renderer upload or graphics loss faults.",
+    "Stock Creative flight landed at Y114, mined [56,113,40] and recovered the primary, journal and historical slot offline. Software frame timing does not qualify the target iPhone.",
+    "WebKit 26.5 upgraded an installed v509 worker, observed the native sign-in navigation and reopened offline with exact localStorage and IndexedDB. Fourteen authenticated hosted paths matched package bytes. The sign-in wall still protects the private origin. Main remains at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
   ],
   "files": [
-    "src/civilization/icetrail-animal-shelter.mjs",
-    "src/civilization/town-citizens.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-11/v511-icetrail-animal-shelter.json"
+    "src/veilreach/nearby-terrain.mjs",
+    "src/veilreach/flight-stream.mjs",
+    "src/main.mjs",
+    "src/voxel.mjs",
+    "docs/developer-checkpoints/FLOATING_FIX_IPHONE_ACCEPTANCE.md",
+    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/chromium-flight.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/installed-webkit.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/hosted-routes.json",
+    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/private-site.json"
   ],
   "recovery": [
-    "The exact Snow placement and paving archive is v503-v52-snow-village-stage.json.gz with the approved stable source 6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec.",
-    "The private renderer remains v509. Test it from the existing icon and use the same Safari recovery URL if the update gets stuck."
+    "Existing private test icon: Menu → Advanced → Game Updates → Check & Reload Game. If needed open https://mythwrought-floating-fix-v492-9637.amberfawn17.chatgpt.site/recover in Safari and complete the sign-in prompt. Keep the installed icon and website data.",
+    "Exact deployment appgdep_6b1ca2b9b3e0819194ec2ddaaa069acc, Site source 2dc181053bdf154f3b5baebd9fdef2bc2cb2c77a. Bundle is Mythwrought-Floating-Fix-v512.zip. Manifest, save owners and 20-second recorder keep the previous private version's format."
   ]
 }
