@@ -5,13 +5,15 @@ import { createRequire } from 'node:module';
 import { extname, resolve, sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
+import { measurePavedRoad } from './measure-paved-road.mjs';
 
 const [checkout, stagePath, ...flags] = process.argv.slice(2);
 const offline = flags.includes('--offline');
 const services = flags.includes('--services');
 const snow = flags.includes('--snow');
-assert.ok(checkout && stagePath && flags.length === Number(offline) + Number(services) + Number(snow),
-  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, or --services for workdays.');
+const streaming = flags.includes('--streaming');
+assert.ok(checkout && stagePath && flags.length === Number(offline) + Number(services) + Number(snow) + Number(streaming),
+  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, --services for workdays, or --streaming for paved traversal.');
 const root = resolve(checkout);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { openVillagePlacementStage } = await import(pathToFileURL(resolve(root, 'src/civilization/placement-stage.mjs')));
@@ -235,6 +237,7 @@ try {
     report.stockResidents = registered.map(({ id, registrationRevision, placementRevision }) => ({ id, registrationRevision, placementRevision }));
   }
   if (services) report.services = await (snow ? rehearseFrostmug : rehearseServices)(opened.receipts.placement);
+  if (streaming) report.streaming = await measurePavedRoad(page, staged.road);
   assert.deepEqual(await readVillage(), opened);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), historical.key), historical.bytes);
   assert.deepEqual(report.errors, []);

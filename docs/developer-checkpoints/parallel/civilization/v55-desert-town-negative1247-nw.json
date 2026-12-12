@@ -1,0 +1,253 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "seed": -1247,
+  "site": "civ:surface-v1:-1247:-4:4",
+  "center": [
+    -2655,
+    12,
+    3543
+  ],
+  "surveys": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "attempts": 42,
+      "refusals": {
+        "foundation-depth": 33,
+        "road": 8
+      }
+    },
+    {
+      "canonicalId": "r1:house:desert:small:015",
+      "attempts": 1,
+      "refusals": {}
+    }
+  ],
+  "sources": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        -2618,
+        10,
+        3554
+      ],
+      "turns": 2,
+      "approachFill": [
+        {
+          "x": -2597,
+          "z": 3593,
+          "fromY": 8,
+          "toYExclusive": 10
+        },
+        {
+          "x": -2597,
+          "z": 3594,
+          "fromY": 8,
+          "toYExclusive": 9
+        }
+      ]
+    },
+    {
+      "canonicalId": "r1:house:desert:small:015",
+      "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+      "origin": [
+        -2705,
+        10,
+        3379
+      ],
+      "turns": 3,
+      "approachFill": [
+        {
+          "x": -2706,
+          "z": 3396,
+          "fromY": 8,
+          "toYExclusive": 10
+        },
+        {
+          "x": -2707,
+          "z": 3396,
+          "fromY": 8,
+          "toYExclusive": 9
+        }
+      ]
+    }
+  ],
+  "stageHashes": {
+    "placement": "bd1f74fe660cc2bd07f9a09aed350e8a68998e0587d6cac2c7f692055f74dfa9",
+    "road": "56dd62ee85dbcdbdc929075534e049b4263c4a0f3d8735dd00f0323a66fc866f"
+  },
+  "replay": {
+    "schema": 1,
+    "baseEdits": 10652,
+    "pack2Cells": 359,
+    "manual14Cells": 27,
+    "pack5Instances": 5,
+    "pack5ReplaySource": "journal",
+    "snapshotSha256": "9cd590dcdfdf89e807c4efff381a35c2ceedfdbbecb24e1fad6e30d3d1b4e75b",
+    "paving": "limestone-cobbled-walk",
+    "roadCells": 313,
+    "roadSha256": "b760d46edf9d94df7c60599dac655b267f16f11deb8bab28efc6a5159c30c72b",
+    "roadEnds": [
+      {
+        "at": [
+          -2597,
+          7,
+          3597
+        ],
+        "id": 257
+      },
+      {
+        "at": [
+          -2710,
+          8,
+          3396
+        ],
+        "id": 260
+      }
+    ],
+    "houses": [
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "walkableCellsChecked": 602,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            -2596.6,
+            8,
+            3597.5
+          ],
+          "to": [
+            -2596.6,
+            11.000923828125002,
+            3590.9854166666655
+          ]
+        }
+      },
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "walkableCellsChecked": 318,
+        "doorPairsChecked": 7,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -2709.5,
+            9,
+            3396.4
+          ],
+          "to": [
+            -2702.9854166666655,
+            11.0007802734375,
+            3396.4
+          ]
+        }
+      }
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 5282,
+      "reached": 315,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 5303,
+      "reached": 315,
+      "reason": null
+    },
+    "originalConstructionPreserved": true,
+    "reservedAndStaleRefused": true
+  },
+  "rankedCenters": {
+    "r1:house:desert:medium:011": [
+      [
+        -2597,
+        12,
+        3569
+      ],
+      [
+        -2613,
+        12,
+        3617
+      ],
+      [
+        -2613,
+        12,
+        3633
+      ],
+      [
+        -2629,
+        12,
+        3393
+      ],
+      [
+        -2693,
+        12,
+        3393
+      ],
+      [
+        -2533,
+        12,
+        3633
+      ],
+      [
+        -2645,
+        12,
+        3553
+      ],
+      [
+        -2693,
+        12,
+        3585
+      ]
+    ],
+    "r1:house:desert:small:015": [
+      [
+        -2693,
+        12,
+        3393
+      ],
+      [
+        -2645,
+        12,
+        3553
+      ],
+      [
+        -2693,
+        12,
+        3473
+      ],
+      [
+        -2597,
+        12,
+        3601
+      ],
+      [
+        -2629,
+        12,
+        3633
+      ],
+      [
+        -2693,
+        12,
+        3457
+      ],
+      [
+        -2581,
+        12,
+        3601
+      ],
+      [
+        -2629,
+        12,
+        3649
+      ]
+    ]
+  },
+  "observedColumns": 3193,
+  "productionAdmitted": false,
+  "originalSavePreserved": true
+}

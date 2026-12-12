@@ -22,16 +22,21 @@ const stagePath = stageFlag?.slice('--stage='.length);
 const provisionHouse = flags.includes('--provision-house');
 const roadNetwork = flags.includes('--road-network');
 const currentMountainTown = flags.includes('--v55-mountain-town');
+const desertSiteFlag = flags.find(flag => flag.startsWith('--v55-desert-town='));
+const desertSite = desertSiteFlag?.slice('--v55-desert-town='.length);
+const currentAlphaTown = currentMountainTown || Boolean(desertSite);
+const [desertSeed, desertRegionX, desertRegionZ] = desertSite?.split(',').map(Number) ?? [];
 const mountainFoothill = currentMountainTown || flags.includes('--mountain-foothill');
 const temperateJeweler = flags.includes('--temperate-jeweler');
 const rankMountainPlots = flags.includes('--rank-mountain-plots');
 const mountainButcher = flags.includes('--mountain-butcher');
 const mountainTailor = flags.includes('--mountain-tailor');
 const mountainService = mountainButcher || mountainTailor;
-assert.ok(builder && (!stageFlag || stagePath) && (!rankMountainPlots || currentMountainTown) && (!mountainService || rankMountainPlots && !(mountainButcher && mountainTailor)) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
-  [currentMountainTown, flags.includes('--mountain-foothill'), provisionHouse, temperateJeweler].filter(Boolean).length <= 1 &&
-  flags.every(flag => [stageFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor'].includes(flag)),
-  'Pass the pinned Builder checkout and choose at most one of --mountain-foothill, --v55-mountain-town, --provision-house or --temperate-jeweler.');
+assert.ok(builder && (!stageFlag || stagePath) && (!desertSiteFlag || /^-?\d+,-?\d+,-?\d+$/.test(desertSite) &&
+  desertSeed === (desertSeed | 0) && Number.isSafeInteger(desertRegionX) && Number.isSafeInteger(desertRegionZ)) && (!rankMountainPlots || currentMountainTown) && (!mountainService || rankMountainPlots && !(mountainButcher && mountainTailor)) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
+  [currentMountainTown, Boolean(desertSite), flags.includes('--mountain-foothill'), provisionHouse && !desertSite, temperateJeweler].filter(Boolean).length <= 1 &&
+  flags.every(flag => [stageFlag, desertSiteFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor'].includes(flag)),
+  'Pass the pinned Builder checkout with --mountain-foothill, --v55-mountain-town, --v55-desert-town=SEED,X,Z, --provision-house or --temperate-jeweler. Add --provision-house to look for the original butcher in a v55 desert town.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited, readSourceBlob }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -65,16 +70,18 @@ for (let index = 0; index < pins.length; index += 2) {
   sources.push(...await Promise.all(pins.slice(index, index + 2).map(openResidence)));
 }
 
-const generator = currentMountainTown ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
-const seed = currentMountainTown ? -757 : mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
+const generator = currentAlphaTown ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
+const seed = desertSite ? desertSeed : currentMountainTown ? -757 : mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
-const site = currentMountainTown ? discoverProceduralSettlementSite(world, 1, -1) :
+const site = desertSite ? discoverProceduralSettlementSite(world, desertRegionX, desertRegionZ) :
+  currentMountainTown ? discoverProceduralSettlementSite(world, 1, -1) :
   mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) :
   temperateJeweler ? discoverSettlementSite(world, 2, 0) : discoverSettlementSite(world, 4, 4);
 assert.equal(site?.classification, 'town');
 assert.equal(site.biome, mountainFoothill ? 'mountain' : temperateJeweler ? 'temperate' : 'desert');
 if (mountainFoothill) assert.deepEqual(site.center, currentMountainTown ? [1201, 10, -314] : [264, 10, 7944]);
+const rankNativePlots = rankMountainPlots || Boolean(desertSite);
 const plotSamples = new Map(), rankedCenters = new Map();
 function rankNativeFootprints(contract) {
   const centers = rankFoundationCenters(world, site, contract, plotSamples);
@@ -82,11 +89,11 @@ function rankNativeFootprints(contract) {
   return centers;
 }
 const layout = surveyTownResidenceLayout(world, site, sources.map(({ contract }) => contract), planBuildingPlacement,
-  { supportApproach: true, ...(rankMountainPlots ? { plotCenters: rankNativeFootprints } : {}) });
-if (!layout.ok && currentMountainTown) {
+  { supportApproach: true, ...(rankNativePlots ? { plotCenters: rankNativeFootprints } : {}) });
+if (!layout.ok && currentAlphaTown) {
   assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
   const report = JSON.stringify({ builderHead, generator, seed, site: site.id, center: site.center,
-    ...layout, ...(rankMountainPlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
+    ...layout, ...(rankNativePlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
     productionAdmitted: false, originalSavePreserved: true }, null, 2);
   await new Promise(resolve => process.stdout.write(report + '\n', resolve));
   process.exit(1);
@@ -115,12 +122,12 @@ if (provisionHouse || temperateJeweler || mountainService) {
   if (mountainButcher) pin = ['r2:butcher:mountain:medium:01', 'dc3373dbcd1268021da85c0bfb4bf01f0d459149338d5470cd0f8564933303e9'];
   if (mountainTailor) pin = ['r2:tailor:mountain:medium:01', '7fab3091f79d3946e1f8f7dfd081ffdbd471f2bba7184e91c9f17f424dea788b'];
   const source = await openTownService({ builder, inherited, createPlacementContract }, ...pin);
-  centers = mountainService ? rankNativeFootprints(source.contract) : townServiceCenters(site, route);
+  centers = mountainService || desertSite ? rankNativeFootprints(source.contract) : townServiceCenters(site, route);
   const roadCells = new Set(residenceRoutes.flat().map(([x, , z]) => x + ',' + z));
   service = connectTownService({ terrain: world, site, source, road: route, centers, radius: temperateJeweler ? 20 : 16, stride: 2,
     isReserved: (x, z) => reserved(x, z) || roadCells.has(x + ',' + z), planBuildingPlacement,
     reserveApproaches: true, ...(provisionHouse ? { acceptApproaches: hasDescendingApproaches } : {}) });
-  if (mountainService && !service.candidate) {
+  if ((mountainService || desertSite) && !service.candidate) {
     assert.deepEqual({ base: world.save(), pack2: world.pack2Snapshot() }, before);
     const report = JSON.stringify({ builderHead, generator, seed, site: site.id,
       stagedResidentialPlots: plots.map(plot => plot.plan.canonicalId),
@@ -154,5 +161,5 @@ console.log(JSON.stringify({ builderHead, generator, seed, site: site.id, center
   })), stageHashes: { placement: hash(stages.placement), road: hash(JSON.stringify(stages.road)),
     ...(service ? { service: hash(stages.service.record) } : {}) },
   ...(service ? { [mountainService ? 'mountainServiceSurvey' : provisionHouse ? 'provisionSurvey' : 'jewelerSurvey']: { centers, attempts: service.attempts, refusals: service.refusals } } : {}),
-  replay, ...(network ? { network } : {}), ...(rankMountainPlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
+  replay, ...(network ? { network } : {}), ...(rankNativePlots ? { rankedCenters: Object.fromEntries(rankedCenters), observedColumns: plotSamples.size } : {}),
   productionAdmitted: false, originalSavePreserved: true }, null, 2));
