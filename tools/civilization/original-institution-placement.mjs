@@ -21,17 +21,16 @@ export function prepareOriginalCivicHall(blueprint, sourceVersion, createPlaceme
   assert.equal(entries[0].facing, 'south');
   assert.ok(entries[0].at[2] < depth / 2);
 
-  const foundation = blueprint.cells.filter(({ at, role }) => at[1] === 0 && role === 'floor');
-  assert.ok(foundation.length > 0 && foundation.every(({ asset }) => asset === 'base:stone'));
-  const loadBearing = new Set(foundation.map(({ at: [x, , z] }) => x + ',' + z));
-  assert.ok(blueprint.cells.filter(({ at }) => at[1] === 0).every(({ at: [x, , z] }) => loadBearing.has(x + ',' + z)));
+  const foundation = blueprint.cells.filter(({ at }) => at[1] === 0);
+  assert.ok(foundation.length > 0 && foundation.every(({ role, asset }) =>
+    (role === 'floor' && ['base:stone', 'base:deepstone'].includes(asset)) || (role === 'stair' && asset === 'pack1:008')));
 
   const materials = blueprint.dependencies.map(({ ref }) => {
     const physical = resolveManualFivePackAsset(ref);
     assert.ok([1, 2, 3, 4].includes(physical.sourcePack) && physical.occupiedOffsets.length === 1);
     return { ref, sourcePack: physical.sourcePack, numericId: physical.numericId };
   });
-  const baseAssets = { 'base:stone': 'live:stone', 'base:wood': 'live:wood' };
+  const baseAssets = { 'base:stone': 'live:stone', 'base:wood': 'live:wood', 'base:deepstone': 'live:deepstone' };
   const contract = createPlacementContract({ canonicalId: blueprint.id, sourceVersion, dimensions: blueprint.bounds,
     orientations: [0, 1, 2, 3], foundations: foundation.map(({ at: [x, , z] }) => [x, z]),
     // The northward approach lies on the low-Z side of the original entrance.

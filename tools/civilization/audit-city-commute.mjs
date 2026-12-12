@@ -30,10 +30,12 @@ const checkLiveService = extra.includes('--live-service');
 const checkServiceCounter = extra.includes('--service-counter') || checkLiveService;
 const surveyedFlag = extra.find(flag => flag.startsWith('--surveyed-tavern='));
 const surveyedTavern = surveyedFlag?.slice('--surveyed-tavern='.length);
+const checkSurveyedCounter = extra.includes('--surveyed-counter');
 assert.ok(builder && stagePath && homePath && streetPath &&
   (!surveyedFlag || /^r1:tavern:desert:(?:medium|large):\d+$/.test(surveyedTavern) && !runtimeSource && !checkServiceCounter) &&
-  extra.length === Number(Boolean(runtimeSource)) + Number(checkServiceCounter) + Number(Boolean(surveyedFlag)),
-  'Pass pinned Builder, city bundle, home routes and street approaches. Add --runtime-source=PATH, --service-counter or --live-service for Saffroncup, or --surveyed-tavern=ID for an original tavern in an unsigned city.');
+  (!checkSurveyedCounter || surveyedTavern) &&
+  extra.length === Number(Boolean(runtimeSource)) + Number(checkServiceCounter) + Number(Boolean(surveyedFlag)) + Number(checkSurveyedCounter),
+  'Pass pinned Builder, settlement bundle, home routes and street approaches. Add --runtime-source=PATH, --service-counter or --live-service for Saffroncup. Use --surveyed-tavern=ID for an original tavern with optional --surveyed-counter to verify its public ledger approach.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -114,7 +116,8 @@ const baseActor = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader
 const actor = { ...baseActor, movement: { ...baseActor.movement, stepHeight: 1.01 } };
 const result = await inspectSavedVillageStage(bundle.paved, world => {
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
-  const routes = traceOriginalHearthRoutes(world, tavern, tavernPositions, checkServiceCounter ? [target, publicCell] : [target], doors);
+  const checkPublicAccess = checkServiceCounter || checkSurveyedCounter;
+  const routes = traceOriginalHearthRoutes(world, tavern, tavernPositions, checkPublicAccess ? [target, publicCell] : [target], doors);
   const indoor = routes.get(target.join(','));
   assert.ok(indoor?.waypoints, 'The counter must connect to its original exterior portal');
   function surface([x, feet, z]) {
@@ -146,8 +149,8 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
   const returning = walkResidentRoute(query, route.toReversed(), scope.seed, actor);
   assert.deepEqual(world.pack5Layer.cell(counterFixture),
     { symbolicId: ledger.asset, anchor: counterFixture, rotation: publicCounter.rotation, variant: ledger.variant });
-  let serviceCounter;
-  if (checkServiceCounter) {
+  let serviceCounter, surveyedCounter;
+  if (checkPublicAccess) {
     const publicRoute = routes.get(publicCell.join(','));
     assert.ok(publicRoute?.forward.ok && publicRoute.reverse.ok);
     const [x, feet, z] = publicCell;
@@ -161,7 +164,14 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
     current = false;
     player = { x: x + .5, feet, z: z + .5, onGround: true };
     assert.equal(access.read(), null);
-    current = true;
+    if (checkSurveyedCounter) surveyedCounter = { ...publicCounter, stableFloor: BLOCK.STONE, authoredPublicRoute: publicRoute,
+      neighborRefused: true, withdrawnLeaseRefused: true };
+  }
+  if (checkServiceCounter) {
+    const publicRoute = routes.get(publicCell.join(','));
+    const [x, feet, z] = publicCell;
+    const player = { x: x + .5, feet, z: z + .5, onGround: true };
+    let current = true;
     const road = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
     const { claim, source } = villagePlacementReceiptRoute(road);
     const roadReceipt = { claim, request: { source, evidence: road }, outcome: road };
@@ -256,6 +266,7 @@ const result = await inspectSavedVillageStage(bundle.paved, world => {
   return { sections: { home: home.length, homeApproach: outsideHome.length, street: paved.length,
     tavernApproach: outsideTavern.length, tavern: indoor.waypoints.length },
     counter, route, outbound, returning,
+    ...(surveyedCounter ? { surveyedCounter } : {}),
     ...(serviceCounter ? { serviceCounter } : {}) };
 });
 if (runtimeSource) {

@@ -1,0 +1,149 @@
+diff --git a/src/civilization/reviewed-saffrongate-archivist.mjs b/src/civilization/reviewed-saffrongate-archivist.mjs
+new file mode 100644
+index 000000000..8afc06da1
+--- /dev/null
++++ b/src/civilization/reviewed-saffrongate-archivist.mjs
+@@ -0,0 +1,79 @@
++import { review } from '../../assets/civilization/seed32231-v55-desert-city/review.mjs';
++import { BLOCK } from '../voxel.mjs';
++import { observeGroundedService } from './grounded-service-visit.mjs';
++import { readVillageExtensionPlacements } from './placement-stage.mjs';
++import { desertSchoolReference } from './reviewed-desert-school.mjs';
++import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
++import { openWorkplaceCitizen } from './workplace-citizen.mjs';
++
++const { scope } = review;
++const canonicalId = "r4:schoolhouse:desert:medium:01";
++const sourceVersion = "27ae8b4099f06a2771a1563cc65db6db291e2ba9f5773393d5c9a8fb1572df8a";
++const digest = "2bae34e2d91350dbae405a93c4d4cf939a5a4611e3c2ce675bc797f6a85e9de3";
++const origin = [2459,13,3403];
++const turns = 0;
++const citizenId = 'citizen:saffrongate-school:32231:3:4:archivist';
++const classroom = [2468,15,3428];
++
++// Retain the original teacher-area route and fixtures from the reviewed extension.
++const course = [
++  [2482.5,15,3410.5], [2482.5,15,3411.5], [2482.5,15,3412.5], [2482.5,15,3413.5],
++  [2482.5,15,3414.5], [2482.5,15,3415.5], [2482.5,15,3416.5], [2482.5,15,3417.5],
++  [2482.5,15,3418.5], [2482.5,15,3419.5], [2482.5,15,3420.5], [2482.5,15,3421.5],
++  [2482.5,15,3422.5], [2482.5,15,3423.5], [2482.5,15,3424.5], [2482.5,15,3425.5],
++  [2482.5,15,3426.5], [2482.5,15,3427.5], [2482.5,15,3428.5], [2481.5,15,3428.5],
++  [2480.5,15,3428.5], [2479.5,15,3428.6], [2478.5,15,3428.5], [2477.5,15,3428.5],
++  [2476.5,15,3428.5], [2475.5,15,3428.5], [2474.5,15,3428.5], [2473.5,15,3428.5],
++  [2472.5,15,3428.5], [2471.5,15,3428.5], [2470.5,15,3428.5], [2469.5,15,3428.5],
++  [2468.5,15,3428.5],
++];
++const fixtures = [
++  [2478,16,3405,159], [2489,16,3407,159], [2495,16,3407,159], [2501,16,3407,159],
++  [2478,16,3409,159], [2478,16,3412,159], [2478,16,3415,159], [2489,16,3417,159],
++  [2495,16,3417,159], [2501,16,3417,159], [2462,16,3419,159], [2468,16,3419,159],
++  [2474,16,3419,159], [2487,16,3420,159], [2487,16,3423,159], [2487,16,3426,159],
++  [2495,16,3427,159], [2499,16,3428,159], [2462,16,3430,159], [2490,16,3431,159],
++  [2462,16,3433,159], [2490,16,3434,159], [2462,16,3436,159], [2464,16,3437,159],
++  [2470,16,3437,159], [2476,16,3437,159], [2487,16,3438,159], [2500,16,3439,159],
++  [2487,16,3441,159], [2474,16,3442,159], [2490,16,3442,159], [2501,16,3444,159],
++  [2501,16,3447,159], [2476,16,3448,159], [2482,16,3448,159], [2488,16,3448,159],
++  [2494,16,3448,159], [2500,16,3448,159], [2465,15,3423,171], [2483,15,3434,172],
++];
++
++export async function openReviewedSaffrongateArchivist({ indexedDB, citizenDatabase, storage, getWorld, readPlayer, readCitizen, isCurrent }) {
++  const world = getWorld();
++  if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
++  const current = () => getWorld() === world && isCurrent() &&
++    fixtures.every(([x,y,z,id]) => world.manual14Layer?.get([x,y,z])?.numericId === id);
++  if (!current()) return null;
++  const recovered = await readCombinedVillagePlacementReceipt({ indexedDB, reference: desertSchoolReference, isCurrent: current });
++  if (!recovered?.ok || !recovered.replayed || recovered.receipt.revision !== 3 || !current()) return null;
++  const placementReceipt = recovered.receipt;
++  const plots = readVillageExtensionPlacements(desertSchoolReference, placementReceipt.outcome);
++  const plot = plots?.at(-1);
++  if (plot?.canonicalId !== canonicalId || plot.sourceVersion !== sourceVersion || plot.turns !== turns ||
++      !plot.origin.every((value, axis) => value === origin[axis])) return null;
++
++  const [home] = course, work = course.at(-1);
++  const citizen = await openWorkplaceCitizen({
++    indexedDB: citizenDatabase, storage, scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
++    placement: { scope, digest }, placementReceipt, reference: desertSchoolReference, isCurrent: current,
++    registryGeneration: citizenId, workplace: citizenId, displayName: 'Saffrongate Archivist',
++    appearance: 'aw:root-archivist', biome: 'desert',
++    assignment: { id: citizenId, occupation: 'archivist', home, classroom: work, placement: digest },
++    shifts: [course.slice(1), course.slice(0, -1).reverse()],
++    intents: { travel: ['walk-to-classroom', 'return-to-teacher-area'], rest: ['staff-classroom', 'staff-teacher-area'] },
++  });
++  if (!citizen || !current()) return null;
++
++  function readClassroom() {
++    const worker = readCitizen(citizenId);
++    const actor = worker?.actor;
++    if (worker?.registrationRevision !== citizen.registrationRevision || worker.intent !== 'staff-classroom' ||
++        actor?.grounded !== true || !['active', 'idle'].includes(actor.state) ||
++        Math.hypot(...actor.position.map((position, axis) => position - work[axis])) > .18) return null;
++    return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point: classroom, floor: BLOCK.WOOD,
++      source: { canonicalId, sourceVersion, citizenId, registrationRevision: worker.registrationRevision, placement: digest } })?.read() ?? null;
++  }
++  return Object.freeze({ citizen, readClassroom });
++}
+diff --git a/src/civilization/town-citizens.mjs b/src/civilization/town-citizens.mjs
+index f5a79966f..3173e4109 100644
+--- a/src/civilization/town-citizens.mjs
++++ b/src/civilization/town-citizens.mjs
+@@ -36,7 +36,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
+   if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);
+   const currentPorts = { ...ports, isCurrent: authority.current };
+   const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
+-  const [desert, snow, readAnimalShelter, housing] = await Promise.all([
++  const [desert, snow, readAnimalShelter, housing, school] = await Promise.all([
+     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
+     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
+     openIcetrailAnimalShelter(currentPorts).catch(() => null),
+@@ -47,16 +47,21 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
+         ? import('./duneflute-city-workday.mjs').then(({ openReviewedDesertCity }) =>
+           openReviewedDesertCity(currentPorts, authority.receipts)).catch(() => null)
+         : null,
++    world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
++      ? import('./reviewed-saffrongate-archivist.mjs').then(({ openReviewedSaffrongateArchivist }) =>
++        openReviewedSaffrongateArchivist({ ...currentPorts, citizenDatabase: residentPorts.indexedDB })).catch(() => null)
++      : null,
+   ]);
+   const residents=housing?.citizens??[];
+-  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
++  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length && !school)) return null;
+   const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
+     ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
+       openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
+         ? desert.readStaffedCounter(ports.readCitizen) : null,
+         readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
+   if (!currentPorts.isCurrent()) return null;
+-  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
++  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents, ...(school ? [school.citizen] : [])],
++    readSchoolClassroom: school?.readClassroom,
+     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? null, readCounter: desert?.readCounter,
+     readDunefluteCityPublican:housing?.readPublican,
+     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
+diff --git a/src/main.mjs b/src/main.mjs
+index db384e54e..93a644191 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -6973,6 +6973,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:'))
+           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+       },
++      stockSaffrongateArchivist(){
++        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:saffrongate-school:'));
++        return citizen?{citizen:mobSession?.citizenStatus?.(citizen.id)??null,witness:stockSettlement.readSchoolClassroom()} : null;
++      },
+       stockDunefluteCityPublican(){return stockSettlement?.readDunefluteCityPublican?.()??null;},
+       stockDesertCityPublican(){
+         const publican=stockDesertCity?.publican;
+diff --git a/sw-m5.js b/sw-m5.js
+index e87aaa87b..247cd8e6e 100644
+--- a/sw-m5.js
++++ b/sw-m5.js
+@@ -363,6 +363,7 @@ const SOURCE_ASSETS=[
+   "./src/civilization/combined-settlement-region.mjs",
+   "./src/civilization/reviewed-settlement-startup.mjs",
+   "./src/civilization/reviewed-desert-school.mjs",
++  "./src/civilization/reviewed-saffrongate-archivist.mjs",
+   "./src/civilization/reviewed-authored-construction.mjs",
+   "./src/civilization/reviewed-authored-import.mjs",
+   "./src/civilization/reviewed-authored-placement-proof.mjs",
