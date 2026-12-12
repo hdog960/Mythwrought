@@ -86,6 +86,7 @@ import {mountArchipelagoStructure} from '../veilreach-expansion/frontier-archipe
 import {structureForWorldGenerator,structureWorldGenerators} from '../veilreach-expansion/frontier-structure-catalog.mjs';
 import {landformForWorldGenerator,landformWorldGenerators} from '../veilreach-expansion/frontier-landform-catalog.mjs';
 import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
 import {archipelagoForestForGenerator,archipelagoForestGenerators} from '../veilreach-expansion/frontier-forest-catalog.mjs';
 import {mountArchipelagoForest} from '../veilreach-expansion/frontier-archipelago-trees.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
@@ -186,6 +187,7 @@ export const M3_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v3';
 export const M2_FOUR_REGION_GENERATOR='mythwrought-four-surface-regions-v2';
 const ACCEPTED_GENERATORS=new Set([
   ...archipelagoWorldGenerators,
+  ...frontierCavernGenerators,
   ...landformWorldGenerators,
   ...structureWorldGenerators,
   ...archipelagoForestGenerators,
@@ -472,7 +474,8 @@ export class FourRegionWorld extends VoxelWorld{
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const forest=archipelagoForestForGenerator(identity.generator);
         const structure=structureForWorldGenerator(identity.generator);
-        const archipelago=structure?.layout??forest??archipelagoForWorldGenerator(identity.generator)??
+        const frontierCavern=frontierCavernForGenerator(identity.generator);
+        const archipelago=frontierCavern?.layout??structure?.layout??forest??archipelagoForWorldGenerator(identity.generator)??
           (harbors?'twin-harbors':obsidian?'obsidian-steps':windfold?'windfold-chain':lattice?'lattice-sound':cloudwell?'cloudwell-ring':null);
         const landform=landformForWorldGenerator(identity.generator);
         const lens=landform!==null||archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
@@ -502,8 +505,8 @@ export class FourRegionWorld extends VoxelWorld{
         if(archipelago){
           this.#upperSource=openFrontierArchipelago(this.#upperSource,natural,archipelago,site=>this.#clearsPeakTiles(site,true));
           if(this.#upperSource&&structure)this.#upperSource=mountArchipelagoStructure(this.#upperSource,structure.id);
-          if(this.#upperSource&&(cavern||tube||obsidian||harbors)){
-            const cave=harbors?'harbors-underquay':obsidian?'steps-fault':tube?'cloudwell-tube':'lee-root-gallery';
+          if(this.#upperSource&&(frontierCavern||cavern||tube||obsidian||harbors)){
+            const cave=frontierCavern?.id??(harbors?'harbors-underquay':obsidian?'steps-fault':tube?'cloudwell-tube':'lee-root-gallery');
             this.#upperSource=mountFrontierCavern(this.#upperSource,cave);
           }
           if(this.#upperSource&&forest)this.#upperSource=mountArchipelagoForest(this.#upperSource);

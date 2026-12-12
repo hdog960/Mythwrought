@@ -119,6 +119,7 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
+import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
 import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
@@ -237,6 +238,8 @@ function newWorldGeneratorFor(seed){
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const forestGenerator=worldGeneratorForArchipelagoForest(launchOptions.get('frontier-forest'));
   if(forestGenerator)return forestGenerator;
+  const cavernGenerator=worldGeneratorForFrontierCavern(launchOptions.get('frontier-cavern'));
+  if(cavernGenerator)return cavernGenerator;
   const archipelagoGenerator=worldGeneratorForArchipelago(launchOptions.get('frontier-archipelago'));
   if(archipelagoGenerator)return archipelagoGenerator;
   const landformGenerator=worldGeneratorForLandform(launchOptions.get('frontier-landform'));
