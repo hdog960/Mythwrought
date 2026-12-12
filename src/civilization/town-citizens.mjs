@@ -6,7 +6,7 @@ import { openCombinedFrostmugInnkeeper } from './frostmug-citizen.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { openIcetrailAnimalShelter } from './icetrail-animal-shelter.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
-import { openRedwashCitizen, readRedwashWorkday } from './redwash-citizen.mjs';
+import { openRedwashCitizen, readRedwashWorkday, readStaffedRedwashCounter } from './redwash-citizen.mjs';
 import { openPrivateRedwashCounter } from './redwash-counter.mjs';
 import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
@@ -45,7 +45,8 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   ]);
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
-    observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter, readAnimalShelter };
+    observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter,
+    readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter };
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
@@ -128,5 +129,7 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
     return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
   }
   const observe = () => observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
-  return { citizens, observe, readCounter };
+  const readStaffedCounter = readCitizen => merchant && isCurrent() ?
+    readStaffedRedwashCounter(redwash, placementReceipt.revision, readCounter, readCitizen) : null;
+  return { citizens, observe, readCounter, readStaffedCounter };
 }

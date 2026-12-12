@@ -37,6 +37,21 @@ export function readRedwashWorkday(placementReceipt, scope) {
   return { placement, reference, home, shifts, id, workplace };
 }
 
+export function readStaffedRedwashCounter(workday, placementRevision, readCounter, readCitizen) {
+  if (!workday || typeof readCitizen !== 'function') return null;
+  const status = readCitizen(workday.id);
+  if (status?.id !== workday.id || status.registrationRevision !== 1 || status.placementRevision !== placementRevision ||
+      status.intent !== 'staff-counter' || status.actor?.grounded !== true || !Array.isArray(status.actor.position)) return null;
+  const [x, y, z] = status.actor.position;
+  const [staffX, staffY, staffZ] = workday.shifts[0].at(-1);
+  if (!(Math.abs(y - staffY) < .08 && Math.hypot(x - staffX, z - staffZ) < .18)) return null;
+  const counter = readCounter();
+  const { service, sourceVersion, point } = workday.placement;
+  return counter?.canonicalId === service && counter.sourceVersion === sourceVersion &&
+    Number.isSafeInteger(counter.sourceRevision) && counter.sourceRevision >= 0 &&
+    point.every((value, axis) => value === counter.point?.[axis]) ? counter : null;
+}
+
 export async function openRedwashCitizen(ports) {
   const workday = readRedwashWorkday(ports.placementReceipt, ports.scope);
   if (!workday) return null;
