@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "b27ec04035b223005fe8b87e38ff900789c9a31b",
+  "head": "e24e478d9acdb8cb10698e65208d605552bcb298",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,36 +48,34 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 second procedural Snow village v818",
+  "phase": "Alpha 1.0 second Snow village native services v820",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Mounts the six original Builder plots on the pinned native seed 38612 Snow district. Stock seed selection built the 233-cell road stage while offline, reverified both original placement receipts on a cold reopen, and preserved the older schema-1 slot. Captured all six original buildings after the camera region and target chunks had streamed. Independently verified native Rimepine and both Brumewick bed routes and Icetrail roof conditions for the next service candidate.",
-  "blocker": "Physical iPhone Home Screen qualification and Share, creator production authorization and exact final deployment verification.",
-  "remaining": "Mount and browser-qualify the second Snow village resident and shelter services, finish the 150 ordinary settlement qualifications, and continue all remaining Frontier, UNI, World Ascension and Aetherwilds entries.",
-  "next": "Mount the Frostmug workday, Rimepine and Brumewick residences and Icetrail shelter under the verified six-plot scope, then continue original Frontier materials and encounters.",
+  "done": "Bound Frostmug, Rimepine and both Brumewick residents plus Icetrail animal shelter to the original seed 38612 placed and paved village. Stock installed offline play observed and restored all four citizen schedules and the same owned cow. The prior Snow profile passed the same v820 candidate. Native physics and MOB validated three bedside routes, the Frostmug route and all four original Icetrail pens with roof removal refusal.",
+  "blocker": "Physical iPhone Home Screen qualification and Share, creator production authorization and exact deployed verification.",
+  "remaining": "Complete original Frontier rare resource and encounter achievements, other Frontier and CIV requirements, all UNI, World Ascension and Aetherwilds obligations, plus exact device and production checks.",
+  "next": "Integrate the original Windfold Beam Tenon with the player-owned Bound Wedge and authenticated Adventure receipt, then continue Meadow Dawn Dew and the native needlebeak molt.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "13 focused placement, roster and cache tests",
-    "Exact native six plots, six entrances and five bidirectional roads",
-    "Installed v818 offline creation and cold reopen with exact placement and paving revisions",
-    "Six inspected screenshots from grounded positions after target chunk admission",
-    "1183 source-verified cache assets"
+    "Native original 3 bedside routes walked in both directions by MOB and World Physics",
+    "Native Frostmug route and all four animal pens",
+    "Exact installed offline new scope services and prior seed regression",
+    "7 focused tests and 1184 source-verified static assets"
   ],
   "files": [
-    "assets/civilization/seed38612-v55-snow/review.mjs",
-    "src/civilization/reviewed-settlement-startup.mjs",
-    "src/main.mjs",
+    "assets/civilization/seed38612-v55-snow/residents.mjs",
+    "src/civilization/town-citizens.mjs",
+    "src/civilization/frostmug-citizen.mjs",
+    "src/civilization/icetrail-animal-shelter.mjs",
     "tests/world-ascension-peaks-offline-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v814-snow-38612-supplemental.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v816-snow-38612-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v818-snow-38612-offline-startup.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v818-snow-overview-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v818-snow-38612-scoped-review.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v814-snow-38612-supplemental-stage.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-12/v818-snow-38612-settled-views.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v819-native-snow-38612-frostmug.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v819-native-snow-38612-icetrail.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v819-native-snow-38612-residents.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v820-snow-38612-services-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v820-snow-27193-services-regression.json",
     "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md"
   ],
   "recovery": [
-    "Pass --alternate-snow-stage to tests/world-ascension-peaks-offline-browser.mjs using the exact supplemental stage. Pass --alternate-snow-views and --alternate-snow-pictures to repeat the grounded screenshots using the native camera survey."
+    "Pass --alternate-snow-stage with the reviewed seed 38612 stage and --alternate-snow-services to tests/world-ascension-peaks-offline-browser.mjs. The existing --procedural-snow-stage and --procedural-snow-shelter switches cover seed 27193."
   ]
 }
