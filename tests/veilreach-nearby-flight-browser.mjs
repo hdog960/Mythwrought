@@ -13,6 +13,7 @@ const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4211/';
 const output = process.env.VEILREACH_EVIDENCE ?? '/tmp/mythwrought-veilreach-nearby';
 const saveOnly = process.argv.includes('--save-only');
 const widerRange = process.argv.includes('--wider-range');
+const downwardCoverage = process.argv.includes('--downward-coverage');
 const seed = 180, oldKey = worldSlotKey(179);
 const oldSave = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
 const sky = createSkylands(seed, VEILREACH_SOURCE_V2);
@@ -131,6 +132,24 @@ try {
       assert.ok(report.extendedRange.minimumHorizontalBlocks >= 63);
       await back();
       await shot('04-extended-airborne.png');
+    }
+    if (downwardCoverage) {
+      // Use a fixed camera and let a turn alone request the missing rock.
+      // The natural first hit is [36,105,39], about 30 blocks below and ahead.
+      const owner = runtimeMeshKey(2, 2, 6);
+      await menu();
+      await checkpoint(57, 126, 39);
+      await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, 0));
+      await wait(() => Number(document.querySelector('#scene').dataset.pendingChunks) === 0);
+      assert.ok(!(await page.evaluate(() => window.__mythwroughtTest.snapshot().chunks)).includes(owner));
+      await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, -.809));
+      await wait(key => document.querySelector('#scene').dataset.veilreachDownwardDrawn?.split(';').includes(key), owner, 30000);
+      await sample('downwardCoverage', true);
+      report.downwardCoverage.owner = owner;
+      report.downwardCoverage.naturalHit = [36, 105, 39];
+      assert.ok(Math.abs(report.downwardCoverage.pose.feet - 126) < .025);
+      await back();
+      await shot('05-downward-island.png');
     }
     await checkpoint(0, top + 12, 0);
     await page.locator('#g2bFlightEnable').check();

@@ -6,7 +6,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
-import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachDownwardOwners,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {buttonMushroomScene,buttonMushroomSites} from './age-of-harvest/button-mushroom-sites.mjs';
@@ -3856,9 +3856,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastStreamingCenter='';
   let wanted=new Set();
   let islandRangeProbes=[],islandRangeChanged=false;
+  let downwardIslandOwners=null;
   let veilreachStreamStats=null;
-  function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
-  function streamOriginal(){
+  function stream(camera){return traceMeasure?traceMeasure('stream',()=>streamOriginal(camera)):streamOriginal(camera);}
+  function streamOriginal(camera){
     const horizontalCenter=name(chunkCoord(player.x),chunkCoord(player.z));
     const nearShaft=player.feet<3&&surfaceOpeningNearby(world,player.x,player.z);
     const visibleSections=sectionWindow(player.feet,nearShaft);
@@ -3870,15 +3871,25 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const skySource=world.base?.upperSourceProfile;
     if(veilreachStreamStats?.source!==skySource)
       veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,bodyWaiting:0,flightWaits:0,
-        rangeProbes:0,slowestRangeProbeMs:0}:null;
+        rangeProbes:0,slowestRangeProbeMs:0,downwardMaxOwners:0,downwardPendingFrames:0,slowestDownwardProbeMs:0}:null;
     const bufferedSky=Boolean(skySource&&player.feet>=32);
     const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
+    const lookDown=bufferedSky&&camera.forward[1]<=-.5;
     const caveFocus=visibleSections.length>1&&isWorldAscensionGenerator(world.base?.generationProfile?.generator)?
       '|cave:'+Math.floor(player.x/8)+','+Math.floor(player.z/8)+':'+[...bodyKeys].join(';'):'';
     const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
-      (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
+      (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'')+
+      (lookDown?'|down:'+camera.forward.map(value=>Math.round(value*8)).join(','):'');
     if(center!==lastStreamingCenter||islandRangeChanged){
-      if(center!==lastStreamingCenter)meshCadence.resetCooldown();
+      if(center!==lastStreamingCenter){
+        meshCadence.resetCooldown();
+        const begin=performance.now();
+        downwardIslandOwners=lookDown?veilreachDownwardOwners(world,player,camera):null;
+        if(downwardIslandOwners){
+          veilreachStreamStats.downwardMaxOwners=Math.max(veilreachStreamStats.downwardMaxOwners,downwardIslandOwners.size);
+          veilreachStreamStats.slowestDownwardProbeMs=Math.max(veilreachStreamStats.slowestDownwardProbeMs,Math.round((performance.now()-begin)*10)/10);
+        }
+      }
       lastStreamingCenter=center;
       islandRangeChanged=false;
       islandRangeProbes=[];
@@ -3886,7 +3897,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
       const basePlan=planHeightStream(world,player,legacy);
-      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
+      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes,downwardIslandOwners):basePlan;
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
@@ -3909,12 +3920,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       (x-cx)**2+(z-cz)**2+(section-activeSection)**2*12;
     const queue=[...pending.entries()].sort((a,b)=>
       Number(bodyKeys.has(b[0]))-Number(bodyKeys.has(a[0]))||
-      Number(lookahead?.has(b[0])??false)-Number(lookahead?.has(a[0])??false)||weight(a[1])-weight(b[1])||
+      Number(lookahead?.has(b[0])??false)-Number(lookahead?.has(a[0])??false)||
+      Number(downwardIslandOwners?.has(b[0])??false)-Number(downwardIslandOwners?.has(a[0])??false)||weight(a[1])-weight(b[1])||
       a[1][2]-b[1][2]||a[1][1]-b[1][1]||a[1][0]-b[1][0]);
     if(bufferedSky){
       veilreachStreamStats.predicted=Math.max(veilreachStreamStats.predicted,lookahead?.size??0);
       if([...bodyKeys].some(key=>!chunks.has(key)))veilreachStreamStats.bodyWaiting++;
       if(g2Active()&&g2Flight.reason==='Unloaded region; holding position')veilreachStreamStats.flightWaits++;
+      if(downwardIslandOwners&&[...downwardIslandOwners.keys()].some(key=>wanted.has(key)&&!chunks.has(key)))
+        veilreachStreamStats.downwardPendingFrames++;
     }
     const now=performance.now();
     const next=queue.find(([key])=>gpuRetry.ready(key,now));
@@ -4250,7 +4264,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.skyS5EventDirection=JSON.stringify(skyEvent.direction.map(v=>Number(v.toFixed(4))));
         canvas.dataset.skyS5EventTypes=String(S5_EVENT_CONTRACT.kinds);
       }
-      stream();
+      stream(veilreachCamera);
       mobEnvironment=atmosphere;
       if(help.hidden&&!exploration.isOpen()&&mobSession&&mobRenderer&&
          !mobAcceptanceFrozen&&!mobRuntimeError){
@@ -4327,7 +4341,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // residency, collision, masks, edits and retirement remain untouched.
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
       let upperCulled=0,upperCulledVertices=0,upperDrawnVertices=0,groundCulled=0,groundCulledVertices=0;
-      for(const c of chunks.values()){
+      const downwardDrawn=loopback&&downwardIslandOwners?[]:null;
+      for(const [key,c] of chunks){
         if(!c.buffer||!c.count)continue;
         if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,c.visualBounds)){
           if(c.section>0){upperCulled++;upperCulledVertices+=c.count;}
@@ -4341,7 +4356,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
         gl.drawArrays(gl.TRIANGLES,0,c.count);
         if(c.section>0)upperDrawnVertices+=c.count;
+        if(downwardDrawn&&downwardIslandOwners.has(key))downwardDrawn.push(key);
       }
+      if(loopback)canvas.dataset.veilreachDownwardDrawn=downwardDrawn?.join(';')??'';
       if(relicRuntime)canvas.dataset.aetherwildsRodVertices=String(relicRuntime.drawRod());
       else delete canvas.dataset.aetherwildsRodVertices;
       canvas.dataset.veilreachPhysicalCulled=String(upperCulled);
