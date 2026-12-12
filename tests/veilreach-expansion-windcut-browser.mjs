@@ -1,0 +1,83 @@
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {writeFile} from 'node:fs/promises';
+import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
+import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
+
+const seed=27206;
+const {x,z,floor}=createCelestialFrontierSource(seed).gate;
+const {chromium}=createRequire(import.meta.url)('playwright');
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const context=await browser.newContext({viewport:{width:640,height:300},hasTouch:true,isMobile:true});
+const page=await context.newPage();
+const report={seed,generator,site:[x,floor,z],browser:browser.version(),errors:[]};
+const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:120000,polling:120});
+const menu=()=>page.locator('#menu').click();
+const oldKey=worldSlotKey(179),oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
+page.on('pageerror',error=>report.errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+try{
+  await page.addInitScript(({selection,key,save})=>{
+    if(localStorage.getItem(selection)!==null)return;
+    localStorage.setItem(selection,'179');
+    localStorage.setItem(key,save);
+  },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
+  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+'?alpha-preview&frontier-qualification');
+  await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
+  await menu();
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').click();
+  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+  await wait(()=>Boolean(navigator.serviceWorker.controller));
+  report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  console.log('Created native v53 using the ordinary seed control',report.build);
+  await menu();
+  await page.evaluate(([x,feet,z])=>{
+    window.__mythwroughtTest.teleportCave(x,feet,z);
+    window.__mythwroughtTest.setOrientation(0,0);
+  },[x,floor+1,z-9]);
+  const section=runtimeSectionForY(floor+1);
+  const buttress=runtimeMeshKey(Math.floor((x+8)/16),Math.floor(z/16),section);
+  await wait(key=>window.__mythwroughtTest.flightInfo().resident&&
+    document.querySelector('#scene').dataset.veilreachVisibleOwners?.split(';').includes(key),buttress);
+  await page.locator('#closeHelp').click();
+  await page.keyboard.down('w');
+  try{await wait(goal=>window.__mythwroughtTest.m5ObservedPose().z>=goal,z+1);}
+  finally{await page.keyboard.up('w');}
+  const reached=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  assert.equal(reached.onGround,true);
+  assert.ok(Math.abs(reached.feet-floor-1)<.03);
+  const edit=await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.setOrientation(Math.PI/2,0);
+    return game.heightTarget().hit;
+  });
+  assert.ok(edit);
+  await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),edit);
+  await page.locator('#dig').click();
+  await wait(cell=>window.__mythwroughtTest.block(...cell)===0,edit);
+  report.edit=edit;
+  report.reached=reached;
+  await menu();
+  if(!await page.locator('#advancedMenu').evaluate(details=>details.open))
+    await page.locator('#advancedMenu summary').click();
+  await page.locator('#save').click();
+  const legacy=()=>page.evaluate(key=>localStorage.getItem(key),oldKey);
+  assert.equal(await legacy(),oldSave);
+  await context.setOffline(true);
+  const response=await page.reload({waitUntil:'domcontentloaded'});
+  assert.ok(response.fromServiceWorker());
+  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+  assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),edit),0);
+  assert.equal(await legacy(),oldSave);
+  assert.deepEqual(report.errors,[]);
+  report.pass=true;
+  report.offline=true;
+  console.log('Walked through the generated arch, mined its buttress and reopened the edit offline');
+}finally{
+  await writeFile(process.env.WINDCUT_REPORT??'/tmp/mythwrought-v513-windcut-browser.json',JSON.stringify(report,null,2)+'\n');
+  await browser.close();
+}

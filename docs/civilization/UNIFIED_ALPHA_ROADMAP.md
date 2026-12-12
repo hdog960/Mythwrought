@@ -1195,7 +1195,7 @@ Only then may Veilreach expansion activate.
 
 ## 9.1 Activation status
 
-**STRICT HOLD — 0%**
+**Active since creator approval of Floating Fix v512 on December 11, 2026 Central.** [Activation evidence and ownership](../veilreach-expansion/README.md)
 
 The entire expansion roadmap has been registered, but development has not begun.
 

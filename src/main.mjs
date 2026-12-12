@@ -2,7 +2,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   isGeneratedDungeonGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR} from './environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
@@ -144,6 +144,7 @@ const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
 const alphaSignedSeeds=[180,-743,19,-88];
 const alphaReviewedVillageSeed=27051;
+const alphaReviewedExtendedVillageSeed=27070;
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 async function unusedCombinedSeed(storage,currentSeed){
@@ -171,7 +172,9 @@ async function unusedCombinedSeed(storage,currentSeed){
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
-  return seed===alphaReviewedVillageSeed?WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  return seed!==alphaReviewedExtendedVillageSeed&&launchOptions.has('frontier-qualification')?
+    WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR:WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();

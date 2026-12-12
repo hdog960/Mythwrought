@@ -6,7 +6,7 @@
 **Development phases:** VR00–VR13  
 **Roadmap weight:** 100%  
 **Target:** Alpha 1.0  
-**Activation status:** STRICT HOLD  
+**Activation status:** Active since creator approval of v512 on December 11, 2026 Central ([ownership and evidence](../veilreach-expansion/README.md))
 **Initial progress:** 0%
 
 ---

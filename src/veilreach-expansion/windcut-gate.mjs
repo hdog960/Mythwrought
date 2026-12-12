@@ -1,0 +1,41 @@
+import {ENVIRONMENT_GROUND as material} from '../environment-ground.mjs';
+import {BLOCK} from '../voxel.mjs';
+import {SKY_REGION_SIZE} from '../veilreach/generation.mjs';
+
+export const WINDCUT_GATE_ID='veilreach:windcut-gate';
+const sites=[[272,272],[498,274],[292,492],[506,496],[386,344],[388,465]];
+const radius=32;
+
+// Keep the new footprint disjoint from the full inherited source envelope,
+// including vegetation. Each site is also well inside this region.
+export function placeWindcutGate(terrain){
+  const existing=terrain.region(0,0);
+  const site=sites.find(([x,z])=>existing.every(island=>
+    Math.max(Math.abs(island.x-x),Math.abs(island.z-z))>(island.reach+13)+radius));
+  if(!site)return null;
+  const [x,z]=site;
+  if(Math.min(x,z,SKY_REGION_SIZE-x,SKY_REGION_SIZE-z)<220)
+    throw Error('Windcut Gate site crosses the inherited search envelope');
+  return Object.freeze({id:WINDCUT_GATE_ID,x,z,floor:144,radius});
+}
+
+// Continuous strata with a through arch above a natural sill. The arch
+// shares its two buttresses and foundation with the island's main body.
+export function windcutGateBlock(gate,x,y,z){
+  const dx=x+.5-gate.x,dz=z+.5-gate.z;
+  const transverse=dx+.9*Math.sin(dz*.17);
+  const ridge=Math.hypot(transverse/24,dz/20);
+  if(ridge>1)return BLOCK.AIR;
+  const edge=1-ridge;
+  const top=gate.floor+Math.floor(19+6*edge+2*Math.sin(dx*.28+dz*.21));
+  const bottom=gate.floor-3-Math.floor(19*edge*(.78+.22*Math.cos(dx*.17-dz*.11)));
+  if(y<bottom||y>top)return BLOCK.AIR;
+
+  const crossing=transverse/6.5;
+  const arch=Math.abs(crossing)<1?5+10*Math.sqrt(1-crossing*crossing):0;
+  if(y>gate.floor&&y<=gate.floor+arch)return BLOCK.AIR;
+  if(y===top)return edge>.32?BLOCK.GRASS:material.scree;
+  if(y<=bottom+2)return BLOCK.DEEPSTONE;
+  const bedding=y+Math.floor(.34*dx+.23*dz);
+  return bedding%9<3?material.slate:material.gneiss;
+}
