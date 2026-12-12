@@ -1,0 +1,17 @@
+diff --git a/src/civilization/town-citizens.mjs b/src/civilization/town-citizens.mjs
+index adf67d3e7..c87441f71 100644
+--- a/src/civilization/town-citizens.mjs
++++ b/src/civilization/town-citizens.mjs
+@@ -43,7 +43,11 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
+       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
+         openReviewedDesertVillageResidents({ ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) },
+           authority.receipts)).catch(() => [])
+-      : [],
++      : world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
++        ? import('./reviewed-desert-city-residents.mjs').then(({ openReviewedDesertCityResidents }) =>
++          openReviewedDesertCityResidents({ ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) },
++            authority.receipts)).catch(() => [])
++        : [],
+   ]);
+   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
+   const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter

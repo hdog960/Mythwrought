@@ -9,7 +9,7 @@ import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workpla
 import { inspectSavedVillageStage, storageForVillageImage } from './village-plot-replay.mjs';
 
 const [stagePath, commutePath, ...extra] = process.argv.slice(2);
-assert.ok(stagePath && commutePath && !extra.length, 'Pass the native Desert town stage and its verified tavern commute.');
+assert.ok(stagePath && commutePath && !extra.length, 'Pass the native Desert town or city stage and its verified tavern commute.');
 async function readJson(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -18,7 +18,7 @@ const [bundle, commute] = await Promise.all([readJson(stagePath), readJson(commu
 const { placement, paved } = bundle;
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const scope = villagePlacementStageScope(paved);
-assert.equal(bundle.layout, 'natural-desert-town');
+assert.ok(['natural-desert-town', 'natural-desert-city'].includes(bundle.layout));
 assert.deepEqual(scope, commute.scope);
 assert.equal(sha(placement), commute.placementSha256);
 assert.equal(sha(paved), commute.pavedStageSha256);

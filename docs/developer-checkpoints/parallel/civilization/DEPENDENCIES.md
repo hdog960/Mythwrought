@@ -86,6 +86,12 @@ UNI owns the shared movement solver. Verify the step search against the attached
 
 A detached rehearsal preserved every original accepted step and tried the midpoint between samples after the original search refused. The proposal applies cleanly to v541. The unchanged city passed all 19 links in both directions and the 203-position Duneflute commute. The 20 indoor home routes produced byte-identical reports. The detached build passed 102 existing creature and Civilization tests. UNI adopted the identical solver in v545, added a direct ledge regression, and reproduced the 19 street links and 203-position commute on the same save. [Canonical v545 evidence](https://github.com/hdog960/Mythwrought/blob/3cf10f63eb37fd21074cd7c1838e1da58a835742/docs/developer-checkpoints/evidence/2026-12-11/v545-civ-creature-step-routes.json) [Proposed patch](uni-actor-step-midpoint.patch) · [Street replay](v55-desert-city-32231-actor-midpoint-all-streets.json) · [Duneflute commute](v55-desert-city-32231-actor-midpoint-tavern-commute.json)
 
+## CIV-UNI-8 Reviewed v550 city residents
+
+The v550 city membership contains 20 original beds and retains both original receipts. The Civilization resident adapter validates the world, both exact receipts and each original bed before it opens the existing workplace scheduler. The v550 test build registered all 20 identities, showed one active actor during the observed commute and saved and reopened the same grounded workday cursor while offline. The scoped source uses three new modules under `src/civilization/`. [City residency replay](v550-civ-reviewed-desert-city-residents-offline.json)
+
+Mount `reviewed-hearth-residents.mjs`, `reviewed-desert-city-residents.mjs` and `reviewed-desert-city-homes.mjs` in the canonical package. The receiving patch adds the city adapter alongside the existing v55 village branch and preserves canonical Redwash behavior. The separate read-only probe and browser assertions are for a disposable integration test. Precache the three source modules and rerun the exact v550 preview replay, using the existing `MW_CITY_ORIGIN`, `MW_CITY_REPORT`, `NODE_PATH` and `CHROMIUM_EXECUTABLE_PATH` settings. Verify `node --test tests/civ-reviewed-city-resident-guard.test.mjs` and the original eight-resident village recovery. [Canonical entry proposal](uni-v550-city-resident-entry.patch) · [Disposable browser probe](v550-city-resident-offline-probe.patch) · [Earlier village replay](v55-desert-village-resident-refactor-browser.json)
+
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
@@ -118,6 +124,7 @@ node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING -
 node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING --town --street-routes=TOWN_STREETS --all-streets
 node tools/civilization/audit-city-commute.mjs BUILDER_CHECKOUT EAST_TOWN_STAGE EAST_TOWN_HOUSING EAST_TOWN_STREETS --surveyed-tavern=r1:tavern:desert:medium:001 > EAST_TOWN_COMMUTE
 node tools/civilization/audit-native-town-tavern-workday.mjs EAST_TOWN_STAGE EAST_TOWN_COMMUTE
+node tools/civilization/audit-native-town-tavern-workday.mjs REVIEWED_CITY_STAGE DUNEFLUTE_COMMUTE
 node tools/civilization/audit-city-institutions.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_REPORT TEMPERATE_TOWN_STAGE
 node tools/civilization/audit-athenaeum-librarian.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_STAGE --native-town=TEMPERATE_TOWN_REPORT
 node tools/civilization/audit-city-resident-routes.mjs STAGE HOUSING_REPORT --village > MOB_REPORT

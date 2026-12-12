@@ -1,0 +1,94 @@
+diff --git a/src/main.mjs b/src/main.mjs
+index 6d761ddc4..7113f7e00 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -6787,6 +6787,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+         {meltglassInnkeeper:()=>mobSession?.citizenStatus?.(meltglassInnkeeper.id)??null}:{}),
+       ...(civGameFixture&&saffroncupPublican?
+         {saffroncupPublican:()=>mobSession?.citizenStatus?.(saffroncupPublican.id)??null}:{}),
++      stockReviewedCityResidents(){
++        return (stockSettlement?.citizens??[]).filter(({id})=>id.startsWith('citizen:desert-city:32231:3:4:'))
++          .map(({id})=>mobSession?.citizenStatus?.(id)??null).filter(Boolean);
++      },
+       stockDunefluteInnkeeper(){
+         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:duneflute:'));
+         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+diff --git a/tests/civ-reviewed-v55-desert-city-browser.mjs b/tests/civ-reviewed-v55-desert-city-browser.mjs
+index 34407724c..609c82375 100644
+--- a/tests/civ-reviewed-v55-desert-city-browser.mjs
++++ b/tests/civ-reviewed-v55-desert-city-browser.mjs
+@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
+ import { createRequire } from 'node:module';
+ import { writeFile } from 'node:fs/promises';
+ import { review } from '../assets/civilization/seed32231-v55-desert-city/review.mjs';
++import { desertCityHomes } from '../src/civilization/reviewed-desert-city-homes.mjs';
+ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+
+ const { chromium } = createRequire(import.meta.url)('playwright');
+@@ -85,19 +86,66 @@ try{
+   assert.deepEqual(JSON.parse(placed.receipts.placement.outcome).placements,review.selection);
+   console.log('The offline stock writer placed all twenty exact buildings and completed the paired paving receipt');
+
++  report.stage='register the twenty original city residents under the stock creature owner';
++  const expectedResidents=desertCityHomes.map(({id})=>id).sort();
++  const firstHome=desertCityHomes.find(home=>home.house==='r1:house:desert:medium:011');
++  const home=firstHome.route.at(-1);
++  const probe=async()=>page.evaluate(()=>window.__mythwroughtTest.stockReviewedCityResidents());
++  const checkResidents=async()=>{
++    await wait(expected=>window.__mythwroughtTest.stockReviewedCityResidents().length===expected,expectedResidents.length);
++    const registered=await probe();
++    assert.deepEqual(registered.map(({id})=>id).sort(),expectedResidents);
++    assert.ok(registered.every(row=>row.registrationRevision===1&&row.placementRevision===1));
++    return registered.map(({id,registrationRevision,placementRevision})=>({id,registrationRevision,placementRevision}));
++  };
++  report.registeredResidents=await checkResidents();
+   report.stage='walk a native city street and save through the stock menu';
+   report.streetPose=await stockStreet();
++  const goToHome=async()=>page.evaluate(([x,feet,z])=>{
++    window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),{offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)});
++  },home);
++  await goToHome();
++  const moving=await wait(({id,home})=>{
++    const row=window.__mythwroughtTest.stockReviewedCityResidents().find(item=>item.id===id);
++    if(row?.actor?.grounded&&row.intent==='walk-to-home-door'&&
++      Math.hypot(row.actor.position[0]-home[0],row.actor.position[2]-home[2])>.8)return row;
++    return null;
++  },{id:firstHome.id,home});
++  report.outboundResident=await moving.jsonValue();
++  report.activeCityResidents=(await probe()).filter(row=>row.actor?.grounded&&['active','idle'].includes(row.actor.state)).length;
++  assert.ok(report.activeCityResidents>0&&report.activeCityResidents<=8);
++  const readWorkday=()=>page.evaluate(async id=>{
++    const {mountainV8Storage}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
++    return mountainV8Storage(localStorage).getItem('mythwrought-civ-'+id+'-workday-v1:32231');
++  },firstHome.id);
+   await menu();
+   const advanced=page.locator('#advancedMenu');
+   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+   await page.locator('#save').tap();
+   await page.getByText('World edits verified and saved',{exact:true}).waitFor({timeout:90000});
++  const workday=await readWorkday();
++  assert.ok(workday);
++  const snapshot=JSON.parse(JSON.parse(workday).payload);
++  assert.equal(snapshot.id,firstHome.id);
++  assert.equal(snapshot.placement,review.placementSha256);
++  report.savedWorkday=snapshot;
+   const saved=await readWorld();
+   assert.deepEqual(saved,placed);
+   report.stage='cold reopen the exact city and historical slot offline';
+   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+   await active();
+   assert.deepEqual(await readWorld(),saved);
++  assert.deepEqual(await checkResidents(),report.registeredResidents);
++  assert.equal(await readWorkday(),workday);
++  await goToHome();
++  const restored=await wait(id=>{
++    const row=window.__mythwroughtTest.stockReviewedCityResidents().find(item=>item.id===id);
++    return row?.restored&&row.actor?.grounded?row:null;
++  },firstHome.id);
++  report.restoredResident=await restored.jsonValue();
++  assert.equal(report.restoredResident.placementRevision,1);
++  assert.equal(await readWorkday(),workday);
++  report.workdayExactOfflineRecovery=true;
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.value);
+   assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
+   assert.deepEqual(report.errors,[]);

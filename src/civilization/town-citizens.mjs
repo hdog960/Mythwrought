@@ -29,19 +29,26 @@ export async function openCombinedSeed19TownCitizens(ports) {
   return authority ? openReviewedTownServices({ ...ports, isCurrent: authority.current }, authority.receipts) : null;
 }
 
+const reviewedResidentLaunchers = new Map([
+  [27206, (ports, receipts) => import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
+    openReviewedDesertVillageResidents(ports, receipts))],
+  [32231, (ports, receipts) => import('./reviewed-desert-city-residents.mjs').then(({ openReviewedDesertCityResidents }) =>
+    openReviewedDesertCityResidents(ports, receipts))],
+]);
+
 export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
   if (!authority) return null;
   const currentPorts = { ...ports, isCurrent: authority.current };
+  const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
+  const residentLaunch = reviewedResidentLaunchers.get(world.seed);
   const [desert, snow, readAnimalShelter, residents] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
     openIcetrailAnimalShelter(currentPorts).catch(() => null),
-    world.seed === 27206 ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
-      openReviewedDesertVillageResidents({ ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) },
-        authority.receipts)).catch(() => []) : [],
+    residentLaunch?.(residentPorts, authority.receipts).catch(() => []) ?? [],
   ]);
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],

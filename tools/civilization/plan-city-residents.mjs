@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { DEFAULT_ACTIVE_MOBS } from '../../src/mobs/engine.mjs';
 
 const [stagePath, routePath, ...extra] = process.argv.slice(2);
@@ -24,6 +25,7 @@ assert.ok((village ? bundle.layout === 'generated-desert-village' && verified.se
   town ? /^natural-(?:desert|temperate|snow|mountain|enchanted-forest)-town$/.test(bundle.layout ?? '') && verified.settlement === 'town' :
     bundle.layout?.endsWith('-city')) && verified.exactColdHousing);
 const scope = villagePlacementStageScope(bundle.placement);
+const pinRotation = village || !town && scope?.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
 assert.deepEqual(scope, verified.scope);
 assert.equal(sha(bundle.placement), verified.placementSha256);
 assert.equal(sha(bundle.paved), verified.pavedStageSha256);
@@ -53,7 +55,7 @@ for (const { canonicalId, sourceVersion, beds: homeBeds } of verified.homes) {
   const plot = plots.get(canonicalId);
   assert.equal(plot?.sourceVersion, sourceVersion);
   for (const { room, anchor, standing, variant: furnishingVariant, rotation: bedRotation, route } of homeBeds) {
-    if (village) assert.ok(Number.isInteger(bedRotation) && bedRotation >= 0 && bedRotation <= 3);
+    if (pinRotation && (village || runtimeSource)) assert.ok(Number.isInteger(bedRotation) && bedRotation >= 0 && bedRotation <= 3);
     assert.match(room, /^[a-z0-9-]+$/);
     assert.ok(anchor?.length === 3 && standing?.length === 3 && [...anchor, ...standing].every(Number.isSafeInteger));
     assert.ok(route?.forward.ok && route.reverse.ok && route.waypoints.length === route.positions);
@@ -77,7 +79,7 @@ for (const { canonicalId, sourceVersion, beds: homeBeds } of verified.homes) {
       assert.equal(witness.pathSha256, homeRouteSha256);
       assert.ok(witness.homeToDoor.ok && witness.doorToHome.ok && witness.homeToDoor.grounded && witness.doorToHome.grounded);
       if (runtimeSource) sourceHomes.push({ id, house: canonicalId, sourceVersion, origin: plot.origin, turns: plot.turns,
-        room, bed: anchor, bedVariant: furnishingVariant, ...(village ? { bedRotation } : {}), route: route.waypoints });
+        room, bed: anchor, bedVariant: furnishingVariant, ...(pinRotation ? { bedRotation } : {}), route: route.waypoints });
     }
   }
 }

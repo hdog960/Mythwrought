@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
@@ -24,6 +25,7 @@ const [{ builderHead, inherited }, bundle, evidence] = await Promise.all([
   openPinnedBuilderSources(builder), readJson(stagePath), readJson(evidencePath),
 ]);
 const scope = villagePlacementStageScope(bundle.placement);
+const pinRotation = village || !town && scope?.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
 assert.ok((village ? bundle.layout === 'generated-desert-village' :
   town ? evidence.site?.classification === 'town' && bundle.layout === 'natural-' + evidence.site.biome + '-town' :
     bundle.layout?.endsWith('-city')) &&
@@ -67,7 +69,7 @@ const housing = await inspectSavedVillageStage(bundle.paved, async world => {
         .find(([x, feet, z]) => !reservedStanding.has([x, feet, z].join(',')) &&
           traverseRetainedDescent(world, [{ x, feet, z }]).ok);
       if (standing) reservedStanding.add(standing.join(','));
-      return { room: cell.room, anchor, variant, ...(village ? { rotation: mounted.rotation } : {}),
+      return { room: cell.room, anchor, variant, ...(pinRotation ? { rotation: mounted.rotation } : {}),
         ...(standing ? { standing } : {}) };
     });
     if (checkRoutes && beds.length) {
