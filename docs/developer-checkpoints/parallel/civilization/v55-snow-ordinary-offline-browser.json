@@ -1,0 +1,73 @@
+{
+  "identity": {
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:27193:-8:-5"
+  },
+  "chromium": "159.0.8154.58",
+  "approvedReview": "ee751bc16e450d5ff91a6ad50ba33f517aa528c909b76848f68c299fc79bc3d8",
+  "errors": [],
+  "worker": "/Mythwrought/sw-m5.js",
+  "confirm": "CREATE NEW ALPHA PREVIEW WORLD for unused seed 27193? Existing worlds stay intact.",
+  "build": "20261212-civ-v55-snow-rehearsal-rc1",
+  "stockCreation": {
+    "buildings": 6,
+    "pavingCells": 552,
+    "revisions": [
+      1,
+      2
+    ],
+    "exactStageBytes": true
+  },
+  "offlineWorkerReload": true,
+  "stockColdRecovery": true,
+  "services": {
+    "landmark": {
+      "id": "frostmug-hearth-27193--8--5",
+      "label": "Frostmug Hearth",
+      "point": [
+        -5857,
+        8,
+        -3429
+      ],
+      "floor": 4
+    },
+    "saved": {
+      "id": "citizen:frostmug:27193:-8:-5:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-1",
+        "position": [
+          -5858.499342794711,
+          8,
+          -3427.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:frostmug:27193:-8:-5:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-3",
+        "position": [
+          -5858.499342794711,
+          8,
+          -3427.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "historicalSavePreserved": true,
+  "passed": true
+}

@@ -9,14 +9,15 @@ import { gunzipSync } from 'node:zlib';
 const [checkout, stagePath, ...flags] = process.argv.slice(2);
 const offline = flags.includes('--offline');
 const services = flags.includes('--services');
-assert.ok(checkout && stagePath && flags.length === Number(offline) + Number(services),
-  'Pass the receiving checkout and exact v55 stage. Use --offline for the installed worker and --services for native workdays.');
+const snow = flags.includes('--snow');
+assert.ok(checkout && stagePath && flags.length === Number(offline) + Number(services) + Number(snow),
+  'Pass the receiving checkout and exact v55 stage. Use --snow for seed 27193, --offline for the installed worker, or --services for workdays.');
 const root = resolve(checkout);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { openVillagePlacementStage } = await import(pathToFileURL(resolve(root, 'src/civilization/placement-stage.mjs')));
 const { SELECTED_SEED_KEY, worldSlotKey } = await import(pathToFileURL(resolve(root, 'src/seeds.mjs')));
-const { review } = await import(pathToFileURL(resolve(root, 'assets/civilization/seed27206-v55-desert-village/review.mjs')));
-const { desertVillageHomes } = await import(pathToFileURL(resolve(root, 'assets/civilization/seed27206-v55-desert-village/residents.mjs')));
+const directory = snow ? 'seed27193-v55-snow' : 'seed27206-v55-desert-village';
+const { review } = await import(pathToFileURL(resolve(root, 'assets/civilization', directory, 'review.mjs')));
 const identity = review.scope;
 const archive = await readFile(stagePath);
 const bundle = JSON.parse(stagePath.endsWith('.gz') ? gunzipSync(archive) : archive);
@@ -49,17 +50,17 @@ page.on('dialog', dialog => { report.confirm = dialog.message(); return dialog.a
 const historical = { selection: SELECTED_SEED_KEY, key: worldSlotKey(179),
   bytes: JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]}) };
 const wait = (fn, arg) => page.waitForFunction(fn, arg, {timeout: 110000, polling: 125});
-const url = 'http://127.0.0.1:' + server.address().port + scope + '?alpha-preview&frontier-qualification=gleamstep-ecology';
-const readVillage = () => page.evaluate(async ({ scope, identity }) => {
+const url = 'http://127.0.0.1:' + server.address().port + scope + '?alpha-preview&frontier-qualification=gleamstep-ecology&civ-qualification=reviewed-v55';
+const readVillage = () => page.evaluate(async ({ scope, identity, includePack3 }) => {
   const [{ readReviewedSettlementReceipts }, { readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
     import(scope + 'src/civilization/reviewed-settlement-startup.mjs'),
     import(scope + 'src/civilization/placement-save-repair.mjs'),
     import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs'),
   ]);
   const receipts = await readReviewedSettlementReceipts({ ...identity, indexedDB, verifyCurrent: () => true });
-  const bytes = readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed);
+  const bytes = readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed, { includePack3 });
   return { receipts, bytes };
-}, { scope, identity });
+}, { scope, identity, includePack3: review.includePack3 });
 const approvedPaving = staged.road[0].at;
 const waitGame = () => wait(({ generator, paving }) => window.__mythwroughtTest?.fourBiomeProfile()?.generator === generator &&
   window.__mythwroughtTest.block(...paving) === 71, { generator: identity.generator, paving: approvedPaving });
@@ -142,6 +143,49 @@ async function rehearseServices(placement) {
   return { court, counter, attendant: coldAttendant, merchant: coldMerchant, coldServingPositionsExact: true };
 }
 
+async function rehearseFrostmug(placement) {
+  const { readFrostmugWorkday } = await import(pathToFileURL(resolve(root, 'src/civilization/frostmug-citizen.mjs')));
+  const workday = readFrostmugWorkday(placement);
+  assert.ok(workday);
+  const { landmark, citizenId } = workday;
+  const observe = async restored => {
+    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), landmark.point);
+    const status = await wait(restored => {
+      const current = window.__mythwroughtTest.stockFrostmugInnkeeper();
+      return current?.restored === restored && current.intent === 'serve-at-counter' && current.actor?.grounded ? current : null;
+    }, restored).then(handle => handle.jsonValue());
+    assert.equal(status.id, citizenId);
+    assert.equal(status.registrationRevision, 1);
+    assert.equal(status.placementRevision, placement.revision);
+    return status;
+  };
+  const showMarker = async () => {
+    await page.locator('#miniMapButton').tap();
+    const list = page.locator('#navLandmarkList');
+    const marker = list.locator(`option[value="${landmark.id}"]`);
+    await marker.waitFor({ state: 'attached' });
+    assert.equal(await marker.textContent(), landmark.label);
+    await list.selectOption(landmark.id);
+    await page.locator('#closeExploration').tap();
+  };
+  await observe(false);
+  await showMarker();
+  await observe(false);
+  await page.locator('#menu').tap();
+  const saved = await page.evaluate(() => window.__mythwroughtTest.stockFrostmugInnkeeper());
+  assert.equal(saved.intent, 'serve-at-counter');
+  if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  const reload = await page.reload({ waitUntil: 'domcontentloaded' });
+  if (offline) assert.equal(reload.fromServiceWorker(), true);
+  await waitGame();
+  const restored = await observe(true);
+  assert.deepEqual(restored.actor.position, saved.actor.position);
+  await showMarker();
+  return { landmark, saved, restored, exactColdWorkday: true };
+}
+
 try {
   await page.addInitScript(({ selection, key, bytes }) => {
     if (localStorage.getItem(selection) === null) {
@@ -181,13 +225,16 @@ try {
   await waitGame();
   assert.deepEqual(await readVillage(), opened);
   report.stockColdRecovery = true;
-  const ids = desertVillageHomes.map(({ id }) => id);
-  await wait(ids => (window.__mythwroughtTest.stockGeneratedVillageResidents?.() ?? []).length === ids.length, ids);
-  const registered = await readResident();
-  assert.deepEqual(registered.map(({ id }) => id).sort(), ids.toSorted());
-  assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === 1));
-  report.stockResidents = registered.map(({ id, registrationRevision, placementRevision }) => ({id, registrationRevision, placementRevision}));
-  if (services) report.services = await rehearseServices(opened.receipts.placement);
+  if (!snow) {
+    const { desertVillageHomes } = await import(pathToFileURL(resolve(root, 'assets/civilization', directory, 'residents.mjs')));
+    const ids = desertVillageHomes.map(({ id }) => id);
+    await wait(ids => (window.__mythwroughtTest.stockGeneratedVillageResidents?.() ?? []).length === ids.length, ids);
+    const registered = await readResident();
+    assert.deepEqual(registered.map(({ id }) => id).sort(), ids.toSorted());
+    assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === 1));
+    report.stockResidents = registered.map(({ id, registrationRevision, placementRevision }) => ({ id, registrationRevision, placementRevision }));
+  }
+  if (services) report.services = await (snow ? rehearseFrostmug : rehearseServices)(opened.receipts.placement);
   assert.deepEqual(await readVillage(), opened);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), historical.key), historical.bytes);
   assert.deepEqual(report.errors, []);

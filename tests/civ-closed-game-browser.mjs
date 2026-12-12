@@ -163,7 +163,18 @@ if (thirdStage) {
     }
   }
 }
-const singlePlotEvidence = frostpineEvidence ?? mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence ?? snowCottageEvidence;
+const nativeHousePath = process.argv.find(arg => arg.startsWith('--native-original-house='))?.slice('--native-original-house='.length);
+const nativeHouseEvidencePath = process.argv.find(arg => arg.startsWith('--native-original-house-evidence='))?.slice('--native-original-house-evidence='.length);
+const nativeHouseVisuals = process.argv.find(arg => arg.startsWith('--native-original-house-visual='))?.slice('--native-original-house-visual='.length);
+assert.equal(Boolean(nativeHousePath), Boolean(nativeHouseEvidencePath && nativeHouseVisuals),
+  'The original house requires the exact native stage, its evidence and a visual output directory.');
+const nativeHouse = nativeHousePath ? { placement: await readFile(nativeHousePath, 'utf8') } : null;
+const nativeHouseReport = nativeHouse ? JSON.parse(await readFile(nativeHouseEvidencePath, 'utf8')) : null;
+if (nativeHouse) assert.ok(nativeHouseReport.replay?.exactLeasedWrite && nativeHouseReport.witness?.entrances?.length &&
+  /^r1:house:/.test(nativeHouseReport.canonicalId));
+const nativeHouseEvidence = nativeHouseReport && { seed: nativeHouseReport.seed, generator: nativeHouseReport.generator,
+  site: { id: nativeHouseReport.site }, placementSha256: nativeHouseReport.stageSha256 };
+const singlePlotEvidence = frostpineEvidence ?? mountainCityEvidence ?? dunefluteEvidence ?? larkhollowEvidence ?? snowCottageEvidence ?? nativeHouseEvidence;
 const surveyedVillageArg = process.argv.find(arg => /^--surveyed-(?:settlement|(?:temperate-)?village)=/.test(arg));
 const surveyedVillagePath = surveyedVillageArg?.slice(surveyedVillageArg.indexOf('=') + 1);
 const surveyedVillage = surveyedVillagePath ? JSON.parse(await readFile(surveyedVillagePath, 'utf8')) : null;
@@ -316,7 +327,7 @@ if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.n
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256,
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
-const placementIdentities = Boolean(frostpine) || process.argv.includes('--placement-identities');
+const placementIdentities = Boolean(frostpine || nativeHouse) || process.argv.includes('--placement-identities');
 const surveyedTouch = process.argv.includes('--surveyed-touch');
 assert.ok(!surveyedTouch || surveyedNaturalCity && placementIdentities,
   'The touch movement fixture requires a typed surveyed city.');
@@ -388,7 +399,7 @@ const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brook
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
   'The relocated innkeeper requires the typed terrain-discovered Snow village');
-assert.ok(!placementIdentities || surveyedVillage?.paved || surveyedCityWall || frostpine,
+assert.ok(!placementIdentities || surveyedVillage?.paved || surveyedCityWall || frostpine || nativeHouse,
   'Typed primary receipt replay requires an authenticated placement fixture');
 const oasisBridgePath = process.argv.find(arg => arg.startsWith('--surveyed-oasis-bridge='))?.slice('--surveyed-oasis-bridge='.length);
 assert.ok(!oasisBridgePath || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
@@ -516,11 +527,11 @@ const temperateVillageEvidence = temperateVillage ? JSON.parse(await readFile(re
   'docs/developer-checkpoints/evidence/2026-12-04',
   temperateVillage.secondService ? 'civ-v45-temperate-village-theater-native.json' :
     temperateVillage.service ? 'civ-v45-temperate-village-shrine-native.json' : 'civ-v45-temperate-village-native.json'), 'utf8')) : null;
-assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, frostpine, mountainCity, dunefluteTown, larkhollowVillage, snowCottage,
+assert.ok([oasisVillage, temperateTown, secondTown, naturalTown, frostpine, mountainCity, dunefluteTown, larkhollowVillage, snowCottage, nativeHouse,
   v39Village, temperateVillage, surveyedVillage, woodland, serviceArg].filter(Boolean).length <= 1,
   'Choose one settlement fixture');
 const stagedSettlement = oasisVillage ?? temperateTown ?? secondTown ?? naturalTown ?? frostpine ?? mountainCity ?? dunefluteTown ??
-  larkhollowVillage ?? snowCottage ?? v39Village ?? temperateVillage ?? surveyedVillage ?? woodland;
+  larkhollowVillage ?? snowCottage ?? nativeHouse ?? v39Village ?? temperateVillage ?? surveyedVillage ?? woodland;
 const extensionArg = process.argv.find(arg => arg.startsWith('--village-extension='));
 const desertTownVisuals = process.argv.find(arg => arg.startsWith('--desert-town-visuals='))?.slice('--desert-town-visuals='.length);
 assert.ok(!desertTownVisuals || (naturalTown?.secondService && !extensionArg),
@@ -615,6 +626,8 @@ if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED
 if (surveyedGeneratedVillage || surveyedGeneratedSnow) {
   assert.ok(isGeneratedDungeonGenerator(identity.generator));
   assert.deepEqual(identity, surveyedEvidence.scope);
+} else if (nativeHouse) {
+  assert.equal(identity.generator, nativeHouseEvidence.generator);
 } else if (mountainTownEvidencePath) {
   assert.equal(identity.seed, naturalTownEvidence.seed);
   assert.equal(identity.generator, naturalTownEvidence.generator);
@@ -1723,7 +1736,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || mountainTownEvidencePath ?
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || nativeHouse || mountainTownEvidencePath ?
       WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -4889,6 +4902,34 @@ try {
       ...(northglaze ? { northglaze: stage.plots[2], northglazeStockEntrance: true, northglazeReceiptRevision: northglazeReceipt.revision } : {}),
       ...(snowHouseRoad ? { pavedCells: stage.road.length, snowStreetStep, roadReceiptRevision: snowHouseRoadReceipt.revision } : {}),
       exactStockSaveAndColdReopen: true, exactTypedReceiptReplay: true }, null, 2));
+  } else if (nativeHouse) {
+    const { stage } = openVillagePlacementStage(record, identity);
+    assert.equal(recordedPlacements.length, 1);
+    const [house] = recordedPlacements;
+    assert.deepEqual(house, { canonicalId: nativeHouseReport.canonicalId, sourceVersion: nativeHouseReport.sourceVersion,
+      origin: nativeHouseReport.origin, turns: nativeHouseReport.witness.turns });
+    const anchor = nativeHouseReport.witness.entrances[0];
+    const from = nativeHouseReport.replay.exteriorWalk.from;
+    const visual = await captureSettlementEntrance(first, house, anchor, from, nativeHouseVisuals);
+    await enterService(first, entranceWitness(anchor, from), undefined, { timeout: 65000 });
+    await saveThroughMenu(first);
+    await first.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const saved = await setup.evaluate(() => window.fixture.readNativeSave());
+    for (const [owner, bytes] of Object.entries(stage.staged)) {
+      if (owner === 'base') assert.equal(saved.base[0], bytes[0]);
+      else assert.deepEqual(saved[owner], bytes);
+    }
+    assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    assert.equal((await state()).ordinaryPrimary, 'ordinary-seed sentinel');
+    const release = await reopened.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    await reopened.close();
+    assert.deepEqual(await setup.evaluate(() => window.fixture.commitPrimary()),
+      { ok: true, replayed: true, receipt: primaryReceipt });
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ release, chromium: browser.version(), ...identity, placementSha256: sha256,
+      house, visual, nativeEntrance: anchor, exactColdConstruction: true, exactTypedReceiptReplay: true }, null, 2));
   } else if (singlePlotEvidence) {
     const entrance = entranceWitness(singlePlotEvidence.accepted.entrances[0], singlePlotEvidence.replay.exteriorWalk.from);
     const fills = [...singlePlotEvidence.approachFill, ...(snowTavernEvidence?.approachFill ?? []),
