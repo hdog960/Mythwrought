@@ -1,0 +1,82 @@
+{
+  "receivingHead": "149febff4446fb3ffc06a7dd45447764cde40628",
+  "build": "20261212-eastern-saffroncup-commerce-combined-rc1",
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "placements": 16,
+  "placementSha256": "3c136612818c487b186820cbbbd9e047898b5838c4d7a487a4ad10894fb55025",
+  "pavedStageSha256": "3a3cc79085507b435a3a5ef313f357b7546452703a9fc1144eed7f9190b41bf4",
+  "residents": 11,
+  "originalTerms": {
+    "itemId": "artifice:material:dry-twig",
+    "currencyRef": "adventure:coin",
+    "currencyLabel": "coins",
+    "catalogRevision": "civ:saffroncup:wares-v1",
+    "valuationRevision": "adventure:ad5:saffroncup-v1",
+    "stockPolicyRevision": "adventure:ad6:saffroncup-v1",
+    "stockCapacity": 10,
+    "stock": 8,
+    "items": 0,
+    "playerFunds": 1000,
+    "merchantFunds": 1000,
+    "baseUnits": 100,
+    "regionBps": 10000,
+    "rarityBps": 10000,
+    "conditionBps": 10000,
+    "merchantId": "r1:tavern:desert:medium:001",
+    "placementVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9"
+  },
+  "account": {
+    "wallet": 840,
+    "funds": 1160,
+    "stock": 7,
+    "revision": 3
+  },
+  "inventory": {
+    "artifice:material:dry-twig": 1
+  },
+  "trades": [
+    {
+      "kind": "adventure-trade",
+      "merchantId": "r1:tavern:desert:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "merchantId": "r1:tavern:desert:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "side": "buy",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 120
+    },
+    {
+      "kind": "adventure-trade",
+      "merchantId": "r1:tavern:desert:medium:001",
+      "itemId": "artifice:material:dry-twig",
+      "side": "sell",
+      "quantity": 1,
+      "currencyRef": "adventure:coin",
+      "totalUnits": 80
+    }
+  ],
+  "questClaims": [
+    "discovery:quest:cinnabar-town",
+    "cinnabar-market--1247-2-3",
+    "discovery:quest:cinnabar-town:complete"
+  ],
+  "stockedNeighborRefused": true,
+  "originalStaffedLedger": true,
+  "exactColdCommerce": true,
+  "exactColdWorkday": true,
+  "exactColdTown": true,
+  "supplyCycleConnected": false,
+  "restockReceipts": 0
+}

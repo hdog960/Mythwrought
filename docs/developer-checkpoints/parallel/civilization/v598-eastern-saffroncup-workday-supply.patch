@@ -1,0 +1,13 @@
+diff --git a/src/civilization/reviewed-eastern-town-publican.mjs b/src/civilization/reviewed-eastern-town-publican.mjs
+index 0bd6022babfb5dfc3a884d066482415e861a7894..18a039f964006a9d52fc2846007320d59bed98b6 100644
+--- a/src/civilization/reviewed-eastern-town-publican.mjs
++++ b/src/civilization/reviewed-eastern-town-publican.mjs
+@@ -87,7 +87,7 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
+   };
+   const commerce = nativeTavern ? await openStockSettlementCommerce({
+     indexedDB, scope: combinedVillagePlacementScope(scope), seed: scope.seed,
+-    readCounter, isCurrent: current,
++    readCounter, readSupplyCycle: () => readPublican()?.completedCycles ?? null, isCurrent: current,
+   }, { label: 'Saffroncup', terms: { ...saffroncupStockTerms, merchantId, placementVersion }, placementReference })
+     .catch(() => null) : null;
+   return { citizens, readPublican, observe, commerce };

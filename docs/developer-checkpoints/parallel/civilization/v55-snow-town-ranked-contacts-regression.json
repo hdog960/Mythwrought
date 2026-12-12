@@ -1,0 +1,67 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "site": {
+    "id": "civ:surface-v1:27206:2:-3",
+    "classification": "town",
+    "biome": "snow",
+    "center": [
+      1949,
+      10,
+      -1976
+    ],
+    "radius": 30,
+    "minY": 7,
+    "maxY": 11,
+    "bearingSamples": 22,
+    "surfaceMaterials": [
+      272,
+      276,
+      279
+    ],
+    "waterSamples": 0
+  },
+  "district": {
+    "minX": 1661,
+    "minZ": -2264,
+    "size": 576,
+    "screenedBearingColumns": 11507
+  },
+  "reservedTogether": true,
+  "scoutCenters": 16,
+  "rankOriginalFoundationContacts": true,
+  "screened": [
+    {
+      "id": "r1:house:snow:small:001",
+      "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+      "centers": 16,
+      "attempts": 2704,
+      "refusals": {
+        "plot-surface": 2647,
+        "unconnected-plot": 49,
+        "road": 8
+      },
+      "fixtureGeometryReview": {
+        "seed": 27193,
+        "generator": "mythwrought-world-ascension-v55",
+        "site": "civ:surface-v1:27193:-8:-5"
+      },
+      "nativeRefusals": {
+        "Pack 3 physical chunk GPU budget exceeded": 43,
+        "House approach is occupied": 6
+      },
+      "candidate": null
+    },
+    {
+      "id": "r1:house:snow:small:011",
+      "sourceVersion": "26186b81b1124c2c0e90ae9e8c4734a9a14c6d24a80f28ac98948ebbeebe05b4",
+      "centers": 16,
+      "attempts": 2704,
+      "refusals": {
+        "plot-surface": 2704
+      },
+      "candidate": null
+    }
+  ],
+  "productionAdmitted": false
+}
