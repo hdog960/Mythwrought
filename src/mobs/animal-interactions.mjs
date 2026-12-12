@@ -45,7 +45,7 @@ export class AnimalInteractions {
       if (!Array.isArray(row) || row.length!==2) throw TypeError('Invalid tame ownership');
       const [id,owner]=row;
       const mob=engine.get(id);
-      if (!mob?.species.taming.eligible || mob.juvenile || typeof owner!=='string' ||
+      if (!mob?.species.taming.eligible || (mob.juvenile && mob.scaledJuvenile !== true) || typeof owner!=='string' ||
           !owner.length || owner.length>128 || animals.#tamed.has(id)) throw TypeError('Invalid tame ownership');
       animals.#tamed.set(id,owner);
     }
@@ -206,12 +206,18 @@ export class AnimalInteractions {
           nearby.some(mob => distanceTo(point, mob.position) < species.body.radius * 2)) continue;
       const child = this.#engine.spawn(species.id, point, { juvenile: true, scaledJuvenile: owner !== null });
       if (!child) return null;
+      if (owner) {
+        this.#tamed.set(child, owner.id);
+        this.#staying.add(child);
+      }
       for (const id of [firstId, secondId]) this.#recentParents.set(id, this.#timeMs + BREEDING_COOLDOWN_MS);
       if (saveBirth) {
         try { if (saveBirth() === true) return child; }
         catch { /* Restore the live animals if the roster write fails. */ }
         this.#recentParents.delete(firstId);
         this.#recentParents.delete(secondId);
+        this.#tamed.delete(child);
+        this.#staying.delete(child);
         this.#engine.transition(child, 'removed');
         return null;
       }

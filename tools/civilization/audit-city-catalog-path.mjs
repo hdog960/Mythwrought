@@ -21,6 +21,7 @@ const admissionOnly = flags.includes('--admission-only');
 const browserIndex = flags.includes('--browser-index');
 const browserApprovals = flags.includes('--browser-approvals');
 const hearthVillage = flags.includes('--hearth-village');
+const detourApproach = flags.includes('--snow-road-detour');
 const desertTown = flags.includes('--desert-town');
 const surveyedHearths = hearthVillage || desertTown;
 const settlement = hearthVillage ? 'village' : desertTown ? 'town' : 'city';
@@ -40,9 +41,10 @@ assert.ok(builder && geometry && (!sheetFlag || sheetPath) && (!streetFlag || st
   (!browserIndex || !writeLease && !sheetPath && !streetPath && !approvedPath && !admissionOnly) &&
   (!browserApprovals || admissionOnly) && (!approvedFlag || approvedPath) && (!admissionOnly || approvedPath && !writeLease && !sheetPath && !streetPath) &&
   (!(nativeFlag || intakeFlag || surveyedHearths) || nativeReport && intakeReport) &&
+  (!detourApproach || hearthVillage && writeLease) &&
   (!priorFlag || priorPath && writeLease && surveyedHearths) &&
   new Set(flags.map(flag => flag.split('=', 1)[0])).size === flags.length &&
-  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town',
+  flags.every(flag => ['--lease', '--admission-only', '--browser-index', '--browser-approvals', '--hearth-village', '--desert-town', '--snow-road-detour',
     approvedFlag, sheetFlag, streetFlag, nativeFlag, intakeFlag, priorFlag].includes(flag)),
   'Pass pinned Builder and bounded geometry. Pair --native-report=PATH and --admission-report=PATH for --hearth-village or --desert-town. Use --lease to verify both native stages, --after-paving=PATH to verify a previously paved world, --candidate-sheet=PATH to write the candidates, and --street-routes=PATH to write approach and street positions. Use --approved-sheet=PATH for a reviewed copy with approval receipts and --admission-only to check it without surveying. Use --browser-index for the unsigned index or add --browser-approvals to package a verified review.');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -83,6 +85,7 @@ const projectedSources = native.selection.map(({ canonicalId, sourceVersion }) =
 });
 const biome = surveyedHearths ? inherited.get(native.selection[0].canonicalId).biome : native.site.biome;
 const snowHearths = hearthVillage && biome === 'snow';
+assert.ok(!detourApproach || snowHearths, 'Supported approach detours require a reviewed Snow village');
 if (desertTown) {
   assert.equal(biome, 'desert');
   assert.equal(native.selection.length, 12);
@@ -269,7 +272,7 @@ const survey = surveySettlement({ getWorld: () => world, regionX: Number(rx), re
     const hearth = !tradeIds.has(entry.canonicalId) && !institutions.has(entry.canonicalId);
     return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
       z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
-    supportApproach: hearth, tradeApproach: !hearth };
+    supportApproach: hearth, tradeApproach: !hearth, detourApproach };
   },
   verifyPlot(entry, { plan }) {
     const { origin, turns } = candidates.get(entry.canonicalId);

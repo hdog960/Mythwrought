@@ -36,15 +36,19 @@ const extendedVillages = [
 ];
 const sporeWorldVillage = [{ directory: 'seed27193-desert-village', payloadDirectory: 'seed27051-desert-village',
   read: () => import('../../assets/civilization/seed27193-desert-village/review.mjs') }];
-const rootMazeWorldVillage = [{ directory: 'seed27193-v52-desert-village', payloadDirectory: 'seed27051-desert-village',
-  read: () => import('../../assets/civilization/seed27193-v52-desert-village/review.mjs') }];
+const rootMazeWorldVillages = [
+  { directory: 'seed27193-v52-desert-village', payloadDirectory: 'seed27051-desert-village',
+    read: () => import('../../assets/civilization/seed27193-v52-desert-village/review.mjs') },
+  { directory: 'seed27193-v52-snow', payloadDirectory: 'seed180-snow',
+    read: () => import('../../assets/civilization/seed27193-v52-snow/review.mjs') },
+];
 
 function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
   if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
   if (generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR && seed === 27070) return extendedVillages;
   if (generator === WORLD_ASCENSION_GENERATED_SPORE_GENERATOR && seed === 27193) return sporeWorldVillage;
-  if (generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR && seed === 27193) return rootMazeWorldVillage;
+  if (generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR && seed === 27193) return rootMazeWorldVillages;
 }
 
 function reservationValue(generator, count) {
@@ -201,7 +205,7 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
       const hearth = entry.canonicalId.startsWith('r1:');
       return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
         z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
-      supportApproach: hearth, tradeApproach: !hearth };
+      supportApproach: hearth, tradeApproach: !hearth, detourApproach: review.detourApproach === true };
     },
     verifyPlot(entry, { plan }) {
       const expected = poses.get(entry.canonicalId);

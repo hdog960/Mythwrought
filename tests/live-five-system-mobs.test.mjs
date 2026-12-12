@@ -72,6 +72,8 @@ test('live breeding authorizes both parents and verifies the offspring and coold
   const saved=storage.getItem(key),savedRoster=JSON.parse(JSON.parse(saved).payload);
   assert.equal(savedRoster.breedingCooldowns.length,2);
   assert.ok(savedRoster.engine.entities.some(({id,scaledJuvenile})=>id===offspring.id&&scaledJuvenile===true));
+  assert.deepEqual(savedRoster.tamed.find(([id])=>id===offspring.id),[offspring.id,'player']);
+  assert.ok(savedRoster.stayingTames.includes(offspring.id));
   const adult=speciesRegistry.find(species=>species.id==='cow');
   assert.equal(offspring.species.body.height,adult.body.height*JUVENILE_RENDER_SCALE);
   assert.equal(offspring.species.body.radius,adult.body.radius*JUVENILE_RENDER_SCALE);
@@ -82,6 +84,7 @@ test('live breeding authorizes both parents and verifies the offspring and coold
   assert.equal(resumed.status().readonly,false);
   const restoredCalf=resumed.engine.get(offspring.id);
   assert.deepEqual(restoredCalf?.position,offspring.position);
+  assert.equal(restoredCalf?.scaledJuvenile,true);
   assert.equal(resumed.query.volume(restoredCalf.position,adult.body),'solid');
   assert.equal(resumed.query.volume(restoredCalf.position,restoredCalf.species.body),'clear');
   assert.ok(['idle','active'].includes(restoredCalf.state));

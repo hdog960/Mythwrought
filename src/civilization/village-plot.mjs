@@ -63,7 +63,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return true;
   }
 
-  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0) {
+  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0, sideLength = 0) {
     const [dx, dz] = directions[facing];
     const route = [], fill = [];
     let previousY = y;
@@ -73,8 +73,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const first = tradeApproach ? 1 : 2;
     for (let step = 0; step < length; step++) {
       const offset = first + step;
-      const forward = first + Math.min(step, straightLength - 1);
-      const lateral = offset - forward;
+      const lateral = Math.min(sideLength, Math.max(0, step - straightLength + 1));
+      const forward = offset - lateral;
       const px = x + forward * dx + lateral * side * dz;
       const pz = z + forward * dz - lateral * side * dx;
       const surface = surfaceAt(px, pz);
@@ -107,7 +107,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return { route, fill };
   }
 
-  function approach(anchor, length) {
+  function approach(anchor, length, inPlot) {
     const straight = traceApproach(anchor, length);
     const beforeTurn = straight.route.length;
     if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0 || beforeTurn === length) return straight;
@@ -119,15 +119,19 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const fromY = lip.topY + 1, toYExclusive = y - 1;
     const gap = toYExclusive - fromY;
     if (gap > 4 || gap > 0 && !isClear({ min: [lx, fromY, lz], max: [lx + 1, toYExclusive, lz + 1] })) return straight;
-    for (const side of [1, -1]) {
-      const bent = traceApproach(anchor, length, beforeTurn, side);
-      if (bent.route.length === length) {
-        // Supply the supported step from the native turn to the original portal.
+    let fallback;
+    for (let sideLength = length - beforeTurn; sideLength > 0; sideLength--) {
+      for (const side of [1, -1]) {
+        const bent = traceApproach(anchor, length, beforeTurn, side, sideLength);
+        if (bent.route.length !== length) continue;
+        // Supply the supported step between the native lane and the original portal.
         if (gap > 0) bent.fill.unshift({ x: lx, z: lz, fromY, toYExclusive });
-        return bent;
+        const [endX, , endZ] = bent.route.at(-1);
+        if (!inPlot(endX, endZ)) return bent;
+        fallback ??= bent;
       }
     }
-    return straight;
+    return fallback ?? straight;
   }
 
   return (x, z, turns) => {
@@ -141,6 +145,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         !contract.orientations.includes(turns)) return { ok: false, reason: 'plot-contract' };
     const [width, depth] = orientedFootprint(contract, turns);
     const setback = contract.setbacks;
+    const inPlot = (px, pz) => px >= x - setback && px < x + width + setback &&
+      pz >= z - setback && pz < z + depth + setback;
     let highest = -Infinity;
     // The highest natural top inside the rotated clearance rectangle determines
     // the lowest no-cut elevation. Builder still checks every source contact.
@@ -154,11 +160,11 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     }
     const plan = planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
       isClear, surfaceAt,
-      canUseEntrance: anchor => approach(anchor, 1).route.length === 1,
-      canConnectRoad: anchor => approach(anchor, approachLength).route.length === approachLength,
+      canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
+      canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
     });
     if (!plan.ok) return plan;
-    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength));
+    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot));
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
       ...(gradeApproach ? { approachFill: lanes.flatMap(lane => lane.fill) } : {}) } };
   };

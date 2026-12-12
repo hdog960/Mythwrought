@@ -96,7 +96,7 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
     'Use --snow-roof-scout for a read-only Snow roof and glazing survey or --snow-plot-scout to add exact native clearance and entrances. ' +
     'Use --snow-greenhouse-first to reserve a qualified greenhouse pose before the other Snow plots. ' +
     'Use --snow-foundation-first with --snow-plot-scout to screen original natural support before geometry and entrances. ' +
-    'Use --snow-road-detour to check a single supported turn in the original five-cell approach. ' +
+    'Use --snow-road-detour to check a supported detour in the original five-cell approach. ' +
     'Use --snow-barn-quadrant=se|sw|ne|nw to search a separate terrain corridor for the original barn.');
 const parse = async path => JSON.parse(await readFile(path, 'utf8'));
 const load = path => import(pathToFileURL(resolve(builder, path)));

@@ -42,7 +42,9 @@ const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--a
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
-const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || process.argv.includes('--alpha-extended-creation');
+const alphaRootSnowServices = process.argv.includes('--alpha-v52-snow-services');
+const alphaExtendedCreation = alphaExtendedVillageServices || alphaExtendedSnowServices || alphaRootSnowServices ||
+  process.argv.includes('--alpha-extended-creation');
 const alphaGeneratedSeedPlots = process.argv.includes('--alpha-generated-seed-plots');
 const alphaGeneratedTimber = process.argv.includes('--alpha-generated-verdant-timber');
 const alphaGeneratedStone = process.argv.includes('--alpha-generated-verdant-stone');
@@ -1000,14 +1002,18 @@ async function verifySporeWorldVillage(seed, generator, dungeon) {
     '../docs/developer-checkpoints/evidence/2026-12-11/v491-v52-desert-village-stage.json.gz', import.meta.url));
   const { paved } = JSON.parse(gunzipSync(archive));
   const { stage } = openVillagePlacementStage(paved, identity);
-  const village = await readGeneratedVillage(identity);
-  assert.deepEqual(village.bytes, stage.staged);
+  const snow = await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v503-v52-snow-village-stage.json.gz', import.meta.url));
+  const snowScope = { seed, generator, site: `civ:surface-v1:${seed}:-8:-5` };
+  const { stage: final } = openVillagePlacementStage(JSON.parse(gunzipSync(snow)).paved, snowScope);
+  const village = await readGeneratedVillage(identity, true);
+  assert.deepEqual(village.bytes, final.staged);
   assert.deepEqual(village.receipts.scope, identity);
   assert.deepEqual([village.receipts.placement.revision, village.receipts.paving.revision], [1, 2]);
   const pavingCell = stage.road[0].at;
   assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), pavingCell), 71);
   const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
-  const services = await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  const services = await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph, includePack3: true });
   return { site: identity.site, plots: stage.plots.length, pavingCells: stage.road.length,
     placementRevision: village.receipts.placement.revision, pavingRevision: village.receipts.paving.revision, services };
 }
@@ -1691,8 +1697,9 @@ async function verifyAlphaExtendedCreation(appUrl) {
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
-  const seed = 27070, generator = WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
-  const occupied = [180, -743, 19, -88, 27051, GENERATED_AETHERWILDS_GATEWAY_SEED];
+  const seed = alphaRootSnowServices ? GENERATED_AETHERWILDS_GATEWAY_SEED : 27070;
+  const generator = alphaRootSnowServices ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR : WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const occupied = [180, -743, 19, -88, 27051, alphaRootSnowServices ? 27070 : GENERATED_AETHERWILDS_GATEWAY_SEED];
   const confirm = [];
   page.on('dialog', dialog => { confirm.push(dialog.message()); return dialog.accept(); });
   await page.addInitScript(useFreshSeed, [27051, seed]);
@@ -1712,18 +1719,20 @@ async function verifyAlphaExtendedCreation(appUrl) {
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   const source = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
   const dungeon = await source(), fresh = await save(seed);
-  assert.equal(dungeon.graph, 'fd1:0701de8335bcb132');
-  assert.deepEqual(dungeon.socket, [771, -149, 124]);
+  assert.equal(dungeon.graph, alphaRootSnowServices ? 'fd1:f264a80017c0f541' : 'fd1:0701de8335bcb132');
+  assert.deepEqual(dungeon.socket, alphaRootSnowServices ? [496, -158, 127] : [771, -149, 124]);
   assert.ok(fresh.every(Boolean));
   for (const reserved of occupied) assert.deepEqual(await save(reserved), [null, null]);
-  const villageScope = { site: 'civ:surface-v1:27070:-2:-3', seed, generator };
+  const villageScope = { site: alphaRootSnowServices ? 'civ:surface-v1:27193:0:0' : 'civ:surface-v1:27070:-2:-3', seed, generator };
   const stageArchive = await readFile(new URL(
-    '../docs/developer-checkpoints/evidence/2026-12-11/v468-v48-desert-village-stage.json.gz', import.meta.url));
+    '../docs/developer-checkpoints/evidence/2026-12-11/' + (alphaRootSnowServices ?
+      'v491-v52-desert-village-stage.json.gz' : 'v468-v48-desert-village-stage.json.gz'), import.meta.url));
   const { paved } = JSON.parse(gunzipSync(stageArchive));
   const { stage } = openVillagePlacementStage(paved, villageScope);
-  const snowScope = { site: 'civ:surface-v1:27070:1:-2', seed, generator };
+  const snowScope = { site: alphaRootSnowServices ? 'civ:surface-v1:27193:-8:-5' : 'civ:surface-v1:27070:1:-2', seed, generator };
   const snowArchive = await readFile(new URL(
-    '../docs/developer-checkpoints/evidence/2026-12-11/v470-v48-snow-east-stage.json.gz', import.meta.url));
+    '../docs/developer-checkpoints/evidence/2026-12-11/' + (alphaRootSnowServices ?
+      'v503-v52-snow-village-stage.json.gz' : 'v470-v48-snow-east-stage.json.gz'), import.meta.url));
   const snowRecords = JSON.parse(gunzipSync(snowArchive));
   const snowPlacement = openVillagePlacementStage(snowRecords.placement, snowScope).stage;
   const snowRoad = openVillagePlacementStage(snowRecords.paved, snowScope).stage;
@@ -1742,18 +1751,21 @@ async function verifyAlphaExtendedCreation(appUrl) {
   assert.equal(await block(pavingCell), 71);
   assert.equal(await block(snowPavingCell), 71);
 
-  if (!alphaExtendedVillageServices && !alphaExtendedSnowServices) {
+  if (!alphaExtendedVillageServices && !alphaExtendedSnowServices && !alphaRootSnowServices) {
     startPhase('cold-open the extended world and village offline');
     assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
     await settle(page, seed, generator);
   }
-  startPhase('walk the original geometry connector in the extended world offline');
-  await moveToDungeonStation([646, -149, 124]);
-  await walkToDungeonPoint([651, -149, 124]);
+  if (!alphaRootSnowServices) {
+    startPhase('walk the original geometry connector in the extended world offline');
+    await moveToDungeonStation([646, -149, 124]);
+    await walkToDungeonPoint([651, -149, 124]);
+  }
   const villageServices = alphaExtendedVillageServices ? await verifyGeneratedVillageServices({
     identity: villageScope, village, dungeonSource: source, graph: dungeon.graph, includePack3: true,
   }) : null;
-  const snowServices = alphaExtendedSnowServices ? await verifyGeneratedFrostmug(snowScope, snow.receipts.placement) : null;
+  const snowServices = alphaExtendedSnowServices || alphaRootSnowServices ?
+    await verifyGeneratedFrostmug(snowScope, snow.receipts.placement) : null;
   assert.deepEqual(await source(), dungeon);
   assert.deepEqual(await readGeneratedVillage(villageScope, true), village);
   assert.deepEqual(await readGeneratedVillage(snowScope, true), snow);
@@ -1770,7 +1782,8 @@ async function verifyAlphaExtendedCreation(appUrl) {
       receiptRevisions: [1, 2], exactOfflineColdReopen: true },
     ...(villageServices ? { villageServices } : {}),
     ...(snowServices ? { snowServices } : {}),
-    exactOfflineColdReopen: true, fiveHistoricalSavesExact: true, nativeConnectorWalk: true, startupTimings }, null, 2));
+    exactOfflineColdReopen: true, fiveHistoricalSavesExact: true,
+    ...(!alphaRootSnowServices ? { nativeConnectorWalk: true } : {}), startupTimings }, null, 2));
   await context.close();
 }
 

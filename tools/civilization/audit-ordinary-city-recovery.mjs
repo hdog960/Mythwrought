@@ -7,6 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { desertCityWorkdayMovement } from '../../src/civilization/desert-city-resident.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { saffroncupCommute } from '../../src/civilization/saffroncup-city-commute.mjs';
+import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR } from '../../src/environment-ground.mjs';
 import { readReviewedSnowFixtureOverlays } from './native-hearth-overlay.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
@@ -70,6 +71,8 @@ const readTransitions = async page => {
 };
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
+const detourApproach = scope.site === 'civ:surface-v1:27193:-8:-5' &&
+  scope.generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
 const initial = openVillagePlacementStage(placement, scope).stage;
 const road = openVillagePlacementStage(paved, scope).stage;
 assert.ok(initial && road?.road);
@@ -95,7 +98,7 @@ if (stockReviewedRegion) {
   assert.equal(reviewed.pavedStageSha256, sha(paved));
   reviewPins = { expectedBuilderHead: reviewed.builderHead, expectedIndexSha256: sha(index), expectedIndexBytes: index.length,
     expectedApprovalSha256: sha(approval), expectedApprovalBytes: approval.length, expectedScope: scope };
-  if (scope.site === 'civ:surface-v1:180:-3:0' || scope.site === 'civ:surface-v1:27070:1:-2') {
+  if (scope.site === 'civ:surface-v1:180:-3:0' || scope.site === 'civ:surface-v1:27070:1:-2' || detourApproach) {
     fixtureOverlays = await readReviewedSnowFixtureOverlays(process.env.MYTHWROUGHT_BUILDER_CHECKOUT, packageRoot, initial.plots);
   }
 }
@@ -127,7 +130,7 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: stock ? ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] : [] });
   const url = 'http://127.0.0.1:' + server.address().port;
-  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockLiveCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
+  const rehearsal = async (page, phase, predecessor) => page.evaluate(async ({ phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockLiveCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, detourApproach, verifyAbsentReceipt, patrolEdit, editedCobbles }) => {
     const [placementOwner, placementStage, service, saveRepair, transaction, runtime, seeds, roster, inventory, terrain, mountain] = await Promise.all([
       import('/src/civilization/placement-owner.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-save-repair.mjs'),
@@ -394,7 +397,7 @@ try {
             const hearth = entry.canonicalId.startsWith('r1:');
             return { centers: [[x + Math.floor((turns % 2 ? depth : width) / 2), y,
               z + Math.floor((turns % 2 ? width : depth) / 2)]], radius: 2, stride: 2,
-              supportApproach: hearth, tradeApproach: !hearth };
+              supportApproach: hearth, tradeApproach: !hearth, detourApproach };
           },
           verifyPlot(entry, { plan }) {
             const expected = poses.get(entry.canonicalId);
@@ -751,7 +754,7 @@ try {
       nativeBaseCharacters: stage(paved).staged.base.reduce((total, raw) => total + raw.length, 0),
       compactBaseRecords: savedBase.filter(raw => raw.startsWith('mythwrought-terrain-runs-v1:')).length,
       storedBaseCharacters: savedBase.reduce((total, raw) => total + raw.length, 0) };
-  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockLiveCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
+  }, { phase, predecessor, scope, entries, placement, paved, combined, stock, cohortTransaction, pavingTransaction, pairedTransaction, stockPaired, stockPairedTorn, stockReviewedRegion, stockCommerce, stockLiveCommerce, stockHandcraft, stockPayout, stockCounterReturn, stockCounterEconomy, publicanReturnEntry, publicanRouteBlock, economyScale, reviewPins, fixtureOverlays, detourApproach, verifyAbsentReceipt, patrolEdit: patrolEdit || publicanRouteEdit, editedCobbles });
   let quota = {};
   if (!combined) {
     const rawContext = await browser.newContext();

@@ -33,6 +33,7 @@ function snapshot(mob) {
     velocity: Object.freeze([...mob.velocity]), yaw: mob.yaw, state: mob.state,
     health: mob.health, grounded: mob.grounded, origin: mob.origin,
     homeChunk: mob.homeChunk, important: mob.important, juvenile: mob.juvenile, motionMode: mob.motionMode,
+    ...(mob.scaledJuvenile === true ? { scaledJuvenile: true } : {}),
     ...(mob.encounter === true ? { encounter: true } : {}),
   });
 }

@@ -49,6 +49,12 @@ const releases = new Map([
     reviewed: 'v470-v48-snow-east-reviewed-catalog.json', transport: 'v470-v48-snow-east-approval-transport.json',
     stock: 'v470-v48-snow-east-stock-reviewed.json', stage: '2026-12-11/v470-v48-snow-east-stage.json.gz',
   }],
+  ['--v52-snow', {
+    directory: 'seed27193-v52-snow', date: '2026-12-11', sharedGeometry: 'seed180-snow', snowFixtures: true,
+    detourApproach: true,
+    reviewed: 'v505-v52-snow-reviewed-catalog.json', transport: 'v505-v52-snow-approval-transport.json',
+    stock: 'v505-v52-snow-stock-reviewed.json', stage: '2026-12-11/v503-v52-snow-village-stage.json.gz',
+  }],
   ['--town', {
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
@@ -161,6 +167,7 @@ if (mode === '--town' || mode === '--duneflute') {
   metadata.doorOverlays = { [original.id]: doors };
 }
 if (release.snowFixtures) metadata.fixtureOverlays = await readReviewedSnowFixtureOverlays(builder, geometry, selection);
+if (release.detourApproach) metadata.detourApproach = true;
 const geometryFiles = await Promise.all(records.map(async record => {
   assert.match(record.version, /^[a-f0-9]{64}$/);
   const name = record.version + '.json';
