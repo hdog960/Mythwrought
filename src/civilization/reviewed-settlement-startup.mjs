@@ -10,17 +10,26 @@ import { reviewedSettlementReservationKey, villagePlacementWitnessKey, withVilla
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
 import { matchesVillagePlacementPlans, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
+import { settlementClassAtRegion } from './site-discovery.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { reviewedAuthoredReservationValue } from './reviewed-authored-source.mjs';
 import { inspectCombinedVillagePlacement, readCombinedVillagePlacementReceipt, recoverCombinedVillagePlacement, recoverReviewedVillagePlacement } from './service-placement.mjs';
 
+// The seed-180 archives are the exact reviewed v45 drafts, from the unchanged
+// predecessor save at each site. Requalify these pairs after relevant terrain,
+// material, survey or navigation changes.
 const reviewedSettlements = new Map([
   [180, [
-    { directory: 'seed180-snow', read: () => import('../../assets/civilization/seed180-snow/review.mjs') },
-    { directory: 'seed180-mountain', read: () => import('../../assets/civilization/seed180-mountain/review.mjs') },
-    { directory: 'seed180-larkhollow', read: () => import('../../assets/civilization/seed180-larkhollow/review.mjs') },
-    { directory: 'seed180-brookmere', read: () => import('../../assets/civilization/seed180-brookmere/review.mjs') },
-    { directory: 'seed180-duneflute', read: () => import('../../assets/civilization/seed180-duneflute/review.mjs') },
+    { directory: 'seed180-snow', stageArchive: 'v397-snow.stage.json',
+      read: () => import('../../assets/civilization/seed180-snow/review.mjs') },
+    { directory: 'seed180-mountain', stageArchive: 'v401-mountain-after-snow.stage.json',
+      read: () => import('../../assets/civilization/seed180-mountain/review.mjs') },
+    { directory: 'seed180-larkhollow', stageArchive: 'v408-larkhollow-after-snow-mountain.stage.json',
+      read: () => import('../../assets/civilization/seed180-larkhollow/review.mjs') },
+    { directory: 'seed180-brookmere', stageArchive: 'v410-brookmere-after-larkhollow.stage.json',
+      read: () => import('../../assets/civilization/seed180-brookmere/review.mjs') },
+    { directory: 'seed180-duneflute', stageArchive: 'v412-duneflute-after-brookmere.stage.json',
+      read: () => import('../../assets/civilization/seed180-duneflute/review.mjs') },
   ]],
   [42, [{ directory: 'seed42', read: () => import('../../assets/civilization/seed42/review.mjs') }]],
   [-88, [{ directory: 'negative88-temperate', read: () => import('../../assets/civilization/negative88-temperate/review.mjs') }]],
@@ -151,7 +160,10 @@ async function openReview(catalog, seed, generator) {
   const payloadDirectory = catalog.payloadDirectory ?
     new URL('../../assets/civilization/' + catalog.payloadDirectory + '/', import.meta.url) : directory;
   const { review } = await catalog.read();
-  return review?.scope.seed === seed && review.scope.generator === generator ? { directory, payloadDirectory, review } : null;
+  const stageArchive = catalog.stageArchive ?
+    new URL('../../docs/developer-checkpoints/evidence/2026-12-10/' + catalog.stageArchive, import.meta.url) : null;
+  return review?.scope.seed === seed && review.scope.generator === generator ?
+    { directory, payloadDirectory, stageArchive, review } : null;
 }
 
 async function matchesReviewedSave(storage, seed, review) {
@@ -246,7 +258,7 @@ export async function placeNewReviewedSettlement({ storage, indexedDB, seed, gen
 }
 
 async function placeReviewedRegion(host) {
-  const { storage, native, indexedDB, seed, generator, current, directory, payloadDirectory, review } = host;
+  const { storage, native, indexedDB, seed, generator, current, directory, payloadDirectory, stageArchive, review } = host;
   const state = await inspectCombinedVillagePlacement({ indexedDB, identity: review.scope, isCurrent: current });
   if (!state.ok || state.state !== 'empty') return state;
   if (!current() || native.getItem(villagePlacementWitnessKey(seed)) !== null || !await matchesReviewedSave(native, seed, review))
@@ -268,6 +280,12 @@ async function placeReviewedRegion(host) {
     return placeReviewedDistrict(host, reviewed);
 
   const [, , , regionX, regionZ] = review.scope.site.split(':').map(Number);
+  if (stageArchive) {
+    const original = await readReviewedStageArchive(stageArchive, reviewed, review);
+    if (!current()) return { ok: false, state: 'selection-changed' };
+    if (original) return commitReviewedPair(host, reviewed, original, settlementClassAtRegion(seed, regionX, regionZ));
+    console.warn('Reviewed settlement archive could not be verified. Rebuilding ' + review.scope.site + ' from its original sources.');
+  }
   const poses = new Map(review.selection.map(plot => [plot.canonicalId, plot]));
   const { district } = review;
   const supportedApproaches = review.supportedApproaches && new Set(review.supportedApproaches);
@@ -300,20 +318,38 @@ async function placeReviewedRegion(host) {
   return prepared.place();
 }
 
+async function readReviewedStageArchive(url, reviewed, { scope, selection }) {
+  try {
+    const response = await fetchCompressedSource(url);
+    if (!response.ok) return null;
+    const { placement: record, paved: pavingRecord } = await response.json();
+    if (!await matchesReviewedSettlementDraft(reviewed, { scope, record, roadRecord: pavingRecord }) ||
+        !matchesVillagePlacementPlans(record, scope, selection)) return null;
+    return { record, pavingRecord };
+  } catch {
+    return null;
+  }
+}
+
 async function placeReviewedDistrict(host, reviewed) {
-  const { storage, indexedDB, seed, generator, verifyWriteAuthority, directory, review } = host;
-  const { scope, selection } = review;
+  const { directory, review: { scope, selection } } = host;
   const readStage = async name => {
     const response = await fetchCompressedSource(new URL(name + '.json', directory));
     return response.ok ? response.text() : null;
   };
   const [record, pavingRecord] = await Promise.all([readStage('placement'), readStage('paving')]);
+  if (!matchesVillagePlacementPlans(record, scope, selection) ||
+      !await matchesReviewedSettlementDraft(reviewed, { scope, record, roadRecord: pavingRecord }))
+    return { ok: false, state: 'unverified-reviewed-district' };
+  return commitReviewedPair(host, reviewed, { record, pavingRecord }, 'town');
+}
+
+async function commitReviewedPair(host, reviewed, { record, pavingRecord }, settlement) {
+  const { storage, indexedDB, seed, generator, verifyWriteAuthority, review: { scope, selection } } = host;
   const approved = ({ scope, record, pavingRecord }) =>
     matchesReviewedSettlementDraft(reviewed, { scope, record, roadRecord: pavingRecord });
-  if (!matchesVillagePlacementPlans(record, scope, selection) || !await approved({ scope, record, pavingRecord }))
-    return { ok: false, state: 'unverified-reviewed-district' };
   for (const { canonicalId, sourceVersion } of selection) {
-    if (!await reviewed.catalog.loadBlueprint(canonicalId, { settlement: 'town', version: sourceVersion }))
+    if (!await reviewed.catalog.loadBlueprint(canonicalId, { settlement, version: sourceVersion }))
       return { ok: false, state: 'unverified-reviewed-district-source' };
   }
   const authority = identity => identity.site === scope.site && verifyWriteAuthority(identity);

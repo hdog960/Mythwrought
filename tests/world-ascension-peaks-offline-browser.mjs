@@ -12,7 +12,7 @@ import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATO
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
   WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../src/environment-ground.mjs';
-import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { V8_ACTIVE_KEY, V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
@@ -98,6 +98,10 @@ const alphaPreview = alphaReviewedStonebridle || alphaReviewedV55Snow || alphaRe
   process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
+const singleReviewedStartup = process.argv.includes('--single-reviewed-startup');
+const reviewedStageFallback = process.argv.includes('--reviewed-stage-fallback');
+assert.ok(!singleReviewedStartup || alphaPreview && !concurrentFirstLaunch);
+assert.ok(!reviewedStageFallback || singleReviewedStartup);
 const createdSeed = alphaPreview ? -743 : peaksSeed;
 const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
@@ -667,17 +671,20 @@ async function walkSecondGallery(page, readCell, reload) {
   return { stairJunction, elbow, threshold, wall, support, nativeMine: true, exactColdRecovery: true };
 }
 
-async function verifyConcurrentFirstLaunch(appUrl) {
+async function verifyFirstLaunch(appUrl) {
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   const primary = await context.newPage();
-  const competing = await context.newPage();
+  const competing = concurrentFirstLaunch ? await context.newPage() : null;
+  const tabs = competing ? [primary, competing] : [primary];
+  const archiveWarnings = [];
   page = primary;
-  for (const tab of [primary, competing]) {
+  for (const tab of tabs) {
     tab.on('pageerror', error => errors.push(error.message));
     if (alphaPreview) tab.on('console', message => {
       if (message.text().startsWith('Alpha startup: ')) console.error(message.text());
+      if (message.text().startsWith('Reviewed settlement archive could not be verified.')) archiveWarnings.push(message.text());
     });
-    await tab.addInitScript(includeProgress => {
+    await tab.addInitScript(({ includeProgress, keys }) => {
       const stages = [];
       window.observedSettlementStages = stages;
       new MutationObserver(() => {
@@ -687,14 +694,24 @@ async function verifyConcurrentFirstLaunch(appUrl) {
           if (includeProgress) console.info('Alpha startup: ' + stage);
         }
         const status = document.querySelector('#status')?.textContent;
-        if (status?.startsWith('SAVE PROTECTION:') && status !== window.startupSaveProtection)
+        if (status?.startsWith('SAVE PROTECTION:') && status !== window.startupSaveProtection) {
           window.startupSaveProtection = status;
+          window.startupSaveProtectionSelection = Object.fromEntries(keys.map(key => [key, localStorage.getItem(key)]));
+        }
       }).observe(document, { subtree: true, childList: true });
-    }, alphaPreview);
+    }, { includeProgress: alphaPreview, keys: [SELECTED_SEED_KEY, V8_STORAGE_PREFIX + SELECTED_SEED_KEY, V8_ACTIVE_KEY] });
   }
+  if (reviewedStageFallback) await primary.addInitScript(() => {
+    const fetchOriginal = globalThis.fetch;
+    globalThis.fetch = async (resource, options) => {
+      if (!String(resource).endsWith('/v397-snow.stage.json.gz')) return fetchOriginal(resource, options);
+      window.malformedReviewedArchive = true;
+      return new Response(new Uint8Array([1, 2, 3]));
+    };
+  });
   await primary.addInitScript(useFreshSeed, [peaksSeed]);
-  await competing.addInitScript(useFreshSeed, [-743]);
-  await primary.addInitScript(() => {
+  await competing?.addInitScript(useFreshSeed, [-743]);
+  if (competing) await primary.addInitScript(() => {
     const enumerate = indexedDB.databases.bind(indexedDB);
     const initialAudit = new Promise(resolve => { window.releaseInitialAudit = resolve; });
     indexedDB.databases = async () => {
@@ -703,22 +720,25 @@ async function verifyConcurrentFirstLaunch(appUrl) {
       return enumerate();
     };
   });
-  await competing.addInitScript(() => {
+  await competing?.addInitScript(() => {
     const request = navigator.locks.request.bind(navigator.locks);
     navigator.locks.request = (name, ...args) => {
       if (name === 'mythwrought-v8-first-launch-v1') window.initialSelectionQueued = true;
       return request(name, ...args);
     };
   });
+  let started;
   await primary.goto(appUrl, { waitUntil: 'domcontentloaded' });
-  await primary.waitForFunction(() => window.initialAuditWaiting === true);
-  await competing.goto(appUrl, { waitUntil: 'domcontentloaded' });
-  await competing.waitForFunction(() => window.initialSelectionQueued === true);
-  assert.equal(await primary.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), null);
-  const started = performance.now();
-  await primary.evaluate(() => window.releaseInitialAudit());
+  if (competing) {
+    await primary.waitForFunction(() => window.initialAuditWaiting === true);
+    await competing.goto(appUrl, { waitUntil: 'domcontentloaded' });
+    await competing.waitForFunction(() => window.initialSelectionQueued === true);
+    assert.equal(await primary.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), null);
+    started = performance.now();
+    await primary.evaluate(() => window.releaseInitialAudit());
+  } else started = performance.now();
   try {
-    await Promise.all([primary, competing].map(async tab => {
+    await Promise.all(tabs.map(async tab => {
       await tab.waitForFunction(() => {
         const writer = document.querySelector('#scene')?.dataset.mobWriter;
         const notice = document.querySelector('#notice')?.textContent;
@@ -730,20 +750,23 @@ async function verifyConcurrentFirstLaunch(appUrl) {
       assert.equal(await tab.evaluate(() => window.startupSaveProtection), undefined);
     }));
   } catch (error) {
-    const states = await Promise.all([primary, competing].map(tab => tab.evaluate(() => ({
+    const states = await Promise.all(tabs.map(tab => tab.evaluate(() => ({
       profile: window.__mythwroughtTest?.fourBiomeProfile(), writer: document.querySelector('#scene')?.dataset.mobWriter,
       notice: document.querySelector('#notice')?.textContent,
-      saveProtection: window.startupSaveProtection, preparation: window.observedSettlementStages,
+      saveProtection: window.startupSaveProtection, selection: window.startupSaveProtectionSelection,
+      preparation: window.observedSettlementStages,
     }))));
-    throw Error('Concurrent game startup state ' + JSON.stringify(states), { cause: error });
+    throw Error('Game startup state ' + JSON.stringify(states), { cause: error });
   }
-  const profiles = await Promise.all([primary, competing].map(tab =>
+  if (singleReviewedStartup) await settle(primary, peaksSeed, createdGenerator);
+  const startupMs = Math.round(performance.now() - started);
+  const profiles = await Promise.all(tabs.map(tab =>
     tab.evaluate(() => window.__mythwroughtTest.fourBiomeProfile())));
   assert.deepEqual(profiles.map(({ seed, generator }) => ({ seed, generator })),
-    Array.from({ length: 2 }, () => ({ seed: peaksSeed, generator: createdGenerator })));
-  const writers = await Promise.all([primary, competing].map(tab => tab.locator('#scene').getAttribute('data-mob-writer')));
-  assert.deepEqual(writers.toSorted(), ['active', 'busy']);
-  assert.deepEqual(await competing.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(-743)), [null, null]);
+    Array.from({ length: tabs.length }, () => ({ seed: peaksSeed, generator: createdGenerator })));
+  const writers = await Promise.all(tabs.map(tab => tab.locator('#scene').getAttribute('data-mob-writer')));
+  assert.deepEqual(writers.toSorted(), competing ? ['active', 'busy'] : ['active']);
+  assert.deepEqual(await (competing ?? primary).evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(-743)), [null, null]);
   const initial = await save(peaksSeed);
   const initialTerrain = JSON.parse(expandTerrainStorage(initial[0]));
   let reviewedSettlement;
@@ -772,16 +795,18 @@ async function verifyConcurrentFirstLaunch(appUrl) {
       digest: '7098025faf47683d9713fbd410cdc50f6a358d533285ec1ca930b610ebce5272',
       buildings: 36, receiptRevisions: Array.from({ length: 5 }, () => [1, 2]), reservation: null, witness: null,
     });
-    const stages = await Promise.all([primary, competing].map(tab => tab.evaluate(() => window.observedSettlementStages)));
-    assert.deepEqual(stages.map(entries => entries.length).toSorted(), [0, 5]);
+    const stages = await Promise.all(tabs.map(tab => tab.evaluate(() => window.observedSettlementStages)));
+    assert.deepEqual(stages.map(entries => entries.length).toSorted(), competing ? [0, 5] : [5]);
+    assert.deepEqual(archiveWarnings, reviewedStageFallback ?
+      ['Reviewed settlement archive could not be verified. Rebuilding civ:surface-v1:180:-3:0 from its original sources.'] : []);
+    if (reviewedStageFallback) assert.equal(await primary.evaluate(() => window.malformedReviewedArchive), true);
     settlementPreparingTabs = 1;
   } else assert.deepEqual(initialTerrain, { schema: 1, seed: peaksSeed, edits: [] });
-  assert.equal(await competing.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), String(peaksSeed));
-  const startupMs = Math.round(performance.now() - started);
+  assert.equal(await (competing ?? primary).evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + SELECTED_SEED_KEY), String(peaksSeed));
   if (alphaPreview) {
     await primary.waitForFunction(() => Boolean(navigator.serviceWorker.controller), undefined, { timeout: 120000 });
     await primary.close();
-    await competing.close();
+    await competing?.close();
     await context.setOffline(true);
     page = await context.newPage();
     page.on('pageerror', error => errors.push(error.message));
@@ -793,10 +818,10 @@ async function verifyConcurrentFirstLaunch(appUrl) {
   }
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), generator: createdGenerator,
-    simultaneousFirstLaunches: 2, selectedSeed: peaksSeed, competingSeedUnclaimed: true, writers, startupMs,
+    simultaneousFirstLaunches: tabs.length, selectedSeed: peaksSeed, competingSeedUnclaimed: true, writers, startupMs,
     exactInitialSave: alphaPreview ? undefined : initialTerrain,
     initialTerrainEdits: alphaPreview ? initialTerrain.edits.length : undefined,
-    reviewedSettlement, settlementPreparingTabs, coldOfflineSaveExact, firstLaunchErrors: errors }, null, 2));
+    reviewedSettlement, settlementPreparingTabs, coldOfflineSaveExact, archiveWarnings, firstLaunchErrors: errors }, null, 2));
   await context.close();
 }
 
@@ -3153,9 +3178,9 @@ try {
   else if (alphaDrownedMonarch) await verifyGeneratedDrownedMonarch(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);
   else if (alphaReviewedCreation) await verifyAlphaReviewedCreation(appUrl);
-  else if (concurrentFirstLaunch) {
-    startPhase('concurrent first launch selection');
-    await verifyConcurrentFirstLaunch(appUrl);
+  else if (concurrentFirstLaunch || singleReviewedStartup) {
+    startPhase(concurrentFirstLaunch ? 'concurrent first launch selection' : 'single reviewed first launch');
+    await verifyFirstLaunch(appUrl);
   } else await verifyWorldCreationAndRoute(appUrl);
 } catch (error) {
   const state = await page?.evaluate(() => {

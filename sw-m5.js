@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-brassfan-reception-rc1';
-const ASSET_RELEASE='20261212-brassfan-reception-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-settlement-startup-rc1';
+const ASSET_RELEASE='20261212-reviewed-settlement-startup-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -435,6 +435,11 @@ const SOURCE_ASSETS=[
   "./src/civilization/reviewed-authored-source.mjs",
   "./src/civilization/reviewed-authored-startup.mjs",
   "./src/civilization/reviewed-authored-terrain.mjs",
+  "./docs/developer-checkpoints/evidence/2026-12-10/v397-snow.stage.json.gz",
+  "./docs/developer-checkpoints/evidence/2026-12-10/v401-mountain-after-snow.stage.json.gz",
+  "./docs/developer-checkpoints/evidence/2026-12-10/v408-larkhollow-after-snow-mountain.stage.json.gz",
+  "./docs/developer-checkpoints/evidence/2026-12-10/v410-brookmere-after-larkhollow.stage.json.gz",
+  "./docs/developer-checkpoints/evidence/2026-12-10/v412-duneflute-after-brookmere.stage.json.gz",
   "./assets/civilization/negative88-authored/desert.stage.json.gz",
   "./assets/civilization/negative88-authored/temperate.stage.json.gz",
   "./assets/civilization/negative88-authored/terrain-runs.json.gz",
