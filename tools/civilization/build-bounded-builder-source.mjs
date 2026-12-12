@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, open, readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -17,7 +18,7 @@ assert.ok(builder && directory && !extra.length && (cohortPath || fullCatalog ? 
   producerExport && /^src\/building-pool\/[a-z0-9-]+\/[a-z0-9-]+\.mjs$/.test(producerPath)),
   'Pass detached Builder and a producer path and export, --cohort=REPORT, or --catalog, followed by an output directory. Add --resume to reuse verified files.');
 const sha256 = value => createHash('sha256').update(value).digest('hex');
-const { builderHead, builderTree, git, inherited, createBuildingCatalog, ledger, sources, eager } =
+const { builderHead, builderTree, inherited, createBuildingCatalog, ledger, sources, eager } =
   await openPinnedBuilderSources(builder);
 const cohortBytes = cohortPath ? await readFile(cohortPath) : null;
 const cohort = cohortBytes ? JSON.parse(cohortBytes) : null;
@@ -38,10 +39,18 @@ if (cohort) {
 }
 effective.sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'));
 assert.ok(effective.length, 'The effective catalog has no such geometry source');
-const sourceBlobs = new Map();
+const sourcePaths = [...new Set(effective.map(({ sourcePath }) => sourcePath))];
+const treeObjects = execFileSync('git', ['cat-file', '--batch-check=%(objectname) %(objecttype)'], {
+  cwd: builder, encoding: 'utf8', input: sourcePaths.map(path => `${builderHead}:${path}`).join('\n') + '\n',
+}).trim().split(/\r?\n/);
+assert.equal(treeObjects.length, sourcePaths.length);
+const sourceBlobs = new Map(sourcePaths.map((path, index) => {
+  const object = /^([0-9a-f]{40}) blob$/.exec(treeObjects[index]);
+  assert.ok(object, 'The pinned Builder tree has no producer blob at ' + path);
+  return [path, object[1]];
+}));
 for (const { sourcePath, sourceBlob } of effective) {
-  if (!sourceBlobs.has(sourcePath)) sourceBlobs.set(sourcePath, git('rev-parse', builderHead + ':' + sourcePath));
-  assert.equal(sourceBlob, sourceBlobs.get(sourcePath));
+  assert.equal(sourceBlob, sourceBlobs.get(sourcePath), sourcePath);
 }
 
 async function readExisting(name) {
