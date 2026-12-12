@@ -49,7 +49,8 @@ function findSite(sites,place,launches,allowSite){
 
 // Pass the original world before installation of this provider (native terrain,
 // canonical liquid state, no player edits). The selected layout is seed-derived.
-export function openSurveyedCelestialFrontierSource(seed,natural,allowSite=()=>true){
+export function openSurveyedCelestialFrontierSource(seed,natural,options={}){
+  const {allowSite=()=>true,windcutHollow=false}=typeof options==='function'?{allowSite:options}:options;
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
   const gatePlan=findSite(windcutSites,point=>placeWindcutGate(inherited,[point]),
     site=>[surveyLaunch(natural,windcutVent(site),false)],allowSite);
@@ -57,5 +58,5 @@ export function openSurveyedCelestialFrontierSource(seed,natural,allowSite=()=>t
   const ravinePlan=findSite(gleamstepSites,point=>placeGleamstepRavine(inherited,gate,[point]),
     site=>[-1,1].map(side=>surveyLaunch(natural,gleamstepVent(site,side),true)),allowSite);
   const ravine=ravinePlan&&Object.freeze({...ravinePlan.site,launches:Object.freeze(ravinePlan.supports)});
-  return openCelestialFrontierSource(seed,{rushes:true,surveyedSites:{gate,ravine}});
+  return openCelestialFrontierSource(seed,{rushes:true,surveyedSites:{gate,ravine},windcutHollow});
 }

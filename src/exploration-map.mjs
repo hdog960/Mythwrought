@@ -14,7 +14,7 @@ import {createPhysicalNavigationReader,observePhysicalNavigationSurface,flightDi
 import {MOUNTAIN_V8_MATERIAL,mountainV8Material} from './manual-biomes/mountain-v8-materials.mjs';
 import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-height.mjs';
-import {observeWindcutGate} from './veilreach-expansion/windcut-gate.mjs';
+import {observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
 
@@ -461,15 +461,15 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const world=getWorld(),player=getPlayer();
       const gate=observeWindcutGate(world,player,residentAt);
       const ravine=gate?null:observeGleamstepRavine(world,player,residentAt);
-      const updraft=gate||ravine?null:observeFrontierUpdraft(world,player,residentAt);
-      const point=gate??ravine??updraft?.point;
-      if(!point)return false;
+      const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
+        observeWindcutHollow(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
+      if(!observation)return false;
       syncSeed();
-      const id=gate?'windcut-gate':ravine?'gleamstep-ravine':updraft.id;
+      const {id,point}=observation;
       if(catalog.visible().some(marker=>marker.id===id))return true;
       const [x,y,z]=point;
       if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||
-        !catalog.observeLandmark({id,kind:'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
+        !catalog.observeLandmark({id,kind:id==='windcut-hollow'?'cave':'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
       needsPaint=true;
       return flushAll();
     },

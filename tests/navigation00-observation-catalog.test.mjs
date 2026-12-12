@@ -180,3 +180,18 @@ test('quota refusal preserves the previous verified observation record and retri
  assert.equal(c.flush(),false);assert.equal(storage.getItem(c.key),prior);assert.equal(c.ink(1,0),'#123456');assert.ok(c.warning.includes('QuotaExceededError'));
  reject=false;assert.ok(c.flush());const next=createObservationCatalog({seed:1,discovery:d,storage});assert.equal(next.tileCount,2);
 });
+
+test('a witnessed Windcut Hollow observation reopens with its cave label',()=>{
+ const seen=discovery(),storage=store(),open=()=>createObservationCatalog({seed:27070,discovery:seen,storage});
+ const catalog=open();
+ const hollow={id:'windcut-hollow',kind:'cave',x:1,y:145,z:1};
+ const older={id:'cave-0-0',kind:'cave',x:1,y:-4,z:1};
+ assert.equal(catalog.observeLandmark(hollow),false);
+ assert.ok(catalog.observeLandmark(older,{witnessed:true}));
+ assert.ok(catalog.observeLandmark(hollow,{witnessed:true}));
+ assert.ok(catalog.flush());
+ assert.deepEqual(open().visible(),[
+  {...older,label:'Observed natural cave passage'},
+  {...hollow,label:'Windcut Hollow'}
+ ]);
+});

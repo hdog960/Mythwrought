@@ -40,6 +40,21 @@ export function windcutGateBlock(gate,x,y,z){
   return bedding%9<3?material.slate:material.gneiss;
 }
 
+
+// A low loop through the east buttress. The two side passages open onto the
+// original natural sill and join behind the arch wall in a vaulted chamber.
+export function windcutHollowBlock(gate,x,y,z){
+  const height=y-gate.floor;
+  const dx=x+.5-gate.x;
+  const dz=z+.5-gate.z;
+  if(height>=1&&height<=7&&dx>=4.5&&dx<=20.5){
+    const centerline=Math.abs(Math.abs(dz)-6.5);
+    const passage=dx<=16.5&&centerline<=1&&height<=4-centerline;
+    const chamber=Math.hypot((dx-15.5)/5.5,dz/9.5);
+    if(passage||chamber<1&&height<=2+Math.floor(5*Math.sqrt(1-chamber)))return BLOCK.AIR;
+  }
+  return windcutGateBlock(gate,x,y,z);
+}
 export function observeWindcutGate(world,player,isResident){
   const gate=(world.base??world).celestialFrontierGate;
   if(!gate||!player.onGround||Math.abs(player.feet-(gate.floor+1))>.025||
@@ -52,4 +67,22 @@ export function observeWindcutGate(world,player,isResident){
       world.edits?.has(key)||world.pack2Cells?.has(key))return null;
   }
   return [gate.x,gate.floor+1,gate.z];
+}
+
+export function observeWindcutHollow(world,player,isResident){
+  const base=world.base??world,gate=base.celestialFrontierGate;
+  if(!gate||base.upperSourceProfile?.sourceVersion!=='celestial-frontier-windcut-hollow-v1'||
+    !player.onGround||Math.abs(player.feet-gate.floor-1)>.025||
+    Math.abs(player.x-gate.x-15.5)>1.4||Math.abs(player.z-gate.z-.5)>2.5)return null;
+
+  const x=Math.floor(player.x),z=Math.floor(player.z),floor=gate.floor;
+  const samples=[[floor,false],[floor+1,true],[floor+8,false]];
+  for(const [y,air] of samples){
+    const cell=[x,y,z],key=worldKey(...cell),native=windcutHollowBlock(gate,...cell);
+    if((native===BLOCK.AIR)!==air||!isResident(...cell)||
+       base.naturalAndLandmarkBlock(...cell)!==native||world.get(...cell)!==native||
+       world.edits?.has(key)||world.pack2Cells?.has(key)||world.pack3Runtime?.get?.(cell)||
+       world.manual14Layer?.get?.(cell)||world.pack5Layer?.cell?.(cell))return null;
+  }
+  return {id:'windcut-hollow',point:[gate.x+15,floor+1,gate.z]};
 }

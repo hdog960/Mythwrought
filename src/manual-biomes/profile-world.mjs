@@ -36,8 +36,10 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
-  isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+  isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
+  isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
 import {extendedDungeonRegions,initialAscensionEntrance,nearbyAscensionEntrance,middleAscensionEntrance}
@@ -160,6 +162,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -403,23 +406,26 @@ export class FourRegionWorld extends VoxelWorld{
         if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
         if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
       }
-      if(identity.generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR){
+      if(isSurveyedFrontierGenerator(identity.generator)){
         // Survey the original terrain before replacing the V2 upper source.
         const natural=Object.freeze({
           get:(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
           getPack2State:(x,y,z)=>this.environmentWaterState(x,y,z)
         });
-        const surveyed=openSurveyedCelestialFrontierSource(seed,natural,site=>this.#clearsPeakTiles(site));
+        const windcutHollow=identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
+        const surveyed=openSurveyedCelestialFrontierSource(seed,natural,
+          {allowSite:site=>this.#clearsPeakTiles(site,windcutHollow),windcutHollow});
         if(!surveyed.gate||!surveyed.ravine)throw new MissingSurveyedFrontierError();
         this.#upperSource=surveyed;
       }
     }
   }
-  #clearsPeakTiles({x,z,radius}){
+  #clearsPeakTiles({x,z,radius},protectLandmarks){
     for(let cx=chunkCoord(x-radius);cx<=chunkCoord(x+radius);cx++){
       for(let cz=chunkCoord(z-radius);cz<=chunkCoord(z+radius);cz++){
         for(let section=1;section<=UPPER_SECTION_COUNT;section++){
-          if(this.#ascensionPeaks.occupied(runtimeMeshKey(cx,cz,section)))return false;
+          const key=runtimeMeshKey(cx,cz,section);
+          if(protectLandmarks?this.surfaceApproachUpperOccupied(key):this.#ascensionPeaks.occupied(key))return false;
         }
       }
     }

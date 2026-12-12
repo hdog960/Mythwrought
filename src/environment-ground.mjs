@@ -64,8 +64,11 @@ export const WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR='mythwrought-world-asc
 export const WORLD_ASCENSION_GLEAMSTEP_GENERATOR='mythwrought-world-ascension-v54';
 export const WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR='mythwrought-world-ascension-v55';
 export const WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR='mythwrought-world-ascension-v56';
+export const WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR='mythwrought-world-ascension-v57';
+export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||
+  generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
 export const isGleamstepHarvestGenerator=generator=>generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
-  generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+  isSurveyedFrontierGenerator(generator);
 export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR||
   generator===WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
 export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR||
@@ -74,7 +77,7 @@ export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_
   isGeneratedReliquaryGenerator(generator);
 export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
   generator===WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR||
-  generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||
+  generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||isSurveyedFrontierGenerator(generator)||
   isGeneratedGatewayGenerator(generator);
 export const isGeneratedDungeonGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR||
   isExtendedDungeonGenerator(generator);

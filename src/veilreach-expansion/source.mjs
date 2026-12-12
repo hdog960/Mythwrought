@@ -2,15 +2,15 @@ import {createSkylands,VEILREACH_SOURCE_V2} from '../veilreach/generation.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {runtimeSectionForY} from '../world-height.mjs';
 import {GLEAMSTEP_RUSH_ID} from '../veilreach/flora.mjs';
-import {placeWindcutGate,windcutGateBlock} from './windcut-gate.mjs';
+import {placeWindcutGate,windcutGateBlock,windcutHollowBlock} from './windcut-gate.mjs';
 import {placeGleamstepRavine,gleamstepBlock} from './gleamstep-ravine.mjs';
 
-export function createCelestialFrontierSource(seed,{gleamstep=false,rushes=false,surveyedSites}={}){
+export function createCelestialFrontierSource(seed,{gleamstep=false,rushes=false,surveyedSites,windcutHollow=false}={}){
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
   const gate=surveyedSites?surveyedSites.gate:placeWindcutGate(inherited);
   const ravine=surveyedSites?surveyedSites.ravine:(gleamstep||rushes?placeGleamstepRavine(inherited,gate):null);
   const formations=[];
-  if(gate)formations.push({site:gate,block:windcutGateBlock,minY:gate.floor-22,maxY:gate.floor+27});
+  if(gate)formations.push({site:gate,block:surveyedSites&&windcutHollow?windcutHollowBlock:windcutGateBlock,minY:gate.floor-22,maxY:gate.floor+27});
   const ravineBlock=(site,x,y,z)=>gleamstepBlock(site,x,y,z,rushes||surveyedSites?seed:undefined);
   if(ravine)formations.push({site:ravine,block:ravineBlock,minY:ravine.floor-20,maxY:ravine.floor+25});
   const masks=new Map();
@@ -54,11 +54,11 @@ export function createCelestialFrontierSource(seed,{gleamstep=false,rushes=false
   });
 }
 
-export function openCelestialFrontierSource(seed,{gleamstep=false,rushes=false,surveyedSites}={}){
-  const version=surveyedSites?4:rushes?3:gleamstep?2:1;
+export function openCelestialFrontierSource(seed,{gleamstep=false,rushes=false,surveyedSites,windcutHollow=false}={}){
+  const version=surveyedSites?(windcutHollow?5:4):rushes?3:gleamstep?2:1;
   const generator='mythwrought-upper-veilreach-frontier-v'+version;
-  const sourceVersion=['celestial-frontier-windcut-v1','celestial-frontier-gleamstep-v1','celestial-frontier-gleamstep-ecology-v1','celestial-frontier-surveyed-approaches-v1'][version-1];
-  const terrain=createCelestialFrontierSource(seed,{gleamstep,rushes,surveyedSites}),registry=createUpperNaturalRegistry();
+  const sourceVersion=['celestial-frontier-windcut-v1','celestial-frontier-gleamstep-v1','celestial-frontier-gleamstep-ecology-v1','celestial-frontier-surveyed-approaches-v1','celestial-frontier-windcut-hollow-v1'][version-1];
+  const terrain=createCelestialFrontierSource(seed,{gleamstep,rushes,surveyedSites,windcutHollow}),registry=createUpperNaturalRegistry();
   registry.register(generator,sourceVersion,profile=>({
     ...profile,
     get:terrain.get,

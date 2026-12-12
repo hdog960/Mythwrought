@@ -6,15 +6,18 @@ import {gleamstepVent,windcutVent} from '../src/veilreach-expansion/windcut-lift
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
+const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
-const seed=surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const hollow=hollowArg!==undefined;
+const seed=hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -22,9 +25,10 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
+const generator=hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+  ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
-const source=surveyed?(()=>{
+const source=surveyed||hollow?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
@@ -46,7 +50,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(surveyed?'=surveyed':ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
+  const launch='?alpha-preview&frontier-qualification'+(hollow?'=hollow':surveyed?'=surveyed':
+    ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
   await menu();
@@ -128,6 +133,66 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(hollow){
+    const {gate}=source,vent=windcutVent(gate),lower=gate.launch;
+    const marker=page.locator('#navLandmarkList option[value="windcut-hollow"]');
+    const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    const turn=yaw=>page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),yaw);
+    const walk=async(axis,target,yaw)=>{
+      const initial=await pose(),sign=Math.sign(target-initial[axis]);
+      await turn(yaw);
+      await page.keyboard.down('w');
+      try{
+        await page.waitForFunction(({axis,target,sign})=>
+          sign*(window.__mythwroughtTest.m5ObservedPose()[axis]-target)>=0,{axis,target,sign},{timeout:120000});
+      }finally{await page.keyboard.up('w');}
+      const ending=await pose();
+      assert.equal(ending.creative,false);
+      assert.ok(Math.abs(ending[axis]-target)<.5,JSON.stringify({axis,target,ending}));
+    };
+    await page.evaluate(({vent,lower})=>{
+      window.__mythwroughtTest.teleportCave(Math.floor(vent.x),lower,Math.floor(vent.z),
+        {offsetZ:vent.z-Math.floor(vent.z)});
+    },{vent,lower});
+    await page.locator('#closeHelp').click();
+    await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+    await page.locator('#jump').tap();
+    await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.012,vent.upper);
+    report.ascended=await pose();
+    console.log('Survival reached the hollow approach by the natural Windcut updraft');
+    await walk('z',gate.z-6.65,0);
+    await walk('x',gate.x+15.35,Math.PI/2);
+    await walk('z',gate.z+.35,0);
+    report.chamber=await pose();
+    assert.ok(report.chamber.onGround&&Math.abs(report.chamber.feet-gate.floor-1)<.035);
+    const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+    await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
+    await page.locator('#miniMapButton').click();
+    assert.equal(await marker.textContent({timeout:10000}),'Windcut Hollow');
+    await page.locator('#closeExploration').click();
+    await walk('z',gate.z+6.35,0);
+    await walk('x',gate.x+.63,-Math.PI/2);
+    await walk('z',vent.z+.16,Math.PI);
+    await page.keyboard.press('Space');
+    await wait(target=>{
+      const p=window.__mythwroughtTest.m5ObservedPose();
+      return p.onGround&&Math.abs(p.feet-target)<.03;
+    },lower);
+    report.returned=await pose();
+    report.stream=await page.locator('#scene').evaluate(e=>Object.fromEntries(
+      ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
+    assert.ok(report.stream.loadedChunks<=25&&report.stream.upperGpuOwners<=8&&report.stream.upperGpuBytes<=7077888);
+    await context.setOffline(true);
+    const response=await page.reload({waitUntil:'domcontentloaded'});
+    assert.ok(response.fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await page.locator('#miniMapButton').click();
+    assert.equal(await marker.textContent({timeout:10000}),'Windcut Hollow');
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.offline=true;
+    report.pass=true;
+    console.log('Stock Survival crossed Windcut Hollow and recovered the discovered chamber offline');
   }else if(surveyed){
     const {gate,ravine}=source;
     const windcut={...windcutVent(gate),lower:gate.launch};
