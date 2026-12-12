@@ -104,6 +104,8 @@ The Garden-Court clinic now exposes a treatment capability pinned to its origina
 
 Apply both patches in a disposable v566 checkout, use a unique local cache release and rebuild the manifest. Set `MW_TEMPERATE_ORIGIN` to the local app server and run `node tests/civ-temperate-town-clinic-rehearsal-browser.mjs` with Playwright and Chromium. The expected result is one 93-to-100 treatment receipt only from the original floor, an unchanged damage cooldown, full-health refusal and byte-identical cold recovery.
 
+Canonical v581 already includes the reviewed healer and librarian. Its incremental patch applies just the verified treatment factory and exposes it alongside the clinic’s existing staffed witness. The patch applies to exact v581 `7c4ece0ddc4d86d6f8b5229b3bd9f0a86d4959b4`, including with the Eastern Saffroncup proposal staged first. The isolated treatment receipt was verified in the v566 rehearsal. The ordinary health owner still needs to call the factory. [v581 receiving patch](v581-garden-court-treatment-runtime.patch) · [v566 treatment verification](v566-civ-garden-court-treatment-rehearsal-offline.json)
+
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)

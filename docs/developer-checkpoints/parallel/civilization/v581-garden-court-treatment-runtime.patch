@@ -1,0 +1,34 @@
+diff --git a/src/civilization/temperate-town-clinic.mjs b/src/civilization/temperate-town-clinic.mjs
+index 49db270d5..45331bfa7 100644
+--- a/src/civilization/temperate-town-clinic.mjs
++++ b/src/civilization/temperate-town-clinic.mjs
+@@ -1,3 +1,4 @@
++import { createPlayerTreatment } from '../age-of-integration/player-health-lifecycle.mjs';
+ import { WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
+ import { BLOCK } from '../voxel.mjs';
+ import { observeGroundedService } from './grounded-service-visit.mjs';
+@@ -61,5 +62,11 @@ export async function openReviewedTemperateTownClinic({ indexedDB, storage, getW
+     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point: patientPoint, floor: BLOCK.WOOD,
+       source: { clinic: canonicalId, sourceVersion, healerId, registrationRevision: healer.registrationRevision, placement: digest } })?.read() ?? null;
+   }
+-  return Object.freeze({ citizen, readTreatment });
++  function createTreatment({ scope: healthScope, actorId, isPresent }) {
++    if (typeof isPresent !== 'function') throw new TypeError('A current patient in the world health owner is required');
++    return createPlayerTreatment({ scope: healthScope, actorId, source: 'civ:garden-court-aid',
++      observe: readTreatment, isPresent });
++  }
++
++  return Object.freeze({ citizen, readTreatment, createTreatment });
+ }
+diff --git a/src/civilization/town-citizens.mjs b/src/civilization/town-citizens.mjs
+index 6c8b25632..bd64b97e0 100644
+--- a/src/civilization/town-citizens.mjs
++++ b/src/civilization/town-citizens.mjs
+@@ -105,6 +105,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
+     },
+     readTemperateLibrary: library?.observe,
+     readTemperateTreatment: clinic?.readTreatment,
++    createTemperateTreatment: clinic?.createTreatment,
+     temperateTownStaff: staff,
+   };
+ }
