@@ -7,7 +7,7 @@ import { extname, resolve, sep } from 'node:path';
 import { desertCityWorkdayMovement } from '../../src/civilization/desert-city-resident.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { saffroncupCommute } from '../../src/civilization/saffroncup-city-commute.mjs';
-import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { readReviewedSnowFixtureOverlays } from './native-hearth-overlay.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
@@ -72,7 +72,7 @@ const readTransitions = async page => {
 const { placement, paved } = JSON.parse(await readFile(stagePath, 'utf8'));
 const scope = villagePlacementStageScope(placement);
 const detourApproach = scope.site === 'civ:surface-v1:27193:-8:-5' &&
-  scope.generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
+  [WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR].includes(scope.generator);
 const initial = openVillagePlacementStage(placement, scope).stage;
 const road = openVillagePlacementStage(paved, scope).stage;
 assert.ok(initial && road?.road);

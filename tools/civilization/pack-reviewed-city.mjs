@@ -61,6 +61,12 @@ const releases = new Map([
     reviewed: 'v505-v52-snow-reviewed-catalog.json', transport: 'v505-v52-snow-approval-transport.json',
     stock: 'v505-v52-snow-stock-reviewed.json', stage: '2026-12-11/v503-v52-snow-village-stage.json.gz',
   }],
+  ['--v55-snow', {
+    directory: 'seed27193-v55-snow', sharedGeometry: 'seed180-snow', snowFixtures: true, detourApproach: true,
+    evidenceDirectory: 'docs/developer-checkpoints/parallel/civilization/',
+    reviewed: 'v55-snow-cohort-27193-reviewed-catalog.json', transport: 'v55-snow-cohort-27193-approval-transport.json',
+    stock: 'v55-snow-cohort-27193-stock-reviewed.json', stage: 'v55-snow-cohort-27193-stage.json.gz',
+  }],
   ['--town', {
     directory: 'seed19-town', reviewed: 'v396-seed19-reviewed-catalog.json', transport: 'v396-seed19-approval-transport.json',
     stock: 'v396-seed19-stock-reviewed-region.json', stage: '2026-12-10/v396-seed19-town.stage.json.gz',
