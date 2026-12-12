@@ -6,8 +6,11 @@ import {review as snow} from '../assets/civilization/seed27193-v55-snow/review.m
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {DEFAULT_ACTIVE_MOBS} from '../src/mobs/engine.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {temperateHealthScope} from '../src/civilization/garden-court-health.mjs';
 
-const verifyServices=process.argv.includes('--services');
+const verifyHealing=process.argv.includes('--healing');
+const verifyServices=verifyHealing||process.argv.includes('--services');
 const verifyResidents=verifyServices||process.argv.includes('--residents');
 const homes=verifyResidents?(await import('../assets/civilization/seed27193-v55-temperate-town/residents.mjs')).temperateTownHomes:[];
 const observed=homes[0];
@@ -18,6 +21,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const context=await browser.newContext({viewport:{width:720,height:360},isMobile:true,hasTouch:true});
 const page=await context.newPage();
+if(verifyHealing)page.setDefaultTimeout(120000);
 const report={scope:review.scope,chromium:browser.version(),errors:[]};
 const history={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const origin=process.env.MW_TEMPERATE_ORIGIN??'http://127.0.0.1:4232/';
@@ -72,6 +76,59 @@ async function saveStaffRole(role){
   await page.locator('#save').tap();
   assert.ok((await readStaffWorkdays())[role],role+' workday was saved at the staffed stance');
   return present;
+}
+
+const readHealth=()=>page.evaluate(({database,table,scope})=>new Promise((resolve,reject)=>{
+  const open=indexedDB.open(database);
+  open.onerror=()=>reject(open.error);
+  open.onsuccess=()=>{
+    const db=open.result,transaction=db.transaction(table);
+    const request=transaction.objectStore(table).get(JSON.stringify([scope.worldId,scope.profileId,scope.generation]));
+    transaction.oncomplete=()=>{db.close();resolve(JSON.parse(request.result));};
+    transaction.onabort=()=>{db.close();reject(transaction.error);};
+  };
+}),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,scope:temperateHealthScope});
+
+async function takeNativeDamage(){
+  await wait(()=>window.__mythwroughtTest.mobStatus().healthAuthority==='canonical');
+  const previous=await readHealth();
+  await arriveAt(staff.library.point);
+  const hostile=await page.evaluate(()=>{
+    const game=window.__mythwroughtTest;
+    game.setOrientation(-Math.PI/2,0);
+    return game.mobAcceptanceFixture('goblin',{freeze:false,preserveCitizens:true});
+  });
+  await wait(()=>{
+    const health=window.__mythwroughtTest.mobStatus().health;
+    return health>0&&health<100;
+  },null,35000);
+  await menu();
+  const harmed=await readHealth();
+  const hit=harmed.receipts.slice(previous.revision).find(row=>row.request.source==='health:event');
+  assert.equal(JSON.parse(hit.request.evidence).source,hostile.entityId);
+  assert.equal(JSON.parse(hit.outcome).healthAfter,93);
+  return {harmed,hit};
+}
+
+async function recoverFromDamage({harmed,hit}){
+  const aid=page.getByRole('button',{name:'Ask Garden-Court Healer for aid'});
+  const [x,y,z]=staff.treatment.point;
+  await arriveAt([x-1,y,z]);
+  assert.equal(await aid.isVisible(),false);
+  await walkLibraryTo(staff.treatment.point);
+  await aid.tap({timeout:65000});
+  await wait(()=>window.__mythwroughtTest.mobStatus().health===100);
+  const healed=await readHealth();
+  const receipts=healed.receipts.filter(row=>row.request.source==='civ:garden-court-aid');
+  assert.equal(receipts.length,1);
+  assert.deepEqual(healed.receipts.slice(0,harmed.revision),harmed.receipts);
+  const result=JSON.parse(receipts[0].outcome);
+  assert.deepEqual([result.kind,result.healthBefore,result.healthAfter],['heal',JSON.parse(harmed.state).health.health,100]);
+  assert.equal(result.cooldownUntilMs,JSON.parse(harmed.state).health.cooldownUntilMs);
+  await aid.tap({timeout:65000});
+  await wait(()=>document.querySelector('#status')?.textContent.includes('already full'));
+  assert.deepEqual(await readHealth(),healed);
+  return {hit:JSON.parse(hit.outcome),receipt:receipts[0],healed,neighborRefused:true,fullHealthRefused:true};
 }
 async function registered(){
   await wait(n=>window.__mythwroughtTest.stockTemperateTownResidents().length===n,homes.length);
@@ -145,7 +202,7 @@ try{
     localStorage.setItem(key,save);
   },history);
   report.stage='install the exact Alpha worker';
-  await page.goto(origin+'?alpha-preview&frontier-qualification=cloudwell-tube');
+  await page.goto(origin+'?alpha-preview&frontier-qualification=cloudwell-tube',{waitUntil:'domcontentloaded',timeout:240000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill('27206');
@@ -185,7 +242,12 @@ try{
     const ids=await wait(()=>window.__mythwroughtTest.stockTemperateTownStaff().length===2&&
       window.__mythwroughtTest.stockTemperateTownStaff().map(row=>row.id),null).then(handle=>handle.jsonValue());
     assert.deepEqual(ids.sort(),Object.values(staff).map(row=>row.id).sort());
-    report.services={library:await saveStaffRole('library'),treatment:await saveStaffRole('treatment')};
+    report.services={library:await saveStaffRole('library')};
+    if(verifyHealing){
+      report.stage='take ordinary hostile damage and receive aid only at the staffed clinic';
+      report.healing=await recoverFromDamage(await takeNativeDamage());
+    }
+    report.services.treatment=await saveStaffRole('treatment');
   }
   if(verifyResidents){
     report.stage='load all nineteen original residents and walk one native home route';
@@ -227,6 +289,12 @@ try{
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await ready();
   assert.deepEqual(await readTown(),sealed);
+  if(verifyHealing){
+    await wait(()=>window.__mythwroughtTest.mobStatus().healthAuthority==='canonical');
+    assert.deepEqual(await readHealth(),report.healing.healed);
+    assert.equal(await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health),100);
+    report.healing.exactColdHealth=true;
+  }
   if(verifyServices){
     assert.deepEqual(await readStaffWorkdays(),report.services.workdays);
     report.services.restored={library:await verifyStaffRole('library',true),treatment:await verifyStaffRole('treatment',true)};

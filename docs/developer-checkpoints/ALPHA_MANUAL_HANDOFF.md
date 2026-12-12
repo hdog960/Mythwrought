@@ -659,3 +659,7 @@ The ordinary world loader now accepts all 24 original authored archipelago profi
 ## v594 Needlewalk spike floor and Wind Register
 
 The original Needlewalk counterweight triggers the shared Dungeon spike-floor behavior. Installed Survival took one seven-point hit, moved to the original safe ledge, and witnessed the mechanism reset. The six Wind Register dial turns accepted the original clue sequence, kept the concealed panel sealed until the explicit open action, and issued one door receipt. The player crossed the opened panel and recovered the seven receipts and the open passage offline. [Native trap](evidence/2026-12-12/v592-needlewalk-trap-native.json) · [Native canonical gate receipts](evidence/2026-12-12/v594-needlewalk-register-native-receipts.json) · [Installed puzzle and trap](evidence/2026-12-12/v594-needlewalk-register-browser.json)
+
+## v590 Garden-Court treatment
+
+Installed Survival took an actual seven-point Goblin hit and recovered the seven missing points through the staffed Garden-Court treatment action. The neighboring cell offered no treatment, and full health issued no second receipt. The health aggregate, healer and librarian workdays, and ordinary save reopened byte-for-byte offline with nineteen original residents and fourteen commissioned buildings. [Original treatment evidence](evidence/2026-12-12/v590-garden-court-authored-treatment.json) · [Integrated treatment and cold restore](evidence/2026-12-12/v590-garden-court-treatment-combined-browser.json)

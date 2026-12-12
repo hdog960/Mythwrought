@@ -108,6 +108,7 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
     },
     readTemperateLibrary: library?.observe,
     readTemperateTreatment: clinic?.readTreatment,
+    createTemperateTreatment: clinic?.createTreatment,
     temperateTownStaff: staff,
   };
 }

@@ -904,6 +904,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const avalancheHospitalHealer=civCitizens.find(citizen=>citizen.id.startsWith('citizen:avalanche-field-hospital:'));
   const connectAvalancheHospital=developmentHost?.connectAvalancheHospital;
   let avalancheHealth=null,mountAvalancheHealth=null;
+  let gardenCourtHealth=null;
   const sunshaleAttendant=civCitizens.find(citizen=>citizen.id.startsWith('citizen:sunshale:'));
   const dunefluteInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:duneflute:'));
   const frostmugInnkeeper=civCitizens.find(citizen=>citizen.id.startsWith('citizen:frostmug:'));
@@ -1055,6 +1056,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobSession=writer.session;
       stockDesertCity=population;
       stockSettlement=settlement;
+      if(settlement?.createTemperateTreatment)void mountGardenCourtHealth(settlement,writer);
       if(population||settlement)restartMobRenderer();
       const merchant=stockTradeVenue();
       if(merchant?.commerce)void mountStockCityInventory(merchant);
@@ -1077,6 +1079,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     mobWriterEpoch++;
     avalancheHealth?.close();
     avalancheHealth=null;
+    gardenCourtHealth?.close();
+    gardenCourtHealth=null;
     mobSession=null;
   }
   function disposeLiveMobSession(){releaseLiveMobSession(true);}
@@ -2127,6 +2131,57 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   const desertCityPublicanCounter=developmentHost?.connectDesertCityPublicanCounter?.(publicanObservation);
   let hospitalControls=null;
+  const gardenCourtControls=document.createElement('div');
+  gardenCourtControls.className='world-context-actions';
+  gardenCourtControls.hidden=true;
+  const gardenCourtAid=document.createElement('button');
+  gardenCourtAid.type='button';
+  gardenCourtAid.className='action';
+  gardenCourtAid.textContent='Ask Garden-Court Healer for aid';
+  gardenCourtControls.append(gardenCourtAid);
+  if(alphaPreview)canvas.parentElement.append(gardenCourtControls);
+  async function mountGardenCourtHealth(settlement,writer){
+    const healthWorld=world,session=writer.session;
+    const isCurrent=()=>world===healthWorld&&mobSession===session&&mobWriter===writer&&writer.isCurrent()&&!storageReadOnly;
+    const readPlayer=()=>!nativeDimension&&!g2CreativeEnabled?shrinePlayer():null;
+    try{
+      const {openGardenCourtHealth}=await import('./civilization/garden-court-health.mjs');
+      if(!isCurrent())return;
+      const owner=await openGardenCourtHealth({
+        indexedDB:databaseFactory,createTreatment:settlement.createTemperateTreatment,
+        readTreatment:()=>readPlayer()?settlement.readTemperateTreatment():null,isPatientPresent:()=>Boolean(readPlayer()),
+        isCurrent,legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
+        authorizeDamage(event){
+          if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          const source=session.engine.get(event.source);
+          return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
+            session.query.residentAt(source.position);
+        },
+        candidateRespawn(){
+          const spawn=newPlayer(healthWorld);
+          return isCurrent()&&Math.hypot(player.x-spawn.x,player.z-spawn.z)<.05&&
+            Math.abs(player.feet-spawn.feet)<.2&&!collides(healthWorld,player.x,player.feet,player.z);
+        },
+      });
+      if(!owner||!isCurrent()||!session.useCanonicalHealth(owner.health)){owner?.close();return;}
+      gardenCourtHealth=owner;
+      if(owner.health.project()?.health===0){respawnPrototype();void session.revive();}
+    }catch{if(isCurrent())message('The Garden-Court health record is unavailable.');}
+  }
+  gardenCourtAid.onclick=async event=>{
+    const owner=gardenCourtHealth;
+    if(!owner?.observe()||nativeDimension||g2CreativeEnabled)return;
+    gardenCourtAid.disabled=true;
+    try{
+      const result=await owner.treat();
+      if(owner!==gardenCourtHealth)return;
+      if(result.ok){
+        const {healthBefore,healthAfter}=JSON.parse(result.receipt.outcome);
+        message('Garden-Court Healer restored '+(healthAfter-healthBefore)+' health.');
+      }else message(result.reason==='full-health'?'Your health is already full.':'Stand in the staffed treatment room for aid.');
+    }catch{if(owner===gardenCourtHealth)message('The treatment could not be saved. Try again.');}
+    finally{gardenCourtAid.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+  };
   if(connectAvalancheHospital&&avalancheHospitalHealer){
     hospitalControls=document.createElement('div');
     hospitalControls.className='world-context-actions';
@@ -4525,6 +4580,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     updateInstitutionDiscovery();
     if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
+    gardenCourtControls.hidden=nativeDimension||g2CreativeEnabled||!gardenCourtHealth?.observe();
     updateWillowchoirQuestControls?.();
     stockTemple?.update();
     willowchoirTemple?.update();
@@ -7007,8 +7063,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!species||!mobSession||!mobRenderer||mobRuntimeError||mobSession.status().readonly)
           throw Error('Creature fixture requires active, healthy live game');
         mobAcceptanceFrozen=freeze;mobAcceptanceHidden=false;
+        const keptCitizens=preserveCitizens?
+          [...civCitizens,...(stockSettlement?.citizens??[]),...(stockDesertCity?.citizens??[])]:[];
         for(const mob of mobSession.engine.all()){
-          if(preserveCitizens&&civGameFixture&&civCitizens.some(citizen=>citizen.id===mob.species.id))continue;
+          if(keptCitizens.some(citizen=>citizen.id===mob.species.id))continue;
           if(mob.important)throw Error('Cannot replace a real bonded companion');
           if(mobSession.engine.get(mob.id))mobSession.engine.transition(mob.id,'removed');
         }
