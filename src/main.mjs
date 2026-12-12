@@ -1598,10 +1598,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
-  let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null;
+  let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
     frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
+    frontierRenewalCheck=0;
   }
   function updateFrontierHarvest(){
     const next=alphaPreview&&!storageReadOnly&&world.base?.generationProfile?.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR?world:null;
@@ -1611,28 +1612,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!next)return;
       const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
       const readRevision=createMobSourceRevision(next);
+      const growthTimeOrigin=Date.now()-performance.now();
+      const readTime=()=>Math.floor(growthTimeOrigin+performance.now());
       const residentAt=(x,y,z)=>{
         const section=runtimeSectionForY(y);
         return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
       };
-      const removeHarvested=cells=>{
+      const projectHarvest=changes=>{
         if(!current())return false;
-        const removed=[];
-        for(const cell of cells){
-          if(next.get(...cell)!==GLEAMSTEP_RUSH_ID)continue;
-          if(!next.set(...cell,BLOCK.AIR))return false;
-          removed.push(cell);
+        const affected=[];
+        let complete=true;
+        for(const [x,y,z,block] of changes){
+          if(!next.set(x,y,z,block)){complete=false;break;}
+          affected.push([x,y,z]);
         }
-        if(!removed.length)return true;
+        if(!affected.length)return complete;
         changed=true;
-        const [x,y,z]=removed[0];
-        refreshEditedMeshes(x,z,y,removed);
-        return save();
+        const [x,y,z]=affected[0];
+        refreshEditedMeshes(x,z,y,affected);
+        return save()&&complete;
       };
       void Promise.all([import('./veilreach-expansion/gleamstep-harvest.mjs'),import('./civilization/private-inventory-view.mjs')])
         .then(async ([harvest,{mountPrivateInventory}])=>{
           if(!current())return;
-          const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,removeHarvested,
+          const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
               !exploration.isOpen()?harvest.observeGleamstepFiber({world:next,player,eye:eye(),direction:facing(),
@@ -1647,8 +1650,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(current())message('Gleamstep gathering records unavailable');});
     }
     const owner=frontierHarvest;
+    const now=performance.now();
+    if(owner&&now>=frontierRenewalCheck){
+      frontierRenewalCheck=now+1000;
+      try{owner.renew();}catch{if(frontierHarvest===owner)message('Gleamstep regrowth needs a verified save');}
+    }
     if(!owner?.working())return;
-    void owner.advance(Math.floor(performance.now())).then(result=>{
+    void owner.advance(Math.floor(now)).then(result=>{
       if(!result||frontierHarvest!==owner)return;
       frontierInventoryView?.(owner.inventory());
       message(result.ok?'Collected Plant Fiber':'Gleamstep gathering stopped');

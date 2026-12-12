@@ -8,12 +8,14 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
+import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
 const seed=27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
 const cordage=process.argv.includes('--cordage');
+const renewal=process.argv.includes('--renew');
 const gleamstep=process.argv.includes('--gleamstep');
 const generator=ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
@@ -50,12 +52,11 @@ try{
   if(ecology){
     const plant=[277,167,517];
     const inventory=page.locator('#frontierInventory');
-    if(fiber||cordage)await inventory.waitFor({state:'attached',timeout:30000});
+    if(fiber||cordage||renewal)await inventory.waitFor({state:'attached',timeout:30000});
     const expectedStock=(item,quantity)=>wait(label=>document.querySelector('#frontierInventory li')?.textContent===label,
       `${quantity} × ${item}`);
     const plants=cordage?[plant,[277,166,520],[287,166,501]]:[plant];
-    const targets=[];
-    for(const cell of plants){
+    const mineRush=async(cell,closeMenu)=>{
       assert.equal(source.get(...cell),GLEAMSTEP_RUSH_ID);
       const target=await page.evaluate(({x,feet,cell})=>{
         const game=window.__mythwroughtTest;
@@ -65,15 +66,18 @@ try{
         return game.heightTarget();
       },{x,feet:floor+1,cell});
       assert.deepEqual(target.hit,cell);
-      if(targets.length===0)await page.locator('#closeHelp').click();
-      targets.push(target);
+      if(closeMenu)await page.locator('#closeHelp').click();
       await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(',')&&
         window.__mythwroughtTest.flightInfo().resident,cell);
       await page.locator('#dig').click();
       await wait(cell=>window.__mythwroughtTest.block(...cell)===0,cell);
-      if(fiber||cordage)await expectedStock('Plant Fiber',targets.length);
+      return target;
+    };
+    for(const [index,cell] of plants.entries()){
+      const target=await mineRush(cell,index===0);
+      if(index===0)report.target=target;
+      if(fiber||cordage||renewal)await expectedStock('Plant Fiber',index+1);
     }
-    report.target=targets[0];
     if(fiber){
       // Reproduce an interruption after the inventory receipt, before terrain save.
       assert.equal(await page.evaluate(({plant,id})=>{
@@ -92,12 +96,21 @@ try{
       assert.equal(await inventory.locator('li').count(),1);
     }
     await page.locator('#save').click();
+    if(renewal)await page.clock.setFixedTime(new Date(Date.now()+SKY_DAY_MS+5000));
     await context.setOffline(true);
     const response=await page.reload({waitUntil:'domcontentloaded'});
     assert.ok(response.fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
     if(fiber)await expectedStock('Plant Fiber',1);
     if(cordage)await expectedStock('Cordage',1);
+    if(renewal){
+      await expectedStock('Plant Fiber',1);
+      await wait(({cell,id})=>window.__mythwroughtTest.block(...cell)===id,{cell:plant,id:GLEAMSTEP_RUSH_ID});
+      await menu();
+      await mineRush(plant,true);
+      await expectedStock('Plant Fiber',2);
+      report.renewal={elapsedMs:SKY_DAY_MS,stockBeforeSecondCut:1,stockAfterSecondCut:2};
+    }
     for(const cell of plants)assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),cell),0);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);

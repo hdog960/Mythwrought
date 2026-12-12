@@ -7,7 +7,7 @@ import {WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GE
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {runtimeSectionForY} from '../src/world-height.mjs';
 import {validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
-import {gleamstepFiber,observeGleamstepFiber} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
+import {canRenewGleamstepRush,gleamstepFiber,observeGleamstepFiber} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
 
 test('Gleamstep rush grows on native terraces and can be mined from the original fault',()=>{
   const seed=27206;
@@ -62,6 +62,13 @@ test('Gleamstep rush grows on native terraces and can be mined from the original
   assert.equal(result.ok,true);
   assert.equal(result.previous,GLEAMSTEP_RUSH_ID);
   assert.equal(observeGleamstepFiber(observed),null);
+  assert.equal(canRenewGleamstepRush(world,plant),true);
+  assert.ok(world.set(x,y-1,z,BLOCK.STONE));
+  assert.equal(canRenewGleamstepRush(world,plant),false);
+  assert.ok(world.set(x,y-1,z,root));
+  assert.ok(world.set(...plant,BLOCK.STONE));
+  assert.equal(canRenewGleamstepRush(world,plant),false);
+  assert.ok(world.set(...plant,BLOCK.AIR));
   const restored=restoreFourRegionWorld(world.save(),profile);
   assert.equal(restored.get(...plant),BLOCK.AIR);
   assert.deepEqual(restored.save(),world.save());
