@@ -170,3 +170,9 @@ Register `frontierExpeditionLore` against real quest completion receipts. The te
 Register `frontierCommissions` alongside `frontierExpeditionChains` after the respective editions are admitted. The complete authored catalog covers all six quest categories. Retain canonical Survival and current-world settlement. Grounded island and room observations, supported ruin discovery, native material actions, verified trap warnings and actual creature encounters must provide the exact source references in the commission catalog.
 
 Only evaluate `proposeFrontierScenarioOutcome` with current-world authoritative observations from ordinary activities. Verify the original island opening witness, the Sky clock window and the later source-specific completion under the same actor and world profile. The host owns the active attempt, scoped revision, reward policy and persistence. Use `qualifyArchipelagoSegment` to verify a named directional physical span from a contiguous Survival trace with a current original midspan witness. The isolated fixtures exercise all 24 openings, refusal and replay behavior, 80 quest definitions and a steep crossing both ways. Stock admission and offline event replay remain in the receiving queue.
+
+## CF-19 · Expanded archipelago cave catalog
+
+**Owner** UNI world profiles and Navigation. **Status** Requested in the Frontier branch.
+
+Apply the CF-11 admission contract to the fifteen `frontierCaverns` definitions. The twelve additional native cuts are versioned under their own candidate source identities. Preserve the first three cave identities and previously admitted Windcut and Gleamstep terrain. Confirm ordinary cave entry and exit, original floor and roof, an edited or unloaded refusal, and exact offline slot recovery in the chosen edition. The native traversal fixture covers the whole current cave catalog through the original movement and source contracts.

@@ -14,8 +14,13 @@ const terrain={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 const seed=27206;
 const native=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
 
-test('three caves carve different routes in original rock and return above ground',()=>{
-  assert.deepEqual(frontierCaverns.map(row=>row.id),['cloudwell-tube','steps-fault','harbors-underquay']);
+test('fifteen caves carve different routes in original rock and return above ground',()=>{
+  assert.deepEqual(frontierCaverns.map(row=>row.id),[
+    'cloudwell-tube','steps-fault','harbors-underquay','lee-root-gallery','skyroot-throat',
+    'breakwater-pyrite-niche','outwash-fork','lantern-three-piers','compass-east-cellars',
+    'pilgrim-shade-vent','four-gates-cloister','keel-bowl-tube','sundial-morning-cleft',
+    'lockwater-interchange','whiteglass-needle'
+  ]);
   for(const {id,layout} of frontierCaverns){
     const outside=openFrontierArchipelago(seed,native,layout);
     const source=openFrontierCavern(seed,native,id);
