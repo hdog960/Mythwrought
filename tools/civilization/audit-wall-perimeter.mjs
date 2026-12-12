@@ -20,6 +20,7 @@ const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
 const regionalLarge = flags.includes('--regional-large');
+const biomePrefilter = flags.includes('--biome-prefilter');
 const archiveFlag = flags.find(flag => flag.startsWith('--archive='));
 const archive = archiveFlag?.slice('--archive='.length);
 const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
@@ -29,13 +30,14 @@ const siteMediumFlag = flags.find(flag => /^--derive-site-medium=(?:[1-3]|all)$/
 const derivedWallFlag = mountainFlag ?? siteMediumFlag;
 assert.ok(builder && flags.length === new Set(flags).size &&
   flags.every(flag => flag === generatedSite || flag === derivedWallFlag || flag === archiveFlag ||
-    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large'].includes(flag)) &&
+    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large', '--biome-prefilter'].includes(flag)) &&
   (!derivedWallFlag || currentAlpha) &&
   (!regionalLarge || currentAlpha && !derivedWallFlag) &&
+  (!biomePrefilter || currentAlpha) &&
   (!archiveFlag || archive && regionalLarge) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city. Add --archive=DIR with --regional-large to read the original version from a verified archive.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city. Add --archive=DIR with --regional-large to read the original version from a verified archive. Use --biome-prefilter on a v55 site to count footprints with all authored footings in the native biome.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
@@ -100,6 +102,29 @@ function orient(x, z, width, depth, turns) {
   }
 }
 
+function countBiomeFootprints(seed, site, placement, contacts, centers) {
+  const [cx, , cz] = site.center, [width, , depth] = placement.dimensions;
+  const columns = new Map();
+  const standsInBiome = (x, z) => {
+    const key = x + ',' + z;
+    if (!columns.has(key)) columns.set(key, settlementBiomeAt(x, z, seed) === site.biome);
+    return columns.get(key);
+  };
+  let matchingBiome = 0, firstMatchingPose;
+  for (const turns of placement.orientations) {
+    const placed = contacts.map(([x, z]) => orient(x, z, width, depth, turns));
+    const [extentX, extentZ] = turns % 2 ? [depth, width] : [width, depth];
+    for (const [dx, dz] of centers) {
+      const x = cx + dx - Math.floor(extentX / 2), z = cz + dz - Math.floor(extentZ / 2);
+      if (!placed.every(([a, b]) => standsInBiome(x + a, z + b))) continue;
+      matchingBiome++;
+      firstMatchingPose ??= { originXZ: [x, z], turns };
+    }
+  }
+  return { attempted: centers.length * placement.orientations.length, matchingBiome,
+    firstMatchingPose: firstMatchingPose ?? null, biomeColumnsChecked: columns.size };
+}
+
 function survey(world, site, contract, kind) {
   const completeOffsets = allCenterPositions && Array.from({ length: 2 * site.radius + 1 }, (_, index) => index - site.radius);
   const outerStride = 8, outerRadius = site.radius * 4;
@@ -111,6 +136,7 @@ function survey(world, site, contract, kind) {
   const [width, , depth] = contract.placement.dimensions;
   const [cx, , cz] = site.center;
   const contacts = orderedContacts(contract.placement.foundations);
+  if (biomePrefilter) return countBiomeFootprints(world.seed, site, contract.placement, contacts, candidateCenters);
   const surfaces = new Map(), refusals = {};
   let attempted = 0, flat = 0;
   let candidate;
@@ -247,5 +273,6 @@ assert.ok(results.length, 'There is no matching wall placement contract for this
 console.log(JSON.stringify({ builderHead, generator, ...(derivedWallFlag ? { technicalScreen: 'derived-from-original-' + selected.site.biome + '-geometry' } : {}),
   ...(regionalLarge ? { regionalLarge: true, placementEvidenceSha256: createHash('sha256').update(placementEvidence).digest('hex') } : {}),
   ...(archive ? { archivedPayloadVerified: true } : {}),
+  ...(biomePrefilter ? { evidenceKind: 'wall-footing-biome-prefilter', productionAdmitted: false } : {}),
   ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));
