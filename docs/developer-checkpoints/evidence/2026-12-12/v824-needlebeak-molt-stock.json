@@ -1,0 +1,85 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v105-cloudveil-fauna",
+  "species": "frontier-cloudveil-needlebeak",
+  "perch": [
+    499.5,
+    142,
+    521.5
+  ],
+  "collection": [
+    498.5,
+    142,
+    521.5
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-needlebeak-molt-rc1",
+  "first": {
+    "id": "mob-kzq-4",
+    "position": [
+      499.5,
+      143.53999999999985,
+      521.5
+    ],
+    "origin": [
+      499.5,
+      142,
+      521.5
+    ]
+  },
+  "landing": {
+    "id": "mob-kzq-4",
+    "position": [
+      499.4840080126031,
+      142.034361115865,
+      521.4655138784403
+    ]
+  },
+  "pass": true,
+  "proof": {
+    "origin": [
+      499.5,
+      142,
+      521.5
+    ],
+    "bird": "mob-kzq-4",
+    "landedAt": 1797101003593,
+    "takenAt": 1797101003887,
+    "airborneAt": 1797100992324
+  },
+  "molt": {
+    "revision": 1,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:foraging:needlebeak-flight-feather",
+      "attemptId": "needlebeak-flight-feather:499:142:521:1",
+      "sourceRevision": "1",
+      "expectedRevision": 0,
+      "evidence": "{\"origin\":[499.5,142,521.5],\"bird\":\"mob-kzq-4\",\"landedAt\":1797101003593,\"takenAt\":1797101003887,\"airborneAt\":1797100992324}"
+    },
+    "claim": "needlebeak-flight-feather:499:142:521:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"origin\":[499.5,142,521.5],\"itemId\":\"artifice:material:frontier-needlebeak-flight-feather\",\"quantity\":1,\"readyAt\":1797102443887}"
+  },
+  "won": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:a-natural-feather",
+      "expectedRevision": 0,
+      "sourceRevision": "frontier-survival-v1:1",
+      "evidence": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:resource:needlebeak-flight-feather\",\"revision\":1,\"claim\":\"needlebeak-flight-feather:499:142:521:1\"}],\"requirements\":[\"frontier-survival-v1:1\"]}"
+    },
+    "claim": "veilreach:achievement:a-natural-feather",
+    "outcome": "{\"sourceGeneration\":\"frontier-survival-v1\",\"resources\":[{\"resourceId\":\"veilreach:resource:needlebeak-flight-feather\",\"revision\":1,\"claim\":\"needlebeak-flight-feather:499:142:521:1\"}],\"requirements\":[\"frontier-survival-v1:1\"]}"
+  },
+  "preflightRefused": true,
+  "distantRefused": true,
+  "duplicateRefused": true,
+  "digest": [
+    "547c4653441460a000e989f19824742bb6b940106a597eb5da217b6857c068ca",
+    "01a086c56af2372cb3bbd9264bf517a20751fe35f4d6a244abc08efe0b3d41f6"
+  ],
+  "exactOfflineRecovery": true
+}

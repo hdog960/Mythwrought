@@ -23,8 +23,16 @@ const layouts=new Map([
 const catalog=new Map(archipelagoWildlife.map(row=>[row.species.id,row]));
 const samePoint=(a,b)=>Boolean(a?.length===3&&b?.length===3&&a.every((value,axis)=>value===b[axis]));
 const isFlyer=profile=>profile.species.movement.capabilities.includes('fly');
+export const NEEDLEBEAK_MOLT_SPECIES='frontier-cloudveil-needlebeak';
 
-export function surveyedFrontierFauna(world){
+export function needlebeakMoltPerch(world){
+  const base=world.base??world;
+  if(base.seed!==FRONTIER_FAUNA_SEED||base.celestialFrontierArchipelago?.id!=='windfold-chain'||
+     frontierFaunaLayoutForGenerator(base.generationProfile?.generator)!=='windfold-chain')return null;
+  return layouts.get('windfold-chain').find(row=>row.id===NEEDLEBEAK_MOLT_SPECIES).perch;
+}
+
+export function surveyedFrontierFauna(world,{readTime=Date.now}={}){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
   const generator=base.generationProfile?.generator;
   const layout=frontierFaunaLayoutForGenerator(generator)??frontierScenarioForGenerator(generator)?.layout;
@@ -47,16 +55,17 @@ export function surveyedFrontierFauna(world){
     const selected=findArchipelagoWildlifeSite({...source,archipelago:{...archipelago,islands:[island]}},row.id,
       physical,row.phase??'day',allowedSupport);
     if(!samePoint(selected?.point,row.perch))return [];
-    return [openResident(profile,selected.point,originalSupport)];
+    return [openResident(profile,selected.point,originalSupport,readTime)];
   });
 }
 const models=new Map();
-function openResident(profile,perch,originalSupport){
+function openResident(profile,perch,originalSupport,readTime){
   const {species}=profile,flyer=isFlyer(profile);
   if(!models.has(species.id))models.set(species.id,model(profile.shape));
   const [px,py,pz]=perch;
   const canPerch=query=>query.residentAt(perch)&&query.grounded(perch,species.body)&&
     originalSupport(Math.floor(px),py-1,Math.floor(pz));
+  const molt=species.id===NEEDLEBEAK_MOLT_SPECIES?trackNeedlebeakMolt(perch,canPerch,readTime):null;
   return Object.freeze({
     species,perch,flyer,count:1,mesh:models.get(species.id),
     active:phase=>profile.active.includes(phase),
@@ -64,7 +73,8 @@ function openResident(profile,perch,originalSupport){
       const distance=Math.hypot(observer[0]-px,observer[1]-py,observer[2]-pz);
       return distance>=2&&distance<=19&&canPerch(query)?perch:null;
     },
-    ...(flyer?{resumeAtPerch(){}}:{}),
+    ...(flyer?{resumeAtPerch(){molt?.clearAirborne();}}:{}),
+    ...(molt?{afterMovement:molt.afterMovement,nearbyMolt:molt.nearbyMolt}:{}),
     readObservation(mob,query,observer,eye,forward){
       if(!samePoint(mob.origin,perch)||!canPerch(query)||mob.health<=0||
         flyer&&(mob.grounded||mob.motionMode!=='fly'||mob.position[1]<py+1))return null;
@@ -102,4 +112,33 @@ function openResident(profile,perch,originalSupport){
         heading:{direction:[dx/range,dz/range],vertical:dy/range,mode:'fly',pace:Math.min(1,range*1.6)}};
     },
   });
+}
+
+function trackNeedlebeakMolt(perch,canPerch,readTime){
+  let airborne=null, molted=null;
+  return {
+    clearAirborne(){airborne=null;},
+    afterMovement(mob,query){
+      if(!samePoint(mob.origin,perch)||mob.health<=0||!canPerch(query)){
+        airborne=null;
+        return;
+      }
+      if(!mob.grounded&&mob.motionMode==='fly'&&mob.position[1]>=perch[1]+1.45&&
+         query.volume(mob.position,mob.species.body)==='clear'){
+        if(airborne?.bird!==mob.id)airborne={bird:mob.id,airborneAt:readTime()};
+        return;
+      }
+      if(!mob.grounded||airborne?.bird!==mob.id||Math.hypot(...mob.position.map((n,axis)=>n-perch[axis]))>.16)return;
+      const landedAt=readTime();
+      if(Number.isSafeInteger(airborne.airborneAt)&&Number.isSafeInteger(landedAt)&&landedAt>airborne.airborneAt)
+        molted=Object.freeze({origin:perch,species:NEEDLEBEAK_MOLT_SPECIES,bird:mob.id,airborneAt:airborne.airborneAt,landedAt});
+      airborne=null;
+    },
+    nearbyMolt(query,observer){
+      if(!molted||!canPerch(query)||Math.abs(perch[1]-observer[1])>=.65||
+         Math.hypot(perch[0]-observer[0],perch[2]-observer[2])>=1.65||
+         !query.lineOfSight([observer[0],observer[1]+1.35,observer[2]],[perch[0],perch[1]+.09,perch[2]]))return [];
+      return [molted];
+    },
+  };
 }

@@ -102,7 +102,7 @@ import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budge
 import {installExplorationMap} from './exploration-map.mjs';
 import {observeFrontierWindReading,readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openFrontierBotanicalWildlife,openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
-import {surveyedFrontierFauna} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
+import {needlebeakMoltPerch,surveyedFrontierFauna} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
 import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
 import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
@@ -1835,12 +1835,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
   let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
-  let frontierMiningTool=null,frontierToolButton=null,frontierQuillAction=null,frontierWindReaderAction=null;
+  let frontierMiningTool=null,frontierToolButton=null,frontierMoltAction=null,frontierWindReaderAction=null;
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
     frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
     frontierMiningTool=null;frontierToolButton=null;
-    frontierQuillAction?.remove();frontierQuillAction=null;
+    frontierMoltAction?.remove();frontierMoltAction=null;
     frontierWindReaderAction?.remove();frontierWindReaderAction=null;
     frontierRenewalCheck=0;
   }
@@ -1873,7 +1873,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
       const readRevision=createMobSourceRevision(next);
       const growthTimeOrigin=Date.now()-performance.now();
-      const readTime=botany?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
+      const readTime=botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
       const residentAt=(x,y,z)=>{
         const section=runtimeSectionForY(y);
         return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
@@ -1922,50 +1922,52 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               showFrontierInventory(owner);
             };
             document.getElementById('frontierInventory').append(frontierToolButton);
-            if(owner.supportsQuill){
-              const actions=document.createElement('div'),collect=document.createElement('button');
-              actions.className='world-context-actions';
-              actions.hidden=true;
-              collect.type='button';
-              collect.className='action';
-              collect.textContent='Collect molted quill';
-              collect.onclick=async()=>{
-                if(frontierHarvest!==owner)return;
-                collect.disabled=true;
-                try{
-                  const result=await owner.collectQuill();
-                  if(frontierHarvest!==owner)return;
-                  showFrontierInventory(owner);
-                  if(result.ok)message('Collected '+result.item);
-                }catch{if(frontierHarvest===owner)message('The quill could not be saved.');}
-                finally{collect.disabled=false;}
-              };
-              actions.append(collect);
-              canvas.parentElement.append(actions);
-              frontierQuillAction=actions;
-              const reading=document.createElement('div'),read=document.createElement('button');
-              reading.className='world-context-actions';
-              reading.hidden=true;
-              read.type='button';
-              read.className='action';
-              read.textContent='Read wind';
-              read.onclick=()=>{
-                if(frontierHarvest!==owner)return;
-                const observation=readWindReader(owner);
-                if(!observation)return;
-                const lift='Updraft rises '+Math.round(observation.rise)+' blocks';
-                message(observation.kind==='relay'?'Windcut Updraft '+observation.bearing+'° · '+lift:lift);
-              };
-              reading.append(read);
-              canvas.parentElement.append(reading);
-              frontierWindReaderAction=reading;
-            }
-            showFrontierInventory(owner);
           }
+          if(owner.moltActionLabel){
+            const actions=document.createElement('div'),collect=document.createElement('button');
+            actions.className='world-context-actions';
+            actions.hidden=true;
+            collect.type='button';
+            collect.className='action';
+            collect.textContent=owner.moltActionLabel;
+            collect.onclick=async()=>{
+              if(frontierHarvest!==owner)return;
+              collect.disabled=true;
+              try{
+                const result=await owner.collectMolt();
+                if(frontierHarvest!==owner)return;
+                showFrontierInventory(owner);
+                if(result.ok)message('Collected '+result.item);
+              }catch{if(frontierHarvest===owner)message('The molt could not be saved.');}
+              finally{collect.disabled=false;}
+            };
+            actions.append(collect);
+            canvas.parentElement.append(actions);
+            frontierMoltAction=actions;
+          }
+          if(owner.supportsWindReading){
+            const reading=document.createElement('div'),read=document.createElement('button');
+            reading.className='world-context-actions';
+            reading.hidden=true;
+            read.type='button';
+            read.className='action';
+            read.textContent='Read wind';
+            read.onclick=()=>{
+              if(frontierHarvest!==owner)return;
+              const observation=readWindReader(owner);
+              if(!observation)return;
+              const lift='Updraft rises '+Math.round(observation.rise)+' blocks';
+              message(observation.kind==='relay'?'Windcut Updraft '+observation.bearing+'° · '+lift:lift);
+            };
+            reading.append(read);
+            canvas.parentElement.append(reading);
+            frontierWindReaderAction=reading;
+          }
+          showFrontierInventory(owner);
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
     const owner=frontierHarvest;
-    if(frontierQuillAction)frontierQuillAction.hidden=!owner?.quillAvailable();
+    if(frontierMoltAction)frontierMoltAction.hidden=!owner?.moltAvailable();
     if(frontierWindReaderAction)frontierWindReaderAction.hidden=!readWindReader(owner);
     const now=performance.now();
     if(owner&&now>=frontierRenewalCheck){

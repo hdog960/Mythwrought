@@ -49,6 +49,9 @@ export const frontierWindReader=Object.freeze({id:frontierWindReaderRecipe.outpu
 export const frontierKiteQuill=Object.freeze({
   id:frontierMaterialBindings['veilreach:resource:molted-kite-quill'],name:'Molted Kite Quill',stackMax:32,
 });
+export const frontierNeedlebeakFeather=Object.freeze({
+  id:'artifice:material:frontier-needlebeak-flight-feather',name:'Needlebeak Flight Feather',stackMax:32,
+});
 export const frontierVaneFletching=Object.freeze({id:frontierKiteVane.outputs[0].itemId,name:'Vane Fletching',stackMax:32});
 export const frontierRimeSightWindow=Object.freeze({
   id:frontierWindWindow.outputs[0].itemId,name:'Rime Sight Window',stackMax:32,
@@ -58,11 +61,12 @@ export const frontierLichenMordant=Object.freeze({
 });
 const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,frontierSparBearing];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
+const gatheredItems=[...extractedItems,frontierNeedlebeakFeather];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
-  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...extractedItems,...instrumentParts]);
+  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
-  ...[...botanicalItems,privateWeatherSealant,privateSurveyMarkerPlates,...extractedItems,...instrumentParts].map(item=>item.id)]);
+  ...[...botanicalItems,privateWeatherSealant,privateSurveyMarkerPlates,...gatheredItems,...instrumentParts].map(item=>item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
@@ -73,7 +77,7 @@ const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
 outputLimits.set(frontierKiteQuill.id,frontierKiteQuill.stackMax);
-for (const { id, stackMax } of [...botanicalItems,...extractedItems]) outputLimits.set(id, stackMax);
+for (const { id, stackMax } of [...botanicalItems,...gatheredItems]) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 
@@ -123,6 +127,10 @@ export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
 
 export function grantPrivateWindcutQuill(inventory) {
   return grantPrivateSourceItem(inventory,frontierKiteQuill);
+}
+
+export function grantPrivateNeedlebeakFeather(inventory) {
+  return grantPrivateSourceItem(inventory,frontierNeedlebeakFeather);
 }
 
 export function grantPrivateBotanicalHarvest(inventory, plantId) {

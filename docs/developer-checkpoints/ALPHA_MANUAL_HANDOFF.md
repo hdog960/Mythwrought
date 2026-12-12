@@ -777,3 +777,7 @@ In the second reviewed Snow village, visit Frostmug's taproom to observe the inn
 ## v822 Windfold Beam Tenon
 
 Use `?alpha-preview&frontier-material=windfold-frame` with fresh seed `27206` in the loopback Alpha Preview. Craft and equip the Bound Wedge, then use Mine on the original Fallen Beam Court signature block at `[612,144,514]`. The tenon goes to the Frontier inventory and From the Original Frame opens in the Adventure Journal. Both receipts recover offline. [Native cutstone and ingredient survey](evidence/2026-12-12/v822-native-windfold-frame.json) · [Installed tenon and achievement](evidence/2026-12-12/v822-windfold-frame-stock.json) · [Installed legacy quartz regression](evidence/2026-12-12/v822-bound-wedge-regression.json)
+
+## v824 Cloudveil Needlebeak Flight Feather
+
+Use the reviewed Windfold fauna profile with seed `27206`. Watch from the original meadow until the Needlebeak flies and returns to its perch at `[499.5,142,521.5]`. Approach the perch and use Collect Flight Feather. The Adventure Journal recovers A Natural Feather from its original inventory receipt. [Native flight and grounded return](evidence/2026-12-12/v824-native-needlebeak-molt.json) · [Installed feather and award](evidence/2026-12-12/v824-needlebeak-molt-stock.json) · [Prior Cloudveil sightings](evidence/2026-12-12/v824-cloudveil-fauna-regression.json) · [Windcut quill regression](evidence/2026-12-12/v824-windcut-quill-regression.json)

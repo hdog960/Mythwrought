@@ -28,7 +28,7 @@ const questSources = new Map([
   ['discovery:quest:frontier-expedition-pair-of-readings', 'adventure:gleamstep-two-readings'],
 ]);
 const gatheringKinds = new Set(['native-mineral-recovered', 'frontier-mineral-acquired', 'frontier-plant-harvest-verified',
-  'frontier-ancient-recovered']);
+  'frontier-ancient-recovered', 'frontier-organic-recovered']);
 const dungeonKinds = ['dungeon-puzzle-inspected-verified', 'dungeon-reward-inspected-verified'];
 const isDungeonAward = ({ requires }) => requires.length === dungeonKinds.length &&
   requires.every(({ kind }, index) => kind === dungeonKinds[index]);
