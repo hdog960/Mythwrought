@@ -1,0 +1,149 @@
+{
+  "release": "20261212-frontier-updraft-map-rc1",
+  "chromium": "159.0.8154.58",
+  "site": "civ:surface-v1:27193:-8:-5",
+  "seed": 27193,
+  "generator": "mythwrought-world-ascension-v55",
+  "placementSha256": "ee751bc16e450d5ff91a6ad50ba33f517aa528c909b76848f68c299fc79bc3d8",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:tavern:snow:small:001",
+      "anchor": {
+        "at": [
+          -5857,
+          8,
+          -3430
+        ],
+        "facing": "north",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 552
+  },
+  "snowVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "relocatedInnkeeper": {
+    "marker": {
+      "id": "frostmug-hearth-27193--8--5",
+      "label": "Frostmug Hearth",
+      "kind": "institution",
+      "x": -5856.5,
+      "y": 8,
+      "z": -3428.5
+    },
+    "counter": [
+      -5858.5,
+      8,
+      -3427.5
+    ],
+    "saved": {
+      "id": "citizen:frostmug:27193:-8:-5:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": false,
+      "actor": {
+        "id": "mob-kzd-1",
+        "position": [
+          -5858.499342794711,
+          8,
+          -3427.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "restored": {
+      "id": "citizen:frostmug:27193:-8:-5:innkeeper",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "serve-at-counter",
+      "restored": true,
+      "actor": {
+        "id": "mob-kzd-3",
+        "position": [
+          -5858.499342794711,
+          8,
+          -3427.413433171872
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdShiftAndMarker": true
+  },
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:greenhouse:snow:small:001",
+        "sourceVersion": "8d236275eadd1806e2bf26b5ec3f353c0e900ebde3e54871329a5e0f2155c1cd",
+        "origin": [
+          -5883,
+          8,
+          -3460
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:tavern:snow:small:001",
+        "sourceVersion": "b8c5ce3276c99413493356438de6e5253a12f94e4fec4a924802919c099f4224",
+        "origin": [
+          -5862,
+          7,
+          -3431
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:snow:small:001",
+        "sourceVersion": "fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da",
+        "origin": [
+          -5894,
+          11,
+          -3239
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:stable:snow:small:004",
+        "sourceVersion": "6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec",
+        "origin": [
+          -5837,
+          8,
+          -3304
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:bathhouse:snow:small:001",
+        "sourceVersion": "928dba3be2ebfef2b745b37d1b9118fbbf5c647567c8d0425d5ba7f110ab21aa",
+        "origin": [
+          -5853,
+          11,
+          -3339
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:farm-barn:snow:small:001",
+        "sourceVersion": "7b0cfe0ae6db3f2bdfe717ee2d57bc232e2f056636d3f4aa757815425c362703",
+        "origin": [
+          -5630,
+          7,
+          -3346
+        ],
+        "turns": 0
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}

@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..b7c49d569136834875913af7bf090f31489ef91f`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..251c579fe2187c63538dbb4d691666322c4bb0b1`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -35,6 +35,12 @@ Acceptance. Test New World under that exact v55 profile, preserve previously sel
 The canonical v55 desert scope is installed with exact service positions and eight residential registrations. The Civilization receiving adapter now exposes `readStaffedCounter(readCitizen)` from `openCombinedGeneratedVillageCitizens` and `openReviewedTownServices`. It admits the original counter only while its exact registered merchant stands grounded at the authored staff tile during the serving phase. Provide the existing creature session’s `citizenStatus` to this accessor under the current world lease. The existing geometric counter reader continues to support the institution observation path.
 
 Use the same Adventure quote, canonical inventory and receipt flow as the existing stock Saffroncup commerce. The receiving owner needs to select actual Redwash catalog and valuation terms and settle both merchants against the canonical player purse. Keep each merchant’s stock and last completed supply cycle paired with its exact placement receipt. The Civilization fixture already verifies two buys, one replenishment, one sale and exact cold recovery through the existing owner. [Fixture recovery](v55-desert-redwash-supply-browser.json)
+
+## CIV-UNI-6 Exact v55 Snow receiving scope
+
+Package `assets/civilization/seed27193-v55-snow/` approves six exact original versions at `civ:surface-v1:27193:-8:-5`. The stock regional writer reproduced native placement `ee751bc16e450d5ff91a6ad50ba33f517aa528c909b76848f68c299fc79bc3d8` and paving `73aa1d1787186c50653361d397832de833139605c5c829872208b95f89f36205`. The source pins enable the existing Frostmug and Icetrail adapters when this exact v55 scope is installed. The package reuses the six geometry files from `seed180-snow`. [Approval](v55-snow-cohort-27193-review-record.json) · [Regional writer](v55-snow-cohort-27193-stock-reviewed.json)
+
+The proposed registration applies against canonical v531. It adds the new catalog to `src/civilization/reviewed-settlement-startup.mjs` and lets the existing explicit `civ-qualification=reviewed-v55` preview select v55 for fresh seed 27193. Keep regular seed 27193 startup and historical v52 saves on their existing profile. Add the new review, catalog and approval packet to the release asset index and run the installed stock Snow check. [Proposed registration](uni-v55-snow-startup.patch)
 
 ## Rehearse ordinary v55 startup
 
@@ -86,6 +92,7 @@ node tests/civ-closed-game-browser.mjs --mountain-town=MOUNTAIN_STAGE --mountain
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-village-residents
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash-restock
+node tools/civilization/audit-v55-icetrail-shelter.mjs docs/developer-checkpoints/parallel/civilization/v55-snow-cohort-27193-stage.json.gz
 ```
 
 [Canonical coordination register](https://github.com/hdog960/Mythwrought/blob/dff44816e7a11e2ef3a372c9bba46e3530e0872e/docs/developer-checkpoints/parallel/README.md) · [Integration discussion](https://github.com/hdog960/Mythwrought/pull/564)
