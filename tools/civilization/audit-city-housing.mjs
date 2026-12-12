@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
@@ -19,13 +20,16 @@ const town = extra.includes('--town');
 assert.ok(builder && stagePath && evidencePath && !(village && town) &&
   extra.length === Number(checkRoutes) + Number(village) + Number(town),
   'Pass pinned Builder, the settlement stage and exact native report. Add --routes to walk home routes, --village for a generated Desert village or --town for a native town.');
-const readJson = path => readFile(path, 'utf8').then(JSON.parse);
+const readJson = async path => {
+  const bytes = await readFile(path);
+  return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+};
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, bundle, evidence] = await Promise.all([
   openPinnedBuilderSources(builder), readJson(stagePath), readJson(evidencePath),
 ]);
 const scope = villagePlacementStageScope(bundle.placement);
-const pinRotation = village || !town && scope?.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+const pinRotation = village || scope?.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
 assert.ok((village ? bundle.layout === 'generated-desert-village' :
   town ? evidence.site?.classification === 'town' && bundle.layout === 'natural-' + evidence.site.biome + '-town' :
     bundle.layout?.endsWith('-city')) &&
