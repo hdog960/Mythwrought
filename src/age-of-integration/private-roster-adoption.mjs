@@ -1,7 +1,7 @@
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
 import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
-import { merchantRestockQuantity, planCommerceSettlement, saffroncupStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
@@ -69,7 +69,7 @@ function validSharedMerchantAccount(state) {
   if (Object.keys(merchantAccount).length !== keys.length || !keys.every(key => Object.hasOwn(merchantAccount, key)) ||
       (treasury !== undefined && (!merchantOffer.terms.productionFunding ||
         !natural(treasury) || treasury > merchantOffer.terms.productionFunding.treasury)) ||
-      (lastSupplyCycle !== undefined && (merchantOffer.terms.stockPolicyRevision !== saffroncupStockPolicy ||
+      (lastSupplyCycle !== undefined && (!isWorkdayStockPolicy(merchantOffer.terms.stockPolicyRevision) ||
         !natural(lastSupplyCycle) || lastSupplyCycle === 0))) return false;
   return [merchantAccount.wallet, merchantAccount.funds, merchantAccount.stock, merchantAccount.revision].every(natural) &&
     merchantAccount.stock <= merchantOffer.terms.stockCapacity;
@@ -95,7 +95,7 @@ function planSharedMerchantRestock({ terms, account, pending, request }) {
   const cycle = Number(request.evidence);
   const claim = restockClaim(cycle);
   const sourceRevision = Number(request.sourceRevision);
-  if (terms?.stockPolicyRevision !== saffroncupStockPolicy || pending || !natural(cycle) ||
+  if (!isWorkdayStockPolicy(terms?.stockPolicyRevision) || pending || !natural(cycle) ||
       cycle <= (account.lastSupplyCycle ?? 0) || request.evidence !== String(cycle) ||
       !natural(sourceRevision) || request.sourceRevision !== String(sourceRevision) ||
       request.actorId !== actorId || request.source !== sharedRestockSource || request.attemptId !== claim ||
@@ -334,7 +334,7 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
 
 async function restockObservedMerchant({ indexedDB, scope, readCounter, readSupplyCycle, isCurrent }, saved) {
   const terms = saved.merchantOffer?.terms;
-  if (!saved.ok || terms?.stockPolicyRevision !== saffroncupStockPolicy || typeof readSupplyCycle !== 'function') return false;
+  if (!saved.ok || !isWorkdayStockPolicy(terms?.stockPolicyRevision) || typeof readSupplyCycle !== 'function') return false;
   const counter = readBoundMerchantCounter(terms, readCounter, isCurrent);
   const cycle = counter && readSupplyCycle();
   if (!counter || !natural(cycle)) return false;

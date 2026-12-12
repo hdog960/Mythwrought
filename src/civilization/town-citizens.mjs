@@ -46,9 +46,17 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
       : [],
   ]);
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
+  const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
+    ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
+      openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
+        ? desert.readStaffedCounter(ports.readCitizen) : null,
+        readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
+  if (!currentPorts.isCurrent()) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter,
-    readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter };
+    readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
+    get commerce() { return commerce?.commerce; },
+    openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {
@@ -133,5 +141,5 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
   const observe = () => observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
   const readStaffedCounter = readCitizen => merchant && isCurrent() ?
     readStaffedRedwashCounter(redwash, placementReceipt.revision, readCounter, readCitizen) : null;
-  return { citizens, observe, readCounter, readStaffedCounter };
+  return { citizens, observe, readCounter, readStaffedCounter, readSupplyCycle: merchant?.readCompletedCycles };
 }

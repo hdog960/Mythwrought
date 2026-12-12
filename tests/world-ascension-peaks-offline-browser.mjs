@@ -44,7 +44,9 @@ const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--a
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
 const alphaReviewedV55Snow = process.argv.includes('--alpha-reviewed-v55-snow');
 const alphaReviewedV55Residents = process.argv.includes('--alpha-reviewed-v55-residents');
-const alphaReviewedV55Village = alphaReviewedV55Residents || process.argv.includes('--alpha-reviewed-v55-village');
+const alphaReviewedV55Supply = process.argv.includes('--alpha-reviewed-v55-supply');
+const alphaReviewedV55Trade = alphaReviewedV55Supply || process.argv.includes('--alpha-reviewed-v55-trade');
+const alphaReviewedV55Village = alphaReviewedV55Trade || alphaReviewedV55Residents || process.argv.includes('--alpha-reviewed-v55-village');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaRootSnowServices = process.argv.includes('--alpha-v52-snow-services');
@@ -148,7 +150,7 @@ async function installCandidateCache() {
 const saveKeys = seed => [V8_STORAGE_PREFIX + worldSlotKey(seed), V8_STORAGE_PREFIX + worldSlotKey(seed) + BIOME_PROFILE_SUFFIX];
 const save = seed => page.evaluate(keys => keys.map(key => localStorage.getItem(key)), saveKeys(seed));
 
-const readGameplayScopeBytes = (seed, profile, generation) => page.evaluate(async ({ scope, prefix, key }) => {
+const readGameplayScopeBytes = (seed, profile, generation, worldId = 'world:' + seed) => page.evaluate(async ({ scope, prefix, key }) => {
   const { GAMEPLAY_DB, GAMEPLAY_STORE } = await import(scope + 'src/age-of-integration/gameplay-transactions.mjs');
   return new Promise((resolve, reject) => {
     const open = indexedDB.open(prefix + GAMEPLAY_DB);
@@ -160,7 +162,7 @@ const readGameplayScopeBytes = (seed, profile, generation) => page.evaluate(asyn
       transaction.onabort = () => { db.close(); reject(transaction.error); };
     };
   });
-}, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify(['world:' + seed, profile, generation]) });
+}, { scope, prefix: V8_STORAGE_PREFIX, key: JSON.stringify([worldId, profile, generation]) });
 const readGameplayBytes = (seed, generator, source) => readGameplayScopeBytes(seed, generator, source);
 
 async function walkToDungeonPoint(point, timeout = 60000) {
@@ -336,6 +338,100 @@ async function verifyGeneratedVillageServices({ identity, village, dungeonSource
   assert.equal((await dungeonSource()).graph, graph);
   return { court: service.court, counter, attendant, merchant, exactOfflineWorkdays: true,
     ...(identity.seed === 27206 ? { neighboringCounterRefused: true } : {}) };
+}
+
+
+async function verifyGeneratedRedwashTrade(identity, village) {
+  const { readRedwashWorkday } = await import('../src/civilization/redwash-citizen.mjs');
+  const { combinedVillagePlacementScope } = await import('../src/civilization/service-placement.mjs');
+  const workday = readRedwashWorkday(village.receipts.placement, {
+    worldId: 'world:' + identity.seed, profileId: identity.generator,
+  });
+  assert.ok(workday);
+  const owner = combinedVillagePlacementScope(identity);
+  const read = () => readGameplayScopeBytes(identity.seed, owner.profileId, owner.generation, owner.worldId);
+  const button = page.getByRole('button',{ name:'Trade',exact:true });
+  const panel = page.getByRole('dialog',{ name:'Trade at Redwash' });
+  const [x,y,z] = workday.placement.point;
+  const move = async point => {
+    await moveToDungeonStation(point);
+    await page.waitForFunction(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+  };
+  startPhase('refuse the neighboring tile and observe Redwash stock service');
+  await move([x+1,y,z]);
+  await button.waitFor({state:'hidden'});
+  assert.equal(await page.evaluate(()=>window.__mythwroughtTest.stockRedwashCounter()),null);
+  const before = JSON.parse(await read());
+  assert.equal(before.revision,2);
+  await move([x,y,z]);
+
+  async function trade(name,coins) {
+    await button.tap({timeout:90000});
+    await panel.waitFor({state:'visible'});
+    await panel.locator('article').filter({hasText:name}).getByRole('button',{name:'Review offer',exact:true}).tap();
+    await panel.getByText(coins+' coins — confirm to trade.',{exact:true}).waitFor();
+    await panel.getByRole('button',{name:'Confirm trade',exact:true}).tap();
+    await panel.getByText('Trade confirmed.',{exact:true}).waitFor();
+    await panel.getByRole('button',{name:'Close',exact:true}).tap();
+    const raw = await read();
+    return JSON.parse(raw);
+  }
+  startPhase('buy one Dry Twig at the stocked counter');
+  const bought = await trade('Buy Dry Twig',120);
+  const boughtState = JSON.parse(bought.state);
+  assert.equal(boughtState.inventory.stock['artifice:material:dry-twig'],1);
+  assert.deepEqual(boughtState.merchantAccount,{wallet:880,funds:1120,stock:7,revision:1});
+  assert.equal(boughtState.merchantOffer.terms.currencyRef,'adventure:coin');
+  assert.deepEqual(bought.receipts.slice(0,2),before.receipts);
+
+  startPhase('sell the same Dry Twig through the original Adventure panel');
+  const sold = await trade('Sell Dry Twig',80), soldState = JSON.parse(sold.state);
+  assert.deepEqual(soldState.inventory.stock,{});
+  const {wallet,funds,stock}=soldState.merchantAccount;
+  assert.deepEqual([wallet,funds,stock],[960,1040,8]);
+  assert.deepEqual(sold.receipts.slice(0,bought.revision),bought.receipts);
+  const committed = sold.receipts.filter(row=>row.request.source==='civ:commerce:action');
+  assert.equal(committed.length,2);
+  const closing=await read();
+
+  startPhase('reopen the exact Redwash purse, inventory and trade receipts offline');
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await settle(page,identity.seed,identity.generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:startupTimeout});
+  assert.equal(await read(),closing);
+  assert.deepEqual(await readGeneratedVillage(identity),village);
+  let supply=null;
+  if(alphaReviewedV55Supply){
+    startPhase('buy again and wait for an original Redwash workday to complete');
+    await move([x,y,z]);
+    await trade('Buy Dry Twig',120);
+    const effective=JSON.parse(await read()),effectiveState=JSON.parse(effective.state);
+    const cycle=await page.evaluate(()=>window.__mythwroughtTest.stockRedwashMerchant().completedCycles);
+    const staffed=await page.waitForFunction(previous=>{
+      const probe=window.__mythwroughtTest;
+      const observed=probe.stockRedwashMerchant()?.completedCycles;
+      return observed>previous&&probe.stockRedwashCounter()?observed:null;
+    },cycle,{timeout:150000,polling:100}).then(handle=>handle.jsonValue());
+    await button.tap();
+    await panel.waitFor({state:'visible'});
+    const receiptBytes=await read(),restocked=JSON.parse(receiptBytes);
+    const state=JSON.parse(restocked.state),receipt=restocked.receipts.at(-1);
+    assert.equal(restocked.revision,effective.revision+1);
+    assert.equal(receipt.request.source,'civ:commerce:restock');
+    assert.equal(Number(receipt.request.evidence),staffed);
+    assert.equal(state.merchantAccount.lastSupplyCycle,staffed);
+    assert.equal(state.merchantAccount.stock,Math.min(8,effectiveState.merchantAccount.stock+2));
+    assert.deepEqual([state.merchantAccount.wallet,state.merchantAccount.funds],
+      [effectiveState.merchantAccount.wallet,effectiveState.merchantAccount.funds]);
+    assert.deepEqual(state.inventory,effectiveState.inventory);
+    await panel.getByRole('button',{name:'Close',exact:true}).tap();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await settle(page,identity.seed,identity.generator);
+    assert.equal(await read(),receiptBytes);
+    supply={staffed,receipt,exactOfflineRecovery:true};
+  }
+  return {counter:workday.placement.point,wallet,funds,stock,receiptCount:sold.revision,
+    buy:boughtState.merchantAccount,committed,neighborRefused:true,exactOfflineRecovery:true,...(supply?{supply}:{})};
 }
 
 async function verifyGeneratedFrostmug(identity, receipt) {
@@ -894,7 +990,7 @@ async function verifyAlphaReviewedV55Village(appUrl) {
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
 
   startPhase('create the exact reviewed v55 village through New World');
-  await page.goto(selectedUrl);
+  await page.goto(selectedUrl,{waitUntil:'domcontentloaded',timeout:startupTimeout});
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3);
   assert.equal(await page.locator('#newWorld').count(), 1);
   await page.locator('#menu').tap();
@@ -912,7 +1008,9 @@ async function verifyAlphaReviewedV55Village(appUrl) {
   assert.deepEqual(dungeon.socket, [556, -182, 390]);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
   await context.setOffline(true);
-  const services = alphaReviewedV55Residents ? null : await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  const services = alphaReviewedV55Residents || alphaReviewedV55Trade ? null :
+    await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  const trade = alphaReviewedV55Trade ? await verifyGeneratedRedwashTrade(identity, village) : null;
   const residents = alphaReviewedV55Residents ? await verifyReviewedVillageResidents(seed, generator) : null;
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, bytes]) => bytes));
@@ -944,7 +1042,7 @@ async function verifyAlphaReviewedV55Village(appUrl) {
     setMountainV8Active(localStorage, true);
     return snapshots;
   }, { scope, previous });
-  await page.goto(selectedUrl);
+  await page.goto(selectedUrl,{waitUntil:'domcontentloaded',timeout:startupTimeout});
   await settle(page, seed, generator);
   await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
   assert.equal((await readGeneratedVillage(identity)).receipts, null);
@@ -956,7 +1054,7 @@ async function verifyAlphaReviewedV55Village(appUrl) {
   assert.deepEqual(errors, []);
   await existing.close();
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, receiptRevisions: [1, 2],
-    paving, dungeon, services, residents, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
+    paving, dungeon, services, residents, trade, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
 }
 
 

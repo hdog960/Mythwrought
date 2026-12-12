@@ -2,6 +2,8 @@
 import {priceQuote} from './commerce-quote.mjs';
 
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
+export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
+export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy;
 
 export function merchantRestockQuantity(offer, stock) {
   return Math.min(2, offer.stock - stock);

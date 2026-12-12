@@ -936,7 +936,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const generator=ownerWorld.base?.generationProfile?.generator;
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
-          const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,isCurrent:current};
+          const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
+            readCitizen:id=>mobSession?.citizenStatus?.(id),
+            canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
           if(isGeneratedDungeonGenerator(generator)){
             const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
             settlement=await openCombinedGeneratedVillageCitizens(ports).catch(()=>null);
@@ -990,7 +992,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockDesertCity=population;
       stockSettlement=settlement;
       if(population||settlement)restartMobRenderer();
-      if(population?.commerce)void mountStockCityInventory(population);
+      const merchant=stockTradeVenue();
+      if(merchant?.commerce)void mountStockCityInventory(merchant);
       canvas.dataset.mobWriter='active';
     }).catch(error=>{if(epoch===mobWriterEpoch)unavailable(error);});
   }
@@ -1920,35 +1923,36 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     readPlayer:()=>nativeDimension||g2CreativeEnabled||!(mobSession?.status().health>0)?null:shrinePlayer(),
     readCitizen:id=>mobSession?.citizenStatus?.(id)
   };
+  function stockTradeVenue(){return stockDesertCity??(stockSettlement?.openCommerce?stockSettlement:null);}
   function closeStockCommerce(){
     stockCommercePanel?.dispose();
     stockCommercePanel=null;
     if(stockCommerceDialog?.open)stockCommerceDialog.close();
     if(stockCommerceControls)stockCommerceControls.hidden=true;
-    if(stockCityInventory)stockCityInventory(stockDesertCity?.commerce?.readInventory());
+    if(stockCityInventory)stockCityInventory(stockTradeVenue()?.commerce?.readInventory());
   }
   async function mountStockCityInventory(city){
     try{
       const {mountPrivateInventory}=await import('./civilization/private-inventory-view.mjs');
-      if(stockDesertCity!==city)return;
+      if(stockTradeVenue()!==city)return;
       const host=city.commerce;
       const paidUnits=receipt=>JSON.parse(receipt.outcome).units;
       const recovered=city.production?.funded??[];
       if(recovered.length)message('Paid '+recovered.reduce((total,receipt)=>total+paidUnits(receipt),0)+' '+host.currencyLabel+
         ' for earlier crafting.');
       stockCityInventory=mountPrivateInventory(document.getElementById('advancedMenu'),host.readInventory(),async recipe=>{
-        if(stockDesertCity!==city)return false;
+        if(stockTradeVenue()!==city)return false;
         try{
           const crafted=await city.craft(recipe);
           await host.refresh();
-          if(stockDesertCity===city)stockCityInventory?.(host.readInventory());
+          if(stockTradeVenue()===city)stockCityInventory?.(host.readInventory());
           if(!crafted)return false;
           const {payout}=crafted;
           if(payout.ok)return 'Paid '+paidUnits(payout.receipt)+' '+host.currencyLabel+'.';
           return payout.state==='treasury-exhausted'?'The production treasury is empty.':'Payment pending.';
         }catch{return false;}
       },null,{recipes:host.craftRecipe?[host.craftRecipe]:[],purse:{read:host.readWallet,label:host.currencyLabel}});
-    }catch{if(stockDesertCity===city)message('City inventory unavailable.');}
+    }catch{if(stockTradeVenue()===city)message('City inventory unavailable.');}
   }
   if(!developmentHost){
     stockCommerceControls=document.createElement('div');
@@ -1966,7 +1970,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCommerceDialog.addEventListener('close',closeStockCommerce);
     document.body.append(stockCommerceDialog);
     trade.addEventListener('click',async()=>{
-      const city=stockDesertCity;
+      const city=stockTradeVenue();
       if(!city?.isTradeAvailable()||stockCommerceDialog.open||trade.disabled)return;
       trade.disabled=true;
       try{
@@ -1974,9 +1978,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const [{mountCommercePanel},host]=await Promise.all([
           import('./age-of-discovery/commerce-interface.mjs'),city.openCommerce()
         ]);
-        if(!host||!(previous?await host.refresh():host.isAvailable())||stockDesertCity!==city)return;
+        if(!host||!(previous?await host.refresh():host.isAvailable())||stockTradeVenue()!==city)return;
         if(!previous)void mountStockCityInventory(city);
         stockCommercePanel=mountCommercePanel(stockCommerceDialog,{...host,onClose:closeStockCommerce});
+        stockCommerceDialog.setAttribute('aria-label','Trade at '+(city.commerceLabel??'Saffroncup'));
         stockCommerceDialog.showModal();
       }catch{message('Commerce unavailable.');}
       finally{trade.disabled=false;}
@@ -4228,7 +4233,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
-    if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockDesertCity?.isTradeAvailable();
+    if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     updateWillowchoirQuestControls?.();
     stockTemple?.update();
