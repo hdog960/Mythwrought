@@ -98,3 +98,11 @@ Bind `qualifyGleamstepCrossing` to a single active route attempt in the existing
 Mount `openGleamstepLensSource` only under a fresh world profile. Preserve the two mapped surface updrafts, both exits from the ravine, the existing harvest receipt owner and all earlier source identities. The Lens is inside the surveyed ravine footprint. Its layout omits original rush cells only when the corresponding original support is cut in the new source. Qualify the normal supported-cell edit projection and leave earlier saves pinned to their original terrain.
 
 Use `observeGleamstepLens` from the ordinary exploration map with the current Survival and residency guards. Require the live supported floor, chamber air and roof. Verify both paths back to their native surface exits, unedited marker provenance and offline map/save recovery. The native fixture is `node --test tests/veilreach-expansion-gleamstep-lens.test.mjs`.
+
+## CF-10 · Archipelago provider and access
+
+**Owner** UNI world profiles, Surface and Peaks site clearance, movement and Navigation. **Status** Requested in the Frontier branch.
+
+Mount `openFrontierArchipelago(seed, natural, id, allowSite)` through the normal seed flow under a fresh receiving profile. Route only known `archipelagoLayouts` IDs and pin the selected upper source with the world's existing profile identity. Each invocation considers one archipelago layout. It may decline placement when no bounded candidate passes the inherited footprint, host clearance and dry launch checks. Preserve earlier profiles and provide the same Surface and Peaks site guard used by canonical v57.
+
+Attach `readArchipelagoLift` to the existing wind callback after the surveyed Gate and Gleamstep handling. Let the existing movement owner control ascent and descent. Use the admitted source's approach position for the ordinary exploration map. Keep discovery tied to current source and resident original supports. Verify pristine and edited save replay, the absent-site case, slot reopen without network, and the accepted rendering caps through the receiving profile. The isolated native recipe is `node --test tests/veilreach-expansion-archipelago.test.mjs`. It uses the original Pack 2 world for the nine continuous Survival circuits on seed 27206.

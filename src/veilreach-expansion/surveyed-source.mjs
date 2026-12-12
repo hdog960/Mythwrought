@@ -62,3 +62,5 @@ export function openSurveyedCelestialFrontierSource(seed,natural,sitePolicy=()=>
   const spur=needlewalk?placeNeedlewalk(inherited,gate,ravine):null;
   return openCelestialFrontierSource(seed,{surveyedSites:{gate,ravine,needlewalk:spur&&allowSite(spur)?spur:null},windcutHollow,needlewalk});
 }
+
+export {surveyLaunch as surveyFrontierLaunch};

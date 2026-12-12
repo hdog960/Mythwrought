@@ -6,6 +6,7 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier Gleamstep Lens checkpoint | `7cac2ab62dc1fa9c881369662c55627633eb6950` |
 | Prior Frontier ecology and adventure checkpoint | `6006740dc07f26d54baf387eb92d554733e78f54` |
 | Prior Frontier minerals and Needlewatch browser checkpoint | `13762fadfc05761f8a0fe7ae117ea7e3d4b294dc` |
 | Prior Frontier upper-source checkpoint | `ca5d4107422fe5cd021719e3b38d614fe72ce0c0` |
@@ -78,18 +79,22 @@ The read-only Gleamstep crossing adapter prepared both ordered quest observation
 
 Gleamstep Lens adds a second natural cave to the Frontier source. Two east-terrace openings join through a chamber behind a retained stone pier. The seed 27206 native fixture walked across both openings without mining a path or using Creative flight. The separate `celestial-frontier-gleamstep-lens-v1` source composes the openings and preserves native support. Its chamber witness requires resident, original floor, chamber air and roof.
 
+Nine authored archipelagos add 43 named island placements and 39 supported connections. Twelve relief geometries include an offset overhang, a diagonal slot, a scree fan, a split plateau, a pinnacle and a broad bastion. All four size classes appear in the catalog. Each layout opens through its own immutable upper source identity. Native seed 27206 qualified two separate opens, a dry ascent, every span in both directions and return by downwind in one continuous Survival trace per layout. The sampled Cloudwell source also passed host rejection, native mesh bounds, ray targeting and replay of the recorded edit. The placement count includes repeated relief families. The 120 original island forms and 60 formation targets still require distinct design and evidence.
+
+The read-only canonical register at `2b7db2d59143017d08b7758e5cf554019798e6a8` confirms the previously mounted v56 and v57 Frontier increments. CF-02 has partial receipts. CF-03 through CF-08 remain in the receiving queue, and the Gleamstep Lens request remains open. The new archipelago sources await a profile decision, normal seed selection, map wiring and browser and offline rehearsal. [Canonical register](https://github.com/hdog960/Mythwrought/blob/2b7db2d59143017d08b7758e5cf554019798e6a8/docs/developer-checkpoints/parallel/README.md) · [CF-10](DEPENDENCIES.md#cf-10--archipelago-provider-and-access)
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
 | --- | --- |
 | VR00 | Exact canonical and renderer baseline authenticated. Detailed inherited catalog and runtime evidence mapping remain open. |
-| VR01 | Two new physical formations inherited. Needlewalk adds a source-qualified satellite, stone span and second route off the original Windcut sill. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
+| VR01 | Needlewalk has a native satellite route. Nine of 24 archipelago configurations have continuous native Survival evidence and represent all four island sizes. The twelve complete ecosystems, 120 substantial island forms and 60 geological formations remain open. |
 | VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Four additional non-tree species have native source placement definitions. Three original tree species have a separate native provider. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
 | VR03 | Three scoped species have geometry and habitat definitions. Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
 | VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Ten new resource proposals link to plant, creature or mineral sources. Thirteen preview-tested recipes define 30 ingredient relationships. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
 | VR05 | Needlewatch Relay has one physically tested blueprint. Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
 | VR06 | Windcut Hollow has a v57 game receipt. Gleamstep Lens has a separate native source and two-mouth traversal witness. A Needlewalk Survey Vault layout with six authored rooms, one hidden chamber, a native fixture-tested trap and puzzle and one reward profile is prepared. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
-| VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Needlewalk supplies a supported inter-island route in the v6 source. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
+| VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Needlewalk supplies a supported inter-island route in the v6 source. Nine more distinct archipelago circuits passed scoped native traversal. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
 | VR08 | Eight quest definitions and two lore collections are authored. Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
 | VR09 | One miniboss proposal has a native arena and scoped hazard tests. Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
 | VR10 | Three equipment/tool proposals and two independent artifact proposals and four receipt-bound achievement proposals are prepared. Finish 60 artifacts, 48 equipment identities and 40 achievements. |
@@ -103,4 +108,4 @@ Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492)
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. See the most recent test results in the branch commit and the receipts above. Continue extending physical geography and content while UNI evaluates production admission. The canonical v56 receipt below applies to the surveyed approach increment. Needlewalk, Needlewatch, the forest provider and Gleamstep Lens await later profile admission.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. This checkpoint ran all 31 Frontier tests with 31 passing and zero failures. Preserve the individual native and browser receipt scopes recorded above. Continue with distinct archipelago configurations and physical ruin and cave content while UNI evaluates production admission. Needlewalk, Needlewatch, the forest provider, Gleamstep Lens and the archipelago sources await later profile admission.
