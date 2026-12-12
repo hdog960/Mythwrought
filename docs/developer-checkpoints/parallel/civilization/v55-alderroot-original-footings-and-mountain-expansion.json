@@ -1,0 +1,481 @@
+{
+  "mountain": {
+    "previousTerrainCandidates": 9,
+    "currentTerrainCandidates": 12,
+    "surveys": [
+      {
+        "generator": "mythwrought-world-ascension-v55",
+        "bounds": {
+          "minX": -12,
+          "maxX": 12,
+          "minZ": 13,
+          "maxZ": 37
+        },
+        "targetClass": "city",
+        "targetBiome": "mountain",
+        "seeds": [
+          {
+            "seed": 39092,
+            "surveyed": 23,
+            "sites": 1
+          }
+        ],
+        "totals": {
+          "city": 1
+        },
+        "counts": {
+          "mountain/city": 1
+        },
+        "belowTen": {
+          "mountain/city": 1
+        },
+        "firstWitnesses": {
+          "mountain/city": [
+            {
+              "id": "civ:surface-v1:39092:11:13",
+              "center": [
+                8712,
+                8,
+                10488
+              ],
+              "minY": 7,
+              "maxY": 17,
+              "waterSamples": 0
+            }
+          ]
+        },
+        "evidenceKind": "native-site-shortlist",
+        "includeMountainAlternates": true,
+        "sourceRevocationVerified": true,
+        "savePreserved": true
+      },
+      {
+        "generator": "mythwrought-world-ascension-v55",
+        "bounds": {
+          "minX": -12,
+          "maxX": 12,
+          "minZ": 13,
+          "maxZ": 37
+        },
+        "targetClass": "city",
+        "targetBiome": "mountain",
+        "seeds": [
+          {
+            "seed": 38612,
+            "surveyed": 16,
+            "sites": 2
+          }
+        ],
+        "totals": {
+          "city": 2
+        },
+        "counts": {
+          "mountain/city": 2
+        },
+        "belowTen": {
+          "mountain/city": 2
+        },
+        "firstWitnesses": {
+          "mountain/city": [
+            {
+              "id": "civ:surface-v1:38612:-11:16",
+              "center": [
+                -8184,
+                16,
+                12792
+              ],
+              "minY": 7,
+              "maxY": 16,
+              "waterSamples": 0
+            },
+            {
+              "id": "civ:surface-v1:38612:-12:33",
+              "center": [
+                -8832,
+                15,
+                25608
+              ],
+              "minY": 7,
+              "maxY": 17,
+              "waterSamples": 0
+            }
+          ]
+        },
+        "evidenceKind": "native-site-shortlist",
+        "includeMountainAlternates": true,
+        "sourceRevocationVerified": true,
+        "savePreserved": true
+      }
+    ],
+    "firstAdditionalWallScreen": {
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "generator": "mythwrought-world-ascension-v55",
+      "regionalLarge": true,
+      "placementEvidenceSha256": "176f67580ed23ab9e0786db842ceddc3c4ca899b04c445d54b885fbfca771a0d",
+      "archivedPayloadVerified": true,
+      "allCenterPositions": true,
+      "results": [
+        {
+          "canonicalId": "r3:city-wall:mountain:large:2",
+          "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+          "dimensions": [
+            431,
+            19,
+            322
+          ],
+          "contacts": 11530,
+          "criteria": {
+            "sourceVersion": "494a498eeb06bef5e07f3b8678f55c6562e0d1ea02b8ae2824b5a850364cd4d9",
+            "orientations": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "surfaceKinds": [
+              "mountain"
+            ],
+            "maxFoundationDepth": 1,
+            "maxFoundationCells": 11530,
+            "maxSurfaceRise": 0
+          },
+          "authoredGateAssemblies": 2,
+          "cases": [
+            {
+              "id": "civ:surface-v1:39092:11:13",
+              "seed": 39092,
+              "center": [
+                8712,
+                8,
+                10488
+              ],
+              "attempted": 0,
+              "flat": 0,
+              "centerWindowRadius": 48,
+              "biomeScreen": {
+                "attempted": 37636,
+                "matchingBiome": 0,
+                "firstMatchingPose": null,
+                "biomeColumnsChecked": 45894
+              },
+              "distinctColumnReads": 0,
+              "refusals": {},
+              "candidate": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "forest": {
+    "wideControl": {
+      "generator": "mythwrought-world-ascension-v55",
+      "bounds": {
+        "minX": -12,
+        "maxX": 12,
+        "minZ": -12,
+        "maxZ": 12
+      },
+      "targetClass": "city",
+      "targetBiome": "enchanted-forest",
+      "seeds": [
+        {
+          "seed": 27206,
+          "surveyed": 3,
+          "sites": 1
+        }
+      ],
+      "totals": {
+        "city": 1
+      },
+      "counts": {
+        "enchanted-forest/city": 1
+      },
+      "belowTen": {
+        "enchanted-forest/city": 1
+      },
+      "firstWitnesses": {
+        "enchanted-forest/city": [
+          {
+            "id": "civ:surface-v1:27206:-3:-1",
+            "center": [
+              -1947,
+              7,
+              -376
+            ],
+            "minY": 3,
+            "maxY": 10,
+            "waterSamples": 0
+          }
+        ]
+      },
+      "evidenceKind": "native-site-shortlist",
+      "includeMountainAlternates": true,
+      "sourceRevocationVerified": true,
+      "savePreserved": true
+    },
+    "authorContractCode": {
+      "path": "tools/building-pool/audit-wall-placement-contract.mjs",
+      "sha256": "22b26b8c113ae8c5a7f08b13b3de029b2944a9a3cdbc85c8f68e768dd79a41c8"
+    },
+    "wallReports": [
+      {
+        "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+        "generator": "mythwrought-world-ascension-v55",
+        "authoredLarge": true,
+        "placementEvidenceSha256": "b052698b5856c795fc8aa013ff0fbbf3520b61cd1235d11c62163233f2a45f34",
+        "archivedPayloadVerified": true,
+        "allCenterPositions": true,
+        "results": [
+          {
+            "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+            "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+            "dimensions": [
+              455,
+              24,
+              431
+            ],
+            "contacts": 12471,
+            "criteria": {
+              "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+              "orientations": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surfaceKinds": [
+                "enchanted-forest"
+              ],
+              "maxFoundationDepth": 1,
+              "maxFoundationCells": 12471,
+              "maxSurfaceRise": 0
+            },
+            "authoredGateAssemblies": 1,
+            "cases": [
+              {
+                "id": "civ:surface-v1:27206:-3:-1",
+                "seed": 27206,
+                "center": [
+                  -1947,
+                  7,
+                  -376
+                ],
+                "attempted": 0,
+                "flat": 0,
+                "centerWindowRadius": 48,
+                "biomeScreen": {
+                  "attempted": 37636,
+                  "matchingBiome": 0,
+                  "firstMatchingPose": null,
+                  "biomeColumnsChecked": 39869
+                },
+                "distinctColumnReads": 0,
+                "refusals": {},
+                "candidate": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+        "generator": "mythwrought-world-ascension-v55",
+        "authoredLarge": true,
+        "placementEvidenceSha256": "b052698b5856c795fc8aa013ff0fbbf3520b61cd1235d11c62163233f2a45f34",
+        "archivedPayloadVerified": true,
+        "allCenterPositions": true,
+        "results": [
+          {
+            "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+            "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+            "dimensions": [
+              455,
+              24,
+              431
+            ],
+            "contacts": 12471,
+            "criteria": {
+              "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+              "orientations": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surfaceKinds": [
+                "enchanted-forest"
+              ],
+              "maxFoundationDepth": 1,
+              "maxFoundationCells": 12471,
+              "maxSurfaceRise": 0
+            },
+            "authoredGateAssemblies": 1,
+            "cases": [
+              {
+                "id": "civ:surface-v1:32050:2:-4",
+                "seed": 32050,
+                "center": [
+                  1943,
+                  10,
+                  -2640
+                ],
+                "attempted": 0,
+                "flat": 0,
+                "centerWindowRadius": 48,
+                "biomeScreen": {
+                  "attempted": 37636,
+                  "matchingBiome": 0,
+                  "firstMatchingPose": null,
+                  "biomeColumnsChecked": 47417
+                },
+                "distinctColumnReads": 0,
+                "refusals": {},
+                "candidate": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+        "generator": "mythwrought-world-ascension-v55",
+        "authoredLarge": true,
+        "placementEvidenceSha256": "b052698b5856c795fc8aa013ff0fbbf3520b61cd1235d11c62163233f2a45f34",
+        "archivedPayloadVerified": true,
+        "outerDistrict": true,
+        "results": [
+          {
+            "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+            "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+            "dimensions": [
+              455,
+              24,
+              431
+            ],
+            "contacts": 12471,
+            "criteria": {
+              "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+              "orientations": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surfaceKinds": [
+                "enchanted-forest"
+              ],
+              "maxFoundationDepth": 1,
+              "maxFoundationCells": 12471,
+              "maxSurfaceRise": 0
+            },
+            "authoredGateAssemblies": 1,
+            "cases": [
+              {
+                "id": "civ:surface-v1:27206:-3:-1",
+                "seed": 27206,
+                "center": [
+                  -1947,
+                  7,
+                  -376
+                ],
+                "attempted": 0,
+                "flat": 0,
+                "outerDistrict": {
+                  "innerRadiusExcluded": 48,
+                  "outerRadius": 192,
+                  "stride": 8
+                },
+                "biomeScreen": {
+                  "attempted": 8928,
+                  "matchingBiome": 0,
+                  "firstMatchingPose": null,
+                  "biomeColumnsChecked": 12966
+                },
+                "distinctColumnReads": 0,
+                "refusals": {},
+                "candidate": null
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+        "generator": "mythwrought-world-ascension-v55",
+        "authoredLarge": true,
+        "placementEvidenceSha256": "b052698b5856c795fc8aa013ff0fbbf3520b61cd1235d11c62163233f2a45f34",
+        "archivedPayloadVerified": true,
+        "outerDistrict": true,
+        "results": [
+          {
+            "canonicalId": "r3:city-wall:enchanted-forest:large:1",
+            "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+            "dimensions": [
+              455,
+              24,
+              431
+            ],
+            "contacts": 12471,
+            "criteria": {
+              "sourceVersion": "2ca0deee16bc433a2fb6a859ef8d381d90d15a0f94ea04e8403231698210dacc",
+              "orientations": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surfaceKinds": [
+                "enchanted-forest"
+              ],
+              "maxFoundationDepth": 1,
+              "maxFoundationCells": 12471,
+              "maxSurfaceRise": 0
+            },
+            "authoredGateAssemblies": 1,
+            "cases": [
+              {
+                "id": "civ:surface-v1:32050:2:-4",
+                "seed": 32050,
+                "center": [
+                  1943,
+                  10,
+                  -2640
+                ],
+                "attempted": 73,
+                "flat": 0,
+                "outerDistrict": {
+                  "innerRadiusExcluded": 48,
+                  "outerRadius": 192,
+                  "stride": 8
+                },
+                "biomeScreen": {
+                  "attempted": 8928,
+                  "matchingBiome": 73,
+                  "firstMatchingPose": {
+                    "originXZ": [
+                      1804,
+                      -2751
+                    ],
+                    "turns": 0
+                  },
+                  "biomeColumnsChecked": 162560
+                },
+                "distinctColumnReads": 140,
+                "refusals": {
+                  "surface-rise": 52,
+                  "surface": 21
+                },
+                "candidate": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "totalFootprintPoses": 93128,
+    "matchedBiomePoses": 73
+  },
+  "settlementQualified": false,
+  "productionAdmitted": false
+}

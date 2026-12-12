@@ -20,6 +20,7 @@ const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
 const regionalLarge = flags.includes('--regional-large');
+const authoredLarge = flags.includes('--authored-large');
 const biomePrefilter = flags.includes('--biome-prefilter');
 const qualifyBiomeMatches = flags.includes('--qualify-biome-matches');
 const archiveFlag = flags.find(flag => flag.startsWith('--archive='));
@@ -31,15 +32,15 @@ const siteMediumFlag = flags.find(flag => /^--derive-site-medium=(?:[1-3]|all)$/
 const derivedWallFlag = mountainFlag ?? siteMediumFlag;
 assert.ok(builder && flags.length === new Set(flags).size &&
   flags.every(flag => flag === generatedSite || flag === derivedWallFlag || flag === archiveFlag ||
-    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large', '--biome-prefilter',
+    ['--connected-galleries', '--all-center-positions', '--outer-district', '--regional-large', '--authored-large', '--biome-prefilter',
       '--qualify-biome-matches'].includes(flag)) &&
   (!derivedWallFlag || currentAlpha) &&
-  (!regionalLarge || currentAlpha && !derivedWallFlag) &&
+  (!(regionalLarge || authoredLarge) || currentAlpha && !derivedWallFlag && !(regionalLarge && authoredLarge)) &&
   (!(biomePrefilter || qualifyBiomeMatches) || currentAlpha && !(biomePrefilter && qualifyBiomeMatches)) &&
-  (!archiveFlag || archive && regionalLarge) &&
+  (!archiveFlag || archive && (regionalLarge || authoredLarge)) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for the original Shalegate or Reedcross large wall placement contract at a v55 city. Add --archive=DIR with --regional-large to read the original version from a verified archive. On v55, --biome-prefilter counts footprints with all footings in the native biome and --qualify-biome-matches runs native placement checks on those footprints.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls with the existing medium-wall support rules. Use --regional-large for Shalegate or Reedcross, or --authored-large for the original Duneclasp or Alderroot dry-run contract. Add --archive=DIR to read either large wall from a verified archive. On v55, --biome-prefilter counts footprints with all footings in the native biome and --qualify-biome-matches runs native placement checks on those footprints.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
@@ -48,8 +49,9 @@ const { createWallPlacementContract, planWallPlacement } = await import(pathToFi
   resolve(builder, 'src/building-pool/unified/wall-placement.mjs')));
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const placementEvidence = readSourceBlob('docs/building-pool/unified/qualification/' +
-  (regionalLarge ? 'regional-city-wall-placement.json' : 'session58-medium-walls-placement.json'));
-const { rows } = JSON.parse(placementEvidence);
+  (authoredLarge ? 'large-city-wall-placement-contract.json' :
+    regionalLarge ? 'regional-city-wall-placement.json' : 'session58-medium-walls-placement.json'));
+const { rows, dryRuns } = JSON.parse(placementEvidence);
 const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
 const distribution = generatedSite ? null : await readJson(new URL(connectedGalleries ?
   '2026-12-04/civ-v45-site-distribution.json' : '2026-12-04/civ-site-distribution.json', evidence));
@@ -221,7 +223,7 @@ function survey(world, site, contract, kind) {
     distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
 }
 
-let wallRows = rows;
+let wallRows = authoredLarge ? dryRuns.filter(row => row.turns === 0) : rows;
 if (derivedWallFlag) {
   const { biome } = selected.site;
   if (mountainFlag) assert.equal(biome, 'mountain');
@@ -244,7 +246,7 @@ if (derivedWallFlag) {
   }
 }
 const results = [];
-for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of wallRows) {
+for (const { canonicalId, sourceVersion, criteria: recordedCriteria, blueprint: scannedSource } of wallRows) {
   if (selected && inherited.get(canonicalId)?.biome !== selected.site.biome) continue;
   const encoded = archive && await readFile(resolve(archive, sourceVersion + '.json'));
   if (encoded) assert.equal(createHash('sha256').update(encoded).digest('hex'), sourceVersion);
@@ -253,6 +255,15 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
     await inherited.inspectPlacementSource(canonicalId, sourceVersion);
   assert.equal(entry?.sourceVersion, sourceVersion);
   assert.equal(digest(blueprint), sourceVersion);
+  let criteria = recordedCriteria;
+  if (authoredLarge) {
+    const originalRuns = dryRuns.filter(row => row.canonicalId === canonicalId);
+    assert.deepEqual(originalRuns.map(row => row.turns), [0, 1, 2, 3]);
+    const maxFoundationCells = blueprint.modules.find(row => row.role === 'foundation').cells.length;
+    assert.ok(originalRuns.every(row => row.sourceVersion === sourceVersion && row.foundationCells === maxFoundationCells));
+    criteria = { sourceVersion, orientations: originalRuns.map(row => row.turns), surfaceKinds: [entry.biome],
+      maxFoundationDepth: 1, maxFoundationCells, maxSurfaceRise: 0 };
+  }
   assert.equal(criteria.maxSurfaceRise, 0);
   assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
   if (scannedSource && !Array.isArray(blueprint.gateAssemblies)) {
@@ -261,7 +272,7 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
     continue;
   }
   const contract = createWallPlacementContract(blueprint, criteria);
-  if (regionalLarge) {
+  if (regionalLarge || authoredLarge) {
     assert.deepEqual(blueprint.gateAssemblies.map(gate => gate.openingId).sort(), blueprint.openings.map(gate => gate.id).sort());
     assert.ok(blueprint.gateAssemblies.every(gate => gate.cells.length && gate.defaultState.open));
   }
@@ -285,11 +296,12 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
   }
   results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
     contacts: contract.placement.foundations.length, criteria,
-    ...(regionalLarge ? { authoredGateAssemblies: blueprint.gateAssemblies.length } : {}), cases });
+    ...(regionalLarge || authoredLarge ? { authoredGateAssemblies: blueprint.gateAssemblies.length } : {}), cases });
 }
 assert.ok(results.length, 'There is no matching wall placement contract for this biome');
 console.log(JSON.stringify({ builderHead, generator, ...(derivedWallFlag ? { technicalScreen: 'derived-from-original-' + selected.site.biome + '-geometry' } : {}),
   ...(regionalLarge ? { regionalLarge: true, placementEvidenceSha256: createHash('sha256').update(placementEvidence).digest('hex') } : {}),
+  ...(authoredLarge ? { authoredLarge: true, placementEvidenceSha256: createHash('sha256').update(placementEvidence).digest('hex') } : {}),
   ...(archive ? { archivedPayloadVerified: true } : {}),
   ...(biomePrefilter ? { evidenceKind: 'wall-footing-biome-prefilter', productionAdmitted: false } : {}),
   ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
