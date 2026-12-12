@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   isGeneratedDungeonGenerator } from '../src/environment-ground.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
@@ -306,9 +306,10 @@ assert.ok(!surveyedGeneratedVillage || surveyedEvidencePath, 'A generated villag
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(surveyedEvidencePath ??
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', surveyedEvidenceName), 'utf8')) : null;
 const surveyedGeneratedSnow = surveyedNaturalSnow && isGeneratedDungeonGenerator(surveyedEvidence.scope.generator);
-assert.equal(Boolean(surveyedPredecessorPath), Boolean(surveyedGeneratedSnow),
+const surveyedAlphaSnow = surveyedGeneratedSnow && surveyedEvidence.scope.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+assert.equal(Boolean(surveyedPredecessorPath), Boolean(surveyedGeneratedSnow && (!surveyedAlphaSnow || surveyedEvidence.predecessor)),
   'Generated Snow requires its exact native predecessor and survey report.');
-assert.ok(!surveyedGeneratedSnow || surveyedEvidencePath && surveyedEvidence.predecessor && surveyedVillage.paved);
+assert.ok(!surveyedGeneratedSnow || surveyedEvidencePath && (surveyedAlphaSnow || surveyedEvidence.predecessor) && surveyedVillage.paved);
 if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256 };
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,

@@ -396,7 +396,9 @@ export function createLiveMobSession({
     // Tame ownership persists in the existing per-seed checksummed sidecar.
     // Protect it from six-second ecology GC without elevating a horse to a
     // bonded-only MobEngine.important checkpoint bit.
-    isProtected:mob=>mob.encounter===true||citizenActors.has(mob.id)||creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
+    // A native habitat slot also retains its own actor while it is dormant.
+    isProtected:mob=>mob.encounter===true||citizenActors.has(mob.id)||faunaActors.has(mob.id)||
+      creativeSpawnIds.has(mob.id)||animals.isTamed(mob.id,{id:OWNER})
   });
   // A healthy checksummed roster does not grant write permission to a
   // protected current world. Suspend unsaved creature simulation and actions
@@ -486,7 +488,19 @@ export function createLiveMobSession({
       }
       const live=actorId&&engine.get(actorId);
       if(live){
-        if(live.state==='dormant'&&query.volume(live.position,live.species.body)==='clear')engine.transition(live.id,'idle');
+        if(live.state==='dormant'){
+          const volume=query.volume(live.position,live.species.body);
+          if(volume==='clear')engine.transition(live.id,'idle');
+          else if(volume==='unknown'&&live.motionMode==='fly'&&owner.resumeAtPerch){
+            const point=owner.observe(query,observer,phase,index);
+            const vacant=point&&!engine.all().some(mob=>mob.id!==live.id&&Math.abs(mob.position[1]-point[1])<1.5&&
+              Math.hypot(mob.position[0]-point[0],mob.position[2]-point[2])<mob.species.body.radius+owner.species.body.radius);
+            if(vacant&&point.every((value,axis)=>value===live.origin[axis])&&engine.resumeDormantAtOrigin(live.id)){
+              slot.born=elapsed;
+              owner.resumeAtPerch(live.id);
+            }
+          }
+        }
         continue;
       }
       if(slot.admitted||elapsed<slot.nextReview)continue;

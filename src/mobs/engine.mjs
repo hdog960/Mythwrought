@@ -240,6 +240,26 @@ export class MobEngine {
     return true;
   }
 
+  resumeDormantAtOrigin(id) {
+    const mob = this.#entities.get(id);
+    if (this.#disposed || mob?.state !== 'dormant' || mob.encounter || mob.important ||
+        mob.motionMode !== 'fly' || this.#awake >= this.#maxActive) return false;
+    const point = mob.origin, revision = this.#world.revision?.();
+    if (!this.#world.grounded(point, mob.species.body) ||
+        (this.#world.residentAt && !this.#world.residentAt(point)) ||
+        this.#world.revision?.() !== revision ||
+        this.#disposed || this.#entities.get(id) !== mob || mob.state !== 'dormant' ||
+        this.#awake >= this.#maxActive) return false;
+    mob.position = [...point];
+    mob.velocity.fill(0);
+    mob.grounded = true;
+    mob.motionMode = 'walk';
+    mob.state = 'idle';
+    this.#awake++;
+    this.#emit({ type: 'state', id, state: 'idle' });
+    return true;
+  }
+
   damage(id, amount, { recoverable = false } = {}) {
     const mob = this.#entities.get(id);
     if (!mob || !awake.has(mob.state) || !Number.isFinite(amount) || amount <= 0) return false;

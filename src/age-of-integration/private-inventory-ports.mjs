@@ -41,6 +41,10 @@ export const frontierWindWindow=frontierRecipes.find(recipe=>recipe.id==='artifi
 export const frontierLichenDye=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-lichen-dye');
 export const frontierKiteVane=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-kite-vane');
 export const frontierWindReaderRecipe=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-wind-reader');
+export const frontierSparBearingRecipe=frontierRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-lap-spar-bearing');
+export const frontierSparBearing=Object.freeze({
+  id:frontierSparBearingRecipe.outputs[0].itemId,name:'Spirit Level Bearing',stackMax:32,
+});
 export const frontierWindReader=Object.freeze({id:frontierWindReaderRecipe.outputs[0].itemId,name:'Wind Reader',stackMax:1});
 export const frontierKiteQuill=Object.freeze({
   id:frontierMaterialBindings['veilreach:resource:molted-kite-quill'],name:'Molted Kite Quill',stackMax:32,
@@ -52,7 +56,7 @@ export const frontierRimeSightWindow=Object.freeze({
 export const frontierLichenMordant=Object.freeze({
   id:frontierLichenDye.outputs[0].itemId,name:'Lichen Mordant',stackMax:32,
 });
-const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader];
+const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,frontierSparBearing];
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
   ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...frontierMineralItems,...instrumentParts]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
@@ -62,7 +66,7 @@ export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingReci
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
-const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,frontierKiteVane,frontierWindReaderRecipe]
+const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe]
   .map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));

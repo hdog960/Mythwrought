@@ -29,6 +29,7 @@ import {structureForWorldGenerator,worldGeneratorForStructure} from '../src/veil
 import {frontierMajorLandmarkMapName} from '../src/veilreach-expansion/frontier-major-landmarks.mjs';
 import {frontierFormationMapName,observeMountedFrontierFormation} from '../src/veilreach-expansion/frontier-formations.mjs';
 import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
+import {WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../src/veilreach-expansion/mounted-windcut-kite.mjs';
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
@@ -93,7 +94,12 @@ const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewal
 const needlewalk=relay||needlewalkArg!==undefined;
 const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
 const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed='));
-const returnMark=botany!==null&&process.argv.includes('--frontier-return-mark');
+const needleSettles=botany==='windfold-needlewalk'&&process.argv.includes('--frontier-needle-settles');
+const verifyAchievements=process.argv.includes('--frontier-achievements');
+const sealedRegister=needleSettles||botany==='windfold-needlewalk'&&process.argv.includes('--frontier-sealed-register');
+const readingNeedle=sealedRegister||botany==='windfold-needlewalk'&&process.argv.includes('--frontier-reading-needle');
+const inspectRegister=process.argv.includes('--frontier-inspect-register');
+const returnMark=readingNeedle||botany!==null&&process.argv.includes('--frontier-return-mark');
 const springhareWitness=botany!==null&&process.argv.includes('--frontier-springhare')?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v680-native-skyroot-springhare.json',import.meta.url),'utf8')):null;
 const windReader=botany!==null&&process.argv.includes('--frontier-wind-reader');
@@ -360,7 +366,8 @@ try{
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
   }else if(kiteWitness){
     const {species,approach,origins}=kiteWitness;
-    assert.equal(generator,kiteWitness.generator);
+    const verifyHabitatReturn=botany==='windfold-needlewalk'&&process.argv.includes('--frontier-kite-return');
+    assert.equal(generator,verifyHabitatReturn?'mythwrought-world-ascension-v93-windfold-needlewalk':kiteWitness.generator);
     const closer=page.locator('#closeHelp');
     const night=page.locator('#skySetNight'),day=page.locator('#skySetDay');
     const nativeWait=(fn,argument)=>page.waitForFunction(fn,argument,{timeout:95000,polling:120}).then(handle=>handle.jsonValue());
@@ -375,7 +382,8 @@ try{
       await closer.click();
       return nativeWait(species=>{
         const actors=window.__mythwroughtTest.frontierWildlife(species);
-        return actors.length===2&&actors.every(actor=>actor.grounded)?actors.map(({origin})=>origin).sort((a,b)=>b[2]-a[2]):null;
+        return actors.length===2&&actors.every(actor=>actor.grounded&&actor.state!=='dormant')?
+          actors.map(({origin})=>origin).sort((a,b)=>b[2]-a[2]):null;
       },species);
     }
     report.stage='observe the original Windcut Kite pair on native perches';
@@ -383,6 +391,32 @@ try{
     assert.deepEqual(perches,origins);
     await nativeWait(()=>Number(document.querySelector('#scene').dataset.mobActors)>=2&&
       Number(document.querySelector('#scene').dataset.mobDrawCalls)>0,true);
+    if(verifyHabitatReturn){
+      const actorEntries=()=>page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id)
+        .map(({id,origin,state})=>({id,origin,state})).sort((a,b)=>a.id.localeCompare(b.id)),species);
+      const original=await actorEntries();
+      assert.equal(original.length,2);
+      report.stage='leave the original kite habitat beyond streaming';
+      const {twig}=JSON.parse(await readFile(new URL(
+        '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8'));
+      await menu();
+      await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),y,Math.floor(z)),
+        twig.stance);
+      await closer.click();
+      await nativeWait(id=>{
+        const pair=window.__mythwroughtTest.frontierWildlife(id);
+        return pair.length===2&&pair.every(actor=>actor.state==='dormant');
+      },species);
+      await page.waitForTimeout(13000);
+      const dormant=await actorEntries();
+      assert.deepEqual(dormant,original.map(actor=>({...actor,state:'dormant'})));
+      report.stage='return to the original perches with the same habitat actors';
+      assert.deepEqual(await perchAtApproach(),perches);
+      const returned=await actorEntries();
+      assert.deepEqual(returned.map(({id,origin})=>({id,origin})),original.map(({id,origin})=>({id,origin})));
+      assert.ok(returned.every(actor=>actor.state!=='dormant'));
+      report.habitatReturn={original,dormant,returned,sameActors:true};
+    }
     await menu();
     await day.click();
     await closer.click();
@@ -391,7 +425,7 @@ try{
       const actors=window.__mythwroughtTest.frontierWildlife(species);
       return actors.length===2&&actors.every(actor=>actor.motionMode==='fly'&&actor.position[1]>actor.origin[1]+height)?
         actors.map(({origin,position})=>({origin,position})):null;
-    },{species,height:kiteMolt?3.3:2});
+    },{species,height:kiteMolt?WINDCUT_KITE_MOLT_FLIGHT_HEIGHT:2});
     report.stage=kiteMolt?'collect both original molted quills after a grounded return':
       'observe the original kite flee a grounded approach';
     await menu();
@@ -1557,6 +1591,15 @@ try{
           assert.ok(state.progress.solved);
           assert.deepEqual(state.openDoors,[]);
           report.register={dials:paces,solution:state.progress};
+          if(inspectRegister){
+            await page.getByRole('button',{name:'Inspect Wind Register',exact:true}).tap();
+            await wait(()=>document.getElementById('status').textContent==='Wind Register inspected');
+            const record=JSON.parse(await readVaultRecord());
+            const receipt=record.receipts.at(-1);
+            assert.equal(receipt.request.source,'dungeon:puzzle:inspect');
+            assert.equal(JSON.parse(receipt.outcome).kind,'dungeon-puzzle-inspected-verified');
+            report.register.inspection=receipt;
+          }
           await walk('x',x+.55,source.vault.puzzle.stations.at(-1).cell[0]<x?Math.PI/2:-Math.PI/2);
           await walk('z',z+.45,Math.PI);
         }
@@ -1597,7 +1640,7 @@ try{
           await page.getByRole('button',{name:'Open concealed stone panel',exact:true}).tap();
           await wait(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),plan.hiddenPanel);
           const bytes=await readVaultRecord(),settled=JSON.parse(bytes);
-          assert.equal(settled.receipts.length,verifyRelayInscription?8:7);
+          assert.equal(settled.receipts.length,(verifyRelayInscription?8:7)+Number(inspectRegister));
           assert.equal(settled.receipts.at(-1).request.source,'dungeon:concealed-door:reveal');
           await walk('z',panel[2]+2.45,0);
           const secret=await pose();
@@ -1805,6 +1848,12 @@ try{
       const ascentScope='adventure:windcut-first-ascent', hollowScope='adventure:windcut-under-crown';
       const gleamstepScope='adventure:gleamstep-return-route', crewScope='adventure:gleamstep-crew-cordage';
       const returnMarkScope='adventure:needlewatch-return-mark';
+      const readingScope='adventure:needlewatch-reading';
+      const sealedScope='adventure:needlewatch-register';
+      const endingScope='adventure:needlewatch-level';
+      const achievementScope='adventure:frontier-achievements';
+      let readingSettled=null,sealedSettled=null,rawRegister=null,endingSettled=null,endingStock=null;
+      let achievementBytes=null;
       const readRecord=([name,store,activeKey,storagePrefix,key,revision])=>new Promise((resolve,reject)=>{
         const request=indexedDB.open((localStorage.getItem(activeKey)==='1'?storagePrefix:'')+name);
         request.onerror=()=>reject(request.error);
@@ -2086,6 +2135,242 @@ try{
         report.returnMark={sighting,sourceReceipt,stagedGroundedMaterialVisits:true,receipts:JSON.parse(markSettled).receipts};
         await closeJournal();
       }
+      if(readingNeedle){
+        report.stage='obtain both original Kite molts on the botanical Needlewalk profile';
+        const folder='../docs/developer-checkpoints/evidence/2026-12-12/';
+        const [kite,course,instrument,extra]=await Promise.all([
+          'v688-native-windcut-kite.json','v696-native-wind-reader-course.json','v684-native-wind-window-mordant-ingredients.json',
+          'v708-native-fifth-flint.json',
+        ].map(name=>readFile(new URL(folder+name,import.meta.url),'utf8').then(JSON.parse)));
+        assert.equal(extra.generator,generator);
+        const {species,approach,origins}=kite;
+        const stock=async()=>JSON.parse(await readVaultRecord('frontier-survival-v1'));
+        const originalReceipts=(await stock()).receipts.length;
+        await menu();
+        await page.locator('#skySetNight').click();
+        await page.evaluate(([x,y,z])=>{
+          const game=window.__mythwroughtTest;
+          game.teleportCave(Math.floor(x),y,Math.floor(z));
+          game.setOrientation(Math.PI,0);
+        },approach);
+        await closer.click();
+        const readPair=()=>page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id)
+          .map(({origin,position,state,grounded,motionMode})=>({origin,position,state,grounded,motionMode})),species);
+        const waitForPair=async (condition,stage)=>{
+          try{return await page.waitForFunction(condition,species,{timeout:75000,polling:120});}
+          catch(error){report.kiteFailure={stage,actors:await readPair()};throw error;}
+        };
+        report.stage='ground the original pair on the authored Windcut perches';
+        await waitForPair(id=>{
+          const pair=window.__mythwroughtTest.frontierWildlife(id);
+          return pair.length===2&&pair.every(actor=>actor.grounded&&actor.state!=='dormant');
+        },'ground the two source actors');
+        assert.deepEqual((await readPair()).map(actor=>actor.origin).sort((a,b)=>b[2]-a[2]),origins);
+        await menu();
+        await page.locator('#skySetDay').click();
+        await closer.click();
+        report.stage='observe each original Kite in visible flight';
+        for(const origin of origins){
+          try{
+            await page.waitForFunction(({id,origin,height})=>window.__mythwroughtTest.frontierWildlife(id).some(actor=>
+              actor.origin.every((value,axis)=>value===origin[axis])&&!actor.grounded&&
+              actor.motionMode==='fly'&&actor.position[1]>origin[1]+height),
+            {id:species,origin,height:WINDCUT_KITE_MOLT_FLIGHT_HEIGHT},{timeout:75000,polling:120});
+          }catch(error){report.kiteFailure={origin,stage:'original flight',actors:await readPair()};throw error;}
+        }
+        await menu();
+        await page.locator('#skySetNight').click();
+        await closer.click();
+        report.stage='collect both authentic molts after the authored grounded return';
+        await waitForPair(id=>{
+          const pair=window.__mythwroughtTest.frontierWildlife(id);
+          return pair.length===2&&pair.every(actor=>actor.grounded&&actor.state!=='dormant');
+        },'return to both source perches');
+        for(const [index,origin] of origins.entries()){
+          const reached=await holdForwardTo({x:origin[0],z:origin[2]+.85,ux:0,uz:-1});
+          assert.ok(reached&&(await pose()).onGround);
+          await page.getByRole('button',{name:'Collect molted quill',exact:true}).tap({timeout:45000});
+          await wait(()=>document.getElementById('status').textContent.includes('Collected Molted Kite Quill'));
+          const {receipts}=await stock();
+          assert.equal(receipts.length,originalReceipts+index+1);
+          assert.deepEqual(JSON.parse(receipts.at(-1).outcome).origin,origin);
+        }
+        report.stage='craft the original Wind Reader before accepting Reading the Needle';
+        for(const witness of [...course.twigs.slice(1),...instrument.quartz,...instrument.lichen,extra.found])
+          await gatherAtNativeSite(witness);
+        await menu();
+        const advanced=page.locator('#advancedMenu'),inventory=page.locator('#frontierInventory');
+        if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+        for(const [label,count] of [['Wooden Peg',2],['Vane Fletching',1],['Stone Grit',3],['Rime Sight Window',1],
+          ['Lichen Mordant',1],['Splitwood Slat',1],['Wind Reader',1]]){
+          await inventory.getByRole('button',{name:'Craft '+label,exact:true}).tap();
+          await inventory.getByText(count+' × '+label,{exact:true}).waitFor();
+        }
+        const originalReader=(await stock()).receipts.at(-1);
+        assert.equal(originalReader.request.source,'artifice:recipe:frontier-wind-reader');
+        await closer.click();
+        await journal.click();
+        const readingRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Reading the Needle',exact:true})});
+        await page.getByRole('button',{name:'Begin Reading the Needle',exact:true}).click();
+        await readingRow.getByText('active',{exact:true}).waitFor();
+        await closeJournal();
+        const [acceptance,recipe]=JSON.parse(await recordAt(2,readingScope)).receipts;
+        assert.equal(acceptance.request.source,'adventure:quest:accept');
+        assert.equal(JSON.parse(recipe.outcome).claim,originalReader.claim);
+        assert.equal(JSON.parse(recipe.outcome).revision,originalReader.revision);
+
+        report.stage='walk the original Needlewalk span and descend the original Survey Vault stairs';
+        await placeAt(windcut,0);
+        await ascend(windcut);
+        await walk('z',gate.z+.49,0);
+        await walk('x',source.spur.x+.5,-Math.PI/2);
+        await walk('z',source.vault.landmark.point[2]+.6,0);
+        const visit=JSON.parse(await recordAt(3,readingScope)).receipts.at(-1);
+        assert.deepEqual(JSON.parse(visit.outcome).point,source.vault.landmark.point);
+        const vestibule=await pose();
+        assert.ok(vestibule.onGround&&!vestibule.creative);
+        await journal.click();
+        await page.getByRole('button',{name:'Complete Reading the Needle',exact:true}).click();
+        await readingRow.getByText('completed',{exact:true}).waitFor();
+        readingSettled=await recordAt(4,readingScope);
+        report.readingNeedle={vestibule,originalReader,receipts:JSON.parse(readingSettled).receipts,earlierCraftAccepted:true};
+        await closeJournal();
+      }
+      if(sealedRegister){
+        const plan=source.vault,{stations,target,clues}=plan.puzzle;
+        const sealedRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The Sealed Register',exact:true})});
+        report.stage='accept The Sealed Register after the original Reading the Needle';
+        await journal.click();
+        await page.getByRole('button',{name:'Begin The Sealed Register',exact:true}).click();
+        await sealedRow.getByText('active',{exact:true}).waitFor();
+        await recordAt(1,sealedScope);
+        await closeJournal();
+        report.stage='solve and inspect the original Wind Register from its authored controls';
+        await walk('z',stations[0].cell[2]+.5,0);
+        let revision=0;
+        for(const [index,{id,cell:[x,y,z]}] of stations.entries()){
+          let here=await pose();
+          if(Math.abs(here.x-x-.5)>.23)await walk('x',x+.5,here.x<x+.5?Math.PI/2:-Math.PI/2);
+          here=await pose();
+          if(Math.abs(here.z-z-.5)>.23)await walk('z',z+.5,here.z<z+.5?0:Math.PI);
+          const standing=await pose();
+          assert.ok(standing.onGround&&Math.abs(standing.feet-y)<.035);
+          const dial=page.getByRole('button',{name:'Turn '+id+' dial · '+clues[index],exact:true});
+          for(let step=0;step<target[index];step++){
+            await dial.tap();
+            await page.evaluate(()=>document.activeElement?.blur());
+            await wait(n=>window.__mythwroughtTest.needlewalkRegisterState()?.progress.revision===n,++revision);
+          }
+        }
+        const solved=await page.evaluate(()=>window.__mythwroughtTest.needlewalkRegisterState());
+        assert.deepEqual(solved.progress.dials,target);
+        assert.ok(solved.progress.solved);
+        assert.equal(solved.registerInspected,undefined);
+        await page.getByRole('button',{name:'Inspect Wind Register',exact:true}).tap();
+        const inspectionChapter=JSON.parse(await recordAt(2,sealedScope)).receipts[1];
+        const inspection=JSON.parse(await readVaultRecord()).receipts.at(-1);
+        assert.equal(inspection.request.source,'dungeon:puzzle:inspect');
+        assert.equal(JSON.parse(inspectionChapter.outcome).claim,inspection.claim);
+        assert.equal(JSON.parse(inspectionChapter.outcome).revision,inspection.revision);
+        report.stage='open the authentic panel and enter the concealed chamber';
+        const [centerX,,centerZ]=plan.landmark.point;
+        await walk('x',centerX+.55,-Math.PI/2);
+        await walk('z',centerZ+.45,Math.PI);
+        const [panelX,,panelZ]=plan.hiddenDoor;
+        await walk('x',panelX+.45,-Math.PI/2);
+        await walk('z',panelZ-.48,0);
+        await page.getByRole('button',{name:'Open concealed stone panel',exact:true}).tap();
+        await wait(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),plan.hiddenPanel);
+        const door=JSON.parse(await readVaultRecord()).receipts.at(-1);
+        assert.equal(door.request.source,'dungeon:concealed-door:reveal');
+        await walk('z',panelZ+2.45,0);
+        const chamber=await pose();
+        assert.ok(chamber.onGround&&!chamber.creative);
+        const visit=JSON.parse(await recordAt(3,sealedScope)).receipts[2];
+        assert.equal(JSON.parse(visit.outcome).claim,door.claim);
+        await journal.click();
+        await page.getByRole('button',{name:'Complete The Sealed Register',exact:true}).click();
+        await sealedRow.getByText('completed',{exact:true}).waitFor();
+        sealedSettled=await recordAt(4,sealedScope);
+        rawRegister=await readVaultRecord();
+        report.sealedRegister={chamber,inspection,door,receipts:JSON.parse(sealedSettled).receipts};
+        await closeJournal();
+      }
+      if(needleSettles){
+        const title='Where the Needle Settles',level='Surveyor’s Spirit Level';
+        const row=page.getByRole('article').filter({has:page.getByRole('heading',{name:title,exact:true})});
+        report.stage='accept the final chapter and inspect the original Spirit Level';
+        await journal.click();
+        await page.getByRole('button',{name:'Begin '+title,exact:true}).click();
+        await row.getByText('active',{exact:true}).waitFor();
+        await recordAt(1,endingScope);
+        await closeJournal();
+        await page.getByRole('button',{name:'Take '+level,exact:true}).tap();
+        const levelId='veilreach:artifact:surveyors-spirit-level';
+        await wait(id=>window.__mythwroughtTest.needlewalkRegisterState()?.inventory?.stock[id]===1,levelId);
+        await page.getByRole('button',{name:'Inspect '+level,exact:true}).tap();
+        const inspection=JSON.parse(await recordAt(2,endingScope)).receipts[1];
+        rawRegister=await readVaultRecord();
+        const levelSource=JSON.parse(rawRegister).receipts.at(-1);
+        assert.equal(levelSource.request.source,'dungeon:reward:inspect');
+        assert.equal(JSON.parse(inspection.outcome).claim,levelSource.claim);
+        assert.equal(JSON.parse(inspection.outcome).revision,levelSource.revision);
+
+        report.stage='mine the original Vein Spar and make the Spirit Level Bearing';
+        const spar=JSON.parse(await readFile(new URL(
+          '../docs/developer-checkpoints/evidence/2026-12-12/v716-native-needlewalk-spar.json',import.meta.url),'utf8'));
+        assert.equal(spar.generator,generator);
+        await gatherAtNativeSite(spar.found);
+        const advanced=page.locator('#advancedMenu'),inventory=page.locator('#frontierInventory');
+        await menu();
+        if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+        await inventory.getByText('1 × Needlewalk Vein Spar',{exact:true}).waitFor();
+        await inventory.getByRole('button',{name:'Craft Spirit Level Bearing',exact:true}).tap();
+        await inventory.getByText('1 × Spirit Level Bearing',{exact:true}).waitFor();
+        assert.equal(await inventory.getByText('1 × Needlewalk Vein Spar',{exact:true}).count(),0);
+        endingStock=await readVaultRecord('frontier-survival-v1');
+        const bearingSource=JSON.parse(endingStock).receipts.at(-1);
+        const bearing=JSON.parse(await recordAt(3,endingScope)).receipts[2];
+        assert.equal(bearingSource.request.source,'artifice:recipe:frontier-lap-spar-bearing');
+        assert.equal(JSON.parse(bearingSource.request.evidence).elapsedTicks,24);
+        assert.equal(JSON.parse(bearing.outcome).claim,bearingSource.claim);
+        assert.equal(JSON.parse(bearing.outcome).revision,bearingSource.revision);
+        await closer.click();
+
+        report.stage='return to the original Needlewatch sighting line and finish the final chapter';
+        await placeAt(windcut,0);
+        await ascend(windcut);
+        await walk('z',gate.z+.49,0);
+        await walk('x',source.spur.x+.5,-Math.PI/2);
+        await walk('x',source.relay.entrance[0]+.65,-Math.PI/2);
+        await walk('z',source.relay.sightingLine[2]+.52,Math.PI);
+        const visit=JSON.parse(await recordAt(4,endingScope)).receipts[3];
+        assert.deepEqual(JSON.parse(visit.outcome).point,source.relay.sightingLine);
+        const sighting=await pose();
+        assert.ok(sighting.onGround&&!sighting.creative);
+        await journal.click();
+        await page.getByRole('button',{name:'Complete '+title,exact:true}).click();
+        await row.getByText('completed',{exact:true}).waitFor();
+        endingSettled=await recordAt(5,endingScope);
+        report.needleSettles={sighting,levelSource,bearingSource,stagedGroundedSparVisit:true,
+          receipts:JSON.parse(endingSettled).receipts};
+        await closeJournal();
+      }
+      if(verifyAchievements){
+        report.stage='read the original achievements after their verified chapter settlements';
+        achievementBytes=await recordAt(needleSettles?2:1,achievementScope);
+        const receipts=JSON.parse(achievementBytes).receipts;
+        assert.deepEqual(receipts.map(row=>row.claim),['veilreach:achievement:both-directions',
+          ...(needleSettles?['veilreach:achievement:a-steady-reading']:[])]);
+        assert.equal(JSON.parse(receipts[0].outcome).claim,JSON.parse(returnSettled).receipts.at(-1).claim);
+        if(needleSettles)assert.equal(JSON.parse(receipts[1].outcome).claim,JSON.parse(endingSettled).receipts.at(-1).claim);
+        const panel=page.getByRole('region',{name:'Frontier achievements'});
+        await journal.click();
+        await panel.getByRole('heading',{name:'Both Directions',exact:true}).waitFor();
+        if(needleSettles)await panel.getByRole('heading',{name:'A Steady Reading',exact:true}).waitFor();
+        await closeJournal();
+        report.frontierAchievements={receipts};
+      }
       report.stage='reopen the same Adventure receipts offline';
       await context.setOffline(true);
       assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -2132,6 +2417,41 @@ try{
         await markRow.getByText('completed',{exact:true}).waitFor();
         assert.equal(await recordAt(4,returnMarkScope),markSettled);
         report.returnMark.exactCold=true;
+      }
+      if(readingNeedle){
+        const row=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Reading the Needle',exact:true})});
+        if(!await row.isVisible()){
+          await closeJournal();
+          await journal.click();
+        }
+        await row.getByText('completed',{exact:true}).waitFor();
+        assert.equal(await recordAt(4,readingScope),readingSettled);
+        report.readingNeedle.exactCold=true;
+      }
+      if(sealedRegister){
+        const row=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The Sealed Register',exact:true})});
+        if(!await row.isVisible()){
+          await closeJournal();
+          await journal.click();
+        }
+        await row.getByText('completed',{exact:true}).waitFor();
+        assert.equal(await recordAt(4,sealedScope),sealedSettled);
+        assert.equal(await readVaultRecord(),rawRegister);
+        report.sealedRegister.exactCold=true;
+      }
+      if(needleSettles){
+        const row=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Where the Needle Settles',exact:true})});
+        await row.getByText('completed',{exact:true}).waitFor();
+        assert.equal(await recordAt(5,endingScope),endingSettled);
+        assert.equal(await readVaultRecord('frontier-survival-v1'),endingStock);
+        report.needleSettles.exactCold=true;
+      }
+      if(verifyAchievements){
+        const panel=page.getByRole('region',{name:'Frontier achievements'});
+        await panel.getByRole('heading',{name:'Both Directions',exact:true}).waitFor();
+        if(needleSettles)await panel.getByRole('heading',{name:'A Steady Reading',exact:true}).waitFor();
+        assert.equal(await recordAt(needleSettles?2:1,achievementScope),achievementBytes);
+        report.frontierAchievements.exactCold=true;
       }
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
       assert.deepEqual(report.errors,[]);

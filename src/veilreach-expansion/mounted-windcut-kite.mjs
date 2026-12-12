@@ -10,6 +10,7 @@ const species=normalizeSpecies({...reference,id:original.id,displayName:original
 const mesh=createFrontierWildlifeModels().get(original.id);
 const sillOffsets=[-15,-17];
 const perchTime=5,flightTime=15,returnTime=5;
+export const WINDCUT_KITE_MOLT_FLIGHT_HEIGHT=2;
 
 export function windcutKitePerches(world){
   const base=world.base??world,gate=base.celestialFrontierGate;
@@ -36,9 +37,16 @@ export function openWindcutKite(world,{readTime=Date.now}={}){
       if(distance<1.8||distance>19||!originalPerch(point,query))return null;
       return query.volume([point[0],point[1]+1,point[2]],species.body)==='clear'?point:null;
     },
+    resumeAtPerch(id){
+      oldFlights.delete(id);
+    },
     afterMovement(mob,query,index){
       const perch=perches[index];
-      if(mob.motionMode==='fly'&&mob.position[1]>perch[1]+3){oldFlights.add(mob.id);return;}
+      // An original flight can turn below the next streamed section's boundary.
+      if(mob.motionMode==='fly'&&!mob.grounded&&mob.position[1]>perch[1]+WINDCUT_KITE_MOLT_FLIGHT_HEIGHT){
+        oldFlights.add(mob.id);
+        return;
+      }
       if(!mob.grounded||!oldFlights.has(mob.id)||!originalPerch(perch,query)||
          Math.hypot(...mob.position.map((value,axis)=>value-perch[axis]))>.16)return;
       const landedAt=readTime();

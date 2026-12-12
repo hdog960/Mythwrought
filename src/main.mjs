@@ -1497,7 +1497,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const needlewalkRegisterAction=document.createElement('button');
   needlewalkRegisterAction.type='button';
   needlewalkRegisterAction.className='action';
-  needlewalkRegisterControls.append(needlewalkRegisterAction);
+  const needlewalkLevelInspect=document.createElement('button');
+  needlewalkLevelInspect.type='button';
+  needlewalkLevelInspect.className='action';
+  needlewalkLevelInspect.textContent='Inspect Surveyor’s Spirit Level';
+  needlewalkRegisterControls.append(needlewalkRegisterAction,needlewalkLevelInspect);
   if(alphaPreview)canvas.parentElement.append(needlewalkRegisterControls);
   needlewalkRegisterAction.onclick=async event=>{
     const owner=needlewalkRegister;
@@ -1518,6 +1522,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(owner!==needlewalkRegister||!result)return;
       if(result.kind==='needlewatch-inscription-read')message(result.text);
       else if(result.kind==='needlewatch-warden-defeated')message('Warden Vane recovered');
+      else if(result.kind==='dungeon-puzzle-inspected-verified')message('Wind Register inspected');
       else if(result.kind==='dungeon-concealed-door-revealed')message('Concealed stone panel opened');
       else if(result.kind==='dungeon-puzzle-solved')message(world.base?.celestialFrontierDungeon?'Dungeon puzzle solved':'Wind Register solved');
       else if(result.kind==='dungeon-reward-taken'){
@@ -1527,6 +1532,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       else message('Wind Register · '+result.progress.dials.join(' '));
     }catch{if(owner===needlewalkRegister)message('The Wind Register record could not be saved.');}
     finally{needlewalkRegisterAction.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
+  };
+  needlewalkLevelInspect.onclick=async()=>{
+    const owner=needlewalkRegister;
+    if(!owner?.canInspectLevel?.())return;
+    needlewalkLevelInspect.disabled=true;
+    try{
+      const result=await owner.use({inspectLevel:true});
+      if(owner===needlewalkRegister&&result?.kind==='dungeon-reward-inspected-verified')
+        message('Surveyor’s Spirit Level inspected');
+    }catch{if(owner===needlewalkRegister)message('The Spirit Level inspection could not be saved.');}
+    finally{needlewalkLevelInspect.disabled=false;}
   };
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
@@ -2231,7 +2247,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const action=needlewalkRegister?.interaction();
     const level=action||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround?null:needlewalkRegister?.level?.();
-    needlewalkRegisterControls.hidden=!action&&!level;
+    const inspectLevel=needlewalkRegister?.canInspectLevel?.()===true;
+    needlewalkLevelInspect.hidden=!inspectLevel;
+    needlewalkRegisterAction.hidden=!action&&!level;
+    needlewalkRegisterControls.hidden=!action&&!level&&!inspectLevel;
     if(action){
       const frontier=world.base?.celestialFrontierDungeon;
       const kind=frontier?.puzzle.kind;
@@ -2240,7 +2259,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const control=kind==='rune-sequence'?'Activate rune '+station:kind==='paired-switches'?'Flip switch '+station:
         kind==='weighted-pedestals'?'Inspect weighted pedestals':'Turn '+(frontier?station:action.station)+' dial';
       const label=action.inscription?'Read Needlewatch inscription':item?'Take '+item:
-        action.clue?control+' · '+action.clue:'Open concealed stone panel';
+        action.source==='dungeon:puzzle:inspect'?'Inspect Wind Register':action.clue?control+' · '+action.clue:'Open concealed stone panel';
       if(needlewalkRegisterAction.textContent!==label)needlewalkRegisterAction.textContent=label;
     }else if(level){
       const label='Read '+level.name;
@@ -2460,7 +2479,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let returnAdventure=null,returnJournal=null,returnMount=null;
   let crewAdventure=null,crewJournal=null,crewMount=null;
   let returnMarkAdventure=null,returnMarkJournal=null,returnMarkMount=null;
+  let readingNeedleAdventure=null,readingNeedleJournal=null,readingNeedleMount=null;
+  let sealedRegisterAdventure=null,sealedRegisterJournal=null,sealedRegisterMount=null;
+  let settlesNeedleAdventure=null,settlesNeedleJournal=null,settlesNeedleMount=null;
+  let frontierAchievementOwner=null,frontierAchievementMount=null;
   function disposeWindcutAdventure(){
+    frontierAchievementOwner?.dispose();frontierAchievementOwner=null;frontierAchievementMount=null;
+    settlesNeedleJournal?.dispose();settlesNeedleJournal=null;
+    settlesNeedleAdventure?.dispose();settlesNeedleAdventure=null;settlesNeedleMount=null;
+    sealedRegisterJournal?.dispose();sealedRegisterJournal=null;
+    sealedRegisterAdventure?.dispose();sealedRegisterAdventure=null;sealedRegisterMount=null;
+    readingNeedleJournal?.dispose();readingNeedleJournal=null;
+    readingNeedleAdventure?.dispose();readingNeedleAdventure=null;readingNeedleMount=null;
     returnMarkJournal?.dispose();returnMarkJournal=null;
     returnMarkAdventure?.dispose();returnMarkAdventure=null;returnMarkMount=null;
     crewJournal?.dispose();crewJournal=null;
@@ -2485,6 +2515,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
     const ports={indexedDB:databaseFactory,world:currentWorld,readPlayer,resident,isCurrent,readSight:()=>({eye:eye(),direction:facing()})};
     const journalFor=(mount,owner,{id,name},trackingHint,readLore)=>mount({root:status.parentElement,owner,readLore,
+      readAchievements:()=>frontierAchievementOwner?.read()??[],
       pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure,questId:id,questName:name,trackingHint,
       trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
     const profile=currentWorld.base?.generationProfile;
@@ -2612,6 +2643,113 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(updated&&returnMarkAdventure===owner)returnMarkJournal?.refresh();
       }).catch(()=>{});
     }
+    const mark=returnMarkAdventure;
+    if(!readingNeedleMount&&!readingNeedleAdventure&&isCurrent()&&mark?.status()==='completed'&&
+       currentWorld.base?.celestialFrontierNeedlewalkVault&&currentWorld.base?.celestialFrontierBotany&&readHarvest()){
+      const current=()=>isCurrent()&&returnMarkAdventure===mark&&mark.status()==='completed'&&Boolean(readHarvest());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openReadingNeedle(ports,current,readHarvest);
+        if(!owner)return;
+        if(readingNeedleMount!==mount||!current()){owner.dispose();return;}
+        readingNeedleAdventure=owner;
+        readingNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.readingNeedleQuest,
+          'Assemble a Wind Reader, then descend the original stair to the Survey Vault.');
+      }).catch(()=>{
+        if(current()){
+          message('Needlewalk survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(readingNeedleMount===mount&&result!==false)readingNeedleMount=null;});
+      readingNeedleMount=mount;
+    }
+    if(readingNeedleAdventure&&isCurrent()){
+      const owner=readingNeedleAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&readingNeedleAdventure===owner)readingNeedleJournal?.refresh();
+      }).catch(()=>{});
+    }
+    const reading=readingNeedleAdventure;
+    const readRegister=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.adventureEvidence?.()??null:null;
+    const observeConcealed=()=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
+      needlewalkRegister?.observeConcealed?.()??null:null;
+    if(!sealedRegisterMount&&!sealedRegisterAdventure&&isCurrent()&&reading?.status()==='completed'&&readRegister()){
+      const current=()=>isCurrent()&&readingNeedleAdventure===reading&&reading.status()==='completed'&&Boolean(readRegister());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openSealedRegister(ports,current,readRegister,observeConcealed);
+        if(!owner)return;
+        if(sealedRegisterMount!==mount||!current()){owner.dispose();return;}
+        sealedRegisterAdventure=owner;
+        sealedRegisterJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.sealedRegisterQuest,
+          'Inspect the solved Wind Register, then enter the concealed part of the Vault.');
+      }).catch(()=>{
+        if(current()){
+          message('The sealed register record is unavailable');
+          return false;
+        }
+      }).then(result=>{if(sealedRegisterMount===mount&&result!==false)sealedRegisterMount=null;});
+      sealedRegisterMount=mount;
+    }
+    if(sealedRegisterAdventure&&isCurrent()){
+      const owner=sealedRegisterAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&sealedRegisterAdventure===owner)sealedRegisterJournal?.refresh();
+      }).catch(()=>{});
+    }
+    const sealed=sealedRegisterAdventure;
+    if(!settlesNeedleMount&&!settlesNeedleAdventure&&isCurrent()&&sealed?.status()==='completed'&&readRegister()&&readHarvest()){
+      const current=()=>isCurrent()&&sealedRegisterAdventure===sealed&&sealed.status()==='completed'&&
+        Boolean(readRegister())&&Boolean(readHarvest());
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        if(!current())return;
+        const owner=await adventure.openNeedleSettles(ports,current,readRegister,readHarvest);
+        if(!owner)return;
+        if(settlesNeedleMount!==mount||!current()){owner.dispose();return;}
+        settlesNeedleAdventure=owner;
+        settlesNeedleJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.settlesNeedleQuest,
+          'Inspect the recovered Spirit Level, craft its replacement bearing and return to the Needlewatch sighting line.');
+      }).catch(()=>{
+        if(current()){
+          message('The Spirit Level journal record is unavailable');
+          return false;
+        }
+      }).then(result=>{if(settlesNeedleMount===mount&&result!==false)settlesNeedleMount=null;});
+      settlesNeedleMount=mount;
+    }
+    if(settlesNeedleAdventure&&isCurrent()){
+      const owner=settlesNeedleAdventure,advance=owner.advance();
+      if(advance)void advance.then(updated=>{
+        if(updated&&settlesNeedleAdventure===owner)settlesNeedleJournal?.refresh();
+      }).catch(()=>{});
+    }
+    if(!frontierAchievementMount&&!frontierAchievementOwner&&returnAdventure?.status()==='completed'&&isCurrent()){
+      const readQuestSettlement=id=>{
+        for(const chapter of [returnAdventure,settlesNeedleAdventure]){
+          const evidence=chapter?.settlementEvidence();
+          if(evidence?.questId===id)return evidence;
+        }
+        return null;
+      };
+      const mount=import('./age-of-integration/frontier-achievement-owner.mjs').then(async module=>{
+        if(!isCurrent())return;
+        const owner=await module.openFrontierAchievementOwner({...ports,readQuestSettlement});
+        if(frontierAchievementMount!==mount||!isCurrent()){owner?.dispose();return;}
+        frontierAchievementOwner=owner;
+      }).catch(()=>{if(isCurrent())message('Frontier achievements could not be recovered');})
+        .finally(()=>{if(frontierAchievementMount===mount)frontierAchievementMount=null;});
+      frontierAchievementMount=mount;
+    }
+    const achievement=frontierAchievementOwner;
+    const award=achievement?.advance();
+    if(award)void award.then(definition=>{
+      if(!definition||frontierAchievementOwner!==achievement||!isCurrent())return;
+      returnJournal?.refresh();
+      message('Achievement earned · '+definition.name);
+    }).catch(()=>{if(frontierAchievementOwner===achievement&&isCurrent())message('The achievement could not be saved');});
     if(!readPlayer()){
       if(lanterncapAction)lanterncapAction.hidden=true;
       return;

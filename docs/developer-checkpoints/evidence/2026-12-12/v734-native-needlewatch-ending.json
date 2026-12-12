@@ -1,0 +1,472 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+  "earnedReceipt": {
+    "revision": 1,
+    "request": {
+      "actorId": "player:veilreach",
+      "source": "adventure:achievement:claim",
+      "attemptId": "veilreach:achievement:a-steady-reading",
+      "expectedRevision": 0,
+      "sourceRevision": "adventure:needlewatch-level:5",
+      "evidence": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-level\",\"sourceGeneration\":\"adventure:needlewatch-level\",\"revision\":5,\"claim\":\"discovery:quest:frontier-survey-needlewatch-level:complete\",\"requirements\":[\"adventure:needlewatch-level:5\"]}"
+    },
+    "claim": "veilreach:achievement:a-steady-reading",
+    "outcome": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-level\",\"sourceGeneration\":\"adventure:needlewatch-level\",\"revision\":5,\"claim\":\"discovery:quest:frontier-survey-needlewatch-level:complete\",\"requirements\":[\"adventure:needlewatch-level:5\"]}"
+  },
+  "wrongScopeDenied": true,
+  "duplicateDenied": true,
+  "endingReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "attemptId": "discovery:quest:frontier-survey-needlewatch-level",
+        "expectedRevision": 0,
+        "evidence": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-level\"}"
+      },
+      "claim": "discovery:quest:frontier-survey-needlewatch-level",
+      "outcome": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-level\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "dungeon-reward-inspected-verified",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:artifact:surveyors-spirit-level",
+        "attemptId": "veilreach:artifact:surveyors-spirit-level",
+        "expectedRevision": 1,
+        "evidence": "{\"id\":\"veilreach:artifact:surveyors-spirit-level\",\"claim\":\"veilreach:needlewalk-survey-vault:level-inspection\",\"revision\":10}"
+      },
+      "claim": "veilreach:artifact:surveyors-spirit-level",
+      "outcome": "{\"id\":\"veilreach:artifact:surveyors-spirit-level\",\"claim\":\"veilreach:needlewalk-survey-vault:level-inspection\",\"revision\":10}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "artifice-crafted",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:artifice:recipe:frontier-lap-spar-bearing",
+        "attemptId": "artifice:recipe:frontier-lap-spar-bearing",
+        "expectedRevision": 2,
+        "evidence": "{\"id\":\"artifice:recipe:frontier-lap-spar-bearing\",\"claim\":\"craft:11d76757-932e-4ff4-9e9b-4b777f15b2d0\",\"revision\":11}"
+      },
+      "claim": "artifice:recipe:frontier-lap-spar-bearing",
+      "outcome": "{\"id\":\"artifice:recipe:frontier-lap-spar-bearing\",\"claim\":\"craft:11d76757-932e-4ff4-9e9b-4b777f15b2d0\",\"revision\":11}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "frontier-site-visited",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:veilreach:needlewatch-relay",
+        "attemptId": "veilreach:needlewatch-relay",
+        "expectedRevision": 3,
+        "evidence": "{\"id\":\"veilreach:needlewatch-relay\",\"point\":[214,147,264]}"
+      },
+      "claim": "veilreach:needlewatch-relay",
+      "outcome": "{\"id\":\"veilreach:needlewatch-relay\",\"point\":[214,147,264]}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:quest:complete",
+        "sourceRevision": "1",
+        "attemptId": "discovery:quest:frontier-survey-needlewatch-level:complete",
+        "expectedRevision": 4,
+        "evidence": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-level\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:needlewatch-level\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-needlewatch-relic\":1,\"discovery:objective:frontier-survey-needlewatch-bearing\":1,\"discovery:objective:frontier-survey-needlewatch-confirmation\":1}}"
+      },
+      "claim": "discovery:quest:frontier-survey-needlewatch-level:complete",
+      "outcome": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-level\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:needlewatch-level\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-needlewatch-relic\":1,\"discovery:objective:frontier-survey-needlewatch-bearing\":1,\"discovery:objective:frontier-survey-needlewatch-confirmation\":1}}"
+    }
+  ],
+  "levelSource": {
+    "revision": 10,
+    "request": {
+      "actorId": "player:forgotten-depths",
+      "source": "dungeon:reward:inspect",
+      "sourceRevision": "needlewalk-survey-vault-v1",
+      "attemptId": "veilreach:needlewalk-survey-vault:level-inspection",
+      "expectedRevision": 9,
+      "evidence": "{\"station\":\"false-sounding\",\"body\":[211.5,140,284.5]}"
+    },
+    "claim": "veilreach:needlewalk-survey-vault:level-inspection",
+    "outcome": "{\"kind\":\"dungeon-reward-inspected-verified\",\"itemId\":\"veilreach:artifact:surveyors-spirit-level\",\"room\":\"false-sounding\",\"point\":[211,140,284]}"
+  },
+  "bearingSource": {
+    "revision": 11,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:frontier-lap-spar-bearing",
+      "attemptId": "11d76757-932e-4ff4-9e9b-4b777f15b2d0",
+      "expectedRevision": 10,
+      "sourceRevision": "10",
+      "evidence": "{\"elapsedTicks\":24,\"worldRevision\":8,\"pose\":[37.5,8,93.5]}"
+    },
+    "claim": "craft:11d76757-932e-4ff4-9e9b-4b777f15b2d0",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-lap-spar-bearing\",\"ingredients\":[{\"itemId\":\"artifice:material:frontier-needlewalk-vein-spar\",\"quantity\":1},{\"itemId\":\"artifice:material:stone-grit\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:frontier-spirit-level-bearing\",\"quantity\":1}],\"inventoryRevision\":11}"
+  },
+  "harvestReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:woodcutting:fallen-giant-bough",
+        "attemptId": "fallen-bough:38:9:94:1",
+        "sourceRevision": "0",
+        "expectedRevision": 0,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"fallen-bough:38:9:94:1\",\"source\":\"harvest:woodcutting:fallen-giant-bough\",\"kind\":\"woodcutting\",\"cell\":[38,9,94],\"expectedRevision\":0,\"outcome\":\"timber-request\"},\"time\":100000}"
+      },
+      "claim": "fallen-bough:38:9:94:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[38,9,94],\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:166:493:1",
+        "sourceRevision": "1",
+        "expectedRevision": 1,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:166:493:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,166,493],\"expectedRevision\":1,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:166:493:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[292,166,493],\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:168:495:1",
+        "sourceRevision": "2",
+        "expectedRevision": 2,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:168:495:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,168,495],\"expectedRevision\":2,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:168:495:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[292,168,495],\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:170:498:1",
+        "sourceRevision": "3",
+        "expectedRevision": 3,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:170:498:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,170,498],\"expectedRevision\":3,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:170:498:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[292,170,498],\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:foraging:gleamstep-rush",
+        "attemptId": "gleamstep-rush:275:166:524:1",
+        "sourceRevision": "4",
+        "expectedRevision": 4,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:275:166:524:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[275,166,524],\"expectedRevision\":4,\"outcome\":\"harvest-request\"},\"time\":100000}"
+      },
+      "claim": "gleamstep-rush:275:166:524:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[275,166,524],\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":1,\"readyAt\":1540000}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:foraging:gleamstep-rush",
+        "attemptId": "gleamstep-rush:288:167:495:1",
+        "sourceRevision": "5",
+        "expectedRevision": 5,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"gleamstep-rush:288:167:495:1\",\"source\":\"harvest:foraging:gleamstep-rush\",\"kind\":\"foraging\",\"cell\":[288,167,495],\"expectedRevision\":5,\"outcome\":\"harvest-request\"},\"time\":100000}"
+      },
+      "claim": "gleamstep-rush:288:167:495:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[288,167,495],\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":1,\"readyAt\":1540000}"
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:bound-wedge",
+        "attemptId": "9c0d3303-c2b1-48a6-b361-7244264926eb",
+        "expectedRevision": 6,
+        "sourceRevision": "6",
+        "evidence": "{\"elapsedTicks\":16,\"worldRevision\":6,\"pose\":[37.5,8,93.5]}"
+      },
+      "claim": "craft:9c0d3303-c2b1-48a6-b361-7244264926eb",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:needlewalk-vein-spar",
+        "attemptId": "needlewalk-vein-spar:208:146:277:1",
+        "sourceRevision": "6",
+        "expectedRevision": 7,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"needlewalk-vein-spar:208:146:277:1\",\"source\":\"harvest:mining:needlewalk-vein-spar\",\"kind\":\"mining\",\"cell\":[208,146,277],\"expectedRevision\":6,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "needlewalk-vein-spar:208:146:277:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[208,146,277],\"itemId\":\"artifice:material:frontier-needlewalk-vein-spar\",\"quantity\":1}"
+    },
+    {
+      "revision": 9,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:surface-flint",
+        "attemptId": "surface-flint:292:169:496:1",
+        "sourceRevision": "7",
+        "expectedRevision": 8,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"actor\":\"civ-builder\",\"attempt\":\"surface-flint:292:169:496:1\",\"source\":\"harvest:mining:surface-flint\",\"kind\":\"mining\",\"cell\":[292,169,496],\"expectedRevision\":7,\"outcome\":\"mining-request\"},\"time\":100000}"
+      },
+      "claim": "surface-flint:292:169:496:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[292,169,496],\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}"
+    },
+    {
+      "revision": 10,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:stone-grit",
+        "attemptId": "0575b08c-3d5a-4585-8685-f7e31f16c290",
+        "expectedRevision": 9,
+        "sourceRevision": "9",
+        "evidence": "{\"elapsedTicks\":7,\"worldRevision\":8,\"pose\":[37.5,8,93.5]}"
+      },
+      "claim": "craft:0575b08c-3d5a-4585-8685-f7e31f16c290",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:stone-grit\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:stone-grit\",\"quantity\":3}],\"inventoryRevision\":10}"
+    },
+    {
+      "revision": 11,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:frontier-lap-spar-bearing",
+        "attemptId": "11d76757-932e-4ff4-9e9b-4b777f15b2d0",
+        "expectedRevision": 10,
+        "sourceRevision": "10",
+        "evidence": "{\"elapsedTicks\":24,\"worldRevision\":8,\"pose\":[37.5,8,93.5]}"
+      },
+      "claim": "craft:11d76757-932e-4ff4-9e9b-4b777f15b2d0",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:frontier-lap-spar-bearing\",\"ingredients\":[{\"itemId\":\"artifice:material:frontier-needlewalk-vein-spar\",\"quantity\":1},{\"itemId\":\"artifice:material:stone-grit\",\"quantity\":1}],\"outputs\":[{\"itemId\":\"artifice:material:frontier-spirit-level-bearing\",\"quantity\":1}],\"inventoryRevision\":11}"
+    }
+  ],
+  "conceal": [
+    211,
+    140,
+    284
+  ],
+  "dials": [
+    [
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      1,
+      0
+    ],
+    [
+      1,
+      2,
+      2,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      0
+    ]
+  ],
+  "inspection": {
+    "kind": "dungeon-puzzle-inspected-verified",
+    "puzzle": "puzzle:wind-register",
+    "point": [
+      220,
+      140,
+      286
+    ]
+  },
+  "questReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1",
+        "attemptId": "discovery:quest:frontier-survey-needlewatch-register",
+        "expectedRevision": 0,
+        "evidence": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-register\"}"
+      },
+      "claim": "discovery:quest:frontier-survey-needlewatch-register",
+      "outcome": "{\"quest\":\"discovery:quest:frontier-survey-needlewatch-register\"}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "dungeon-puzzle-inspected-verified",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:puzzle:wind-register",
+        "attemptId": "puzzle:wind-register",
+        "expectedRevision": 1,
+        "evidence": "{\"id\":\"puzzle:wind-register\",\"claim\":\"puzzle:wind-register:inspection\",\"revision\":7}"
+      },
+      "claim": "puzzle:wind-register",
+      "outcome": "{\"id\":\"puzzle:wind-register\",\"claim\":\"puzzle:wind-register:inspection\",\"revision\":7}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "frontier-site-visited",
+        "sourceRevision": "celestial-frontier-needlewalk-survey-vault-v1:false-sounding",
+        "attemptId": "false-sounding",
+        "expectedRevision": 2,
+        "evidence": "{\"id\":\"false-sounding\",\"point\":[211,140,284],\"claim\":\"concealed-stone\",\"revision\":8}"
+      },
+      "claim": "false-sounding",
+      "outcome": "{\"id\":\"false-sounding\",\"point\":[211,140,284],\"claim\":\"concealed-stone\",\"revision\":8}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:veilreach",
+        "source": "adventure:quest:complete",
+        "sourceRevision": "1",
+        "attemptId": "discovery:quest:frontier-survey-needlewatch-register:complete",
+        "expectedRevision": 3,
+        "evidence": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-register\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:needlewatch-register\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-register-witness\":1,\"discovery:objective:frontier-survey-needlewatch-concealed\":1}}"
+      },
+      "claim": "discovery:quest:frontier-survey-needlewatch-register:complete",
+      "outcome": "{\"questId\":\"discovery:quest:frontier-survey-needlewatch-register\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:27206\",\"profileId\":\"mythwrought-world-ascension-v93-windfold-needlewalk\",\"generation\":\"adventure:needlewatch-register\",\"actorId\":\"player:veilreach\"},\"objectiveCounts\":{\"discovery:objective:frontier-survey-register-witness\":1,\"discovery:objective:frontier-survey-needlewatch-concealed\":1}}"
+    }
+  ],
+  "registerReceipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register/1",
+        "expectedRevision": 0,
+        "evidence": "{\"station\":\"lower\",\"body\":[218.5,140,285.5]}"
+      },
+      "claim": "puzzle:wind-register/1",
+      "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"lower\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,0,0,0],\"solved\":false,\"revision\":1}}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register/2",
+        "expectedRevision": 1,
+        "evidence": "{\"station\":\"sill\",\"body\":[220.5,140,285.5]}"
+      },
+      "claim": "puzzle:wind-register/2",
+      "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"sill\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,1,0,0],\"solved\":false,\"revision\":2}}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register/3",
+        "expectedRevision": 2,
+        "evidence": "{\"station\":\"sill\",\"body\":[220.5,140,285.5]}"
+      },
+      "claim": "puzzle:wind-register/3",
+      "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"sill\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,0,0],\"solved\":false,\"revision\":3}}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register/4",
+        "expectedRevision": 3,
+        "evidence": "{\"station\":\"ridge\",\"body\":[218.5,140,286.5]}"
+      },
+      "claim": "puzzle:wind-register/4",
+      "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"ridge\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,1,0],\"solved\":false,\"revision\":4}}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register/5",
+        "expectedRevision": 4,
+        "evidence": "{\"station\":\"ridge\",\"body\":[218.5,140,286.5]}"
+      },
+      "claim": "puzzle:wind-register/5",
+      "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"ridge\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,2,0],\"solved\":false,\"revision\":5}}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register/6",
+        "expectedRevision": 5,
+        "evidence": "{\"station\":\"ridge\",\"body\":[218.5,140,286.5]}"
+      },
+      "claim": "puzzle:wind-register/6",
+      "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"ridge\",\"progress\":{\"id\":\"puzzle:wind-register\",\"step\":0,\"dials\":[1,2,3,0],\"solved\":true,\"revision\":6}}"
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:inspect",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "puzzle:wind-register:inspection",
+        "expectedRevision": 6,
+        "evidence": "{\"station\":\"puzzle:wind-register\",\"body\":[220.5,140,286.5]}"
+      },
+      "claim": "puzzle:wind-register:inspection",
+      "outcome": "{\"kind\":\"dungeon-puzzle-inspected-verified\",\"puzzle\":\"puzzle:wind-register\",\"point\":[220,140,286]}"
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:concealed-door:reveal",
+        "sourceRevision": "needlewalk-survey-vault-v1",
+        "attemptId": "concealed-stone",
+        "expectedRevision": 7,
+        "evidence": "{\"station\":\"concealed-stone\",\"body\":[211.5,140,281.5]}"
+      },
+      "claim": "concealed-stone",
+      "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"edgeId\":\"concealed-stone\",\"remove\":[[210,140,282],[210,141,282],[210,142,282],[211,140,282],[211,141,282],[211,142,282],[212,140,282],[212,141,282],[212,142,282]],\"layoutDigest\":\"needlewalk-survey-vault-v1\"}"
+    }
+  ],
+  "solvedWithoutInspectionDenied": true,
+  "closedChamberDenied": true,
+  "exactCold": true
+}

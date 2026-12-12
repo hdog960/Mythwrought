@@ -4,13 +4,14 @@ import { HOLLOW_LANTERNCAP_ID } from '../veilreach/flora.mjs';
 import { raycast, worldKey } from '../voxel.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { createGleamstepCrossingWitness } from '../veilreach-expansion/gleamstep-crossing.mjs';
+import { observeMountedFrontierCavern } from '../veilreach-expansion/frontier-caverns.mjs';
 import { frontierSurveyQuests, needlewatchMysteryQuests, windcutSurveyorLore } from '../veilreach-expansion/frontier-quests.mjs';
 import { observeNeedlewatchRelay } from '../veilreach-expansion/needlewatch-source.mjs';
 import { observeWindcutGate, observeWindcutHollow } from '../veilreach-expansion/windcut-gate.mjs';
 import { observeFrontierUpdraft, windcutVent } from '../veilreach-expansion/windcut-lift.mjs';
 
 const [ascentDefinition,hollowDefinition,returnDefinition]=frontierSurveyQuests;
-const [returnMarkDefinition]=needlewatchMysteryQuests;
+const [returnMarkDefinition,readingDefinition,sealedDefinition,levelDefinition]=needlewatchMysteryQuests;
 const actorId='player:veilreach';
 const initial = JSON.stringify({ run:null });
 const accepted = 'adventure:quest:accept';
@@ -21,6 +22,9 @@ export const firstAscentQuest=Object.freeze({id:ascentDefinition.id,name:ascentD
 export const underCrownQuest=Object.freeze({id:hollowDefinition.id,name:hollowDefinition.name});
 export const returnRouteQuest=Object.freeze({id:returnDefinition.id,name:returnDefinition.name});
 export const missingReturnMarkQuest=Object.freeze({id:returnMarkDefinition.id,name:returnMarkDefinition.name});
+export const readingNeedleQuest=Object.freeze({id:readingDefinition.id,name:readingDefinition.name});
+export const sealedRegisterQuest=Object.freeze({id:sealedDefinition.id,name:sealedDefinition.name});
+export const settlesNeedleQuest=Object.freeze({id:levelDefinition.id,name:levelDefinition.name});
 
 export function readWindcutSurveyorLore(firstAscent,underCrown,returnRoute){
   const completed=[firstAscent,underCrown,returnRoute].flatMap((owner,index)=>
@@ -71,6 +75,83 @@ export function openMissingReturnMark(ports,hasCompletedCrew,readHarvest){
     },
   };
   return openWindcutChapter({...ports,isCurrent},returnMarkDefinition,'adventure:needlewatch-return-mark',proofs);
+}
+
+export function openReadingNeedle(ports,hasCompletedReturnMark,readHarvest){
+  const base=ports.world.base??ports.world,vault=base.celestialFrontierNeedlewalkVault;
+  const isCurrent=()=>ports.isCurrent()&&hasCompletedReturnMark()&&Boolean(readHarvest());
+  if(!vault||!base.celestialFrontierBotany||!isCurrent())return null;
+  const recipeId=readingDefinition.stages[0][0].sourceRef;
+  const vaultId=readingDefinition.stages[1][0].sourceRef;
+  if(vault.id!==vaultId)return null;
+  const proofs={
+    landmark:vault.landmark.id,
+    evidence(step,_receipts,live){
+      if(step===1){
+        const event=readHarvest()?.events.find(row=>row.kind==='artifice-crafted'&&row.sourceRef===recipeId);
+        return event?{id:recipeId,claim:event.claim,revision:event.revision}:null;
+      }
+      if(live){
+        const player=ports.readPlayer();
+        const visit=player&&observeMountedFrontierCavern(ports.world,player,ports.resident);
+        if(!visit||visit.id!==vault.landmark.id)return null;
+      }
+      return {id:vaultId,point:vault.landmark.point};
+    },
+  };
+  return openWindcutChapter({...ports,isCurrent},readingDefinition,'adventure:needlewatch-reading',proofs);
+}
+
+export function openSealedRegister(ports,hasCompletedReading,readRegister,observeConcealed){
+  const base=ports.world.base??ports.world,vault=base.celestialFrontierNeedlewalkVault;
+  const isCurrent=()=>ports.isCurrent()&&hasCompletedReading()&&Boolean(readRegister());
+  if(!vault||!base.celestialFrontierBotany||!isCurrent())return null;
+  const inspection=sealedDefinition.stages[0][0];
+  const chamberId=sealedDefinition.stages[1][0].sourceRef;
+  if(vault.puzzle.id!==inspection.sourceRef||vault.reward.source!==chamberId)return null;
+  const proofs={
+    landmark:vault.landmark.id,
+    evidence(step,_receipts,live){
+      const source=readRegister();
+      if(!source)return null;
+      if(step===1){
+        const event=source.events.find(row=>row.kind===inspection.kind&&row.sourceRef===inspection.sourceRef);
+        return event?{id:inspection.sourceRef,claim:event.claim,revision:event.revision}:null;
+      }
+      const door=source.events.find(row=>row.kind==='dungeon-concealed-door-revealed'&&row.sourceRef==='concealed-stone');
+      if(!door)return null;
+      if(live){
+        const found=observeConcealed();
+        if(found?.id!==chamberId||comparable(found.point)!==comparable(source.concealedPoint))return null;
+      }
+      return {id:chamberId,point:source.concealedPoint,claim:door.claim,revision:door.revision};
+    },
+  };
+  return openWindcutChapter({...ports,isCurrent},sealedDefinition,'adventure:needlewatch-register',proofs);
+}
+
+export function openNeedleSettles(ports,hasCompletedSealed,readRegister,readHarvest){
+  const base=ports.world.base??ports.world,relay=base.celestialFrontierNeedlewatchRelay,vault=base.celestialFrontierNeedlewalkVault;
+  const isCurrent=()=>ports.isCurrent()&&hasCompletedSealed()&&Boolean(readRegister())&&Boolean(readHarvest());
+  if(!relay||!vault||!base.celestialFrontierBotany||!isCurrent())return null;
+  const [level,bearing,returnVisit]=levelDefinition.stages.map(([objective])=>objective);
+  if(level.sourceRef!==vault.reward.item||returnVisit.sourceRef!==relay.id)return null;
+  const proofs={
+    landmark:'needlewatch-relay',
+    evidence(step,_receipts,live){
+      if(step===3){
+        if(live){
+          const player=ports.readPlayer();
+          if(!player||!observeNeedlewatchRelay(ports.world,player,ports.resident))return null;
+        }
+        return {id:returnVisit.sourceRef,point:relay.sightingLine};
+      }
+      const objective=step===1?level:bearing,source=step===1?readRegister():readHarvest();
+      const event=source?.events.find(row=>row.kind===objective.kind&&row.sourceRef===objective.sourceRef);
+      return event?{id:objective.sourceRef,claim:event.claim,revision:event.revision}:null;
+    },
+  };
+  return openWindcutChapter({...ports,isCurrent},levelDefinition,'adventure:needlewatch-level',proofs);
 }
 
 async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent }, definition,generation,proofs=null) {
@@ -191,7 +272,7 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     if(state!==comparable({run}))return false;
     projected=run;
     revision=receipts.length;
-    if(proofs)receiptTrail=receipts;
+    receiptTrail=receipts;
     return true;
   }
   try{
@@ -230,6 +311,11 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       if(proof?.id===claims[revision])crossingProof=proof;
     },
     complete:()=>commit(orderedSources.length-1),
+    settlementEvidence(){
+      if(!isCurrent()||projected?.status!=='completed')return null;
+      const {claim,revision}=receiptTrail.at(-1);
+      return {questId:definition.id,scope:actorScope,claim,revision};
+    },
     readJournal(filter){
       const rows=projected?[{definition,run:projected}]:[];
       return buildAdventureJournal(actorScope,rows,row=>row===rows[0],filter);

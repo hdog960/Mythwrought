@@ -5,7 +5,7 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   privateWaxSeal, privateWeatherSealant, privateSplitSlate, privateSurveyMarkerPlates,
   frontierWindWindow, frontierLichenDye, frontierRimeSightWindow, frontierLichenMordant,
   frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
-  frontierWindReader, frontierWindReaderRecipe,
+  frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
@@ -70,6 +70,7 @@ export function frontierInventoryCatalog(world) {
   const rushes=isGleamstepHarvestGenerator(base.generationProfile?.generator);
   const wax=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:gleamstep-crown-cushion'));
   const mining=Boolean(base.celestialFrontierBotany),kites=windcutKitePerches(world).length>0;
+  const canFitBearing=mining&&Boolean(base.celestialFrontierNeedlewalkVault);
   const pegRecipe=privateHandcraftRecipe('artifice:recipe:wooden-peg');
   const peg=privateInventoryItems.find(item=>item.id==='artifice:material:wooden-peg');
   const slat=privateInventoryItems.find(item=>item.id==='artifice:material:splitwood-slat');
@@ -79,11 +80,11 @@ export function frontierInventoryCatalog(world) {
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
       ...(mining?[...frontierStarterItems,...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching,peg]:[]),
-      ...(kites&&hasLichen?[slat,frontierWindReader]:[])],
+      ...(kites&&hasLichen?[slat,frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
       ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge'),flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
       ...(hasLichen?[frontierLichenDye]:[]),...(kites?[pegRecipe,frontierKiteVane]:[]),
-      ...(kites&&hasLichen?[slatRecipe,frontierWindReaderRecipe]:[])],
+      ...(kites&&hasLichen?[slatRecipe,frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
   };
 }
 
