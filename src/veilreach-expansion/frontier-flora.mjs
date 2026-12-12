@@ -47,7 +47,8 @@ export const frontierFlora=Object.freeze([lanterncap,sillLichen,faultFern,crownC
 // represent unedited terrain. Gathering verifies the live plant and support.
 export function sampleFrontierFlora(source,x,y,z){
   if(![x,y,z].every(Number.isSafeInteger))return null;
-  const {gate,ravine,seed}=source;
+  const {gate,ravine,seed=source.profile?.seed}=source;
+  if(!Number.isSafeInteger(seed))return null;
   let plant=null,density=0,salt=0;
   if(gate&&y===gate.floor+1){
     const dx=x+.5-gate.x,dz=z+.5-gate.z;
