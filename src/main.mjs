@@ -183,9 +183,11 @@ const alphaReviewedWesternTownSeed=-1247;
 const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const alphaReviewedTemperateTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-temperate-town';
 const alphaReviewedEasternTown=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-eastern-desert-town';
+const alphaReviewedProceduralSnow=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-procedural-snow';
 function requestedSettlementReview(seed){
   if(alphaReviewedTemperateTown&&seed===alphaReviewedGleamstepSnowSeed)return 'temperate-town';
   if(alphaReviewedEasternTown&&seed===alphaReviewedWesternTownSeed)return 'eastern-desert-town';
+  if(alphaReviewedProceduralSnow&&seed===alphaReviewedGleamstepSnowSeed)return 'procedural-snow';
 }
 const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get('civ-extension')==='desert-schoolhouse';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
@@ -198,7 +200,7 @@ async function unusedCombinedSeed(storage,currentSeed){
     if(alphaReviewedEasternTown&&available(alphaReviewedWesternTownSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedWesternTownSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedWesternTownSeed;
-    if(alphaReviewedTemperateTown&&available(alphaReviewedGleamstepSnowSeed)&&
+    if((alphaReviewedTemperateTown||alphaReviewedProceduralSnow)&&available(alphaReviewedGleamstepSnowSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
       return alphaReviewedGleamstepSnowSeed;
     if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&

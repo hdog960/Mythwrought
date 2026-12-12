@@ -32,7 +32,9 @@ export async function openCombinedSeed19TownCitizens(ports) {
 export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
-  const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator }) ??
+  const snowSite = world.seed === 27193 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+    ? 'civ:surface-v1:27193:-8:-5' : undefined;
+  const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: snowSite }) ??
     (world.seed === -1247 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? await readReviewedServiceAuthority(ports, { seed: world.seed, generator, site: 'civ:surface-v1:-1247:2:3' }) : null);
   if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);

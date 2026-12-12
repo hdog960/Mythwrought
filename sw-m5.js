@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-prismatic-dreadmire-rc1';
-const ASSET_RELEASE='20261212-prismatic-dreadmire-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-procedural-snow-integrated-rc2';
+const ASSET_RELEASE='20261212-procedural-snow-integrated-rc2';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -466,6 +466,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27051-desert-village/review.mjs",
   "./assets/civilization/seed27193-v55-snow/approvals.json.gz",
   "./assets/civilization/seed27193-v55-snow/catalog.json.gz",
+  "./assets/civilization/seed27193-v55-snow/procedural-approvals.json.gz",
+  "./assets/civilization/seed27193-v55-snow/procedural-review.mjs",
   "./assets/civilization/seed27193-v55-snow/review.mjs",
   "./assets/civilization/seed27193-v55-temperate-town/1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8.json.gz",
   "./assets/civilization/seed27193-v55-temperate-town/201dcda08cd99de5fe3d21953f574ddb9ffadcdc63abed2a5d05346de515aa4b.json.gz",

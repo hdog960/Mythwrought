@@ -42,7 +42,8 @@ const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coff
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
-const alphaReviewedV55Snow = process.argv.includes('--alpha-reviewed-v55-snow');
+const proceduralSnowStage = process.argv.find(arg => arg.startsWith('--procedural-snow-stage='))?.slice('--procedural-snow-stage='.length);
+const alphaReviewedV55Snow = Boolean(proceduralSnowStage) || process.argv.includes('--alpha-reviewed-v55-snow');
 const alphaReviewedV55Residents = process.argv.includes('--alpha-reviewed-v55-residents');
 const alphaReviewedV55Supply = process.argv.includes('--alpha-reviewed-v55-supply');
 const alphaReviewedV55Trade = alphaReviewedV55Supply || process.argv.includes('--alpha-reviewed-v55-trade');
@@ -1061,8 +1062,10 @@ async function verifyAlphaReviewedV55Village(appUrl) {
 async function verifyAlphaReviewedV55Snow(appUrl) {
   const seed = 27193, generator = WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const identity = { site: 'civ:surface-v1:27193:-8:-5', seed, generator };
-  const { paved } = JSON.parse(gunzipSync(await readFile(new URL(
-    '../docs/developer-checkpoints/evidence/2026-12-11/v535-v55-reviewed-snow-stage.json.gz', import.meta.url))));
+  const stagePath = proceduralSnowStage ?? new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-11/v535-v55-reviewed-snow-stage.json.gz', import.meta.url);
+  const stageBytes = await readFile(stagePath);
+  const { paved } = JSON.parse(String(stagePath).endsWith('.gz') ? gunzipSync(stageBytes) : stageBytes);
   const { stage } = openVillagePlacementStage(paved, identity);
   const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
   page = await context.newPage();
@@ -1070,7 +1073,8 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   const historical = await occupyOriginalSeeds([179]);
   const confirmations = [];
   page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
-  await page.goto(appUrl + '&civ-qualification=reviewed-v55');
+  const reviewedUrl = appUrl + '&civ-qualification=' + (proceduralSnowStage ? 'reviewed-procedural-snow' : 'reviewed-v55');
+  await page.goto(reviewedUrl);
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3, null, { timeout: startupTimeout });
   await installCandidateCache();
   await context.setOffline(true);
@@ -1086,7 +1090,7 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   assert.deepEqual(snow.receipts.scope, identity);
   assert.deepEqual([snow.receipts.placement.revision, snow.receipts.paving.revision], [1, 2]);
   assert.equal(stage.plots.length, 6);
-  assert.equal(stage.road.length, 552);
+  assert.equal(stage.road.length, proceduralSnowStage ? 457 : 552);
   const sample = stage.road[0].at;
   const block = cell => page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell);
   assert.equal(await block(sample), 71);
@@ -1094,6 +1098,13 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   const dungeon = await dungeonSource();
 
   const services = await verifyGeneratedFrostmug(identity, snow.receipts.placement);
+  if (proceduralSnowStage) {
+    startPhase('reopen the procedural Snow layout without an active placement reservation');
+    const response = await page.goto(appUrl + '&civ-qualification=reviewed-v55', { waitUntil: 'domcontentloaded' });
+    assert.ok(response.fromServiceWorker());
+    await settle(page, seed, generator);
+    await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  }
   assert.deepEqual(await readGeneratedVillage(identity, true), snow);
   assert.equal(await block(sample), 71);
   assert.deepEqual(await dungeonSource(), dungeon);
@@ -1103,7 +1114,8 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, confirmations,
     reviewedStageBytes: true, buildings: stage.plots.length, pavingCells: stage.road.length,
     pavingSample: sample, receiptRevisions: [1, 2], dungeon, services, historicalSaveExact: true,
-    createdOfflineThroughStockSeedControl: true, startupTimings }, null, 2));
+    createdOfflineThroughStockSeedControl: true, ...(proceduralSnowStage ? { exactColdOffline: true } : {}),
+    startupTimings }, null, 2));
   await context.close();
 }
 

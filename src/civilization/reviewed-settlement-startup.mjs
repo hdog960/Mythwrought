@@ -60,10 +60,13 @@ const gleamstepEcologyTemperateTown = [{ directory: 'seed27193-v55-temperate-tow
 
 const gleamstepEcologySnow = [{ directory: 'seed27193-v55-snow', payloadDirectory: 'seed180-snow',
   read: () => import('../../assets/civilization/seed27193-v55-snow/review.mjs') }];
+const gleamstepProceduralSnow = [{ directory: 'seed27193-v55-snow', payloadDirectory: 'seed180-snow',
+  read: () => import('../../assets/civilization/seed27193-v55-snow/procedural-review.mjs') }];
 
 const alternateReviews = new Map([
   ['temperate-town', { seed: 27193, catalogs: gleamstepEcologyTemperateTown }],
   ['eastern-desert-town', { seed: -1247, catalogs: gleamstepEcologyEasternTown }],
+  ['procedural-snow', { seed: 27193, catalogs: gleamstepProceduralSnow }],
 ]);
 
 function reviewedSettlementsFor(seed, generator, choice) {
@@ -161,9 +164,11 @@ export async function recoverNewReviewedSettlement(host) {
   const reservation = mountainV8Storage(host.storage).getItem(reviewedSettlementReservationKey(host.seed));
   const reviews = await openStartupReviews(host.seed, host.generator, reservation);
   if (!reviews) return;
-  return recoverReviewedVillagePlacement({ ...host, verifyReview: ({ scope, record, pavingRecord }) => {
-    const resolved = reviews.find(({ review }) => review.scope.site === scope.site);
-    return matchesReviewedSettlementDraft(resolved?.review, { scope, record, roadRecord: pavingRecord });
+  return recoverReviewedVillagePlacement({ ...host, async verifyReview({ scope, record, pavingRecord }) {
+    for (const { review } of reviews) {
+      if (await matchesReviewedSettlementDraft(review, { scope, record, roadRecord: pavingRecord })) return true;
+    }
+    return false;
   } });
 }
 
@@ -173,8 +178,11 @@ export async function readReviewedSettlementReceipts({ indexedDB, seed, generato
   const alternate = site ? alternateSettlementsFor(seed, generator) : [];
   for (const catalog of site ? [...catalogs, ...alternate] : catalogs.slice(0, 1)) {
     const resolved = await openReview(catalog, seed, generator);
-    if (resolved && (!site || resolved.review.scope.site === site))
-      return readScopedReceipts(indexedDB, resolved.review, verifyCurrent);
+    if (resolved && (!site || resolved.review.scope.site === site)) {
+      const receipts = await readScopedReceipts(indexedDB, resolved.review, verifyCurrent);
+      if (receipts) return receipts;
+    }
+    if (!verifyCurrent()) return null;
   }
   return null;
 }
@@ -233,7 +241,7 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
     expectedBuilderHead: review.builderHead, expectedScope: review.scope,
     expectedIndexBytes: review.indexBytes, expectedIndexSha256: review.indexSha256,
     expectedApprovalBytes: review.approvalBytes, expectedApprovalSha256: review.approvalSha256,
-    createBuildingCatalog, payloadDirectory, fetchGeometry: fetchCompressedSource,
+    approvalName: review.approvalName, createBuildingCatalog, payloadDirectory, fetchGeometry: fetchCompressedSource,
   });
   if (!current()) return;
   const [, , , regionX, regionZ] = review.scope.site.split(':').map(Number);
@@ -243,6 +251,7 @@ async function placeReviewedRegion({ storage, native, indexedDB, seed, generator
   let index = 0;
   const prepared = await prepareReviewedCombinedSettlementRegion({
     storage, indexedDB, getWorld: () => world, regionX, regionZ, reviewed, verifyWriteAuthority: current,
+    requireFunctionalComposition: review.procedural === true, verifyPavedNavigation: review.procedural === true,
     isGeographicallyEligible: entry => poses.has(entry.canonicalId), candidatesPerPlot: poses.size,
     isReserved: (x, z) => !!district && (x < district.minX || x >= district.minX + district.size ||
       z < district.minZ || z >= district.minZ + district.size),

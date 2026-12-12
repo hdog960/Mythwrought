@@ -125,16 +125,17 @@ export async function openBoundedBuildingCatalog(geometryDirectory, {
 // Reviewed admissions are scoped to the native placement that earned them.
 export async function openReviewedBoundedSettlementCatalog(geometryDirectory, {
   expectedApprovalBytes, expectedApprovalSha256, expectedScope, expectedBuilderHead, expectedIndexSha256,
-  fetchGeometry = globalThis.fetch, ...catalogOptions
+  approvalName = 'approvals.json', fetchGeometry = globalThis.fetch, ...catalogOptions
 } = {}) {
   const directory = new URL(geometryDirectory);
   if (!['http:', 'https:'].includes(directory.protocol) || !expectedScope ||
       !Number.isInteger(expectedScope.seed) || typeof expectedScope.site !== 'string' || typeof expectedScope.generator !== 'string' ||
       !Number.isSafeInteger(expectedApprovalBytes) || expectedApprovalBytes < 2 ||
-      !versionPattern.test(expectedApprovalSha256 ?? '') || typeof fetchGeometry !== 'function')
+      !versionPattern.test(expectedApprovalSha256 ?? '') || typeof fetchGeometry !== 'function' ||
+      typeof approvalName !== 'string' || !/^[a-z][a-z0-9-]*\.json$/.test(approvalName))
     throw new TypeError('Invalid reviewed settlement catalog connection');
   if (!directory.pathname.endsWith('/')) directory.pathname += '/';
-  const bytes = await readGeometryResponse(fetchGeometry, directory, 'approvals.json', expectedApprovalBytes);
+  const bytes = await readGeometryResponse(fetchGeometry, directory, approvalName, expectedApprovalBytes);
   if (await sha256(bytes) !== expectedApprovalSha256) throw Error('Settlement approval packet content mismatch');
   const { schema, builderHead, indexSha256, scope, placementSha256, pavedStageSha256, admissions } = JSON.parse(decoder.decode(bytes));
   if (schema !== 'mythwrought.bounded-builder-approvals.v1' || builderHead !== expectedBuilderHead ||
