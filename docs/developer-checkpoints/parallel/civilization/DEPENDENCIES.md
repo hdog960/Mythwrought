@@ -116,6 +116,8 @@ node tools/civilization/audit-city-housing.mjs BUILDER_CHECKOUT STAGE NATIVE_REP
 node tools/civilization/audit-city-housing.mjs BUILDER_CHECKOUT TOWN_STAGE TOWN_REPORT --town --routes > TOWN_HOUSING
 node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING --town
 node tools/civilization/audit-city-resident-routes.mjs TOWN_STAGE TOWN_HOUSING --town --street-routes=TOWN_STREETS --all-streets
+node tools/civilization/audit-city-commute.mjs BUILDER_CHECKOUT EAST_TOWN_STAGE EAST_TOWN_HOUSING EAST_TOWN_STREETS --surveyed-tavern=r1:tavern:desert:medium:001 > EAST_TOWN_COMMUTE
+node tools/civilization/audit-native-town-tavern-workday.mjs EAST_TOWN_STAGE EAST_TOWN_COMMUTE
 node tools/civilization/audit-city-institutions.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_REPORT TEMPERATE_TOWN_STAGE
 node tools/civilization/audit-athenaeum-librarian.mjs BUILDER_CHECKOUT TEMPERATE_TOWN_STAGE --native-town=TEMPERATE_TOWN_REPORT
 node tools/civilization/audit-city-resident-routes.mjs STAGE HOUSING_REPORT --village > MOB_REPORT
@@ -126,6 +128,7 @@ node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evide
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-village-residents
 node tests/civ-closed-game-browser.mjs --surveyed-village=STAGE --surveyed-evidence=NATIVE_REPORT --placement-identities --surveyed-redwash-restock
 node tests/civ-closed-game-browser.mjs --surveyed-village=TOWN_STAGE --surveyed-evidence=TOWN_REPORT --placement-identities --generated-cohort-recovery --native-town-visuals=CAPTURE_DIR
+node tests/civ-closed-game-browser.mjs --surveyed-village=ALTERNATE_CITY_STAGE --surveyed-evidence=ALTERNATE_CITY_REPORT --placement-identities --desert-city-cinnabar-quest
 node tests/civ-closed-game-browser.mjs --surveyed-village=WEST_TOWN_STAGE --surveyed-evidence=WEST_TOWN_REPORT --placement-identities --native-town-visuals=CAPTURE_DIR --surveyed-cinnabar-quest
 node tools/civilization/audit-v55-icetrail-shelter.mjs docs/developer-checkpoints/parallel/civilization/v55-snow-cohort-27193-stage.json.gz
 ```

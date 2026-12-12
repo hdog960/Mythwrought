@@ -352,8 +352,8 @@ if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.nat
   entrances: surveyedEvidence.placed.map(({ id, entrance: anchor, approach }) => ({ id, anchor, from: approach.at(-1) })) };
 const placementIdentities = Boolean(frostpine || nativeHouse) || process.argv.includes('--placement-identities');
 const surveyedTouch = process.argv.includes('--surveyed-touch');
-assert.ok(!surveyedTouch || (surveyedNaturalCity || surveyedGeneratedSnow) && placementIdentities,
-  'The touch movement fixture requires a typed surveyed city or generated Snow village.');
+assert.ok(!surveyedTouch || (surveyedNaturalCity || surveyedGeneratedSnow || surveyedNativeTown) && placementIdentities,
+  'The touch movement fixture requires a typed surveyed city, native town or generated Snow village.');
 const desertCityPopulation = process.argv.includes('--desert-city-population');
 const desertCityNeighbors = desertCityPopulation || process.argv.includes('--desert-city-neighbors');
 const desertCityStreetGuard = process.argv.includes('--desert-city-street-guard');
@@ -368,8 +368,11 @@ const desertCityCounter = desertCityStaffedCounter || process.argv.includes('--d
 const desertCityResident = desertCityNeighbors || desertCityCommute || desertCityCounter || desertCityStreetGuard ||
   desertCityCinnabarEntrance || desertCityBathhouse || process.argv.includes('--desert-city-resident');
 assert.ok(!desertCityCommute || !desertCityNeighbors, 'Choose the focused commute or the city population scenario.');
-assert.ok(!(desertCityResident || desertCityCinnabarQuest) || surveyedNaturalDesertCity && placementIdentities &&
+assert.ok(!desertCityResident || surveyedNaturalDesertCity && placementIdentities &&
   surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1', 'The resident requires the exact 32-bed desert city.');
+assert.ok(!desertCityCinnabarQuest || surveyedNaturalDesertCity && placementIdentities &&
+  (surveyedV55City || surveyedEvidence.scope.site === 'civ:surface-v1:-88:-3:-1'),
+  'The Cinnabar city quest requires its exact typed city stage.');
 const saffroncupPublican = process.argv.includes('--saffroncup-publican');
 assert.ok(!saffroncupPublican || surveyedNaturalDesertCity && placementIdentities,
   'The Saffroncup publican requires a typed desert city placement.');
@@ -2544,7 +2547,7 @@ try {
     const { readCinnabarQuestStart } = await import('../src/age-of-integration/private-cinnabar-quest.mjs');
     const workday = readCinnabarWorkday(receipt);
     assert.ok(workday);
-    if (surveyedNativeTown) {
+    if (surveyedNativeTown || surveyedV55City) {
       assert.equal(readCinnabarWorkday({ ...receipt, claim: receipt.claim + ':foreign' }), null);
       assert.equal(readCinnabarWorkday({ ...receipt, revision: receipt.revision + 1 }), null);
       const outcome = JSON.parse(receipt.outcome);
