@@ -46,7 +46,11 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   function dungeonReference(objective,row) {
     if(!revisionNumber(row?.revision)||typeof row.claim!=='string')return null;
     if(objective.kind===puzzleKind){
-      if(objective.sourceRef!==plan.puzzle.id||row.claim!==plan.puzzle.id+'/'+row.revision)return null;
+      const key=plan.puzzle.id+'/';
+      const puzzleRevision=Number(row.claim.slice(key.length));
+      const precedingWarning=plan.id==='veilreach:cradle-refuge'&&puzzleRevision===row.revision-1;
+      if(objective.sourceRef!==plan.puzzle.id||!row.claim.startsWith(key)||!revisionNumber(puzzleRevision)||
+         row.claim!==key+puzzleRevision||puzzleRevision!==row.revision&&!precedingWarning)return null;
     }else if(objective.sourceRef!==plan.reward.item||row.claim!==plan.id+':'+plan.reward.room)return null;
     return {id:objective.sourceRef,revision:row.revision,claim:row.claim};
   }

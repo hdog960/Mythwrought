@@ -89,7 +89,7 @@ import {mountArchipelagoStructure} from '../veilreach-expansion/frontier-archipe
 import {structureForWorldGenerator,structureWorldGenerators} from '../veilreach-expansion/frontier-structure-catalog.mjs';
 import {landformForWorldGenerator,landformWorldGenerators} from '../veilreach-expansion/frontier-landform-catalog.mjs';
 import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilreach-expansion/frontier-archipelago-catalog.mjs';
-import {CLOUDWELL_EXPEDITION_GENERATOR,frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
+import {expeditionForGenerator,frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {mountArchipelagoDungeon} from '../veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import {frontierCavernForGenerator,frontierCavernGenerators} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
 import {archipelagoBotanyForGenerator,archipelagoBotanyGenerators,WINDFOLD_NEEDLEWALK_GENERATOR} from '../veilreach-expansion/frontier-botany-catalog.mjs';
@@ -489,7 +489,7 @@ export class FourRegionWorld extends VoxelWorld{
         const obsidian=identity.generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const forest=archipelagoForestForGenerator(identity.generator);
-        const botany=identity.generator===CLOUDWELL_EXPEDITION_GENERATOR?'cloudwell-ring':archipelagoBotanyForGenerator(identity.generator);
+        const botany=expeditionForGenerator(identity.generator)?.layout??archipelagoBotanyForGenerator(identity.generator);
         const structure=structureForWorldGenerator(identity.generator);
         const frontierCavern=frontierCavernForGenerator(identity.generator);
         const frontierDungeon=frontierDungeonForGenerator(identity.generator);

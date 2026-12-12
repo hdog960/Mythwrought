@@ -2,13 +2,21 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {frontierExpeditionChains,frontierExpeditionLore} from '../src/veilreach-expansion/frontier-expedition-quests.mjs';
+import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
+import {BLOCK,collides,raycast} from '../src/voxel.mjs';
 
-const plan=JSON.parse(await readFile(process.env.CLOUDWELL_EXPEDITION_PLAN,'utf8'));
+const plan=JSON.parse(await readFile(process.env.FRONTIER_EXPEDITION_PLAN??process.env.CLOUDWELL_EXPEDITION_PLAN,'utf8'));
 const {seed,generator,sourceVersion,dungeon}=plan;
+const slug=plan.slug??'cloudwell';
 const chain=frontierExpeditionChains.find(row=>row.profile===sourceVersion&&row.dungeonId===dungeon.id);
+const finalAward=frontierProgressAchievements.find(row=>row.requires.some(need=>
+  need.kind==='quest-settled'&&need.source===chain.quests.at(-1).id));
+assert.ok(finalAward);
 const scope='adventure:'+chain.id,harvestScope='frontier-survival-v1',awardScope='adventure:frontier-achievements';
 const prior={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -19,7 +27,7 @@ const report={seed,generator,sourceVersion,errors:[],chapters:[],groundedTestSta
 const wait=(predicate,arg)=>page.waitForFunction(predicate,arg,{timeout:60000,polling:120});
 const tap=(name,root=page)=>root.getByRole('button',{name,exact:typeof name==='string'}).tap({timeout:30000});
 const journal=page.locator('dialog.adventure-fixture-dialog');
-let questRevision=0,harvestRevision=0,dungeonRevision=0;
+let questRevision=0,harvestRevision=0,opened=false,wedge=false;
 
 function read(generation) {
   return page.evaluate(({database,store,key})=>new Promise((resolve,reject)=>{
@@ -100,6 +108,92 @@ const island=id=>visit('veilreach:island:'+id,plan.islands);
 const room=id=>visit(dungeon.id+':'+id,plan.rooms);
 const centered=([x,y,z])=>[x+.5,y,z+.5];
 
+async function craftWedge() {
+  if(wedge)return;
+  for(const source of plan.starter)await gather(source);
+  await page.locator('#menu').tap();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  const inventory=page.locator('#frontierInventory');
+  await tap('Craft Bound Wedge',inventory);
+  await receipt(harvestScope,++harvestRevision);
+  await tap('Equip Bound Wedge',inventory);
+  await page.locator('#closeHelp').tap();
+  wedge=true;
+}
+
+async function dungeonAction(label,source) {
+  const before=JSON.parse(await read(sourceVersion)??'null')?.revision??0;
+  await tap(label);
+  const deadline=Date.now()+20000;
+  for(;;){
+    const saved=JSON.parse(await read(sourceVersion)??'null');
+    const record=saved?.receipts.slice(before).find(row=>row.request.source===source);
+    if(record)return record;
+    assert.ok(Date.now()<deadline,'Missing dungeon receipt for '+String(label));
+    await page.waitForTimeout(100);
+  }
+}
+
+async function solvePuzzle() {
+  const {kind,target,stations}=dungeon.puzzle;
+  if(kind==='weighted-pedestals'){
+    const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
+    const offsets=[[2,0],[-2,0],[0,2],[0,-2],[1,1],[-1,-1]];
+    for(const index of target.slice(0,2)){
+      const [x,y,z]=stations[index].cell,aim=[x+.5,y-.015,z+.5];
+      const stance=offsets.map(([dx,dz])=>[x+dx+.5,y,z+dz+.5]).find(([a,b,c])=>{
+        if(collides(world,a,b,c)||!collides(world,a,b-.002,c))return false;
+        const eye=[a,b+1.55,c],hit=raycast(world,eye,aim.map((n,axis)=>n-eye[axis]),6);
+        return hit?.hit.join()===[x,y-1,z].join()&&hit.adjacent.join()===[x,y,z].join();
+      });
+      assert.ok(stance,'No grounded ray to '+[x,y,z].join(','));
+      await stage(stance,aim);
+      await wait(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),[x,y-1,z]);
+      await page.locator('#place').tap();
+      await wait(cell=>window.__mythwroughtTest.block(...cell)===3,[x,y,z]);
+      assert.ok(world.set(x,y,z,BLOCK.STONE));
+    }
+    const workshop=world.base.celestialFrontierDungeon.rooms.find(room=>room.id===dungeon.puzzle.roomId);
+    await stage(centered(workshop.point));
+    await dungeonAction(/^Inspect weighted pedestals · /,'dungeon:puzzle:interact');
+    return;
+  }
+  for(const index of dungeon.solution??target){
+    await stage(centered(stations[index].cell));
+    const label=kind==='rune-sequence'?'Activate rune '+(index+1):kind==='paired-switches'?
+      'Flip switch '+(index+1):'Turn '+(index+1)+' dial';
+    await dungeonAction(new RegExp('^'+label+' · '),'dungeon:puzzle:interact');
+  }
+}
+
+async function doObjective({kind,sourceRef}) {
+  if(kind==='frontier-site-visited')return island(sourceRef.slice('veilreach:island:'.length));
+  if(kind==='dungeon-room-visited-verified'){
+    if(sourceRef===dungeon.id+':'+dungeon.reward.room&&!opened){
+      await stage(dungeon.doorStand??[561.5,144,596.5]);
+      await dungeonAction('Open concealed stone panel','dungeon:concealed-door:reveal');
+      opened=true;
+    }
+    return room(sourceRef.slice(dungeon.id.length+1));
+  }
+  if(kind==='frontier-mineral-acquired'){
+    await craftWedge();
+    await gather(plan.ore);
+  }else if(kind==='frontier-plant-harvest-verified'){
+    await gather(plan.bloom);
+  }else if(kind==='dungeon-puzzle-inspected-verified'){
+    await solvePuzzle();
+  }else if(kind==='dungeon-reward-inspected-verified'){
+    const label=sourceRef.split(':').at(-1).split('-').map(token=>token[0].toUpperCase()+token.slice(1)).join(' ');
+    const reward=await dungeonAction('Take '+label,'artifice:loot:dungeon-site');
+    assert.deepEqual(JSON.parse(reward.outcome).awards,[{itemId:dungeon.reward.item,quantity:1}]);
+  }else{
+    assert.fail('Unknown expedition objective '+kind);
+  }
+  assert.equal(JSON.parse((await receipt(scope,++questRevision)).outcome).proof.id,sourceRef);
+}
+
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try {
@@ -109,7 +203,7 @@ try {
     localStorage.setItem(key,save);
   },prior);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4319/';
-  await page.goto(origin+'?alpha-preview&frontier-expedition=cloudwell',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'?alpha-preview&frontier-expedition='+slug,{waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await page.locator('#menu').tap();
   await page.locator('#seedInput').fill(String(seed));
@@ -118,69 +212,30 @@ try {
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   await tap('Adventure Journal');
-  assert.equal(await journal.getByRole('button',{name:'Begin A Clean Sounding',exact:true}).count(),0);
+  assert.equal(await journal.getByRole('button',{name:'Begin '+chain.quests[1].name,exact:true}).count(),0);
   await tap('Close',journal);
 
-  await chapter(0,async()=>{
-    await island('cloudwell-shelf');
-    await island('cloudwell-terraces');
-  });
-  await chapter(1,async()=>{
-    for(const source of plan.starter)await gather(source);
-    await page.locator('#menu').tap();
-    const advanced=page.locator('#advancedMenu');
-    if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
-    const inventory=page.locator('#frontierInventory');
-    await tap('Craft Bound Wedge',inventory);
-    await receipt(harvestScope,++harvestRevision);
-    await tap('Equip Bound Wedge',inventory);
-    await page.locator('#closeHelp').tap();
-    await gather(plan.ore);
-    assert.equal(JSON.parse((await receipt(scope,++questRevision)).outcome).proof.id,'veilreach:resource:honey-opal');
-    await gather(plan.bloom);
-    assert.equal(JSON.parse((await receipt(scope,++questRevision)).outcome).proof.id,'veilreach:flora:basin-star');
-  });
-  await chapter(2,async()=>{
-    await room('rim-entry');
-    await room('return-bench');
-    const midway=await read(scope);
-    await reopenOffline();
-    assert.equal(await read(scope),midway);
-    await room('rib-workshop');
-  });
-  await chapter(3,async()=>{
-    for(const index of dungeon.puzzle.target){
-      await stage(centered(dungeon.puzzle.stations[index].cell));
-      await tap(new RegExp('^Activate rune '+(index+1)+' · '));
-      await receipt(sourceVersion,++dungeonRevision);
+  for(const [index,definition] of chain.quests.entries())await chapter(index,async()=>{
+    for(const [order,objective] of definition.stages.flat().entries()){
+      await doObjective(objective);
+      if(index===2&&order===1){
+        const midway=await read(scope);
+        await reopenOffline();
+        assert.equal(await read(scope),midway);
+      }
     }
-    const puzzle=await receipt(scope,++questRevision);
-    assert.equal(JSON.parse(puzzle.outcome).proof.id,'puzzle:resonance-table');
-    await room('echo-lane');
   });
-  await chapter(4,async()=>{
-    await stage([561.5,144,596.5]);
-    await tap('Open concealed stone panel');
-    await receipt(sourceVersion,++dungeonRevision);
-    await room('fifth-sounding');
-    await tap('Take Cloudwell Resonator');
-    const reward=await receipt(sourceVersion,++dungeonRevision);
-    assert.deepEqual(JSON.parse(reward.outcome).awards,[{itemId:dungeon.reward.item,quantity:1}]);
-    const objective=await receipt(scope,++questRevision);
-    assert.equal(JSON.parse(objective.outcome).proof.id,dungeon.reward.item);
-  });
-  await chapter(5,async()=>{
-    await room('return-bench');
-    await island('cloudwell-crown');
-    await island('cloudwell-shelf');
-  });
-  const awards=JSON.parse(await read(awardScope))?.receipts??[];
-  const badge=awards.find(row=>row.claim==='veilreach:achievement:carry-the-sounding')??await receipt(awardScope,2);
-  assert.equal(badge.claim,'veilreach:achievement:carry-the-sounding');
+  const deadline=Date.now()+20000;
+  let badge;
+  while(!badge){
+    badge=JSON.parse(await read(awardScope)??'null')?.receipts.find(row=>row.claim===finalAward.id);
+    assert.ok(Date.now()<deadline,'Missing final achievement '+finalAward.id);
+    if(!badge)await page.waitForTimeout(100);
+  }
   const snapshots=await Promise.all([scope,harvestScope,sourceVersion,awardScope].map(read));
   await reopenOffline();
   await tap('Adventure Journal');
-  await journal.getByRole('heading',{name:'Carry the Sounding',exact:true}).waitFor();
+  await journal.getByRole('heading',{name:finalAward.name,exact:true}).waitFor();
   for(const book of frontierExpeditionLore.filter(book=>book.entries.some(row=>chain.quests.some(quest=>quest.id===row.unlockedBy)))){
     const region=journal.getByRole('region',{name:book.name,exact:true});
     await region.waitFor();
@@ -189,9 +244,9 @@ try {
   assert.deepEqual(await Promise.all([scope,harvestScope,sourceVersion,awardScope].map(read)),snapshots);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
-  Object.assign(report,{stage:'complete',pass:true,questRevision,harvestRevision,dungeonRevision,badge,
+  Object.assign(report,{stage:'complete',pass:true,questRevision,harvestRevision,dungeonRevision:JSON.parse(snapshots[2]).revision,badge,
     recoveredLoreEntries:6,exactOfflineRecovery:true,priorSavePreserved:true});
-  console.log('Recovered all six original Cloudwell Soundings chapters, both lore collections and the final award offline');
+  console.log('Recovered all six original chapters, both lore collections and',finalAward.name,'offline');
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,

@@ -126,7 +126,8 @@ import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs'
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
 import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
-import {CLOUDWELL_EXPEDITION_GENERATOR,CLOUDWELL_EXPEDITION_SEED,worldGeneratorForFrontierDungeon} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
+import {expeditionForGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
+  worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
@@ -195,15 +196,15 @@ const alphaReviewedDesertSchool=alphaReviewedGleamstepVillage&&launchOptions.get
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 const alphaVerdantGateway=alphaPreview&&launchOptions.get('aetherwilds-qualification')==='verdant-gateway';
-const alphaCloudwellExpedition=alphaPreview&&launchOptions.get('frontier-expedition')==='cloudwell';
+const alphaFrontierExpedition=alphaPreview?worldGeneratorForFrontierExpedition(launchOptions.get('frontier-expedition')):null;
 async function unusedCombinedSeed(storage,currentSeed){
   const isolated=mountainV8Storage(storage);
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
   if(alphaPreview){
-    if(alphaCloudwellExpedition&&available(CLOUDWELL_EXPEDITION_SEED)&&
-       canAdmitCombinedRandomSeed(CLOUDWELL_EXPEDITION_SEED,CLOUDWELL_EXPEDITION_GENERATOR))
-      return CLOUDWELL_EXPEDITION_SEED;
+    if(alphaFrontierExpedition&&available(FRONTIER_EXPEDITION_SEED)&&
+       canAdmitCombinedRandomSeed(FRONTIER_EXPEDITION_SEED,alphaFrontierExpedition))
+      return FRONTIER_EXPEDITION_SEED;
     if(alphaVerdantGateway&&available(VERDANT_AETHERWILDS_GATEWAY_SEED)&&
        canAdmitCombinedRandomSeed(VERDANT_AETHERWILDS_GATEWAY_SEED,WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR))
       return VERDANT_AETHERWILDS_GATEWAY_SEED;
@@ -235,7 +236,7 @@ async function unusedCombinedSeed(storage,currentSeed){
 }
 function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
-  if(alphaCloudwellExpedition&&seed===CLOUDWELL_EXPEDITION_SEED)return CLOUDWELL_EXPEDITION_GENERATOR;
+  if(alphaFrontierExpedition&&seed===FRONTIER_EXPEDITION_SEED)return alphaFrontierExpedition;
   if(alphaVerdantGateway&&seed===VERDANT_AETHERWILDS_GATEWAY_SEED)
     return WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR;
   if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED){
@@ -2546,7 +2547,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       trackLandmark:close=>isCurrent()&&exploration.openLandmark(owner.nextLandmark(),close)});
     const profile=currentWorld.base?.generationProfile;
     const readResources=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.resourceEvidence():null;
-    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&profile?.generator===CLOUDWELL_EXPEDITION_GENERATOR){
+    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&expeditionForGenerator(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
         const owner=await adventure.openFrontierExpedition({...ports,readResources,
@@ -2556,7 +2557,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         frontierExpedition=owner;
         frontierExpeditionJournals=owner.chapters.map(({definition,owner:chapter})=>
           journalFor(journal.mountCandidateAdventureJournal,chapter,definition,definition.description,owner.readLore));
-      }).catch(()=>{if(isCurrent())message('Cloudwell expedition records are unavailable');})
+      }).catch(()=>{if(isCurrent())message('Frontier expedition records are unavailable');})
         .finally(()=>{if(frontierExpeditionMount===mount)frontierExpeditionMount=null;});
       frontierExpeditionMount=mount;
     }

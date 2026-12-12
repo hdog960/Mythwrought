@@ -17,6 +17,9 @@ const questSources = new Map([
   ['discovery:quest:frontier-survey-return-route', 'adventure:gleamstep-return-route'],
   ['discovery:quest:frontier-survey-needlewatch-level', 'adventure:needlewatch-level'],
   ['discovery:quest:frontier-expedition-carry-the-sounding', 'adventure:cloudwell-soundings'],
+  ['discovery:quest:frontier-expedition-ledger-by-basin', 'adventure:lantern-ledger'],
+  ['discovery:quest:frontier-expedition-trace-on-surface', 'adventure:cradle-safe-line'],
+  ['discovery:quest:frontier-expedition-last-sill', 'adventure:keel-trim-ledger'],
 ]);
 const gatheringKinds = new Set(['native-mineral-recovered', 'frontier-mineral-acquired', 'frontier-plant-harvest-verified']);
 const dungeonKinds = ['dungeon-puzzle-inspected-verified', 'dungeon-reward-inspected-verified'];

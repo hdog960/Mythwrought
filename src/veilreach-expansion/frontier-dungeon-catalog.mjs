@@ -60,9 +60,19 @@ export const archipelagoDungeons=Object.freeze([
 const prefix='mythwrought-world-ascension-v90-';
 const byGenerator=new Map(archipelagoDungeons.map(spec=>[prefix+spec.id.slice('veilreach:'.length),spec]));
 export const CLOUDWELL_EXPEDITION_GENERATOR='mythwrought-world-ascension-v99-cloudwell-expedition';
-export const CLOUDWELL_EXPEDITION_SEED=27206;
-byGenerator.set(CLOUDWELL_EXPEDITION_GENERATOR,byGenerator.get(prefix+'cloudwell-sounding-vault'));
+export const FRONTIER_EXPEDITION_SEED=27206;
+const expeditions=new Map([
+  ['cloudwell',[CLOUDWELL_EXPEDITION_GENERATOR,'cloudwell-sounding-vault']],
+  ['lantern',['mythwrought-world-ascension-v100-lantern-expedition','lantern-basin-archive']],
+  ['cradle',['mythwrought-world-ascension-v101-cradle-expedition','cradle-refuge']],
+  ['keel',['mythwrought-world-ascension-v102-keel-expedition','keel-ballast-vault']],
+]);
+const expeditionByGenerator=new Map([...expeditions.values()].map(([generator,id])=>[generator,byGenerator.get(prefix+id)]));
+for(const [generator,spec] of expeditionByGenerator)byGenerator.set(generator,spec);
 export const frontierDungeonGenerators=Object.freeze([...byGenerator.keys()]);
+
+export const worldGeneratorForFrontierExpedition=id=>expeditions.get(id)?.[0]??null;
+export const expeditionForGenerator=generator=>expeditionByGenerator.get(generator)??null;
 
 const dungeonNames=new Map(archipelagoDungeons.map(spec=>{
   const id=spec.id.slice('veilreach:'.length);
