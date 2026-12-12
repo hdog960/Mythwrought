@@ -1,7 +1,7 @@
 // C5: opt-in cave world through the authentic Pack2 game-world wrapper (#240).
 // Staging API ONLY. No main.mjs, HTML, seed selector, PWA, startup, storage
 // schema or main branch registration; explicitly approved *new* cave worlds.
-import {VoxelWorld,worldKey} from '../voxel.mjs';
+import {VoxelWorld,chunkCoord,worldKey} from '../voxel.mjs';
 import {LEGACY_WORLD_MIN_Y} from '../depth.mjs';
 import {Pack2LiveWorld} from '../pack2-world.mjs';
 import {CAVE_PROFILE_KIND,CaveVoxelWorld,sourceCaveCell} from './cave-voxel-world.mjs';
@@ -68,31 +68,36 @@ export function restoreStagedCaveRuntime(payload,{approved=false,profile}={}){
 }
 
 const combinedCaves=new Map();
-function surfaceCaveBounds(base){
-  const byHeight=[];
-  // Only these two maps can answer at or above the original surface floor.
-  // They are complete before the combined environment publishes its reader.
-  for(const cells of [base.cavePortalCells,base.caveEastCells])for(const key of cells.keys()){
-    const [x,y,z]=key.split(',').map(Number);
-    if(y<LEGACY_WORLD_MIN_Y)continue;
-    const index=y-LEGACY_WORLD_MIN_Y;
-    const bounds=byHeight[index]??={minX:x,maxX:x,minZ:z,maxZ:z};
-    bounds.minX=Math.min(bounds.minX,x);bounds.maxX=Math.max(bounds.maxX,x);
-    bounds.minZ=Math.min(bounds.minZ,z);bounds.maxZ=Math.max(bounds.maxZ,z);
+function caveSourceOwners(base) {
+  const heights = new Map();
+  // Match sourceCaveCell's ownership branches. Authored AIR also owns a cell.
+  for (const [cells, includeY] of [
+    [base.cavePortalCells, () => true],
+    [base.caveEastCells, y => y >= LEGACY_WORLD_MIN_Y],
+    [base.caveCellMap, y => y < LEGACY_WORLD_MIN_Y],
+    [base.caveConnectorCells, y => y < LEGACY_WORLD_MIN_Y],
+  ]) {
+    for (const key of cells.keys()) {
+      const [x, y, z] = key.split(',').map(Number);
+      if (!includeY(y)) continue;
+      let columns = heights.get(y);
+      if (!columns) heights.set(y, columns = new Map());
+      const cx = chunkCoord(x);
+      let chunks = columns.get(cx);
+      if (!chunks) columns.set(cx, chunks = new Set());
+      chunks.add(chunkCoord(z));
+    }
   }
-  return byHeight;
+  return heights;
 }
 export function combinedEnvironmentCaves(seed){
   if(!combinedCaves.has(seed)){
     const {world,entrancePlan}=attachVerifiedEntrances(new CaveVoxelWorld(seed,{approved:true}));
     const base=world.base;
-    const surface=surfaceCaveBounds(base);
+    const owners = caveSourceOwners(base);
     combinedCaves.set(seed,Object.freeze({
       get(x,y,z){
-        if(y>=LEGACY_WORLD_MIN_Y){
-          const bounds=surface[y-LEGACY_WORLD_MIN_Y];
-          if(!bounds||x<bounds.minX||x>bounds.maxX||z<bounds.minZ||z>bounds.maxZ)return undefined;
-        }
+        if (!owners.get(y)?.get(chunkCoord(x))?.has(chunkCoord(z))) return undefined;
         return sourceCaveCell(base,x,y,z);
       },
       cavePlanReport:base.cavePlanReport,

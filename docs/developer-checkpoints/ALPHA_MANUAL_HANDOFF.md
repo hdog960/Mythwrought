@@ -4,9 +4,13 @@ The canonical development branch is `dev/business/mythwrought-alpha-civilization
 
 The temporary parallel assignments have ended. Start from the single Alpha owner, frozen satellite heads and remaining-work ledger. [Reconsolidated Alpha work](ALPHA_REMAINING_WORK.md)
 
-The creator approved private renderer candidate v512 on December 11, 2026 Central. Celestial Frontier is active under the existing Personal writer. The earlier iPhone delivery notes below preserve the test history. Begin with the current Celestial Frontier development record for the new native profiles, routes and witnesses. The final Alpha iPhone Home Screen and production release gates remain open. [Renderer acceptance](FLOATING_FIX_IPHONE_ACCEPTANCE.md) · [Celestial Frontier development](../veilreach-expansion/README.md)
+The creator approved private renderer candidate v512 on December 11, 2026 Central. Earlier iPhone delivery notes below preserve that test history. The active checkpoint coordinates Civilization, UNI, World Ascension, Aetherwilds and Celestial Frontier under the canonical writer. The final Alpha iPhone Home Screen and production release gates remain open. [Renderer acceptance](FLOATING_FIX_IPHONE_ACCEPTANCE.md) · [Remaining work](ALPHA_REMAINING_WORK.md)
 
-## Personal Codex after the Business session ends
+## Current Personal-to-Business continuity
+
+Start at the published canonical HEAD and its active writer record. The current checkpoint and remaining-work register separate qualified scope, known failures and the next executable task. The recovery and setup instructions apply even after an abrupt usage cutoff. [Business takeover prompt](../CROSS_CODEX_CONTINUITY.md#business-codex-continuation-prompt) · [Shared setup and verification](../CROSS_CODEX_CONTINUITY.md#shared-tool-setup) · [Current writer](active-development.json) · [Current checkpoint](world-ascension.json) · [Remaining work](ALPHA_REMAINING_WORK.md)
+
+## Historical Business-to-Personal transfer
 
 The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
 
@@ -26,7 +30,7 @@ The December 11 creator instructions assign the rest of Alpha development to Per
 - With GitHub read access, open the checkpoint, writer record, and requested source files at the exact same revision. Use the copy-ready prompt and return a patch, its base SHA, the test command, and any evidence. If the chat cannot open GitHub, paste the checkpoint and relevant source files or attach a branch ZIP for that exact revision. The manual developer can build a patch while the canonical branch remains available for continuity.
 - The continuity tool recognizes `personal` and `business`. A browser chat with no authorized Git and terminal access can hand back a patch for a recorded writer to publish. For a new terminal session that will publish, use the recorded release or creator-authorized recovery after the current writer stops. This is also how a later Codex session safely incorporates the manual patch. [Transfer and recovery](../CROSS_CODEX_CONTINUITY.md#transfer-ownership)
 
-The continuity command exports the published checkpoint, the selected handoff files, and every asset required by that revision’s offline shell. It checks the shell digests against the committed files before replacing the ZIP. Include `--handoff-zip` when publishing to refresh the same file after each successful checkpoint. To regenerate it from GitHub, run the read-only handoff command.
+The continuity command can export the published checkpoint, selected handoff files and the assets required by that revision’s offline shell. It checks the shell digests against the committed files before replacing the ZIP. Use the GitHub checkpoint for routine account takeover and generate the ZIP when an offline archive is needed. To regenerate it from GitHub, run the read-only handoff command.
 
 ```sh
 node tools/devkit/continuity.mjs handoff --handoff-zip ../Mythwrought-Alpha-handoff.zip

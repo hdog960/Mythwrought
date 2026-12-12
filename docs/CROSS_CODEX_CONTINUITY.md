@@ -4,7 +4,7 @@ The authoritative development branch is `dev/business/mythwrought-alpha-civiliza
 
 The December 10, 2026 creator directive assigns active Alpha 1.0 development exclusively to Business Codex. The Personal transfer instructions apply when the creator explicitly reassigns development. Claude's release ended its development authority. Only the creator may reinstate it. [Ownership and quality audit](developer-checkpoints/2026-12-10-claude-quality-audit.md)
 
-On December 11, the creator designated Personal Codex to finish Alpha 1.0 and directed the Business session to stop at its next verified checkpoint. The Personal session starts from the latest published checkpoint and uses the transfer or interrupted-session recovery procedure below according to the live owner record. [Personal Codex handoff](developer-checkpoints/ALPHA_MANUAL_HANDOFF.md#personal-codex-after-the-business-session-ends)
+On December 11, the creator designated Personal Codex to finish Alpha 1.0 and directed the Business session to stop at its next verified checkpoint. This historical transfer used the live owner record. Use the current Business instructions for the next account transition. [Historical transfer and current handoff](developer-checkpoints/ALPHA_MANUAL_HANDOFF.md#historical-business-to-personal-transfer)
 
 ## Start a fresh workspace
 
@@ -27,10 +27,10 @@ The published owner record gives the active session ID. Retain that ID for the s
 At each substantial milestone, commit the tested implementation locally. Prepare a JSON record with `phase`, `done`, `remaining`, `blocker`, and `next` strings, plus `tests`, `files` and `recovery` arrays of strings. Use exact source commits, reproducible commands and committed evidence paths or authenticated permanent URLs. Add critical new reports or reproduction inputs before the implementation commit. Then publish the checkpoint.
 
 ```sh
-node tools/devkit/continuity.mjs checkpoint --session SESSION_ID --expected LAST_REMOTE_HEAD --record milestone.json --handoff-zip ../Mythwrought-Alpha-handoff.zip
+node tools/devkit/continuity.mjs checkpoint --session SESSION_ID --expected LAST_REMOTE_HEAD --record milestone.json
 ```
 
-The command validates the recorded owner, checks that local history advances the known remote commit, writes the checkpoint, and publishes it with an exact Git lease. The next remote writer sees both the implementation and checkpoint in one branch update. A competing or stale update is refused. Use this command for publication on the canonical branch. The ZIP contains the exact published revision. The previous ZIP stays available if publication fails. Run `node tools/devkit/continuity.mjs handoff --handoff-zip PATH` to recreate the ZIP from the current remote checkpoint. GitHub write privileges and the shared procedure govern participants who can invoke Git outside the command.
+The command validates the recorded owner, checks that local history advances the known remote commit, writes the checkpoint, and publishes it with an exact Git lease. The next remote writer sees both the implementation and checkpoint in one branch update. A competing or stale update is refused. Check the returned published HEAD with `node tools/devkit/continuity.mjs status`. Use the GitHub checkpoint for routine Business takeover. When an offline archive is needed, run `node tools/devkit/continuity.mjs handoff --handoff-zip PATH` or add `--handoff-zip PATH` to the milestone command. The ZIP verifies the exact published revision and can be rebuilt from GitHub. GitHub write privileges and the shared procedure govern participants who can invoke Git outside the command.
 
 ## Transfer ownership
 
@@ -60,11 +60,38 @@ The command validates the recorded owner, checks that local history advances the
 
 If the creator reassigns an unclaimed release to the other operator, use the same recovery command with the exact vacant release head. Record the creator decision and explain the reassignment in the reason. Recovery records the former recipient and claims authority in one leased update.
 
-4. If a rejected push or old workspace contains unpublished work, keep its local commit or preserve it under a separate local recovery ref. Compare it against the published checkpoint and reapply only verified needed changes from the new active session. Avoid resetting, overwriting or force-pushing a stale workspace. Record anything unrecoverable honestly. The last published checkpoint is the guaranteed recovery point.
+4. If useful incomplete work needs to survive an account cutoff, commit the relevant tracked and new files in an isolated snapshot based on the last verified canonical HEAD. Use the existing shared GitHub remote to publish the snapshot under a unique `refs/heads/recovery/mythwrought-alpha/SESSION/SEQUENCE` with `git push origin SNAPSHOT_SHA:refs/heads/recovery/mythwrought-alpha/SESSION/SEQUENCE`. Verify the exact ref and SHA with `git ls-remote origin`. Put an `UNVERIFIED` note in the snapshot with its qualified base, changed files, attempted checks and next command. Record the ref in the canonical checkpoint's `recovery` field when feasible. It grants no writer authority or release credit. The incoming session can fetch the exact recovery ref, inspect its diff against the stated base, and either leave it unused or reapply reviewed changes after acquiring the canonical lease. Preserve rejected local changes before conducting any recovery. A local-only change remains unavailable to the incoming account.
+
+## Shared tool setup
+
+From the canonical checkout, run `node tools/devkit/continuity.mjs status`, `node scripts/ci/build-stage-cache-manifest.mjs --check`, and `node --test tests/cross-codex-continuity.test.mjs` for a lightweight takeover rehearsal. Native tests and the offline manifest use Git and Node 24 or later. For installed browser tests, install the pinned dependencies used by the existing CI jobs.
+
+```sh
+alpha_tools=$(mktemp -d)
+npm install --prefix "$alpha_tools" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0
+export NODE_PATH="$alpha_tools/node_modules"
+"$alpha_tools/node_modules/.bin/playwright" install chromium
+node tools/devkit/preview.mjs 4173
+```
+
+In PowerShell, create the tools directory outside the checkout, set `$env:NODE_PATH` to its `node_modules`, and use its `node_modules/.bin/playwright.cmd`. A locally installed Chromium can be selected with `CHROMIUM_EXECUTABLE_PATH` in place of a Playwright download. Run tests in a second terminal with the same dependency directory. Set `VEILREACH_ORIGIN` to the loopback origin and each output variable to a fresh path outside the checkout. Use separate ports and disposable browser profiles for concurrent tests. Existing authored-city packaging also uses `esbuild@0.27.2` when its packaging command requires it.
+
+Fetch the frozen Builder ref for checks that take `BUILDER_CHECKOUT`. Use `git fetch origin refs/heads/dev/business/unified-builder-geometry-20261202`. Create a separate clean detached checkout of `adcdef7351e4c18a0129c50624cad4f7889e828b`. The source tools check the exact HEAD and require an unmodified Builder checkout. For before-and-after checks, supply a separate checkout of the pinned prior runtime commit. A shallow clone may need an additional fetch.
+
+| Reusable workflow | Command and evidence |
+| --- | --- |
+| Authenticated source and construction | `node tools/civilization/audit-pack1-lumberyard.mjs . BUILDER_CHECKOUT REPORT` uses two clean read inputs and writes JSON. The matching browser replay is `tests/civ-original-lumberyard-browser.mjs`. Use the committed report paths and test script for the geometry and save fixture. |
+| Bounded Civilization roles | `node tools/civilization/audit-required-role-offers.mjs PRIOR_CHECKOUT BUILDER_CHECKOUT REPORT` compares metadata from the frozen Builder source with v878 `ec414a0882f8ca37cd84fd00acda99e2b90bb01c`. The Icehook browser test takes `BRASSFAN_SEED=30231` and `BRASSFAN_STOCK_REPORT`. |
+| Native Aetherwilds flora | `node tools/world-ascension/audit-aetherwilds-natural-flora.mjs REPORT` finds the original source identities. Set `AETHERWILDS_FLORA_COHORT` to that result and `AETHERWILDS_SURVEY_REPORT` to a fresh output before running `node tests/aetherwilds-surveyed-gateway-browser.mjs` from the checkout. |
+| World Ascension placement and Adventure | `node tools/forgotten-depths/audit-occupied-volume.mjs PRIOR_CHECKOUT REPORT` compares the complete original volume with v877 `71ae39706f70cac35f9f503d3de809281492ea15`. Set `ALPHA_WA_ADVENTURE_REPORT` and run `node tests/world-ascension-ordinary-adventure-browser.mjs` for the installed save replay. |
+| Cave source and cold native generation | `node tools/world-ascension/audit-cave-source-owners.mjs PRIOR_CHECKOUT REPORT` verifies original cave coordinates. Run `node tools/world-ascension/probe-native-dungeon-admission.mjs RUNTIME_CHECKOUT REPORT v47:27051 v48:30248` for the site, original cut digest and cold time. Use fresh Node processes without competing benchmark work. |
+| Ordinary creature ownership | `node --test tests/live-five-system-mobs.test.mjs tests/mobs/companion.test.mjs` checks the native owner. Set `ALPHA_NATURAL_CREATURE_REPORT` and run `node tests/ordinary-creature-ownership-browser.mjs` for the installed seed and injected refusal. |
+
+Native commands above require Node and the specified Git checkouts. Browser commands use the shared preview and pinned Playwright installation. Each rerun uses fresh output and retains the original evidence separately. Use the active checkpoint and owner records to identify additional scoped tools and reports. GitHub write permission, authorized access to any pinned private sources, and the creator’s physical device are separate from the clean-checkout proof.
 
 ## Business Codex continuation prompt
 
-> Resume the consolidated Mythwrought Alpha 1.0 in `hdog960/Mythwrought` on `dev/business/mythwrought-alpha-civilization-20261203`. Read `docs/CROSS_CODEX_CONTINUITY.md`, the current checkpoint and draft PR #564. Run `node tools/devkit/continuity.mjs status` against GitHub. Confirm that the outgoing Personal session ceased writing and released to Business. If it stopped unexpectedly, use only the creator-authorized recovery procedure. Claim with a new Business session ID, continue the checkpoint's next implementation task, and publish durable milestones with the continuity tool. Preserve every inherited workstream, acceptance gate and release approval.
+> Fetch `hdog960/Mythwrought` branch `dev/business/mythwrought-alpha-civilization-20261203` and run `node tools/devkit/continuity.mjs status`. Read the reported checkpoint, ALPHA_REMAINING_WORK and the shared tool setup here. Inspect any recorded UNVERIFIED recovery ref separately. Confirm Personal ceased canonical writes, then claim its recorded release or use creator-authorized exact-HEAD recovery after an interruption. Restore the tools needed for the checkpoint's `next` command, execute it, and publish the next verified milestone through the same lease. Keep the final physical iPhone and production gates.
 
 ## Personal Codex continuation prompt
 
