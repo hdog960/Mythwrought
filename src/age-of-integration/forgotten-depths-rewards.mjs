@@ -3,14 +3,18 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { claimPreview, known } from '../age-of-artifice/lr/loot.mjs';
 import { boneArchitectReward } from '../age-of-artifice/lr/bone-architect-reward.mjs';
 import { forbiddenArchivistReward } from '../age-of-artifice/lr/forbidden-archivist-reward.mjs';
+import { forgottenDepthsRelics, forgottenDepthsRelicTables } from '../age-of-artifice/lr/forgotten-depths-relics.mjs';
 import { shatteredConclaveSecret } from '../age-of-artifice/lr/shattered-conclave-secret.mjs';
 import { sunkenTreasurySecret } from '../age-of-artifice/lr/sunken-treasury-secret.mjs';
 import { vaultKeeperReward } from '../age-of-artifice/lr/vault-keeper-reward.mjs';
 import { emptyStarterInventory, validPrivateInventory } from './private-inventory-ports.mjs';
 
 const source = 'artifice:loot:dungeon-site';
-const tables = new Map([sunkenTreasurySecret, shatteredConclaveSecret, boneArchitectReward, vaultKeeperReward, forbiddenArchivistReward]
+const tables = new Map([sunkenTreasurySecret, shatteredConclaveSecret, boneArchitectReward, vaultKeeperReward, forbiddenArchivistReward,
+  ...forgottenDepthsRelicTables]
   .map(table => [table.sourceRef, table]));
+const relicLimits = new Map(forgottenDepthsRelics.map(({ id, stackMax }) => [id, stackMax]));
+const dungeonItems = [...known, ...relicLimits.keys()];
 const kind = 'dungeon-reward-taken';
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
 
@@ -43,9 +47,13 @@ export function createForgottenDepthsRewardSites({ world, readPlayer, resident, 
   function award(site, table, inventory, claimed) {
     const event = { authority: 'isolated-preview', sourceRef: site.sourceRef, claimId: site.claimId,
       seed: site.seed, expectedRevision: inventory.revision };
-    const result = claimPreview({ ...inventory, claimed }, event, table, known, [table.sourceRef]);
+    const capacity = { ...inventory.capacity };
+    for (const { itemId } of table.entries) {
+      if (relicLimits.has(itemId)) capacity[itemId] ??= relicLimits.get(itemId);
+    }
+    const result = claimPreview({ ...inventory, capacity, claimed }, event, table, dungeonItems, [table.sourceRef]);
     if (!result.ok) return null;
-    const { revision, stock, capacity } = result.state;
+    const { revision, stock } = result.state;
     return { inventory: { revision, stock, capacity }, awards: result.receipt.awards };
   }
 

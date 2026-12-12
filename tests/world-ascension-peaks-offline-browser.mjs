@@ -32,6 +32,7 @@ const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-qu
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
 const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat');
 const alphaDrownedMonarch = process.argv.includes('--alpha-generated-drowned-monarch');
+const alphaBossRelic = process.argv.find(arg => arg.startsWith('--alpha-boss-relic='))?.split('=')[1];
 const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
 const alphaGeneratedBridge = process.argv.find(arg => arg.startsWith('--alpha-generated-bridge='))?.split('=')[1];
 const alphaReviewedBridge = process.argv.includes('--alpha-reviewed-bridge');
@@ -61,8 +62,9 @@ const alphaGeneratedGatewayExpedition = alphaGeneratedResource || process.argv.i
 const alphaGeneratedGateway = alphaSporeVillageServices || alphaGeneratedGatewayExpedition || process.argv.includes('--alpha-generated-gateway');
 assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one extended village workday scenario at a time');
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
+assert.ok(!alphaBossRelic || ['oracle', 'monarch'].includes(alphaBossRelic), 'Choose the Oracle or Monarch relic');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
-  alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch;
+  alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch || Boolean(alphaBossRelic);
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
@@ -2297,6 +2299,62 @@ async function verifyGeneratedDrownedMonarch(appUrl) {
   await context.close();
 }
 
+async function verifyGeneratedBossRelic(appUrl) {
+  const { seed, generator, generation, roomId, itemId, name } = alphaBossRelic === 'oracle' ? {
+    seed: 27051, generator: WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, generation: 'fd-v47-generated-site-r1',
+    roomId: 'r6.7', itemId: 'artifice:material:oracle-lens', name: 'Oracle Lens',
+  } : {
+    seed: GENERATED_AETHERWILDS_GATEWAY_SEED, generator: WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
+    generation: 'fd-v48-generated-site-r1', roomId: 'r4.9', itemId: 'artifice:material:undertow-crown', name: 'Undertow Crown',
+  };
+  const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () =>
+    page.evaluate(async ({ scope, seed, roomId }) => {
+      const { prepareBrowserExpedition } = await import(scope + 'tools/forgotten-depths/prepare-browser-expedition.mjs');
+      return prepareBrowserExpedition(seed, roomId, { qualifyDefeat: true });
+    }, { scope, seed, roomId }));
+  const readBytes = () => readGameplayBytes(seed, generator, generation);
+  const { reward, encounterId, lockedBeforeDefeat } = prepared.defeat;
+  assert.equal(lockedBeforeDefeat, true);
+  assert.equal(reward.tier, 'legendary');
+  await waitForDungeonRevision(prepared.revision);
+  const previous = JSON.parse(await readBytes());
+  assert.equal(JSON.parse(previous.state).inventory, undefined);
+  await moveToDungeonStation(reward.cell);
+  await page.waitForFunction(claim => window.__mythwroughtTest.forgottenDepthsReward()?.site.claimId === claim,
+    reward.claimId, { timeout: 60000 });
+  startPhase('take ' + name + ' with stock Place after the original defeat receipt');
+  await page.locator('#place').tap();
+  await waitForDungeonRevision(prepared.revision + 1);
+  const committed = await readBytes(), ledger = JSON.parse(committed), state = JSON.parse(ledger.state);
+  assert.deepEqual(ledger.receipts.slice(0, -1), previous.receipts);
+  assert.deepEqual(state.dungeon.defeatedBosses, [encounterId]);
+  assert.deepEqual(state.inventory.stock, { [itemId]: 1 });
+  assert.equal(state.inventory.capacity[itemId], 1);
+  assert.equal(ledger.receipts.at(-1).claim, reward.claimId);
+  assert.deepEqual(JSON.parse(ledger.receipts.at(-1).outcome).awards, [{ itemId, quantity: 1 }]);
+  await page.locator('#place').tap();
+  assert.equal(await readBytes(), committed);
+
+  startPhase('reopen ' + name + ' from the exact offline dungeon save');
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, seed, generator);
+  await waitForDungeonRevision(prepared.revision + 1);
+  await page.locator('#menu').tap();
+  await page.locator('#advancedMenu > summary').tap();
+  const row = page.locator('[aria-label="Dungeon inventory"] li').filter({ hasText: '1 × ' + name });
+  await row.waitFor();
+  await row.locator('img').evaluate(image => image.decode());
+  assert.equal(await row.locator('button').count(), 0);
+  assert.equal(await readBytes(), committed);
+  assert.deepEqual(await save(seed), fresh);
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, generation,
+    controlledDefeatSetup: true, originalKeyGates: prepared.openDoors, lockedBeforeDefeat, reward, itemId,
+    claim: ledger.receipts.at(-1), exactOfflineColdRecovery: true, decodedInventoryIcon: true,
+    unchangedTerrain: true, startupTimings }, null, 2));
+  await context.close();
+}
+
 async function verifyGeneratedFirstDescent(appUrl) {
   const seed = 27051, generator = WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR;
   const { context, fresh } = await prepareGeneratedSlot(appUrl, seed, generator);
@@ -2412,6 +2470,7 @@ try {
   else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);
   else if (alphaReviewedBridge || alphaGeneratedBridge) await verifyGeneratedBridge(appUrl);
   else if (alphaGeneratedCoffer) await verifyGeneratedCoffer(appUrl);
+  else if (alphaBossRelic) await verifyGeneratedBossRelic(appUrl);
   else if (alphaGeneratedExpedition) await verifyGeneratedDungeonExpedition(appUrl);
   else if (alphaDrownedMonarch) await verifyGeneratedDrownedMonarch(appUrl);
   else if (alphaRandomDungeonStair) await verifyGeneratedDungeonStair(appUrl);

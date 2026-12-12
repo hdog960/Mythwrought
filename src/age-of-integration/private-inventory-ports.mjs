@@ -1,6 +1,7 @@
 import { tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { craftPreview, known as craftItems, recipes } from '../age-of-artifice/cp/craft.mjs';
 import { known, lootTables, mobIds, resolvePreview } from '../age-of-artifice/lr/loot.mjs';
+import { forgottenDepthsRelics } from '../age-of-artifice/lr/forgotten-depths-relics.mjs';
 import { catalog } from '../age-of-artifice/rm/catalog.mjs';
 import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
 import { harvestRecipes } from '../age-of-harvest/starter-recipes.mjs';
@@ -26,6 +27,7 @@ const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, re
 const outputLimits = new Map(privateHandcraftRecipes.flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
+for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 
 function validCapacity(value) {

@@ -1,8 +1,10 @@
 import { catalog } from '../age-of-artifice/wa/catalog.mjs';
+import { forgottenDepthsRelics } from '../age-of-artifice/lr/forgotten-depths-relics.mjs';
 
 const slot = 'main-hand';
 const source = 'artifice:equipment:dungeon-main-hand';
 const items = new Map(catalog.filter(item => item.slot === slot).map(item => [item.id, item]));
+const relics = new Map(forgottenDepthsRelics.map(item => [item.id, item]));
 const attempt = revision => slot + '/' + revision;
 const decode = evidence => evidence === 'none' ? null : evidence;
 const outcome = (itemId, revision) => ({ kind: 'dungeon-equipment-change', slot, itemId, receiptId: 'gi2:' + revision });
@@ -36,9 +38,10 @@ export function createForgottenDepthsEquipment({ canEquip, rewardSource }) {
 
   function inventoryRows(inventory, equipment) {
     return Object.entries(inventory?.stock ?? {}).map(([id, count]) => {
-      const item = items.get(id);
+      const weapon = items.get(id);
+      const item = weapon ?? relics.get(id);
       return { id, count, name: item?.name ?? id.split(':').at(-1).replaceAll('-', ' '),
-        icon: item?.icon ?? null, canEquip: !!item, equipped: id === equipment };
+        icon: item?.icon ?? null, canEquip: !!weapon, equipped: id === equipment };
     });
   }
 
