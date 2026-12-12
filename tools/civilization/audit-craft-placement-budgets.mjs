@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { MANUAL14_VERTICES_PER_CHUNK, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
@@ -12,12 +14,20 @@ const [builder, biome = 'desert', y = '10', ...extra] = process.argv.slice(2);
 const baseY = Number(y);
 const largeOnly = extra.includes('--large');
 const through = extra.find(flag => /^--through=-?\d+$/.test(flag));
+const archive = extra.find(flag => flag.startsWith('--archive='))?.slice('--archive='.length);
 const lastY = through ? Number(through.slice('--through='.length)) : baseY;
 assert.ok(builder && /^[a-z-]+$/.test(biome) && y.trim() === String(baseY) &&
   Number.isSafeInteger(baseY) && runtimeSectionForY(baseY) !== null && Number.isSafeInteger(lastY) &&
-  lastY >= baseY && runtimeSectionForY(lastY) !== null && extra.length === Number(largeOnly) + Number(Boolean(through)),
-  'Pass the pinned Builder checkout, optional biome and optional footing height. Add --through=HEIGHT for an inclusive range or --large for city-size original craft sources.');
-const { builderHead, inherited } = await openPinnedBuilderSources(builder);
+  lastY >= baseY && runtimeSectionForY(lastY) !== null &&
+  extra.length === Number(largeOnly) + Number(Boolean(through)) + Number(Boolean(archive)),
+  'Pass the pinned Builder checkout, optional biome and optional footing height. Add --through=HEIGHT for an inclusive range, --large for city-size craft sources or --archive=DIR to read verified geometry.');
+const { builderHead, builderTree, inherited } = await openPinnedBuilderSources(builder);
+const manifest = archive && JSON.parse(await readFile(resolve(archive, 'manifest.json')));
+if (manifest) {
+  assert.equal(manifest.builderHead, builderHead);
+  assert.equal(manifest.builderTree, builderTree);
+}
+const archived = new Map(manifest?.records.map(row => [row.canonicalId, row]));
 const categories = ['armorer', 'blacksmith', 'carpenter', 'lumberyard', 'mill', 'mining-workshop', 'stonemason'];
 const entries = categories.flatMap(category => inherited.query({ biome, category }).filter(({ size }) => largeOnly ? size === 'large' : size !== 'large'));
 assert.ok(entries.length);
@@ -26,7 +36,10 @@ const reports = Array.from({ length: lastY - baseY + 1 }, (_, offset) => ({ buil
   pack3VerticesPerChunkSection: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, manual14VerticesPerChunkSection: MANUAL14_VERTICES_PER_CHUNK,
   manual14TotalCells: MANUAL14_MAX_CELLS, checked: [], productionAdmitted: false }));
 for (const { canonicalId, sourceVersion } of entries) {
-  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+  const record = archived.get(canonicalId);
+  if (archive) assert.equal(record?.version, sourceVersion);
+  const blueprint = record ? JSON.parse(await readFile(resolve(archive, record.version + '.json'))) :
+    await inherited.inspectBlueprint(canonicalId, sourceVersion);
   assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), sourceVersion);
   assert.ok(Array.isArray(blueprint.modules), canonicalId + ' lacks original workshop modules');
   const cells = blueprint.modules.flatMap(({ cells }) => cells);
@@ -34,7 +47,8 @@ for (const { canonicalId, sourceVersion } of entries) {
   const unresolved = cells.filter(([, , , asset, authored]) => asset.startsWith('pack5:') && !authored?.variant);
   const summary = { canonicalId, sourceVersion, authoredManualCells: originalManual.length,
     originalPack5CellsWithoutVariant: unresolved.length };
-  let geometry;
+  let geometry, heights;
+  const alignments = new Map();
   for (const report of reports) {
     const { baseY, checked } = report;
     if (cells.some(([, y]) => runtimeSectionForY(baseY + y) === null)) {
@@ -54,7 +68,10 @@ for (const { canonicalId, sourceVersion } of entries) {
           orientation: shape.orientation, variant: shape.variant, shape };
       }),
     };
-    checked.push({ ...summary, ...screenChunkAlignments(geometry, baseY) });
+    heights ??= [...new Set([...geometry.roofs.map(row => row.y), ...geometry.manual.map(row => row.at[1])])];
+    const sectionLayout = heights.map(y => runtimeSectionForY(baseY + y)).join(',');
+    if (!alignments.has(sectionLayout)) alignments.set(sectionLayout, screenChunkAlignments(geometry, baseY));
+    checked.push({ ...summary, ...alignments.get(sectionLayout) });
   }
 }
 
