@@ -684,7 +684,7 @@ async function verifySurveyedSettlementWrite({ survey, village, scope, record, e
   return { plots: survey.plots.length, exactNativeOwnerBytes: true, exactSavedSlotDraft: true, unsavedSourceRefused: true, changedEligibilityBeforeLeaseRefused: true };
 }
 
-export async function replayVillageCohort({ world, plots, connection, doorCrossing }) {
+export async function replayVillageCohort({ world, plots, connection, doorCrossing, inspect }) {
   const prepared = await stageVillagePlots(world, plots);
   const { loaded, reloaded } = reopenVillage(world, prepared);
   const houses = prepared.positioned.map(plot => ({ canonicalId: plot.plan.canonicalId,
@@ -694,7 +694,9 @@ export async function replayVillageCohort({ world, plots, connection, doorCrossi
   const reverse = traverseRetainedDescent(loaded, route.toReversed());
   assert.equal(forward.reached, route.length);
   assert.equal(reverse.reached, route.length);
-  return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse } };
+  const inspection = inspect && await inspect(loaded);
+  return { ...replaySnapshot(loaded, reloaded, prepared.staged), houses, connection: { forward, reverse },
+    ...(inspect ? { inspection } : {}) };
 }
 
 export async function replayVillageRoad({ world, plots, site, route, reserved, doorCrossing, waterAccess, service, extendService, capture, supportedCohort,

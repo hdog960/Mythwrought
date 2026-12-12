@@ -97,15 +97,19 @@ assert.deepEqual(edited.save(), editSave);
 
 const course = localRoute.map(housePositions(overlay, plan).playerAt);
 const treatmentPoint = course.at(-2).map(Math.floor);
-const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:canopy-healer');
-const proof = await inspectSavedVillageStage(stage, loaded => {
-  const { rooms, fixtures } = verifyOriginalInstitution(loaded, blueprint, institution, plan, hearthsDoorCrossing);
-  assert.equal(loaded.get(treatmentPoint[0], treatmentPoint[1] - 1, treatmentPoint[2]), BLOCK.WOOD);
+function checkCourse(loaded, course, appearance) {
+  const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === appearance);
   const positions = course.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
   const player = [traverseRetainedDescent(loaded, positions), traverseRetainedDescent(loaded, positions.toReversed())];
   const query = createWorldQuery(createM7MobCollisionReader(loaded), { resident: () => true });
-  const healer = [walkResidentRoute(query, course, seed, species), walkResidentRoute(query, course.toReversed(), seed, species)];
-  assert.ok([...player, ...healer].every(result => result.ok), JSON.stringify({ player, healer }));
+  const worker = [walkResidentRoute(query, course, seed, species), walkResidentRoute(query, course.toReversed(), seed, species)];
+  assert.ok([...player, ...worker].every(result => result.ok), JSON.stringify({ player, worker }));
+  return { player, worker };
+}
+const proof = await inspectSavedVillageStage(stage, loaded => {
+  const { rooms, fixtures } = verifyOriginalInstitution(loaded, blueprint, institution, plan, hearthsDoorCrossing);
+  assert.equal(loaded.get(treatmentPoint[0], treatmentPoint[1] - 1, treatmentPoint[2]), BLOCK.WOOD);
+  const { player, worker: healer } = checkCourse(loaded, course, 'aw:canopy-healer');
   return { rooms, fixtures: fixtures.length, player, healer };
 });
 let library;
@@ -122,10 +126,30 @@ if (pair) {
   assert.equal(link.route.length, shortlist.townPlotConnections.admitted[0]);
   const plots = [[publicLibrary, original.overlay], [candidate, overlay]].map(([plot, overlay]) =>
     ({ overlay, plan: plot.plan, approach: plot.approaches[0], approachFill: plot.approachFill }));
-  const reopened = await replayVillageCohort({ world, plots, connection: link.route, doorCrossing: hearthsDoorCrossing });
+  const priorLibrary = await read('../../docs/developer-checkpoints/evidence/2026-12-04/v332-snow-library-librarian-native.json');
+  assert.equal(priorLibrary.builderHead, builderHead);
+  assert.equal(priorLibrary.sourceVersion, libraryPlot.sourceVersion);
+  const { at, playerAt } = housePositions(original.overlay, publicLibrary.plan);
+  const localLibrary = priorLibrary.course.map(point => point.map((value, axis) => value - priorLibrary.origin[axis]));
+  const navigation = new Set(source.navigation.map(row => row.at.join(',')));
+  assert.ok(localLibrary.every(point => navigation.has(point.map(Math.floor).join(','))));
+  for (const [point, room] of [[localLibrary[0], 'catalogue'], [localLibrary.at(-1), 'reading-room']])
+    assert.deepEqual(point.map(Math.floor), source.spaces.find(space => space.kind === room).access);
+  const libraryCourse = localLibrary.map(playerAt);
+  const reopened = await replayVillageCohort({ world, plots, connection: link.route, doorCrossing: hearthsDoorCrossing,
+    inspect(loaded) {
+      const { rooms, fixtures } = verifyOriginalInstitution(loaded, source, original, publicLibrary.plan, hearthsDoorCrossing);
+      const doors = original.overlay.doors.filter(door => door.from === 'inside').map(door => at(door.portalAt));
+      assert.equal(doors.length, 2);
+      assert.ok(doors.every(door => loaded.getPack2State(...door)?.open));
+      const { player, worker: librarian } = checkCourse(loaded, libraryCourse, 'aw:root-archivist');
+      return { rooms, fixtures: fixtures.length, doors, player, librarian };
+    },
+  });
   assert.deepEqual(world.save(), sourceSave);
   assert.deepEqual(world.pack2Snapshot(), sourceWater);
-  library = { plot: libraryPlot, route: { from, to, positions: link.route.length, sha256: sha(JSON.stringify(link.route)) }, reopened };
+  library = { plot: libraryPlot, route: { from, to, positions: link.route.length, sha256: sha(JSON.stringify(link.route)) },
+    priorWorkdayPlacementSha256: priorLibrary.digest, course: libraryCourse, reopened };
 }
 console.log(JSON.stringify({ builderHead, site, generator, canonicalId, sourceVersion, origin, turns, foundationCells,
   stageSha256: sha(stage), priorRouteStageSha256: priorRoute.stageSha256, course, treatmentPoint, native, ...proof,

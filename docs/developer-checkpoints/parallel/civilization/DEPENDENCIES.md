@@ -124,9 +124,11 @@ The original Avalanche hospital now has a leased native placement and cold movem
 
 The same audit accepts `--paired-library`. It reopens the original library and hospital together and checks both directions of their 397-position natural footpath. The site remains a two-building candidate for the required twelve-plot town layout. [Paired Snow institutions replay](v55-snow-town-27206-avalanche-library-native.json)
 
-## Mountain wall source evidence
+## Native approach support
 
 The native Forest house 003 replay exposed a duplicate stone write where its doorstep fell on the planned footing. The receiving patch subtracts cells already supplied by the footing. Its focused test exercises the original placement writer, and the exact native replay no longer hits an occupied approach. The original Pack 3 budget still refuses the house at all 90 construction poses. The patch applies to canonical checkpoint `106ec706f`. [Receiving patch](civ-native-footing-approach-support.patch) · [Native replay](v55-enchanted-town-28473-footing-support-replay.json)
+
+## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
 
