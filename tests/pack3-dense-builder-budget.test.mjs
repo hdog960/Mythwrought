@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {BLOCK} from '../src/voxel.mjs';
 import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS} from '../src/builder-assets/pack3.mjs';
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
- PACK3_RUNTIME_LIMIT} from '../src/builder-assets/pack3-runtime.mjs';
+ PACK3_RUNTIME_LIMIT,validatePack3ChunkVertexBudget} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_MAX_ADDED_VERTICES_PER_CHUNK} from '../src/builder-assets/pack3-live.mjs';
 const world=seed=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
 const yawFor=(id,i)=>id<=112?0:i%4;
@@ -49,11 +49,14 @@ test('over-budget offscreen structure cannot be accepted or serialized, even wit
   asset:symbol,orientation:yaw,at:[i%16,10,Math.floor(i/16)]
  }));
  const empty=rt.serialize();
+ assert.throws(()=>validatePack3ChunkVertexBudget(cells),/GPU budget/);
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(cells.slice(0,count-1)));
  assert.throws(()=>rt.placeMany(cells),/GPU budget/);
  assert.equal(rt.size(),0,'Rejected placement must be atomic');
  assert.equal(rt.serialize(),empty,'A rejected structure cannot become saved state');
  assert.equal(rt.placeMany(cells.slice(0,count-1)),count-1);
  const existing=rt.serialize();
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(cells.slice(count-1)));
  assert.throws(()=>rt.placeMany(cells.slice(count-1)),/GPU budget/);
  assert.equal(rt.size(),count-1);
  assert.equal(rt.serialize(),existing);

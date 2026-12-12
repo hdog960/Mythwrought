@@ -1,4 +1,5 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
 import { BLOCK } from '../voxel.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
@@ -10,6 +11,19 @@ export function isHearthLiveMaterial(asset) {
 
 function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
+}
+
+const resolveHearthCell = cell => resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
+  orientation: cell.orientation === 'none' ? 'north' : cell.orientation, variant: cell.variant });
+
+export function validateHearthRoofBudget(overlay, plan, at) {
+  const roofs = [];
+  for (const cell of overlay.staticPlacements) {
+    if (!cell.asset.startsWith('pack3:')) continue;
+    const { orientation } = resolveHearthCell(cell);
+    roofs.push({ at: at(cell.at), asset: cell.asset, orientation: (orientation + plan.turns) % 4 });
+  }
+  validatePack3ChunkVertexBudget(roofs);
 }
 
 export function placeHouse(world, layers, overlay, plan, at, approachFill) {
@@ -63,8 +77,7 @@ function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualR
     requirePlacement(world.set(...position, liveIds[cell.asset]), 'Native house voxel was refused');
   }
   for (const cell of overlay.staticPlacements.filter(cell => !isHearthLiveMaterial(cell.asset))) {
-    const shape = resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
-      orientation: cell.orientation === 'none' ? 'north' : cell.orientation, variant: cell.variant });
+    const shape = resolveHearthCell(cell);
     const orientation = (shape.orientation + plan.turns) % 4;
     const position = at(cell.at);
     if (shape.sourcePack === 2) {

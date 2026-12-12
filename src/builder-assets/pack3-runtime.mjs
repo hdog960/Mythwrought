@@ -111,6 +111,36 @@ export function meshPack3PhysicalAsset(symbol,orientation='north'){
   return record;
 }
 const compare=(a,b)=>a.at[0]-b.at[0]||a.at[1]-b.at[1]||a.at[2]-b.at[2];
+const bucketKey=at=>Math.floor(at[0]/CHUNK_SIZE)+','+
+  Math.floor(at[2]/CHUNK_SIZE)+','+sectionForY(at[1]);
+
+function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined){
+  const added=new Map();
+  for(const entry of entries){
+    const bucket=bucketKey(entry.at);
+    const count=(added.get(bucket)??0)+meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
+    if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
+      throw new RangeError('Pack 3 physical chunk GPU budget exceeded');
+    added.set(bucket,count);
+  }
+  for(const [bucket,additional] of added){
+    let count=additional;
+    for(const entry of existingInBucket(bucket)?.values()??[]){
+      count+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
+      if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
+        throw new RangeError('Pack 3 physical chunk GPU budget exceeded');
+    }
+  }
+}
+
+// Intrinsic GPU cost for a proposed group, independently of existing edits
+// and collision. The writer checks occupied buckets again at placement time.
+export function validatePack3ChunkVertexBudget(records){
+  if(!Array.isArray(records)||records.length>PACK3_RUNTIME_LIMIT)
+    throw new RangeError('Invalid construction placements');
+  requirePack3ChunkBudget(records.map(({at,asset,orientation})=>({at:coord(at),asset,yaw:orientation})));
+}
+
 function validWorld(world){
   if(!world||typeof world.get!=='function'||!(world.edits instanceof Map)||
     !Number.isSafeInteger(world.seed))throw new TypeError('Expected seed-specific VoxelWorld');
@@ -128,8 +158,6 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   if(!Number.isSafeInteger(maxCells)||maxCells<1||maxCells>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction overlay budget');
   const overlays=new UpperIndexedMap(),byChunk=new Map();
-  const bucketKey=at=>Math.floor(at[0]/CHUNK_SIZE)+','+
-    Math.floor(at[2]/CHUNK_SIZE)+','+sectionForY(at[1]);
   function register(entry){
     const k=key(entry.at),bucket=bucketKey(entry.at);
     let cells=byChunk.get(bucket);
@@ -177,22 +205,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     // overlay changes, rather than leaving an unrenderable, saved settlement.
     // Count only touched (chunk, vertical section) buckets and include any
     // already committed physical blocks in each bucket.
-    const additionalByBucket=new Map();
-    for(const entry of planned.values()){
-      const bucket=bucketKey(entry.at);
-      const vertices=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
-      additionalByBucket.set(bucket,(additionalByBucket.get(bucket)??0)+vertices);
-    }
-    for(const [bucket,additional] of additionalByBucket){
-      let count=additional;
-      if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
-        throw new RangeError('Pack 3 physical chunk GPU budget exceeded');
-      for(const entry of byChunk.get(bucket)?.values()??[]){
-        count+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
-        if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
-          throw new RangeError('Pack 3 physical chunk GPU budget exceeded');
-      }
-    }
+    requirePack3ChunkBudget(planned.values(),bucket=>byChunk.get(bucket));
     if(playerBody){
       const proposed=(x,y,z)=>{
         const k=[x,y,z].join(','),e=planned.get(k);

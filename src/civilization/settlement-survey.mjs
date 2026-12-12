@@ -15,6 +15,8 @@ const prepareCohort = {
 const villageDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [1, -1], [-1, 0], [1, 1], [-1, -1]];
 const townDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [1, 1], [-1, -1]];
 const maxSurveyBearingColumns = 32768;
+const layoutRewindDepths = [1, 1, 2, 1, 2, 3, 1, 4];
+const poseKey = ({ plan: { origin, turns } }) => origin.join(',') + ':' + turns;
 
 function defaultPlotOptions(entry, site) {
   const town = site.classification === 'town';
@@ -77,7 +79,9 @@ function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, is
 }
 
 /** Find plots and walkable connections without changing the save.
- * The host can refuse poses or supply a fallback search after the first stall. */
+ * The host can refuse poses or supply a fallback search after the first stall.
+ * Plot options can read live survey reservations through their third argument.
+ * Layout retries require pose verifiers that can be called across branches. */
 export function surveySettlement(options) {
   const survey = scanSettlement(options);
   let step = survey.next();
@@ -132,7 +136,7 @@ function openSettlementHostYield() {
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
-  requireFunctionalComposition = false }) {
+  requireFunctionalComposition = false, retryObstructedLayouts = false }) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -160,6 +164,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const reservedGround = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [];
   const reservedPlot = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
+  const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
@@ -173,65 +178,98 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return bearingColumns.get(key);
   };
 
-  let searchOptions = plotOptions;
-  for (let slot = 0; slot < offer.count;) {
-    let placed = false;
+  const usedSearchOptions = [], skippedPoses = [];
+  function* scanSlot(slot, searchOptions) {
+    const skipped = skippedPoses[slot];
     const candidates = offer.candidates(slot, selected, candidatesPerPlot);
-    if (plotPriority) candidates.sort((a, b) => plotPriority(b) - plotPriority(a));
+    if (plotPriority || skipped) candidates.sort((a, b) =>
+      (plotPriority?.(b) ?? 0) - (plotPriority?.(a) ?? 0) ||
+      Number(skipped?.has(a.canonicalId) ?? false) - Number(skipped?.has(b.canonicalId) ?? false));
     const retryPriority = fallbackPlotOptions && searchOptions !== fallbackPlotOptions &&
       plotPriority && candidates.length > 0 && plotPriority(candidates[0]) > 0;
     for (const entry of candidates) {
       // Exhaust the wider search for a priority plot before lower-priority
       // infill can reserve the remaining terrain.
       if (retryPriority && plotPriority(entry) <= 0) break;
-      const options = searchOptions ? searchOptions(entry, site) : site.classification === 'city'
+      const options = searchOptions ? searchOptions(entry, site, surveyGround) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
-      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+      if (!isCurrent()) return null;
+      const skippedForEntry = skipped?.get(entry.canonicalId);
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
           acceptPlacement(candidate) {
-            return Boolean(candidate.approaches[0]?.length) && (options.acceptPlacement?.(candidate) ?? true) &&
+            return !skippedForEntry?.has(poseKey(candidate)) && Boolean(candidate.approaches[0]?.length) &&
+              (options.acceptPlacement?.(candidate) ?? true) &&
               verifyPlot(entry, candidate) === true;
           },
         });
       let step = search.next();
       while (!step.done) {
         yield;
-        if (!isCurrent()) return { ok: false, state: 'stale-world' };
+        if (!isCurrent()) return null;
         step = search.next();
       }
-      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+      if (!isCurrent()) return null;
       const { candidate } = step.value;
       if (!candidate) continue;
       yield;
-      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+      if (!isCurrent()) return null;
       plots.push({ entry, candidate });
       const { tradeApproach, supportApproach, detourApproach } = options;
       placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach });
       selected.push(entry.canonicalId);
       reservations.push(hearthPlotReservation(candidate));
-      placed = true;
-      break;
+      usedSearchOptions.push(searchOptions);
+      return true;
     }
-    if (placed) {
-      slot++;
-    } else {
+    return false;
+  }
+
+  let searchOptions = plotOptions, firstFailure, links;
+  const rewinds = retryObstructedLayouts ? layoutRewindDepths : [];
+  for (let attempt = 0; ; attempt++) {
+    while (plots.length < offer.count) {
+      const placed = yield* scanSlot(plots.length, searchOptions);
+      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+      if (placed) continue;
       if (!fallbackPlotOptions || searchOptions === fallbackPlotOptions) break;
       searchOptions = fallbackPlotOptions;
       yield 'fallback-district';
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
     }
+
+    const missing = offer.missingFunctions?.(selected);
+    let failure;
+    if (plots.length < offer.minimum) {
+      failure = { state: 'incomplete-settlement', plotsFound: plots.length, minimum: offer.minimum };
+    } else if (missing?.length) {
+      failure = { state: 'incomplete-settlement-functions', missing };
+    } else {
+      links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
+      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+      if (links) break;
+      failure = { state: 'disconnected-settlement', plotsFound: plots.length };
+    }
+
+    firstFailure ??= failure;
+    if (!plots.length || attempt === rewinds.length) return { ok: false, ...firstFailure, site };
+    // Keep the verified prefix. A replacement may need the ground or lane
+    // held by any of the withdrawn plots. Drop their reservations together.
+    const rewind = Math.max(0, plots.length - rewinds[attempt]);
+    const { entry, candidate } = plots[rewind];
+    const refused = skippedPoses[rewind] ?? new Map();
+    const poses = refused.get(entry.canonicalId) ?? new Set();
+    poses.add(poseKey(candidate));
+    refused.set(entry.canonicalId, poses);
+    skippedPoses.length = rewind + 1;
+    skippedPoses[rewind] = refused;
+    searchOptions = usedSearchOptions[rewind];
+    plots.length = selected.length = reservations.length = placementOptions.length = usedSearchOptions.length = rewind;
+    yield 'alternate-layout';
+    if (!isCurrent()) return { ok: false, state: 'stale-world' };
   }
-  if (plots.length < offer.minimum) {
-    return { ok: false, state: 'incomplete-settlement', site, plotsFound: plots.length, minimum: offer.minimum };
-  }
-  const missing = offer.missingFunctions?.(selected);
-  if (missing?.length) return { ok: false, state: 'incomplete-settlement-functions', site, missing };
-  const links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
-  if (!isCurrent()) return { ok: false, state: 'stale-world' };
-  if (!links) return { ok: false, state: 'disconnected-settlement', site, plotsFound: plots.length };
   const byContract = new Map(plots.map(({ entry }) => [entry.placement, entry]));
   const preparePlacement = () => prepareCohort[site.classification]({ getWorld, site, plots: placementOptions,
     planBuildingPlacement: (contract, pose, terrain) => planFor(byContract.get(contract), pose, terrain),

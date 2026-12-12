@@ -10,7 +10,7 @@ import { createManual14SavedBridge } from '../../src/builder-assets/manual14-lay
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
-import { housePositions, placeHouse, placeHouses } from '../../src/civilization/hearth-materializer.mjs';
+import { housePositions, placeHouse, placeHouses, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { prepareSurveyedRoadPlacement } from '../../src/civilization/combined-settlement-region.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
@@ -107,10 +107,12 @@ function memoryStorage() {
 }
 
 export function probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing, onRefusal) {
-  const draft = new Pack2LiveWorld(new FourRegionWorld(world.seed, world.base.generationProfile));
-  const layers = mountConstruction(draft, memoryStorage(), { includePack3: plotUsesPack3({ overlay }) });
   const { plan, approaches, approachFill } = candidate;
   const position = housePositions(overlay, plan);
+  const includePack3 = plotUsesPack3({ overlay });
+  if (includePack3) validateHearthRoofBudget(overlay, plan, position.at);
+  const draft = new Pack2LiveWorld(new FourRegionWorld(world.seed, world.base.generationProfile));
+  const layers = mountConstruction(draft, memoryStorage(), { includePack3 });
   placeHouse(draft, layers, overlay, plan, position.at, approachFill);
   try {
     walkHouse(draft, { overlay, plan, approach: approaches[0], ...position }, hearthsDoorCrossing);
