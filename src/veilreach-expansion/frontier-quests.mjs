@@ -1,4 +1,9 @@
 const namespace='frontier-survey-';
+const categories=Object.freeze({
+  'first-ascent':'discovery','hollow-record':'historical-mystery','return-route':'progression',
+  'crew-cordage':'gathering','needlewatch-mark':'discovery','needlewatch-reading':'historical-mystery',
+  'needlewatch-register':'dungeon','needlewatch-level':'historical-mystery'
+});
 const questId=slug=>'discovery:quest:'+namespace+slug;
 
 function objective(slug,kind,sourceRef,target,description){
@@ -9,7 +14,7 @@ function objective(slug,kind,sourceRef,target,description){
 
 function quest(slug,name,description,prerequisite,stages){
   return Object.freeze({
-    id:questId(slug),version:1,name,description,repeatable:false,
+    id:questId(slug),category:categories[slug],version:1,name,description,repeatable:false,
     prerequisites:Object.freeze(prerequisite?[questId(prerequisite)]:[]),
     stages:Object.freeze(stages.map(stage=>Object.freeze(stage)))
   });
