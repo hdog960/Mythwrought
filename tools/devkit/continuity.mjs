@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { closeSync, fstatSync, mkdtempSync, openSync, readFileSync, readSync, renameSync, rmdirSync,
+  rmSync, writeFileSync, writeSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
@@ -9,6 +11,7 @@ const ref = 'refs/heads/' + branch;
 const ownerPath = 'docs/developer-checkpoints/active-development.json';
 const checkpointPath = 'docs/developer-checkpoints/world-ascension.json';
 const handoffManifest = 'docs/developer-checkpoints/alpha-handoff-files.txt';
+const offlineManifest = 'nonblock-stage-assets.json';
 const operators = new Set(['personal', 'business']);
 const sha = value => /^[a-f0-9]{40}$/.test(value ?? '');
 const sessionId = value => /^[a-zA-Z0-9][a-zA-Z0-9._-]{5,95}$/.test(value ?? '');
@@ -56,26 +59,114 @@ function requireCleanCheckout(expected, allowAdvance) {
   return head;
 }
 
-function publishHandoff(revision, destination, record, publish) {
-  // Archive exact committed bytes before publishing. Leave the prior ZIP in
-  // place if archive creation or the remote lease fails.
+function handoffEntries(revision, record) {
   const standard = git('show', revision + ':' + handoffManifest).split(/\r?\n/).filter(Boolean);
   assert.ok(standard.includes(ownerPath) && standard.includes(checkpointPath), 'Handoff must contain ownership and checkpoint records');
   const requested = [...(record.files ?? []), ...(record.recovery ?? [])].map(path => path.split('#', 1)[0]);
   const candidates = requested.filter(path => /^(?:docs|src|tests|tools|assets|scripts)\/[\w./ -]+$/.test(path) &&
     path.split('/').every(part => part && part !== '..' && part !== '.'));
-  const tracked = candidates.length ? git('--literal-pathspecs', 'ls-tree', '--name-only', revision, '--', ...candidates).split('\n').filter(Boolean) : [];
-  const paths = [...new Set([...standard, ...tracked])];
+  const tracked = new Map(execFileSync('git', ['ls-tree', '-rz', '--full-tree', revision],
+    { encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }).split('\0').filter(Boolean).map(entry =>
+      [entry.slice(entry.indexOf('\t') + 1), entry]));
+  const wanted = new Set([...standard, ...candidates, handoffManifest]);
+  if (tracked.has('sw-m5.js')) assert.ok(tracked.has(offlineManifest), 'Offline shell manifest missing');
+  if (tracked.has(offlineManifest)) {
+    wanted.add(offlineManifest);
+    verifyOfflineAssets(revision, tracked, wanted);
+  }
+  const selected = [];
+  const found = new Set();
+  for (const [path, entry] of tracked) {
+    let parent = path;
+    let included = false;
+    while (parent) {
+      if (wanted.has(parent)) {
+        found.add(parent);
+        included = true;
+      }
+      const separator = parent.lastIndexOf('/');
+      parent = separator < 0 ? '' : parent.slice(0, separator);
+    }
+    if (included) selected.push(entry);
+  }
+  for (const path of standard) assert.ok(found.has(path), 'Handoff source file missing: ' + path);
+  return selected;
+}
+
+function verifyOfflineAssets(revision, tracked, wanted) {
+  const { assets } = readAt(revision, offlineManifest);
+  assert.ok(assets && Object.keys(assets).length, 'Offline shell manifest has no assets');
+  const blobs = new Map();
+  for (const [url, digest] of Object.entries(assets)) {
+    const path = url === './' ? 'index.html' : url.slice(2);
+    assert.ok(url.startsWith('./') && path.split('/').every(part => part && part !== '.' && part !== '..') &&
+      /^[a-f0-9]{64}$/.test(digest), 'Invalid offline shell asset: ' + url);
+    const source = tracked.get(path);
+    assert.ok(source, 'Offline shell asset missing: ' + path);
+    const [mode, type, blob] = source.slice(0, source.indexOf('\t')).split(' ');
+    assert.ok(type === 'blob' && mode.startsWith('100') && sha(blob), 'Offline shell asset is not a file: ' + path);
+    const prior = blobs.get(blob);
+    if (prior) assert.equal(prior.digest, digest, 'Conflicting offline shell digest: ' + path);
+    else blobs.set(blob, { digest, path });
+    wanted.add(path);
+  }
+  const bytes = execFileSync('git', ['cat-file', '--batch'],
+    { input: [...blobs.keys()].join('\n') + '\n', maxBuffer: 512 * 1024 * 1024 });
+  let offset = 0;
+  for (const [blob, { path, digest }] of blobs) {
+    const headerEnd = bytes.indexOf(10, offset);
+    assert.ok(headerEnd >= offset, 'Offline shell blob header missing: ' + path);
+    const [name, type, length] = bytes.subarray(offset, headerEnd).toString().split(' ');
+    const end = headerEnd + 1 + Number(length);
+    assert.ok(name === blob && type === 'blob' && /^\d+$/.test(length) &&
+      bytes[end] === 10, 'Invalid offline shell blob: ' + path);
+    assert.equal(createHash('sha256').update(bytes.subarray(headerEnd + 1, end)).digest('hex'),
+      digest, 'Offline shell digest mismatch: ' + path);
+    offset = end + 1;
+  }
+  assert.equal(offset, bytes.length);
+}
+
+function labelHandoffRevision(archive, revision) {
+  const fd = openSync(archive, 'r+');
+  try {
+    // Git writes an empty ZIP comment for a tree. Identify the published
+    // revision in the same record used by git archive on a commit.
+    const endRecord = Buffer.alloc(22), offset = fstatSync(fd).size - endRecord.length;
+    assert.equal(readSync(fd, endRecord, 0, endRecord.length, offset), endRecord.length);
+    assert.equal(endRecord.readUInt32LE(0), 0x06054b50, 'Invalid Git ZIP end record');
+    assert.equal(endRecord.readUInt16LE(20), 0, 'Unexpected Git tree archive comment');
+    const comment = Buffer.alloc(2 + revision.length);
+    comment.writeUInt16LE(revision.length);
+    comment.write(revision, 2, 'ascii');
+    assert.equal(writeSync(fd, comment, 0, comment.length, offset + 20), comment.length);
+  } finally {
+    closeSync(fd);
+  }
+}
+
+function publishHandoff(revision, destination, record, publish) {
+  // Keep the prior ZIP until verification and the remote lease succeed.
+  const entries = handoffEntries(revision, record);
   const output = resolve(destination);
   const directory = mkdtempSync(join(dirname(output), '.mythwrought-handoff-'));
+  const archive = join(directory, 'handoff.zip');
+  const index = join(directory, 'index');
+  const env = { ...process.env, GIT_INDEX_FILE: index };
   try {
-    const archive = join(directory, 'handoff.zip');
-    git('--literal-pathspecs', 'archive', '--format=zip', '--output=' + archive, revision, '--', ...paths);
+    // Feed the portable copy of the selected tree through stdin so a large
+    // offline shell never exceeds the Windows command-line length limit.
+    execFileSync('git', ['update-index', '-z', '--index-info'], { env, input: entries.join('\0') + '\0' });
+    const tree = execFileSync('git', ['write-tree'], { env, encoding: 'utf8' }).trim();
+    const time = git('show', '-s', '--format=%cI', revision);
+    git('archive', '--format=zip', '--mtime=' + time, '--output=' + archive, tree);
+    labelHandoffRevision(archive, revision);
     publish?.();
     renameSync(archive, output);
     return output;
   } finally {
-    rmSync(directory, { recursive: true, force: true });
+    for (const file of [archive, index, index + '.lock']) rmSync(file, { force: true });
+    rmdirSync(directory);
   }
 }
 

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFile, execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, unlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -28,6 +29,7 @@ test('independent repositories transfer both ways and recover interrupted owners
   git(root, 'init', '--bare', '--initial-branch=' + branch, remote);
   git(root, 'clone', '--quiet', remote, personal);
   credentials(personal);
+  writeFileSync(join(personal, '.gitattributes'), '* text eol=lf\n');
   mkdirSync(join(personal, 'tools/devkit'), { recursive: true });
   mkdirSync(join(personal, 'docs/developer-checkpoints'), { recursive: true });
   writeFileSync(join(personal, tool), readFileSync(new URL('../' + tool, import.meta.url)));
@@ -35,6 +37,22 @@ test('independent repositories transfer both ways and recover interrupted owners
     active: { operator: 'personal', session: 'personal-01' }, nextOperator: null, lastAction: { type: 'initialize' } });
   json(join(personal, checkpoint), { schema: 1, branch, done: 'Initial fixture' });
   writeFileSync(join(personal, 'docs/developer-checkpoints/alpha-handoff-files.txt'), [owner, checkpoint, tool, ''].join('\n'));
+  const initialShell = '<title>Offline fixture</title>\n';
+  const initialWorker = '// Fixture offline worker\n';
+  const digest = content => createHash('sha256').update(content).digest('hex');
+  writeFileSync(join(personal, 'index.html'), initialShell);
+  writeFileSync(join(personal, 'sw-m5.js'), initialWorker);
+  const offline = { './': digest(initialShell), './sw-m5.js': digest(initialWorker) };
+  const assetDirectory = 'assets/long-runtime-cache-paths/required-content-and-rendering';
+  mkdirSync(join(personal, assetDirectory), { recursive: true });
+  const runtimeAssets = Array.from({ length: 512 }, (_, index) =>
+    assetDirectory + '/authoritative-runtime-file-' + index + '.mjs');
+  for (const path of runtimeAssets) {
+    const source = 'export const original = true;\n';
+    offline['./' + path] = digest(source);
+    writeFileSync(join(personal, path), source);
+  }
+  json(join(personal, 'nonblock-stage-assets.json'), { assets: offline });
   git(personal, 'add', '.');
   git(personal, 'commit', '-m', 'Fixture development state');
   git(personal, 'push', 'origin', branch);
@@ -62,6 +80,8 @@ test('independent repositories transfer both ways and recover interrupted owners
   const archive = readFileSync(bundle);
   assert.equal(archive.subarray(-40).toString(), published.publishedHead);
   assert.ok(archive.includes(owner) && archive.includes(checkpoint) && archive.includes('docs/feature.txt'));
+  assert.ok(archive.includes('index.html') && archive.includes('nonblock-stage-assets.json'));
+  for (const path of runtimeAssets) assert.ok(archive.includes(path), path);
   assert.throws(() => run(stale, 'handoff', ...expect(initial.head), '--handoff-zip', bundle));
   assert.deepEqual(readFileSync(bundle), archive);
   unlinkSync(bundle);
@@ -114,4 +134,13 @@ test('independent repositories transfer both ways and recover interrupted owners
   assert.equal(redirected.lastAction.releasedTo, 'business');
   assert.equal(redirected.lastAction.previousHead, vacant.publishedHead);
   assert.equal(run(stale, 'status').checkpoint.head, code);
+
+  git(stale, 'pull', '--ff-only', 'origin', branch);
+  writeFileSync(join(stale, runtimeAssets.at(-1)), 'export const invalid = true;\n');
+  git(stale, 'add', runtimeAssets.at(-1));
+  git(stale, 'commit', '-m', 'Simulate a published shell with stale asset digests');
+  git(stale, 'push', 'origin', branch);
+  assert.throws(() => run(stale, 'handoff', '--handoff-zip', bundle),
+    error => error.stderr.includes('Offline shell digest mismatch'));
+  assert.deepEqual(readFileSync(bundle), archive);
 });

@@ -26,7 +26,7 @@ The December 11 creator instructions assign the rest of Alpha development to Per
 - With GitHub read access, open the checkpoint, writer record, and requested source files at the exact same revision. Use the copy-ready prompt and return a patch, its base SHA, the test command, and any evidence. If the chat cannot open GitHub, paste the checkpoint and relevant source files or attach a branch ZIP for that exact revision. The manual developer can build a patch while the canonical branch remains available for continuity.
 - The continuity tool recognizes `personal` and `business`. A browser chat with no authorized Git and terminal access can hand back a patch for a recorded writer to publish. For a new terminal session that will publish, use the recorded release or creator-authorized recovery after the current writer stops. This is also how a later Codex session safely incorporates the manual patch. [Transfer and recovery](../CROSS_CODEX_CONTINUITY.md#transfer-ownership)
 
-The continuity command exports the published checkpoint and the files listed in the handoff manifest. Include `--handoff-zip` when publishing to refresh the same file after each successful checkpoint. To regenerate it from GitHub, run the read-only handoff command.
+The continuity command exports the published checkpoint, the selected handoff files, and every asset required by that revision’s offline shell. It checks the shell digests against the committed files before replacing the ZIP. Include `--handoff-zip` when publishing to refresh the same file after each successful checkpoint. To regenerate it from GitHub, run the read-only handoff command.
 
 ```sh
 node tools/devkit/continuity.mjs handoff --handoff-zip ../Mythwrought-Alpha-handoff.zip
