@@ -12,7 +12,9 @@ import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs'
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
 import { windcutKitePerches } from './mounted-windcut-kite.mjs';
-import { frontierMineralItems, frontierNativeMaterial, frontierStarterItems } from './frontier-material-sources.mjs';
+import { frontierAncientItem, frontierAncientSource, frontierMineralItems, frontierNativeMaterial,
+  frontierStarterItems } from './frontier-material-sources.mjs';
+import { observeAncientFrontierMaterial } from './frontier-rare-materials.mjs';
 
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
@@ -70,6 +72,7 @@ export function frontierInventoryCatalog(world) {
   const rushes=isGleamstepHarvestGenerator(base.generationProfile?.generator);
   const wax=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:gleamstep-crown-cushion'));
   const mining=Boolean(base.celestialFrontierBotany),kites=windcutKitePerches(world).length>0;
+  const ancient=frontierAncientItem(world);
   const canFitBearing=mining&&Boolean(base.celestialFrontierNeedlewalkVault);
   const pegRecipe=privateHandcraftRecipe('artifice:recipe:wooden-peg');
   const peg=privateInventoryItems.find(item=>item.id==='artifice:material:wooden-peg');
@@ -79,6 +82,7 @@ export function frontierInventoryCatalog(world) {
   return {
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
       ...(mining?[...frontierStarterItems,...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
+      ...(ancient?[ancient]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching,peg]:[]),
       ...(kites&&hasLichen?[slat,frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
@@ -112,6 +116,9 @@ export function observeFrontierHarvest({world,player,eye,direction,residentAt,cr
   for (const point of [cell,...(binding.witness??[support(cell)])]) {
     if (!residentAt(...point) || !originalCell(world,point)) return null;
   }
+  if(binding.preserve&&observeAncientFrontierMaterial({source:frontierAncientSource(world),world,eye,direction,
+    mode:'survival',tool,isResident:residentAt,verifyAction:({cell:sample})=>sameCell(sample,cell)})?.id!==binding.resourceId)
+    return null;
   return {cell,distance:hit.distance,revision};
 }
 
@@ -231,6 +238,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if (!validTime(time)) return false;
     const changes=[];
     for (const {binding,cell,readyAt} of harvested.values()) {
+      if(binding.preserve)continue;
       const mature=readyAt!==null&&time>=readyAt;
       if (mature) {
         const admitted = binding === rush ? canRenewGleamstepRush(world,cell) :

@@ -87,7 +87,7 @@ import {openMountedGleamstepLensSource,openMountedNeedlewalkVaultSource,openNeed
 import {planFrontierSpillway} from '../veilreach-expansion/frontier-watercourses.mjs';
 import {openFrontierArchipelago,openFrontierLandform} from '../veilreach-expansion/frontier-archipelago.mjs';
 import {mountArchipelagoStructure} from '../veilreach-expansion/frontier-archipelago-structures.mjs';
-import {structureForWorldGenerator,structureWorldGenerators} from '../veilreach-expansion/frontier-structure-catalog.mjs';
+import {structureForWorldGenerator,structureWorldGenerators,WINDFOLD_FRAME_GENERATOR} from '../veilreach-expansion/frontier-structure-catalog.mjs';
 import {landformForWorldGenerator,landformWorldGenerators} from '../veilreach-expansion/frontier-landform-catalog.mjs';
 import {archipelagoForWorldGenerator,archipelagoWorldGenerators} from '../veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {expeditionForGenerator,frontierDungeonForGenerator,frontierDungeonGenerators} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
@@ -490,8 +490,9 @@ export class FourRegionWorld extends VoxelWorld{
         const obsidian=identity.generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const forest=archipelagoForestForGenerator(identity.generator);
-        const botany=expeditionForGenerator(identity.generator)?.layout??archipelagoBotanyForGenerator(identity.generator);
         const structure=structureForWorldGenerator(identity.generator);
+        const botany=identity.generator===WINDFOLD_FRAME_GENERATOR?structure.layout:
+          expeditionForGenerator(identity.generator)?.layout??archipelagoBotanyForGenerator(identity.generator);
         const frontierCavern=frontierCavernForGenerator(identity.generator);
         const frontierDungeon=frontierDungeonForGenerator(identity.generator);
         const archipelago=frontierDungeon?.layout??frontierCavern?.layout??structure?.layout??botany??forest??archipelagoForWorldGenerator(identity.generator)??

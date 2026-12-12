@@ -4,7 +4,9 @@ import { LIVE_DISTRICT_SIZE } from '../live-voxel-world.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { archipelagoMinerals, sampleArchipelagoMineral } from './frontier-archipelago-minerals.mjs';
 import { frontierMinerals, sampleFrontierMineral } from './frontier-minerals.mjs';
+import { ancientFrontierMaterials } from './frontier-rare-materials.mjs';
 import { frontierMaterial } from './frontier-recipes.mjs';
+import { WINDFOLD_FRAME_GENERATOR } from './frontier-structure-catalog.mjs';
 
 export const boundWedgeTool='artifice:tool:bound-wedge';
 const starterItem=id=>catalog.find(item=>item.id==='artifice:material:'+id);
@@ -19,6 +21,24 @@ const oreBindings=new Map([...frontierMinerals,...archipelagoMinerals].map(ore=>
   return [ore.id,binding];
 }));
 export const frontierMineralItems=Object.freeze([...oreBindings.values()].map(({item})=>item));
+const ancientBindings=new Map(ancientFrontierMaterials.map(material=>{
+  const slug=material.id.slice('veilreach:resource:'.length);
+  const item=Object.freeze({id:frontierMaterial(slug),name:material.name,stackMax:32});
+  return [material.structure,Object.freeze({slug,item,source:'harvest:mining:'+slug,resourceId:material.id,
+    kind:'mining',sourceClass:'stone',renewal:null,tool:material.tool,preserve:true,witness:[]})];
+}));
+
+export function frontierAncientSource(world) {
+  const base=world.base??world;
+  const structure=base.celestialFrontierStructure;
+  if(base.generationProfile?.generator!==WINDFOLD_FRAME_GENERATOR||!ancientBindings.has(structure?.id))return null;
+  return {profile:base.upperSourceProfile,structure,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
+}
+
+export const frontierAncientItems=Object.freeze([...ancientBindings.values()].map(({item})=>item));
+export function frontierAncientItem(world) {
+  return ancientBindings.get(frontierAncientSource(world)?.structure.id)?.item??null;
+}
 
 const twig=Object.freeze({slug:'fallen-bough',item:dryTwig,source:'harvest:woodcutting:fallen-giant-bough',
   kind:'woodcutting',sourceClass:'timber',block:BLOCK.WOOD,renewal:null,tool:null});
@@ -31,6 +51,8 @@ export function frontierNativeMaterial(world,cell) {
   if(!base.celestialFrontierBotany)return null;
   const [x,y,z]=cell,get=(...position)=>base.naturalAndLandmarkBlock(...position);
   const block=get(x,y,z);
+  const ancient=frontierAncientSource(world);
+  if(ancient&&same(cell,ancient.structure.signature))return {...ancientBindings.get(ancient.structure.id),block};
   if(block===BLOCK.WOOD&&y<=19){
     const district=base.liveDistrictCache.get(Math.floor(x/LIVE_DISTRICT_SIZE)+','+Math.floor(z/LIVE_DISTRICT_SIZE));
     const tree=district?.fallenGiant;

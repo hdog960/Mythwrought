@@ -131,7 +131,7 @@ import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorFor
   worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
-import {worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
+import {WINDFOLD_FRAME_GENERATOR,worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
 import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
 import {worldGeneratorForArchipelagoBotany} from './veilreach-expansion/frontier-botany-catalog.mjs';
 import {worldGeneratorForArchipelagoForest} from './veilreach-expansion/frontier-forest-catalog.mjs';
@@ -274,6 +274,7 @@ function newWorldGeneratorFor(seed){
     if(aetherwilds==='verdant-stone')return WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
   }
   if(requestedSettlementReview(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  if(launchOptions.get('frontier-material')==='windfold-frame')return WINDFOLD_FRAME_GENERATOR;
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
       seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;

@@ -82,8 +82,10 @@ export const archipelagoStructures=Object.freeze([
 ]);
 
 const prefix='mythwrought-world-ascension-v87-';
+export const WINDFOLD_FRAME_GENERATOR='mythwrought-world-ascension-v110-windfold-frame';
 const byId=new Map(archipelagoStructures.map(row=>[row.id,row]));
 const byGenerator=new Map([...archipelagoStructures.map(row=>[prefix+row.id,row]),
+  [WINDFOLD_FRAME_GENERATOR,byId.get('fallen-beam-court')],
   ...frontierScenarioProfiles.filter(row=>row.structure).map(({generator,structure})=>[generator,byId.get(structure)])]);
 export const structureWorldGenerators=Object.freeze([...byGenerator.keys()]);
 export const structureForWorldGenerator=generator=>byGenerator.get(generator)??null;
