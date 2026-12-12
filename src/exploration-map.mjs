@@ -14,7 +14,7 @@ import {createPhysicalNavigationReader,observePhysicalNavigationSurface,flightDi
 import {MOUNTAIN_V8_MATERIAL,mountainV8Material} from './manual-biomes/mountain-v8-materials.mjs';
 import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-height.mjs';
-import {observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
+import {observeNeedlewalk,observeWindcutGate,observeWindcutHollow} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
 import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
 
@@ -462,7 +462,8 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const gate=observeWindcutGate(world,player,residentAt);
       const ravine=gate?null:observeGleamstepRavine(world,player,residentAt);
       const observation=gate?{id:'windcut-gate',point:gate}:ravine?{id:'gleamstep-ravine',point:ravine}:
-        observeWindcutHollow(world,player,residentAt)??observeFrontierUpdraft(world,player,residentAt);
+        observeWindcutHollow(world,player,residentAt)??observeNeedlewalk(world,player,residentAt)??
+        observeFrontierUpdraft(world,player,residentAt);
       if(!observation)return false;
       syncSeed();
       const {id,point}=observation;

@@ -55,6 +55,42 @@ export function windcutHollowBlock(gate,x,y,z){
   }
   return windcutGateBlock(gate,x,y,z);
 }
+export function placeNeedlewalk(terrain,gate,ravine){
+  if(!gate)return null;
+  const x=gate.x-53,z=gate.z,radius=32;
+  const clearOf=site=>Math.max(Math.abs(site.x-x),Math.abs(site.z-z))>
+    radius+(site.radius??site.reach+13);
+  if(ravine&&!clearOf(ravine))return null;
+  for(let rx=-1;rx<=1;rx++)for(let rz=-1;rz<=1;rz++)
+    if(!terrain.region(rx,rz).every(clearOf))return null;
+  return Object.freeze({id:'veilreach:needlewalk',x,z,radius,floor:gate.floor});
+}
+
+export function windcutNeedlewalkBlock(gate,x,y,z){
+  const dx=x+.5-gate.x,dz=Math.abs(z+.5-gate.z);
+  if(dx<=-4.5&&dx>=-25.5&&dz<=1.5&&y>gate.floor&&y<=gate.floor+4-dz)
+    return BLOCK.AIR;
+  return windcutHollowBlock(gate,x,y,z);
+}
+
+// A thin vein in the old bedding spans an open gap to a heavier satellite
+// whose north shoulder rises above the walkable central cleft.
+export function needlewalkBlock(site,x,y,z){
+  const dx=x+.5-site.x,dz=z+.5-site.z;
+  const height=y-site.floor;
+  if(dx>=11.5&&dx<=30.5&&Math.abs(dz-.4*Math.sin(dx*.26))<1.65&&height<=0&&
+     height>=-2-Math.floor(Math.abs(dx-23)*.23))return material.gneiss;
+
+  const rim=Math.hypot((dx+.18*dz)/19,dz/24);
+  if(rim>=1)return BLOCK.AIR;
+  const shoulder=Math.max(0,Math.abs(dz)-2);
+  const relief=Math.min(17,Math.floor(shoulder*(dz>0?1.04:.51)*(1-.35*rim)));
+  const bottom=-3-Math.floor((1-rim)*21*(.8+.2*Math.cos(dx*.19)));
+  if(height<bottom||height>relief)return BLOCK.AIR;
+  if(height===relief&&shoulder>4)return material.scree;
+  return height<bottom+3?BLOCK.DEEPSTONE:height%6===0?material.slate:material.gneiss;
+}
+
 export function observeWindcutGate(world,player,isResident){
   const gate=(world.base??world).celestialFrontierGate;
   if(!gate||!player.onGround||Math.abs(player.feet-(gate.floor+1))>.025||
@@ -71,7 +107,7 @@ export function observeWindcutGate(world,player,isResident){
 
 export function observeWindcutHollow(world,player,isResident){
   const base=world.base??world,gate=base.celestialFrontierGate;
-  if(!gate||base.upperSourceProfile?.sourceVersion!=='celestial-frontier-windcut-hollow-v1'||
+  if(!gate||!['celestial-frontier-windcut-hollow-v1','celestial-frontier-needlewalk-v1'].includes(base.upperSourceProfile?.sourceVersion)||
     !player.onGround||Math.abs(player.feet-gate.floor-1)>.025||
     Math.abs(player.x-gate.x-15.5)>1.4||Math.abs(player.z-gate.z-.5)>2.5)return null;
 
@@ -85,4 +121,20 @@ export function observeWindcutHollow(world,player,isResident){
        world.manual14Layer?.get?.(cell)||world.pack5Layer?.cell?.(cell))return null;
   }
   return {id:'windcut-hollow',point:[gate.x+15,floor+1,gate.z]};
+}
+
+export function observeNeedlewalk(world,player,isResident){
+  const base=world.base??world,site=base.celestialFrontierNeedlewalk;
+  if(!site||!player.onGround||Math.abs(player.feet-site.floor-1)>.025||
+    Math.abs(player.x-site.x-.5)>2||Math.abs(player.z-site.z-.5)>2)return null;
+
+  const x=Math.floor(player.x),z=Math.floor(player.z);
+  for(const [y,air] of [[site.floor,false],[site.floor+1,true],[site.floor+2,true]]){
+    const cell=[x,y,z],key=worldKey(...cell),native=needlewalkBlock(site,...cell);
+    if((native===BLOCK.AIR)!==air||!isResident(...cell)||
+      base.naturalAndLandmarkBlock(...cell)!==native||world.get(...cell)!==native||
+      world.edits?.has(key)||world.pack2Cells?.has(key)||world.pack3Runtime?.get?.(cell)||
+      world.manual14Layer?.get?.(cell)||world.pack5Layer?.cell?.(cell))return null;
+  }
+  return {id:'needlewalk',point:[site.x,site.floor+1,site.z]};
 }

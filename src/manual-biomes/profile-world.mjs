@@ -36,7 +36,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
@@ -162,7 +162,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,
+  WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -412,10 +412,11 @@ export class FourRegionWorld extends VoxelWorld{
           get:(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
           getPack2State:(x,y,z)=>this.environmentWaterState(x,y,z)
         });
-        const windcutHollow=identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
+        const needlewalk=identity.generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
+        const windcutHollow=needlewalk||identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
         const surveyed=openSurveyedCelestialFrontierSource(seed,natural,
-          {allowSite:site=>this.#clearsPeakTiles(site,windcutHollow),windcutHollow});
-        if(!surveyed.gate||!surveyed.ravine)throw new MissingSurveyedFrontierError();
+          {allowSite:site=>this.#clearsPeakTiles(site,windcutHollow),windcutHollow,needlewalk});
+        if(!surveyed.gate||!surveyed.ravine||needlewalk&&!surveyed.needlewalk)throw new MissingSurveyedFrontierError();
         this.#upperSource=surveyed;
       }
     }
@@ -834,6 +835,7 @@ export class FourRegionWorld extends VoxelWorld{
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get celestialFrontierGate(){return this.#upperSource?.gate;}
   get celestialFrontierRavine(){return this.#upperSource?.ravine;}
+  get celestialFrontierNeedlewalk(){return this.#upperSource?.needlewalk;}
   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
   get upperNaturalRevision(){return this.#upperSource?.revision()??0;}
   upperNaturalOccupied(key){return this.#upperSource?.occupied(key)||this.surfaceApproachUpperOccupied(key);}
