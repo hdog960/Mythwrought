@@ -619,3 +619,7 @@ The fresh v80 profile admits both original Fungal species at their verified natu
 ## v574 Native Cloud Clover and Sun Grass propagation
 
 The fresh v81 profile on seed −757 enables the original propagation owner at two original Verdant Highlands soils near the paired rod. Installed Survival refused planting without seed, collected both original wild plants, sowed both original plots, and recovered both growing records and inventory debits offline. Advancing the browser clock by one original world day allowed both rooted harvests, with exactly one credit each, before returning through the paired rod. The replay walked the original step to reach Sun Grass. [Original soil, plant and growth proof](evidence/2026-12-12/v574-surveyed-native-propagation.json) · [Installed offline planting and harvest](evidence/2026-12-12/v574-seed-propagation-browser.json)
+
+## v572 Saffrongate teacher workday
+
+The commissioned Saffrongate School’s third City receipt admits the teacher and the original 33-position route from the teacher area to the classroom and back. Registration uses the exact school version and its original physical fixture. Installed Survival observed the grounded teacher walking and teaching, saved the workday, and resumed the same workday offline with all forty school fixtures and the exact City receipts. [Original workday](evidence/2026-12-12/v567-desert-schoolhouse-native-workday.json) · [Installed teacher replay](evidence/2026-12-12/v572-saffrongate-teacher-browser.json)

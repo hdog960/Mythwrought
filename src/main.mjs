@@ -6979,6 +6979,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:twin-wing-athenaeum:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockSaffrongateTeacher(){
+        const teacher=stockSettlement?.citizens?.find(owner=>owner.id==='citizen:saffrongate-school:32231:teacher');
+        return teacher?mobSession?.citizenStatus?.(teacher.id)??null:null;
+      },
       stockTemperateTownResidents(){
         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:'))
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);

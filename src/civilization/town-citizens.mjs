@@ -38,19 +38,22 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);
   const currentPorts = { ...ports, isCurrent: authority.current };
   const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
-  const [desert, snow, readAnimalShelter, housing] = await Promise.all([
+  const reviewedCity = world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const [desert, snow, readAnimalShelter, housing, school] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
     openIcetrailAnimalShelter(currentPorts).catch(() => null),
     world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
         openReviewedDesertVillageResidents(residentPorts, authority.receipts)).then(citizens => ({ citizens })).catch(() => null)
-      : world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+      : reviewedCity
         ? import('./duneflute-city-workday.mjs').then(({ openReviewedDesertCity }) =>
           openReviewedDesertCity(currentPorts, authority.receipts)).catch(() => null)
         : null,
+    reviewedCity ? import('./saffrongate-teacher.mjs').then(({ openSaffrongateTeacher }) =>
+      openSaffrongateTeacher(currentPorts)).catch(() => null) : null,
   ]);
-  const residents=housing?.citizens??[];
+  const residents = [...(housing?.citizens ?? []), ...(school?.citizens ?? [])];
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
   const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
     ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
@@ -59,7 +62,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
         readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
   if (!currentPorts.isCurrent()) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
-    observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? null, readCounter: desert?.readCounter,
+    observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
     readDunefluteCityPublican:housing?.readPublican,
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
     get commerce() { return commerce?.commerce; },

@@ -4,10 +4,15 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {review} from '../assets/civilization/seed32231-v55-desert-city/review.mjs';
 import {desertSchoolReference} from '../src/civilization/reviewed-desert-school.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 
 const {stockEntrance,fixtures,scope,id}=await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v567-desert-schoolhouse-native.json',import.meta.url),'utf8').then(JSON.parse);
 assert.deepEqual(scope,review.scope);
+const verifyTeacher=process.argv.includes('--teacher');
+const teacherId='citizen:saffrongate-school:32231:teacher';
+const teacherStorageKey=V8_STORAGE_PREFIX+'mythwrought-civ-'+teacherId+'-workday-v1:'+scope.seed;
+const classroom=[2468.5,15,3428.5];
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -40,6 +45,15 @@ const receipts=()=>page.evaluate(async ({scope,reference})=>{
   const school=await readCombinedVillagePlacementReceipt({indexedDB,reference,isCurrent:()=>true});
   return {town,school};
 },{scope,reference:desertSchoolReference});
+
+const readTeacher=()=>page.evaluate(()=>window.__mythwroughtTest.stockSaffrongateTeacher());
+const readTeacherSave=()=>page.evaluate(key=>localStorage.getItem(key),teacherStorageKey);
+async function enterTeacherArea(){
+  if(!await page.locator('#closeHelp').isVisible())await menu();
+  await page.evaluate(()=>window.__mythwroughtTest.teleportCave(2482,15,3410));
+  await page.locator('#closeHelp').tap();
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+}
 
 async function walkEntrance(){
   const [x,feet,z]=stockEntrance.from;
@@ -80,13 +94,13 @@ try{
     localStorage.setItem(key,save);
   },historical);
   report.stage='install the exact Alpha worker';
-  await page.goto(root+'?alpha-preview&frontier-qualification=cloudwell-tube');
+  await page.goto(root+'?alpha-preview&frontier-qualification=cloudwell-tube',{waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill('27206');
   await page.locator('#switchWorld').tap();
   await wait(()=>window.__mythwroughtTest?.fourBiomeProfile()?.generator==='mythwrought-world-ascension-v73'&&
-    Boolean(navigator.serviceWorker.controller));
+    Boolean(navigator.serviceWorker.controller),null,480000);
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   await context.setOffline(true);
   assert.ok((await page.goto(preview,{waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -98,6 +112,10 @@ try{
   await ready();
   const before=await receipts();
   assert.equal(before.school,null);
+  if(verifyTeacher){
+    await wait(()=>window.__mythwroughtTest.stockDesertCityResidents().length===20);
+    assert.equal(await readTeacher(),null);
+  }
   assert.deepEqual(JSON.parse(before.town.placement.outcome).placements,review.selection);
 
   report.stage='apply the reviewed Saffrongate school extension';
@@ -113,9 +131,35 @@ try{
   report.entrancePose=await walkEntrance();
   assert.ok(report.entrancePose.onGround&&!report.entrancePose.creative);
   assert.ok(await page.evaluate(fixtures=>fixtures.every(({at,id})=>window.__mythwroughtTest.block(...at)===id),fixtures));
+  if(verifyTeacher){
+    report.stage='watch the original teacher workday traverse the original two-room route';
+    await enterTeacherArea();
+    const moving=await wait(()=>{
+      const row=window.__mythwroughtTest.stockSaffrongateTeacher();
+      return row?.actor?.grounded&&row.intent==='walk-to-classroom'&&row.actor.position[2]>3411.5?row:null;
+    }).then(handle=>handle.jsonValue());
+    assert.equal(moving.id,teacherId);
+    assert.equal(moving.registrationRevision,1);
+    assert.equal(moving.placementRevision,3);
+    const teaching=await wait(classroom=>{
+      const row=window.__mythwroughtTest.stockSaffrongateTeacher();
+      const point=row?.actor?.position;
+      return row?.intent==='teach-in-classroom'&&row.actor.grounded&&Math.hypot(
+        ...classroom.map((coordinate,index)=>coordinate-point[index]))<.2?row:null;
+    },classroom).then(handle=>handle.jsonValue());
+    report.teacher={moving,teaching};
+  }
   await menu();
   if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
   await page.locator('#save').tap();
+  if(verifyTeacher){
+    report.teacher.workday=await readTeacherSave();
+    assert.ok(report.teacher.workday);
+    const {id,placement,movement}=JSON.parse(JSON.parse(report.teacher.workday).payload);
+    assert.equal(id,teacherId);
+    assert.equal(placement,JSON.parse(desertSchoolReference).digest);
+    report.teacher.savedPosition=movement.position;
+  }
 
   report.stage='cold reopen the same school and prior City receipts offline';
   assert.ok((await page.goto(preview,{waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -124,6 +168,20 @@ try{
   report.restoredFixtures=await page.evaluate(fixtures=>fixtures.filter(
     ({at,id})=>window.__mythwroughtTest.block(...at)===id).length,fixtures);
   assert.equal(report.restoredFixtures,40);
+  if(verifyTeacher){
+    await wait(()=>Boolean(window.__mythwroughtTest.stockSaffrongateTeacher()));
+    assert.equal(await readTeacherSave(),report.teacher.workday);
+    await enterTeacherArea();
+    const restored=await wait(()=>{
+      const row=window.__mythwroughtTest.stockSaffrongateTeacher();
+      return row?.restored&&row.actor?.grounded?row:null;
+    }).then(handle=>handle.jsonValue());
+    assert.equal(restored.id,teacherId);
+    assert.ok(Math.hypot(...restored.actor.position.map(
+      (coordinate,index)=>coordinate-report.teacher.savedPosition[index]))<1.5);
+    report.teacher.restored=restored;
+    report.teacher.exactColdWorkday=true;
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.school=id;
@@ -135,7 +193,9 @@ try{
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({notice:document.querySelector('#notice')?.textContent,
-    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose(),
+    generator:window.__mythwroughtTest?.fourBiomeProfile()?.generator,worker:navigator.serviceWorker.controller?.state,
+    teacher:window.__mythwroughtTest?.stockSaffrongateTeacher?.()})).catch(()=>null);
   throw error;
 }finally{
   await writeFile(process.env.MW_SCHOOL_REPORT??'civ-reviewed-v55-desert-schoolhouse-browser.json',JSON.stringify(report,null,2)+'\n');
