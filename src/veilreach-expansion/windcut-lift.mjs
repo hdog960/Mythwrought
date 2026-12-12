@@ -6,6 +6,10 @@ const ordinaryGround=new Set([BLOCK.GRASS,BLOCK.DIRT,BLOCK.STONE]);
 // The original Frostbound snow caps, permafrost and rime.
 const ravineGround=new Set([...ordinaryGround,272,276,278,279]);
 
+export function isFrontierLaunchGround(id,gleamstep){
+  return (gleamstep?ravineGround:ordinaryGround).has(id);
+}
+
 export function windcutVent(gate){
   return {x:gate.x+.5,z:gate.z-20.7,upper:gate.floor+1.12};
 }
