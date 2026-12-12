@@ -1,0 +1,165 @@
+{
+  "release": "20261212-frontier-updraft-map-rc1",
+  "chromium": "159.0.8154.58",
+  "seed": -1247,
+  "digest": "8dafd3dde1aa769c2d20e905cce531b00badd7637f6c26ca47b14901c6675f78",
+  "service": "r2:butcher:desert:small:01",
+  "door": [
+    1811,
+    11,
+    2718
+  ],
+  "approach": [
+    1816,
+    7,
+    2718
+  ],
+  "entrances": [
+    {
+      "at": [
+        1811,
+        11,
+        2718
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 2718.6,
+      "approach": [
+        1816,
+        7,
+        2718
+      ]
+    },
+    {
+      "at": [
+        1811,
+        11,
+        2719
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 2719.6,
+      "approach": [
+        1816,
+        7,
+        2719
+      ]
+    }
+  ],
+  "counterApproach": [
+    1816,
+    7,
+    2719
+  ],
+  "counterLane": 2719.6,
+  "receipts": [
+    1,
+    2,
+    3
+  ],
+  "mountHeldForServiceReceipt": true,
+  "nativeApproachReopened": true,
+  "earlierReceiptsPreserved": true,
+  "placementOutcome": {
+    "reference": "{\"site\":\"civ:surface-v1:-1247:2:3\",\"seed\":-1247,\"generator\":\"mythwrought-world-ascension-v55\",\"digest\":\"8dafd3dde1aa769c2d20e905cce531b00badd7637f6c26ca47b14901c6675f78\",\"kind\":\"service\",\"service\":\"r2:butcher:desert:small:01\"}",
+    "placement": {
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "origin": [
+        1786,
+        9,
+        2709
+      ],
+      "turns": 1
+    }
+  },
+  "changedPoseRefused": true,
+  "unmatchedStageRefused": true,
+  "missingPredecessorRefused": true,
+  "exactServiceRetry": true,
+  "exactColdPlacementOutcome": true,
+  "generator": "mythwrought-world-ascension-v55",
+  "classification": "town",
+  "desertEntrances": [
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "at": [
+        1866,
+        12,
+        2762
+      ],
+      "facing": "south"
+    },
+    {
+      "canonicalId": "r1:house:desert:small:015",
+      "at": [
+        1779,
+        8,
+        2763
+      ],
+      "facing": "west"
+    }
+  ],
+  "supports": [
+    [
+      1866,
+      10,
+      2764
+    ],
+    [
+      1866,
+      9,
+      2765
+    ],
+    [
+      1777,
+      5,
+      2763
+    ],
+    [
+      1777,
+      6,
+      2763
+    ],
+    [
+      1776,
+      5,
+      2763
+    ]
+  ],
+  "provisionEntrances": [
+    {
+      "at": [
+        1811,
+        11,
+        2718
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 2718.6,
+      "approach": [
+        1816,
+        7,
+        2718
+      ]
+    },
+    {
+      "at": [
+        1811,
+        11,
+        2719
+      ],
+      "facing": "east",
+      "cross": 2,
+      "lane": 2719.6,
+      "approach": [
+        1816,
+        7,
+        2719
+      ]
+    }
+  ],
+  "roadCount": 161,
+  "exactColdRoadNetwork": true,
+  "roadSha256": "6513b4d5f7f594a10a6249e2c083106b10e77f98e69fa0a707d3d4a5eceaf4b9"
+}

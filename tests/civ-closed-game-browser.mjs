@@ -685,6 +685,7 @@ if (temperateVillage) assert.equal(createHash('sha256').update(JSON.stringify(ro
 if (naturalTown) assert.equal(createHash('sha256').update(JSON.stringify(roadWitness)).digest('hex'), naturalTownEvidence.stageHashes.road);
 if (naturalTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'), naturalTownEvidence.stageHashes.service);
 const networkRoad = networkRoadRecord ? openVillagePlacementStage(networkRoadRecord, identity).stage.road : null;
+const retainRoadGround = Boolean(networkRoad && naturalTownEvidence?.network?.nativeApproachesPreserved);
 if (networkRoad) assert.equal(createHash('sha256').update(networkRoadRecord).digest('hex'), naturalTownEvidence.network.stageSha256);
 if (temperateTown?.service) assert.equal(createHash('sha256').update(serviceFixture.record).digest('hex'),
   townStages?.service.sha256 ?? '72f9b1b0a5431eb5c69a690d65331b3f59249b33e771f37811e2efcc310ee410');
@@ -929,7 +930,7 @@ try {
   });
   const setup = await context.newPage();
   await setup.goto(url + '/prepare-civ-host');
-  await setup.evaluate(async ({ scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, serviceFixture, secondServiceFixture,
+  await setup.evaluate(async ({ scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, retainRoadGround, serviceFixture, secondServiceFixture,
     extensionFixture, followupFixture, townServiceStages, townResidence, temperateVillageResidence, desertTownResidence,
     cityResidence, cityRoad, cityService, cityTheater, copiedRoster, economyPreset, retainServicePlacement,
     destinationSeed, destinationGenerator, civicRoadReceipt, currentAlphaCity, dunefluteResidence, dunefluteRoad, placementIdentities }) => {
@@ -1067,7 +1068,8 @@ try {
         const protectedRoute = new Set((roadWitness.reservedRoute ?? []).map(([x, , z]) => x + ',' + z));
         const reserved = (x, z) => protectedRoute.has(x + ',' + z) || reservations.some(check => check(x, z));
         const roads = { getWorld: () => world, storage: worldStorage, site: roadWitness.site,
-          ...(roadWitness.routes ? { routes: roadWitness.routes } : { route: roadWitness.connection.route }), reserved, plots };
+          ...(roadWitness.routes ? { routes: roadWitness.routes } : { route: roadWitness.connection.route }), reserved, plots,
+          retainNaturalApproaches: retainRoadGround, verifyNavigation: retainRoadGround };
         const preflight = prepareRoad(roads);
         if (!preflight.ok) throw Error('Road preflight failed: ' + JSON.stringify(preflight));
         if ((await preflight.place({ ...options, record: preflight.record + ' ' })).state !== 'unmatched-stage')
@@ -1742,7 +1744,7 @@ try {
         } finally { owner.close(); }
       },
     };
-  }, { scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
+  }, { scope, rows, unpackedFixtureRecord, identity, reference, roadWitness, retainRoadGround, serviceFixture, secondServiceFixture, extensionFixture, followupFixture,
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
