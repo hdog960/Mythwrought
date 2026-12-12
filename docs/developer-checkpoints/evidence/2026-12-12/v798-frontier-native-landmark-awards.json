@@ -1,0 +1,310 @@
+{
+  "seed": 27206,
+  "results": [
+    {
+      "id": "dry-survey-rack",
+      "kind": "structure",
+      "span": {
+        "layout": {
+          "from": "sound-mesa",
+          "to": "sound-bastion",
+          "axis": "x",
+          "across": "z",
+          "start": 568,
+          "stop": 583,
+          "constant": 573,
+          "floor": 153,
+          "endFloor": 158,
+          "gradeStart": 568,
+          "gradeStop": 583,
+          "x": 575,
+          "z": 573,
+          "radius": 9
+        },
+        "first": {
+          "x": 568,
+          "feet": 154,
+          "z": 573
+        },
+        "last": {
+          "x": 583,
+          "feet": 159,
+          "z": 573
+        },
+        "forward": {
+          "ok": true,
+          "frames": 214,
+          "reached": 16,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 308,
+          "reached": 16,
+          "reason": null
+        }
+      },
+      "generator": "mythwrought-world-ascension-v87-dry-survey-rack",
+      "archipelago": "lattice-sound",
+      "point": [
+        608,
+        159,
+        573
+      ],
+      "sourceVersion": "celestial-frontier-structure-dry-survey-rack-v1",
+      "refusalWhenUnloaded": true,
+      "originalGeometry": {
+        "masonry": 26,
+        "approach": [
+          604,
+          159,
+          573
+        ],
+        "signature": [
+          605,
+          161,
+          571
+        ]
+      },
+      "island": null
+    },
+    {
+      "id": "sundial-probe-recess",
+      "kind": "structure",
+      "island": {
+        "pose": {
+          "x": 659.5,
+          "z": 576.5,
+          "feet": 148,
+          "onGround": true
+        },
+        "seen": {
+          "id": "veilreach:island:sundial-last-glow",
+          "point": [
+            659,
+            148,
+            576
+          ]
+        }
+      },
+      "generator": "mythwrought-world-ascension-v87-sundial-probe-recess",
+      "archipelago": "sundial-reach",
+      "point": [
+        667,
+        148,
+        576
+      ],
+      "sourceVersion": "celestial-frontier-structure-sundial-probe-recess-v1",
+      "refusalWhenUnloaded": true,
+      "originalGeometry": {
+        "masonry": 23,
+        "approach": [
+          663,
+          148,
+          576
+        ],
+        "signature": [
+          665,
+          150,
+          574
+        ]
+      },
+      "span": null
+    },
+    {
+      "id": "halflight-cairns",
+      "kind": "structure",
+      "island": {
+        "pose": {
+          "x": 554.5,
+          "z": 516.5,
+          "feet": 155,
+          "onGround": true
+        },
+        "seen": {
+          "id": "veilreach:island:lantern-high-saddle",
+          "point": [
+            554,
+            155,
+            516
+          ]
+        }
+      },
+      "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+      "archipelago": "lantern-confluence",
+      "point": [
+        631,
+        142,
+        589
+      ],
+      "sourceVersion": "celestial-frontier-structure-halflight-cairns-v1",
+      "refusalWhenUnloaded": true,
+      "originalGeometry": {
+        "masonry": 20,
+        "approach": [
+          627,
+          142,
+          589
+        ],
+        "signature": [
+          630,
+          146,
+          587
+        ]
+      },
+      "span": null
+    },
+    {
+      "id": "harbors-underquay",
+      "kind": "cavern",
+      "island": {
+        "pose": {
+          "x": 665.5,
+          "z": 573.5,
+          "feet": 144,
+          "onGround": true
+        },
+        "seen": {
+          "id": "veilreach:island:harbors-open-road",
+          "point": [
+            665,
+            144,
+            573
+          ]
+        }
+      },
+      "generator": "mythwrought-world-ascension-v91-harbors-underquay",
+      "archipelago": "twin-harbors",
+      "point": [
+        678,
+        136,
+        585
+      ],
+      "sourceVersion": "celestial-frontier-cavern-harbors-underquay-v1",
+      "refusalWhenUnloaded": true,
+      "originalGeometry": {
+        "cuts": 386,
+        "approaches": [
+          [
+            682,
+            144,
+            573
+          ]
+        ],
+        "roof": 140
+      },
+      "span": null
+    },
+    {
+      "id": "whiteglass-needle",
+      "kind": "cavern",
+      "span": {
+        "layout": {
+          "from": "loom-lower-pin",
+          "to": "loom-east-eye",
+          "axis": "z",
+          "across": "x",
+          "start": 531,
+          "stop": 560,
+          "constant": 618,
+          "floor": 148,
+          "endFloor": 153,
+          "gradeStart": 531,
+          "gradeStop": 560,
+          "x": 618,
+          "z": 545,
+          "radius": 16
+        },
+        "first": {
+          "x": 618,
+          "feet": 149,
+          "z": 531
+        },
+        "last": {
+          "x": 618,
+          "feet": 154,
+          "z": 560
+        },
+        "forward": {
+          "ok": true,
+          "frames": 411,
+          "reached": 30,
+          "reason": null
+        },
+        "reverse": {
+          "ok": true,
+          "frames": 503,
+          "reached": 30,
+          "reason": null
+        }
+      },
+      "generator": "mythwrought-world-ascension-v91-whiteglass-needle",
+      "archipelago": "whiteglass-loom",
+      "point": [
+        614,
+        142,
+        516
+      ],
+      "sourceVersion": "celestial-frontier-cavern-whiteglass-needle-v1",
+      "refusalWhenUnloaded": true,
+      "originalGeometry": {
+        "cuts": 254,
+        "approaches": [
+          [
+            632,
+            149,
+            516
+          ]
+        ],
+        "roof": 145
+      },
+      "island": null
+    },
+    {
+      "id": "lockwater-interchange",
+      "kind": "cavern",
+      "island": {
+        "pose": {
+          "x": 665.5,
+          "z": 633.5,
+          "feet": 148,
+          "onGround": true
+        },
+        "seen": {
+          "id": "veilreach:island:locks-second-court",
+          "point": [
+            665,
+            148,
+            633
+          ]
+        }
+      },
+      "generator": "mythwrought-world-ascension-v91-lockwater-interchange",
+      "archipelago": "lockwater-courts",
+      "point": [
+        674,
+        140,
+        637
+      ],
+      "sourceVersion": "celestial-frontier-cavern-lockwater-interchange-v1",
+      "refusalWhenUnloaded": true,
+      "originalGeometry": {
+        "cuts": 467,
+        "approaches": [
+          [
+            683,
+            148,
+            633
+          ],
+          [
+            665,
+            148,
+            651
+          ]
+        ],
+        "roof": 143
+      },
+      "span": null
+    }
+  ]
+}

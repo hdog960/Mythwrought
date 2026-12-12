@@ -749,3 +749,7 @@ On the loopback Alpha Preview, open `?alpha-preview&frontier-expedition=gleamste
 ## v797 original archipelago route awards
 
 On the loopback Alpha Preview, open `?alpha-preview&frontier-archipelago=windfold-chain` and start a fresh seed `27206`. Walk the two original grades into the paired spurs and onward to the headland. Look for Two Shoulders in the Adventure Journal. The same original route owners preserve achievements for `lattice-sound`, `broken-compass`, `haregate-circuit`, `terrace-pilgrimage`, and `lockwater-courts`. [Native routes in both directions](evidence/2026-12-12/v794-frontier-native-span-survey.json)
+
+## v800 original structure and cavern awards
+
+For an inscription use `?alpha-preview&frontier-structure=dry-survey-rack` and fresh seed `27206`. Cross from Sound Mesa to Sound Bastion, follow the original stone approach, and use Read inscription. For a cavern use `?alpha-preview&frontier-cavern=whiteglass-needle`, walk from Lower Pin to East Eye, and descend to the original chamber. The Adventure Journal recovers earned awards offline. [Original supports and entrances](evidence/2026-12-12/v798-frontier-native-landmark-awards.json)

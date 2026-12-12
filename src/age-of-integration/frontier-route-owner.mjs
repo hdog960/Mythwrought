@@ -14,11 +14,15 @@ const definitions=frontierProgressAchievements.filter(({id})=>frontierRouteAward
 const samePose=(a,b)=>a.x===b.x&&a.feet===b.feet&&a.z===b.z;
 const text=JSON.stringify;
 
-function routeSources(archipelago){
+function routeSources(archipelago,cavernId){
   const sources=new Map();
   if(!archipelago)return sources;
   const islands=new Map(archipelago.islands.map(row=>[row.id,row]));
-  for(const definition of definitions){
+  const whiteglass=cavernId==='whiteglass-needle'?frontierProgressAchievements.find(({id})=>
+    id==='veilreach:achievement:beneath-the-east-eye'):null;
+  const required=whiteglass?[...definitions,{...whiteglass,requires:whiteglass.requires.filter(({kind})=>kind===spanKind)}]:
+    definitions;
+  for(const definition of required){
     const rows=definition.requires.map(({source,kind})=>{
       if(kind===islandKind){
         const island=islands.get(source.replace('veilreach:island:',''));
@@ -118,7 +122,7 @@ function createRouteWitness(world,base,sources,resident,canClaim){
 export async function openFrontierRouteOwner({indexedDB,world,readPlayer,resident,isCurrent}){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
   const sourceVersion=base.upperSourceProfile?.sourceVersion,profileId=base.generationProfile?.generator;
-  const sources=routeSources(archipelago);
+  const sources=routeSources(archipelago,base.celestialFrontierCavern?.id);
   if(!sources.size||!sourceVersion||!profileId||!isCurrent())return null;
   const scope={worldId:'world:'+base.seed,profileId,generation:frontierRouteGeneration};
   const actorScope={...scope,actorId};

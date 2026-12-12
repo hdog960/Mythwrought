@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-routes-rc3';
-const ASSET_RELEASE='20261212-frontier-routes-rc3';
+const CACHE_NAME=CACHE_PREFIX+'20261212-frontier-landmarks-rc1';
+const ASSET_RELEASE='20261212-frontier-landmarks-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -25,6 +25,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/frontier-dungeon-owner.mjs",
   "./src/age-of-integration/frontier-expedition-adventure.mjs",
   "./src/age-of-integration/frontier-route-owner.mjs",
+  "./src/age-of-integration/frontier-landmark-owner.mjs",
   "./src/age-of-integration/frontier-dungeon-traps.mjs",
   "./src/age-of-integration/needlewalk-register.mjs",
   "./src/age-of-artifice/lr/needlewalk-surveyors-level.mjs",

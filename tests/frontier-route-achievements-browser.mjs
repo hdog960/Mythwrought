@@ -3,33 +3,43 @@ import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {frontierRouteGeneration} from '../src/age-of-integration/frontier-route-owner.mjs';
+import {frontierLandmarkGeneration} from '../src/age-of-integration/frontier-landmark-owner.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
 
-const {seed,proofs}=JSON.parse(await readFile(process.env.FRONTIER_ROUTE_PLAN,'utf8'));
-const layout=process.env.FRONTIER_ROUTE_LAYOUT;
-const routes=proofs.filter(row=>row.layout===layout);
-assert.ok(routes.length&&routes.every(row=>row.results.forward.ok&&row.results.reverse.ok));
-const generator=routes[0].generator;
-const definition=frontierProgressAchievements.find(({requires})=>requires.some(({source})=>
-  source===routes[0].from+':'+routes[0].to)&&requires.every(({kind,source})=>
-  kind==='frontier-site-visited'||routes.some(row=>source===row.from+':'+row.to)));
+const {seed,proofs,results}=JSON.parse(await readFile(process.env.FRONTIER_ROUTE_PLAN,'utf8'));
+const landmarkId=process.env.FRONTIER_LANDMARK_ID;
+const landmark=results?.find(row=>row.id===landmarkId);
+const layout=landmark?.archipelago??process.env.FRONTIER_ROUTE_LAYOUT;
+const routes=landmark?(landmark.span?[{...landmark.span,span:landmark.span.layout,
+  from:landmark.span.layout.from,to:landmark.span.layout.to,results:landmark.span}]:[]):
+  proofs.filter(row=>row.layout===layout);
+assert.ok((landmark||routes.length)&&routes.every(row=>row.results.forward.ok&&row.results.reverse.ok));
+const generator=landmark?.generator??routes[0].generator;
+const routeKey=({from,to})=>from+':'+to;
+const definition=frontierProgressAchievements.find(({requires})=>landmark?
+  requires.some(({source})=>source===landmark.id):
+  requires.some(({source})=>source===routeKey(routes[0]))&&requires.every(({kind,source})=>
+    kind==='frontier-site-visited'||routes.some(row=>source===routeKey(row))));
 assert.ok(definition);
 const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
 const islands=new Map(base.celestialFrontierArchipelago.islands.map(row=>['veilreach:island:'+row.id,row]));
+const landmarkPlan=landmark?.kind==='structure'?base.celestialFrontierStructure:base.celestialFrontierCavern;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
 const context=await browser.newContext({viewport:{width:932,height:430},hasTouch:true,isMobile:true});
 const page=await context.newPage();
-const report={seed,layout,generator,errors:[],groundedEndpointStaging:true,witnesses:[]};
+const report={seed,layout,generator,...(landmark?{landmark:landmark.id}:{}),errors:[],groundedEndpointStaging:true,witnesses:[]};
 const prior={key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const journal=page.locator('dialog.adventure-fixture-dialog');
 const awards='adventure:frontier-achievements';
+const scopeFor=kind=>!landmark||kind==='frontier-route-segment-completed'?frontierRouteGeneration:frontierLandmarkGeneration;
 const wait=(predicate,arg,timeout=60000)=>page.waitForFunction(predicate,arg,{timeout,polling:80});
 const tap=(name,root=page)=>root.getByRole('button',{name,exact:true}).tap();
 const center=({x,feet,z})=>[x+.5,feet,z+.5];
+const centered=([x,y,z])=>[x+.5,y,z+.5];
 const ready=()=>wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected&&
   document.querySelector('#scene')?.dataset.mobWriter==='active',generator);
 let offline=false;
@@ -88,6 +98,48 @@ async function walk(row){
   return {start,end};
 }
 
+async function walkLandmark(){
+  const approach=landmarkPlan.approach??landmarkPlan.approaches[0];
+  const target=landmark.point;
+  await place(centered(approach));
+  const walked=[];
+  for(const cell of landmarkPlan.walk){
+    const [x,y,z]=centered(cell);
+    const {x:fromX,z:fromZ}=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    const dx=x-fromX,dz=z-fromZ,distance=Math.hypot(dx,dz);
+    if(distance>.13){
+      await page.evaluate(yaw=>{
+        document.activeElement?.blur();
+        window.__mythwroughtTest.setOrientation(yaw,0);
+      },Math.atan2(dx,dz));
+      await page.keyboard.down('w');
+      try{
+        const reached=await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
+          const deadline=performance.now()+20000;
+          function sample(){
+            const at=window.__mythwroughtTest.m5ObservedPose();
+            const arrived=(x-at.x)*ux+(z-at.z)*uz<=.08;
+            if(!arrived&&performance.now()<deadline){requestAnimationFrame(sample);return;}
+            document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
+            resolve(arrived);
+          }
+          requestAnimationFrame(sample);
+        }),{x,z,ux:dx/distance,uz:dz/distance});
+        assert.ok(reached,'The native landmark waypoint must remain reachable '+JSON.stringify(cell));
+      }finally{await page.keyboard.up('w');}
+    }
+    await wait(([x,y,z])=>{
+      const at=window.__mythwroughtTest.m5ObservedPose();
+      return at.onGround&&Math.abs(at.feet-y)<.04&&Math.hypot(at.x-x,at.z-z)<.33;
+    },[x,y,z],15000);
+    walked.push(cell);
+    if(cell.every((value,axis)=>value===target[axis]))break;
+  }
+  assert.deepEqual(walked.at(-1),target);
+  if(landmark.kind==='structure')await tap('Read inscription');
+  return {approach,walked};
+}
+
 async function reopen(){
   if(!offline){await context.setOffline(true);offline=true;}
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -104,7 +156,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{...prior,selection:SELECTED_SEED_KEY});
-  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4322/')+'?alpha-preview&frontier-archipelago='+layout,
+  const query=landmark?'frontier-'+landmark.kind+'='+landmark.id:'frontier-archipelago='+layout;
+  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4322/')+'?alpha-preview&'+query,
     {waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await page.locator('#menu').tap();
@@ -114,43 +167,51 @@ try{
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  const [first,last]=endpoints(routes[0]);
-  await place(center(first));
-  await place(center(last));
-  if(layout==='lockwater-courts'){
-    const second=islands.get('veilreach:island:locks-second-court');
-    await place([second.x+.5,second.floor+1,second.z+.5]);
+  const generations=[...new Set(definition.requires.map(({kind})=>scopeFor(kind)))];
+  if(landmark){
+    await place(centered(landmark.point));
+    if(landmark.kind==='structure')await tap('Read inscription');
+  }else{
+    const [first,last]=endpoints(routes[0]);
+    await place(center(first));
+    await place(center(last));
+    if(layout==='lockwater-courts'){
+      const second=islands.get('veilreach:island:locks-second-court');
+      await place([second.x+.5,second.floor+1,second.z+.5]);
+    }
   }
   await page.waitForTimeout(350);
-  assert.equal(JSON.parse(await records(frontierRouteGeneration)).revision,0);
+  for(const generation of generations)assert.equal(JSON.parse(await records(generation))?.revision??0,0);
   report.shortcutRejected=true;
+  const revisions=new Map();
   for(const [index,{kind,source}] of definition.requires.entries()){
     report.stage=source;
-    const row=routes.find(({from,to})=>source===from+':'+to);
-    let endpoints;
+    const row=routes.find(route=>source===routeKey(route));
+    let travel;
     if(kind==='frontier-site-visited'){
       const island=islands.get(source);
       await place([island.x+.5,island.floor+1,island.z+.5]);
-    }else{
-      endpoints=await walk(row);
-    }
-    const receipt=await untilReceipt(frontierRouteGeneration,source);
-    assert.equal(receipt.revision,index+1);
+    }else if(row)travel=await walk(row);
+    else travel=await walkLandmark();
+    const generation=scopeFor(kind),revision=(revisions.get(generation)??0)+1;
+    revisions.set(generation,revision);
+    const receipt=await untilReceipt(generation,source);
+    assert.equal(receipt.revision,revision);
     assert.equal(receipt.request.source,kind);
-    report.witnesses.push({source,kind,revision:receipt.revision,...endpoints});
+    report.witnesses.push({source,kind,revision:receipt.revision,...travel});
     if(index===0){
-      const halfway=await records(frontierRouteGeneration);
+      const halfway=await records(generation);
       await reopen();
-      assert.equal(await records(frontierRouteGeneration),halfway);
+      assert.equal(await records(generation),halfway);
     }
   }
   const badge=await untilReceipt(awards,definition.id);
-  assert.equal(JSON.parse(badge.outcome).routes.length,definition.requires.length);
-  const snapshots=await Promise.all([frontierRouteGeneration,awards].map(records));
+  assert.equal(JSON.parse(badge.outcome)[landmark?'landmarks':'routes'].length,definition.requires.length);
+  const snapshots=await Promise.all([...generations,awards].map(records));
   await reopen();
   await tap('Adventure Journal');
   await journal.getByRole('heading',{name:definition.name,exact:true}).waitFor();
-  assert.deepEqual(await Promise.all([frontierRouteGeneration,awards].map(records)),snapshots);
+  assert.deepEqual(await Promise.all([...generations,awards].map(records)),snapshots);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{pass:true,stage:'complete',badge:definition.id,exactOfflineRecovery:true,priorSavePreserved:true});
