@@ -37,6 +37,24 @@ export function settlementClassAtRegion(seed, regionX, regionZ) {
   return roll < 7 ? 'city' : roll < 28 ? 'town' : 'village';
 }
 
+function primarySettlementCenter(seed, regionX, regionZ) {
+  const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
+  return [regionX * spacing + spacing / 2 + offset(9553), regionZ * spacing + spacing / 2 + offset(21991)];
+}
+
+function mountainSettlementCenters(regionX, regionZ) {
+  const centerX = regionX * spacing + spacing / 2, centerZ = regionZ * spacing + spacing / 2;
+  return mountainCenterOffsets.map(([dx, dz]) => [centerX + dx, centerZ + dz]);
+}
+
+/** A biome-only prefilter for a survey that still runs the native terrain and precedence checks. */
+export function mayHaveSettlementBiome(seed, regionX, regionZ, biome, includeMountainAlternates) {
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
+  return settlementBiomeAt(x, z, seed) === biome || biome === 'mountain' && includeMountainAlternates &&
+    settlementClassAtRegion(seed, regionX, regionZ) !== 'village' &&
+    mountainSettlementCenters(regionX, regionZ).some(([x, z]) => settlementBiomeAt(x, z, seed) === biome);
+}
+
 export function settlementBiomeAt(x, z, seed) {
   const name = v6BiomeAt(x, z, seed)?.name;
   return name === 'enchanted' ? 'enchanted-forest' : name ?? 'temperate';
@@ -82,14 +100,22 @@ export function discoverSettlementSite(world, regionX, regionZ) {
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
 
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
-  const offset = salt => siteRoll(seed, regionX, regionZ, salt) % (2 * jitter + 1) - jitter;
-  const x = regionX * spacing + spacing / 2 + offset(9553);
-  const z = regionZ * spacing + spacing / 2 + offset(21991);
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
   return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
+}
+
+/** Use a suitable primary center before the bounded mountain fallback. */
+export function discoverProceduralSettlementSite(world, regionX, regionZ) {
+  return discoverSettlementSite(world, regionX, regionZ) ?? readMountainAlternate(world, regionX, regionZ);
 }
 
 /** Check nearby mountain terrain when the original regional center was refused. */
 export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
+  const alternate = readMountainAlternate(world, regionX, regionZ);
+  return alternate && !discoverSettlementSite(world, regionX, regionZ) ? alternate : null;
+}
+
+function readMountainAlternate(world, regionX, regionZ) {
   const base = world.base ?? world, { seed } = base;
   if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
@@ -97,12 +123,10 @@ export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
   const classification = settlementClassAtRegion(seed, regionX, regionZ);
   if (classification === 'village') return null;
 
-  const centerX = regionX * spacing + spacing / 2, centerZ = regionZ * spacing + spacing / 2;
-  for (const [dx, dz] of mountainCenterOffsets) {
-    const x = centerX + dx, z = centerZ + dz;
+  for (const [x, z] of mountainSettlementCenters(regionX, regionZ)) {
     if (settlementBiomeAt(x, z, seed) !== 'mountain') continue;
     const candidate = readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
-    if (candidate) return discoverSettlementSite(world, regionX, regionZ) ? null : candidate;
+    if (candidate) return candidate;
   }
   return null;
 }
@@ -110,16 +134,20 @@ export function surveyMountainSettlementAlternate(world, regionX, regionZ) {
 function readSettlementSite(world, seed, regionX, regionZ, classification, x, z) {
   const { radius, relief } = siteLimits[classification];
   const biome = settlementBiomeAt(x, z, seed);
-  const center = readSettlementBearingColumn(world, x, z);
-  if (!center || center.water) return null;
-
   const offsets = [-radius, -radius / 2, 0, radius / 2, radius];
-  const samples = [];
+  const positions = [];
   for (const dz of offsets) for (const dx of offsets) {
     const sx = x + dx, sz = z + dz;
     if (settlementBiomeAt(sx, sz, seed) !== biome) return null;
-    const column = dx === 0 && dz === 0 ? center : readSettlementBearingColumn(world, sx, sz);
-    if (column) samples.push({ x: sx, z: sz, ...column });
+    positions.push([sx, sz]);
+  }
+
+  const center = readSettlementBearingColumn(world, x, z);
+  if (!center || center.water) return null;
+  const samples = [];
+  for (const [sx, sz] of positions) {
+    const column = sx === x && sz === z ? center : readSettlementBearingColumn(world, sx, sz);
+    if (column) samples.push(column);
   }
   const bearing = samples.filter(column => !column.water);
   if (bearing.length < 19) return null;

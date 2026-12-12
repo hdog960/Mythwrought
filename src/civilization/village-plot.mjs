@@ -166,8 +166,23 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     if (!plan.ok) return plan;
     const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot));
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
-      ...(gradeApproach ? { approachFill: lanes.flatMap(lane => lane.fill) } : {}) } };
+      ...(gradeApproach ? { approachFill: approachFillBeyondFoundation(lanes, plan.foundation) } : {}) } };
   };
+}
+
+function approachFillBeyondFoundation(lanes, foundation = []) {
+  const fills = lanes.flatMap(lane => lane.fill);
+  if (!fills.length || !foundation.length) return fills;
+  const footings = new Map(foundation.map(cell => [[cell.x, cell.z].join(','), cell]));
+  return fills.flatMap(cell => {
+    const footing = footings.get([cell.x, cell.z].join(','));
+    if (!footing || footing.fromY >= cell.toYExclusive || cell.fromY >= footing.toYExclusive) return [cell];
+    // The footing writer already places the shared stone. Preserve any additional approach support.
+    const remaining = [];
+    if (cell.fromY < footing.fromY) remaining.push({ ...cell, toYExclusive: footing.fromY });
+    if (cell.toYExclusive > footing.toYExclusive) remaining.push({ ...cell, fromY: footing.toYExclusive });
+    return remaining;
+  });
 }
 
 function orientedFootprint(contract, turns) {

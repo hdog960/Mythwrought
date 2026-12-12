@@ -5053,12 +5053,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             ((b.x*16+8-player.x)**2+(b.z*16+8-player.z)**2))
           .slice(0,32).map(c=>({cx:c.x,cz:c.z,section:c.section,feet:player.feet}));
         mobSession.advance(dt,regions);
-        const activeStreetGuard=streetGuard??stockDesertCity?.guard;
+        const easternTownGuard=stockSettlement?.easternTownGuard;
+        const activeStreetGuard=streetGuard??stockDesertCity?.guard??easternTownGuard;
         if(activeStreetGuard){
           const guard=mobSession.citizenStatus?.(activeStreetGuard.id);
           const seen=guard?.actor&&guard.alert&&Math.hypot(guard.actor.position[0]-player.x,guard.actor.position[2]-player.z)<=8?
             guard.alert:null;
-          if(seen&&lastStreetGuardWarning!==seen.id)message((townGuard?'Town':'City')+' guard spotted '+getSpecies(seen.species).displayName);
+          if(seen&&lastStreetGuardWarning!==seen.id)
+            message(((townGuard||activeStreetGuard===easternTownGuard)?'Town':'City')+' guard spotted '+getSpecies(seen.species).displayName);
           lastStreetGuardWarning=seen?.id??null;
         }
         const riding=mobSession.riderPosition();

@@ -7,6 +7,30 @@ const policies = {
   town: { min: 12, max: 16, weights: [15, 70, 15] },
   city: { min: 20, max: 30, weights: [0, 60, 40] },
 };
+const craft = ['armorer', 'blacksmith', 'carpenter', 'lumberyard', 'mill', 'mining-workshop', 'stonemason'];
+const requiredFunctions = {
+  village: {
+    housing: ['house'],
+    agriculture: ['farm-barn', 'greenhouse'],
+    'rural-production': ['bakery', 'butcher', 'carpenter', 'fishing-lodge', 'mill', 'stable'],
+    'local-service': ['bathhouse', 'general-store', 'inn', 'market-square', 'tavern'],
+  },
+  town: {
+    housing: ['house'],
+    market: ['market-square'],
+    lodging: ['inn', 'tavern'],
+    craft,
+    'specialized-trade': ['bakery', 'bookshop', 'butcher', 'jeweler', 'potion-shop', 'tailor'],
+  },
+  city: {
+    housing: ['house'],
+    market: ['market-square'],
+    industry: craft,
+    civic: ['castle-palace', 'civic-hall', 'embassy'],
+    education: ['arcane-academy', 'grand-archive', 'library', 'magical-research-institute', 'observatory', 'schoolhouse'],
+    religion: ['temple'],
+  },
+};
 const sourceVersion = /^[a-f0-9]{64}$/;
 const siteId = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/;
 const roll = (site, slot, purpose, limit) => (worldSeedFromText(site + ':' + slot + ':' + purpose) >>> 0) % limit;
@@ -19,9 +43,15 @@ function weightedSize(weights, value) {
   return null;
 }
 
+export function representedSettlementFunctions(classification, categories) {
+  const present = new Set(categories);
+  const functions = Object.hasOwn(requiredFunctions, classification) ? requiredFunctions[classification] : {};
+  return Object.keys(functions).filter(role => functions[role].some(category => present.has(category)));
+}
+
 /** Offer the original catalog's admitted building metadata for a surveyed site.
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
-export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible } = {}) {
+export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false } = {}) {
   const policy = site && Object.hasOwn(policies, site.classification) ? policies[site.classification] : null;
   const parts = siteId.exec(site?.id ?? '');
   if (!policy || !parts || typeof site.biome !== 'string' ||
@@ -49,6 +79,14 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     new Set(entries.filter(entry => entry.category !== 'house').map(entry => entry.category)).size;
   if (capacity < policy.min) return { ok: false, state: 'insufficient-eligible-buildings', eligible: capacity, minimum: policy.min };
 
+  const functions = requireFunctionalComposition ? requiredFunctions[classification] : {};
+  function unrepresented(categories) {
+    return Object.keys(functions).filter(role => !functions[role].some(category => categories.has(category)));
+  }
+  const missing = unrepresented(new Set(entries.map(entry => entry.category)));
+  if (missing.length) return { ok: false, state: 'insufficient-settlement-functions', missing };
+  const missingFunctions = selected => unrepresented(new Set(selected.map(key => admitted.get(key)?.category)));
+
   const count = Math.min(capacity, policy.min + roll(id, 0, 'count', policy.max - policy.min + 1));
   const preferredSize = slot => weightedSize(weights, roll(id, slot, 'size', 100));
 
@@ -60,8 +98,9 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     const placedTypes = placed.map(key => admitted.get(key).category).filter(type => type !== 'house');
     const usedTypes = new Set(placedTypes);
     if (usedTypes.size !== placedTypes.length) return [];
+    const required = functions[missingFunctions(placed)[0]];
     const available = new Map(sizes.map(size => [size, groups.get(size).filter(entry =>
-      !used.has(entry.canonicalId) && !usedTypes.has(entry.category))]));
+      !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || required.includes(entry.category)))]));
     const availableSizes = sizes.filter(size => available.get(size).length);
     if (!availableSizes.length) return [];
     const preferred = preferredSize(slot);
@@ -89,5 +128,6 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
       { settlement: classification, version: candidate.sourceVersion, origin, turns }, terrain);
   }
 
-  return Object.freeze({ ok: true, count, minimum: policy.min, preferredSize, candidates, plan });
+  return Object.freeze({ ok: true, count, minimum: policy.min, preferredSize, candidates, plan,
+    ...(requireFunctionalComposition ? { missingFunctions } : {}) });
 }

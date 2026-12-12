@@ -3,14 +3,21 @@ import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
+import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { prepareVillageBridge } from './village-bridge.mjs';
+import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 import { BLOCK } from '../voxel.mjs';
 
-const writeRoad = (storage, scope, cells) => {
+const writeRoad = (storage, scope, cells, verifyRoutes) => {
   const { world, base, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || base.generationProfile?.generator !== scope.generator || !paveVillageRoad(world, cells))
     return { ok: false };
+  if (verifyRoutes) {
+    mountSettlementConstruction(world, storage);
+    const navigation = verifyPavedVillageConnections(world, verifyRoutes);
+    if (!navigation.ok) return { ok: false, navigation };
+  }
   return saveM2World(storage, world);
 };
 
@@ -63,7 +70,8 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
   return Object.freeze({ ok: true, record, extension, place });
 }
 
-function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots, retainNaturalApproaches },
+function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, routes, reserved, plots,
+  retainNaturalApproaches, verifyNavigation = false },
   extendExistingStreet = false) {
   const world = getWorld(), { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
@@ -77,7 +85,9 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   if (includePack3 && (!world.pack3Runtime || before.pack3[0] !== world.pack3Runtime.serialize()))
     return { ok: false, state: 'unsaved-source' };
   const staging = draftVillagePlacementStorage(seed, before);
-  if (!writeRoad(staging, scope, plan.cells).ok) return { ok: false, state: 'road-staging' };
+  const result = writeRoad(staging, scope, plan.cells, verifyNavigation ? routes ?? [route] : undefined);
+  if (result.navigation) return { ok: false, state: 'road-navigation', ...result.navigation };
+  if (!result.ok) return { ok: false, state: 'road-staging' };
   const staged = readVillagePlacementSave(staging, seed, saveOwners);
   const extension = extendExistingStreet ? 'street-' + route.at(-1).join('-') : undefined;
   const detail = extension ? { extension } : { road: plan.cells };

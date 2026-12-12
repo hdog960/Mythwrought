@@ -69,6 +69,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
     readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
     readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
+    easternTownGuard: easternTown ? housing?.citizens.find(citizen => citizen.watchHostiles) : undefined,
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
     get commerce() { return commerce?.commerce; },
     openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };

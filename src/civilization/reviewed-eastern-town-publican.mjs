@@ -1,5 +1,6 @@
 import { review } from '../../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs';
 import { easternDesertTownHomes as townHomes } from '../../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs';
+import { guardWorkday as guard } from '../../assets/civilization/negative1247-v55-eastern-desert-town/guard-workday.mjs';
 import { tavernWorkday as tavern } from '../../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -12,6 +13,7 @@ import { openReviewedSettlementResidents } from './reviewed-settlement-residents
 import { saffroncupStockTerms } from './saffroncup-stock-terms.mjs';
 import { combinedVillagePlacementScope } from './service-placement.mjs';
 import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const label = 'Saffroncup Shade Tavern';
 const workplace = tavern.residentId + ':saffroncup-ledger';
@@ -19,6 +21,9 @@ const serving = 'staff-tavern-ledger';
 const samePoint = (a, b) => a.every((value, axis) => value === b[axis]);
 const shifts = [tavern.route.slice(1), tavern.route.slice(0, -1).reverse()];
 const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
+const guardAppearance = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:leaf-weaver');
+const guardWorkplace = guard.residentId + ':saffroncup-street-watch';
+const guardShifts = [guard.route.slice(1), guard.route.slice(0, -1).reverse()];
 
 export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent,
   canTrade }, receipts) {
@@ -51,6 +56,18 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
     }
     return clear;
   }
+  let checkedGuardRevision, guardClear = false;
+  function watchRouteIsCurrent() {
+    if (!current()) return false;
+    const next = revision();
+    if (next !== checkedGuardRevision) {
+      guardClear = guard.pavement.every(at => world.get(...at) === VILLAGE_ROAD_PAVING_ID) &&
+        guard.route.every(point => query.volume(point, guardAppearance.species.body) === 'clear' &&
+          query.grounded(point, guardAppearance.species.body));
+      checkedGuardRevision = next;
+    }
+    return guardClear;
+  }
   const publicFloor = () => observeGroundedService({ getWorld, readPlayer, isCurrent: currentLedger,
     point: tavern.standing, floor: BLOCK.STONE,
     source: { id: 'saffroncup-shade-tavern--1247-2-3', label, sourceVersion: tavern.tavern.sourceVersion } })?.read() ?? null;
@@ -66,7 +83,16 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
   };
   const citizens = await openReviewedSettlementResidents({ getWorld, indexedDB, storage, isCurrent: current }, receipts,
     { review, homes: townHomes, displayName: 'Eastern Desert Town Resident',
-      workday: id => nativeTavern && id === tavern.residentId ? workday : null });
+      workday(id) {
+        if (id === guard.residentId) return {
+          workplace: guardWorkplace, registryGeneration: guardWorkplace,
+          displayName: 'Saffroncup Street Guard', appearance: guardAppearance.id, shifts: guardShifts,
+          intents: { travel: ['patrol-west', 'return-to-bedside'], rest: ['watch-west', 'rest-at-bedside'] },
+          assignment: { occupation: 'street-guard', westStation: guard.station },
+          stepHeight: guard.stepHeight, watchHostiles: true, participates: watchRouteIsCurrent,
+        };
+        return nativeTavern && id === tavern.residentId ? workday : null;
+      } });
   if (!current() || !citizens.length) return null;
 
   function readPublican() {
@@ -87,7 +113,7 @@ export async function openReviewedEasternTownPublican({ indexedDB, storage, getW
   };
   const commerce = nativeTavern ? await openStockSettlementCommerce({
     indexedDB, scope: combinedVillagePlacementScope(scope), seed: scope.seed,
-    readCounter, isCurrent: current,
+    readCounter, readSupplyCycle: () => readPublican()?.completedCycles ?? null, isCurrent: current,
   }, { label: 'Saffroncup', terms: { ...saffroncupStockTerms, merchantId, placementVersion }, placementReference })
     .catch(() => null) : null;
   return { citizens, readPublican, observe, commerce };

@@ -1,14 +1,15 @@
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { readNaturalSettlementOasis } from './settlement-oasis-access.mjs';
-import { discoverSettlementSite } from './site-discovery.mjs';
+import { discoverProceduralSettlementSite, discoverSettlementSite } from './site-discovery.mjs';
 
 const maxSide = 25;
 const maxBatch = 16;
 const regionLimit = 1_000_000;
 
 /** Read consecutive natural site candidates against one existing source revision. */
-export function openSettlementSiteSurvey(getWorld, bounds) {
+export function openSettlementSiteSurvey(getWorld, bounds, { includeMountainAlternates = false } = {}) {
+  const discover = includeMountainAlternates ? discoverProceduralSettlementSite : discoverSettlementSite;
   if (typeof getWorld !== 'function') return null;
   const { minX, maxX, minZ, maxZ } = bounds ?? {};
   if (![minX, maxX, minZ, maxZ].every(value => Number.isSafeInteger(value) && Math.abs(value) <= regionLimit)) return null;
@@ -31,7 +32,7 @@ export function openSettlementSiteSurvey(getWorld, bounds) {
       const end = Math.min(nextIndex + limit, total);
       for (let i = nextIndex; i < end; i++) {
         const regionX = minX + i % width, regionZ = minZ + Math.floor(i / width);
-        const site = discoverSettlementSite(world, regionX, regionZ);
+        const site = discover(world, regionX, regionZ);
         if (site) sites.push(site);
       }
       if (!isCurrent()) return { ok: false, reason: 'stale-source' };
@@ -43,7 +44,7 @@ export function openSettlementSiteSurvey(getWorld, bounds) {
       if (!Number.isSafeInteger(regionX) || regionX < minX || regionX > maxX ||
           !Number.isSafeInteger(regionZ) || regionZ < minZ || regionZ > maxZ) throw new RangeError('Settlement site outside survey bounds');
       if (!isCurrent()) return { ok: false, reason: 'stale-source' };
-      const site = discoverSettlementSite(world, regionX, regionZ);
+      const site = discover(world, regionX, regionZ);
       return readNaturalSettlementOasis(world, site, { isCurrent });
     },
   });

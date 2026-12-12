@@ -1,6 +1,7 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const maxRouteAttempts = 4;
 const routeSearchBatch = 256;
@@ -33,6 +34,19 @@ function walkWorld(world) {
     methods.set(property, bound);
     return bound;
   } });
+}
+
+/** Walk each selected connection on the fully constructed, paved draft. */
+export function verifyPavedVillageConnections(world, routes) {
+  for (const [routeIndex, route] of routes.entries()) {
+    const poses = route.map(([x, feet, z]) => world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID
+      ? pavedRoadPosition(world, x, feet, z) : { x, feet, z });
+    const terrain = walkWorld(world);
+    const forward = traverseRetainedDescent(terrain, poses);
+    const reverse = traverseRetainedDescent(terrain, poses.toReversed());
+    if (!forward.ok || !reverse.ok) return { ok: false, routeIndex, forward, reverse };
+  }
+  return { ok: true };
 }
 
 export function findVillageConnection(...args) {

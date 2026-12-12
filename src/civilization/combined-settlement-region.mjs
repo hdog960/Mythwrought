@@ -4,6 +4,7 @@ import { draftVillagePlacementStorage, writeReviewedVillageSave } from './placem
 import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
+import { describeProceduralSettlement } from './settlement-identity.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from './settlement-materializer.mjs';
 import { surveySettlementBatched } from './settlement-survey.mjs';
 import { hearthPlotReservation } from './village-plot.mjs';
@@ -14,13 +15,13 @@ const roadBySettlement = {
   city: prepareCityRoadPlacement,
 };
 
-export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, isReserved = () => false }) {
+export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, verifyNavigation, isReserved = () => false }) {
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
   const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
   const prepare = roadBySettlement[survey.site.classification];
   const plan = prepare({ getWorld: () => world, storage, site: survey.site,
-    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches });
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches, verifyNavigation });
   return { plan, reserved };
 }
 
@@ -29,7 +30,7 @@ export function prepareCombinedSettlementRoad(request) {
   return prepareSettlementRoad(request);
 }
 
-function prepareSettlementRoad({ scope, record, survey, isReserved }, readback) {
+function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNavigation }, readback) {
   if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
   const { stage } = openVillagePlacementStage(record, scope);
   if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
@@ -40,7 +41,8 @@ function prepareSettlementRoad({ scope, record, survey, isReserved }, readback) 
   if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
     return { ok: false, state: 'unsaved-source' };
   mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
-  const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true, isReserved });
+  const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true,
+    verifyNavigation, isReserved });
   return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
 }
 
@@ -77,9 +79,15 @@ export function prepareCombinedSettlementRegion(host, scheduling) {
   return prepareSettlementRegion(host, scheduling, false);
 }
 
+/** Prepare a new procedural region through the same staged placement and paving owners. */
+export function prepareProceduralSettlementRegion(host, scheduling) {
+  return prepareSettlementRegion({ ...host, requireFunctionalComposition: true, preserveOasisAccess: true,
+    verifyPavedNavigation: true }, scheduling, false);
+}
+
 // Run before admitting a normal gameplay lease for this slot.
 async function prepareSettlementRegion({
-  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, ...surveyOptions
+  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, verifyPavedNavigation = false, ...surveyOptions
 }, scheduling, reviewed) {
   const { getWorld, regionX, regionZ, catalog } = surveyOptions;
   const world = getWorld();
@@ -103,7 +111,8 @@ async function prepareSettlementRegion({
   let readback;
   const draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
   if (!draft.ok) return draft;
-  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved }, readback);
+  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,
+    verifyNavigation: verifyPavedNavigation }, readback);
   if (!road.ok) return road;
   const writeNative = reviewed ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
@@ -113,5 +122,6 @@ async function prepareSettlementRegion({
     writeNative, verifyWriteAuthority: isCurrent });
   const pave = placementReceipt => placeCombinedVillagePaving({ scope: draft.scope, record: road.record,
     storage, indexedDB, locks, placementReceipt, verifyWriteAuthority: isCurrent });
-  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, place, pave });
+  const named = surveyOptions.requireFunctionalComposition ? { settlementIdentity: describeProceduralSettlement(survey.site, survey) } : {};
+  return Object.freeze({ ...draft, state: 'ready', roadRecord: road.record, survey, ...named, place, pave });
 }

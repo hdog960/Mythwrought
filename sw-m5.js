@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-windfold-needlewalk-combined-rc1';
-const ASSET_RELEASE='20261212-windfold-needlewalk-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-eastern-watch-procedural-rc1';
+const ASSET_RELEASE='20261212-eastern-watch-procedural-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -530,6 +530,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative1247-v55-eastern-desert-town/review.mjs",
   "./assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs",
   "./assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs",
+  "./assets/civilization/negative1247-v55-eastern-desert-town/guard-workday.mjs",
   "./src/civilization/reviewed-eastern-town-publican.mjs",
   "./src/civilization/saffroncup-stock-terms.mjs",
   "./src/civilization/stock-settlement-commerce.mjs",
@@ -634,6 +635,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative88-temperate/review.mjs",
   "./src/civilization/original-institution.mjs",
   "./src/civilization/settlement-catalog-offer.mjs",
+  "./src/civilization/settlement-identity.mjs",
   "./src/civilization/settlement-materializer.mjs",
   "./src/civilization/settlement-oasis-access.mjs",
   "./src/civilization/settlement-survey.mjs",
