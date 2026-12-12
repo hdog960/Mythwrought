@@ -1,11 +1,26 @@
 import assert from 'node:assert/strict';
-import {writeFile} from 'node:fs/promises';
+import {readFile,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
-import {VERDANT_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
+import {VERDANT_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
+
+const plan=process.env.AETHERWILDS_GATEWAY_PLAN?JSON.parse(await readFile(process.env.AETHERWILDS_GATEWAY_PLAN,'utf8')):{
+  seed:VERDANT_AETHERWILDS_GATEWAY_SEED,generator:WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
+  edition:'verdant-gateway',site:{id:'aw:gateway:v2:39092:136:-26:121'},keeper:[136,-25,123],pedestal:[136.5,-22.5,121.5],
+  ore:[
+    ['Veil Metal',[134,-19,118],[134,-25,119]],
+    ['Veil Metal',[138,-19,124],[138,-25,124]],
+    ['Veil Metal',[139,-19,118],[139,-25,118]],
+    ['Luminal Stone',[132,-25,120],[133,-25,121]],
+    ['Luminal Stone',[132,-25,121],[134,-25,121]],
+  ],
+  rod:{from:[138,-25,122],aim:[137.5,-24.28,120.5],returnAim:[349.5,34.72,-569.5]},
+  arrival:[348.5,34,-569.5],home:[353.5,32,-583.5],returned:{dimension:'main',x:136,y:-25,z:119},
+};
+const {seed,generator}=plan;
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
@@ -56,7 +71,7 @@ try {
     localStorage.setItem(key,save);
   },prior);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4316/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification=verdant-gateway',{waitUntil:'domcontentloaded'});
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+plan.edition,{waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await page.locator('#menu').tap();
   await page.locator('#seedInput').fill(String(seed));
@@ -67,23 +82,17 @@ try {
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
 
   report.stage='claim original Aetherheart';
-  const pedestal=[136.5,-22.5,121.5],keeper=[136,-25,123];
+  const {pedestal,keeper}=plan;
   await approach(keeper,pedestal);
   await tap('Claim Aetherheart');
   await page.getByRole('button',{name:'Inspect pedestal',exact:true}).waitFor();
   const initial=JSON.parse(await recorded());
   assert.equal(initial.revision,1);
-  assert.equal(initial.receipts[0].claim,'aw:gateway:v2:39092:136:-26:121');
+  assert.equal(initial.receipts[0].claim,plan.site.id);
   report.claim=initial.receipts[0].claim;
   console.log('Claimed the original Verdant gateway relic');
 
-  for(const [label,cell,from] of [
-    ['Veil Metal',[134,-19,118],[134,-25,119]],
-    ['Veil Metal',[138,-19,124],[138,-25,124]],
-    ['Veil Metal',[139,-19,118],[139,-25,118]],
-    ['Luminal Stone',[132,-25,120],[133,-25,121]],
-    ['Luminal Stone',[132,-25,121],[134,-25,121]],
-  ]) {
+  for(const [label,cell,from] of plan.ore) {
     report.stage='mine '+cell.join(',');
     await approach(from,cell.map(value=>value+.5));
     await wait(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),cell);
@@ -99,7 +108,7 @@ try {
   await approach(keeper,pedestal);
   await tap('Craft Lightning Rod');
   await status('Crafted Lightning Rod');
-  await approach([138,-25,122],[137.5,-24.28,120.5]);
+  await approach(plan.rod.from,plan.rod.aim);
   await tap('Place Lightning Rod');
   await status('Placed Lightning Rod');
   await tap('Pair Lightning Rod');
@@ -108,10 +117,10 @@ try {
   await ready();
   await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
   const arrival=await pose();
-  assert.deepEqual([arrival.x,arrival.z],[348.5,-569.5]);
-  assert.ok(Math.abs(arrival.feet-34)<.04);
+  assert.deepEqual([arrival.x,arrival.z],[plan.arrival[0],plan.arrival[2]]);
+  assert.ok(Math.abs(arrival.feet-plan.arrival[1])<.04);
   const actor=await glider();
-  assert.deepEqual(actor.originalHome,[353.5,32,-583.5]);
+  assert.deepEqual(actor.originalHome,plan.home);
   report.arrival={x:arrival.x,feet:arrival.feet,z:arrival.z};
   report.actor=actor;
   console.log('Entered the native landing and observed',actor.id);
@@ -135,13 +144,13 @@ try {
   report.offline=true;
 
   report.stage='return through the original rod offline';
-  await page.evaluate(()=>window.__mythwroughtTest.aimAtStagedPoint(349.5,34.72,-569.5));
+  await page.evaluate(aim=>window.__mythwroughtTest.aimAtStagedPoint(...aim),plan.rod.returnAim);
   await tap('Return through the rod');
   await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
   const returned=JSON.parse(await recorded());
   assert.deepEqual(returned.receipts.slice(0,JSON.parse(saved).revision),JSON.parse(saved).receipts);
   const returnedState=JSON.parse(returned.state);
-  assert.deepEqual(returnedState.crossing.player,{dimension:'main',x:136,y:-25,z:119});
+  assert.deepEqual(returnedState.crossing.player,plan.returned);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   report.returned=returnedState.crossing.player;

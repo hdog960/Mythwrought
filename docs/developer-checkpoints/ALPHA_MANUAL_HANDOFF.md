@@ -753,3 +753,7 @@ On the loopback Alpha Preview, open `?alpha-preview&frontier-archipelago=windfol
 ## v800 original structure and cavern awards
 
 For an inscription use `?alpha-preview&frontier-structure=dry-survey-rack` and fresh seed `27206`. Cross from Sound Mesa to Sound Bastion, follow the original stone approach, and use Read inscription. For a cavern use `?alpha-preview&frontier-cavern=whiteglass-needle`, walk from Lower Pin to East Eye, and descend to the original chamber. The Adventure Journal recovers earned awards offline. [Original supports and entrances](evidence/2026-12-12/v798-frontier-native-landmark-awards.json)
+
+## v805 alternate Verdant gateway
+
+Use the loopback Alpha Preview query `?alpha-preview&aetherwilds-qualification=alternate-verdant-gateway` with fresh seed `38612`. The original gateway is at `[95,-28,150]` and its natural Verdant landing is `[492.5,23,-437.5]`. The existing relic and recipe path pairs the Lightning Rod and supports an offline return. [Native interaction plan](evidence/2026-12-12/v805-native-alternate-verdant-plan.json) · [Installed playthrough](evidence/2026-12-12/v805-alternate-verdant-gateway-stock.json)

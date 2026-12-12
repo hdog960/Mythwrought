@@ -1,6 +1,6 @@
 import { nativeAdmission17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { BOUNDS, createAetherwildsProvider } from '../aetherwilds/provider.mjs';
-import { createComposedWorld } from '../aetherwilds/composed-world.mjs';
+import { composedVerdantArrivalAt, createComposedWorld } from '../aetherwilds/composed-world.mjs';
 import { CANDIDATE_MATERIALS, createNumericReader, SYMBOLS, VERDANT_PLANTS } from '../aetherwilds/material-port.mjs';
 import { EXTRA_VERDANT } from '../aetherwilds/verdant-flora.mjs';
 import { ELDER_FLORA } from '../aetherwilds/regional-content.mjs';
@@ -19,13 +19,14 @@ import { createAetherwildsRegionalReservoirs } from './aetherwilds-regional-rese
 import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-catalog.mjs';
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
-import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+import { ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED, GENERATED_AETHERWILDS_GATEWAY_SEED,
+  SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
 import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, usesSurveyedAetherwildsRegionalWildlife,
-  usesSurveyedAetherwildsFungalTrial } from '../environment-ground.mjs';
+  usesSurveyedAetherwildsFungalTrial, WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -224,7 +225,10 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
       return byId.get(id)?.solid === true ? id : BLOCK.AIR;
     },
   });
-  const arrival = composed.arrival();
+  const alternateVerdant = seed === ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED &&
+    generator === WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR;
+  const arrival = alternateVerdant ? composedVerdantArrivalAt(composed, 492, -438) : composed.arrival();
+  if (!arrival) throw Error('Surveyed Aetherwilds arrival lost its original support');
   const { x, feet, z, rod } = arrival;
   const position = physicalRegionAt(x, feet, z);
   if (!position || position.kind !== 'upper' || collides(world, x, feet + .01, z) ||

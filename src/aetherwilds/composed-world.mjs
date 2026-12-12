@@ -14,6 +14,19 @@ const mix3=v=>{v=Math.imul(v^(v>>>16),0x7feb352d);v=Math.imul(v^(v>>>15),0x846ca
 const hash3=(s,x,z,k)=>mix3(s^Math.imul(x,0x9e3779b1)^Math.imul(z,0x85ebca77)^k);
 const deepY=(s,i,j)=>-57+hash3(s,i,j,0x52)%25;
 const frozen=Object.freeze;
+
+export function composedVerdantArrivalAt({surface,cell},x,z){
+ const p=surface(x,z),y=p.height+1;
+ if(p.biome!==BIOMES[0]||surface(x+1,z).height!==p.height)return null;
+ // Five-by-five native support and headroom with a separate adjacent rod cell.
+ for(let dz=-2;dz<=2;dz++)for(let dx=-2;dx<=2;dx++){
+  const xx=x+dx,zz=z+dz,q=surface(xx,zz),feet=q.height+1;
+  if(q.biome!==BIOMES[0]||Math.abs(feet-y)>1||cell(xx,feet-1,zz)==='aw:air'||
+     cell(xx,feet,zz)!=='aw:air'||cell(xx,feet+1,zz)!=='aw:air')return null;
+ }
+ return frozen({dimension:DIMENSION,x:x+.5,feet:y,z:z+.5,rod:frozen({dimension:DIMENSION,x:x+1,y,z})});
+}
+
 export function createComposedWorld(base,{expandedMorphology=false}={}){
  const seed=base.metadata.seed,metadata=frozen({...base.metadata,compositionRevision:11,expandedMorphology:expandedMorphology===true});
  const cache=new Map(),treeCache=new Map(),deepCache=new Map(),padCache=new Map();
@@ -95,17 +108,11 @@ export function createComposedWorld(base,{expandedMorphology=false}={}){
  }
  function arrival(){
   const a=base.arrival(),ax=Math.floor(a.x),az=Math.floor(a.z);
+  const terrain={surface,cell};
   for(let d=0;d<=96;d++)for(let z=-d;z<=d;z++)for(let x=-d;x<=d;x++){
    if(Math.max(Math.abs(x),Math.abs(z))!==d)continue;
-   const xx=ax+x,zz=az+z,p=surface(xx,zz),y=p.height+1;
-   if(p.biome!==BIOMES[0])continue;
-   // Five-by-five walkable support/headroom and a separate adjacent rod cell.
-   let ok=true;
-   for(let dz=-2;dz<=2&&ok;dz++)for(let dx=-2;dx<=2;dx++){
-    const q=surface(xx+dx,zz+dz),fy=q.height+1;
-    if(q.biome!==BIOMES[0]||Math.abs(fy-y)>1||cell(xx+dx,fy-1,zz+dz)==='aw:air'||cell(xx+dx,fy,zz+dz)!=='aw:air'||cell(xx+dx,fy+1,zz+dz)!=='aw:air'){ok=false;break;}
-   }
-   if(ok&&surface(xx+1,zz).height===p.height)return frozen({dimension:DIMENSION,x:xx+.5,feet:y,z:zz+.5,rod:frozen({dimension:DIMENSION,x:xx+1,y,z:zz})});
+   const site=composedVerdantArrivalAt(terrain,ax+x,az+z);
+   if(site)return site;
   }
   throw Error('no clear composed arrival in bounded search');
  }
