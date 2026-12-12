@@ -1,0 +1,111 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v108-oldstone-calls",
+  "scenario": "veilreach:event:oldstone-two-calls",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      669,
+      144,
+      635
+    ],
+    [
+      670,
+      144,
+      635
+    ],
+    [
+      671,
+      144,
+      635
+    ],
+    [
+      672,
+      144,
+      635
+    ],
+    [
+      673,
+      144,
+      635
+    ],
+    [
+      677,
+      144,
+      635
+    ],
+    [
+      677,
+      144,
+      636
+    ],
+    [
+      678,
+      144,
+      636
+    ],
+    [
+      678,
+      144,
+      635
+    ],
+    [
+      676,
+      144,
+      635
+    ]
+  ],
+  "build": "20261212-frontier-watch-rc1",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:oldstone-two-calls:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v108-oldstone-calls",
+        "generation": "celestial-frontier-structure-long-call-yard-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:signal-wind-tail",
+      "committedMs": 1797105678793,
+      "phaseMs": 375140
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:oldstone-two-calls:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v108-oldstone-calls",
+        "generation": "celestial-frontier-structure-long-call-yard-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-structure-observed",
+      "sourceRef": "long-call-yard",
+      "committedMs": 1797105689245,
+      "phaseMs": 385592
+    },
+    "recognition": "Recorded both route sockets at the anchored signal yard."
+  },
+  "proof": {
+    "point": [
+      676,
+      144,
+      635
+    ],
+    "signature": [
+      673,
+      146,
+      634
+    ]
+  },
+  "badge": "veilreach:achievement:oldstone-call-sheet",
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

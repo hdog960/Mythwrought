@@ -1,0 +1,106 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v115-three-sills-storm-rest",
+  "scenario": "veilreach:event:three-sills-storm-rest",
+  "errors": [],
+  "groundedStartStaging": true,
+  "waypoints": [
+    [
+      613,
+      154,
+      578
+    ],
+    [
+      614,
+      154,
+      578
+    ],
+    [
+      615,
+      154,
+      578
+    ],
+    [
+      616,
+      154,
+      578
+    ],
+    [
+      617,
+      154,
+      578
+    ],
+    [
+      620,
+      155,
+      578
+    ],
+    [
+      620,
+      154,
+      579
+    ],
+    [
+      621,
+      154,
+      579
+    ],
+    [
+      621,
+      154,
+      578
+    ]
+  ],
+  "build": "20261212-frontier-watch-rc1",
+  "stage": "complete",
+  "outsideIntervalRefused": true,
+  "pass": true,
+  "completion": {
+    "open": {
+      "mode": "survival",
+      "id": "veilreach:event:three-sills-storm-rest:1",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v115-three-sills-storm-rest",
+        "generation": "celestial-frontier-structure-open-crown-storm-rest-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 1,
+      "kind": "frontier-site-visited",
+      "sourceRef": "veilreach:island:sills-open-crown",
+      "committedMs": 1797104743757,
+      "phaseMs": 915063
+    },
+    "finish": {
+      "mode": "survival",
+      "id": "veilreach:event:three-sills-storm-rest:2",
+      "scope": {
+        "worldId": "world:27206",
+        "profileId": "mythwrought-world-ascension-v115-three-sills-storm-rest",
+        "generation": "celestial-frontier-structure-open-crown-storm-rest-v1",
+        "actorId": "player:veilreach"
+      },
+      "revision": 2,
+      "kind": "frontier-structure-observed",
+      "sourceRef": "open-crown-storm-rest",
+      "committedMs": 1797104752767,
+      "phaseMs": 924073
+    },
+    "recognition": "Recorded the original sheltered rest on the Open Crown."
+  },
+  "proof": {
+    "point": [
+      621,
+      154,
+      578
+    ],
+    "signature": [
+      621,
+      156,
+      576
+    ]
+  },
+  "badge": null,
+  "exactOfflineRecovery": true,
+  "priorSavePreserved": true
+}

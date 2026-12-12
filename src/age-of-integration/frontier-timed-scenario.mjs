@@ -165,6 +165,9 @@ export async function openFrontierTimedScenario({indexedDB,world,isCurrent,readP
       if(!crossed&&span.sample(before,after,result,dt))crossed=true;
     }:null,
     resetMovement:()=>span?.reset(),
+    readLore:()=>isCurrent()&&(latest.opening||latest.completed)?{name:'Frontier watches',entries:[
+      {name:scenario.name,text:latest.completed?.recognition??scenario.briefing},
+    ]}:null,
     readEvidence:()=>isCurrent()&&latest.completed?{scope:actorScope,sourceVersion:profile.sourceVersion,
       source:scenario.id,revision:latest.completed.finish.revision}:null,
     dispose:owner.close,

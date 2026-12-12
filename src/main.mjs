@@ -2380,7 +2380,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const inspected=frontierLandmarkOwner?.inspect();
           if(inspected)void inspected.catch(()=>message('The Frontier inscription could not be saved'));
           const recorded=frontierScenarioOwner?.inspect();
-          if(recorded)void recorded.then(reading=>{if(reading)message(reading);})
+          if(recorded)void recorded.then(reading=>{
+            if(reading){message(reading);frontierProgressJournal?.refresh();}
+          })
             .catch(()=>message('The Frontier watch record could not be saved'));
         }
         if(event.detail>0)canvas.focus({preventScroll:true});
@@ -2642,7 +2644,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     function openAchievementJournal(journal){
       frontierProgressJournal??=journal.mountFrontierAchievementJournal({root:status.parentElement,
         readAchievements:()=>frontierAchievementOwner?.read()??[],
-        readLore:()=>frontierArenaOwner?.readLore(),
+        readLore:()=>[frontierArenaOwner?.readLore(),frontierScenarioOwner?.readLore()],
         pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure});
     }
     if(!frontierRouteResolved&&!frontierRouteMount&&isCurrent()&&currentWorld.base?.celestialFrontierArchipelago){
@@ -2712,6 +2714,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!owner)return;
         frontierScenarioOwner=owner;
         openAchievementJournal(journal);
+        frontierProgressJournal.refresh();
       }).catch(()=>{
         if(frontierScenarioMount!==mount||!isCurrent())return;
         frontierScenarioResolved=true;
@@ -2720,7 +2723,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       frontierScenarioMount=mount;
     }
     const scenarioAdvance=frontierScenarioOwner?.advance();
-    if(scenarioAdvance)void scenarioAdvance.then(reading=>{if(reading&&isCurrent())message(reading);})
+    if(scenarioAdvance)void scenarioAdvance.then(reading=>{
+      if(reading&&isCurrent()){message(reading);frontierProgressJournal?.refresh();}
+    })
       .catch(()=>{if(isCurrent())message('The Frontier watch record could not be saved');});
     if(!frontierArenaResolved&&!frontierArenaMount&&isCurrent()&&frontierEncounterForGenerator(profile?.generator)){
       const mount=Promise.all([import('./age-of-integration/frontier-encounter-settlement.mjs'),

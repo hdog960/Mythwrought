@@ -14,7 +14,7 @@ const {seed,output}=JSON.parse(await readFile(process.env.FRONTIER_SCENARIO_PLAN
 const plan=output.find(row=>row.id===slug);
 const ringbat=plan.ringbat?JSON.parse(await readFile(process.env.FRONTIER_SCENARIO_RINGBAT,'utf8')).paths[0]:null;
 const award=frontierProgressAchievements.find(({requires})=>requires.some(({source})=>source===scenario.id));
-assert.ok(plan&&award);
+assert.ok(plan);
 const prior={key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
@@ -132,7 +132,9 @@ try{
   assert.equal(JSON.parse(await records(frontierScenarioGeneration)).revision,0);
   report.outsideIntervalRefused=true;
   await setSky(true);
-  if(ringbat)await page.clock.fastForward(7*60000);
+  const openingHour=ringbat?19:scenario.opensAt+.25;
+  const advanceMinutes=(openingHour-12+24)%24;
+  if(advanceMinutes)await page.clock.fastForward(advanceMinutes*60000);
   await place(plan.start);
   report.stage='open the timed scenario';
   let opening=await event(openKind);
@@ -156,7 +158,8 @@ try{
   report.stage=scenario.complete.sourceRef;
   if(plan.end)await walkTo(plan.end);
   else if(plan.structure){
-    for(const cell of plan.structure.walk.toReversed())await walkTo(cell);
+    const readingRoute=plan.path?.slice(1)??plan.structure.walk.toReversed();
+    for(const cell of readingRoute)await walkTo(cell);
     await tap('Read inscription');
   }else{
     for(const cell of ringbat.route.slice(1).map(point))await walkTo(cell);
@@ -178,18 +181,23 @@ try{
   assert.equal(completion.open.revision,opening.revision);
   assert.equal(completion.finish.sourceRef,scenario.complete.sourceRef);
   assert.ok(completion.finish.committedMs-completion.open.committedMs<=scenario.durationMs);
-  const badge=await waitReceipt(awards,row=>row.claim===award.id);
-  assert.equal(JSON.parse(badge.outcome).revision,result.revision);
-  const generations=[frontierScenarioGeneration,awards],snapshots=await Promise.all(generations.map(records));
+  const generations=[frontierScenarioGeneration];
+  if(award){
+    const badge=await waitReceipt(awards,row=>row.claim===award.id);
+    assert.equal(JSON.parse(badge.outcome).revision,result.revision);
+    generations.push(awards);
+  }
+  const snapshots=await Promise.all(generations.map(records));
   await reopen();
   await tap('Adventure Journal');
-  await journal.getByRole('heading',{name:award.name,exact:true}).waitFor();
+  await journal.getByRole('region',{name:'Frontier watches'}).getByRole('heading',{name:scenario.name,exact:true}).waitFor();
+  if(award)await journal.getByRole('heading',{name:award.name,exact:true}).waitFor();
   assert.deepEqual(await Promise.all(generations.map(records)),snapshots);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',pass:true,completion,proof:JSON.parse(result.request.evidence).proof,
-    badge:award.id,exactOfflineRecovery:true,priorSavePreserved:true});
-  console.log('Recovered',award.name,'and the original timed observations offline');
+    badge:award?.id??null,exactOfflineRecovery:true,priorSavePreserved:true});
+  console.log('Recovered',scenario.name,'and the original timed observations offline');
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(id=>({status:document.querySelector('#status')?.textContent,

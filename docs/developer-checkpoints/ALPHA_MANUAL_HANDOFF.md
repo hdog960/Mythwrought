@@ -797,3 +797,7 @@ Use an unused seed 27206 and the loopback Alpha Preview parameter followed by an
 ## v834 original Stonebridle housing and stable districts
 
 Open the loopback Alpha Preview at `?alpha-preview&civ-qualification=reviewed-stonebridle-housing` on unused seed 28473 or `?alpha-preview&civ-qualification=reviewed-stonebridle-west-housing` on unused seed −757. Both create through New World and reopen through the normal preview. The source reviews and installed reports identify each house, stable, bedside and stall. Aim at an owned animal inside its intact stall and use Creature Status to see the shelter acknowledgement. [East exterior views](evidence/2026-12-12/v834-stonebridle-east-views/report.json) · [West exterior views](evidence/2026-12-12/v834-stonebridle-west-views/report.json) · [East stock replay](evidence/2026-12-12/v834-stonebridle-east-cow-stock.json) · [West stock replay](evidence/2026-12-12/v834-stonebridle-west-cow-stock.json)
+
+## v835 seven original timed inscription watches
+
+Use an unused seed 27206 with the Alpha Preview `frontier-scenario` parameter and the original scenario ID suffix in the native report. Reach the listed island anchor during the original hours, walk to the inscription and use Read inscription. The Frontier watches section of the Adventure Journal keeps the active briefing or completed recognition after reopening offline. [Native hours and supports](evidence/2026-12-12/v835-frontier-watch-native-approaches.json) · [Installed replays](evidence/2026-12-12/v835-frontier-inscription-watches)
