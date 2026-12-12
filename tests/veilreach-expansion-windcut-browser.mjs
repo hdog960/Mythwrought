@@ -16,6 +16,7 @@ const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
 const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
+const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep');
 const generator=ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
@@ -120,6 +121,32 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(updraftMap&&gleamstep){
+    const marker=page.locator('#navLandmarkList option[value="gleamstep-north-updraft"]');
+    const from=gleamstepVent(source.ravine,-1);
+    await page.evaluate(({x,z})=>{
+      window.__mythwroughtTest.teleportCave(Math.floor(x),9,Math.floor(z),{offsetZ:z-Math.floor(z)});
+    },from);
+    await page.locator('#closeHelp').click();
+    await wait(()=>document.querySelector('#status').textContent.includes('Gleamstep Updraft · Jump to ascend'));
+    const initialFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+    await wait(frame=>Number(document.querySelector('#scene').dataset.renderedFrames)>frame+24,initialFrame);
+    const openMap=()=>page.locator('#miniMapButton').click();
+    await openMap();
+    assert.equal(await marker.textContent({timeout:10000}),'Gleamstep Updraft North');
+    await context.setOffline(true);
+    const response=await page.reload({waitUntil:'domcontentloaded'});
+    assert.ok(response.fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await openMap();
+    assert.equal(await marker.textContent({timeout:10000}),'Gleamstep Updraft North');
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.landmark='Gleamstep Updraft North';
+    report.surface=[from.x,9,from.z];
+    report.offline=true;
+    report.pass=true;
+    console.log('Discovered the original surface updraft in the normal map and recovered it offline');
   }else if(surfaceLaunch&&gleamstep){
     const from=gleamstepVent(source.ravine,-1),to=gleamstepVent(source.ravine,1);
     await page.evaluate(({x,z})=>{

@@ -16,6 +16,7 @@ import {LEGACY_WORLD_MIN_Y,WORLD_MAX_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_SECTION_COUNT,runtimeSectionBounds} from './world-height.mjs';
 import {observeWindcutGate} from './veilreach-expansion/windcut-gate.mjs';
 import {observeGleamstepRavine} from './veilreach-expansion/gleamstep-ravine.mjs';
+import {observeFrontierUpdraft} from './veilreach-expansion/windcut-lift.mjs';
 
 export const MAP_CELL_SIZE=4;
 export const MAP_REVEAL_RADIUS=3;
@@ -459,10 +460,12 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       if(!overlay.hidden||!canOpen()||!canDiscoverFrontier())return false;
       const world=getWorld(),player=getPlayer();
       const gate=observeWindcutGate(world,player,residentAt);
-      const point=gate??observeGleamstepRavine(world,player,residentAt);
+      const ravine=gate?null:observeGleamstepRavine(world,player,residentAt);
+      const updraft=gate||ravine?null:observeFrontierUpdraft(world,player,residentAt);
+      const point=gate??ravine??updraft?.point;
       if(!point)return false;
       syncSeed();
-      const id=gate?'windcut-gate':'gleamstep-ravine';
+      const id=gate?'windcut-gate':ravine?'gleamstep-ravine':updraft.id;
       if(catalog.visible().some(marker=>marker.id===id))return true;
       const [x,y,z]=point;
       if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||

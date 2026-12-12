@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {stepPlayer,waterImmersion} from '../src/physics.mjs';
-import {collides} from '../src/voxel.mjs';
+import {BLOCK,collides} from '../src/voxel.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {WORLD_ASCENSION_GLEAMSTEP_GENERATOR as generator} from '../src/environment-ground.mjs';
-import {gleamstepVent,readFrontierLift} from '../src/veilreach-expansion/windcut-lift.mjs';
+import {gleamstepVent,observeFrontierUpdraft,readFrontierLift} from '../src/veilreach-expansion/windcut-lift.mjs';
 
 test('Survival crosses the entire ravine between the two original snow surfaces',()=>{
   const seed=27206,world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
@@ -20,6 +20,14 @@ test('Survival crosses the entire ravine between the two original snow surfaces'
     };
     assert.deepEqual(wind(player),{...from,lower:9});
     assert.equal(waterImmersion(world,player),0);
+    const [x,z]=[Math.floor(from.x),Math.floor(from.z)];
+    const id=side<0?'gleamstep-north-updraft':'gleamstep-south-updraft';
+    assert.deepEqual(observeFrontierUpdraft(world,player,()=>true),{id,point:[x,9,z]});
+    assert.equal(observeFrontierUpdraft(world,player,(_x,y)=>y!==8),null);
+    const natural=world.get(x,8,z);
+    assert.ok(world.set(x,8,z,BLOCK.STONE));
+    assert.equal(observeFrontierUpdraft(world,player,()=>true),null);
+    assert.ok(world.set(x,8,z,natural));
     step({jump:true});
     for(let frame=0;frame<1300&&player.feet<from.upper-.001;frame++)step({});
     assert.ok(Math.abs(player.feet-from.upper)<.002);

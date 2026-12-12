@@ -4,7 +4,7 @@ import {stepPlayer} from '../src/physics.mjs';
 import {BLOCK,collides} from '../src/voxel.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR as generator} from '../src/environment-ground.mjs';
-import {readWindcutLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
+import {observeFrontierUpdraft,readWindcutLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 
 test('the native Survival controller ascends from surface, walks onto Windcut Gate and returns',()=>{
   const seed=27206,world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
@@ -12,6 +12,8 @@ test('the native Survival controller ascends from surface, walks onto Windcut Ga
   const player={x:vent.x,z:vent.z,feet:8,yaw:0,onGround:true,vX:0,vY:0,vZ:0};
   const wind=p=>readWindcutLift(world,p);
   assert.deepEqual(wind(player),{...vent,lower:8});
+  assert.deepEqual(observeFrontierUpdraft(world,player,()=>true),
+    {id:'windcut-updraft',point:[Math.floor(vent.x),8,Math.floor(vent.z)]});
   const step=input=>{
     const result=stepPlayer(world,player,input,1/60,wind);
     assert.equal(collides(world,player.x,player.feet,player.z),false);

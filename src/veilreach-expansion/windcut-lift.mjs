@@ -1,4 +1,4 @@
-import {BLOCK,collides} from '../voxel.mjs';
+import {BLOCK,collides,worldKey} from '../voxel.mjs';
 
 const routes=new WeakMap();
 const radius=.32;
@@ -27,6 +27,21 @@ export function readFrontierLift(world,player){
   if(!ravine)return null;
   const side=player.z<ravine.z?-1:1;
   return readLift(world,base,player,side,gleamstepVent(ravine,side),ravineGround);
+}
+
+export function observeFrontierUpdraft(world,player,isResident){
+  if(!player.onGround)return null;
+  const wind=readFrontierLift(world,player);
+  if(!wind||Math.abs(player.feet-wind.lower)>.025)return null;
+  const base=world.base??world;
+  const x=Math.floor(wind.x),y=wind.lower,z=Math.floor(wind.z),support=[x,y-1,z];
+  const key=worldKey(...support);
+  if(!isResident(x,y,z)||!isResident(...support)||world.edits?.has(key)||world.pack2Cells?.has(key)||
+     world.pack3Runtime?.get?.(support)||world.manual14Layer?.get?.(support)||world.pack5Layer?.cell?.(support)||
+     world.get(...support)!==base.naturalAndLandmarkBlock(...support))return null;
+  const id=!wind.name?'windcut-updraft':
+    wind.z<base.celestialFrontierRavine.z?'gleamstep-north-updraft':'gleamstep-south-updraft';
+  return {id,point:[x,y,z]};
 }
 
 function readLift(world,base,player,key,vent,ground){
