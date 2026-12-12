@@ -1,6 +1,6 @@
 # Civilization integration requests for UNI
 
-Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..87045ad06b7ca3962bcafbc712f240abe34b7eb3`.
+Branch `dev/personal/alpha-civilization`. Canonical starting checkpoint `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12`. Reviewed implementation range `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12..6f7ba563158e690b0ced86f95742977d0ab2a912`.
 
 ## CIV-UNI-1 Ordinary procedural regions
 
@@ -77,6 +77,8 @@ For the offline run, add the following existing and new source paths to the rece
 Use a distinct local release and cache prefix version in the receiving checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and repeat with `--check` there. In the Civilization checkout, repeat the Chromium command above with `--offline`. It installs the original worker, disconnects the origin before world creation, and verifies that the same worker serves the cold reload. Add `--services` to visit the Sunshale court and Redwash counter and verify both native workdays through a second cold reopen. Physical-device and canonical release qualification remain with UNI.
 
 ## Reproduce focused evidence
+
+The partial native Desert town network on seed −1247 has both original Redwash branches and 161 cobbles. The existing road writer preserved the steep natural thresholds and cold-recovered the same network, residence and merchant receipts. [Network stage](v55-desert-town-negative1247-ne-network-stage.json.gz) · [Stock Chromium proof](v55-desert-town-negative1247-ne-network-browser.json)
 
 ```sh
 node --test tests/civ-settlement-composition.test.mjs tests/civ-settlement-identity.test.mjs tests/civ-village-connection.test.mjs tests/civ-site-survey.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-plot-surface-kind.test.mjs
