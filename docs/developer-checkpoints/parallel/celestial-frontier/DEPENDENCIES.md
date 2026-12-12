@@ -2,7 +2,7 @@
 
 ## CF-01 · Register the surveyed upper provider in a fresh world profile
 
-**Owner** UNI. **Status** Requested in the Frontier branch. **Source** `src/veilreach-expansion/surveyed-source.mjs`.
+**Owner** UNI. **Status** The route-only v4 source is integrated as v56 at canonical checkpoint `5247b1abe71fd68cd8cbbe7127701ea63dedb3e0`. Later upper-source profiles await admission. **Source** `src/veilreach-expansion/surveyed-source.mjs`.
 
 - Reserve a fresh world-generator identity in `src/environment-ground.mjs`. Keep v53, v54 and v55 routed to their existing profiles, regardless of save age. Keep current public profile selection in place until the coordinated admission.
 - In `src/manual-biomes/profile-world.mjs`, compose the lower natural source and original V2 upper terrain before selecting Frontier sites. Call `openSurveyedCelestialFrontierSource(seed, natural)` with a read-only, edit-free terrain view that supplies `get` and canonical `getPack2State`. Preserve existing generated dungeon/Underworld authorities, authored terrain handling and Peaks sky-clearance requirements. Keep the resulting upper provider and route sites stable for the lifetime of the world.
@@ -46,7 +46,7 @@ Use fresh integration checks before shipping. The rehearsal mounts Frontier afte
 
 **Owner** UNI world generation, Dungeon and Adventure. **Status** Requested in the Frontier branch.
 
-- The v6 source opts into Needlewalk using `openSurveyedCelestialFrontierSource(seed,natural,{needlewalk:true})`. Reserve its surveyed footprint with the same lower world, upper owner and preserved Peaks rules as CF-01. The v4 and v5 source identities retain their prior geometry. The branch's disposable Chromium evidence pins v5 only.
+- The v6 source opts into Needlewalk using `openSurveyedCelestialFrontierSource(seed,natural,allowSite,{needlewalk:true})`. The same guard is checked for the satellite footprint. Use `openNeedlewatchSource(seed,natural,allowSite)` for the composed Relay and sealed vault provider under its separate exact upper identity. Reserve its surveyed footprint with the same lower world, upper owner and preserved Peaks rules as CF-01. The v4 and v5 source identities retain their prior geometry. The branch's disposable Chromium evidence pins v5 only.
 - Admit `planNeedlewatchRelay(source)` through the existing versioned authored-terrain path. Restrict writes to qualified source-air cells and preserve the natural stone foundations. Recheck entrances after Blueprint, navigation and source edits. Use its sighting point and inscription through canonical Discovery and Adventure.
 - Mount `planNeedlewalkVault(source)` as the cave-linked aerial Dungeon layout. The existing Forgotten Depths graph validator and geometry paging assume 80–180 rooms and negative sections. Extend the existing Dungeon authority with a bounded aerial layout admission and physical-section adapter. Preserve the existing Underworld profiles and save schema.
 - Protect the full hidden panel until the original puzzle owner verifies the four dial settings and commits its receipt. Use the original spike-floor trap and combat authorities for the counterweight lane, keep the wall bypass and cooldown reset, and settle the proposed relic once through Artifice. Use the provided stair for safe return on both paths.

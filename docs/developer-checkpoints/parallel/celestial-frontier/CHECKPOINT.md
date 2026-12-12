@@ -6,6 +6,7 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier Needlewalk and Artifice checkpoint | `418f36b7540d48f3d9bd999b081b747b117d2609` |
 | Prior Frontier content and rehearsal checkpoint | `a467ecf6cb65b80655061a9076fec389d9880800` |
 | Prior Frontier cave checkpoint | `b047197df057a33638982b5134b74cea58fa41ac` |
 | Prior Frontier route checkpoint | `6a75b1e588ec3ccc980a844269e2469deb692e28` |
@@ -50,6 +51,12 @@ The Needlewatch Relay blueprint fits foundations to the original satellite's sou
 
 Ten Artifice candidate recipes bind the four plant yields and three creature materials to 23 ingredient-to-recipe relationships. The existing Artifice preview reducer verified the full recipe list, exact debits and credits, replay rejection, insufficient input and capacity refusal. The Hollow lantern, wind reader and gaiters require their canonical item effects and normal inventory admission.
 
+UNI accepted the first Frontier source `6a75b1e588ec3ccc980a844269e2469deb692e28`. Canonical cherry-pick `255458443e1d242d53d5d500aa722c8b74d6c768` landed the scoped provider, `b86e526362e615846c71e741fba175676d47aa90` mounted it as development profile v56 and `22b2d2008bf6acabd935b63feb5ed4d7e24db46f` retained the original Gleamstep receipt lifecycle. Read [the integration register at canonical checkpoint 5247b1ab](https://github.com/hdog960/Mythwrought/blob/5247b1abe71fd68cd8cbbe7127701ea63dedb3e0/docs/developer-checkpoints/parallel/README.md). The browser receipt covers seed 27070 in v56.
+
+A read-only native test of the exact 5247b1ab checkout proved that v56 also admits seed -757. Windcut and both Gleamstep directions returned to dry original terrain, the original dungeon connection and socket matched, and one mined Windcut cell reopened with equal saved edit bytes. The run did not invoke a browser or use the later source provider. [Native -757 report](native-v56-negative757.json)
+
+The Frontier source now accepts UNI's v56 site guard alongside the later content options. Both v56 base placements and the optional Needlewalk footprint honor the guard. The independent Needlewatch provider composes the supported Relay and vault with a closed panel in the regular upper natural source, with tested section masks, native mesh limits and edit replay. See the [content and gate ledger](CONTENT.md).
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
@@ -75,4 +82,4 @@ Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492)
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. The targeted suite passed 16 tests, and the new recipes passed a separate Artifice reducer test. Continue extending physical geography and content while UNI evaluates production admission. The surveyed-profile rehearsal has no integration receipt on the canonical branch.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. The targeted suite passed 16 tests, and the new recipes passed a separate Artifice reducer test. Continue extending physical geography and content while UNI evaluates production admission. The canonical v56 receipt below applies to the surveyed approach increment. Hollow, Needlewalk and the Needlewatch content await later profile admission.

@@ -76,3 +76,17 @@ test('Needlewalk links Windcut to a distinct aerie with native, walkable rock',(
   for(const edit of world.save().edits)assert.ok(reopen.set(...edit));
   assert.equal(reopen.get(...hit.hit),BLOCK.AIR);
 });
+
+test('UNI can reserve Peaks tiles independently of the optional Needlewalk footprint',()=>{
+  const ground={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
+  const full=openSurveyedCelestialFrontierSource(27206,ground,()=>true,{needlewalk:true});
+  assert.ok(full.needlewalk&&full.gate&&full.ravine);
+  const withoutSpur=openSurveyedCelestialFrontierSource(27206,ground,
+    site=>site.id!=='veilreach:needlewalk',{needlewalk:true});
+  assert.equal(withoutSpur.needlewalk,null);
+  assert.deepEqual(withoutSpur.gate,full.gate);
+  assert.deepEqual(withoutSpur.ravine,full.ravine);
+  const reserved=openSurveyedCelestialFrontierSource(27206,ground,()=>false);
+  assert.equal(reserved.gate,null);
+  assert.equal(reserved.ravine,null);
+});

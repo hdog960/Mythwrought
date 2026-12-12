@@ -1,0 +1,40 @@
+# Frontier content and acceptance ledger
+
+This ledger counts named source identities and the qualification actually recorded for them. Canonical development refers to the integrated Alpha branch. Native source and fixture status retain their scope until UNI mounts the relevant engine and profile paths.
+
+| Roadmap deliverable | Current named evidence | Remaining qualification and target |
+| --- | --- | --- |
+| Ecosystems, island forms and archipelagos | Inherited Verdant Crowns, Shatterpeaks and Moonveil Gardens source families. Needlewalk introduces one separately shaped satellite. | Authenticate identities and finish 12 ecosystem profiles, 120 terrain configurations, 24 archipelagos and four size classes. |
+| Geology | Windcut Gate, Gleamstep Ravine and the Needlewalk stone span have physical native source evidence. | Finish 60 natural formations and broader native and browser qualification. |
+| Major landmarks | Windcut Gate and Gleamstep Ravine have inherited live discovery evidence. Windcut Hollow has a native observation function. | Mount the Hollow marker and finish 36 qualified landmarks. |
+| Caves | Windcut Hollow has a native loop and disposable Chrome traversal. | Finish 48 natural cave configurations. |
+| Vegetation | One inherited live harvest-and-renewal species, Gleamstep rush. Four additional native placement and model candidates in `frontier-flora.mjs`. | Mount the four candidates. Finish 60 non-tree species, 24 trees, 12 distribution profiles, 24 harvestable species and 12 rare botanical discoveries. |
+| Wildlife | Three distinct scoped meshes and habitat definitions in `frontier-wildlife.mjs`, including one flying passive, one territorial crawler and one ground hostile. | Mount the habitat, spawn, movement and combat authority. Finish 48 non-boss species and the behavioral quotas. |
+| Resources and recipes | Seven typed material bindings, ten preview-tested candidate recipes and 23 ingredient-to-recipe relationships. Inherited Plant Fiber remains the original shared identity. | Finish 48 classified resources, including harvested, creature-derived, ancient, mineral and rare aerial resources, and 60 genuine uses. |
+| Architecture | One source-composed observatory blueprint, Needlewatch Relay, with grounded entrance and support fixtures. | Finish 120 original blueprints across all nine classifications and 12 cultural families. |
+| Aerial dungeon | Needlewalk Survey Vault has six authored rooms, a hidden chamber, a fixture-tested spike-floor trap and four-dial puzzle, and a proposed relic reward. | Mount the physical plan, trap, puzzle, door, discovery and reward owners. Finish 24 layouts, 144 rooms, 24 traps, 24 puzzles, 36 hidden chambers and 24 reward profiles. |
+| Travel | v56 mounts three surveyed Surface approaches. Windcut and both Gleamstep directions passed desktop gameplay on 27070. Native replays cover 27070, 27193 and -757. Needlewalk adds a native inter-island path. | Finish 12 challenges, 24 routes, 12 hazard profiles and 24 hidden discoveries. Qualify all intended routes with installed save recovery. |
+| Quests and lore | Four authored survey quests and one three-entry lore collection, verified with isolated canonical quest transitions. | Finish 80 quests, 24 events, 12 lore collections and six mystery chains. |
+| Bosses and minibosses | No new boss or miniboss qualification. | Finish 12 bosses and 18 minibosses with full encounter lifecycle. |
+| Progression | Three candidate tools/equipment identities and one candidate vault artifact. | Admit effects and finish 60 artifacts, 48 equipment identities and 40 achievements. |
+
+## Acceptance gates
+
+| Gate | Status at this checkpoint |
+| --- | --- |
+| G01 Activation and ownership | Creator accepted renderer v512 and assigned the isolated Frontier lane. UNI confirmed it in the shared register. |
+| G02 Content completeness | Open. See the target ledger above. |
+| G03 Geography | Partial. Deterministic cohort sites and v56 admission witnessed. |
+| G04 Rendering | Inherited v512 approval and scoped near-field evidence. Full expanded scene suite open. |
+| G05 Physics | Partial. Native geometry, supported traversal, ray targeting and edit replay on scoped formations. |
+| G06 Ecosystems | Partial. Inherited rush lifecycle and isolated plant and wildlife definitions. |
+| G07 Architecture | Partial. Supported Relay source and fixture. |
+| G08 Dungeons | Partial. One source-composed vault and isolated room and progression checks. |
+| G09 Gameplay authority | Partial. v56 uses canonical movement and Gleamstep harvest. New equipment and vault receipts are pending. |
+| G10 Adventure | Partial. Authored survey quest chain validated with isolated receipts. |
+| G11 Persistence | Partial. Native and Chromium witness scope recorded. Remaining content requires real save interruption recovery. |
+| G12 Compatibility | Partial. Inherited world profile and dungeon checks executed on the named cohort. |
+| G13 Performance | Open. Limited native geometry and Chrome budgets. Representative target-device performance remains open. |
+| G14 Browser and PWA | Partial. v56 27070 offline map and old-slot recovery witnessed. Broader and later profile qualification remains open. |
+| G15 Physical iPhone | Open for the expanded integrated game. The accepted renderer result belongs to v512. |
+| G16 Release readiness | Open. The exact integrated candidate, all gates and creator production authorization remain pending. |

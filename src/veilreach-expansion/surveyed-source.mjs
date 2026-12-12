@@ -37,26 +37,29 @@ function surveyLaunch(world,{x,z,upper},gleamstep){
   return null;
 }
 
-function findSite(sites,place,launches){
+function findSite(sites,place,launches,allowSite){
   for(const point of surveyPoints(sites)){
     const site=place(point);
     if(!site)continue;
     const supports=launches(site);
-    if(supports.every(feet=>feet!==null))return {site,supports};
+    if(supports.every(feet=>feet!==null)&&allowSite(site))return {site,supports};
   }
   return null;
 }
 
 // Pass the original world before installation of this provider (native terrain,
 // canonical liquid state, no player edits). The selected layout is seed-derived.
-export function openSurveyedCelestialFrontierSource(seed,natural,{windcutHollow=false,needlewalk=false}={}){
+export function openSurveyedCelestialFrontierSource(seed,natural,sitePolicy=()=>true,features={}){
+  const guarded=typeof sitePolicy==='function';
+  const allowSite=guarded?sitePolicy:()=>true;
+  const {windcutHollow=false,needlewalk=false}=guarded?features:sitePolicy;
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
   const gatePlan=findSite(windcutSites,point=>placeWindcutGate(inherited,[point]),
-    site=>[surveyLaunch(natural,windcutVent(site),false)]);
+    site=>[surveyLaunch(natural,windcutVent(site),false)],allowSite);
   const gate=gatePlan&&Object.freeze({...gatePlan.site,launch:gatePlan.supports[0]});
   const ravinePlan=findSite(gleamstepSites,point=>placeGleamstepRavine(inherited,gate,[point]),
-    site=>[-1,1].map(side=>surveyLaunch(natural,gleamstepVent(site,side),true)));
+    site=>[-1,1].map(side=>surveyLaunch(natural,gleamstepVent(site,side),true)),allowSite);
   const ravine=ravinePlan&&Object.freeze({...ravinePlan.site,launches:Object.freeze(ravinePlan.supports)});
   const spur=needlewalk?placeNeedlewalk(inherited,gate,ravine):null;
-  return openCelestialFrontierSource(seed,{surveyedSites:{gate,ravine,needlewalk:spur},windcutHollow,needlewalk});
+  return openCelestialFrontierSource(seed,{surveyedSites:{gate,ravine,needlewalk:spur&&allowSite(spur)?spur:null},windcutHollow,needlewalk});
 }
