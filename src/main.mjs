@@ -150,6 +150,8 @@ const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOp
 const alphaSignedSeeds=[180,-743,19,-88];
 const alphaReviewedVillageSeed=27051;
 const alphaReviewedExtendedVillageSeed=27070;
+const alphaReviewedGleamstepVillageSeed=27206;
+const alphaReviewedGleamstepVillage=alphaPreview&&launchOptions.get('civ-qualification')==='reviewed-v55';
 const newWorldGenerator=alphaPreview?WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR:WORLD_ASCENSION_LOWEST_STAIR_GENERATOR;
 const newWorldLabel=alphaPreview?'CREATE NEW ALPHA PREVIEW WORLD':'CREATE NEW WORLD with all current released systems';
 async function unusedCombinedSeed(storage,currentSeed){
@@ -157,6 +159,9 @@ async function unusedCombinedSeed(storage,currentSeed){
   const available=seed=>seed!==DEFAULT_WORLD_SEED&&seed!==currentSeed&&
     isUnclaimedWorldSeed(storage,seed)&&isUnclaimedWorldSeed(isolated,seed);
   if(alphaPreview){
+    if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&
+       canAdmitCombinedRandomSeed(alphaReviewedGleamstepVillageSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
+      return alphaReviewedGleamstepVillageSeed;
     const signedSeed=alphaSignedSeeds.find(seed=>available(seed)&&canAdmitCombinedRandomSeed(seed));
     if(signedSeed!==undefined)return signedSeed;
     if(available(alphaReviewedVillageSeed)&&canAdmitCombinedRandomSeed(alphaReviewedVillageSeed,
@@ -178,6 +183,7 @@ function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
   if(seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&launchOptions.get('aetherwilds-qualification')==='surveyed')
     return WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+  if(alphaReviewedGleamstepVillage&&seed===alphaReviewedGleamstepVillageSeed)return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
   if(frontier==='hollow')return WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;

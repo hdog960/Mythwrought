@@ -9,7 +9,8 @@ import { WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATO
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../src/environment-ground.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -40,6 +41,7 @@ const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coff
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
 const alphaGeneratedVillageServices = process.argv.includes('--alpha-generated-village-services');
+const alphaReviewedV55Village = process.argv.includes('--alpha-reviewed-v55-village');
 const alphaExtendedVillageServices = process.argv.includes('--alpha-extended-village-services');
 const alphaExtendedSnowServices = process.argv.includes('--alpha-extended-snow-services');
 const alphaRootSnowServices = process.argv.includes('--alpha-v52-snow-services');
@@ -69,7 +71,7 @@ const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair ||
   alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch || Boolean(alphaBossRelic);
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
-const alphaPreview = alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
+const alphaPreview = alphaReviewedV55Village || alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
   process.argv.includes('--alpha-preview-creation');
 const creationOnly = process.argv.includes('--creation-only') || alphaPreview;
 const concurrentFirstLaunch = process.argv.includes('--concurrent-first-launch');
@@ -78,7 +80,7 @@ const createdGenerator = alphaPreview ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENE
 const startupTimeout = Number(process.env.MYTHWROUGHT_STARTUP_PROBE_MS || 120000);
 assert.ok(Number.isSafeInteger(startupTimeout) && startupTimeout > 0, 'Invalid startup probe timeout');
 const stairCell = [404, -177, 124];
-const viewport = alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
+const viewport = alphaReviewedV55Village || alphaRandomDungeon || alphaGeneratedVillageServices || alphaExtendedCreation || alphaGeneratedGateway ?
   { width: 720, height: 360 } : { width: 956, height: 440 };
 const mime = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
@@ -814,6 +816,82 @@ async function occupyOriginalSeeds(seeds) {
     localStorage.setItem(SELECTED_SEED_KEY, String(seeds[0]));
     return keys.map(key => [key, localStorage.getItem(key)]);
   }, { scope, seeds });
+}
+
+async function verifyAlphaReviewedV55Village(appUrl) {
+  const seed = 27206, generator = WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const identity = { site: 'civ:surface-v1:27206:-1:-3', seed, generator };
+  const selectedUrl = appUrl + '&civ-qualification=reviewed-v55';
+  const context = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const historical = await occupyOriginalSeeds([179]);
+  const confirmations = [];
+  page.on('dialog', dialog => { confirmations.push(dialog.message()); return dialog.accept(); });
+
+  startPhase('create the exact reviewed v55 village through New World');
+  await page.goto(selectedUrl);
+  await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3);
+  assert.equal(await page.locator('#newWorld').count(), 1);
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
+  await settle(page, seed, generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  assert.deepEqual(confirmations, ['CREATE NEW ALPHA PREVIEW WORLD for unused seed 27206? Existing worlds stay intact.']);
+  const village = await readGeneratedVillage(identity);
+  assert.deepEqual(village.receipts?.scope, identity);
+  assert.deepEqual([village.receipts.placement.revision, village.receipts.paving.revision], [1, 2]);
+  const paving = [-470, 10, -1838];
+  assert.equal(await page.evaluate(cell => window.__mythwroughtTest.block(...cell), paving), 71);
+  const dungeonSource = () => page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
+  const dungeon = await dungeonSource();
+  assert.deepEqual(dungeon.socket, [556, -182, 390]);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller), null, { timeout: startupTimeout });
+  await context.setOffline(true);
+  const services = await verifyGeneratedVillageServices({ identity, village, dungeonSource, graph: dungeon.graph });
+  assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+    historical.map(([, bytes]) => bytes));
+  await context.close();
+
+  startPhase('open pre-existing v55 and v56 saves without a settlement reservation');
+  const existing = await browser.newContext({ viewport, isMobile: true, hasTouch: true });
+  page = await existing.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const previous = [
+    { seed, generator },
+    { seed: 27070, generator: WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR },
+  ];
+  await page.goto(url + fixture);
+  const originalSlots = await page.evaluate(async ({ scope, previous }) => {
+    const { createMountainV8IsolatedWorld } = await import(scope + 'src/manual-biomes/mountain-v8-new-world-admission.mjs');
+    const { saveM2World } = await import(scope + 'src/manual-biomes/m2-runtime-bridge.mjs');
+    const { mountainV8Storage, setMountainV8Active } = await import(scope + 'src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { worldSlotKey, SELECTED_SEED_KEY } = await import(scope + 'src/seeds.mjs');
+    const { BIOME_PROFILE_SUFFIX } = await import(scope + 'src/manual-biomes/profile-storage.mjs');
+    const storage = mountainV8Storage(localStorage), snapshots = [];
+    for (const { seed, generator } of previous) {
+      const { world } = await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator, storage: localStorage });
+      if (!saveM2World(storage, world, { select: false }).ok) throw Error('Historical world could not be staged');
+      const key = worldSlotKey(seed);
+      snapshots.push([storage.getItem(key), storage.getItem(key + BIOME_PROFILE_SUFFIX)]);
+    }
+    storage.setItem(SELECTED_SEED_KEY, String(previous[0].seed));
+    setMountainV8Active(localStorage, true);
+    return snapshots;
+  }, { scope, previous });
+  await page.goto(selectedUrl);
+  await settle(page, seed, generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  assert.equal((await readGeneratedVillage(identity)).receipts, null);
+  await page.locator('#menu').tap();
+  await page.locator('#seedInput').fill(String(previous[1].seed));
+  await page.locator('#switchWorld').tap();
+  await settle(page, previous[1].seed, previous[1].generator);
+  assert.deepEqual(await Promise.all(previous.map(row => save(row.seed))), originalSlots);
+  assert.deepEqual(errors, []);
+  await existing.close();
+  console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, receiptRevisions: [1, 2],
+    paving, dungeon, services, existingSlotsByteExact: true, stockNewWorld: true, startupTimings }, null, 2));
 }
 
 async function verifyAlphaReviewedCreation(appUrl) {
@@ -2477,7 +2555,8 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
     args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--disable-dev-shm-usage'] });
   const appUrl = url + scope + (alphaPreview ? '?alpha-preview=1' : '?production-ui=1');
-  if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
+  if (alphaReviewedV55Village) await verifyAlphaReviewedV55Village(appUrl);
+  else if (alphaRandomQuest) await verifyGeneratedFirstDescent(appUrl);
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
   else if (alphaGeneratedGateway) await verifyGeneratedGateway(appUrl);
   else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);

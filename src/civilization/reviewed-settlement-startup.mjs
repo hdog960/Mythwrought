@@ -2,7 +2,7 @@ import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-brid
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,
-  WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from './placement-owner.mjs';
@@ -43,12 +43,16 @@ const rootMazeWorldVillages = [
     read: () => import('../../assets/civilization/seed27193-v52-snow/review.mjs') },
 ];
 
+const gleamstepEcologyVillage = [{ directory: 'seed27206-v55-desert-village', payloadDirectory: 'seed27051-desert-village',
+  read: () => import('../../assets/civilization/seed27206-v55-desert-village/review.mjs') }];
+
 function reviewedSettlementsFor(seed, generator) {
   if (generator === WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) return reviewedSettlements.get(seed);
   if (generator === WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR && seed === 27051) return generatedDesertVillage;
   if (generator === WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR && seed === 27070) return extendedVillages;
   if (generator === WORLD_ASCENSION_GENERATED_SPORE_GENERATOR && seed === 27193) return sporeWorldVillage;
   if (generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR && seed === 27193) return rootMazeWorldVillages;
+  if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 27206) return gleamstepEcologyVillage;
 }
 
 function reservationValue(generator, count) {
