@@ -104,6 +104,7 @@ node tools/civilization/audit-craft-placement-budgets.mjs BUILDER_CHECKOUT deser
 node tools/civilization/audit-craft-placement-budgets.mjs BUILDER_CHECKOUT enchanted-forest 10 > LUMBERYARD_BUDGET
 node tools/civilization/audit-original-desert-workshop.mjs BUILDER_CHECKOUT 32050,2,-4 r3:lumberyard:enchanted-forest:small:1 --budget=LUMBERYARD_BUDGET
 node tools/civilization/audit-city-catalog-path.mjs BUILDER_CHECKOUT BOUNDED_TOWN_DIR --desert-town --lease --native-report=TOWN_REPORT --admission-report=TOWN_INTAKE --candidate-sheet=UNSIGNED_CANDIDATES
+node tools/civilization/audit-city-catalog-path.mjs BUILDER_CHECKOUT BOUNDED_TOWN_DIR --native-town --lease --native-report=TOWN_REPORT --admission-report=TOWN_INTAKE --candidate-sheet=UNSIGNED_CANDIDATES --street-routes=TOWN_STREETS
 node tools/civilization/audit-village-plot.mjs BUILDER_CHECKOUT --v55-seed=27206 --building=r1:house:desert:small:015 --rank-native-plots --replay --stage=HOUSE_STAGE
 node tools/civilization/audit-site-distribution.mjs --current-alpha
 node tools/civilization/audit-site-distribution.mjs --current-alpha --seed=-757
