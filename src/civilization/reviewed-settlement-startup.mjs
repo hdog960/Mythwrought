@@ -4,6 +4,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATE
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,
   WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { openReviewedBoundedSettlementCatalog } from './bounded-building-source.mjs';
+import { reviewedBrassfanCatalog } from './brassfan-sites.mjs';
 import { matchesReviewedSettlementDraft, prepareReviewedCombinedSettlementRegion } from './combined-settlement-region.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey, withVillagePlacementOwner } from './placement-owner.mjs';
 import { readVillagePlacementSave } from './placement-save-repair.mjs';
@@ -95,6 +96,10 @@ function reviewedSettlementsFor(seed, generator, choice) {
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 27193) return gleamstepEcologySnow;
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === 32231) return gleamstepEcologyCity;
   if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && seed === -1247) return gleamstepEcologyWesternTown;
+  if (generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) {
+    const brassfan = reviewedBrassfanCatalog(seed);
+    if (brassfan) return [brassfan];
+  }
 }
 
 function reservationValue(generator, count) {
@@ -256,8 +261,8 @@ async function placeReviewedRegion(host) {
     approvalName: review.approvalName, createBuildingCatalog, payloadDirectory, fetchGeometry: fetchCompressedSource,
   });
   if (!current()) return;
-  if (review.scopeKind === 'mountain-housing-and-stable')
-    return placeReviewedStonebridleDistrict(host, reviewed);
+  if (review.scopeKind === 'mountain-housing-and-stable' || review.scopeKind === 'brassfan-inn')
+    return placeReviewedDistrict(host, reviewed);
 
   const [, , , regionX, regionZ] = review.scope.site.split(':').map(Number);
   const poses = new Map(review.selection.map(plot => [plot.canonicalId, plot]));
@@ -292,7 +297,7 @@ async function placeReviewedRegion(host) {
   return prepared.place();
 }
 
-async function placeReviewedStonebridleDistrict(host, reviewed) {
+async function placeReviewedDistrict(host, reviewed) {
   const { storage, indexedDB, seed, generator, verifyWriteAuthority, directory, review } = host;
   const { scope, selection } = review;
   const readStage = async name => {

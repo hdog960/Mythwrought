@@ -21,6 +21,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
   regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
+import {reviewedBrassfanCatalog} from './civilization/brassfan-sites.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
 import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
@@ -330,6 +331,7 @@ function newWorldGeneratorFor(seed){
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
   const outerVerdant=regionalAetherwildsGateway('outer-verdant-gateway');
   if(frontier===null&&outerVerdant.seed===seed)return outerVerdant.generator;
+  if(frontier===null&&reviewedBrassfanCatalog(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
   if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;

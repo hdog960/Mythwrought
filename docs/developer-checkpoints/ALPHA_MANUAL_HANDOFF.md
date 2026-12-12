@@ -829,3 +829,7 @@ In Alpha Preview choose seed 27206 and the original `frontier-structure` ID list
 ## v850 third Verdant gateway
 
 Create unused seed −941 through New World in Alpha Preview. The original gateway sits at `[137,-28,115]` and both entrances are naturally supported. Claim the Aetherheart, mine three Veil Metal and two Luminal Stone from the listed exposed cells, craft and pair the Lightning Rod, and enter. The original Meadow Glider appears near the Verdant landing. Save the position to reopen the same actor and return rod while offline. [Native routes and supports](evidence/2026-12-12/v850-native-outer-verdant-gateway.json) · [Physical recipe and rod positions](evidence/2026-12-12/v850-native-outer-verdant-plan.json) · [Installed stock playthrough](evidence/2026-12-12/v850-outer-verdant-gateway-stock.json)
+
+## v855 the three original Brassfan inns
+
+Create an unused seed 28473, 29705 or 30231 in Alpha Preview. Follow the reported paved approach to the Brassfan Caravan Court Inn. Each site contains the original west, middle and east guest rooms with their authored bed fittings. The same reviewed inn and road reopen offline. [Approaches and original fixtures](evidence/2026-12-12/v855-native-brassfan-approaches.json) · [Installed verification and visuals](evidence/2026-12-12/v855-brassfan)
