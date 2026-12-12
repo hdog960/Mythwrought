@@ -42,6 +42,8 @@ const botany=process.argv.find(argument=>argument.startsWith('--frontier-botany=
 const botanicalYield=process.argv.find(argument=>argument.startsWith('--botanical-yield='))?.split('=')[1]??null;
 const waxSealRoute=process.argv.includes('--frontier-wax-seal')?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v660-native-original-wax-seal-routes.json',import.meta.url),'utf8')):null;
+const wedgeCourse=process.argv.includes('--frontier-bound-wedge')?JSON.parse(await readFile(new URL(
+  '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8')):null;
 const harvestBotany=botany!==null&&(process.argv.includes('--harvest-botany')||botanicalYield!==null);
 const botanistEvidence='../docs/developer-checkpoints/evidence/2026-12-12/';
 const sourceBotanyRoute=botany?JSON.parse(await readFile(new URL(botanistEvidence+
@@ -300,6 +302,82 @@ try{
     report.offline=true;
     report.pass=true;
     console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(wedgeCourse){
+    const {twig,shards,fiber,ore}=wedgeCourse;
+    const tool='artifice:tool:bound-wedge',quartz='artifice:material:frontier-gleamstep-rime-quartz';
+    assert.equal(generator,wedgeCourse.generator);
+    assert.equal(seed,wedgeCourse.seed);
+    await page.locator('#closeHelp').click();
+    const positionAt=async witness=>{
+      const [x,feet,z]=witness.stance??[witness.body.x,witness.body.feet,witness.body.z];
+      await page.evaluate(({x,feet,z})=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
+        {offsetZ:z-Math.floor(z)}),{x,feet,z});
+      await wait(({x,feet,z})=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.035&&Math.hypot(p.x-x,p.z-z)<.17&&
+          window.__mythwroughtTest.flightInfo().resident;
+      },{x,feet,z});
+      await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),witness.aim);
+      await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),witness.cell);
+    };
+    const collect=async witness=>{
+      await positionAt(witness);
+      await page.locator('#dig').tap();
+      await wait(cell=>window.__mythwroughtTest.block(...cell)===0,witness.cell);
+      const data=JSON.parse(await readVaultRecord('frontier-survival-v1'));
+      const receipt=data.receipts.at(-1);
+      assert.deepEqual(JSON.parse(receipt.outcome).cell,witness.cell);
+      console.log('Gathered',JSON.parse(receipt.outcome).itemId,'from native cell',witness.cell.join(','));
+      return receipt;
+    };
+    report.stage='verify the original seam refuses a bare-handed strike';
+    await positionAt(ore);
+    await page.locator('#dig').tap();
+    await page.waitForFunction(()=>document.querySelector('#status').textContent.includes('Equip the Bound Wedge'),
+      null,{timeout:30000,polling:120});
+    assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),ore.cell),ore.host);
+
+    report.stage='gather the original broken bough, exposed scree and renewable Rush';
+    for(const witness of [twig,...shards])await collect(witness);
+    const firstFiber=await collect(fiber),renewAt=JSON.parse(firstFiber.outcome).readyAt;
+    await page.clock.setFixedTime(new Date(renewAt));
+    await wait(({cell,block})=>window.__mythwroughtTest.block(...cell)===block,{cell:fiber.cell,block:fiber.block});
+    await collect(fiber);
+
+    report.stage='craft the original Bound Wedge and equip the owned tool';
+    await menu();
+    const advanced=page.locator('#advancedMenu');
+    if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+    const inventory=page.locator('#frontierInventory');
+    await inventory.getByText('3 × Flint Shard',{exact:true}).waitFor();
+    await inventory.getByText('1 × Dry Twig',{exact:true}).waitFor();
+    await inventory.getByText('2 × Plant Fiber',{exact:true}).waitFor();
+    await inventory.getByRole('button',{name:'Craft Bound Wedge',exact:true}).tap();
+    await inventory.getByText('1 × Bound Wedge',{exact:true}).waitFor();
+    await inventory.getByRole('button',{name:'Equip Bound Wedge',exact:true}).tap();
+    assert.equal(await inventory.getByRole('button',{name:'Unequip Bound Wedge',exact:true}).getAttribute('aria-pressed'),'true');
+    await page.locator('#closeHelp').click();
+
+    report.stage='extract original Gleamstep Rime Quartz with the equipped Wedge';
+    const extracted=await collect(ore),record=await readVaultRecord('frontier-survival-v1'),data=JSON.parse(record);
+    assert.equal(data.receipts.length,8);
+    assert.equal(data.receipts[6].request.source,'artifice:recipe:bound-wedge');
+    assert.equal(JSON.parse(data.receipts[6].request.evidence).elapsedTicks,16);
+    assert.equal(extracted.request.source,'harvest:mining:gleamstep-rime-quartz');
+    assert.deepEqual(JSON.parse(data.state).inventory.stock,{[tool]:1,[quartz]:1});
+    // Exercise the terrain save performed by the harvest owner.
+    await context.setOffline(true);
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    assert.equal(await readVaultRecord('frontier-survival-v1'),record);
+    assert.ok(await page.evaluate(cells=>cells.every(cell=>window.__mythwroughtTest.block(...cell)===0),
+      [twig,...shards,fiber,ore].map(witness=>witness.cell)));
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.boundWedge={tool,quartz,extracted,record,stagedGroundedVisits:true,exactColdRecord:true};
+    report.offline=true;
+    report.pass=true;
+    console.log('Crafted and equipped the Bound Wedge, extracted Gleamstep Rime Quartz and recovered the receipts offline');
   }else if(waxSealRoute){
     const {fiber,wax,ravine,oneSide}=waxSealRoute;
     assert.equal(generator,waxSealRoute.generator);

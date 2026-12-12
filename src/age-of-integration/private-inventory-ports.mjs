@@ -8,6 +8,7 @@ import { harvestRecipes } from '../age-of-harvest/starter-recipes.mjs';
 import { archipelagoFlora } from '../veilreach-expansion/frontier-archipelago-flora-catalog.mjs';
 import { frontierFlora } from '../veilreach-expansion/frontier-flora-catalog.mjs';
 import { frontierRecipes } from '../veilreach-expansion/frontier-recipes.mjs';
+import { frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -32,18 +33,20 @@ export const privateWaxSeal = frontierRecipes.find(recipe=>recipe.id==='artifice
 export const privateWeatherSealant = Object.freeze({
   id:privateWaxSeal.outputs[0].itemId,name:'Weather Sealant',stackMax:32,
 });
-export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch, ...botanicalItems, privateWeatherSealant]);
+export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
+  ...botanicalItems, privateWeatherSealant, ...frontierMineralItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
-  ...botanicalItems.map(item=>item.id),privateWeatherSealant.id]);
+  ...botanicalItems.map(item=>item.id),privateWeatherSealant.id,...frontierMineralItems.map(item=>item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
   recipe.stationRef === 'artifice:candidate-station:handcraft' &&
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
-const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal].map(recipe => [recipe.id, recipe]));
+const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
+const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe].map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
-  recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)])));
+  recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
-for (const { id, stackMax } of botanicalItems) outputLimits.set(id, stackMax);
+for (const { id, stackMax } of [...botanicalItems,...frontierMineralItems]) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 
@@ -92,7 +95,14 @@ export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta 
 export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
 
 export function grantPrivateBotanicalHarvest(inventory, plantId) {
-  const item=privateBotanicalItem(plantId);
+  return grantPrivateSourceItem(inventory,privateBotanicalItem(plantId));
+}
+
+export function grantPrivateMineralHarvest(inventory, itemId) {
+  return grantPrivateSourceItem(inventory,frontierMineralItems.find(item=>item.id===itemId));
+}
+
+function grantPrivateSourceItem(inventory,item) {
   if (!item || !inventory ||
       (inventory !== emptyStarterInventory && !validPrivateInventory(inventory))) return null;
   const { id, stackMax } = item;

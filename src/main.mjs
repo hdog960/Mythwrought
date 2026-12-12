@@ -30,7 +30,7 @@ import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs'
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
 import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-batch.mjs';
-import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides} from './voxel.mjs';
+import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
 import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
@@ -101,6 +101,7 @@ import {installExplorationMap} from './exploration-map.mjs';
 import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
+import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -1778,10 +1779,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
   let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
+  let frontierMiningTool=null,frontierToolButton=null;
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
     frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
+    frontierMiningTool=null;frontierToolButton=null;
     frontierRenewalCheck=0;
+  }
+  function showFrontierInventory(owner){
+    const inventory=owner.inventory();
+    frontierInventoryView?.(inventory);
+    if(!frontierToolButton)return;
+    const ownsWedge=inventory.stock[boundWedgeTool]>0;
+    if(!ownsWedge)frontierMiningTool=null;
+    const equipped=frontierMiningTool===boundWedgeTool;
+    frontierToolButton.hidden=!ownsWedge;
+    frontierToolButton.textContent=equipped?'Unequip Bound Wedge':'Equip Bound Wedge';
+    frontierToolButton.setAttribute('aria-pressed',String(equipped));
   }
   function updateFrontierHarvest(){
     const generator=world.base?.generationProfile?.generator;
@@ -1819,18 +1833,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(!current())return;
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
+            readEquipped:()=>frontierMiningTool,
             canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
               !intersectsPlayerBlock(player,[x,y,z])&&!(hasLiveScenery()&&stagedScene()?.bodyIntersects([x,y,z,x+1,y+1,z+1])),
             readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
               !exploration.isOpen()?harvest.observeFrontierHarvest({world:next,player,eye:eye(),direction:facing(),
-                residentAt,creative:false,revision:readRevision()}):null});
+                residentAt,creative:false,revision:readRevision(),tool:frontierMiningTool}):null});
           if(!current()){owner.dispose();return;}
           frontierHarvest=owner;
           frontierInventoryView=mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),async recipe=>{
             const crafted=await owner.craft(recipe);
-            if(frontierHarvest===owner)frontierInventoryView?.(owner.inventory());
+            if(frontierHarvest===owner)showFrontierInventory(owner);
             return crafted;
           },null,{id:'frontierInventory',...harvest.frontierInventoryCatalog(next)});
+          if(next.base?.celestialFrontierBotany){
+            frontierToolButton=document.createElement('button');
+            frontierToolButton.type='button';
+            frontierToolButton.onclick=()=>{
+              if(frontierHarvest!==owner||g2CreativeEnabled||nativeDimension||!(owner.inventory().stock[boundWedgeTool]>0))return;
+              frontierMiningTool=frontierMiningTool===boundWedgeTool?null:boundWedgeTool;
+              showFrontierInventory(owner);
+            };
+            document.getElementById('frontierInventory').append(frontierToolButton);
+            showFrontierInventory(owner);
+          }
         }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
     const owner=frontierHarvest;
@@ -1842,7 +1868,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!owner?.working())return;
     void owner.advance(Math.floor(now)).then(result=>{
       if(!result||frontierHarvest!==owner)return;
-      frontierInventoryView?.(owner.inventory());
+      showFrontierInventory(owner);
       message(result.ok?'Collected '+(result.item??'Plant Fiber'):label+' gathering stopped');
     }).catch(()=>{if(frontierHarvest===owner)message(label+' gathering could not be saved');});
   }
@@ -4308,8 +4334,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const plant=veilreachPlant(physicalState.block);
     const harvestablePlant=plant?.harvest&&(world.base?.celestialFrontierBotany||world.base?.celestialFrontierLanterncaps);
-    const gatherName=physicalState.block===GLEAMSTEP_RUSH_ID?'Gleamstep rush':harvestablePlant?plant.name:null;
+    const originalMaterial=mode==='mine'&&alphaPreview&&!g2CreativeEnabled&&physicalState.hit&&
+      !world.edits?.has(worldKey(...physicalState.hit))?frontierNativeMaterial(world,physicalState.hit):null;
+    const material=originalMaterial?.block===physicalState.block?originalMaterial:null;
+    const gatherName=physicalState.block===GLEAMSTEP_RUSH_ID?'Gleamstep rush':harvestablePlant?plant.name:material?.item.name;
     if(mode==='mine'&&gatherName&&alphaPreview&&!g2CreativeEnabled){
+      if(material?.tool&&frontierMiningTool!==material.tool){
+        message('Equip the Bound Wedge to extract '+gatherName);
+        return;
+      }
       const collecting=frontierHarvest?.start(Math.floor(performance.now()));
       message(collecting?'Gathering '+gatherName+'…':'Stand within reach of an uncut '+gatherName);
       return;

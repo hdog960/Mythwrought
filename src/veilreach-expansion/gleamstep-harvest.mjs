@@ -1,13 +1,14 @@
 import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activity.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
-  grantPrivateBotanicalHarvest, privateBotanicalItem, privateHandcraftRecipe, privateInventoryItems,
+  grantPrivateBotanicalHarvest, grantPrivateMineralHarvest, privateBotanicalItem, privateHandcraftRecipe, privateInventoryItems,
   privateWaxSeal, privateWeatherSealant,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
+import { frontierMineralItems, frontierNativeMaterial, frontierStarterItems } from './frontier-material-sources.mjs';
 
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
@@ -19,6 +20,8 @@ const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every
 const sameCell = (a,b) => validCell(a) && validCell(b) && a.every((value,index) => value === b[index]);
 const claim = (binding,cell,cycle) => binding.slug + ':' + cell.join(':') + (cycle===null?'':':'+cycle);
 const validTime = time => Number.isSafeInteger(time) && time >= 0 && time <= Number.MAX_SAFE_INTEGER-SKY_DAY_MS;
+const harvestKind = binding => binding.kind??'foraging';
+const attemptOutcome = Object.freeze({foraging:'harvest-request',mining:'mining-request',woodcutting:'timber-request'});
 
 function nextCycle(previous,time) {
   if (!validTime(time)) return null;
@@ -40,7 +43,7 @@ function bindingAt(world, cell) {
   if (!validCell(cell)) return null;
   const base = world.base ?? world;
   const row = (base.celestialFrontierBotany??base.celestialFrontierLanterncaps)?.find(row => sameCell(row.cell,cell));
-  if(!row)return null;
+  if(!row)return frontierNativeMaterial(world,cell);
   const {plant}=row,item=privateBotanicalItem(plant.id);
   if(!item)return null;
   const slug=plant.id.slice('veilreach:flora:'.length);
@@ -57,9 +60,12 @@ export function frontierInventoryCatalog(world) {
   const base=world.base??world, botanical=frontierBotanicalItems(world);
   const rushes=isGleamstepHarvestGenerator(base.generationProfile?.generator);
   const wax=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:gleamstep-crown-cushion'));
+  const mining=Boolean(base.celestialFrontierBotany);
   return {
-    items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[])],
-    recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[])],
+    items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
+      ...(mining?[...frontierStarterItems,...frontierMineralItems]:[])],
+    recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
+      ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge')]:[])],
   };
 }
 
@@ -77,14 +83,14 @@ export function canRenewGleamstepRush(world,cell) {
   return originalCell(world,support(cell));
 }
 
-export function observeFrontierHarvest({world,player,eye,direction,residentAt,creative,revision}) {
+export function observeFrontierHarvest({world,player,eye,direction,residentAt,creative,revision,tool=null}) {
   if (creative !== false || !player?.onGround || !Number.isSafeInteger(revision) || revision < 0 ||
       !collides(world,player.x,player.feet-.025,player.z)) return null;
   const hit = raycast(world,eye,direction,6);
   const cell = hit?.hit;
   const binding = bindingAt(world,cell);
-  if (!binding || world.get(...cell) !== binding.block) return null;
-  for (const point of [cell,support(cell)]) {
+  if (!binding || world.get(...cell) !== binding.block || binding.tool&&binding.tool!==tool) return null;
+  for (const point of [cell,...(binding.witness??[support(cell)])]) {
     if (!residentAt(...point) || !originalCell(world,point)) return null;
   }
   return {cell,distance:hit.distance,revision};
@@ -96,7 +102,7 @@ export function observeGleamstepFiber(options) {
 }
 
 export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime,
-  canRenewBotany=()=>false}) {
+  canRenewBotany=()=>false,readEquipped=()=>null}) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
   if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany && !base.celestialFrontierLanterncaps) || !isCurrent())
@@ -104,8 +110,9 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   const scope = {worldId:'world:'+base.seed,profileId,generation:'frontier-survival-v1'};
   const recipes = new Map(frontierInventoryCatalog(world).recipes.map(recipe=>[recipe.id,recipe]));
   const identify = (binding,cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,
-    attempt:claim(binding,cell,cycle),source:binding.source,kind:'foraging',cell});
-  const evidence = (binding,cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(binding,cell,cycle),expectedRevision:epoch,outcome:'harvest-request'});
+    attempt:claim(binding,cell,cycle),source:binding.source,kind:harvestKind(binding),cell});
+  const evidence = (binding,cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(binding,cell,cycle),expectedRevision:epoch,
+    outcome:attemptOutcome[harvestKind(binding)]});
   const outcome = ({binding,cell,readyAt}) => JSON.stringify({kind:'harvest-collected',cell,itemId:binding.item.id,quantity:1,
     ...(readyAt===null?{}:{readyAt})});
   let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
@@ -117,16 +124,20 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if (!target || !sameCell(target.cell,attempt.cell)) return null;
     const binding = bindingAt(world,target.cell);
     const cycle=nextCycle(harvested.get(worldKey(...target.cell)),readTime());
-    if (!binding || cycle===null || claim(binding,target.cell,cycle)!==attempt.attempt) return null;
+    if (!binding || cycle===null || claim(binding,target.cell,cycle)!==attempt.attempt ||
+        binding.tool&&(readEquipped()!==binding.tool||!(inventory.stock[binding.tool]>0))) return null;
     return {...identify(binding,target.cell,cycle),revision:target.revision,distance:target.distance,durationMs:500,
       resident:true,creative:false,placed:false,allowed:true,protected:false,natural:true,
-      eligible:true,toolEligible:true,available:true,obstructed:false,sourceClass:binding.sourceClass,harvestable:true};
+      eligible:true,toolEligible:true,available:true,obstructed:false,sourceClass:binding.sourceClass,harvestable:true,
+      extractionAllowed:true};
   }
   function grant(raw, {binding}) {
     const before = readPrivateInventory(raw,actorId);
-    if (!before || (before.stock[binding.item.id] ?? 0) >= binding.item.stackMax) return null;
-    const after = binding===rush ? applyPrivateInventoryDelta(before,{itemId:gleamstepFiber.id,playerItemDelta:1}) :
-      grantPrivateBotanicalHarvest(before,binding.plantId);
+    if (!before || (before.stock[binding.item.id] ?? 0) >= binding.item.stackMax ||
+        binding.tool&&!(before.stock[binding.tool]>0)) return null;
+    const after = binding.plantId ? grantPrivateBotanicalHarvest(before,binding.plantId) :
+      binding.tool ? grantPrivateMineralHarvest(before,binding.item.id) :
+      applyPrivateInventoryDelta(before,{itemId:binding.item.id,playerItemDelta:1});
     return after && replacePrivateInventory(raw,actorId,after);
   }
   const craftEvidence = (recipe,pose,worldRevision) => JSON.stringify({elapsedTicks:recipe.durationTicks,worldRevision,pose});
@@ -151,7 +162,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     const previous=known.get(worldKey(...cell));
     const cycle=modern?nextCycle(previous,parsed.time):null;
     if (modern?cycle===null:Boolean(previous)) return null;
-    const readyAt=modern?parsed.time+binding.renewal:null;
+    const readyAt=modern&&binding.renewal!==null?parsed.time+binding.renewal:null;
     if(readyAt!==null&&!Number.isSafeInteger(readyAt))return null;
     const exact=evidence(binding,cell,epoch,cycle);
     if (request.attemptId!==exact.attempt || request.evidence!==JSON.stringify(modern?{activity:exact,time:parsed.time}:exact)) return null;
