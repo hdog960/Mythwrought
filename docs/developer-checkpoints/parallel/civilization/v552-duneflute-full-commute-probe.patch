@@ -1,0 +1,173 @@
+diff --git a/src/main.mjs b/src/main.mjs
+index b7d5d95f8..8173e69f2 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -6844,6 +6844,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
+         return production?{ok:production.ok,funded:(production.funded??[]).map(receipt=>receipt.claim),
+           unpaid:production.unpaid??null,refused:production.refused??production.state??null}:null;
+       },
++      stockReviewedDunefluteCityLandmark(){return stockSettlement?.observe()??null;},
+       stockDesertCityResidents(){
+         const residents=stockDesertCity?.residents??stockSettlement?.citizens.filter(({id})=>id.startsWith('citizen:desert-city:'));
+         return (residents??[]).map(({id})=>mobSession?.citizenStatus?.(id)).filter(Boolean);
+diff --git a/sw-m5.js b/sw-m5.js
+index 5da2dd47d..a6074db71 100644
+--- a/sw-m5.js
++++ b/sw-m5.js
+@@ -3,8 +3,8 @@
+ // from original per-seed localStorage and IndexedDB records.
+ // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
+ const CACHE_PREFIX='mythwrought-m5-shell-';
+-const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-32231-residents-rc1';
+-const ASSET_RELEASE='20261212-reviewed-32231-residents-rc1';
++const CACHE_NAME=CACHE_PREFIX+'20261212-reviewed-32231-duneflute-rehearsal';
++const ASSET_RELEASE='20261212-reviewed-32231-duneflute-rehearsal';
+ const SOURCE_ASSETS=[
+   "./src/veilreach/generation.mjs",
+   "./src/veilreach/source.mjs",
+@@ -564,6 +564,8 @@ const SOURCE_ASSETS=[
+   "./src/civilization/avalanche-hospital-health.mjs",
+   "./src/civilization/hearth-materializer.mjs",
+   "./src/civilization/duneflute-citizen.mjs",
++  "./src/civilization/duneflute-city-commute.mjs",
++  "./src/civilization/duneflute-city-workday.mjs",
+   "./src/civilization/seed180-citizens.mjs",
+   "./src/civilization/frostmug-citizen.mjs",
+   "./src/civilization/workplace-citizen.mjs",
+diff --git a/sw-nonblock-stage.js b/sw-nonblock-stage.js
+index af19f6836..81fbad377 100644
+--- a/sw-nonblock-stage.js
++++ b/sw-nonblock-stage.js
+@@ -3,9 +3,9 @@ const workerUrl=new URL(self.location.href);
+ const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
+   workerUrl.searchParams.get('nonblock-staging')==='1';
+ const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
+-const STAGE_VERSION='20261212-v552';
++const STAGE_VERSION='20261212-v9552';
+ const STAGE_PREVIOUS_VERSION='20261129-v54';
+-const SITE_RELEASE='20261212-reviewed-32231-residents-rc1';
++const SITE_RELEASE='20261212-reviewed-32231-duneflute-rehearsal';
+ const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
+ const scopeUrl=new URL(self.registration.scope);
+ const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;
+diff --git a/tests/civ-reviewed-v55-desert-city-browser.mjs b/tests/civ-reviewed-v55-desert-city-browser.mjs
+index 0e7b30907..bcacc2db8 100644
+--- a/tests/civ-reviewed-v55-desert-city-browser.mjs
++++ b/tests/civ-reviewed-v55-desert-city-browser.mjs
+@@ -16,11 +16,39 @@ const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),value:JSON.s
+ const wait=(callback,arg,timeout=180000)=>page.waitForFunction(callback,arg,{timeout,polling:200});
+ const menu=()=>page.locator('#menu').tap();
+ const verifyResidents=process.argv.includes('--residents');
+-const homes=verifyResidents?(await import('../assets/civilization/seed32231-v55-desert-city/residents.mjs')).desertCityHomes:[];
++const verifyInnkeeper=process.argv.includes('--innkeeper');
++const homes=verifyResidents||verifyInnkeeper?(await import('../assets/civilization/seed32231-v55-desert-city/residents.mjs')).desertCityHomes:[];
+ const first=homes[0];
+ const workdayKey=first?V8_STORAGE_PREFIX+'mythwrought-civ-'+first.id+'-workday-v1:'+review.scope.seed:null;
+ const residentStates=()=>page.evaluate(()=>window.__mythwroughtTest.stockDesertCityResidents());
+ const readWorkday=()=>page.evaluate(key=>localStorage.getItem(key),workdayKey);
++const innkeeper=homes.find(home=>home.house==='r1:house:desert:medium:015'&&home.room==='west-bedroom');
++const innWorkdayKey=innkeeper?V8_STORAGE_PREFIX+'mythwrought-civ-'+innkeeper.id+':duneflute-innkeeper-workday-v1:'+review.scope.seed:null;
++const innHomeKey=innkeeper?V8_STORAGE_PREFIX+'mythwrought-civ-'+innkeeper.id+'-workday-v1:'+review.scope.seed:null;
++const readInnWorkday=()=>page.evaluate(key=>localStorage.getItem(key),innWorkdayKey);
++const readInnHome=()=>page.evaluate(key=>localStorage.getItem(key),innHomeKey);
++const publicLedger=[2788.5,11,3433.5];
++async function visitPoint([x,feet,z]){
++  if(!(await page.locator('#closeHelp').isVisible()))await menu();
++  await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
++    {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),[x,feet,z]);
++  await page.locator('#closeHelp').tap();
++  await wait(([x,feet,z])=>{
++    const pose=window.__mythwroughtTest.m5ObservedPose();
++    return pose.onGround&&Math.abs(pose.feet-feet)<.025&&Math.hypot(pose.x-x,pose.z-z)<.1;
++  },[x,feet,z],30000);
++}
++const waitInnkeeper=({intent,landmark=false,restored=false})=>wait(({id,intent,landmark,restored})=>{
++  const row=window.__mythwroughtTest.stockDesertCityResidents().find(row=>row.id===id);
++  const visit=window.__mythwroughtTest.stockReviewedDunefluteCityLandmark();
++  const now=performance.now();
++  if(!window.lastInnkeeperTrace||now-window.lastInnkeeperTrace>=15000){
++    window.lastInnkeeperTrace=now;
++    console.log('Innkeeper trace '+JSON.stringify({intent,landmark,restored,row,visit}));
++  }
++  if(!row?.actor?.grounded||row.intent!==intent||restored&&!row.restored||landmark&&visit?.id!=='duneflute-tavern')return null;
++  return {row,visit};
++},{id:innkeeper.id,intent,landmark,restored},720000).then(handle=>handle.jsonValue());
+
+ async function visitHome(openMenu=true){
+   if(openMenu)await menu();
+@@ -71,6 +99,7 @@ async function stockStreet(){
+   return await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+ }
+ page.on('pageerror',error=>report.errors.push(error.message));
++page.on('console',entry=>{if(entry.text().startsWith('Innkeeper trace '))console.log(entry.text());});
+ page.on('dialog',dialog=>dialog.accept());
+ try{
+   await page.addInitScript(({selection,key,value})=>{
+@@ -122,6 +151,21 @@ try{
+     assert.ok(awake>0&&awake<=DEFAULT_ACTIVE_MOBS);
+     report.residents={registered:homes.length,awake,moving};
+   }
++  if(verifyInnkeeper){
++    report.stage='follow the registered city innkeeper from the original bed to the Duneflute ledger';
++    await wait(count=>window.__mythwroughtTest.stockDesertCityResidents().length===count,homes.length);
++    assertRegistered(await residentStates());
++    await visitPoint(innkeeper.route.at(-5));
++    const outbound=await waitInnkeeper({intent:'walk-to-ledger'});
++    report.innkeeper={registered:homes.length,outbound};
++    assert.equal(outbound.visit,null);
++    await visitPoint(publicLedger);
++    const enRouteLandmark=await page.evaluate(()=>window.__mythwroughtTest.stockReviewedDunefluteCityLandmark());
++    assert.equal(enRouteLandmark,null);
++    const staffed=await waitInnkeeper({intent:'staff-ledger',landmark:true});
++    assert.deepEqual(staffed.visit.point,[2788,11,3433]);
++    Object.assign(report.innkeeper,{staffed,oldHomeWorkday:await readInnHome()});
++  }
+   await menu();
+   const advanced=page.locator('#advancedMenu');
+   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+@@ -135,6 +179,17 @@ try{
+     assert.equal(payload.placement,review.placementSha256);
+     report.residents.savedPosition=payload.movement.position;
+   }
++  if(verifyInnkeeper){
++    const savedWorkday=await readInnWorkday();
++    assert.ok(savedWorkday);
++    const payload=JSON.parse(JSON.parse(savedWorkday).payload);
++    assert.equal(payload.id,innkeeper.id);
++    assert.equal(payload.placement,review.placementSha256);
++    assert.equal(payload.movement.shift,0);
++    assert.equal(payload.movement.waypoint,201);
++    assert.ok(payload.movement.wait>0);
++    report.innkeeper.savedWorkday=savedWorkday;
++  }
+   const saved=await readWorld();
+   assert.deepEqual(saved,placed);
+   report.stage='cold reopen the exact city and historical slot offline';
+@@ -155,6 +210,19 @@ try{
+     report.residents.restored=restored;
+     report.residents.exactColdWorkday=true;
+   }
++  if(verifyInnkeeper){
++    report.stage='restore the same city innkeeper and resume the original return commute offline';
++    await wait(count=>window.__mythwroughtTest.stockDesertCityResidents().length===count,homes.length);
++    assertRegistered(await residentStates());
++    assert.equal(await readInnWorkday(),report.innkeeper.savedWorkday);
++    assert.equal(await readInnHome(),report.innkeeper.oldHomeWorkday);
++    await visitPoint(publicLedger);
++    report.innkeeper.restored=await waitInnkeeper({intent:'staff-ledger',landmark:true,restored:true});
++    report.innkeeper.returning=await waitInnkeeper({intent:'return-to-bedside',restored:true});
++    assert.equal(report.innkeeper.returning.visit,null);
++    assert.equal(await readInnWorkday(),report.innkeeper.savedWorkday);
++    report.innkeeper.exactColdWorkday=true;
++  }
+   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.value);
+   assert.equal(await page.locator('#scene').evaluate(scene=>scene.getContext('webgl2').getError()),0);
+   assert.deepEqual(report.errors,[]);
+@@ -168,6 +236,7 @@ try{
+   console.log('Walked the original street and cold recovered both city receipts and the original save offline');
+ }catch(error){
+   report.failure=error.message;
++  if(verifyInnkeeper)report.lastInnkeeper=await residentStates().then(rows=>rows.find(row=>row.id===innkeeper.id)).catch(()=>null);
+   report.status=await page.locator('#status').textContent().catch(()=>null);
+   report.observed=await page.evaluate(()=>({scene:document.querySelector('#scene')?.dataset,
+     text:document.body.innerText.slice(-700)})).catch(()=>null);

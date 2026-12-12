@@ -1,0 +1,138 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "restore the same city innkeeper and resume the original return commute offline",
+  "build": "20261212-reviewed-32231-duneflute-rehearsal",
+  "streetPose": {
+    "x": 2677.57690950367,
+    "z": 3330.5,
+    "feet": 7.930709811401365,
+    "yaw": -1.5707963267948966,
+    "seed": 32231,
+    "creative": false,
+    "onGround": true
+  },
+  "innkeeper": {
+    "registered": 20,
+    "outbound": {
+      "row": {
+        "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "walk-to-ledger",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-3",
+          "position": [
+            2640.321640000009,
+            10,
+            3436.5
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "visit": null
+    },
+    "staffed": {
+      "row": {
+        "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ledger",
+        "restored": false,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-8",
+          "position": [
+            2788.5008875967856,
+            11.00003061769008,
+            3431.4107366791272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "visit": {
+        "id": "duneflute-tavern",
+        "label": "Duneflute Caravan Tavern",
+        "sourceRevision": 0,
+        "point": [
+          2788,
+          11,
+          3433
+        ]
+      }
+    },
+    "oldHomeWorkday": null,
+    "savedWorkday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:desert-city:32231:3:4:medium-015-west-bedroom\\\",\\\"placement\\\":\\\"f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":201,\\\"wait\\\":0.02222222222222222,\\\"position\\\":[2788.5008875967856,11.00003061769008,3431.4107366791272],\\\"completedCycles\\\":0}}\",\"checksum\":\"5b81342b\"}",
+    "restored": {
+      "row": {
+        "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "staff-ledger",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-e",
+          "position": [
+            2788.5008875967856,
+            11.00003061769008,
+            3431.4107366791272
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "visit": {
+        "id": "duneflute-tavern",
+        "label": "Duneflute Caravan Tavern",
+        "sourceRevision": 0,
+        "point": [
+          2788,
+          11,
+          3433
+        ]
+      }
+    },
+    "returning": {
+      "row": {
+        "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "return-to-bedside",
+        "restored": true,
+        "completedCycles": 0,
+        "actor": {
+          "id": "mob-ovb-e",
+          "position": [
+            2788.500827821831,
+            11.00003061769008,
+            3431.349403374922
+          ],
+          "state": "active",
+          "grounded": true
+        }
+      },
+      "visit": null
+    },
+    "exactColdWorkday": true
+  },
+  "receipts": [
+    1,
+    2
+  ],
+  "placementSha256": "f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41",
+  "pavedStageSha256": "a019af298e60f858f1866f49454806ec9ff8774f05c1a2ec068bc86364d91e8c",
+  "placements": 20,
+  "browserAppliedNativeCohort": true,
+  "exactColdOrdinarySave": true,
+  "pass": true
+}

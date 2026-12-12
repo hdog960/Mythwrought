@@ -1,0 +1,72 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "restore the original staffed Duneflute venue offline",
+  "build": "20261212-harbors-underquay-rc1",
+  "streetPose": {
+    "x": 2677.57690950367,
+    "z": 3330.5,
+    "feet": 7.9307097365121555,
+    "yaw": -1.5707963267948966,
+    "seed": 32231,
+    "creative": false,
+    "onGround": true
+  },
+  "tavern": {
+    "publican": {
+      "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-ovb-2",
+        "position": [
+          2788.5,
+          11,
+          3431.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "neighborRefused": true,
+    "mapWitness": true,
+    "workday": "{\"payload\":\"{\\\"version\\\":1,\\\"id\\\":\\\"citizen:desert-city:32231:3:4:medium-015-west-bedroom\\\",\\\"placement\\\":\\\"f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41\\\",\\\"movement\\\":{\\\"shift\\\":0,\\\"waypoint\\\":201,\\\"wait\\\":0.03711111111111111,\\\"position\\\":[2788.5,11,3431.5],\\\"completedCycles\\\":0}}\",\"checksum\":\"64bc07f8\"}",
+    "restored": {
+      "id": "citizen:desert-city:32231:3:4:medium-015-west-bedroom",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": true,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-ovb-3",
+        "position": [
+          2788.5,
+          11,
+          3431.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "exactColdWorkday": true
+  },
+  "receipts": [
+    1,
+    2
+  ],
+  "placementSha256": "f6c723403fbee69ca8b334f7cd75aaf26742994da1b0a7f48f98c56b8d9ccb41",
+  "pavedStageSha256": "a019af298e60f858f1866f49454806ec9ff8774f05c1a2ec068bc86364d91e8c",
+  "placements": 20,
+  "browserAppliedNativeCohort": true,
+  "exactColdOrdinarySave": true,
+  "pass": true
+}

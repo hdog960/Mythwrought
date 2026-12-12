@@ -1,0 +1,216 @@
+diff --git a/src/civilization/desert-village-residents.mjs b/src/civilization/desert-village-residents.mjs
+index 646febb93..8f0562f7d 100644
+--- a/src/civilization/desert-village-residents.mjs
++++ b/src/civilization/desert-village-residents.mjs
+@@ -12,7 +12,7 @@ export function openReviewedDesertVillageResidents(ports, receipts) {
+ }
+
+ export async function openReviewedDesertResidents({ indexedDB, storage, getWorld, isCurrent }, receipts,
+-  { review, homes, displayName }) {
++  { review, homes, displayName, selectWorkday }) {
+   const { scope, placementSha256: digest, pavedStageSha256 } = review;
+   const placementReference = villagePlacementReceiptReference(scope, digest);
+   const pavingReference = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+@@ -43,12 +43,13 @@ export async function openReviewedDesertResidents({ indexedDB, storage, getWorld
+         cell.rotation === bedRotation && !collides(world, x, y, z) && collides(world, x, y - .002, z);
+     };
+     if (!atOriginalBed()) return null;
++    const workday = selectWorkday?.({ id, house, room, route }, plots);
+     return openWorkplaceCitizen({ indexedDB, storage, scope: residentScope, placement: { scope, digest },
+       placementReceipt: placement, reference: placementReference, isCurrent: atOriginalBed,
+       registryGeneration: id, workplace: id, displayName, appearance: 'aw:seed-trader', biome: 'desert',
+       assignment: { id, occupation: 'resident', home, bed, room, placement: digest },
+       shifts: [route.toReversed().slice(1), route.slice(1)],
+-      intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] } });
++      intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] }, ...workday });
+   }));
+   return current() ? residents.flatMap(result => result.status === 'fulfilled' && result.value ? [result.value] : []) : [];
+ }
+diff --git a/src/civilization/duneflute-city-commute.mjs b/src/civilization/duneflute-city-commute.mjs
+new file mode 100644
+index 000000000..1e3889ff6
+--- /dev/null
++++ b/src/civilization/duneflute-city-commute.mjs
+@@ -0,0 +1,50 @@
++// Original placements and both native creature traces are recorded in the Civilization checkpoint.
++export const dunefluteCityCommute = {
++  house: "r1:house:desert:medium:015",
++  room: "west-bedroom",
++  tavern: "r1:tavern:desert:large:002",
++  stepHeight: 1.01,
++  route: [
++    [2637.5,10,3436.5], [2638.5,10,3436.5], [2639.5,10,3436.5], [2640.5,10,3436.5], [2641.5,10,3436.5],
++    [2642.5,10,3436.5], [2643.5,10,3436.5], [2644.5,10,3436.5], [2645.5,10,3436.5], [2645.5,10,3437.5],
++    [2645.5,10,3438.5], [2645.5,10,3438.6], [2646.5,10,3438.6], [2647.5,10,3438.6], [2647.5,10,3438.5],
++    [2648.5,10,3438.5], [2649.5,10,3438.5], [2650.5,10,3438.5], [2651.5,10,3438.5], [2652.5,10,3438.5],
++    [2652.5,10,3439.5], [2652.5,10,3440.5], [2652.5,10,3440.6], [2653.5,10,3440.6], [2654.5,10,3440.6],
++    [2654.5,10,3440.5], [2655.5,10,3440.5], [2656.5,10,3440.5], [2657.5,10,3440.5], [2657.5,10,3441.5],
++    [2658.5,10,3441.5], [2659.5,10,3441.5], [2660.5,10,3441.5], [2661.5,10,3441.5], [2662.5,10,3441.5],
++    [2662.5,10,3441.6], [2663.5,10,3441.6], [2664.5,10,3441.6], [2664.5,10,3441.5], [2665.5,10,3441.5],
++    [2666.5,10,3441.5], [2667.5,10,3441.5], [2667.5,10,3442.5], [2668.5,10,3442.5], [2669.5,10,3442.5],
++    [2670.5,10,3442.5], [2671.5,10,3442.5], [2671.5,10,3441.5], [2671.5,10,3441.6], [2672.5,10,3441.6],
++    [2673.5,10.02,3441.6], [2674.5,9,3441.6], [2675.5,8,3441.6], [2676.5,8,3441.6], [2677.5,9,3441.6],
++    [2678.5,9,3441.6], [2678.5,9,3441.5], [2679.5,8.93017578125,3441.5], [2680.5,9.93017578125,3441.5], [2681.5,9.93017578125,3441.5],
++    [2682.5,9.93017578125,3441.5], [2683.5,9.93017578125,3441.5], [2684.5,10.93017578125,3441.5], [2685.5,10.93017578125,3441.5], [2686.5,10.93017578125,3441.5],
++    [2686.5,10.93017578125,3440.5], [2686.5,10.93017578125,3439.5], [2686.5,9.93017578125,3438.5], [2686.5,9.93017578125,3437.5], [2686.5,9.93017578125,3436.5],
++    [2686.5,9.93017578125,3435.5], [2686.5,9.93017578125,3434.5], [2686.5,9.93017578125,3433.5], [2686.5,9.93017578125,3432.5], [2686.5,9.93017578125,3431.5],
++    [2686.5,9.93017578125,3430.5], [2686.5,9.93017578125,3429.5], [2686.5,9.93017578125,3428.5], [2686.5,9.93017578125,3427.5], [2686.5,9.93017578125,3426.5],
++    [2686.5,9.93017578125,3425.5], [2686.5,9.93017578125,3424.5], [2686.5,9.93017578125,3423.5], [2686.5,8.93017578125,3422.5], [2686.5,8.93017578125,3421.5],
++    [2686.5,9,3420.5], [2687.5,8.93017578125,3420.5], [2688.5,8.93017578125,3420.5], [2689.5,8.93017578125,3420.5], [2690.5,7.93017578125,3420.5],
++    [2691.5,7.93017578125,3420.5], [2692.5,7.93017578125,3420.5], [2693.5,7.93017578125,3420.5], [2694.5,6.93017578125,3420.5], [2695.5,6.93017578125,3420.5],
++    [2696.5,6.93017578125,3420.5], [2697.5,6.93017578125,3420.5], [2698.5,6.93017578125,3420.5], [2699.5,7.93017578125,3420.5], [2700.5,7.93017578125,3420.5],
++    [2701.5,7.93017578125,3420.5], [2702.5,7.93017578125,3420.5], [2703.5,7.93017578125,3420.5], [2704.5,7.93017578125,3420.5], [2705.5,7.93017578125,3420.5],
++    [2706.5,7.93017578125,3420.5], [2707.5,7.93017578125,3420.5], [2708.5,7.93017578125,3420.5], [2709.5,6.93017578125,3420.5], [2710.5,6.93017578125,3420.5],
++    [2711.5,6.93017578125,3420.5], [2712.5,6.93017578125,3420.5], [2713.5,6.93017578125,3420.5], [2714.5,6.93017578125,3420.5], [2715.5,6.93017578125,3420.5],
++    [2716.5,5.93017578125,3420.5], [2717.5,5.93017578125,3420.5], [2718.5,5.93017578125,3420.5], [2719.5,5.93017578125,3420.5], [2720.5,5.93017578125,3420.5],
++    [2721.5,5.93017578125,3420.5], [2722.5,6.93017578125,3420.5], [2723.5,6.93017578125,3420.5], [2724.5,6.93017578125,3420.5], [2725.5,7.93017578125,3420.5],
++    [2726.5,6.93017578125,3420.5], [2727.5,6.93017578125,3420.5], [2728.5,6.93017578125,3420.5], [2729.5,6.93017578125,3420.5], [2730.5,6.93017578125,3420.5],
++    [2731.5,6.93017578125,3420.5], [2732.5,6.93017578125,3420.5], [2733.5,7.93017578125,3420.5], [2734.5,7.93017578125,3420.5], [2735.5,7.93017578125,3420.5],
++    [2736.5,7.93017578125,3420.5], [2737.5,8.93017578125,3420.5], [2738.5,9.93017578125,3420.5], [2739.5,9.93017578125,3420.5], [2740.5,9.93017578125,3420.5],
++    [2741.5,9.93017578125,3420.5], [2742.5,10.93017578125,3420.5], [2743.5,10.93017578125,3420.5], [2744.5,10.93017578125,3420.5], [2745.5,10.93017578125,3420.5],
++    [2746.5,9.93017578125,3420.5], [2747.5,9.93017578125,3420.5], [2748.5,9.93017578125,3420.5], [2749.5,8.93017578125,3420.5], [2750.5,8.93017578125,3420.5],
++    [2751.5,8.93017578125,3420.5], [2752.5,8.93017578125,3420.5], [2753.5,8.93017578125,3420.5], [2754.5,9.93017578125,3420.5], [2755.5,9.93017578125,3420.5],
++    [2756.5,9.93017578125,3420.5], [2757.5,9.93017578125,3420.5], [2758.5,9.93017578125,3420.5], [2759.5,9.93017578125,3420.5], [2760.5,9.93017578125,3420.5],
++    [2761.5,9.93017578125,3420.5], [2762.5,10.93017578125,3420.5], [2763.5,10.93017578125,3420.5], [2764.5,10.93017578125,3420.5], [2765.5,10.93017578125,3420.5],
++    [2766.5,10.93017578125,3420.5], [2767.5,10.93017578125,3420.5], [2768.5,10.93017578125,3420.5], [2769.5,10.93017578125,3420.5], [2770.5,9.93017578125,3420.5],
++    [2771.5,9.93017578125,3420.5], [2772.5,9.93017578125,3420.5], [2773.5,10.93017578125,3420.5], [2774.5,10.93017578125,3420.5], [2775.5,10.93017578125,3420.5],
++    [2776.5,9.93017578125,3420.5], [2777.5,9.93017578125,3420.5], [2778.5,9.93017578125,3420.5], [2779.5,9.93017578125,3420.5], [2780.5,9.93017578125,3420.5],
++    [2781.5,8.93017578125,3420.5], [2782.5,8.93017578125,3420.5], [2783.5,9.93017578125,3420.5], [2784.5,9.93017578125,3420.5], [2785.5,9.93017578125,3420.5],
++    [2786.5,9.93017578125,3420.5], [2787.5,10.93017578125,3420.5], [2788.5,10.93017578125,3420.5], [2789.5,11.93017578125,3420.5], [2789.5,11.93017578125,3421.5],
++    [2789.5,11,3422.5], [2789.6,11,3422.5], [2789.6,11,3423.5], [2789.6,11,3424.5], [2789.6,10,3425.5],
++    [2789.6,10,3426.5], [2789.6,11.02,3427.5], [2789.6,11,3428.5], [2789.6,11,3429.5], [2789.5,11,3429.5],
++    [2788.5,11,3429.5], [2788.5,11,3430.5], [2788.5,11,3431.5],
++  ],
++};
+diff --git a/src/civilization/duneflute-city-workday.mjs b/src/civilization/duneflute-city-workday.mjs
+new file mode 100644
+index 000000000..fa92f65b0
+--- /dev/null
++++ b/src/civilization/duneflute-city-workday.mjs
+@@ -0,0 +1,78 @@
++import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
++import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
++import { createWorldQuery } from '../mobs/world-query.mjs';
++import { BLOCK } from '../voxel.mjs';
++import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
++import { dunefluteCityCommute } from './duneflute-city-commute.mjs';
++import { observeGroundedService } from './grounded-service-visit.mjs';
++
++const origin = [2779, 10, 3427];
++const sourceVersion = 'bc09cf4463eb94efe17346a5394f074f1a596462af9dcf7a8cdbe5944ca40b04';
++const ledgerAnchor = [2788, 11, 3432];
++const publicPoint = [2788, 11, 3433];
++const residentId = 'citizen:desert-city:32231:3:4:medium-015-west-bedroom';
++const landmark = { id: 'duneflute-tavern', label: 'Duneflute Caravan Tavern' };
++const workplaceIntent = 'staff-ledger';
++const samePosition = (position, expected) => position?.length === 3 &&
++  expected.every((coordinate, axis) => position[axis] === coordinate);
++
++export function openReviewedDunefluteCityWorkday({ getWorld, isCurrent, readPlayer, readCitizen }) {
++  const world = getWorld();
++  const { house, room, tavern, route, stepHeight } = dunefluteCityCommute;
++  const counter = route.at(-1);
++  const reader = createM7MobCollisionReader(world);
++  const query = createWorldQuery(reader, { resident: () => true });
++  const revision = createMobSourceRevision(world);
++  const body = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species.body;
++  let checkedRevision, passable;
++
++  function hasOriginalLedger() {
++    if (!isCurrent() || getWorld() !== world) return false;
++    const cell = world.pack5Layer?.cell(ledgerAnchor);
++    return cell?.symbolicId === 'pack5:086' && cell.variant === 'ledger-service' &&
++      cell.rotation === 0 && samePosition(cell.anchor, ledgerAnchor);
++  }
++
++  function participates() {
++    if (!hasOriginalLedger()) return false;
++    const currentRevision = revision();
++    if (checkedRevision !== currentRevision) {
++      passable = route.every(point => query.volume(point, body) === 'clear' && query.grounded(point, body));
++      checkedRevision = currentRevision;
++    }
++    return passable;
++  }
++
++  function selectWorkday(home, plots) {
++    if (home.id !== residentId || home.house !== house || home.room !== room ||
++        !samePosition(home.route.at(-1), route[0])) return null;
++    const building = plots.find(plot => plot.canonicalId === tavern);
++    if (building?.sourceVersion !== sourceVersion || building.turns !== 0 ||
++        !samePosition(building.origin, origin)) return null;
++    return {
++      workplace: home.id + ':duneflute-innkeeper',
++      displayName: 'Duneflute Innkeeper',
++      shifts: [route.slice(1), route.toReversed().slice(1)],
++      intents: { travel: ['walk-to-ledger', 'return-to-bedside'], rest: [workplaceIntent, 'rest-at-bedside'] },
++      stepHeight, continueUnloaded: true, trackCycles: true, workplaceSeconds: 45, participates,
++    };
++  }
++
++  function observe() {
++    if (typeof readPlayer !== 'function' || typeof readCitizen !== 'function') return null;
++    const pose = readPlayer();
++    if (pose?.onGround !== true || Math.floor(pose.x) !== publicPoint[0] ||
++        Math.floor(pose.z) !== publicPoint[2] || !hasOriginalLedger()) return null;
++    const staff = readCitizen(residentId);
++    if (staff?.id !== residentId || staff.registrationRevision !== 1 || staff.placementRevision !== 1 ||
++        staff.intent !== workplaceIntent || staff.actor?.grounded !== true ||
++        !['active', 'idle'].includes(staff.actor.state)) return null;
++    const [x, y, z] = staff.actor.position;
++    if (Math.hypot(x - counter[0], z - counter[2]) > .2 || Math.abs(y - counter[1]) > .025) return null;
++    return observeGroundedService({ getWorld, readPlayer, isCurrent: hasOriginalLedger,
++      point: publicPoint, floor: BLOCK.STONE, source: landmark })?.read() ?? null;
++  }
++
++  return { selectWorkday, observe };
++}
++
+diff --git a/src/civilization/town-citizens.mjs b/src/civilization/town-citizens.mjs
+index 6e4f7b52e..2505f6db3 100644
+--- a/src/civilization/town-citizens.mjs
++++ b/src/civilization/town-citizens.mjs
+@@ -42,27 +42,35 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
+     openIcetrailAnimalShelter(currentPorts).catch(() => null),
+     world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
+-        openReviewedDesertVillageResidents(residentPorts, authority.receipts)).catch(() => [])
++        openReviewedDesertVillageResidents(residentPorts, authority.receipts)).then(citizens => ({ citizens })).catch(() => null)
+       : world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
+         ? Promise.all([
+           import('./desert-village-residents.mjs'),
+           import('../../assets/civilization/seed32231-v55-desert-city/review.mjs'),
+           import('../../assets/civilization/seed32231-v55-desert-city/residents.mjs'),
+-        ]).then(([{ openReviewedDesertResidents }, { review }, { desertCityHomes }]) =>
+-          openReviewedDesertResidents(residentPorts, authority.receipts, {
++          import('./duneflute-city-workday.mjs'),
++        ]).then(async ([{ openReviewedDesertResidents }, { review }, { desertCityHomes }, { openReviewedDunefluteCityWorkday }]) => {
++          let inn;
++          const citizens = await openReviewedDesertResidents(residentPorts, authority.receipts, {
+             review, homes: desertCityHomes, displayName: 'Desert City Resident',
+-          })).catch(() => [])
+-        : [],
++            selectWorkday: (home, plots) => {
++              inn ??= openReviewedDunefluteCityWorkday(residentPorts);
++              return inn.selectWorkday(home, plots);
++            },
++          });
++          return { citizens, observe: inn?.observe };
++        }).catch(() => null)
++        : null,
+   ]);
+-  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
++  if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents?.citizens.length)) return null;
+   const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
+     ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
+       openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
+         ? desert.readStaffedCounter(ports.readCitizen) : null,
+         readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
+   if (!currentPorts.isCurrent()) return null;
+-  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
+-    observe: () => desert?.observe() ?? snow?.observe() ?? null, readCounter: desert?.readCounter,
++  return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...(residents?.citizens ?? [])],
++    observe: () => desert?.observe() ?? snow?.observe() ?? residents?.observe?.() ?? null, readCounter: desert?.readCounter,
+     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
+     get commerce() { return commerce?.commerce; },
+     openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };

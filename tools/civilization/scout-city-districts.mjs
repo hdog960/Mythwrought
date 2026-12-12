@@ -6,11 +6,13 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
 const [distribution, biome, ...extra] = process.argv.slice(2);
-const rankCompact = extra[0] === '--rank-compact';
-assert.ok(distribution && biome && (extra.length === 0 || extra.length === 1 && rankCompact),
-  'Pass an archived site distribution, city biome and optionally --rank-compact.');
+const rankCompact = extra.includes('--rank-compact');
+const town = extra.includes('--town');
+const classification = town ? 'town' : 'city';
+assert.ok(distribution && biome && extra.length === Number(rankCompact) + Number(town),
+  'Pass an archived site distribution and biome. Add --town for town sites and --rank-compact to count compact squares.');
 const { generator, firstWitnesses } = JSON.parse(await readFile(distribution, 'utf8'));
-const candidates = firstWitnesses?.[biome + '/city'];
+const candidates = firstWitnesses?.[biome + '/' + classification];
 assert.ok(isWorldAscensionGenerator(generator) && Array.isArray(candidates) && candidates.length > 0);
 const radius = 260, spacing = 32, reach = 12, maxSampledRelief = 4, regionSize = 768;
 const neighbors = [[0, 0], [reach, 0], [0, reach], [-reach, 0], [0, -reach]];
@@ -22,7 +24,7 @@ for (const candidate of candidates) {
   const site = discover(world, rx, rz);
   assert.equal(site?.id, candidate.id);
   assert.equal(site.biome, biome);
-  assert.equal(site.classification, 'city');
+  assert.equal(site.classification, classification);
   assert.deepEqual(site.center, candidate.center);
   const [cx, , cz] = site.center;
   let surveyed = 0, dry = 0, stable = 0, totalRelief = 0;
@@ -55,4 +57,4 @@ for (const candidate of candidates) {
     ...(rankCompact ? { compactSquares } : {}) });
 }
 sites.sort((a, b) => (rankCompact ? b.compactSquares - a.compactSquares : 0) || b.stable / b.surveyed - a.stable / a.surveyed);
-console.log(JSON.stringify({ generator, biome, radius, spacing, reach, maxSampledRelief, sites }, null, 2));
+console.log(JSON.stringify({ generator, biome, ...(town ? { classification } : {}), radius, spacing, reach, maxSampledRelief, sites }, null, 2));
