@@ -188,3 +188,17 @@ The CF-16 host contract applies to the complete combined catalog of `frontierWil
 **Owner** UNI world profiles, vegetation registry and Gathering. **Status** Requested in the Frontier branch.
 
 Admit `archipelagoGroundcover` through the existing natural block registry and selected terrain profile. Use `planArchipelagoGroundcover` with original source cells and preserve the earlier harvest patch reservations, connected tree support and open traversal axes. The additional forms describe rooted groundcover rather than new material rewards. Complete visual and geometry qualification through the original admitted renderer and verify native provenance across ordinary edits and profile reloads. The local fixture verifies all 31 additional geometries and bounded placements.
+
+## CF-22 · Lattice Sound browser rehearsal
+
+**Owner** UNI world profiles, Renderer, Navigation and PWA. **Status** Rehearsed in the disposable loopback checkout.
+
+Prepare a clean detached checkout at canonical `de5e77f7df5e399feb91059457849047a14df86e` with Frontier source `433491938147a485115b0674dbfcc90d76ed3a61` available in the same repository. Run `node mount-archipelago-rehearsal.mjs <checkout>` from this evidence folder. The mount injects the two scoped geometry modules, routes the existing upper host through its protected Peaks guard and registers a temporary local profile. It regenerates shell pins without altering production history.
+
+Set `FRONTIER_PLAYWRIGHT_ROOT` to a local package directory containing Playwright, then run `node rehearse-archipelago-browser.mjs <checkout>`. Use `--offline-only` to verify the same mounted profile and namespaced save paths without repeating the traversal. The [traversal receipt](archipelago-browser-traversal.json) covers one native-launch setup and the complete perimeter under stock controls. The initial save probe looked for a raw key in an isolated Mountain V8 session. The independent [offline receipt](archipelago-browser-offline.json) covers the corrected key, both recovered slots, original upper data and the installed worker. No target-phone or canonical admission claim follows from the desktop runs.
+
+## CF-23 · Archipelago encounter arenas and original combat authority
+
+**Owner** UNI MOB, Combat, Dungeon and Artifice. **Status** Requested in the Frontier branch.
+
+Admit the six major and six smaller `frontierEncounters` only in the matching physical archipelago. Use the original grounded witnesses and supported arena / retreat plan. Bind the existing combat owner's actor, revision, attack clock, warning and scoped action observations to `readFrontierEncounterHazard`. Retain clipping, cell residency and the defined rest route. The projected tiles are input to the original damage owner. Observe only owner-confirmed defeat through `observeFrontierEncounterDefeat` and route the single bound reward through the existing inventory and persistence transaction. The shared dungeon encounter registry presently uses FD-specific identities, so an authenticated upper encounter binding is needed for admitted lifecycle behavior.

@@ -1,0 +1,135 @@
+{
+  "canonical": "de5e77f7df5e399feb91059457849047a14df86e",
+  "source": "433491938147a485115b0674dbfcc90d76ed3a61",
+  "generator": "mythwrought-world-ascension-frontier-archipelago-rehearsal-v1",
+  "upper": {
+    "kind": "mythwrought-upper-source-profile",
+    "version": 1,
+    "generator": "mythwrought-upper-veilreach-frontier-lattice-sound-v1",
+    "sourceVersion": "celestial-frontier-lattice-sound-v1",
+    "seed": 27206
+  },
+  "seed": 27206,
+  "route": "lattice-sound",
+  "scope": "Disposable loopback mount, software WebGL, one setup at the original dry launch",
+  "approach": {
+    "x": 483.7,
+    "z": 516.5,
+    "upper": 144.12,
+    "name": "Archipelago Updraft",
+    "lower": 7
+  },
+  "crossings": [
+    {
+      "from": "lattice-entrance",
+      "to": "lattice-pillars",
+      "pose": {
+        "x": 547.4692639113046,
+        "z": 516.5,
+        "feet": 152.00064529938234,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "lattice-pillars",
+      "to": "lattice-breakwater",
+      "pose": {
+        "x": 600.5992526849291,
+        "z": 516.5,
+        "feet": 146.99999018957058,
+        "yaw": 1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "lattice-breakwater",
+      "to": "sound-bastion",
+      "pose": {
+        "x": 600.5992526849295,
+        "z": 573.4700846011643,
+        "feet": 159.00072651769554,
+        "yaw": 0,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-bastion",
+      "to": "sound-mesa",
+      "pose": {
+        "x": 547.4670265211379,
+        "z": 573.4733732916441,
+        "feet": 153.99999041309238,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-mesa",
+      "to": "sound-sill",
+      "pose": {
+        "x": 496.5082515211655,
+        "z": 573.4733732916441,
+        "feet": 148.99999082588076,
+        "yaw": -1.5707963267948966,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    },
+    {
+      "from": "sound-sill",
+      "to": "lattice-entrance",
+      "pose": {
+        "x": 496.5049627577277,
+        "z": 516.3264086868913,
+        "feet": 143.99999077954504,
+        "yaw": 3.141592653589793,
+        "seed": 27206,
+        "creative": false,
+        "onGround": true
+      }
+    }
+  ],
+  "errors": [],
+  "requestsFailed": [],
+  "browser": "159.0.8154.58",
+  "stage": "Save and recover both slots from the installed worker",
+  "ascent": {
+    "x": 483.7,
+    "z": 516.5,
+    "feet": 144.12,
+    "yaw": 3.141592653589793,
+    "seed": 27206,
+    "creative": false,
+    "onGround": false
+  },
+  "returned": {
+    "x": 483.4384888078291,
+    "z": 516.3264086868913,
+    "feet": 7,
+    "yaw": -1.5707963267948966,
+    "seed": 27206,
+    "creative": false,
+    "onGround": true
+  },
+  "performance": {
+    "frames": 3891,
+    "measuredFps": 20.364690244685157,
+    "p50": 49.90000000002328,
+    "p95": 116.60000000000582,
+    "p99": 166.60000000000582,
+    "worst": 400,
+    "owners": 25,
+    "upperOwners": 8,
+    "upperBytes": 904824
+  }
+}

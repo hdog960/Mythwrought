@@ -15,7 +15,7 @@ This ledger counts named source identities and the qualification actually record
 | Aerial dungeon | Five native layouts, including the Survey Vault, add 30 rooms, five physical hidden chambers, five scoped trap and puzzle configurations and five candidate relic rewards. | Mount the physical plan, trap, puzzle, door, discovery and reward owners. Finish 24 layouts, 144 rooms, 24 traps, 24 puzzles, 36 hidden chambers and 24 reward profiles. |
 | Travel | v56 mounts three surveyed Surface approaches. Windcut and both Gleamstep directions passed desktop gameplay on 27070. Native replays cover 27070, 27193 and -757. Needlewalk has a v531 stock browser route and offline grounded map witness. Native seed 27206 qualifies a dry round trip through each of the 24 authored span networks. | Finish 12 challenges, 24 routes, 12 hazard profiles and 24 hidden discoveries. Qualify all intended routes with installed save recovery. |
 | Quests and lore | All 80 authored quests, 24 timed scenarios and twelve three-entry lore collections across six connected mystery arcs. Native source locations and isolated canonical quest transitions have targeted receipts. | Qualify the original journal, timed scenario admission, lore and reward flow in play. |
-| Bosses and minibosses | One authored Needlewatch Warden miniboss has a bounded native arena, stock hazard projection and original model. Its live actor lifecycle remains open. | Finish 12 bosses and 18 minibosses with full encounter lifecycle. |
+| Bosses and minibosses | Six major bosses and seven miniboss candidates, including the Needlewatch Warden, have bounded arenas, stock hazard projection and original model geometry. Their live actor lifecycles remain open. | Finish 12 bosses and 18 minibosses with full encounter lifecycle. |
 | Progression | Six candidate tools and equipment identities, two candidate artifacts and four achievement definitions. | Admit effects and finish 60 artifacts, 48 equipment identities and 40 achievements. |
 
 ## Acceptance gates
@@ -34,7 +34,7 @@ This ledger counts named source identities and the qualification actually record
 | G10 Adventure | Partial. Authored survey quest chain validated with isolated receipts. |
 | G11 Persistence | Partial. Native and Chromium witness scope recorded. Remaining content requires real save interruption recovery. |
 | G12 Compatibility | Partial. Inherited world profile and dungeon checks executed on the named cohort. |
-| G13 Performance | Open. Limited native geometry and Chrome budgets. Representative target-device performance remains open. |
+| G13 Performance | Open. Native geometry and desktop Lattice Sound Chrome cap and pacing measurements recorded. Representative target-device performance remains open. |
 | G14 Browser and PWA | Partial. v56 27070 offline map and old-slot recovery witnessed. Separate Needlewatch rehearsal saved and reopened seed 27206 offline. Broader and exact release-profile qualification remains open. |
 | G15 Physical iPhone | Open for the expanded integrated game. The accepted renderer result belongs to v512. |
 | G16 Release readiness | Open. The exact integrated candidate, all gates and creator production authorization remain pending. |
