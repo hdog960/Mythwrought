@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1438dcba1fa6688c5876c2dd61a0f887f62e52b2",
+  "head": "96e19fb80e2772ef88cbf9376d75bb00e3ce332a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,35 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha 1.0 six original Frontier encounters and all 40 Frontier achievements v828",
+  "phase": "Alpha 1.0 all original Frontier arena fights v831",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Mounted all 29 original frozen encounter model and move definitions and connected six original arenas to the live MOB, native World Physics and canonical relic owner. Installed Survival read each first warning, walked the supported escape, and defeated and recovered both original relics at Lattice Sound, Storm Outworks and Cradle Run. The last three original Frontier achievements and exact receipts recovered offline. The earlier Needlewatch Warden passed the same build. The new actors reuse the previously qualified Forgotten Knight health and damage values because their frozen source specifies body, arena, moves and timings.",
-  "blocker": "Physical iPhone Home Screen qualification and Share, creator production authorization and exact deployed verification.",
-  "remaining": "Qualify the remaining 23 original arena engagements, other original Frontier field recipe outputs and content, the ordinary Civilization cohort, UNI, World Ascension, Aetherwilds, and final device and production qualification.",
-  "next": "Expand the live encounter host to the remaining original archipelago profiles after their exact native arena survey, then continue Civilization and other roadmap requirements.",
+  "done": "Integrated and qualified all 29 original actor encounters across 21 native layouts with stock controls. Authored warnings, physical escapes, stock Mine damage, exact relic receipts and cold offline recovery passed. The three pairs retain their separate achievements. Warned cells remain authoritative while new terrain loads, and the stock journal refreshes after asynchronous owner restoration.",
+  "blocker": "Physical iPhone Home Screen qualification and Share, independent creator production authorization and exact deployed verification.",
+  "remaining": "Other original Frontier field recipes and regional content, ordinary Civilization 150-settlement cohort, UNI, World Ascension, Aetherwilds, and final hardware and production qualification.",
+  "next": "Mount the reviewed Stonebridle housing and stable district through the existing placement, road, citizen and MOB owners, then continue the ordinary settlement and other roadmap gates.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native six original actor bodies and warning fields, original arena and physical lateral escape",
-    "Installed stock combat, crop of original relics and byte-exact offline recovery across three paired profiles",
-    "Installed v93 Needlewatch Warden and relic regression",
-    "59 MOB, Frontier and cache tests, and 1192 source-verified assets"
+    "21 installed Survival profiles on one exact release and 29 individually matched native original fights",
+    "Exact offline recovery on all 21 profiles",
+    "9 focused engine, encounter, achievement, cache tests and 1192 staged assets verified"
   ],
   "files": [
+    "src/age-of-integration/frontier-achievement-owner.mjs",
     "src/age-of-integration/frontier-live-arena.mjs",
-    "src/age-of-integration/frontier-encounter-settlement.mjs",
+    "src/main.mjs",
     "src/veilreach-expansion/frontier-encounter-profiles.mjs",
-    "src/veilreach-expansion/frontier-encounters.mjs",
-    "src/veilreach-expansion/frontier-extra-encounters.mjs",
     "tests/frontier-live-arenas-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v828-native-mounted-arena-pairs.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v828-lattice-sound-arenas-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v828-storm-outworks-arenas-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v828-cradle-run-arenas-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v828-needlewatch-warden-regression.json",
-    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md"
+    "docs/developer-checkpoints/evidence/2026-12-12/v831-native-original-arena-cohort.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v831-original-arena-stock-cohort.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v831-frontier-arenas"
   ],
   "recovery": [
-    "Run tests/frontier-live-arenas-browser.mjs with FRONTIER_ARENA_PLAN pointing to the native survey and FRONTIER_ARENA_LAYOUT identifying the original layout. The browser uses native ground points for initial visits, then walks the original warning escape and uses the ordinary attack and relic controls."
+    "Set FRONTIER_ARENA_PLAN to the native cohort report, then pass an original FRONTIER_ARENA_LAYOUT to tests/frontier-live-arenas-browser.mjs. The installed driver uses native terrain to reach each engagement, then the stock warning, attack and relic controls."
   ]
 }
