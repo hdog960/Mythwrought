@@ -113,6 +113,37 @@ export class MobEngine {
     return id;
   }
 
+  matureJuvenile(id,owner,persist) {
+    const original=this.#entities.get(id);
+    if(this.#disposed||!original?.scaledJuvenile||!awake.has(original.state)||
+      original.health<=0||!validPoint(owner?.position)||!Number.isFinite(owner.height)||owner.height<=0||
+      typeof persist!=='function'||typeof this.#world.revision!=='function')return false;
+    const adult=this.#resolveSpecies(original.species.id);
+    if(!adult?.breeding.eligible)return false;
+    const point=original.position,body=adult.body,revision=this.#world.revision();
+    if(this.#world.residentAt?.(point)!==true||this.#world.volume(point,body)!=='clear'||
+      !this.#world.grounded(point,body))return false;
+    const intersects=({position:p,species:{body:peer}})=>
+      Math.abs(point[0]-p[0])<body.radius+peer.radius &&
+      Math.abs(point[2]-p[2])<body.radius+peer.radius &&
+      point[1]<p[1]+peer.height&&p[1]<point[1]+body.height;
+    if(intersects({position:owner.position,species:{body:{radius:.28,height:owner.height}}})||
+      Array.from(this.#entities.values()).some(mob=>mob!==original&&intersects(mob))||
+      this.#world.revision()!==revision||this.#entities.get(id)!==original)return false;
+    const matured={...original,species:adult,juvenile:false,
+      health:adult.combat.health*(original.health/original.species.combat.health)};
+    delete matured.scaledJuvenile;
+    this.#entities.set(id,matured);
+    try{
+      if(persist()===true){
+        this.#emit({type:'matured',id});
+        return true;
+      }
+    }catch{}
+    this.#entities.set(id,original);
+    return false;
+  }
+
   admitEncounter(request) {
     const authority = this.#encounterAuthority, world = this.#world;
     if (!authority || !encounterIdentity(request?.id) || !validPoint(request.center) || typeof request.modelId !== 'string' ||

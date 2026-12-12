@@ -4,15 +4,20 @@ import { sameSpeciesProfile } from './species.mjs';
 
 const isAwake = mob => mob && ['idle', 'active'].includes(mob.state);
 const BREEDING_COOLDOWN_MS = 18_000;
+const CARE_WINDOW_MS = 120_000;
+const CARE_TO_MATURE_MS = 60_000;
+const livestock = mob => mob?.species.id==='cow' || mob?.species.id==='horse';
 
 export class AnimalInteractions {
   #engine;
   #world;
   #tamed = new Map();
   #staying = new Set();
+  #care = new Map();
   #recentParents = new Map();
   #mounts = new Map();
   #timeMs = 0;
+  #nextGrowthCheck = 0;
 
   constructor(engine, world) {
     this.#engine = engine;
@@ -36,7 +41,24 @@ export class AnimalInteractions {
     return [...this.#staying].filter(id => this.#tamed.has(id) && this.#engine.get(id));
   }
 
-  static fromCheckpoint(engine,world,records,breedingCooldowns=[],stayingTames=[]) {
+  careState(id) {
+    const current=this.#care.get(id);
+    return {graze:Math.max(0,Math.ceil((current?.graze??0)-this.#timeMs)),
+      drink:Math.max(0,Math.ceil((current?.drink??0)-this.#timeMs)),
+      growth:Math.floor(current?.growth??0)};
+  }
+
+  careCheckpoint() {
+    const rows=[];
+    for(const id of this.#care.keys()){
+      const {graze,drink,growth}=this.careState(id);
+      if(this.#tamed.has(id)&&this.#engine.get(id)&&(graze||drink||growth))
+        rows.push([id,graze,drink,...(growth?[growth]:[])]);
+    }
+    return rows;
+  }
+
+  static fromCheckpoint(engine,world,records,breedingCooldowns=[],stayingTames=[],careRecords=[]) {
     if (!Array.isArray(records) || records.length>128) throw TypeError('Invalid tame checkpoint');
     if (!Array.isArray(breedingCooldowns) || breedingCooldowns.length>128) throw TypeError('Invalid breeding cooldown checkpoint');
     if (!Array.isArray(stayingTames) || stayingTames.length>records.length) throw TypeError('Invalid saved tame order');
@@ -62,6 +84,17 @@ export class AnimalInteractions {
       if (!animals.#tamed.has(id) || animals.#staying.has(id)) throw TypeError('Invalid saved tame order');
       animals.#staying.add(id);
     }
+    if(!Array.isArray(careRecords)||careRecords.length>records.length)throw TypeError('Invalid saved livestock care');
+    for(const row of careRecords){
+      if(!Array.isArray(row)||![3,4].includes(row.length))throw TypeError('Invalid saved livestock care row');
+      const [id,graze,drink,growth=0]=row;
+      const mob=engine.get(id);
+      if(!animals.#tamed.has(id)||!livestock(mob)||animals.#care.has(id)||!(graze||drink||growth)||
+        !Number.isSafeInteger(growth)||growth<0||growth>CARE_TO_MATURE_MS||(growth>0&&!mob.scaledJuvenile)||
+        ![graze,drink].every(time=>Number.isSafeInteger(time)&&time>=0&&time<=CARE_WINDOW_MS))
+        throw TypeError('Invalid saved livestock care row');
+      animals.#care.set(id,{graze,drink,growth});
+    }
     return animals;
   }
 
@@ -71,9 +104,29 @@ export class AnimalInteractions {
     for (const id of this.#tamed.keys()) if (!this.#engine.get(id)) {
       this.#tamed.delete(id);
       this.#staying.delete(id);
+      this.#care.delete(id);
     }
+    for (const [id, care] of this.#care)if(!care.growth&&care.graze<=this.#timeMs&&care.drink<=this.#timeMs)this.#care.delete(id);
     for (const [id, until] of this.#recentParents) if (this.#timeMs >= until) this.#recentParents.delete(id);
     for (const [owner, mount] of this.#mounts) if (!isAwake(this.#engine.get(mount.id))) this.#mounts.delete(owner);
+  }
+
+  advanceOwnedGrowth(seconds,owner,persist) {
+    if(!this.#care.size||!eligibleTarget(owner))return;
+    const elapsed=Math.min(.2,seconds)*1000;
+    for(const [id,care] of this.#care){
+      if(care.graze<=this.#timeMs||care.drink<=this.#timeMs||!this.isTamed(id,owner))continue;
+      const mob=this.#engine.get(id);
+      if(!mob?.scaledJuvenile||!isAwake(mob)||!mob.grounded||mob.health<=0||
+        !this.#world.residentAt(mob.position)||this.#world.environment(mob.position).hazard)continue;
+      care.growth=Math.min(CARE_TO_MATURE_MS,(care.growth??0)+elapsed);
+      if(care.growth<CARE_TO_MATURE_MS||this.#timeMs<this.#nextGrowthCheck)continue;
+      this.#nextGrowthCheck=this.#timeMs+1000;
+      const reached=care.growth;
+      care.growth=0;
+      if(!this.#engine.matureJuvenile(id,owner,persist))care.growth=reached;
+      break;
+    }
   }
 
   #near(mob, owner, allowOwnedJuvenile = false) {
@@ -106,6 +159,29 @@ export class AnimalInteractions {
       this.#world.grounded(mob.position, mob.species.body) && ![...this.#mounts.values()].some(mount => mount.id === id);
   }
 
+  care(id,owner,command,scope,readSource,persist) {
+    const mob=this.#engine.get(id);
+    const current=()=>scope?.actorId===owner?.id&&this.isTamed(id,owner)&&
+      this.#near(this.#engine.get(id),owner,true)&&!this.#world.environment(mob.position).hazard;
+    if(!['graze','drink'].includes(command)||!livestock(mob)||!current()||
+      typeof readSource!=='function'||typeof persist!=='function')return 'ineligible';
+    if(this.careState(id)[command]>0)return 'satisfied';
+    const revision=this.#world.revision();
+    const careSource=readSource(mob,command);
+    const request={scope,animalId:id,command,attemptId:id+':'+command,expectedSourceRevision:String(revision)};
+    const frame={scope,animalId:id,speciesId:mob.species.id,ownerId:this.#tamed.get(id),sourceRevision:String(revision),
+      mode:'survival',active:true,resident:this.#world.residentAt(mob.position),alive:mob.health>0,inReach:true,careSource};
+    const approved=planAnimalCommand(request,frame,()=>current()&&this.#world.revision()===revision&&
+      readSource(this.#engine.get(id),command)===careSource);
+    if(!approved.ok)return 'no-source';
+    const before=this.#care.get(id);
+    this.#care.set(id,{graze:0,drink:0,...before,[command]:this.#timeMs+CARE_WINDOW_MS});
+    try{if(persist()===true)return 'saved';}catch{}
+    if(before)this.#care.set(id,before);
+    else this.#care.delete(id);
+    return 'save-failed';
+  }
+
   command(id, owner, command, scope, { confirmed = false, persistRelease } = {}) {
     if (scope?.actorId !== owner?.id || !this.isTamed(id, owner)) return false;
     const mob = this.#engine.get(id);
@@ -123,15 +199,18 @@ export class AnimalInteractions {
       (command !== 'release' || this.releaseReady(id, owner)));
     if (!reviewed.ok) return false;
     if (reviewed.plan.ownerMutation === 'release') {
-      const previousOwners = this.#tamed, previousOrders = this.#staying;
+      const previousOwners = this.#tamed, previousOrders = this.#staying, previousCare = this.#care;
       this.#tamed = new Map(previousOwners);
       this.#staying = new Set(previousOrders);
+      this.#care = new Map(previousCare);
       this.#tamed.delete(id);
       this.#staying.delete(id);
+      this.#care.delete(id);
       try { if (persistRelease() === true) return true; }
       catch { /* Restore the previous live ownership if saving fails. */ }
       this.#tamed = previousOwners;
       this.#staying = previousOrders;
+      this.#care = previousCare;
       return false;
     }
     if (reviewed.plan.command === 'stay') this.#staying.add(id);

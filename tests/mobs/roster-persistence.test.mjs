@@ -124,3 +124,50 @@ test('future host view requires ready biome, sky and depth data and filters obje
   assert.equal(complete.environment(point).light,.4);
   assert.equal(complete.environment(point).hazard,false);
 });
+
+test('cared-for calves restore growth, wait for adult clearance and publish only a durable maturation',()=>{
+  const {base,query,engine,companions}=runtime();
+  const calf=engine.spawn('cow',[.5,-2,.5],{juvenile:true,scaledJuvenile:true});
+  const animals=AnimalInteractions.fromCheckpoint(engine,query,[[calf,owner.id]]);
+  const scope={worldId:'world:42',profileId:'legacy-world',generation:'normal',actorId:owner.id};
+  const source=(_mob,command)=>command==='graze'?'grass:0/-3/0':'water:1/-3/0';
+  assert.equal(animals.care(calf,owner,'graze',scope,source,()=>true),'saved');
+  for(let i=0;i<15;i++){
+    animals.advance(.2);
+    animals.advanceOwnedGrowth(.2,owner,()=>true);
+  }
+  assert.equal(animals.careState(calf).growth,0);
+  assert.equal(animals.care(calf,owner,'drink',scope,source,()=>true),'saved');
+  for(let i=0;i<150;i++){
+    animals.advance(.2);
+    animals.advanceOwnedGrowth(.2,owner,()=>true);
+  }
+  const halfway=serializeRoster({engine,animals,companions});
+  const resumed=restoreRoster(halfway,query);
+  assert.equal(resumed.animals.careState(calf).growth,30000);
+  const priorBody=resumed.engine.get(calf).species.body;
+  assert.ok(base.set(0,-1,0,3));
+  const tick=(frames,save)=>{
+    for(let i=0;i<frames;i++){
+      resumed.animals.advance(.2);
+      resumed.animals.advanceOwnedGrowth(.2,owner,save);
+    }
+  };
+  tick(155,()=>assert.fail('Adult cannot fit under the roof'));
+  assert.equal(resumed.engine.get(calf).scaledJuvenile,true);
+  assert.equal(resumed.animals.careState(calf).growth,60000);
+  assert.ok(base.set(0,-1,0,0));
+  let writes=0;
+  tick(5,()=>{writes++;return false;});
+  assert.equal(writes,1);
+  assert.equal(resumed.engine.get(calf).scaledJuvenile,true);
+  assert.equal(resumed.animals.careState(calf).growth,60000);
+  let matureSave;
+  tick(5,()=>{matureSave=serializeRoster(resumed);return true;});
+  const mature=restoreRoster(matureSave,query);
+  assert.equal(mature.engine.get(calf).juvenile,false);
+  assert.ok(mature.engine.get(calf).species.body.height>priorBody.height);
+  assert.equal(mature.animals.isTamed(calf,owner),true);
+  assert.equal(mature.animals.careState(calf).growth,0);
+  assert.equal(serializeRoster(mature),matureSave);
+});

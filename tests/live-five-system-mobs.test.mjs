@@ -466,3 +466,56 @@ test('tamed horse survives unloaded chunks beyond six-second ecology GC and rest
   assert.equal(JSON.stringify(world.save()),schema1);
   returned.dispose();
 });
+
+test('owned livestock uses resident natural pasture and water through the verified roster',async()=>{
+  const {Pack2LiveWorld}=await import('../src/pack2-world.mjs');
+  const {waterCell}=await import('../src/block-packs/pack-2/water.mjs');
+  const water=waterCell();
+  class Pasture extends VoxelWorld{
+    naturalAndLandmarkBlock(x,y,z){
+      if(y===-3&&x===1&&z===0)return water.id;
+      return y===-3?BLOCK.GRASS:y<-3?BLOCK.STONE:BLOCK.AIR;
+    }
+    environmentWaterState(x,y,z){return x===1&&y===-3&&z===0?water:null;}
+  }
+  const seed=382,world=new Pack2LiveWorld(new Pasture(seed)),storage=memoryStorage();
+  const build=()=>createLiveMobSession({world,seed,storage,resident:()=>true,
+    biomeAt:()=> 'plains',skyAt:()=>({light:.8,dayPhase:'day'}),caveAt:()=>({underground:false}),
+    playerAt:()=>[.5,-2,1.7]});
+  const eye=[.5,-1,1.7],forward=[0,0,-1],key=mobSaveKey(seed);
+  const first=build(),cow=first.engine.spawn('cow',[.5,-2,.5]);
+  assert.ok(cow);
+  assert.match(first.careForAnimal(eye,forward,'graze'),/owned/);
+  assert.equal(first.interact(),'Cow tamed');
+  assert.ok(world.set(0,-3,0,BLOCK.DIRT));
+  assert.match(first.careForAnimal(eye,forward,'graze'),/natural grass/);
+  assert.ok(world.set(0,-3,0,BLOCK.GRASS));
+  assert.equal(first.careForAnimal(eye,forward,'graze'),'Cow grazed on natural pasture');
+  const grazed=storage.getItem(key);
+  assert.match(first.careForAnimal(eye,forward,'graze'),/recently/);
+  assert.equal(storage.getItem(key),grazed);
+  assert.ok(world.set(1,-2,0,BLOCK.STONE));
+  assert.match(first.careForAnimal(eye,forward,'drink'),/reachable natural water/);
+  assert.ok(world.set(1,-2,0,BLOCK.AIR));
+  const write=storage.setItem;
+  storage.setItem=(name,bytes)=>{
+    if(name===key)throw Error('Interrupted primary roster write');
+    write(name,bytes);
+  };
+  assert.equal(first.careForAnimal(eye,forward,'drink'),'Livestock care could not be saved');
+  assert.equal(first.ownedAnimalCare(eye,forward).drink,0);
+  assert.equal(storage.getItem(key),grazed);
+  first.dispose();
+  storage.setItem=write;
+  const reopened=build();
+  assert.equal(reopened.ownedAnimalCare(eye,forward).graze,120000);
+  assert.equal(reopened.careForAnimal(eye,forward,'drink'),'Cow drank from a natural water source');
+  const watered=storage.getItem(key);
+  reopened.dispose();
+  const restored=build();
+  assert.deepEqual(restored.ownedAnimalCare(eye,forward),{graze:120000,drink:120000});
+  assert.ok(restored.save());
+  assert.equal(storage.getItem(key),watered);
+  assert.deepEqual(world.save().edits,[]);
+  restored.dispose();
+});

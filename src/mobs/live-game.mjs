@@ -16,6 +16,7 @@ import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionChunkRadius,sectionForY} from '../depth.mjs';
 import {outlineVertices} from '../voxel.mjs';
+import {observeLivestockCareSource} from '../civilization/livestock-care-source.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
 import {openReservedMobHealth} from '../age-of-integration/reserved-mob-health.mjs';
 import {createForgottenDepthsWeaponAction} from '../age-of-integration/forgotten-depths-weapon-action.mjs';
@@ -72,7 +73,7 @@ export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
-  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null
+  encounterAuthority=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},consumeDungeonTrap=null,allowLivestockGrowth=()=>false
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -473,6 +474,7 @@ export function createLiveMobSession({
     if(canonicalHealth===null)damageCooldown=Math.max(0,damageCooldown-dt);
     if(canonicalHealth===null&&encounterAuthority)consumeDungeonTrap?.(amount=>player.damage(amount));
     companions.advance(dt);animals.advance(dt);
+    if(allowLivestockGrowth()===true&&canAct())animals.advanceOwnedGrowth(dt,player,save);
     const observer=player.position;
     const revision=trackBirth?query.revision():null;
     const {spawned}=ecology.advance(dt,observer,regions);
@@ -555,6 +557,24 @@ export function createLiveMobSession({
     if(!mob||mob.health<=0||!animals.isTamed(mob.id,player)||!queryResident(mob.position))return null;
     const shelter=readShelter(mob,query);
     return shelter?{animal:mob.species.displayName,shelter:shelter.label}:null;
+  }
+  function careForAnimal(eye,forward,command){
+    if(!canAct()||!player.alive)return 'Livestock care is unavailable';
+    const mob=aimedMob(eye,forward);
+    if(!mob)return 'Look at a nearby owned cow or horse';
+    const result=animals.care(mob.id,player,command,tameScope,
+      (animal,action)=>observeLivestockCareSource(world,query,animal,action),save);
+    if(result==='saved')return mob.species.displayName+(command==='graze'?' grazed on natural pasture':' drank from a natural water source');
+    if(result==='satisfied')return mob.species.displayName+(command==='graze'?' has recently grazed':' has recently drunk');
+    if(result==='save-failed')return 'Livestock care could not be saved';
+    if(result==='no-source')return command==='graze'?'Bring the animal onto natural grass':'Bring the animal beside reachable natural water';
+    return 'Livestock care needs a nearby owned cow or horse';
+  }
+  function ownedAnimalCare(eye,forward){
+    const mob=aimedMob(eye,forward);
+    if(!mob||!animals.isTamed(mob.id,player)||!['cow','horse'].includes(mob.species.id))return null;
+    const {graze,drink}=animals.careState(mob.id);
+    return {graze,drink};
   }
   function attack(eye,forward){
     if(!canAct())return null;
@@ -812,7 +832,7 @@ export function createLiveMobSession({
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
-  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
+  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
     ...(citizens.size?{citizenStatus,aimedCitizen,saveCitizen,
       citizenTransitions:id=>(transitionLog.get(id)??[]).map(entry=>({...entry,point:[...entry.point]}))}:{}),
     ...(encounterAuthority?{

@@ -832,6 +832,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
       sourceRevision:dungeonEncounter?.readRevision??createMobSourceRevision(world),
+      allowLivestockGrowth:()=>alphaPreview&&!g2CreativeEnabled&&!nativeDimension,
       ...(dungeonEncounter?{
         encounterAuthority:dungeonEncounter.authority,persistEncounterActors:false,
         readEquipment:()=>dungeonDiscovery?.read().equipment??null,
@@ -1058,16 +1059,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const result=session===mobSession&&!g2CreativeEnabled?session.releaseTamedAnimal(target.id,true):'Creature release is unavailable';
     mobInfo.textContent=result;message(result);
   };
+  if(alphaPreview)for(const [command,label] of [['graze','GRAZE OWNED ANIMAL'],['drink','WATER OWNED ANIMAL']]){
+    const button=document.createElement('button');
+    button.type='button';button.textContent=label;
+    button.onclick=()=>{
+      const result=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError&&mobRenderer?
+        mobSession?.careForAnimal(eye(),facing(),command):null;
+      mobInfo.textContent=result??'Livestock care is available in Survival';
+      message(mobInfo.textContent);
+    };
+    mobActions.querySelector('.helpbuttons').append(button);
+  }
   mobActions.querySelector('#mobStatus').onclick=()=>{
     const state=mobSession?.status();
     const shelter=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
       mobSession?.ownedAnimalShelter(eye(),facing(),stockSettlement?.readAnimalShelter):null;
+    const care=alphaPreview&&!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
+      mobSession?.ownedAnimalCare(eye(),facing()):null;
     mobInfo.textContent=mobRuntimeError?'Creature system paused: '+mobRuntimeError:state?
       '40 authored species · '+state.counts.total+' present · '+state.counts.awake+
         ' active · '+state.companions+' companions · health '+Math.ceil(state.health)+
         '/100'+(state.mounted?' · RIDING':'')+
         (state.readonly?' · protected read-only save':'')+
-        (shelter?' · '+shelter.animal+' sheltered at '+shelter.shelter:''):
+        (shelter?' · '+shelter.animal+' sheltered at '+shelter.shelter:'')+
+        (care?.graze?' · grazed recently':'')+(care?.drink?' · watered recently':''):
       'Creature runtime not available';
   };
   const manual14Ids=new Set(MANUAL_FIVE_PACK_CATALOG.filter(x=>x.pack===1||x.pack===4).map(x=>x.numericId));
