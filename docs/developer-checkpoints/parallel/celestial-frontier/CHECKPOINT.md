@@ -6,6 +6,7 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier content and rehearsal checkpoint | `a467ecf6cb65b80655061a9076fec389d9880800` |
 | Prior Frontier cave checkpoint | `b047197df057a33638982b5134b74cea58fa41ac` |
 | Prior Frontier route checkpoint | `6a75b1e588ec3ccc980a844269e2469deb692e28` |
 | Canonical gameplay and v525 evidence source | `885d3472f1d9fa23b37b206bd0c339e86d1c61b8` |
@@ -43,21 +44,27 @@ Additional independently tested work:
 - Three scoped animal meshes use the existing model builder and animation channels. A passive flying Windcut Kite, territorial Lanterncap Grazer and hostile Fault Raptor have their own habitats and behaviors. Spawn, hit, loot and persistence admission remain open.
 - Four survey quest definitions and one three-entry lore collection run through the original quest transition validator with fixture receipts. None is mounted in the journal or reward owner.
 
+Needlewalk adds a distinct rocky satellite to the west of Windcut Gate and a narrow bedrock span across the exposed gap. The western passage from the existing sill gives a walkable route in both directions. The v6 source checks the footprint against adjacent inherited regions and the ravine before admission. Native seed 27206 checks exercised walking, section geometry budgets, ray targeting and replay of an edit. Its separate identity is `mythwrought-upper-veilreach-frontier-v6` / `celestial-frontier-needlewalk-v1`.
+
+The Needlewatch Relay blueprint fits foundations to the original satellite's southern terrace. A physical overlay fixture walked through its supported entrance and back out, and refused a blocked entrance. The six-room Needlewalk Survey Vault plan fits chamber floors and ceilings to the same native stone. A native movement fixture walked the sunken stair, the galleries and return loop, verified that the concealed panel blocked entry, solved the four-dial wind register through the existing puzzle reducer, then walked into the chamber after a simulated owner projection. The existing spike-floor trap reducer emitted the warning, identified exposure in the active lane and left the bypass clear before cooldown reset. The structure, the vault carve and its scoped trap and puzzle and the proposed relic require canonical admission. [Admission request](DEPENDENCIES.md#cf-04--needlewalk-relay-and-survey-vault)
+
+Ten Artifice candidate recipes bind the four plant yields and three creature materials to 23 ingredient-to-recipe relationships. The existing Artifice preview reducer verified the full recipe list, exact debits and credits, replay rejection, insufficient input and capacity refusal. The Hollow lantern, wind reader and gaiters require their canonical item effects and normal inventory admission.
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
 | --- | --- |
 | VR00 | Exact canonical and renderer baseline authenticated. Detailed inherited catalog and runtime evidence mapping remain open. |
-| VR01 | Two new physical formations inherited. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
+| VR01 | Two new physical formations inherited. Needlewalk adds a source-qualified satellite, stone span and second route off the original Windcut sill. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
 | VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Four additional species have native source placement definitions. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
 | VR03 | Three scoped species have geometry and habitat definitions. Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
-| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Seven new resource proposals link to plant or creature identities. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
-| VR05 | Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
-| VR06 | Windcut Hollow supplies one native composition cave witness. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
-| VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
+| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Seven new resource proposals link to plant or creature identities. Ten preview-tested recipes define 23 ingredient relationships. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
+| VR05 | Needlewatch Relay has one physically tested blueprint. Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
+| VR06 | Windcut Hollow has one native composition cave witness. A Needlewalk Survey Vault layout with six authored rooms, one hidden chamber, a native fixture-tested trap and puzzle and one reward profile is prepared. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
+| VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Needlewalk supplies a supported inter-island route in the v6 source. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
 | VR08 | Four quest definitions and one lore collection are authored. Finish 80 quests, 24 events, 12 lore collections and six connected mystery chains. |
 | VR09 | Finish 12 bosses and 18 minibosses with canonical encounter settlement. |
-| VR10 | Finish 60 artifacts, 48 equipment identities and 40 achievements. |
+| VR10 | Three equipment/tool proposals and one independent vault artifact proposal are prepared. Finish 60 artifacts, 48 equipment identities and 40 achievements. |
 | VR11 | UNI mounts and qualifies every system through one normal world creation flow. |
 | VR12 | Preserve v512 budgets. Representative full-scope performance and target-device evidence remain open. |
 | VR13 | Final Alpha qualification and creator acceptance remain open. |
@@ -68,4 +75,4 @@ Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492)
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. Continue extending physical geography and content while UNI evaluates production admission. The surveyed-profile rehearsal has no integration receipt on the canonical branch.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. The targeted suite passed 16 tests, and the new recipes passed a separate Artifice reducer test. Continue extending physical geography and content while UNI evaluates production admission. The surveyed-profile rehearsal has no integration receipt on the canonical branch.

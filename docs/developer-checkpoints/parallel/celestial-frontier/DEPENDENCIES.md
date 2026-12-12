@@ -41,3 +41,23 @@ Use fresh integration checks before shipping. The rehearsal mounts Frontier afte
 | Wildlife and encounters | UNI authorizes creature catalog, habitat spawning, locomotion, damage, death/loot and persistence. Frontier supplies species, appearance, habitat and encounter behavior descriptions. |
 | Dungeons and adventure | UNI authorizes dungeon mounting and the existing room/progression, quest journal, reward and save contracts. Frontier supplies layout, ownership boundaries, authenticated event inputs and testable reward proposals. |
 | Runtime and acceptance | UNI owns normal world admission, browser/PWA packaging and the final candidate. Creator assistance is needed for the physical target-iPhone gate. |
+
+## CF-04 · Needlewalk, Relay and Survey Vault
+
+**Owner** UNI world generation, Dungeon and Adventure. **Status** Requested in the Frontier branch.
+
+- The v6 source opts into Needlewalk using `openSurveyedCelestialFrontierSource(seed,natural,{needlewalk:true})`. Reserve its surveyed footprint with the same lower world, upper owner and preserved Peaks rules as CF-01. The v4 and v5 source identities retain their prior geometry. The branch's disposable Chromium evidence pins v5 only.
+- Admit `planNeedlewatchRelay(source)` through the existing versioned authored-terrain path. Restrict writes to qualified source-air cells and preserve the natural stone foundations. Recheck entrances after Blueprint, navigation and source edits. Use its sighting point and inscription through canonical Discovery and Adventure.
+- Mount `planNeedlewalkVault(source)` as the cave-linked aerial Dungeon layout. The existing Forgotten Depths graph validator and geometry paging assume 80–180 rooms and negative sections. Extend the existing Dungeon authority with a bounded aerial layout admission and physical-section adapter. Preserve the existing Underworld profiles and save schema.
+- Protect the full hidden panel until the original puzzle owner verifies the four dial settings and commits its receipt. Use the original spike-floor trap and combat authorities for the counterweight lane, keep the wall bypass and cooldown reset, and settle the proposed relic once through Artifice. Use the provided stair for safe return on both paths.
+- Reproduce scoped geometry and traversal with `node --test tests/veilreach-expansion-needlewalk*.test.mjs`. Then qualify real trap activation/reset, the actual four settings, journal discovery, reward settlement and offline save recovery in the mounted candidate.
+
+## CF-05 · Artifice recipes and equipment effects
+
+**Owner** UNI Artifice, Gathering and Gameplay Transactions. **Status** Requested in the Frontier branch.
+
+Admit the symbolic-to-candidate bindings and `frontierRecipes` in `src/veilreach-expansion/frontier-recipes.mjs` using the existing item and craft catalogs. The scoped recipe preview advances no live inventory. The registered output definitions need validated capacity, icons, unlocks and effect owners.
+
+- Bind the Hollow lantern to the existing light state and the available live player slot. Bind the wind reader to a current, clear and naturally supported updraft witness. Sealant-lined gaiters and fern dressing require the original hazard and health owners.
+- Apply harvesting, creature drop and craft receipts to the same profile-specific inventory. Reopen an existing v55 slot and a fresh Frontier slot to verify separate authentic receipts and replay-safe debits. Paired creature resources require the expected natural spawn and verified source response before settlement.
+- Run `node --test tests/veilreach-expansion-frontier-recipes.test.mjs` and qualify the acquisition-to-use loop after all three item effects are mounted.
