@@ -821,3 +821,7 @@ Use seed 27206 and the Alpha Preview `frontier-scenario` parameter with `springh
 ## v845 original Light Dust Marker
 
 Use seed 27206 with Alpha Preview `frontier-botany=windfold-chain`. Collect Cliff Light Dust with the equipped Field Vial, then make Stone Grit and Lichen Mordant from the original flint and Windcut lichen. Craft and equip Light Dust Marker. At the listed Windfold survey point choose Mark survey point. Remove the gold waypoint on site or from the stock map marker list, including offline. [Original ingredient and survey positions](evidence/2026-12-12/v845-native-light-dust-marker.json) · [Installed offline use](evidence/2026-12-12/v845-windfold-light-dust-stock.json)
+
+## v847 the eight original ancient cutstone materials
+
+In Alpha Preview choose seed 27206 and the original `frontier-structure` ID listed in the native report. Use `frontier-material=windfold-frame` for the Windfold Beam Tenon. Craft and equip a Bound Wedge, stand on the recorded ground, aim at the original signature, and use Mine to recover the fitting. The original terrain stays in place and the exact fitting reopens in inventory offline. [Original structures, ingredients and stances](evidence/2026-12-12/v847-native-ancient-frontier-materials.json) · [Installed replays](evidence/2026-12-12/v847-ancient-frontier-material-stock)

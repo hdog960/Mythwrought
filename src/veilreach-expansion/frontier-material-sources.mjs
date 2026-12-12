@@ -7,7 +7,7 @@ import { frontierMinerals, sampleFrontierMineral } from './frontier-minerals.mjs
 import { ancientFrontierMaterials } from './frontier-rare-materials.mjs';
 import { frontierMaterial } from './frontier-recipes.mjs';
 import { hasFrontierFieldVial } from './frontier-field-vial.mjs';
-import { WINDFOLD_FRAME_GENERATOR } from './frontier-structure-catalog.mjs';
+import { WINDFOLD_FRAME_GENERATOR, worldGeneratorForStructure } from './frontier-structure-catalog.mjs';
 
 export const boundWedgeTool='artifice:tool:bound-wedge';
 const starterItem=id=>catalog.find(item=>item.id==='artifice:material:'+id);
@@ -32,7 +32,9 @@ const ancientBindings=new Map(ancientFrontierMaterials.map(material=>{
 export function frontierAncientSource(world) {
   const base=world.base??world;
   const structure=base.celestialFrontierStructure;
-  if(base.generationProfile?.generator!==WINDFOLD_FRAME_GENERATOR||!ancientBindings.has(structure?.id))return null;
+  if(!ancientBindings.has(structure?.id))return null;
+  const generator=base.generationProfile?.generator;
+  if(generator!==WINDFOLD_FRAME_GENERATOR&&generator!==worldGeneratorForStructure(structure.id))return null;
   return {profile:base.upperSourceProfile,structure,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
 }
 
@@ -52,10 +54,10 @@ const same=(a,b)=>a.every((value,i)=>value===b[i]);
 
 export function frontierNativeMaterial(world,cell) {
   const base=world.base??world;
-  if(!base.celestialFrontierBotany)return null;
+  const ancient=frontierAncientSource(world);
+  if(!base.celestialFrontierBotany&&!ancient)return null;
   const [x,y,z]=cell,get=(...position)=>base.naturalAndLandmarkBlock(...position);
   const block=get(x,y,z);
-  const ancient=frontierAncientSource(world);
   if(ancient&&same(cell,ancient.structure.signature))return {...ancientBindings.get(ancient.structure.id),block};
   if(block===clay.block&&hasFrontierFieldVial(world)&&
      !base.surfaceLandmarkReserved?.(x,z)&&get(x,y+1,z)===BLOCK.AIR&&get(x,y-1,z)!==BLOCK.AIR)
@@ -72,7 +74,7 @@ export function frontierNativeMaterial(world,cell) {
   if(!ravine||![ENVIRONMENT_GROUND.scree,ENVIRONMENT_GROUND.slate,ENVIRONMENT_GROUND.gneiss].includes(block))return null;
   const source={profile:{seed:base.seed},gate:base.celestialFrontierGate,ravine,needlewalk:base.celestialFrontierNeedlewalk,
     archipelago:base.celestialFrontierArchipelago,get};
-  const ore=sampleFrontierMineral(source,...cell)??sampleArchipelagoMineral(source,...cell);
+  const ore=base.celestialFrontierBotany&&(sampleFrontierMineral(source,...cell)??sampleArchipelagoMineral(source,...cell));
   if(ore)return {...oreBindings.get(ore.id),block,witness:[]};
   const dx=Math.abs(x-ravine.x),dz=Math.abs(z-ravine.z),above=[x,y+1,z];
   return block===flint.block&&dx>=7&&dx<=18&&dz<=19&&y>=ravine.floor&&y<=ravine.floor+20&&get(...above)===BLOCK.AIR

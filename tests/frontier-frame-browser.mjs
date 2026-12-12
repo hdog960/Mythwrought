@@ -18,7 +18,7 @@ const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
 const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
 const samples = atmosphericPlan?.results.filter(row => row.layout === layout);
 const markPlan = process.env.FRONTIER_LIGHT_DUST_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_LIGHT_DUST_PLAN, 'utf8')) : null;
-const generator = samples?.[0]?.generator ?? WINDFOLD_FRAME_GENERATOR;
+const generator = samples?.[0]?.generator ?? native.generator ?? WINDFOLD_FRAME_GENERATOR;
 if (dew) assert.deepEqual([dew.seed, dew.generator], [seed, WINDFOLD_FRAME_GENERATOR]);
 if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
   'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
@@ -28,11 +28,10 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
 const context = await browser.newContext({ viewport: { width: 932, height: 430 }, hasTouch: true, isMobile: true });
 const page = await context.newPage();
-if (dew) await page.clock.install({ time: new Date('2026-12-12T18:00:00Z') });
+await page.clock.install({ time: new Date('2026-12-12T18:00:00Z') });
 const report = { seed, generator, ancientCell: ancient.target, errors: [] };
 const gathering = 'frontier-survival-v1', achievements = 'adventure:frontier-achievements';
 const award = 'veilreach:achievement:from-the-original-frame';
-const expectedItem = 'artifice:material:frontier-windfold-beam-tenon';
 const wait = (predicate, arg, timeout = 90000) => page.waitForFunction(predicate, arg, { timeout, polling: 120 });
 const active = () => wait(generator => window.__mythwroughtTest?.fourBiomeProfile()?.generator === generator &&
   document.querySelector('#notice')?.hidden && Number(document.querySelector('#scene')?.dataset.loadedChunks) >= 18, generator);
@@ -97,7 +96,14 @@ async function gather(witness) {
 }
 
 async function verifyFrame() {
+  const itemId = ancient.itemId ?? 'artifice:material:frontier-windfold-beam-tenon';
+  const sourceAction = ancient.sourceAction ?? 'harvest:mining:windfold-beam-tenon';
+  const name = ancient.name ?? 'Windfold Beam Tenon';
+  const hasAward = ancient.id === 'fallen-beam-court';
+  const generations = hasAward ? [gathering, achievements] : [gathering];
   const frame = { ...ancient.stances[0], cell: ancient.target };
+  report.stage = 'verify bare-hand refusal at the original signature';
+  await wait(() => Boolean(document.querySelector('#frontierInventory')));
   await position(frame);
   await dig();
   await wait(() => document.querySelector('#status').textContent.includes('Equip the Bound Wedge'));
@@ -105,7 +111,8 @@ async function verifyFrame() {
   assert.equal(JSON.parse(await read(gathering)).revision, 0);
   for (const witness of [twig, ...shards]) await gather(witness);
   const firstFiber = await gather(fiber), renewAt = JSON.parse(firstFiber.outcome).readyAt;
-  await page.clock.setFixedTime(new Date(renewAt));
+  const now = await page.evaluate(() => Date.now());
+  await page.clock.fastForward(Math.max(0, renewAt - now) + 1000);
   await wait(({ cell, block }) => window.__mythwroughtTest.block(...cell) === block, fiber);
   await gather(fiber);
 
@@ -120,31 +127,37 @@ async function verifyFrame() {
   await inventory.getByRole('button', { name: 'Equip Bound Wedge', exact: true }).tap();
   await closeHelp();
 
-  report.stage = 'recover the original tenon and authenticate the achievement';
+  report.stage = 'recover ' + name + ' without removing the original cutstone';
   await position(frame);
   await dig();
-  const sample = await receipt(gathering, row => row.request.source === 'harvest:mining:windfold-beam-tenon');
-  assert.deepEqual(JSON.parse(sample.outcome), { kind: 'harvest-collected', cell: ancient.target, itemId: expectedItem, quantity: 1 });
+  const sample = await receipt(gathering, row => row.request.source === sourceAction);
+  assert.deepEqual(JSON.parse(sample.outcome), { kind: 'harvest-collected', cell: ancient.target, itemId, quantity: 1 });
   assert.equal(await block(frame.cell), ancient.block);
-  const awarded = await receipt(achievements, row => row.claim === award);
-  assert.deepEqual(JSON.parse(awarded.outcome).resources, [
+  const awarded = hasAward ? await receipt(achievements, row => row.claim === award) : null;
+  if (awarded) assert.deepEqual(JSON.parse(awarded.outcome).resources, [
     { resourceId: 'veilreach:resource:windfold-beam-tenon', revision: sample.revision, claim: sample.claim },
   ]);
-  const saves = await Promise.all([read(gathering), read(achievements)]);
+  const saves = await Promise.all(generations.map(read));
   await dig();
   assert.equal(await read(gathering), saves[0]);
+  await menu();
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await inventory.getByText('1 × ' + name, { exact: true }).waitFor();
+  await closeHelp();
 
   report.stage = 'reopen the exact receipts and cutstone without network';
   await context.setOffline(true);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await active();
-  await page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
-  await page.getByRole('heading', { name: 'From the Original Frame', exact: true }).waitFor();
-  assert.deepEqual(await Promise.all([read(gathering), read(achievements)]), saves);
+  if (hasAward) {
+    await page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
+    await page.getByRole('heading', { name: 'From the Original Frame', exact: true }).waitFor();
+  }
+  assert.deepEqual(await Promise.all(generations.map(read)), saves);
   assert.equal(await block(frame.cell), ancient.block);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), slot.key), slot.save);
   assert.deepEqual(report.errors, []);
-  Object.assign(report, { stage: 'complete', pass: true, bareHandRefused: true, cutstonePreserved: true, wedge, sample,
+  Object.assign(report, { stage: 'complete', pass: true, bareHandRefused: true, cutstonePreserved: true, liveInventory: true, wedge, sample,
     awarded, digest: saves.map(raw => createHash('sha256').update(raw).digest('hex')), exactOfflineRecovery: true });
 }
 
@@ -390,7 +403,8 @@ try {
     }
   }, { ...slot, selection: SELECTED_SEED_KEY });
   report.stage = 'start the original Frontier on a fresh stock seed';
-  const profile = generator === WINDFOLD_FRAME_GENERATOR ? 'frontier-material=windfold-frame' : 'frontier-botany=' + layout;
+  const profile = generator === WINDFOLD_FRAME_GENERATOR ? 'frontier-material=windfold-frame' :
+    layout ? 'frontier-botany=' + layout : 'frontier-structure=' + ancient.id;
   await page.goto((process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/') + '?alpha-preview&' + profile,
     { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));

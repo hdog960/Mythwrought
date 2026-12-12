@@ -82,6 +82,7 @@ export function frontierInventoryCatalog(world) {
   const wax=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:gleamstep-crown-cushion'));
   const mining=Boolean(base.celestialFrontierBotany),kites=windcutKitePerches(world).length>0;
   const ancient=frontierAncientItem(world);
+  const boundWedge=mining||Boolean(ancient);
   const canFitBearing=mining&&Boolean(base.celestialFrontierNeedlewalkVault);
   const pegRecipe=privateHandcraftRecipe('artifice:recipe:wooden-peg');
   const peg=privateInventoryItems.find(item=>item.id==='artifice:material:wooden-peg');
@@ -93,14 +94,16 @@ export function frontierInventoryCatalog(world) {
   const marker=field&&hasLichen&&base.celestialFrontierArchipelago?.id==='windfold-chain';
   return {
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
-      ...(mining?[...frontierStarterItems,...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
+      ...(boundWedge?frontierStarterItems:[]),
+      ...(mining?[...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
       ...(marker?[lightDustMarker]:[]),
       ...(kites&&hasLichen?[slat,frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
-      ...(mining?[privateHandcraftRecipe('artifice:recipe:bound-wedge'),flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
+      ...(boundWedge?[privateHandcraftRecipe('artifice:recipe:bound-wedge')]:[]),
+      ...(mining?[flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
       ...(hasLichen?[frontierLichenDye]:[]),...(kites||field?[pegRecipe]:[]),...(kites?[frontierKiteVane]:[]),
       ...(field?[privateHandcraftRecipe('artifice:recipe:clay-blank'),frontierFieldVialRecipe]:[]),
       ...(marker?[lightDustMarkerRecipe]:[]),
@@ -436,6 +439,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     moltActionLabel:molt?.label??null,
     supportsWindReading:kitePerches.length>0,
     supportsFieldVial:hasFieldVial,
+    supportsBoundWedge:recipes.has('artifice:recipe:bound-wedge'),
     supportsLightDustMarker:recipes.has(lightDustMarkerRecipe.id),
     hasWindReader:()=>Boolean(inventory.stock[frontierWindReader.id]),
     moltAvailable:()=>!inFlight&&!crafting&&!activity.snapshot()&&currentMolt()!==null,

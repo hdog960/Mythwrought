@@ -1951,7 +1951,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             return crafted;
           },null,{id:'frontierInventory',...harvest.frontierInventoryCatalog(next)});
           const equipment=[];
-          if(next.base?.celestialFrontierBotany)equipment.push([boundWedgeTool,'Bound Wedge']);
+          if(owner.supportsBoundWedge)equipment.push([boundWedgeTool,'Bound Wedge']);
           if(owner.supportsFieldVial)equipment.push([frontierFieldVial.id,frontierFieldVial.name]);
           if(owner.supportsLightDustMarker)equipment.push([lightDustMarker.id,lightDustMarker.name]);
           for(const [id,label] of equipment){

@@ -1,0 +1,47 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v87-sheltered-rung-chapel",
+  "ancientCell": [
+    574,
+    154,
+    594
+  ],
+  "errors": [],
+  "stage": "complete",
+  "build": "20261212-frontier-ancient-materials-rc1",
+  "pass": true,
+  "bareHandRefused": true,
+  "cutstonePreserved": true,
+  "liveInventory": true,
+  "wedge": {
+    "revision": 7,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "artifice:recipe:bound-wedge",
+      "attemptId": "36f1d14d-eddf-429f-b030-f212b1960f8b",
+      "expectedRevision": 6,
+      "sourceRevision": "6",
+      "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.99999003691406,529.5]}"
+    },
+    "claim": "craft:36f1d14d-eddf-429f-b030-f212b1960f8b",
+    "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+  },
+  "sample": {
+    "revision": 8,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "harvest:mining:cloudwell-rung-socket",
+      "attemptId": "cloudwell-rung-socket:574:154:594:1",
+      "sourceRevision": "8",
+      "expectedRevision": 7,
+      "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-sheltered-rung-chapel\",\"actor\":\"civ-builder\",\"attempt\":\"cloudwell-rung-socket:574:154:594:1\",\"source\":\"harvest:mining:cloudwell-rung-socket\",\"kind\":\"mining\",\"cell\":[574,154,594],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099878525}"
+    },
+    "claim": "cloudwell-rung-socket:574:154:594:1",
+    "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[574,154,594],\"itemId\":\"artifice:material:frontier-cloudwell-rung-socket\",\"quantity\":1}"
+  },
+  "awarded": null,
+  "digest": [
+    "dcfa6d373b3916ad87a294ac804745e4d30cc86f6204bb369e2e5e2e7e9b7a56"
+  ],
+  "exactOfflineRecovery": true
+}
