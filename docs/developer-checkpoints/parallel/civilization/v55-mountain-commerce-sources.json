@@ -1,0 +1,1495 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "manifestSha256": "32c82cb35eacf0e2af338f92736aa4af1908587048788f79c237c64062a62d34",
+  "fixtureIndexSha256": "d5d44171a3edef432b8e5251467eaa7170f20edadde04fc189f3d63e9176fd86",
+  "manual14CellLimit": 2048,
+  "categories": {
+    "bakery": {
+      "sources": 15,
+      "testedFixtures": 0,
+      "fullyResolved": 5,
+      "enteredRoofCheck": 2,
+      "passedRoofCheck": 0
+    },
+    "general-store": {
+      "sources": 15,
+      "testedFixtures": 0,
+      "fullyResolved": 4,
+      "enteredRoofCheck": 3,
+      "passedRoofCheck": 0
+    },
+    "market-square": {
+      "sources": 12,
+      "testedFixtures": 0,
+      "fullyResolved": 0,
+      "enteredRoofCheck": 0,
+      "passedRoofCheck": 0
+    }
+  },
+  "sources": [
+    {
+      "canonicalId": "r2:bakery:mountain:large:01",
+      "sourceVersion": "65992ae715940f72cbbfaf1e750a9106dffd92781b91f14c22090b4e4d538058",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 36,
+        "y": 18,
+        "z": 29
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 2259,
+        "pack2": 1135,
+        "pack3": 1318,
+        "pack4": 10,
+        "pack5": 3
+      },
+      "manual14Cells": 2269,
+      "unresolved": []
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:large:02",
+      "sourceVersion": "4ab476c0488fa9630e065a942cd08f21b98e421ae55ed48dd847e3934d702c1f",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 109,
+        "y": 10,
+        "z": 94
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 4447,
+        "pack2": 11222,
+        "pack3": 4447,
+        "pack4": 82,
+        "pack5": 0
+      },
+      "manual14Cells": 4529,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 6
+        },
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:large:03",
+      "sourceVersion": "f8aa95945c165157b1cef4d4dbadc203ffffee7650edab45c8fb70c1be8a8b75",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 102,
+        "y": 10,
+        "z": 88
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 3647,
+        "pack2": 9602,
+        "pack3": 3647,
+        "pack4": 103,
+        "pack5": 0
+      },
+      "manual14Cells": 3750,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:large:04",
+      "sourceVersion": "9fb9b8b610d1872fc2a370bb51a26232d9b1cfea137272777d6d43c6d965c022",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 91,
+        "y": 8,
+        "z": 85
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 5566,
+        "pack2": 7540,
+        "pack3": 3770,
+        "pack4": 29,
+        "pack5": 2
+      },
+      "manual14Cells": 5595,
+      "unresolved": []
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:large:05",
+      "sourceVersion": "e802a474c14cceeaf184924170d6446a26850f9b2d2fb77b008b0ea12915e84d",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 63,
+        "y": 20,
+        "z": 54
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 6938,
+        "pack2": 2868,
+        "pack3": 7400,
+        "pack4": 18,
+        "pack5": 2
+      },
+      "manual14Cells": 6956,
+      "unresolved": [
+        {
+          "asset": "pack5:085",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:medium:01",
+      "sourceVersion": "93772411748b90d3499fc8ea2766e25a3c01f104eb40d9be7035d4a554614065",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 21,
+        "y": 15,
+        "z": 20
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 13,
+      "owners": {
+        "native": 0,
+        "pack1": 952,
+        "pack2": 601,
+        "pack3": 532,
+        "pack4": 10,
+        "pack5": 4
+      },
+      "manual14Cells": 962,
+      "unresolved": [],
+      "northRoof": {
+        "roofCells": 532,
+        "vertexLimit": 12000,
+        "smallestPeak": 30360,
+        "minFoundationY": 4,
+        "maxFoundationY": 22,
+        "poseCount": 4864,
+        "eligiblePhases": 0,
+        "heights": []
+      }
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:medium:02",
+      "sourceVersion": "5e4012191bc29c30fc67dba9b09fc5669a5b63b6c4dc465cf56b378eecf99e47",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 75,
+        "y": 10,
+        "z": 67
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 2577,
+        "pack2": 6850,
+        "pack3": 2577,
+        "pack4": 65,
+        "pack5": 0
+      },
+      "manual14Cells": 2642,
+      "unresolved": [
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:medium:03",
+      "sourceVersion": "42b79ffbb7fe34fc044166b6c85ddbc85f3e940eac0ff65f19b791aa8542a83d",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 77,
+        "y": 10,
+        "z": 68
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 1769,
+        "pack2": 4902,
+        "pack3": 1769,
+        "pack4": 60,
+        "pack5": 0
+      },
+      "manual14Cells": 1829,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 5
+        },
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:medium:04",
+      "sourceVersion": "cee4719dacc357a10b5981ec25511e03318eee76a0d88f3f15bfc42edd68ee34",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 61,
+        "y": 23,
+        "z": 79
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 9650,
+        "pack2": 3820,
+        "pack3": 10956,
+        "pack4": 16,
+        "pack5": 2
+      },
+      "manual14Cells": 9666,
+      "unresolved": [
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:medium:05",
+      "sourceVersion": "1cbfc7b5ef3558da3a83264e04ce9686c8a26d3398ec0ce446dd735e619790e4",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 44,
+        "y": 17,
+        "z": 41
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 3642,
+        "pack2": 1594,
+        "pack3": 4445,
+        "pack4": 18,
+        "pack5": 2
+      },
+      "manual14Cells": 3660,
+      "unresolved": [
+        {
+          "asset": "pack5:085",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:small:01",
+      "sourceVersion": "78dc381e56b6c54b4b94f0baa1fbf9def3661e346413aa3702eb31e327e78b4f",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 68,
+        "y": 20,
+        "z": 51
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 6332,
+        "pack2": 2194,
+        "pack3": 9222,
+        "pack4": 16,
+        "pack5": 2
+      },
+      "manual14Cells": 6348,
+      "unresolved": [
+        {
+          "asset": "pack5:085",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:small:02",
+      "sourceVersion": "56629bf286acbbc8a9ae3c4301d5a12dc3bffe31b8abc8dac95b35cd2e77e0b2",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 49,
+        "y": 8,
+        "z": 47
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 1838,
+        "pack2": 2004,
+        "pack3": 1002,
+        "pack4": 22,
+        "pack5": 2
+      },
+      "manual14Cells": 1860,
+      "unresolved": [],
+      "northRoof": {
+        "roofCells": 1002,
+        "vertexLimit": 12000,
+        "smallestPeak": 61272,
+        "minFoundationY": 4,
+        "maxFoundationY": 22,
+        "poseCount": 4864,
+        "eligiblePhases": 0,
+        "heights": []
+      }
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:small:03",
+      "sourceVersion": "c77e2910e4d6cd28e905294044eb4b5b98452c49c7ce60169507b51c762dfdb9",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 37,
+        "y": 26,
+        "z": 40
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 3209,
+        "pack2": 1121,
+        "pack3": 4242,
+        "pack4": 14,
+        "pack5": 3
+      },
+      "manual14Cells": 3223,
+      "unresolved": []
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:small:04",
+      "sourceVersion": "255ae0c1f41d1476226feaa6fbfe44d4ab8f24dea542f0910cde9b433ea07e96",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 48,
+        "y": 10,
+        "z": 45
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 720,
+        "pack2": 2116,
+        "pack3": 720,
+        "pack4": 35,
+        "pack5": 0
+      },
+      "manual14Cells": 755,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:091",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        },
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:bakery:mountain:small:05",
+      "sourceVersion": "8ba65a7dca051e42bc834fd9e81f25b0848e773395efe9c763cf08112ed588e0",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 46,
+        "y": 10,
+        "z": 43
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 619,
+        "pack2": 1846,
+        "pack3": 619,
+        "pack4": 30,
+        "pack5": 0
+      },
+      "manual14Cells": 649,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:090",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:large:01",
+      "sourceVersion": "137c1cf2a4c46747c2edd695f6804eb9e3455720607780137c32deea8469c571",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 21,
+        "y": 14,
+        "z": 21
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 1447,
+        "pack2": 0,
+        "pack3": 427,
+        "pack4": 22,
+        "pack5": 0
+      },
+      "manual14Cells": 1469,
+      "unresolved": [
+        {
+          "asset": "biome130:047",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Unknown manual Block Pack symbol",
+          "cells": 429
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 12
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 3
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:large:02",
+      "sourceVersion": "871c3bd68407e29e2eb494fd6fafd1b04907ad231ef23970a41bf73be5fdf982",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 26,
+        "y": 16,
+        "z": 23
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 1336,
+        "pack2": 878,
+        "pack3": 1030,
+        "pack4": 11,
+        "pack5": 4
+      },
+      "manual14Cells": 1347,
+      "unresolved": [],
+      "northRoof": {
+        "roofCells": 1030,
+        "vertexLimit": 12000,
+        "smallestPeak": 43056,
+        "minFoundationY": 4,
+        "maxFoundationY": 22,
+        "poseCount": 4864,
+        "eligiblePhases": 0,
+        "heights": []
+      }
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:large:03",
+      "sourceVersion": "e756521a41ec4f2ab745e499fac5588e2ce7f9c32dae4c62ee4ef71712ccc695",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 94,
+        "y": 24,
+        "z": 68
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 12699,
+        "pack2": 4979,
+        "pack3": 15738,
+        "pack4": 18,
+        "pack5": 2
+      },
+      "manual14Cells": 12717,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:large:04",
+      "sourceVersion": "ebcc81943b446be8ecd7437594a810176014ab8183941a066115b18072dc788c",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 91,
+        "y": 8,
+        "z": 81
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 9,
+      "owners": {
+        "native": 0,
+        "pack1": 4462,
+        "pack2": 5994,
+        "pack3": 2997,
+        "pack4": 23,
+        "pack5": 3
+      },
+      "manual14Cells": 4485,
+      "unresolved": []
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:large:05",
+      "sourceVersion": "1ad337f1701f2aee7b1ea7f25bdc7f704aee6bbd3d8896e283c91ea6e7082f6a",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 64,
+        "y": 20,
+        "z": 52
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 6753,
+        "pack2": 2716,
+        "pack3": 8604,
+        "pack4": 18,
+        "pack5": 2
+      },
+      "manual14Cells": 6771,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:medium:01",
+      "sourceVersion": "a02fa1ca68c0dd2aec30d099233f5771fc4ec645f935eee3c45c38eb69ea72c3",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 16,
+        "y": 11,
+        "z": 16
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 799,
+        "pack2": 0,
+        "pack3": 239,
+        "pack4": 21,
+        "pack5": 0
+      },
+      "manual14Cells": 820,
+      "unresolved": [
+        {
+          "asset": "biome130:047",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Unknown manual Block Pack symbol",
+          "cells": 244
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 10
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 3
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:medium:02",
+      "sourceVersion": "c30d5cc393447721156163fce192e6ca26314b8fdaf53c0fb54c3bda5a9d667b",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 64,
+        "y": 10,
+        "z": 66
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 1578,
+        "pack2": 4452,
+        "pack3": 1578,
+        "pack4": 51,
+        "pack5": 0
+      },
+      "manual14Cells": 1629,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:medium:03",
+      "sourceVersion": "3a06ed3119eb1337fb5fce361383ff3c48397d81b587c402d43620cd759c644a",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 23,
+        "y": 15,
+        "z": 23
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 1146,
+        "pack2": 617,
+        "pack3": 681,
+        "pack4": 10,
+        "pack5": 4
+      },
+      "manual14Cells": 1156,
+      "unresolved": [],
+      "northRoof": {
+        "roofCells": 681,
+        "vertexLimit": 12000,
+        "smallestPeak": 33120,
+        "minFoundationY": 4,
+        "maxFoundationY": 22,
+        "poseCount": 4864,
+        "eligiblePhases": 0,
+        "heights": []
+      }
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:medium:04",
+      "sourceVersion": "013327ab2ed6912a7b2f524e148bb7a79173f4c739c9c326cfc5cde063e2e095",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 63,
+        "y": 21,
+        "z": 72
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 8322,
+        "pack2": 3166,
+        "pack3": 10030,
+        "pack4": 12,
+        "pack5": 2
+      },
+      "manual14Cells": 8334,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:medium:05",
+      "sourceVersion": "ab60c70824266b93c9b01e06335d137fd9f1d61ed728c25a31d3a8b2405d0b6c",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 43,
+        "y": 18,
+        "z": 39
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 3394,
+        "pack2": 1446,
+        "pack3": 4743,
+        "pack4": 18,
+        "pack5": 2
+      },
+      "manual14Cells": 3412,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:small:01",
+      "sourceVersion": "a966f81a4a9aec8321808e464f85a021b2ee846e269b807858c6cb7a67584ceb",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 12,
+        "y": 10,
+        "z": 12
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 423,
+        "pack2": 0,
+        "pack3": 127,
+        "pack4": 20,
+        "pack5": 0
+      },
+      "manual14Cells": 443,
+      "unresolved": [
+        {
+          "asset": "biome130:047",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Unknown manual Block Pack symbol",
+          "cells": 132
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 7
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:small:02",
+      "sourceVersion": "65c5bbe3d8398bbaf9ae73b824d49e5129a2a00761d348ee5a62de64d303d559",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 44,
+        "y": 8,
+        "z": 45
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 9,
+      "owners": {
+        "native": 0,
+        "pack1": 1741,
+        "pack2": 1854,
+        "pack3": 927,
+        "pack4": 12,
+        "pack5": 3
+      },
+      "manual14Cells": 1753,
+      "unresolved": [],
+      "northRoof": {
+        "roofCells": 927,
+        "vertexLimit": 12000,
+        "smallestPeak": 51612,
+        "minFoundationY": 4,
+        "maxFoundationY": 22,
+        "poseCount": 4864,
+        "eligiblePhases": 0,
+        "heights": []
+      }
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:small:03",
+      "sourceVersion": "29db868d4812f98bc8ffa7de3b8be34a6108081ae01d91d2889d529437068931",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 49,
+        "y": 10,
+        "z": 47
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 822,
+        "pack2": 2476,
+        "pack3": 822,
+        "pack4": 27,
+        "pack5": 0
+      },
+      "manual14Cells": 849,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 3
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:small:04",
+      "sourceVersion": "c2c112301a7159487664662f4b432fd0b76e139c5089c61242572e79614c19fe",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 49,
+        "y": 10,
+        "z": 45
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 9,
+      "owners": {
+        "native": 0,
+        "pack1": 751,
+        "pack2": 2222,
+        "pack3": 751,
+        "pack4": 39,
+        "pack5": 0
+      },
+      "manual14Cells": 790,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 3
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:general-store:mountain:small:05",
+      "sourceVersion": "27ddb5aeba197e5eff89ecf09c3a70ca953adc61eeedb658f997ee27b8e249f9",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 43,
+        "y": 18,
+        "z": 45
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 11,
+      "owners": {
+        "native": 0,
+        "pack1": 3663,
+        "pack2": 1408,
+        "pack3": 5410,
+        "pack4": 18,
+        "pack5": 2
+      },
+      "manual14Cells": 3681,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:01",
+      "sourceVersion": "fd4513bfbce80d2d160febc1b0c7296d7cb28ec2bb308a77f6aa829e9be6753c",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 94,
+        "y": 10,
+        "z": 89
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 3762,
+        "pack2": 9421,
+        "pack3": 3762,
+        "pack4": 78,
+        "pack5": 0
+      },
+      "manual14Cells": 3840,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:02",
+      "sourceVersion": "f2f0ed821d77cca7493c87dda9cd898fc6fa4287072f8007e2a4b4380c7bb6c4",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 50,
+        "y": 18,
+        "z": 46
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 13,
+      "owners": {
+        "native": 0,
+        "pack1": 2274,
+        "pack2": 3284,
+        "pack3": 1708,
+        "pack4": 67,
+        "pack5": 0
+      },
+      "manual14Cells": 2341,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:03",
+      "sourceVersion": "357e2a661550d8bd6013fc6daaaee376756fca0f97cb3ea1443fd1af6d0ebbf9",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 95,
+        "y": 10,
+        "z": 76
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 2628,
+        "pack2": 7411,
+        "pack3": 2628,
+        "pack4": 41,
+        "pack5": 0
+      },
+      "manual14Cells": 2669,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 4
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:large:04",
+      "sourceVersion": "b1aa6543d2de6a6cc77f97f51fb41e2f70a99e245031bd02772a9591ed8c602f",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 51,
+        "y": 30,
+        "z": 51
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 8,
+      "owners": {
+        "native": 0,
+        "pack1": 1849,
+        "pack2": 3415,
+        "pack3": 1777,
+        "pack4": 8,
+        "pack5": 0
+      },
+      "manual14Cells": 1857,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 3
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:01",
+      "sourceVersion": "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 35,
+        "y": 14,
+        "z": 35
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 1364,
+        "pack2": 1295,
+        "pack3": 149,
+        "pack4": 26,
+        "pack5": 0
+      },
+      "manual14Cells": 1390,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 5
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 15
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:02",
+      "sourceVersion": "23d7546c5fd6ca891dcd9e74dcb60d97742098b8ba0924feac20839ebfb3f023",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 61,
+        "y": 10,
+        "z": 59
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 1308,
+        "pack2": 3708,
+        "pack3": 1308,
+        "pack4": 45,
+        "pack5": 0
+      },
+      "manual14Cells": 1353,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:03",
+      "sourceVersion": "cf2a8ab046b91b5bec96ab4e79cd0ce70c5fa868c5b5c9ac54e1998bcdc32984",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 39,
+        "y": 22,
+        "z": 43
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 14,
+      "owners": {
+        "native": 0,
+        "pack1": 1919,
+        "pack2": 2028,
+        "pack3": 1145,
+        "pack4": 16,
+        "pack5": 0
+      },
+      "manual14Cells": 1935,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:medium:04",
+      "sourceVersion": "febcb197a27e9a54c8496b447e51bd09ae9d1cf631e0b16cec7b184f6e54c2e0",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 67,
+        "y": 10,
+        "z": 50
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 1317,
+        "pack2": 3939,
+        "pack3": 1317,
+        "pack4": 33,
+        "pack5": 0
+      },
+      "manual14Cells": 1350,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:01",
+      "sourceVersion": "596530927b06ea240b08b7d1cbf46d68c09fc8fae72caa7fbb641d3554bbe76a",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 25,
+        "y": 12,
+        "z": 25
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 14,
+      "owners": {
+        "native": 0,
+        "pack1": 768,
+        "pack2": 668,
+        "pack3": 36,
+        "pack4": 122,
+        "pack5": 0
+      },
+      "manual14Cells": 890,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 4
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 12
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:02",
+      "sourceVersion": "3fb5657f941f4237728f96d316316fcecd8dbc6b7e4e58d43c114cc2cbbed0b9",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 27,
+        "y": 14,
+        "z": 29
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 12,
+      "owners": {
+        "native": 0,
+        "pack1": 828,
+        "pack2": 838,
+        "pack3": 117,
+        "pack4": 21,
+        "pack5": 0
+      },
+      "manual14Cells": 849,
+      "unresolved": [
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 4
+        },
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 12
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:03",
+      "sourceVersion": "8c8b325d66cc8b02089b3fbcd4b0b6120b86c7d7b7bbc50d6cda5914c1b676cb",
+      "authoredDoors": 2,
+      "extents": {
+        "x": 49,
+        "y": 10,
+        "z": 49
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 10,
+      "owners": {
+        "native": 0,
+        "pack1": 952,
+        "pack2": 2914,
+        "pack3": 952,
+        "pack4": 41,
+        "pack5": 0
+      },
+      "manual14Cells": 993,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 1
+        },
+        {
+          "asset": "pack5:087",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 2
+        }
+      ]
+    },
+    {
+      "canonicalId": "r2:market-square:mountain:small:04",
+      "sourceVersion": "8c6dbfe4dfccb79c5905f8ca4203aa7c69ce92dd3ce039458764e20e6a1e548a",
+      "authoredDoors": 1,
+      "extents": {
+        "x": 59,
+        "y": 41,
+        "z": 64
+      },
+      "testedFixtureAvailable": false,
+      "declaredDependencies": 8,
+      "owners": {
+        "native": 0,
+        "pack1": 2790,
+        "pack2": 4915,
+        "pack3": 2625,
+        "pack4": 13,
+        "pack5": 0
+      },
+      "manual14Cells": 2803,
+      "unresolved": [
+        {
+          "asset": "pack5:086",
+          "orientation": 0,
+          "variant": null,
+          "reason": "Pack 5 requires an explicit authored variant",
+          "cells": 7
+        }
+      ]
+    }
+  ],
+  "productionAdmissions": 0
+}
