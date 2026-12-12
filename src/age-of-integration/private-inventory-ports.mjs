@@ -17,7 +17,10 @@ const fishingRecipeIds = new Set(['artifice:recipe:fiber-lure', 'artifice:recipe
 const fishingRecipes = harvestRecipes.filter(recipe => fishingRecipeIds.has(recipe.id));
 const fishingItems = fishingRecipes.flatMap(recipe => recipe.outputs.map(({ itemId }) => findHarvestItem(itemId)));
 export const privateOasisPerch = findHarvestItem('artifice:material:oasis-perch');
-export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch]);
+export const privateMilkcupClover = Object.freeze({
+  id: 'artifice:material:frontier-milkcup-clover', name: 'Milkcup Clover', stackMax: 32,
+});
+export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch, privateMilkcupClover]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id)]);
 export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingRecipes].filter(recipe =>
@@ -27,6 +30,7 @@ const recipesById = new Map(privateHandcraftRecipes.map(recipe => [recipe.id, re
 const outputLimits = new Map(privateHandcraftRecipes.flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
+outputLimits.set(privateMilkcupClover.id, privateMilkcupClover.stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 
@@ -73,6 +77,17 @@ export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta 
   return { ...inventory, stock, revision: inventory.revision + 1 };
 }
 export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
+
+export function grantPrivateBotanicalHarvest(inventory, plantId) {
+  if (plantId !== 'veilreach:flora:milkcup-clover' || !inventory ||
+      (inventory !== emptyStarterInventory && !validPrivateInventory(inventory))) return null;
+  const { id, stackMax } = privateMilkcupClover;
+  if (Object.hasOwn(inventory.capacity, id))
+    return applyPrivateInventoryDelta(inventory, { itemId: id, playerItemDelta: 1 });
+  if (inventory.revision >= Number.MAX_SAFE_INTEGER) return null;
+  return { revision: inventory.revision + 1, stock: { ...inventory.stock, [id]: 1 },
+    capacity: { ...inventory.capacity, [id]: stackMax } };
+}
 
 const commerceScopeFields = ['worldId', 'profileId', 'generation'];
 const sameCommerceScope = (observed, scope) => commerceScopeFields.every(key =>

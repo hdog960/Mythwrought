@@ -1,21 +1,26 @@
 import { createHarvestActivity, HARVEST_VERSION } from '../age-of-harvest/activity.mjs';
 import { openGameplayTransactions } from '../age-of-integration/gameplay-transactions.mjs';
 import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome,
-  privateHandcraftRecipe, privateInventoryItems, readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
+  grantPrivateBotanicalHarvest, privateHandcraftRecipe, privateInventoryItems, privateMilkcupClover,
+  readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
-import { GLEAMSTEP_RUSH_ID } from '../veilreach/flora.mjs';
+import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
 
-const source = 'harvest:foraging:gleamstep-rush';
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
 export const gleamstepCordage = privateInventoryItems.find(item => item.id === gleamstepCordageRecipe.outputs[0].itemId);
+export { privateMilkcupClover as milkcupClover };
+const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:gleamstep-rush',
+  block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
+const cloverId = 'veilreach:flora:milkcup-clover';
+const cloverBlock = veilreachBotanicalId(cloverId);
 const recipe = gleamstepCordageRecipe;
 const initialState = '{}';
 const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every(Number.isSafeInteger);
 const sameCell = (a,b) => validCell(a) && validCell(b) && a.every((value,index) => value === b[index]);
-const claim = (cell,cycle) => 'gleamstep-rush:' + cell.join(':') + (cycle===null?'':':'+cycle);
+const claim = (binding,cell,cycle) => binding.slug + ':' + cell.join(':') + (cycle===null?'':':'+cycle);
 const validTime = time => Number.isSafeInteger(time) && time >= 0 && time <= Number.MAX_SAFE_INTEGER-SKY_DAY_MS;
 
 function nextCycle(previous,time) {
@@ -33,37 +38,58 @@ function naturalRush(world, cell) {
 const hasConstruction = (world,cell) => world.getPack2State?.(...cell) || world.pack3Runtime?.get?.(cell) ||
   world.manual14Layer?.get?.(cell) || world.pack5Layer?.cell?.(cell);
 
+function bindingAt(world, cell) {
+  if (naturalRush(world, cell)) return rush;
+  if (!validCell(cell)) return null;
+  const base = world.base ?? world;
+  const row = base.celestialFrontierBotany?.find(row => row.plant.id === cloverId && sameCell(row.cell, cell));
+  return row ? { slug: 'milkcup-clover', source: 'harvest:foraging:milkcup-clover', block: cloverBlock,
+    item: privateMilkcupClover, renewal: row.plant.harvest.renewAfter, sourceClass: 'herb', plantId: row.plant.id } : null;
+}
+
+function originalCell(world, cell) {
+  const base = world.base ?? world;
+  return !world.edits?.has(worldKey(...cell)) && !hasConstruction(world,cell) &&
+    world.get(...cell) === base.naturalAndLandmarkBlock(...cell);
+}
+
+function support(cell) { return [cell[0], cell[1] - 1, cell[2]]; }
+
 export function canRenewGleamstepRush(world,cell) {
   if (!naturalRush(world,cell) || world.get(...cell)!==BLOCK.AIR || world.edits?.get(worldKey(...cell))!==BLOCK.AIR ||
       hasConstruction(world,cell)) return false;
-  const [x,y,z]=cell, support=[x,y-1,z], base=world.base??world;
-  return !world.edits?.has(worldKey(...support)) && !hasConstruction(world,support) &&
-    world.get(...support)===base.naturalAndLandmarkBlock(...support);
+  return originalCell(world,support(cell));
 }
 
-export function observeGleamstepFiber({world,player,eye,direction,residentAt,creative,revision}) {
+export function observeFrontierHarvest({world,player,eye,direction,residentAt,creative,revision}) {
   if (creative !== false || !player?.onGround || !Number.isSafeInteger(revision) || revision < 0 ||
       !collides(world,player.x,player.feet-.025,player.z)) return null;
   const hit = raycast(world,eye,direction,6);
   const cell = hit?.hit;
-  if (!naturalRush(world,cell)) return null;
-  const [x,y,z] = cell, support = [x,y-1,z], base = world.base ?? world;
-  for (const point of [cell,support]) {
-    const key = worldKey(...point);
-    if (!residentAt(...point) || world.edits?.has(key) || hasConstruction(world,point) ||
-        world.get(...point) !== base.naturalAndLandmarkBlock(...point)) return null;
+  const binding = bindingAt(world,cell);
+  if (!binding || world.get(...cell) !== binding.block) return null;
+  for (const point of [cell,support(cell)]) {
+    if (!residentAt(...point) || !originalCell(world,point)) return null;
   }
   return {cell,distance:hit.distance,revision};
 }
 
-export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime}) {
+export function observeGleamstepFiber(options) {
+  const observed = observeFrontierHarvest(options);
+  return observed && naturalRush(options.world,observed.cell) ? observed : null;
+}
+
+export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget,projectHarvest,readCraftPose,readRevision,readTime,
+  canRenewBotany=()=>false}) {
   const base = world.base ?? world;
   const profileId = base.generationProfile?.generator;
-  if (!isGleamstepHarvestGenerator(profileId) || !isCurrent()) throw Error('Gleamstep gathering is unavailable');
+  if ((!isGleamstepHarvestGenerator(profileId) && !base.celestialFrontierBotany) || !isCurrent())
+    throw Error('Frontier gathering is unavailable');
   const scope = {worldId:'world:'+base.seed,profileId,generation:'frontier-survival-v1'};
-  const identify = (cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,attempt:claim(cell,cycle),source,kind:'foraging',cell});
-  const evidence = (cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(cell,cycle),expectedRevision:epoch,outcome:'harvest-request'});
-  const outcome = (cell,readyAt) => JSON.stringify({kind:'harvest-collected',cell,itemId:gleamstepFiber.id,quantity:1,
+  const identify = (binding,cell,cycle) => ({world:scope.worldId,profile:profileId,actor:actorId,
+    attempt:claim(binding,cell,cycle),source:binding.source,kind:'foraging',cell});
+  const evidence = (binding,cell,epoch,cycle) => ({version:HARVEST_VERSION,...identify(binding,cell,cycle),expectedRevision:epoch,outcome:'harvest-request'});
+  const outcome = ({binding,cell,readyAt}) => JSON.stringify({kind:'harvest-collected',cell,itemId:binding.item.id,quantity:1,
     ...(readyAt===null?{}:{readyAt})});
   let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
   let adventureEvents=Object.freeze([]);
@@ -72,16 +98,18 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   function observation(attempt) {
     const target = available() && readTarget();
     if (!target || !sameCell(target.cell,attempt.cell)) return null;
+    const binding = bindingAt(world,target.cell);
     const cycle=nextCycle(harvested.get(worldKey(...target.cell)),readTime());
-    if (cycle===null || claim(target.cell,cycle)!==attempt.attempt) return null;
-    return {...identify(target.cell,cycle),revision:target.revision,distance:target.distance,durationMs:500,
+    if (!binding || cycle===null || claim(binding,target.cell,cycle)!==attempt.attempt) return null;
+    return {...identify(binding,target.cell,cycle),revision:target.revision,distance:target.distance,durationMs:500,
       resident:true,creative:false,placed:false,allowed:true,protected:false,natural:true,
-      eligible:true,toolEligible:true,available:true,obstructed:false,sourceClass:'fiber',harvestable:true};
+      eligible:true,toolEligible:true,available:true,obstructed:false,sourceClass:binding.sourceClass,harvestable:true};
   }
-  function grant(raw) {
+  function grant(raw, {binding}) {
     const before = readPrivateInventory(raw,actorId);
-    if (!before || (before.stock[gleamstepFiber.id] ?? 0) >= gleamstepFiber.stackMax) return null;
-    const after = applyPrivateInventoryDelta(before,{itemId:gleamstepFiber.id,playerItemDelta:1});
+    if (!before || (before.stock[binding.item.id] ?? 0) >= binding.item.stackMax) return null;
+    const after = binding===rush ? applyPrivateInventoryDelta(before,{itemId:gleamstepFiber.id,playerItemDelta:1}) :
+      grantPrivateBotanicalHarvest(before,binding.plantId);
     return after && replacePrivateInventory(raw,actorId,after);
   }
   const craftEvidence = (pose,worldRevision) => JSON.stringify({elapsedTicks:recipe.durationTicks,worldRevision,pose});
@@ -100,24 +128,33 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   function recordHarvest(request,known) {
     const parsed=JSON.parse(request.evidence), modern=Object.hasOwn(parsed,'activity');
     const detail=modern?parsed.activity:parsed, {cell}=detail, epoch=Number(request.sourceRevision);
-    if (!naturalRush(world,cell) || request.source!==source || request.actorId!==actorId ||
+    const binding=bindingAt(world,cell);
+    if (!binding || !modern&&binding!==rush || request.source!==binding.source || request.actorId!==actorId ||
         !Number.isSafeInteger(epoch) || epoch<0 || request.sourceRevision!==String(epoch)) return null;
     const previous=known.get(worldKey(...cell));
     const cycle=modern?nextCycle(previous,parsed.time):null;
     if (modern?cycle===null:Boolean(previous)) return null;
-    const exact=evidence(cell,epoch,cycle);
+    const readyAt=modern?parsed.time+binding.renewal:null;
+    if(readyAt!==null&&!Number.isSafeInteger(readyAt))return null;
+    const exact=evidence(binding,cell,epoch,cycle);
     if (request.attemptId!==exact.attempt || request.evidence!==JSON.stringify(modern?{activity:exact,time:parsed.time}:exact)) return null;
-    return {cell,cycle,readyAt:modern?parsed.time+SKY_DAY_MS:null};
+    return {binding,cell,cycle,readyAt};
   }
   function project() {
     if (!available()) return false;
     const time=readTime();
     if (!validTime(time)) return false;
     const changes=[];
-    for (const {cell,readyAt} of harvested.values()) {
+    for (const {binding,cell,readyAt} of harvested.values()) {
       const mature=readyAt!==null&&time>=readyAt;
-      if (mature&&canRenewGleamstepRush(world,cell)) changes.push([...cell,GLEAMSTEP_RUSH_ID]);
-      if (!mature&&world.get(...cell)===GLEAMSTEP_RUSH_ID) changes.push([...cell,BLOCK.AIR]);
+      if (mature) {
+        const admitted = binding === rush ? canRenewGleamstepRush(world,cell) :
+          world.get(...cell)===BLOCK.AIR && world.edits?.get(worldKey(...cell))===BLOCK.AIR &&
+          !hasConstruction(world,cell) && originalCell(world,support(cell)) && canRenewBotany(cell);
+        if (admitted) changes.push([...cell,binding.block]);
+      } else if (world.get(...cell)===binding.block && (binding === rush || originalCell(world,cell))) {
+        changes.push([...cell,BLOCK.AIR]);
+      }
     }
     return changes.length===0 || projectHarvest(changes)===true;
   }
@@ -137,8 +174,8 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
           observation(pending)?.revision !== pending.expectedRevision) return null;
       const record=recordHarvest(request,harvested);
       if (!record) return null;
-      const state = grant(raw);
-      return state && {claim:pending.attempt,state,outcome:outcome(record.cell,record.readyAt)};
+      const state = grant(raw,record);
+      return state && {claim:pending.attempt,state,outcome:outcome(record)};
     }
   });
   const createActivity = () => createHarvestActivity({observe:observation,submit:request => { pending = request; }});
@@ -159,11 +196,11 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         continue;
       }
       const record=recordHarvest(request,known);
-      if (!record || receipt.claim!==request.attemptId || receipt.outcome!==outcome(record.cell,record.readyAt)) return false;
+      if (!record || receipt.claim!==request.attemptId || receipt.outcome!==outcome(record)) return false;
       known.set(worldKey(...record.cell),record);
       activities.push(Object.freeze({revision:receipt.revision,claim:receipt.claim,
-        kind:'gathering-harvested',sourceRef:source}));
-      replayed = grant(replayed);
+        kind:'gathering-harvested',sourceRef:record.binding.source}));
+      replayed = grant(replayed,record);
       if (!replayed) return false;
     }
     if (replayed !== saved.state || !available()) return false;
@@ -189,8 +226,9 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     start(now) {
       const observed = available() && readTarget();
       if (crafting || inFlight || !observed) return false;
+      const binding=bindingAt(world,observed.cell);
       const cycle=nextCycle(harvested.get(worldKey(...observed.cell)),readTime());
-      return cycle!==null && activity.start(identify(observed.cell,cycle),now).ok;
+      return binding && cycle!==null && activity.start(identify(binding,observed.cell,cycle),now).ok;
     },
     working:() => !inFlight && activity.snapshot() !== null,
     async advance(now) {
@@ -201,11 +239,14 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       inFlight = true;
       try {
         pendingTime=readTime();
-        const request = {actorId,source,attemptId:pending.attempt,sourceRevision:String(pending.expectedRevision),
+        const binding=bindingAt(world,pending.cell);
+        if(!binding)return {ok:false};
+        const request = {actorId,source:binding.source,attemptId:pending.attempt,sourceRevision:String(pending.expectedRevision),
           expectedRevision:revision,evidence:JSON.stringify({activity:pending,time:pendingTime})};
         const committed = await owner.commit(request).catch(() => null);
         const result = committed?.ok ? committed : await owner.recover(request);
-        return {ok:await refresh() && result.ok};
+        const ok=await refresh() && result.ok;
+        return binding===rush ? {ok} : {ok,item:binding.item.name};
       } finally {
         pending = null;
         pendingTime = null;

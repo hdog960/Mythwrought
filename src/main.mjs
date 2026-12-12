@@ -98,7 +98,7 @@ import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budge
 import {installExplorationMap} from './exploration-map.mjs';
 import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
-import {GLEAMSTEP_RUSH_ID} from './veilreach/flora.mjs';
+import {GLEAMSTEP_RUSH_ID,veilreachBotanicalId} from './veilreach/flora.mjs';
 import {createG2FlightState,armG2Flight,selectG2FlightProfile,planG2FlightStep,
   holdG2Flight} from './creative-integration/g2-flight.mjs';
 import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
@@ -1768,7 +1768,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function updateFrontierHarvest(){
     const generator=world.base?.generationProfile?.generator;
-    const next=alphaPreview&&!storageReadOnly&&isGleamstepHarvestGenerator(generator)?world:null;
+    const botany=!!world.base?.celestialFrontierBotany;
+    const label=botany?'Frontier':'Gleamstep';
+    const next=alphaPreview&&!storageReadOnly&&(isGleamstepHarvestGenerator(generator)||botany)?world:null;
     if(next!==frontierHarvestWorld){
       closeFrontierHarvest();
       frontierHarvestWorld=next;
@@ -1776,7 +1778,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
       const readRevision=createMobSourceRevision(next);
       const growthTimeOrigin=Date.now()-performance.now();
-      const readTime=()=>Math.floor(growthTimeOrigin+performance.now());
+      const readTime=botany?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
       const residentAt=(x,y,z)=>{
         const section=runtimeSectionForY(y);
         return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
@@ -1799,9 +1801,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         .then(async ([harvest,{mountPrivateInventory}])=>{
           if(!current())return;
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
-            readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
+            readRevision,readCraftPose:()=>!botany&&current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
+            canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
+              !intersectsPlayerBlock(player,[x,y,z])&&!(hasLiveScenery()&&stagedScene()?.bodyIntersects([x,y,z,x+1,y+1,z+1])),
             readTarget:()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&help.hidden&&
-              !exploration.isOpen()?harvest.observeGleamstepFiber({world:next,player,eye:eye(),direction:facing(),
+              !exploration.isOpen()?harvest.observeFrontierHarvest({world:next,player,eye:eye(),direction:facing(),
                 residentAt,creative:false,revision:readRevision()}):null});
           if(!current()){owner.dispose();return;}
           frontierHarvest=owner;
@@ -1809,21 +1813,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             const crafted=await owner.craft(recipe);
             if(frontierHarvest===owner)frontierInventoryView?.(owner.inventory());
             return crafted;
-          },null,{id:'frontierInventory',items:[harvest.gleamstepFiber,harvest.gleamstepCordage],recipes:[harvest.gleamstepCordageRecipe]});
-        }).catch(()=>{if(current())message('Gleamstep gathering records unavailable');});
+          },null,{id:'frontierInventory',items:botany?[harvest.milkcupClover]:[harvest.gleamstepFiber,harvest.gleamstepCordage],
+            recipes:botany?[]:[harvest.gleamstepCordageRecipe]});
+        }).catch(()=>{if(current())message(label+' gathering records unavailable');});
     }
     const owner=frontierHarvest;
     const now=performance.now();
     if(owner&&now>=frontierRenewalCheck){
       frontierRenewalCheck=now+1000;
-      try{owner.renew();}catch{if(frontierHarvest===owner)message('Gleamstep regrowth needs a verified save');}
+      try{owner.renew();}catch{if(frontierHarvest===owner)message(label+' regrowth needs a verified save');}
     }
     if(!owner?.working())return;
     void owner.advance(Math.floor(now)).then(result=>{
       if(!result||frontierHarvest!==owner)return;
       frontierInventoryView?.(owner.inventory());
-      message(result.ok?'Collected Plant Fiber':'Gleamstep gathering stopped');
-    }).catch(()=>{if(frontierHarvest===owner)message('Gleamstep gathering could not be saved');});
+      message(result.ok?'Collected '+(result.item??'Plant Fiber'):label+' gathering stopped');
+    }).catch(()=>{if(frontierHarvest===owner)message(label+' gathering could not be saved');});
   }
   let lastFrontierTreeCheck=-Infinity;
   function updateFrontierTrees(now){
@@ -4283,9 +4288,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message('The Survey Vault’s concealed stone panel is sealed.');
       return;
     }
-    if(mode==='mine'&&physicalState.block===GLEAMSTEP_RUSH_ID&&alphaPreview&&!g2CreativeEnabled){
+    const gatherName=physicalState.block===GLEAMSTEP_RUSH_ID?'Gleamstep rush':
+      physicalState.block===veilreachBotanicalId('veilreach:flora:milkcup-clover')?'Milkcup Clover':null;
+    if(mode==='mine'&&gatherName&&alphaPreview&&!g2CreativeEnabled){
       const collecting=frontierHarvest?.start(Math.floor(performance.now()));
-      message(collecting?'Gathering Gleamstep rush…':'Stand within reach of an uncut Gleamstep rush');
+      message(collecting?'Gathering '+gatherName+'…':'Stand within reach of an uncut '+gatherName);
       return;
     }
     if(relicRuntime?.protects(mode==='mine'?physicalState.hit:physicalState.adjacent)){
