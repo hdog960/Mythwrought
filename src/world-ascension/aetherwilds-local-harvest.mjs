@@ -4,7 +4,8 @@ import { DIMENSION } from '../aetherwilds/provider.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { FULL_CUBE, raycastShapes } from '../voxel-shape-interactions.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
-import { WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR, WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR }
+  from '../environment-ground.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 
 const source = 'aetherwilds:natural-harvest';
@@ -34,11 +35,16 @@ const miningSites = new Map([
 ]);
 
 const surveyedDreamwood = '264:24:1224';
+const surveyedVerdantStone = '24:41:1058';
 
 export function aetherwildsMiningFamily(seed, cell, generator) {
   const key = cellKey(cell);
-  if (generator === WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR && seed === SURVEYED_AETHERWILDS_GATEWAY_SEED &&
-      key === surveyedDreamwood) return miningFamilies.get('verdant-timber');
+  if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED) {
+    const withStone = generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
+    if ((withStone || generator === WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR) && key === surveyedDreamwood)
+      return miningFamilies.get('verdant-timber');
+    if (withStone && key === surveyedVerdantStone) return miningFamilies.get('verdant-stone');
+  }
   return miningFamilies.get(miningSites.get(seed)?.get(key));
 }
 

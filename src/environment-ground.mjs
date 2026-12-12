@@ -74,8 +74,9 @@ export const WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR='mythwrought-world-a
 export const WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR='mythwrought-world-ascension-v64';
 export const WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR='mythwrought-world-ascension-v65';
 export const WORLD_ASCENSION_LATTICE_SOUND_GENERATOR='mythwrought-world-ascension-v66';
+export const WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR='mythwrought-world-ascension-v67';
 export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR;
+  generator===WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
 export const isSurveyedAetherwildsGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR||
   usesSurveyedAetherwildsWildlife(generator);
 export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||

@@ -3,15 +3,16 @@ import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
+const withStone=process.argv.includes('--verdant-stone');
 const withDreamwood=process.argv.includes('--dreamwood');
 const withWildlife=withDreamwood||process.argv.includes('--wildlife');
-const generator=withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+const generator=withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
 const gliderHome=[315.5,31,1224.5];
 const readGlider=()=>page.evaluate(()=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsWildlife??'{}').meadowGlider);
 const waitForGlider=()=>wait(home=>{
@@ -34,8 +35,9 @@ const readReceipt=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,r
   const open=indexedDB.open(dbName);
   open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{
-    const db=open.result,tx=db.transaction(store);
-    const request=tx.objectStore(store).get(key);
+    const db=open.result;
+    if(!db.objectStoreNames.contains(store)){db.close();resolve(null);return;}
+    const tx=db.transaction(store),request=tx.objectStore(store).get(key);
     tx.oncomplete=()=>{db.close();resolve(request.result);};
     tx.onabort=()=>{db.close();reject(tx.error);};
   };
@@ -100,6 +102,49 @@ async function collectDreamwood(){
   return {resource:dreamwood,receipt};
 }
 
+
+async function sampleVerdantStone({ready}){
+  const deposit={cell:[24,41,1058],material:'aw:verdant-stone',resource:'verdant-stone',item:'verdant-stone'};
+  const purePose=[24,40,1056],label='Verdant Stone · Mine';
+  const aim=()=>page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),deposit.cell);
+  await page.evaluate(point=>window.__mythwroughtTest.teleportCave(...point),purePose);
+  await wait(()=>window.__mythwroughtTest.m5ObservedPose().onGround);
+  await aim();
+  await wait(text=>document.querySelector('#targetInfo').textContent===text,label);
+  const before=JSON.parse(await readReceipt());
+  await page.locator('#dig').tap();
+  await status('Mined Verdant Stone');
+  const mined=JSON.parse(await readReceipt()),state=JSON.parse(mined.state);
+  assert.equal(mined.revision,before.revision+1);
+  assert.deepEqual(mined.receipts.slice(0,before.revision),before.receipts);
+  assert.deepEqual(state.minedResources,[deposit]);
+  assert.equal(state.inventory[deposit.item],1);
+  const receipt=mined.receipts.at(-1);
+  assert.deepEqual(JSON.parse(receipt.outcome),{...deposit,quantity:1});
+
+  await menu();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await status('Aetherwilds position saved');
+  const saved=await readReceipt();
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await ready();
+  await status('Restored your Aetherwilds position');
+  await aim();
+  await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+    physicalRegionAt(...deposit.cell).key);
+  await page.evaluate(()=>new Promise(resolve=>{
+    let frames=0;
+    const settled=()=>++frames===12?resolve():requestAnimationFrame(settled);
+    requestAnimationFrame(settled);
+  }));
+  assert.notEqual(await page.locator('#targetInfo').textContent(),label);
+  await page.locator('#dig').tap();
+  assert.equal(await readReceipt(),saved);
+  report.verdantStone={deposit,stagedCaveStance:purePose,receipt,exactOfflineDepletion:true};
+  console.log('Mined the original exposed Verdant Stone, and reopened the exhausted cell offline');
+}
 async function expedition(){
   report.stage='mine the original recipe materials';
   const ore=[
@@ -157,6 +202,11 @@ async function expedition(){
   const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
   assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
   assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
+  if(withStone){
+    report.stage='mine and recover the surveyed Verdant Stone';
+    await sampleVerdantStone({ready});
+    return;
+  }
   if(withWildlife){
     report.stage='observe the resident Meadow Glider at its original generated habitat';
     await waitForGlider();
@@ -231,7 +281,7 @@ try{
     localStorage.setItem(key,save);
   },historical);
   const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
-  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
+  await page.goto(origin+'?alpha-preview&aetherwilds-qualification='+(withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed'));
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
   await page.locator('#seedInput').fill(String(seed));
@@ -244,8 +294,16 @@ try{
   await approach();
   const pedestal=page.getByRole('button',{name:'Claim Aetherheart',exact:true});
   await pedestal.tap({timeout:90000});
-  await wait(()=>document.querySelector('#status').textContent==='Collected Aetherheart');
-  const saved=await readReceipt(),record=JSON.parse(saved);
+  report.stage='verify the original gateway relic receipt';
+  let saved;
+  const deadline=Date.now()+90000;
+  while(Date.now()<deadline){
+    saved=await readReceipt();
+    if(saved)break;
+    await new Promise(resolve=>setTimeout(resolve,125));
+  }
+  assert.ok(saved,'The original relic receipt did not commit');
+  const record=JSON.parse(saved);
   assert.equal(record.revision,1);
   assert.equal(record.receipts[0].claim,'aw:gateway:v2:-757:96:-28:155');
   assert.deepEqual(JSON.parse(record.state).inventory,{aetherheart:1});
@@ -257,7 +315,7 @@ try{
   await page.getByRole('button',{name:/^(Claim Aetherheart|Inspect pedestal)$/}).tap({timeout:90000});
   await wait(()=>document.querySelector('#status').textContent==='Aetherheart already collected');
   assert.equal(await readReceipt(),saved);
-  if(withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];

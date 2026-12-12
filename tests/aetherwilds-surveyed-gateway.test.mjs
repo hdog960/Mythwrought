@@ -3,7 +3,8 @@ import test from 'node:test';
 import {traverseRetainedDescent} from '../src/living-underworld/retained-switchback-descent-route.mjs';
 import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connectors.mjs';
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
-import {WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
+import {WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
@@ -160,6 +161,28 @@ test('surveyed Dreamwood is reachable and harvests only the original resident tr
   assert.equal(world.get(...cell),BLOCK.AIR);
   assert.equal(observe(),null);
   assert.deepEqual(terrain.applyHarvest([], [record]),{foliage:[],solid:[]});
+  const reopened=createAetherwildsArrival(seed,{generator});
+  reopened.applyHarvest([], [record]);
+  assert.equal(reopened.world.get(...cell),BLOCK.AIR);
+});
+
+test('surveyed Verdant Stone preserves the earlier Dreamwood and admits only the original cave deposit',()=>{
+  const seed=-757,generator=WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR;
+  const terrain=createAetherwildsArrival(seed,{generator});
+  const cell=[24,41,1058],media='aw:verdant-stone';
+  const player={x:24.5,feet:40,z:1056.5,onGround:true};
+  const eye=[player.x,player.feet+1.55,player.z];
+  const direction=cell.map((coordinate,index)=>coordinate+.5-eye[index]),length=Math.hypot(...direction);
+  const record={cell,material:media,resource:'verdant-stone',item:'verdant-stone'};
+  const observe=(resident=()=>true)=>observeAetherwildsHarvest(terrain,player,eye,direction.map(n=>n/length),resident);
+  assert.equal(aetherwildsMiningFamily(seed,cell,WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR),undefined);
+  assert.equal(aetherwildsMiningFamily(seed,[24,42,1058],generator),undefined);
+  assert.equal(aetherwildsMiningFamily(seed,[264,24,1224],generator).id,'verdant-timber');
+  assert.equal(observe(()=>false),null);
+  assert.deepEqual(observe(),{...record,revision:0});
+  assert.ok(terrain.applyHarvest([], [record]).solid.length>0);
+  assert.equal(observe(),null);
+  assert.equal(terrain.world.get(...cell),BLOCK.AIR);
   const reopened=createAetherwildsArrival(seed,{generator});
   reopened.applyHarvest([], [record]);
   assert.equal(reopened.world.get(...cell),BLOCK.AIR);
