@@ -1,0 +1,232 @@
+{
+  "release": "20261212-frontier-updraft-map-rc1",
+  "chromium": "159.0.8154.58",
+  "site": "civ:surface-v1:-1247:-4:4",
+  "seed": -1247,
+  "generator": "mythwrought-world-ascension-v55",
+  "placementSha256": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344",
+  "placementReceiptRevision": 1,
+  "entrances": [],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 1122,
+    "walk": {
+      "from": [
+        -2647,
+        12,
+        3563
+      ],
+      "to": [
+        -2646,
+        12,
+        3563
+      ]
+    }
+  },
+  "cinnabarQuest": {
+    "receipts": [
+      {
+        "revision": 1,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:quest:accept",
+          "attemptId": "discovery:quest:cinnabar-town",
+          "sourceRevision": "1",
+          "evidence": "{\"id\":\"settlement--1247--4-4\",\"label\":\"Cinnabar Town\",\"sourceRevision\":1,\"point\":[-2705,15,3505],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}",
+          "expectedRevision": 0
+        },
+        "claim": "discovery:quest:cinnabar-town",
+        "outcome": "{\"kind\":\"adventure:quest:accept\",\"questId\":\"discovery:quest:cinnabar-town\",\"townId\":\"settlement--1247--4-4\"}"
+      },
+      {
+        "revision": 2,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:cinnabar:market",
+          "attemptId": "cinnabar-market--1247--4-4",
+          "sourceRevision": "2",
+          "evidence": "{\"id\":\"cinnabar-market--1247--4-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-2695,15,3495],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}",
+          "expectedRevision": 1
+        },
+        "claim": "cinnabar-market--1247--4-4",
+        "outcome": "{\"id\":\"cinnabar-market--1247--4-4\",\"label\":\"Cinnabar Split Yard Exchange\",\"sourceRevision\":2,\"point\":[-2695,15,3495],\"digest\":\"6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344\"}"
+      },
+      {
+        "revision": 3,
+        "request": {
+          "actorId": "civ-builder",
+          "source": "adventure:quest:complete",
+          "attemptId": "discovery:quest:cinnabar-town:complete",
+          "sourceRevision": "2",
+          "evidence": "{\"questId\":\"discovery:quest:cinnabar-town\",\"definitionVersion\":1,\"attempt\":1,\"scope\":{\"worldId\":\"world:-1247\",\"profileId\":\"mythwrought-world-ascension-v55\",\"generation\":\"civ-adventure:settlement--1247--4-4\",\"actorId\":\"civ-builder\"},\"objectiveCounts\":{\"discovery:objective:find-cinnabar-market\":1}}",
+          "expectedRevision": 2
+        },
+        "claim": "discovery:quest:cinnabar-town:complete",
+        "outcome": "{\"kind\":\"adventure:quest:complete\",\"questId\":\"discovery:quest:cinnabar-town\",\"marketId\":\"cinnabar-market--1247--4-4\"}"
+      }
+    ],
+    "townMarker": {
+      "id": "settlement--1247--4-4",
+      "label": "Cinnabar Town",
+      "kind": "institution",
+      "x": -2704.5,
+      "y": 15,
+      "z": 3505.5
+    },
+    "marketMarker": {
+      "id": "cinnabar-market--1247--4-4",
+      "label": "Cinnabar Split Yard Exchange",
+      "kind": "institution",
+      "x": -2694.5,
+      "y": 15,
+      "z": 3495.5
+    },
+    "trackUsesObservedPlaces": true,
+    "exactColdQuest": true,
+    "exactColdMap": true,
+    "originalPlacementReceipt": true
+  },
+  "nativeTown": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "nativeTownCaptures": [],
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r2:jeweler:desert:medium:04",
+        "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+        "origin": [
+          -2660,
+          14,
+          3526
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:bathhouse:desert:medium:001",
+        "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+        "origin": [
+          -2649,
+          12,
+          3566
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:greenhouse:desert:medium:001",
+        "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+        "origin": [
+          -2697,
+          11,
+          3539
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r2:market-square:desert:medium:04",
+        "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+        "origin": [
+          -2714,
+          13,
+          3480
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r1:tavern:desert:medium:001",
+        "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+        "origin": [
+          -2625,
+          10,
+          3575
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:desert:small:016",
+        "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+        "origin": [
+          -2658,
+          11,
+          3375
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r2:temple:desert:medium:05",
+        "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+        "origin": [
+          -2715,
+          11,
+          3348
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r2:butcher:desert:large:03",
+        "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+        "origin": [
+          -2570,
+          13,
+          3529
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:018",
+        "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+        "origin": [
+          -2706,
+          11,
+          3394
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:farm-barn:desert:medium:001",
+        "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+        "origin": [
+          -2627,
+          11,
+          3355
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:014",
+        "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+        "origin": [
+          -2697,
+          10,
+          3667
+        ],
+        "turns": 0
+      },
+      {
+        "canonicalId": "r1:house:desert:medium:011",
+        "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+        "origin": [
+          -2484,
+          14,
+          3556
+        ],
+        "turns": 2
+      },
+      {
+        "canonicalId": "r2:bookshop:desert:medium:04",
+        "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+        "origin": [
+          -2654,
+          13,
+          3682
+        ],
+        "turns": 1
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}

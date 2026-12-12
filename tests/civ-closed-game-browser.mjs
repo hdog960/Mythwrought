@@ -454,7 +454,7 @@ const surveyedTownIdentity = process.argv.includes('--surveyed-town-identity');
 assert.ok(!surveyedTownIdentity || placementIdentities && surveyedVillage?.layout === 'natural-town-paved' && !surveyedCinnabar,
   'Town identity discovery requires a fresh typed paved town without prior market observations');
 const surveyedCinnabarQuest = process.argv.includes('--surveyed-cinnabar-quest');
-assert.ok(!surveyedCinnabarQuest || placementIdentities && surveyedVillage?.layout === 'natural-town-paved' &&
+assert.ok(!surveyedCinnabarQuest || placementIdentities && (surveyedNativeTown || surveyedVillage?.layout === 'natural-town-paved') &&
   !surveyedTownIdentity && !surveyedCinnabar, 'Cinnabar quest replay requires a fresh typed paved town');
 const generatedCitySave = process.argv.includes('--generated-city-save');
 const generatedCityReceipts = generatedCitySave || process.argv.includes('--generated-city-receipts');
@@ -2540,6 +2540,15 @@ try {
     const { readCinnabarMarket, readCinnabarWorkday } = await import('../src/civilization/cinnabar-citizen.mjs');
     const { readCinnabarQuestStart } = await import('../src/age-of-integration/private-cinnabar-quest.mjs');
     const workday = readCinnabarWorkday(receipt);
+    assert.ok(workday);
+    if (surveyedNativeTown) {
+      assert.equal(readCinnabarWorkday({ ...receipt, claim: receipt.claim + ':foreign' }), null);
+      assert.equal(readCinnabarWorkday({ ...receipt, revision: receipt.revision + 1 }), null);
+      const outcome = JSON.parse(receipt.outcome);
+      const placements = outcome.placements.map(plot => plot.canonicalId === workday.plot.canonicalId ?
+        { ...plot, sourceVersion: '0'.repeat(64) } : plot);
+      assert.equal(readCinnabarWorkday({ ...receipt, outcome: JSON.stringify({ ...outcome, placements }) }), null);
+    }
     const start = readCinnabarQuestStart(workday), market = readCinnabarMarket(workday);
     assert.ok(start);
     const { landmark: arrival, id: cinnabarQuestId, name: cinnabarQuestName } = start;
@@ -2593,6 +2602,7 @@ try {
     assert.deepEqual(await readCivicLandmark(reopened, arrival.id), [arrivalMarker]);
     assert.deepEqual(await readCivicLandmark(reopened, market.id), [marketMarker]);
     assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
+    await journal(reopened).getByRole('button', { name: 'Close', exact: true }).tap();
     return { reopened, quest: { receipts: recorded.receipts,
       ...(start.arrivalField === 'townId' ? { townMarker: arrivalMarker } : { arrivalMarker }),
       marketMarker, trackUsesObservedPlaces: true,

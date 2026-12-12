@@ -1,4 +1,4 @@
-import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR } from '../environment-ground.mjs';
+import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
@@ -30,9 +30,17 @@ export function readCinnabarWorkday(receipt) {
     building.canonicalId === market && building.sourceVersion === sourceVersion);
   if (!plot) return null;
   const { site, seed, generator, digest } = JSON.parse(reference);
-  if (generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR ||
+  const nativeTown = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && !city;
+  if ((!nativeTown && generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR) ||
       !/^civ:surface-v1:-?\d+:-?\d+:-?\d+$/.test(site) || !site.startsWith('civ:surface-v1:' + seed + ':')) return null;
   const scope = { site, seed, generator };
+  if (nativeTown) {
+    const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
+    if (placements.length < 12 || receipt.claim !== site || receipt.request.attemptId !== site ||
+        receipt.request.expectedRevision !== 0 || receipt.revision !== 1 || seed !== siteSeed || seed !== (seed | 0) ||
+        Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 || site !== 'civ:surface-v1:' + [seed, rx, rz].join(':') ||
+        settlementClassAtRegion(seed, rx, rz) !== 'town' || reference !== villagePlacementReceiptReference(scope, digest)) return null;
+  }
   if (city) {
     const [siteSeed, rx, rz] = site.split(':').slice(2).map(Number);
     const extension = 'duneclasp-trade-district';
