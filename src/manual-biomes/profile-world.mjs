@@ -38,6 +38,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
   WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,
@@ -78,7 +79,7 @@ import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
 import {createVeilreachSource} from '../veilreach/source.mjs';
 import {openCelestialFrontierSource} from '../veilreach-expansion/source.mjs';
 import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/surveyed-source.mjs';
-import {openMountedGleamstepLensSource,openNeedlewatchRelaySource} from '../veilreach-expansion/needlewatch-source.mjs';
+import {openMountedGleamstepLensSource,openMountedNeedlewalkVaultSource,openNeedlewatchRelaySource} from '../veilreach-expansion/needlewatch-source.mjs';
 import {planFrontierSpillway} from '../veilreach-expansion/frontier-watercourses.mjs';
 import {openFrontierArchipelago} from '../veilreach-expansion/frontier-archipelago.mjs';
 import {mountFrontierCavern} from '../veilreach-expansion/frontier-caverns.mjs';
@@ -186,6 +187,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
   WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,
@@ -460,7 +462,8 @@ export class FourRegionWorld extends VoxelWorld{
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
         const archipelago=harbors?'twin-harbors':obsidian?'obsidian-steps':windfold?'windfold-chain':lattice?'lattice-sound':cloudwell?'cloudwell-ring':null;
         const lens=archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
-        const relay=lens||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
+        const vault=identity.generator===WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR;
+        const relay=vault||lens||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
         const needlewalk=relay||identity.generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
         const lanterncaps=identity.generator===WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR;
         const windcutHollow=lanterncaps||needlewalk||identity.generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;
@@ -470,6 +473,10 @@ export class FourRegionWorld extends VoxelWorld{
         this.#upperSource=relay?openNeedlewatchRelaySource(surveyed):lanterncaps?
           mountWindcutLanterncaps(surveyed,(x,y,z)=>this.get(x,y,z)):surveyed;
         if(!this.#upperSource)throw new MissingSurveyedFrontierError();
+        if(vault){
+          this.#upperSource=openMountedNeedlewalkVaultSource(this.#upperSource);
+          if(!this.#upperSource)throw new MissingSurveyedFrontierError();
+        }
         if(lens){
           this.#upperSource=openMountedGleamstepLensSource(this.#upperSource);
           if(!this.#upperSource)throw new MissingSurveyedFrontierError();
@@ -908,6 +915,7 @@ export class FourRegionWorld extends VoxelWorld{
   get celestialFrontierRavine(){return this.#upperSource?.ravine;}
   get celestialFrontierNeedlewalk(){return this.#upperSource?.needlewalk;}
   get celestialFrontierNeedlewatchRelay(){return this.#upperSource?.relay;}
+  get celestialFrontierNeedlewalkVault(){return this.#upperSource?.vault;}
   get celestialFrontierLens(){return this.#upperSource?.lens;}
   get celestialFrontierArchipelago(){return this.#upperSource?.archipelago;}
   get celestialFrontierCavern(){return this.#upperSource?.cavern;}

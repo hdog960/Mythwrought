@@ -10,6 +10,7 @@ import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR} from '../src/environment-ground.mjs';
@@ -41,7 +42,9 @@ const archipelago=obsidian||cloudwell||lattice||cavern||archipelagoArg!==undefin
 const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
 const lens=lensArg!==undefined;
 const relayArg=process.argv.find(argument=>argument.startsWith('--needlewatch-relay='));
-const relay=relayArg!==undefined;
+const vaultArg=process.argv.find(argument=>argument.startsWith('--needlewalk-vault='));
+const vault=vaultArg!==undefined;
+const relay=vault||relayArg!==undefined;
 const needlewalkArg=process.argv.find(argument=>argument.startsWith('--needlewalk='));
 const needlewalk=relay||needlewalkArg!==undefined;
 const hollowArg=process.argv.find(argument=>argument.startsWith('--hollow='));
@@ -54,7 +57,7 @@ const returnRoute=surveyed&&(crewCordage||surveyorLore||process.argv.includes('-
 const underCrown=surveyed&&(returnRoute||process.argv.includes('--under-crown'));
 const firstAscent=surveyed&&(underCrown||process.argv.includes('--first-ascent'));
 const hollow=hollowArg!==undefined;
-const seed=obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=vault?Number(vaultArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -62,13 +65,14 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=underCrown?WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=vault?WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR:underCrown?WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk,
-    relay:base.celestialFrontierNeedlewatchRelay,lens:base.celestialFrontierLens,archipelago:base.celestialFrontierArchipelago,
+    relay:base.celestialFrontierNeedlewatchRelay,vault:base.celestialFrontierNeedlewalkVault,
+    lens:base.celestialFrontierLens,archipelago:base.celestialFrontierArchipelago,
     cavern:base.celestialFrontierCavern,groundcover:base.celestialFrontierGroundcover,
     lanterncaps:base.celestialFrontierLanterncaps,world:base};
 })():createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
@@ -105,7 +109,7 @@ async function holdForwardTo({x,z,ux,uz,margin=.15}){
 const walk=async(axis,target,yaw)=>{
   const initial=await pose(),sign=Math.sign(target-initial[axis]);
   await turn(yaw);
-  if(archipelago||underCrown){
+  if(archipelago||underCrown||vault){
     const ended=await holdForwardTo({x:axis==='x'?target:initial.x,z:axis==='z'?target:initial.z,
       ux:axis==='x'?sign:0,uz:axis==='z'?sign:0});
     const ending=await pose();
@@ -133,7 +137,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -559,6 +563,7 @@ try{
     const label=relay?'Needlewatch Relay':needlewalk?'Needlewalk':'Windcut Hollow';
     const markerId=relay?'needlewatch-relay':needlewalk?'needlewalk':'windcut-hollow';
     const marker=page.locator('#navLandmarkList option[value="'+markerId+'"]');
+    const vaultMarker=page.locator('#navLandmarkList option[value="needlewalk-survey-vault"]');
     await page.evaluate(({vent,lower})=>{
       window.__mythwroughtTest.teleportCave(Math.floor(vent.x),lower,Math.floor(vent.z),
         {offsetZ:vent.z-Math.floor(vent.z)});
@@ -592,6 +597,38 @@ try{
         await walk('x',spur.x+.5,Math.PI/2);
         console.log('Reached the original Needlewatch sighting line and returned to the aerie');
       }
+      if(vault){
+        const plan=source.vault;
+        report.stage='descend the original stairs to the Survey Vault vestibule';
+        const [x,y,z]=plan.landmark.point;
+        await walk('z',z+.6,0);
+        await wait(y=>{
+          const p=window.__mythwroughtTest.m5ObservedPose();
+          return p.onGround&&Math.abs(p.feet-y)<.035;
+        },y);
+        report.vault={id:plan.id,rooms:plan.rooms.map(room=>room.id),vestibule:await pose()};
+        const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+        await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
+        await page.locator('#miniMapButton').click();
+        assert.equal(await vaultMarker.textContent({timeout:10000}),'Needlewalk Survey Vault');
+        await page.locator('#closeExploration').click();
+        const panel=plan.hiddenDoor.map((coordinate,axis)=>coordinate+(axis===1?1:0));
+        await walk('x',panel[0]+.45,-Math.PI/2);
+        await walk('z',panel[2]-1.2,0);
+        await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),panel);
+        await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),panel);
+        const sealed=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),plan.hiddenPanel);
+        assert.ok(sealed.every(id=>id!==0));
+        await page.locator('#dig').tap();
+        await wait(()=>document.querySelector('#status')?.textContent.includes('stone panel is sealed'));
+        assert.deepEqual(await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),plan.hiddenPanel),sealed);
+        report.vault.protectedCells=sealed.length;
+        await walk('z',z+.45,Math.PI);
+        await walk('x',x+.55,Math.PI/2);
+        await walk('z',spur.z+.45,Math.PI);
+        await wait(feet=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-feet)<.035,spur.floor+1);
+        report.vault.returned=await pose();
+      }
       assert.ok(report.aerie.onGround&&Math.abs(report.aerie.feet-gate.floor-1)<.035);
       await page.locator('#miniMapButton').click();
       assert.equal(await marker.textContent({timeout:10000}),label);
@@ -613,8 +650,14 @@ try{
       await walk('z',gate.z+6.35,0);
       await walk('x',gate.x+.63,-Math.PI/2);
     }
-    await walk('z',vent.z+.16,Math.PI);
-    await page.keyboard.press('Space');
+    if(vault){
+      await walk('z',vent.z+.1,Math.PI);
+      await turn(Math.PI);
+      await page.keyboard.press('Space');
+    }else{
+      await walk('z',vent.z+.16,Math.PI);
+      await page.keyboard.press('Space');
+    }
     await wait(target=>{
       const p=window.__mythwroughtTest.m5ObservedPose();
       return p.onGround&&Math.abs(p.feet-target)<.03;
@@ -629,6 +672,7 @@ try{
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
     await page.locator('#miniMapButton').click();
     assert.equal(await marker.textContent({timeout:10000}),label);
+    if(vault)assert.equal(await vaultMarker.textContent({timeout:10000}),'Needlewalk Survey Vault');
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.offline=true;

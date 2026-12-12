@@ -643,3 +643,11 @@ The fresh surveyed v83 Aetherwilds profile admits the original Shadow trial. A 2
 ## v581 Temperate Town clinic and Athenaeum workdays
 
 The original Garden-Court clinician and Twin-Wing Athenaeum librarian use the commissioned Temperate Town and its reviewed fixtures. The two original grounded service stances admitted their staffed visits and refused the adjoining cells. Installed Survival saved and recovered both workdays, all nineteen original residents, and the exact fourteen-building town receipts offline. The clinician replay establishes staffed access. The healing transaction remains open. [Native library commute](evidence/2026-12-12/v581-temperate-library-native.json) · [Independent clinic source](evidence/2026-12-12/v581-temperate-clinic-source-replay.json) · [Installed services replay](evidence/2026-12-12/v581-temperate-town-services-browser.json)
+
+## v587 Needlewalk Survey Vault and Eastern Saffroncup publican
+
+The fresh v84 profile mounts the original six-room Needlewalk Survey Vault beneath the original span. The vestibule added its grounded map marker, the existing mining control refused the nine concealed-panel cells, and the native stairs returned the player to the aerie. Installed Survival recovered the Relay and Vault markers offline. Live trap damage, the Wind Register solution and relic settlement remain open. [Original geometry and witnesses](evidence/2026-12-12/v584-needlewalk-vault-native.json) · [Installed Vault replay](evidence/2026-12-12/v584-needlewalk-vault-browser.json)
+
+The original Eastern Saffroncup publican now leaves the east bedroom for the original ledger across all 182 commute positions. Installed Survival observed departure and the staffed ledger, rejected access from the adjoining cell, and recovered the same grounded working position offline alongside all eleven residents, the original sixteen buildings and Cinnabar’s quest receipts. [Original native commute and ledger](evidence/2026-12-12/v587-eastern-saffroncup-native.json) · [Installed Eastern workday](evidence/2026-12-12/v587-eastern-saffroncup-browser.json)
+
+The publication uses Git-normalized LF line endings for ten cached source files. All 1,116 cache entries match the browser candidate after that normalization. [Cache comparison](evidence/2026-12-12/v587-cache-publication-comparison.json)

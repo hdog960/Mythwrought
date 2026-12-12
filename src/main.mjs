@@ -5,6 +5,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
+  WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,
   WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
   WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR,
@@ -233,6 +234,7 @@ function newWorldGeneratorFor(seed){
   if(frontier==='hollow-lanterncap')return WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR;
   if(frontier==='needlewalk')return WORLD_ASCENSION_NEEDLEWALK_GENERATOR;
   if(frontier==='needlewatch-relay')return WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
+  if(frontier==='needlewalk-vault')return WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR;
   if(frontier==='gleamstep-lens')return WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
   if(frontier==='windfold-archipelago')return WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR;
   if(frontier==='windfold-cavern')return WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR;
@@ -4031,6 +4033,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const physicalState=inspectBlockTarget(world,eye(),facing(),selected,player,
       isPack3BlockId(selected)?pack3Yaw:selectedRotation);
+    if(world.base?.celestialFrontierNeedlewalkVault?.protectsCell(mode==='mine'?physicalState.hit:physicalState.adjacent)){
+      message('The Survey Vault’s concealed stone panel is sealed.');
+      return;
+    }
     if(mode==='mine'&&physicalState.block===GLEAMSTEP_RUSH_ID&&alphaPreview&&!g2CreativeEnabled){
       const collecting=frontierHarvest?.start(Math.floor(performance.now()));
       message(collecting?'Gathering Gleamstep rush…':'Stand within reach of an uncut Gleamstep rush');
@@ -7017,6 +7023,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockSaffrongateTeacher(){
         const teacher=stockSettlement?.citizens?.find(owner=>owner.id==='citizen:saffrongate-school:32231:teacher');
         return teacher?mobSession?.citizenStatus?.(teacher.id)??null:null;
+      },
+      stockEasternTownPublican(){
+        const citizen=stockSettlement?.readEasternTownPublican?.();
+        return citizen?{citizen,access:stockSettlement.observe()}:null;
       },
       stockEasternDesertTownResidents(){
         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:2:3:'))

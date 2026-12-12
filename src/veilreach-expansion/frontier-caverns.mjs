@@ -180,6 +180,6 @@ export function observeFrontierCavern(source,world,player,isResident){
 }
 
 export function observeMountedFrontierCavern(world,player,isResident){
-  const base=world.base??world,cavern=base.celestialFrontierCavern;
+  const base=world.base??world,cavern=base.celestialFrontierCavern??base.celestialFrontierNeedlewalkVault;
   return cavern?observeFrontierCavern({cavern,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)},world,player,isResident):null;
 }

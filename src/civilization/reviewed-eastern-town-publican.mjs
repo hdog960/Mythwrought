@@ -1,0 +1,80 @@
+import { review } from '../../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs';
+import { easternDesertTownHomes as townHomes } from '../../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs';
+import { tavernWorkday as tavern } from '../../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs';
+import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { createWorldQuery } from '../mobs/world-query.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
+import { observeGroundedService } from './grounded-service-visit.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { openReviewedSettlementResidents } from './reviewed-settlement-residents.mjs';
+
+const label = 'Saffroncup Shade Tavern';
+const workplace = tavern.residentId + ':saffroncup-ledger';
+const serving = 'staff-tavern-ledger';
+const samePoint = (a, b) => a.every((value, axis) => value === b[axis]);
+const shifts = [tavern.route.slice(1), tavern.route.slice(0, -1).reverse()];
+const { species } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
+
+export async function openReviewedEasternTownPublican({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent }, receipts) {
+  const world = getWorld();
+  const { scope, placementSha256, pavedStageSha256 } = review;
+  if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
+  const placementReference = villagePlacementReceiptReference(scope, placementSha256);
+  const pavingReference = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
+  const { placement, paving } = receipts;
+  const plot = readVillageCohortPlacements(placementReference, placement?.outcome)?.find(row => row.canonicalId === tavern.tavern.canonicalId);
+  const nativeTavern = placement?.revision === 1 && placement.request?.evidence === placementReference &&
+    paving?.revision === 2 && paving.request?.evidence === pavingReference && paving.outcome === pavingReference &&
+    plot?.sourceVersion === tavern.tavern.sourceVersion && plot.turns === tavern.tavern.turns && samePoint(plot.origin, tavern.tavern.origin);
+  const current = () => getWorld() === world && isCurrent();
+  const currentLedger = () => {
+    if (!current()) return false;
+    const cell = world.pack5Layer?.cell(tavern.ledger.anchor);
+    return cell?.symbolicId === tavern.ledger.symbolicId && cell.variant === tavern.ledger.variant &&
+      cell.rotation === tavern.ledger.rotation && samePoint(cell.anchor, tavern.ledger.anchor);
+  };
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  const revision = createMobSourceRevision(world);
+  let checkedRevision, clear = false;
+  function routeClear() {
+    if (!currentLedger()) return false;
+    const next = revision();
+    if (next !== checkedRevision) {
+      clear = tavern.route.every(point => query.volume(point, species.body) === 'clear' && query.grounded(point, species.body));
+      checkedRevision = next;
+    }
+    return clear;
+  }
+  const publicFloor = () => observeGroundedService({ getWorld, readPlayer, isCurrent: currentLedger,
+    point: tavern.standing, floor: BLOCK.STONE,
+    source: { id: 'saffroncup-shade-tavern--1247-2-3', label, sourceVersion: tavern.tavern.sourceVersion } })?.read() ?? null;
+  const workday = {
+    workplace, registryGeneration: workplace, displayName: 'Saffroncup Publican', shifts,
+    intents: { travel: ['walk-to-tavern-ledger', 'return-to-bedside'], rest: [serving, 'rest-at-bedside'] },
+    assignment: { occupation: 'innkeeper', counter: tavern.counter },
+    stepHeight: tavern.stepHeight, trackCycles: true, continueUnloaded: true, startUnloaded: false, workplaceSeconds: 60,
+    participates: routeClear,
+    canStartAtWorkplace: point => point?.length === 3 && Math.floor(point[0]) === tavern.standing[0] &&
+      Math.abs(point[1] - tavern.standing[1]) <= .025 && Math.floor(point[2]) === tavern.standing[2] &&
+      routeClear() && Boolean(publicFloor()),
+  };
+  const citizens = await openReviewedSettlementResidents({ getWorld, indexedDB, storage, isCurrent: current }, receipts,
+    { review, homes: townHomes, displayName: 'Eastern Desert Town Resident',
+      workday: id => nativeTavern && id === tavern.residentId ? workday : null });
+  if (!current() || !citizens.length) return null;
+
+  function readPublican() {
+    return nativeTavern && routeClear() ? readCitizen(tavern.residentId) : null;
+  }
+  function observe() {
+    const citizen = readPublican(), actor = citizen?.actor;
+    if (citizen?.placementRevision !== 1 || citizen.registrationRevision !== 1 || citizen.intent !== serving ||
+        actor?.grounded !== true || !['active', 'idle'].includes(actor.state)) return null;
+    const [x, y, z] = actor.position;
+    const [cx, cy, cz] = tavern.counter;
+    return Math.abs(y - cy) <= .025 && Math.hypot(x - cx, z - cz) <= .2 ? publicFloor() : null;
+  }
+  return { citizens, readPublican, observe };
+}

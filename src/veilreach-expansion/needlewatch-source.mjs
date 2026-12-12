@@ -3,11 +3,14 @@ import {UPPER_SECTION_COUNT,runtimeSectionBounds,runtimeSectionForY} from '../wo
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {observeGleamstepLens,planGleamstepLens} from './gleamstep-lens.mjs';
 import {planNeedlewatchRelay} from './needlewatch-relay.mjs';
+import {planNeedlewalkVault} from './needlewalk-vault.mjs';
 
 const relayGenerator='mythwrought-upper-veilreach-frontier-needlewatch-relay-v1';
 const relayVersion='celestial-frontier-needlewatch-relay-v1';
 const lensGenerator='mythwrought-upper-veilreach-frontier-gleamstep-lens-v1';
 const lensVersion='celestial-frontier-gleamstep-lens-v1';
+const vaultGenerator='mythwrought-upper-veilreach-frontier-needlewalk-survey-vault-v1';
+export const NEEDLEWALK_VAULT_SOURCE_VERSION='celestial-frontier-needlewalk-survey-vault-v1';
 
 function openFrontierOverlay(terrain,generator,sourceVersion,changes,features){
   const cells=new Map(),touched=new Map(),carved=new Map(),masks=new Map();
@@ -79,6 +82,20 @@ export function openMountedGleamstepLensSource(terrain){
 export function observeMountedGleamstepLens(world,player,isResident){
   const base=world.base??world,lens=base.celestialFrontierLens;
   return lens?observeGleamstepLens({lens,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)},world,player,isResident):null;
+}
+
+export function openMountedNeedlewalkVaultSource(terrain){
+  const plan=planNeedlewalkVault(terrain);
+  if(!plan)return null;
+  const sealed=new Set(plan.hiddenPanel.map(cell=>worldKey(...cell)));
+  if(plan.hiddenPanel.some(cell=>terrain.get(...cell)===BLOCK.AIR))return null;
+  const {x,z,floor}=terrain.needlewalk,feet=floor-4;
+  const landmark=Object.freeze({id:'needlewalk-survey-vault',point:Object.freeze([x,feet,z+7]),roof:feet+4});
+  const vault=Object.freeze({...plan,landmark,
+    protectsCell:cell=>Boolean(cell&&sealed.has(worldKey(...cell)))});
+  const excavation=plan.air.filter(cell=>!vault.protectsCell(cell)).map(cell=>[...cell,BLOCK.AIR]);
+  return openFrontierOverlay(terrain,vaultGenerator,NEEDLEWALK_VAULT_SOURCE_VERSION,excavation,
+    {relay:terrain.relay,vault});
 }
 
 export function observeNeedlewatchRelay(world,player,isResident){

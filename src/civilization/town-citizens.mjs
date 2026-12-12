@@ -38,6 +38,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);
   const currentPorts = { ...ports, isCurrent: authority.current };
   const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
+  const easternTown = authority.receipts.scope.site === 'civ:surface-v1:-1247:2:3';
   const reviewedCity = world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const [desert, snow, readAnimalShelter, housing, school] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
@@ -46,8 +47,9 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR
       ? import('./desert-village-residents.mjs').then(({ openReviewedDesertVillageResidents }) =>
         openReviewedDesertVillageResidents(residentPorts, authority.receipts)).then(citizens => ({ citizens })).catch(() => null)
-      : authority.receipts.scope.site === 'civ:surface-v1:-1247:2:3'
-        ? openEasternDesertResidents(residentPorts, authority.receipts).then(citizens => ({ citizens })).catch(() => null)
+      : easternTown
+        ? import('./reviewed-eastern-town-publican.mjs').then(({ openReviewedEasternTownPublican }) =>
+          openReviewedEasternTownPublican(residentPorts, authority.receipts)).catch(() => null)
         : reviewedCity
         ? import('./duneflute-city-workday.mjs').then(({ openReviewedDesertCity }) =>
           openReviewedDesertCity(currentPorts, authority.receipts)).catch(() => null)
@@ -65,7 +67,8 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   if (!currentPorts.isCurrent()) return null;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
-    readDunefluteCityPublican:housing?.readPublican,
+    readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
+    readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
     get commerce() { return commerce?.commerce; },
     openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
@@ -107,16 +110,6 @@ async function openAlternateReviewedTownResidents(ports, seed, generator) {
     readTemperateTreatment: clinic?.readTreatment,
     temperateTownStaff: staff,
   };
-}
-
-async function openEasternDesertResidents(ports, receipts) {
-  const [{ review }, { easternDesertTownHomes }, { openReviewedSettlementResidents }] = await Promise.all([
-    import('../../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'),
-    import('../../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs'),
-    import('./reviewed-settlement-residents.mjs'),
-  ]);
-  return openReviewedSettlementResidents(ports, receipts,
-    { review, homes: easternDesertTownHomes, displayName: 'Eastern Desert Town Resident' });
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {

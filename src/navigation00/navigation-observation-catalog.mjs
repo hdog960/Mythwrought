@@ -9,6 +9,7 @@ const tile=t=>Array.isArray(t)&&t.length===4&&coord(t[0])&&coord(t[1])&&/^#[0-9a
 const landmarkTitles=Object.freeze({cave:'Observed natural cave passage',alpine:'Observed alpine rock',
  'underworld-lowest':'Lowest Underworld Landing'});
 const namedNaturalLandmarks=new Map([
+ ['needlewalk-survey-vault','Needlewalk Survey Vault'],
  ['windcut-gate','Windcut Gate'],['windcut-hollow','Windcut Hollow'],['needlewalk','Needlewalk'],['needlewatch-relay','Needlewatch Relay'],['gleamstep-ravine','Gleamstep Ravine'],['gleamstep-lens','Gleamstep Lens'],['windcut-updraft','Windcut Updraft'],
  ['lee-root-gallery','Lee-root Gallery'],['cloudwell-tube','Cloudwell Tube'],['steps-fault','Obsidian Steps Fault'],['harbors-underquay','Harbors Underquay'],['gleamstep-north-updraft','Gleamstep Updraft North'],['gleamstep-south-updraft','Gleamstep Updraft South'],['frontier-archipelago-updraft','Archipelago Updraft']
 ]);

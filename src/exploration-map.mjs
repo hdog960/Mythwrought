@@ -472,7 +472,8 @@ export function installExplorationMap({storage,getWorld,getPlayer,onOpen,canOpen
       const {id,point}=observation;
       if(catalog.visible().some(marker=>marker.id===id))return true;
       const [x,y,z]=point;
-      const cave=id==='windcut-hollow'||id==='gleamstep-lens'||id===world.base?.celestialFrontierCavern?.id;
+      const vault=id===world.base?.celestialFrontierNeedlewalkVault?.landmark.id;
+      const cave=vault||id==='windcut-hollow'||id==='gleamstep-lens'||id===world.base?.celestialFrontierCavern?.id;
       if(!map.admitCell(Math.floor(x/MAP_CELL_SIZE),Math.floor(z/MAP_CELL_SIZE))||
         !catalog.observeLandmark({id,kind:cave?'cave':'alpine',x:x+.5,y,z:z+.5},{witnessed:true}))return false;
       needsPaint=true;
