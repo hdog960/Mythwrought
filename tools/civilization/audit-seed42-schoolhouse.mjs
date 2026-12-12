@@ -12,7 +12,7 @@ import { pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { prepareOriginalDesertCivicHall, prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
+import { prepareOriginalCivicHall, prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntrance, replayVillageExtension } from './village-plot-replay.mjs';
 
@@ -60,7 +60,7 @@ assert.deepEqual(site, city.site);
 assert.ok(site?.id === scope.site && site.classification === 'city');
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
-const prepareInstitution = civic ? prepareOriginalDesertCivicHall : prepareOriginalInstitution;
+const prepareInstitution = civic ? prepareOriginalCivicHall : prepareOriginalInstitution;
 const institution = prepareInstitution(blueprint, meta.sourceVersion, createPlacementContract);
 const { materials, contract, overlay } = institution;
 const [width, , depth] = blueprint.bounds;

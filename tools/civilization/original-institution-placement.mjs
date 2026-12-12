@@ -11,9 +11,9 @@ export function prepareOriginalInstitution(blueprint, sourceVersion, createPlace
   return { entries, materials, contract: createPlacementContract(placement), overlay };
 }
 
-export function prepareOriginalDesertCivicHall(blueprint, sourceVersion, createPlacementContract) {
+export function prepareOriginalCivicHall(blueprint, sourceVersion, createPlacementContract) {
   assert.equal(blueprint.schema, 'mythwrought.building-pool.roadmap-4.v1');
-  assert.equal(blueprint.biome, 'desert');
+  assert.ok(['desert', 'temperate'].includes(blueprint.biome));
   assert.equal(blueprint.type, 'civic-hall');
   const entries = blueprint.openings.filter(row => row.kind === 'entrance');
   const [width, height, depth] = blueprint.bounds;
@@ -35,7 +35,7 @@ export function prepareOriginalDesertCivicHall(blueprint, sourceVersion, createP
   const contract = createPlacementContract({ canonicalId: blueprint.id, sourceVersion, dimensions: blueprint.bounds,
     orientations: [0, 1, 2, 3], foundations: foundation.map(({ at: [x, , z] }) => [x, z]),
     // The northward approach lies on the low-Z side of the original entrance.
-    entrances: [{ at: entries[0].at, facing: 'north', road: true }], surfaceKinds: ['desert'], setbacks: 1,
+    entrances: [{ at: entries[0].at, facing: 'north', road: true }], surfaceKinds: [blueprint.biome], setbacks: 1,
     maxFoundationDepth: 0, maxFoundationCells: 0, maxSurfaceRise: 0 });
   const overlay = {
     original: { id: blueprint.id, footprint: { width, height, depth }, walkable: blueprint.navigation.map(({ at }) => at),

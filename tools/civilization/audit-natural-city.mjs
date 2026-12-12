@@ -18,7 +18,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
 import { rankFoundationCenters } from './foundation-survey-centers.mjs';
-import { prepareOriginalInstitution } from './original-institution-placement.mjs';
+import { prepareOriginalCivicHall, prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
 
@@ -37,6 +37,7 @@ const sheetFlag = flags.find(flag => flag.startsWith('--candidate-sheet='));
 const housingFlag = flags.find(flag => flag.startsWith('--housing-target='));
 const scoutFlag = flags.find(flag => flag.startsWith('--scout-homes='));
 const supplementalHomesFlag = flags.find(flag => flag.startsWith('--supplemental-homes='));
+const civicHallFlag = flags.find(flag => flag.startsWith('--supplemental-civic-halls='));
 const scoutCentersFlag = flags.find(flag => flag.startsWith('--scout-centers='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
@@ -51,8 +52,10 @@ const sheetPath = sheetFlag?.slice('--candidate-sheet='.length);
 const housingTarget = housingFlag ? Number(housingFlag.slice('--housing-target='.length)) : 0;
 const scoutHomes = scoutFlag?.slice('--scout-homes='.length).split(',');
 const supplementalHomes = supplementalHomesFlag?.slice('--supplemental-homes='.length).split(',') ?? [];
+const civicHalls = new Set(civicHallFlag?.slice('--supplemental-civic-halls='.length).split(',') ?? []);
+const supplementalPlots = new Set([...supplementalHomes, ...civicHalls]);
 const scoutFoundationContacts = flags.includes('--scout-foundation-contacts');
-const contactResume = scoutFoundationContacts && Boolean(supplementalHomesFlag);
+const contactResume = scoutFoundationContacts && supplementalPlots.size > 0;
 const scoutCenters = scoutCentersFlag ? Number(scoutCentersFlag.slice('--scout-centers='.length)) : 8;
 const reserveHomes = flags.includes('--reserve-homes');
 const biome = biomeFlag?.slice('--biome='.length) ?? 'desert';
@@ -72,6 +75,8 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
     new Set(scoutHomes).size === scoutHomes.length && scoutHomes.every(id => /^r1:house:[a-z-]+:(small|medium|large):\d+$/.test(id))) &&
   (!supplementalHomesFlag || resumeFlag && new Set(supplementalHomes).size === supplementalHomes.length &&
     supplementalHomes.every(id => /^r1:house:[a-z-]+:(medium|large):\d+$/.test(id) && id.split(':')[2] === biome)) &&
+  (!civicHallFlag || resumeFlag && ['desert', 'temperate'].includes(biome) &&
+    [...civicHalls].every(id => /^r4:civic-hall:[a-z-]+:(medium|large):\d+$/.test(id) && id.split(':')[2] === biome)) &&
   (!scoutCentersFlag || scoutHomes && Number.isSafeInteger(scoutCenters) && scoutCenters >= 8 && scoutCenters <= 32) &&
   (!reserveHomes || scoutHomes) && (!scoutFoundationContacts || scoutHomes || contactResume) &&
   (!writeLease || sheetPath && stagePath) &&
@@ -79,18 +84,20 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   flags.length === new Set(flags).size &&
   flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes', '--scout-foundation-contacts'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag,
-      scoutCentersFlag, supplementalHomesFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes.');
+      scoutCentersFlag, supplementalHomesFlag, civicHallFlag].includes(flag)),
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search. Add --scout-foundation-contacts to rank original foundation contacts and reuse authenticated Snow fixture geometry where its exact source matches. Add --supplemental-homes=ID,ID with --resume-poses to offer additional original medium or large homes. Add --supplemental-civic-halls=ID,ID to offer original civic designs with fully level native footing.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited, eager, createBuildingCatalog, ledger, sources, readSourceBlob }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
-  { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution }] = await Promise.all([
+  { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution },
+  { validateBlueprint: validateCivicHall }] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'),
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
   load('src/building-pool/roadmap-4b/schema.mjs'),
+  load('src/building-pool/roadmap-4a/schema.mjs'),
 ]);
 const expectedSite = 'civ:surface-v1:' + [seed, regionX, regionZ].join(':');
 const { world, priorSave, predecessor } = priorPath ? await openPavedSettlementSource(priorPath,
@@ -193,6 +200,7 @@ for (const id of supplementalHomes) {
   assert.ok(inherited.get(id), 'Missing original supplemental house ' + id);
   extraHearths.add(id);
 }
+for (const id of civicHalls) assert.ok(inherited.get(id), 'Missing original civic hall ' + id);
 if (housingTarget && expanded && biome === 'desert' && classification === 'city') {
   extraHearths.add('r1:house:desert:large:015');
 }
@@ -218,7 +226,7 @@ if (biome !== 'desert') {
 const entries = new Map(), geometry = new Map(), expectedTradePositions = new Map(), sourceRefusals = [];
 const reusedFixtureSources = new Map();
 const candidates = inherited.query({ biome: site.biome }).filter(entry => extraHearths.has(entry.canonicalId) ||
-  institutions.has(entry.canonicalId) ||
+  institutions.has(entry.canonicalId) || civicHalls.has(entry.canonicalId) ||
   (adaptiveTownSearch || entry.size !== 'small') && categories.has(entry.category) &&
   (fixtures ? fixtures.has(entry.canonicalId) : entry.disposition === 'provisional'));
 
@@ -248,14 +256,16 @@ function unsupportedHearthMaterial(overlay) {
 for (const item of candidates) {
   const { canonicalId: id, sourceVersion: version } = item;
   if (poseFlag && !poses.has(id) || sheet && !technicalIds.has(id) || scoutHomes && !scoutHomes.includes(id)) continue;
-  if (institutions.has(id)) {
+  if (institutions.has(id) || civicHalls.has(id)) {
     const blueprint = boundedIds.has(id) ? await loadBounded({ ...eager.find(row => row.canonicalId === id), sourceSelection: 'bounded' }) :
       await inherited.inspectBlueprint(id, version);
     assert.equal(sha(JSON.stringify(blueprint)), version);
     assert.equal(await inherited.loadBlueprint(id, { settlement: classification, version }), null);
-    validateInstitution(blueprint);
-    const { contract: placement, overlay } = prepareOriginalInstitution(blueprint, version, createPlacementContract);
-    const missing = unsupportedHearthMaterial(overlay);
+    const civic = civicHalls.has(id);
+    (civic ? validateCivicHall : validateInstitution)(blueprint);
+    const prepare = civic ? prepareOriginalCivicHall : prepareOriginalInstitution;
+    const { contract: placement, overlay } = prepare(blueprint, version, createPlacementContract);
+    const missing = !civic && unsupportedHearthMaterial(overlay);
     if (missing) {
       sourceRefusals.push({ id, ...missing });
       continue;
@@ -483,13 +493,14 @@ function exactPlotOptions({ canonicalId: id, placement }) {
   const pose = poses?.get(id);
   const exactTurn = poseTurns.get(id);
   if (contactResume && !pose) {
-    if (!supplementalHomes.includes(id)) return { centers: [] };
+    if (!supplementalPlots.has(id)) return { centers: [] };
     const centers = rankFoundationCenters(world, site, placement, supplementBearing, {
       reach: Math.min(320, size / 2 - 16), separation: 32,
       isReserved: (x, z) => reservedDistrict(x, z) || reservations.some(covers => covers(x, z)),
     });
     supplementCenters[id] = centers;
-    return { centers, radius: 6, stride: 1, supportApproach: true, detourApproach: true };
+    return { centers, radius: 6, stride: 1, supportApproach: !institution, tradeApproach: Boolean(institution),
+      detourApproach: !institution };
   }
   const centers = pose ? placement.orientations.map(turn => {
     const [w, , d] = placement.dimensions;
@@ -635,6 +646,7 @@ const evidence = { builderHead, generator, site, ...(predecessor ? { predecessor
   ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
   ...(supplementalHomes.length ? { supplementalHomes } : {}),
+  ...(civicHalls.size ? { supplementalCivicHalls: [...civicHalls] } : {}),
   ...(contactResume ? { supplementCenters } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots } : {}),
   ...(connectTownPlots ? { townPlotConnections: { admitted: townLinks, refused: townRouteRefusals } } : {}),
