@@ -418,7 +418,10 @@ assert.ok(!surveyedTownLife || placementIdentities && surveyedVillage?.layout ==
 const oasisSunshale = process.argv.includes('--surveyed-sunshale');
 assert.ok(!oasisSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The surveyed Sunshale shift requires the typed desert village receipt');
-const oasisRedwash = process.argv.includes('--surveyed-redwash');
+const surveyedRedwashRestock = process.argv.includes('--surveyed-redwash-restock');
+assert.ok(!surveyedRedwashRestock || surveyedGeneratedVillage && placementIdentities,
+  'The surveyed supply cycle requires the exact generated desert village placement and paving.');
+const oasisRedwash = process.argv.includes('--surveyed-redwash') || surveyedRedwashRestock;
 assert.ok(!oasisRedwash || placementIdentities && (surveyedVillage?.layout === 'natural-oasis' || surveyedGeneratedVillage),
   'The surveyed Redwash counter requires the typed desert village receipt');
 const surveyedSunshale = surveyedTownLife || oasisSunshale;
@@ -3034,7 +3037,7 @@ try {
       await feedback(page, units + ' fixture units — confirm to trade.');
     }
     async function read(page, tryRestock = false) {
-      return page.evaluate(async ({ terms, tryRestock, redwashRestock }) => {
+      return page.evaluate(async ({ terms, tryRestock, trackSupply }) => {
         const owner = await window.__mythwroughtTest.openRedwashCommerce(terms);
         try {
           const decision = tryRestock ? await owner.restock() : null;
@@ -3043,10 +3046,10 @@ try {
           const log = await owner.receipts();
           if (!log.ok) throw Error('Trade history unavailable');
           return { revision: saved.revision, state: JSON.parse(saved.state),
-            ...(redwashRestock ? { decision, supply: log.receipts.filter(row => row.request.source === 'civ:commerce:restock') } : {}),
+            ...(trackSupply ? { decision, supply: log.receipts.filter(row => row.request.source === 'civ:commerce:restock') } : {}),
             actions: log.receipts.filter(row => row.request.source === 'civ:commerce:action').map(row => row.revision) };
         } finally { owner.close(); }
-      }, { terms, tryRestock, redwashRestock });
+      }, { terms, tryRestock, trackSupply: redwashRestock || surveyedRedwashRestock });
     }
     return { itemId, entry, panel, feedback, review, read };
   }
@@ -3099,6 +3102,66 @@ try {
     assert.equal(await readSavedWorkday(), savedWorkday);
     assert.deepEqual((await read(reopened)).map(row => row.id).sort(), ids.toSorted());
     return { reopened, proof: { registered, awake, moving, saved, restored, exactColdWorkday: true } };
+  }
+
+  async function verifyRedwashSupply(page, access, revisit, { sellAfterRestock = false } = {}) {
+    const { itemId, entry, panel, feedback, review, read } = redwashTouchTools(access);
+    await entry(page).tap();
+    for (let index = 0; index < 2; index++) {
+      await review(page, 'Buy', 240);
+      await panel(page).getByRole('button', { name: 'Confirm trade' }).tap();
+      await feedback(page, 'Trade confirmed.');
+    }
+    const before = await read(page, true);
+    assert.deepEqual(before.actions, [2, 5]);
+    assert.deepEqual(before.supply, []);
+    assert.equal(before.decision.status, 'idle');
+    assert.equal(before.state.economy.stock, 4);
+    await panel(page).getByRole('button', { name: 'Close' }).tap();
+    const completedWorkday = await page.waitForFunction(() => {
+      const merchant = window.__mythwroughtTest.redwashCitizen();
+      return merchant?.completedCycles === 1 ? merchant : null;
+    }, undefined, { timeout: 105000 }).then(handle => handle.jsonValue());
+    await entry(page).tap();
+    await panel(page).waitFor();
+    const supplied = await read(page);
+    assert.equal(supplied.revision, 7);
+    assert.deepEqual(supplied.state.economy, { ...before.state.economy, stock: 6, revision: 3, lastSupplyCycle: 1 });
+    assert.deepEqual(supplied.state.inventory, before.state.inventory);
+    assert.deepEqual(supplied.actions, before.actions);
+    assert.equal(supplied.supply.length, 1);
+    assert.deepEqual(JSON.parse(supplied.supply[0].outcome), { kind: 'adventure-merchant-restock',
+      merchantId: access.canonicalId, itemId, cycle: 1, quantity: 2 });
+    let expected = supplied, sale;
+    if (sellAfterRestock) {
+      await review(page, 'Sell', 160);
+      await panel(page).getByRole('button', { name: 'Confirm trade' }).tap();
+      await feedback(page, 'Trade confirmed.');
+      expected = await read(page);
+      assert.deepEqual(expected.actions, [2, 5, 9]);
+      assert.equal(expected.revision, 10);
+      assert.deepEqual(expected.supply, supplied.supply);
+      assert.deepEqual(expected.state.economy, { wallet: 680, funds: 1320, stock: 8, revision: 4, lastSupplyCycle: 1 });
+      assert.equal(expected.state.inventory.stock[itemId], 4);
+      assert.equal(expected.state.adventure.pendingTrade, null);
+      sale = { economy: expected.state.economy, actionReceipts: expected.actions, inventory: expected.state.inventory.stock };
+    }
+    await page.close();
+    const reopened = await openApp();
+    await expectHost(reopened, 'active');
+    const away = await read(reopened, true);
+    assert.equal(away.decision.reason, 'out-of-reach');
+    assert.deepEqual(away.state, expected.state);
+    const counter = await revisit(reopened);
+    assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen().completedCycles), 1);
+    await entry(reopened).tap();
+    await panel(reopened).waitFor();
+    assert.deepEqual(await read(reopened), expected);
+    await panel(reopened).getByRole('button', { name: 'Close' }).tap();
+    const commerce = { touchUi: true, itemId, actionReceipts: supplied.actions, beforeSupply: before.state.economy,
+      economy: supplied.state.economy, supplyReceipt: supplied.supply[0], coldExact: true,
+      repeatDenied: true, remoteRestockDenied: true, playerInventoryUnchanged: true, ...(sale ? { sale } : {}) };
+    return { reopened, counter, completedWorkday, commerce };
   }
 
   async function verifyRedwashMap(page, point, { itemId, entry, panel, feedback, review, read }) {
@@ -3302,49 +3365,12 @@ try {
         if (redwashMap) {
           ({ reopened, commerce } = await verifyRedwashMap(reopened, point, ui));
         } else if (redwashRestock) {
-          await entry(reopened).tap();
-          for (let i = 0; i < 2; i++) {
-            await review(reopened, 'Buy', 240);
-            await panel(reopened).getByRole('button', { name: 'Confirm trade' }).tap();
-            await feedback(reopened, 'Trade confirmed.');
-          }
-          const before = await read(reopened, true);
-          assert.deepEqual(before.actions, [2, 5]);
-          assert.deepEqual(before.supply, []);
-          assert.equal(before.decision.status, 'idle');
-          assert.equal(before.state.economy.stock, 4);
-          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
-          const workday = await reopened.waitForFunction(() => {
-            const merchant = window.__mythwroughtTest.redwashCitizen();
-            return merchant?.completedCycles === 1 ? merchant : null;
-          }, undefined, { timeout: 105000 });
-          citizen.completedWorkday = await workday.jsonValue();
-          await entry(reopened).tap();
-          await panel(reopened).waitFor();
-          const supplied = await read(reopened);
-          assert.equal(supplied.revision, 7);
-          assert.deepEqual(supplied.state.economy, { ...before.state.economy, stock: 6, revision: 3, lastSupplyCycle: 1 });
-          assert.deepEqual(supplied.state.inventory, before.state.inventory);
-          assert.deepEqual(supplied.actions, before.actions);
-          assert.equal(supplied.supply.length, 1);
-          assert.deepEqual(JSON.parse(supplied.supply[0].outcome), { kind: 'adventure-merchant-restock',
-            merchantId: redwash.canonicalId, itemId, cycle: 1, quantity: 2 });
-          await reopened.close();
-          reopened = await openApp();
-          await expectHost(reopened, 'active');
-          const away = await read(reopened, true);
-          assert.equal(away.decision.reason, 'out-of-reach');
-          assert.deepEqual(away.state, supplied.state);
-          redwash = await walkToCounter(reopened, redwashServiceResult, point, counterWitness.sourceVersion);
-          assert.equal(await reopened.evaluate(() => window.__mythwroughtTest.redwashCitizen().completedCycles), 1);
-          await entry(reopened).tap();
-          await panel(reopened).waitFor();
-          const restored = await read(reopened);
-          assert.deepEqual(restored, supplied);
-          await panel(reopened).getByRole('button', { name: 'Close' }).tap();
-          commerce = { touchUi: true, itemId, actionReceipts: supplied.actions, beforeSupply: before.state.economy,
-            economy: supplied.state.economy, supplyReceipt: supplied.supply[0], coldExact: true,
-            repeatDenied: true, remoteRestockDenied: true, playerInventoryUnchanged: true };
+          const supplied = await verifyRedwashSupply(reopened, redwash, page =>
+            walkToCounter(page, redwashServiceResult, point, counterWitness.sourceVersion));
+          reopened = supplied.reopened;
+          redwash = supplied.counter;
+          citizen.completedWorkday = supplied.completedWorkday;
+          commerce = supplied.commerce;
         } else {
           await entry(reopened).tap();
           await review(reopened, 'Buy', 240);
@@ -4557,12 +4583,15 @@ try {
         const [x, feet, z] = surveyedTownLife || surveyedGeneratedVillage
           ? [point[0] + 1, point[1], point[2] + .5]
           : building.exterior.at(-1).from;
-        const access = await walkToCounter(currentPage, { service, counterApproach: [Math.floor(x), feet, Math.floor(z)],
+        const visit = page => walkToCounter(page, { service, counterApproach: [Math.floor(x), feet, Math.floor(z)],
           counterLane: z }, point, sourceVersion);
+        const access = await visit(currentPage);
         const staff = await verifyRedwashStaff(currentPage, point, { id: workday.id, revision: primaryReceipt.revision });
-        const result = await verifyRedwashMap(currentPage, point, redwashTouchTools(access));
+        const result = surveyedRedwashRestock ? await verifyRedwashSupply(currentPage, access, visit, { sellAfterRestock: true }) :
+          await verifyRedwashMap(currentPage, point, redwashTouchTools(access));
         currentPage = result.reopened;
-        redwash = { access, staff: staff.counter, commerce: result.commerce };
+        redwash = { access, staff: staff.counter, commerce: result.commerce,
+          ...(result.completedWorkday ? { completedWorkday: result.completedWorkday } : {}) };
       }
       if (surveyedTownLife) {
         const { marker } = sunshale.landmark;

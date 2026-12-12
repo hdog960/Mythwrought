@@ -7,9 +7,10 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 
 const [checkout, stagePath, ...flags] = process.argv.slice(2);
-const offline = flags[0] === '--offline';
-assert.ok(checkout && stagePath && flags.length === Number(offline),
-  'Pass the disposable receiving checkout and exact v55 stage archive. Add --offline to check the installed worker.');
+const offline = flags.includes('--offline');
+const services = flags.includes('--services');
+assert.ok(checkout && stagePath && flags.length === Number(offline) + Number(services),
+  'Pass the receiving checkout and exact v55 stage. Use --offline for the installed worker and --services for native workdays.');
 const root = resolve(checkout);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { openVillagePlacementStage } = await import(pathToFileURL(resolve(root, 'src/civilization/placement-stage.mjs')));
@@ -63,6 +64,84 @@ const approvedPaving = staged.road[0].at;
 const waitGame = () => wait(({ generator, paving }) => window.__mythwroughtTest?.fourBiomeProfile()?.generator === generator &&
   window.__mythwroughtTest.block(...paving) === 71, { generator: identity.generator, paving: approvedPaving });
 const readResident = () => page.evaluate(() => window.__mythwroughtTest.stockGeneratedVillageResidents?.() ?? []);
+async function rehearseServices(placement) {
+  const { readSunshaleCourt, readSunshaleWorkday } = await import(pathToFileURL(resolve(root, 'src/civilization/sunshale-citizen.mjs')));
+  const { readRedwashWorkday } = await import(pathToFileURL(resolve(root, 'src/civilization/redwash-citizen.mjs')));
+  const attendant = readSunshaleWorkday(placement);
+  const court = readSunshaleCourt(placement);
+  const merchant = readRedwashWorkday(placement, { worldId: 'world:' + identity.seed, profileId: identity.generator });
+  assert.ok(attendant && court && merchant);
+  const visit = ([x, feet, z]) => page.evaluate(([x, feet, z]) =>
+    window.__mythwroughtTest.teleportCave(x, feet, z), [x, feet, z]);
+  const showCourt = async () => {
+    await page.locator('#miniMapButton').tap();
+    const list = page.locator('#navLandmarkList');
+    await list.locator(`option[value="${court.id}"]`).waitFor({ state: 'attached' });
+    await list.selectOption(court.id);
+    await wait(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), court.label);
+    await page.locator('#closeExploration').tap();
+  };
+  const observe = async (probe, id, intent, restored = false) => {
+    const status = await wait(({ probe, intent, restored }) => {
+      const current = window.__mythwroughtTest[probe]();
+      return current?.intent === intent && current.actor?.grounded && current.restored === restored ? current : null;
+    }, { probe, intent, restored }).then(handle => handle.jsonValue());
+    assert.equal(status.id, id);
+    assert.equal(status.registrationRevision, 1);
+    assert.equal(status.placementRevision, 1);
+    return status;
+  };
+  const save = async (probe, intent) => {
+    await page.locator('#menu').tap();
+    const status = await page.evaluate(probe => window.__mythwroughtTest[probe](), probe);
+    assert.equal(status.intent, intent);
+    if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').tap();
+    await page.locator('#save').tap();
+    await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+    await page.locator('#closeHelp').tap();
+    return status.actor.position;
+  };
+  const enterCourt = async () => {
+    const from = attendant.course.at(-2).map(Math.floor);
+    await visit(from);
+    await wait(() => window.__mythwroughtTest.m5ObservedPose().onGround);
+    const [x, feet, z] = court.point;
+    await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + .5, feet + 1.55, z + .5), court.point);
+    await page.keyboard.down('w');
+    try {
+      await wait(([x, z]) => {
+        const player = window.__mythwroughtTest.m5ObservedPose();
+        return player.onGround && Math.hypot(player.x - x, player.z - z) < .3;
+      }, [x + .5, z + .5]);
+    } finally { await page.keyboard.up('w'); }
+  };
+
+  await enterCourt();
+  await showCourt();
+  const templeProbe = 'stockSunshaleAttendant', merchantProbe = 'stockRedwashMerchant';
+  const templeIntent = 'attend-lamp-court', merchantIntent = 'staff-counter';
+  await observe(templeProbe, attendant.citizenId, templeIntent);
+  const savedAttendant = await save(templeProbe, templeIntent);
+  await visit(merchant.placement.point);
+  await observe(merchantProbe, merchant.id, merchantIntent);
+  const counter = await page.evaluate(() => window.__mythwroughtTest.stockRedwashCounter());
+  assert.equal(counter?.canonicalId, merchant.placement.service);
+  assert.deepEqual(counter.point, merchant.placement.point);
+  const savedMerchant = await save(merchantProbe, merchantIntent);
+
+  const reload = await page.reload({ waitUntil: 'domcontentloaded' });
+  if (offline) assert.equal(reload.fromServiceWorker(), true);
+  await waitGame();
+  await visit(merchant.placement.point);
+  const coldMerchant = await observe(merchantProbe, merchant.id, merchantIntent, true);
+  assert.deepEqual(coldMerchant.actor.position, savedMerchant);
+  await enterCourt();
+  const coldAttendant = await observe(templeProbe, attendant.citizenId, templeIntent, true);
+  assert.deepEqual(coldAttendant.actor.position, savedAttendant);
+  await showCourt();
+  return { court, counter, attendant: coldAttendant, merchant: coldMerchant, coldServingPositionsExact: true };
+}
+
 try {
   await page.addInitScript(({ selection, key, bytes }) => {
     if (localStorage.getItem(selection) === null) {
@@ -108,6 +187,8 @@ try {
   assert.deepEqual(registered.map(({ id }) => id).sort(), ids.toSorted());
   assert.ok(registered.every(row => row.registrationRevision === 1 && row.placementRevision === 1));
   report.stockResidents = registered.map(({ id, registrationRevision, placementRevision }) => ({id, registrationRevision, placementRevision}));
+  if (services) report.services = await rehearseServices(opened.receipts.placement);
+  assert.deepEqual(await readVillage(), opened);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), historical.key), historical.bytes);
   assert.deepEqual(report.errors, []);
   report.historicalSavePreserved = true;
