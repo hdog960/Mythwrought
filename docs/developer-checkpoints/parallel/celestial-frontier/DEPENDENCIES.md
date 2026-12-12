@@ -182,3 +182,9 @@ Apply the CF-11 admission contract to the fifteen `frontierCaverns` definitions.
 **Owner** UNI MOB, ecology, Gathering and Animation. **Status** Requested in the Frontier branch.
 
 The CF-16 host contract applies to the complete combined catalog of `frontierWildlife` and `archipelagoWildlife`. The 21 additional species exercise the same original supported-perch, health, native collision and animation interfaces. They add distinct diets, inactive windows and territory ranges. Validate each species against the canonical resident limits, actual movement in its original habitat, reward acquisition and offline recovery. The isolated species fixture exercised 45 stock engine bodies and their scoped locomotion without registering a new runtime authority.
+
+## CF-21 · Native groundcover catalog
+
+**Owner** UNI world profiles, vegetation registry and Gathering. **Status** Requested in the Frontier branch.
+
+Admit `archipelagoGroundcover` through the existing natural block registry and selected terrain profile. Use `planArchipelagoGroundcover` with original source cells and preserve the earlier harvest patch reservations, connected tree support and open traversal axes. The additional forms describe rooted groundcover rather than new material rewards. Complete visual and geometry qualification through the original admitted renderer and verify native provenance across ordinary edits and profile reloads. The local fixture verifies all 31 additional geometries and bounded placements.
