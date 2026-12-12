@@ -303,12 +303,13 @@ const surveyedNaturalWoodland = surveyedVillage?.layout === 'natural-woodland';
 const surveyedWoodland = surveyedNaturalWoodland || surveyedVillage?.layout === 'woodland-village';
 if (surveyedWoodland) surveyedEvidenceName = surveyedNaturalWoodland
   ? 'v318-woodland-clearings-village-native.json' : 'v318-woodland-unified-native.json';
+const surveyedNativeTown = surveyedVillage?.layout === 'natural-desert-town';
 const surveyedNaturalSnow = surveyedVillage?.layout === 'natural-snow-village';
 const surveyedSnow = surveyedNaturalSnow || surveyedVillage?.layout === 'snow-village';
 const surveyedBrookmere = surveyedVillage?.layout === 'natural-brookmere';
 const surveyedDuneflute = surveyedVillage?.layout === 'natural-duneflute-town';
 const verifySurveyedHearthSave = surveyedSnow || surveyedWoodland || surveyedMountainVillage || surveyedBrookmere || surveyedDuneflute ||
-  surveyedGeneratedVillage;
+  surveyedGeneratedVillage || surveyedNativeTown;
 const verifySurveyedStockSave = verifySurveyedHearthSave || surveyedProtectedOasis;
 if (surveyedSnow) surveyedEvidenceName = surveyedNaturalSnow
   ? 'v316-snow-terrain-corridor-native.json' : 'v315-snow-cohort-paved-native.json';
@@ -318,6 +319,23 @@ assert.ok(!surveyedEvidencePath || surveyedVillage, 'An explicit survey report r
 assert.ok(!surveyedGeneratedVillage || surveyedEvidencePath, 'A generated village requires its exact native survey report.');
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(surveyedEvidencePath ??
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', surveyedEvidenceName), 'utf8')) : null;
+function entranceFromExteriorWalk({ from, to }) {
+  const eastWest = Math.abs(to[0] - from[0]) > Math.abs(to[2] - from[2]);
+  const axis = eastWest ? 0 : 2;
+  const direction = Math.sign(to[axis] - from[axis]);
+  const at = to.map(Math.floor);
+  at[axis] -= direction;
+  const facing = eastWest ? (direction > 0 ? 'west' : 'east') : (direction > 0 ? 'north' : 'south');
+  return { at, facing };
+}
+if (surveyedNativeTown) {
+  assert.ok(surveyedEvidencePath && surveyedVillage.paved && surveyedEvidence.site.classification === 'town');
+  assert.equal(surveyedEvidence.scope.generator, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR);
+  surveyedEvidence.materialized = { ...surveyedEvidence.native, placementSha256: surveyedEvidence.placementSha256,
+    entrances: surveyedEvidence.native.buildings.flatMap(({ id, exteriorWalk, exterior, doorPairsChecked }) =>
+      (exterior ?? [exteriorWalk]).map(walk => ({ id, from: walk.from, anchor: entranceFromExteriorWalk(walk),
+        openPortal: doorPairsChecked === 0 }))) };
+}
 const surveyedGeneratedSnow = surveyedNaturalSnow && isGeneratedDungeonGenerator(surveyedEvidence.scope.generator);
 const surveyedV55City = surveyedNaturalCity && surveyedEvidencePath &&
   surveyedEvidence.scope.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
@@ -411,7 +429,10 @@ assert.ok(dunefluteVisuals === undefined || dunefluteVisuals && surveyedDuneflut
 const generatedVillageVisuals = process.argv.find(arg => arg.startsWith('--generated-village-visuals='))?.slice('--generated-village-visuals='.length);
 assert.ok(generatedVillageVisuals === undefined || generatedVillageVisuals && surveyedGeneratedVillage && placementIdentities,
   'Generated village visual qualification requires its typed placement and paving.');
-const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brookmereVisuals ?? dunefluteVisuals ?? generatedVillageVisuals;
+const nativeTownVisuals = process.argv.find(arg => arg.startsWith('--native-town-visuals='))?.slice('--native-town-visuals='.length);
+assert.ok(!surveyedNativeTown || placementIdentities && nativeTownVisuals, 'Use typed receipts and a capture directory for the native town.');
+const hearthVisuals = snowVisuals ?? woodlandVisuals ?? mountainVisuals ?? brookmereVisuals ?? dunefluteVisuals ??
+  generatedVillageVisuals ?? nativeTownVisuals;
 const surveyedSnowInnkeeper = process.argv.includes('--surveyed-snow-innkeeper');
 assert.ok(!surveyedSnowInnkeeper || surveyedNaturalSnow && placementIdentities && !snowVisuals,
   'The relocated innkeeper requires the typed terrain-discovered Snow village');
@@ -646,7 +667,7 @@ const alphaOasisEvidence = alphaOasis ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/civ-' + oasisProfile + '-oasis-redwash-native.json'), 'utf8')).candidate : null;
 if (v39Village || copiedRoster) assert.equal(identity.generator, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR);
 if (temperateVillage) assert.equal(identity.generator, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR);
-if (surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedV55City) {
+if (surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedV55City || surveyedNativeTown) {
   assert.ok(isGeneratedDungeonGenerator(identity.generator));
   assert.deepEqual(identity, surveyedEvidence.scope);
 } else if (nativeHouse) {
@@ -1762,7 +1783,7 @@ try {
     townServiceStages,
     townResidence, temperateVillageResidence, desertTownResidence, cityResidence, cityRoad, cityService, cityTheater, copiedRoster,
     economyPreset: redwashCitizen || templeCitizen || hillwoodScholar || redwashCommerceUi || cityGuardResponse || snowFocused || surveyedSnowInnkeeper,
-    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedV55City || nativeHouse || naturalTownEvidencePath ?
+    retainServicePlacement, destinationSeed, destinationGenerator: surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedV55City || surveyedNativeTown || nativeHouse || naturalTownEvidencePath ?
       WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : identity.generator, civicRoadReceipt, currentAlphaCity,
     dunefluteResidence: Boolean(dunefluteResidencePath), dunefluteRoad, placementIdentities });
   const state = () => setup.evaluate(() => window.fixture.state());
@@ -2716,7 +2737,7 @@ try {
     }, { player: [x, feet, z], at: anchor.at });
     const render = await civicRenderAtCurrentPose(page,
       nativeCityVisuals || woodlandVisuals || mountainVisuals || brookmereVisuals || dunefluteVisuals ||
-      generatedVillageVisuals || surveyedGeneratedSnow ? 55000 : undefined);
+      generatedVillageVisuals || surveyedGeneratedSnow || nativeTownVisuals ? 55000 : undefined);
     assert.ok(Math.abs(render.pose.x - x) < .03 && Math.abs(render.pose.z - z) < .03);
     const file = plan.canonicalId.split(':').slice(1).join('-') + '.png';
     const png = await page.screenshot();
@@ -3829,15 +3850,9 @@ try {
       const native = school ? schoolhouseEvidence.replay.buildings[0] :
         surveyedEvidence.native.buildings.find(building => building.id === canonicalId);
       assert.equal(native.id, canonicalId);
-      const { from, to } = native.exteriorWalk;
+      const { from } = native.exteriorWalk;
       // The native replay stops just beyond the far edge of the exact portal.
-      const eastWest = Math.abs(to[0] - from[0]) > Math.abs(to[2] - from[2]);
-      const axis = eastWest ? 0 : 2;
-      const direction = Math.sign(to[axis] - from[axis]);
-      const at = to.map(Math.floor);
-      at[axis] -= direction;
-      const facing = eastWest ? (direction > 0 ? 'west' : 'east') : (direction > 0 ? 'north' : 'south');
-      const anchor = { at, facing };
+      const anchor = entranceFromExteriorWalk(native.exteriorWalk);
       if (school) {
         const { at, facing } = schoolhouseEvidence.stockEntrance.anchor;
         assert.deepEqual(anchor, { at, facing });
@@ -4573,12 +4588,14 @@ try {
       assert.deepEqual(await readCivicLandmark(reopened, snowWorkday.landmark.id), []);
     }
     const hearthCaptures = [];
-    for (const { id, anchor, from } of entrances) {
-      if (hearthVisuals) hearthCaptures.push(await captureSettlementEntrance(reopened,
-        recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, hearthVisuals));
-      const openPortal = verifySurveyedHearthSave && surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0;
+    for (const { id, anchor, from, openPortal: originalOpenPortal } of entrances) {
+      if (hearthVisuals && (!surveyedNativeTown || !hearthCaptures.some(capture => capture.canonicalId === id)))
+        hearthCaptures.push(await captureSettlementEntrance(reopened,
+          recordedPlacements.find(plan => plan.canonicalId === id), anchor, from, hearthVisuals));
+      const openPortal = originalOpenPortal ?? (verifySurveyedHearthSave &&
+        surveyedEvidence.materialized.buildings.find(building => building.id === id).doorPairsChecked === 0);
       await enterService(reopened, entranceWitness(anchor, from), snowWorkday?.landmark.point,
-        { openPortal, ...(surveyedGeneratedVillage || surveyedGeneratedSnow ? { timeout: 65000 } : surveyedProtectedOasis || woodlandVisuals ||
+        { openPortal, ...(surveyedGeneratedVillage || surveyedGeneratedSnow || surveyedNativeTown ? { timeout: 65000 } : surveyedProtectedOasis || woodlandVisuals ||
           mountainVisuals || brookmereVisuals || dunefluteVisuals ? { timeout: 45000 } : {}) });
     }
     let surveyedRoad;
@@ -4743,9 +4760,9 @@ try {
       ...(cinnabarQuest ? { cinnabarQuest } : {}),
       ...(bridge ? { bridge } : {}),
       ...(surveyedTownLife ? { exactTownWorkdaysAndCommerce: true } : {}),
-      ...(hearthVillage ? { [surveyedDuneflute ? 'dunefluteTown' : surveyedBrookmere ? 'brookmereVillage' : surveyedMountainVillage ? 'mountainVillage' :
+      ...(hearthVillage ? { [surveyedNativeTown ? 'nativeTown' : surveyedDuneflute ? 'dunefluteTown' : surveyedBrookmere ? 'brookmereVillage' : surveyedMountainVillage ? 'mountainVillage' :
         surveyedWoodland ? 'woodlandVillage' : surveyedGeneratedVillage ? 'generatedVillage' : 'snowVillage']: hearthVillage } : {}),
-      ...(hearthVisuals ? { [dunefluteVisuals ? 'dunefluteCaptures' : brookmereVisuals ? 'brookmereCaptures' : mountainVisuals ? 'mountainCaptures' :
+      ...(hearthVisuals ? { [nativeTownVisuals ? 'nativeTownCaptures' : dunefluteVisuals ? 'dunefluteCaptures' : brookmereVisuals ? 'brookmereCaptures' : mountainVisuals ? 'mountainCaptures' :
         woodlandVisuals ? 'woodlandCaptures' : generatedVillageVisuals ? 'generatedVillageCaptures' : 'snowCaptures']: hearthCaptures } : {}),
       ...(relocatedInnkeeper ? { relocatedInnkeeper } : {}),
       ...(generatedRecovery ? { generatedRecovery: { repairedBeforeGameStartup: true, unknownSavePreserved: true,

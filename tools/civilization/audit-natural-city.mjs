@@ -9,6 +9,7 @@ import { isHearthLiveMaterial } from '../../src/civilization/hearth-materializer
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { surveySettlement } from '../../src/civilization/settlement-survey.mjs';
+import { findVillageConnection } from '../../src/civilization/village-connection.mjs';
 import { hearthPlotReservation, surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -35,7 +36,10 @@ const scoutFlag = flags.find(flag => flag.startsWith('--scout-homes='));
 const scoutCentersFlag = flags.find(flag => flag.startsWith('--scout-centers='));
 const compareCitySearch = flags.includes('--compare-city-search');
 const defaultCitySearch = flags.includes('--default-city-search');
-const adaptiveCitySearch = flags.includes('--adaptive-city-search');
+const adaptiveTownSearch = flags.includes('--adaptive-town-search');
+const adaptiveCitySearch = flags.includes('--adaptive-city-search') || adaptiveTownSearch;
+const classification = adaptiveTownSearch ? 'town' : 'city';
+const connectTownPlots = flags.includes('--connect-town-plots');
 const writeLease = flags.includes('--lease');
 const startsWithDistricts = defaultCitySearch || adaptiveCitySearch;
 const boundedDirectory = boundedFlag?.slice('--bounded-source='.length);
@@ -52,6 +56,8 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!priorFlag || priorPath && poseFlag && stagePath) &&
   !(poseFlag && resumeFlag) && (!(poseFlag || resumeFlag) || posePath) && ['desert', 'temperate', 'snow'].includes(biome) &&
   (!compareCitySearch || !startsWithDistricts && !stageFlag) && !(defaultCitySearch && adaptiveCitySearch) &&
+  (!adaptiveTownSearch || flags.includes('--current-alpha') && !flags.includes('--adaptive-city-search') && !priorFlag && !sheetFlag) &&
+  (!connectTownPlots || adaptiveTownSearch) &&
   (!(compareCitySearch || startsWithDistricts) || !poseFlag && !resumeFlag) &&
   (!sheetFlag || sheetPath && adaptiveCitySearch && boundedDirectory) &&
   (!housingFlag || (adaptiveCitySearch || resumeFlag) && Number.isSafeInteger(housingTarget) && housingTarget > 0) &&
@@ -62,9 +68,9 @@ assert.ok(builder && /^-?\d+,-?\d+,-?\d+$/.test(region ?? '') && (!stageFlag || 
   (!writeLease || sheetPath && stagePath) &&
   Number.isSafeInteger(size) && size >= 576 && size <= 1024 && size % 16 === 0 && (!boundedFlag || boundedDirectory) &&
   flags.length === new Set(flags).size &&
-  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--lease', '--reserve-homes'].includes(flag) ||
+  flags.every(flag => ['--current-alpha', '--expanded', '--compare-city-search', '--default-city-search', '--adaptive-city-search', '--adaptive-town-search', '--connect-town-plots', '--lease', '--reserve-homes'].includes(flag) ||
     [stageFlag, poseFlag, resumeFlag, priorFlag, biomeFlag, widthFlag, boundedFlag, sheetFlag, housingFlag, scoutFlag, scoutCentersFlag].includes(flag)),
-  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
+  'Pass pinned Builder and seed,regionX,regionZ. Add --current-alpha for v55 or also --adaptive-town-search for a v55 town. Add --connect-town-plots to preserve walkable links during town plot selection. Options include --biome=temperate or snow, --district-width=704, --bounded-source=DIR, --expanded, --stage=PATH, --poses=PATH, --resume-poses=PATH, --after-paving=PATH, --compare-city-search, --default-city-search or --adaptive-city-search. Add --candidate-sheet=PATH with the adaptive search and bounded geometry for the original catalog rehearsal. Add --lease to exercise the native writer, --housing-target=COUNT to prioritize residential beds, or --scout-homes=ID,ID to inspect original home footprints. Add --reserve-homes to require the homes and approaches to fit together or --scout-centers=24 to widen their ranked search.');
 const surveyOnly = seed === DEFAULT_WORLD_SEED;
 assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from the reserved default save seed for staging.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -80,7 +86,7 @@ const expectedSite = 'civ:surface-v1:' + [seed, regionX, regionZ].join(':');
 const { world, priorSave, predecessor } = priorPath ? await openPavedSettlementSource(priorPath,
   { seed, generator, site: expectedSite }) : { world: new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator))) };
 const site = discoverSettlementSite(world, regionX, regionZ);
-assert.ok(site?.classification === 'city' && site.biome === biome);
+assert.ok(site?.classification === classification && site.biome === biome);
 const boundedManifest = boundedDirectory && JSON.parse(await readFile(resolve(boundedDirectory, 'manifest.json'), 'utf8'));
 const boundedIds = new Set(boundedManifest?.records.map(row => row.canonicalId));
 const loadBounded = boundedManifest && createBoundedBuildingSource(boundedManifest, { expectedBuilderHead: builderHead,
@@ -191,7 +197,7 @@ if (biome !== 'desert') {
 const entries = new Map(), geometry = new Map(), expectedTradePositions = new Map(), sourceRefusals = [];
 const candidates = inherited.query({ biome: site.biome }).filter(entry => extraHearths.has(entry.canonicalId) ||
   institutions.has(entry.canonicalId) ||
-  entry.size !== 'small' && categories.has(entry.category) &&
+  (adaptiveTownSearch || entry.size !== 'small') && categories.has(entry.category) &&
   (fixtures ? fixtures.has(entry.canonicalId) : entry.disposition === 'provisional'));
 
 function unsupportedHearthMaterial(overlay) {
@@ -224,7 +230,7 @@ for (const item of candidates) {
     const blueprint = boundedIds.has(id) ? await loadBounded({ ...eager.find(row => row.canonicalId === id), sourceSelection: 'bounded' }) :
       await inherited.inspectBlueprint(id, version);
     assert.equal(sha(JSON.stringify(blueprint)), version);
-    assert.equal(await inherited.loadBlueprint(id, { settlement: 'city', version }), null);
+    assert.equal(await inherited.loadBlueprint(id, { settlement: classification, version }), null);
     validateInstitution(blueprint);
     const { contract: placement, overlay } = prepareOriginalInstitution(blueprint, version, createPlacementContract);
     const missing = unsupportedHearthMaterial(overlay);
@@ -232,7 +238,7 @@ for (const item of candidates) {
       sourceRefusals.push({ id, ...missing });
       continue;
     }
-    entries.set(id, { ...item, placement, settlements: ['city'] });
+    entries.set(id, { ...item, placement, settlements: [classification] });
     geometry.set(id, { blueprint, overlay, institution: true });
     continue;
   }
@@ -244,7 +250,7 @@ for (const item of candidates) {
     continue;
   }
   assert.equal(sha(JSON.stringify(blueprint)), version);
-  assert.equal(await inherited.loadBlueprint(id, { settlement: 'city', version }), null);
+  assert.equal(await inherited.loadBlueprint(id, { settlement: classification, version }), null);
   const trade = Array.isArray(blueprint.voxels);
   let overlay, placement;
   if (trade) {
@@ -282,7 +288,7 @@ for (const item of candidates) {
     sourceRefusals.push({ id, reason: 'Original fixture portal or bearing contract refused' });
     continue;
   }
-  entries.set(id, { ...item, placement, settlements: ['city'] });
+  entries.set(id, { ...item, placement, settlements: [classification] });
   geometry.set(id, { blueprint, trade, overlay });
 }
 if (poses) assert.ok([...poses.keys()].every(id => entries.has(id)), 'Every shortlisted position needs the original source contract');
@@ -487,9 +493,27 @@ if (scoutHomes) {
   process.exit(0);
 }
 
+const townAnchors = [], townCorridors = new Map(), townLinks = [];
+let townRouteRefusals = 0;
+function joinSelectedTownPlots(candidate) {
+  const reserved = hearthPlotReservation(candidate);
+  for (const [x, , z] of townCorridors.values()) if (reserved(x, z)) return null;
+  const end = candidate.approaches[0].at(-1);
+  if (!townAnchors.length) return { end, link: [] };
+  const cost = ([x, , z]) => Math.abs(x - end[0]) + Math.abs(z - end[2]);
+  const nearby = townAnchors.toSorted((a, b) => cost(a) - cost(b)).slice(0, 3);
+  for (const start of nearby) {
+    const connection = findVillageConnection(world, site, start, end,
+      (x, z) => reservedDistrict(x, z) || reserved(x, z) || reservations.some(check => check(x, z)),
+      { bearingColumnAt: (x, z) => observeBearingColumn(world, x, z) });
+    if (connection?.forward.ok && connection.reverse.ok) return { end, link: connection.route };
+  }
+  return null;
+}
+
 let eligibilityWithdrawn = false;
 const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catalog, isGeographicallyEligible: () => !eligibilityWithdrawn,
-  isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || housingTarget || biome === 'snow' ? entries.size : 24,
+  isReserved: reservedDistrict, candidatesPerPlot: resumeFlag || housingTarget || biome === 'snow' || adaptiveTownSearch ? entries.size : 24,
   plotPriority: housingTarget ? ({ canonicalId, placement: { dimensions: [width, , depth] } }) =>
     selectedBeds < housingTarget ? (housingById.get(canonicalId) ?? 0) / (width * depth) : 0 : undefined,
   observeBearingColumn,
@@ -509,18 +533,33 @@ const survey = surveySettlement({ getWorld: () => world, regionX, regionZ, catal
         expectedNavigation: expectedTradePositions.get(id) }, candidate) :
         probeNaturalHearthEntrance(world, overlay, candidate, hearthsDoorCrossing);
     } catch (error) {
-      if (!extraHearths.has(id) && !error.message.includes('budget exceeded') && !error.message.includes('unresolved')) throw error;
+      const occupiedTownPlot = adaptiveTownSearch && ['House approach is occupied', 'House foundation is occupied',
+        'House voxel is occupied'].includes(error.message);
+      if (!occupiedTownPlot && !extraHearths.has(id) && !error.message.includes('budget exceeded') &&
+          !error.message.includes('unresolved')) throw error;
       walks = false;
     }
     if (!walks) {
       refused[id] = (refused[id] ?? 0) + 1;
       return false;
     }
+    if (connectTownPlots) {
+      const connection = joinSelectedTownPlots(candidate);
+      if (!connection) {
+        townRouteRefusals++;
+        return false;
+      }
+      townAnchors.push(connection.end);
+      if (connection.link.length) {
+        townLinks.push(connection.link.length);
+        for (const point of connection.link.slice(1, -1)) townCorridors.set(point[0] + ',' + point[2], point);
+      }
+    }
     if (!defaultCitySearch) reserveCandidate(candidate);
     if (housingTarget) selectedBeds += housingById.get(id) ?? 0;
     const { origin, turns, sourceVersion, foundationCells } = candidate.plan;
     selected.push({ id, sourceVersion, origin, turns, foundationCells, size, category });
-    console.error('Surveyed native city plot', selected.length, id);
+    console.error('Surveyed native ' + classification + ' plot', selected.length, id);
     return true;
   },
 });
@@ -535,6 +574,7 @@ const evidence = { builderHead, generator, site, ...(predecessor ? { predecessor
   ...(neighborSites.length ? { protectedNeighborSites: neighborSites.map(({ id }) => id) } : {}),
   offered: entries.size, expanded, ...(poseBytes ? { shortlistedPosesSha256: sha(poseBytes) } : {}),
   ...(resumeFlag ? { requestedPrefixPlots: poses.size, replayedPrefixPlots: Math.min(poses.size, selected.length) } : {}),
+  ...(connectTownPlots ? { townPlotConnections: { admitted: townLinks, refused: townRouteRefusals } } : {}),
   selected, refused, sourceRefusals, productionAdmitted: false };
 if (!survey.ok || surveyOnly || selectedBeds < housingTarget) {
   console.log(JSON.stringify({ ...evidence, state: !survey.ok ? survey.state : surveyOnly ? 'reserved-default-seed' : 'insufficient-housing',
@@ -560,7 +600,7 @@ if (!survey.ok || surveyOnly || selectedBeds < housingTarget) {
   const stockEntrance = tavernWalk && { canonicalId: tavern.entry.canonicalId,
     anchor: tavern.candidate.plan.entrances[0], from: tavernWalk.from };
   const { stage } = openVillagePlacementStage(paved, scope);
-  if (stagePath) await writeFile(stagePath, JSON.stringify({ placement, paved, layout: 'natural-' + biome + '-city' }), { flag: 'wx' });
+  if (stagePath) await writeFile(stagePath, JSON.stringify({ placement, paved, layout: 'natural-' + biome + '-' + classification }), { flag: 'wx' });
   console.log(JSON.stringify({ ...evidence, scope, selection, ...(stockEntrance ? { stockEntrance } : {}),
     placementSha256: sha(placement), placementBytes: Buffer.byteLength(placement),
     pavedSaveSha256: sha(JSON.stringify(stage.staged)), pavedVersion: JSON.parse(paved).version, native }, null, 2));

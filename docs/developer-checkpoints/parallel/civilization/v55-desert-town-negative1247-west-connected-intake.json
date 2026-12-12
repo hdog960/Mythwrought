@@ -1,0 +1,428 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "site": "civ:surface-v1:-1247:-4:4",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "placementSha256": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344",
+  "pavedStageSha256": "2b9ce8b339ba2f7ad84fec415d38af56cacab7f9ec2072f14e3efbf5faf3897d",
+  "evidence": {
+    "native": {
+      "file": "v55-desert-town-negative1247-west-connected-native.json",
+      "sha256": "d450f9c0de39a4de7c368437ac7b5e59f39b7a6bf805199899b0f879668fa434"
+    },
+    "browser": {
+      "file": "v55-desert-town-negative1247-west-connected-browser.json",
+      "sha256": "be3e998c3a7b576cb1cfa7bfb9f5fd5844f3fd6f0894aef746a8082967aacb48"
+    }
+  },
+  "buildings": [
+    {
+      "canonicalId": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "title": "Ochrefacet Dogleg Jewel House",
+      "origin": [
+        -2660,
+        14,
+        3526
+      ],
+      "turns": 2,
+      "structural": {
+        "sourceCells": 4160,
+        "nativeStandingCells": 458
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "jeweler-desert-medium-04.png",
+        "sha256": "c80fa252d3d0b98e24e530b10054ccc73a9d1520c13731569decebc084651542",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:medium:001",
+      "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+      "title": "Saffron Court Bathhouse",
+      "origin": [
+        -2649,
+        12,
+        3566
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 1213,
+        "nativeStandingCells": 315
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "bathhouse-desert-medium-001.png",
+        "sha256": "21fefb92b2411530ff40a3d602bd52d736699a38cee837d5ed87861e023d3a45",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:greenhouse:desert:medium:001",
+      "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "title": "Sunneedle Z-Arc Xerophyte Nursery",
+      "origin": [
+        -2697,
+        11,
+        3539
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 1938,
+        "nativeStandingCells": 383
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "greenhouse-desert-medium-001.png",
+        "sha256": "3f58732fee7670ae2c1f626ef9288eb5d0625110120495451afc9181496cc2a9",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "title": "Cinnabar Split Yard Exchange",
+      "origin": [
+        -2714,
+        13,
+        3480
+      ],
+      "turns": 2,
+      "structural": {
+        "sourceCells": 4742,
+        "nativeStandingCells": 593
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "market-square-desert-medium-04.png",
+        "sha256": "ef7ea9263bf575931aba6d2b0139529f71a985a057be5c20c74ae50fcabac9aa",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "title": "Saffroncup Shade Tavern",
+      "origin": [
+        -2625,
+        10,
+        3575
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 4234,
+        "nativeStandingCells": 581
+      },
+      "functional": {
+        "nativeDoorPairs": 9,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "tavern-desert-medium-001.png",
+        "sha256": "33dfb18e384c64fcd7d2c78b6f42547fd33c724775931b84ea696508a43243f3",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:small:016",
+      "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+      "title": "Saltbough West Hall House",
+      "origin": [
+        -2658,
+        11,
+        3375
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 3793,
+        "nativeStandingCells": 394
+      },
+      "functional": {
+        "nativeDoorPairs": 7,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "house-desert-small-016.png",
+        "sha256": "e4a2aeebb2df00233dfec5d9495f35c7b3b6786eac0382a316e5cce21d24cc93",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:05",
+      "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+      "title": "Duskglass Double Court Sanctuary",
+      "origin": [
+        -2715,
+        11,
+        3348
+      ],
+      "turns": 3,
+      "structural": {
+        "sourceCells": 6288,
+        "nativeStandingCells": 774
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "temple-desert-medium-05.png",
+        "sha256": "0326f29a4b68d5b703b9b739404d1c8a8549d467186d60bd6692d45d1cc8d12c",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:butcher:desert:large:03",
+      "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+      "title": "Carmineford Provision Courtyard",
+      "origin": [
+        -2570,
+        13,
+        3529
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 6850,
+        "nativeStandingCells": 877
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "butcher-desert-large-03.png",
+        "sha256": "3585a957beb7aeae260362f3d5acf0c9ef4ea379f46aa94fc5e767f70e1f0b76",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "title": "Sandglass Three Wing House",
+      "origin": [
+        -2706,
+        11,
+        3394
+      ],
+      "turns": 3,
+      "structural": {
+        "sourceCells": 5672,
+        "nativeStandingCells": 576
+      },
+      "functional": {
+        "nativeDoorPairs": 9,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "house-desert-medium-018.png",
+        "sha256": "c694b08be204d78fa329bb7521516e97008d7298d713e9e05aa4e7d9b5d68ec6",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:farm-barn:desert:medium:001",
+      "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+      "title": "Saltwind Courtyard Threshing Store",
+      "origin": [
+        -2627,
+        11,
+        3355
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 2161,
+        "nativeStandingCells": 561
+      },
+      "functional": {
+        "nativeDoorPairs": 0,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "farm-barn-desert-medium-001.png",
+        "sha256": "279362598c8f717b2ab1a67fb753fc7e7e314c2bc945aca355cb725a18f9e3ad",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": null,
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "title": "Datecourt Shaded Recess House",
+      "origin": [
+        -2697,
+        10,
+        3667
+      ],
+      "turns": 0,
+      "structural": {
+        "sourceCells": 5713,
+        "nativeStandingCells": 694
+      },
+      "functional": {
+        "nativeDoorPairs": 9,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "house-desert-medium-014.png",
+        "sha256": "6d6657d32a918eddaae627aac52fbd8255811b746260995e1d24a168168e42d2",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 1
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "title": "Clayarch Dogleg Terrace House",
+      "origin": [
+        -2484,
+        14,
+        3556
+      ],
+      "turns": 2,
+      "structural": {
+        "sourceCells": 4987,
+        "nativeStandingCells": 602
+      },
+      "functional": {
+        "nativeDoorPairs": 10,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "house-desert-medium-011.png",
+        "sha256": "2ca161ecd1bdab842cc8e9aa744ef1f0324ea33329e6389d0c0a8fc51140e4b1",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    },
+    {
+      "canonicalId": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "title": "Ochreprint Dogleg Bookshop",
+      "origin": [
+        -2654,
+        13,
+        3682
+      ],
+      "turns": 1,
+      "structural": {
+        "sourceCells": 4497,
+        "nativeStandingCells": 539
+      },
+      "functional": {
+        "nativeDoorPairs": 2,
+        "stockEntryVerified": true
+      },
+      "visual": {
+        "file": "bookshop-desert-medium-04.png",
+        "sha256": "4fc030b5c882ea4b9835f11dd789a081fb3eb0edb444d74aa4e8a0d03e695d6d",
+        "viewport": {
+          "width": 640,
+          "height": 340
+        },
+        "residentOwners": 25
+      },
+      "inheritedPlacementFixture": "provisional",
+      "boundedProducer": true,
+      "approvedSettlementClasses": []
+    }
+  ],
+  "exactTerrainPlacementEvidence": 13,
+  "exactLiveVisualEvidence": 13,
+  "townAdmissions": 0
+}

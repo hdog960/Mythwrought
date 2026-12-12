@@ -14,6 +14,11 @@ const course = [
   [27, 18], [26, 18], [25, 18], [24, 18], [23, 18], [22, 18], [21, 18], [20, 18], [19, 18], [18, 18],
 ];
 
+export function originalCinnabarMarketCourse(plot) {
+  const orient = tradePlacementTransform({ extents: { x: 38, z: 34 } }, plot);
+  return course.map(([x, z]) => orient([x + .5, 2, z + .5], 0));
+}
+
 export function readCinnabarWorkday(receipt) {
   const reference = receipt?.request?.evidence;
   const source = receipt?.request?.source;
@@ -37,9 +42,8 @@ export function readCinnabarWorkday(receipt) {
         reference !== villagePlacementReceiptReference(scope, digest, 'extension', extension)) return null;
   }
   const location = site.slice('civ:surface-v1:'.length);
-  const orient = tradePlacementTransform({ extents: { x: 38, z: 34 } }, plot);
   return { placement: { scope, digest }, reference, plot, placementCount: placements.length,
-    course: course.map(([x, z]) => orient([x + .5, 2, z + .5], 0)),
+    course: originalCinnabarMarketCourse(plot),
     markerId: 'cinnabar-market-' + location.replaceAll(':', '-'), citizenId: 'citizen:cinnabar:' + location + ':market-worker',
     workplace: 'cinnabar:' + location,
     registryGeneration: city ? 'civ-cinnabar-city-worker:' + location : 'civ-host-fixture-cinnabar-worker' };

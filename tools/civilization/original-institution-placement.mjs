@@ -2,12 +2,51 @@ import assert from 'node:assert/strict';
 import { originalInstitutionPlacement } from '../../src/civilization/original-institution.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
 export function prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract) {
   const { entries, materials, placement, overlay } = originalInstitutionPlacement(blueprint, sourceVersion);
   return { entries, materials, contract: createPlacementContract(placement), overlay };
+}
+
+export function prepareOriginalDesertCivicHall(blueprint, sourceVersion, createPlacementContract) {
+  assert.equal(blueprint.schema, 'mythwrought.building-pool.roadmap-4.v1');
+  assert.equal(blueprint.biome, 'desert');
+  assert.equal(blueprint.type, 'civic-hall');
+  const entries = blueprint.openings.filter(row => row.kind === 'entrance');
+  const [width, height, depth] = blueprint.bounds;
+  assert.equal(entries.length, 1);
+  assert.equal(entries[0].facing, 'south');
+  assert.ok(entries[0].at[2] < depth / 2);
+
+  const foundation = blueprint.cells.filter(({ at, role }) => at[1] === 0 && role === 'floor');
+  assert.ok(foundation.length > 0 && foundation.every(({ asset }) => asset === 'base:stone'));
+  const loadBearing = new Set(foundation.map(({ at: [x, , z] }) => x + ',' + z));
+  assert.ok(blueprint.cells.filter(({ at }) => at[1] === 0).every(({ at: [x, , z] }) => loadBearing.has(x + ',' + z)));
+
+  const materials = blueprint.dependencies.map(({ ref }) => {
+    const physical = resolveManualFivePackAsset(ref);
+    assert.ok([1, 2, 3, 4].includes(physical.sourcePack) && physical.occupiedOffsets.length === 1);
+    return { ref, sourcePack: physical.sourcePack, numericId: physical.numericId };
+  });
+  const baseAssets = { 'base:stone': 'live:stone', 'base:wood': 'live:wood' };
+  const contract = createPlacementContract({ canonicalId: blueprint.id, sourceVersion, dimensions: blueprint.bounds,
+    orientations: [0, 1, 2, 3], foundations: foundation.map(({ at: [x, , z] }) => [x, z]),
+    // The northward approach lies on the low-Z side of the original entrance.
+    entrances: [{ at: entries[0].at, facing: 'north', road: true }], surfaceKinds: ['desert'], setbacks: 1,
+    maxFoundationDepth: 0, maxFoundationCells: 0, maxSurfaceRise: 0 });
+  const overlay = {
+    original: { id: blueprint.id, footprint: { width, height, depth }, walkable: blueprint.navigation.map(({ at }) => at),
+      portals: [{ at: entries[0].at, from: 'outside', passable: true }], placements: [] },
+    staticPlacements: blueprint.cells.map(({ at, asset, facing }) => {
+      if (asset.startsWith('base:')) assert.ok(Object.hasOwn(baseAssets, asset));
+      return { at, asset: baseAssets[asset] ?? asset, orientation: facing };
+    }),
+    doors: [],
+  };
+  return { entries, materials: materials.filter(row => row.sourcePack === 4), contract, overlay };
 }
 
 export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay }, plan, doorCrossing) {

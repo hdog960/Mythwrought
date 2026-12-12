@@ -9,9 +9,11 @@ const [stagePath, routePath, ...extra] = process.argv.slice(2);
 const runtimeSource = extra.find(arg => arg.startsWith('--runtime-source='))?.slice('--runtime-source='.length);
 const mobReport = extra.find(arg => arg.startsWith('--mob-report='))?.slice('--mob-report='.length);
 const village = extra.includes('--village');
-assert.ok(stagePath && routePath && (village ? mobReport : Boolean(runtimeSource) === Boolean(mobReport)) &&
-  extra.length === Number(village) + Number(Boolean(runtimeSource)) + Number(Boolean(mobReport)),
-  'Pass the exact paved settlement bundle and verified home routes. Use --mob-report=PATH with --village or --runtime-source=PATH.');
+const town = extra.includes('--town');
+assert.ok(stagePath && routePath && !(village && town) && (village ? mobReport : town ? !runtimeSource :
+  Boolean(runtimeSource) === Boolean(mobReport)) && extra.length === Number(village) + Number(town) +
+  Number(Boolean(runtimeSource)) + Number(Boolean(mobReport)),
+  'Pass the exact paved settlement bundle and verified home routes. Use --mob-report=PATH with --village or --runtime-source=PATH. Add --town for a native Desert town plan.');
 async function readRecord(path) {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -19,7 +21,8 @@ async function readRecord(path) {
 const sha = value => createHash('sha256').update(value).digest('hex');
 const [bundle, verified] = await Promise.all([readRecord(stagePath), readRecord(routePath)]);
 assert.ok((village ? bundle.layout === 'generated-desert-village' && verified.settlement === 'village' :
-  bundle.layout?.endsWith('-city')) && verified.exactColdHousing);
+  town ? bundle.layout === 'natural-desert-town' && verified.settlement === 'town' :
+    bundle.layout?.endsWith('-city')) && verified.exactColdHousing);
 const scope = villagePlacementStageScope(bundle.placement);
 assert.deepEqual(scope, verified.scope);
 assert.equal(sha(bundle.placement), verified.placementSha256);
@@ -30,7 +33,7 @@ assert.deepEqual(paved.plots, stage.plots);
 assert.deepEqual(paved.before, stage.staged);
 const region = /^civ:surface-v1:(-?\d+:-?\d+:-?\d+)$/.exec(scope.site)?.[1];
 assert.ok(region);
-const settlement = village ? 'village' : 'city';
+const settlement = village ? 'village' : town ? 'town' : 'city';
 const plots = new Map(stage.plots.map(plot => [plot.canonicalId, plot]));
 const beds = new Set(), standingPositions = new Set(), identities = new Set();
 const residents = [];
@@ -43,7 +46,8 @@ if (mobility) {
 }
 for (const { canonicalId, sourceVersion, beds: homeBeds } of verified.homes) {
   const house = (village ? /^r1:house:([a-z-]+):((?:small|medium):\d+)$/ :
-    /^r1:house:([a-z-]+):((?:medium|large):\d+)$/).exec(canonicalId);
+    town ? /^r1:house:([a-z-]+):((?:small|medium|large):\d+)$/ :
+      /^r1:house:([a-z-]+):((?:medium|large):\d+)$/).exec(canonicalId);
   assert.ok(house);
   const [, biome, variant] = house;
   const plot = plots.get(canonicalId);

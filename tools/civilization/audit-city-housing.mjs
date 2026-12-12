@@ -14,15 +14,18 @@ import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 const [builder, stagePath, evidencePath, ...extra] = process.argv.slice(2);
 const checkRoutes = extra.includes('--routes');
 const village = extra.includes('--village');
-assert.ok(builder && stagePath && evidencePath && extra.length === Number(checkRoutes) + Number(village),
-  'Pass pinned Builder, the settlement stage and exact native report. Add --routes to walk home routes or --village for a generated desert village.');
+const town = extra.includes('--town');
+assert.ok(builder && stagePath && evidencePath && !(village && town) &&
+  extra.length === Number(checkRoutes) + Number(village) + Number(town),
+  'Pass pinned Builder, the settlement stage and exact native report. Add --routes to walk home routes, --village for a generated Desert village or --town for a native Desert town.');
 const readJson = path => readFile(path, 'utf8').then(JSON.parse);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited }, bundle, evidence] = await Promise.all([
   openPinnedBuilderSources(builder), readJson(stagePath), readJson(evidencePath),
 ]);
 const scope = villagePlacementStageScope(bundle.placement);
-assert.ok((village ? bundle.layout === 'generated-desert-village' : bundle.layout?.endsWith('-city')) &&
+assert.ok((village ? bundle.layout === 'generated-desert-village' :
+  town ? bundle.layout === 'natural-desert-town' : bundle.layout?.endsWith('-city')) &&
   scope && evidence.builderHead === builderHead);
 assert.deepEqual(scope, evidence.scope);
 const exact = village ? { placementSha256: evidence.materialized.placementSha256, paved: evidence.materialized.paved,
@@ -84,5 +87,6 @@ console.log(JSON.stringify({ builderHead, scope, placementSha256: exact.placemen
   residences: housing.length, authoredResidentialBeds: beds.length,
   groundedResidentialPositions: beds.filter(({ standing }) => standing).length,
   ...(checkRoutes ? { bidirectionalHomeRoutes: beds.filter(({ route }) => route?.forward.ok && route.reverse.ok).length } : {}),
-  ...(village ? { settlement: 'village' } : { proposedCityResidentRange: [32, 64] }),
+  ...(village ? { settlement: 'village' } : town ? { settlement: 'town', proposedTownResidentRange: [16, 32] } :
+    { proposedCityResidentRange: [32, 64] }),
   homes: housing, exactColdHousing: true }, null, 2));

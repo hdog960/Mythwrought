@@ -12,7 +12,7 @@ import { pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
+import { prepareOriginalDesertCivicHall, prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillage, inspectSavedVillageStage, probeNaturalHearthEntrance, replayVillageExtension } from './village-plot-replay.mjs';
 
@@ -30,9 +30,10 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const [{ builderHead, inherited, eager }, { createPlacementContract, planBuildingPlacement }, { hearthsDoorCrossing },
-  { validateBlueprint }, manifest, { paved: record }, city] = await Promise.all([
+  institutionSchema, civicSchema, manifest, { paved: record }, city] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'), load('src/building-pool/roadmap-4b/schema.mjs'),
+  nativeReport ? load('src/building-pool/roadmap-4a/schema.mjs') : null,
   directory === '-' ? null : read(resolve(directory, 'manifest.json')), read(cityStage),
   read(nativeReport ?? new URL('v323-seed42-twenty-building-city-native.json', archive)),
 ]);
@@ -44,7 +45,8 @@ const loadBounded = manifest && createBoundedBuildingSource(manifest, { expected
 const blueprint = loadBounded ? await loadBounded({ ...source, sourceSelection: 'bounded' }) :
   await inherited.inspectBlueprint(id, meta.sourceVersion);
 assert.equal(sha(JSON.stringify(blueprint)), meta.sourceVersion);
-validateBlueprint(blueprint);
+const civic = Boolean(civicSchema && blueprint.schema === civicSchema.SCHEMA && meta.category === 'civic-hall');
+(civic ? civicSchema : institutionSchema).validateBlueprint(blueprint);
 assert.equal(await inherited.loadBlueprint(id, { settlement: 'city', version: meta.sourceVersion }), null);
 assert.equal(sha(record), city.native.paved.stageSha256);
 const { scope } = city;
@@ -58,7 +60,8 @@ assert.deepEqual(site, city.site);
 assert.ok(site?.id === scope.site && site.classification === 'city');
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
-const institution = prepareOriginalInstitution(blueprint, meta.sourceVersion, createPlacementContract);
+const prepareInstitution = civic ? prepareOriginalDesertCivicHall : prepareOriginalInstitution;
+const institution = prepareInstitution(blueprint, meta.sourceVersion, createPlacementContract);
 const { materials, contract, overlay } = institution;
 const [width, , depth] = blueprint.bounds;
 const key = (x, z) => x + ',' + z;
@@ -96,10 +99,25 @@ function bearingColumnAt(x, z) {
 }
 const candidates = [];
 const margin = contract.setbacks * 2;
-for (const [w, d] of [[width + margin, depth + margin], [depth + margin, width + margin]]) {
-  for (let z = 0; z <= size - d; z += 4) for (let x = 0; x <= size - w; x += 4) {
+const contactOffsets = civic ? contract.orientations.map(turns => contract.foundations.map(([x, z]) => {
+  const [dx, dz] = [[x, z], [depth - 1 - z, x],
+    [width - 1 - x, depth - 1 - z], [z, width - 1 - x]][turns];
+  return (dz + contract.setbacks) * size + dx + contract.setbacks;
+})) : [];
+const stride = civic ? 2 : 4;
+let completeFootprints = 0, exactLevelFootprints = 0;
+for (const [parity, [w, d]] of [[width + margin, depth + margin], [depth + margin, width + margin]].entries()) {
+  for (let z = 0; z <= size - d; z += stride) for (let x = 0; x <= size - w; x += stride) {
     const end = (z + d) * edge + x + w;
     if (usable[end] - usable[end - w] - usable[z * edge + x + w] + usable[z * edge + x] !== w * d) continue;
+    completeFootprints++;
+    if (civic) {
+      const start = z * size + x;
+      const contactsAreLevel = contactOffsets.some((offsets, turns) => turns % 2 === parity &&
+        offsets.every(offset => heights[start + offset] === heights[start + offsets[0]]));
+      if (!contactsAreLevel) continue;
+      exactLevelFootprints++;
+    }
     let min = Infinity, max = -Infinity;
     for (let pz = z; pz < z + d; pz++) for (let px = x; px < x + w; px++) {
       const top = heights[pz * size + px];
@@ -161,26 +179,37 @@ const report = surveyCityServicePlot(world, site, contract, planBuildingPlacemen
   },
 });
 const { candidate, attempts, refusals } = report;
-assert.ok(candidate, JSON.stringify({ attempts, refusals, rejectedEntrance, rejectedLink,
-  completeFootprints: candidates.length, walkableRoadJoins: joins.size, entranceRefusals }));
-let fixture;
-const replay = replayVillageExtension({ sourceFixture: { record }, expectedSourceSha256: city.native.paved.stageSha256,
-  seed: scope.seed, site, additions: [{ blueprint, contract, candidate, reserved, links: [{ route: link }] }],
-  planBuildingPlacement, buildHearthsDoorSuccessor: () => overlay, hearthsDoorCrossing, preparePlot: prepareCityServicePlacement,
-  extension: nativeReport ? meta.category + '-' + id.split(':').at(-1) : 'seed42-schoolhouse',
-  measureStage: true, captureStage: stage => { fixture = stage; } });
-assert.equal(replay.schema, 1);
-assert.equal(replay.priorConstructionRetained, true);
-assert.deepEqual(world.save(), base);
-const { rooms, fixtures } = await inspectSavedVillage(fixture, reopened =>
-  verifyOriginalInstitution(reopened, blueprint, institution, candidate.plan, hearthsDoorCrossing));
-const { stage: extended } = openVillagePlacementStage(fixture.record, scope);
-assert.equal(extended.plots.length, stage.plots.length + 1);
-if (output) await writeFile(output, JSON.stringify({ ...fixture, scope }), { flag: 'wx' });
-console.log(JSON.stringify({ builderHead, scope, id, sourceVersion: meta.sourceVersion,
-  school: blueprint.provenance.originalPlan, originalAssetOwners: materials, attempts, refusals,
-  surveyedColumns: size ** 2, completeNaturalFootprints: candidates.length, walkableRoadJoins: joins.size,
-  rejectedEntrance, rejectedLink, existingRoadConnection: link,
-  origin: candidate.plan.origin, turns: candidate.plan.turns, rooms, fixtures,
-  stockEntrance: { anchor: candidate.plan.entrances[0], from: fixture.access.from },
-  saveSha256: sha(JSON.stringify(extended.staged)), replay, productionAdmitted: false }, null, 2));
+if (civic && !candidate) {
+  assert.deepEqual(world.save(), base);
+  console.log(JSON.stringify({ builderHead, scope, id, sourceVersion: meta.sourceVersion, attempts, refusals,
+    rejectedEntrance, rejectedLink, completeFootprints, exactLevelFootprints, walkableRoadJoins: joins.size,
+    entranceRefusals, sourceGroundContacts: contract.foundations.length, maximumFoundationDepth: 0, productionAdmitted: false }, null, 2));
+  process.exitCode = 1;
+} else {
+  assert.ok(candidate, JSON.stringify({ attempts, refusals, rejectedEntrance, rejectedLink,
+    completeFootprints: candidates.length, walkableRoadJoins: joins.size, entranceRefusals }));
+  let fixture;
+  const replay = replayVillageExtension({ sourceFixture: { record }, expectedSourceSha256: city.native.paved.stageSha256,
+    seed: scope.seed, site, additions: [{ blueprint, contract, candidate, reserved, links: [{ route: link }] }],
+    planBuildingPlacement, buildHearthsDoorSuccessor: () => overlay, hearthsDoorCrossing, preparePlot: prepareCityServicePlacement,
+    extension: nativeReport ? meta.category + '-' + id.split(':').at(-1) : 'seed42-schoolhouse',
+    measureStage: true, captureStage: stage => { fixture = stage; } });
+  assert.equal(replay.schema, 1);
+  assert.equal(replay.priorConstructionRetained, true);
+  assert.deepEqual(world.save(), base);
+  const { rooms, fixtures } = await inspectSavedVillage(fixture, reopened =>
+    verifyOriginalInstitution(reopened, blueprint, institution, candidate.plan, hearthsDoorCrossing));
+  const { stage: extended } = openVillagePlacementStage(fixture.record, scope);
+  assert.equal(extended.plots.length, stage.plots.length + 1);
+  if (output) await writeFile(output, JSON.stringify({ ...fixture, scope }), { flag: 'wx' });
+  console.log(JSON.stringify({ builderHead, scope, id, sourceVersion: meta.sourceVersion,
+    ...(civic ? { originalPlan: blueprint.provenance, sourceGroundContacts: contract.foundations.length,
+      maximumFoundationDepth: 0 } : { school: blueprint.provenance.originalPlan }),
+    originalAssetOwners: materials, attempts, refusals,
+    surveyedColumns: size ** 2, completeNaturalFootprints: completeFootprints,
+    ...(civic ? { exactLevelFootprints } : {}), walkableRoadJoins: joins.size,
+    rejectedEntrance, rejectedLink, existingRoadConnection: link,
+    origin: candidate.plan.origin, turns: candidate.plan.turns, rooms, fixtures,
+    stockEntrance: { anchor: candidate.plan.entrances[0], from: fixture.access.from },
+    saveSha256: sha(JSON.stringify(extended.staged)), replay, productionAdmitted: false }, null, 2));
+}

@@ -1,0 +1,966 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "site": {
+    "id": "civ:surface-v1:-1247:-4:4",
+    "classification": "town",
+    "biome": "desert",
+    "center": [
+      -2655,
+      12,
+      3543
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "adaptiveCitySearch": {
+    "fallbackAfter": null
+  },
+  "offered": 46,
+  "expanded": true,
+  "townPlotConnections": {
+    "admitted": [
+      12,
+      65,
+      40,
+      36,
+      199,
+      151,
+      135,
+      119,
+      52,
+      129,
+      127,
+      98
+    ],
+    "refused": 2
+  },
+  "selected": [
+    {
+      "id": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "origin": [
+        -2660,
+        14,
+        3526
+      ],
+      "turns": 2,
+      "foundationCells": 1744,
+      "size": "medium",
+      "category": "jeweler"
+    },
+    {
+      "id": "r1:bathhouse:desert:medium:001",
+      "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+      "origin": [
+        -2649,
+        12,
+        3566
+      ],
+      "turns": 0,
+      "foundationCells": 431,
+      "size": "medium",
+      "category": "bathhouse"
+    },
+    {
+      "id": "r1:greenhouse:desert:medium:001",
+      "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "origin": [
+        -2697,
+        11,
+        3539
+      ],
+      "turns": 0,
+      "foundationCells": 1315,
+      "size": "medium",
+      "category": "greenhouse"
+    },
+    {
+      "id": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "origin": [
+        -2714,
+        13,
+        3480
+      ],
+      "turns": 2,
+      "foundationCells": 1671,
+      "size": "medium",
+      "category": "market-square"
+    },
+    {
+      "id": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "origin": [
+        -2625,
+        10,
+        3575
+      ],
+      "turns": 0,
+      "foundationCells": 1504,
+      "size": "medium",
+      "category": "tavern"
+    },
+    {
+      "id": "r1:house:desert:small:016",
+      "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+      "origin": [
+        -2658,
+        11,
+        3375
+      ],
+      "turns": 1,
+      "foundationCells": 1493,
+      "size": "small",
+      "category": "house"
+    },
+    {
+      "id": "r2:temple:desert:medium:05",
+      "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+      "origin": [
+        -2715,
+        11,
+        3348
+      ],
+      "turns": 3,
+      "foundationCells": 2218,
+      "size": "medium",
+      "category": "temple"
+    },
+    {
+      "id": "r2:butcher:desert:large:03",
+      "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+      "origin": [
+        -2570,
+        13,
+        3529
+      ],
+      "turns": 1,
+      "foundationCells": 1274,
+      "size": "large",
+      "category": "butcher"
+    },
+    {
+      "id": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "origin": [
+        -2706,
+        11,
+        3394
+      ],
+      "turns": 3,
+      "foundationCells": 2235,
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:farm-barn:desert:medium:001",
+      "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+      "origin": [
+        -2627,
+        11,
+        3355
+      ],
+      "turns": 0,
+      "foundationCells": 1559,
+      "size": "medium",
+      "category": "farm-barn"
+    },
+    {
+      "id": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "origin": [
+        -2697,
+        10,
+        3667
+      ],
+      "turns": 0,
+      "foundationCells": 2233,
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        -2484,
+        14,
+        3556
+      ],
+      "turns": 2,
+      "foundationCells": 1604,
+      "size": "medium",
+      "category": "house"
+    },
+    {
+      "id": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "origin": [
+        -2654,
+        13,
+        3682
+      ],
+      "turns": 1,
+      "foundationCells": 2024,
+      "size": "medium",
+      "category": "bookshop"
+    }
+  ],
+  "refused": {
+    "r1:bathhouse:desert:medium:001": 149,
+    "r1:farm-barn:desert:medium:001": 18
+  },
+  "sourceRefusals": [
+    {
+      "id": "r1:house:desert:large:002",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:003",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:004",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:005",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:006",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:007",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:008",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:large:009",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:002",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:003",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:004",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:005",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:006",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:007",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:house:desert:medium:008",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:inn:desert:medium:001",
+      "asset": "pack5:080",
+      "at": [
+        1,
+        1,
+        1
+      ],
+      "reason": "Pack 5 requires an explicit authored variant"
+    },
+    {
+      "id": "r1:stable:desert:large:003",
+      "reason": "Unknown historical jamb material r1:stable:desert:large:003 11,1,16"
+    },
+    {
+      "id": "r1:stable:desert:medium:002",
+      "reason": "Unknown historical jamb material r1:stable:desert:medium:002 8,1,11"
+    }
+  ],
+  "productionAdmitted": false,
+  "scope": {
+    "site": "civ:surface-v1:-1247:-4:4",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "selection": [
+    {
+      "canonicalId": "r2:jeweler:desert:medium:04",
+      "sourceVersion": "06f39e12bcbcbdfbc50613758d4cf6001bdbec6f12ec7354ae4d7cd1454d3463",
+      "origin": [
+        -2660,
+        14,
+        3526
+      ],
+      "turns": 2
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:medium:001",
+      "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+      "origin": [
+        -2649,
+        12,
+        3566
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:greenhouse:desert:medium:001",
+      "sourceVersion": "c24c7a2ea6acf8a02daf4b4673da7fc83bdfb9654b6847e1e0a4103b118f3ce0",
+      "origin": [
+        -2697,
+        11,
+        3539
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r2:market-square:desert:medium:04",
+      "sourceVersion": "24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38",
+      "origin": [
+        -2714,
+        13,
+        3480
+      ],
+      "turns": 2
+    },
+    {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "origin": [
+        -2625,
+        10,
+        3575
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:desert:small:016",
+      "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+      "origin": [
+        -2658,
+        11,
+        3375
+      ],
+      "turns": 1
+    },
+    {
+      "canonicalId": "r2:temple:desert:medium:05",
+      "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+      "origin": [
+        -2715,
+        11,
+        3348
+      ],
+      "turns": 3
+    },
+    {
+      "canonicalId": "r2:butcher:desert:large:03",
+      "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+      "origin": [
+        -2570,
+        13,
+        3529
+      ],
+      "turns": 1
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "origin": [
+        -2706,
+        11,
+        3394
+      ],
+      "turns": 3
+    },
+    {
+      "canonicalId": "r1:farm-barn:desert:medium:001",
+      "sourceVersion": "62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be",
+      "origin": [
+        -2627,
+        11,
+        3355
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "origin": [
+        -2697,
+        10,
+        3667
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "origin": [
+        -2484,
+        14,
+        3556
+      ],
+      "turns": 2
+    },
+    {
+      "canonicalId": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "origin": [
+        -2654,
+        13,
+        3682
+      ],
+      "turns": 1
+    }
+  ],
+  "stockEntrance": {
+    "canonicalId": "r1:tavern:desert:medium:001",
+    "anchor": {
+      "at": [
+        -2612,
+        11,
+        3576
+      ],
+      "facing": "north",
+      "road": true
+    },
+    "from": [
+      -2611.4,
+      7,
+      3570.5
+    ]
+  },
+  "placementSha256": "6028695287a03fa8918a83cfce8a9becd3bb22754f3774567aa8a7f11376e344",
+  "placementBytes": 1496300,
+  "pavedSaveSha256": "e06071326a350b11dc5084b9831adb347909df357a497d65e220a9cbbd989cf5",
+  "pavedVersion": 7,
+  "native": {
+    "buildings": [
+      {
+        "id": "r2:jeweler:desert:medium:04",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 458,
+          "routeEdgesTested": 458,
+          "clearRouteEdges": 457
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -2648.6,
+              12,
+              3563.5
+            ],
+            "to": [
+              -2648.6,
+              16.000574218750003,
+              3557.977083333328
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -2649.6,
+              12,
+              3563.5
+            ],
+            "to": [
+              -2649.6,
+              16.000574218750003,
+              3557.977083333328
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      },
+      {
+        "id": "r1:bathhouse:desert:medium:001",
+        "walkableCellsChecked": 315,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 81,
+          "stepUps": 1,
+          "from": [
+            -2638.5,
+            12,
+            3562.5
+          ],
+          "to": [
+            -2638.5,
+            13.00063671875,
+            3568.022916666672
+          ]
+        }
+      },
+      {
+        "id": "r1:greenhouse:desert:medium:001",
+        "walkableCellsChecked": 383,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 81,
+          "stepUps": 4,
+          "from": [
+            -2682.5,
+            8,
+            3535.5
+          ],
+          "to": [
+            -2682.5,
+            12.000574218750002,
+            3541.022916666672
+          ]
+        }
+      },
+      {
+        "id": "r2:market-square:desert:medium:04",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 593,
+          "routeEdgesTested": 593,
+          "clearRouteEdges": 592
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              -2703.6,
+              12,
+              3517.5
+            ],
+            "to": [
+              -2703.6,
+              15.000923828125002,
+              3511.977083333328
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              -2704.6,
+              12,
+              3517.5
+            ],
+            "to": [
+              -2704.6,
+              15.000923828125002,
+              3511.977083333328
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      },
+      {
+        "id": "r1:tavern:desert:medium:001",
+        "walkableCellsChecked": 581,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 4,
+          "from": [
+            -2611.4,
+            7,
+            3570.5
+          ],
+          "to": [
+            -2611.4,
+            11.000574218750002,
+            3577.0145833333345
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:small:016",
+        "walkableCellsChecked": 394,
+        "doorPairsChecked": 7,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 4,
+          "from": [
+            -2630.5,
+            8,
+            3386.6
+          ],
+          "to": [
+            -2637.0145833333345,
+            12.000574218750002,
+            3386.6
+          ]
+        }
+      },
+      {
+        "id": "r2:temple:desert:medium:05",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 774,
+          "routeEdgesTested": 774,
+          "clearRouteEdges": 773
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              -2718.5,
+              10,
+              3362.4
+            ],
+            "to": [
+              -2712.977083333328,
+              13.000923828125002,
+              3362.4
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              -2718.5,
+              10,
+              3361.4
+            ],
+            "to": [
+              -2712.977083333328,
+              13.000923828125002,
+              3361.4
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      },
+      {
+        "id": "r2:butcher:desert:large:03",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 877,
+          "routeEdgesTested": 877,
+          "clearRouteEdges": 876
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 5,
+            "from": [
+              -2527.5,
+              10,
+              3538.6
+            ],
+            "to": [
+              -2533.022916666672,
+              15.000717773437502,
+              3538.6
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -2527.5,
+              11,
+              3539.6
+            ],
+            "to": [
+              -2533.022916666672,
+              15.000574218750002,
+              3539.6
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      },
+      {
+        "id": "r1:house:desert:medium:018",
+        "walkableCellsChecked": 576,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -2710.5,
+            10,
+            3418.4
+          ],
+          "to": [
+            -2703.9854166666655,
+            12.0007802734375,
+            3418.4
+          ]
+        }
+      },
+      {
+        "id": "r1:farm-barn:desert:medium:001",
+        "walkableCellsChecked": 561,
+        "doorPairsChecked": 0,
+        "exteriorWalk": {
+          "frames": 81,
+          "stepUps": 1,
+          "from": [
+            -2614.5,
+            11,
+            3351.5
+          ],
+          "to": [
+            -2614.5,
+            12.00063671875,
+            3357.022916666672
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:medium:014",
+        "walkableCellsChecked": 694,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            -2677.4,
+            8,
+            3662.5
+          ],
+          "to": [
+            -2677.4,
+            11.000923828125002,
+            3669.0145833333345
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:medium:011",
+        "walkableCellsChecked": 602,
+        "doorPairsChecked": 10,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -2462.6,
+            13,
+            3599.5
+          ],
+          "to": [
+            -2462.6,
+            15.0007802734375,
+            3592.9854166666655
+          ]
+        }
+      },
+      {
+        "id": "r2:bookshop:desert:medium:04",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 539,
+          "routeEdgesTested": 539,
+          "clearRouteEdges": 538
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -2611.5,
+              11,
+              3693.6
+            ],
+            "to": [
+              -2617.022916666672,
+              15.000574218750002,
+              3693.6
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -2611.5,
+              11,
+              3694.6
+            ],
+            "to": [
+              -2617.022916666672,
+              15.000574218750002,
+              3694.6
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      }
+    ],
+    "linkLengths": [
+      12,
+      36,
+      65,
+      40,
+      119,
+      135,
+      127,
+      129,
+      98,
+      199,
+      56,
+      151
+    ],
+    "snapshot": {
+      "schema": 1,
+      "baseEdits": 77199,
+      "pack2Cells": 147,
+      "manual14Cells": 360,
+      "pack5Instances": 33,
+      "pack5ReplaySource": "journal",
+      "snapshotSha256": "116452b559e4b8ad57298ebfd5c124431ae1ba70c7752891d249d2bb708b8612"
+    },
+    "upperSections": 65,
+    "maximumUpperBytes": 255096,
+    "paved": {
+      "state": "staged",
+      "pavingCells": 1122,
+      "linkLengths": [
+        12,
+        36,
+        65,
+        40,
+        119,
+        135,
+        127,
+        129,
+        98,
+        199,
+        56,
+        151
+      ],
+      "stageBytes": 1843840,
+      "mergedPavingCells": 21,
+      "retainedApproaches": [],
+      "sample": {
+        "from": [
+          -2647,
+          12,
+          3563
+        ],
+        "to": [
+          -2646,
+          12,
+          3563
+        ]
+      },
+      "stageSha256": "2b9ce8b339ba2f7ad84fec415d38af56cacab7f9ec2072f14e3efbf5faf3897d"
+    }
+  }
+}
