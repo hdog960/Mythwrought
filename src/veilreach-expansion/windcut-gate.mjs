@@ -3,12 +3,12 @@ import {BLOCK,worldKey} from '../voxel.mjs';
 import {SKY_REGION_SIZE} from '../veilreach/generation.mjs';
 
 export const WINDCUT_GATE_ID='veilreach:windcut-gate';
-const sites=[[272,272],[498,274],[292,492],[506,496],[386,344],[388,465]];
+export const windcutSites=Object.freeze([[272,272],[498,274],[292,492],[506,496],[386,344],[388,465]].map(Object.freeze));
 const radius=32;
 
 // Keep the new footprint disjoint from the full inherited source envelope,
 // including vegetation. Each site is also well inside this region.
-export function placeWindcutGate(terrain){
+export function placeWindcutGate(terrain,sites=windcutSites){
   const existing=terrain.region(0,0);
   const site=sites.find(([x,z])=>existing.every(island=>
     Math.max(Math.abs(island.x-x),Math.abs(island.z-z))>(island.reach+13)+radius));

@@ -3,10 +3,10 @@ import {BLOCK,worldKey} from '../voxel.mjs';
 import {GLEAMSTEP_RUSH_ID} from '../veilreach/flora.mjs';
 import {veilreachSeedRoll} from '../veilreach/generation.mjs';
 
-const sites=[[414,290],[282,509],[516,490],[388,534],[261,372],[550,332]];
+export const gleamstepSites=Object.freeze([[414,290],[282,509],[516,490],[388,534],[261,372],[550,332]].map(Object.freeze));
 const radius=32;
 
-export function placeGleamstepRavine(terrain,windcut){
+export function placeGleamstepRavine(terrain,windcut,sites=gleamstepSites){
   const inherited=terrain.region(0,0);
   const point=sites.find(([x,z])=>
     (!windcut||Math.max(Math.abs(x-windcut.x),Math.abs(z-windcut.z))>radius+windcut.radius)&&
