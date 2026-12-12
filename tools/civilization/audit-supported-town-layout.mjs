@@ -3,14 +3,15 @@ import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn,
-  settlementBiomeAt, surveyMountainSettlementAlternate } from '../../src/civilization/site-discovery.mjs';
+import { discoverProceduralSettlementSite, discoverSettlementSite,
+  surveyMountainSettlementAlternate } from '../../src/civilization/site-discovery.mjs';
 import { surveyTownResidenceLayout } from '../../src/civilization/town-residence-layout.mjs';
 import { hearthPlotReservation, prepareHearthTownPlacement } from '../../src/civilization/village-plot.mjs';
 import { prepareTownRoad } from '../../src/civilization/village-road.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { rankFoundationCenters } from './foundation-survey-centers.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { connectTownService, hasDescendingApproaches, openTownService, townServiceCenters } from './town-service-survey.mjs';
 import { replayTownRoadNetwork, replayVillageRoad } from './village-plot-replay.mjs';
@@ -76,44 +77,7 @@ assert.equal(site.biome, mountainFoothill ? 'mountain' : temperateJeweler ? 'tem
 if (mountainFoothill) assert.deepEqual(site.center, currentMountainTown ? [1201, 10, -314] : [264, 10, 7944]);
 const plotSamples = new Map(), rankedCenters = new Map();
 function rankNativeFootprints(contract) {
-  const [width, , depth] = contract.dimensions;
-  const [cx, cy, cz] = site.center;
-  const reach = site.radius * 5, stride = 16;
-  const ranked = [];
-  const sample = (x, z) => {
-    const key = x + ',' + z;
-    if (!plotSamples.has(key)) {
-      plotSamples.set(key, settlementBiomeAt(x, z, seed) === site.biome ? readSettlementBearingColumn(world, x, z) : null);
-    }
-    return plotSamples.get(key);
-  };
-  const foundations = contract.foundations;
-  const extrema = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([a, b]) =>
-    foundations.reduce((best, next) => a * next[0] + b * next[1] > a * best[0] + b * best[1] ? next : best));
-  const shapes = contract.orientations.map(turns => {
-    const [w, d] = turns % 2 ? [depth, width] : [width, depth];
-    const contacts = extrema.map(([x, z]) => {
-      const [a, b] = [[x, z], [depth - 1 - z, x], [width - 1 - x, depth - 1 - z], [z, width - 1 - x]][turns];
-      return [a - Math.floor(w / 2), b - Math.floor(d / 2)];
-    });
-    return contacts;
-  });
-  for (let dz = -reach; dz <= reach; dz += stride) {
-    for (let dx = -reach; dx <= reach; dx += stride) {
-      const x = cx + dx, z = cz + dz;
-      const center = sample(x, z);
-      if (!center || center.water) continue;
-      let relief = Infinity;
-      for (const contacts of shapes) {
-        const bearing = [center, ...contacts.map(([a, b]) => sample(x + a, z + b))];
-        if (!bearing.every(point => point && !point.water)) continue;
-        const heights = bearing.map(point => point.topY);
-        relief = Math.min(relief, Math.max(...heights) - Math.min(...heights));
-      }
-      if (Number.isFinite(relief)) ranked.push({ center: [x, cy, z], relief, distance: Math.abs(dx) + Math.abs(dz) });
-    }
-  }
-  const centers = ranked.sort((a, b) => a.relief - b.relief || a.distance - b.distance).slice(0, 8).map(row => row.center);
+  const centers = rankFoundationCenters(world, site, contract, plotSamples);
   rankedCenters.set(contract.canonicalId, centers);
   return centers;
 }
