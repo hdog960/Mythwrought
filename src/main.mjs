@@ -2226,7 +2226,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
-      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlement?.observe()??readStockInstitution?.()??null;
+      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlement?.observe?.()??readStockInstitution?.()??null;
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
@@ -6954,6 +6954,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockAthenaeumLibrarian(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:twin-wing-athenaeum:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      stockTemperateTownResidents(){
+        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:temperate-town:'))
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
       },
       stockDunefluteCityPublican(){return stockSettlement?.readDunefluteCityPublican?.()??null;},
       stockDesertCityPublican(){

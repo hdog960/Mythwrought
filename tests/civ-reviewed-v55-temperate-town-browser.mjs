@@ -4,7 +4,13 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {review} from '../assets/civilization/seed27193-v55-temperate-town/review.mjs';
 import {review as snow} from '../assets/civilization/seed27193-v55-snow/review.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {DEFAULT_ACTIVE_MOBS} from '../src/mobs/engine.mjs';
+import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 
+const verifyResidents=process.argv.includes('--residents');
+const homes=verifyResidents?(await import('../assets/civilization/seed27193-v55-temperate-town/residents.mjs')).temperateTownHomes:[];
+const observed=homes[0];
+const workdayKey=observed?V8_STORAGE_PREFIX+'mythwrought-civ-'+observed.id+'-workday-v1:'+review.scope.seed:null;
 const evidence=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v563-temperate-library-route.json',import.meta.url),'utf8').then(JSON.parse);
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
@@ -17,6 +23,22 @@ const origin=process.env.MW_TEMPERATE_ORIGIN??'http://127.0.0.1:4232/';
 const menu=()=>page.locator('#menu').tap();
 const wait=(fn,args,timeout=180000)=>page.waitForFunction(fn,args,{timeout,polling:125});
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+const statuses=()=>page.evaluate(()=>window.__mythwroughtTest.stockTemperateTownResidents());
+const readWorkday=()=>page.evaluate(key=>localStorage.getItem(key),workdayKey);
+async function registered(){
+  await wait(n=>window.__mythwroughtTest.stockTemperateTownResidents().length===n,homes.length);
+  const all=await statuses();
+  assert.deepEqual(all.map(row=>row.id).sort(),homes.map(row=>row.id).sort());
+  assert.ok(all.every(row=>row.registrationRevision===1&&row.placementRevision===1));
+  return all;
+}
+async function visitResidence(openMenu=true){
+  if(openMenu)await menu();
+  const point=observed.route.at(-5);
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),y,Math.floor(z),
+    {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),point);
+  await page.locator('#closeHelp').tap();
+}
 
 async function ready(){
   const result=await wait(({seed,generator})=>{
@@ -110,16 +132,49 @@ try{
   },[x,y,z]);
   for(const point of evidence.course.slice(1))await walkLibraryTo(point);
   report.libraryPose=await pose();
+  if(verifyResidents){
+    report.stage='load all nineteen original residents and walk one native home route';
+    const all=await registered();
+    const awake=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().counts.awake);
+    assert.ok(awake<=DEFAULT_ACTIVE_MOBS);
+    await visitResidence();
+    const moving=await wait(({id,home})=>{
+      const row=window.__mythwroughtTest.stockTemperateTownResidents().find(candidate=>candidate.id===id);
+      const position=row?.actor?.position;
+      return row?.actor?.grounded&&row.intent==='walk-to-home-door'&&
+        Math.hypot(position[0]-home[0],position[2]-home[2])>1?row:null;
+    },{id:observed.id,home:observed.route.at(-1)}).then(handle=>handle.jsonValue());
+    report.residents={registered:all.length,awake,moving};
+  }
   await menu();
   if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
   await page.locator('#save').tap();
   const sealed=await readTown();
   assert.deepEqual(sealed.town,commissioned.town);
+  if(verifyResidents){
+    report.residents.workday=await readWorkday();
+    assert.ok(report.residents.workday);
+    const payload=JSON.parse(JSON.parse(report.residents.workday).payload);
+    assert.equal(payload.id,observed.id);
+    assert.equal(payload.placement,review.placementSha256);
+    report.residents.savedPosition=payload.movement.position;
+  }
 
   report.stage='reopen the same town and library save offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await ready();
   assert.deepEqual(await readTown(),sealed);
+  if(verifyResidents){
+    await registered();
+    assert.equal(await readWorkday(),report.residents.workday);
+    await visitResidence(!(await page.locator('#closeHelp').isVisible()));
+    const restored=await wait(id=>window.__mythwroughtTest.stockTemperateTownResidents().find(row=>
+      row.id===id&&row.actor?.grounded&&row.restored),observed.id).then(handle=>handle.jsonValue());
+    assert.ok(Math.hypot(...restored.actor.position.map((value,axis)=>value-report.residents.savedPosition[axis]))<1.5);
+    report.residents.restored=restored;
+    report.residents.exactColdWorkday=true;
+    assert.equal(restored.registrationRevision,1);
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),history.key),history.save);
   assert.deepEqual(report.errors,[]);
   report.placements=review.selection.length;
@@ -131,7 +186,8 @@ try{
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({notice:document.querySelector('#notice')?.textContent,
-    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+    status:document.querySelector('#status')?.textContent,pose:window.__mythwroughtTest?.m5ObservedPose(),
+    registered:window.__mythwroughtTest?.stockTemperateTownResidents?.().length})).catch(()=>null);
   throw error;
 }finally{
   await writeFile(process.env.MW_TEMPERATE_REPORT??'civ-reviewed-v55-temperate-town-browser.json',JSON.stringify(report,null,2)+'\n');

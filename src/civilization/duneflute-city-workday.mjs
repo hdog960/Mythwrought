@@ -7,7 +7,7 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { createWorldQuery } from '../mobs/world-query.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
-import { openReviewedDesertResidents } from './desert-village-residents.mjs';
+import { openReviewedSettlementResidents } from './reviewed-settlement-residents.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 
@@ -66,7 +66,7 @@ export async function openReviewedDesertCity({ getWorld, indexedDB, storage, rea
     participates:routeClear,
     canStartAtWorkplace:position=>routeClear()&&atStanding(position,tavern.standing)&&Boolean(observe()),
   };
-  const citizens = await openReviewedDesertResidents({ getWorld, indexedDB:mountainV8DatabaseFactory(indexedDB),
+  const citizens = await openReviewedSettlementResidents({ getWorld, indexedDB:mountainV8DatabaseFactory(indexedDB),
     storage, isCurrent:current }, receipts, { review, homes:desertCityHomes, displayName:'Desert City Resident',
     workday: id=>nativeTavern&&id===tavern.residentId ? workday : null });
   if (!current() || !citizens.length) return null;

@@ -33,7 +33,7 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   const world = ports.getWorld(), generator = world?.base?.generationProfile?.generator;
   if (!isGeneratedDungeonGenerator(generator)) return null;
   const authority = await readReviewedServiceAuthority(ports, { seed: world.seed, generator });
-  if (!authority) return null;
+  if (!authority) return openAlternateReviewedTownResidents(ports, world.seed, generator);
   const currentPorts = { ...ports, isCurrent: authority.current };
   const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   const [desert, snow, readAnimalShelter, housing] = await Promise.all([
@@ -62,6 +62,21 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
     get commerce() { return commerce?.commerce; },
     openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
+}
+
+async function openAlternateReviewedTownResidents(ports, seed, generator) {
+  if (seed !== 27193 || generator !== WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR) return null;
+  const authority = await readReviewedServiceAuthority(ports, { seed, generator, site: 'civ:surface-v1:27193:-2:-4' });
+  if (!authority) return null;
+  const [{ review }, { temperateTownHomes }, { openReviewedSettlementResidents }] = await Promise.all([
+    import('../../assets/civilization/seed27193-v55-temperate-town/review.mjs'),
+    import('../../assets/civilization/seed27193-v55-temperate-town/residents.mjs'),
+    import('./reviewed-settlement-residents.mjs'),
+  ]);
+  const citizens = await openReviewedSettlementResidents({
+    ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB), isCurrent: authority.current,
+  }, authority.receipts, { review, homes: temperateTownHomes, displayName: 'Temperate Town Resident', biome: 'plains' });
+  return citizens.length ? { citizens } : null;
 }
 
 function observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks) {

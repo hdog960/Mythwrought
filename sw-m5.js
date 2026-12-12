@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-gleamstep-return-route-combined-rc1';
-const ASSET_RELEASE='20261212-gleamstep-return-route-combined-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-temperate-residents-combined-rc1';
+const ASSET_RELEASE='20261212-temperate-residents-combined-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -437,6 +437,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/seed27193-v55-temperate-town/f6265cbc23984cb8f5503cbee7d18076e06ef390ca2b9bf4631b31fe4d97c25c.json.gz",
   "./assets/civilization/seed27193-v55-temperate-town/f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7.json.gz",
   "./assets/civilization/seed27193-v55-temperate-town/review.mjs",
+  "./assets/civilization/seed27193-v55-temperate-town/residents.mjs",
   "./assets/civilization/seed27206-v55-desert-village/approvals.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/catalog.json.gz",
   "./assets/civilization/seed27206-v55-desert-village/review.mjs",
@@ -587,6 +588,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/redwash-stock-commerce.mjs",
   "./src/civilization/town-citizens.mjs",
   "./src/civilization/desert-village-residents.mjs",
+  "./src/civilization/reviewed-settlement-residents.mjs",
   "./src/civilization/icetrail-animal-shelter.mjs",
   "./src/civilization/seed180-village-visits.mjs",
   "./src/civilization/temperate-city-institutions.mjs",

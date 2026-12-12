@@ -603,3 +603,7 @@ The fresh v79 profile on seed −757 keeps the original Meadow Glider, Wind Reli
 ## v565 The Return Route at Gleamstep
 
 The third original Windcut Survey chapter opens after Under the Crown. Each direction starts on the original lower landing using the native wind control, crosses the original supported Gleamstep path, and ends on the opposite lower landing after a native descent. Same-side returns and teleports earn no direction receipt. Installed Survival on seed 27206 completed both crossings and recovered all twelve exact Adventure receipts offline. [Installed three-chapter replay](evidence/2026-12-12/v565-gleamstep-return-route-browser.json)
+
+## v566 Original Temperate Town resident workdays
+
+The exact v55 Temperate Town receipt pair admits nineteen original bed-linked workdays. Each matching Builder house, plot transform and Pack 5 bed gates its own resident. All nineteen native routes passed in both directions. Installed Survival registered all nineteen, observed the grounded east-bedroom resident and recovered the exact saved workday offline. The same run walked the original library and recovered the ordinary Town save. [Native workdays and source pins](evidence/2026-12-12/v566-temperate-native-residents.json) · [Installed offline recovery](evidence/2026-12-12/v566-temperate-residents-browser.json)
