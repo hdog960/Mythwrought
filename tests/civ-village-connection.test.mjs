@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { settlementBiomeAt } from '../src/civilization/site-discovery.mjs';
-import { findVillageConnection, scanVillageConnection } from '../src/civilization/village-connection.mjs';
+import { findVillageConnection, scanVillageConnection, verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 
 const start = [0, 5, 0];
 const end = [2, 5, 0];
@@ -62,4 +64,18 @@ test('a suspended route preserves native movement and stops reading when its aut
   authorized = false;
   assert.deepEqual(revoked.next(), { done: true, value: null });
   assert.equal(reads, before);
+});
+
+test('checks both directions at the actual staged cobble height', () => {
+  const cobble = groundCell(VILLAGE_ROAD_PAVING_ID, 1);
+  const terrain = world(() => false);
+  const naturalGet = terrain.get;
+  terrain.get = (x, y, z) => x === 1 && y === 4 && z === 0 ? cobble.id : naturalGet(x, y, z);
+  terrain.getPack2State = (x, y, z) => x === 1 && y === 4 && z === 0 ? cobble : null;
+  assert.deepEqual(verifyPavedVillageConnections(terrain, [direct]), { ok: true });
+  terrain.stagedNonblockCollision = seamObstacle;
+  const refused = verifyPavedVillageConnections(terrain, [direct]);
+  assert.equal(refused.ok, false);
+  assert.equal(refused.routeIndex, 0);
+  assert.ok(refused.forward.reason || refused.reverse.reason);
 });

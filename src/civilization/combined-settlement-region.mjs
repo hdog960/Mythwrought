@@ -14,13 +14,13 @@ const roadBySettlement = {
   city: prepareCityRoadPlacement,
 };
 
-export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, isReserved = () => false }) {
+export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches, verifyNavigation, isReserved = () => false }) {
   const reservations = survey.plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const oasisApproach = new Set(survey.oasisAccess?.route.map(([x, , z]) => x + ',' + z));
   const reserved = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z) || reservations.some(check => check(x, z));
   const prepare = roadBySettlement[survey.site.classification];
   const plan = prepare({ getWorld: () => world, storage, site: survey.site,
-    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches });
+    plots: survey.plots.map(({ candidate }) => candidate.plan), routes: survey.links, reserved, retainNaturalApproaches, verifyNavigation });
   return { plan, reserved };
 }
 
@@ -29,7 +29,7 @@ export function prepareCombinedSettlementRoad(request) {
   return prepareSettlementRoad(request);
 }
 
-function prepareSettlementRoad({ scope, record, survey, isReserved }, readback) {
+function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNavigation }, readback) {
   if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
   const { stage } = openVillagePlacementStage(record, scope);
   if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
@@ -40,7 +40,8 @@ function prepareSettlementRoad({ scope, record, survey, isReserved }, readback) 
   if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)
     return { ok: false, state: 'unsaved-source' };
   mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
-  const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true, isReserved });
+  const { plan } = prepareSurveyedRoadPlacement({ survey, world, storage, retainNaturalApproaches: true,
+    verifyNavigation, isReserved });
   return plan.ok ? Object.freeze({ ok: true, record: plan.record }) : plan;
 }
 
@@ -103,7 +104,7 @@ async function prepareSettlementRegion({
   let readback;
   const draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
   if (!draft.ok) return draft;
-  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved }, readback);
+  const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved, verifyNavigation: !reviewed }, readback);
   if (!road.ok) return road;
   const writeNative = reviewed ? storage => {
     const { stage } = openVillagePlacementStage(draft.record, draft.scope);
