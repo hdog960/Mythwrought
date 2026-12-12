@@ -2,7 +2,8 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   isGeneratedDungeonGenerator,isVeilreachGenerator,isWorldAscensionGenerator,usesMountainV8Terrain,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR} from './environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_GENERATOR} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
@@ -174,8 +175,10 @@ function newWorldGeneratorFor(seed){
   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
-  return seed!==alphaReviewedExtendedVillageSeed&&launchOptions.has('frontier-qualification')?
-    WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR:WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  if(seed===alphaReviewedExtendedVillageSeed||!launchOptions.has('frontier-qualification'))
+    return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  return launchOptions.get('frontier-qualification')==='gleamstep'?
+    WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 }
 if(!gl)fatal('This browser does not provide WebGL2. A compatible iPhone or desktop browser is required.');
 else if(civGameFixture)void startCivGameFixture();

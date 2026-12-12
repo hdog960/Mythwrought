@@ -2,13 +2,16 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
-import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 
 const seed=27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
-const {x,z,floor}=createCelestialFrontierSource(seed).gate;
+const gleamstep=process.argv.includes('--gleamstep');
+const generator=gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
+const source=createCelestialFrontierSource(seed,{gleamstep});
+const {x,z,floor}=gleamstep?source.ravine:source.gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -26,7 +29,8 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+'?alpha-preview&frontier-qualification');
+  const launch='?alpha-preview&frontier-qualification'+(gleamstep?'=gleamstep':'');
+  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
   await menu();
   await page.locator('#seedInput').fill(String(seed));
@@ -34,7 +38,7 @@ try{
   await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  console.log('Created native v53 using the ordinary seed control',report.build);
+  console.log('Created',generator,'using the ordinary seed control',report.build);
   await menu();
   if(surfaceLaunch){
     await page.evaluate(([x,z])=>{
@@ -59,6 +63,32 @@ try{
     report.pass=true;
     assert.deepEqual(report.errors,[]);
     console.log('Stock Survival jump rode the natural lift and returned to the original terrain');
+  }else if(gleamstep){
+    await page.evaluate(([x,feet,z])=>{
+      window.__mythwroughtTest.teleportCave(x,feet,z);
+      window.__mythwroughtTest.setOrientation(0,0);
+    },[x,floor+1,z-9]);
+    const owner=runtimeMeshKey(Math.floor(x/16),Math.floor((z+6)/16),runtimeSectionForY(floor));
+    await wait(key=>window.__mythwroughtTest.flightInfo().resident&&
+      document.querySelector('#scene').dataset.veilreachVisibleOwners?.split(';').includes(key),owner);
+    await page.locator('#closeHelp').click();
+    await page.keyboard.down('w');
+    try{await wait(goal=>window.__mythwroughtTest.m5ObservedPose().z>=goal,z+3);}
+    finally{await page.keyboard.up('w');}
+    report.reached=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    assert.equal(report.reached.onGround,true);
+    assert.equal(report.reached.creative,false);
+    assert.ok(Math.abs(report.reached.feet-floor-1)<.03);
+    const ridgeBlocks=await page.evaluate(([x,y,z])=>{
+      const game=window.__mythwroughtTest;
+      return [game.block(x-12,y,z),game.block(x+12,y,z)];
+    },[x,floor+8,z]);
+    assert.ok(ridgeBlocks.every(Boolean));
+    report.ridgeBlocks=ridgeBlocks;
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.pass=true;
+    console.log('Walked through the native valley in Survival with both ridges present');
   }else{
     await page.evaluate(([x,feet,z])=>{
       window.__mythwroughtTest.teleportCave(x,feet,z);
