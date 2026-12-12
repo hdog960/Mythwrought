@@ -264,3 +264,9 @@ Bind all twelve authored challenges to ordered directional observations from CF-
 **Owner** UNI world profiles, World Ascension, Navigation and Adventure. **Status** Requested in the Frontier branch.
 
 Use the CF-19 receiving contract for the 31 additional original native cave editions. New passes use both signs of the survey axes and permit individually stepped gallery beds. Mount each exact provider only in its authorized profile registration. Preserve the previous Windcut, Lens and Lee-root admissions. Verify the grounded native cave observation, real descent, route exit, loaded section and edited-floor rejection in the canonical runtime. The scoped stock native fixture checks 46 archipelago caves with the original seed 27206 lower source.
+
+## CF-34 · Supported ruins and major landmarks
+
+**Owner** UNI world profiles, Master Builder, Navigation and Adventure. **Status** Requested in the Frontier branch.
+
+Apply CF-14 and CF-29 to the additional 24 native blueprints, including the three-level Whiteglass deck. Register each original support geometry under its exact source version. Bind the selected 36 `frontierMajorLandmarks` to their original structure sources and `observeFrontierMajorLandmark` through the existing map owner. The marker requires the original grounded stance and two separated resident signature cells. Preserve owner scope, prevent edited or nonresident duplicates and verify the original marker after offline restart.

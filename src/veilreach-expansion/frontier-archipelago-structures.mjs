@@ -4,10 +4,11 @@ import {runtimeSectionForY,PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {openFrontierArchipelago} from './frontier-archipelago.mjs';
 import {supplementalArchipelagoStructures} from './frontier-extra-structures.mjs';
+import {expandedArchipelagoStructures} from './frontier-expanded-structures.mjs';
 
 const bedrock=new Set([BLOCK.GRASS,BLOCK.DEEPSTONE,rock.gneiss,rock.slate,rock.scree]);
-const footings=Object.freeze({'#':2,P:3,U:5,'!':1,'1':1,'2':2,w:1});
-const rise=kind=>kind==='1'||kind==='w'?1:kind==='2'?2:0;
+const footings=Object.freeze({'#':2,P:3,U:5,'!':1,'1':1,'2':2,'3':3,w:1});
+const rise=kind=>kind==='1'||kind==='w'?1:kind==='2'?2:kind==='3'?3:0;
 const marker=(kind,x,z)=>kind==='E'?'E':kind==='W'||kind==='w'?'W':x+','+z;
 function blueprint(id,classification,family,layout,island,rows,walk,inscription,side='east'){
   return Object.freeze({
@@ -80,7 +81,8 @@ export const archipelagoStructures=Object.freeze([
   blueprint('open-crown-storm-rest','specialized-exploration','Cloudwell Rungwork','three-sills','sills-open-crown',
     ['....P.P','...!!..','E..1W..','..b..!.','..PP...'],[[4,2],[4,3],[3,3],[3,2],[0,2]],
     'Wait under the short brace when the high signal disappears. The lower tread remains open.'),
-  ...supplementalArchipelagoStructures(blueprint)
+  ...supplementalArchipelagoStructures(blueprint),
+  ...expandedArchipelagoStructures(blueprint)
 ]);
 
 function specFor(id){
