@@ -136,6 +136,8 @@ The first v55 Mountain city centers are proven native terrain candidates. The th
 
 The exact catalogue also has 15 small city walls across the five biomes. All 15 have original foundations and two declared openings. Each requires an original physical gate assembly record before the same planner can qualify its clearance and entrances. [Small-wall source inventory](v55-original-small-wall-source-survey.json)
 
+The complete archive inventory authenticated all 45 original wall digests and their pinned producer blobs. The three medium and four large sources with full gate assemblies provide 15 physical opening witnesses across all five biomes. The 38 other wall versions still need their original assemblies from the Builder owner. Reproduce with `node tools/civilization/audit-original-wall-gates.mjs BUILDER_CHECKOUT all --archive=GEOMETRY_ARCHIVE`. [Complete gate inventory](v55-original-builder-wall-gate-inventory.json)
+
 ## Reproduce focused evidence
 
 The partial native Desert town network on seed −1247 has both original Redwash branches and 161 cobbles. The existing road writer preserved the steep natural thresholds and cold-recovered the same network, residence and merchant receipts. [Network stage](v55-desert-town-negative1247-ne-network-stage.json.gz) · [Stock Chromium proof](v55-desert-town-negative1247-ne-network-browser.json)
