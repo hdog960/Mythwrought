@@ -282,3 +282,9 @@ Apply CF-31 to the new twenty deterministic erosion field profiles. Their physic
 **Owner** UNI world profiles, Master Builder and Navigation. **Status** Requested in the Frontier branch.
 
 Apply CF-14, CF-29 and CF-34 to the final fifty original blueprints. Existing authority must admit exact source IDs, verify authenticated physical approaches and original signature cells, preserve the v512 render bounds and save format, and explicitly register the appropriate landmarks. The branch authors all 120 blueprints. The seed 27206 fixture covers 119 archipelago layout routes, with separate native and canonical receipts for Needlewatch Relay. Preserve category quotas and the twelve culture families during integration.
+
+## CF-37 · Complete authored island terrain
+
+**Owner** UNI world profiles, World Ascension, Navigation and Rendering. **Status** Requested in the Frontier branch.
+
+Apply CF-31 and CF-35 to the remaining forty sculpted providers. The 102 independent sculpted profiles and eighteen earlier archipelago relief models cover the authored 120 configurations. The native fixture walks each of the 102 exact sculpted sources and checks its upper mesh geometry on seed 27206. Preserve previous layouts, profiles, renderer and saved edits. Admit natural environmental liquids through the existing liquid authority and complete end-to-end stock, cohort and phone qualification.

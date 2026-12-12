@@ -22,9 +22,9 @@ function orientationKey(grid){
   return transforms.sort()[0];
 }
 
-test('sixty-two sculpted forms have physically distinct footprints and supported native round trips',()=>{
-  assert.equal(sculptedTerrainForms.length,62);
-  assert.equal(new Set(sculptedTerrainForms.map(form=>orientationKey(form.rows))).size,62);
+test('one hundred two sculpted forms have physically distinct footprints and supported native round trips',()=>{
+  assert.equal(sculptedTerrainForms.length,102);
+  assert.equal(new Set(sculptedTerrainForms.map(form=>orientationKey(form.rows))).size,102);
   const columnMasks=new Set(),sizes=new Set();
   const seed=27206,lower=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
   for(const form of sculptedTerrainForms){
@@ -69,7 +69,7 @@ test('sixty-two sculpted forms have physically distinct footprints and supported
     assert.ok(source.occupied(runtimeMeshKey(cx,cz,section)));
     validateUpperSectionGeometry(meshChunk(fixture,cx,cz,section),new Float32Array());
   }
-  assert.equal(columnMasks.size,62);
+  assert.equal(columnMasks.size,102);
   assert.deepEqual([...sizes].sort(),['large','medium','monumental','small']);
   const blocked=openFrontierLandform(27206,soil,sculptedTerrainForms[0].id,()=>false);
   assert.equal(blocked.archipelago,null);
