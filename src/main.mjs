@@ -117,6 +117,7 @@ import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnv
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
+import {worldGeneratorForArchipelago} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {ROOT_ARCHIVIST_LORE} from './world-ascension/aetherwilds-archivist-lore.mjs';
 import {observeAetherwildsPedestal,openPrivateAetherwildsRelic,privateAetherwildsRodStatus} from './world-ascension/aetherwilds-relic-claim.mjs';
 import {isAetherwildsRecipeOre} from './world-ascension/aetherwilds-ore.mjs';
@@ -228,6 +229,8 @@ function newWorldGeneratorFor(seed){
   if(alphaReviewedGleamstepVillage&&(seed===alphaReviewedGleamstepVillageSeed||
       seed===alphaReviewedGleamstepSnowSeed||seed===alphaReviewedGleamstepCitySeed||seed===alphaReviewedWesternTownSeed))
     return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+  const archipelagoGenerator=worldGeneratorForArchipelago(launchOptions.get('frontier-archipelago'));
+  if(archipelagoGenerator)return archipelagoGenerator;
   const frontier=launchOptions.get('frontier-qualification');
   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
   if(frontier==='hollow')return WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR;

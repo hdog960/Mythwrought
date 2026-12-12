@@ -145,3 +145,81 @@ export const extendedArchipelagos=Object.freeze([
     island('signal-open-flame',107,-61,170,19,17,'cloven-spire','medium')
   ],[[0,1],[1,2],[2,3],[3,4],[4,5],[3,6],[6,7]])
 ]);
+
+export const archipelagoLayouts=Object.freeze([
+  layout('windfold-chain',[
+    island('windfold-verge',0,0,141,12,10,'meadow','small'),
+    island('paired-spurs',44,0,146,17,15,'twin-ridge','medium'),
+    island('windfold-headland',109,0,141,30,23,'cliff','large')
+  ],[[0,1],[1,2]]),
+  layout('cloudwell-ring',[
+    island('cloudwell-shelf',0,0,146,15,11,'cliff','medium'),
+    island('cloudwell-terraces',72,0,146,16,15,'stair','medium'),
+    island('cloudwell-crown',72,80,151,46,35,'caldera','monumental'),
+    island('cloudwell-hook',0,80,143,11,12,'hook','small')
+  ],[[0,1],[1,2],[2,3],[3,0]]),
+  layout('skyroot-fork',[
+    island('skyroot-verge',0,0,147,12,9,'meadow','small'),
+    island('skyroot-saddle',46,0,149,20,18,'twin-ridge','medium'),
+    island('skyroot-north-steps',46,-56,156,14,17,'stair','medium'),
+    island('skyroot-crescent',46,60,143,19,20,'hook','medium')
+  ],[[0,1],[1,2],[1,3]]),
+  layout('lattice-sound',[
+    island('lattice-entrance',0,0,143,12,10,'overhang','small'),
+    island('lattice-pillars',51,0,151,16,13,'pinnacle','medium'),
+    island('lattice-breakwater',104,0,146,22,15,'scree-fan','medium'),
+    island('sound-sill',0,57,148,18,15,'slot-canyon','medium'),
+    island('sound-mesa',51,57,153,23,21,'split-plateau','large'),
+    island('sound-bastion',104,57,158,19,17,'bastion','medium')
+  ],[[0,1],[1,2],[3,4],[4,5],[0,3],[1,4],[2,5]]),
+  layout('obsidian-steps',[
+    island('steps-apron',0,0,137,13,11,'scree-fan','small'),
+    island('steps-first-riser',45,0,145,15,17,'stair','medium'),
+    island('steps-draw',45,-51,153,15,14,'slot-canyon','medium'),
+    island('steps-shoulder',99,-51,161,22,19,'overhang','medium'),
+    island('steps-apex',99,-106,169,20,16,'pinnacle','medium')
+  ],[[0,1],[1,2],[2,3],[3,4]]),
+  layout('twin-harbors',[
+    island('harbors-lee',0,0,145,12,14,'hook','small'),
+    island('harbors-west-quay',51,0,149,21,15,'overhang','medium'),
+    island('harbors-inner-wall',110,0,153,19,16,'bastion','medium'),
+    island('harbors-east-quay',110,57,149,22,19,'hook','medium'),
+    island('harbors-south-wall',51,57,152,19,16,'cliff','medium'),
+    island('harbors-open-road',169,57,143,27,24,'split-plateau','large')
+  ],[[0,1],[1,2],[2,3],[3,4],[4,1],[3,5]]),
+  layout('cradle-run',[
+    island('cradle-bank',0,0,145,14,12,'meadow','small'),
+    island('cradle-basin',52,0,151,23,21,'slot-canyon','large'),
+    island('cradle-north-rim',52,-56,159,19,16,'cliff','medium'),
+    island('cradle-south-draw',52,55,144,16,16,'scree-fan','medium'),
+    island('cradle-outwash',52,111,139,26,22,'split-plateau','large')
+  ],[[0,1],[1,2],[1,3],[3,4]]),
+  layout('lantern-confluence',[
+    island('lantern-approach',0,0,163,15,14,'pinnacle','medium'),
+    island('lantern-high-saddle',58,0,154,20,18,'twin-ridge','medium'),
+    island('lantern-east-shield',127,0,147,28,21,'bastion','large'),
+    island('lantern-basin',127,73,141,37,34,'caldera','monumental'),
+    island('lantern-west-spill',58,73,147,22,16,'scree-fan','medium')
+  ],[[0,1],[1,2],[2,3],[3,4],[4,1]]),
+  layout('broken-compass',[
+    island('compass-west-tooth',0,0,146,12,10,'overhang','small'),
+    island('compass-table',74,0,143,35,32,'split-plateau','monumental'),
+    island('compass-north-needle',74,-76,155,17,19,'pinnacle','medium'),
+    island('compass-east-wall',150,0,151,21,20,'bastion','medium'),
+    island('compass-south-saddle',74,70,148,23,19,'slot-canyon','medium')
+  ],[[0,1],[1,2],[1,3],[1,4]]),
+  ...extendedArchipelagos
+]);
+
+const worldPrefix='mythwrought-world-ascension-v85-';
+const layoutByWorldGenerator=new Map(archipelagoLayouts.map(({id})=>[worldPrefix+id,id]));
+export const archipelagoWorldGenerators=Object.freeze([...layoutByWorldGenerator.keys()]);
+
+export function archipelagoForWorldGenerator(generator){
+  return layoutByWorldGenerator.get(generator)??null;
+}
+
+export function worldGeneratorForArchipelago(layout){
+  const generator=worldPrefix+layout;
+  return layoutByWorldGenerator.has(generator)?generator:null;
+}
