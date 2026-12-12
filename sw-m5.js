@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-first-world-activation-rc1';
-const ASSET_RELEASE='20261212-first-world-activation-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-original-stable-doors-rc1';
+const ASSET_RELEASE='20261212-original-stable-doors-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -446,6 +446,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative88-authored/duneclasp.stage.json.gz",
   "./assets/civilization/negative88-authored/terrain-runs-v2.json.gz",
   "./src/civilization/reviewed-hearth-overlay.mjs",
+  "./src/civilization/legacy-stable-doors.mjs",
   "./assets/civilization/seed180-larkhollow/36c7b54d72015fe17cc6930792169da0cfed7815ca2365ef446121c9e5298cbd.json.gz",
   "./assets/civilization/seed180-larkhollow/4f7609a69f4f9f20519b03345c9430c5b286373c6e96b71e63c67fd49405ff2f.json.gz",
   "./assets/civilization/seed180-larkhollow/5980f67bd4a3facc6bf7df89261785bdef0e27c201bb6ef033411fa92a2a1d91.json.gz",

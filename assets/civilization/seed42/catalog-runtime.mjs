@@ -329,6 +329,9 @@ function createBuildingCatalog(ledger, {
   return Object.freeze({ get, query, inspectBlueprint, inspectPlacementSource, loadBlueprint, planPlacement });
 }
 
+// src/building-pool/builder-b-hearths/session08-door-successors.mjs
+import { isOriginalOpenStableBay, readOriginalStableDoorJamb } from "../../../src/civilization/legacy-stable-doors.mjs";
+
 // src/building-pool/roadmap-1a/legacy-schema.mjs
 var BIOMES = Object.freeze(["temperate", "desert", "snow", "enchanted-forest", "mountain"]);
 var SIZES = Object.freeze(["small", "medium", "large"]);
@@ -896,8 +899,9 @@ function buildHearthsDoorSuccessor(original) {
     });
     if (!axis) throw Error("No authentic portal approach " + original.id + " " + key(portal.at));
     const leaves = original.placements.filter((p) => p.role === "door" && p.mount?.[0] === x && p.mount?.[1] === z);
+    if (isOriginalOpenStableBay(original, portal, leaves, map)) continue;
     if (leaves.length !== 1) throw Error("Missing unique historical stowed leaf");
-    const old = leaves[0], jamb = map.get(key([old.at[0], 3, old.at[2]]));
+    const old = leaves[0], jamb = readOriginalStableDoorJamb(original, portal, old, map);
     const solidStoneJamb = jamb?.asset === "live:stone" && jamb.occupancy?.kind === "full-cell";
     if (!jamb || !["wall", "partition"].includes(jamb.role) || !solidStoneJamb && !["live:wood", "pack1:006", "pack2:013", "pack5:080"].includes(jamb.asset)) throw Error("Unknown historical jamb material " + original.id + " " + key(old.at));
     const cells = [[x, y, z], [x, y + 1, z]];

@@ -14,6 +14,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../.
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { DEFAULT_WORLD_SEED } from '../../src/seeds.mjs';
+import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { prepareOriginalInstitution } from './original-institution-placement.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openPavedSettlementSource, probeNaturalHearthEntrance, probeNaturalTradeEntrance, replaySurveyedSettlement } from './village-plot-replay.mjs';
@@ -69,7 +70,7 @@ assert.ok(!surveyOnly || !stagePath, 'Use a signed candidate seed separate from 
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [{ builderHead, inherited, eager, createBuildingCatalog, ledger, sources }, { createPlacementContract, planBuildingPlacement }, { createHearthFixtureContract },
-  { buildHearthsDoorSuccessor, hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution }] = await Promise.all([
+  { hearthsDoorCrossing }, { traceTradeNavigation }, { validateBlueprint: validateInstitution }] = await Promise.all([
   openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'),
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),

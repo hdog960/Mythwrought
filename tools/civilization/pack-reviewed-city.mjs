@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { resolve } from 'node:path';
+import { dirname, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
@@ -129,6 +129,8 @@ const { build, version: esbuildVersion } = createRequire(import.meta.url)('esbui
 assert.equal(esbuildVersion, '0.27.2');
 const shared = new Map(['world-height.mjs', 'voxel.mjs', 'builder-assets/pack2.mjs']
   .map(name => [resolve(builder, 'src', name), '../../../src/' + name]));
+const builderDoors = resolve(builder, 'src/building-pool/builder-b-hearths/session08-door-successors.mjs');
+const stableDoorPolicy = 'mythwrought:legacy-stable-doors';
 const compiled = await build({
   absWorkingDir: builder,
   stdin: { resolveDir: builder, sourcefile: 'reviewed-catalog-runtime.mjs', contents: `
@@ -138,6 +140,23 @@ export { buildHearthsDoorSuccessor } from './src/building-pool/builder-b-hearths
   bundle: true, format: 'esm', target: 'es2022', write: false,
   banner: { js: `// Generated from Mythwrought Builder ${builderHead} by pack-reviewed-city.mjs.` },
   plugins: [{ name: 'shared-game-owners', setup(plugin) {
+    plugin.onResolve({ filter: /^mythwrought:legacy-stable-doors$/ }, () => ({
+      path: '../../../src/civilization/legacy-stable-doors.mjs', external: true,
+    }));
+    plugin.onLoad({ filter: /session08-door-successors\.mjs$/ }, async args => {
+      if (resolve(args.path) !== builderDoors) return;
+      // Keep the frozen Builder solver and route the two receiving lookups
+      // through the same original stable policy used by every game caller.
+      const source = await readFile(builderDoors, 'utf8');
+      const leafGuard = "  if(leaves.length!==1)throw Error('Missing unique historical stowed leaf');";
+      const jambRead = 'map.get(key([old.at[0],3,old.at[2]]))';
+      assert.equal(source.split(leafGuard).length, 2, 'Pinned Builder leaf guard changed');
+      assert.equal(source.split(jambRead).length, 2, 'Pinned Builder jamb lookup changed');
+      const contents = `import { isOriginalOpenStableBay, readOriginalStableDoorJamb } from '${stableDoorPolicy}';\n` +
+        source.replace(leafGuard, '  if(isOriginalOpenStableBay(original,portal,leaves,map))continue;\n' + leafGuard)
+          .replace(jambRead, 'readOriginalStableDoorJamb(original,portal,old,map)');
+      return { contents, loader: 'js', resolveDir: dirname(builderDoors) };
+    });
     plugin.onResolve({ filter: /^\./ }, args => {
       const target = shared.get(resolve(args.resolveDir, args.path));
       if (target) return { path: target, external: true };
@@ -181,7 +200,18 @@ const geometryFiles = await Promise.all(records.map(async record => {
   return [name, bytes];
 }));
 const files = [['catalog.json', index], ['approvals.json', packet], ...(release.sharedGeometry ? [] : geometryFiles)];
-const archives = files.map(([name, bytes]) => [name + '.gz', gzipSync(bytes, { level: 9 })]);
+const archives = await Promise.all(files.map(async ([name, bytes]) => {
+  const archive = name + '.gz';
+  try {
+    const existing = await readFile(new URL(archive, output));
+    // Different zlib releases can write different container bytes around the
+    // identical authorized payload. Keep an already published copy byte-exact.
+    if (gunzipSync(existing, { maxOutputLength: bytes.length }).equals(bytes)) return [archive, existing];
+  } catch (error) {
+    if (!['ENOENT', 'Z_DATA_ERROR', 'Z_BUF_ERROR', 'ERR_BUFFER_TOO_LARGE'].includes(error.code)) throw error;
+  }
+  return [archive, gzipSync(bytes, { level: 9 })];
+}));
 const packedBytes = archives.reduce((total, [, bytes]) => total + bytes.length, 0);
 await mkdir(output, { recursive: true });
 const runtime = compiled.outputFiles[0].contents;
