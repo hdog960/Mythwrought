@@ -1,6 +1,6 @@
 # Alpha 1.0 parallel development
 
-The creator assigned a temporary three-developer program on December 11, 2026 Central. UNI / World Ascension / Aetherwilds owns the only canonical write lease, shared gameplay authorities, integration, release qualification and authorized deployment. The satellite developers own their named branches and submit scoped integrations through [draft PR #564](https://github.com/hdog960/Mythwrought/pull/564). Each developer works in a separate checkout. The latest published records govern ownership.
+The temporary three-developer program ended on December 12, 2026 Central. Both satellite writers published terminal dependency ledgers and relinquished ownership. ALPHA 1.0 DEV holds the single canonical write lease and inherits all remaining work. This register retains prior scoped receiving receipts. [Current work and ownership](../ALPHA_REMAINING_WORK.md) · [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564)
 
 ## Authenticated starting point
 
@@ -12,9 +12,9 @@ The creator assigned a temporary three-developer program on December 11, 2026 Ce
 
 | Developer | Exclusive scope | Branch | Latest authenticated checkpoint | Integration and terminal status | Freeze SHA |
 | --- | --- | --- | --- | --- | --- |
-| UNI / World Ascension / Aetherwilds | Original UNI workstreams, native terrain and shared generation, Aetherwilds, canonical settlement and player state, inventory and rewards, MOB and animal husbandry, shared Adventure and Religion authorities, shared runtime and final integration | `dev/business/mythwrought-alpha-civilization-20261203` | v672 implementation and qualification status in the [live checkpoint](../world-ascension.json) | Active canonical writer. Review the integration receipts below for landed work. | — |
+| ALPHA 1.0 DEV | All inherited UNI, World Ascension, Aetherwilds, Frontier and Civilization obligations | `dev/business/mythwrought-alpha-civilization-20261203` | [Latest checkpoint](../world-ascension.json) | Single active writer. [Remaining work](../ALPHA_REMAINING_WORK.md) | — |
 | Celestial Frontier | Veilreach expansion content, geography, routes, species, encounters, quests and scoped qualification. Requests changes to shared owners through the register. | `dev/personal/alpha-celestial-frontier` | `bd89a261478e4cba4106f0cbce967bd8e53ef03f` is the frozen branch head. The authored and tested source is `9a50aa0e038efe3cea24316f92fa630419d39d04`. | DEPENDENCY BLOCKED. Terminal handoff published and writes relinquished. | [Frozen handoff](https://github.com/hdog960/Mythwrought/blob/bd89a261478e4cba4106f0cbce967bd8e53ef03f/docs/developer-checkpoints/parallel/celestial-frontier/HANDOFF.md) |
-| Civilization | CIV roadmaps, reviewed Builder intake, settlement composition, roads, citizen behavior, economy, services, and institutions. Requests changes to shared owners through the register. | `dev/personal/alpha-civilization` | `53bae0ce68f879aef37cfa982690675aeae0890d`. Civilization subsequently advanced to `ae28629299d8abc5e04d28506ac2995e9f108b3b` with the nineteen-bed Temperate Town and service routes. | Active. Procedural activation depends on CIV1 approval. Terminal handoff and freeze remain open. | — |
+| Civilization | Frozen source and evidence for the original CIV roadmaps | `dev/personal/alpha-civilization` | `ccb08c332dcaae1bd73163241abb89f383c84543` is the frozen branch head. Implementation `8879d48018c22bb4c0d53561632f334ccac264e3`. | DEPENDENCY BLOCKED. Terminal handoff published and writes relinquished. | [Frozen handoff](https://github.com/hdog960/Mythwrought/blob/ccb08c332dcaae1bd73163241abb89f383c84543/docs/developer-checkpoints/parallel/civilization/HANDOFF.md) |
 
 ## Shared dependencies and integration receipts
 

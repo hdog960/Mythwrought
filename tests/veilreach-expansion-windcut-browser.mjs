@@ -96,7 +96,8 @@ const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed=')
 const returnMark=botany!==null&&process.argv.includes('--frontier-return-mark');
 const springhareWitness=botany!==null&&process.argv.includes('--frontier-springhare')?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v680-native-skyroot-springhare.json',import.meta.url),'utf8')):null;
-const kiteMolt=botany!==null&&process.argv.includes('--frontier-kite-molt');
+const windReader=botany!==null&&process.argv.includes('--frontier-wind-reader');
+const kiteMolt=windReader||botany!==null&&process.argv.includes('--frontier-kite-molt');
 const kiteWitness=botany!==null&&(kiteMolt||process.argv.includes('--frontier-kite'))?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v688-native-windcut-kite.json',import.meta.url),'utf8')):null;
 const surveyed=surveyedArg!==undefined||botany!==null&&(process.argv.includes('--frontier-survey')||returnMark);
@@ -417,6 +418,70 @@ try{
         assert.equal(receipt.request.source,'harvest:foraging:windcut-kite-molt');
         pickups.push({origin,stance,receipt});
       }
+      if(windReader){
+        report.stage='gather the authentic Wind Reader material course';
+        const [course,materials,instrument]=await Promise.all([
+          'v696-native-wind-reader-course.json','v664-bound-wedge-quartz-native-course.json',
+          'v684-native-wind-window-mordant-ingredients.json',
+        ].map(name=>readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/'+name,import.meta.url),'utf8').then(JSON.parse)));
+        assert.equal(course.generator,generator);
+        for(const witness of [...course.twigs,...materials.shards,materials.fiber,course.fiber])await gatherAtNativeSite(witness);
+        const advanced=page.locator('#advancedMenu'),inventory=page.locator('#frontierInventory');
+        const openInventory=async()=>{
+          await menu();
+          if(!await advanced.evaluate(details=>details.open))await advanced.locator('summary').click();
+        };
+        const craft=async (label,quantity=1)=>{
+          await inventory.getByRole('button',{name:'Craft '+label,exact:true}).tap();
+          await inventory.getByText(quantity+' × '+label,{exact:true}).waitFor();
+        };
+        await openInventory();
+        await craft('Bound Wedge');
+        await inventory.getByRole('button',{name:'Equip Bound Wedge',exact:true}).tap();
+        await closer.click();
+        for(const witness of [...instrument.quartz,...instrument.lichen,instrument.grit])await gatherAtNativeSite(witness);
+        report.stage='assemble the original Wind Reader in the installed crafting menu';
+        await openInventory();
+        assert.equal(await inventory.getByRole('button',{name:'Craft Wind Reader',exact:true}).isDisabled(),true);
+        for(const [label,quantity] of [['Wooden Peg',2],['Vane Fletching',1],['Stone Grit',3],
+          ['Rime Sight Window',1],['Lichen Mordant',1],['Splitwood Slat',1],['Wind Reader',1]])await craft(label,quantity);
+        const raw=await readVaultRecord('frontier-survival-v1'),record=JSON.parse(raw),stock=JSON.parse(record.state).inventory.stock;
+        assert.equal(record.receipts.length,24);
+        assert.deepEqual(stock,course.expected);
+        assert.deepEqual(record.receipts.slice(-7).map(row=>JSON.parse(row.request.evidence).elapsedTicks),[5,12,7,24,18,9,23]);
+        const {landing,relay}=course,vent=windcutVent(source.gate);
+        const observeWind=async (witness,body)=>{
+          report.stage='read the original Windcut updraft from '+witness.kind;
+          if(!await closer.isVisible())await menu();
+          await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),y,Math.floor(z),{
+            offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z),
+          }),body);
+          await closer.click();
+          await page.getByRole('button',{name:'Read wind',exact:true}).tap({timeout:90000});
+          const text='Updraft rises '+Math.round(witness.rise)+' blocks';
+          const label=witness.kind==='relay'?'Windcut Updraft '+witness.bearing+'° · '+text:text;
+          await page.waitForFunction(want=>document.getElementById('status').textContent===want,label,{timeout:45000,polling:120});
+          const standing=await pose();
+          assert.ok(standing.onGround&&!standing.creative);
+          return {label,standing};
+        };
+        const fromLift=await observeWind(landing,[vent.x,landing.point[1],vent.z]);
+        const platform=[relay.point[0]+.5,relay.point[1],relay.point[2]+.5];
+        const fromRelay=await observeWind(relay,platform);
+        report.stage='recover the original Wind Reader and repeat its world reading offline';
+        await context.setOffline(true);
+        assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+        await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+        assert.equal(await readVaultRecord('frontier-survival-v1'),raw);
+        const cold=await observeWind(relay,platform);
+        assert.equal(cold.label,fromRelay.label);
+        assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+        assert.deepEqual(report.errors,[]);
+        report.windReader={pickups,stock,receipts:record.receipts,fromLift,fromRelay,cold,exactCold:true};
+        report.offline=true;
+        report.pass=true;
+        console.log('Crafted the original Wind Reader, read the updraft and Relay, and reopened all receipts offline');
+      }else{
       report.stage='craft an original Wooden Peg and the Kite Vane';
       const {twig}=JSON.parse(await readFile(new URL(
         '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json',import.meta.url),'utf8'));
@@ -450,6 +515,7 @@ try{
       report.offline=true;
       report.pass=true;
       console.log('Collected both original kite molts and recovered the crafted Vane Fletching offline');
+      }
     }else{
     const approached=await holdForwardTo({x:approach[0],z:origins[0][2]+2,ux:0,uz:-1});
     const standing=await pose();

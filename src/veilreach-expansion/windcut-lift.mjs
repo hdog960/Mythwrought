@@ -1,4 +1,5 @@
 import {BLOCK,collides,worldKey} from '../voxel.mjs';
+import {observeNeedlewatchRelay} from './needlewatch-source.mjs';
 
 const routes=new WeakMap();
 const radius=.32;
@@ -58,6 +59,21 @@ export function observeFrontierUpdraft(world,player,isResident){
   const id=wind===base.celestialFrontierArchipelago?.approach?'frontier-archipelago-updraft':!wind.name?'windcut-updraft':
     wind.z<base.celestialFrontierRavine.z?'gleamstep-north-updraft':'gleamstep-south-updraft';
   return {id,point:[x,y,z]};
+}
+
+export function observeFrontierWindReading(world,player,isResident){
+  const updraft=observeFrontierUpdraft(world,player,isResident);
+  if(updraft){
+    const lift=readFrontierLift(world,player);
+    return {kind:'updraft',id:updraft.id,point:updraft.point,rise:lift.upper-lift.lower};
+  }
+  const base=world.base??world,gate=base.celestialFrontierGate;
+  const relay=gate&&observeNeedlewatchRelay(world,player,isResident);
+  if(!relay||!Number.isSafeInteger(gate.launch))return null;
+  const lift=windcutVent(gate);
+  const dx=lift.x-player.x,dz=lift.z-player.z;
+  const bearing=(Math.round(Math.atan2(dx,-dz)*180/Math.PI)+360)%360;
+  return {kind:'relay',id:'windcut-updraft',point:relay.point,bearing,rise:lift.upper-gate.launch};
 }
 
 function readLift(world,base,player,key,vent,ground,surveyedLower){

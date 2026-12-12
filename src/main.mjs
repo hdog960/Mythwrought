@@ -98,7 +98,7 @@ import {mountainV8Storage,mountainV8DatabaseFactory,V8_ACTIVE_KEY,setMountainV8A
 import {MIRROR_PREF,MirrorWriteQueue,inspectMirror,getMirrorCopy,writeMirror} from './mirror.mjs';
 import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budget.mjs';
 import {installExplorationMap} from './exploration-map.mjs';
-import {readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
+import {observeFrontierWindReading,readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openFrontierBotanicalWildlife,openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
 import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
@@ -1780,12 +1780,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
   let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
-  let frontierMiningTool=null,frontierToolButton=null,frontierQuillAction=null;
+  let frontierMiningTool=null,frontierToolButton=null,frontierQuillAction=null,frontierWindReaderAction=null;
   function closeFrontierHarvest(){
     frontierHarvest?.dispose();frontierInventoryView?.dispose();
     frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
     frontierMiningTool=null;frontierToolButton=null;
     frontierQuillAction?.remove();frontierQuillAction=null;
+    frontierWindReaderAction?.remove();frontierWindReaderAction=null;
     frontierRenewalCheck=0;
   }
   function showFrontierInventory(owner){
@@ -1798,6 +1799,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frontierToolButton.hidden=!ownsWedge;
     frontierToolButton.textContent=equipped?'Unequip Bound Wedge':'Equip Bound Wedge';
     frontierToolButton.setAttribute('aria-pressed',String(equipped));
+  }
+  function readWindReader(owner){
+    if(!owner?.hasWindReader()||!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||
+       nativeDimension||g2CreativeEnabled)return null;
+    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    return observeFrontierWindReading(world,player,resident);
   }
   function updateFrontierHarvest(){
     const generator=world.base?.generationProfile?.generator;
@@ -1881,6 +1888,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
               actions.append(collect);
               canvas.parentElement.append(actions);
               frontierQuillAction=actions;
+              const reading=document.createElement('div'),read=document.createElement('button');
+              reading.className='world-context-actions';
+              reading.hidden=true;
+              read.type='button';
+              read.className='action';
+              read.textContent='Read wind';
+              read.onclick=()=>{
+                if(frontierHarvest!==owner)return;
+                const observation=readWindReader(owner);
+                if(!observation)return;
+                const lift='Updraft rises '+Math.round(observation.rise)+' blocks';
+                message(observation.kind==='relay'?'Windcut Updraft '+observation.bearing+'° · '+lift:lift);
+              };
+              reading.append(read);
+              canvas.parentElement.append(reading);
+              frontierWindReaderAction=reading;
             }
             showFrontierInventory(owner);
           }
@@ -1888,6 +1911,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const owner=frontierHarvest;
     if(frontierQuillAction)frontierQuillAction.hidden=!owner?.quillAvailable();
+    if(frontierWindReaderAction)frontierWindReaderAction.hidden=!readWindReader(owner);
     const now=performance.now();
     if(owner&&now>=frontierRenewalCheck){
       frontierRenewalCheck=now+1000;
