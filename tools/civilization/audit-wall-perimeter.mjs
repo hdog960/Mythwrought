@@ -22,12 +22,14 @@ const outerDistrict = flags.includes('--outer-district');
 const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
 const currentAlpha = generatedSite?.startsWith('--v55-site=');
 const mountainFlag = flags.find(flag => /^--derive-mountain-medium=[1-3]$/.test(flag));
+const siteMediumFlag = flags.find(flag => /^--derive-site-medium=(?:[1-3]|all)$/.test(flag));
+const derivedWallFlag = mountainFlag ?? siteMediumFlag;
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => flag === generatedSite || flag === mountainFlag || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
-  (!mountainFlag || currentAlpha) &&
+  flags.every(flag => flag === generatedSite || flag === derivedWallFlag || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
+  (!derivedWallFlag || currentAlpha) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Add --derive-mountain-medium=1, 2 or 3 to screen an original Mountain source with the existing medium-wall support rules.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Use --derive-site-medium=1, 2, 3 or all to screen original walls for that site with the existing medium-wall support rules.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
@@ -169,20 +171,26 @@ function survey(world, site, contract, kind) {
 }
 
 let wallRows = rows;
-if (mountainFlag) {
-  assert.equal(selected.site.biome, 'mountain');
-  const variant = mountainFlag.slice('--derive-mountain-medium='.length);
-  const canonicalId = 'r3:city-wall:mountain:medium:' + variant;
-  const { sourceVersion, biome } = inherited.get(canonicalId);
-  assert.equal(biome, 'mountain');
-  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
-  const maxFoundationCells = blueprint.modules.filter(group => group.role === 'foundation')
-    .reduce((count, group) => count + group.cells.length, 0);
+if (derivedWallFlag) {
+  const { biome } = selected.site;
+  if (mountainFlag) assert.equal(biome, 'mountain');
+  const variant = derivedWallFlag.split('=')[1];
+  const variants = variant === 'all' ? ['1', '2', '3'] : [variant];
   const { orientations, maxFoundationDepth, maxSurfaceRise } = rows[0].criteria;
   assert.ok(rows.every(({ criteria }) => criteria.maxFoundationDepth === maxFoundationDepth &&
     criteria.maxSurfaceRise === maxSurfaceRise && JSON.stringify(criteria.orientations) === JSON.stringify(orientations)));
-  wallRows = [{ canonicalId, sourceVersion, criteria: { sourceVersion, orientations, surfaceKinds: [biome],
-    maxFoundationDepth, maxFoundationCells, maxSurfaceRise }, blueprint }];
+  wallRows = [];
+  for (const number of variants) {
+    const canonicalId = 'r3:city-wall:' + biome + ':medium:' + number;
+    const entry = inherited.get(canonicalId);
+    assert.equal(entry?.biome, biome);
+    const { sourceVersion } = entry;
+    const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+    const maxFoundationCells = blueprint.modules.filter(group => group.role === 'foundation')
+      .reduce((count, group) => count + group.cells.length, 0);
+    wallRows.push({ canonicalId, sourceVersion, criteria: { sourceVersion, orientations, surfaceKinds: [biome],
+      maxFoundationDepth, maxFoundationCells, maxSurfaceRise }, blueprint });
+  }
 }
 const results = [];
 for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of wallRows) {
@@ -220,6 +228,6 @@ for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of
     contacts: contract.placement.foundations.length, criteria, cases });
 }
 assert.ok(results.length, 'There is no reviewed medium wall fixture for this biome');
-console.log(JSON.stringify({ builderHead, generator, ...(mountainFlag ? { technicalScreen: 'derived-from-original-mountain-geometry' } : {}),
+console.log(JSON.stringify({ builderHead, generator, ...(derivedWallFlag ? { technicalScreen: 'derived-from-original-' + selected.site.biome + '-geometry' } : {}),
   ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));
