@@ -1,0 +1,94 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "verifyFullCommute": false,
+  "releases": [
+    {
+      "head": "54e93293407e433c738dff1ca2a841fe55fd68a9",
+      "build": "20261212-golden-counterweight-eastern-residents-combined-rc1",
+      "version": "20261212-v578",
+      "assetEntries": 1110
+    },
+    {
+      "head": "198166132aa4863b6c178f83994f4f00481fe534",
+      "build": "20261212-needlewalk-and-eastern-saffroncup-combined-rc1",
+      "version": "20261212-v587",
+      "assetEntries": 1116
+    }
+  ],
+  "stage": "recover both the historical resident workday and the new staffed ledger",
+  "exactHistoricalWorkdayBeforeUpdate": true,
+  "exactNativeTownAndHistoricalWorkdayAfterUpdate": true,
+  "staffed": {
+    "citizen": {
+      "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z1410h-3",
+        "position": [
+          1939.5,
+          14,
+          2749.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": {
+      "id": "saffroncup-shade-tavern--1247-2-3",
+      "label": "Saffroncup Shade Tavern",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "sourceRevision": 0,
+      "point": [
+        1939,
+        14,
+        2751
+      ]
+    }
+  },
+  "restored": {
+    "citizen": {
+      "id": "citizen:desert-town:-1247:2:3:medium-010-bedroom-east",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-tavern-ledger",
+      "restored": true,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-1z1410h-4",
+        "position": [
+          1939.5,
+          14,
+          2749.5
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "access": {
+      "id": "saffroncup-shade-tavern--1247-2-3",
+      "label": "Saffroncup Shade Tavern",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "sourceRevision": 0,
+      "point": [
+        1939,
+        14,
+        2751
+      ]
+    }
+  },
+  "exactTavernMarker": true,
+  "residents": 11,
+  "placements": 16,
+  "exactColdNativeTownAndBothWorkdays": true,
+  "pass": true
+}
