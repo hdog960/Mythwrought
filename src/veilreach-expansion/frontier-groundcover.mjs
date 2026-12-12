@@ -160,8 +160,8 @@ export function sampleArchipelagoGroundcover(source,x,y,z){
   return speciesByEcosystem.get(profile.id)?.find(plant=>eligible(source,island,plant,x,z))??null;
 }
 
-export function planArchipelagoGroundcover(source){
-  const rows=[],occupied=new Set(planArchipelagoFlora(source).map(row=>worldKey(...row.cell)));
+export function planArchipelagoGroundcover(source,flora=planArchipelagoFlora(source)){
+  const rows=[],occupied=new Set(flora.map(row=>worldKey(...row.cell)));
   for(const island of source.archipelago?.islands??[]){
     const habitat=archipelagoEcosystemFor(island);
     for(const plant of speciesByEcosystem.get(habitat?.id)??[]){

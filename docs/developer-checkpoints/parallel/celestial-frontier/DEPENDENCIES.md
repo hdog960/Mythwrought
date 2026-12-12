@@ -288,3 +288,15 @@ Apply CF-14, CF-29 and CF-34 to the final fifty original blueprints. Existing au
 **Owner** UNI world profiles, World Ascension, Navigation and Rendering. **Status** Requested in the Frontier branch.
 
 Apply CF-31 and CF-35 to the remaining forty sculpted providers. The 102 independent sculpted profiles and eighteen earlier archipelago relief models cover the authored 120 configurations. The native fixture walks each of the 102 exact sculpted sources and checks its upper mesh geometry on seed 27206. Preserve previous layouts, profiles, renderer and saved edits. Admit natural environmental liquids through the existing liquid authority and complete end-to-end stock, cohort and phone qualification.
+
+## CF-38 · Grounded geological formation witnesses
+
+**Owner** UNI world profiles, World Ascension and Navigation. **Status** Requested in the Frontier branch.
+
+Apply CF-31 and CF-37 and bind the sixty exact `frontierGeologicalFormations` to their original landform sources. `observeFrontierFormation` checks the physically authored crest and underside, an original grounded stance and resident unedited evidence. Pass the real native origin and layer ownership. Qualify exact map, persistence and representative-device behavior after admission.
+
+## CF-39 · Twelve combined Frontier habitats
+
+**Owner** UNI world profiles, Gathering, Mob and Artifice. **Status** Requested in the Frontier branch.
+
+Review `openFrontierHabitat` and `findFrontierHabitatPerch` alongside CF-12, CF-16, CF-20 and CF-21. They retain the current forest source identity and choose rooted patch candidates and perches in the exact same island. Groundcover excludes the original harvest patch cells. Perch proposals require current collision, residency, active phase and original support. The twelve native representatives have stock engine grounding witnesses with explicit spawning in the fixture. Admit actual natural populations, normal plant blocks, gathering, renewal and same-profile restore through the existing owners.

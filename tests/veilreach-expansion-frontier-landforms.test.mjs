@@ -9,6 +9,7 @@ import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {validateUpperSectionGeometry} from '../src/world-height-budget.mjs';
 import {readArchipelagoLift,openFrontierLandform} from '../src/veilreach-expansion/frontier-archipelago.mjs';
 import {sculptedTerrainForms} from '../src/veilreach-expansion/frontier-landform-catalog.mjs';
+import {frontierGeologicalFormations,observeFrontierFormation} from '../src/veilreach-expansion/frontier-formations.mjs';
 
 const soil={get:(_x,y)=>y<8?BLOCK.STONE:BLOCK.AIR,getPack2State:()=>null};
 
@@ -25,7 +26,8 @@ function orientationKey(grid){
 test('one hundred two sculpted forms have physically distinct footprints and supported native round trips',()=>{
   assert.equal(sculptedTerrainForms.length,102);
   assert.equal(new Set(sculptedTerrainForms.map(form=>orientationKey(form.rows))).size,102);
-  const columnMasks=new Set(),sizes=new Set();
+  assert.equal(frontierGeologicalFormations.length,60);
+  const columnMasks=new Set(),sizes=new Set(),formations=new Set();
   const seed=27206,lower=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,lowerGenerator)));
   for(const form of sculptedTerrainForms){
     const source=openFrontierLandform(seed,lower,form.id);
@@ -55,6 +57,17 @@ test('one hundred two sculpted forms have physically distinct footprints and sup
     assert.ok(Math.abs(player.feet-approach.upper)<.003,form.id);
     for(let frame=0;frame<1200&&player.x<island.x+.47;frame++)advance({forward:1});
     assert.ok(player.onGround&&Math.abs(player.x-island.x-.5)<.15,form.id);
+    const formation=frontierGeologicalFormations.find(row=>row.landform===form.id);
+    if(formation){
+      const result=observeFrontierFormation(source,world,player,formation.id,()=>true);
+      assert.equal(result?.id,formation.id,form.id);
+      assert.ok(result.rise>=5,form.id);
+      assert.equal(observeFrontierFormation(source,world,player,formation.id,()=>false),null);
+      const [x,y,z]=result.crest;
+      const altered={...world,edits:new Map([[[x,y,z].join(','),world.get(x,y,z)]])};
+      assert.equal(observeFrontierFormation(source,altered,player,formation.id,()=>true),null);
+      formations.add(result.id);
+    }
     player.yaw=-Math.PI/2;
     for(let frame=0;frame<1200&&player.x>approach.x-.025;frame++)advance({forward:1});
     assert.ok(readArchipelagoLift(source,player),form.id);
@@ -70,6 +83,7 @@ test('one hundred two sculpted forms have physically distinct footprints and sup
     validateUpperSectionGeometry(meshChunk(fixture,cx,cz,section),new Float32Array());
   }
   assert.equal(columnMasks.size,102);
+  assert.equal(formations.size,60);
   assert.deepEqual([...sizes].sort(),['large','medium','monumental','small']);
   const blocked=openFrontierLandform(27206,soil,sculptedTerrainForms[0].id,()=>false);
   assert.equal(blocked.archipelago,null);
