@@ -1,0 +1,77 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "generator": "mythwrought-world-ascension-v55",
+  "site": {
+    "id": "civ:surface-v1:28473:4:3",
+    "classification": "town",
+    "biome": "enchanted-forest",
+    "center": [
+      3541,
+      7,
+      2594
+    ],
+    "radius": 30,
+    "minY": 5,
+    "maxY": 11,
+    "bearingSamples": 20,
+    "surfaceMaterials": [
+      403,
+      404,
+      405
+    ],
+    "waterSamples": 0
+  },
+  "district": {
+    "minX": 3253,
+    "minZ": 2306,
+    "size": 576,
+    "screenedBearingColumns": 4071
+  },
+  "reservedTogether": true,
+  "scoutCenters": 8,
+  "rankOriginalFoundationContacts": true,
+  "rankClearanceSurfaces": true,
+  "screened": [
+    {
+      "id": "r1:house:enchanted-forest:small:003",
+      "sourceVersion": "1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da",
+      "centers": 8,
+      "attempts": 1352,
+      "refusals": {
+        "plot-surface": 1223,
+        "unconnected-plot": 90,
+        "clearance": 39
+      },
+      "nativeRefusals": {
+        "Pack 3 physical chunk GPU budget exceeded": 78,
+        "House approach is occupied": 12
+      },
+      "firstApproachConflict": {
+        "origin": [
+          3706,
+          12,
+          2628
+        ],
+        "turns": 0,
+        "overlap": [
+          {
+            "approach": {
+              "x": 3714,
+              "z": 2628,
+              "fromY": 11,
+              "toYExclusive": 12
+            },
+            "footing": {
+              "x": 3714,
+              "z": 2628,
+              "fromY": 11,
+              "toYExclusive": 12
+            }
+          }
+        ]
+      },
+      "candidate": null
+    }
+  ],
+  "productionAdmitted": false
+}

@@ -549,6 +549,7 @@ if (scoutHomes) {
     } : exactPlotOptions(entry);
     let candidate = null, attempts = 0;
     const refusals = {}, nativeRefusals = {};
+    let firstApproachConflict;
     // Submit each ranked batch within the native planner's eight-center limit.
     for (let offset = 0; offset < options.centers.length && !candidate; offset += 8) {
       const result = scanHome(world, site, entry.placement, planBuildingPlacement, {
@@ -561,6 +562,14 @@ if (scoutHomes) {
             if (!error.message.includes('budget exceeded') &&
                 !['House approach is occupied', 'House foundation is occupied', 'House voxel is occupied'].includes(error.message)) throw error;
             nativeRefusals[error.message] = (nativeRefusals[error.message] ?? 0) + 1;
+            if (error.message === 'House approach is occupied' && !firstApproachConflict) {
+              const { plan, approachFill = [] } = plot;
+              const overlap = approachFill.flatMap(approach => plan.foundation
+                .filter(footing => footing.x === approach.x && footing.z === approach.z &&
+                  footing.fromY < approach.toYExclusive && approach.fromY < footing.toYExclusive)
+                .map(footing => ({ approach, footing })));
+              firstApproachConflict = { origin: plan.origin, turns: plan.turns, overlap };
+            }
             return false;
           }
         },
@@ -572,7 +581,8 @@ if (scoutHomes) {
     if (candidate && reserveHomes) reserveCandidate(candidate);
     return { id, sourceVersion: entry.sourceVersion, centers: options.centers.length, attempts, refusals,
       ...(reusedFixtureSources.has(id) ? { fixtureGeometryReview: reusedFixtureSources.get(id) } : {}),
-      ...(Object.keys(nativeRefusals).length ? { nativeRefusals } : {}), candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns,
+      ...(Object.keys(nativeRefusals).length ? { nativeRefusals } : {}),
+      ...(firstApproachConflict ? { firstApproachConflict } : {}), candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns,
         foundationCells: candidate.plan.foundationCells, approach: candidate.approaches[0] } : null };
   });
   assert.deepEqual(world.save(), before);
