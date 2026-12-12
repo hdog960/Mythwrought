@@ -14,7 +14,8 @@ import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-sto
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
 import { villagePlacementWitnessKey } from '../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
-import { openVillagePlacementStage, villagePlacementStageScope, villagePlacementReceiptReference } from '../src/civilization/placement-stage.mjs';
+import { isDerivedVillageRoadStage, openVillagePlacementStage, villagePlacementStageScope, villagePlacementReceiptReference,
+  villagePlacementIncludesPack3 } from '../src/civilization/placement-stage.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../src/world-height.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
@@ -4626,7 +4627,9 @@ try {
       const retainedApproaches = surveyedEvidence.materialized.paved.retainedApproaches;
       if (retainedApproaches?.length) {
         const witnessStorageBytes = await setup.evaluate(() => window.secondaryWitnessLength);
-        assert.ok(witnessStorageBytes > 0 && witnessStorageBytes < surveyedVillage.paved.length);
+        const packed = isDerivedVillageRoadStage(surveyedVillage.paved) || villagePlacementIncludesPack3(surveyedVillage.paved);
+        if (packed) assert.ok(witnessStorageBytes > 0 && witnessStorageBytes < surveyedVillage.paved.length);
+        else assert.equal(witnessStorageBytes, surveyedVillage.paved.length);
         surveyedRoad.witnessStorageBytes = witnessStorageBytes;
         assert.ok(await reopened.evaluate(steps => steps.every(({ at, id }) => window.__mythwroughtTest.block(...at) === id),
           retainedApproaches));
