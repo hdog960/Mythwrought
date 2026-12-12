@@ -92,6 +92,12 @@ The v550 city membership contains 20 original beds and retains both original rec
 
 UNI adopted the twenty exact original homes in v552 using the existing village resident owner. v555 opened the Duneflute workday for the original west-bedroom resident and recovered the grounded innkeeper and landmark offline. The v550 entry and browser patches record the earlier disposable integration. [Canonical entry proposal](uni-v550-city-resident-entry.patch) · [Disposable browser probe](v550-city-resident-offline-probe.patch) · [Earlier village replay](v55-desert-village-resident-refactor-browser.json)
 
+## Reviewed Eastern Desert Town resident and tavern integration
+
+The receiving patches apply to canonical v570 `10d7c5117017cc677ab956ae142a0842cd3ad0a0`. The runtime uses the current Eastern placement and paving receipts, checks the exact original Pack 5 ledger and registers 11 verified homes through the shared creature owner. Its observer requires the grounded publican and the precise public floor. The Chromium rehearsal traversed the 182-position home-to-ledger route, refused the adjacent stance and recovered the same staffed workday, town and three Cinnabar receipts offline. The runtime exposes staffed access for UNI’s tavern and commerce owners. [Runtime patch](v570-eastern-saffroncup-runtime.patch) · [Browser probe](v570-eastern-saffroncup-probe.patch) · [Chromium evidence](v570-civ-eastern-saffroncup-workday-rehearsal-offline.json)
+
+Apply both patches in a disposable receiving checkout, use a unique local cache release and regenerate the manifest with `node scripts/ci/build-stage-cache-manifest.mjs`. Set `MW_TOWN_ORIGIN` to the local offline-capable app server and run `node tests/civ-eastern-saffroncup-workday-rehearsal-browser.mjs --east` with Playwright and Chromium available. The runtime patch only adds cache asset paths. UNI owns the release change and canonical adoption.
+
 ## Mountain wall source evidence
 
 The first v55 Mountain city centers are proven native terrain candidates. The three exact original medium wall sources declare openings and omit physical gate assemblies. The existing Builder planner requires those cells for its original occupancy and clearance checks. A source-bound gate assembly record from the original Builder data is needed for native wall placement. [Wall 1 source](v55-mountain-wall-technical-1.json) · [Wall 2 source](v55-mountain-wall-technical-2.json) · [Wall 3 source](v55-mountain-wall-technical-3.json)
