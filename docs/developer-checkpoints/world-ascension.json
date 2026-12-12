@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "2d943416859bc98580c11ab9c6c1408bfb0b3186",
+  "head": "48eddda1b77d26232df8fb44c2d5f6cfa9e4c240",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Floating Fix / Continuous nearby Veilreach terrain and private iPhone retest",
+  "phase": "Celestial Frontier activation and first native geographic formation",
   "session": "personal-20261211-web-alpha-01",
   "operator": "personal",
-  "done": "Replaced v509's five-ray workaround with the original nearby terrain meshes across the viewport. Verified the downward and sideways defect and a normal flight, landing, mining and offline reopen. Published 20261212-veilreach-continuous-rec20-rc1 from e2bd0b7ad0f030d82a934cf43f72e33aca5c7fe4 to the existing owner-private Renderer Check Site; verified hosted assets and owner-only access.",
-  "blocker": "A physical iPhone retest and explicit creator acceptance remain necessary for Floating Fix and Celestial Frontier. The creator explicitly paused other Alpha development during the Ultra renderer fix.",
-  "remaining": "Collect the target-iPhone appearance and frame results against the exact private build, then record explicit creator acceptance. The intended first independent engineering task after the creator lifts the pause is Adventure-owned feed and water acquisition for live livestock.",
-  "next": "Replay the close island rim turn and descent on seed 180 from the existing Renderer Check Home Screen icon. Record appearance, actual iPhone performance and the creator's decision. Wait for the creator to lift the Alpha development pause.",
+  "done": "Recorded creator acceptance of the exact private v512 renderer and the inherited exclusive UNI handoff. Added Windcut Gate with natural rock buttresses, through arch and walkable sill under a new local Alpha v53 profile. The stock seed control created it, the native renderer drew it, and the original Mine and Save controls persisted a buttress edit and recovered the historical slot offline.",
+  "blocker": "Integrated Alpha remains incomplete. The creator's renderer approval cleared the previous hold and retains its exact private build evidence. Production remains behind the exact-head approval and final integrated qualification gates.",
+  "remaining": "Complete the Celestial Frontier geography, traversal, ecology, content and runtime admission quotas. Finish independent integrated Alpha systems and final physical Home Screen acceptance. Windcut Gate has a verified local approach from the rim and still needs a full Survival route from the surface.",
+  "next": "Connect natural pasture and water sources to owned livestock through the existing Adventure command and creature roster owners, then qualify survival access and additional formations in Celestial Frontier.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Eleven focused native mesh, anchor, seam and resource tests passed. Cache manifest verified 987 release-pinned assets.",
-    "Installed Chromium drew every sampled native first-hit section through 48 blocks in the reproduced downward, diagonal, steep, sideways and cross-rim views. The 63.5-block native approach still rendered. Combined upper GPU residency peaked at 7,073,484 of 7,077,888 bytes with zero renderer upload or graphics loss faults.",
-    "Stock Creative flight landed at Y114, mined [56,113,40] and recovered the primary, journal and historical slot offline. Software frame timing does not qualify the target iPhone.",
-    "WebKit 26.5 upgraded an installed v509 worker, observed the native sign-in navigation and reopened offline with exact localStorage and IndexedDB. Fourteen authenticated hosted paths matched package bytes. The sign-in wall still protects the private origin. Main remains at 9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f."
+    "Three targeted native tests verified bidirectional walking, three signed source masks, per-section GPU limits, deterministic v53 reopening, and v48 terrain and dungeon preservation outside the added feature.",
+    "Stock installed Chromium created seed 27206 via the ordinary seed control in local Alpha, drew and walked the exact arch, mined its buttress, saved and recovered the edit and a historical slot offline. The first pass reached and mined the arch and exposed a closed Advanced Save section in the test harness. The corrected test passed.",
+    "Existing v512 renderer evidence was reused for the creator acceptance decision. All 989 release-pinned files verified."
   ],
   "files": [
-    "src/veilreach/nearby-terrain.mjs",
-    "src/veilreach/flight-stream.mjs",
-    "src/main.mjs",
-    "src/voxel.mjs",
-    "docs/developer-checkpoints/FLOATING_FIX_IPHONE_ACCEPTANCE.md",
-    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/chromium-flight.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/installed-webkit.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/hosted-routes.json",
-    "docs/developer-checkpoints/evidence/2026-12-11/v512-veilreach-continuous/private-site.json"
+    "docs/veilreach-expansion/README.md",
+    "src/veilreach-expansion/source.mjs",
+    "src/veilreach-expansion/windcut-gate.mjs",
+    "src/manual-biomes/profile-world.mjs",
+    "tests/veilreach-expansion-windcut-gate.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-11/v513-windcut-browser.json"
   ],
   "recovery": [
-    "Existing private test icon: Menu → Advanced → Game Updates → Check & Reload Game. If needed open https://mythwrought-floating-fix-v492-9637.amberfawn17.chatgpt.site/recover in Safari and complete the sign-in prompt. Keep the installed icon and website data.",
-    "Exact deployment appgdep_6b1ca2b9b3e0819194ec2ddaaa069acc, Site source 2dc181053bdf154f3b5baebd9fdef2bc2cb2c77a. Bundle is Mythwrought-Floating-Fix-v512.zip. Manifest, save owners and 20-second recorder keep the previous private version's format."
+    "Run CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium node tests/veilreach-expansion-windcut-browser.mjs against a loopback server. The existing local Alpha route can qualify fresh v53 with frontier-qualification. Preserve older profile IDs and the private renderer deployment.",
+    "Creator approval in chat names the floating-island renderer delivered from e2bd0b7ad0f030d82a934cf43f72e33aca5c7fe4. This is the exact renderer reference for activation; the unfinished final release carries its own device gates."
   ]
 }
