@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261211-icetrail-animal-shelter-rc1';
-const ASSET_RELEASE='20261211-icetrail-animal-shelter-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-veilreach-continuous-rec20-rc1';
+const ASSET_RELEASE='20261212-veilreach-continuous-rec20-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -24,6 +24,7 @@ const SOURCE_ASSETS=[
   "./src/veilreach/native-volume-witnessed-shell.mjs",
   "./src/veilreach/native-volume.mjs",
   "./src/veilreach/flight-stream.mjs",
+  "./src/veilreach/nearby-terrain.mjs",
   "./src/veilreach/flora.mjs",
   "./src/mining-trace.mjs",
   "./src/nonblock/staged-habitats.mjs",

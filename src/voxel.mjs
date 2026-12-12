@@ -4,7 +4,7 @@ import {createSnowS14EdgePigment} from './manual-biomes/snowy-s14-edge-pigment.m
 // MYTHWROUGHT v0.07: deterministic editable voxel terrain with world-coherent chunk edges.
 import {WORLD_MIN_Y as DEEP_WORLD_MIN_Y,WORLD_MAX_Y,LEGACY_WORLD_MIN_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UpperIndexedMap,runtimeSectionBounds} from './world-height.mjs';
-import {UpperMeshPages} from './world-height-mesh-pages.mjs';
+import {UpperMeshPages,UPPER_PAGE_BYTES} from './world-height-mesh-pages.mjs';
 import {isPack2LiveId,pack2WorldVertices,pack2ShapeOf,pack2RayHit,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block,biome130Color,isBiome130BlockId} from './biome130-registry.mjs';
@@ -266,6 +266,12 @@ export class VoxelWorld{
   }
 }
 export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
+  const mesh=prepareChunkMesh(world,cx,cz,upperSection,readBlock);
+  let step;
+  do{step=mesh.next();}while(!step.done);
+  return step.value;
+}
+export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.get(x,y,z)){
   if(!Number.isSafeInteger(upperSection)||upperSection<0||upperSection>15)throw Error('Invalid upper mesh section');
   const bounds=upperSection?runtimeSectionBounds(upperSection):{minY:LEGACY_WORLD_MIN_Y,maxY:WORLD_MAX_Y};
   // A face check repeatedly visits the same neighboring voxel (often six
@@ -383,7 +389,8 @@ export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.ge
     solidBuffer[solidLength++]=u;solidBuffer[solidLength++]=w;
     solidBuffer[solidLength++]=id;
   };
-  for(let x=cx*CHUNK_SIZE;x<(cx+1)*CHUNK_SIZE;x++)
+  for(let x=cx*CHUNK_SIZE;x<(cx+1)*CHUNK_SIZE;x++){
+    if(upperSection)yield upperPages.pageCount*UPPER_PAGE_BYTES+cells.byteLength;
     for(let z=cz*CHUNK_SIZE;z<(cz+1)*CHUNK_SIZE;z++)
       for(let y=bounds.minY;y<=bounds.maxY;y++){
         const id=blockAt(x,y,z);
@@ -561,6 +568,7 @@ export function meshChunk(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>world.ge
           }
         }
       }
+  }
   // CREATOR GEOMETRY CLEANUP: a visible world object must be editable or
   // genuinely interactable. The eight prior render-only generators (canopy
   // trees, groves, meadow blossoms, cave mushrooms/crystals, cave glyphs,

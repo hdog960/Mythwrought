@@ -8,12 +8,13 @@ import { SAVE_JOURNAL_SUFFIX } from '../src/persistence.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
 import { runtimeMeshKey } from '../src/world-height.mjs';
+import { coverageViews, coverageWorld, sampleUpperCoverage } from './helpers/veilreach-native-coverage.mjs';
 
 const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4211/';
 const output = process.env.VEILREACH_EVIDENCE ?? '/tmp/mythwrought-veilreach-nearby';
 const saveOnly = process.argv.includes('--save-only');
 const widerRange = process.argv.includes('--wider-range');
-const downwardCoverage = process.argv.includes('--downward-coverage');
+const nativeCoverage = process.argv.includes('--native-coverage');
 const seed = 180, oldKey = worldSlotKey(179);
 const oldSave = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
 const sky = createSkylands(seed, VEILREACH_SOURCE_V2);
@@ -57,6 +58,63 @@ const aim = (x, y, z) => page.evaluate(point => window.__mythwroughtTest.aimAt(.
 const checkpoint = async (x, y, z) => {
   await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), [x, y, z]);
   await wait(() => window.__mythwroughtTest.flightInfo().resident);
+};
+const drawnCoverage = () => page.evaluate(() => {
+  const { dataset } = document.querySelector('#scene');
+  return (dataset.veilreachVisibleOwners ?? '').split(';').filter(Boolean);
+});
+const observeNativeCoverage = async () => {
+  const source = coverageWorld();
+  const results = [];
+  await menu();
+  for (const view of coverageViews) {
+    await checkpoint(view.x ?? 57, view.feet ?? 126, view.z ?? 39);
+    const aspect = await page.locator('#scene').evaluate(canvas => canvas.width / canvas.height);
+    const viewPose = { ...await pose(), yaw: view.yaw, pitch: view.pitch };
+    const expected = sampleUpperCoverage(source, viewPose, aspect);
+    assert.ok(expected.near.length > 0, `No source witness for ${view.name}`);
+    const nearKeys = expected.near.map(owner => owner.key);
+    const startFrame = Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+    await page.evaluate(({ yaw, pitch }) => window.__mythwroughtTest.setOrientation(yaw, pitch), view);
+    try {
+      await wait(expectedOwners => {
+        const { dataset } = document.querySelector('#scene');
+        const visible = new Set((dataset.veilreachVisibleOwners ?? '').split(';'));
+        return expectedOwners.every(key => visible.has(key));
+      }, nearKeys, 100000);
+    } catch (error) {
+      const visible = new Set(await drawnCoverage());
+      const uncovered = expected.near.filter(owner => !visible.has(owner.key));
+      const state = await page.evaluate(() => ({ ...window.__mythwroughtTest.nearbyIslandStatus(),
+        physical: window.__mythwroughtTest.snapshot().chunks }));
+      throw Error(`${view.name} omitted nearby original geometry: ${JSON.stringify({ uncovered, state })}`, { cause: error });
+    }
+    const settledFrames = Number(await page.locator('#scene').getAttribute('data-rendered-frames')) - startFrame;
+    const visible = new Set(await drawnCoverage());
+    const wideMissing = expected.wide.filter(owner => !visible.has(owner.key));
+    await sample(`native-${view.name}`, true);
+    const nearby = await page.evaluate(() => window.__mythwroughtTest.nearbyIslandStatus());
+    assert.ok(nearby.peakCombinedBytes <= UPPER_RESIDENT_BYTES);
+    assert.equal(nearby.failures, 0);
+
+    const result = {
+      name: view.name, pose: viewPose, aspect, rays: expected.rays, upperHits: expected.upperHits,
+      combinedPeakBytes: nearby.peakCombinedBytes, settledFrames,
+      near: expected.near, wide: expected.wide, wideMissing, visibleOwners: [...visible],
+    };
+    results.push(result);
+    console.log('native upper coverage', view.name, JSON.stringify({
+      near: expected.near.length, wide: expected.wide.length, wideMissing: wideMissing.length,
+      combinedPeakBytes: nearby.peakCombinedBytes, settledFrames,
+    }));
+    if (view.screenshot) {
+      await back();
+      await shot(`native-${view.name}.png`);
+      await menu();
+    }
+  }
+  await back();
+  return results;
 };
 const hold = async (key, condition, arg) => {
   await page.keyboard.down(key);
@@ -133,24 +191,7 @@ try {
       await back();
       await shot('04-extended-airborne.png');
     }
-    if (downwardCoverage) {
-      // Use a fixed camera and let a turn alone request the missing rock.
-      // The natural first hit is [36,105,39], about 30 blocks below and ahead.
-      const owner = runtimeMeshKey(2, 2, 6);
-      await menu();
-      await checkpoint(57, 126, 39);
-      await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, 0));
-      await wait(() => Number(document.querySelector('#scene').dataset.pendingChunks) === 0);
-      assert.ok(!(await page.evaluate(() => window.__mythwroughtTest.snapshot().chunks)).includes(owner));
-      await page.evaluate(() => window.__mythwroughtTest.setOrientation(-Math.PI / 2, -.809));
-      await wait(key => document.querySelector('#scene').dataset.veilreachDownwardDrawn?.split(';').includes(key), owner, 30000);
-      await sample('downwardCoverage', true);
-      report.downwardCoverage.owner = owner;
-      report.downwardCoverage.naturalHit = [36, 105, 39];
-      assert.ok(Math.abs(report.downwardCoverage.pose.feet - 126) < .025);
-      await back();
-      await shot('05-downward-island.png');
-    }
+    if (nativeCoverage) report.nativeCoverage = await observeNativeCoverage();
     await checkpoint(0, top + 12, 0);
     await page.locator('#g2bFlightEnable').check();
     await flightToggle();

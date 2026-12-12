@@ -6,7 +6,8 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from './world-ascension/aetherwilds-gateway.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
-import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachDownwardOwners,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {extendedIslandView,planVeilreachFlightStream,planVeilreachRetirement,veilreachFlightLookahead} from './veilreach/flight-stream.mjs';
+import {createVeilreachNearbyTerrain} from './veilreach/nearby-terrain.mjs';
 import {createMiningTrace} from './mining-trace.mjs';
 import {createMobSourceRevision,markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {buttonMushroomScene,buttonMushroomSites} from './age-of-harvest/button-mushroom-sites.mjs';
@@ -14,14 +15,14 @@ import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs'
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
 import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-batch.mjs';
-import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,raycast,outlineVertices,collides} from './voxel.mjs';
+import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides} from './voxel.mjs';
 import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
 import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream} from './world-height-stream.mjs';
-import {admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
+import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
 import {SKY_VERTEX_SHADER,SKY_FRAGMENT_SHADER,refineTwilightShader} from './sky.mjs';
 import {sampleSkyAtmosphere,projectSunToScreen} from './sky-atmosphere.mjs';
@@ -3279,14 +3280,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     combined.set(base);combined.set(extra,base.length);
     return combined;
   }
+  function finishPlayableMesh(original,cx,cz,section,upperPack5Override){
+    const key=runtimeMeshKey(cx,cz,section);
+    const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
+    const combined=combineVertices(pack3Mesh,manual14AtChunk(cx,cz,section).opaque);
+    return section>0?combineVertices(combined,upperPack5Override??world.pack5Layer?.upperMesh?.(key)??new Float32Array()):combined;
+  }
   function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
     if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return new Float32Array();
     const original=section>=0?meshChunk(world,cx,cz,section,readBlock):
       meshDepthSection(world,cx,cz,section,readBlock,world.base?.aetherwildsGatewayMaterial);
-    const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
-    const combined=combineVertices(pack3Mesh,manual14AtChunk(cx,cz,section).opaque);
-    return section>0?combineVertices(combined,upperPack5Override??world.pack5Layer?.upperMesh?.(key)??new Float32Array()):combined;
+    return finishPlayableMesh(original,cx,cz,section,upperPack5Override);
+  }
+  function* prepareNearbyIslandMesh(cx,cz,section){
+    const original=yield*prepareChunkMesh(world,cx,cz,section);
+    return {vertices:finishPlayableMesh(original,cx,cz,section),water:meshPlayableWater(cx,cz,section)};
   }
   function meshPlayableWater(cx,cz,section){
     return combineVertices(pack2WaterSectionVertices(world,cx,cz,section),
@@ -3299,7 +3308,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function publishEditedChunkBatch(batch){return traceMeasure?traceMeasure('gpuBatchPublish',()=>publishEditedChunkBatchOriginal(batch)):publishEditedChunkBatchOriginal(batch);}
   function publishEditedChunkBatchOriginal(batch){
     if(gl.isContextLost())throw Error('Graphics context lost before edit mesh staging');
-    admitUpperGpuBatch(chunks,batch);
+    const admission=admitUpperGpuBatch(chunks,batch);
+    nearbyIslandTerrain.fit(admission.bytes);
     const owner=world;
     const originals=batch.map(item=>chunks.get(item.key));
     if(originals.some(item=>!item))throw Error('Edited chunk no longer resident');
@@ -3324,6 +3334,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function refreshEditedMeshes(x,z,y=0,affectedCells=null){return traceMeasure?traceMeasure('editMeshTransaction',()=>refreshEditedMeshesOriginal(x,z,y,affectedCells)):refreshEditedMeshesOriginal(x,z,y,affectedCells);}
   function refreshEditedMeshesOriginal(x,z,y=0,affectedCells=null){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     // Rebuild every LOADED neighboring horizontal chunk AND adjacent vertical
     // sections at Y-seams. All buffers stage before any published replacement.
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
@@ -3347,12 +3358,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         staged.add({key,cx,cz,section,vertices,water});
       }
     const ready=publishEditedChunkBatch(staged.finish());
+    nearbyIslandTerrain.invalidate(seen);
     editMeshBatches++;
     lastEditMeshKeys=ready.map(item=>item.key);
     if(caveSession||combinedWorld())caveFarGpu.invalidate();
     // Unloaded deep sections always use the current saved world.get on arrival.
   }
   function rebuildUpperPack5(next,affected){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
     for(const key of affected){
       const [cx,cz,s]=key.slice(4).split(',').map(Number),section=s+1;
@@ -3361,8 +3374,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       staged.add({key,cx,cz,section,vertices,water});
     }
     publishEditedChunkBatch(staged.finish());
+    nearbyIslandTerrain.invalidate(affected);
   }
   function refreshPhysicalChunk(x,z,y){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     const section=runtimeSectionForY(y);
     if(section===null)throw Error('Physical Pack 3 block is outside loaded depth');
     const cx=chunkCoord(x),cz=chunkCoord(z),key=runtimeMeshKey(cx,cz,section);
@@ -3370,12 +3385,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const vertices=meshPlayableChunk(cx,cz,section);
     const water=meshPlayableWater(cx,cz,section);
     if(section>0)validateUpperSectionGeometry(vertices,water);
-    if(!chunks.has(key))return;
+    if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
     publishEditedChunkBatch([{key,cx,cz,section,vertices,water}]);
+    nearbyIslandTerrain.invalidate([key]);
     editMeshBatches++;
     lastEditMeshKeys=[key];
   }
   function refreshManual14Cells(cells){
+    nearbyIslandTerrain.reserveStaging(UPPER_STAGE_BYTES);
     if(!Array.isArray(cells)||cells.some(c=>!Array.isArray(c)||c.length!==3))
       throw Error('Invalid mounted construction update batch');
     // Stage all affected loaded sections first; partial GPU uploads are
@@ -3394,6 +3411,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       vertices:meshPlayableChunk(item.cx,item.cz,item.section),
       water:meshPlayableWater(item.cx,item.cz,item.section)});
     const ready=publishEditedChunkBatch(staged.finish());
+    nearbyIslandTerrain.invalidate(unique.keys());
     if(ready.length){
       editMeshBatches++;
       lastEditMeshKeys=ready.map(x=>x.key);
@@ -3859,10 +3877,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastStreamingCenter='';
   let wanted=new Set();
   let islandRangeProbes=[],islandRangeChanged=false;
-  let downwardIslandOwners=null;
+  const nearbyIslandTerrain=createVeilreachNearbyTerrain(gl);
   let veilreachStreamStats=null;
-  function stream(camera){return traceMeasure?traceMeasure('stream',()=>streamOriginal(camera)):streamOriginal(camera);}
-  function streamOriginal(camera){
+  function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
+  function streamOriginal(){
     const horizontalCenter=name(chunkCoord(player.x),chunkCoord(player.z));
     const nearShaft=player.feet<3&&surfaceOpeningNearby(world,player.x,player.z);
     const visibleSections=sectionWindow(player.feet,nearShaft);
@@ -3874,25 +3892,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const skySource=world.base?.upperSourceProfile;
     if(veilreachStreamStats?.source!==skySource)
       veilreachStreamStats=skySource?{source:skySource,predicted:0,served:0,swapped:0,bodyWaiting:0,flightWaits:0,
-        rangeProbes:0,slowestRangeProbeMs:0,downwardMaxOwners:0,downwardPendingFrames:0,slowestDownwardProbeMs:0}:null;
+        rangeProbes:0,slowestRangeProbeMs:0}:null;
     const bufferedSky=Boolean(skySource&&player.feet>=32);
     const lookahead=bufferedSky&&g2Active()?veilreachFlightLookahead(g2Flight.prefetch.pending,player):null;
-    const lookDown=bufferedSky&&camera.forward[1]<=-.5;
     const caveFocus=visibleSections.length>1&&isWorldAscensionGenerator(world.base?.generationProfile?.generator)?
       '|cave:'+Math.floor(player.x/8)+','+Math.floor(player.z/8)+':'+[...bodyKeys].join(';'):'';
     const center=baseCenter+caveFocus+(player.feet>=16||player.feet>=3&&occupancy!=='0:0:0:0:0:0'?'|height:'+active+':'+Number(player.feet>=16)+':'+occupancy+':'+[...bodyKeys].join(';')+':'+[player.x,player.feet,player.z].map(v=>Math.floor(v/2)).join(','):'')+
-      (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'')+
-      (lookDown?'|down:'+camera.forward.map(value=>Math.round(value*8)).join(','):'');
+      (lookahead?.size?'|flight:'+Array.from(lookahead.keys()).sort().join(';'):'');
     if(center!==lastStreamingCenter||islandRangeChanged){
-      if(center!==lastStreamingCenter){
-        meshCadence.resetCooldown();
-        const begin=performance.now();
-        downwardIslandOwners=lookDown?veilreachDownwardOwners(world,player,camera):null;
-        if(downwardIslandOwners){
-          veilreachStreamStats.downwardMaxOwners=Math.max(veilreachStreamStats.downwardMaxOwners,downwardIslandOwners.size);
-          veilreachStreamStats.slowestDownwardProbeMs=Math.max(veilreachStreamStats.slowestDownwardProbeMs,Math.round((performance.now()-begin)*10)/10);
-        }
-      }
+      if(center!==lastStreamingCenter)meshCadence.resetCooldown();
       lastStreamingCenter=center;
       islandRangeChanged=false;
       islandRangeProbes=[];
@@ -3900,7 +3908,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         chunkWindow(player.x,player.z,sectionChunkRadius(section,visibleSections[0]))
           .map(c=>({...c,section})));
       const basePlan=planHeightStream(world,player,legacy);
-      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes,downwardIslandOwners):basePlan;
+      const desired=bufferedSky?planVeilreachFlightStream(world,player,basePlan,bodyKeys,lookahead,chunks,islandRangeProbes):basePlan;
       wanted=new Set(desired.map(c=>runtimeMeshKey(c.cx,c.cz,c.section)));
       gpuRetry.keepOnly(wanted);
       // Keep only the immediate bounded vertical section neighborhood.
@@ -3924,14 +3932,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const queue=[...pending.entries()].sort((a,b)=>
       Number(bodyKeys.has(b[0]))-Number(bodyKeys.has(a[0]))||
       Number(lookahead?.has(b[0])??false)-Number(lookahead?.has(a[0])??false)||
-      Number(downwardIslandOwners?.has(b[0])??false)-Number(downwardIslandOwners?.has(a[0])??false)||weight(a[1])-weight(b[1])||
+      weight(a[1])-weight(b[1])||
       a[1][2]-b[1][2]||a[1][1]-b[1][1]||a[1][0]-b[1][0]);
     if(bufferedSky){
       veilreachStreamStats.predicted=Math.max(veilreachStreamStats.predicted,lookahead?.size??0);
       if([...bodyKeys].some(key=>!chunks.has(key)))veilreachStreamStats.bodyWaiting++;
       if(g2Active()&&g2Flight.reason==='Unloaded region; holding position')veilreachStreamStats.flightWaits++;
-      if(downwardIslandOwners&&[...downwardIslandOwners.keys()].some(key=>wanted.has(key)&&!chunks.has(key)))
-        veilreachStreamStats.downwardPendingFrames++;
     }
     const now=performance.now();
     const next=queue.find(([key])=>gpuRetry.ready(key,now));
@@ -3939,6 +3945,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const [k,[x,z,section]]=next;
       const begin=performance.now();
       try{
+        if(section>0)nearbyIslandTerrain.reserveStaging(2*UPPER_SECTION_BYTES);
         const data=meshPlayableChunk(x,z,section);
         const water=meshPlayableWater(x,z,section);
         // Swap physical owners only after their replacement has uploaded.
@@ -3946,12 +3953,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           {section,bytes:data.byteLength+water.byteLength}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
-        admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);
+        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);
         const buffers=uploadPack2Chunk(data,water,section);
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
+        if(bufferedSky){
+          nearbyIslandTerrain.remove(k);
+          nearbyIslandTerrain.fit(admission.bytes);
+        }
         for(const key of retiring){
           const old=chunks.get(key);
-          deleteChunkBuffers(old);chunks.delete(key);
+          if(!nearbyIslandTerrain.retain(key,old))deleteChunkBuffers(old);
+          chunks.delete(key);
         }
         if(bufferedSky){
           if(lookahead?.has(k))veilreachStreamStats.served++;
@@ -3979,7 +3991,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(frame%45===0&&(!bufferedSky||!pending.size))for(const [k,c] of chunks){
       if(!wanted.has(k)){
-        deleteChunkBuffers(c);chunks.delete(k);
+        if(!nearbyIslandTerrain.retain(k,c))deleteChunkBuffers(c);
+        chunks.delete(k);
       }
     }
   }
@@ -4267,7 +4280,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.skyS5EventDirection=JSON.stringify(skyEvent.direction.map(v=>Number(v.toFixed(4))));
         canvas.dataset.skyS5EventTypes=String(S5_EVENT_CONTRACT.kinds);
       }
-      stream(veilreachCamera);
+      const terrainStart=performance.now();
+      stream();
+      nearbyIslandTerrain.step(world,player,veilreachCamera,chunks,prepareNearbyIslandMesh,terrainStart);
       mobEnvironment=atmosphere;
       if(help.hidden&&!exploration.isOpen()&&mobSession&&mobRenderer&&
          !mobAcceptanceFrozen&&!mobRuntimeError){
@@ -4344,7 +4359,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // residency, collision, masks, edits and retirement remain untouched.
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
       let upperCulled=0,upperCulledVertices=0,upperDrawnVertices=0,groundCulled=0,groundCulledVertices=0;
-      const downwardDrawn=loopback&&downwardIslandOwners?[]:null;
+      const visibleIslandOwners=loopback?[]:null;
+      const terrainAttributes={atPos,atColor,atUv,atMat};
+      const nearbyIslandStats=nearbyIslandTerrain.stats();
+      const visibleIslandExtras=[];
+      const drawTerrainBuffer=(buffer,count)=>{
+        gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
+        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
+        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
+        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
+        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+        gl.drawArrays(gl.TRIANGLES,0,count);
+      };
       for(const [key,c] of chunks){
         if(!c.buffer||!c.count)continue;
         if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,c.visualBounds)){
@@ -4352,16 +4378,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           else{groundCulled++;groundCulledVertices+=c.count;}
           continue;
         }
-        gl.bindBuffer(gl.ARRAY_BUFFER,c.buffer);
-        gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-        gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-        gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-        gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
-        gl.drawArrays(gl.TRIANGLES,0,c.count);
-        if(c.section>0)upperDrawnVertices+=c.count;
-        if(downwardDrawn&&downwardIslandOwners.has(key))downwardDrawn.push(key);
+        drawTerrainBuffer(c.buffer,c.count);
+        if(c.section>0){upperDrawnVertices+=c.count;visibleIslandOwners?.push(key);}
       }
-      if(loopback)canvas.dataset.veilreachDownwardDrawn=downwardDrawn?.join(';')??'';
+      for(const [key,c] of nearbyIslandTerrain.entries){
+        if(chunks.has(key))continue;
+        const part=c.opaque;
+        if(part&&!veilreachOutsideSideFrustum(upperPlanes,part.bounds)){
+          if(!nearbyIslandTerrain.draw(part,terrainAttributes))drawTerrainBuffer(part.buffer,part.count);
+          upperDrawnVertices+=part.count;
+          visibleIslandOwners?.push(key);
+        }
+        if(c.water)visibleIslandExtras.push({x:c.x,z:c.z,section:c.section,
+          waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
+      }
+      if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+      if(loopback)canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
       if(relicRuntime)canvas.dataset.aetherwildsRodVertices=String(relicRuntime.drawRod());
       else delete canvas.dataset.aetherwildsRodVertices;
       canvas.dataset.veilreachPhysicalCulled=String(upperCulled);
@@ -4422,7 +4454,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         canvas.dataset.mobDrawCalls='0';canvas.dataset.mobSpecies='0';
       }
       // Genuine transparent-water pass, only for chunks with water candidates.
-      const waterChunks=[...chunks.values()].filter(c=>c.waterBuffer);
+      const waterChunks=[...chunks.values()].filter(c=>c.waterBuffer).concat(visibleIslandExtras);
       canvas.dataset.waterSections=String(waterChunks.length);
       let waterCulled=0,waterCulledVertices=0;
       if(waterChunks.length){
@@ -4435,13 +4467,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         });
         for(const chunk of waterChunks){
           if(upperPlanes&&veilreachOutsideSideFrustum(upperPlanes,chunk.waterVisualBounds)){waterCulled++;waterCulledVertices+=chunk.waterCount;continue;}
-          gl.bindBuffer(gl.ARRAY_BUFFER,chunk.waterBuffer);
-          gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
-          gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
-          gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
-          gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
-          gl.drawArrays(gl.TRIANGLES,0,chunk.waterCount);
+          if(chunk.indexedWater&&nearbyIslandTerrain.draw(chunk.indexedWater,terrainAttributes))continue;
+          drawTerrainBuffer(chunk.waterBuffer,chunk.waterCount);
         }
+        if(visibleIslandExtras.length)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
         gl.depthMask(true);gl.disable(gl.BLEND);
       }
       canvas.dataset.veilreachWaterCulled=String(waterCulled);
@@ -5457,7 +5486,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(rendererReport){
         const {source:_source,...stream}=veilreachStreamStats??{};
         auditReport.value+='\nVEILREACH FLIGHT CAPTURE · FOREGROUND SUBMITTED FRAMES\n'+JSON.stringify({
-          ...rendererReport,stream,position:{x:player.x,feet:player.feet,z:player.z,yaw:player.yaw,pitch:player.pitch},graphicsLossCount});
+          ...rendererReport,stream,nearbyTerrain:nearbyIslandTerrain.stats(),position:{x:player.x,feet:player.feet,z:player.z,yaw:player.yaw,pitch:player.pitch},graphicsLossCount});
         rendererCaptureStatus.textContent='Capture finished. Copy the report from Device Check.';
       }
       auditStatus.textContent='Report ready. Copy it for Gate A review; manual iPhone and art approval remain open.';
@@ -6245,6 +6274,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(graphicsLost)return;
     graphicsLost=true;graphicsLossCount++;
     rendererFlightCapture?.contextLost();
+    nearbyIslandTerrain.clear();
     worldEditSound?.suspend();
     worldEditParticles?.contextLost();
     cameraEffects?.reset();
@@ -6351,6 +6381,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       fourBiomeProfile(){return world.base instanceof FourRegionWorld?world.base.generationProfile:null;},
       environmentEntrances(){return world.base?.environmentCaves?.entranceSites??[];},
       // M5 read-only local browser acceptance: no displacement/rotation methods.
+      nearbyIslandStatus(){return {ready:[...nearbyIslandTerrain.entries.keys()],...nearbyIslandTerrain.stats(),...nearbyIslandTerrain.debug()};},
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
       observedWaterImmersion(){return waterImmersion(world,player);},

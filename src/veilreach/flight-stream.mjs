@@ -1,13 +1,11 @@
-import {physicalBodyRegions,physicalRegionAt,runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY,UPPER_MIN_Y,UPPER_SECTION_COUNT,upperOccupancy} from '../world-height.mjs';
+import {physicalBodyRegions,runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY,UPPER_SECTION_COUNT,upperOccupancy} from '../world-height.mjs';
 import {UPPER_GPU_OWNERS,UPPER_RESIDENT_BYTES,upperGpuStats} from '../world-height-budget.mjs';
-import {raycast} from '../voxel.mjs';
 
 const maxOwners=25;
 const maxLookaheadOwners=6;
 const maxRetainedOwners=3;
 const nearbyIslandRange=2;
 const extendedIslandRange=nearbyIslandRange*2;
-const downwardRays=[[0,0],[-.3,0],[.3,0],[0,-.28],[0,.28]];
 export const extendedIslandView=feet=>Math.max(0,Math.min(1,(feet-48)/16));
 const meshKey=({cx,cz,section})=>runtimeMeshKey(cx,cz,section);
 const axisDistance=(v,min,max)=>Math.max(min-v,0,v-max);
@@ -34,29 +32,7 @@ export function veilreachFlightLookahead(requests,player){
     a[0].localeCompare(b[0])).slice(0,maxLookaheadOwners));
 }
 
-// Reserve the real near surfaces in a downward view. Ground below an island
-// must not win over an occupied island section simply because proximity picked
-// owners above the view. Empty sky and genuine holes contribute no owner.
-export function veilreachDownwardOwners(world,player,{eye,forward,right,up}){
-  const owners=new Map();
-  if(forward[1]>-.5||eye[1]<=UPPER_MIN_Y)return owners;
-  const cx=Math.floor(player.x/16),cz=Math.floor(player.z/16),section=runtimeSectionForY(player.feet)??0;
-  for(const [horizontal,vertical] of downwardRays){
-    const direction=forward.map((v,i)=>v+horizontal*right[i]+vertical*up[i]);
-    const toUpperFloor=(eye[1]-UPPER_MIN_Y)*Math.hypot(...direction)/-direction[1];
-    const hit=raycast(world,eye,direction,Math.min(80,toUpperFloor));
-    if(!hit)continue;
-    const owner=physicalRegionAt(...hit.hit);
-    if(owner?.kind!=='upper')continue;
-    const ownerSection=owner.section+1;
-    if(Math.max(Math.abs(cx-owner.cx),Math.abs(cz-owner.cz),Math.abs(section-ownerSection))>extendedIslandRange)continue;
-    owners.set(owner.key,{cx:owner.cx,cz:owner.cz,section:ownerSection,occupied:true});
-    if(owners.size>=3)break;
-  }
-  return owners;
-}
-
-export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahead,chunks,rangeProbes,downward){
+export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahead,chunks,rangeProbes){
   const selected=new Map();
   const compatibilityGround=c=>c.section===0&&player.feet<=52&&
     Math.max(Math.abs(c.cx-Math.floor(player.x/16)),Math.abs(c.cz-Math.floor(player.z/16)))<=1;
@@ -72,7 +48,6 @@ export function planVeilreachFlightStream(world,player,desired,bodyKeys,lookahea
   }
   for(const owner of desired)if(bodyKeys.has(meshKey(owner))||compatibilityGround(owner))insert(owner);
   if(lookahead)for(const owner of lookahead.values())insert(owner);
-  if(downward)for(const owner of downward.values())insert(owner);
 
   // Only keep nearby, committed upper geometry outside the new base window.
   // This prevents lateral and diagonal boundary oscillation from refilling
