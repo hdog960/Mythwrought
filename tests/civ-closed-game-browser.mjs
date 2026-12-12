@@ -419,7 +419,7 @@ const oasisSunshale = process.argv.includes('--surveyed-sunshale');
 assert.ok(!oasisSunshale || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
   'The surveyed Sunshale shift requires the typed desert village receipt');
 const oasisRedwash = process.argv.includes('--surveyed-redwash');
-assert.ok(!oasisRedwash || placementIdentities && surveyedVillage?.layout === 'natural-oasis',
+assert.ok(!oasisRedwash || placementIdentities && (surveyedVillage?.layout === 'natural-oasis' || surveyedGeneratedVillage),
   'The surveyed Redwash counter requires the typed desert village receipt');
 const surveyedSunshale = surveyedTownLife || oasisSunshale;
 const surveyedRedwash = surveyedTownLife || oasisRedwash;
@@ -4496,7 +4496,7 @@ try {
         const { service, point } = workday.placement;
         const { sourceVersion } = recordedPlacements.find(plot => plot.canonicalId === service);
         const building = surveyedEvidence.materialized.buildings.find(({ id }) => id === service);
-        const [x, feet, z] = surveyedTownLife
+        const [x, feet, z] = surveyedTownLife || surveyedGeneratedVillage
           ? [point[0] + 1, point[1], point[2] + .5]
           : building.exterior.at(-1).from;
         const access = await walkToCounter(currentPage, { service, counterApproach: [Math.floor(x), feet, Math.floor(z)],
