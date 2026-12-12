@@ -34,7 +34,10 @@ const useSporeProfile = flags.includes('--generated-spore-profile');
 const useRootProfile = flags.includes('--generated-root-profile');
 const useCurrentAlpha = flags.includes('--current-alpha');
 const useAlternateProfile = useExtendedDungeon || useSporeProfile || useRootProfile || useCurrentAlpha;
-const generatedSeed = useCurrentAlpha ? 27206 : useSporeProfile || useRootProfile ? 27193 : useExtendedDungeon ? 27070 : 27051;
+const generatedSeedFlag = flags.find(flag => flag.startsWith('--generated-seed='));
+const requestedSeed = generatedSeedFlag?.slice('--generated-seed='.length);
+const generatedSeed = useCurrentAlpha ? Number(requestedSeed ?? 27206) :
+  useSporeProfile || useRootProfile ? 27193 : useExtendedDungeon ? 27070 : 27051;
 const generatedProfile = useCurrentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   useRootProfile ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   useSporeProfile ? WORLD_ASCENSION_GENERATED_SPORE_GENERATOR :
@@ -68,8 +71,9 @@ const snowSurveyOptions = { detourApproach: snowRoadDetour, barnQuadrant };
 const retainNaturalApproaches = flags.includes('--retain-natural-approaches');
 assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased || stagePath) && (!paved || stagePath) &&
   (!useTownIntake || townSource) && (!useSnowIntake || snowSource) &&
-  (!useAlternateProfile || useGeneratedIntake || useGeneratedSnow && natural && predecessorPath) &&
-  (!useCurrentAlpha || useGeneratedIntake) && [useExtendedDungeon, useSporeProfile, useRootProfile, useCurrentAlpha].filter(Boolean).length <= 1 &&
+  (!useAlternateProfile || useGeneratedIntake || useGeneratedSnow && natural && (predecessorPath || useCurrentAlpha)) &&
+  (!generatedSeedFlag || useCurrentAlpha && /^-?\d+$/.test(requestedSeed) && (generatedSeed | 0) === generatedSeed) &&
+  (!useCurrentAlpha || useGeneratedIntake || useGeneratedSnow) && [useExtendedDungeon, useSporeProfile, useRootProfile, useCurrentAlpha].filter(Boolean).length <= 1 &&
   (useGeneratedIntake || useGeneratedSnow ? /^-?(?:[0-9]|1[0-2]),-?(?:[0-9]|1[0-2])$/.test(generatedRegion ?? '') &&
     !preserveOasisAccess : !generatedRegionFlag) &&
   (!retainNaturalApproaches || paved) &&
@@ -85,14 +89,14 @@ assert.ok(builder && completedFixture && (!stageFlag || stagePath) && (!leased |
   (naturalSnow ? ['se', 'sw', 'ne', 'nw'].includes(quadrant) : !quadrantFlag) &&
   [oasisSource, townSource, snowSource, woodlandSource, brookmereSource].filter(Boolean).length <= 1 &&
   (!schedulerFlag || batched && ['default', 'timer'].includes(scheduler)) &&
-  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === barnQuadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag || flag === snowScoutCategoryFlag ||
+  new Set(flags).size === flags.length && flags.every(flag => flag === stageFlag || flag === schedulerFlag || flag === quadrantFlag || flag === barnQuadrantFlag || flag === predecessorFlag || flag === generatedRegionFlag || flag === generatedSeedFlag || flag === snowScoutCategoryFlag ||
     ['--leased-write', '--paved-road', '--natural-layout', '--batched-search', '--oasis-source', '--town-source',
       '--retain-natural-approaches', '--snow-source', '--woodland-source', '--preserve-oasis-access', '--extended-dungeon',
       '--generated-spore-profile', '--generated-root-profile', '--current-alpha', '--snow-roof-scout', '--snow-plot-scout',
       '--snow-greenhouse-first', '--snow-foundation-first', '--snow-road-detour'].includes(flag)),
   'Pass pinned Builder and an exact cohort stage, --archived-town-intake with --town-source, --archived-snow-intake with --snow-source, ' +
     'or --generated-desert-intake --generated-region=X,Z with --natural-layout. Use --extended-dungeon for v48, --generated-spore-profile for v51, --generated-root-profile for v52, or --current-alpha for v55. ' +
-    'Use --snow-source for the six original Snow sources, ' +
+    'Use --current-alpha with --generated-seed=SEED for a verified v55 world. Use --snow-source for the six original Snow sources, ' +
     'with --natural-layout --snow-quadrant=se|sw|ne|nw for a bounded terrain-only search, or --woodland-source for the six forest parcels. ' +
     'Use --after-paving=PATH with --paved-road for archived Brookmere or a generated Snow intake, ' +
     'Use --snow-roof-scout for a read-only Snow roof and glazing survey or --snow-plot-scout to add exact native clearance and entrances. ' +
@@ -223,7 +227,7 @@ const fixtureCatalog = {
     const entry = entries.get(id);
     assert.equal(request.version, entry.sourceVersion);
     assert.equal(request.settlement, classification);
-    if ((useSporeProfile || useRootProfile) && naturalSnow) {
+    if ((useSporeProfile || useRootProfile || useCurrentAlpha) && naturalSnow) {
       if (!snowSurvey.roofFits(id, request)) return { ok: false, reason: 'roof-alignment-budget' };
       if (!snowSurvey.manual14Fits(id, request)) return { ok: false, reason: 'glazing-alignment-budget' };
     }

@@ -8,7 +8,7 @@ import { gzipSync } from 'node:zlib';
 import { known, lootTables, mobIds, resolvePreview } from '../src/age-of-artifice/lr/loot.mjs';
 import { catalog as materialCatalog } from '../src/age-of-artifice/rm/catalog.mjs';
 import { WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR, WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR, WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,
   isGeneratedDungeonGenerator } from '../src/environment-ground.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY } from '../src/seeds.mjs';
@@ -306,9 +306,11 @@ assert.ok(!surveyedGeneratedVillage || surveyedEvidencePath, 'A generated villag
 const surveyedEvidence = surveyedVillage ? JSON.parse(await readFile(surveyedEvidencePath ??
   resolve(root, 'docs/developer-checkpoints/evidence/2026-12-04', surveyedEvidenceName), 'utf8')) : null;
 const surveyedGeneratedSnow = surveyedNaturalSnow && isGeneratedDungeonGenerator(surveyedEvidence.scope.generator);
-assert.equal(Boolean(surveyedPredecessorPath), Boolean(surveyedGeneratedSnow),
-  'Generated Snow requires its exact native predecessor and survey report.');
-assert.ok(!surveyedGeneratedSnow || surveyedEvidencePath && surveyedEvidence.predecessor && surveyedVillage.paved);
+const standaloneSnow = surveyedGeneratedSnow && surveyedEvidence.scope.generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR &&
+  !surveyedEvidence.predecessor;
+assert.equal(Boolean(surveyedPredecessorPath), Boolean(surveyedGeneratedSnow && !standaloneSnow),
+  'A generated Snow stage with a predecessor requires its matching stage bundle.');
+assert.ok(!surveyedGeneratedSnow || surveyedEvidencePath && (standaloneSnow || surveyedEvidence.predecessor) && surveyedVillage.paved);
 if (surveyedNaturalCity) surveyedEvidence.materialized = { ...surveyedEvidence.native,
   placementSha256: surveyedEvidence.placementSha256 };
 if (duneclaspDistrict) surveyedEvidence.materialized = { ...surveyedEvidence.native,
@@ -395,8 +397,8 @@ const oasisBridge = oasisBridgePath ? JSON.parse(await readFile(oasisBridgePath,
 const oasisBridgeEvidence = oasisBridge ? JSON.parse(await readFile(resolve(root,
   'docs/developer-checkpoints/evidence/2026-12-04/v308-oasis-bridge-native.json'), 'utf8')) : null;
 const surveyedDestruction = process.argv.includes('--surveyed-destruction');
-assert.ok(!surveyedDestruction || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
-  'Surveyed destruction requires the typed paved town');
+assert.ok(!surveyedDestruction || placementIdentities && (surveyedVillage?.layout === 'natural-town-paved' || surveyedGeneratedVillage),
+  'Surveyed destruction requires the exact typed and paved settlement.');
 const surveyedCinnabar = process.argv.includes('--surveyed-cinnabar');
 assert.ok(!surveyedCinnabar || placementIdentities && surveyedVillage?.layout === 'natural-town-paved',
   'The Cinnabar market shift requires the typed paved town');
@@ -2936,7 +2938,9 @@ try {
   }
 
   async function verifySurveyedDestruction(page, placementReceipt, roadReceipt) {
-    const wall = [2810, 14, 3467], wallKey = wall.join(',');
+    const [wall, wallStance] = surveyedGeneratedVillage ? [[-503, 10, -1841], [-505, 8, -1842]] :
+      [[2810, 14, 3467], [2812, 12, 3466]];
+    const wallKey = wall.join(',');
     const { from: roadStance, to: [x, feet, z] } = surveyedEvidence.materialized.paved.sample;
     const cobble = [x, feet - 1, z], cobbleKey = cobble.join(',');
     const cellKey = cell => cell.slice(0, 3).join(',');
@@ -2944,7 +2948,7 @@ try {
     const before = await setup.evaluate(() => window.fixture.readPhysicalWorld());
     assert.equal(before.base.edits.find(cell => cellKey(cell) === wallKey)?.[3], BLOCK.STONE);
     assert.equal(before.pack2.cells.find(cell => cellKey(cell) === cobbleKey)?.[3], 71);
-    await mineNativeBlock(page, [2812, 12, 3466], wall);
+    await mineNativeBlock(page, wallStance, wall);
     await mineNativeBlock(page, roadStance, cobble);
     await saveThroughMenu(page);
 
@@ -4468,7 +4472,7 @@ try {
       ['r2:temple:desert:small:03', 'r2:butcher:desert:small:01'].includes(id));
     else if (surveyedSunshale) entrances = entrances.filter(({ id }) => id === 'r2:temple:desert:small:03');
     else if (surveyedCinnabar) entrances = entrances.filter(({ id }) => id === 'r2:market-square:desert:medium:04');
-    else if (surveyedRedwash || surveyedVillageResidents || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
+    else if (surveyedRedwash || surveyedVillageResidents || surveyedDestruction && surveyedGeneratedVillage || surveyedTownIdentity || surveyedCinnabarQuest || oasisBridge) entrances = [];
     else if (surveyedSnowInnkeeper) entrances = entrances.filter(({ id }) => id === 'r1:tavern:snow:small:001');
     else if (surveyedMountainVillage && !mountainVisuals) entrances = entrances.filter(({ id }) => id === 'r1:bathhouse:mountain:small:001');
     else if (surveyedWoodland && !woodlandVisuals) entrances = entrances.filter(({ id }) => id ===
@@ -4599,7 +4603,7 @@ try {
         await showCivicLandmark(currentPage, marker.id, marker.label);
         assert.deepEqual(await setup.evaluate(() => window.fixture.readPrimaryPlacements()), recordedPlacements);
       }
-      if (verifySurveyedStockSave) {
+      if (verifySurveyedStockSave && !destruction) {
         const { stage } = openVillagePlacementStage(surveyedVillage.paved, identity);
         if (snowWorkday) {
           const result = await verifyFrostmugWorkday(currentPage, { ...snowWorkday, placementRevision: primaryReceipt.revision });
@@ -4629,7 +4633,7 @@ try {
         } else hearthVillage = proof;
       }
       await currentPage.close();
-      if (verifySurveyedStockSave) {
+      if (verifySurveyedStockSave && !destruction) {
         assert.deepEqual(await setup.evaluate(args => window.fixture.commitSecondaryRoad(args),
           { record: surveyedVillage.paved, predecessor: primaryReceipt.request }),
         { ok: true, replayed: true, receipt: surveyedRoadReceipt });
