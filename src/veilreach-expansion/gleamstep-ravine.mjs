@@ -1,5 +1,7 @@
 import {ENVIRONMENT_GROUND as material} from '../environment-ground.mjs';
 import {BLOCK,worldKey} from '../voxel.mjs';
+import {GLEAMSTEP_RUSH_ID} from '../veilreach/flora.mjs';
+import {veilreachSeedRoll} from '../veilreach/generation.mjs';
 
 const sites=[[414,290],[282,509],[516,490],[388,534],[261,372],[550,332]];
 const radius=32;
@@ -16,7 +18,7 @@ export function placeGleamstepRavine(terrain,windcut){
 
 // An open fault valley between a narrow folded ridge and broad terraces.
 // The exposed fault floor runs through the island on one continuous stratum.
-export function gleamstepBlock(site,x,y,z){
+export function gleamstepBlock(site,x,y,z,rushSeed){
   const dz=z+.5-site.z;
   const side=x+.5-site.x-1.2*Math.sin(dz/6);
   const span=Math.hypot(side/27,dz/22);
@@ -29,6 +31,8 @@ export function gleamstepBlock(site,x,y,z){
     Math.min(2.8*Math.floor(shoulder/2.2),Math.max(0,26-bank)*1.6);
   const top=site.floor+Math.floor(relief*taper);
   const bottom=site.floor-3-Math.floor(16*(1-span)*(.8+.2*Math.cos(dz/4)));
+  if(y===top+1&&rushSeed!==undefined&&bank>=5.4&&bank<=19&&Math.abs(dz)<16&&
+     veilreachSeedRoll(rushSeed,x,z,542)<.17)return GLEAMSTEP_RUSH_ID;
   if(y<bottom||y>top)return BLOCK.AIR;
   if(y===site.floor&&bank<2.7)return material.slate;
   if(y===top)return bank<11?material.gneiss:material.scree;

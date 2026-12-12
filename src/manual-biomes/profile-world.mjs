@@ -35,7 +35,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
@@ -155,7 +155,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -239,7 +239,8 @@ export class FourRegionWorld extends VoxelWorld{
     this.#authoredTerrain=authoredTerrain;
     Object.defineProperty(this,'profile',{value:identity,enumerable:true});
     const ascension=isWorldAscensionGenerator(identity.generator);
-    if(identity.generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR)this.#upperSource=openCelestialFrontierSource(seed,{gleamstep:true});
+    if(identity.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR)this.#upperSource=openCelestialFrontierSource(seed,{rushes:true});
+    else if(identity.generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR)this.#upperSource=openCelestialFrontierSource(seed,{gleamstep:true});
     else if(identity.generator===WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR)this.#upperSource=openCelestialFrontierSource(seed);
     else if(isVeilreachGenerator(identity.generator))this.#upperSource=createVeilreachSource(seed,ascension?VEILREACH_GENERATOR:identity.generator);
     if(!Number.isInteger(maxCachedColumns)||maxCachedColumns<1||

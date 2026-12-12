@@ -1,4 +1,4 @@
-import {VEILREACH_GRASS_ID,veilreachGrass,veilreachGrassColor} from './veilreach/flora.mjs';
+import {veilreachPlant,veilreachPlantColor} from './veilreach/flora.mjs';
 import {markMobSourceMutation} from './mobs/source-edit-epoch.mjs';
 import {createSnowS14EdgePigment} from './manual-biomes/snowy-s14-edge-pigment.mjs';
 // MYTHWROUGHT v0.07: deterministic editable voxel terrain with world-coherent chunk edges.
@@ -40,9 +40,9 @@ const BIOME_GROUND_COLORS=new Map([
   const {palette}=biome130Block(id);
   return [id,palette[0].map((_,index)=>palette.reduce((sum,color)=>sum+color[index],0)/palette.length)];
 }));
-const isPhysicalShape=id=>isBiome130BlockId(id)||isMountainV8Flora(id)||id===VEILREACH_GRASS_ID;
-const physicalShape=(id,rotation=0)=>id===VEILREACH_GRASS_ID?veilreachGrass:
-  isMountainV8Flora(id)?mountainV8Material(id):biome130Block(id,rotation);
+const isPhysicalShape=id=>isBiome130BlockId(id)||isMountainV8Flora(id)||Boolean(veilreachPlant(id));
+const physicalShape=(id,rotation=0)=>veilreachPlant(id)??
+  (isMountainV8Flora(id)?mountainV8Material(id):biome130Block(id,rotation));
 function terrainArtMaterial(id){
   if(isMountainV8Material(id))return mountainV8Material(id).materialTag;
   if(id<=264)return 40;
@@ -216,7 +216,7 @@ export class VoxelWorld{
   set(x,y,z,id,rotation=0){
     if(![x,y,z,id,rotation].every(Number.isSafeInteger)||
        y<DEEP_WORLD_MIN_Y||y>PHYSICAL_MAX_Y||
-       !(id>=0&&id<=8||isBiome130BlockId(id)||environmentGround(id)||isMountainV8Material(id)||id===VEILREACH_GRASS_ID&&
+       !(id>=0&&id<=8||isBiome130BlockId(id)||environmentGround(id)||isMountainV8Material(id)||veilreachPlant(id)&&
          isVeilreachGenerator(this.generationProfile?.generator)&&this.naturalAndLandmarkBlock(x,y,z)===id)||
        rotation<0||rotation>3||rotation!==0&&!isBiome130BlockId(id))return false;
     const key=worldKey(x,y,z),previous=this.edits.get(key);
@@ -407,6 +407,7 @@ export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>
         }
         if(isPhysicalShape(id)){
           const surface=getBiomeGeometry(id,world.rotationAt?.(x,y,z)??0);
+          const plant=veilreachPlant(id);
           const groundColor=unifiedTerrain&&!world.edits?.has(worldKey(x,y,z))?BIOME_GROUND_COLORS.get(id):undefined;
           let snowS17Rgb,snowS17Checked=false;
           // Strict surface-only Desert visual fade. Protected cave/landmark
@@ -451,7 +452,7 @@ export function* prepareChunkMesh(world,cx,cz,upperSection=0,readBlock=(x,y,z)=>
             }
             const face=nx>0?0:nx<0?1:ny>0?2:ny<0?3:nz>0?4:5;
             const lit=[.77,.73,1,.48,.85,.67][face];
-            const color=snowS17Rgb??groundColor??(id===VEILREACH_GRASS_ID?veilreachGrassColor(x,y,z,face):
+            const color=snowS17Rgb??groundColor??(plant?veilreachPlantColor(plant,x,y,z,face):
               isMountainV8Flora(id)?mountainV8MaterialColor(id,x,y,z,face):biome130Color(id,x,y,z,face));
             for(let u=t;u<t+3;u++){
               const i=surface.indices[u]*3,px=surface.positions[i],

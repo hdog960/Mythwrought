@@ -6,7 +6,7 @@ import {FULL_CUBE,raycastShapes} from '../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {CHUNK_SIZE,BLOCK} from '../voxel.mjs';
 import {environmentGround} from '../environment-ground.mjs';
-import {VEILREACH_GRASS_ID,veilreachGrass} from '../veilreach/flora.mjs';
+import {veilreachPlant} from '../veilreach/flora.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
@@ -217,7 +217,8 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     const mountain=mountainV8Material(id);
     if(mountain)return {boxes:mountain.boxes};
     if(environmentGround(id))return FULL_CUBE;
-    if(id===VEILREACH_GRASS_ID)return {boxes:veilreachGrass.boxes};
+    const plant=veilreachPlant(id);
+    if(plant)return {boxes:plant.boxes};
     if(isBiome130BlockId(id)){
       const source=biome130Block(id,world.rotationAt?.(x,y,z)??0);
       return {boxes:source.boxes};
@@ -237,7 +238,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     // Biome130 intentionally includes nonsolid plants. The Pack 3 combined
     // collision path must keep those passable, exactly as the live engine does.
     const id=world.get(x,y,z);
-    if(id===76||id===VEILREACH_GRASS_ID&&!veilreachGrass.solid)return null;
+    if(id===76||veilreachPlant(id)?.solid===false)return null;
     if(mountainV8Material(id)?.solid===false)return null;
     if(isBiome130BlockId(id)&&!biome130Block(id,world.rotationAt?.(x,y,z)??0).solid)
       return null;

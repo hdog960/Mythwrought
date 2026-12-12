@@ -2,6 +2,8 @@
 
 The canonical development branch is `dev/business/mythwrought-alpha-civilization-20261203` in `hdog960/Mythwrought`. Start from the latest GitHub checkpoint and its `next` field. The checkpoint records which outcomes are verified, what is still pending, and how to reproduce the next step. [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564) · [Latest checkpoint](world-ascension.json) · [Writer record](active-development.json)
 
+The creator approved private renderer candidate v512 on December 11, 2026 Central. Celestial Frontier is active under the existing Personal writer. The earlier iPhone delivery notes below preserve the test history. Begin with the current Celestial Frontier development record for the new native profiles, routes and witnesses. The final Alpha iPhone Home Screen and production release gates remain open. [Renderer acceptance](FLOATING_FIX_IPHONE_ACCEPTANCE.md) · [Celestial Frontier development](../veilreach-expansion/README.md)
+
 ## Personal Codex after the Business session ends
 
 The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)

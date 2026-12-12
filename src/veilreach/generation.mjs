@@ -22,6 +22,7 @@ function roll(seed,x,z,salt=0){
   hash=Math.imul(hash^(hash>>>15),0x735a2d97);
   return ((hash^(hash>>>15))>>>0)/2**32;
 }
+export {roll as veilreachSeedRoll};
 
 function noise(seed,x,z,scale,salt){
   const gx=Math.floor(x/scale),gz=Math.floor(z/scale);

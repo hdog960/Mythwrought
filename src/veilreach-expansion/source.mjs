@@ -1,16 +1,18 @@
 import {createSkylands,VEILREACH_SOURCE_V2} from '../veilreach/generation.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
 import {runtimeSectionForY} from '../world-height.mjs';
+import {GLEAMSTEP_RUSH_ID} from '../veilreach/flora.mjs';
 import {placeWindcutGate,windcutGateBlock} from './windcut-gate.mjs';
 import {placeGleamstepRavine,gleamstepBlock} from './gleamstep-ravine.mjs';
 
-export function createCelestialFrontierSource(seed,{gleamstep=false}={}){
+export function createCelestialFrontierSource(seed,{gleamstep=false,rushes=false}={}){
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
   const gate=placeWindcutGate(inherited);
-  const ravine=gleamstep?placeGleamstepRavine(inherited,gate):null;
+  const ravine=gleamstep||rushes?placeGleamstepRavine(inherited,gate):null;
   const formations=[];
   if(gate)formations.push({site:gate,block:windcutGateBlock,minY:gate.floor-22,maxY:gate.floor+27});
-  if(ravine)formations.push({site:ravine,block:gleamstepBlock,minY:ravine.floor-20,maxY:ravine.floor+25});
+  const ravineBlock=(site,x,y,z)=>gleamstepBlock(site,x,y,z,rushes?seed:undefined);
+  if(ravine)formations.push({site:ravine,block:ravineBlock,minY:ravine.floor-20,maxY:ravine.floor+25});
   const masks=new Map();
   function sectionMask(cx,cz,cachedOnly=false){
     const inheritedMask=inherited.sectionMask(cx,cz,cachedOnly);
@@ -34,7 +36,13 @@ export function createCelestialFrontierSource(seed,{gleamstep=false}={}){
     return inheritedMask|mask;
   }
   return Object.freeze({
-    seed,gate,ravine,sectionMask,supportedCells:inherited.supportedCells,
+    seed,gate,ravine,sectionMask,
+    supportedCells(x,y,z){
+      if(rushes&&ravine&&Math.abs(x-ravine.x)<=ravine.radius&&Math.abs(z-ravine.z)<=ravine.radius&&
+         y>=ravine.floor&&y<=ravine.floor+25&&ravineBlock(ravine,x,y+1,z)===GLEAMSTEP_RUSH_ID)
+        return [[x,y+1,z]];
+      return inherited.supportedCells(x,y,z);
+    },
     get(x,y,z){
       for(const {site,block,minY,maxY} of formations){
         if(y<minY||y>maxY||Math.abs(x-site.x)>site.radius||Math.abs(z-site.z)>site.radius)continue;
@@ -46,10 +54,11 @@ export function createCelestialFrontierSource(seed,{gleamstep=false}={}){
   });
 }
 
-export function openCelestialFrontierSource(seed,{gleamstep=false}={}){
-  const generator=gleamstep?'mythwrought-upper-veilreach-frontier-v2':'mythwrought-upper-veilreach-frontier-v1';
-  const sourceVersion=gleamstep?'celestial-frontier-gleamstep-v1':'celestial-frontier-windcut-v1';
-  const terrain=createCelestialFrontierSource(seed,{gleamstep}),registry=createUpperNaturalRegistry();
+export function openCelestialFrontierSource(seed,{gleamstep=false,rushes=false}={}){
+  const version=rushes?3:gleamstep?2:1;
+  const generator='mythwrought-upper-veilreach-frontier-v'+version;
+  const sourceVersion=['celestial-frontier-windcut-v1','celestial-frontier-gleamstep-v1','celestial-frontier-gleamstep-ecology-v1'][version-1];
+  const terrain=createCelestialFrontierSource(seed,{gleamstep,rushes}),registry=createUpperNaturalRegistry();
   registry.register(generator,sourceVersion,profile=>({
     ...profile,
     get:terrain.get,

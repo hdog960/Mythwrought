@@ -11,4 +11,23 @@ export const veilreachGrass=Object.freeze({
     Object.freeze([.31,.57,.24]),Object.freeze([.50,.66,.28])
   ])
 });
-export const veilreachGrassColor=(x,y,z,face)=>veilreachGrass.palette[(x^y^z^face)&1];
+
+export const GLEAMSTEP_RUSH_ID=421;
+const gleamstepRush=Object.freeze({
+  name:'Gleamstep rush',solid:false,
+  boxes:Object.freeze([
+    Object.freeze([.39,0,.44,.45,.56,.50]),
+    Object.freeze([.27,.41,.44,.45,.49,.50]),
+    Object.freeze([.54,0,.57,.60,.71,.63]),
+    Object.freeze([.54,.58,.57,.72,.69,.63]),
+    Object.freeze([.53,.69,.56,.63,.79,.65])
+  ]),
+  palette:Object.freeze([
+    Object.freeze([.44,.59,.43]),Object.freeze([.74,.80,.60])
+  ])
+});
+
+const plants=new Map([[VEILREACH_GRASS_ID,veilreachGrass],[GLEAMSTEP_RUSH_ID,gleamstepRush]]);
+export const VEILREACH_PLANT_IDS=Object.freeze([...plants.keys()]);
+export const veilreachPlant=id=>plants.get(id);
+export const veilreachPlantColor=(plant,x,y,z,face)=>plant.palette[(x^y^z^face)&1];

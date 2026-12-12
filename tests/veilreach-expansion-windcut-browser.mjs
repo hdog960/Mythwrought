@@ -3,16 +3,20 @@ import {createRequire} from 'node:module';
 import {writeFile} from 'node:fs/promises';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
 import {gleamstepVent} from '../src/veilreach-expansion/windcut-lift.mjs';
-import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR} from '../src/environment-ground.mjs';
+import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
+import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
+  WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 
 const seed=27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
+const ecology=process.argv.includes('--rush');
 const gleamstep=process.argv.includes('--gleamstep');
-const generator=gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
-const source=createCelestialFrontierSource(seed,{gleamstep});
-const {x,z,floor}=gleamstep?source.ravine:source.gate;
+const generator=ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
+  gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
+const source=createCelestialFrontierSource(seed,{gleamstep,rushes:ecology});
+const {x,z,floor}=gleamstep||ecology?source.ravine:source.gate;
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
@@ -30,7 +34,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(gleamstep?'=gleamstep':'');
+  const launch='?alpha-preview&frontier-qualification'+(ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
   await menu();
@@ -41,7 +45,37 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created',generator,'using the ordinary seed control',report.build);
   await menu();
-  if(surfaceLaunch&&gleamstep){
+  if(ecology){
+    const plant=[277,167,517];
+    assert.equal(source.get(...plant),GLEAMSTEP_RUSH_ID);
+    report.target=await page.evaluate(({x,feet,plant})=>{
+      const game=window.__mythwroughtTest;
+      const pose=game.teleportCave(x,feet,plant[2]);
+      const dx=plant[0]+.42-pose.x,dy=plant[1]+.5-pose.feet-1.55,dz=plant[2]+.47-pose.z;
+      game.setOrientation(Math.atan2(dx,dz),Math.atan2(dy,Math.hypot(dx,dz)));
+      return game.heightTarget();
+    },{x,feet:floor+1,plant});
+    assert.deepEqual(report.target.hit,plant);
+    await page.locator('#closeHelp').click();
+    await wait(cell=>document.querySelector('#scene').dataset.targetBlock===cell.join(','),plant);
+    await page.locator('#dig').click();
+    await wait(cell=>window.__mythwroughtTest.block(...cell)===0,plant);
+    await menu();
+    if(!await page.locator('#advancedMenu').evaluate(details=>details.open))
+      await page.locator('#advancedMenu summary').click();
+    await page.locator('#save').click();
+    await context.setOffline(true);
+    const response=await page.reload({waitUntil:'domcontentloaded'});
+    assert.ok(response.fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    assert.equal(await page.evaluate(cell=>window.__mythwroughtTest.block(...cell),plant),0);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
+    assert.deepEqual(report.errors,[]);
+    report.plant=plant;
+    report.offline=true;
+    report.pass=true;
+    console.log('Mined a naturally supported Gleamstep rush and reopened the edit offline');
+  }else if(surfaceLaunch&&gleamstep){
     const from=gleamstepVent(source.ravine,-1),to=gleamstepVent(source.ravine,1);
     await page.evaluate(({x,z})=>{
       window.__mythwroughtTest.teleportCave(Math.floor(x),9,Math.floor(z),{offsetZ:z-Math.floor(z)});
