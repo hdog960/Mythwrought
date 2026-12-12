@@ -19,7 +19,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-04/', import.meta.url);
 const builderDocs = 'docs/building-pool/unified';
 const qualification = builderDocs + '/qualification';
-const [{ builderHead, inherited, git }, { placement, paved }, schoolFixture, city, school, candidates] = await Promise.all([
+const [{ builderHead, inherited, git, readSourceBlob }, { placement, paved }, schoolFixture, city, school, candidates] = await Promise.all([
   openPinnedBuilderSources(builder), read(cityStage), continued ? null : read(schoolStageOrContinued),
   read(nativeReport ?? new URL(continued ? 'v333-seed42-continued-city-native.json' : 'v323-seed42-twenty-building-city-native.json', archive)),
   continued ? null : read(new URL('v323-seed42-schoolhouse-native.json', archive)),
@@ -61,7 +61,7 @@ const versions = new Set(plots.map(({ sourceVersion }) => sourceVersion));
 const visualManifests = git('ls-files', '--', qualification).split('\n').filter(path => path.endsWith('/manifest.json'));
 const visualReceipts = new Map();
 for (const path of visualManifests) {
-  const manifest = await readFile(resolve(builder, path));
+  const manifest = readSourceBlob(path);
   const { version, captures } = JSON.parse(manifest);
   if (!versions.has(version) || !Array.isArray(captures) || !captures.length) continue;
   for (const { file, bytes, sha256 } of captures) {
@@ -124,7 +124,7 @@ for (const plan of plots) {
     const { testedSite } = candidate;
     const path = builderDocs + '/' + testedSite.evidence;
     if (!nativeFiles.has(path)) {
-      const bytes = await readFile(resolve(builder, path));
+      const bytes = readSourceBlob(path);
       nativeFiles.set(path, { digest: sha(bytes), rows: JSON.parse(bytes).rows });
     }
     const { digest, rows } = nativeFiles.get(path);

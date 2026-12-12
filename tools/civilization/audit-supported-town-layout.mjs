@@ -21,22 +21,25 @@ const stageFlag = flags.find(flag => flag.startsWith('--stage='));
 const stagePath = stageFlag?.slice('--stage='.length);
 const provisionHouse = flags.includes('--provision-house');
 const roadNetwork = flags.includes('--road-network');
-const currentMountainTown = flags.includes('--v55-mountain-town');
+const mountainSiteFlag = flags.find(flag => flag.startsWith('--v55-mountain-town='));
+const mountainSite = mountainSiteFlag?.slice('--v55-mountain-town='.length);
+const currentMountainTown = flags.includes('--v55-mountain-town') || Boolean(mountainSite);
 const desertSiteFlag = flags.find(flag => flag.startsWith('--v55-desert-town='));
 const desertSite = desertSiteFlag?.slice('--v55-desert-town='.length);
 const currentAlphaTown = currentMountainTown || Boolean(desertSite);
-const [desertSeed, desertRegionX, desertRegionZ] = desertSite?.split(',').map(Number) ?? [];
+const [requestedSeed, requestedRegionX, requestedRegionZ] = (desertSite ?? mountainSite)?.split(',').map(Number) ?? [];
 const mountainFoothill = currentMountainTown || flags.includes('--mountain-foothill');
 const temperateJeweler = flags.includes('--temperate-jeweler');
 const rankMountainPlots = flags.includes('--rank-mountain-plots');
 const mountainButcher = flags.includes('--mountain-butcher');
 const mountainTailor = flags.includes('--mountain-tailor');
 const mountainService = mountainButcher || mountainTailor;
-assert.ok(builder && (!stageFlag || stagePath) && (!desertSiteFlag || /^-?\d+,-?\d+,-?\d+$/.test(desertSite) &&
-  desertSeed === (desertSeed | 0) && Number.isSafeInteger(desertRegionX) && Number.isSafeInteger(desertRegionZ)) && (!rankMountainPlots || currentMountainTown) && (!mountainService || rankMountainPlots && !(mountainButcher && mountainTailor)) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
+assert.ok(builder && (!stageFlag || stagePath) && (!mountainSiteFlag || !flags.includes('--v55-mountain-town')) &&
+  (!(desertSiteFlag || mountainSiteFlag) || /^-?\d+,-?\d+,-?\d+$/.test(desertSite ?? mountainSite) &&
+  requestedSeed === (requestedSeed | 0) && Number.isSafeInteger(requestedRegionX) && Number.isSafeInteger(requestedRegionZ)) && (!rankMountainPlots || currentMountainTown) && (!mountainService || rankMountainPlots && !(mountainButcher && mountainTailor)) && (!roadNetwork || provisionHouse || temperateJeweler) && new Set(flags).size === flags.length &&
   [currentMountainTown, Boolean(desertSite), flags.includes('--mountain-foothill'), provisionHouse && !desertSite, temperateJeweler].filter(Boolean).length <= 1 &&
-  flags.every(flag => [stageFlag, desertSiteFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor'].includes(flag)),
-  'Pass the pinned Builder checkout with --mountain-foothill, --v55-mountain-town, --v55-desert-town=SEED,X,Z, --provision-house or --temperate-jeweler. Add --provision-house to look for the original butcher in a v55 desert town.');
+  flags.every(flag => [stageFlag, desertSiteFlag, mountainSiteFlag, '--provision-house', '--road-network', '--mountain-foothill', '--v55-mountain-town', '--temperate-jeweler', '--rank-mountain-plots', '--mountain-butcher', '--mountain-tailor'].includes(flag)),
+  'Pass the pinned Builder checkout with --mountain-foothill, --v55-mountain-town[=SEED,X,Z], --v55-desert-town=SEED,X,Z, --provision-house or --temperate-jeweler. Add --provision-house to look for the original butcher in a v55 desert town.');
 const load = file => import(pathToFileURL(resolve(builder, 'src/building-pool', file)));
 const [{ builderHead, inherited, readSourceBlob }, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -71,16 +74,16 @@ for (let index = 0; index < pins.length; index += 2) {
 }
 
 const generator = currentAlphaTown ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR : WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR;
-const seed = desertSite ? desertSeed : currentMountainTown ? -757 : mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
+const seed = desertSite || mountainSite ? requestedSeed : currentMountainTown ? -757 : mountainFoothill ? -2026 : temperateJeweler ? -743 : 42;
 const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
 const before = { base: world.save(), pack2: world.pack2Snapshot() };
-const site = desertSite ? discoverProceduralSettlementSite(world, desertRegionX, desertRegionZ) :
+const site = desertSite || mountainSite ? discoverProceduralSettlementSite(world, requestedRegionX, requestedRegionZ) :
   currentMountainTown ? discoverProceduralSettlementSite(world, 1, -1) :
   mountainFoothill ? surveyMountainSettlementAlternate(world, 0, 10) :
   temperateJeweler ? discoverSettlementSite(world, 2, 0) : discoverSettlementSite(world, 4, 4);
 assert.equal(site?.classification, 'town');
 assert.equal(site.biome, mountainFoothill ? 'mountain' : temperateJeweler ? 'temperate' : 'desert');
-if (mountainFoothill) assert.deepEqual(site.center, currentMountainTown ? [1201, 10, -314] : [264, 10, 7944]);
+if (mountainFoothill && !mountainSite) assert.deepEqual(site.center, currentMountainTown ? [1201, 10, -314] : [264, 10, 7944]);
 const rankNativePlots = rankMountainPlots || Boolean(desertSite);
 const plotSamples = new Map(), rankedCenters = new Map();
 function rankNativeFootprints(contract) {

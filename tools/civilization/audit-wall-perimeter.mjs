@@ -11,7 +11,7 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../../src/world-ascension/aetherwilds-gateway.mjs';
-import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
+import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
   settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
@@ -21,11 +21,13 @@ const allCenterPositions = flags.includes('--all-center-positions');
 const outerDistrict = flags.includes('--outer-district');
 const generatedSite = flags.find(flag => /^--v(?:52|55)-site=/.test(flag));
 const currentAlpha = generatedSite?.startsWith('--v55-site=');
+const mountainFlag = flags.find(flag => /^--derive-mountain-medium=[1-3]$/.test(flag));
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => flag === generatedSite || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
+  flags.every(flag => flag === generatedSite || flag === mountainFlag || ['--connected-galleries', '--all-center-positions', '--outer-district'].includes(flag)) &&
+  (!mountainFlag || currentAlpha) &&
   (!generatedSite || !connectedGalleries && (currentAlpha ? /^--v55-site=-?\d+,-?\d+,-?\d+$/ : /^--v52-site=-?\d+,-?\d+$/).test(generatedSite)) &&
   (!allCenterPositions || !outerDistrict && (connectedGalleries || generatedSite)) && (!outerDistrict || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable.');
+  'Pass the pinned Builder checkout with --connected-galleries, --v52-site=X,Z or --v55-site=SEED,X,Z. Use --all-center-positions or --outer-district where applicable. Add --derive-mountain-medium=1, 2 or 3 to screen an original Mountain source with the existing medium-wall support rules.');
 const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
@@ -57,7 +59,7 @@ if (generatedSite) {
   const [seed, rx, rz] = currentAlpha ? coordinates : [GENERATED_AETHERWILDS_GATEWAY_SEED, ...coordinates];
   assert.equal(seed, seed | 0, 'Expected a signed native world seed');
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
-  const site = discoverSettlementSite(world, rx, rz);
+  const site = (currentAlpha ? discoverProceduralSettlementSite : discoverSettlementSite)(world, rx, rz);
   assert.equal(site?.classification, 'city', 'The selected region must have a native city');
   selected = { site, world };
 }
@@ -166,13 +168,35 @@ function survey(world, site, contract, kind) {
     distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
 }
 
+let wallRows = rows;
+if (mountainFlag) {
+  assert.equal(selected.site.biome, 'mountain');
+  const variant = mountainFlag.slice('--derive-mountain-medium='.length);
+  const canonicalId = 'r3:city-wall:mountain:medium:' + variant;
+  const { sourceVersion, biome } = inherited.get(canonicalId);
+  assert.equal(biome, 'mountain');
+  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+  const maxFoundationCells = blueprint.modules.filter(group => group.role === 'foundation')
+    .reduce((count, group) => count + group.cells.length, 0);
+  const { orientations, maxFoundationDepth, maxSurfaceRise } = rows[0].criteria;
+  assert.ok(rows.every(({ criteria }) => criteria.maxFoundationDepth === maxFoundationDepth &&
+    criteria.maxSurfaceRise === maxSurfaceRise && JSON.stringify(criteria.orientations) === JSON.stringify(orientations)));
+  wallRows = [{ canonicalId, sourceVersion, criteria: { sourceVersion, orientations, surfaceKinds: [biome],
+    maxFoundationDepth, maxFoundationCells, maxSurfaceRise }, blueprint }];
+}
 const results = [];
-for (const { canonicalId, sourceVersion, criteria } of rows) {
+for (const { canonicalId, sourceVersion, criteria, blueprint: scannedSource } of wallRows) {
   if (selected && inherited.get(canonicalId)?.biome !== selected.site.biome) continue;
-  const { blueprint, entry } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
+  const { blueprint, entry } = scannedSource ? { blueprint: scannedSource, entry: inherited.get(canonicalId) } :
+    await inherited.inspectPlacementSource(canonicalId, sourceVersion);
   assert.equal(digest(blueprint), sourceVersion);
   assert.equal(criteria.maxSurfaceRise, 0);
   assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
+  if (scannedSource && !Array.isArray(blueprint.gateAssemblies)) {
+    results.push({ canonicalId, sourceVersion, criteria, state: 'authored-gate-assemblies-missing',
+      declaredOpenings: blueprint.openings.length, site: selected.site.id, originalSavePreserved: true });
+    continue;
+  }
   const contract = createWallPlacementContract(blueprint, criteria);
   const [kind] = contract.placement.surfaceKinds;
   const cases = [];
@@ -195,7 +219,7 @@ for (const { canonicalId, sourceVersion, criteria } of rows) {
   results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
     contacts: contract.placement.foundations.length, criteria, cases });
 }
-assert.ok(results.length, 'There is no original medium wall source for this biome');
-console.log(JSON.stringify({ builderHead, generator,
+assert.ok(results.length, 'There is no reviewed medium wall fixture for this biome');
+console.log(JSON.stringify({ builderHead, generator, ...(mountainFlag ? { technicalScreen: 'derived-from-original-mountain-geometry' } : {}),
   ...(outerDistrict ? { outerDistrict: true } : allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { isWorldAscensionGenerator } from '../../src/environment-ground.mjs';
-import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
+import { isWorldAscensionGenerator, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../../src/environment-ground.mjs';
+import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
@@ -18,7 +18,8 @@ const sites = [];
 for (const candidate of candidates) {
   const [seed, rx, rz] = candidate.id.split(':').slice(2).map(Number);
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
-  const site = discoverSettlementSite(world, rx, rz);
+  const discover = generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR ? discoverProceduralSettlementSite : discoverSettlementSite;
+  const site = discover(world, rx, rz);
   assert.equal(site?.id, candidate.id);
   assert.equal(site.biome, biome);
   assert.equal(site.classification, 'city');
