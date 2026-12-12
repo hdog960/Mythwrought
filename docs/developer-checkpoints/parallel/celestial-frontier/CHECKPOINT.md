@@ -6,6 +6,7 @@ The December 11 creator directive assigns Personal Codex's Celestial Frontier de
 | --- | --- |
 | Assigned branch | `dev/personal/alpha-celestial-frontier` |
 | Canonical starting HEAD | `d3b1a7d32885e4b9a9f0ddc2cfaf049ec815cd12` |
+| Prior Frontier upper-source checkpoint | `ca5d4107422fe5cd021719e3b38d614fe72ce0c0` |
 | Prior Frontier Needlewalk and Artifice checkpoint | `418f36b7540d48f3d9bd999b081b747b117d2609` |
 | Prior Frontier content and rehearsal checkpoint | `a467ecf6cb65b80655061a9076fec389d9880800` |
 | Prior Frontier cave checkpoint | `b047197df057a33638982b5134b74cea58fa41ac` |
@@ -57,6 +58,10 @@ A read-only native test of the exact 5247b1ab checkout proved that v56 also admi
 
 The Frontier source now accepts UNI's v56 site guard alongside the later content options. Both v56 base placements and the optional Needlewalk footprint honor the guard. The independent Needlewatch provider composes the supported Relay and vault with a closed panel in the regular upper natural source, with tested section masks, native mesh limits and edit replay. See the [content and gate ledger](CONTENT.md).
 
+A second disposable browser rehearsal on seed 27206 used canonical 5247b1ab plus Frontier `ca5d4107422fe5cd021719e3b38d614fe72ce0c0` and a local mount patch. The stock game created the profile through the seed control. From one setup position on the Windcut sill, the player crossed Needlewalk, walked into the Relay, descended to Y140 and returned to Y145. The installed worker reopened offline with the still-sealed chamber and identical earlier save slot bytes. The traversal recorded 737 frames with 25 resident owners, eight upper owners and 996,408 upper bytes at peak. Those numbers apply to desktop Chrome with software WebGL, within this route. [Browser evidence](browser-rehearsal-needlewatch-27206.json)
+
+Three mineral candidates have original deterministic host-rock seams in Windcut, Gleamstep and Needlewalk. The seed 27206 candidate source exposed 46, 34 and 5 possible physical cells respectively. A native ray witness on the sill verified the original supported slate seam with the proposed Bound Wedge. The observer rejected Creative, bare hands, unloaded cells and edited substitutes. The symbolic catalog now has ten proposed material inputs, thirteen Artifice recipes and thirty ingredient-to-recipe relationships. The reducer checks do not grant live resources or equipment.
+
 ## Roadmap status
 
 | Phase | Progress and remaining work |
@@ -65,7 +70,7 @@ The Frontier source now accepts UNI's v56 site guard alongside the later content
 | VR01 | Two new physical formations inherited. Needlewalk adds a source-qualified satellite, stone span and second route off the original Windcut sill. Twelve ecosystems, 120 island forms, 24 archipelago arrangements, 60 geological formations and four size classes need catalog and qualification. |
 | VR02 | Gleamstep rush is an inherited harvest-and-renewal witness. Four additional species have native source placement definitions. Finish 60 non-tree species, 24 trees, 12 ecosystem distributions, at least 24 harvestable species and 12 rare botanical discoveries. |
 | VR03 | Three scoped species have geometry and habitat definitions. Finish 48 non-boss species with flying, passive, hostile and territorial behavior, natural spawning and canonical rewards. |
-| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Seven new resource proposals link to plant or creature identities. Ten preview-tested recipes define 23 ingredient relationships. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
+| VR04 | Existing Plant Fiber → Cordage validated in the inherited build. Ten new resource proposals link to plant, creature or mineral sources. Thirteen preview-tested recipes define 30 ingredient relationships. Finish 48 qualifying resource identities across the five classes and 60 resource uses. |
 | VR05 | Needlewatch Relay has one physically tested blueprint. Finish 120 physically usable blueprints across 12 families and the 36-landmark total. |
 | VR06 | Windcut Hollow has one native composition cave witness. A Needlewalk Survey Vault layout with six authored rooms, one hidden chamber, a native fixture-tested trap and puzzle and one reward profile is prepared. Finish 48 caves, 24 dungeons, 144 rooms, 24 traps, 24 puzzles, 36 secret chambers and 24 dungeon reward profiles. |
 | VR07 | Existing three updrafts and two landmark discoveries carry forward. Surveyed access is native-qualified on two more seeds. Needlewalk supplies a supported inter-island route in the v6 source. Finish live admission plus 12 traversal challenges, 24 routes, 12 hazards and 24 hidden discoveries. |
@@ -82,4 +87,4 @@ Standing creator rules [#492](https://github.com/hdog960/Mythwrought/issues/492)
 
 ## Verification and next work
 
-Run `node --test tests/veilreach-expansion-*.test.mjs`. The targeted suite passed 16 tests, and the new recipes passed a separate Artifice reducer test. Continue extending physical geography and content while UNI evaluates production admission. The canonical v56 receipt below applies to the surveyed approach increment. Hollow, Needlewalk and the Needlewatch content await later profile admission.
+Run `node --test tests/veilreach-expansion-*.test.mjs`. See the most recent test results in the branch commit and the receipts above. Continue extending physical geography and content while UNI evaluates production admission. The canonical v56 receipt below applies to the surveyed approach increment. Hollow, Needlewalk and the Needlewatch content await later profile admission.

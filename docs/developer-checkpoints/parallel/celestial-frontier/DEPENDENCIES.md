@@ -56,8 +56,14 @@ Use fresh integration checks before shipping. The rehearsal mounts Frontier afte
 
 **Owner** UNI Artifice, Gathering and Gameplay Transactions. **Status** Requested in the Frontier branch.
 
-Admit the symbolic-to-candidate bindings and `frontierRecipes` in `src/veilreach-expansion/frontier-recipes.mjs` using the existing item and craft catalogs. The scoped recipe preview advances no live inventory. The registered output definitions need validated capacity, icons, unlocks and effect owners.
+Admit the symbolic-to-candidate bindings and `frontierRecipes` in `src/veilreach-expansion/frontier-recipes.mjs` using the existing item and craft catalogs. Bind the exposed seams from `frontier-minerals.mjs` through the canonical Mining, material and Artifice owners. Validate native and resident provenance before awarding the resource. The scoped recipe preview advances no live inventory. The registered output definitions need validated capacity, icons, unlocks and effect owners.
 
 - Bind the Hollow lantern to the existing light state and the available live player slot. Bind the wind reader to a current, clear and naturally supported updraft witness. Sealant-lined gaiters and fern dressing require the original hazard and health owners.
 - Apply harvesting, creature drop and craft receipts to the same profile-specific inventory. Reopen an existing v55 slot and a fresh Frontier slot to verify separate authentic receipts and replay-safe debits. Paired creature resources require the expected natural spawn and verified source response before settlement.
 - Run `node --test tests/veilreach-expansion-frontier-recipes.test.mjs` and qualify the acquisition-to-use loop after all three item effects are mounted.
+
+## Needlewatch stock browser rehearsal
+
+Use disposable canonical checkout `5247b1abe71fd68cd8cbbe7127701ea63dedb3e0`. Overlay only the six Frontier modules `source.mjs`, `surveyed-source.mjs`, `windcut-gate.mjs`, `needlewatch-source.mjs`, `needlewatch-relay.mjs` and `needlewalk-vault.mjs` from satellite commit `ca5d4107422fe5cd021719e3b38d614fe72ce0c0`. Apply [needlewatch-mount-rehearsal.patch](needlewatch-mount-rehearsal.patch), SHA-256 `332d3a09d9683317078d4d6b5cb438650139de7fa00de3344169128fe8848da3`, in that disposable checkout. Run `node scripts/ci/build-stage-cache-manifest.mjs` and the same command with `--check`. Both report 997 assets. Install `playwright@1.58.2` without saving it to the project, then run `node <path-to-rehearse-needlewatch-browser.mjs> <rehearsal-checkout> 27206` with Chrome available. [Exact rehearsal result](browser-rehearsal-needlewatch-27206.json)
+
+The stone panel remains sealed in this rehearsal. Canonical trap/disarm, puzzle/door admission and artifact settlement need a further mounted gameplay witness before dungeon qualification.

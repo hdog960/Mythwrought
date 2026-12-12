@@ -3,7 +3,8 @@ const frontierMaterial=slug=>material('frontier-'+slug);
 
 const resourceSlugs=Object.freeze([
   'lanterncap-spores','sill-lichen-flakes','fault-fern-curled-fronds','crown-cushion-wax',
-  'molted-kite-quill','grazer-shell-scale','fault-raptor-tendon'
+  'molted-kite-quill','grazer-shell-scale','fault-raptor-tendon',
+  'windcut-banded-slate','gleamstep-rime-quartz','needlewalk-vein-spar'
 ]);
 export const frontierMaterialBindings=Object.freeze(Object.fromEntries(resourceSlugs.map(slug=>
   ['veilreach:resource:'+slug,frontierMaterial(slug)])));
@@ -42,11 +43,21 @@ export const frontierRecipes=Object.freeze([
   recipe('tendon-line',[
     [frontierMaterial('fault-raptor-tendon'),1],[material('cordage'),1]
   ],frontierMaterial('braided-draw-cord'),20,'Reinforce a hand cord for anchoring small surveying tools.'),
+  recipe('split-slate-marks',[
+    [frontierMaterial('windcut-banded-slate'),2],[material('flint-flake'),1]
+  ],frontierMaterial('survey-marker-plates'),20,'Cut matching stone plates for finding the way back across the exposed span.'),
+  recipe('cut-wind-window',[
+    [frontierMaterial('gleamstep-rime-quartz'),2],[material('stone-grit'),1]
+  ],frontierMaterial('rime-sight-window'),24,'Grind a clear quartz window for reading the wind vane from shelter.'),
+  recipe('lap-spar-bearing',[
+    [frontierMaterial('needlewalk-vein-spar'),1],[material('stone-grit'),1]
+  ],frontierMaterial('spirit-level-bearing'),24,'Prepare the smooth replacement bearing for the recovered Surveyor’s Spirit Level.'),
   recipe('hollow-lantern',[
     [frontierMaterial('lamp-culture'),1],[material('clay-blank'),1],[frontierMaterial('braided-draw-cord'),1]
   ],'artifice:tool:frontier-hollow-lantern',36,'Carry a short-range light while reading the original cave instrument clues.'),
   recipe('wind-reader',[
-    [frontierMaterial('vane-fletching'),1],[frontierMaterial('lichen-mordant'),1],[material('splitwood-slat'),1]
+    [frontierMaterial('vane-fletching'),1],[frontierMaterial('lichen-mordant'),1],
+    [frontierMaterial('rime-sight-window'),1],[material('splitwood-slat'),1]
   ],'artifice:tool:frontier-wind-reader',23,'Read the local updraft direction from a safe landing or the Needlewatch platform.'),
   recipe('sealed-gaiters',[
     [frontierMaterial('shell-lining'),1],[frontierMaterial('weather-sealant'),1],[material('cordage'),1]

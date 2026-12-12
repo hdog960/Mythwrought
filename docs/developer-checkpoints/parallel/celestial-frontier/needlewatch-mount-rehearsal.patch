@@ -1,0 +1,124 @@
+diff --git a/src/environment-ground.mjs b/src/environment-ground.mjs
+index f1c2f072..516386a7 100644
+--- a/src/environment-ground.mjs
++++ b/src/environment-ground.mjs
+@@ -66,6 +66,7 @@ export const WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR='mythwrought-world-asce
+ export const WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR='mythwrought-world-ascension-v56';
+ export const isGleamstepHarvestGenerator=generator=>generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
+   generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
++export const WORLD_ASCENSION_NEEDLEWATCH_REHEARSAL_GENERATOR='mythwrought-world-ascension-needlewatch-rehearsal-v1';
+ export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_SPORE_GENERATOR||
+   generator===WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
+ export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR||
+@@ -74,7 +75,7 @@ export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_
+   isGeneratedReliquaryGenerator(generator);
+ export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+   generator===WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR||
+-  generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||
++  generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_NEEDLEWATCH_REHEARSAL_GENERATOR||
+   isGeneratedGatewayGenerator(generator);
+ export const isGeneratedDungeonGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR||
+   isExtendedDungeonGenerator(generator);
+diff --git a/src/main.mjs b/src/main.mjs
+index 55cab2d7..d88dfff8 100644
+--- a/src/main.mjs
++++ b/src/main.mjs
+@@ -174,6 +174,7 @@ async function unusedCombinedSeed(storage,currentSeed){
+   return null;
+ }
+ function newWorldGeneratorFor(seed){
++  if(alphaPreview&&launchOptions.get('frontier-qualification')==='needlewatch-rehearsal')return 'mythwrought-world-ascension-needlewatch-rehearsal-v1';
+   if(!alphaPreview||alphaSignedSeeds.includes(seed))return newWorldGenerator;
+   const frontier=launchOptions.get('frontier-qualification');
+   if(frontier==='surveyed')return WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+diff --git a/src/manual-biomes/profile-world.mjs b/src/manual-biomes/profile-world.mjs
+index 936a8975..f7c6c440 100644
+--- a/src/manual-biomes/profile-world.mjs
++++ b/src/manual-biomes/profile-world.mjs
+@@ -35,7 +35,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
+   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
++  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_REHEARSAL_GENERATOR,
+   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
+   isWorldAscensionGenerator,isVeilreachGenerator,usesMountainV8Terrain,isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
+ import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
+@@ -63,6 +63,7 @@ import {MOUNTAIN_V8_PLANT_PATTERNS} from './mountain-v8-vegetation-cells.mjs';
+ import {LIVE_DISTRICT_SIZE} from '../live-voxel-world.mjs';
+ import {createVeilreachSource} from '../veilreach/source.mjs';
+ import {openCelestialFrontierSource} from '../veilreach-expansion/source.mjs';
++import {openNeedlewatchSource} from '../veilreach-expansion/needlewatch-source.mjs';
+ import {openSurveyedCelestialFrontierSource} from '../veilreach-expansion/surveyed-source.mjs';
+ import {combinedEnvironmentCaves} from '../manual-caves/opt-in-runtime.mjs';
+ import {Pack2LiveWorld} from '../pack2-world.mjs';
+@@ -159,7 +160,7 @@ const ACCEPTED_GENERATORS=new Set([
+   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
+   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
+-  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
++  WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_REHEARSAL_GENERATOR,
+   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
+   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
+   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
+@@ -403,13 +404,14 @@ export class FourRegionWorld extends VoxelWorld{
+         if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
+         if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
+       }
+-      if(identity.generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR){
++      if(identity.generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_REHEARSAL_GENERATOR){
+         // Survey the original terrain before replacing the V2 upper source.
+         const natural=Object.freeze({
+           get:(x,y,z)=>this.naturalAndLandmarkBlock(x,y,z),
+           getPack2State:(x,y,z)=>this.environmentWaterState(x,y,z)
+         });
+-        const surveyed=openSurveyedCelestialFrontierSource(seed,natural,site=>this.#clearsPeakTiles(site));
++        const open=identity.generator===WORLD_ASCENSION_NEEDLEWATCH_REHEARSAL_GENERATOR?openNeedlewatchSource:openSurveyedCelestialFrontierSource;
++        const surveyed=open(seed,natural,site=>this.#clearsPeakTiles(site));
+         if(!surveyed.gate||!surveyed.ravine)throw new MissingSurveyedFrontierError();
+         this.#upperSource=surveyed;
+       }
+@@ -826,6 +828,7 @@ export class FourRegionWorld extends VoxelWorld{
+   generatedUnderworldCutKeys(){return this.#ascensionMiddleEntrance?.cutKeys()??[];}
+   get generatedDungeonSite(){return this.#generatedDungeonSite??null;}
+   get upperSourceProfile(){return this.#upperSource?.profile;}
++  get rehearsalNeedlewatch(){return this.#upperSource;}
+   get celestialFrontierGate(){return this.#upperSource?.gate;}
+   get celestialFrontierRavine(){return this.#upperSource?.ravine;}
+   skyIslandSectionMask(cx,cz,cachedOnly){return this.#upperSource?.sectionMask(cx,cz,cachedOnly);}
+diff --git a/sw-m5.js b/sw-m5.js
+index fafddeac..fe142ef3 100644
+--- a/sw-m5.js
++++ b/sw-m5.js
+@@ -3,13 +3,16 @@
+ // from original per-seed localStorage and IndexedDB records.
+ // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
+ const CACHE_PREFIX='mythwrought-m5-shell-';
+-const CACHE_NAME=CACHE_PREFIX+'20261212-surveyed-frontier-livestock-rc1';
+-const ASSET_RELEASE='20261212-surveyed-frontier-livestock-rc1';
++const CACHE_NAME=CACHE_PREFIX+'needlewatch-local-rehearsal';
++const ASSET_RELEASE='needlewatch-local-rehearsal';
+ const SOURCE_ASSETS=[
+   "./src/veilreach/generation.mjs",
+   "./src/veilreach/source.mjs",
+   "./src/veilreach-expansion/source.mjs",
+   "./src/veilreach-expansion/surveyed-source.mjs",
++  "./src/veilreach-expansion/needlewatch-source.mjs",
++  "./src/veilreach-expansion/needlewatch-relay.mjs",
++  "./src/veilreach-expansion/needlewalk-vault.mjs",
+   "./src/veilreach-expansion/gleamstep-ravine.mjs",
+   "./src/veilreach-expansion/gleamstep-harvest.mjs",
+   "./src/civilization/livestock-care-source.mjs",
+diff --git a/sw-nonblock-stage.js b/sw-nonblock-stage.js
+index 78aafd95..13f3c313 100644
+--- a/sw-nonblock-stage.js
++++ b/sw-nonblock-stage.js
+@@ -5,7 +5,7 @@ const staging=['localhost','127.0.0.1'].includes(workerUrl.hostname)&&
+ const CACHE_PREFIX='mythwrought-nonblock-stage-shell-';
+ const STAGE_VERSION='20261212-v526';
+ const STAGE_PREVIOUS_VERSION='20261129-v54';
+-const SITE_RELEASE='20261212-surveyed-frontier-livestock-rc1';
++const SITE_RELEASE='needlewatch-local-rehearsal';
+ const CACHE_NAME=CACHE_PREFIX+STAGE_VERSION;
+ const scopeUrl=new URL(self.registration.scope);
+ const manifestUrl=new URL('./nonblock-stage-assets.json',scopeUrl).href;

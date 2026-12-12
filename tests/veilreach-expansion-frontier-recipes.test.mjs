@@ -2,17 +2,18 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {craftPreview,known} from '../src/age-of-artifice/cp/craft.mjs';
 import {frontierFlora} from '../src/veilreach-expansion/frontier-flora.mjs';
+import {frontierMinerals} from '../src/veilreach-expansion/frontier-minerals.mjs';
 import {frontierWildlife} from '../src/veilreach-expansion/frontier-wildlife.mjs';
 import {frontierMaterialBindings,frontierRecipes} from '../src/veilreach-expansion/frontier-recipes.mjs';
 
 test('Frontier material proposals compose through the existing Artifice recipe reducer',t=>{
   assert.deepEqual(Object.keys(frontierMaterialBindings),[
-    ...frontierFlora.map(row=>row.harvest.resource),...frontierWildlife.map(row=>row.resource)
+    ...frontierFlora.map(row=>row.harvest.resource),...frontierWildlife.map(row=>row.resource),...frontierMinerals.map(row=>row.id)
   ]);
   const recipeIds=new Set(frontierRecipes.map(recipe=>recipe.id));
-  assert.equal(recipeIds.size,10);
+  assert.equal(recipeIds.size,13);
   const products=frontierRecipes.flatMap(recipe=>recipe.outputs.map(line=>line.itemId));
-  assert.equal(new Set(products).size,10);
+  assert.equal(new Set(products).size,13);
   const requested=Object.values(frontierMaterialBindings);
   const allIds=[...known,...requested,...products];
   assert.equal(new Set(allIds).size,allIds.length);
