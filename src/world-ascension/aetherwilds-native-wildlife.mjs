@@ -1,7 +1,8 @@
-import { usesSurveyedAetherwildsWildlife } from '../environment-ground.mjs';
+import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR } from '../environment-ground.mjs';
 import { SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
+import { batch4Intent } from '../aetherwilds/native-batch-four.mjs';
 import { NATIVE_CREATURES, nativeIntent } from '../aetherwilds/native-creatures.mjs';
 import { aimedCreature } from '../mobs/behavior.mjs';
 import { MobCombat } from '../mobs/combat.mjs';
@@ -90,9 +91,16 @@ function surveyedAnimal(id, template, home, intent, wings = []) {
 }
 
 const surveyedMeadow = surveyedAnimal(meadow.id, 'cloudfinch', [315.5, 31, 1224.5], nativeIntent, [1, 2]);
+const surveyedVerdantAnimals = [surveyedMeadow,
+  surveyedAnimal('aw:clover-doe', 'deer', [293.5, 18, 1198.5], batch4Intent),
+  surveyedAnimal('aw:thorn-maw', 'ashfang', [298.5, 16, 1185.5], batch2Intent),
+];
+const isVerdantWildlifeProfile = (seed, generator) => seed === SURVEYED_AETHERWILDS_GATEWAY_SEED &&
+  generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR;
 
 let seed19Actors;
 function sourceAnimals(seed, generator) {
+  if (isVerdantWildlifeProfile(seed, generator)) return surveyedVerdantAnimals;
   if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && usesSurveyedAetherwildsWildlife(generator)) return [surveyedMeadow];
   if (seed !== 19) return [meadow];
   return seed19Actors ??= [meadow, lantern, hopper, skitter, wraithling, hornback, ...ELDERWOOD_WORKERS, petal, thorn,
@@ -150,6 +158,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   const world = { get: (x, y, z) => terrain.world.get(x, y, z) === BLOCK.AIR ? BLOCK.AIR : BLOCK.STONE };
   const seed = terrain.world.seed, animals = sourceAnimals(seed, terrain.generator);
   const meadowSource = animals[0];
+  const verdantWildlife = isVerdantWildlifeProfile(seed, terrain.generator);
   const query = createWorldQuery(world, {
     sectionAt: runtimeSectionForY,
     resident: (cx, cz, section) => view.resident(cx * 16, runtimeSectionBounds(section).minY, cz * 16),
@@ -254,8 +263,8 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
       const distance = Math.hypot(horizontal, player.feet - feet);
       const existingId = actorIds.get(id);
       if (existingId) {
-        // A cold reopen stages the arrival first. Restore the nearby glider's body owners through the same stream.
-        const existing = animal === surveyedMeadow && engine.get(existingId);
+        // A cold reopen stages nearby surveyed bodies through the same owner stream as the arrival.
+        const existing = (animal === surveyedMeadow || verdantWildlife) && engine.get(existingId);
         if (existing && Math.hypot(player.x - existing.position[0], player.feet - existing.position[1],
           player.z - existing.position[2]) < 24) {
           const witnesses = habitatWitnesses(existing.position, animal.species.body);
@@ -263,6 +272,7 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
         }
         continue;
       }
+      if (verdantWildlife && animal !== meadowSource && !actorIds.has(meadowSource.id)) continue;
       if (horizontal >= 24 || habitat && (distance < 12 || distance >= 24)) continue;
       const loaded = habitat ? habitat.every(point => view.resident(...point)) : view.resident(...home);
       if (!loaded) {
@@ -330,12 +340,15 @@ export function createAetherwildsWildlife(gl, terrain, view, checkpoint = null, 
   const combat = new MobCombat(engine, query, {
     advance: (seconds, context) => engine.advance(seconds, (actor, step) => decide(actor, step, context)),
   });
-  function observed(animal) {
+  function observed(original) {
+    const animal = definitions.get(original.id);
+    if (!animal) return null;
     const actor = engine.get(actorIds.get(animal.id));
     if (!actor) return null;
     const { intent, phase } = behavior.get(animal.id);
     return { id: actor.id, species: animal.id, originalHome: animal.home, position: actor.position,
-      motion: actor.motionMode, intent, state: actor.state, health: actor.health, ...(animal.hostile ? { attack: phase } : {}),
+      motion: actor.motionMode, intent, state: actor.state, health: actor.health, grounded: actor.grounded,
+      ...(animal.hostile ? { attack: phase } : {}),
       clearance: query.volume(actor.position, animal.species.body),
       modelVertices: animal.mesh.length / 7 };
   }

@@ -21,7 +21,7 @@ import { GENERATED_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED }
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
 import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
-  WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR } from '../environment-ground.mjs';
+  WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR, usesSurveyedAetherwildsFungalTrial } from '../environment-ground.mjs';
 import { prototypeSurfaceMesh } from '../shape-prototypes.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../world-height-budget.mjs';
 import { physicalRegionAt, runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../world-height.mjs';
@@ -48,7 +48,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
   const generatedTrial = seed === GENERATED_AETHERWILDS_GATEWAY_SEED && isGeneratedReliquaryGenerator(generator);
   const generatedSpore = generatedTrial && isGeneratedSporeGenerator(generator);
   const generatedRoot = generatedTrial && generator === WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
-  const surveyedSpore = seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
+  const surveyedSpore = seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && usesSurveyedAetherwildsFungalTrial(generator);
   const surveyedTrial = surveyedSpore || seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR;
   const reliquary = seed === 19 || generatedTrial || surveyedTrial ? createAetherwildsWindReliquary(composed, {
     generated: generatedTrial || surveyedTrial, surveyed: surveyedTrial,

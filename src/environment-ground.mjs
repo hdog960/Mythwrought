@@ -84,10 +84,13 @@ export const WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR='mythwrought-world-ascensi
 export const WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR='mythwrought-world-ascension-v75';
 export const WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR='mythwrought-world-ascension-v74';
 export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR='mythwrought-world-ascension-v76';
+export const WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR='mythwrought-world-ascension-v79';
+export const usesSurveyedAetherwildsFungalTrial=generator=>generator===WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR||
+  generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR;
 export const WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR='mythwrought-world-ascension-v78';
 export const WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR='mythwrought-world-ascension-v77';
 export const usesSurveyedAetherwildsWillow=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR;
+  generator===WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR||usesSurveyedAetherwildsFungalTrial(generator);
 export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR||generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR||
   usesSurveyedAetherwildsWillow(generator);
