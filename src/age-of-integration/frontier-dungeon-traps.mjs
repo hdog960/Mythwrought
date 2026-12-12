@@ -16,8 +16,13 @@ export function mountArchipelagoDungeonTrap({ world, readPlayer, resident, isCur
   }
 
   const original = Object.freeze({ discovered: Object.freeze([id]), disarmedTraps: Object.freeze([]) });
+  let warning = null;
   const runtime = createDungeonTrapRuntime({ world, resident, readPlayer, isCurrent, roomAt, notify,
-    trapSpecs: [trap], layoutDigest: base.upperSourceProfile.sourceVersion });
-  return Object.freeze({ ...runtime, step: () => runtime.step(original) });
+    trapSpecs: [trap], layoutDigest: base.upperSourceProfile.sourceVersion,
+    observeWarning: plan.id === 'veilreach:cradle-refuge' ? evidence => {
+      warning = Object.freeze({ ...evidence, position: Object.freeze(evidence.position) });
+    } : undefined });
+  return Object.freeze({ ...runtime, step: () => runtime.step(original),
+    readWarning: () => isCurrent() ? warning : null });
 }
 

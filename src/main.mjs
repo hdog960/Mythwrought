@@ -2240,6 +2240,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
             resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
             readWardenDefeat:()=>world===next?needlewatchEncounter?.downed():null,
+            readTrapWarning:()=>world===next&&needlewalkTrapWorld===next&&mobWriter?.isCurrent()===true?
+              needlewalkTrap?.readWarning?.():null,
             onOpen(cells){
               if(!cells.length||!current())return;
               const [[x,y,z]]=cells;
@@ -2256,6 +2258,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }).catch(()=>{if(current())message('The Wind Register record is unavailable.');});
       }
     }
+    const warning=needlewalkRegister?.recordTrapWarning?.();
+    if(warning)void warning.catch(()=>{});
     const action=needlewalkRegister?.interaction();
     const level=action||g2CreativeEnabled||nativeDimension||!shrinePlayer()?.onGround?null:needlewalkRegister?.level?.();
     const inspectLevel=needlewalkRegister?.canInspectLevel?.()===true;

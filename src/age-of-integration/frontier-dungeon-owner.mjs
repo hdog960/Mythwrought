@@ -1,6 +1,7 @@
 import { claimPreview } from '../age-of-artifice/lr/loot.mjs';
 import { applyPuzzle, initialPuzzleState } from '../forgotten-depths/puzzles.mjs';
-import { BLOCK, collides, worldKey } from '../voxel.mjs';
+import { advanceTrap, initialTrapState } from '../forgotten-depths/traps.mjs';
+import { BLOCK, BODY_HEIGHT, BODY_RADIUS, collides, worldKey } from '../voxel.mjs';
 import { observeArchipelagoDungeonReward } from '../veilreach-expansion/frontier-archipelago-dungeons.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 
@@ -8,6 +9,7 @@ const actorId = 'player:forgotten-depths';
 const puzzleSource = 'dungeon:puzzle:interact';
 const doorSource = 'dungeon:concealed-door:reveal';
 const rewardSource = 'artifice:loot:dungeon-site';
+const warningSource = 'dungeon:trap-observed-verified';
 const sameCell = (left, right) => left.every((value, axis) => value === right[axis]);
 const isPoint = point => Array.isArray(point) && point.length === 3 && point.every(Number.isFinite);
 const near = (body, cell, range) =>
@@ -44,7 +46,7 @@ function rewardStock(plan, seed) {
   return result.ok ? { inventory: result.state, awards: result.receipt.awards } : null;
 }
 
-export async function openFrontierDungeon({ indexedDB, world, readPlayer, resident, isCurrent, onOpen }) {
+export async function openFrontierDungeon({ indexedDB, world, readPlayer, resident, isCurrent, onOpen, readTrapWarning }) {
   const base = world.base ?? world, plan = base.celestialFrontierDungeon;
   if (!plan || !isCurrent()) return null;
   const profile = base.upperSourceProfile, spec = plan.puzzle, reward = rewardStock(plan, base.seed);
@@ -56,11 +58,24 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
   const chamber = plan.rooms.find(room => room.id === plan.reward.room);
   const workshop = plan.rooms.find(room => room.id === spec.roomId);
   const weighted = spec.kind === 'weighted-pedestals';
+  const warningTrap = plan.id === 'veilreach:cradle-refuge' ? plan.trap : null;
   const initial = { progress: initialPuzzleState(spec), openDoors: [], inventory: null };
   const rawInitial = JSON.stringify(initial);
   const stable = cell => resident(cell) && !world.edits?.has(worldKey(...cell)) &&
     !world.getPack2State?.(...cell) && !world.pack3Runtime?.get?.(cell) &&
     !world.manual14Layer?.get?.(cell) && !world.pack5Layer?.cell?.(cell) && world.get(...cell) === native(...cell);
+
+  function validWarning(warning, live) {
+    if (!warningTrap || warning?.id !== warningTrap.id || Object.keys(warning).length !== 4 || warning.family !== warningTrap.family ||
+        !Number.isSafeInteger(warning.cycle) || warning.cycle < 1 || !isPoint(warning.position)) return false;
+    const [x, feet, z] = warning.position, h = Math.round(feet);
+    if (Math.abs(feet - h) > .045) return false;
+    const cells = [-1, 0, 1].map(dy => [Math.floor(x), h + dy, Math.floor(z)]);
+    if (native(...cells[0]) === BLOCK.AIR || cells.slice(1).some(cell => native(...cell) !== BLOCK.AIR) ||
+        live && !cells.every(stable)) return false;
+    const body = [x - BODY_RADIUS, feet, z - BODY_RADIUS, x + BODY_RADIUS, feet + BODY_HEIGHT, z + BODY_RADIUS];
+    return advanceTrap(warningTrap, initialTrapState(), { tick: 0, body, readCell: native }).cues.includes('warning');
+  }
 
   function actionAt(state) {
     const player = isCurrent() ? readPlayer() : null;
@@ -141,10 +156,23 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
     return { source: request.source, station, body, weights };
   }
 
+  function applyWarning(rawEvidence, live) {
+    const warning = JSON.parse(rawEvidence);
+    if (!validWarning(warning, live)) return null;
+    if (live && JSON.stringify(readTrapWarning?.()) !== rawEvidence) return null;
+    return { claim: warningTrap.id, outcome: rawEvidence };
+  }
+
   const owner = await openGameplayTransactions({ indexedDB, scope, initialState: rawInitial, validateState: stateIsValid,
     canInitialize: isCurrent,
     readContext: () => ({ ...scope, actorId, mode: 'survival', active: isCurrent(), writable: isCurrent() }),
     plan(request, raw) {
+      if (request.source === warningSource) {
+        if (request.actorId !== actorId || request.sourceRevision !== profile.sourceVersion ||
+            request.attemptId !== warningTrap?.id) return null;
+        const result = applyWarning(request.evidence, true);
+        return result && { ...result, state: raw };
+      }
       const state = JSON.parse(raw), live = actionAt(state), action = requestAction(request);
       if (!live || request.actorId !== actorId || request.sourceRevision !== profile.sourceVersion ||
           live.source !== action.source || live.station !== action.station ||
@@ -162,8 +190,15 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
     if (!saved.ok || !isCurrent()) return false;
     const aggregate = JSON.parse(saved.raw);
     let state = initial;
-    let puzzleReceipt = null, rewardReceipt = null;
+    let puzzleReceipt = null, rewardReceipt = null, warningReceipt = null;
     for (const { request, claim, outcome, revision } of aggregate.receipts) {
+      if (request.source === warningSource) {
+        const warning = applyWarning(request.evidence, false);
+        if (!warning || warningReceipt || request.actorId !== actorId || request.sourceRevision !== profile.sourceVersion ||
+            request.attemptId !== claim || warning.claim !== claim || warning.outcome !== outcome) return false;
+        warningReceipt = Object.freeze({ revision, claim });
+        continue;
+      }
       const action = requestAction(request), applied = transition(state, action, native);
       if (!applied || request.actorId !== actorId || request.sourceRevision !== profile.sourceVersion ||
           request.attemptId !== claim || claim !== operationId(action, state) || JSON.stringify(applied.outcome) !== outcome) return false;
@@ -172,13 +207,14 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
       state = applied.state;
     }
     if (JSON.stringify(state) !== aggregate.state) return false;
-    const evidence = puzzleReceipt && rewardReceipt ? Object.freeze({
+    const evidence = puzzleReceipt && (rewardReceipt || warningReceipt) ? Object.freeze({
       scope: Object.freeze({ ...scope, actorId }),
       dungeonId: plan.id,
       puzzle: puzzleReceipt,
       reward: rewardReceipt,
+      ...(warningReceipt ? { warning: warningReceipt } : {}),
     }) : null;
-    current = { state, revision: saved.revision, evidence };
+    current = { state, revision: saved.revision, evidence, warned: Boolean(warningReceipt) };
     const removals = plan.projectDoors(state.openDoors);
     if (removals.length) onOpen(removals);
     return true;
@@ -199,6 +235,16 @@ export async function openFrontierDungeon({ indexedDB, world, readPlayer, reside
   return Object.freeze({
     interaction, read: () => current?.state ?? null,
     settlementEvidence: () => isCurrent() ? current?.evidence ?? null : null,
+    recordTrapWarning() {
+      if (!warningTrap || !current || current.warned || pending || !isCurrent()) return null;
+      const warning = readTrapWarning?.();
+      if (!validWarning(warning, true)) return null;
+      const request = { actorId, source: warningSource, sourceRevision: profile.sourceVersion,
+        attemptId: warningTrap.id, expectedRevision: current.revision, evidence: JSON.stringify(warning) };
+      pending = true;
+      return owner.commit(request).catch(() => owner.recover(request)).then(async result =>
+        await refresh() && result.ok).finally(() => { pending = false; });
+    },
     async use() {
       const action = interaction();
       if (!action) return null;

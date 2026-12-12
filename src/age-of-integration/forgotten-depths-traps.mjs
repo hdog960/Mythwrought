@@ -41,7 +41,7 @@ export function createForgottenDepthsTraps({ world, readPlayer, resident, isCurr
 }
 
 export function createDungeonTrapRuntime({ world, readPlayer, resident, isCurrent, notify, deliverAlarm,
-  roomAt, trapSpecs, alarmSpecs = [], layoutDigest }) {
+  roomAt, trapSpecs, alarmSpecs = [], layoutDigest, observeWarning }) {
   const traps = new Map(trapSpecs.map(spec => [spec.roomId, spec]));
   const alarms = new Map(alarmSpecs.map(spec => [spec.roomId, spec]));
   const states = new Map(), alarmStates = new Map();
@@ -137,7 +137,10 @@ export function createDungeonTrapRuntime({ world, readPlayer, resident, isCurren
     states.set(spec.id, state);
     status = { id: spec.id, family: spec.family, phase: state.phase, cycle: state.cycle, exposure };
     const label = trapLabel(spec.family);
-    if (cues.includes('warning')) notify('Trap warning · ' + label);
+    if (cues.includes('warning')) {
+      notify('Trap warning · ' + label);
+      observeWarning?.({ id: spec.id, family: spec.family, position: [player.x, player.feet, player.z], cycle: state.cycle });
+    }
     if (cues.includes('activate')) notify(label + ' active');
     if (state.phase !== 'warning' && state.phase !== 'active') { visible = null; return; }
     const key = spec.id + '/' + state.cycle + '/' + state.phase;
