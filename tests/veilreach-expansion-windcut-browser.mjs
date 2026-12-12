@@ -12,13 +12,15 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 
 const cloudwellArg=process.argv.find(argument=>argument.startsWith('--cloudwell-ring='));
-const cloudwell=cloudwellArg!==undefined;
+const tubeArg=process.argv.find(argument=>argument.startsWith('--cloudwell-tube='));
+const tube=tubeArg!==undefined;
+const cloudwell=tube||cloudwellArg!==undefined;
 const archipelagoArg=process.argv.find(argument=>argument.startsWith('--windfold-archipelago='));
 const cavernArg=process.argv.find(argument=>argument.startsWith('--windfold-cavern='));
 const cavern=cavernArg!==undefined;
@@ -40,7 +42,7 @@ const surveyedArg=process.argv.find(argument=>argument.startsWith('--surveyed=')
 const surveyed=surveyedArg!==undefined;
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const hollow=hollowArg!==undefined;
-const seed=cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -48,7 +50,7 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
@@ -118,7 +120,7 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch='?alpha-preview&frontier-qualification'+(cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+  const launch='?alpha-preview&frontier-qualification'+(tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch);
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -251,6 +253,38 @@ try{
       }
       console.log('Walked into Lee-root Gallery, discovered its chamber and returned through its original mouth');
     }
+    async function visitCloudwellTube(){
+      const {cavern}=source, crown=islands[2];
+      const {approaches,landmark}=cavern;
+      const center=[crown.x,crown.floor+1,crown.z];
+      const east=[center,[crown.x,center[1],crown.z+2],[approaches[0][0],center[1],crown.z+2],approaches[0]];
+      const south=[approaches[1],[crown.x-2,center[1],approaches[1][2]],[crown.x-2,center[1],crown.z],center];
+      const circuit=[...east,...cavern.walk,...south.slice(1)];
+      const marker=page.locator('#navLandmarkList option[value="cloudwell-tube"]');
+      const arrived=[];
+      for(const [x,feet,z] of [...circuit.slice(1),...circuit.toReversed().slice(1)]){
+        const initial=await pose(),dx=x+.5-initial.x,dz=z+.5-initial.z,length=Math.hypot(dx,dz);
+        await turn(Math.atan2(dx,dz));
+        const stopped=await holdForwardTo({x:x+.5,z:z+.5,ux:dx/length,uz:dz/length,margin:.105});
+        assert.ok(stopped,JSON.stringify({target:[x,feet,z],initial,ending:await pose()}));
+        const reached=await wait(([x,feet,z])=>{
+          const current=window.__mythwroughtTest.m5ObservedPose();
+          return current.onGround&&!current.creative&&Math.abs(current.feet-feet)<.04&&
+            Math.floor(current.x)===x&&Math.floor(current.z)===z?current:null;
+        },[x,feet,z]).then(handle=>handle.jsonValue());
+        arrived.push(reached);
+        if(x===landmark.point[0]&&feet===landmark.point[1]&&z===landmark.point[2]){
+          const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+          await wait(last=>Number(document.querySelector('#scene').dataset.renderedFrames)>last+36,frame);
+          await page.locator('#miniMapButton').click();
+          assert.equal(await marker.textContent({timeout:10000}),'Cloudwell Tube');
+          await page.locator('#closeExploration').click();
+        }
+      }
+      report.tube={landmark,cutCells:cavern.cuts.length,arrived};
+      console.log('Walked through both original Cloudwell Tube mouths in both directions and recorded its native chamber');
+    }
+
     report.islands=[];
 
 
@@ -334,7 +368,7 @@ try{
       report.offline=true;
       console.log('Mined the original rooted Seep Paddlewort and recovered its edit and Updraft marker offline');
     }else{
-      const course=cloudwell?[0,1,2,3,0,3,2,1,0].map(index=>islands[index]):lattice?[0,1,2,5,4,3,0,1,4,1,0].map(index=>islands[index]):[...islands,...islands.slice(0,-1).toReversed()];
+      const course=tube?[0,1,2,1,0].map(index=>islands[index]):cloudwell?[0,1,2,3,0,3,2,1,0].map(index=>islands[index]):lattice?[0,1,2,5,4,3,0,1,4,1,0].map(index=>islands[index]):[...islands,...islands.slice(0,-1).toReversed()];
       for(const island of course){
         const current=await pose();
         const axis=Math.abs(island.x+.5-current.x)>=Math.abs(island.z+.5-current.z)?'x':'z';
@@ -346,12 +380,17 @@ try{
         report.islands.push({id:island.id,pose:reached});
         console.log('Reached archipelago island',island.id);
         if(cavern&&island===islands.at(-1))await visitCavern();
+        if(tube&&island===islands[2]&&!report.tube)await visitCloudwellTube();
       }
       report.archipelagoStream=await page.locator('#scene').evaluate(e=>Object.fromEntries(
         ['loadedChunks','upperGpuOwners','upperGpuBytes'].map(key=>[key,Number(e.dataset[key])])));
       assert.ok(report.archipelagoStream.loadedChunks<=25&&report.archipelagoStream.upperGpuOwners<=8&&
         report.archipelagoStream.upperGpuBytes<=7077888);
-      await walk('x',approach.x-.09,-Math.PI/2);
+      if(tube){
+        await turn(-Math.PI/2);
+        const clearMouth=await holdForwardTo({x:approach.x-.15,z:approach.z,ux:-1,uz:0,margin:.03});
+        assert.ok(clearMouth,JSON.stringify(await pose()));
+      }else await walk('x',approach.x-.09,-Math.PI/2);
       await page.waitForFunction(()=>document.querySelector('#status').textContent===
         'Archipelago Updraft · Move toward the island, or Jump to descend',null,{timeout:20000});
       await page.keyboard.press('Space');
@@ -366,6 +405,8 @@ try{
       await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
       await page.locator('#miniMapButton').click();
       assert.equal(await marker.textContent({timeout:10000}),'Archipelago Updraft');
+      if(tube)assert.equal(await page.locator('#navLandmarkList option[value="cloudwell-tube"]').textContent({timeout:10000}),
+        'Cloudwell Tube');
       if(cavern)assert.equal(await page.locator('#navLandmarkList option[value="lee-root-gallery"]').textContent({timeout:10000}),
         'Lee-root Gallery');
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);

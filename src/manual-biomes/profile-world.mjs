@@ -43,7 +43,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
-  WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,
+  WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
@@ -185,7 +185,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
-  WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,
+  WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -440,7 +440,8 @@ export class FourRegionWorld extends VoxelWorld{
         const groundcover=identity.generator===WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR||
           identity.generator===WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
         const lattice=groundcover||identity.generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
-        const cloudwell=identity.generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
+        const tube=identity.generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
+        const cloudwell=tube||identity.generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
         const archipelago=windfold?'windfold-chain':lattice?'lattice-sound':cloudwell?'cloudwell-ring':null;
         const lens=archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
         const relay=lens||identity.generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR;
@@ -457,7 +458,7 @@ export class FourRegionWorld extends VoxelWorld{
         }
         if(archipelago){
           this.#upperSource=openFrontierArchipelago(this.#upperSource,natural,archipelago,site=>this.#clearsPeakTiles(site,true));
-          if(this.#upperSource&&cavern)this.#upperSource=mountFrontierCavern(this.#upperSource,'lee-root-gallery');
+          if(this.#upperSource&&(cavern||tube))this.#upperSource=mountFrontierCavern(this.#upperSource,tube?'cloudwell-tube':'lee-root-gallery');
           if(this.#upperSource&&groundcover)this.#upperSource=mountArchipelagoGroundcover(this.#upperSource,(x,y,z)=>this.get(x,y,z));
           if(!this.#upperSource)throw new MissingSurveyedFrontierError();
         }

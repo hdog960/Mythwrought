@@ -93,3 +93,9 @@ Stock Survival used the natural Archipelago Updraft on seed 27206 and walked ont
 The original Cloudwell Ring connects Cloudwell Shelf, Terraces, Crown and Hook with four native stone spans. The fresh v72 profile preserves the inherited Windcut, Needlewalk and Gleamstep sources and surveys a dry foothold for Cloudwell's own Archipelago Updraft.
 
 Stock Survival on seed 27206 used that launch, traversed each span in both directions, and returned to dry ground before reopening the marker offline. The native controller reproduced the same complete ring. [Native ring route](../developer-checkpoints/evidence/2026-12-11/v546-cloudwell-ring-native.json) · [Stock traversal and recovery](../developer-checkpoints/evidence/2026-12-11/v546-cloudwell-ring-browser.json)
+
+## Cloudwell Tube in the v73 development profile
+
+The original Cloudwell Tube cuts 453 cells through the Crown and links two native mouths. Its chamber observation sits at [578,144,605] below the original stone roof. The existing map records the chamber when a grounded player witnesses resident original terrain. The v72 profile retains the earlier uncut Crown.
+
+Native Survival followed 83 supported positions around the surface and through both mouths in both directions. Stock Survival used the original updraft and spans, crossed the tube both ways, descended to dry ground and recovered the Tube and Updraft markers offline. [Native route and chamber](../developer-checkpoints/evidence/2026-12-11/v547-cloudwell-tube-native.json) · [Stock traversal and offline map](../developer-checkpoints/evidence/2026-12-11/v547-cloudwell-tube-browser.json)
