@@ -1,0 +1,422 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "scope": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:27206:-1:-3"
+  },
+  "productionAdmissionRefused": true,
+  "center": [
+    -460,
+    12,
+    -1845
+  ],
+  "surveyedWithoutWitnessCoordinates": true,
+  "nativeEntrancePreflight": {
+    "refusedPoses": {
+      "r2:butcher:desert:small:01": {
+        "count": 1,
+        "first": {
+          "origin": [
+            -504,
+            8,
+            -1892
+          ],
+          "turns": 1,
+          "reason": "Native approach blocked at {\"x\":-474.72000995747806,\"feet\":6.836666666666667,\"z\":-1882.4,\"yaw\":-1.5707963267948966,\"vX\":0,\"vY\":-2.4499999999999993,\"vZ\":2.6023744481881253e-16,\"onGround\":false,\"coyote\":0,\"jumpBuffer\":0}\n\ntrue !== false\n"
+        }
+      }
+    }
+  },
+  "plotted": [
+    {
+      "id": "r1:house:desert:small:011",
+      "version": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+      "origin": [
+        -465,
+        14,
+        -1858
+      ],
+      "turns": 3
+    },
+    {
+      "id": "r1:house:desert:small:015",
+      "version": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+      "origin": [
+        -504,
+        8,
+        -1859
+      ],
+      "turns": 3
+    },
+    {
+      "id": "r2:butcher:desert:small:01",
+      "version": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "origin": [
+        -506,
+        8,
+        -1892
+      ],
+      "turns": 1
+    },
+    {
+      "id": "r2:temple:desert:small:03",
+      "version": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+      "origin": [
+        -470,
+        11,
+        -1949
+      ],
+      "turns": 1
+    },
+    {
+      "id": "r1:house:desert:small:012",
+      "version": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+      "origin": [
+        -499,
+        11,
+        -1951
+      ],
+      "turns": 3
+    },
+    {
+      "id": "r1:house:desert:small:016",
+      "version": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+      "origin": [
+        -457,
+        11,
+        -1911
+      ],
+      "turns": 1
+    }
+  ],
+  "linkLengths": [
+    61,
+    53,
+    82,
+    39,
+    75
+  ],
+  "originalSnapshotPreserved": true,
+  "revertedTerrainEditInvalidatedSurvey": true,
+  "written": false,
+  "materialized": {
+    "buildings": [
+      {
+        "id": "r1:house:desert:small:011",
+        "walkableCellsChecked": 526,
+        "doorPairsChecked": 8,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 4,
+          "from": [
+            -469.5,
+            11,
+            -1838.6
+          ],
+          "to": [
+            -462.9854166666659,
+            15.000574218750002,
+            -1838.6
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:small:015",
+        "walkableCellsChecked": 318,
+        "doorPairsChecked": 7,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 3,
+          "from": [
+            -508.5,
+            6,
+            -1841.6
+          ],
+          "to": [
+            -501.9854166666659,
+            9.000923828125002,
+            -1841.6
+          ]
+        }
+      },
+      {
+        "id": "r2:butcher:desert:small:01",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 355,
+          "routeEdgesTested": 355,
+          "clearRouteEdges": 354
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -475.5,
+              6,
+              -1882.4
+            ],
+            "to": [
+              -481.02291666667105,
+              10.000574218750002,
+              -1882.4
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 4,
+            "from": [
+              -475.5,
+              6,
+              -1881.4
+            ],
+            "to": [
+              -481.02291666667105,
+              10.000574218750002,
+              -1881.4
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      },
+      {
+        "id": "r2:temple:desert:small:03",
+        "navigation": {
+          "verifiedStairs": 0,
+          "reachedPositions": 542,
+          "routeEdgesTested": 542,
+          "clearRouteEdges": 541
+        },
+        "exterior": [
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              -430.5,
+              10,
+              -1932.4
+            ],
+            "to": [
+              -436.02291666667105,
+              13.000923828125002,
+              -1932.4
+            ]
+          },
+          {
+            "frames": 81,
+            "stepUps": 3,
+            "from": [
+              -430.5,
+              10,
+              -1931.4
+            ],
+            "to": [
+              -436.02291666667105,
+              13.000923828125002,
+              -1931.4
+            ]
+          }
+        ],
+        "verifiedDoorPairs": 2
+      },
+      {
+        "id": "r1:house:desert:small:012",
+        "walkableCellsChecked": 416,
+        "doorPairsChecked": 9,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 4,
+          "from": [
+            -503.5,
+            8,
+            -1928.6
+          ],
+          "to": [
+            -496.9854166666659,
+            12.000574218750002,
+            -1928.6
+          ]
+        }
+      },
+      {
+        "id": "r1:house:desert:small:016",
+        "walkableCellsChecked": 394,
+        "doorPairsChecked": 7,
+        "exteriorWalk": {
+          "frames": 95,
+          "stepUps": 2,
+          "from": [
+            -429.5,
+            11,
+            -1899.4
+          ],
+          "to": [
+            -436.0145404512133,
+            12.00077100965712,
+            -1899.4
+          ]
+        }
+      }
+    ],
+    "linkLengths": [
+      61,
+      53,
+      82,
+      39,
+      75
+    ],
+    "snapshot": {
+      "schema": 1,
+      "baseEdits": 27271,
+      "pack2Cells": 97,
+      "manual14Cells": 112,
+      "pack5Instances": 10,
+      "pack5ReplaySource": "journal",
+      "snapshotSha256": "96e9c4e616fb2dd03aff2ff297aa7bf61883577b8aa5ba1855e9df476953e227"
+    },
+    "leasedWrite": {
+      "plots": 6,
+      "exactNativeOwnerBytes": true,
+      "exactSavedSlotDraft": true,
+      "unsavedSourceRefused": true,
+      "changedEligibilityBeforeLeaseRefused": true,
+      "newSiteReservationRefused": true,
+      "revertedTerrainEditRefused": true
+    },
+    "paved": {
+      "state": "staged",
+      "pavingCells": 293,
+      "linkLengths": [
+        61,
+        53,
+        82,
+        39,
+        75
+      ],
+      "stageBytes": 1135882,
+      "mergedPavingCells": 7,
+      "retainedApproaches": [],
+      "sample": {
+        "from": [
+          -471,
+          10,
+          -1838
+        ],
+        "to": [
+          -472,
+          10,
+          -1838
+        ]
+      },
+      "stageSha256": "4258359fa92ed3bb645af80e631be1312e47a8f378fce2281ce7d6fc6d56b3ec"
+    },
+    "entrances": [
+      {
+        "id": "r1:house:desert:small:011",
+        "anchor": {
+          "at": [
+            -464,
+            15,
+            -1839
+          ],
+          "facing": "west",
+          "road": true
+        },
+        "from": [
+          -469.5,
+          11,
+          -1838.6
+        ]
+      },
+      {
+        "id": "r1:house:desert:small:015",
+        "anchor": {
+          "at": [
+            -503,
+            9,
+            -1842
+          ],
+          "facing": "west",
+          "road": true
+        },
+        "from": [
+          -508.5,
+          6,
+          -1841.6
+        ]
+      },
+      {
+        "id": "r2:butcher:desert:small:01",
+        "anchor": {
+          "at": [
+            -481,
+            10,
+            -1883
+          ],
+          "facing": "east",
+          "road": true
+        },
+        "from": [
+          -475.5,
+          6,
+          -1882.4
+        ]
+      },
+      {
+        "id": "r2:temple:desert:small:03",
+        "anchor": {
+          "at": [
+            -436,
+            13,
+            -1933
+          ],
+          "facing": "east",
+          "road": true
+        },
+        "from": [
+          -430.5,
+          10,
+          -1932.4
+        ]
+      },
+      {
+        "id": "r1:house:desert:small:012",
+        "anchor": {
+          "at": [
+            -498,
+            12,
+            -1929
+          ],
+          "facing": "west",
+          "road": true
+        },
+        "from": [
+          -503.5,
+          8,
+          -1928.6
+        ]
+      },
+      {
+        "id": "r1:house:desert:small:016",
+        "anchor": {
+          "at": [
+            -436,
+            12,
+            -1900
+          ],
+          "facing": "east",
+          "road": true
+        },
+        "from": [
+          -429.5,
+          11,
+          -1899.4
+        ]
+      }
+    ],
+    "disposableSaveOnly": true,
+    "placementSha256": "4069d14fee4d9f8fa7803021f09d90d3a597a5c645fb31b842bf79f8e2eeca71",
+    "placementBytes": 1018720
+  }
+}

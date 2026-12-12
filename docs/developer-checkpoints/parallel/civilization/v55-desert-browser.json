@@ -1,0 +1,383 @@
+{
+  "release": "20261212-frontier-updraft-map-rc1",
+  "chromium": "159.0.8154.58",
+  "site": "civ:surface-v1:27206:-1:-3",
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v55",
+  "placementSha256": "4069d14fee4d9f8fa7803021f09d90d3a597a5c645fb31b842bf79f8e2eeca71",
+  "placementReceiptRevision": 1,
+  "entrances": [
+    {
+      "id": "r1:house:desert:small:011",
+      "anchor": {
+        "at": [
+          -464,
+          15,
+          -1839
+        ],
+        "facing": "west",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:desert:small:015",
+      "anchor": {
+        "at": [
+          -503,
+          9,
+          -1842
+        ],
+        "facing": "west",
+        "road": true
+      }
+    },
+    {
+      "id": "r2:butcher:desert:small:01",
+      "anchor": {
+        "at": [
+          -481,
+          10,
+          -1883
+        ],
+        "facing": "east",
+        "road": true
+      }
+    },
+    {
+      "id": "r2:temple:desert:small:03",
+      "anchor": {
+        "at": [
+          -436,
+          13,
+          -1933
+        ],
+        "facing": "east",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:desert:small:012",
+      "anchor": {
+        "at": [
+          -498,
+          12,
+          -1929
+        ],
+        "facing": "west",
+        "road": true
+      }
+    },
+    {
+      "id": "r1:house:desert:small:016",
+      "anchor": {
+        "at": [
+          -436,
+          12,
+          -1900
+        ],
+        "facing": "east",
+        "road": true
+      }
+    }
+  ],
+  "exactColdWorld": true,
+  "road": {
+    "receiptRevision": 2,
+    "pavingCells": 293,
+    "walk": {
+      "from": [
+        -471,
+        10,
+        -1838
+      ],
+      "to": [
+        -472,
+        10,
+        -1838
+      ]
+    }
+  },
+  "generatedVillage": {
+    "exactColdSidecars": true,
+    "exactPavingAfterStockSave": true,
+    "exactRoadReceiptRetry": true
+  },
+  "generatedVillageCaptures": [
+    {
+      "file": "house-desert-small-011.png",
+      "sha256": "5aff1f68877c067b5c002b6001e68801f0c2177513060a86ccc932583aa92cce",
+      "bytes": 248831,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:desert:small:011",
+      "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+      "origin": [
+        -465,
+        14,
+        -1858
+      ],
+      "turns": 3,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -469.5,
+          "z": -1838.6,
+          "feet": 11.000996249999998,
+          "yaw": 1.554131203080971,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 6,
+        "upperBytes": 186624,
+        "manual14Instances": 28,
+        "pack5Bytes": 250128
+      }
+    },
+    {
+      "file": "house-desert-small-015.png",
+      "sha256": "405f483c706e1985d00fa64eacd9a6ab9d07860f82065e33318b5d0b651379a9",
+      "bytes": 255068,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:desert:small:015",
+      "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+      "origin": [
+        -504,
+        8,
+        -1859
+      ],
+      "turns": 3,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -508.5,
+          "z": -1841.6,
+          "feet": 6.00099625,
+          "yaw": 1.554131203080971,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 38,
+        "pack5Bytes": 117936
+      }
+    },
+    {
+      "file": "butcher-desert-small-01.png",
+      "sha256": "f3b7ce75a47a26494be25dabfa7832b00d89aea013b25897b43d294748af9e45",
+      "bytes": 234831,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r2:butcher:desert:small:01",
+      "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+      "origin": [
+        -506,
+        8,
+        -1892
+      ],
+      "turns": 1,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -475.5,
+          "z": -1882.4,
+          "feet": 6.01,
+          "yaw": -1.5907936607680289,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 38,
+        "pack5Bytes": 117936
+      }
+    },
+    {
+      "file": "temple-desert-small-03.png",
+      "sha256": "62d76cef52136e8e23240fbf36928421a439a9b937184f4d867bc6fa20ddb4a3",
+      "bytes": 237392,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r2:temple:desert:small:03",
+      "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+      "origin": [
+        -470,
+        11,
+        -1949
+      ],
+      "turns": 1,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -430.5,
+          "z": -1932.4,
+          "feet": 10.001601743,
+          "yaw": -1.5907936607680289,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 1,
+        "upperBytes": 5616,
+        "manual14Instances": 35,
+        "pack5Bytes": 132192
+      }
+    },
+    {
+      "file": "house-desert-small-012.png",
+      "sha256": "805bada3d6e9ecccb9e508f28f425cae54a906c8529f7ddc29b0fa76d1e80546",
+      "bytes": 246675,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:desert:small:012",
+      "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+      "origin": [
+        -499,
+        11,
+        -1951
+      ],
+      "turns": 3,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -503.5,
+          "z": -1928.6,
+          "feet": 8.01,
+          "yaw": 1.554131203080971,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 25,
+        "upperOwners": 2,
+        "upperBytes": 7776,
+        "manual14Instances": 42,
+        "pack5Bytes": 132192
+      }
+    },
+    {
+      "file": "house-desert-small-016.png",
+      "sha256": "43bf2df8766781777da70cb317f2589dc960888411a025ae34fbf4af51818cc1",
+      "bytes": 265427,
+      "viewport": {
+        "width": 640,
+        "height": 340
+      },
+      "canonicalId": "r1:house:desert:small:016",
+      "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+      "origin": [
+        -457,
+        11,
+        -1911
+      ],
+      "turns": 1,
+      "render": {
+        "glError": 0,
+        "contextLost": false,
+        "pose": {
+          "x": -429.5,
+          "z": -1899.4,
+          "feet": 11.001601743,
+          "yaw": -1.5874614505088223,
+          "seed": 27206,
+          "creative": false,
+          "onGround": true
+        },
+        "owners": 1,
+        "upperOwners": 0,
+        "upperBytes": 0,
+        "manual14Instances": 0,
+        "pack5Bytes": 121824
+      }
+    }
+  ],
+  "primaryPlacementIdentities": {
+    "recordedPlacements": [
+      {
+        "canonicalId": "r1:house:desert:small:011",
+        "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+        "origin": [
+          -465,
+          14,
+          -1858
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+        "origin": [
+          -504,
+          8,
+          -1859
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r2:butcher:desert:small:01",
+        "sourceVersion": "dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eedd94f885b",
+        "origin": [
+          -506,
+          8,
+          -1892
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r2:temple:desert:small:03",
+        "sourceVersion": "d5e3680e2e4f388ac9e639deddfb076de5eea070258547847331330bea515ff0",
+        "origin": [
+          -470,
+          11,
+          -1949
+        ],
+        "turns": 1
+      },
+      {
+        "canonicalId": "r1:house:desert:small:012",
+        "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+        "origin": [
+          -499,
+          11,
+          -1951
+        ],
+        "turns": 3
+      },
+      {
+        "canonicalId": "r1:house:desert:small:016",
+        "sourceVersion": "79e083fd2342bf54a9c97452cbe8b031ac0e837e9d75b2662b1ddae211e7aef9",
+        "origin": [
+          -457,
+          11,
+          -1911
+        ],
+        "turns": 1
+      }
+    ],
+    "foreignPoseRefused": true,
+    "exactLegacyRetry": true
+  }
+}
