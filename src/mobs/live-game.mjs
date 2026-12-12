@@ -72,7 +72,7 @@ export function classifyLiveBiome(name,feet,cave){
 
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
-  worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},
+  worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
   consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
@@ -140,7 +140,7 @@ export function createLiveMobSession({
   // The fallback alone is NOT proof of source edit consistency.
   if(sourceRevision!==undefined&&typeof sourceRevision!=='function')
     throw new TypeError('Invalid live mob source revision authority');
-  const mobSectionAt=faunaOwners.length||frontierEncounter?runtimeSectionForY:sectionForY;
+  const mobSectionAt=physicalSections||faunaOwners.length||frontierEncounter?runtimeSectionForY:sectionForY;
   const query=createMobHostView(collisionWorld,{
     sectionAt:mobSectionAt,
     // The committed snapshot is restored before GPU chunks exist. Validate it

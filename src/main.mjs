@@ -960,8 +960,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.mobWriter='pending';
       return;
     }
+    const physicalSections=nativeFauna.length>0||Boolean(frontierEncounter)||!nativeDimension&&
+      (world.base?.generationProfile??world.generationProfile)?.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
     const options={
-      world,seed:world.seed,storage:localStorage,nativeFauna,
+      world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
@@ -977,7 +979,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }:{}),
       worldKind:caveSession?'cave':'normal',
       spawnOnFirstVisit:combinedWorld(),
-      resident:(cx,cz,section)=>chunks.has(nativeFauna.length||frontierEncounter?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
+      resident:(cx,cz,section)=>chunks.has(physicalSections?runtimeMeshKey(cx,cz,section):depthMeshKey(cx,cz,section)),
       biomeAt:point=>{
         // Every genuine deep mined shaft is underground, not just the
         // separately saved opt-in Cave World profile.
