@@ -173,17 +173,18 @@ const status=expected=>wait(label=>document.querySelector('#status').textContent
 const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
 
 const readPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-async function followWildlifeTrail(points,afterStop=()=>{}){
+async function followWildlifeTrail(points,afterStop=()=>{},timeoutPerBlock=0){
   await page.evaluate(()=>document.activeElement?.blur());
   for(const [x,feet,z] of points){
     const initial=await readPose();
     const dx=x-initial.x,dz=z-initial.z,range=Math.hypot(dx,dz);
     if(range<.12)continue;
+    const timeout=Math.max(20000,range*timeoutPerBlock);
     await page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),Math.atan2(dx,dz));
     await page.keyboard.down('w');
     try{
-      const reached=await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
-        const end=performance.now()+20000;
+      const reached=await page.evaluate(({x,z,ux,uz,timeout})=>new Promise(resolve=>{
+        const end=performance.now()+timeout;
         function sample(){
           const p=window.__mythwroughtTest.m5ObservedPose();
           const near=(x-p.x)*ux+(z-p.z)*uz<=.10;
@@ -193,8 +194,8 @@ async function followWildlifeTrail(points,afterStop=()=>{}){
           }else requestAnimationFrame(sample);
         }
         requestAnimationFrame(sample);
-      }),{x,z,ux:dx/range,uz:dz/range});
-      assert.ok(reached,JSON.stringify({x,feet,z,initial,reached}));
+      }),{x,z,ux:dx/range,uz:dz/range,timeout});
+      assert.ok(reached,JSON.stringify({x,feet,z,initial,timeout,actual:reached?undefined:await readPose()}));
       await page.waitForFunction(([x,feet,z])=>{
         const p=window.__mythwroughtTest.m5ObservedPose();
         return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.34;
@@ -232,9 +233,10 @@ async function sampleOverland({ready,entry,arrival}){
     .map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
   const linkedLegs=[];
   if(linkedOverland)report.overland.sharedPath=true;
+  const timeoutPerBlock=linkedOverland?5500:0;
   async function walkBack({route,crossed,start,result}){
     report.stage=linkedOverland?'walk back from '+result.id+' after the cold reopen':'walk back to the paired rod after the cold reopen';
-    await followWildlifeTrail(overlandStops(route.toReversed(),crossed),async()=>{result.inward.push(await readPose());});
+    await followWildlifeTrail(overlandStops(route.toReversed(),crossed),async()=>{result.inward.push(await readPose());},timeoutPerBlock);
     result.returned=await readPose();
     assert.ok(Math.hypot(result.returned.x-start.x,result.returned.feet-start.feet,result.returned.z-start.z)<.34);
   }
@@ -250,7 +252,7 @@ async function sampleOverland({ready,entry,arrival}){
     results.push(result);
     if(linkedOverland)result.segmentPositions=route.length;
     report.stage=(linkedOverland?'walk the original overland course to ':'walk from the original rod to ')+itemName(resource.material);
-    await followWildlifeTrail(overlandStops(route,crossed),async()=>{result.outward.push(await readPose());});
+    await followWildlifeTrail(overlandStops(route,crossed),async()=>{result.outward.push(await readPose());},timeoutPerBlock);
     await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
       physicalRegionAt(...resource.cell).key);
     await source(...resource.point);

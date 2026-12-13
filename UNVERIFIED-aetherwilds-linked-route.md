@@ -31,4 +31,4 @@ VEILREACH_ORIGIN=http://127.0.0.1:4175/ \
   node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --linked-overland
 ```
 
-Observe each untouched original resource and cold position separately. The report is replaced atomically after each verified cold stop. A partial report covers the resource observation and cold position at that stop. Full qualification requires the completed paired-rod return, unchanged main terrain, the historical save and `pass: true`. The existing single-case mode still uses its full independent return. The Chromium viewport is desktop evidence.
+Observe each untouched original resource and cold position separately. The report is replaced atomically after each verified cold stop. A partial report covers the resource observation and cold position at that stop. The linked walk gives each leg a deadline based on its distance and verifies the original grounded position at every stop. Full qualification requires the completed paired-rod return, unchanged main terrain, the historical save and `pass: true`. The existing single-case mode still uses its full independent return. The Chromium viewport is desktop evidence.
