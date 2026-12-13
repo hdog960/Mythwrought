@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {readFile,rename,writeFile} from 'node:fs/promises';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {DUNGEON_DEFEAT_SOURCE} from '../src/age-of-integration/dungeon-defeat-settlement.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {fightStockDungeonBoss} from './helpers/forgotten-depths-stock-boss.mjs';
@@ -279,18 +280,20 @@ async function walkOriginalFirstHatch(){
   let current=await expectRecord(revision);
   assert.equal(current.receipts.at(-1).claim,questId);
   const seen=new Set(hub.rooms);
+  async function observePassage(from,to,edge){
+    if(seen.has(to))return;
+    current=await expectRecord(++revision);
+    const receipt=current.receipts.at(-1);
+    assert.equal(receipt.request.attemptId,to);
+    const observed=JSON.parse(receipt.outcome);
+    assert.deepEqual([observed.fromRoom,observed.edgeId],[from,edge]);
+    seen.add(to);
+  }
   for(const {from,to,edge,route} of prelude){
     report.stage='walk the original '+edge+' passage to '+to;
     const walked=await walkGroundedCourse(route,{boundedLegs:true});
     report.dungeonQuest.walked.push({from,to,edge,walked});
-    if(!seen.has(to)){
-      current=await expectRecord(++revision);
-      const receipt=current.receipts.at(-1);
-      assert.equal(receipt.request.attemptId,to);
-      const observed=JSON.parse(receipt.outcome);
-      assert.deepEqual([observed.fromRoom,observed.edgeId],[from,edge]);
-      seen.add(to);
-    }
+    await observePassage(from,to,edge);
     if(to===key.roomId){
       report.stage='take the original key at its authored station';
       await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
@@ -354,9 +357,10 @@ async function walkOriginalFirstHatch(){
       report.stage='walk the original '+edge+' passage to '+to;
       let walked;
       if(defendOriginalEastPassage&&edge==='e75'&&to==='r2.6'){
-        const stance=route.findIndex(([x,feet,z])=>x===881&&feet===-170&&z===159);
+        const stance=route.findIndex(([x,feet,z])=>x===880&&feet===-170&&z===159);
         assert.ok(stance>0);
         const approach=await walkGroundedCourse(route.slice(0,stance+1),{boundedLegs:true});
+        await observePassage(from,to,edge);
         const id=[plan.dungeon.id,plan.dungeon.graph,'encounter:r2.6:member:0'].join('/');
         const guard=()=>page.evaluate(id=>window.__mythwroughtTest.forgottenDepthsLiveEncounter(id),id);
         report.stage='fight the original Hollow Beast on e75 with stock Mine';
@@ -374,23 +378,22 @@ async function walkOriginalFirstHatch(){
           },id);
           await page.locator('#dig').tap();
           const updated=await guard();
-          assert.equal(updated.actor.health,remaining);
+          if(remaining>0)assert.equal(updated.actor.health,remaining);
+          else if(updated.actor)assert.deepEqual([updated.actor.health,updated.actor.state],[0,'downed']);
           hits.push(remaining);
         }
-        assert.equal((await guard()).actor.state,'downed');
-        hatchReport.originalHollowBeast={id,start,hits,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
+        const preceding=current;
+        current=await expectRecord(++revision);
+        assert.deepEqual(current.receipts.slice(0,-1),preceding.receipts);
+        const receipt=current.receipts.at(-1),defeat=JSON.parse(receipt.outcome);
+        assert.deepEqual([receipt.request.source,receipt.request.attemptId,defeat.kind,defeat.receipt.actorIds],
+          [DUNGEON_DEFEAT_SOURCE,id,'dungeon-defeat',[id]]);
+        hatchReport.originalHollowBeast={id,start,hits,defeat,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
         report.stage='finish the original e75 passage in Survival';
         walked=[...approach,...await walkGroundedCourse(route.slice(stance),{boundedLegs:true})];
       }else walked=await walkGroundedCourse(route,{boundedLegs:true});
       hatchReport.walked.push({from,to,edge,walked});
-      if(!seen.has(to)){
-        current=await expectRecord(++revision);
-        const receipt=current.receipts.at(-1);
-        assert.equal(receipt.request.attemptId,to);
-        const observed=JSON.parse(receipt.outcome);
-        assert.deepEqual([observed.fromRoom,observed.edgeId],[from,edge]);
-        seen.add(to);
-      }
+      await observePassage(from,to,edge);
       if(to===nextKey.roomId){
         report.stage='take the original '+ordinal+' key in '+to;
         await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
@@ -421,7 +424,7 @@ async function walkOriginalFirstHatch(){
     const arrived=JSON.parse(current.receipts.at(-1).outcome);
     assert.ok(arrived.semanticId.endsWith('/'+next.lower));
     assert.deepEqual([arrived.fromRoom,arrived.edgeId],[nextKey.upperRoom,nextKey.gateId]);
-    assert.equal(revision-predecessor.revision,receiptCount);
+    assert.equal(revision-predecessor.revision,receiptCount+(hatchReport.originalHollowBeast?1:0));
     seen.add(next.lower);
     Object.assign(hatchReport,{opened:nextOpened,landing:arrived,stair:nextStair,
       originalReceiptsPreserved:true,receipts:current.receipts.slice(predecessor.revision),revision});
