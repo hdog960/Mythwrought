@@ -1,0 +1,52 @@
+// Exact authored service rooms and mounted, bidirectional native worker routes.
+const grainWorkdayIntents = Object.freeze({ travel: ['walk-to-grain-reception', 'return-to-grain-store'],
+  rest: ['attend-grain-reception', 'work-in-grain-store'] });
+
+export const originalRegionalGrainBarns = [
+  {
+    key: 'talus-storehouse', canonicalId: 'r1:farm-barn:mountain:small:001',
+    sourceVersion: 'e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f',
+    turns: 0, extents: { x: 19, z: 23 }, building: 'Talus Step Storehouse',
+    displayName: 'Talus Barn Worker', occupation: 'barn-worker',
+    routeOffset: [
+      [5.5, 1, 15.5], [5.5, 1, 14.5], [5.5, 1, 13.5], [5.5, 1, 12.5],
+      [5.5, 1, 11.5], [5.5, 1, 10.5], [5.5, 1, 9.5], [5.5, 1, 8.5],
+      [6.5, 1, 8.5], [7.5, 1, 8.5], [8.5, 1, 8.5], [9.5, 1, 8.5],
+      [10.5, 1, 8.5], [10.5, 1, 7.5], [10.5, 1, 6.5], [10.5, 1, 5.5],
+    ],
+    publicCell: [9, 1, 5], publicShift: 0,
+    stockPolicyRevision: 'adventure:ad6:talus-storehouse-grain-v1',
+    intents: grainWorkdayIntents,
+  },
+  {
+    key: 'brookrail', canonicalId: 'r1:farm-barn:temperate:medium:001',
+    sourceVersion: 'b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e',
+    turns: 0, extents: { x: 23, z: 27 }, building: 'Brookrail Riverside Granary',
+    displayName: 'Brookrail Barn Worker', occupation: 'barn-worker',
+    routeOffset: [
+      [6.5, 1, 15.5], [5.5, 1, 15.5], [5.5, 1, 14.5], [5.5, 1, 13.5],
+      [5.5, 1, 12.5], [5.5, 1, 11.5], [5.5, 1, 10.5], [5.5, 1, 9.5],
+      [6.5, 1, 9.5], [7.5, 1, 9.5], [8.5, 1, 9.5], [9.5, 1, 9.5],
+      [10.5, 1, 9.5], [11.5, 1, 9.5], [12.5, 1, 9.5], [12.5, 1, 8.5],
+      [12.5, 1, 7.5], [12.5, 1, 6.5], [12.5, 1, 5.5],
+    ],
+    publicCell: [11, 1, 5], publicShift: 0,
+    stockPolicyRevision: 'adventure:ad6:brookrail-grain-v1',
+    intents: grainWorkdayIntents,
+  },
+  {
+    key: 'wheatfield', canonicalId: 'r1:farm-barn:temperate:small:001',
+    sourceVersion: '8a506310b2d64f465bd86b073a7407adf235659617c30cd949b49fca36e1eafe',
+    turns: 0, extents: { x: 17, z: 19 }, building: 'Wheatfield Wagon Barn',
+    displayName: 'Wheatfield Barn Worker', occupation: 'barn-worker',
+    routeOffset: [
+      [4.5, 1, 12.5], [5.5, 1, 12.5], [6.5, 1, 12.5], [7.5, 1, 12.5],
+      [7.5, 1, 11.5], [7.5, 1, 10.5], [7.5, 1, 9.5], [7.5, 1, 8.5],
+      [7.5, 1, 7.5], [8.5, 1, 7.5], [9.5, 1, 7.5], [9.5, 1, 6.5],
+      [9.5, 1, 5.5], [9.5, 1, 4.5],
+    ],
+    publicCell: [8, 1, 4], publicShift: 0,
+    stockPolicyRevision: 'adventure:ad6:wheatfield-grain-v1',
+    intents: grainWorkdayIntents,
+  },
+];

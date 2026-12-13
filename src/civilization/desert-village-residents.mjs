@@ -67,6 +67,6 @@ export async function openOrdinaryVillageResidents(ports, { scope, placement, pa
   const residentPorts = { ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   return openReviewedSettlementResidents(residentPorts, { placement, paving }, {
     review: { scope, placementSha256, pavedStageSha256 }, homes, scopeToSite: true,
-    biome, displayName: (biome === 'snow' ? 'Snow' : 'Desert') + ' Village Resident',
+    biome, displayName: biome[0].toUpperCase() + biome.slice(1) + ' Village Resident',
   });
 }

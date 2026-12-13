@@ -20,6 +20,7 @@ import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { verifyAuthoredHearthWorkday } from './original-service-workday.mjs';
+import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { verifyMountedHearthAccess } from './village-plot-replay.mjs';
 
@@ -180,6 +181,9 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         check = category === 'house' ? 'resident-rooms-and-routes' : 'guest-rooms-and-routes';
         result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
         assert.ok(result.rooms.length > 0);
+      } else if (category === 'stable') {
+        try { result.shelter = verifyOriginalStableShelter(cold, blueprint, plan, overlay); }
+        catch (error) { result.shelterRefusal = String(error.message).split('\n')[0]; }
       } else {
         try { result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource); }
         catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }

@@ -37,6 +37,7 @@ const context = await chromium.launchPersistentContext(directory, { executablePa
   viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const restored = context.pages();
 const page = await context.newPage();
+page.setDefaultTimeout(480000);
 await Promise.all(restored.map(tab => tab.close()));
 const report = { seed, generator, release: creation.release, stage: 'cold new Survival world', errors: [], groundStops: [] };
 const wait = (fn, arg, timeout = 480000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
@@ -97,6 +98,7 @@ const workplace = (occupation, intent) => wait(({ occupation, intent }) => {
 }, { occupation, intent }).then(result => result.jsonValue());
 
 page.on('pageerror', error => report.errors.push(error.message));
+page.on('crash', () => report.errors.push('Browser renderer crashed'));
 page.on('dialog', dialog => dialog.accept());
 try {
   await context.setOffline(true);

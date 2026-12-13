@@ -1,0 +1,57 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { gzipSync } from 'node:zlib';
+import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+/** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
+export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads }) {
+  const before = packet.admissions.length;
+  const decisions = entries.map(({ placement, ...entry }) => ({ ...entry, placementContractSha256: sha(JSON.stringify(placement)) }));
+  const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
+    priorProductionVersions: before, newlyAdmitted: decisions.length, entries: decisions }, null, 2) + '\n';
+  const index = JSON.stringify(catalog);
+  packet.indexSha256 = sha(index);
+  for (const entry of entries) {
+    packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
+      settlements: entry.classes, placement: entry.placement, receipts: {
+        structural: entry.native, functional: entry.functional, visual: entry.originalVisual ?? entry.functional, placement: entry.native,
+        approval: 'sha256:' + sha(decision) + '#' + entry.canonicalId,
+      } });
+  }
+  const approvals = JSON.stringify(packet);
+  const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: Buffer.byteLength(index), expectedIndexSha256: sha(index),
+    expectedApprovalBytes: Buffer.byteLength(approvals), expectedApprovalSha256: sha(approvals), geometry };
+  let geometryReads = 0;
+  const reopened = await openProductionBoundedSettlementCatalog('http://localhost/original-services/', { ...pins, createBuildingCatalog,
+    fetchGeometry(url) {
+      const name = url.pathname.split('/').at(-1);
+      if (name === 'catalog.json') return new Response(index);
+      if (name === 'production-approvals.json') return new Response(approvals);
+      geometryReads++;
+      return new Response(payloads.get(name.slice(0, -5)));
+    },
+  });
+  assert.equal(reopened.qualifiedVersions, before + entries.length);
+  assert.equal(reopened.catalog.query({}).length, 3030);
+  assert.equal(geometryReads, 0);
+  for (const entry of entries) assert.ok(await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion));
+  assert.equal(geometryReads, entries.length);
+  await mkdir(output);
+  const transferred = [...payloads].filter(([version]) => geometry[version] === 'ordinary-desert-production/services');
+  if (transferred.length) {
+    const target = resolve(output, 'services');
+    await mkdir(target);
+    await Promise.all(transferred.map(([version, payload]) =>
+      writeFile(resolve(target, version + '.json.gz'), gzipSync(payload), { flag: 'wx' })));
+  }
+  await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(index)),
+    writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(approvals)),
+    writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
+    writeFile(resolve(output, 'decision.json'), decision)]);
+  return { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions, geometryReads, decisionSha256: sha(decision) };
+}

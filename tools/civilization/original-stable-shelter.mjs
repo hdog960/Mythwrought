@@ -1,0 +1,70 @@
+import assert from 'node:assert/strict';
+import { resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
+import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
+import { openRegionalAnimalShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { findRoute } from '../../src/mobs/navigation.mjs';
+import { getSpecies } from '../../src/mobs/species.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { waterImmersion } from '../../src/physics.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
+import { runtimeSectionForY } from '../../src/world-height.mjs';
+
+const penNames = new Set(['west-front', 'east-front', 'west-rear', 'east-rear']);
+const stableFloor = new Map([['live:stone', BLOCK.STONE], ['live:wood', BLOCK.WOOD]]);
+const facings = ['north', 'east', 'south', 'west'];
+const center = ([x, feet, z]) => [x + .5, feet, z + .5];
+
+export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
+  if (blueprint.architecturalIdentity?.plan !== 'stable') return undefined;
+  const rooms = blueprint.rooms.filter(room => penNames.has(room.id));
+  const aisleRoom = blueprint.rooms.find(room => room.id === 'aisle');
+  const entrance = blueprint.portals.find(portal => portal.from === 'outside' && portal.to === 'aisle');
+  assert.equal(rooms.length, penNames.size);
+  assert.ok(entrance && aisleRoom);
+  const { at, playerAt } = housePositions(overlay, plan);
+  const placements = new Map(overlay.staticPlacements.map(cell => [cell.at.join(','), cell]));
+  const roofColumns = new Map(overlay.staticPlacements.filter(cell => cell.role === 'roof')
+    .map(cell => [[cell.at[0], cell.at[2]].join(','), cell]));
+  const animal = getSpecies('cow');
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
+    observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
+  const inRoom = (point, room) => point.every((value, axis) => value >= room.min[axis] && value < room.max[axis]);
+  const aisleStance = blueprint.walkable.find(point => inRoom(point, aisleRoom) && query.grounded(playerAt(center(point)), animal.body));
+  assert.ok(aisleStance, 'No grounded livestock stance inside the original aisle');
+  const aisle = playerAt(center(aisleStance));
+  const pens = [];
+  for (const room of rooms) {
+    const stances = blueprint.walkable.filter(point => inRoom(point, room));
+    const certified = [];
+    for (const [x, y, z] of stances) {
+      const floor = [x, y - 1, z], floorId = stableFloor.get(placements.get(floor.join(','))?.asset);
+      const roof = roofColumns.get([x, z].join(','));
+      if (floorId === undefined || world.get(...at(floor)) !== floorId || !roof || roof.at[1] < y + 2) continue;
+      const roofId = stableFloor.get(roof.asset);
+      if (roofId === undefined) {
+        if (!roof.asset.startsWith('pack3:')) continue;
+        const yaw = (facings.indexOf(roof.orientation === 'none' ? 'north' : roof.orientation) + plan.turns) % 4;
+        const mounted = world.pack3Runtime?.get(at(roof.at));
+        if (mounted?.id !== resolvePack3BuilderAsset(roof.asset, yaw).blockId || mounted.yaw !== yaw) continue;
+      } else if (world.get(...at(roof.at)) !== roofId) continue;
+      certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset });
+    }
+    const stance = certified.find(cell => {
+      const target = playerAt(center(cell.at));
+      if (!query.grounded(target, animal.body)) return false;
+      const options = { quota: 384, radius: 24 };
+      return findRoute(query, animal, aisle, target, options).status === 'complete' &&
+        findRoute(query, animal, target, aisle, options).status === 'complete';
+    });
+    assert.ok(stance, 'No reversible native cow route to the original covered pen ' + room.id);
+    pens.push({ room: room.id, stance: stance.at, certified });
+  }
+  const inspect = openRegionalAnimalShelter(world, [{ ...plan, canonicalId: blueprint.id }], () => true);
+  if (inspect) for (const { stance } of pens) {
+    const position = playerAt(center(stance));
+    const response = inspect({ position, species: animal }, query);
+    assert.equal(response?.id, blueprint.id, 'The native pen does not meet the live shelter contract');
+  }
+  return { animal: animal.id, entrance: entrance.at, aisle: aisleStance, pens, liveCoverage: Boolean(inspect) };
+}

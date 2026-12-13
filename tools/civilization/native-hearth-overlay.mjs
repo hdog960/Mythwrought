@@ -8,6 +8,14 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 
 const facings = ['north', 'east', 'south', 'west'];
 const solidWall = new Set(['live:wood', 'live:stone', 'pack1:006', 'pack2:013']);
+const legacyStablePens = new Set(['west-front', 'east-front', 'west-rear', 'east-rear']);
+
+function originalStableTroughs(blueprint) {
+  if (blueprint.category !== 'stable' || blueprint.architecturalIdentity?.plan !== 'stable' ||
+      blueprint.schema !== 'mythwrought.building-pool.roadmap-1.v1') return new Map();
+  return new Map(blueprint.placements.filter(cell => cell.asset === 'pack5:096' && cell.role === 'furnishing' &&
+    cell.variant === undefined && legacyStablePens.has(cell.room)).map(cell => [cell.at.join(','), { variant: 'stone-feed-trough' }]));
+}
 
 function authoredLampMount(cell, occupied, blueprint, entrance) {
   if (cell.asset !== 'pack4:064' || cell.role !== 'furnishing' || cell.supportAt) return null;
@@ -63,10 +71,11 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
     cell.glazingApproved === false && cell.numericId === undefined).map(cell => [cell.at.join(','), {
     numericId: pack4BuilderAsset(cell.asset).id,
   }]));
+  const fixtureVariants = new Map([...glazing, ...originalStableTroughs(blueprint)]);
   const occupied = new Map(authored.staticPlacements.map(cell => [cell.at.join(','), cell]));
   const entrance = blueprint.portals.find(portal => portal.from === 'outside');
-  const sourceAudit = auditM1PhysicalSources(glazing.size ? { ...blueprint, placements: blueprint.placements.map(cell =>
-    glazing.has(cell.at.join(',')) ? { ...cell, ...glazing.get(cell.at.join(',')) } : cell) } : blueprint);
+  const sourceAudit = auditM1PhysicalSources(fixtureVariants.size ? { ...blueprint, placements: blueprint.placements.map(cell =>
+    fixtureVariants.has(cell.at.join(',')) ? { ...cell, ...fixtureVariants.get(cell.at.join(',')) } : cell) } : blueprint);
   assert.equal(sourceAudit.errors.length, 0,
     sourceAudit.errors.map(({ asset, at, reason }) => `${asset} at ${at.join(',')} ${reason}`).join('; '));
   const variants = new Map(sourceAudit.descriptors.filter(row => row.startsWith('pack5:')).map(row => {
@@ -80,11 +89,11 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
   }
   const overrides = [];
   const staticPlacements = authored.staticPlacements.map((cell, index) => {
-    const pane = glazing.get(cell.at.join(','));
-    if (pane) {
-      assert.equal(cell.asset, 'pack4:031');
-      overrides.push([index, pane]);
-      return { ...cell, ...pane };
+    const fixture = fixtureVariants.get(cell.at.join(','));
+    if (fixture) {
+      assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096');
+      overrides.push([index, fixture]);
+      return { ...cell, ...fixture };
     }
     if (mount && cell.asset === mount.asset && cell.at.join(',') === mount.at.join(',')) {
       assert.equal(cell.orientation, mount.originalFacing);

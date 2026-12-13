@@ -1,5 +1,6 @@
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {priceQuote} from './commerce-quote.mjs';
+import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
 
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
 export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
@@ -9,6 +10,7 @@ export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
   [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001'],
+  ...originalRegionalGrainBarns.map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
 ]);
 export const grainBarnForStockPolicy = policy => grainBarns.get(policy);
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||

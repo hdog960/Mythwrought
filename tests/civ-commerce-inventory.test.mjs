@@ -25,7 +25,10 @@ test('commerce applies one catalog item delta to the existing inventory', () => 
 
 test('original barn grain is bounded by completed workdays and adds capacity only on acquisition', () => {
   for (const [policy, canonicalId] of [[saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
-    [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001']]) {
+    [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001'],
+    ['adventure:ad6:brookrail-grain-v1', 'r1:farm-barn:temperate:medium:001'],
+    ['adventure:ad6:wheatfield-grain-v1', 'r1:farm-barn:temperate:small:001'],
+    ['adventure:ad6:talus-storehouse-grain-v1', 'r1:farm-barn:mountain:small:001']]) {
     assert.equal(grainBarnForStockPolicy(policy), canonicalId);
     const offer = { stockCapacity: saltwindDeliveryLots, stockPolicyRevision: policy };
     assert.equal(merchantRestockQuantity(offer, 0, 0, 0), 0);

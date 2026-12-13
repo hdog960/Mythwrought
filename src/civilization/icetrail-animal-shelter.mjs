@@ -1,6 +1,8 @@
 import { speciesEligibility } from '../age-of-discovery/owner-observations.mjs';
+import { resolvePack3BuilderAsset } from '../builder-assets/pack3.mjs';
 import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR } from '../environment-ground.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 
@@ -53,16 +55,45 @@ export async function openIcetrailAnimalShelter({ indexedDB, getWorld, isCurrent
 }
 
 export function observeIcetrailRoof(world, [originX, floorY, originZ], mob, query) {
-  if (!speciesEligibility(mob?.species.id)?.breeding) return null;
+  const covered = (x, z) => {
+    const column = x - originX;
+    return penColumns(column) && penRows(z - originZ) && world.get(x, floorY, z) === BLOCK.STONE &&
+      world.get(x, floorY + penRoof[column], z) === BLOCK.WOOD;
+  };
+  return shelteredAt(mob, query, floorY, covered) ? { id: stableId, label } : null;
+}
+
+export function openRegionalAnimalShelter(world, plots, isCurrent) {
+  const shelters = originalRegionalStableShelters.flatMap(policy => {
+    const stable = plots.find(plot => plot.canonicalId === policy.canonicalId && plot.sourceVersion === policy.sourceVersion && plot.turns === policy.turns);
+    if (!stable) return [];
+    const [originX, floorY, originZ] = stable.origin;
+    const columns = new Map(policy.columns.map(([x, z, height]) => [[x + originX, z + originZ].join(','), floorY + height]));
+    const roofId = resolvePack3BuilderAsset(policy.roofAsset, policy.turns).blockId;
+    const covered = (x, z) => {
+      const roofY = columns.get([x, z].join(','));
+      if (roofY === undefined || world.get(x, floorY, z) !== policy.floor) return false;
+      const roof = world.pack3Runtime?.get([x, roofY, z]);
+      return roof?.id === roofId && roof.yaw === policy.turns;
+    };
+    return [{ covered, floorY, id: policy.canonicalId, label: policy.label }];
+  });
+  return shelters.length ? (mob, query) => {
+    if (!isCurrent()) return null;
+    const shelter = shelters.find(({ covered, floorY }) => shelteredAt(mob, query, floorY, covered));
+    return shelter ? { id: shelter.id, label: shelter.label } : null;
+  } : null;
+}
+
+function shelteredAt(mob, query, floorY, covered) {
+  if (!speciesEligibility(mob?.species.id)?.breeding) return false;
   const [x, feet, z] = mob.position;
   const { radius } = mob.species.body;
-  if (Math.abs(feet - floorY - 1) > .025 || !query.grounded(mob.position, mob.species.body)) return null;
+  if (Math.abs(feet - floorY - 1) > .025 || !query.grounded(mob.position, mob.species.body)) return false;
   for (let px = Math.floor(x - radius); px <= Math.floor(x + radius); px++) {
     for (let pz = Math.floor(z - radius); pz <= Math.floor(z + radius); pz++) {
-      const column = px - originX;
-      if (!penColumns(column) || !penRows(pz - originZ) || world.get(px, floorY, pz) !== BLOCK.STONE ||
-          world.get(px, floorY + penRoof[column], pz) !== BLOCK.WOOD) return null;
+      if (!covered(px, pz)) return false;
     }
   }
-  return { id: stableId, label };
+  return true;
 }

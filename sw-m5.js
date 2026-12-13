@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-original-mixed-roof-rc1';
-const ASSET_RELEASE='20261213-civilization-original-mixed-roof-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-regional-grain-and-shelter-rc1';
+const ASSET_RELEASE='20261213-civilization-regional-grain-and-shelter-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -759,6 +759,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/temperate-town-library.mjs",
   "./src/civilization/desert-village-residents.mjs",
   "./src/civilization/ordinary-desert-village.mjs",
+  "./src/civilization/original-grain-barns.mjs",
+  "./src/civilization/original-stable-shelters.mjs",
   "./src/civilization/lodging-policy.mjs",
   "./src/civilization/village-lodging.mjs",
   "./src/civilization/ordinary-desert-production.mjs",

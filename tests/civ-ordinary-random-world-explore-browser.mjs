@@ -32,9 +32,10 @@ const save = async () => {
   await rename(output + '.writing', output);
 };
 const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
-const phase = () => page.locator('#scene').getAttribute('data-ordinary-village-phase');
+const phase = () => page.locator('#scene').getAttribute('data-ordinary-village-phase', { timeout: 480000 });
 const started = performance.now();
 page.on('pageerror', error => report.errors.push(error.message));
+page.on('crash', () => report.errors.push('Browser renderer crashed'));
 page.on('dialog', dialog => dialog.accept());
 
 try {
