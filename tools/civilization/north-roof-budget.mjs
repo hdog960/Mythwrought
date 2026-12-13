@@ -1,25 +1,53 @@
-import { meshPack3PhysicalAsset, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { meshPack3PhysicalAsset, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { CHUNK_SIZE } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
+
+const minFoundationY = 4, maxFoundationY = 22;
+const roofCosts = placements => placements.filter(cell => cell.asset.startsWith('pack3:')).map(cell => ({
+    at: cell.at, vertices: meshPack3PhysicalAsset(cell.asset, cell.orientation === 'none' ? 'north' : cell.orientation).vertexCount,
+}));
+
+function sectionPeak(roof, [x, y, z], stopAt = Infinity) {
+  const buckets = new Map();
+  let peak = 0;
+  for (const { at: [dx, dy, dz], vertices } of roof) {
+    const chunkX = Math.floor((x + dx) / CHUNK_SIZE), chunkZ = Math.floor((z + dz) / CHUNK_SIZE);
+    const key = [chunkX, runtimeSectionForY(y + dy), chunkZ].join(',');
+    const total = (buckets.get(key) ?? 0) + vertices;
+    if (total > stopAt) return total;
+    buckets.set(key, total);
+    peak = Math.max(peak, total);
+  }
+  return peak;
+}
+
+export function chooseNorthRoofOrigin(placements, preferred) {
+  const roof = roofCosts(placements);
+  if (roof.length > PACK3_RUNTIME_LIMIT) return { roofCells: roof.length, count: 0, failure: 'Pack 3 overlay placement limit' };
+  const limit = PACK3_RUNTIME_CHUNK_VERTEX_LIMIT;
+  let count = 1;
+  const preferredPeak = sectionPeak(roof, preferred, limit);
+  if (preferredPeak <= limit) return { roofCells: roof.length, count, origin: preferred, peak: preferredPeak };
+  for (let y = minFoundationY; y <= maxFoundationY; y++) {
+    for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
+      if (x === preferred[0] && y === preferred[1] && z === preferred[2]) continue;
+      count++;
+      const origin = [x, y, z], peak = sectionPeak(roof, origin, limit);
+      if (peak <= limit) return { roofCells: roof.length, count, origin, peak };
+    }
+  }
+  return { roofCells: roof.length, count, failure: 'Pack 3 section limit across bounded roof alignments' };
+}
 
 // Every horizontal alignment repeats after one chunk. Keep the runtime's own
 // section and vertex arithmetic while inspecting the authored north-facing pose.
 export function measureNorthRoofBudget(placements) {
-  const minFoundationY = 4, maxFoundationY = 22;
-  const roof = placements.filter(cell => cell.asset.startsWith('pack3:')).map(cell => ({
-    at: cell.at, vertices: meshPack3PhysicalAsset(cell.asset, cell.orientation === 'none' ? 'north' : cell.orientation).vertexCount,
-  }));
+  const roof = roofCosts(placements);
   const viable = [];
   let smallestPeak = Infinity;
   for (let y = minFoundationY; y <= maxFoundationY; y++) {
     for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
-      const buckets = new Map();
-      for (const { at: [dx, dy, dz], vertices } of roof) {
-        const chunkX = Math.floor((x + dx) / CHUNK_SIZE), chunkZ = Math.floor((z + dz) / CHUNK_SIZE);
-        const key = [chunkX, runtimeSectionForY(y + dy), chunkZ].join(',');
-        buckets.set(key, (buckets.get(key) ?? 0) + vertices);
-      }
-      const peak = Math.max(0, ...buckets.values());
+      const peak = sectionPeak(roof, [x, y, z]);
       smallestPeak = Math.min(smallestPeak, peak);
       if (peak <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) viable.push({ x, y, z, peak });
     }

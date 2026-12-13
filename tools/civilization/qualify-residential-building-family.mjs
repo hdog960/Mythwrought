@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { gzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
@@ -15,6 +15,7 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
+import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { verifyMountedHearthAccess } from './village-plot-replay.mjs';
@@ -25,7 +26,8 @@ const species = ELDERWOOD_WORKERS.find(row => row.id === 'aw:seed-trader').speci
 const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } };
 const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 
-export async function qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory }) {
+export async function qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
+  previous, previousGeometryDirectory }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, { validateBlueprint }] = await Promise.all([
@@ -35,12 +37,36 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
   ]);
   const started = performance.now();
   const evidence = new Map(), producerBlobs = new Map(), results = [];
-  let geometryReads = 0;
+  let geometryReads = 0, reusedNative = 0, transferReads = 0;
   if (geometryDirectory) await mkdir(geometryDirectory);
   for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     const original = sources.get(canonicalId);
     const result = { canonicalId, sourceVersion, biome: inherited.get(canonicalId).biome,
       producer: { path: original.sourcePath, blob: original.sourceBlob } };
+    const previousResult = previous?.get(canonicalId);
+    if (previousResult?.sourceVersion === sourceVersion && previousResult.producer.path === original.sourcePath &&
+        previousResult.producer.blob === original.sourceBlob) {
+      if (previousResult.state === 'native-compatible') {
+        const filename = sourceVersion + '.json.gz';
+        const packed = await readFile(resolve(previousGeometryDirectory, filename)).catch(error => {
+          if (error.code !== 'ENOENT') throw error;
+          return null;
+        });
+        if (packed) {
+          transferReads++;
+          assert.equal(sha(gunzipSync(packed)), sourceVersion);
+          await writeFile(resolve(geometryDirectory, filename), packed, { flag: 'wx' });
+          results.push(previousResult);
+          reusedNative++;
+          continue;
+        }
+      }
+      if (previousResult.state === 'exception' && previousResult.failedCheck === 'native-roof-alignment' && previousResult.roofAlignment?.failure) {
+        results.push(previousResult);
+        reusedNative++;
+        continue;
+      }
+    }
     let check = 'source-provenance';
     try {
       if (!producerBlobs.has(original.sourcePath))
@@ -64,9 +90,19 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
       assert.equal(sha(geometry), sourceVersion);
       assert.equal(blueprint.id, canonicalId);
 
+      check = 'materials-and-entrance';
+      const { overlay, overrides } = nativeHearthOverlay(blueprint, { ...doorSource, auditM1PhysicalSources });
+      let origin;
+      if (testedSite) {
+        origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
+      } else {
+        check = 'native-roof-alignment';
+        result.roofAlignment = chooseNorthRoofOrigin(overlay.staticPlacements, [8, 8, 8]);
+        assert.ok(result.roofAlignment.origin, result.roofAlignment.failure);
+        origin = result.roofAlignment.origin;
+      }
       check = 'authored-structural-contract';
       const turns = testedSite?.turns ?? 0;
-      const origin = testedSite ? [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])] : [8, 8, 8];
       if (!testedSite) validateBlueprint(blueprint);
       const contract = placement ? createPlacementContract(placement) : createHearthFixtureContract(blueprint, {
         sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
@@ -93,8 +129,6 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
         result.structuralBasis = { sourceVersion, foundationContacts: contract.foundations.length,
           exercisedFoundationCells: plan.foundationCells, outsidePortals: plan.entrances.length };
       }
-      check = 'materials-and-entrance';
-      const { overlay, overrides } = nativeHearthOverlay(blueprint, { ...doorSource, auditM1PhysicalSources });
       const positions = housePositions(overlay, plan);
       const includePack3 = overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
       const memory = new Map();
@@ -139,7 +173,7 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
     results.push(result);
   }
   return { evidenceScope: 'Residential source and runtime compatibility on bounded native support',
-    inspected: results.length, geometryReads, distinctOriginalEvidenceFiles: evidence.size,
+    inspected: results.length, geometryReads, reusedNative, transferReads, distinctOriginalEvidenceFiles: evidence.size,
     passed: results.filter(row => row.state === 'native-compatible').length,
     failures: Object.groupBy(results.filter(row => row.state === 'exception').map(row => row.canonicalId),
       id => results.find(row => row.canonicalId === id).failedCheck),

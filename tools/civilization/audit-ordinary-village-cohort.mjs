@@ -24,17 +24,22 @@ import { isCombinedSeedAdmissionRefusal } from '../../src/manual-biomes/profile-
 import { worldSeedFromText } from '../../src/seeds.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, countFlag, ...extra] = process.argv.slice(2);
+const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
 const limit = Number(limitText), cohortStart = Number(cohortStartText);
 const useProduction = populationFlag === '--production';
 const expandHousing = populationFlag === '--housing-expansion';
+const countFlag = flags.find(flag => flag.startsWith('--count='));
+const seedFlag = flags.find(flag => flag.startsWith('--seed='));
+const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=([678])$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || useProduction || expandHousing;
 const packageOnly = populationFlag === '--package-qualification';
 assert.ok(output && ['desert', 'snow'].includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
   (populationFlag === undefined || ((requirePopulation || packageOnly) && biome === 'desert')) &&
-  (countFlag === undefined || useProduction && targetCount > 0) && !extra.length);
+  (countFlag === undefined || useProduction && targetCount > 0) &&
+  (seedFlag === undefined || useProduction && selectedSeed === (selectedSeed | 0)) &&
+  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -133,13 +138,15 @@ const buildingOverlay = production?.buildHearthsDoorSuccessor ??
   (blueprint => buildReviewedHearthOverlay(blueprint, catalog.get(blueprint.id).sourceVersion,
     overlays.get(blueprint.id), buildHearthsDoorSuccessor));
 const offsets = [];
-const regionRadius = targetCount ? 7 : 3;
+const regionRadius = targetCount || selectedSeed !== undefined ? 7 : 3;
 for (let z = -regionRadius; z <= regionRadius; z++) for (let x = -regionRadius; x <= regionRadius; x++) offsets.push([x, z]);
 offsets.sort(([x, z], [a, b]) => Math.hypot(x, z) - Math.hypot(a, b) || z - b || x - a);
 const rows = [], refusedSeeds = [];
 const started = performance.now();
-for (let sequence = cohortStart; sequence < cohortStart + 6 && rows.length < limit; sequence++) {
-  const seed = worldSeedFromText('civilization-production-village-cohort:' + sequence);
+const seeds = selectedSeed === undefined ? Array.from({ length: 6 }, (_, offset) =>
+  worldSeedFromText('civilization-production-village-cohort:' + (cohortStart + offset))) : [selectedSeed];
+for (const seed of seeds) {
+  if (rows.length >= limit) break;
   const bytes = new Map();
   const storage = { get length() { return bytes.size; }, key: index => [...bytes.keys()][index] ?? null,
     getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),

@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
+import { registerHooks } from 'node:module';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -9,6 +10,7 @@ const [builder, output, mode, ...options] = process.argv.slice(2);
 assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential'].includes(mode),
   'Pass the frozen Builder checkout, a new report path and --inventory, --residential or --derived-residential.');
 const began = performance.now();
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const fixturePath = 'docs/building-pool/unified/qualification/fixture-placement-candidates.json';
 const fixtureBytes = await readFile(resolve(builder, fixturePath));
@@ -45,7 +47,7 @@ for (const entry of originals) {
   familyGroups.set(familyKey, family);
 }
 const report = { builderHead, builderTree, originalFixtureBlob: git('rev-parse', builderHead + ':' + fixturePath),
-  originalFixtureSha256: createHash('sha256').update(fixtureBytes).digest('hex'), originalVersions: members.length,
+  originalFixtureSha256: sha(fixtureBytes), originalVersions: members.length,
   originalBuildingTypes: new Set(members.map(row => row.category)).size, producerGroups: producerGroups.size,
   compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size };
 if (mode === '--inventory') {
@@ -53,16 +55,40 @@ if (mode === '--inventory') {
   Object.assign(report, { geometryReads: 0, milliseconds: Math.round(performance.now() - began),
     groups: [...familyGroups.values()], members });
 } else {
-  const { qualifyResidentialBatch } = await import('./qualify-residential-building-family.mjs');
-  const [start = '0', limit = '24'] = options;
-  assert.ok(options.length <= 2 && /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
+  const reuse = options.find(option => option.startsWith('--reuse='))?.slice('--reuse='.length);
+  const ranges = options.filter(option => !option.startsWith('--reuse='));
+  const [start = '0', limit = '24'] = ranges;
+  assert.ok(options.length === ranges.length + Number(Boolean(reuse)) && ranges.length <= 2 &&
+    /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
   const houses = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
     fixtures.filter(row => inherited.get(row.canonicalId)?.category === 'house');
   const batch = houses.slice(Number(start), Number(start) + Number(limit));
   assert.ok(batch.length > 0);
-  Object.assign(report, await qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch,
-    geometryDirectory: output + '.geometry' }));
+  const root = new URL('../../', import.meta.url).href;
+  const modules = new Set([import.meta.url]);
+  const hook = registerHooks({ load(url, context, next) {
+    if (url.startsWith(root)) modules.add(url);
+    return next(url, context);
+  } });
+  try {
+    const { qualifyResidentialBatch } = await import('./qualify-residential-building-family.mjs');
+    const capture = async () => {
+      const names = [...modules].sort();
+      const files = await Promise.all(names.map(async name => [name.slice(root.length), sha(await readFile(new URL(name)))]));
+      return { files, digest: sha(JSON.stringify(files)) };
+    };
+    const dependencies = await capture();
+    const reusable = reuse ? JSON.parse(await readFile(reuse)) : null;
+    const previous = reusable?.scopeMode === mode && reusable.builderTree === builderTree &&
+      reusable.originalFixtureSha256 === report.originalFixtureSha256 && reusable.dependencies?.digest === dependencies.digest ?
+      new Map(reusable.results.map(row => [row.canonicalId, row])) : null;
+    Object.assign(report, await qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch,
+      geometryDirectory: output + '.geometry', previous, previousGeometryDirectory: reuse && reuse + '.geometry' }));
+    report.dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
+    report.scopeMode = mode;
+  } finally { hook.deregister(); }
 }
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ mode, originalVersions: report.originalVersions, originalBuildingTypes: report.originalBuildingTypes,
-  geometryReads: report.geometryReads, passed: report.passed, milliseconds: report.milliseconds }));
+  geometryReads: report.geometryReads, reusedNative: report.reusedNative, transferReads: report.transferReads, passed: report.passed,
+  milliseconds: report.milliseconds }));
