@@ -22,6 +22,13 @@ const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
 const continuousDungeonWalk=Boolean(deeperPath)&&process.argv.includes('--continuous-dungeon-walk');
 const defendOriginalEastPassage=process.argv.includes('--defend-original-e75');
 if(defendOriginalEastPassage)assert.ok(continuousDungeonWalk,'Use the original third hatch fixture and continuous dungeon walking');
+const e75ApproachPath=process.env.ALPHA_WA_E75_ROOM_APPROACH;
+const e75Room=e75ApproachPath?JSON.parse(await readFile(e75ApproachPath,'utf8')):null;
+if(e75Room){
+  assert.ok(defendOriginalEastPassage&&e75Room.terrainExact&&e75Room.qualified?.witness.visible);
+  assert.deepEqual([e75Room.seed,e75Room.generator],[seed,generator]);
+  assert.ok(e75Room.qualified.witness.range<2.3&&e75Room.qualified.forward.ok&&e75Room.qualified.back.ok);
+}
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
@@ -388,15 +395,34 @@ async function walkOriginalFirstHatch(){
           return {pose,actor:[x,y,z],actorHealth,health,distance};
         },{id,feet:route[stance][1]},timeout)).jsonValue();
         let firstWitness, lastStance=stance;
+        let enteredRoomRoute=null;
         try{
-          firstWitness=await aimInReach(12000);
+          firstWitness=await aimInReach(e75Room?350:12000);
         }catch(error){
           if(error.name!=='TimeoutError')throw error;
           defense.outOfReach=await guard();
           lastStance=stance+3;
           report.stage='advance to the original e75 center approach';
           approach.push(...await walkGroundedCourse(route.slice(stance,lastStance+1),{boundedLegs:true}));
-          firstWitness=await aimInReach(15000);
+          try{
+            firstWitness=await aimInReach(e75Room?350:15000);
+          }catch(centerError){
+            if(!e75Room||centerError.name!=='TimeoutError')throw centerError;
+            const original=e75Room.qualified.route;
+            assert.deepEqual(original[0],route[lastStance]);
+            report.stage='walk the original grounded r2.6 room approach';
+            defense.roomApproach={before:await guard(),walked:[]};
+            for(let index=1;index<original.length;index++){
+              enteredRoomRoute=original.slice(0,index+1);
+              defense.roomApproach.walked.push(...await walkGroundedCourse(original.slice(index-1,index+1),{boundedLegs:true}));
+              try{
+                firstWitness=await aimInReach(index+1===original.length?10000:350);
+                break;
+              }catch(roomError){
+                if(roomError.name!=='TimeoutError'||index+1===original.length)throw roomError;
+              }
+            }
+          }
         }
         report.stage='fight the original Hollow Beast on e75 with stock Mine';
         for(const remaining of [66,58,50,42,34,26,18,10,2,0]){
@@ -417,6 +443,10 @@ async function walkOriginalFirstHatch(){
           [DUNGEON_DEFEAT_SOURCE,id,'dungeon-defeat',[id]]);
         Object.assign(defense,{receipt,defeat,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)});
         await saveDungeonProgress(to+':hollow-beast',current);
+        if(enteredRoomRoute){
+          report.stage='walk from the original r2.6 strike position back to e75';
+          defense.roomApproach.returned=await walkGroundedCourse(enteredRoomRoute.toReversed(),{boundedLegs:true});
+        }
         report.stage='finish the original e75 passage in Survival';
         walked=[...approach,...await walkGroundedCourse(route.slice(lastStance),{boundedLegs:true})];
       }else walked=await walkGroundedCourse(route,{boundedLegs:true});
