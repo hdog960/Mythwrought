@@ -2507,8 +2507,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   async function mountStockCityInventory(city){
     try{
       const {mountPrivateInventory}=await import('./civilization/private-inventory-view.mjs');
-      if(stockTradeVenue()!==city)return;
+      if(stockTradeVenue()!==city||stockCityInventory)return;
       const host=city.commerce;
+      if(!host)return;
       const paidUnits=receipt=>JSON.parse(receipt.outcome).units;
       const recovered=city.production?.funded??[];
       if(recovered.length)message('Paid '+recovered.reduce((total,receipt)=>total+paidUnits(receipt),0)+' '+host.currencyLabel+
@@ -2524,7 +2525,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(payout.ok)return 'Paid '+paidUnits(payout.receipt)+' '+host.currencyLabel+'.';
           return payout.state==='treasury-exhausted'?'The production treasury is empty.':'Payment pending.';
         }catch{return false;}
-      },null,{recipes:host.craftRecipe?[host.craftRecipe]:[],purse:{read:host.readWallet,label:host.currencyLabel}});
+      },null,{recipes:host.craftRecipe?[host.craftRecipe]:[],
+        purse:{read:()=>city.commerce?.readWallet(),label:host.currencyLabel}});
     }catch{if(stockTradeVenue()===city)message('City inventory unavailable.');}
   }
   if(!developmentHost){
@@ -2552,7 +2554,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           import('./age-of-discovery/commerce-interface.mjs'),city.openCommerce()
         ]);
         if(!host||!(previous?await host.refresh():host.isAvailable())||stockTradeVenue()!==city)return;
-        if(!previous)void mountStockCityInventory(city);
+        if(!stockCityInventory)void mountStockCityInventory(city);
         stockCommercePanel=mountCommercePanel(stockCommerceDialog,{...host,onClose:closeStockCommerce});
         stockCommerceDialog.setAttribute('aria-label','Trade at '+(city.commerceLabel??'Saffroncup'));
         stockCommerceDialog.showModal();

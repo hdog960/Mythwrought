@@ -3,6 +3,7 @@ import { createRequire } from 'node:module';
 import { writeFile } from 'node:fs/promises';
 import { originalCinnabarMarketCourse } from '../src/civilization/cinnabar-citizen.mjs';
 import { combinedVillagePlacementScope } from '../src/civilization/service-placement.mjs';
+import { readRedwashWorkday } from '../src/civilization/redwash-citizen.mjs';
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -10,7 +11,10 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 const east=process.argv.includes('--east');
 const supplyOnly=process.argv.includes('--supply-only');
 const verifySupply=supplyOnly||process.argv.includes('--supply');
+const twoMerchants=process.argv.includes('--two-merchants');
+const skipQuest=supplyOnly||twoMerchants;
 assert.equal(east,true);
+assert.ok(!twoMerchants||!verifySupply,'Choose the two-merchant or full supply-cycle replay');
 const {tavernWorkday}=await import('../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs');
 const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
   await import('../assets/civilization/negative1247-v55-western-desert-town/review.mjs');
@@ -121,7 +125,7 @@ try{
   assert.equal(await settled(otherScope),null);
   console.log('The stock owner commissioned '+review.selection.length+' original Desert buildings offline');
 
-  if(!supplyOnly){
+  if(!skipQuest){
     report.stage='accept the original Cinnabar quest and walk to the market';
     await visit(route[1]);
     assert.equal(await page.getByRole('button',{name:quest,exact:true}).isVisible(),false);
@@ -144,7 +148,7 @@ try{
     await page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).tap();
   }
   const run=await readQuest();
-  if(!supplyOnly){
+  if(!skipQuest){
     report.questReceipts=JSON.parse(run).receipts;
     assert.deepEqual(report.questReceipts.map(row=>row.claim),[questId,marketId,questId+':complete']);
     console.log('The original Eastern Cinnabar quest recorded three receipts');
@@ -172,7 +176,7 @@ try{
     return day?.citizen?.intent==='staff-tavern-ledger'&&day.citizen.actor?.grounded&&
       (!restored||day.citizen.restored)&&Boolean(day.access)===access?day:null;
   },{access,restored},timeout).then(handle=>handle.jsonValue());
-  if(supplyOnly){
+  if(skipQuest){
     await standAt(observer);
     await staff(true);
   }else{
@@ -198,9 +202,11 @@ try{
   console.log('The original publican staffed the grounded ledger');
 
   report.stage='trade with the staffed Eastern Saffroncup through the stock Adventure panel';
-  const panel=page.getByRole('dialog',{name:'Trade at Saffroncup',exact:true});
+  const panelFor=venue=>page.getByRole('dialog',{name:'Trade at '+venue,exact:true});
+  const panel=panelFor('Saffroncup');
   const twig='artifice:material:dry-twig';
-  async function trade(name,price){
+  async function trade(name,price,venue='Saffroncup'){
+    const panel=panelFor(venue);
     await tradeButton.tap({timeout:90000});
     await panel.waitFor({state:'visible',timeout:90000});
     await panel.locator('article').filter({hasText:name}).getByRole('button',{name:'Review offer',exact:true}).tap({timeout:90000});
@@ -218,21 +224,73 @@ try{
   assert.equal(firstState.merchantOffer.terms.placementVersion,tavernWorkday.tavern.sourceVersion);
   assert.equal(firstState.merchantOffer.terms.merchantId,tavernWorkday.tavern.canonicalId);
   assert.deepEqual(first.receipts.slice(0,2),beforeTrade.receipts);
-  const second=await trade('Buy Dry Twig',120);
+  let redwash;
+  if(twoMerchants){
+    report.stage='walk from the original adjacent tile into the staffed Redwash counter';
+    redwash=readRedwashWorkday(town.placement,{worldId:'world:'+review.scope.seed,profileId:review.scope.generator});
+    assert.ok(redwash);
+    const [x,feet,z]=redwash.placement.point;
+    const next=[x+.5,feet,z+.5];
+    await standAt([x+1.5,feet,z+.5]);
+    assert.equal(await page.evaluate(()=>window.__mythwroughtTest.stockRedwashCounter()),null);
+    await tradeButton.waitFor({state:'hidden'});
+    await page.evaluate(()=>window.__mythwroughtTest.setOrientation(-Math.PI/2,0));
+    await page.keyboard.down('w');
+    try {
+      await wait(([x,feet,z])=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        return p.onGround&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.25;
+      },next,15000);
+    } finally { await page.keyboard.up('w'); }
+    const redwashObserver=await wait(point=>{
+      const game=window.__mythwroughtTest,counter=game.stockRedwashCounter(),merchant=game.stockRedwashMerchant();
+      return counter?.point?.every((value,index)=>value===point[index])&&merchant?.actor?.grounded?
+        {counter,merchant,pose:game.m5ObservedPose()}:null;
+    },redwash.placement.point,120000).then(handle=>handle.jsonValue());
+    assert.equal(redwashObserver.merchant.id,redwash.id);
+    assert.equal(redwashObserver.merchant.intent,'staff-counter');
+    report.redwash={observed:redwashObserver,neighborRefused:true,stockInputApproach:true};
+    report.stage='buy from the original staffed Redwash merchant through the same panel';
+  }
+  const second=await trade('Buy Dry Twig',120,twoMerchants?'Redwash':'Saffroncup');
   assert.equal(JSON.parse(second.state).inventory.stock[twig],2);
+  if(twoMerchants){
+    const state=JSON.parse(second.state);
+    const [shop]=state.additionalMerchants;
+    assert.deepEqual(state.merchantAccount,{...firstState.merchantAccount,wallet:760});
+    assert.equal(shop.binding.terms.merchantId,redwash.placement.service);
+    assert.equal(shop.binding.terms.placementVersion,redwash.placement.sourceVersion);
+    assert.deepEqual(shop.account,{funds:1120,stock:7,revision:1});
+    assert.deepEqual(second.receipts.slice(0,first.revision),first.receipts);
+    report.stage='return to the original Saffroncup counter for the cross-venue sale';
+    await standAt(observer);
+    await staff(true);
+  }
   const finalTrade=await trade('Sell Dry Twig',80);
   const finalState=JSON.parse(finalTrade.state);
   assert.equal(finalState.inventory.stock[twig],1);
-  assert.deepEqual(finalState.merchantAccount,{wallet:840,funds:1160,stock:7,revision:3});
+  const primary=twoMerchants?{wallet:840,funds:1040,stock:8,revision:2}:{wallet:840,funds:1160,stock:7,revision:3};
+  assert.deepEqual(finalState.merchantAccount,primary);
+  if(twoMerchants)assert.deepEqual(finalState.additionalMerchants,JSON.parse(second.state).additionalMerchants);
   assert.deepEqual(finalTrade.receipts.slice(0,second.revision),second.receipts);
   const tradeReceipts=finalTrade.receipts.filter(({request})=>request.source==='civ:commerce:action');
   assert.equal(tradeReceipts.length,3);
+  if(twoMerchants)assert.deepEqual(tradeReceipts.map(({outcome})=>JSON.parse(outcome).merchantId),
+    [tavernWorkday.tavern.canonicalId,redwash.placement.service,tavernWorkday.tavern.canonicalId]);
   const exactTrade=await readCommerce();
-  console.log('Stock Eastern Saffroncup completed two purchases and one sale');
+  console.log(twoMerchants?'Stock Saffroncup and Redwash settled all three original trades':
+    'Stock Eastern Saffroncup completed two purchases and one sale');
   const key=V8_STORAGE_PREFIX+'mythwrought-civ-'+tavernWorkday.residentId+':saffroncup-ledger-workday-v1:'+review.scope.seed;
   const readLedger=()=>page.evaluate(key=>localStorage.getItem(key),key);
   await menu();
   if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
+  if(twoMerchants){
+    const purse=page.locator('#advancedMenu #civInventoryPurse');
+    await purse.filter({hasText:/^Purse: 840 coins$/}).waitFor({state:'visible'});
+    assert.equal(await purse.count(),1);
+    assert.equal(await purse.textContent(),'Purse: 840 coins');
+    report.redwash.sharedPursePanel=true;
+  }
   await page.locator('#save').tap({timeout:90000});
   await page.getByText('World edits verified and saved',{exact:true}).waitFor({timeout:90000});
   const cursor=await readLedger();
@@ -247,6 +305,13 @@ try{
   assert.equal(await settled(otherScope),null);
   assert.equal(await readLedger(),cursor);
   assert.equal(await readCommerce(),exactTrade);
+  if(twoMerchants){
+    const purse=page.locator('#advancedMenu #civInventoryPurse');
+    await wait(()=>document.querySelectorAll('#advancedMenu #civInventoryPurse').length===1 &&
+      document.querySelector('#advancedMenu #civInventoryPurse').textContent==='Purse: 840 coins');
+    assert.equal(await purse.count(),1);
+    report.redwash.exactColdSharedPursePanel=true;
+  }
   await standAt(observer);
   report.restoredPublican=await staff(true,true);
   assert.equal(report.restoredPublican.citizen.id,tavernWorkday.residentId);
@@ -255,6 +320,7 @@ try{
   report.exactColdWorkday=true;
   report.commerce={terms:finalState.merchantOffer.terms,account:finalState.merchantAccount,
     inventory:finalState.inventory.stock,tradeReceipts,exactColdCommerce:true};
+  if(twoMerchants)report.commerce.additionalMerchants=finalState.additionalMerchants;
   console.log('The original workday and three trades recovered byte for byte offline');
   if(verifySupply){
     report.stage='wait for an original return home and reopen the staffed tavern';
@@ -302,7 +368,7 @@ try{
     assert.deepEqual(await registered(),identities);
     report.commerce.supply={completed,receipt,account:after.merchantAccount,exactColdSupply:true};
   }
-  if(!supplyOnly){
+  if(!skipQuest){
     await page.locator('#miniMapButton').tap();
     for(const [id,label] of [[arrivalId,'Cinnabar Town'],[marketId,'Cinnabar Split Yard Exchange']]){
       assert.equal(await page.locator('#navLandmarkList option[value="'+id+'"]').textContent({timeout:15000}),label);
@@ -316,14 +382,16 @@ try{
   report.browserAppliedNativeCohort=true;
   report.exactColdOrdinarySave=true;
   report.pass=true;
-  console.log(supplyOnly?'Recovered the Eastern town, trades and replenishment offline':
+  console.log(twoMerchants?'Recovered both original Eastern merchant accounts and the shared purse offline':
+    supplyOnly?'Recovered the Eastern town, trades and replenishment offline':
     'Walked the original Desert Cinnabar route and recovered the completed Adventure quest offline');
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,
     notice:document.querySelector('#notice')?.textContent,
     pose:window.__mythwroughtTest?.m5ObservedPose(),worker:window.__mythwroughtTest?.stockCinnabarWorker?.(),
-    residential:window.__mythwroughtTest?.stockEasternDesertTownResidents?.().length,publican:window.__mythwroughtTest?.stockEasternTownPublican?.()})).catch(()=>null);
+    residential:window.__mythwroughtTest?.stockEasternDesertTownResidents?.().length,publican:window.__mythwroughtTest?.stockEasternTownPublican?.(),
+    redwash:window.__mythwroughtTest?.stockRedwashMerchant?.(),redwashAccess:window.__mythwroughtTest?.stockRedwashCounter?.()})).catch(()=>null);
   throw error;
 }finally{
   await writeFile(process.env.MW_TOWN_REPORT??'civ-reviewed-v55-western-desert-town-browser.json',JSON.stringify(report,null,2)+'\n');

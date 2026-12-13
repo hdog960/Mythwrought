@@ -6,7 +6,7 @@ import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
 
 // The original Dry Twig is the provision house's first stock item. The quote
 // uses the established AD5 denomination and spread from the stocked city.
-const redwashTerms = Object.freeze({
+export const redwashTerms = Object.freeze({
   itemId: 'artifice:material:dry-twig',
   currencyRef: 'adventure:coin',
   currencyLabel: 'coins',

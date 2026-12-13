@@ -1,6 +1,7 @@
 import { adoptSharedMerchantOffer, openSharedMerchantCommerce } from '../age-of-integration/private-roster-adoption.mjs';
 
 export async function openStockSettlementCommerce(host, { label, terms, placementReference }) {
+  host = { ...host, merchantId: terms.merchantId };
   let commerce = await openSharedMerchantCommerce(host);
   if (!host.isCurrent()) return null;
   let admission = null;

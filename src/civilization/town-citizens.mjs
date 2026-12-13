@@ -96,20 +96,31 @@ async function openGeneratedTownServices(ports, world, generator) {
   ]);
   const residents = [...(housing?.citizens ?? []), ...(school?.citizens ?? [])];
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
-  const commerce = world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR && desert?.readStaffedCounter
+  const redwash = (world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR || easternTown) &&
+    desert?.readStaffedCounter
     ? await import('./redwash-stock-commerce.mjs').then(({ openRedwashStockCommerce }) =>
       openRedwashStockCommerce({ ...currentPorts, readCounter: () => ports.canTrade?.() === true
         ? desert.readStaffedCounter(ports.readCitizen) : null,
-        readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : housing?.commerce;
+        readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
   if (!currentPorts.isCurrent()) return null;
+  const venues = [housing?.commerce, redwash].filter(Boolean);
+  const availableVenue = () => venues.find(venue => venue.isTradeAvailable());
+  let lastVenue;
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
     readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
     readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
     easternTownGuard: easternTown ? housing?.citizens.find(citizen => citizen.watchHostiles) : undefined,
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
-    get commerce() { return commerce?.commerce; },
-    openCommerce: commerce?.openCommerce, isTradeAvailable: commerce?.isTradeAvailable, commerceLabel: commerce?.label };
+    get commerce() { return (availableVenue() ?? lastVenue ?? venues.find(venue => venue.commerce))?.commerce; },
+    get commerceLabel() { return (lastVenue ?? availableVenue())?.label; },
+    isTradeAvailable: () => Boolean(availableVenue()),
+    openCommerce: venues.length ? () => {
+      const venue = availableVenue();
+      if (!venue) return null;
+      lastVenue = venue;
+      return venue.openCommerce();
+    } : undefined };
 }
 
 const proceduralSnowSites = new Map([[27193, 'civ:surface-v1:27193:-8:-5'], [38612, 'civ:surface-v1:38612:-4:2']]);

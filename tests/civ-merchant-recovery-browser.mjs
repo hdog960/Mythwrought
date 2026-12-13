@@ -7,31 +7,46 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import { resolve, sep } from 'node:path';
+import { gunzipSync } from 'node:zlib';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const source = resolve(import.meta.dirname, '..', 'src');
+const root = resolve(import.meta.dirname, '..');
+const source = resolve(root, 'src');
+const repositoryModules = ['/assets/', '/mob-preview/'];
 const fixture = process.argv[2];
 const sharedLedger = process.argv[3] === '--shared-ledger';
 const sharedPanel = process.argv[3] === '--shared-panel';
 const sharedSettlement = process.argv[3] === '--shared-settlement';
 const sharedFunding = process.argv[3] === '--shared-funding';
+const sharedTownMerchants = process.argv[3] === '--shared-town-merchants';
 let sharedOffer;
 if (fixture) {
-  const { placement } = JSON.parse(await readFile(fixture, 'utf8'));
+  const bytes = await readFile(fixture);
+  const { placement } = JSON.parse(fixture.endsWith('.gz') ? gunzipSync(bytes) : bytes);
   const placementScope = villagePlacementStageScope(placement);
   const { stage } = openVillagePlacementStage(placement, placementScope);
   const original = stage.plots.find(plot => plot.canonicalId === 'r1:tavern:desert:medium:001');
   assert.ok(original, 'The exact recorded Saffroncup placement must be present');
   const reference = villagePlacementReceiptReference(placementScope, createHash('sha256').update(placement).digest('hex'), 'placement');
   sharedOffer = { placementScope, scope: combinedVillagePlacementScope(placementScope), original,
+    redwash: stage.plots.find(plot => plot.canonicalId === 'r2:butcher:desert:small:01'),
     reference, outcome: villageCohortPlacementOutcome(reference, placement) };
+}
+if (sharedTownMerchants) {
+  const { review } = await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs');
+  assert.ok(sharedOffer?.redwash);
+  assert.deepEqual(sharedOffer.placementScope, review.scope);
+  assert.equal(JSON.parse(sharedOffer.reference).digest, review.placementSha256);
 }
 const server = createServer(async (request, response) => {
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
     if (pathname === '/') return response.writeHead(200, { 'Content-Type': 'text/html' }).end('<title>Merchant recovery</title>');
-    const file = resolve(source, decodeURIComponent(pathname.slice(1)));
-    if (!file.startsWith(source + sep) || !file.endsWith('.mjs')) return response.writeHead(404).end();
+    const prefix = repositoryModules.find(entry => pathname.startsWith(entry));
+    const directory = prefix ? resolve(root, prefix.slice(1, -1)) : source;
+    const relative = pathname.slice(prefix?.length ?? 1);
+    const file = resolve(directory, decodeURIComponent(relative));
+    if (!file.startsWith(directory + sep) || !file.endsWith('.mjs')) return response.writeHead(404).end();
     const bytes = await readFile(file);
     return response.writeHead(200, { 'Content-Type': 'text/javascript' }).end(bytes);
   } catch {
@@ -45,8 +60,104 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
   const context = await browser.newContext();
   const url = 'http://127.0.0.1:' + server.address().port;
+  async function rehearseTownMerchants(testContext, write, reverseOrder) {
+    const page = await testContext.newPage();
+    await page.goto(url);
+    try {
+      return await page.evaluate(async ({ write, fixture, reverseOrder }) => {
+        const require = (condition, message) => { if (!condition) throw Error(message); };
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
+        const { adoptSharedMerchantOffer, openSharedMerchantCommerce, quoteSharedMerchantOffer, settleSharedMerchantOffer,
+          recoverSharedMerchantOffer, readPrivateCreatureRoster, validPrivateCivilizationState } =
+          await import('/age-of-integration/private-roster-adoption.mjs');
+        const { saffroncupStockTerms } = await import('/civilization/saffroncup-stock-terms.mjs');
+        const { redwashTerms } = await import('/civilization/redwash-stock-commerce.mjs');
+        const { merchantRestockQuantity } = await import('/age-of-discovery/commerce-settlement.mjs');
+        const { scope, placementScope, reference, outcome } = fixture;
+        const actorId = 'civ-builder', seed = placementScope.seed, isCurrent = () => true;
+        const readContext = () => ({ ...scope, actorId, mode: 'survival', active: true, writable: true });
+        const validateState = raw => raw === '{}' || validPrivateCivilizationState(raw);
+        const base = { indexedDB, scope, seed, isCurrent, placementReference: reference };
+        const venue = (plot, original) => {
+          const merchantId = plot.canonicalId, placementVersion = plot.sourceVersion;
+          return { ...base, merchantId, terms: { ...original, merchantId, placementVersion },
+            readCounter: () => ({ canonicalId: merchantId, sourceVersion: placementVersion, sourceRevision: 1 }),
+            readSupplyCycle: () => 1 };
+        };
+        const saffron = venue(fixture.original, saffroncupStockTerms), redwash = venue(fixture.redwash, redwashTerms);
+        const [firstHost, secondHost] = reverseOrder ? [redwash, saffron] : [saffron, redwash];
+        const open = plan => openGameplayTransactions({ indexedDB, scope, readContext, validateState,
+          initialState: '{}', canInitialize: () => write, plan });
+        const quote = (host, side = 'buy', quantity = 1) => quoteSharedMerchantOffer({ ...host, side, quantity });
+        async function snapshot() {
+          const owner = await open(() => null);
+          try { return JSON.parse((await owner.snapshot()).raw); } finally { owner.close(); }
+        }
+        async function census() {
+          const [one, two] = await Promise.all([readPrivateCreatureRoster(firstHost), readPrivateCreatureRoster(secondHost)]);
+          require(one.ok && two.ok, 'The two original offers could not be replayed: '+JSON.stringify([one.state,two.state]));
+          require(same(one.inventory, two.inventory), 'The counters do not share the original inventory');
+          const { receipts, state } = await snapshot();
+          return { one: one.merchantAccount, two: two.merchantAccount, inventory: one.inventory, receipts, state };
+        }
+        if (write) {
+          const owner = await open(request => request.evidence === reference ? { claim: placementScope.site,
+            state: JSON.stringify({ settlement: placementScope.site }), outcome } : null);
+          try {
+            require((await owner.initialize()).ok, 'The native town profile did not initialize');
+            require((await owner.commit({ actorId, source: 'civ:placement', sourceRevision: '0',
+              attemptId: placementScope.site, expectedRevision: 0, evidence: reference })).ok, 'Original town placement refused');
+          } finally { owner.close(); }
+          require((await adoptSharedMerchantOffer(firstHost)).ok, 'First original offer refused');
+          const oldTrade = await quote(firstHost, 'buy', 2);
+          require(oldTrade.ok && (await settleSharedMerchantOffer({ ...firstHost, quote: oldTrade })).ok, 'Original one-merchant trade refused');
+          const legacy = await snapshot();
+          require((await adoptSharedMerchantOffer({ ...secondHost, readCounter: () => null })).state === 'merchant-unavailable',
+            'The unstaffed second counter could register');
+          require((await adoptSharedMerchantOffer(secondHost)).ok, 'Second original offer refused');
+          const [old, fresh] = await Promise.all([quote(firstHost), quote(secondHost)]);
+          require(old.ok && fresh.ok && old.aggregateRevision === fresh.aggregateRevision, 'Unpaired quote controls');
+          require((await settleSharedMerchantOffer({ ...secondHost, quote: fresh })).ok, 'Secondary trade refused');
+          const beforeDenial = await snapshot();
+          require((await settleSharedMerchantOffer({ ...firstHost, quote: old })).state === 'stale-merchant-quote',
+            'Cross-counter stale quote settled');
+          require(same(await snapshot(), beforeDenial), 'Stale quote wrote an aggregate or reservation');
+          const recovered = await recoverSharedMerchantOffer({ ...firstHost, quote: oldTrade });
+          require(recovered.verified && recovered.status === 'committed' && same(recovered.receipt, legacy.receipts[3]),
+            'The original pre-extension trade receipt did not recover');
+          require(same(beforeDenial.receipts.slice(0, legacy.receipts.length), legacy.receipts), 'Earlier receipt bytes changed');
+          const sale = await quote(firstHost, 'sell');
+          require(sale.ok && (await settleSharedMerchantOffer({ ...firstHost, quote: sale })).ok, 'Cross-counter sale refused');
+          const beforeSupply = await census();
+          require(beforeSupply.one.wallet === beforeSupply.two.wallet && beforeSupply.one.wallet ===
+            firstHost.terms.playerFunds-oldTrade.totalUnits-fresh.totalUnits+sale.totalUnits, 'The second offer changed the original purse');
+          require(beforeSupply.one.funds === firstHost.terms.merchantFunds + oldTrade.totalUnits - sale.totalUnits &&
+            beforeSupply.two.funds === secondHost.terms.merchantFunds + fresh.totalUnits &&
+            beforeSupply.one.stock === firstHost.terms.stock - 1 && beforeSupply.two.stock === secondHost.terms.stock - 1 &&
+            beforeSupply.inventory.stock['artifice:material:dry-twig'] === 2, 'One operation changed the other merchant’s stock or funds');
+          const [primary, secondary] = await Promise.all([openSharedMerchantCommerce(firstHost), openSharedMerchantCommerce(secondHost)]);
+          require(primary && secondary && await primary.refresh() && await secondary.refresh(), 'A staffed original supply cycle refused');
+          const supplied = await census();
+          require(supplied.one.stock === beforeSupply.one.stock + merchantRestockQuantity(firstHost.terms, beforeSupply.one.stock) &&
+            supplied.two.stock === beforeSupply.two.stock + merchantRestockQuantity(secondHost.terms, beforeSupply.two.stock) &&
+            supplied.one.lastSupplyCycle === 1 && supplied.two.lastSupplyCycle === 1, 'Same numbered supply cycles collided');
+          require(supplied.receipts.at(-2).claim === 'supply:1:restock' &&
+            supplied.receipts.at(-1).claim === 'supply:' + secondHost.merchantId + ':1:restock', 'Source supply receipt identities changed');
+          await primary.refresh();
+          await secondary.refresh();
+          require(same(await census(), supplied), 'Reopening a completed supply cycle credited stock again');
+        }
+        return census();
+      }, { write, fixture: sharedOffer, reverseOrder });
+    } finally { await page.close(); }
+  }
+
   async function rehearse(phase) {
     const page = await context.newPage();
+    page.on('response', response => {
+      if (response.status() >= 400) console.error(response.status(), new URL(response.url()).pathname);
+    });
     await page.goto(url);
     try {
       return await page.evaluate(async ({ phase, sharedOffer, sharedLedger, sharedSettlement, sharedPanel, sharedFunding }) => {
@@ -385,9 +496,23 @@ try {
     } finally { await page.close(); }
   }
 
-  const initial = await rehearse('write');
-  const cold = await rehearse('cold');
-  if (sharedOffer) {
+  if (sharedTownMerchants) {
+    const orders = [];
+    for (const reverseOrder of [false, true]) {
+      const testContext = reverseOrder ? await browser.newContext() : context;
+      const initial = await rehearseTownMerchants(testContext, true, reverseOrder);
+      const cold = await rehearseTownMerchants(testContext, false, reverseOrder);
+      assert.deepEqual(cold, initial);
+      orders.push({ first: reverseOrder ? 'Redwash' : 'Saffroncup', ...cold });
+      await testContext.close();
+    }
+    console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
+      exactColdState: true, preservedLegacyTrade: true, exactSameCycleSupplyReceipts: true,
+      crossCounterStaleQuoteRefused: true, noExtraPurse: true, orders }, null, 2));
+  } else {
+    const initial = await rehearse('write');
+    const cold = await rehearse('cold');
+    if (sharedOffer) {
     assert.deepEqual(cold, initial);
     console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
       exactOfferReceipt: true, offerRevision: cold.revision, canonicalQuoteVerified: true,
@@ -402,12 +527,13 @@ try {
       ...(sharedFunding ? { originalHandcraftOwner: true, alteredCraftRefused: true, exactFundingReplay: true,
         exhaustedTreasuryRefused: true, fundingUnits: 50, coldWallet: 570, coldMerchantFunds: 1480,
         coldStock: 4, coldTreasury: 0, coldCraftedSlats: 2 } : {}) }, null, 2));
-  } else {
+    } else {
     assert.deepEqual(cold.state, initial);
     console.log(JSON.stringify({ chromium: browser.version(), exactColdState: true, changedBalancesRefused: cold.rejectedChanges,
     foreignReservationRefused: cold.foreignReservationRefused, coldCancellationPreservedBalances: cold.coldCancellationPreservedBalances,
     wallet: cold.state.economy.wallet, merchantFunds: cold.state.economy.funds, stock: cold.state.economy.stock,
     treasury: cold.state.economy.treasury, inventoryItems: cold.state.inventory.stock['artifice:material:dry-twig'] }, null, 2));
+    }
   }
 } finally {
   await browser?.close();
