@@ -11,12 +11,14 @@ import { BLOCK, collides } from '../../src/voxel.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, output, startText = '0', limitText = '20', roleFlag, ...exceptionFlags] = process.argv.slice(2);
+const [builder, output, startText = '0', limitText = '20', roleFlag, ...flags] = process.argv.slice(2);
 const start = Number(startText), limit = Number(limitText);
 const role = roleFlag?.match(/^--workday=([a-z-]+)$/)?.[1];
-const exceptionPaths = exceptionFlags.map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
+const derived = flags.includes('--derived');
+const exceptionPaths = flags.filter(flag => flag !== '--derived').map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
 assert.ok(builder && output && Number.isSafeInteger(start) && start >= 0 && Number.isSafeInteger(limit) && limit > 0 &&
-  limit <= 24 && (!roleFlag || authoredServiceWorkdayCategories.includes(role)) && exceptionPaths.every(Boolean) && (!exceptionPaths.length || role));
+  limit <= 24 && (!roleFlag || authoredServiceWorkdayCategories.includes(role)) && exceptionPaths.every(Boolean) &&
+  (exceptionPaths.length === flags.length - Number(derived)) && (!(derived || exceptionPaths.length) || role) && !(derived && exceptionPaths.length));
 const sha = value => createHash('sha256').update(value).digest('hex');
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const originalIndex = await readFile(resolve(builder, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
@@ -27,13 +29,17 @@ for (const path of exceptionPaths) {
     [builderHead, builderTree, role, sha(originalIndex)]);
   for (const row of prior.results) if (row.workdayRefusal) retries.add(row.canonicalId);
 }
-const trade = JSON.parse(originalIndex).rows.filter(row => row.canonicalId.startsWith('r2:') &&
-  (!role || inherited.get(row.canonicalId).category === role) && (!exceptionPaths.length || retries.has(row.canonicalId)));
+const fixtures = JSON.parse(originalIndex).rows;
+const fixtureIds = new Set(fixtures.map(row => row.canonicalId));
+const trade = derived ? inherited.query().filter(row => row.canonicalId.startsWith('r2:') && row.category === role && !fixtureIds.has(row.canonicalId)) :
+  fixtures.filter(row => row.canonicalId.startsWith('r2:') &&
+    (!role || inherited.get(row.canonicalId).category === role) && (!exceptionPaths.length || retries.has(row.canonicalId)));
 const batch = trade.slice(start, start + limit);
 assert.ok(batch.length > 0);
 const load = path => import(pathToFileURL(resolve(builder, path)));
-const [{ createPlacementContract, planBuildingPlacement }, { traceTradeNavigation }] = await Promise.all([
+const [{ createPlacementContract, planBuildingPlacement }, { traceTradeNavigation }, { createTradeFixtureContract }] = await Promise.all([
   load('src/building-pool/unified/placement.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
+  load('tools/building-pool/fixture-placement-contracts.mjs'),
 ]);
 const began = performance.now();
 const witnesses = new Map(), producerBlobs = new Map(), results = [];
@@ -46,38 +52,52 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
   let check = 'source-provenance';
   try {
     if (!producerBlobs.has(original.sourcePath)) producerBlobs.set(original.sourcePath, git('rev-parse', builderHead + ':' + original.sourcePath));
-    assert.equal(producerBlobs.get(original.sourcePath), original.sourceBlob);
-    if (!witnesses.has(testedSite.evidence)) {
-      const source = await readFile(resolve(builder, 'docs/building-pool/unified', testedSite.evidence));
-      witnesses.set(testedSite.evidence, { digest: sha(source), byId: new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row])) });
+    assert.equal(producerBlobs.get(original.sourcePath), original.sourceBlob, 'Original producer blob differs from the authenticated catalog');
+    let prior;
+    if (testedSite) {
+      if (!witnesses.has(testedSite.evidence)) {
+        const source = await readFile(resolve(builder, 'docs/building-pool/unified', testedSite.evidence));
+        witnesses.set(testedSite.evidence, { digest: sha(source), byId: new Map(JSON.parse(source).rows.map(row => [row.canonicalId, row])) });
+      }
+      const witness = witnesses.get(testedSite.evidence);
+      prior = witness.byId.get(canonicalId);
+      assert.equal(witness.digest, testedSite.evidenceSha256);
+      assert.equal(prior.version, sourceVersion);
+      assert.equal(prior.replay.snapshotDigest, testedSite.snapshotSha256);
+      row.originalWitness = { file: testedSite.evidence, digest: witness.digest, snapshot: testedSite.snapshotSha256 };
     }
-    const witness = witnesses.get(testedSite.evidence), prior = witness.byId.get(canonicalId);
-    assert.equal(witness.digest, testedSite.evidenceSha256);
-    assert.equal(prior.version, sourceVersion);
-    assert.equal(prior.replay.snapshotDigest, testedSite.snapshotSha256);
     const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
     geometryReads++;
-    assert.equal(sha(JSON.stringify(blueprint)), sourceVersion);
+    assert.equal(sha(JSON.stringify(blueprint)), sourceVersion, 'Original blueprint bytes differ from the catalog version');
     assert.equal(blueprint.id, canonicalId);
-    row.originalWitness = { file: testedSite.evidence, digest: witness.digest, snapshot: testedSite.snapshotSha256 };
 
     check = 'native-bearing-and-materials';
-    const contract = createPlacementContract(placement), turns = testedSite.turns;
+    const turns = testedSite?.turns ?? 0;
+    const contract = placement ? createPlacementContract(placement) :
+      createTradeFixtureContract(blueprint, { sourceVersion, turns, maxFoundationCells: 3000 });
+    if (derived) assert.deepEqual(contract.dimensions, entry.dimensions);
     const phase = coordinate => (coordinate % 16 + 16) % 16;
-    const origin = [phase(testedSite.origin[0]), testedSite.origin[1], phase(testedSite.origin[2])];
+    const origin = testedSite ? [phase(testedSite.origin[0]), testedSite.origin[1], phase(testedSite.origin[2])] : [0, 17, 0];
+    const footing = new Set(contract.foundations.map(([x, z]) => `${x + origin[0]},${z + origin[2]}`));
+    const surfaceHeight = (x, z) => origin[1] - 1 - Number(derived && footing.has(`${x},${z}`) && (x + z) % 4 === 0);
     const fresh = () => {
       const base = new FourRegionWorld(179, fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR));
-      base.legacyBlockAt = (_x, y, _z) => y < origin[1] ? BLOCK.STONE : BLOCK.AIR;
+      base.legacyBlockAt = (x, y, z) => y <= surfaceHeight(x, z) ? BLOCK.STONE : BLOCK.AIR;
       base.naturalAndLandmarkBlock = base.legacyBlockAt;
       base.environmentWaterState = () => null;
       return base;
     };
     const plan = planBuildingPlacement(contract, { origin, turns }, {
-      surfaceAt: () => ({ kind: contract.surfaceKinds[0], topY: origin[1] - 1, bearing: true }),
-      isClear: ({ min, max }) => min[1] >= origin[1] && max[1] > min[1],
+      surfaceAt: (x, z) => ({ kind: contract.surfaceKinds[0], topY: surfaceHeight(x, z), bearing: true }),
+      isClear: ({ min: [x, y, z], max }) => max[1] > y && (y >= origin[1] ||
+        max[0] === x + 1 && max[2] === z + 1 && y > surfaceHeight(x, z)),
       canUseEntrance: () => true, canConnectRoad: () => true,
     });
     assert.ok(plan.ok, plan.reason);
+    if (derived) {
+      assert.ok(plan.foundation.length > 0, 'The mounted source foundation did not exercise natural bearing adaptation');
+      row.structuralBasis = { placement: contract, exercisedFoundationCells: plan.foundation.length };
+    }
     const orient = tradePlacementTransform(blueprint, plan);
     const values = new Map();
     const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)),
@@ -98,7 +118,8 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     check = 'original-physical-circulation';
     const clear = point => !collides(cold, ...orient(point, 0));
     const navigation = traceTradeNavigation(blueprint, clear);
-    assert.equal(navigation.reachedPositions, prior.replay.navigation.reachedPositions);
+    if (prior) assert.equal(navigation.reachedPositions, prior.replay.navigation.reachedPositions);
+    else assert.ok(navigation.reachedPositions > 0 && blueprint.routeTargets.length > 0);
     for (const open of [false, true]) {
       for (const at of doorCells) assert.ok(cold.updatePack2State(...at, { ...cold.getPack2State(...at), open }));
       for (const { x, y, z } of doors) assert.equal(clear([x + .6, y, z + .5]), open);
@@ -118,7 +139,8 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
   results.push(row);
 }
 
-const report = { scope: 'Native source and original circulation of R2 service buildings', builderHead, builderTree,
+const report = { scope: derived ? 'Source-derived intrinsic R2 contracts on bounded footing fixtures' :
+  'Native source and original circulation of R2 service buildings', builderHead, builderTree,
   originalIndexSha256: sha(originalIndex), available: trade.length, checked: results.length, geometryReads,
   ...(role ? { workdayRole: role, workdays: results.filter(row => row.workday).length } : {}),
   nativeCompatible: results.filter(row => row.state === 'native-compatible').length,

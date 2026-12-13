@@ -27,7 +27,7 @@ export function placeVillageTrade(world, { manual14, pack5 }, blueprint, candida
     requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'Service foundation is occupied');
     requirePlacement(world.set(x, y, z, BLOCK.STONE), 'Service foundation was refused');
   }
-  const overrides = new Map(blueprint.nativeMaterialOverrides.map(({ at, asset }) => [at.join(','), liveIds[asset]]));
+  const overrides = new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
   const furnishings = [];
   for (const { x, y, z, material, orientation = 0, physicalVariant: variant } of blueprint.voxels) {
     const local = [x, y, z], at = orient(local), native = overrides.get(local.join(','));

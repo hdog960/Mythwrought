@@ -6,15 +6,17 @@ import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 /** Build a native comparison catalog in memory. No production approval or storage writes. */
-export async function loadRegionalVillageCandidates({ builder, biome, innPath, stablePath, onGeometryRead }) {
+export async function loadRegionalVillageCandidates({ builder, biome, innPath, stablePath, barnPath, onGeometryRead }) {
   const { builderHead, builderTree, ledger, sources, createBuildingCatalog } = await openPinnedBuilderSources(builder);
   const admissions = [], candidates = new Map(), overlays = new Map(), loaded = new Map();
-  for (const [path, evidence] of [[innPath, 'reception'], [stablePath, 'shelter']]) {
+  const archives = [[innPath, row => row.reception?.liveCoverage], [stablePath, row => row.shelter?.liveCoverage]];
+  if (barnPath) archives.push([barnPath, row => row.workday?.occupation === 'barn-worker']);
+  for (const [path, hasEvidence] of archives) {
     const archive = await readFile(path);
     const report = JSON.parse(path.endsWith('.gz') ? gunzipSync(archive) : archive);
     assert.deepEqual([report.builderHead, report.builderTree], [builderHead, builderTree]);
     const digest = createHash('sha256').update(archive).digest('hex');
-    const applicable = report.results.filter(row => row.biome === biome && row[evidence]?.liveCoverage);
+    const applicable = report.results.filter(row => row.biome === biome && hasEvidence(row));
     assert.ok(applicable.length > 0, 'Missing a source-bound regional role for ' + biome);
     for (const row of applicable) {
       const { canonicalId, sourceVersion } = row, source = sources.get(canonicalId);

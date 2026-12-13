@@ -40,12 +40,13 @@ const regionFlag = flags.find(flag => flag.startsWith('--region='));
 const builderFlag = flags.find(flag => flag.startsWith('--builder='));
 const innFlag = flags.find(flag => flag.startsWith('--inn-evidence='));
 const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
+const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=([678])$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
 const packageOnly = populationFlag === '--package-qualification';
-const biomes = regionalCandidate ? ['temperate', 'mountain'] : useProduction ? civilizationBiomes : ['desert', 'snow'];
+const biomes = regionalCandidate ? ['temperate', 'mountain', 'enchanted-forest'] : useProduction ? civilizationBiomes : ['desert', 'snow'];
 assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
   (populationFlag === undefined || useProduction || regionalCandidate || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
@@ -53,7 +54,9 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (seedFlag === undefined || usesProductionCatalog && selectedSeed === (selectedSeed | 0)) &&
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
   [builderFlag, innFlag, stableFlag].every(flag => Boolean(flag) === regionalCandidate) &&
-  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) + (regionalCandidate ? 3 : 0));
+  Boolean(barnFlag) === (regionalCandidate && biome === 'enchanted-forest') &&
+  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
+    (regionalCandidate ? 3 : 0) + Number(Boolean(barnFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -129,6 +132,7 @@ const scopedCatalog = useProduction || regionalCandidate ? null : createBuilding
   admissions: [...admissions.values()], loadSource: source => sources.get(source.canonicalId).load(source) });
 const regional = regionalCandidate ? await loadRegionalVillageCandidates({ builder: builderFlag.slice('--builder='.length), biome,
   innPath: innFlag.slice('--inn-evidence='.length), stablePath: stableFlag.slice('--stable-evidence='.length),
+  barnPath: barnFlag?.slice('--barn-evidence='.length),
   onGeometryRead() { geometryReads++; } }) : null;
 const catalog = useProduction ? production.catalog : regional ? overlayCandidateCatalog(regional.catalog, production.catalog, regional.versions) :
   snowCandidate ? overlayCandidateCatalog(scopedCatalog, production.catalog, admissions) : scopedCatalog;
@@ -235,7 +239,7 @@ for (const seed of seeds) {
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
-    const screenPoses = regionalCandidate || useProduction && ['snow', 'temperate', 'mountain'].includes(biome);
+    const screenPoses = regionalCandidate || useProduction && biome !== 'desert';
     const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, catalog,

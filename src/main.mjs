@@ -8237,12 +8237,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         bodyClear:g2Clear({x:player.x,y:player.feet,z:player.z}),
         resident:g2Ready({x:player.x,y:player.feet,z:player.z}),
         residentChunks:chunks.size};},
-      mobAcceptanceFixture(speciesId,{freeze=true,preserveCitizens=false}={}){
+      mobAcceptanceFixture(speciesId,{freeze=true,preserveCitizens=false,position}={}){
         // Localhost ONLY. Real game GPU, voxel collision and camera; no fake
         // models, fabricated blocks, offscreen canvas or save mutations.
         const species=getSpecies(speciesId);
         if(!species||!mobSession||!mobRenderer||mobRuntimeError||mobSession.status().readonly)
           throw Error('Creature fixture requires active, healthy live game');
+        if(position!==undefined&&(!Array.isArray(position)||position.length!==3||!position.every(Number.isFinite)||
+          Math.hypot(position[0]-player.x,position[1]-player.feet,position[2]-player.z)>2.75))
+          throw Error('Creature fixture position must be within interaction range');
         mobAcceptanceFrozen=freeze;mobAcceptanceHidden=false;
         const keptCitizens=preserveCitizens?
           [...civCitizens,...(stockSettlement?.citizens??[]),...(stockDesertCity?.citizens??[]),
@@ -8256,21 +8259,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const baseYaw=player.yaw,eyePos=eye();
         const distances=freeze?[5.5,4.5,6.5,3.5,7.5,8.5,2.6]:[1.25,1.75,2.6];
         let placed=null;
-        for(const delta of [0,.22,-.22,.48,-.48,.8,-.8]){
+        function tryPlace(at){
+          if(!query.grounded(at,body))return;
+          const [x,y,z]=at,focus=[x,y+body.height*.6,z];
+          if(!query.lineOfSight(eyePos,focus))return;
+          const id=mobSession.engine.spawn(speciesId,at);
+          if(id)placed={id,at,focus};
+        }
+        if(position)tryPlace(position);
+        else for(const delta of [0,.22,-.22,.48,-.48,.8,-.8]){
           if(placed)break;
           const yaw=baseYaw+delta;
           for(const radius of distances){
             if(placed)break;
             const x=Math.floor(player.x+Math.sin(yaw)*radius)+.5;
             const z=Math.floor(player.z+Math.cos(yaw)*radius)+.5;
-            for(let y=Math.floor(player.feet)+3;y>=Math.floor(player.feet)-5;y-=.25){
-              const at=[x,y,z];
-              if(!query.grounded(at,body))continue;
-              const focus=[x,y+body.height*.6,z];
-              if(!query.lineOfSight(eyePos,focus))continue;
-              const id=mobSession.engine.spawn(speciesId,at);
-              if(id){placed={id,at,focus};break;}
-            }
+            for(let y=Math.floor(player.feet)+3;!placed&&y>=Math.floor(player.feet)-5;y-=.25)tryPlace([x,y,z]);
           }
         }
         if(!placed)throw Error('No real resident/grounded spawn for '+speciesId);

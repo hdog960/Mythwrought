@@ -25,7 +25,8 @@ const columns = new Set(policy.columns.map(([dx, dz]) => [x + dx, z + dz].join('
 const directions = [[1, 0], [0, 1], [-1, 0], [0, -1]];
 const approaches = policy.columns.flatMap(([dx, dz]) => directions.flatMap(([sx, sz]) => {
   const from = [x + dx - sx, z + dz - sz];
-  return columns.has(from.join(',')) ? [{ stance: [from[0] + .5, floor + 1, from[1] + .5], yaw: Math.atan2(sx, sz) }] : [];
+  return columns.has(from.join(',')) ? [{ stance: [from[0] + .5, floor + 1, from[1] + .5],
+    position: [x + dx + .5, floor + 1, z + dz + .5], yaw: Math.atan2(sx, sz) }] : [];
 }));
 assert.ok(approaches.length);
 const expected = [placement, paving].map(raw => createHash('sha256').update(raw).digest('hex'));
@@ -97,25 +98,32 @@ try {
     return (await ensureM5OfflineCache()).supported;
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
+  report.stage = 'apply verified placement and paving receipts';
+  await saveReport();
   await context.setOffline(true);
   assert.equal(await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: 'Stable' }), true);
+  report.stage = 'cold reload of original stable terrain';
+  await saveReport();
   report.receipts = await checkout();
   report.stage = 'verify the original roof with an owned animal';
   await saveReport();
   let cow, pen;
-  for (const [index, approach] of approaches.slice(0, 10).entries()) {
+  report.refusedStances = [];
+  for (const [index, approach] of approaches.slice(0, 16).entries()) {
     await move(approach.stance, approach.yaw);
     await openMenu();
-    const candidate = await page.evaluate(() => {
-      try { return window.__mythwroughtTest.mobAcceptanceFixture('cow', { freeze: false, preserveCitizens: true }); }
-      catch { return null; }
-    });
-    if (candidate?.position[1] === floor + 1 && columns.has([candidate.position[0] - .5, candidate.position[2] - .5].join(','))) {
-      cow = candidate;
+    const result = await page.evaluate(position => {
+      try { return { animal: window.__mythwroughtTest.mobAcceptanceFixture('cow', { freeze: false, preserveCitizens: true, position }) }; }
+      catch (error) { return { failure: error.message }; }
+    }, approach.position);
+    if (result.animal?.position.every((value, axis) => value === approach.position[axis])) {
+      cow = result.animal;
       pen = approach;
       report.attempt = index + 1;
       break;
     }
+    report.refusedStances.push({ ...approach, result });
+    await saveReport();
     await page.locator('#closeHelp').tap();
   }
   assert.ok(cow, 'No live grounded cow was admitted inside the source-proven roof');
