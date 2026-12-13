@@ -1,0 +1,438 @@
+{
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v48",
+  "source": {
+    "id": "fd:v1:30248:0:0",
+    "graph": "fd1:3108ee8d7a856891",
+    "entrance": [
+      783,
+      -146,
+      129
+    ],
+    "hub": [
+      813,
+      -146,
+      129
+    ],
+    "socket": [
+      772,
+      -146,
+      129
+    ],
+    "theme": "forbidden-archives",
+    "architecture": 6,
+    "closedGates": 19
+  },
+  "scope": "Exact native original v921 upper dungeon defense from the lowest landing with staged room observations",
+  "framesPerSecond": 60,
+  "openedInOrder": [],
+  "stages": [
+    {
+      "from": "r0.0",
+      "to": "r0.1",
+      "edge": "native-connector",
+      "health": 100,
+      "tick": 3241
+    },
+    {
+      "from": "r0.1",
+      "to": "r0.5",
+      "edge": "e17",
+      "health": 100,
+      "tick": 3681
+    },
+    {
+      "from": "r0.5",
+      "to": "r0.4",
+      "edge": "e5",
+      "health": 100,
+      "tick": 4121
+    },
+    {
+      "from": "r0.4",
+      "to": "r0.5",
+      "edge": "e5",
+      "health": 100,
+      "tick": 4561
+    },
+    {
+      "from": "r0.5",
+      "to": "r0.10",
+      "edge": "e10",
+      "health": 100,
+      "tick": 5001
+    },
+    {
+      "from": "r0.10",
+      "to": "r0.12",
+      "edge": "e12",
+      "health": 87,
+      "tick": 5441
+    },
+    {
+      "from": "r0.12",
+      "to": "r0.15",
+      "edge": "e15",
+      "health": 81,
+      "tick": 5881
+    }
+  ],
+  "damage": [
+    {
+      "tick": 5112,
+      "room": "r0.10",
+      "point": [
+        851.1479166666675,
+        -146,
+        159.5
+      ],
+      "event": {
+        "health": 87,
+        "amount": 13,
+        "down": false
+      }
+    },
+    {
+      "tick": 5492,
+      "room": "r0.12",
+      "point": [
+        876.8979167033531,
+        -146,
+        159.5
+      ],
+      "event": {
+        "health": 81,
+        "amount": 6,
+        "down": false
+      }
+    }
+  ],
+  "terrainSaveExact": true,
+  "defense": [
+    {
+      "tick": 5058,
+      "room": "r0.10",
+      "position": [
+        847.322916672533,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 2.1770833274670167,
+      "rangedCenterDistance": 2.1793787680747148,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 74,
+      "healthAfter": 66,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 66,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5064,
+      "room": "r0.10",
+      "position": [
+        847.7479166676047,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 1.752083332395273,
+      "rangedCenterDistance": 1.7549347576640362,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 66,
+      "healthAfter": 58,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 58,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5070,
+      "room": "r0.10",
+      "position": [
+        848.1729166668166,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 1.3270833331833956,
+      "rangedCenterDistance": 1.330845660928853,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 58,
+      "healthAfter": 50,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 50,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5076,
+      "room": "r0.10",
+      "position": [
+        848.5979166666905,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.9020833333095197,
+      "rangedCenterDistance": 0.9076091340631266,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 50,
+      "healthAfter": 42,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 42,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5082,
+      "room": "r0.10",
+      "position": [
+        849.0229166666705,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.4770833333294604,
+      "rangedCenterDistance": 0.48745103030022774,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 42,
+      "healthAfter": 34,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 34,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5088,
+      "room": "r0.10",
+      "position": [
+        849.4479166666673,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.05208333333268911,
+      "rangedCenterDistance": 0.11275049273084597,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 34,
+      "healthAfter": 26,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 26,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5094,
+      "room": "r0.10",
+      "position": [
+        849.8729166666666,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.3729166666665833,
+      "rangedCenterDistance": 0.3860917511132816,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 26,
+      "healthAfter": 18,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 18,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5100,
+      "room": "r0.10",
+      "position": [
+        850.2979166666662,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.7979166666661968,
+      "rangedCenterDistance": 0.8041585707705285,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 18,
+      "healthAfter": 10,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 10,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5106,
+      "room": "r0.10",
+      "position": [
+        850.7229166666668,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 1.2229166666668334,
+      "rangedCenterDistance": 1.2269984407535013,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 10,
+      "healthAfter": 2,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 2,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5112,
+      "room": "r0.10",
+      "position": [
+        851.1479166666675,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 1.64791666666747,
+      "rangedCenterDistance": 1.6509480125916836,
+      "actorPosition": [
+        849.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 2,
+      "healthAfter": 0,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 0,
+        "downed": true
+      },
+      "playerHealth": 87
+    },
+    {
+      "tick": 5496,
+      "room": "r0.12",
+      "position": [
+        877.1812500108081,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+      "distance": 2.3187499891919288,
+      "rangedCenterDistance": 2.5483034576709276,
+      "actorPosition": [
+        879.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 24,
+      "healthAfter": 16,
+      "hit": {
+        "name": "Grave Crawler",
+        "health": 16,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 5502,
+      "room": "r0.12",
+      "position": [
+        877.6062500017282,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+      "distance": 1.893749998271801,
+      "rangedCenterDistance": 2.1687641771189603,
+      "actorPosition": [
+        879.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 16,
+      "healthAfter": 8,
+      "hit": {
+        "name": "Grave Crawler",
+        "health": 8,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 5508,
+      "room": "r0.12",
+      "position": [
+        878.0312500002763,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+      "distance": 1.468749999723741,
+      "rangedCenterDistance": 1.809551204494784,
+      "actorPosition": [
+        879.5,
+        -146,
+        159.5
+      ],
+      "healthBefore": 8,
+      "healthAfter": 0,
+      "hit": {
+        "name": "Grave Crawler",
+        "health": 0,
+        "downed": true
+      },
+      "playerHealth": 81
+    }
+  ]
+}
