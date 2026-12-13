@@ -284,9 +284,13 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       }
       const skippedForEntry = skipped?.get(entry.canonicalId);
       let exit;
+      // Try a higher supported footing for the Temperate stable only when
+      // its normal elevation fails the unchanged physical roof budget.
+      const screenElevation = exactVillage && site.biome === 'temperate' && entry.category === 'stable' ?
+        (origin, turns) => verifyPlot(entry, { plan: { origin, turns } }) === true : undefined;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-          ...options, isReserved: reservedPlot, bearingColumnAt,
+          ...options, isReserved: reservedPlot, bearingColumnAt, screenElevation,
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
             if (skippedForEntry?.has(poseKey(candidate))) return 'already-refused-pose';

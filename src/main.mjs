@@ -8260,13 +8260,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const distances=freeze?[5.5,4.5,6.5,3.5,7.5,8.5,2.6]:[1.25,1.75,2.6];
         let placed=null;
         function tryPlace(at){
-          if(!query.grounded(at,body))return;
+          if(!query.grounded(at,body))return 'fixture body is '+query.volume(at,body)+
+            ' with '+query.volume([at[0],at[1]-.035,at[2]],body)+' supporting volume';
           const [x,y,z]=at,focus=[x,y+body.height*.6,z];
-          if(!query.lineOfSight(eyePos,focus))return;
+          if(!query.lineOfSight(eyePos,focus))return 'fixture sightline is obstructed';
           const id=mobSession.engine.spawn(speciesId,at);
           if(id)placed={id,at,focus};
+          return id?undefined:'the creature owner refused the clear grounded stance';
         }
-        if(position)tryPlace(position);
+        if(position){
+          const reason=tryPlace(position);
+          if(reason)throw Error(reason);
+        }
         else for(const delta of [0,.22,-.22,.48,-.48,.8,-.8]){
           if(placed)break;
           const yaw=baseYaw+delta;

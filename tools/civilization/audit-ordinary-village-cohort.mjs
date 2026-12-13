@@ -196,6 +196,7 @@ if (!selectedRegion) {
 }
 offsets.sort(([x, z], [a, b]) => Math.hypot(x, z) - Math.hypot(a, b) || z - b || x - a);
 const rows = [], refusedSeeds = [];
+const siteSurvey = { classAndBiome: 0, terrainRefusals: 0, suitable: 0 };
 const started = performance.now();
 const seeds = selectedSeed === undefined ? Array.from({ length: 6 }, (_, offset) =>
   worldSeedFromText('civilization-production-village-cohort:' + (cohortStart + offset))) : [selectedSeed];
@@ -228,6 +229,7 @@ for (const seed of seeds) {
     if (rows.length >= limit) break;
     if (settlementClassAtRegion(seed, regionX, regionZ) !== 'village' ||
         !mayHaveSettlementBiome(seed, regionX, regionZ, biome, false)) continue;
+    siteSurvey.classAndBiome++;
     if (targetCount) {
       const site = { id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, biome, classification: 'village' };
       const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible: () => true,
@@ -235,7 +237,11 @@ for (const seed of seeds) {
       if (offer.count !== targetCount) continue;
     }
     const site = discoverProceduralSettlementSite(world, regionX, regionZ);
-    if (!site || site.biome !== biome) continue;
+    if (!site || site.biome !== biome) {
+      siteSurvey.terrainRefusals++;
+      continue;
+    }
+    siteSurvey.suitable++;
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
@@ -320,4 +326,4 @@ await writeFile(output, JSON.stringify({
   biome, builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
   ...(regional ? { diagnosticServiceCandidates: [...regional.versions] } : {}),
   qualifiedVersions: production?.qualifiedVersions ?? 0,
-  offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });
+  offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), siteSurvey, rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });

@@ -14,6 +14,8 @@ const spacing = 768;
 const jitter = 96;
 const mountainCenterOffsets = [[0, -120], [0, 120], [-120, 0], [120, 0],
   [-120, -120], [-120, 120], [120, -120], [120, 120], [0, 0]];
+const forestClearingOffsets = [[0, -48], [-48, 0], [48, 0], [0, 48], [-48, -48], [48, -48], [-48, 48], [48, 48],
+  [0, -96], [-96, 0], [96, 0], [0, 96]];
 const siteLimits = {
   village: { radius: 16, relief: 6 },
   town: { radius: 30, relief: 7 },
@@ -113,9 +115,26 @@ export function discoverSettlementSite(world, regionX, regionZ) {
   return readSettlementSite(world, seed, regionX, regionZ, classification, x, z);
 }
 
-/** Use a suitable primary center before the bounded mountain fallback. */
+/** Keep the primary center when it meets the terrain contract. */
 export function discoverProceduralSettlementSite(world, regionX, regionZ) {
-  return discoverSettlementSite(world, regionX, regionZ) ?? readMountainAlternate(world, regionX, regionZ);
+  return discoverSettlementSite(world, regionX, regionZ) ?? readForestVillageAlternate(world, regionX, regionZ) ??
+    readMountainAlternate(world, regionX, regionZ);
+}
+
+function readForestVillageAlternate(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000 ||
+      settlementClassAtRegion(seed, regionX, regionZ) !== 'village') return null;
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
+  if (settlementBiomeAt(x, z, seed) !== 'enchanted-forest') return null;
+  for (const [dx, dz] of forestClearingOffsets) {
+    if (settlementBiomeAt(x + dx, z + dz, seed) !== 'enchanted-forest') continue;
+    const candidate = readSettlementSite(world, seed, regionX, regionZ, 'village', x + dx, z + dz);
+    if (candidate) return candidate;
+  }
+  return null;
 }
 
 /** Check nearby mountain terrain when the original regional center was refused. */

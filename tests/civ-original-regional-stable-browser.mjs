@@ -114,7 +114,7 @@ try {
     await openMenu();
     const result = await page.evaluate(position => {
       try { return { animal: window.__mythwroughtTest.mobAcceptanceFixture('cow', { freeze: false, preserveCitizens: true, position }) }; }
-      catch (error) { return { failure: error.message }; }
+      catch (error) { return { failure: error.message, pose: window.__mythwroughtTest.m5ObservedPose() }; }
     }, approach.position);
     if (result.animal?.position.every((value, axis) => value === approach.position[axis])) {
       cow = result.animal;
