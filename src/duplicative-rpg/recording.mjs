@@ -1,0 +1,196 @@
+import {event, tick} from './receipts.mjs';
+
+const MAGIC = [77, 87, 68, 1];
+const KIND = ['move', 'arrive', 'action', 'death'];
+const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', {fatal: true});
+const POSE_FIELDS = ['x', 'y', 'z', 'yaw', 'pitch'];
+
+export function integrity(bytes) {
+  let hash = 2166136261;
+  for (const byte of bytes) hash = Math.imul(hash ^ byte, 16777619);
+  return hash >>> 0;
+}
+
+function putInteger(output, n) {
+  while (n >= 128) {
+    output.push(n % 128 + 128);
+    n = Math.floor(n / 128);
+  }
+  output.push(n);
+}
+
+function putText(output, text) {
+  const data = encoder.encode(text);
+  putInteger(output, data.length);
+  for (const byte of data) output.push(byte);
+}
+
+function putPose(output, pose, previous) {
+  const current = new DataView(new ArrayBuffer(8));
+  for (let i = 0; i < POSE_FIELDS.length; i++) {
+    current.setFloat64(0, pose[POSE_FIELDS[i]], true);
+    const offset = i * 8;
+    let changed = 0;
+    for (let b = 0; b < 8; b++)
+      if (current.getUint8(b) !== previous[offset + b]) changed |= 1 << b;
+    output.push(changed);
+    for (let b = 0; b < 8; b++)
+      if (changed & (1 << b)) output.push(previous[offset + b] = current.getUint8(b));
+  }
+}
+
+export class LifetimeWriter {
+  #id;
+  #pieces = [];
+  #pose = new Uint8Array(40);
+  #at = 0;
+  #ended = false;
+  #tail = [];
+  #length = MAGIC.length;
+  #count = 0;
+
+  constructor(id) {
+    if (!tick(id) || id === 0) throw new Error('Invalid lifetime id');
+    this.#id = id;
+  }
+
+  get count() { return this.#count; }
+
+  append(input) {
+    if (this.#ended) throw new Error('Lifetime has already ended');
+    const value = event(input);
+    if (value.at < this.#at) throw new Error('Recording time moved backwards');
+    const row = [];
+    putInteger(row, value.at - this.#at);
+    row.push(KIND.indexOf(value.kind));
+    switch (value.kind) {
+      case 'arrive':
+        putText(row, value.dimension);
+        putPose(row, value.pose, this.#pose);
+        break;
+      case 'move': putPose(row, value.pose, this.#pose); break;
+      case 'action': putText(row, JSON.stringify(value.receipt)); break;
+      case 'death': putText(row, value.cause); break;
+    }
+    for (const byte of row) this.#tail.push(byte);
+    if (this.#tail.length >= 16384) {
+      this.#pieces.push(Uint8Array.from(this.#tail));
+      this.#tail = [];
+    }
+    this.#length += row.length;
+    this.#at = value.at;
+    this.#ended = value.kind === 'death';
+    this.#count++;
+  }
+
+  snapshot() {
+    const data = new Uint8Array(this.#length);
+    data.set(MAGIC);
+    let offset = MAGIC.length;
+    for (const piece of this.#pieces) {
+      data.set(piece, offset);
+      offset += piece.length;
+    }
+    data.set(this.#tail, offset);
+    return {id: this.#id, count: this.#count, last: this.#at, complete: this.#ended, hash: integrity(data), data};
+  }
+}
+
+class LifetimeCursor {
+  #data;
+  #offset = MAGIC.length;
+  #at = 0;
+  #pose = new Uint8Array(40);
+  #view = new DataView(this.#pose.buffer);
+
+  constructor(data) { this.#data = data; }
+  get done() { return this.#offset === this.#data.length; }
+
+  #byte() {
+    if (this.#offset >= this.#data.length) throw new Error('Truncated lifetime recording');
+    return this.#data[this.#offset++];
+  }
+
+  #integer() {
+    let n = 0, factor = 1;
+    for (let i = 0; i < 8; i++) {
+      const byte = this.#byte();
+      n += (byte & 127) * factor;
+      if (byte < 128 && tick(n) && (i === 0 || byte > 0)) return n;
+      if (byte < 128) break;
+      factor *= 128;
+    }
+    throw new Error('Invalid lifetime integer');
+  }
+
+  #text() {
+    const length = this.#integer();
+    const start = this.#offset;
+    if (length > this.#data.length - start) throw new Error('Truncated lifetime text');
+    this.#offset += length;
+    return decoder.decode(this.#data.subarray(start, this.#offset));
+  }
+
+  #readPose() {
+    const result = {};
+    for (let i = 0; i < POSE_FIELDS.length; i++) {
+      const changed = this.#byte(), offset = i * 8;
+      for (let b = 0; b < 8; b++)
+        if (changed & (1 << b)) this.#pose[offset + b] = this.#byte();
+      result[POSE_FIELDS[i]] = this.#view.getFloat64(offset, true);
+    }
+    return result;
+  }
+
+  nextTick() {
+    if (this.done) return Infinity;
+    const start = this.#offset;
+    const at = this.#at + this.#integer();
+    this.#offset = start;
+    if (!tick(at)) throw new Error('Invalid lifetime clock');
+    return at;
+  }
+
+  read() {
+    if (this.done) return null;
+    this.#at += this.#integer();
+    const kind = KIND[this.#byte()], at = this.#at;
+    switch (kind) {
+      case 'move': return event({at, kind, pose: this.#readPose()});
+      case 'arrive': return event({at, kind, dimension: this.#text(), pose: this.#readPose()});
+      case 'action': return event({at, kind, receipt: JSON.parse(this.#text())});
+      case 'death': return event({at, kind, cause: this.#text()});
+      default: throw new Error('Unknown lifetime opcode');
+    }
+  }
+}
+
+export class LifetimeRecording {
+  #data;
+
+  constructor(snapshot, complete, {copy = true} = {}) {
+    if (!tick(snapshot?.id) || snapshot.id === 0 || !tick(snapshot.count) || !tick(snapshot.last) ||
+        snapshot.complete !== complete || !(snapshot.data instanceof Uint8Array))
+      throw new Error('Invalid lifetime envelope');
+    this.#data = copy ? new Uint8Array(snapshot.data) : snapshot.data;
+    if (MAGIC.some((byte, i) => this.#data[i] !== byte) || integrity(this.#data) !== snapshot.hash)
+      throw new Error('Corrupted lifetime recording');
+    const cursor = this.cursor();
+    let count = 0, last = 0, dead = false;
+    for (let row; (row = cursor.read());) {
+      if (dead) throw new Error('Event after recorded death');
+      count++;
+      last = row.at;
+      dead = row.kind === 'death';
+    }
+    if (count !== snapshot.count || last !== snapshot.last || dead !== complete)
+      throw new Error('Incomplete lifetime recording');
+    Object.assign(this, {id: snapshot.id, count, last, complete, hash: snapshot.hash});
+    Object.freeze(this);
+  }
+
+  cursor() { return new LifetimeCursor(this.#data); }
+  bytes() { return {id: this.id, count: this.count, last: this.last, complete: this.complete,
+    hash: this.hash, data: new Uint8Array(this.#data)}; }
+  get byteLength() { return this.#data.byteLength; }
+}

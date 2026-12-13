@@ -1,0 +1,52 @@
+import {findSafeSpawn, stepPlayer} from '../physics.mjs';
+import {TICKS_PER_SECOND} from './session.mjs';
+
+export const PLAYER_STEP = 10000;
+
+export function planCanonicalSpawn(source, originX = 0, originZ = 0) {
+  // Planning is a read-only query of the original generator. It never
+  // publishes a physical column or marks the minimap.
+  const {x, z, feet} = findSafeSpawn({
+    get: (x, y, z) => source.natural(x, y, z),
+    getPack2State: source.getPack2State
+  }, originX, originZ);
+  return {x, y: feet, z, yaw: Math.PI, pitch: -.12};
+}
+
+export function createMotionDriver(session, begin = {}) {
+  let view, lifetime, dimension, actor, target = null;
+  function sync(velocities = {}) {
+    const player = session.player;
+    lifetime = player.id;
+    dimension = player.dimension;
+    view = session.view(dimension);
+    const {x, y: feet, z, yaw, pitch} = player.pose;
+    actor = {x, feet, z, yaw, pitch, vX: 0, vY: 0, vZ: 0, onGround: false, coyote: 0,
+      jumpBuffer: 0, ...velocities};
+    target = null;
+  }
+  sync(begin);
+  return Object.freeze({
+    sync,
+    step(input, {eventBudget = 1024} = {}) {
+      const player = session.player;
+      if (player.id !== lifetime || player.dimension !== dimension ||
+          player.pose.x !== actor.x || player.pose.z !== actor.z || player.pose.y !== actor.feet) sync();
+      target ??= session.clock + PLAYER_STEP;
+      if (!session.advanceTo(target, {eventBudget}).reached) return false;
+      const before = player.pose;
+      actor.yaw = input.yaw ?? actor.yaw;
+      actor.pitch = input.pitch ?? actor.pitch;
+      stepPlayer(view, actor, input, PLAYER_STEP / TICKS_PER_SECOND);
+      if (actor.x !== before.x || actor.feet !== before.y || actor.z !== before.z ||
+          actor.yaw !== before.yaw || actor.pitch !== before.pitch)
+        session.move(target, {x: actor.x, y: actor.feet, z: actor.z, yaw: actor.yaw, pitch: actor.pitch});
+      target = null;
+      return true;
+    },
+    movementState() {
+      const {vX, vY, vZ, onGround, coyote, jumpBuffer} = actor;
+      return {vX, vY, vZ, onGround, coyote, jumpBuffer};
+    }
+  });
+}

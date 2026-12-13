@@ -1,0 +1,101 @@
+const before = (a, b) => a.at < b.at || a.at === b.at && a.actor.id < b.actor.id;
+
+export class ReplayQueue {
+  #heap = [];
+  get size() { return this.#heap.length; }
+  get next() { return this.#heap[0]?.at ?? Infinity; }
+
+  add(actor, cursor, sequence = 0) {
+    if (cursor.done) return;
+    const heap = this.#heap, entry = {actor, cursor, sequence, at: cursor.nextTick()};
+    let i = heap.length;
+    heap.push(entry);
+    while (i > 0) {
+      const parent = Math.floor((i - 1) / 2);
+      if (!before(entry, heap[parent])) break;
+      heap[i] = heap[parent];
+      i = parent;
+    }
+    heap[i] = entry;
+  }
+
+  take() {
+    const heap = this.#heap, first = heap[0], last = heap.pop();
+    if (heap.length) {
+      let i = 0;
+      for (let child = 1; child < heap.length; child = i * 2 + 1) {
+        if (child + 1 < heap.length && before(heap[child + 1], heap[child])) child++;
+        if (!before(heap[child], last)) break;
+        heap[i] = heap[child];
+        i = child;
+      }
+      heap[i] = last;
+    }
+    return first;
+  }
+}
+
+const SIDE = 16;
+const key = (x, z) => x + ',' + z;
+
+export class ActorSpatialIndex {
+  #dimensions = new Map();
+  #size = 0;
+  get size() { return this.#size; }
+
+  #bucket(actor) {
+    return key(Math.floor(actor.pose.x / SIDE), Math.floor(actor.pose.z / SIDE));
+  }
+
+  insert(actor) {
+    let buckets = this.#dimensions.get(actor.dimension);
+    if (!buckets) this.#dimensions.set(actor.dimension, buckets = new Map());
+    const k = this.#bucket(actor);
+    let bucket = buckets.get(k);
+    if (!bucket) buckets.set(k, bucket = new Map());
+    bucket.set(actor.id, actor);
+    this.#size++;
+  }
+
+  remove(actor) {
+    const buckets = this.#dimensions.get(actor.dimension), k = this.#bucket(actor);
+    const bucket = buckets?.get(k);
+    if (!bucket?.delete(actor.id)) return;
+    this.#size--;
+    if (!bucket.size) buckets.delete(k);
+    if (!buckets.size) this.#dimensions.delete(actor.dimension);
+  }
+
+  move(actor, dimension, pose) {
+    if (actor.dimension === dimension && this.#bucket(actor) === this.#bucket({pose})) {
+      actor.pose = pose;
+      return;
+    }
+    this.remove(actor);
+    actor.dimension = dimension;
+    actor.pose = pose;
+    this.insert(actor);
+  }
+
+  *within(dimension, minX, minZ, maxX, maxZ) {
+    if (![minX, minZ, maxX, maxZ].every(Number.isFinite) || minX >= maxX || minZ >= maxZ)
+      throw new Error('Invalid actor viewport');
+    const buckets = this.#dimensions.get(dimension);
+    if (!buckets) return;
+    const left = Math.floor(minX / SIDE), top = Math.floor(minZ / SIDE);
+    const right = Math.ceil(maxX / SIDE), bottom = Math.ceil(maxZ / SIDE);
+    function* occupants(bucket) {
+      if (!bucket) return;
+      for (const actor of bucket.values()) {
+        const {x, z} = actor.pose;
+        if (x >= minX && x < maxX && z >= minZ && z < maxZ) yield actor;
+      }
+    }
+    if ((right - left) * (bottom - top) <= buckets.size) {
+      for (let x = left; x < right; x++)
+        for (let z = top; z < bottom; z++) yield* occupants(buckets.get(key(x, z)));
+    } else {
+      for (const bucket of buckets.values()) yield* occupants(bucket);
+    }
+  }
+}

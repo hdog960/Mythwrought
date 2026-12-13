@@ -1,0 +1,73 @@
+import {columnCoordinate} from './columns.mjs';
+
+export const textId = value => typeof value === 'string' && value.length > 0 &&
+  value.length <= 256 && !/[\u0000-\u001f]/u.test(value);
+export const tick = value => Number.isSafeInteger(value) && value >= 0;
+
+export function pose(value) {
+  if (!value || ![value.x, value.y, value.z, value.yaw, value.pitch].every(Number.isFinite) ||
+      ![value.x, value.z].every(n => columnCoordinate(Math.floor(n) - 1) &&
+        columnCoordinate(Math.floor(n) + 1))) throw new Error('Invalid recorded pose');
+  const {x, y, z, yaw, pitch} = value;
+  return Object.freeze({x, y, z, yaw, pitch});
+}
+
+export function immutableJSON(value, depth = 0) {
+  if (value === null || typeof value === 'boolean' || typeof value === 'string') return value;
+  if (Number.isFinite(value)) return Object.is(value, -0) ? 0 : value;
+  if (!value || typeof value !== 'object' || depth >= 32) throw new Error('Invalid outcome payload');
+  if (Array.isArray(value)) {
+    const copy = [];
+    for (const entry of value) copy.push(immutableJSON(entry, depth + 1));
+    return Object.freeze(copy);
+  }
+  if (Object.getPrototypeOf(value) !== Object.prototype && Object.getPrototypeOf(value) !== null)
+    throw new Error('Outcome payload requires ordinary JSON data');
+  return Object.freeze(Object.fromEntries(Object.keys(value).sort().map(key =>
+    [key, immutableJSON(value[key], depth + 1)])));
+}
+
+const DOMAINS = new Set(['gather', 'construct', 'destroy', 'farm', 'craft', 'storage',
+  'combat', 'boss', 'magic', 'civilization', 'explore', 'quest', 'equip', 'survival']);
+
+function slotChanges(value) {
+  if (!Array.isArray(value)) throw new Error('Invalid recorded slots');
+  const seen = new Set();
+  return Object.freeze(value.map(pair => {
+    if (!Array.isArray(pair) || pair.length !== 2 || !textId(pair[0]) || seen.has(pair[0]))
+      throw new Error('Invalid recorded slot');
+    seen.add(pair[0]);
+    return Object.freeze([pair[0], immutableJSON(pair[1])]);
+  }));
+}
+
+export function receipt(value) {
+  if (!value || !DOMAINS.has(value.domain) || !textId(value.operation) ||
+      (value.boss !== undefined && (value.domain !== 'boss' || !textId(value.boss))) ||
+      (value.success !== undefined && (value.boss === undefined || typeof value.success !== 'boolean')))
+    throw new Error('Invalid canonical action receipt');
+  return Object.freeze({
+    domain: value.domain,
+    operation: value.operation,
+    inventory: slotChanges(value.inventory ?? []),
+    equipment: slotChanges(value.equipment ?? []),
+    outcome: immutableJSON(value.outcome ?? null),
+    ...(value.boss === undefined ? {} : {boss: value.boss, success: value.success ?? false})
+  });
+}
+
+export function event(value) {
+  if (!tick(value?.at)) throw new Error('Invalid timestamp');
+  const {at, kind} = value;
+  switch (kind) {
+    case 'move': return Object.freeze({at, kind, pose: pose(value.pose)});
+    case 'arrive':
+      if (!textId(value.dimension)) throw new Error('Invalid dimension');
+      return Object.freeze({at, kind, dimension: value.dimension, pose: pose(value.pose)});
+    case 'action': return Object.freeze({at, kind, receipt: receipt(value.receipt)});
+    case 'death':
+      if (!textId(value.cause)) throw new Error('Invalid death cause');
+      return Object.freeze({at, kind, cause: value.cause});
+    default: throw new Error('Unknown recorded event');
+  }
+}
