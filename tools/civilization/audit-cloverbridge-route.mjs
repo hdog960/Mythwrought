@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
+import { review } from '../../assets/civilization/negative88-temperate/review.mjs';
+import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { schoolWorkdayIntents } from '../../src/civilization/staffed-school.mjs';
+import { cloverbridgeSchool as school } from '../../src/civilization/temperate-city-institutions.mjs';
+import { createCitizenWorkday } from '../../src/civilization/workplace-citizen.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { moveBody } from '../../src/mobs/movement.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
+import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { inspectSavedVillageStage } from './village-plot-replay.mjs';
+
+const [output, ...extra] = process.argv.slice(2);
+assert.ok(output && !extra.length, 'Pass the output JSON path');
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const name = '../../assets/civilization/negative88-temperate/' + school.sourceVersion + '.json.gz';
+const originalBytes = gunzipSync(await readFile(new URL(name, import.meta.url)));
+assert.equal(sha(originalBytes), school.sourceVersion);
+const original = JSON.parse(originalBytes);
+const archive = '2026-12-10/v392-negative88-temperate-city.stage.json.gz';
+const { placement, paved } = JSON.parse(gunzipSync(await readFile(
+  new URL('../../docs/developer-checkpoints/evidence/' + archive, import.meta.url))));
+assert.equal(sha(placement), review.placementSha256);
+assert.equal(sha(paved), review.pavedStageSha256);
+const plot = openVillagePlacementStage(paved, review.scope).stage.plots.find(({ canonicalId }) => canonicalId === original.id);
+assert.equal(plot.sourceVersion, school.sourceVersion);
+assert.equal(plot.turns, 0);
+const localCell = point => point.map((value, axis) => Math.floor(value) - plot.origin[axis]);
+const route = school.route.map(localCell);
+const home = original.spaces.find(({ kind }) => kind === 'teacher-area');
+const classroom = original.spaces.find(({ kind }) => kind === 'classroom');
+assert.deepEqual(route[0], home.access);
+assert.deepEqual(route.at(-1), classroom.access);
+const nav = new Set(original.navigation.filter(({ mode }) => mode === 'walk').map(({ at }) => at.join(':')));
+assert.ok(route.every(point => nav.has(point.join(':'))));
+const [x, feet, z] = localCell(school.visit.point);
+assert.equal(feet, classroom.level);
+assert.ok(classroom.footprint.some(cell => cell[0] === x && cell[1] === z));
+assert.deepEqual(school.fittings.map(row => localCell(row.slice(0, 3))), original.features.map(({ at }) => at));
+assert.ok(original.features.every(({ active }) => active === false));
+const { species } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:root-archivist');
+const native = await inspectSavedVillageStage(paved, world => {
+  for (const [x, y, z, id] of school.fittings) assert.equal(world.manual14Layer.get([x, y, z])?.numericId, id);
+  const course = [...school.route.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 })),
+    { x: school.visit.point[0], feet: school.visit.point[1], z: school.visit.point[2] }];
+  assert.ok(course.every(({ x, feet, z }) => world.get(x, feet - 1, z) === BLOCK.WOOD));
+  const forward = traverseRetainedDescent(world, course);
+  const reverse = traverseRetainedDescent(world, course.toReversed());
+  assert.ok(forward.ok && reverse.ok);
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+  assert.ok(school.route.every(point => query.grounded(point, species.body)));
+  const [home] = school.route;
+  const shifts = [school.route.slice(1), school.route.slice(0, -1).reverse()];
+  const workday = createCitizenWorkday(shifts, home, schoolWorkdayIntents, null, 0);
+  const actor = { species, position: [...home], velocity: [0, 0, 0], grounded: true };
+  let teachingTick = null, returnTick = null;
+  for (let tick = 1; tick <= 2100 && returnTick === null; tick++) {
+    const command = workday.command(actor, 1 / 30, () => true);
+    moveBody(query, actor, command?.direction ?? [0, 0], 1 / 30, command);
+    if (workday.intent === schoolWorkdayIntents.rest[0]) teachingTick ??= tick;
+    if (workday.intent === schoolWorkdayIntents.rest[1]) returnTick ??= tick;
+  }
+  assert.ok(teachingTick > 0 && returnTick > teachingTick && actor.grounded);
+  return { forward, reverse, teachingTick, returnTick };
+});
+const { scope, placementSha256, pavedStageSha256 } = review;
+await writeFile(output, JSON.stringify({ archive, scope, placementSha256, pavedStageSha256, school, route, native }, null, 2) + '\n');
+console.log('Authenticated the original Cloverbridge authoring and both directions of the native classroom routes');

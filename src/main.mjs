@@ -1132,7 +1132,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
-            readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,
+            readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,enableSchool:alphaPreview,
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
           if(isGeneratedDungeonGenerator(generator)){
             const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
@@ -7980,6 +7980,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockSaffrongateTeacher(){
         const teacher=stockSettlement?.citizens?.find(owner=>owner.id==='citizen:saffrongate-school:32231:teacher');
         return teacher?mobSession?.citizenStatus?.(teacher.id)??null:null;
+      },
+      stockCloverbridgeTeacher(){
+        const teacher=stockSettlement?.citizens?.find(owner=>owner.id==='citizen:cloverbridge-school:-88:teacher');
+        return teacher?{workday:mobSession?.citizenStatus?.(teacher.id)??null,visit:stockSettlement.observe()}:null;
       },
       stockEasternTownPublican(){
         const citizen=stockSettlement?.readEasternTownPublican?.();

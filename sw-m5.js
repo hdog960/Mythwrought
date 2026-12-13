@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-cloudwell-wallrunner-pad-scale-rc1';
-const ASSET_RELEASE='20261212-cloudwell-wallrunner-pad-scale-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-cloverbridge-authored-school-rc1';
+const ASSET_RELEASE='20261212-cloverbridge-authored-school-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -428,6 +428,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/reviewed-settlement-startup.mjs",
   "./src/civilization/reviewed-desert-school.mjs",
   "./src/civilization/saffrongate-teacher.mjs",
+  "./src/civilization/staffed-school.mjs",
   "./src/civilization/reviewed-authored-construction.mjs",
   "./src/civilization/reviewed-authored-import.mjs",
   "./src/civilization/reviewed-authored-placement-proof.mjs",

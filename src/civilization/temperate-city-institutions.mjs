@@ -5,6 +5,7 @@ import { openAthenaeumLibrarian } from './athenaeum-librarian.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
+import { openStaffedSchool } from './staffed-school.mjs';
 import { openReviewedTemperateClinic } from './temperate-town-clinic.mjs';
 
 const temperateCitySite = 'civ:surface-v1:-88:3:1';
@@ -22,6 +23,23 @@ const temperateCityInstitutions = [
   { canonicalId: 'r4:schoolhouse:temperate:medium:01', sourceVersion: '0d6a41f713622607cf6c177324349370d3f6919de838143745b98503b2dc6feb',
     origin: [2913, 8, 1301], id: 'cloverbridge-school', label: 'Cloverbridge Two-Wing Commons School', point: [2933, 10, 1303] },
 ];
+const cloverbridge = temperateCityInstitutions.find(({ id }) => id === 'cloverbridge-school');
+const schoolCell = (x, y, z) => [cloverbridge.origin[0] + x, cloverbridge.origin[1] + y, cloverbridge.origin[2] + z];
+const cloverbridgeVisitorFloor = schoolCell(8, 1, 15);
+const cloverbridgePath = [[20, 6], [19, 6], [18, 6], [17, 6], [17, 7], [17, 8], [17, 9],
+  [16, 9], [16, 10], [15, 10], [14, 10], [13, 10], [12, 10], [11, 10], [10, 10], [9, 10],
+  [9, 11], [9, 12], [9, 13], [9, 14], [9, 15]];
+const cloverbridgeCourse = Object.freeze(cloverbridgePath.map(([x, z]) => Object.freeze(schoolCell(x + .5, 2, z + .5))));
+export const cloverbridgeSchool = Object.freeze({
+  sourceVersion: cloverbridge.sourceVersion,
+  teacherId: 'citizen:cloverbridge-school:-88:teacher',
+  visit: Object.freeze({ id: 'cloverbridge-school-classroom', label: 'Cloverbridge classroom',
+    point: Object.freeze(schoolCell(8, 2, 15)) }),
+  route: cloverbridgeCourse,
+  fittings: Object.freeze([
+    Object.freeze([...schoolCell(21, 2, 17), 171]), Object.freeze([...schoolCell(19, 2, 26), 172]),
+  ]),
+});
 
 export function readTemperateCityInstitutions(receipt) {
   if (receipt?.request?.source !== 'civ:placement' || receipt.claim !== temperateCitySite ||
@@ -40,7 +58,7 @@ export function openPlacedTemperateLibrarian(ports) {
 }
 
 export async function openCombinedTemperateCityCitizens({ indexedDB, storage, getWorld, readPlayer, readCitizen,
-  enableTreatment, isCurrent }) {
+  enableTreatment, enableSchool, isCurrent }) {
   const world = getWorld();
   const generator = world?.base?.generationProfile?.generator;
   if (world?.seed !== -88 || generator !== WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR || !isCurrent()) return null;
@@ -54,14 +72,24 @@ export async function openCombinedTemperateCityCitizens({ indexedDB, storage, ge
   const port = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
     scope: { worldId: 'world:' + world.seed, profileId: generator }, placementReceipt: receipts.placement,
     isCurrent: current, registryGeneration: 'civ-stock-athenaeum-librarian' };
-  const [librarian, clinic] = await Promise.all([
+  const [librarian, clinic, school] = await Promise.all([
     openPlacedTemperateLibrarian(port).catch(() => null),
     enableTreatment ? openReviewedTemperateClinic({ ...port, getWorld, readPlayer, readCitizen }, receipts).catch(() => null) : null,
+    enableSchool ? openStaffedSchool({ ...port, getWorld, readPlayer, readCitizen }, {
+      placement: temperateCityPlacement, reference: temperateCityReference, placementReceipt: receipts.placement,
+      teacherId: cloverbridgeSchool.teacherId, displayName: 'Cloverbridge Teacher', biome: 'forest',
+      visit: cloverbridgeSchool.visit, route: cloverbridgeSchool.route,
+      hasOriginalFittings: world => cloverbridgeSchool.fittings.every(([x, y, z, id]) =>
+        world.manual14Layer?.get([x, y, z])?.numericId === id) &&
+        world.get(...cloverbridgeVisitorFloor) === BLOCK.WOOD,
+    }).catch(() => null) : null,
   ]);
   if (!current()) return null;
-  return { citizens: [librarian, clinic?.citizen].filter(Boolean),
+  return { citizens: [librarian, clinic?.citizen, ...(school?.citizens ?? [])].filter(Boolean),
     readTemperateTreatment: clinic?.readTreatment, createTemperateTreatment: clinic?.createTreatment,
     temperateHealthSite: clinic?.healthSite, observe() {
+    const classroom = school?.observe();
+    if (classroom) return classroom;
     const pose = readPlayer();
     if (pose?.onGround !== true) return null;
     const x = Math.floor(pose.x), z = Math.floor(pose.z);

@@ -10,6 +10,7 @@ import { V8_STORAGE_PREFIX } from '../../src/manual-biomes/mountain-v8-isolated-
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../../src/age-of-integration/gameplay-transactions.mjs';
 import { temperateCityHealthScope } from '../../src/civilization/garden-court-health.mjs';
 import { readReviewedTemperateClinicPlan } from '../../src/civilization/temperate-town-clinic.mjs';
+import { cloverbridgeSchool } from '../../src/civilization/temperate-city-institutions.mjs';
 import { reviewedSettlementReservationKey, villagePlacementWitnessKey } from '../../src/civilization/placement-owner.mjs';
 import { villagePlacementSaveKeys } from '../../src/civilization/placement-save-repair.mjs';
 import { reviewedSettlementReservationValue } from '../../src/civilization/reviewed-settlement-startup.mjs';
@@ -44,6 +45,7 @@ const brookmereVisit = process.argv.includes('--brookmere-visit');
 const pearvesperCovenant = process.argv.includes('--pearvesper-covenant');
 const athenaeum = process.argv.includes('--athenaeum');
 const gardenCourt = process.argv.includes('--garden-court');
+const cloverbridge = process.argv.includes('--cloverbridge');
 const publican = process.argv.includes('--publican');
 assert.ok([offline && !reviewedArchive, historical, retrySetup, initialFallback, firstLaunch, reviewedArchive].filter(Boolean).length <= 1);
 assert.ok(!earlierSnow || historical && snow && !frostmug, 'Use the previous Snow release path with --snow --historical');
@@ -66,19 +68,21 @@ assert.ok(!pearvesperCovenant || brookmereVisit && reviewedArchive,
 assert.ok(!athenaeum || temperate && !retrySetup, 'Use --temperate --athenaeum with ordinary, offline or historical play');
 assert.ok(!gardenCourt || temperate && offline && reviewedArchive,
   'Use --temperate --offline --reviewed-archive with --garden-court');
+assert.ok(!cloverbridge || temperate && offline && reviewedArchive,
+  'Use --temperate --offline --reviewed-archive with --cloverbridge');
 assert.ok(!publican || !temperate && !woodland && !town && !snow && !retrySetup,
   'Use --publican for ordinary, offline or historical seed-42 play');
 assert.ok([frostmug, dunefluteInnkeeper, redwash, sunshale, cinnabar, cinnabarQuest, forgottenDepths, mountainVisit,
-  larkhollowVisit, brookmereVisit, athenaeum, gardenCourt, publican].filter(Boolean).length <= 1);
+  larkhollowVisit, brookmereVisit, athenaeum, gardenCourt, cloverbridge, publican].filter(Boolean).length <= 1);
 assert.ok(!initialFallback || woodland || town);
 assert.ok(!firstLaunch || snow);
-assert.ok(!reviewedArchive || snow || town || woodland || gardenCourt,
-  'Use --reviewed-archive with --snow, --town, --woodland or the reviewed Temperate ward');
+assert.ok(!reviewedArchive || snow || town || woodland || gardenCourt || cloverbridge,
+  'Use --reviewed-archive with --snow, --town, --woodland or a reviewed Temperate institution');
 assert.ok([temperate, woodland, town, snow].filter(Boolean).length <= 1);
 assert.ok(process.argv.slice(2).every(argument => ['--offline', '--temperate', '--woodland', '--town', '--snow', '--historical',
   '--retry-setup', '--initial-fallback', '--first-launch', '--reviewed-archive', '--webkit', '--frostmug', '--duneflute-innkeeper',
   '--redwash', '--sunshale', '--cinnabar', '--cinnabar-quest', '--forgotten-depths', '--mountain-visit', '--larkhollow-visit',
-  '--brookmere-visit', '--pearvesper-covenant', '--athenaeum', '--garden-court', '--publican'].includes(argument)));
+  '--brookmere-visit', '--pearvesper-covenant', '--athenaeum', '--garden-court', '--cloverbridge', '--publican'].includes(argument)));
 const stockCitizen = frostmug ? { probe: 'stockFrostmugInnkeeper', serving: 'serve-at-counter', result: 'innkeeper' } :
   dunefluteInnkeeper ? { probe: 'stockDunefluteInnkeeper', serving: 'staff-ledger', result: 'dunefluteInnkeeper' } :
   redwash ? { probe: 'stockRedwashMerchant', serving: 'staff-counter', result: 'merchant' } :
@@ -314,6 +318,82 @@ async function showStockInstitution(page, marker) {
   await list.selectOption(marker.id);
   await page.waitForFunction(label => document.querySelector('#navMarkerStatus').textContent.startsWith(label + ' · '), marker.label);
   await page.locator('#closeExploration').click();
+}
+
+async function prepareCloverbridgeReopen(page) {
+  const { teacherId, visit, route } = cloverbridgeSchool;
+  const [x, y, z] = visit.point, teacherPoint = route.at(-1);
+  const workdayKey = V8_STORAGE_PREFIX + 'mythwrought-civ-' + teacherId + '-workday-v1:' + scope.seed;
+  const marker = { id: visit.id, label: visit.label, kind: 'institution', x: x + .5, y, z: z + .5 };
+  const readWorkday = () => page.evaluate(key => localStorage.getItem(key), workdayKey);
+  const readRegistration = () => page.evaluate(({ database, store, key }) => new Promise((resolve, reject) => {
+    const open = indexedDB.open(database);
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const db = open.result, tx = db.transaction(store), get = tx.objectStore(store).get(key);
+      tx.oncomplete = () => { db.close(); resolve(get.result); };
+      tx.onabort = () => { db.close(); reject(tx.error); };
+    };
+  }), { database: V8_STORAGE_PREFIX + GAMEPLAY_DB, store: GAMEPLAY_STORE,
+    key: JSON.stringify(['world:' + scope.seed, scope.generator, teacherId]) });
+  const place = async point => {
+    await page.evaluate(({ point, teacherPoint }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...point, { offsetX: .5, offsetZ: .5 });
+      game.aimAtStagedPoint(teacherPoint[0], teacherPoint[1] + 1.15, teacherPoint[2]);
+    }, { point, teacherPoint });
+    await page.waitForFunction(([x, y, z]) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && Math.floor(pose.x) === x && Math.abs(pose.feet - y) < .025 && Math.floor(pose.z) === z;
+    }, point, { timeout: workdayTimeout, polling: 100 });
+  };
+  const teacherIn = (intent, restored, withVisit = false) => page.waitForFunction(({ intent, restored, withVisit }) => {
+    const game = window.__mythwroughtTest;
+    const entry = game.stockCloverbridgeTeacher();
+    const staff = entry?.workday;
+    if (staff?.intent !== intent || staff.restored !== restored || staff.actor?.grounded !== true ||
+        withVisit && entry.visit?.id !== 'cloverbridge-school-classroom') return null;
+    const { tracked, drawn, glError, contextLost } = game.mobAcceptanceSnapshot(staff.actor.id);
+    return tracked && drawn && glError === 0 && !contextLost ? entry : null;
+  }, { intent, restored, withVisit }, { timeout: workdayTimeout, polling: 100 }).then(handle => handle.jsonValue());
+  console.error('Observed entry and teacher movement on the original Cloverbridge floor');
+  await place(visit.point);
+  const moving = await teacherIn('walk-to-classroom', false);
+  assert.equal(moving.visit, null);
+  assert.equal(await readStockInstitutionMarker(page, visit.id), null);
+  await place([x, y, z - 1]);
+  const adjacent = await teacherIn('teach-in-classroom', false);
+  assert.equal(adjacent.visit, null);
+  const discovered = await discoverStockInstitution(page, marker, [x + .5, y, z - .5]);
+  const teaching = await teacherIn('teach-in-classroom', false, true);
+  assert.deepEqual(teaching.visit.point, visit.point);
+  assert.equal(teaching.workday.id, teacherId);
+  assert.equal(teaching.workday.registrationRevision, 1);
+  assert.equal(teaching.workday.placementRevision, 1);
+  await page.locator('#menu').click();
+  if (await page.locator('#advancedMenu').getAttribute('open') === null) await page.locator('#advancedMenu summary').click();
+  await page.locator('#save').click();
+  assert.equal(await page.locator('#status').textContent(), 'World edits verified and saved');
+  const workday = await readWorkday(), registration = await readRegistration();
+  assert.ok(workday && registration);
+  const saved = JSON.parse(JSON.parse(workday).payload);
+  const registered = JSON.parse(registration);
+  assert.equal(saved.id, teacherId);
+  assert.equal(saved.placement, placementSha256);
+  assert.equal(registered.revision, 1);
+  assert.equal(registered.receipts[0].claim, teacherId);
+  assert.equal(JSON.parse(registered.state).occupation, 'teacher');
+  return async () => {
+    assert.equal(await readWorkday(), workday);
+    assert.equal(await readRegistration(), registration);
+    assert.deepEqual(await readStockInstitutionMarker(page, visit.id), discovered);
+    await place(visit.point);
+    const restored = await teacherIn('teach-in-classroom', true, true);
+    assert.equal(restored.workday.id, teacherId);
+    assert.deepEqual(restored.workday.actor.position, saved.movement.position);
+    return { marker: discovered, moving, teaching, restored, assignment: registered.receipts[0], saved,
+      absenceRefused: true, adjacentRefused: true, exactOfflineRegistrationAndWorkday: true };
+  };
 }
 
 async function prepareGardenCourtReopen(page) {
@@ -1004,6 +1084,7 @@ try {
       receipts: revisions, buildings: buildingCount, witnessRetired: true }, warnings.join('\n'));
     const readCitizenReopen = stockCitizen ? await prepareCitizenReopen(page) : null;
     const readClinicReopen = gardenCourt ? await prepareGardenCourtReopen(page) : null;
+    const readSchoolReopen = cloverbridge ? await prepareCloverbridgeReopen(page) : null;
     const readQuestReopen = cinnabarQuest ? await prepareCinnabarQuestReopen(page) : null;
     const readDepthsReopen = forgottenDepths ? await prepareForgottenDepthsReopen(page) : null;
     const readVillageReopen = mountainVisit || larkhollowVisit || brookmereVisit ? await prepareVillageVisits(page) : null;
@@ -1017,6 +1098,7 @@ try {
     assert.deepEqual(await readCity(page), result);
     if (readCitizenReopen) report[stockCitizen.result] = await readCitizenReopen();
     if (readClinicReopen) report.gardenCourt = await readClinicReopen();
+    if (readSchoolReopen) report.cloverbridge = await readSchoolReopen();
     if (readQuestReopen) report.cinnabarQuest = await readQuestReopen();
     if (readDepthsReopen) report.forgottenDepths = await readDepthsReopen();
     if (readVillageReopen) Object.assign(report, await readVillageReopen());
