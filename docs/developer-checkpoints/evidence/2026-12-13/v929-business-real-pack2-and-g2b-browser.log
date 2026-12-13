@@ -1,0 +1,47 @@
+✔ G2B production collision has actual voxel and physical full-body authority (69.497837ms)
+✔ G2B actual collision distinguishes solid placement from air (0.458961ms)
+✔ G2B real depth ABI uses 2D GPU key on surface, 3D below (0.709528ms)
+✔ G2B streaming preserves real vertical section and original resident radii (1.042239ms)
+✔ G2B flight uses physical upper owners and refuses body above the new ceiling (0.576358ms)
+✔ G2B the physical body is sampled at both height and horizontal chunk boundaries (7.185536ms)
+✔ G2B flight refuses unknown physical data rather than assuming empty (0.413863ms)
+✔ G2B flight profiles and physical dimensions preserve G2A invariants (0.155294ms)
+✔ G2B candidate landing uses genuine full-body support and descent sampling (0.344388ms)
+✔ G2B preserves original two-thumb MOVE and LOOK pads and world minimap (0.559142ms)
+✔ G2B flight uses original physical button IDs with gated Explore actions (1.711377ms)
+✔ iPhone native Touch Events own independent MOVE/LOOK/UP/DOWN fingers (1.013185ms)
+✔ G2B source uses separate independent pointer ownership and release (0.973075ms)
+✔ G2B pure two-thumb dispatch is released separately and does not steal (0.770009ms)
+✔ G2B source clears flight input on blur, visibility, map, context loss (0.613764ms)
+✔ G2B first resumed W or thumb input is safety-checked before capture (0.25904ms)
+✔ G2B LAND tap cannot emit a delayed Explore JUMP or edit after mode flip (0.58439ms)
+✔ G2B no unsafe change to walking ownership during failed landing (0.667965ms)
+✔ G2B mode UI is optional, accessible, not persisted, and labels dynamically change (0.446602ms)
+✔ G2B world switches and all restore paths reset airborne state before new spawn (0.731011ms)
+✔ G2B feature is OFF on initial boot, requires explicit user gesture (0.402556ms)
+✔ G2B no G1 inventory activation or new flight save format (0.713685ms)
+✔ G2B basic compatibility with saved-world loader is unchanged (0.433903ms)
+✔ G2B source never creates independent mesh upload on flight (0.131918ms)
+✔ G2B disabled default retains ordinary movement and action bindings (0.811922ms)
+✔ G2B rejects unsafe landing instead of enabling walking gravity (0.198348ms)
+PASS G2B real Chromium WebGL2 flight and two-thumb safety 568x320 · moved 1.299 · gap 225ms · held up 1.798 / down 0.525 · landing success
+PASS G2B real Chromium WebGL2 flight and two-thumb safety 667x375 · moved 0.525 · gap 225ms · held up 1.299 / down 1.050 · landing success
+PASS G2B real Chromium WebGL2 flight and two-thumb safety 844x390 · moved 0.525 · gap 225ms · held up 0.525 / down 0.525 · landing success
+PASS G2B real Chromium WebGL2 flight and two-thumb safety 932x430 · moved 0.525 · gap 225ms · held up 1.023 / down 0.525 · landing success
+PASS G2B real Chromium WebGL2 flight and two-thumb safety 956x440 · moved 0.525 · gap 225ms · held up 0.774 / down 0.775 · landing success
+PASS G2B real Chromium WebGL2 flight and two-thumb safety 1180x520 · moved 0.525 · gap 225ms · held up 0.525 / down 0.525 · landing success
+
+✔ G2B six-size genuine WebGL2 and live-flight browser acceptance (292478.061311ms)
+PASS PACK2 FRAME-SETTLED PAIRED WEBGL2 PERF {"n":18,"legacy":{"p50Ms":272.5,"p95Ms":337.6,"maxMs":337.6},"pack2":{"p50Ms":240.1,"p95Ms":334,"maxMs":334},"paired":{"medianDeltaMs":-11.7,"p95DeltaMs":100.6,"packSlowerCount":7,"legacySlowerCount":11,"firstLegacyMedianDeltaMs":-14.8,"firstPack2MedianDeltaMs":-3.1}}
+PASS PACK2 18-ID ORIGINAL LIVE WEBGL2 EVIDENCE {"view":"932x430","images":18,"ids":[59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76],"maxEditMs":306.4,"maxMeshMs":276.9,"maxChunks":25,"restoredId":76}
+PASS PACK2 64-CELL LIVE BUILDER WEBGL2 {"cells":64,"boxes":293,"water":3,"restored":64,"chunkMax":25,"maxBatchMs":936,"phoneSizedLayoutPassed":true,"physicalIPhone":false}
+PASS PACK2 LIVE WEBGL2 [{"width":667,"height":375,"bytes":209773,"vertices":79518},{"width":844,"height":390,"bytes":277341,"vertices":79518},{"width":932,"height":430,"bytes":325413,"vertices":79518}]
+✔ approved Pack 2 real WebGL2 gameplay mesh, legacy save isolation, reload, and touch UI (114425.745438ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292764.951608
