@@ -16,6 +16,7 @@ const landingCoursePath=process.env.ALPHA_WA_DUNGEON_ROUTE;
 const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePath,'utf8')):null;
 const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
 const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
+const continuousDungeonWalk=Boolean(deeperPath)&&process.argv.includes('--continuous-dungeon-walk');
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
@@ -87,7 +88,7 @@ async function walk(start,end){
 }
 
 async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={}){
-  const visited=[];
+  const points=[];
   let anchor=0;
   for(let index=1;index<route.length;index++){
     const point=route[index],prior=route[index-1],next=route[index+1];
@@ -96,19 +97,23 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={
       [0,2].every(axis=>point[axis]-prior[axis]===next[axis]-point[axis]);
     if(!fractional&&straight&&!terminal.has(point.join(','))&&(!boundedLegs||index-anchor<12))continue;
     anchor=index;
-    const [x,feet,z]=point;
-    await page.evaluate(([x,z])=>{
+    points.push({point,fractional});
+  }
+  const visited=[];
+  const groups=continuousDungeonWalk&&boundedLegs?[points]:points.map(point=>[point]);
+  for(const group of groups){
+    if(!group.length)continue;
+    await page.evaluate(([x,,z])=>{
       document.activeElement?.blur();
       const game=window.__mythwroughtTest,p=game.m5ObservedPose();
       game.setOrientation(Math.atan2(x+.5-p.x,z+.5-p.z),0);
-    },[x,z]);
+    },group[0].point);
     await page.keyboard.down('w');
     try{
-      const stopped=await page.evaluate(({x,feet,z,fractional})=>new Promise(resolve=>{
-        const start=performance.now();
+      const result=await page.evaluate(group=>new Promise(resolve=>{
         const game=window.__mythwroughtTest;
-        const initial=game.m5ObservedPose();
-        const timeout=Math.hypot(initial.x-x-.5,initial.z-z-.5)>30?100000:24000;
+        const reached=[];
+        let index=0,start;
         let walking=true;
         const forward=next=>{
           if(next===walking)return;
@@ -116,8 +121,10 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={
           document.dispatchEvent(new KeyboardEvent(next?'keydown':'keyup',{key:'w',code:'KeyW',bubbles:true}));
         };
         function sample(){
+          const {point:[x,feet,z],fractional}=group[index];
           const pose=game.m5ObservedPose(), dx=x+.5-pose.x, dz=z+.5-pose.z;
           const distance=Math.hypot(dx,dz);
+          start??={time:performance.now(),timeout:distance>30?100000:24000};
           const trace=window.__alphaDescentTrace;
           if(trace){
             const scene=document.querySelector('#scene');
@@ -130,25 +137,30 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={
           }
           if(pose.onGround&&!pose.creative&&Math.abs(pose.feet-feet)<.05&&
              distance<(fractional ? .045 : .12)){
-            forward(false);
-            resolve(pose);
-          }else if(performance.now()-start>timeout){
-            forward(false);
-            resolve(null);
-          }else{
-            const steering=fractional ? .03 : .085;
-            if(distance>steering)game.setOrientation(Math.atan2(dx,dz),0);
-            forward(distance>steering);
+            reached.push({point:[x,feet,z],stance:pose});
+            index++;
+            if(index===group.length){forward(false);resolve({reached});return;}
+            start=undefined;
+            const [nextX,,nextZ]=group[index].point;
+            game.setOrientation(Math.atan2(nextX+.5-pose.x,nextZ+.5-pose.z),0);
+            forward(true);
             requestAnimationFrame(sample);
+            return;
           }
+          if(performance.now()-start.time>start.timeout||feet<-27&&pose.feet>5&&distance>24){
+            forward(false);
+            resolve({reached,point:[x,feet,z],actual:pose});
+            return;
+          }
+          const steering=fractional ? .03 : .085;
+          if(distance>steering)game.setOrientation(Math.atan2(dx,dz),0);
+          forward(distance>steering);
+          requestAnimationFrame(sample);
         }
-        requestAnimationFrame(sample);
-      }),{x,feet,z,fractional});
-      if(!stopped){
-        const actual=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-        throw Error('Original Survival route did not reach '+JSON.stringify({point,actual}));
-      }
-      visited.push({point,stance:stopped});
+        sample();
+      }),group);
+      if(result.point)throw Error('Original Survival route did not reach '+JSON.stringify({point:result.point,actual:result.actual}));
+      visited.push(...result.reached);
     }finally{await page.keyboard.up('w');}
   }
   return visited;
