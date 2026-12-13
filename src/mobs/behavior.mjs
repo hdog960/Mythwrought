@@ -483,8 +483,8 @@ export class BehaviorController {
       if (Object.hasOwn(originalWildlife, mob.species.id))
         return this.#original(mob,memory,seen,peers,originalWildlife[mob.species.id],context.destination?.(mob));
       const tactic = Object.hasOwn(hostileTactics,mob.species.id) ? hostileTactics[mob.species.id] : null;
-      const fights = mob.species.classification === 'hostile' ||
-        mob.species.behavior.defensive && context.territorialCombat?.(mob) === true;
+      const territorial = mob.species.behavior.defensive && context.territorialCombat?.(mob) === true;
+      const fights = mob.species.classification === 'hostile' || territorial;
       const destination = fights ?
         this.#hostile(mob, memory, seen, context,tactic) : this.#passive(mob, memory, seen);
       const encounterMode = mob.encounter === true ? context.encounterMovement?.(mob) : null;
@@ -495,6 +495,11 @@ export class BehaviorController {
       if (encounterMode === 'hold') return [0, 0];
       if (encounterMode === 'lunge') return this.#movesForHostile(mob, memory, seen, { attack: 'lunge' }, destination, peers);
       if (tactic) return this.#movesForHostile(mob,memory,seen,tactic,destination,peers);
+      const capabilities = mob.species.movement.capabilities;
+      if (territorial && capabilities.includes('fly') && !capabilities.includes('walk') && !capabilities.includes('crawl')) {
+        return destination ? steerInVolume(this.#world, mob, destination, 'fly') :
+          { direction: [0, 0], vertical: 0, mode: 'fly' };
+      }
       if (!destination) return [0, 0];
       const heading = this.#navigator.steer(mob, destination);
       if (mob.species.classification === 'hostile' && ['pursue', 'investigate'].includes(memory.state) &&

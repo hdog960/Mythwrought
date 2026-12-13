@@ -163,6 +163,67 @@ async function reopen(){
   await ready();
 }
 
+async function observeOriginalBasinDefense() {
+  report.stage='enter and leave the original Lantern Basin territory';
+  const route=JSON.parse(await readFile(process.env.HALFLIGHT_DEFENSE_PLAN,'utf8'));
+  assert.deepEqual([route.seed,route.generator],[seed,generator]);
+  const {actorId}=report.sightings[0].proof;
+  const probe=()=>page.evaluate(actorId=>{
+    const game=window.__mythwroughtTest,pose=game.m5ObservedPose();
+    const state=game.mobAcceptanceSnapshot(actorId), mob=state.tracked;
+    return {pose,health:state.health,actor:mob?{id:mob.id,mode:mob.motionMode,position:mob.position,visual:mob.visual}:null,
+      status:document.querySelector('#status')?.textContent};
+  },actorId);
+  const walked=[];
+  async function walk(track){
+    for(const [x,feet,z] of track.slice(1)){
+      await page.evaluate(([x,z])=>{
+        const g=window.__mythwroughtTest,p=g.m5ObservedPose();document.activeElement?.blur();
+        g.setOrientation(Math.atan2(x-p.x,z-p.z),0);
+      },[x+.5,z+.5]);
+      await page.keyboard.down('w');
+      try{
+        const result=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
+          const g=window.__mythwroughtTest,deadline=performance.now()+15000;
+          function sample(){
+            const p=g.m5ObservedPose(),dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);
+            const ok=p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.05&&d<.13;
+            if(ok||performance.now()>deadline){
+              document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
+              resolve({ok,p});
+            }else{
+              if(d>.085)g.setOrientation(Math.atan2(dx,dz),0);
+              requestAnimationFrame(sample);
+            }
+          }
+          requestAnimationFrame(sample);
+        }),[x+.5,feet,z+.5]);
+        if(!result.ok)throw Error('Original Lantern Basin route stopped '+JSON.stringify({x,feet,z,result}));
+        walked.push(await probe());
+      }finally{await page.keyboard.up('w');}
+    }
+  }
+  const before=await probe();
+  await walk(route.track);
+  const hold=[];
+  for(let attempt=0;attempt<36;attempt++){
+    const state=await probe();
+    hold.push(state);
+    if(state.health<before.health)break;
+    await page.waitForTimeout(250);
+  }
+  await walk(route.track.toReversed());
+  const returned=await probe();
+  const samples=[...walked,...hold];
+  report.territorial={before,inner:hold[0],lastInner:hold.at(-1),returned,walked,hold,
+    approachedDefensively:samples.some(x=>['detect','acquire','pursue','prepare-attack','attack'].includes(x.actor?.visual)),
+    playerHit:samples.some(x=>x.health<before.health),
+    closestActor:samples.reduce((best,x)=>x.actor?Math.min(best,Math.hypot(x.actor.position[0]-x.pose.x,x.actor.position[1]-x.pose.feet,x.actor.position[2]-x.pose.z)):best,Infinity)};
+  console.log(JSON.stringify({defend:report.territorial.approachedDefensively,playerHit:report.territorial.playerHit,
+    closestActor:report.territorial.closestActor,heldModes:[...new Set(hold.map(p=>p.actor?.mode))],
+    heldVisual:[...new Set(hold.map(p=>p.actor?.visual))],returnedHealth:returned.health}));
+}
+
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try{
@@ -201,6 +262,13 @@ try{
       await reopen();
       assert.equal(await records(frontierFaunaGeneration),bytes);
     }
+  }
+  if(bellfloat&&process.env.HALFLIGHT_DEFENSE_PLAN){
+    await observeOriginalBasinDefense();
+    const {before,returned,hold}=report.territorial;
+    assert.equal(before.health-returned.health,2);
+    assert.ok(hold.some(row=>row.actor?.mode==='fly'&&row.actor?.visual==='pursue'));
+    assert.ok(hold.some(row=>row.actor?.visual==='prepare-attack'));
   }
   let scale=null;
   if(award){

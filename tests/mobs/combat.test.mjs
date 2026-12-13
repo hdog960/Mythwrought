@@ -9,6 +9,7 @@ import { openCanonicalLiveMobSession } from '../../src/mobs/live-game.mjs';
 import { gameplayTransition } from '../../src/age-of-integration/gameplay-transactions.mjs';
 import { createHealthReservationHost } from '../../src/age-of-integration/health-reservation.mjs';
 import { createPlayerHealthLifecyclePlan, createPlayerTreatment } from '../../src/age-of-integration/player-health-lifecycle.mjs';
+import { archipelagoWildlife } from '../../src/veilreach-expansion/frontier-archipelago-wildlife.mjs';
 import { arena } from './fixture.mjs';
 
 const clear = () => ({ biome: 'cave', light: .4, hazard: false });
@@ -43,6 +44,44 @@ test('Goblin pursues, visibly winds up, applies damage with cooldown and disenga
   }
   assert.ok(disengaged);
   assert.equal(target.health, 100 - hits.length * 7);
+});
+
+test('the authorized flight-only Bellfloat pursues, strikes and returns through air', () => {
+  const { species } = archipelagoWildlife.find(row => row.species.id === 'frontier-astral-bellfloat');
+  const world = arena();
+  const query = createWorldQuery(world, { resident: () => true, observe: clear });
+  const engine = new MobEngine(query, 179, { resolveSpecies: id => id === species.id ? species : null });
+  const origin = [-2.5, -33, .5];
+  const id = engine.spawn(species.id, origin);
+  assert.ok(id);
+  const behavior = new BehaviorController(engine, query);
+  const combat = new MobCombat(engine, query, behavior);
+  const target = new DemoTarget([1.5, -34, .5]);
+  const before = JSON.stringify(world.save());
+  for (let tick = 0; tick < 150; tick++) combat.advance(FIXED_STEP, target);
+  assert.equal(target.health, 100);
+  assert.equal(behavior.state(id) === 'pursue', false);
+  const context = { territorialCombat: mob => mob.id === id };
+  let pursuedInFlight = false, prepared = false, strike;
+  for (let tick = 0; tick < 240 && !strike; tick++) {
+    combat.advance(FIXED_STEP, target, context);
+    pursuedInFlight ||= behavior.state(id) === 'pursue' && engine.get(id).motionMode === 'fly';
+    prepared ||= behavior.state(id) === 'prepare-attack';
+    strike = combat.events.find(event => event.type === 'damage');
+  }
+  assert.equal(pursuedInFlight, true);
+  assert.equal(prepared, true);
+  assert.deepEqual(strike, { type: 'damage', source: id, target: target.id, amount: 2 });
+  assert.equal(target.health, 98);
+  let returnedInFlight = false;
+  for (let tick = 0; tick < 300; tick++) {
+    combat.advance(FIXED_STEP, null, context);
+    returnedInFlight ||= behavior.state(id) === 'return' && engine.get(id).motionMode === 'fly';
+    if (returnedInFlight && behavior.state(id) === 'idle') break;
+  }
+  assert.equal(returnedInFlight, true);
+  assert.ok(Math.hypot(...engine.get(id).position.map((value, axis) => value - origin[axis])) <= .45);
+  assert.equal(JSON.stringify(world.save()), before);
 });
 
 test('adding a solid wall during a windup prevents the hit and changes no save bytes', () => {
