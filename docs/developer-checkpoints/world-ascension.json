@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "510e32c49058392a637dfc7038902330c69dbb4a",
+  "head": "a4028552370a9855f07365c1e9c5ac63e5898039",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,23 +48,32 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "v919 independent Eastern CIV regression on runtime v917",
+  "phase": "Final Personal-to-Business handoff on qualified scoped runtime v921",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "The installed Eastern Desert Town retry recovered sixteen exact plots, eleven original resident identities, the original medium-011 east bedroom workday, Cinnabar quest and historical save offline. The failed first attempt remains durable with its original publican role mismatch. No gameplay or acceptance change in this checkpoint.",
-  "blocker": "The current Eastern merchant owner holds one offer. Original Redwash and Saffroncup terms already use the same 1000-coin initial purse and source placement receipt. Keep original currency and share it without reminting. Existing scoped producer gaps and Business access remain as recorded.",
-  "remaining": "Extend the canonical merchant owner for two exact Eastern offers with an unchanged legacy purse and exact recovery. Other CIV, UNI, Frontier, Forgotten Depths and Aetherwilds scopes, 0/150 ordinary CIV, physical iPhone, Recorder/Share and separately authorized release remain open.",
-  "next": "Implement canonical multiple merchant offers and separate merchant-side stock and workday cycles in src/age-of-integration/private-roster-adoption.mjs without changing old receipt bytes. Verify both directions of quote selection and stale denial with the original Eastern exact placement in tests/civ-merchant-recovery-browser.mjs before mounting both staffed venues.",
+  "done": "Original Eastern Saffroncup and Redwash share one canonical purse and inventory. Installed v921 settled purchases at both staffed counters and a Saffroncup sale, recovering one 840-coin purse view and all three exact receipts offline. Native both-direction Redwash paths, both offer orders, separate exact supply receipts, stale quote refusal, legacy mixed ledger, funding, isolated merchant cancellation, 9 native regressions and continuity test passed.",
+  "blocker": "Business GitHub account access has not been exercised. The original Mountain market variant/facing evidence, 38 wall assemblies, Brassfan lodging terms, Verdant renewable offering and prayer inputs, Bellfloat shed/effect and approved Mastery XP producer remain recorded scoped dependencies.",
+  "remaining": "First run the installed full Saffroncup supply workday on v921. Then continue the frozen CIV/UNI/Frontier/World Ascension/Aetherwilds remaining ledger. Original 3,030 Builder versions, ordinary CIV 0/150, integrated offline/mobile/Recorder/Share, physical iPhone shortcut verification and separate production authorization remain. No deployment or Unreal transition.",
+  "next": "After verifying Business GitHub access and claiming the exact release HEAD, use the shared setup in docs/CROSS_CODEX_CONTINUITY.md. Start node tools/devkit/preview.mjs 4173, set MW_TOWN_ORIGIN=http://127.0.0.1:4173/ and MW_TOWN_REPORT to a fresh path, and run node tests/civ-eastern-saffroncup-supply-browser.mjs --east --supply-only to complete the installed original supply-cycle regression on v921. Continue the original r1.8 Crushing Ceiling from the verified v48 second-hatch fixture and remaining roadmap thereafter.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/civ-reviewed-v55-western-desert-town-browser.mjs --east-residents: v917 r2 pass; 16 plots, 11 registrations, native market quest and cold original resident workday",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check: 1251 assets"
+    "node tests/civ-eastern-saffroncup-supply-browser.mjs --east --two-merchants: isolated installed v921 pass including single live and cold purse",
+    "node tests/civ-merchant-recovery-browser.mjs STAGE --shared-town-merchants: both original offer orders, 14 exact scoped receipts per order, 720 shared coins and distinct exact cycle-one supplies",
+    "node tools/civilization/audit-surveyed-redwash.mjs STAGE --eastern-town: both original 16-position workday directions and original grounded point",
+    "civ-merchant-recovery-browser.mjs legacy ledger, finite funding and isolated cancellation pass; nine native commerce, funding and workday cases pass",
+    "node --test tests/cross-codex-continuity.test.mjs: pass; node scripts/ci/build-stage-cache-manifest.mjs --check: 1251 source-verified assets"
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-12/v919-eastern-desert-town-regression.json",
-    "tests/civ-reviewed-v55-western-desert-town-browser.mjs"
+    "docs/CROSS_CODEX_CONTINUITY.md",
+    "docs/DEVELOPER_EFFICIENCY.md",
+    "docs/developer-checkpoints/ALPHA_MANUAL_HANDOFF.md",
+    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
+    "docs/developer-checkpoints/evidence/2026-12-12/v921-eastern-town-shared-commerce.json"
   ],
   "recovery": [
-    "Fetch canonical GitHub branch. Use normal shared preview and docs/CROSS_CODEX_CONTINUITY.md. The v918 integrated sources and both scoped resident results are durable. Business account write access remains unverified."
+    "No outstanding UNVERIFIED source remains. Historical Personal recovery refs refs/heads/recovery/mythwrought-alpha/personal-20261211-alpha-uni-lead-01/1026 at b84a520d4826d2df9f080841e24b260846bcdc11 and /1041 at 538168a8e2013ee2fb8c3328692d48e8f7a3b144 were verified and are superseded.",
+    "Pending GitHub PR check runs seen on the earlier exact sequence-1042 head da507f93771afc702bd2caeb8db4e97828a8b031 were 49063133709, 49063133690, 49063133662, 49063133621 and 49063133611. These are repository PR qualification, with no branch or production writer. Use the latest exact commit filter on PR #564 for the new auto-generated runs. No Personal validation process is left running.",
+    "Use Node 24+ and pinned Playwright 1.58.2 with pngjs 7.0.0. Install Chromium or point CHROMIUM_EXECUTABLE_PATH at a local Chromium. Detached fixture checkout uses frozen CIV ccb08c332dcaae1bd73163241abb89f383c84543 and original Git bytes. GitHub credentials stay in the Business workspace. Disposable caches rebuild through npm and the committed preview setup.",
+    "Optional initial pass was about 18 elapsed minutes including overlap. Later aggregate optional time was not separately measured. No reset of limits or audit credit. Existing audit baseline and weights are in the manual handoff."
   ]
 }
