@@ -7,11 +7,12 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { worldKey } from '../../src/voxel.mjs';
 
-const output = process.argv[2];
+const [output, fixture] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh read-only dungeon route report path');
 const historical = new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json', import.meta.url);
-const { seed, generator, route, site, cutDigest, cuts, dungeon: originalDungeon } = JSON.parse(await readFile(historical, 'utf8'));
+const { seed, generator, route, site, cutDigest, cuts, dungeon: originalDungeon } =
+  JSON.parse(await readFile(fixture ?? historical, 'utf8'));
 const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
 const live = new Pack2LiveWorld(base);
 const saved = JSON.stringify(live.save());

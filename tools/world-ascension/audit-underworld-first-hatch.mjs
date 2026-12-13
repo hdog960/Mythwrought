@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
+import { createForgottenDepthsPuzzleOwner } from '../../src/age-of-integration/forgotten-depths-puzzle-owner.mjs';
 import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import { compileKeyProgression } from '../../src/forgotten-depths/key-progression.mjs';
@@ -109,6 +110,64 @@ if (flags.includes('--puzzle')) {
   assert.equal(projected.solvedNow, true);
   assert.ok(visits.every(({ station }) => read(...station.cell) === BLOCK.AIR));
   report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
+}
+if (flags.includes('--stations')) {
+  const puzzles = puzzleCatalog(geometry, furnishing);
+  const cases = [
+    { room: 'r0.9', kind: 'paired-switches', edges: ['e6', 'e9'], sequence: [0, 1] },
+    { room: 'r0.14', kind: 'dial-alignment', edges: ['e1', 'e4', 'e7', 'e14'], sequence: [0, 0, 1, 3, 3, 3] },
+  ];
+  report.stations = cases.map(({ room, kind, edges, sequence }) => {
+    const spec = puzzles.find(row => row.roomId === room);
+    assert.equal(spec.kind, kind);
+    const center = centers.get(room);
+    const course = routeFor(hub, room).legs.map(({ from, to, id, points }) => {
+      const segment = checked(expand(centers.get(from), points));
+      assert.deepEqual(segment.route.at(-1), centers.get(to));
+      return { from, to, edge: id, ...segment };
+    });
+    assert.deepEqual(course.map(leg => leg.edge), edges);
+    const visits = spec.stations.map(station => {
+      const axis = station.cell[0] === center[0] ? 'z' : 'x';
+      const index = axis === 'x' ? 0 : 2;
+      return { station, ...checked(expand(center, [[axis, station.cell[index] + .5]])) };
+    });
+    let player;
+    const stand = ([x, feet, z]) => { player = { x: x + .5, feet, z: z + .5, onGround: true }; };
+    const owner = createForgottenDepthsPuzzleOwner({ world, binding, readPlayer: () => player, resident: () => true });
+    let dungeonState = { schema: 1, ...binding.identity,
+      ...Object.fromEntries(STATE_FIELDS.map(field => [field, []])),
+      discovered: [...new Set([graph.entrance, hub, ...course.map(leg => leg.to)])] };
+    const undiscovered = { ...dungeonState, discovered: [graph.entrance, hub] };
+    stand(visits[0].station.cell);
+    assert.equal(owner.interaction(undiscovered, []), null);
+    for (const visit of visits) {
+      stand(visit.station.cell);
+      visit.clue = owner.clueAt(dungeonState);
+      assert.equal(visit.clue.station, visit.station.id);
+    }
+    stand(center);
+    assert.equal(owner.interaction(dungeonState, []), null);
+    let progress = [];
+    const receipts = sequence.map((index, step) => {
+      stand(visits[index].station.cell);
+      const action = owner.interaction(dungeonState, progress);
+      assert.equal(action.event.station, visits[index].station.id);
+      assert.equal(owner.settle({ attemptId: action.id + ':stale' }, dungeonState, progress), null);
+      const request = { source: owner.source, attemptId: action.id, expectedRevision: step };
+      const result = owner.settle(request, dungeonState, progress);
+      ({ dungeon: dungeonState, progress } = result);
+      assert.ok(owner.validate(dungeonState, progress));
+      return { revision: step + 1, request, outcome: JSON.stringify(result.outcome) };
+    });
+    assert.deepEqual(dungeonState.solvedPuzzles, [spec.id]);
+    assert.deepEqual(progress[0].dials, spec.target);
+    assert.equal(owner.interaction(dungeonState, progress), null);
+    assert.equal(owner.verifiedSnapshot(dungeonState, progress, { receipts }), true);
+    assert.equal(owner.verifiedSnapshot(dungeonState, progress, { receipts: receipts.slice(0, -1) }), false);
+    assert.equal(JSON.stringify(live.save()), pristine);
+    return { spec, center, course, visits, sequence, progress, receipts, unchanged: true };
+  });
 }
 const crushingCeiling = flags.includes('--crushing-ceiling');
 const lowestArena = flags.includes('--lowest-arena');
