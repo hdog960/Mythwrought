@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,rename,writeFile} from 'node:fs/promises';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
@@ -9,6 +9,8 @@ import {fightStockDungeonBoss} from './helpers/forgotten-depths-stock-boss.mjs';
 
 const output=process.env.ALPHA_WA_ADVENTURE_REPORT;
 assert.ok(output,'Set ALPHA_WA_ADVENTURE_REPORT');
+const progressPath=process.env.ALPHA_WA_ADVENTURE_PROGRESS;
+if(progressPath)assert.notEqual(progressPath,output);
 const plan=new URL('../docs/developer-checkpoints/evidence/2026-12-12/v866-native-ordinary-adventure.json',import.meta.url);
 const [{seed,generator,ingress,lowest,caves}]=JSON.parse(await readFile(plan,'utf8'));
 assert.equal(caves.length,3);
@@ -33,6 +35,15 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:932,height:430},isMobile:true,hasTouch:true});
 const page=await context.newPage();
 const report={seed,generator,lowest,...(fullDescent?{}:{ingress,caves}),errors:[],stage:'cache'};
+const saveDungeonProgress=async (stage,record)=>{
+  if(!progressPath)return;
+  const {revision,receipts,decoded,bytes}=record;
+  const milestone={seed,generator,release:report.release,stage,revision,receipts,state:decoded,bytes,
+    scope:'Installed progress observed before the final cold recovery'};
+  const temporary=progressPath+'.writing';
+  await writeFile(temporary,JSON.stringify(milestone,null,2)+'\n');
+  await rename(temporary,progressPath);
+};
 const journal=page.locator('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)');
 const entry=page.getByRole('button',{name:'Adventure Journal',exact:true});
 const journalTap=name=>journal.getByRole('button',{name,exact:true}).tap();
@@ -317,6 +328,7 @@ async function walkOriginalFirstHatch(){
   assert.ok(landing.semanticId.endsWith('/'+lower));
   assert.deepEqual([landing.fromRoom,landing.edgeId],[key.upperRoom,key.gateId]);
   const first=current, firstRevision=revision;
+  await saveDungeonProgress(lower,current);
   const second=plan.secondHatch;
   const third=plan.thirdHatch;
   const [fourth,fifth]=plan.remainingHatches??[];
@@ -372,7 +384,7 @@ async function walkOriginalFirstHatch(){
     const nextStair=await walkGroundedCourse(next.stair.route,{boundedLegs:true});
     current=await expectRecord(++revision);
     assert.deepEqual([current.decoded.quest.status,current.decoded.dungeon.openDoors],
-      ['completed',[...nextKey.prior,nextKey.gateId]]);
+      ['completed',[...nextKey.prior,nextKey.gateId].sort()]);
     assert.deepEqual(current.receipts.slice(0,predecessor.revision),predecessor.receipts);
     const arrived=JSON.parse(current.receipts.at(-1).outcome);
     assert.ok(arrived.semanticId.endsWith('/'+next.lower));
@@ -381,6 +393,7 @@ async function walkOriginalFirstHatch(){
     seen.add(next.lower);
     Object.assign(hatchReport,{opened:nextOpened,landing:arrived,stair:nextStair,
       originalReceiptsPreserved:true,receipts:current.receipts.slice(predecessor.revision),revision});
+    await saveDungeonProgress(next.lower,current);
     if(next===second&&(third||crushing)){
       const previous=JSON.parse(await readFile(new URL(
         '../docs/developer-checkpoints/evidence/2026-12-12/v918-underworld-second-hatch.json',import.meta.url),'utf8'));
@@ -452,6 +465,7 @@ async function walkOriginalFirstHatch(){
     assert.deepEqual([roomReceipt.request.attemptId,arrival.fromRoom,arrival.edgeId],
       [arena.roomId,fifth.lower,passage]);
     report.lowestArena={walked,roomReceipt,arrival};
+    await saveDungeonProgress(arena.roomId,current);
     report.stage='fight the original lowest Shattered Oracle with stock Mine';
     const fight=await fightStockDungeonBoss(page,{name:arena.type.name,phases:arena.type.moves.map(move=>move.name),
       walkToStrike:()=>span(strikeCourse.route)});
@@ -466,6 +480,7 @@ async function walkOriginalFirstHatch(){
     assert.deepEqual(current.decoded.dungeon.defeatedBosses,[arena.id]);
     assert.equal(current.decoded.inventory,undefined);
     report.lowestArena.defeat=defeat;
+    await saveDungeonProgress(arena.id,current);
 
     report.stage='walk to the original reward and settle one Oracle Lens with stock Place';
     const rewardWalk=await span(rewardCourse.route);
@@ -482,6 +497,7 @@ async function walkOriginalFirstHatch(){
     assert.equal(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsReward()),null);
     assert.equal((await expectRecord(revision)).bytes,current.bytes);
     Object.assign(report.lowestArena,{rewardWalk,claim,revision});
+    await saveDungeonProgress(rewardSite.id,current);
   }
   report.stage='cold recover the original journal and opened stairs offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
