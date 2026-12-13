@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,rename,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
@@ -30,6 +30,16 @@ if(miningCohort)assert.ok(plainPreview);
 const overlandPath=process.env.AETHERWILDS_OVERLAND_COHORT;
 const overlandCohort=overlandPath?JSON.parse(await readFile(overlandPath,'utf8')):null;
 if(overlandCohort)assert.ok(plainPreview&&!miningCohort);
+const linkedOverland=process.argv.includes('--linked-overland');
+if(linkedOverland){
+  assert.ok(overlandCohort?.cases.length>1&&!process.env.AETHERWILDS_OVERLAND_CASE);
+  for(const [index,row] of overlandCohort.cases.entries()){
+    if(!index)continue;
+    const previous=overlandCohort.cases[index-1];
+    assert.ok(row.path.length>previous.path.length);
+    assert.deepEqual(row.path.slice(0,previous.path.length),previous.path);
+  }
+}
 const withPrismAndMire=plainPreview&&!miningCohort&&!overlandCohort||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
@@ -79,6 +89,12 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
 const page=await context.newPage();
 const report={seed,generator,browser:browser.version(),errors:[]};
+const reportPath=process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json';
+async function saveReport(){
+  const temporary=reportPath+'.tmp';
+  await writeFile(temporary,JSON.stringify(report,null,2)+'\n');
+  await rename(temporary,reportPath);
+}
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:180000,polling:120});
 const menu=()=>page.locator('#menu').tap();
@@ -157,17 +173,18 @@ const status=expected=>wait(label=>document.querySelector('#status').textContent
 const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
 
 const readPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-async function followWildlifeTrail(points,afterStop=()=>{}){
+async function followWildlifeTrail(points,afterStop=()=>{},timeoutPerBlock=0){
   await page.evaluate(()=>document.activeElement?.blur());
   for(const [x,feet,z] of points){
     const initial=await readPose();
     const dx=x-initial.x,dz=z-initial.z,range=Math.hypot(dx,dz);
     if(range<.12)continue;
+    const timeout=Math.max(20000,range*timeoutPerBlock);
     await page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),Math.atan2(dx,dz));
     await page.keyboard.down('w');
     try{
-      const reached=await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
-        const end=performance.now()+20000;
+      const reached=await page.evaluate(({x,z,ux,uz,timeout})=>new Promise(resolve=>{
+        const end=performance.now()+timeout;
         function sample(){
           const p=window.__mythwroughtTest.m5ObservedPose();
           const near=(x-p.x)*ux+(z-p.z)*uz<=.10;
@@ -177,8 +194,8 @@ async function followWildlifeTrail(points,afterStop=()=>{}){
           }else requestAnimationFrame(sample);
         }
         requestAnimationFrame(sample);
-      }),{x,z,ux:dx/range,uz:dz/range});
-      assert.ok(reached,JSON.stringify({x,feet,z,initial,reached}));
+      }),{x,z,ux:dx/range,uz:dz/range,timeout});
+      assert.ok(reached,JSON.stringify({x,feet,z,initial,timeout,actual:reached?undefined:await readPose()}));
       await page.waitForFunction(([x,feet,z])=>{
         const p=window.__mythwroughtTest.m5ObservedPose();
         return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.34;
@@ -214,16 +231,28 @@ async function sampleOverland({ready,entry,arrival}){
   const source=(...point)=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
   const originalReceipt=JSON.parse(await readReceipt()),itemName=id=>id.replace(/^aw:/,'').split('-')
     .map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
-  let saved;
+  const linkedLegs=[];
+  if(linkedOverland)report.overland.sharedPath=true;
+  const timeoutPerBlock=linkedOverland?5500:0;
+  async function walkBack({route,crossed,start,result}){
+    report.stage=linkedOverland?'walk back from '+result.id+' after the cold reopen':'walk back to the paired rod after the cold reopen';
+    await followWildlifeTrail(overlandStops(route.toReversed(),crossed),async()=>{result.inward.push(await readPose());},timeoutPerBlock);
+    result.returned=await readPose();
+    assert.ok(Math.hypot(result.returned.x-start.x,result.returned.feet-start.feet,result.returned.z-start.z)<.34);
+  }
+  let saved,previousPath;
   for(const {id,path,digest,resource,crossed} of cases){
     assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
+    const route=linkedOverland&&previousPath?path.slice(previousPath.length-1):path;
+    const [x,feet,z]=route[0];
+    const departure=route===path?entry:{x:x+.5,feet,z:z+.5};
     const start=await readPose();
-    assert.ok(Math.hypot(start.x-entry.x,start.feet-entry.feet,start.z-entry.z)<.34);
+    assert.ok(Math.hypot(start.x-departure.x,start.feet-departure.feet,start.z-departure.z)<.34);
     const result={id,digest,positions:path.length,start,outward:[],inward:[]};
     results.push(result);
-    const sample=async rows=>{const pose=await readPose();rows.push(pose);};
-    report.stage='walk from the original rod to '+itemName(resource.material);
-    await followWildlifeTrail(overlandStops(path,crossed),()=>sample(result.outward));
+    if(linkedOverland)result.segmentPositions=route.length;
+    report.stage=(linkedOverland?'walk the original overland course to ':'walk from the original rod to ')+itemName(resource.material);
+    await followWildlifeTrail(overlandStops(route,crossed),async()=>{result.outward.push(await readPose());},timeoutPerBlock);
     await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
       physicalRegionAt(...resource.cell).key);
     await source(...resource.point);
@@ -248,11 +277,16 @@ async function sampleOverland({ready,entry,arrival}){
     result.cold=await readPose();
     assert.ok(Math.hypot(result.cold.x-position.x,result.cold.feet-position.feet,result.cold.z-position.z)<.04);
     result.exactOfflineReadback=true;
-    report.stage='walk back to the paired rod after the cold reopen';
-    await followWildlifeTrail(overlandStops(path.toReversed(),crossed),()=>sample(result.inward));
-    result.returned=await readPose();
-    assert.ok(Math.hypot(result.returned.x-entry.x,result.returned.feet-entry.feet,result.returned.z-entry.z)<.34);
+    const leg={route,crossed,result,start:departure};
+    if(linkedOverland){
+      linkedLegs.push(leg);
+      assert.equal(await page.evaluate(()=>navigator.onLine),false);
+      report.stage='recovered the original '+itemName(resource.material)+' destination offline';
+      await saveReport();
+    }else await walkBack(leg);
+    previousPath=path;
   }
+  for(const leg of linkedLegs.toReversed())await walkBack(leg);
   report.stage='return to the original world through the paired rod';
   await source(entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5);
   await tap('Return through the rod');
@@ -1015,18 +1049,50 @@ async function expedition(){
     {name:'Luminal Stone',cell:[92,-27,154],from:[93,-27,155]},
     {name:'Luminal Stone',cell:[92,-27,155],from:[94,-27,155]}
   ];
+  report.oreAttempts=[];
   for(const {name,cell,from} of ore){
+    const item=name==='Veil Metal'?'veil-metal':'luminal-stone';
+    const previous=JSON.parse(await readReceipt());
     report.stage='aim at '+name+' '+cell.join(',');
     await page.evaluate(({cell,from})=>{
       const game=window.__mythwroughtTest;
       game.teleportCave(...from);
       game.aimAt(...cell);
     },{cell,from});
-    await page.waitForFunction(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),cell,{timeout:45000});
+    await page.waitForFunction(([x,y,z])=>{
+      const game=window.__mythwroughtTest;
+      const pose=game.m5ObservedPose();
+      return pose.onGround&&!pose.creative&&game.flightInfo().resident&&
+        document.querySelector('#scene').dataset.targetBlock===[x,y,z].join(',');
+    },cell,{timeout:45000});
     report.stage='mine '+name+' '+cell.join(',');
+    const attempt={cell,item,previousRevision:previous.revision};
+    report.oreAttempts.push(attempt);
     await page.locator('#dig').tap();
-    await wait(({name,cell})=>document.querySelector('#status').textContent==='Collected '+name&&
-      window.__mythwroughtTest.block(...cell)===0,{name,cell});
+    let current;
+    const deadline=Date.now()+90000;
+    while(Date.now()<deadline){
+      current=JSON.parse(await readReceipt());
+      if(current.revision>=previous.revision+2)break;
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
+    attempt.revision=current?.revision;
+    attempt.current=await page.evaluate(cell=>({block:window.__mythwroughtTest.block(...cell),
+      target:document.querySelector('#scene').dataset.targetBlock,
+      notices:window.surveyRelicMessages?.slice(-12)??[]}),cell);
+    assert.equal(current?.revision,previous.revision+2,JSON.stringify(attempt));
+    assert.deepEqual(current.receipts.slice(0,previous.revision),previous.receipts);
+    const [reserved,settled]=current.receipts.slice(previous.revision);
+    attempt.receipts=[reserved,settled];
+    assert.equal(reserved.request.source,'aetherwilds:ore-reservation');
+    assert.deepEqual(JSON.parse(reserved.outcome),{pending:true,cell});
+    assert.equal(settled.request.source,'aetherwilds:ore-settlement');
+    assert.deepEqual(JSON.parse(settled.outcome),{item,cell,quantity:1});
+    const state=JSON.parse(current.state), before=JSON.parse(previous.state);
+    assert.equal(state.inventory[item],(before.inventory[item]??0)+1);
+    assert.deepEqual(state.ore,{mined:[...(before.ore?.mined??[]),cell.join(',')],pending:null});
+    assert.equal(attempt.current.block,0);
+    if(linkedOverland) await saveReport();
     console.log('Collected',name,'from',cell.join(','));
   }
   const mined=JSON.parse(await readReceipt());
@@ -1320,6 +1386,6 @@ try{
     wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
-  await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');
+  await saveReport();
   await browser.close();
 }
