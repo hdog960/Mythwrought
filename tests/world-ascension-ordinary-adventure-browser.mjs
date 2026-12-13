@@ -498,7 +498,7 @@ async function solveOriginalStations(plan){
       report.stage='walk the original '+edge+' passage to '+to;
       let walked;
       if(defendReturn&&from==='r0.4'&&edge==='e7'){
-        const stance=route.findIndex(([x,feet,z])=>x===848&&feet===-146&&z===99);
+        const stance=route.findIndex(([x,feet,z])=>x===847&&feet===-146&&z===99);
         assert.ok(stance>0);
         const approach=await walkGroundedCourse(route.slice(0,stance+1),{boundedLegs:true});
         const id=[plan.dungeon.id,plan.dungeon.graph,'encounter:r0.4:member:0'].join('/');
@@ -508,19 +508,26 @@ async function solveOriginalStations(plan){
           const current=window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
           return current?.visible&&current.actor?.grounded;
         },id,12000);
-        const start=await guard(),hits=[];
+        const start=await guard();
         assert.equal(start.actor.health,74);
+        const box=await page.locator('#dig').boundingBox();
+        assert.ok(box&&box.width>0&&box.height>0);
+        const defense=result.defense={id,start,hits:[],strikes:[]};
         for(const remaining of [66,58,50,42,34,26,18,10,2,0]){
-          await page.evaluate(id=>{
+          const witness=await page.evaluate(id=>{
             const game=window.__mythwroughtTest;
-            const {position:[x,y,z],height}=game.forgottenDepthsLiveEncounter(id).actor;
+            const {position:[x,y,z],height,health}=game.forgottenDepthsLiveEncounter(id).actor;
+            const pose=game.m5ObservedPose();
             game.aimAtStagedPoint(x,y+height*.58,z);
+            return {pose,actor:[x,y,z],actorHealth:health,health:game.mobStatus().health};
           },id);
-          await page.locator('#dig').tap();
+          assert.ok(witness.pose.onGround&&!witness.pose.creative&&witness.health>0);
+          await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
           const updated=await guard();
+          defense.strikes.push({...witness,observedActorHealth:updated.actor?.health??null});
           if(remaining>0)assert.equal(updated.actor.health,remaining);
           else if(updated.actor)assert.deepEqual([updated.actor.health,updated.actor.state],[0,'downed']);
-          hits.push(remaining);
+          defense.hits.push(remaining);
         }
         const settled=await current(record=>record.receipts.at(-1)?.request.attemptId===id);
         assert.equal(settled.record.revision,latest.record.revision+1);
@@ -529,7 +536,7 @@ async function solveOriginalStations(plan){
         assert.deepEqual([receipt.request.source,defeat.kind,defeat.receipt.actorIds],
           [DUNGEON_DEFEAT_SOURCE,'dungeon-defeat',[id]]);
         latest=settled;
-        result.defense={id,start,hits,receipt,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
+        Object.assign(defense,{receipt,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)});
         report.stage='finish the original e7 passage in Survival';
         walked=[...approach,...await walkGroundedCourse(route.slice(stance),{boundedLegs:true})];
       }else walked=await walkGroundedCourse(route,{boundedLegs:true});
