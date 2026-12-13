@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "45f1f41366d7724a8cf6d78baa0826f6c386a3b7",
+  "head": "9388de11314a02d48ad376261afed1ba1ca725ff",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "v915 installed v96 crop cycle and native Elderwood route on v914",
+  "phase": "v918 evidence on runtime v917 with Western CIV, Elderwood and second Forgotten Depths hatch",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Installed v914 planted and reaped original Cloud Clover and Sun Grass through stock controls on ordinary seed -757 v96. Exact growing state, inventory debits and paired rod return recovered offline with the existing v48 same-seed save. Native comparison rejects early maturity at 1,439,999 world-day ms and matures at 1,440,000. The rod-safe 784-position native Elderwood Rootbell course passed both ways; installed replay in progress.",
-  "blocker": "East Redwash would share a merchant aggregate currently limited to one selected offer. Its Saffroncup trade must remain intact as multi-merchant receipt replay is developed. Existing scoped source dependencies persist. Business GitHub write access unverified.",
-  "remaining": "Qualify full installed Elderwood walk separately. Add the original default Western Cinnabar worker and ten receipt-bound residents, then verify their native routes and installed save/workdays without duplicate receipts. Remaining CIV, UNI, Frontier, Forgotten Depths and Aetherwilds requirements, ordinary CIV 0/150, physical iPhone and release remain open.",
-  "next": "Use the exact Western reviewed -1247 v55 receipt under town-citizens.mjs. Read frozen CIV ccb08c332dcaae1bd73163241abb89f383c84543 west housing, resident plan and connected stage, authenticate the ten bed rotations and route digests, and reuse openReviewedSettlementResidents and openCinnabarWorker. Use tests/civ-reviewed-v55-western-desert-town-browser.mjs as the installed entry.",
+  "done": "Installed v914 walked the original v96 Elderwood course with 339 checked stops each way and recovered Rootbell, exact cold point and rod return. Runtime v917 mounted ten original West residents and preserved the existing Cinnabar worker. Western installed recovered all registrations, two real workdays, quest and reviewed save. v917 Forgotten Depths took k1, opened e80 and recovered 18 exact receipts and both gates, with the first twelve byte-identical to v912.",
+  "blocker": "East Redwash plus Saffroncup share one current merchant-offer account in the same canonical aggregate. Both already use the same coin and initial purse. Source dependencies for other content are recorded in the prior checks. Business write access remains unverified.",
+  "remaining": "Eastern regression retry selects a general resident instead of the assigned publican, after the first attempt timed out expecting the wrong intent. Later Forgotten Depths floors, original Crushing Ceiling, continued CIV/UNI/Frontier/Aetherwilds work, 0/150 ordinary CIV, physical iPhone, Recorder/Share and separately authorized production remain open.",
+  "next": "Finish the Eastern Desert Town --east-residents replay and record its retry. Next inspect src/age-of-integration/private-roster-adoption.mjs and the original Eastern Redwash/Saffroncup placements. Plan two exact merchant accounts and one shared purse by extending canonical receipt replay, retaining all historical offer, workday, reservation and trade identities.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-aetherwilds-seed-propagation.mjs REPORT: pass",
-    "node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --seed-propagation: installed pass; four exact planting and harvest receipts",
-    "node --test tests/aetherwilds-surveyed-gateway.test.mjs: 4 pass",
-    "node tools/world-ascension/audit-aetherwilds-overland.mjs REPORT with Elderwood fixture: 784 positions and 52 sections; previous 92 and 765 default native routes still pass"
+    "node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview with committed v915 Elderwood fixture: installed v914 pass",
+    "node tools/civilization/audit-western-desert-town-residents.mjs FROZEN_CIV REPORT: ten routes and market native pass; clean detached reproduction byte-exact",
+    "node tests/civ-reviewed-v55-western-desert-town-browser.mjs --west-residents: r2 pass, r1 test overlay failure recorded; --east-residents r1 role mismatch, r2 pending",
+    "node --test tests/civ-workday-save-position.test.mjs tests/civ-unloaded-workday.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-settlement-identity.test.mjs: 16 pass",
+    "node tools/world-ascension/audit-underworld-first-hatch.mjs REPORT --second-hatch: native pass; node tests/world-ascension-ordinary-adventure-browser.mjs with second fixture: 18 receipts pass",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check: 1251 source-verified assets"
   ],
   "files": [
-    "tools/world-ascension/audit-aetherwilds-seed-propagation.mjs",
-    "tools/world-ascension/audit-aetherwilds-overland.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v915-aetherwilds-propagation-installed.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v915-aetherwilds-elderwood-overland-fixture.json"
+    "assets/civilization/negative1247-v55-western-desert-town/residents.mjs",
+    "src/civilization/town-citizens.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v916-aetherwilds-elderwood-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v917-western-desert-town-stock.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v918-underworld-second-hatch.json"
   ],
   "recovery": [
-    "Fetch this branch from GitHub and follow docs/CROSS_CODEX_CONTINUITY.md for pinned Chromium, native qualification, and exact fixture paths. The Elderwood installed runner is disposable and can restart from this committed fixture."
+    "Fetch the canonical branch and follow docs/CROSS_CODEX_CONTINUITY.md. The superseded UNVERIFIED West recovery is refs/heads/recovery/mythwrought-alpha/personal-20261211-alpha-uni-lead-01/1041 at 538168a8e2013ee2fb8c3328692d48e8f7a3b144. The complete source and installed result are now canonical. The native tool produced identical SHA-256 8eb1f853cf1c3cdb7c581ff265173ade82d564294b0777ce0d7fe8286862f9a8 from a detached recovery checkout; account access itself has not been exercised in Business."
   ]
 }
