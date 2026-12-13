@@ -63,6 +63,20 @@ const receptionPath = process.env.BRASSFAN_RECEPTION_PLAN;
 const reception = receptionPath ? JSON.parse(await readFile(receptionPath,'utf8')).evidence
   .find(row => row.scope.seed===seed) : null;
 if(receptionPath)assert.ok(reception,'Native Brassfan reception witness is required for this seed');
+const guestPath = process.env.BRASSFAN_GUEST_ROUTES;
+const guestSite = guestPath ? JSON.parse(await readFile(guestPath, 'utf8')).sites.find(row => row.scope.seed === seed) : null;
+if (guestPath) {
+  assert.deepEqual(guestSite?.scope, scope);
+  assert.equal(guestSite.stageSha256, pavedStageSha256);
+  assert.deepEqual(guestSite.plot, stage.plots[0]);
+  assert.deepEqual(guestSite.guests.map(({ room, anchor, standing, variant, rotation }) =>
+    ({ room, anchor, standing, variant, rotation })), rooms.map(({ floor, ...room }) => room));
+  for (const { positions, sha256, waypoints } of guestSite.guests) {
+    assert.equal(waypoints.length, positions);
+    assert.equal(createHash('sha256').update(JSON.stringify(waypoints)).digest('hex'), sha256);
+    assert.deepEqual(waypoints[0], guestSite.guests[0].waypoints[0]);
+  }
+}
 assert.equal(source.pavingSha256, pavedStageSha256);
 const expectedPlacement = villagePlacementReceiptReference(scope, placementSha256);
 const expectedPaving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
@@ -119,12 +133,12 @@ async function observeSnowBuildings(views) {
   return observed;
 }
 
-async function observeRoom(room) {
+async function observeRoom(room, { stage = true } = {}) {
   const { standing, anchor, floor, variant, rotation } = room;
-  await page.evaluate(({ standing, anchor }) => {
-    window.__mythwroughtTest.teleportCave(...standing);
+  await page.evaluate(({ standing, anchor, stage }) => {
+    if (stage) window.__mythwroughtTest.teleportCave(...standing);
     window.__mythwroughtTest.aimAtStagedPoint(anchor[0] + .5, anchor[1] + .35, anchor[2] + .5);
-  }, room);
+  }, { standing, anchor, stage });
   return (await wait(({ standing: [x, feet, z], anchor, floor, variant, rotation }) => {
     const game = window.__mythwroughtTest, current = game.m5ObservedPose(), scene = document.querySelector('#scene');
     const bed = game.pack5Block(...anchor);
@@ -207,7 +221,7 @@ async function prepareCompoundPredecessor() {
   return setup;
 }
 
-async function walkCompoundPoint(point) {
+async function walkOriginalPoint(point, tolerance = .12) {
   await page.evaluate(([x,,z]) => {
     document.activeElement?.blur();
     const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
@@ -215,26 +229,54 @@ async function walkCompoundPoint(point) {
   }, point);
   await page.keyboard.down('w');
   try {
-    const result = await page.evaluate(([x, feet, z]) => new Promise(resolve => {
+    const result = await page.evaluate(([[x, feet, z], tolerance]) => new Promise(resolve => {
       const game = window.__mythwroughtTest, start = performance.now();
       const sample = () => {
         const pose = game.m5ObservedPose(), dx = x - pose.x, dz = z - pose.z;
         const distance = Math.hypot(dx, dz);
-        if (pose.onGround && !pose.creative && Math.abs(pose.feet - feet) < .05 && distance < .12 ||
+        if (pose.onGround && !pose.creative && Math.abs(pose.feet - feet) < .05 && distance < tolerance ||
             performance.now() - start > 24000) {
           document.dispatchEvent(new KeyboardEvent('keyup', { key: 'w', code: 'KeyW', bubbles: true }));
           resolve({ pose, distance });
           return;
         }
-        if (distance > .085) game.setOrientation(Math.atan2(dx, dz), 0);
+        if (distance > Math.min(.085, tolerance)) game.setOrientation(Math.atan2(dx, dz), 0);
         requestAnimationFrame(sample);
       };
       requestAnimationFrame(sample);
-    }), point);
-    assert.ok(result.pose.onGround && !result.pose.creative && result.distance < .12 &&
+    }), [point, tolerance]);
+    assert.ok(result.pose.onGround && !result.pose.creative && result.distance < tolerance &&
       Math.abs(result.pose.feet - point[1]) < .05, JSON.stringify({ point, ...result }));
     return result.pose;
   } finally { await page.keyboard.up('w'); }
+}
+
+async function walkGuestRooms() {
+  const [entrance] = guestSite.guests[0].waypoints;
+  report.stage = 'stage the original passable Brassfan entrance';
+  await page.evaluate(([x, feet, z]) => {
+    const bx = Math.floor(x), bz = Math.floor(z);
+    window.__mythwroughtTest.teleportCave(bx, Math.ceil(feet), bz, { offsetX: x - bx, offsetZ: z - bz });
+  }, entrance);
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await wait(([x, feet, z]) => {
+    const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+    return pose.onGround && !pose.creative && game.flightInfo().resident &&
+      Math.hypot(pose.x - x, pose.feet - feet, pose.z - z) < .07;
+  }, entrance);
+  report.guestRoutes = { entrance, stagedEntranceOnly: true, results: [] };
+  for (const { room, waypoints, positions, sha256 } of guestSite.guests) {
+    report.stage = 'walk the original Brassfan route to ' + room;
+    const forward = [];
+    const reverse = [];
+    for (const point of waypoints.slice(1, -1)) forward.push(await walkOriginalPoint(point));
+    forward.push(await walkOriginalPoint(waypoints.at(-1), .075));
+    const witness = await observeRoom(rooms.find(row => row.room === room), { stage: false });
+    report.rooms.push({ id: room, ...witness });
+    report.stage = 'return from ' + room + ' to the original entrance';
+    for (const point of waypoints.slice(0, -1).reverse()) reverse.push(await walkOriginalPoint(point));
+    report.guestRoutes.results.push({ room, positions, sha256, forward, reverse });
+  }
 }
 
 async function qualifyCompound(setup, receipts) {
@@ -291,7 +333,7 @@ async function qualifyCompound(setup, receipts) {
     const level = next && prior[1] === point[1] && next[1] === point[1];
     if (index !== compound.approachIndex && level &&
         [0,2].every(axis => point[axis] - prior[axis] === next[axis] - point[axis])) continue;
-    visited.push({ point, pose: await walkCompoundPoint(point) });
+    visited.push({ point, pose: await walkOriginalPoint(point) });
     if (index === compound.approachIndex) approach = await capture('approach', [-2617.5, 16, 1168.5]);
   }
   const courtyard = await capture('courtyard', [-2617.5, 16, 1156.5]);
@@ -367,7 +409,8 @@ try {
   }
 
   report.stage = 'verify every original guest bed from grounded Survival';
-  for (const room of rooms) report.rooms.push({ id: room.room, ...await observeRoom(room) });
+  if (guestSite) await walkGuestRooms();
+  else for (const room of rooms) report.rooms.push({ id: room.room, ...await observeRoom(room) });
   const workday = reception ? await observeReception() : null;
 
   if (setup) report.compound = await qualifyCompound(setup, receipts);
