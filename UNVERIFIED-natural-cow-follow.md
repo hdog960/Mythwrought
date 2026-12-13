@@ -14,3 +14,5 @@ NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   ALPHA_LIVESTOCK_PASTURE_REPORT=/tmp/mythwrought-follow-installed.json \
   node tests/ordinary-livestock-pasture-browser.mjs --follow-and-stay
 ```
+
+The first installed replay walked all 18 stock spawn positions, used the original commands, and completed all eight Follow steps and the unchanged Stay position after leaving and returning. On reopening, the exact cow, ownership, order and every other roster field matched. The final normal writer had advanced pasture care from 113,844 to 113,758 milliseconds before the earlier test compared it with its pre-close snapshot. The retry opens the same-origin inert observer, reads the exact last save after normal game-page close, and then requires those exact roster bytes before the disconnected game simulation starts. The actual actor and care still have to recover exactly.

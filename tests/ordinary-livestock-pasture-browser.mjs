@@ -28,7 +28,8 @@ const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_EXEC
   '--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
 ] });
 const context = await browser.newContext({ viewport:{width:820,height:400}, isMobile:true, hasTouch:true });
-const page = await context.newPage();
+let page = await context.newPage();
+let observer;
 const report = { seed, generator, routeSha256, stage:'install', errors:[], walked:[] };
 const wait = (fn, arg, timeout=90000) => page.waitForFunction(fn, arg, {timeout,polling:90});
 const active = () => wait(({seed,generator}) => {
@@ -44,8 +45,11 @@ const position = ([x,feet,z]) => wait(([x,feet,z]) => {
   return !player.creative && player.onGround && window.__mythwroughtTest.flightInfo().resident &&
     Math.abs(player.feet-feet)<.05 && Math.hypot(player.x-x-.5, player.z-z-.5)<.24;
 }, [x,feet,z], 15000);
-page.on('pageerror', error=>report.errors.push(error.message));
-page.on('dialog', dialog=>dialog.accept());
+function observePage(){
+  page.on('pageerror', error=>report.errors.push(error.message));
+  page.on('dialog', dialog=>dialog.accept());
+}
+observePage();
 
 async function walk(point) {
   const [x,,z] = point;
@@ -80,7 +84,8 @@ async function walk(point) {
   } finally { await page.keyboard.up('w'); }
 }
 
-const readRoster = async () => JSON.parse(JSON.parse(await read(rosterKey)).payload);
+const decode = raw => JSON.parse(JSON.parse(raw).payload);
+const readRoster = async () => decode(await read(rosterKey));
 async function aimedNaturalCow() {
   return (await wait(({origin,homeChunk}) => {
     const game=window.__mythwroughtTest;
@@ -152,19 +157,28 @@ async function followNaturalCow(id) {
 }
 
 try {
-  await page.addInitScript(({selection,historicalKey,historicalSave,rosterKey}) => {
+  const initTarget=followAndStay?context:page;
+  await initTarget.addInitScript(({selection,historicalKey,historicalSave,rosterKey}) => {
     window.pastureInitialRoster=localStorage.getItem(rosterKey);
     if (localStorage.getItem(selection)!==null) return;
     localStorage.setItem(selection,'179');
     localStorage.setItem(historicalKey,historicalSave);
   }, {selection:SELECTED_SEED_KEY,historicalKey,historicalSave,rosterKey});
-  await page.goto(new URL('?alpha-preview',process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4181/').href);
+  const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4181/';
+  const url=new URL('?alpha-preview',origin).href;
+  await page.goto(url);
   await wait(()=>Boolean(window.__mythwroughtTest));
   assert.equal(await page.evaluate(async () => {
     const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
   }),true);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
+  if(followAndStay){
+    observer=await context.newPage();
+    assert.ok((await observer.goto(new URL('assets/icon.svg',origin).href)).ok());
+    assert.equal(await observer.evaluate(()=>document.documentElement.localName),'svg');
+    await page.bringToFront();
+  }
   await context.setOffline(true);
   await page.locator('#menu').tap();
   await page.locator('#seedInput').fill(String(seed));
@@ -200,14 +214,30 @@ try {
   await page.getByRole('button',{name:'GRAZE OWNED ANIMAL',exact:true}).tap();
   assert.match(await page.locator('#mobInfo').textContent(),/Cow grazed on natural pasture/);
   if(followAndStay)await followNaturalCow(target.id);
-  const exact=await read(rosterKey);
-  const after=await readRoster();
+  let exact=await read(rosterKey);
+  report.stage='reopen the same owned cow and exact care with the origin disconnected';
+  if(followAndStay){
+    const beforeClose=decode(exact);
+    await page.close();
+    exact=await observer.evaluate(key=>localStorage.getItem(key),rosterKey);
+    const afterClose=decode(exact);
+    const savedCow=roster=>roster.engine.entities.find(row=>row.id===target.id);
+    const savedCare=roster=>roster.livestockCare.find(([id])=>id===target.id);
+    assert.deepEqual(savedCow(afterClose),savedCow(beforeClose));
+    assert.ok(afterClose.stayingTames.includes(target.id));
+    const [id,graze,drink]=savedCare(afterClose);
+    assert.equal(id,target.id);
+    assert.ok(drink===0&&graze>0&&graze<=savedCare(beforeClose)[1]);
+    report.beforeCloseCare=savedCare(beforeClose);
+    page=await context.newPage();
+    observePage();
+    assert.ok((await page.goto(url,{waitUntil:'domcontentloaded'})).fromServiceWorker());
+  }else assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  const after=decode(exact);
   report.care=after.livestockCare.find(([id])=>id===target.id);
   assert.ok(report.care?.[1]>0);
   assert.equal(report.care[2],0);
   assert.equal(await read(terrainKey),terrain);
-  report.stage='reopen the same owned cow and exact care with the origin disconnected';
-  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   assert.equal(await page.evaluate(()=>window.pastureInitialRoster),exact);
   const recovered=await readRoster();
