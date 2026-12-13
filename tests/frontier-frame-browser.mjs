@@ -15,12 +15,16 @@ const native = JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'
 const { twig, shards, fiber } = JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json', import.meta.url), 'utf8'));
 const { seed, ancient } = native;
+const halflightSlatPath = process.env.HALFLIGHT_SLAT_PLAN;
+const halflightSlat = halflightSlatPath ? JSON.parse(await readFile(halflightSlatPath, 'utf8')) : null;
 const dew = process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_DEW_PLAN, 'utf8')) : null;
 const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
 const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
 const samples = atmosphericPlan?.results.filter(row => row.layout === layout);
 const markPlan = process.env.FRONTIER_LIGHT_DUST_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_LIGHT_DUST_PLAN, 'utf8')) : null;
 const generator = samples?.[0]?.generator ?? native.generator ?? WINDFOLD_FRAME_GENERATOR;
+if (halflightSlat) assert.deepEqual([halflightSlat.seed, halflightSlat.generator, ancient.id],
+  [seed, generator, 'halflight-cairns']);
 if (dew) assert.deepEqual([dew.seed, dew.generator], [seed, WINDFOLD_FRAME_GENERATOR]);
 if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
   'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
@@ -140,13 +144,18 @@ async function verifyFrame() {
   if (awarded) assert.deepEqual(JSON.parse(awarded.outcome).resources, [
     { resourceId: 'veilreach:resource:windfold-beam-tenon', revision: sample.revision, claim: sample.claim },
   ]);
-  const saves = await Promise.all(generations.map(read));
+  const firstClaim = await read(gathering);
   await dig();
-  assert.equal(await read(gathering), saves[0]);
+  assert.equal(await read(gathering), firstClaim);
   await menu();
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await inventory.getByText('1 × ' + name, { exact: true }).waitFor();
   await closeHelp();
+  if (halflightSlat) {
+    harvestRevision = sample.revision;
+    report.slat = await craftHalflightSlat(advanced, inventory);
+  }
+  const saves = await Promise.all(generations.map(read));
 
   report.stage = 'reopen the exact receipts and cutstone without network';
   await context.setOffline(true);
@@ -162,6 +171,45 @@ async function verifyFrame() {
   assert.deepEqual(report.errors, []);
   Object.assign(report, { stage: 'complete', pass: true, bareHandRefused: true, cutstonePreserved: true, liveInventory: true, wedge, sample,
     awarded, digest: saves.map(raw => createHash('sha256').update(raw).digest('hex')), exactOfflineRecovery: true });
+}
+
+async function craftHalflightSlat(advanced, inventory) {
+  const twigId = 'artifice:material:dry-twig';
+  const itemId = 'artifice:material:splitwood-slat';
+  const recipe = 'artifice:recipe:splitwood-slat';
+  const button = inventory.getByRole('button', { name: 'Craft Splitwood Slat', exact: true });
+  const inspect = async () => {
+    await menu();
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+    await button.waitFor();
+    return button.isEnabled();
+  };
+  assert.equal(halflightSlat.twigs.length, 2);
+  assert.equal(await inspect(), false);
+  await closeHelp();
+  const first = await gather(halflightSlat.twigs[0]);
+  assert.equal(await inspect(), false);
+  await closeHelp();
+  const second = await gather(halflightSlat.twigs[1]);
+  const snapshot = JSON.parse(await read(gathering));
+  const before = JSON.parse(snapshot.state).inventory.stock;
+  assert.equal(before[twigId], 2);
+  assert.equal(before[itemId], undefined);
+  assert.equal(await inspect(), true);
+  await button.tap();
+  const crafted = await receipt(gathering, row => row.request.source === recipe);
+  assert.equal(crafted.revision, snapshot.revision + 1);
+  assert.equal(JSON.parse(crafted.request.evidence).elapsedTicks, 9);
+  const outcome = JSON.parse(crafted.outcome);
+  assert.deepEqual(outcome.ingredients, [{ itemId: twigId, quantity: 2 }]);
+  assert.deepEqual(outcome.outputs, [{ itemId, quantity: 1 }]);
+  await inventory.getByText('1 × Splitwood Slat', { exact: true }).waitFor();
+  assert.equal(await button.isDisabled(), true);
+  const expected = { ...before, [itemId]: 1 };
+  delete expected[twigId];
+  assert.deepEqual(JSON.parse(JSON.parse(await read(gathering)).state).inventory.stock, expected);
+  await closeHelp();
+  return { crafted, twigs: [first, second], refusedWithZeroAndOneTwig: true, duplicateRefused: true };
 }
 
 async function craftFieldVial() {

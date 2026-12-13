@@ -95,6 +95,8 @@ export function frontierInventoryCatalog(world) {
   const slat=privateInventoryItems.find(item=>item.id==='artifice:material:splitwood-slat');
   const slatRecipe=privateHandcraftRecipe('artifice:recipe:splitwood-slat');
   const hasLichen=mining&&botanical.includes(privateBotanicalItem('veilreach:flora:windcut-sill-lichen'));
+  const windReader=kites&&hasLichen;
+  const canMakeSlat=windReader||ancient?.id==='artifice:material:frontier-lantern-cairn-washer';
   const marker=field&&hasLichen&&base.celestialFrontierArchipelago?.id==='windfold-chain';
   return {
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
@@ -105,7 +107,7 @@ export function frontierInventoryCatalog(world) {
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
       ...(marker?[lightDustMarker]:[]),
-      ...(kites&&hasLichen?[slat,frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
+      ...(canMakeSlat?[slat]:[]),...(windReader?[frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
       ...(boundWedge?[privateHandcraftRecipe('artifice:recipe:bound-wedge')]:[]),
       ...(mining?[flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
@@ -113,7 +115,7 @@ export function frontierInventoryCatalog(world) {
       ...(field?[privateHandcraftRecipe('artifice:recipe:clay-blank'),frontierFieldVialRecipe]:[]),
       ...(field&&wallrunner?[frontierColdSamplerRecipe]:[]),
       ...(marker?[lightDustMarkerRecipe]:[]),
-      ...(kites&&hasLichen?[slatRecipe,frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
+      ...(canMakeSlat?[slatRecipe]:[]),...(windReader?[frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
   };
 }
 
