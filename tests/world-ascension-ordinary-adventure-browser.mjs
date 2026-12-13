@@ -474,6 +474,8 @@ async function enterOriginalPuzzleDungeon(plan){
 }
 
 async function solveOriginalStations(plan){
+  const coldAtSecret=process.argv.includes('--cold-at-original-secret');
+  if(coldAtSecret)assert.ok(plan.stations.at(-1)?.concealed,'The last original case must contain the concealed passage');
   const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
   const cases=report.stations={hub,puzzles:[]};
   const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
@@ -572,7 +574,8 @@ async function solveOriginalStations(plan){
       const enteredRoom=JSON.parse(entered.record.receipts.at(-1).outcome);
       assert.deepEqual([enteredRoom.fromRoom,enteredRoom.edgeId],[spec.roomId,concealed.id]);
       latest=entered;
-      Object.assign(result.concealed,{receipt,enteredRoom});
+      Object.assign(result.concealed,{receipt,enteredRoom,exactObservedBytes:latest.bytes});
+      if(coldAtSecret)break;
       await walkGroundedCourse(passage.toReversed(),{boundedLegs:true});
     }
     for(const {edge,route} of course.toReversed()){
@@ -582,6 +585,9 @@ async function solveOriginalStations(plan){
     assert.equal(await read(dungeonGeneration),latest.bytes);
   }
   report.stage='cold recover both original v48 station puzzles';
+  const expectedRevision=2+plan.stations.reduce((count,{course,sequence,concealed})=>
+    count+course.length+sequence.length+(concealed?2:0),0);
+  assert.equal(latest.record.revision,expectedRevision);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   assert.equal(await read(dungeonGeneration),latest.bytes);
@@ -590,7 +596,8 @@ async function solveOriginalStations(plan){
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   assert.deepEqual(report.errors,[]);
-  Object.assign(cases,{revision:latest.record.revision,exactOfflineReceipts:true,exactTerrainAndPriorSave:true});
+  Object.assign(cases,{revision:latest.record.revision,exactOfflineReceipts:true,exactTerrainAndPriorSave:true,
+    ...(coldAtSecret?{coldInterruptedAtOriginalSecret:true}:{})});
   report.stage='complete';
 }
 
