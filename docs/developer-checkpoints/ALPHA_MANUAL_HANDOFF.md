@@ -854,7 +854,7 @@ Enter unused seed 30248 using the normal Alpha Preview world selector. Begin Fir
 
 ## Original stock Underworld routes
 
-The original v928 native courses remain the input to the integrated v929 stock replay. The stock spawn file covers the original route up to the first surface entrance. The surface file continues to the original Forgotten Depths hub. Seed 32232 includes two original scenery interactions with the stock Mine control and the exact saved scenery sidecar.
+The original v928 native courses remain the input to the installed stock replays. The stock spawn file covers the original route up to the first surface entrance. The surface file continues to the original Forgotten Depths hub. Seed 32232 includes two original scenery interactions with the stock Mine control and the exact saved scenery sidecar. The first seed-20 v931 attempt reached 100 grounded stops and stopped before the next waypoint at `[59,6,436]`. It retained full health and reported zero browser errors. [Seed 20 installed attempt](evidence/2026-12-13/v931-business-seed20-stock-spawn-to-hub-first-attempt.json.gz)
 
 | Seed | Original stock spawn | Original route from the entrance |
 | --- | --- | --- |
@@ -916,6 +916,24 @@ NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
 For seed −941, use the original outer plan and its two verified native routes. Exact installed v931 walked 135 grounded stops over 249 original approach positions and seven local stops. Stock Survival claimed the relic, settled all five ore pairs and paired the original rod. The disconnected game recovered the original Meadow Glider, the saved position `[889.5,23.001,161.5]` and exact terrain before returning to `[137,−27,113]`. Use a separate report path for each replay. [Outer Verdant original plan](evidence/2026-12-12/v850-native-outer-verdant-plan.json) · [Outer native stock walk](evidence/2026-12-13/v928-business-outer-verdant-stock-native.json.gz) · [Outer native ore and rod legs](evidence/2026-12-13/v929-business-outer-verdant-robust-stock-expedition-native.json) · [Installed outer expedition](evidence/2026-12-13/v931-business-outer-verdant-connected-stock-installed.json.gz)
 
 For seed 39092, use the same v931 origin with its primary native inputs. The installed Chromium run passed from the ordinary disconnected spawn through 143 grounded approach stops and eight local stops. Stock actions claimed the original relic, settled all five ore pairs, crafted and paired the rod, and observed the original Meadow Glider. A disconnected reload restored the exact realm position and all five terrain edits before the stock return. The earlier v930 existing-save check uses the primary stock gateway fixture with `tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --existing-stock-profile-only`. [Primary Verdant original plan](evidence/2026-12-13/v929-business-primary-verdant-expedition-plan.json) · [Primary native stock walk](evidence/2026-12-13/v929-business-primary-verdant-stock-gateway-native.json.gz) · [Primary native ore and rod legs](evidence/2026-12-13/v929-business-primary-verdant-robust-stock-expedition-native.json) · [Installed primary expedition](evidence/2026-12-13/v931-business-primary-verdant-connected-stock-installed.json.gz)
+
+The surveyed seed −757 v96 has an exact original stock gateway approach and seven further native legs linking its relic, five ore cells and Lightning Rod. The native auditor checks each leg in both directions, saves the exact grounded rays and verifies the five ore edits against the unchanged Pack2 state. The plan uses the original cells and rod position from the installed v921 expedition and the v928 stock-spawn input. The new installed test uses the existing v932 loopback origin and the same stock runner as the other original gateway expeditions. [Original stock approach](evidence/2026-12-13/v928-business-aether-stock-gateway-native.json) · [Original placement and arrival plan](evidence/2026-12-13/v932-business-original-surveyed-v96-expedition-plan.json) · [Native mining and rod walk](evidence/2026-12-13/v932-business-original-surveyed-v96-native-expedition.json)
+
+```sh
+evidence=docs/developer-checkpoints/evidence/2026-12-13
+node tools/world-ascension/audit-aetherwilds-stock-expedition.mjs \
+  /tmp/v932-surveyed-v96-native-repeat.json \
+  "$evidence/v932-business-original-surveyed-v96-expedition-plan.json" \
+  "$evidence/v928-business-aether-stock-gateway-native.json"
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4185/ \
+  AETHERWILDS_GATEWAY_PLAN="$evidence/v932-business-original-surveyed-v96-expedition-plan.json" \
+  AETHERWILDS_STOCK_GATEWAY="$evidence/v928-business-aether-stock-gateway-native.json" \
+  AETHERWILDS_STOCK_EXPEDITION="$evidence/v932-business-original-surveyed-v96-native-expedition.json" \
+  AETHERWILDS_SURVEY_REPORT=/tmp/v932-surveyed-v96-stock-installed.json \
+  node tests/aetherwilds-verdant-gateway-browser.mjs
+```
 
 ## Original Frontier spillways on seeds 27051 and 27193
 
