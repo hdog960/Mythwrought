@@ -39,13 +39,16 @@ const upperBaseline=upperBaselineBytes?JSON.parse(upperBaselinePath.endsWith('.g
   gunzipSync(upperBaselineBytes):upperBaselineBytes):null;
 const dungeonGeneration='fd-v48-generated-site-r1';
 const dungeonRecordKey=JSON.stringify(['world:'+seed,generator,dungeonGeneration]);
-const resumePath=process.env.ALPHA_WA_ORIGINAL_SECOND_LANDING;
+const secondLandingPath=process.env.ALPHA_WA_ORIGINAL_SECOND_LANDING;
+const thirdLandingPath=process.env.ALPHA_WA_ORIGINAL_THIRD_LANDING;
+assert.ok(!secondLandingPath||!thirdLandingPath,'Choose one captured original landing');
+const resumePath=secondLandingPath??thirdLandingPath;
 const resumeBytes=resumePath?await readFile(resumePath):null;
 const resumeLanding=resumeBytes?JSON.parse(resumePath.endsWith('.gz')?gunzipSync(resumeBytes):resumeBytes):null;
 if(resumeLanding){
-  assert.ok(defendUpper&&deeperPath,'The installed second landing must retain both authentic upper defenses');
+  assert.ok(defendUpper&&deeperPath,'The captured landing must retain the authentic upper defenses');
   assert.deepEqual([resumeLanding.stage,resumeLanding.revision,resumeLanding.seed,resumeLanding.generator],
-    ['r2.0',20,seed,generator]);
+    secondLandingPath?['r2.0',20,seed,generator]:['r3.0',28,seed,generator]);
   const record=JSON.parse(resumeLanding.bytes);
   assert.deepEqual([record.revision,record.receipts,JSON.parse(record.state)],
     [resumeLanding.revision,resumeLanding.receipts,resumeLanding.state]);
@@ -98,7 +101,7 @@ const read=(generation='alpha-first-descent')=>page.evaluate(async ({name,store,
 }),{name:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,key:JSON.stringify(['world:'+seed,generator,generation])});
 async function restoreInstalledLanding(launch,observer){
   assert.equal(resumeLanding.release,report.release);
-  report.stage='restore the exact captured second landing journal from the offline package';
+  report.stage='restore the exact original '+resumeLanding.stage+' journal while disconnected';
   const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
   const terrain=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
   await page.goto('about:blank');
@@ -397,12 +400,12 @@ async function walkOriginalFirstHatch(){
     }
     return {...original,revision,request:{...original.request,expectedRevision:revision-1},outcome:JSON.stringify(outcome)};
   }
-  function verifyUpperPrelude(originalCount){
+  function verifyUpperPrelude(originalCount,receipts=current.receipts){
     if(!defendUpper)return;
     const extras=upperTargets.map(({id})=>id);
-    const added=current.receipts.filter(row=>row.request.source===DUNGEON_DEFEAT_SOURCE);
+    const added=receipts.filter(row=>row.request.source===DUNGEON_DEFEAT_SOURCE);
     assert.deepEqual(added.map(row=>row.request.attemptId),extras);
-    assert.deepEqual(current.receipts.filter(row=>row.request.source!==DUNGEON_DEFEAT_SOURCE),
+    assert.deepEqual(receipts.filter(row=>row.request.source!==DUNGEON_DEFEAT_SOURCE),
       upperBaseline.receipts.slice(0,originalCount).map(shiftOriginalReceipt));
   }
   async function defendUpperPassage(target,route){
@@ -455,21 +458,34 @@ async function walkOriginalFirstHatch(){
     return [...walked,...await walkGroundedCourse(route.slice(index),{boundedLegs:true})];
   }
   const progress=journal.getByText('Discover previously unrecorded rooms — 5/5',{exact:true});
-  let opened,landing,secondReopened;
+  let opened,landing;
+  const reopenedHatches=[];
   if(resumeLanding){
-    verifyUpperPrelude(18);
-    const prior=plan.secondHatch;
-    assert.deepEqual(current.decoded.dungeon.openDoors,[key.gateId,prior.key.gateId].sort());
+    verifyUpperPrelude(18,current.receipts.slice(0,20));
+    assert.deepEqual(current.receipts.filter(row=>row.request.source===DUNGEON_DEFEAT_SOURCE)
+      .map(row=>row.request.attemptId),[...upperTargets.map(({id})=>id),...(thirdLandingPath?
+        [[plan.dungeon.id,plan.dungeon.graph,'encounter:r2.6:member:0'].join('/')]:[])]);
+    const capturedHatches=thirdLandingPath?[plan.secondHatch,plan.thirdHatch]:[plan.secondHatch];
+    const prior=capturedHatches.at(-1);
+    assert.equal(prior?.lower,resumeLanding.stage);
+    assert.deepEqual(current.decoded.dungeon.openDoors,[key.gateId,...capturedHatches.map(({key})=>key.gateId)].sort());
     const point=prior.stair.route.at(-1);
-    report.stage='start at the independently verified original second landing';
+    report.stage='start at the independently verified original '+prior.lower+' landing';
     await place(point);
     opened=await openedGateBlocks(key.gateCells,plan.closed);
-    secondReopened=await openedGateBlocks(prior.key.gateCells,prior.closed);
+    for(const hatch of capturedHatches){
+      const cells=hatch.key.gateCells;
+      reopenedHatches.push({id:hatch.key.gateId,cells,blocks:await openedGateBlocks(cells,hatch.closed)});
+    }
     landing=JSON.parse(current.receipts.at(-1).outcome);
     assert.ok(landing.semanticId.endsWith('/'+prior.lower));
+    assert.deepEqual([landing.fromRoom,landing.edgeId],[prior.key.upperRoom,prior.key.gateId]);
     assert.equal((await expectRecord(revision)).bytes,current.bytes);
-    report.dungeonQuest.resumedSecondLanding={point,initial:current.revision,firstTwoHatches:[key.gateId,prior.key.gateId],
-      originalReceiptBytesExact:true,initialHealth:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
+    const initialHealth=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+    report.dungeonQuest.resumedLanding={point,initial:current.revision,initialHealth,
+      openedHatches:[key.gateId,...reopenedHatches.map(({id})=>id)],originalReceiptBytesExact:true};
+    assert.deepEqual(report.errors,[]);
+    await saveDungeonProgress(prior.lower+':restored',current);
   }else{
     for(const {from,to,edge,route} of prelude){
       report.stage='walk the original '+edge+' passage to '+to;
@@ -533,7 +549,7 @@ async function walkOriginalFirstHatch(){
     {field:'thirdHatch',ordinal:'third',next:third,receiptCount:7},
     {field:'fourthHatch',ordinal:'fourth',next:fourth,receiptCount:10},
     {field:'fifthHatch',ordinal:'fifth',next:fifth,receiptCount:9},
-  ].filter(({field,next})=>next&&(!resumeLanding||field!=='secondHatch'));
+  ].filter(({next},index)=>next&&index>=reopenedHatches.length);
   for(const {field,ordinal,next,receiptCount} of followingHatches){
     const hatchReport=report[field]={walked:[]};
     const nextKey=next.key, predecessor=current;
@@ -768,8 +784,10 @@ async function walkOriginalFirstHatch(){
   assert.equal((await expectRecord(revision)).bytes,current.bytes);
   await wait(({opened,cells})=>opened.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
     {opened,cells:key.gateCells},30000);
-  if(resumeLanding)await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
-    {blocks:secondReopened,cells:second.key.gateCells},30000);
+  for(const {blocks,cells} of reopenedHatches){
+    await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
+      {blocks,cells},30000);
+  }
   for(const {field,next} of followingHatches){
     await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
       {blocks:report[field].opened,cells:next.key.gateCells},30000);
