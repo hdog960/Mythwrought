@@ -63,8 +63,8 @@ export function observeIcetrailRoof(world, [originX, floorY, originZ], mob, quer
   return shelteredAt(mob, query, floorY, covered) ? { id: stableId, label } : null;
 }
 
-export function openRegionalAnimalShelter(world, plots, isCurrent) {
-  const shelters = originalRegionalStableShelters.flatMap(policy => {
+function regionalShelters(world, plots) {
+  return originalRegionalStableShelters.flatMap(policy => {
     const stable = plots.find(plot => plot.canonicalId === policy.canonicalId && plot.sourceVersion === policy.sourceVersion && plot.turns === policy.turns);
     if (!stable) return [];
     const [originX, floorY, originZ] = stable.origin;
@@ -76,8 +76,17 @@ export function openRegionalAnimalShelter(world, plots, isCurrent) {
       const roof = world.pack3Runtime?.get([x, roofY, z]);
       return roof?.id === roofId && roof.yaw === policy.turns;
     };
-    return [{ covered, floorY, id: policy.canonicalId, label: policy.label }];
+    const intact = () => policy.columns.every(([x, z]) => covered(x + originX, z + originZ));
+    return [{ covered, floorY, id: policy.canonicalId, label: policy.label, intact }];
   });
+}
+
+export function inspectRegionalStableShelter(world, plots) {
+  return regionalShelters(world, plots).some(shelter => shelter.intact());
+}
+
+export function openRegionalAnimalShelter(world, plots, isCurrent) {
+  const shelters = regionalShelters(world, plots);
   return shelters.length ? (mob, query) => {
     if (!isCurrent()) return null;
     const shelter = shelters.find(({ covered, floorY }) => shelteredAt(mob, query, floorY, covered));

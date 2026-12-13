@@ -1,0 +1,72 @@
+{
+  "stage": "original Brookrail worker supplied grain, traded and recovered offline",
+  "identity": {
+    "site": "civ:surface-v1:-88:3:1",
+    "seed": -88,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "sourceVersion": "b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e",
+  "errors": [],
+  "release": "20261213-civilization-regional-lodging-rc1",
+  "placedWorker": {
+    "id": "civ:surface-v1:-88:3:1:brookrail:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-grain-reception",
+    "restored": false,
+    "completedCycles": 0,
+    "actor": {
+      "id": "mob-1z141wo-1",
+      "position": [
+        2498.0093333333316,
+        9,
+        1400.5
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "actor": {
+    "id": "civ:surface-v1:-88:3:1:brookrail:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-1z141wo-1",
+      "position": [
+        2504.4999933799822,
+        9,
+        1390.5940532238258
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "delivery": {
+    "kind": "adventure-merchant-restock",
+    "merchantId": "r1:farm-barn:temperate:medium:001",
+    "itemId": "artifice:material:threshed-grain",
+    "cycle": 1,
+    "quantity": 1
+  },
+  "account": {
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 0,
+    "revision": 2,
+    "lastSupplyCycle": 1
+  },
+  "exactCold": true,
+  "lodging": {
+    "sourceVersion": "1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8",
+    "canonicalId": "r1:inn:temperate:medium:004",
+    "guestRooms": 3,
+    "spent": 120,
+    "wallet": 760,
+    "exactCold": true,
+    "wrongRoomRefused": true,
+    "repeatRefused": true
+  }
+}

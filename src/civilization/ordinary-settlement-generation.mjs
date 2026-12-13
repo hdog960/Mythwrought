@@ -24,11 +24,12 @@ export function prepareExploredSettlement({
   const world = getWorld();
   const site = world && discoverProceduralSettlementSite(world, regionX, regionZ);
   if (!site || !acceptsSite(site)) return Promise.resolve({ ok: false, state: 'unsuitable-site' });
-  const roof = site.biome === 'snow' ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
+  const screenPoses = ['snow', 'temperate', 'mountain'].includes(site.biome);
+  const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   return prepareProceduralSettlementRegion({ getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority,
     isGeographicallyEligible: entry => entry.biome === site.biome,
-    rankExactVillageFoundations: site.biome === 'snow',
+    rankExactVillageFoundations: screenPoses,
     ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
     verifyServices,
   }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);

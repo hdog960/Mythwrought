@@ -2,11 +2,33 @@ import { pins } from '../../assets/civilization/ordinary-desert-production/catal
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
-import { inspectDesertVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { inspectIcetrailShelter } from './icetrail-animal-shelter.mjs';
+import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
+import { inspectIcetrailShelter, inspectRegionalStableShelter } from './icetrail-animal-shelter.mjs';
+import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
+import { originalRegionalInns } from './original-regional-inns.mjs';
+import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
+import { inspectSettlementCatalogCapacity } from './settlement-catalog-offer.mjs';
 import { inspectSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
+
+const regionalWorkplaces = [...originalRegionalGrainBarns, ...originalRegionalInns];
+const regionalVillageBiomes = ['temperate', 'mountain'];
+
+export function inspectProductionVillageServices(world, site, plots, homeTemplates) {
+  const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
+  const snow = site.biome === 'snow';
+  const regional = regionalVillageBiomes.includes(site.biome);
+  const workplaces = snow ? inspectSnowVillageWorkplaces(world, plots) : regional ?
+    inspectVillageWorkplaces(world, plots, regionalWorkplaces) : inspectDesertVillageWorkplaces(world, plots);
+  const staffed = occupation => workplaces.some(({ contract }) => contract.occupation === occupation);
+  const missing = [];
+  if (!staffed('barn-worker')) missing.push('barn-worker');
+  const lodging = !snow && staffed('innkeeper') && plots.some(plot => inspectVillageGuestRooms(world, plot));
+  if (!staffed('bath-attendant') && !lodging) missing.push(snow ? 'bath-attendant' : 'bathhouse-or-paid-lodging');
+  if (snow && !inspectIcetrailShelter(world, plots) || regional && !inspectRegionalStableShelter(world, plots)) missing.push('animal-shelter');
+  return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
+}
 
 /** Use the same pinned asset transport in installed Survival and the native cohort. */
 export async function openOrdinaryDesertProduction({
@@ -27,23 +49,22 @@ export async function openOrdinaryDesertProduction({
         : response;
     },
   }), readProductionResidenceCatalog()]);
+  const regionalBiomes = regionalVillageBiomes.filter(biome => {
+    const capacity = inspectSettlementCatalogCapacity({ ...opened, biome, classification: 'village' });
+    if (!capacity.byCount.some(row => row.state === 'ready-for-terrain-survey')) return false;
+    const entries = opened.catalog.query({ biome, settlement: 'village' });
+    return [originalRegionalGrainBarns, originalRegionalInns, originalRegionalStableShelters].every(family =>
+      entries.some(entry => family.some(policy => policy.canonicalId === entry.canonicalId && policy.sourceVersion === entry.sourceVersion &&
+        entry.placement.orientations.includes(policy.turns))));
+  });
+  const villageBiomes = Object.freeze(['desert', 'snow', ...regionalBiomes]);
   return Object.freeze({
     ...opened,
     homeTemplates: residences.templates,
-    acceptsSite: site => ['desert', 'snow'].includes(site.biome) && site.classification === 'village',
+    villageBiomes,
+    acceptsSite: site => villageBiomes.includes(site.biome) && site.classification === 'village',
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, residences, buildHearthsDoorSuccessor),
-    verifyServices(world, site, plots) {
-      const beds = inspectSettlementHomes(world, site.id, plots, residences.templates, site.biome).length;
-      const snow = site.biome === 'snow';
-      const workplaces = snow ? inspectSnowVillageWorkplaces(world, plots) : inspectDesertVillageWorkplaces(world, plots);
-      const staffed = occupation => workplaces.some(({ contract }) => contract.occupation === occupation);
-      const missing = [];
-      if (!staffed('barn-worker')) missing.push('barn-worker');
-      const lodging = !snow && staffed('innkeeper') && plots.some(plot => inspectVillageGuestRooms(world, plot));
-      if (!staffed('bath-attendant') && !lodging) missing.push(snow ? 'bath-attendant' : 'bathhouse-or-paid-lodging');
-      if (snow && !inspectIcetrailShelter(world, plots)) missing.push('animal-shelter');
-      return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
-    },
+    verifyServices: (world, site, plots) => inspectProductionVillageServices(world, site, plots, residences.templates),
   });
 }

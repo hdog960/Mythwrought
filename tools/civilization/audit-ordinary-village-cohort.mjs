@@ -14,38 +14,46 @@ import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-de
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
-import { openSettlementCatalogOffer } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
-import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { civilizationBiomes, discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { inspectSnowVillageWorkplaces } from '../../src/civilization/snow-village-workplaces.mjs';
 import { createHearthRoofScreen } from '../../src/civilization/hearth-materializer.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { isCombinedSeedAdmissionRefusal } from '../../src/manual-biomes/profile-world.mjs';
 import { worldSeedFromText } from '../../src/seeds.mjs';
+import { loadRegionalVillageCandidates } from './regional-village-candidates.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, ...flags] = process.argv.slice(2);
 const limit = Number(limitText), cohortStart = Number(cohortStartText);
 const useProduction = populationFlag === '--production';
+const regionalCandidate = populationFlag === '--regional-candidate';
 const expandHousing = populationFlag === '--housing-expansion';
 const snowCandidate = populationFlag === '--snow-candidate';
+const usesProductionCatalog = useProduction || regionalCandidate || snowCandidate;
 const countFlag = flags.find(flag => flag.startsWith('--count='));
 const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
+const builderFlag = flags.find(flag => flag.startsWith('--builder='));
+const innFlag = flags.find(flag => flag.startsWith('--inn-evidence='));
+const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=([678])$/)?.[1] ?? 0);
-const requirePopulation = populationFlag === '--population' || useProduction || expandHousing || snowCandidate;
+const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
 const packageOnly = populationFlag === '--package-qualification';
-assert.ok(output && ['desert', 'snow'].includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
+const biomes = regionalCandidate ? ['temperate', 'mountain'] : useProduction ? civilizationBiomes : ['desert', 'snow'];
+assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
-  (populationFlag === undefined || useProduction || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
-  (countFlag === undefined || (useProduction || snowCandidate) && targetCount > 0) &&
-  (seedFlag === undefined || (useProduction || snowCandidate) && selectedSeed === (selectedSeed | 0)) &&
+  (populationFlag === undefined || useProduction || regionalCandidate || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
+  (countFlag === undefined || usesProductionCatalog && targetCount > 0) &&
+  (seedFlag === undefined || usesProductionCatalog && selectedSeed === (selectedSeed | 0)) &&
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
-  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)));
+  [builderFlag, innFlag, stableFlag].every(flag => Boolean(flag) === regionalCandidate) &&
+  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) + (regionalCandidate ? 3 : 0));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -64,7 +72,7 @@ const tiles = biome === 'desert' ? [
 ];
 const sources = new Map(), admissions = new Map(), overlays = new Map(), witnesses = [];
 let ledger, geometryReads = 0;
-const production = useProduction || snowCandidate ? await openOrdinaryDesertProduction({
+const production = usesProductionCatalog ? await openOrdinaryDesertProduction({
   assets: new URL('http://localhost/assets/civilization/'),
   async fetcher(url) {
     const asset = new URL(url).pathname.replace('/assets/civilization/', '');
@@ -72,7 +80,15 @@ const production = useProduction || snowCandidate ? await openOrdinaryDesertProd
     return new Response(await readFile(new URL(asset, assets)));
   },
 }) : null;
-for (const [directory, roles] of useProduction ? [] : tiles) {
+if (useProduction && !production.villageBiomes.includes(biome)) {
+  const capacity = inspectSettlementCatalogCapacity({ ...production, biome, classification: 'village' });
+  const report = { biome, state: 'catalog-capabilities-pending', geometryReads, offered: capacity.qualifiedVersions,
+    requiredRolesStillMissing: capacity.missingRoles, rows: [], refusedSeeds: [] };
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify(report));
+  process.exit(0);
+}
+for (const [directory, roles] of useProduction || regionalCandidate ? [] : tiles) {
   const asset = new URL(directory + '/', assets);
   const { review } = await import(new URL('review.mjs', asset));
   const read = name => readFile(new URL(name + '.gz', asset)).then(gunzipSync);
@@ -108,19 +124,21 @@ for (const [directory, roles] of useProduction ? [] : tiles) {
   }
 }
 assert.equal(production?.catalog.query({}).length ?? ledger.rows.length, 3030);
-const scopedCatalog = useProduction ? null : createBuildingCatalog(ledger, { sources: [...sources.values()].map(({ source }) => source),
+if (snowCandidate) assert.equal(admissions.size, 3);
+const scopedCatalog = useProduction || regionalCandidate ? null : createBuildingCatalog(ledger, { sources: [...sources.values()].map(({ source }) => source),
   admissions: [...admissions.values()], loadSource: source => sources.get(source.canonicalId).load(source) });
-const catalog = useProduction ? production.catalog : snowCandidate ? createSnowCandidateCatalog(scopedCatalog, production.catalog) : scopedCatalog;
+const regional = regionalCandidate ? await loadRegionalVillageCandidates({ builder: builderFlag.slice('--builder='.length), biome,
+  innPath: innFlag.slice('--inn-evidence='.length), stablePath: stableFlag.slice('--stable-evidence='.length),
+  onGeometryRead() { geometryReads++; } }) : null;
+const catalog = useProduction ? production.catalog : regional ? overlayCandidateCatalog(regional.catalog, production.catalog, regional.versions) :
+  snowCandidate ? overlayCandidateCatalog(scopedCatalog, production.catalog, admissions) : scopedCatalog;
 
-function createSnowCandidateCatalog(scoped, approved) {
-  assert.equal(admissions.size, 3);
-  // This native comparison uses the exact existing Snow service reviews. Only
-  // the residences come from the production catalog.
-  const sourceOf = id => admissions.has(id) ? scoped : approved;
+function overlayCandidateCatalog(scoped, approved, candidates) {
+  const sourceOf = id => candidates.has(id) ? scoped : approved;
   return {
     get: id => sourceOf(id).get(id),
     query(options) {
-      const reviewed = new Map(scoped.query(options).filter(row => admissions.has(row.canonicalId)).map(row => [row.canonicalId, row]));
+      const reviewed = new Map(scoped.query(options).filter(row => candidates.has(row.canonicalId)).map(row => [row.canonicalId, row]));
       const rows = new Map(approved.query(options).map(row => [row.canonicalId, row]));
       for (const [id, row] of reviewed) rows.set(id, row);
       return [...rows.values()];
@@ -160,9 +178,13 @@ if (packageOnly) {
     indexSha256: metadata.indexSha256, qualificationSha256: metadata.qualificationSha256 }));
   process.exit(0);
 }
-const buildingOverlay = blueprint => useProduction || snowCandidate && !admissions.has(blueprint.id) ?
-  production.buildHearthsDoorSuccessor(blueprint) : buildReviewedHearthOverlay(blueprint,
-    catalog.get(blueprint.id).sourceVersion, overlays.get(blueprint.id), buildHearthsDoorSuccessor);
+const buildingOverlay = blueprint => {
+  const entry = catalog.get(blueprint.id);
+  if (regional?.versions.has(blueprint.id))
+    return buildReviewedHearthOverlay(blueprint, entry.sourceVersion, regional.overlays.get(blueprint.id) ?? {}, buildHearthsDoorSuccessor);
+  return usesProductionCatalog && !admissions.has(blueprint.id) ? production.buildHearthsDoorSuccessor(blueprint) :
+    buildReviewedHearthOverlay(blueprint, entry.sourceVersion, overlays.get(blueprint.id), buildHearthsDoorSuccessor);
+};
 const offsets = selectedRegion ? [selectedRegion] : [];
 const regionRadius = targetCount || selectedSeed !== undefined ? 7 : 3;
 if (!selectedRegion) {
@@ -193,7 +215,8 @@ for (const seed of seeds) {
     continue;
   }
   const { world } = opened, generator = world.base.generationProfile.generator;
-  mountSettlementConstruction(world, storage);
+  const allowCompactPack1 = useProduction || regionalCandidate;
+  mountSettlementConstruction(world, storage, { allowCompactPack1 });
   const initial = [...bytes];
   const before = JSON.stringify(world.save());
   const priorPack2 = JSON.stringify(world.pack2Snapshot());
@@ -212,13 +235,14 @@ for (const seed of seeds) {
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
-    const roof = biome === 'snow' && useProduction ? createHearthRoofScreen(catalog, buildingOverlay) : null;
+    const screenPoses = regionalCandidate || useProduction && ['snow', 'temperate', 'mountain'].includes(biome);
+    const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, catalog,
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
-      rankVillageFoundations: true, rankExactVillageFoundations: biome === 'snow' && (useProduction || snowCandidate),
+      rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate,
       ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
       ...(selectedRegion ? { onRoadSurvey: road => roads.push(road) } : {}),
       onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
@@ -239,7 +263,7 @@ for (const seed of seeds) {
           buildHearthsDoorSuccessor: buildingOverlay });
         const placement = materializer.stage(storage);
         if (!placement.ok) return refused(placement);
-        const road = prepareCombinedSettlementRoad({ ...placement, survey: proposal, verifyNavigation: true });
+        const road = prepareCombinedSettlementRoad({ ...placement, survey: proposal, verifyNavigation: true, allowCompactPack1 });
         if (!road.ok) return refused(road);
         if (requirePopulation) {
           const { stage } = openVillagePlacementStage(road.record, placement.scope);
@@ -247,11 +271,12 @@ for (const seed of seeds) {
           const reopenedStorage = storageForVillageImage(seed, stage.staged);
           const reopened = openM2World(reopenedStorage, planM2WorldChoice(String(seed)));
           assert.equal(reopened.source, 'primary');
-          mountSettlementConstruction(reopened.world, reopenedStorage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
-          homes = biome === 'snow' && production ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, 'snow') :
-            inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, production?.homeTemplates ?? homeTemplates);
+          mountSettlementConstruction(reopened.world, reopenedStorage, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
+            allowCompactPack1 });
+          homes = production ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, biome) :
+            inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, homeTemplates);
           if (homes.length < 8) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents: 8 });
-          if (useProduction) {
+          if (useProduction || regionalCandidate) {
             const services = production.verifyServices(reopened.world, site, stage.plots);
             if (!services.ok) return refused({ ...services, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
@@ -289,5 +314,6 @@ await writeFile(output, JSON.stringify({
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
   ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
   biome, builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
+  ...(regional ? { diagnosticServiceCandidates: [...regional.versions] } : {}),
   qualifiedVersions: production?.qualifiedVersions ?? 0,
   offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });

@@ -68,7 +68,7 @@ const ledger = () => page.evaluate(async identity => {
 }, identity);
 const pagePhase = () => page.locator('#scene').getAttribute('data-ordinary-village-phase');
 const readyVillage = () => wait(site => {
-  const game = window.__mythwroughtTest, live = game?.ordinaryVillageAcceptance();
+  const game = window.__mythwroughtTest, live = game?.ordinaryVillageAcceptance(site);
   return live?.site?.site === site && live.citizens.length >= 8 && live;
 }, identity.site).then(value => value.jsonValue());
 async function walk(route, field) {
@@ -92,10 +92,10 @@ async function mapLandmark(id, label) {
   await option.waitFor({ state: 'attached' });
   assert.equal(await option.textContent(), label);
 }
-const workplace = (occupation, intent) => wait(({ occupation, intent }) => {
-  const actor = window.__mythwroughtTest.ordinaryVillageWorkday(occupation);
+const workplace = (occupation, intent) => wait(({ occupation, intent, site }) => {
+  const actor = window.__mythwroughtTest.ordinaryVillageWorkday(occupation, site);
   return actor?.intent === intent && actor.actor?.grounded && actor;
-}, { occupation, intent }).then(result => result.jsonValue());
+}, { occupation, intent, site: identity.site }).then(result => result.jsonValue());
 
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('crash', () => report.errors.push('Browser renderer crashed'));

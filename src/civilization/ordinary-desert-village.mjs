@@ -35,7 +35,7 @@ export async function openOrdinaryVillage(ports, scope) {
     const [residents, services] = await Promise.all([housing, openSnowVillageWorkplaces(activePorts, receipts)]);
     if (!services || !isCurrent()) return null;
     const trade = routeStockSettlementVenues(services.commerce ? [services.commerce] : []);
-    return Object.freeze({ citizens: [...residents, ...services.citizens], isCurrent,
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...services.citizens], isCurrent,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readWarmRoom: services.readWarmRoom, readAnimalShelter: openPlacedIcetrailShelter(world, plots, isCurrent) });
@@ -55,7 +55,7 @@ export async function openOrdinaryVillage(ports, scope) {
     const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
     if (!isCurrent()) return null;
     const trade = routeStockSettlementVenues(venues.filter(Boolean));
-    return Object.freeze({ citizens: [...residents, ...workplaces.map(site => site.citizen)], isCurrent,
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...workplaces.map(site => site.citizen)], isCurrent,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
@@ -83,7 +83,7 @@ export async function openOrdinaryVillage(ports, scope) {
   function observe() {
     return barn?.observe() ?? services?.observe() ?? null;
   }
-  return Object.freeze({ citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
+  return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
     readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null,

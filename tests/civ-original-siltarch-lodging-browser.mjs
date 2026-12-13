@@ -7,6 +7,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../src/ci
 import { readLodgingPolicy } from '../src/civilization/lodging-policy.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_SILTARCH_REPORT: output } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
@@ -84,34 +85,7 @@ try {
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  const prepared = await page.evaluate(async ({ identity, placement, paving, expected }) => {
-    const [{ mountainV8Storage, setMountainV8Active }, { withVillagePlacementOwner },
-      { recoverReviewedVillagePlacement }, { openVillagePlacementStage }, { villagePlacementSaveKeys },
-      { enableOrdinarySettlementSlot, storeOrdinarySettlementLocation }, { SELECTED_SEED_KEY }] = await Promise.all([
-      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/civilization/placement-owner.mjs'),
-      import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-stage.mjs'),
-      import('/src/civilization/placement-save-repair.mjs'), import('/src/civilization/ordinary-settlement-index.mjs'), import('/src/seeds.mjs'),
-    ]);
-    const storage = mountainV8Storage(localStorage);
-    const { stage } = openVillagePlacementStage(placement, identity);
-    const { stage: roads } = openVillagePlacementStage(paving, identity);
-    const scope = { ...identity, isolated: true };
-    for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(scope.seed, { includePack3: Object.hasOwn(stage.before, 'pack3') })))
-      keys.forEach((key, index) => { if (stage.before[owner][index] !== null) storage.setItem(key, stage.before[owner][index]); });
-    const verifyWriteAuthority = candidate => candidate.seed === scope.seed && candidate.generator === scope.generator && candidate.isolated === true;
-    const options = { storage: localStorage, indexedDB, verifyWriteAuthority };
-    const pending = await withVillagePlacementOwner({ ...options, scope, isolated: true }, owner => owner.prepare(placement, { pavingRecord: paving }));
-    if (pending.state !== 'prior') throw Error('Reviewed Siltarch stage could not be prepared: ' + pending.state);
-    const recovered = await recoverReviewedVillagePlacement({ ...options, ...scope,
-      verifyReview: candidate => candidate.scope.site === scope.site && candidate.record === placement });
-    if (!recovered.ok) throw Error('Reviewed Siltarch native stage could not recover: ' + recovered.state);
-    enableOrdinarySettlementSlot(storage, scope.seed, scope.generator);
-    if (!storeOrdinarySettlementLocation(storage, { scope, name: 'Siltarch', placementSha256: expected[0],
-      pavedStageSha256: expected[1], roads: roads.road.map(row => row.at.join(',')) })) throw Error('Reviewed Siltarch index was not recorded');
-    storage.setItem(SELECTED_SEED_KEY, String(scope.seed));
-    setMountainV8Active(localStorage, true);
-    return recovered.ok;
-  }, { identity, placement, paving, expected });
+  const prepared = await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: 'Siltarch' });
   assert.equal(prepared, true);
   await checkout();
   report.stage = 'open the original staffed merchant purse';

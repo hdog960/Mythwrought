@@ -3375,7 +3375,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const id='civ:surface-v1:'+[active.seed,regionX,regionZ].join(':');
       if(ordinaryLocations.has(id)||ordinaryRefusals.has(id))return;
       if(sites.settlementClassAtRegion(active.seed,regionX,regionZ)!=='village'||
-         !['desert','snow'].some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
+         !sites.civilizationBiomes.some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
         ordinaryRefusals.add(id);
         return;
       }
@@ -3385,6 +3385,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
         .then(module=>module.openOrdinaryDesertProduction()).catch(error=>{ordinaryCatalog=null;throw error;});
       const rules=await ordinaryCatalog;
+      if(!rules.acceptsSite(site)){if(current())ordinaryRefusals.add(id);return;}
       if(!current()||changed&&!save())return;
       const scope={seed:active.seed,site:id,generator};
       const matches=identity=>current()&&identity.seed===scope.seed&&identity.site===id&&identity.generator===generator;
@@ -8041,20 +8042,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return {cell:[x,y,z],key,resident:chunks.has(key),nearbyResident:nearbyIslandTerrain.entries.has(key),value:world.get(x,y,z)};
       });},
       nearbyIslandStatus(){return {ready:[...nearbyIslandTerrain.entries.keys()],...nearbyIslandTerrain.stats(),...nearbyIslandTerrain.debug()};},
-      ordinaryVillageAcceptance(){
-        const location=ordinaryLocations.values().next().value;
+      ordinaryVillageAcceptance(site){
+        const location=site===undefined?ordinaryLocations.values().next().value:ordinaryLocations.get(site);
+        const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
         return Object.freeze({site:location?.scope??null,name:location?.name,
           phase:location?(ordinaryLastPlacement===location.scope.site?'placed':'reopened'):undefined,
-          citizens:ordinaryStock.flatMap(owner=>owner.citizens.map(citizen=>citizen.id)),
-          tradeAvailable:ordinaryStock.some(owner=>owner.isTradeAvailable())});
+          citizens:owners.flatMap(owner=>owner.citizens.map(citizen=>citizen.id)),
+          tradeAvailable:owners.some(owner=>owner.isTradeAvailable())});
       },
       ordinarySettlementStatus(){
         return Object.freeze({enabled:ordinaryEnabled&&ordinaryWorld===world,pack5Ready:Boolean(world.pack5Layer),
           saveLease:villagePlayLease?.isCurrent()===true,surveying:Boolean(ordinarySurvey),
           phase:canvas.dataset.ordinaryVillagePhase});
       },
-      ordinaryVillageWorkday(occupation){
-        const citizen=ordinaryStock.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));
+      ordinaryVillageWorkday(occupation,site){
+        const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
+        const citizen=owners.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
@@ -8242,7 +8245,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           throw Error('Creature fixture requires active, healthy live game');
         mobAcceptanceFrozen=freeze;mobAcceptanceHidden=false;
         const keptCitizens=preserveCitizens?
-          [...civCitizens,...(stockSettlement?.citizens??[]),...(stockDesertCity?.citizens??[])]:[];
+          [...civCitizens,...(stockSettlement?.citizens??[]),...(stockDesertCity?.citizens??[]),
+            ...ordinaryStock.flatMap(owner=>owner.citizens)]:[];
         for(const mob of mobSession.engine.all()){
           if(keptCitizens.some(citizen=>citizen.id===mob.species.id))continue;
           if(mob.important)throw Error('Cannot replace a real bonded companion');

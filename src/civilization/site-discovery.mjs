@@ -8,6 +8,8 @@ import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 
+export const civilizationBiomes = Object.freeze(['temperate', 'desert', 'snow', 'enchanted-forest', 'mountain']);
+
 const spacing = 768;
 const jitter = 96;
 const mountainCenterOffsets = [[0, -120], [0, 120], [-120, 0], [120, 0],

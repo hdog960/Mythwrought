@@ -74,10 +74,10 @@ try {
   report.stage = 'read original generated settlement and save';
   await save();
   await wait(site => {
-    const live = window.__mythwroughtTest?.ordinaryVillageAcceptance();
+    const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
     return live?.site?.site === site && live.citizens.length >= 8;
   }, identity.site);
-  const live = await page.evaluate(() => window.__mythwroughtTest.ordinaryVillageAcceptance());
+  const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
   const receipt = await page.evaluate(async identity => {
     const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
     return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
