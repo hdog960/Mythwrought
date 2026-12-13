@@ -47,30 +47,49 @@ function passable(x,feet,z) {
     waterImmersion(world,point)===0;
 }
 const key = point => point.join(',');
-const todo=[{point:start,prior:null}];
-const seen=new Set([key(start)]);
-let found;
+const edge = (a,b) => [key(a),key(b)].sort().join('/');
+const excluded = new Set();
+const blocked = [];
+const minX=Math.min(start[0],end[0])-20, maxX=Math.max(start[0],end[0])+20;
+const minZ=Math.min(start[2],end[2])-22, maxZ=Math.max(start[2],end[2])+22;
 assert.ok(passable(...start)&&passable(...end));
-for(let i=0;i<todo.length&&i<16500;i++){
-  const row=todo[i],[x,feet,z]=row.point;
-  if(key(row.point)===key(end)){found=row;break;}
-  for(const [dx,dz] of [[-1,0],[0,-1],[0,1],[1,0]])for(const dy of [0,1,-1]){
-    const next=[x+dx,feet+dy,z+dz], site=key(next);
-    if(seen.has(site)||next[0]<-67||next[0]>15||Math.abs(next[2])>22||next[1]<2||next[1]>12||!passable(...next))continue;
-    seen.add(site);
-    todo.push({point:next,prior:row});
+function findCourse(){
+  const todo=[{point:start,prior:null}];
+  const seen=new Set([key(start)]);
+  for(let i=0;i<todo.length&&i<16500;i++){
+    const row=todo[i],[x,feet,z]=row.point;
+    if(key(row.point)===key(end)){
+      const route=[];
+      for(let step=row;step;step=step.prior)route.push(step.point);
+      return route.reverse();
+    }
+    for(const [dx,dz] of [[-1,0],[0,-1],[0,1],[1,0]])for(const dy of [0,1,-1]){
+      const next=[x+dx,feet+dy,z+dz], site=key(next);
+      if(seen.has(site)||next[0]<minX||next[0]>maxX||next[2]<minZ||next[2]>maxZ||
+         next[1]<2||next[1]>12||excluded.has(edge(row.point,next))||!passable(...next))continue;
+      seen.add(site);
+      todo.push({point:next,prior:row});
+    }
   }
+  return null;
 }
-assert.ok(found,'No grounded travel to the original native scan stance');
-const route=[];
-for(let row=found;row;row=row.prior)route.push(row.point);
-route.reverse();
-const positions=route.map(([x,feet,z])=>({x,feet,z}));
-const forward=traverseRetainedDescent(world,positions,controller);
-const reverse=traverseRetainedDescent(world,positions.toReversed(),controller);
-assert.ok(forward.ok&&reverse.ok,JSON.stringify({forward,reverse}));
+let route,forward,reverse;
+for(let attempt=0;attempt<20;attempt++){
+  route=findCourse();
+  assert.ok(route,'No grounded travel to the original native scan stance');
+  const positions=route.map(([x,feet,z])=>({x,feet,z}));
+  forward=traverseRetainedDescent(world,positions,controller);
+  reverse=traverseRetainedDescent(world,positions.toReversed(),controller);
+  if(forward.ok&&reverse.ok)break;
+  const [failure,ordered]=forward.ok?[reverse,route.toReversed()]:[forward,route];
+  const from=ordered[failure.reached-1],to=ordered[failure.reached];
+  assert.ok(from&&to,JSON.stringify(failure));
+  excluded.add(edge(from,to));
+  blocked.push({from,to,failure});
+}
+assert.ok(forward.ok&&reverse.ok,JSON.stringify({forward,reverse,blocked}));
 assert.equal(JSON.stringify(world.save()),before);
 const result={seed,generator,start,end,route,forward,reverse,terrainSaveExact:true,
-  routeSha256:createHash('sha256').update(JSON.stringify(route)).digest('hex')};
+  ...(blocked.length?{blocked}:{}),routeSha256:createHash('sha256').update(JSON.stringify(route)).digest('hex')};
 await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({seed,positions:route.length,forward,reverse}));

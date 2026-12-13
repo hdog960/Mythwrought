@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { mobSaveKey } from '../src/mobs/live-game.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
@@ -9,6 +9,9 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 const fixturePath = process.env.ALPHA_LIVESTOCK_ROUTE;
 const output = process.env.ALPHA_LIVESTOCK_PAIR_REPORT;
 assert.ok(fixturePath && output, 'Set ALPHA_LIVESTOCK_ROUTE and ALPHA_LIVESTOCK_PAIR_REPORT');
+const requestedSpecies = process.env.ALPHA_LIVESTOCK_SPECIES;
+assert.ok(!requestedSpecies || ['cow','horse'].includes(requestedSpecies));
+const observedSpecies = requestedSpecies ? [requestedSpecies] : ['cow','horse'];
 const { seed, generator, start, end, route, forward, reverse, routeSha256 } = JSON.parse(await readFile(fixturePath, 'utf8'));
 assert.deepEqual(route[0], start);
 assert.deepEqual(route.at(-1), end);
@@ -18,13 +21,20 @@ const historicalKey = worldSlotKey(179);
 const historicalSave = JSON.stringify({ schema:1, seed:179, edits:[[42,64,-42,3]] });
 const terrainKey = V8_STORAGE_PREFIX + worldSlotKey(seed);
 const rosterKey = V8_STORAGE_PREFIX + mobSaveKey(seed);
+const report = { seed, generator, routeSha256, stage:'install', errors:[], walked:[], pairs:{}, observedSpecies };
+const reportBytes = () => JSON.stringify(report,null,2)+'\n';
+await writeFile(output,reportBytes(),{flag:'wx'});
+async function saveReport() {
+  const temporary=output+'.writing';
+  await writeFile(temporary,reportBytes(),{flag:'wx'});
+  await rename(temporary,output);
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_EXECUTABLE_PATH, args:[
   '--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
 ] });
 const context = await browser.newContext({ viewport:{width:820,height:400}, isMobile:true, hasTouch:true });
 const page = await context.newPage();
-const report = { seed, generator, routeSha256, stage:'install', errors:[], walked:[], pairs:{} };
 const wait = (fn, arg, timeout=90000) => page.waitForFunction(fn, arg, {timeout,polling:90});
 const active = () => wait(({seed,generator}) => {
   const game=window.__mythwroughtTest;
@@ -116,13 +126,15 @@ try {
   assert.ok(terrain);
   assert.equal(await read(historicalKey),historicalSave);
   await position(start);
-  report.stage='walk west from the actual stock spawn';
+  report.stage='walk from the actual stock spawn to the original observer';
   report.spawn=await pose();
   for (const point of route.slice(1)) report.walked.push(await walk(point));
   await position(end);
-  for (const species of ['cow','horse']) {
+  await saveReport();
+  for (const species of observedSpecies) {
     report.stage='observe a natural grounded adult '+species+' pair';
     report.pairs[species]=await observePair(species);
+    await saveReport();
   }
   assert.equal(await read(terrainKey),terrain);
   const roster=await read(rosterKey);
@@ -141,6 +153,6 @@ try {
     roster:window.__mythwroughtTest?.mobRoster(),notice:document.querySelector('#notice')?.textContent})).catch(()=>null);
   throw error;
 } finally {
-  await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
+  await saveReport();
   await browser.close();
 }
