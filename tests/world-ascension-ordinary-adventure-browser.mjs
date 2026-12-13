@@ -3,6 +3,7 @@ import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {DUNGEON_DEFEAT_SOURCE} from '../src/age-of-integration/dungeon-defeat-settlement.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 
@@ -475,6 +476,8 @@ async function enterOriginalPuzzleDungeon(plan){
 
 async function solveOriginalStations(plan){
   const coldAtSecret=process.argv.includes('--cold-at-original-secret');
+  const defendReturn=process.argv.includes('--defend-original-e7');
+  if(defendReturn)assert.ok(!coldAtSecret&&plan.stations.at(-1)?.concealed?.id==='e24');
   if(coldAtSecret)assert.ok(plan.stations.at(-1)?.concealed,'The last original case must contain the concealed passage');
   const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
   const cases=report.stations={hub,puzzles:[]};
@@ -493,7 +496,44 @@ async function solveOriginalStations(plan){
     cases.puzzles.push(result);
     for(const {from,to,edge,route} of course){
       report.stage='walk the original '+edge+' passage to '+to;
-      result.approach.push({edge,walked:await walkGroundedCourse(route,{boundedLegs:true})});
+      let walked;
+      if(defendReturn&&from==='r0.4'&&edge==='e7'){
+        const stance=route.findIndex(([x,feet,z])=>x===848&&feet===-146&&z===99);
+        assert.ok(stance>0);
+        const approach=await walkGroundedCourse(route.slice(0,stance+1),{boundedLegs:true});
+        const id=[plan.dungeon.id,plan.dungeon.graph,'encounter:r0.4:member:0'].join('/');
+        const guard=()=>page.evaluate(id=>window.__mythwroughtTest.forgottenDepthsLiveEncounter(id),id);
+        report.stage='fight the original Hollow Sentinel on e7 with stock Mine';
+        await wait(id=>{
+          const current=window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+          return current?.visible&&current.actor?.grounded;
+        },id,12000);
+        const start=await guard(),hits=[];
+        assert.equal(start.actor.health,74);
+        for(const remaining of [66,58,50,42,34,26,18,10,2,0]){
+          await page.evaluate(id=>{
+            const game=window.__mythwroughtTest;
+            const {position:[x,y,z],height}=game.forgottenDepthsLiveEncounter(id).actor;
+            game.aimAtStagedPoint(x,y+height*.58,z);
+          },id);
+          await page.locator('#dig').tap();
+          const updated=await guard();
+          if(remaining>0)assert.equal(updated.actor.health,remaining);
+          else if(updated.actor)assert.deepEqual([updated.actor.health,updated.actor.state],[0,'downed']);
+          hits.push(remaining);
+        }
+        const settled=await current(record=>record.receipts.at(-1)?.request.attemptId===id);
+        assert.equal(settled.record.revision,latest.record.revision+1);
+        assert.deepEqual(settled.record.receipts.slice(0,-1),latest.record.receipts);
+        const receipt=settled.record.receipts.at(-1),defeat=JSON.parse(receipt.outcome);
+        assert.deepEqual([receipt.request.source,defeat.kind,defeat.receipt.actorIds],
+          [DUNGEON_DEFEAT_SOURCE,'dungeon-defeat',[id]]);
+        latest=settled;
+        result.defense={id,start,hits,receipt,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
+        report.stage='finish the original e7 passage in Survival';
+        walked=[...approach,...await walkGroundedCourse(route.slice(stance),{boundedLegs:true})];
+      }else walked=await walkGroundedCourse(route,{boundedLegs:true});
+      result.approach.push({edge,walked});
       assert.equal(seen.has(to),false);
       const observed=await current(record=>record.receipts.at(-1)?.request.attemptId===to);
       assert.equal(observed.record.revision,latest.record.revision+1);
@@ -585,7 +625,7 @@ async function solveOriginalStations(plan){
     assert.equal(await read(dungeonGeneration),latest.bytes);
   }
   report.stage='cold recover both original v48 station puzzles';
-  const expectedRevision=2+plan.stations.reduce((count,{course,sequence,concealed})=>
+  const expectedRevision=2+Number(defendReturn)+plan.stations.reduce((count,{course,sequence,concealed})=>
     count+course.length+sequence.length+(concealed?2:0),0);
   assert.equal(latest.record.revision,expectedRevision);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
