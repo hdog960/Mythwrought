@@ -477,9 +477,16 @@ async function solveOriginalStations(plan){
   const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
   const cases=report.stations={hub,puzzles:[]};
   const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
+  const openDoor=page.getByRole('button',{name:'Open concealed stone door',exact:true});
+  const gateBlocks=cells=>page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
+  const aimAtDoor=async({cells,anchor})=>{
+    const target=cells.find(cell=>cell[0]===anchor[0]&&cell[1]===anchor[1]+1);
+    assert.ok(target);
+    await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y+.5,z+.5),target);
+  };
   let latest=await current(record=>record.revision===2);
   const seen=new Set(['r0.0','r0.1']);
-  for(const {spec,course,visits,sequence,progress,receipts} of plan.stations){
+  for(const {spec,course,visits,sequence,progress,receipts,concealed} of plan.stations){
     const result={spec:spec.id,kind:spec.kind,approach:[],clues:[],receipts:[],return:[]};
     cases.puzzles.push(result);
     for(const {from,to,edge,route} of course){
@@ -505,6 +512,17 @@ async function solveOriginalStations(plan){
     }
     await use.waitFor({state:'hidden'});
     assert.equal(await read(dungeonGeneration),latest.bytes);
+    if(concealed){
+      report.stage='verify the original concealed door refuses entry before the puzzle';
+      await walkGroundedCourse(concealed.approach.route);
+      await aimAtDoor(concealed);
+      await openDoor.tap();
+      await page.getByText('Solve the room’s puzzle to reveal this passage',{exact:true}).waitFor({state:'visible'});
+      assert.deepEqual(await gateBlocks(concealed.cells),concealed.closed);
+      assert.equal(await read(dungeonGeneration),latest.bytes);
+      result.concealed={id:concealed.id,lockedRefused:true};
+      await walkGroundedCourse(concealed.approach.route.toReversed());
+    }
     let atStation;
     for(const [step,index] of sequence.entries()){
       const {station,route}=visits[index];
@@ -530,6 +548,33 @@ async function solveOriginalStations(plan){
     await use.waitFor({state:'hidden'});
     assert.deepEqual(JSON.parse(latest.record.state).puzzleProgress.find(row=>row.id===spec.id),progress[0]);
     await walkGroundedCourse(visits[atStation].route.toReversed());
+    if(concealed){
+      report.stage='open the original concealed door after solving '+spec.id;
+      await walkGroundedCourse(concealed.approach.route);
+      await aimAtDoor(concealed);
+      await openDoor.tap();
+      const revealed=await current(record=>record.receipts.at(-1)?.request.attemptId===concealed.id);
+      assert.equal(revealed.record.revision,latest.record.revision+1);
+      assert.deepEqual(revealed.record.receipts.slice(0,-1),latest.record.receipts);
+      const receipt=revealed.record.receipts.at(-1);
+      assert.equal(receipt.request.source,'dungeon:concealed-door:reveal');
+      assert.deepEqual(JSON.parse(receipt.outcome),{kind:'dungeon-concealed-door-revealed',
+        receipt:{...concealed.receipt,receiptId:'gi2:'+receipt.revision}});
+      await wait(({cells,opened})=>cells.every((cell,index)=>window.__mythwroughtTest.block(...cell)===opened[index]),
+        {cells:concealed.cells,opened:concealed.opened},30000);
+      const passage=concealed.passage.route;
+      const connector=passage.findIndex(cell=>cell.join(',')===concealed.anchor.join(','));
+      assert.ok(connector>0);
+      result.concealed.entry=await walkGroundedCourse(passage.slice(connector),{boundedLegs:true});
+      const entered=await current(record=>record.receipts.at(-1)?.request.attemptId===concealed.to);
+      assert.equal(entered.record.revision,revealed.record.revision+1);
+      assert.deepEqual(entered.record.receipts.slice(0,-1),revealed.record.receipts);
+      const enteredRoom=JSON.parse(entered.record.receipts.at(-1).outcome);
+      assert.deepEqual([enteredRoom.fromRoom,enteredRoom.edgeId],[spec.roomId,concealed.id]);
+      latest=entered;
+      Object.assign(result.concealed,{receipt,enteredRoom});
+      await walkGroundedCourse(passage.toReversed(),{boundedLegs:true});
+    }
     for(const {edge,route} of course.toReversed()){
       report.stage='return to the hub through original passage '+edge;
       result.return.push({edge,walked:await walkGroundedCourse(route.toReversed(),{boundedLegs:true})});
@@ -540,6 +585,7 @@ async function solveOriginalStations(plan){
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
   assert.equal(await read(dungeonGeneration),latest.bytes);
+  for(const {concealed} of plan.stations)if(concealed)assert.deepEqual(await gateBlocks(concealed.cells),concealed.opened);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),original);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.equal(await page.evaluate(()=>navigator.onLine),false);

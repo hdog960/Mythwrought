@@ -20,3 +20,5 @@ VEILREACH_ORIGIN=http://127.0.0.1:4173/ \
 ```
 
 The original connector supplies the initial supported stance. Walk to both rooms and back with stock movement in the same Survival slot. Verify original clue text, all eight station outcomes, 16 combined exact dungeon receipts, cold offline state, terrain and the prior schema-1 save. The exact Web Alpha, ordinary seed coverage and physical iPhone gates remain open.
+
+Append `--secret-e24` to the native command to extend the dial case with its original concealed door. The native owner refused e24 before the original r0.14 dial solution. It then issued and verified the exact reveal receipt, reopened all twelve original cells and verified the 31-position passage to r0.19 and return. The fourteen-position approach and the dormant original terrain were checked independently. The installed extension uses the stock locked door refusal, the original reveal control and the r0.19 room observation. If successful the two puzzles and this visit produce 18 total dungeon receipts, recovered exactly with the original open door projection. The base 16-receipt station mode is still available with `--stations` alone.
