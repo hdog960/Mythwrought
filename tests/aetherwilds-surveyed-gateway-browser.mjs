@@ -20,6 +20,7 @@ import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {aetherwildsFloraRenewal,aetherwildsRenewalRecords} from '../src/world-ascension/aetherwilds-flora-renewal.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
+import {validAetherwildsHealth} from '../src/world-ascension/aetherwilds-health-owner.mjs';
 import {aetherwildsItemName} from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 
 const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
@@ -122,6 +123,34 @@ const readReceipt=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,r
   };
 }),{dbName:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
   key:JSON.stringify(['world:'+seed,'private-aetherwilds',generator])});
+
+async function readSettledGateway(previous,initial){
+  const deadline=Date.now()+15000;
+  const healthSources=new Set(['aetherwilds:initialize-health','health:reserve','health:event','health:clear']);
+  while(Date.now()<deadline){
+    const raw=await readReceipt();
+    assert.ok(raw,'The exact installed gateway journal is missing');
+    const current=JSON.parse(raw), state=JSON.parse(current.state);
+    if(state.healthPending){
+      await page.waitForTimeout(100);
+      continue;
+    }
+    const {health,healthPending,...gatewayState}=state;
+    assert.ok(validAetherwildsHealth(state));
+    assert.deepEqual(gatewayState,JSON.parse(initial.state));
+    assert.deepEqual([current.version,current.scope],[initial.version,initial.scope]);
+    assert.equal(current.revision,current.receipts.length);
+    assert.deepEqual(current.receipts.slice(0,previous.revision),previous.receipts);
+    assert.equal(current.receipts.filter(row=>row.claim===gatewayClaim).length,1);
+    const landed=current.receipts.slice(initial.revision);
+    assert.ok(landed.every((row,index)=>row.revision===initial.revision+index+1&&
+      row.request.expectedRevision===row.revision-1&&row.request.actorId===initial.receipts[0].request.actorId&&
+      healthSources.has(row.request.source)), 'Only original gameplay health settlements may extend the gateway journal');
+    return {current,landed,health:health??null};
+  }
+  assert.fail('The live gameplay health reservation did not settle');
+}
+
 const waitForWorld=async()=>{
   await wait(({seed,generator})=>{
     const profile=window.__mythwroughtTest?.fourBiomeProfile();
@@ -1406,10 +1435,13 @@ try{
   await context.setOffline(true);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await waitForWorld();
+  let beforeInspect;
   if(stockGateway){
     assert.equal(await readReceipt(),saved);
     assert.equal(await exactTerrain(),terrain);
+    report.stockGateway.exactJournalAtColdLaunch=true;
     await walkStockGateway('cold');
+    beforeInspect=(await readSettledGateway(record,record)).current;
   }else await approach();
   await page.evaluate(()=>{
     const status=document.querySelector('#status');
@@ -1421,13 +1453,14 @@ try{
   });
   await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
   await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
-  assert.equal(await readReceipt(),saved);
   if(stockGateway){
+    const recovered=await readSettledGateway(beforeInspect,record);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
     assert.equal(await exactTerrain(),terrain);
-    report.stockGateway.exactTerrain=true;
-    report.stockGateway.originDisconnected=true;
+    Object.assign(report.stockGateway,{exactTerrain:true,originDisconnected:true,duplicateRefused:true,
+      exactOriginalRelicReceipt:true,healthReceipts:recovered.landed,health:recovered.health});
   }else{
+    assert.equal(await readReceipt(),saved);
     if(floraCohort||miningCohort||overlandCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
     if(plainPreview&&!miningCohort&&!overlandCohort){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
   }
