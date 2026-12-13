@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "9388de11314a02d48ad376261afed1ba1ca725ff",
+  "head": "510e32c49058392a637dfc7038902330c69dbb4a",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,23 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "v918 evidence on runtime v917 with Western CIV, Elderwood and second Forgotten Depths hatch",
+  "phase": "v919 independent Eastern CIV regression on runtime v917",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Installed v914 walked the original v96 Elderwood course with 339 checked stops each way and recovered Rootbell, exact cold point and rod return. Runtime v917 mounted ten original West residents and preserved the existing Cinnabar worker. Western installed recovered all registrations, two real workdays, quest and reviewed save. v917 Forgotten Depths took k1, opened e80 and recovered 18 exact receipts and both gates, with the first twelve byte-identical to v912.",
-  "blocker": "East Redwash plus Saffroncup share one current merchant-offer account in the same canonical aggregate. Both already use the same coin and initial purse. Source dependencies for other content are recorded in the prior checks. Business write access remains unverified.",
-  "remaining": "Eastern regression retry selects a general resident instead of the assigned publican, after the first attempt timed out expecting the wrong intent. Later Forgotten Depths floors, original Crushing Ceiling, continued CIV/UNI/Frontier/Aetherwilds work, 0/150 ordinary CIV, physical iPhone, Recorder/Share and separately authorized production remain open.",
-  "next": "Finish the Eastern Desert Town --east-residents replay and record its retry. Next inspect src/age-of-integration/private-roster-adoption.mjs and the original Eastern Redwash/Saffroncup placements. Plan two exact merchant accounts and one shared purse by extending canonical receipt replay, retaining all historical offer, workday, reservation and trade identities.",
+  "done": "The installed Eastern Desert Town retry recovered sixteen exact plots, eleven original resident identities, the original medium-011 east bedroom workday, Cinnabar quest and historical save offline. The failed first attempt remains durable with its original publican role mismatch. No gameplay or acceptance change in this checkpoint.",
+  "blocker": "The current Eastern merchant owner holds one offer. Original Redwash and Saffroncup terms already use the same 1000-coin initial purse and source placement receipt. Keep original currency and share it without reminting. Existing scoped producer gaps and Business access remain as recorded.",
+  "remaining": "Extend the canonical merchant owner for two exact Eastern offers with an unchanged legacy purse and exact recovery. Other CIV, UNI, Frontier, Forgotten Depths and Aetherwilds scopes, 0/150 ordinary CIV, physical iPhone, Recorder/Share and separately authorized release remain open.",
+  "next": "Implement canonical multiple merchant offers and separate merchant-side stock and workday cycles in src/age-of-integration/private-roster-adoption.mjs without changing old receipt bytes. Verify both directions of quote selection and stale denial with the original Eastern exact placement in tests/civ-merchant-recovery-browser.mjs before mounting both staffed venues.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview with committed v915 Elderwood fixture: installed v914 pass",
-    "node tools/civilization/audit-western-desert-town-residents.mjs FROZEN_CIV REPORT: ten routes and market native pass; clean detached reproduction byte-exact",
-    "node tests/civ-reviewed-v55-western-desert-town-browser.mjs --west-residents: r2 pass, r1 test overlay failure recorded; --east-residents r1 role mismatch, r2 pending",
-    "node --test tests/civ-workday-save-position.test.mjs tests/civ-unloaded-workday.test.mjs tests/civ-settlement-roster.test.mjs tests/civ-settlement-identity.test.mjs: 16 pass",
-    "node tools/world-ascension/audit-underworld-first-hatch.mjs REPORT --second-hatch: native pass; node tests/world-ascension-ordinary-adventure-browser.mjs with second fixture: 18 receipts pass",
-    "node scripts/ci/build-stage-cache-manifest.mjs --check: 1251 source-verified assets"
+    "node tests/civ-reviewed-v55-western-desert-town-browser.mjs --east-residents: v917 r2 pass; 16 plots, 11 registrations, native market quest and cold original resident workday",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check: 1251 assets"
   ],
   "files": [
-    "assets/civilization/negative1247-v55-western-desert-town/residents.mjs",
-    "src/civilization/town-citizens.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v916-aetherwilds-elderwood-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v917-western-desert-town-stock.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v918-underworld-second-hatch.json"
+    "docs/developer-checkpoints/evidence/2026-12-12/v919-eastern-desert-town-regression.json",
+    "tests/civ-reviewed-v55-western-desert-town-browser.mjs"
   ],
   "recovery": [
-    "Fetch the canonical branch and follow docs/CROSS_CODEX_CONTINUITY.md. The superseded UNVERIFIED West recovery is refs/heads/recovery/mythwrought-alpha/personal-20261211-alpha-uni-lead-01/1041 at 538168a8e2013ee2fb8c3328692d48e8f7a3b144. The complete source and installed result are now canonical. The native tool produced identical SHA-256 8eb1f853cf1c3cdb7c581ff265173ade82d564294b0777ce0d7fe8286862f9a8 from a detached recovery checkout; account access itself has not been exercised in Business."
+    "Fetch canonical GitHub branch. Use normal shared preview and docs/CROSS_CODEX_CONTINUITY.md. The v918 integrated sources and both scoped resident results are durable. Business account write access remains unverified."
   ]
 }
