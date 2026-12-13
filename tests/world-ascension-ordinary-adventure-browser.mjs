@@ -37,9 +37,10 @@ if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.len
   fullDescent.removals?.length&&fullDescent.removals.every(row=>row.direction==='forward'&&row.hit?.instanceKey));
 const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
 const randomRotated=process.argv.includes('--random-rotated-world');
-if(randomRotated)assert.ok(landingOnly&&seed===181&&generator==='mythwrought-world-ascension-v120');
+if(randomRotated)assert.ok(landingOnly&&generator==='mythwrought-world-ascension-v120');
 const occupiedWorlds=randomRotated?[180,-743,19,-88,27051,GENERATED_AETHERWILDS_GATEWAY_SEED].map(seed=>
   [worldSlotKey(seed),JSON.stringify({schema:1,seed,edits:[]})]):[];
+if(randomRotated)assert.ok(occupiedWorlds.every(([key])=>key!==worldSlotKey(seed)),'The generated seed must be unused');
 const lowest=rotatedSurface?fullDescent.route[fullDescent.landingIndex]:landingOnly?landingCourse.route[0]:ordinary.lowest;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
   landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
