@@ -7,7 +7,8 @@ import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
-assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services', '--selected-hearth-services'].includes(mode),
+assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services',
+  '--selected-hearth-services', '--selected-houses'].includes(mode),
   'Pass the frozen Builder checkout, a new report path and a supported qualification mode.');
 const began = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -60,12 +61,13 @@ if (mode === '--inventory') {
   const selection = new Set(sourceList?.split(','));
   const ranges = options.filter(option => !option.startsWith('--reuse=') && !option.startsWith('--sources='));
   const [start = '0', limit = '24'] = ranges;
+  const selected = mode === '--selected-hearth-services' || mode === '--selected-houses';
   assert.ok(options.length === ranges.length + Number(Boolean(reuse)) + Number(Boolean(sourceList)) && ranges.length <= 2 &&
-    Boolean(sourceList) === (mode === '--selected-hearth-services') &&
+    Boolean(sourceList) === selected &&
     /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
   const candidates = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
-    mode === '--selected-hearth-services' ? members.filter(row => selection.has(row.canonicalId) && row.canonicalId.startsWith('r1:') &&
-      row.category !== 'house').map(row => originalFixtures.get(row.canonicalId) ?? row) :
+    selected ? members.filter(row => selection.has(row.canonicalId) && row.canonicalId.startsWith('r1:') &&
+      (row.category === 'house') === (mode === '--selected-houses')).map(row => originalFixtures.get(row.canonicalId) ?? row) :
     fixtures.filter(({ canonicalId }) => {
       const entry = inherited.get(canonicalId);
       return mode === '--hearth-services' ? canonicalId.startsWith('r1:') && entry.category !== 'house' : entry.category === 'house';

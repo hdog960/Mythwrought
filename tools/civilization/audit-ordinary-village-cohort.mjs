@@ -211,7 +211,7 @@ for (const seed of seeds) {
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
-      rankVillageFoundations: true,
+      rankVillageFoundations: true, rankExactVillageFoundations: snowCandidate,
       onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;

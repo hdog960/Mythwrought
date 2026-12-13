@@ -47,6 +47,59 @@ export function scanFoundationBearingWindow(world, site, contract, [minX, minZ, 
   return { attempted: (maxX - minX + 1) * (maxZ - minZ + 1), examinedColumns: columns * rows, eligible, refused };
 }
 
+/** Index natural bearing for repeated original footprints on one unchanged site. */
+export function* scanVillageBearingTerrain(world, site, readBearing, isCurrent, reach = 192) {
+  const [cx, , cz] = site.center;
+  const size = reach * 2 + 1, stride = size + 1;
+  const top = new Int16Array(size * size);
+  const missing = new Uint32Array(stride * stride);
+  const startX = cx - reach, startZ = cz - reach;
+  for (let z = 0; z < size; z++) {
+    for (let x = 0; x < size; x++) {
+      const px = startX + x, pz = startZ + z;
+      const bearing = settlementBiomeAt(px, pz, world.seed) === site.biome ? readBearing(px, pz) : null;
+      const accepted = bearing && !bearing.water;
+      const at = (z + 1) * stride + x + 1;
+      missing[at] = missing[at - 1] + missing[at - stride] - missing[at - stride - 1] + Number(!accepted);
+      if (accepted) top[z * size + x] = bearing.topY;
+    }
+    yield 'village-bearing-row';
+    if (!isCurrent()) return null;
+  }
+  return { top, missing, size, stride, startX, startZ };
+}
+
+export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved) {
+  const [width, , depth] = contract.dimensions;
+  const [cx, , cz] = site.center, setback = contract.setbacks;
+  const { top, missing, size, stride, startX, startZ } = terrain;
+  const collect = new Map();
+  for (const parity of new Set(contract.orientations.map(turns => turns % 2))) {
+    const [w, d] = parity ? [depth, width] : [width, depth];
+    const spanX = w + 2 * setback, spanZ = d + 2 * setback;
+    const middleX = Math.floor(w / 2) + setback, middleZ = Math.floor(d / 2) + setback;
+    for (let z = 0; z <= size - spanZ; z++) for (let x = 0; x <= size - spanX; x++) {
+      const at = z * stride + x, right = at + spanX, bottom = at + spanZ * stride;
+      if (missing[bottom + spanX] - missing[bottom] - missing[right] + missing[at] !== 0) continue;
+      const wx = startX + x + middleX, wz = startZ + z + middleZ;
+      const distant = Math.abs(wx - cx) + Math.abs(wz - cz);
+      if (distant > 240 || isReserved(wx, wz)) continue;
+      const h = [top[z * size + x], top[z * size + x + spanX - 1], top[(z + spanZ - 1) * size + x],
+        top[(z + spanZ - 1) * size + x + spanX - 1], top[(z + middleZ) * size + x + middleX]];
+      const relief = Math.max(...h) - Math.min(...h);
+      const key = `${wx},${wz}`;
+      const prior = collect.get(key);
+      if (!prior || relief < prior.relief) collect.set(key, { wx, wz, y: h[4] + 1, distant, relief });
+    }
+  }
+  const centers = [];
+  for (const { wx, wz, y } of [...collect.values()].sort((a, b) => a.relief - b.relief || a.distant - b.distant)) {
+    if (centers.every(([x, , z]) => Math.abs(x - wx) + Math.abs(z - wz) >= 12)) centers.push([wx, y, wz]);
+    if (centers.length === 16) break;
+  }
+  return centers;
+}
+
 function orientedContacts(contract, turns, foundations) {
   const [width, , depth] = contract.dimensions;
   const [w, d] = turns % 2 ? [depth, width] : [width, depth];

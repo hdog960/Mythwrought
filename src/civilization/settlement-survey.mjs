@@ -4,7 +4,7 @@ import { runtimeSectionForY } from '../world-height.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
-import { scanVillageFoundationPlot } from './settlement-foundation-centers.mjs';
+import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -162,7 +162,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
-  residentCapacity, rankVillageFoundations = false }, checkLayout = false) {
+  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false }, checkLayout = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -195,8 +195,17 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
   const villageSamples = new Map();
-  const villageOptions = (entry, fallback) =>
-    scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
+  const exactVillage = rankedVillage && rankExactVillageFoundations;
+  let villageTerrain;
+  function* villageOptions(entry, fallback) {
+    if (!exactVillage) return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
+    villageTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent);
+    if (!villageTerrain) return { centers: [], radius: 2, stride: 1 };
+    const ranked = rankExactVillageFoundationCenters(site, entry.placement, villageTerrain, reservedPlot);
+    const hearth = entry.canonicalId.startsWith('r1:');
+    return { centers: ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8), radius: 4, stride: 1,
+      supportApproach: hearth, tradeApproach: !hearth, detourApproach: true };
+  }
   const primary = rankedVillage ? entry => villageOptions(entry, false) : plotOptions;
   const secondary = rankedVillage ? entry => villageOptions(entry, true) : fallbackPlotOptions;
   const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };

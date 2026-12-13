@@ -3,12 +3,16 @@ import { writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
 
-const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
+  CIV_SNOW_WORKPLACE_PROFILE: directory } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch({ executablePath });
-const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
+const browser = directory ? null : await chromium.launch({ executablePath });
+const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
+const context = directory ? await chromium.launchPersistentContext(directory, { executablePath, ...viewport }) : await browser.newContext(viewport);
+const old = context.pages();
 const page = await context.newPage();
+await Promise.all(old.map(tab => tab.close()));
 const { scope, placementSha256, pavedStageSha256 } = review;
 const report = { stage: 'install and commission original Snow services', scope, errors: [] };
 const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
@@ -41,7 +45,8 @@ async function visit(category, anchor) {
   const point = plot.origin.map((value, axis) => value + anchor[axis] + (axis === 1 ? 0 : .5));
   await page.evaluate(point => {
     const game = window.__mythwroughtTest;
-    game.teleportCave(...point);
+    const [x, y, z] = point;
+    game.teleportCave(Math.floor(x), y, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
     game.setOrientation(0, -1.15);
   }, point);
   return wait(point => {
@@ -55,15 +60,21 @@ page.on('dialog', dialog => dialog.accept());
 try {
   await page.goto(origin + '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612', { waitUntil: 'domcontentloaded' });
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  await page.waitForFunction(() => Boolean(window.__mythwroughtTest));
+  await save();
+  await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
   assert.equal(await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  await page.locator('#menu').tap();
-  await page.locator('#newWorld').tap();
+  const initial = await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
+  report.initial = initial;
+  await save();
+  if (initial?.seed !== scope.seed || initial?.generator !== scope.generator) {
+    await page.locator('#menu').tap();
+    await page.locator('#newWorld').tap();
+  }
   await wait(({ seed, generator }) => {
     const game = window.__mythwroughtTest;
     const profile = game?.fourBiomeProfile();
@@ -123,8 +134,12 @@ try {
   report.stage = 'representative installed Snow workday, service and cold recovery verified';
 } catch (error) {
   report.failure = error.message;
+  report.observed = await page.evaluate(() => ({ notice: document.querySelector('#notice')?.textContent,
+    status: document.querySelector('#status')?.textContent, writer: document.querySelector('#scene')?.dataset.mobWriter,
+    profile: window.__mythwroughtTest?.fourBiomeProfile() })).catch(() => null);
   throw error;
 } finally {
   await save();
-  await browser.close();
+  await context.close();
+  await browser?.close();
 }

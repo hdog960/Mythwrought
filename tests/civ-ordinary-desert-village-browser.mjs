@@ -25,6 +25,8 @@ const bath = bathPath ? JSON.parse(await readFile(bathPath, 'utf8')) : null;
 assert.equal(Boolean(barn), Boolean(bath));
 if (barn) assert.ok(street);
 const { seed, generator } = route;
+const resumePath = process.env.CIV_ORDINARY_RESUME_EXPLORATION;
+const exploration = resumePath ? JSON.parse(await readFile(resumePath, 'utf8')) : null;
 const walkPitch = Number(process.env.CIV_ORDINARY_WALK_PITCH ?? '0');
 assert.ok(Number.isFinite(walkPitch) && walkPitch >= -1.25 && walkPitch <= 0);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
@@ -35,6 +37,13 @@ const occupiedWorlds = [180, -743, 19, -88, 27051, 27193].map(value =>
 assert.ok(occupiedWorlds.every(([key]) => key !== worldSlotKey(seed)));
 const { chromium } = createRequire(import.meta.url)('playwright');
 const profileDirectory = process.env.CIV_ORDINARY_CHROMIUM_PROFILE;
+if (exploration) {
+  assert.ok(profileDirectory && street);
+  assert.equal(exploration.stage, 'stock exploration and exact production placement verified');
+  assert.deepEqual(exploration.scope, street.scope);
+  assert.deepEqual(exploration.errors, []);
+  assert.deepEqual(exploration.groundStops.map(stop => stop.point), overlandStops(route.route, []));
+}
 const startup = { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH };
 const width = Number(process.env.CIV_ORDINARY_VIEWPORT_WIDTH ?? '932');
 const height = Number(process.env.CIV_ORDINARY_VIEWPORT_HEIGHT ?? '430');
@@ -135,7 +144,7 @@ async function waitForWorkplace(occupation, intent, minCycles, requiresTrade) {
 }
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
-try {
+async function installReplayWorld() {
   await page.addInitScript(({ prior, seed, occupiedWorlds }) => {
     if (localStorage.getItem(prior.selection) === null) {
       localStorage.setItem(prior.selection, '179');
@@ -189,6 +198,35 @@ try {
     report.groundStops.push({ point, reached });
     if (report.groundStops.length % 20 === 0) await save();
   }
+}
+
+async function reopenStockExploration() {
+  report.stage = 'resume the saved stock exploration offline';
+  await save();
+  await context.setOffline(true);
+  const navigation = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  assert.ok(navigation?.fromServiceWorker());
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.equal(report.release, exploration.release);
+  await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest;
+    const profile = game?.fourBiomeProfile();
+    return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease;
+  }, { seed, generator }, 240000);
+  const resumed = await pose(), previous = exploration.groundStops.at(-1).reached;
+  assert.ok(resumed.onGround && !resumed.creative && !await page.evaluate(() => navigator.onLine));
+  assert.ok(Math.hypot(resumed.x - previous.x, resumed.feet - previous.feet, resumed.z - previous.z) < .15,
+    JSON.stringify({ resumed, previous }));
+  report.stockResume = { pose: resumed, priorPose: previous, explorationMilliseconds: exploration.milliseconds };
+  report.stockSpawn = exploration.spawn;
+  report.groundStops = exploration.groundStops;
+  await selectRenderingPreset();
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+}
+
+try {
+  if (exploration) await reopenStockExploration();
+  else await installReplayWorld();
   report.stage = 'verify generated placement and residents';
   await save();
   const finalState = await wait(() => {
@@ -197,8 +235,8 @@ try {
     return phase && !['surveying', 'building', 'stale-world', 'stale-survey', 'placement-status-unavailable']
       .includes(phase) ? { phase, failure } : false;
   }, undefined, 240000).then(handle => handle.jsonValue());
-  assert.equal(finalState.phase, 'placed', JSON.stringify(finalState));
-  const expectedSite = 'civ:surface-v1:' + seed + ':-1:-1';
+  assert.ok((exploration ? ['placed', 'reopened'] : ['placed']).includes(finalState.phase), JSON.stringify(finalState));
+  const expectedSite = street?.scope.site ?? ('civ:surface-v1:' + seed + ':-1:-1');
   const mapId = settlementLandmarkId(expectedSite);
   const identity = { site: expectedSite, seed, generator };
   const receipts = await placedReceipts(identity);
@@ -206,6 +244,8 @@ try {
   assert.equal(placements.length, 7);
   assert.equal(placements.filter(plot => plot.canonicalId.includes(':house:')).length, 4);
   assert.equal(receipts.paving.revision, 2);
+  if (exploration) assert.deepEqual([receipts.placementSha256, receipts.pavedStageSha256],
+    [exploration.placementSha256, exploration.pavingSha256]);
   report.receipts = { placement: receipts.placementSha256, paving: receipts.pavedStageSha256, plots: placements };
   await wait(() => window.__mythwroughtTest?.ordinaryVillageAcceptance().citizens.length >= 11, undefined, 180000);
   report.liveVillage = await village();
@@ -361,9 +401,11 @@ try {
     if (report.bath) await verifyMap(report.bath.bathMapId, report.bath.label);
     report.cold = { exactReceipts: true, exactLedger: true, restoredCitizens: (await village()).citizens.length };
   }
-  assert.equal(await page.evaluate(key => localStorage.getItem(key), prior.key), prior.bytes);
-  assert.deepEqual(await page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]),
-    occupiedWorlds.map(([key]) => key)), occupiedWorlds);
+  if (!exploration) {
+    assert.equal(await page.evaluate(key => localStorage.getItem(key), prior.key), prior.bytes);
+    assert.deepEqual(await page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]),
+      occupiedWorlds.map(([key]) => key)), occupiedWorlds);
+  }
   assert.deepEqual(report.errors, []);
   report.stage = 'ordinary placement, resident registration and offline evidence verified';
   report.offline = true;
