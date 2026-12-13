@@ -17,12 +17,16 @@ import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {aetherwildsFloraRenewal,aetherwildsRenewalRecords} from '../src/world-ascension/aetherwilds-flora-renewal.mjs';
 import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
+import {aetherwildsItemName} from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 
 const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
 const plainPreview=process.argv.includes('--plain-preview');
-const withPrismAndMire=plainPreview||process.argv.includes('--prism-and-mire');
+const miningPath=process.env.AETHERWILDS_MINING_COHORT;
+const miningCohort=miningPath?JSON.parse(await readFile(miningPath,'utf8')):null;
+if(miningCohort)assert.ok(plainPreview);
+const withPrismAndMire=plainPreview&&!miningCohort||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
 const withRegionalWildlife=withPrismAndMire||withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
@@ -37,7 +41,7 @@ const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withPrismAndMire||floraCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
+const generator=withPrismAndMire||floraCohort||miningCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
   withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
@@ -831,6 +835,56 @@ async function sampleNaturalFlora({ready,entry}){
     exactOfflineRecovery:true,duplicateRefused:true,returned:true};
 }
 
+const miningPose=([x,y,z])=>[x+.5,y,z+.5];
+const aimAtMiningPoint=point=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
+const miningLabel=site=>aetherwildsItemName(site.item)+' · Mine';
+
+async function collectRegionalMining(){
+  assert.equal(miningCohort.seed,seed);
+  assert.equal(miningCohort.generator,generator);
+  assert.deepEqual(miningCohort.witnesses.map(site=>site.resource),['elder-bark','prism-mineral']);
+  report.regionalMining={deposits:[]};
+  for(const site of miningCohort.witnesses){
+    const name=aetherwildsItemName(site.item);
+    report.stage='mine the original deposit in '+site.biome;
+    await stageNativePosition(miningPose(site.approach));
+    await followWildlifeTrail([miningPose(site.stance)]);
+    await aimAtMiningPoint(site.aim);
+    await wait(label=>document.querySelector('#targetInfo').textContent===label,miningLabel(site));
+    const before=JSON.parse(await readReceipt());
+    await page.locator('#dig').tap();
+    await status('Mined '+name);
+    const exact=await readReceipt(), after=JSON.parse(exact), outcome=after.receipts.at(-1);
+    const deposit={cell:site.cell,material:site.material,resource:site.resource,item:site.item};
+    assert.equal(after.revision,before.revision+1);
+    assert.deepEqual(after.receipts.slice(0,before.revision),before.receipts);
+    assert.equal(outcome.request.source,'aetherwilds:natural-mining');
+    assert.deepEqual(JSON.parse(outcome.outcome),{...deposit,quantity:1});
+    assert.equal(JSON.parse(after.state).inventory[site.item],1);
+    assert.deepEqual(JSON.parse(after.state).minedResources.at(-1),deposit);
+    await wait(label=>document.querySelector('#targetInfo').textContent!==label,miningLabel(site));
+    await page.locator('#dig').tap();
+    assert.equal(await readReceipt(),exact);
+    report.regionalMining.deposits.push({deposit,receipt:outcome,duplicateRefused:true});
+    console.log('Mined the original '+name+' at '+site.cell.join(','));
+  }
+}
+
+async function verifyRegionalMining(saved, entry){
+  report.stage='verify both original deposits remain depleted after the cold reopen';
+  for(const site of miningCohort.witnesses){
+    await stageNativePosition(miningPose(site.stance));
+    await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+      physicalRegionAt(...site.cell).key);
+    await aimAtMiningPoint(site.aim);
+    await wait(label=>document.querySelector('#targetInfo').textContent!==label,miningLabel(site));
+    await page.locator('#dig').tap();
+    assert.equal(await readReceipt(),saved);
+  }
+  report.regionalMining.exactOfflineRecovery=true;
+  await stageNativePosition([entry.x,entry.feet,entry.z]);
+}
+
 async function expedition(){
   report.stage='mine the original recipe materials';
   const ore=[
@@ -914,6 +968,7 @@ async function expedition(){
     return;
   }
   if(withWillow)await sampleSilverWillow({ready});
+  if(miningCohort)await collectRegionalMining();
   if(withWildlife){
     report.stage='observe the resident Meadow Glider at its original generated habitat';
     await waitForGlider();
@@ -990,6 +1045,7 @@ async function expedition(){
   await ready();
   await status('Restored your Aetherwilds position');
   assert.equal(await readReceipt(),saved);
+  if(miningCohort)await verifyRegionalMining(saved,expected);
   if(withDreamwood){
     report.stage='verify the still-depleted Dreamwood offline and return to the rod';
     await aimAtDreamwood();
@@ -1124,8 +1180,8 @@ try{
   await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
   await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
   assert.equal(await readReceipt(),saved);
-  if(floraCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
-  if(plainPreview){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
+  if(floraCohort||miningCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(plainPreview&&!miningCohort){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];
