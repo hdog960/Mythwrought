@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "075a3f76568b20f33090f04d6025c83325e7d10f",
+  "head": "69d46568a6d668f631ede4f52bf8f1d79761ecd0",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,30 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "v905 original Halflight territorial flight",
+  "phase": "v906 exact Duneclasp wall through the shared settlement writer",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Shared combat now uses volume steering for authorized flight-only territorial defenders. Installed original Halflight Bellfloat pursued in flight, visibly prepared an attack and landed exactly two damage. Player walked back at 98 health and the Bellfloat was observed returning toward its original perch. Exact sighting and prior save recovered cold.",
-  "blocker": "The Bellfloat shed source lifecycle and Ashlar Brush effect identity are not established. The source for 38 original wall gate assemblies is missing. Ordinary CIV 0/150 and physical iPhone and production gates remain. Business write access has not been exercised.",
-  "remaining": "Route the original Duneclasp city wall through the common native settlement writer and compare native sidecars exactly. Complete the separate original v48 installed spawn-to-Underworld-entrance walk. Halflight commission and original verified shed still need their original owner bindings.",
-  "next": "Open tools/civilization/audit-duneclasp-city-wall.mjs and src/civilization/settlement-materializer.mjs. Pass the exact native wall plan through the existing settlement writer. Verify the original pinned plan, warm and cold bytes, 157573 cells, all gate lanes and unchanged normal catalogue refusal.",
+  "done": "Shared native writer reproduced the original Duneclasp wall: 157573 authored cells, 67948 foundation cells, 12 panels, 56 Pack 2 stairs, two Pack 4 lanterns, four original lanes in both directions and identical complete before/after stage bytes. Original catalog refusal and an incomplete assembly refuse. Original Underworld surface approach fixture and eight native timing cases are durable.",
+  "blocker": "38 original wall versions still lack gate assembly sources. The original Bellfloat verified-shed producer is missing, and Ashlar Brush use separately lacks its exact effect identity. Physical iPhone and separate authorization remain. Business write access remains unverified.",
+  "remaining": "Bind the exact two original Duneclasp groups to the reviewed v2 slot and real Pack 2 transaction before stock gate qualification. Preserve ordinary CIV 0/150. Record the portable installed surface-only run when complete. Integrate the original Let the Bellfloat Settle commission with the canonical journal and trusted combat/return sources.",
+  "next": "Use v906 Duneclasp native evidence and the v494 wall witness. Confirm the archived stock predecessor byte match, then bind Groups gate-0 and gate-1 to the authenticated v2 reviewed slot and its verified placement/route receipts. Use one verified Pack 2 journal under a real slot writer fence for stock toggle, then verify both exact groups and offline recovery. The spawn-only browser check uses ALPHA_WA_SURFACE_APPROACH and the durable fixture.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/mobs/combat.test.mjs tests/mobs/navigation.test.mjs tests/live-five-system-mobs.test.mjs passed 28. Native Bellfloat hit and full return passed.",
-    "Installed tests/frontier-fauna-achievements-browser.mjs route reproduced via the probe. Original Bellfloat fly pursuit, two damage and cold sighting passed. Two earlier local failures retained.",
+    "node tools/civilization/audit-duneclasp-city-wall.mjs PINNED_BUILDER --stage=FRESH compared original and common writer. Full 8751328-byte stage matched; all paths and protected cells passed.",
+    "21 native settlement composition, identity, navigation and mixed Pack 5 checks passed.",
+    "node tools/world-ascension/audit-underworld-spawn-approach.mjs REPORT reproduced eight native timing cases byte-equivalently at the recorded landmarks and zero immersion.",
     "node scripts/ci/build-stage-cache-manifest.mjs --check verified 1247 source assets."
   ],
   "files": [
-    "src/mobs/behavior.mjs",
-    "tests/frontier-fauna-achievements-browser.mjs",
-    "tests/mobs/combat.test.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v905-halflight-territorial-flight.json"
+    "src/civilization/settlement-materializer.mjs",
+    "src/civilization/hearth-materializer.mjs",
+    "tools/civilization/audit-duneclasp-city-wall.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v906-duneclasp-shared-wall-writer.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v906-native-underworld-spawn-approach.json"
   ],
   "recovery": [
     "docs/CROSS_CODEX_CONTINUITY.md",
-    "docs/developer-checkpoints/evidence/2026-12-12/v905-halflight-territorial-flight.json"
+    "docs/developer-checkpoints/evidence/2026-12-11/v494-duneclasp-wall.stage.json.gz",
+    "tools/world-ascension/audit-underworld-spawn-approach.mjs"
   ]
 }
