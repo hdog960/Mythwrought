@@ -5,16 +5,18 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 import { deriveOriginalWallGateContract } from '../../src/civilization/original-wall-gate-assemblies.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { openWallGateActuator } from '../../src/civilization/wall-gate-actuator.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
-import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode] = process.argv.slice(2);
-assert.ok(builder && output && (mode === undefined || mode === '--small-controls'),
-  'Pass the pinned Builder checkout and a new report path. Use --small-controls for one original wall per biome.');
+const grouped = mode === '--grouped-controls';
+assert.ok(builder && output && (mode === undefined || mode === '--small-controls' || grouped),
+  'Pass the pinned Builder checkout and a new report path. Use --small-controls or --grouped-controls for one original wall per biome.');
 const { inherited, sources, git, builderHead, builderTree } = await openPinnedBuilderSources(builder);
-const small = mode === '--small-controls';
+const small = mode === '--small-controls' || grouped;
 const originals = inherited.query({ category: 'city-wall' });
 const entries = small ? originals.filter(entry => entry.canonicalId.endsWith(':small:1')) : originals;
 assert.equal(entries.length, small ? 5 : 45);
@@ -103,8 +105,31 @@ function verifyRotatedPassage(blueprint, { assemblies, supports, surfaceFeet }, 
     assert.ok(forward.ok && reverse.ok, JSON.stringify({ id: blueprint.id, turns, lane, forward, reverse }));
     crossings.push([forward.frames, reverse.frames]);
   }
-  for (const assembly of assemblies) for (const local of assembly.cells) {
-    assert.ok(moving.updatePack2State(...at(local), { rotation: (assembly.orientation + turns) % 4, open: false }));
+  const actuatorChecks = [];
+  if (grouped) {
+    assert.ok(savePack2LiveWorld(storage, moving).ok);
+    const groups = assemblies.map(assembly => ({
+      cells: assembly.cells.map(at), rotation: (assembly.orientation + turns) % 4,
+    }));
+    const owner = openWallGateActuator(groups, (live, saved) => live === moving && saved === storage);
+    const rebuilt = [];
+    for (const group of groups) {
+      const selected = group.cells[0], [x, , z] = selected;
+      const before = moving.pack2Snapshot();
+      const port = { world: moving, storage, isCurrent: () => true, rebuild: cells => rebuilt.push(cells) };
+      const occupant = { x: x + .5, feet: origin[1] + surfaceFeet, z: z + .5, radius: .28, height: 1.78 };
+      const denied = owner.toggle(selected, { ...port, occupants: [occupant] });
+      assert.match(denied.reason, /occupant/);
+      assert.deepEqual(moving.pack2Snapshot(), before);
+      assert.deepEqual(owner.toggle(selected, { ...port, occupants: [] }), { ok: true, open: false });
+      assert.deepEqual(rebuilt.at(-1), group.cells);
+      assert.deepEqual(loadPack2LiveWorld(storage, coldBase()).world.pack2Snapshot(), moving.pack2Snapshot());
+      actuatorChecks.push({ panels: group.cells.length, occupantRefused: true, coldExact: true });
+    }
+  } else {
+    for (const assembly of assemblies) for (const local of assembly.cells) {
+      assert.ok(moving.updatePack2State(...at(local), { rotation: (assembly.orientation + turns) % 4, open: false }));
+    }
   }
   const closed = moving.pack2Snapshot();
   const cold = new Pack2LiveWorld(coldBase(), closed.cells);
@@ -114,5 +139,6 @@ function verifyRotatedPassage(blueprint, { assemblies, supports, surfaceFeet }, 
     assert.ok(collides(cold, ...point([px + .5, surfaceFeet, pz + .5], 0)));
   }
   return { turns, crossings, openPanels: opened.cells.filter(cell => cell[3] === doorId).length,
-    coldClosedPanels: closed.cells.filter(cell => cell[3] === doorId).length };
+    coldClosedPanels: closed.cells.filter(cell => cell[3] === doorId).length,
+    ...(grouped ? { actuatorChecks } : {}) };
 }

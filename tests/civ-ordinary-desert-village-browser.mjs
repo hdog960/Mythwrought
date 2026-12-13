@@ -107,7 +107,12 @@ async function selectRenderingPreset() {
   report.renderPreset = preset;
 }
 async function waitForWorkplace(occupation, intent, minCycles, requiresTrade) {
-  const start = await page.evaluate(() => window.__mythwroughtTest.mobStatus().elapsed);
+  const start = await page.evaluate(() => {
+    const game = window.__mythwroughtTest;
+    const { yaw } = game.m5ObservedPose();
+    game.setOrientation(yaw, -1.18);
+    return game.mobStatus().elapsed;
+  });
   const finish = await wait(({ occupation, intent, minCycles, requiresTrade, start }) => {
     const game = window.__mythwroughtTest;
     const actor = occupation === 'merchant' ? game.stockRedwashMerchant() : game.ordinaryVillageWorkday(occupation);
