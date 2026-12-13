@@ -1,0 +1,17 @@
+# Original Aetherwilds gateway from stock spawn
+
+This recovery uses the exact v928 runtime `384d84bc5fa73fd4f12181cbdda725ed935b9b07` and release `20261213-underworld-new-world-rc1` on immutable preview port 4181. The ordinary Alpha Preview seed −757 selects the original v96 profile. The prior v921 linked installed route remains a separate passed scope.
+
+The native evidence starts at the actual v96 spawn `[0.5,7,0.5]`. It follows 211 grounded source positions to the exposed original descent at `[121,2,204]`, then the original underground connector and south approach to `[96,−27,157]`. It walks all 282 positions in both directions with the original mounted scenery, then verifies the original Aetherheart ray and save bytes. The installed option follows the authenticated route from stock spawn to the original claim and repeats the course after a cold offline launch. The browser result is pending.
+
+```sh
+node tools/world-ascension/audit-aetherwilds-stock-gateway.mjs /tmp/mythwrought-v928-gateway-native.json
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4181/ \
+  AETHERWILDS_STOCK_GATEWAY=docs/developer-checkpoints/evidence/2026-12-13/v928-business-aether-stock-gateway-native.json \
+  AETHERWILDS_SURVEY_REPORT=/tmp/mythwrought-v928-gateway-spawn-installed.json \
+  node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview
+```
+
+Keep the exact normal New World control, real spawn and source entrance, original relic receipt, cold duplicate refusal, and historical terrain bytes. The installed report records both grounded courses. This is a desktop Chromium rehearsal. Device qualification and other original gateway sites retain their own acceptance.

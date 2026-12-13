@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,rename,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
@@ -24,6 +24,14 @@ const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
 const plainPreview=process.argv.includes('--plain-preview');
+const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
+const stockGateway=stockGatewayPath?JSON.parse(await readFile(stockGatewayPath,'utf8')):null;
+if(stockGateway){
+  assert.ok(plainPreview&&stockGateway.nativeForward.ok&&stockGateway.nativeBackward.ok&&stockGateway.originalRelicRay);
+  assert.equal(stockGateway.seed,seed);
+  assert.deepEqual(stockGateway.route.at(-1),[96,-27,157]);
+  assert.equal(createHash('sha256').update(JSON.stringify(stockGateway.route)).digest('hex'),stockGateway.routeSha256);
+}
 const miningPath=process.env.AETHERWILDS_MINING_COHORT;
 const miningCohort=miningPath?JSON.parse(await readFile(miningPath,'utf8')):null;
 if(miningCohort)assert.ok(plainPreview);
@@ -79,6 +87,13 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
 const page=await context.newPage();
 const report={seed,generator,browser:browser.version(),errors:[]};
+const reportPath=process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json';
+async function saveReport(){
+  const temporary=reportPath+'.tmp';
+  await writeFile(temporary,JSON.stringify(report,null,2)+'\n');
+  await rename(temporary,reportPath);
+}
+const exactTerrain=()=>page.evaluate(key=>localStorage.getItem(key),V8_STORAGE_PREFIX+worldSlotKey(seed));
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:180000,polling:120});
 const menu=()=>page.locator('#menu').tap();
@@ -157,17 +172,18 @@ const status=expected=>wait(label=>document.querySelector('#status').textContent
 const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
 
 const readPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-async function followWildlifeTrail(points,afterStop=()=>{}){
+async function followWildlifeTrail(points,afterStop=()=>{},timeoutPerBlock=0){
   await page.evaluate(()=>document.activeElement?.blur());
   for(const [x,feet,z] of points){
     const initial=await readPose();
     const dx=x-initial.x,dz=z-initial.z,range=Math.hypot(dx,dz);
     if(range<.12)continue;
+    const timeout=Math.max(20000,range*timeoutPerBlock);
     await page.evaluate(heading=>window.__mythwroughtTest.setOrientation(heading,0),Math.atan2(dx,dz));
     await page.keyboard.down('w');
     try{
-      const reached=await page.evaluate(({x,z,ux,uz})=>new Promise(resolve=>{
-        const end=performance.now()+20000;
+      const reached=await page.evaluate(({x,z,ux,uz,timeout})=>new Promise(resolve=>{
+        const end=performance.now()+timeout;
         function sample(){
           const p=window.__mythwroughtTest.m5ObservedPose();
           const near=(x-p.x)*ux+(z-p.z)*uz<=.10;
@@ -177,8 +193,8 @@ async function followWildlifeTrail(points,afterStop=()=>{}){
           }else requestAnimationFrame(sample);
         }
         requestAnimationFrame(sample);
-      }),{x,z,ux:dx/range,uz:dz/range});
-      assert.ok(reached,JSON.stringify({x,feet,z,initial,reached}));
+      }),{x,z,ux:dx/range,uz:dz/range,timeout});
+      assert.ok(reached,JSON.stringify({x,feet,z,initial,timeout,actual:reached?undefined:await readPose()}));
       await page.waitForFunction(([x,feet,z])=>{
         const p=window.__mythwroughtTest.m5ObservedPose();
         return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.34;
@@ -200,6 +216,27 @@ function overlandStops(path,crossed){
     stops.push([cell[0]+.5,cell[1],cell[2]+.5]);
   }
   return stops;
+}
+
+async function walkStockGateway(name){
+  const { route,spawn }=stockGateway;
+  const leg={name,stops:[]};
+  report.stockGateway.legs.push(leg);
+  report.stage='walk the original gateway route from the '+name+' spawn';
+  if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
+  await wait(({x,feet,z})=>{
+    const game=window.__mythwroughtTest,p=game.m5ObservedPose();
+    return p.onGround&&!p.creative&&game.flightInfo().resident&&
+      Math.hypot(p.x-x,p.feet-feet,p.z-z)<.06;
+  },spawn);
+  leg.spawn=await readPose();
+  await followWildlifeTrail(overlandStops(route,[{p:stockGateway.surface}]),async point=>{
+    leg.stops.push({target:point,pose:await readPose()});
+  },5500);
+  leg.end=await readPose();
+  assert.ok(leg.end.onGround&&!leg.end.creative&&Math.hypot(leg.end.x-96.5,leg.end.feet+27,leg.end.z-157.5)<.34);
+  await page.evaluate(()=>window.__mythwroughtTest.aimAtStagedPoint(96.5,-24.5,155.5));
+  await saveReport();
 }
 
 async function sampleOverland({ready,entry,arrival}){
@@ -1263,6 +1300,15 @@ try{
   await page.goto(origin+entry,
     {waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));
+  if(stockGateway){
+    assert.equal(stockGateway.generator,generator);
+    assert.equal(await page.evaluate(async()=>{
+      const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
+      return (await ensureM5OfflineCache()).supported;
+    }),true);
+    await wait(()=>Boolean(navigator.serviceWorker.controller));
+    await context.setOffline(true);
+  }
   await menu();
   await page.locator('#seedInput').fill(String(seed));
   await page.locator('#switchWorld').tap();
@@ -1273,7 +1319,13 @@ try{
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
 
-  await approach();
+  const terrain=stockGateway?await exactTerrain():null;
+  if(stockGateway){
+    assert.ok(terrain);
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    report.stockGateway={digest:stockGateway.routeSha256,positions:stockGateway.route.length,legs:[]};
+    await walkStockGateway('initial');
+  }else await approach();
   const pedestal=page.getByRole('button',{name:'Claim Aetherheart',exact:true});
   await pedestal.tap({timeout:90000});
   report.stage='verify the original gateway relic receipt';
@@ -1293,7 +1345,11 @@ try{
   await context.setOffline(true);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await waitForWorld();
-  await approach();
+  if(stockGateway){
+    assert.equal(await readReceipt(),saved);
+    assert.equal(await exactTerrain(),terrain);
+    await walkStockGateway('cold');
+  }else await approach();
   await page.evaluate(()=>{
     const status=document.querySelector('#status');
     const log=[];
@@ -1305,8 +1361,15 @@ try{
   await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
   await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
   assert.equal(await readReceipt(),saved);
-  if(floraCohort||miningCohort||overlandCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
-  if(plainPreview&&!miningCohort&&!overlandCohort){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
+  if(stockGateway){
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    assert.equal(await exactTerrain(),terrain);
+    report.stockGateway.exactTerrain=true;
+    report.stockGateway.originDisconnected=true;
+  }else{
+    if(floraCohort||miningCohort||overlandCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+    if(plainPreview&&!miningCohort&&!overlandCohort){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];
@@ -1320,6 +1383,6 @@ try{
     wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
-  await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');
+  await saveReport();
   await browser.close();
 }
