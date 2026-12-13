@@ -41,6 +41,9 @@ const surveyedVerdantStone = '24:41:1058';
 const surveyedRegionalMining = new Map([
   ['776:41:1513', 'elder-bark'],
   ['83:37:727', 'prism-mineral'],
+  ['1249:-54:1061', 'fungal-stone'],
+  ['-282:-56:31', 'mire-mineral'],
+  ['-794:-55:544', 'sun-stone'],
 ]);
 
 export function aetherwildsMiningFamily(seed, cell, generator) {
