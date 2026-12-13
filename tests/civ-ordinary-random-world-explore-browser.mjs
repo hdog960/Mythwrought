@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, rename, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+
+const { VEILREACH_ORIGIN: origin, CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath,
+  CIV_ORDINARY_STOCK_APPROACH: input, CIV_ORDINARY_EXPLORATION_REPORT: output, CIV_ORDINARY_RANDOM_REPORT: creationReport,
+  CIV_ORDINARY_NATIVE_DRAFT: nativeDraft } = process.env;
+assert.ok(directory && input && output && creationReport && nativeDraft && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
+const { seed, generator } = route;
+assert.deepEqual([creation.created.seed, creation.created.generator], [seed, generator]);
+assert.equal(creation.stage, 'stock random Survival world created offline');
+assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
+assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
+const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft');
+assert.ok(draft);
+const identity = { seed, generator, site: draft.site.id };
+const { chromium } = createRequire(import.meta.url)('playwright');
+const context = await chromium.launchPersistentContext(directory, { executablePath,
+  viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
+const old = context.pages();
+const page = await context.newPage();
+await Promise.all(old.map(tab => tab.close()));
+const report = { stage: 'cold ordinary random world', scope: identity, release: creation.release, errors: [], groundStops: [] };
+const save = async () => {
+  await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
+  await rename(output + '.writing', output);
+};
+const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
+const phase = () => page.locator('#scene').getAttribute('data-ordinary-village-phase');
+const started = performance.now();
+page.on('pageerror', error => report.errors.push(error.message));
+page.on('dialog', dialog => dialog.accept());
+
+try {
+  await context.setOffline(true);
+  const navigation = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  assert.ok(navigation?.fromServiceWorker());
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), creation.release);
+  const spawn = await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
+    const status = game?.ordinarySettlementStatus();
+    return profile?.seed === seed && profile.generator === generator && status?.saveLease && game.m5ObservedPose();
+  }, identity).then(result => result.jsonValue());
+  assert.ok(spawn.onGround && !spawn.creative && !await page.evaluate(() => navigator.onLine));
+  assert.ok(Math.hypot(spawn.x - route.spawn.x, spawn.z - route.spawn.z, spawn.feet - route.spawn.feet) < .1);
+  report.spawn = spawn;
+  if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#renderPreset').selectOption('battery');
+  await page.locator('#closeHelp').tap();
+  await wait(() => document.querySelector('#scene').dataset.renderPreset === 'battery');
+  report.stage = 'stock Survival walk to generated region';
+  await save();
+  for (const point of overlandStops(route.route, [])) {
+    let reached;
+    try { reached = await walkStockStop(page, point, -1.15); }
+    catch (error) {
+      if (!['building', 'placed'].includes(await phase())) throw error;
+      await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
+      reached = await walkStockStop(page, point, -1.15);
+    }
+    report.groundStops.push({ point, reached });
+    if (report.groundStops.length % 20 === 0) await save();
+  }
+
+  report.stage = 'read original generated settlement and save';
+  await save();
+  await wait(site => {
+    const live = window.__mythwroughtTest?.ordinaryVillageAcceptance();
+    return live?.site?.site === site && live.citizens.length >= 8;
+  }, identity.site);
+  const live = await page.evaluate(() => window.__mythwroughtTest.ordinaryVillageAcceptance());
+  const receipt = await page.evaluate(async identity => {
+    const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
+    return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
+  }, identity);
+  assert.deepEqual([receipt.placementSha256, receipt.pavedStageSha256], [draft.placementSha256, draft.pavingSha256]);
+  await page.locator('#menu').tap();
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('World edits verified and saved', { exact: true }).waitFor();
+  assert.deepEqual(report.errors, []);
+  Object.assign(report, { stage: 'stock exploration and exact production placement verified', live,
+    placementSha256: receipt.placementSha256, pavingSha256: receipt.pavedStageSha256,
+    milliseconds: Math.round(performance.now() - started) });
+} catch (error) {
+  report.failure = error.message;
+  throw error;
+} finally {
+  await save();
+  await context.close();
+}
