@@ -11,8 +11,10 @@ import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {runtimeSectionForY as sectionAt} from '../../src/world-height.mjs';
 import {BODY_RADIUS,collides} from '../../src/voxel.mjs';
 
-const [output,input]=process.argv.slice(2);
-assert.ok(output&&input,'Pass a fresh lower encounter report path and the original lower course fixture');
+const [output,input,mode]=process.argv.slice(2);
+assert.ok(output&&input,'Pass a fresh encounter report path and the original course fixture');
+assert.ok(mode===undefined||mode==='--upper-course','Choose the default lower course or --upper-course');
+const upperCourse=mode==='--upper-course';
 const fixture=JSON.parse(await readFile(input,'utf8'));
 const {seed,generator,dungeon}=fixture;
 const live=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
@@ -27,8 +29,9 @@ const liveEncounter=createForgottenDepthsLiveEncounter({world,
   resident:()=>true,isCurrent:()=>false});
 assert.ok(liveEncounter);
 const query=createWorldQuery(createM7MobCollisionReader(world),{resident:()=>true,sectionAt});
-const course=[...fixture.thirdHatch.course,...fixture.remainingHatches[0].course];
-const watched=['r2.6','r2.10','r3.6','r3.5'];
+const course=upperCourse?[...fixture.prelude,fixture.approach,fixture.stair,...fixture.secondHatch.course]:
+  [...fixture.thirdHatch.course,...fixture.remainingHatches[0].course];
+const watched=upperCourse?['r0.4','r0.10','r0.12','r1.2']:['r2.6','r2.10','r3.6','r3.5'];
 const key=cell=>cell.join(',');
 const center=([x,y,z])=>[x+.5,y,z+.5];
 const pose=([x,feet,z])=>({x,feet,z});
@@ -59,7 +62,8 @@ function nativeApproach(room,start,target,actorRadius){
 }
 const rooms=[];
 for(const id of watched){
-  const prior=[fixture.key.gateId,fixture.secondHatch.key.gateId,...(id.startsWith('r3.')?[fixture.thirdHatch.key.gateId]:[])];
+  const floor=Number(id.split('.')[0].slice(1));
+  const prior=[fixture.key,fixture.secondHatch.key,fixture.thirdHatch.key].slice(0,floor).map(({gateId})=>gateId);
   projectOpenDoors(prior);
   const approach=[...new Map(course.flatMap(({route})=>route).filter(cell=>sameRoom(cell,id)).map(cell=>[key(cell),cell])).values()];
   assert.ok(approach.length,id);
@@ -85,6 +89,8 @@ for(const id of watched){
 projectOpenDoors([]);
 assert.equal(JSON.stringify(live.save()),terrain);
 assert.equal(JSON.stringify(live.pack2Snapshot()),pack2);
-const report={scope:'Original authored lower encounter sockets and stock supported player approaches under the original gate projection',seed,generator,dungeon,rooms,terrainAndPack2Exact:true};
+const scope='Original authored '+(upperCourse?'upper':'lower')+
+  ' encounter sockets and stock supported player approaches under the original gate projection';
+const report={scope,seed,generator,dungeon,rooms,terrainAndPack2Exact:true};
 await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify(rooms.map(({room,members})=>({room,members:members.map(({id,sockets})=>[id,sockets.map(socket=>socket.approved?.route.length??0)])}))));
