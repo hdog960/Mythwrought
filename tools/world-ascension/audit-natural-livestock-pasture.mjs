@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile,writeFile } from 'node:fs/promises';
 import { FourRegionWorld,fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { createLiveMobSession,mobSaveKey } from '../../src/mobs/live-game.mjs';
@@ -12,9 +13,11 @@ import { planEnvironmentalScenery } from '../../src/nonblock/staged-habitats.mjs
 import { observeLivestockCareSource } from '../../src/civilization/livestock-care-source.mjs';
 import { resolveV6SkyBiome } from '../../src/sky-v6-adapter.mjs';
 
-const [output,mode]=process.argv.slice(2);
-assert.ok(!mode||mode==='--follow-and-stay');
+const [output,mode,routePath]=process.argv.slice(2);
+assert.ok(!mode||mode==='--follow-and-stay'||mode==='--west-cow-pair'||mode==='--west-cows-together');
 const followAndStay=mode==='--follow-and-stay';
+const westCowsTogether=mode==='--west-cows-together';
+const westCowPair=mode==='--west-cow-pair'||westCowsTogether;
 assert.ok(output,'Pass a fresh natural livestock pasture report path');
 const seed=30248,generator='mythwrought-world-ascension-v48';
 const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
@@ -115,7 +118,109 @@ function sight(actor){
   const range=Math.hypot(...vector),direction=vector.map(v=>v/range);
   return {eye,direction};
 }
-try {
+function bringWestCowsTogether(){
+  const [first,second]=report.west.ownership;
+  const steer=mode=>{
+    const {eye,direction}=sight(game.engine.get(second.id));
+    assert.equal(game.aimedMob(eye,direction)?.id,second.id);
+    assert.equal(game.companionOrder(mode,{aim:{eye,forward:direction}}),'Cow ordered to '+mode);
+  };
+  steer('follow');
+  const positions=second.approach.toReversed();
+  const steps=report.together={guide:[],originalPasture:[]};
+  function guide(path){
+    for(const [index,point] of path.slice(1).entries()){
+      march([path[index],point]);
+      let waited=0;
+      for(;waited<100&&dist(game.engine.get(second.id).position,pose(player))>1.85;waited++)game.advance(1/60,regions());
+      steps.guide.push({point,player:pose(player),second:game.engine.get(second.id).position,waited});
+    }
+  }
+  guide(positions);
+  const nearby=reach(at(),point=>dist(coord(point),first.position)<.5);
+  assert.ok(nearby,'The original first cow needs a connected pasture stance');
+  guide(nearby);
+  let distance=Infinity;
+  for(let frame=0;frame<240;frame++){
+    distance=dist(game.engine.get(first.id).position,game.engine.get(second.id).position);
+    if(distance<=2.4)break;
+    game.advance(1/60,regions());
+  }
+  assert.ok(distance<=2.4,JSON.stringify({distance,player:pose(player),second:game.engine.get(second.id).position}));
+  steer('stay');
+  const saved=storage.getItem(mobSaveKey(seed));
+  const message=game.breedNearby({requireOwnership:true,gestation:true,survival:true});
+  assert.equal(message,'Graze and water both adults before breeding');
+  assert.equal(storage.getItem(mobSaveKey(seed)),saved);
+  steps.distance=distance;
+  steps.breedingRefusal=message;
+  steps.originalPasture=[first,second].map(({id})=>({id,position:[...game.engine.get(id).position]}));
+}
+function verifyWestCowPair(west){
+  assert.deepEqual([west.seed,west.generator,west.route[0]],[seed,generator,at()]);
+  assert.ok(west.forward.ok&&west.reverse.ok&&west.terrainSaveExact);
+  assert.equal(createHash('sha256').update(JSON.stringify(west.route)).digest('hex'),west.routeSha256);
+  const cattle=()=>game.engine.all().filter(actor=>actor.species.id==='cow'&&!actor.juvenile&&actor.homeChunk&&
+    actor.grounded&&['idle','active'].includes(actor.state)&&game.query.residentAt(actor.position));
+  march(west.route);
+  report.west={observer:pose(player),groundedStops:report.walked.length,original:[],ownership:[]};
+  let pair;
+  for(let elapsed=0;elapsed<600&&!pair;elapsed++){
+    game.advance(.1,regions());
+    const actors=cattle().sort((a,b)=>dist(a.position,pose(player))-dist(b.position,pose(player)));
+    for(const [index,first] of actors.entries()){
+      const second=actors.slice(index+1).find(actor=>dist(first.position,actor.position)<15);
+      if(second){pair=[first,second];break;}
+    }
+  }
+  assert.ok(pair,'No two grounded original cows came within the checked 15-block approach');
+  report.west.original=pair.map(({id,origin,homeChunk,position})=>({id,origin,homeChunk,position}));
+  const keyValue=mobSaveKey(seed);
+  const closeEnough=(point,actor)=>{
+    const position=coord(point),distance=dist(position,actor.position);
+    return distance<1.55&&game.engine.all().every(other=>other.id===actor.id||other.state==='dormant'||
+      dist(other.position,position)>distance+.08);
+  };
+  for(const {id,origin} of pair){
+    const start=at(),firstStop=report.walked.length;
+    for(let attempt=0;attempt<20&&(!game.engine.get(id)||!closeEnough(at(),game.engine.get(id)));attempt++){
+      const actor=game.engine.get(id);
+      assert.ok(actor&&['idle','active'].includes(actor.state)&&actor.grounded,JSON.stringify({id,actual:actor?.state}));
+      const route=reach(at(),point=>closeEnough(point,actor));
+      assert.ok(route,'No original supported approach to '+id);
+      march(route.slice(0,5));
+    }
+    const actor=game.engine.get(id);
+    assert.ok(actor&&closeEnough(at(),actor));
+    assert.equal(game.interact(),'Cow tamed');
+    const {eye,direction}=sight(actor);
+    assert.equal(game.aimedMob(eye,direction)?.id,id);
+    assert.equal(game.companionOrder('stay',{aim:{eye,forward:direction}}),'Cow ordered to stay');
+    const grass=observeLivestockCareSource(world,game.query,actor,'graze');
+    const graze=grass?game.careForAnimal(eye,direction,'graze'):null;
+    if(grass)assert.equal(graze,'Cow grazed on natural pasture');
+    report.west.ownership.push({id,origin,position:[...actor.position],grass,graze,
+      approach:[start,...report.walked.slice(firstStop).map(row=>row.point)]});
+  }
+  if(westCowsTogether)bringWestCowsTogether();
+  const saved=storage.getItem(keyValue),roster=JSON.parse(JSON.parse(saved).payload);
+  for(const {id} of report.west.ownership){
+    assert.ok(roster.tamed.some(([actor,owner])=>actor===id&&owner==='player'));
+    assert.ok(roster.stayingTames.includes(id));
+  }
+  game.dispose();
+  game=open();
+  assert.equal(storage.getItem(keyValue),saved);
+  for(const {id,origin,position} of report.west.ownership){
+    assert.deepEqual(game.engine.get(id).origin,origin);
+    const stationed=report.together?.originalPasture.find(actor=>actor.id===id)?.position??position;
+    assert.deepEqual(game.engine.get(id).position,stationed);
+  }
+  assert.equal(JSON.stringify(world.save()),terrain);
+  assert.equal(JSON.stringify(world.pack2Snapshot()),pack2);
+  Object.assign(report,{pass:true,frames,coldExactRoster:true,exactTerrainAndPack2:true});
+}
+function verifyOriginalCow(){
   let cow;
   for(let step=0;step<100&&!cow;step++){
     game.advance(.1,regions());
@@ -216,6 +321,14 @@ try {
   assert.equal(JSON.stringify(world.save()),terrain);
   assert.equal(JSON.stringify(world.pack2Snapshot()),pack2);
   Object.assign(report,{pass:true,frames,grass,care,actorPose:cow.position,coldSameOriginalActor:true,exactTerrainAndPack2:true});
+}
+try {
+  if(westCowPair){
+    assert.ok(routePath);
+    verifyWestCowPair(JSON.parse(await readFile(routePath,'utf8')));
+  }else{
+    verifyOriginalCow();
+  }
 } catch(error) {
   report.failure=String(error);
   report.observed={pose:pose(player),frames,roster:game.engine.all().filter(a=>a.species.id==='cow').map(a=>[a.id,a.position,a.state])};
