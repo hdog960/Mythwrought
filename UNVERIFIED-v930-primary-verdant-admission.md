@@ -1,0 +1,7 @@
+# v930 primary Verdant candidate under qualification
+
+Canonical sequence 1118 is `04b7f33bbdffc0d37839d79639683c261cee9bf9`. The qualified integrated game remains v929 at `c820ecc2aa71253bd5c8f2f4d8d9192d8af0a392`. The exact v930 game payload is `95fff8795faaaf140a8ddc34a385445b4465b8fc`, release `20261213-primary-verdant-admission-rc1`, stage `20261213-v930` and stage manifest SHA-256 `fc16b82e81e06ee4e3e235a5c29e63becf0ff5b30703ae28f288321733388a74`. It has 1,251 source assets and 1,249 public worker assets. The private loopback serves the candidate on port 4183.
+
+Before this change, plain Alpha Preview typed seed 39092 opened v48. The candidate uses the existing original Verdant registry to choose v98 for new stock saves on the exact seed. The installed candidate opened v98, settled the five original ore receipts, paired the original Lightning Rod and recovered the original Meadow Glider and realm position while disconnected before returning through the rod. The ingredients were gathered from the original prepared grounded stances. The native package, original Verdant sources, update and cache contracts passed all five focused modules.
+
+The existing edited v48 save on the same seed and exact v929 worker rollback and retry are in qualification in session 79107. The original continuous primary stock route and current alternate full-route regression remain separate. Physical iPhone, release authorization and deployment are open. Source qualification and package tooling use the canonical Business lease.
