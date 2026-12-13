@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"start":[0,5,0],"goal":[653,5,238],"checked":323884,"rejected":[]}
+    at file:///workspace/scratch/mythwrought-v928-added-seed-spawn-search.mjs:121:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: null,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
