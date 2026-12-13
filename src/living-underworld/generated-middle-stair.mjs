@@ -14,16 +14,49 @@ const rotatedStairSpecs = [...DRIFTING_STAIR_SPECS, ...DRIFTING_STAIR_QUARTER_TU
 
 const cellKey = ({ x, y, z }) => [x, y, z].join(',');
 
+function enqueueConnector(queue, entry, earlier) {
+  let index = queue.length;
+  queue.push(entry);
+  while (index > 0) {
+    const parent = (index - 1) >> 1;
+    if (earlier(entry, queue[parent]) >= 0) break;
+    queue[index] = queue[parent];
+    index = parent;
+  }
+  queue[index] = entry;
+}
+
+function takeConnector(queue, earlier) {
+  const first = queue[0], tail = queue.pop();
+  if (!queue.length) return first;
+  let index = 0;
+  while (2 * index + 1 < queue.length) {
+    let child = 2 * index + 1;
+    if (child + 1 < queue.length && earlier(queue[child + 1], queue[child]) < 0) child++;
+    if (earlier(queue[child], tail) >= 0) break;
+    queue[index] = queue[child];
+    index = child;
+  }
+  queue[index] = tail;
+  return first;
+}
+
 export function connectSupportedStair(terminal, upper, canClear, canSupport) {
-  const first = { point: terminal, route: [], cuts: new Set(), supports: new Set() };
-  const queue = [first], seen = new Set();
   const terminalKey = cellKey(terminal);
   const goal = cellKey(upper);
   const distance = p => Math.max(upper.y - p.y, Math.abs(p.x - upper.x) + Math.abs(p.z - upper.z));
+  const initialDistance = distance(terminal);
+  const queue = [{ point: terminal, route: [], cuts: new Set(), supports: new Set(),
+    priority: initialDistance, distance: initialDistance, order: 0 }];
+  const seen = new Set(), clearanceReads = new Map(), supportReads = new Map();
+  const earlier = (a, b) => a.priority - b.priority || a.distance - b.distance || a.order - b.order;
+  const allowed = (cache, read, key) => {
+    if (!cache.has(key)) cache.set(key, read(key));
+    return cache.get(key);
+  };
+  let sequence = 0;
   for (let i = 0; queue.length && i < 700; i++) {
-    queue.sort((a, b) => a.route.length + distance(a.point) - b.route.length - distance(b.point) ||
-      distance(a.point) - distance(b.point));
-    const { point, route, cuts, supports } = queue.shift();
+    const { point, route, cuts, supports } = takeConnector(queue, earlier);
     if (cellKey(point) === goal) return { route, cuts, supports };
     for (const [dx, dz] of cardinal) for (const dy of [0, 1]) {
       const next = { x: point.x + dx, y: point.y + dy, z: point.z + dz };
@@ -33,15 +66,17 @@ export function connectSupportedStair(terminal, upper, canClear, canSupport) {
       const clearance = [[x, y, z].join(','), [x, y + 1, z].join(',')];
       // The controller crosses the lower tread before it reaches the upper one.
       if (dy) clearance.push([point.x, point.y + 2, point.z].join(','));
-      if (cuts.has(floor) || clearance.includes(floor) || !canSupport(floor) ||
-          clearance.some(key => supports.has(key) || !canClear(key))) continue;
+      if (cuts.has(floor) || clearance.includes(floor) || !allowed(supportReads, canSupport, floor) ||
+          clearance.some(key => supports.has(key) || !allowed(clearanceReads, canClear, key))) continue;
       const nextCuts = new Set([...cuts, ...clearance]), nextSupports = new Set([...supports, floor]);
       const nextKey = cellKey(next);
       if (nextKey === terminalKey || route.some(p => cellKey(p) === nextKey)) continue;
       const key = nextKey + '|' + [...nextCuts].sort().join(';') + '|' + [...nextSupports].sort().join(';');
       if (seen.has(key)) continue;
       seen.add(key);
-      queue.push({ point: next, route: [...route, next], cuts: nextCuts, supports: nextSupports });
+      const remaining = distance(next);
+      enqueueConnector(queue, { point: next, route: [...route, next], cuts: nextCuts, supports: nextSupports,
+        priority: route.length + 1 + remaining, distance: remaining, order: ++sequence }, earlier);
     }
   }
   return null;

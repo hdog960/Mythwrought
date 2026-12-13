@@ -6,6 +6,9 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 const origin = process.env.VEILREACH_ORIGIN;
 const output = process.env.CIV_ORDINARY_RANDOM_REPORT;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const replayDraw = process.env.CIV_ORDINARY_REPLAY_RANDOM_DRAW;
+const expectedSeed = replayDraw === undefined ? null : Number(replayDraw);
+assert.ok(expectedSeed === null || /^-?(0|[1-9]\d*)$/.test(replayDraw) && expectedSeed === (expectedSeed | 0));
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
@@ -22,11 +25,22 @@ page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 
 try {
-  await page.addInitScript(({ historical, selected }) => {
+  await page.addInitScript(({ historical, selected, expectedSeed }) => {
     if (localStorage.getItem(selected) !== null) return;
     localStorage.setItem(selected, '179');
     for (const [key, value] of historical) localStorage.setItem(key, value);
-  }, { historical, selected: SELECTED_SEED_KEY });
+    if (expectedSeed !== null) {
+      const random = crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues = array => {
+        if (!(array instanceof Int32Array) || array.length !== 1) return random(array);
+        const draws = Number(sessionStorage.getItem('civ-ordinary-replayed-draws') ?? 0);
+        sessionStorage.setItem('civ-ordinary-replayed-draws', String(draws + 1));
+        if (draws !== 0) return random(array);
+        array[0] = expectedSeed;
+        return array;
+      };
+    }
+  }, { historical, selected: SELECTED_SEED_KEY, expectedSeed });
   await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => Boolean(window.__mythwroughtTest));
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
@@ -56,7 +70,13 @@ try {
   assert.deepEqual(await page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]),
     historical.map(([key]) => key)), historical);
   assert.deepEqual(report.errors, []);
-  Object.assign(report, { stage: 'stock random Survival world created offline', created });
+  if (expectedSeed !== null) {
+    assert.equal(created.seed, expectedSeed);
+    report.replayedDraws = Number(await page.evaluate(() => sessionStorage.getItem('civ-ordinary-replayed-draws')));
+    assert.equal(report.replayedDraws, 1);
+  }
+  Object.assign(report, { stage: expectedSeed === null ? 'stock random Survival world created offline' :
+    'stock Survival world created offline after a controlled random draw', created });
 } catch (error) {
   report.failure = error.message;
   throw error;

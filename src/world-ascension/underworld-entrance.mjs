@@ -99,6 +99,21 @@ function composedEntranceSource(world, rawAt) {
   };
 }
 
+function* middleStairSearch(seed, original, extended, expand) {
+  for (const [rx, rz] of original) yield { rx, rz, start: 0, stop: extended ? 3 : 1 };
+  if (!expand) return;
+  for (const [rx, rz] of original) yield { rx, rz, start: 3, stop: 6 };
+
+  const previous = new Set(original.map(([x, z]) => `${x},${z}`));
+  const alternatives = [];
+  for (let rx = -3; rx <= 3; rx++) for (let rz = -3; rz <= 3; rz++) {
+    if (Math.max(Math.abs(rx), Math.abs(rz)) >= 2 && !previous.has(`${rx},${rz}`) &&
+        candidateAt(seed, rx * UNDERWORLD_REGION_SIDE, rz * UNDERWORLD_REGION_SIDE)) alternatives.push({ rx, rz });
+  }
+  alternatives.sort((a, b) => Math.hypot(a.rx, a.rz) - Math.hypot(b.rx, b.rz) || a.rz - b.rz || a.rx - b.rx);
+  for (const { rx, rz } of alternatives.slice(0, 6)) yield { rx, rz, start: 0, stop: 3 };
+}
+
 // Use at most one new staircase per profile. Its depth owner windows must
 // remain separate from any already generated entrance.
 export function middleAscensionEntrance(world, rawAt, priorEntrances, {
@@ -117,8 +132,9 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
   const extended = isExtendedDungeonGenerator(world.generationProfile.generator);
   const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
-  let entrance = null;
-  for (const [rx, rz] of extended ? extendedDungeonRegions(seed) : middleRegions) {
+  const existingRegions = extended ? extendedDungeonRegions(seed) : middleRegions;
+  const regionCandidates = new Map();
+  function qualifyMiddle(rx, rz) {
     const { candidates } = planGeneratedMiddleStairs(composed, rx, rz, options);
     const qualified = [];
     for (const candidate of candidates) {
@@ -129,7 +145,16 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
       if (stagingFaces <= faceGrowth) qualified.push({ candidate, stagingFaces });
     }
     qualified.sort((a, b) => a.stagingFaces - b.stagingFaces);
-    for (const { candidate } of qualified.slice(0, extended ? 3 : 1)) {
+    return qualified;
+  }
+
+  let entrance = null;
+  // Prior saves take the original search order. Only a refused full route
+  // opens another bounded pass through the same physical validators.
+  for (const { rx, rz, start, stop } of middleStairSearch(seed, existingRegions, extended, allowRotations && requireGallery)) {
+    const key = `${rx},${rz}`;
+    if (!regionCandidates.has(key)) regionCandidates.set(key, qualifyMiddle(rx, rz));
+    for (const { candidate } of regionCandidates.get(key).slice(start, stop)) {
       const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, candidate, source, conflicts, { allowRotations }) : null;
       const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts,
         { alternateShapes: requireGallery, allowRotations }) : null;
