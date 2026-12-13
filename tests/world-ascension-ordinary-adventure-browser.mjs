@@ -153,12 +153,12 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={
   return visited;
 }
 
-async function walkLandingCourse(course){
+async function walkLandingCourse(course,{boundedLegs=false}={}){
   const {route,site,dungeon}=course;
   const identity=()=>page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource());
   assert.deepEqual(await identity(),dungeon);
   const terminal=new Set([...site.approach,site.connection,dungeon.socket,dungeon.entrance,dungeon.hub].map(cell=>cell.join(',')));
-  const visited=await walkGroundedCourse(route,{terminal});
+  const visited=await walkGroundedCourse(route,{terminal,boundedLegs});
   const rooms=['r0.0','r0.1'];
   await wait(rooms=>{
     const state=window.__mythwroughtTest.forgottenDepthsDiscovery();
@@ -223,7 +223,7 @@ async function walkOriginalFirstHatch(){
   const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
   report.stage='walk from the original lowest landing to the v48 dungeon hub';
   await place(lowest);
-  const hub=await walkLandingCourse(approach);
+  const hub=await walkLandingCourse(approach,{boundedLegs:true});
   const questId='discovery:quest:forgotten-passages';
   const {key,prelude,stair,lower}=plan;
   const originalGateBlocks=(cells=key.gateCells)=>page.evaluate(points=>

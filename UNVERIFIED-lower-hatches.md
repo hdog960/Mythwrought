@@ -4,6 +4,8 @@ Qualified base `953864c757a87af2f85a4a66e36fe61d6f6e3a59`, sequence 1048. Runtim
 
 The separate installed continuation walks from the original lowest landing to all five hatches in Survival. The first r1.8 attempt read the original gate cells after the IndexedDB receipt and before terrain projection. The harness now waits for every exact gate cell to reopen before proceeding. Use the same narrow Chromium runner and keep all original receipt and cold checks.
 
+The first five-hatch replay timed out during the entrance walk while the player continued moving toward `[813,-146,129]`. The final observed position was x=803.79 on the original grounded line at z=129.5 and 100 health. The revised deeper-dungeon replay uses the runner's existing movement legs bounded to 12 fixture positions on this original connector. The exact route and receipt assertions remain active. The retry harness SHA-256 is `767611851332b1e6a5cf10344ddde7b87bf8bec83e82e5f0d2028b4fc282df58`; the raw first-attempt SHA-256 is `987efac4cc64a9ff67ef7253f74f778dcfe8003aafbadc24ea9df0f4290264bd`. [First five-hatch attempt](docs/developer-checkpoints/evidence/2026-12-12/v921-business-underworld-lower-hatches-first-attempt.json.gz)
+
 ```sh
 node tools/world-ascension/audit-underworld-first-hatch.mjs /tmp/lower-hatches-native.json --remaining-hatches
 node tools/devkit/preview.mjs 4173
