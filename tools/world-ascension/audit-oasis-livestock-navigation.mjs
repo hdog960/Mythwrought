@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
+import { parseArgs } from 'node:util';
 import { observeLivestockCareSource } from '../../src/civilization/livestock-care-source.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { createLiveMobSession } from '../../src/mobs/live-game.mjs';
@@ -9,10 +10,14 @@ import { findRoute } from '../../src/mobs/navigation.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
-const args = process.argv.slice(2);
-const quarterBlock = args.includes('--quarter-block-positions');
-const [output, sourceFile, requestedSpecies] = args.filter(arg=>arg!=='--quarter-block-positions');
-assert.ok(output && sourceFile, 'Pass a fresh output path and an original oasis stance report');
+const { positionals, values } = parseArgs({ allowPositionals: true, options: {
+  'quarter-block-positions': { type: 'boolean' }, radius: { type: 'string' }, budget: { type: 'string' },
+} });
+const [output, sourceFile, requestedSpecies] = positionals;
+const quarterBlock = values['quarter-block-positions'];
+const radius = Number(values.radius ?? 150), budget = Number(values.budget ?? 10000);
+assert.ok(output && sourceFile && positionals.length <= 3, 'Pass a fresh output path and an original oasis stance report');
+assert.ok([radius, budget].every(value => Number.isSafeInteger(value) && value > 0), 'Use positive integer search bounds');
 const reference = JSON.parse(await readFile(sourceFile, 'utf8'));
 const { seed, generator, center } = reference;
 const sources = reference.sources ?? reference.originalDrinkingStances;
@@ -42,7 +47,6 @@ assert.ok(start.length,'No original natural drinking stances for '+speciesId);
 assert.ok(start.every(({point})=>!query.environment(point).hazard), 'Original world host returned a blocked stance');
 const pending = start.map(({point,waterId})=>({point,waterId,prior:null}));
 const visited = new Set(pending.map(({point})=>key(point)));
-const radius = 150, budget = 10000;
 let result=null;
 let inspected=0;
 for (let index=0; index<pending.length && index<budget; index++) {

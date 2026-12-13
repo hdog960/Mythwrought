@@ -863,12 +863,12 @@ The original v928 native courses remain the input to the integrated v929 stock r
 | 86 | [Spawn](evidence/2026-12-13/v928-business-seed86-rotated-stock-spawn-native.json.gz) | [Rotated surface and hub](evidence/2026-12-13/v928-business-seed86-rotated-surface-to-hub-native.json.gz) |
 | 30248 | [Spawn](evidence/2026-12-13/v928-business-seed30248-original-stock-spawn-native.json.gz) | [Surface and hub with original full native prefix](evidence/2026-12-13/v928-business-seed30248-full-original-spawn-to-hub-native.json.gz) |
 
-Decompress the two inputs to fresh paths. Use the immutable integrated v929 origin and a separate report for each run. Add `--mine-original-scenery` for seed 32232 when using its exact Mine fixture.
+Decompress the two inputs to fresh paths. Use the immutable integrated origin and a separate report for each run. The following example uses v930. Add `--mine-original-scenery` for seed 32232 when using its exact Mine fixture. The seed-86 run has verified the ordinary spawn, cave entry and First Descent. [Installed seed-86 milestone](evidence/2026-12-13/v930-business-seed86-original-stock-first-descent-installed.json.gz)
 
 ```sh
 NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
-  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  VEILREACH_ORIGIN=http://127.0.0.1:4183/ \
   ALPHA_WA_SPAWN_ROUTE=/tmp/original-stock-spawn.json \
   ALPHA_WA_DUNGEON_ROUTE=/tmp/original-surface-to-hub.json \
   ALPHA_WA_ADVENTURE_REPORT=/tmp/original-stock-underworld-installed.json \
@@ -929,4 +929,16 @@ NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   FRONTIER_SPILLWAY_ROUTES="$evidence/v929-business-frontier-seed-27051-native-spillway-routes.json" \
   WINDCUT_REPORT=/tmp/v929-frontier-27051-outwash-installed.json \
   node tests/veilreach-expansion-windcut-browser.mjs --frontier-spillway=outwash-twin-bank
+```
+
+## Original livestock ground around Verdant seed oases
+
+The native horse searches use the original water and pasture queries over dry, reversible quarter-block movements. Reuse each report’s exact drinking stances and source profile. The checked ground ends at the original connected component inside the 185-block search radius. None of the three components reached natural grass. [Historical seed −941](evidence/2026-12-13/v930-business-original-oasis-minus941-v48-horse-native.json.gz) · [Historical seed 39092](evidence/2026-12-13/v930-business-original-oasis-39092-v48-horse-native.json.gz) · [Primary Verdant v98 seed 39092](evidence/2026-12-13/v930-business-original-oasis-39092-v98-horse-native.json.gz)
+
+```sh
+evidence=docs/developer-checkpoints/evidence/2026-12-13
+gzip -dc "$evidence/v930-business-original-oasis-39092-v98-horse-native.json.gz" > /tmp/v930-oasis-original-drinking-stances.json
+node tools/world-ascension/audit-oasis-livestock-navigation.mjs \
+  /tmp/v930-oasis-horse-navigation-repeat.json /tmp/v930-oasis-original-drinking-stances.json \
+  horse --quarter-block-positions --radius=185 --budget=30000
 ```
