@@ -11,6 +11,8 @@ const output = process.env.ALPHA_LIVESTOCK_PAIR_REPORT;
 assert.ok(fixturePath && output, 'Set ALPHA_LIVESTOCK_ROUTE and ALPHA_LIVESTOCK_PAIR_REPORT');
 const ownershipPath = process.env.ALPHA_LIVESTOCK_OWNERSHIP;
 const nativeOwnership = ownershipPath ? JSON.parse(await readFile(ownershipPath, 'utf8')) : null;
+const groundPath = process.env.ALPHA_LIVESTOCK_GROUND;
+const ground = groundPath ? JSON.parse(await readFile(groundPath, 'utf8')) : null;
 const requestedSpecies = process.env.ALPHA_LIVESTOCK_SPECIES;
 assert.ok(!requestedSpecies || ['cow','horse'].includes(requestedSpecies));
 const observedSpecies = nativeOwnership ? ['cow'] : requestedSpecies ? [requestedSpecies] : ['cow','horse'];
@@ -25,6 +27,12 @@ if(nativeOwnership){
   assert.equal(nativeOwnership.west.ownership.length,2);
   assert.deepEqual(nativeOwnership.west.ownership[0].approach[0],end);
   assert.deepEqual(nativeOwnership.west.ownership[1].approach[0],nativeOwnership.west.ownership[0].approach.at(-1));
+}
+if(ground){
+  assert.ok(nativeOwnership&&ground.exactTerrainAndPack2);
+  assert.deepEqual([ground.seed,ground.generator,ground.origins],
+    [seed,generator,nativeOwnership.west.ownership.map(actor=>actor.origin)]);
+  assert.equal(createHash('sha256').update(JSON.stringify(ground.connections)).digest('hex'),ground.sha256);
 }
 const historicalKey = worldSlotKey(179);
 const historicalSave = JSON.stringify({ schema:1, seed:179, edits:[[42,64,-42,3]] });
@@ -113,14 +121,73 @@ async function observePair(species) {
   return pair;
 }
 
+async function liveApproach(original,entry){
+  const distance=(a,b)=>Math.hypot(...a.map((coordinate,axis)=>coordinate-b[axis]));
+  const coordinates=key=>key.split(',').map(Number);
+  const stand=([x,feet,z])=>[x+.5,feet,z+.5];
+  const observations=entry.pursuit=[];
+  async function live(){
+    return page.evaluate(({id,origin})=>{
+      const game=window.__mythwroughtTest,player=game.m5ObservedPose();
+      const {tracked}=game.mobAcceptanceSnapshot(id);
+      if(!player.onGround||player.creative||!tracked?.grounded||tracked.juvenile||
+        !['active','idle'].includes(tracked.state)||!tracked.origin.every((value,index)=>value===origin[index]))return null;
+      const others=game.mobRoster().filter(actor=>actor.id!==id&&actor.state!=='dormant').map(actor=>actor.position);
+      return {player,actor:tracked.position,others,height:tracked.species.body.height};
+    },original);
+  }
+  for(let attempt=0;attempt<36;attempt++){
+    const state=await live();
+    if(!state){await page.waitForTimeout(150);continue;}
+    const {player,actor,others,height}=state;
+    const current=[player.x,player.feet,player.z];
+    const near=(point,target=actor,neighbors=others)=>{
+      const range=distance(point,target);
+      return range<=1.58&&neighbors.every(other=>distance(point,other)>range+.1);
+    };
+    if(near(current)){
+      await page.locator('#menu').tap();
+      const paused=await live();
+      if(paused&&near([paused.player.x,paused.player.feet,paused.player.z],paused.actor,paused.others)){
+        await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y,z),
+          [paused.actor[0],paused.actor[1]+height*.55,paused.actor[2]]);
+        return {id:original.id,actor:paused.actor,player:paused.player};
+      }
+      await page.locator('#closeHelp').tap();
+      continue;
+    }
+    const start=[Math.floor(player.x),Math.round(player.feet),Math.floor(player.z)].join(',');
+    assert.ok(ground.connections[start],JSON.stringify({start,player}));
+    const visited=new Set([start]),queue=[{key:start,prior:null}];
+    let best=queue[0],closest=distance(stand(coordinates(start)),actor);
+    for(let index=0;index<queue.length;index++){
+      const row=queue[index],point=stand(coordinates(row.key)),range=distance(point,actor);
+      if(near(point)){best=row;break;}
+      if(range<closest){best=row;closest=range;}
+      for(const key of ground.connections[row.key]){
+        if(visited.has(key))continue;
+        visited.add(key);
+        queue.push({key,prior:row});
+      }
+    }
+    const route=[];
+    for(let row=best;row.prior;row=row.prior)route.unshift(coordinates(row.key));
+    observations.push({start,actor,steps:route.slice(0,3)});
+    for(const point of route.slice(0,3))entry.walked.push(await walk(point));
+    if(!route.length)await page.waitForTimeout(150);
+    if((attempt+1)%4===0)await saveReport();
+  }
+  assert.fail('No supported live approach reached original cow '+original.id);
+}
+
 async function ownOriginalPair(pair){
   report.ownership=[];
   for(const [index,source] of nativeOwnership.west.ownership.entries()){
     const original=pair[index],entry={original,walked:[]};
     report.ownership.push(entry);
     report.stage='approach original cow '+original.id;
-    for(const point of source.approach.slice(1)) entry.walked.push(await walk(point));
-    const witness=await wait(({id,origin})=>{
+    if(!ground)for(const point of source.approach.slice(1)) entry.walked.push(await walk(point));
+    const witness=ground?await liveApproach(original,entry):await wait(({id,origin})=>{
       const game=window.__mythwroughtTest,player=game.m5ObservedPose();
       const {tracked}=game.mobAcceptanceSnapshot(id);
       if(!player.onGround||player.creative||!tracked?.grounded||tracked.juvenile||
@@ -131,7 +198,7 @@ async function ownOriginalPair(pair){
       return {id,actor:tracked.position,player};
     },original,24000).then(handle=>handle.jsonValue());
     entry.witness=witness;
-    await page.locator('#menu').tap();
+    if(!ground)await page.locator('#menu').tap();
     if(!await page.locator('#advancedMenu').evaluate(details=>details.open))await page.locator('#advancedMenu summary').tap();
     await page.locator('#mobInteract').tap();
     assert.equal(await page.locator('#mobInfo').textContent(),'Cow tamed');
