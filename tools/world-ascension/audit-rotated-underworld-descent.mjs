@@ -4,12 +4,14 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 
 const root = new URL('../../', import.meta.url);
-const [output, fixture, spawnFixture] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const mineScenery = args.includes('--mine-original-scenery');
+const [output, fixture, spawnFixture] = args.filter(arg => arg !== '--mine-original-scenery');
 assert.ok(output, 'Pass a fresh original route report path');
 const defaultFixture = new URL('docs/developer-checkpoints/evidence/2026-12-13/v923-business-seed-181-native.json', root);
 const lower = JSON.parse(await readFile(fixture ?? defaultFixture, 'utf8'));
 const {seed,generator} = lower;
-assert.equal(generator, 'mythwrought-world-ascension-v120');
+assert.ok(['mythwrought-world-ascension-v48','mythwrought-world-ascension-v120'].includes(generator));
 const capture = Symbol.for('mythwrought-rotated-stair-audit');
 let selection;
 let hooked = false;
@@ -32,7 +34,7 @@ const hook = registerHooks({
 });
 const [
   { FourRegionWorld, fourRegionProfile }, { Pack2LiveWorld }, { mountClosedV41Entrance }, { traverseRetainedDescent },
-  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { newPlayer, stepPlayer }, { naturalCaveCorridor },
+  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, BODY_RADIUS, BODY_HEIGHT, collides, raycast, terrainHeight }, { newPlayer, stepPlayer }, { naturalCaveCorridor },
 ] = await Promise.all([
   'src/manual-biomes/profile-world.mjs', 'src/pack2-world.mjs', 'src/forgotten-depths/closed-v41-entrance.mjs',
   'src/living-underworld/retained-switchback-descent-route.mjs', 'src/nonblock/staged-habitats.mjs',
@@ -72,8 +74,10 @@ const reverse = traverseRetainedDescent(world, points.toReversed());
 assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
 const scenes = new Map();
 const occupied = (x,y,z) => Boolean(world.getPack2State?.(x,y,z));
+const sidecar = new Map();
 const dependencies = {
-  storage:{ getItem:()=>null }, voxelPick:()=>null,
+  storage:{ getItem:key=>sidecar.get(key)??null, setItem:(key,value)=>sidecar.set(key,value), removeItem:key=>sidecar.delete(key) },
+  voxelPick:(origin,heading,reach)=>raycast(world,origin,heading,reach),
   blockAt(x,y,z) { const id=world.get(x,y,z); return id!==BLOCK.AIR && id!==76; },
   editedAt:(x,y,z)=>world.edits.has([x,y,z].join(',')) || occupied(x,y,z),
 };
@@ -94,9 +98,70 @@ const scenicController = { collides, stepPlayer(world,player,input,dt) {
   scene = sceneAt(player);
   return stepPlayer(world,player,input,dt);
 } };
-const scenicForward = traverseRetainedDescent(world,points,scenicController);
-scene = sceneAt({x:points.at(-1).x+.5,feet:points.at(-1).feet,z:points.at(-1).z+.5});
-const scenicReverse = traverseRetainedDescent(world,points.toReversed(),scenicController);
+function physicalPose([x,feet,z]) { return {x:x+.5,feet,z:z+.5}; }
+function walk(rows) {
+  scene=sceneAt(physicalPose(rows[0]));
+  return traverseRetainedDescent(world,rows.map(([x,feet,z])=>({x,feet,z})),scenicController);
+}
+function collidingObjects(prior,next) {
+  const points=[physicalPose(prior),physicalPose(next)];
+  const [a,b]=points;
+  const body=[Math.min(a.x,b.x)-BODY_RADIUS,Math.min(a.feet,b.feet),Math.min(a.z,b.z)-BODY_RADIUS,
+    Math.max(a.x,b.x)+BODY_RADIUS,Math.max(a.feet,b.feet)+BODY_HEIGHT,Math.max(a.z,b.z)+BODY_RADIUS];
+  const select=shape=>shape.colliders.some(box=>[0,1,2].every(axis=>body[axis]<box[axis+3]-1e-5&&body[axis+3]>box[axis]+1e-5));
+  return new Map(points.flatMap(point=>sceneAt(point).visible().filter(select).map(shape=>[shape.instanceKey,shape])));
+}
+function removeBlockingShape(rows,traversal) {
+  const next=rows[traversal.reached],prior=rows[traversal.reached-1];
+  assert.ok(prior&&next);
+  const objects=collidingObjects(prior,next);
+  for(const stance of rows.slice(Math.max(0,traversal.reached-9),traversal.reached).toReversed()){
+    const pose=physicalPose(stance);
+    scene=sceneAt(pose);
+    if(collides(world,pose.x,pose.feet,pose.z)||!collides(world,pose.x,pose.feet-.002,pose.z))continue;
+    const eye=[pose.x,pose.feet+1.55,pose.z];
+    for(const object of scene.visible().filter(shape=>objects.has(shape.instanceKey))){
+      const mesh=object.positions;
+      for(let i=0;i<mesh.length;i+=9){
+        const target=[0,1,2].map(axis=>(mesh[i+axis]+mesh[i+3+axis]+mesh[i+6+axis])/3);
+        const delta=target.map((coordinate,axis)=>coordinate-eye[axis]);
+        const distance=Math.hypot(...delta);
+        if(distance>6||distance<.001)continue;
+        const direction=delta.map(value=>value/distance);
+        const sourceStone=raycast(world,eye,direction,6)?.hit;
+        if(sourceStone&&world.ownsForgottenDepthsCell(...sourceStone))continue;
+        const hit=scene.pick(eye,direction);
+        if(hit?.instanceKey!==object.instanceKey)continue;
+        assert.ok(scene.breakHit(hit,eye,direction));
+        scenes.clear();
+        assert.ok(!sceneAt(pose).visible().some(shape=>shape.instanceKey===object.instanceKey));
+        return {traversal,stance,target,hit,anchor:object.anchor};
+      }
+    }
+  }
+  return {traversal,objects:[...objects.values()].map(shape=>({id:shape.sceneId,key:shape.instanceKey,anchor:shape.anchor})),unreachable:true};
+}
+const directional=[route,route.toReversed()];
+const removals=[];
+const passes=[];
+for(const [index,rows] of directional.entries()){
+  let result=walk(rows);
+  for(let attempt=0;mineScenery&&!result.ok&&attempt<8;attempt++){
+    const removal=removeBlockingShape(rows,result);
+    removals.push({direction:index?'reverse':'forward',...removal});
+    if(removal.unreachable)break;
+    result=walk(rows);
+  }
+  passes.push(result);
+  if(mineScenery&&!result.ok)break;
+}
+const [scenicForward,scenicReverse]=passes;
+const stored=[...sidecar];
+assert.equal(stored.length,removals.some(r=>!r.unreachable)?2:0);
+if(stored.length){
+  assert.equal(stored[0][1],stored[1][1]);
+  assert.deepEqual(JSON.parse(stored[0][1]).tombstones,removals.flatMap(row=>row.hit?.instanceKey??[]).sort());
+}
 function canObserveDescent(cell) {
   if (!descentCells.has(cell.join(','))) return false;
   const [x,feet,z] = cell;
@@ -114,7 +179,8 @@ const result = {seed,generator,generated,dungeon:lower.dungeon,site:lower.site,
   ...(approach?{spawn:approach.spawn,surfaceIndex:prefix.length}:{}),
   surface:surfaceToLowest[0],firstDescentIndex,passageCells,cutCount:lower.cuts,cutDigest:lower.cutDigest,
   route,routeSha256:digest,landingIndex,terrain:{forward,reverse},
-  mountedScenery:{forward:scenicForward,reverse:scenicReverse,scenes:scenes.size},saveUnchanged:true};
+  mountedScenery:{forward:scenicForward,reverse:scenicReverse,scenes:scenes.size},
+  ...(mineScenery?{removals,scenerySidecar:stored}:{}),saveUnchanged:true};
 await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
-assert.ok(scenicForward.ok && scenicReverse.ok, JSON.stringify({scenicForward, scenicReverse}));
+assert.ok(scenicForward?.ok && scenicReverse?.ok,JSON.stringify({scenicForward,scenicReverse,removals}));
 console.log(JSON.stringify({generated,count:route.length,first:route[0],landing:route[result.landingIndex],hub:route.at(-1),terrain:result.terrain,mountedScenery:result.mountedScenery}));
