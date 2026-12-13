@@ -20,6 +20,7 @@ const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const landingOnly=process.argv.includes('--landing-to-hub-only');
 const rotatedSurface=process.argv.includes('--rotated-surface-to-hub');
+const mineOriginalScenery=process.argv.includes('--mine-original-scenery');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
 const spawnCourse=spawnPath?JSON.parse(await readFile(spawnPath,'utf8')):null;
@@ -30,6 +31,8 @@ if(spawnCourse){
 }
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
+if(mineOriginalScenery)assert.ok(rotatedSurface&&!spawnCourse&&fullDescent.scenerySidecar?.length===2&&
+  fullDescent.removals?.length&&fullDescent.removals.every(row=>row.direction==='forward'&&row.hit?.instanceKey));
 const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
 const lowest=rotatedSurface?fullDescent.route[fullDescent.landingIndex]:landingOnly?landingCourse.route[0]:ordinary.lowest;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
@@ -45,6 +48,7 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:932,height:430},isMobile:true,hasTouch:true});
 const page=await context.newPage();
 const report={seed,generator,lowest,...(fullDescent||landingOnly?{}:{ingress,caves}),errors:[],stage:'cache'};
+if(mineOriginalScenery)report.sceneryRemovals=[];
 async function saveReport(){
   const temporary=output+'.writing';
   await writeFile(temporary,JSON.stringify(report,null,2)+'\n');
@@ -173,12 +177,41 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false,ti
   return visited;
 }
 
+const readScenerySidecar=()=>page.evaluate(({prefix,rows})=>rows.map(([key])=>[key,localStorage.getItem(prefix+key)]),
+  {prefix:V8_STORAGE_PREFIX,rows:fullDescent.scenerySidecar});
+async function walkOriginalCourse(route,options){
+  if(!mineOriginalScenery)return walkGroundedCourse(route,options);
+  const walked=[];
+  let offset=0;
+  for(const {stance,target,hit} of fullDescent.removals){
+    if(report.sceneryRemovals.some(row=>row.instanceKey===hit.instanceKey))continue;
+    const next=route.findIndex((point,index)=>index>=offset&&point.every((value,axis)=>value===stance[axis]));
+    if(next<0)continue;
+    walked.push(...await walkGroundedCourse(route.slice(offset,next+1),options));
+    offset=next;
+    report.stage='mine the original '+hit.sceneId.split(':').at(-1)+' from the verified stance';
+    await page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),target);
+    await wait(instance=>document.querySelector('#scene').dataset.nonblockTarget===instance,hit.instanceKey,30000);
+    await page.locator('#dig').tap();
+    await page.getByText('Scenery removed · staged save verified',{exact:true}).waitFor({timeout:35000});
+    const pose=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+    assert.ok(pose.onGround&&!pose.creative&&Math.hypot(pose.x-stance[0]-.5,pose.feet-stance[1],pose.z-stance[2]-.5)<.23);
+    report.sceneryRemovals.push({instanceKey:hit.instanceKey,stance,target,pose});
+    const rows=await readScenerySidecar();
+    assert.ok(rows[0][1]);
+    assert.equal(rows[0][1],rows[1][1]);
+    assert.deepEqual(JSON.parse(rows[0][1]).tombstones,report.sceneryRemovals.map(row=>row.instanceKey).sort());
+  }
+  walked.push(...await walkGroundedCourse(route.slice(offset),options));
+  return walked;
+}
+
 async function walkLandingCourse(course,{boundedLegs=false,timeoutPerBlock=0}={}){
   const {route,site,dungeon}=course;
   const identity=()=>page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource());
   assert.deepEqual(await identity(),dungeon);
   const terminal=new Set([...site.approach,site.connection,dungeon.socket,dungeon.entrance,dungeon.hub].map(cell=>cell.join(',')));
-  const visited=await walkGroundedCourse(route,{terminal,boundedLegs,timeoutPerBlock});
+  const visited=await walkOriginalCourse(route,{terminal,boundedLegs,timeoutPerBlock});
   const rooms=['r0.0','r0.1'];
   await wait(rooms=>{
     const state=window.__mythwroughtTest.forgottenDepthsDiscovery();
@@ -602,7 +635,7 @@ async function runUnderworldPassage(){
       report.spawnApproach={initial,entrance,visited,routeSha256,nativePositions:fixtureCells.length};
       await saveReport();
     }else await place(route[0]);
-    const visited=await walkGroundedCourse(route.slice(0,firstDescentIndex+1),{
+    const visited=await walkOriginalCourse(route.slice(0,firstDescentIndex+1),{
       terminal:new Set(passageCells.map(cell=>cell.join(','))),boundedLegs:true,
     });
     report.surface={begin:route[0],toFirstDescent:visited,detour:fullDescent.detour};
@@ -620,7 +653,7 @@ async function runUnderworldPassage(){
     await journalTap('Close');
     const {route,firstDescentIndex,landingIndex}=fullDescent;
     report.stage='walk the selected original descent from First Descent to the lowest landing';
-    report.surface.toLowest=await walkGroundedCourse(route.slice(firstDescentIndex,landingIndex+1),{boundedLegs:true});
+    report.surface.toLowest=await walkOriginalCourse(route.slice(firstDescentIndex,landingIndex+1),{boundedLegs:true});
   }else{
     await journalTap('Begin Cave Surveyor');
     await receiptCount(4);
@@ -651,7 +684,7 @@ async function runUnderworldPassage(){
   if(landingCourse){
     report.stage='walk continuously from the original lowest landing to the mounted dungeon hub';
     const course=fullDescent?{...fullDescent,route:fullDescent.route.slice(fullDescent.landingIndex)}:landingCourse;
-    reachedHub=await walkLandingCourse(course,spawnCourse?{boundedLegs:true,timeoutPerBlock:5500}:undefined);
+    reachedHub=await walkLandingCourse(course,spawnCourse||mineOriginalScenery?{boundedLegs:true,timeoutPerBlock:5500}:undefined);
     assert.deepEqual(await receiptCount(before.revision),before);
   }
   await page.locator('#menu').tap();
@@ -677,6 +710,13 @@ async function runUnderworldPassage(){
     if(spawnCourse)report.spawnApproach.stockSpawnThroughHubAndColdRecovery=true;
   }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
+  if(mineOriginalScenery){
+    assert.equal(report.sceneryRemovals.length,fullDescent.removals.length);
+    const cold=await readScenerySidecar();
+    assert.deepEqual(cold,fullDescent.scenerySidecar);
+    report.coldScenerySidecar=cold;
+    report.exactColdScenerySidecar=true;
+  }
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',receipts:before.receipts.map(({revision,claim})=>({revision,claim})),
     ordinaryCreation:true,originDisconnected:true,coldReceiptsExact:true,coldLandingMarkerExact:true,historicalPreserved:true});
