@@ -863,7 +863,7 @@ The original v928 native courses remain the input to the integrated v929 stock r
 | 86 | [Spawn](evidence/2026-12-13/v928-business-seed86-rotated-stock-spawn-native.json.gz) | [Rotated surface and hub](evidence/2026-12-13/v928-business-seed86-rotated-surface-to-hub-native.json.gz) |
 | 30248 | [Spawn](evidence/2026-12-13/v928-business-seed30248-original-stock-spawn-native.json.gz) | [Surface and hub with original full native prefix](evidence/2026-12-13/v928-business-seed30248-full-original-spawn-to-hub-native.json.gz) |
 
-Decompress the two inputs to fresh paths. Use the immutable integrated origin and a separate report for each run. The following example uses v930. Add `--mine-original-scenery` for seed 32232 when using its exact Mine fixture. The seed-86 run has verified the ordinary spawn, cave entry and First Descent. [Installed seed-86 milestone](evidence/2026-12-13/v930-business-seed86-original-stock-first-descent-installed.json.gz)
+Decompress the two inputs to fresh paths. Use the immutable integrated origin and a separate report for each run. The following example uses v930. Add `--mine-original-scenery` for seed 32232 when using its exact Mine fixture. The seed-86 run verified the continuous ordinary spawn-to-hub route and recovered the original journal and terrain offline. [Installed seed-86 report](evidence/2026-12-13/v930-business-seed86-original-stock-spawn-to-hub-installed.json.gz)
 
 ```sh
 NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
