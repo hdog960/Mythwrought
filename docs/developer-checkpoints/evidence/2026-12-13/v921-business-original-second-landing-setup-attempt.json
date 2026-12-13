@@ -1,0 +1,64 @@
+{
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v48",
+  "lowest": [
+    640,
+    -176,
+    138
+  ],
+  "ingress": {
+    "start": [
+      648,
+      -34,
+      115
+    ],
+    "end": [
+      648,
+      -34,
+      114
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 16,
+      "reached": 2,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 16,
+      "reached": 2,
+      "reason": null
+    }
+  },
+  "caves": [
+    {
+      "id": "cave:legacy:v46:30248:-54:0:75",
+      "cell": [
+        -52,
+        -1,
+        72
+      ]
+    },
+    {
+      "id": "cave:legacy:v46:30248:81:6:-22",
+      "cell": [
+        84,
+        5,
+        -25
+      ]
+    },
+    {
+      "id": "cave:legacy:v46:30248:-90:0:-122",
+      "cell": [
+        -88,
+        -1,
+        -120
+      ]
+    }
+  ],
+  "errors": [],
+  "stage": "restore the exact captured second landing journal from the offline package",
+  "release": "20261212-eastern-merchant-accounts-rc2",
+  "failure": "Error: page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:4175/assets/icon.svg\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:4175/assets/icon.svg\", waiting until \"domcontentloaded\"\u001b[22m\n",
+  "trace": null
+}
