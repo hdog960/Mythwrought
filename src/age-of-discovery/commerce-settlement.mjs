@@ -1,6 +1,7 @@
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {priceQuote} from './commerce-quote.mjs';
 import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
+import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
 
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
 export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
@@ -13,13 +14,20 @@ const grainBarns = new Map([
   ...originalRegionalGrainBarns.map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
 ]);
 export const grainBarnForStockPolicy = policy => grainBarns.get(policy);
+const barnProduction = new Map([
+  ...Array.from(grainBarns, ([policy, canonicalId]) => [policy, { canonicalId, itemId: 'artifice:material:threshed-grain', capacity: saltwindDeliveryLots }]),
+  ...originalFiberBarns.map(({ stockPolicyRevision, canonicalId }) =>
+    [stockPolicyRevision, { canonicalId, itemId: 'artifice:material:plant-fiber', capacity: 8 }]),
+].map(([policy, production]) => [policy, Object.freeze(production)]));
+export const barnProductionForStockPolicy = policy => barnProduction.get(policy);
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
-  grainBarns.has(policy);
+  barnProduction.has(policy);
 
 export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
-  // The founding cart delivers eight unprocessed lots. Each complete barn workday can thresh one lot.
-  if (grainBarns.has(offer.stockPolicyRevision)) {
-    const quantity = Math.min(completedCycle, saltwindDeliveryLots) - priorCycle;
+  // A founding cart supplies finite inputs, and each complete barn workday processes one lot.
+  const production = barnProductionForStockPolicy(offer.stockPolicyRevision);
+  if (production) {
+    const quantity = Math.min(completedCycle, production.capacity) - priorCycle;
     return quantity <= offer.stockCapacity - stock ? quantity : 0;
   }
   return Math.min(2, offer.stock - stock);

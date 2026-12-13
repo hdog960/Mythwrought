@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
+
+const [builder, production, output, nativePath, terrainPath, installedPath, ...extra] = process.argv.slice(2);
+assert.ok(builder && production && output && nativePath && terrainPath && installedPath && !extra.length,
+  'Pass the pinned Builder, prior packet, new output, native shelter, mounted terrain and installed shelter evidence');
+const started = performance.now();
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const readReport = (path, bytes) => JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+const stableFurnishings = { 'stone-feed-trough': 'pack5:096', 'pantry-cupboard': 'pack5:085' };
+const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
+const [{ catalog, packet, geometry }, nativeBytes, terrainBytes, installedBytes] = await Promise.all([
+  openOriginalServiceProduction(production, { builderHead, builderTree }), readFile(nativePath), readFile(terrainPath), readFile(installedPath),
+]);
+const native = readReport(nativePath, nativeBytes), terrain = readReport(terrainPath, terrainBytes);
+const installed = readReport(installedPath, installedBytes);
+assert.deepEqual([native.builderHead, native.builderTree, terrain.builderHead, terrain.builderTree],
+  [builderHead, builderTree, builderHead, builderTree]);
+assert.equal(installed.stage, 'original regional stable sheltered the same owned animal offline');
+assert.deepEqual(installed.errors, []);
+assert.ok(installed.untamedRefused && installed.exactOfflineOwnership);
+assert.equal(installed.recoveredId, installed.cow.entityId);
+const { canonicalId: installedId, sourceVersion: installedVersion, turns: installedTurns, origin } = installed.stable;
+const representative = originalRegionalStableShelters.find(stable => stable.canonicalId === installedId);
+assert.deepEqual([installedVersion, installedTurns], [representative.sourceVersion, representative.turns]);
+assert.ok(representative.roofAsset.startsWith('pack3:'));
+const site = terrain.rows.find(row => row.site.id === installed.identity.site);
+assert.equal(site.state, 'native-draft');
+assert.deepEqual(installed.receipts, [site.placementSha256, site.pavingSha256]);
+const plot = site.plots.find(row => row.canonicalId === installedId);
+assert.deepEqual([plot.sourceVersion, plot.turns, plot.origin], [installedVersion, installedTurns, origin]);
+
+const payloads = new Map(), entries = [], fixtureOverlays = {};
+for (const stable of originalRegionalStableShelters.filter(policy => policy.roofAsset.startsWith('pack3:'))) {
+  const { canonicalId, sourceVersion, turns } = stable;
+  const row = native.results.find(entry => entry.canonicalId === canonicalId);
+  const source = sources.get(canonicalId);
+  assert.deepEqual([row.state, row.sourceVersion, row.turns, row.producer.path, row.producer.blob],
+    ['native-compatible', sourceVersion, turns, source.sourcePath, source.sourceBlob]);
+  assert.equal(source.version, sourceVersion);
+  assert.deepEqual(row.placement.orientations, [turns]);
+  assert.ok(row.nativeSnapshot && row.nativeAccess.walkableCellsChecked > 0 && row.roofAlignment.peak <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+  assert.equal(row.shelter.animal, 'cow');
+  assert.equal(row.shelter.liveCoverage, true);
+  assert.equal(row.shelter.pens.length, 4);
+  assert.ok(row.shelter.pens.every(pen => pen.certified.length > 0 && pen.certified.every(cell =>
+    cell.floor === stable.floor && cell.roofAsset === stable.roofAsset)));
+  const payload = gunzipSync(await readFile(resolve(nativePath + '.geometry', sourceVersion + '.json.gz')));
+  const blueprint = JSON.parse(payload);
+  assert.deepEqual([sha(payload), blueprint.id, blueprint.category], [sourceVersion, canonicalId, 'stable']);
+  for (const [index, fixture] of row.fixtureOverrides) {
+    const original = blueprint.placements[index];
+    assert.equal(original.role, 'furnishing');
+    assert.deepEqual([original.asset, Object.keys(fixture)], [stableFurnishings[fixture.variant], ['variant']]);
+  }
+  assert.equal(row.fixtureOverrides.filter(([, patch]) => patch.variant === 'stone-feed-trough').length, row.shelter.pens.length);
+  assert.ok(!catalog.sources.some(entry => entry.canonicalId === canonicalId));
+  assert.ok(!packet.admissions.some(entry => entry.canonicalId === canonicalId));
+  catalog.sources.push({ ...source, sourceSelection: 'bounded' });
+  catalog.geometry.records.push({ canonicalId, version: sourceVersion, sourcePath: source.sourcePath, sourceExport: source.sourceExport,
+    sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: payload.length });
+  payloads.set(sourceVersion, payload);
+  geometry[sourceVersion] = 'ordinary-desert-production/services';
+  fixtureOverlays[canonicalId] = { sourceVersion, overrides: row.fixtureOverrides };
+  entries.push({ canonicalId, sourceVersion, turns, classes: ['village'], role: 'owned animal shelter',
+    nativeSnapshot: row.nativeSnapshot, coveredPens: row.shelter.pens.map(({ room }) => room),
+    roofPeakVertices: row.roofAlignment.peak, fixtureOverrides: row.fixtureOverrides,
+    native: 'sha256:' + sha(nativeBytes) + '#' + canonicalId, functional: 'sha256:' + sha(installedBytes) + '#' + installedId,
+    installedRepresentativeTerrain: 'sha256:' + sha(terrainBytes) + '#' + site.site.id,
+    source: row.producer, placement: row.placement });
+}
+const outcome = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads });
+await writeFile(resolve(output, 'service-receiving.mjs'), 'export const fixtureOverlays = ' + JSON.stringify(fixtureOverlays, null, 2) + ';\n');
+console.log(JSON.stringify({ ...outcome, milliseconds: Math.round(performance.now() - started) }));

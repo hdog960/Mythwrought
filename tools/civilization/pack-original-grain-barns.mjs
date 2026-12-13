@@ -2,11 +2,10 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { originalRegionalGrainBarns } from '../../src/civilization/original-grain-barns.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
-import { writeOriginalServiceProduction } from './write-original-service-production.mjs';
+import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
 const [builder, production, output, nativePath, installedPath, ...extra] = process.argv.slice(2);
 assert.ok(builder && production && output && nativePath && installedPath && !extra.length,
@@ -14,20 +13,12 @@ assert.ok(builder && production && output && nativePath && installedPath && !ext
 const started = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
-const { pins: prior } = await import(pathToFileURL(resolve(production, 'catalog-pins.mjs')));
-const [catalogBytes, approvalBytes, nativeBytes, installedBytes] = await Promise.all([
-  readFile(resolve(production, 'catalog.json.gz')).then(gunzipSync),
-  readFile(resolve(production, 'production-approvals.json.gz')).then(gunzipSync),
-  readFile(nativePath),
-  readFile(installedPath),
+const [{ catalog, packet, geometry }, nativeBytes, installedBytes] = await Promise.all([
+  openOriginalServiceProduction(production, { builderHead, builderTree }), readFile(nativePath), readFile(installedPath),
 ]);
-assert.deepEqual([builderHead, catalogBytes.length, sha(catalogBytes), approvalBytes.length, sha(approvalBytes)],
-  [prior.expectedBuilderHead, prior.expectedIndexBytes, prior.expectedIndexSha256, prior.expectedApprovalBytes, prior.expectedApprovalSha256]);
-const catalog = JSON.parse(catalogBytes), packet = JSON.parse(approvalBytes);
 const native = JSON.parse(nativePath.endsWith('.gz') ? gunzipSync(nativeBytes) : nativeBytes);
 const installed = JSON.parse(installedBytes);
-assert.deepEqual([native.builderHead, native.builderTree, catalog.geometry.builderTree, packet.indexSha256],
-  [builderHead, builderTree, builderTree, sha(catalogBytes)]);
+assert.deepEqual([native.builderHead, native.builderTree], [builderHead, builderTree]);
 assert.equal(installed.stage, 'original Brookrail worker supplied grain, traded and recovered offline');
 assert.deepEqual(installed.errors, []);
 const representative = originalRegionalGrainBarns.find(contract => contract.key === 'brookrail');
@@ -42,7 +33,7 @@ const knownGeometry = new Map([
   ['r1:farm-barn:temperate:medium:001', 'negative88-temperate'],
   ['r1:farm-barn:mountain:small:001', 'seed180-mountain'],
 ]);
-const geometry = { ...prior.geometry }, payloads = new Map(), entries = [];
+const payloads = new Map(), entries = [];
 for (const contract of originalRegionalGrainBarns) {
   const { canonicalId, sourceVersion, turns, routeOffset, publicCell } = contract;
   const row = native.results.find(entry => entry.canonicalId === canonicalId);

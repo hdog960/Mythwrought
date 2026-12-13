@@ -16,10 +16,12 @@ const facings = ['north', 'east', 'south', 'west'];
 const center = ([x, feet, z]) => [x + .5, feet, z + .5];
 
 export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
-  if (blueprint.architecturalIdentity?.plan !== 'stable') return undefined;
-  const rooms = blueprint.rooms.filter(room => penNames.has(room.id));
-  const aisleRoom = blueprint.rooms.find(room => room.id === 'aisle');
-  const entrance = blueprint.portals.find(portal => portal.from === 'outside' && portal.to === 'aisle');
+  const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
+  const openPens = blueprint.category === 'stable' && /four open empty pens/.test(blueprint.architecturalIdentity?.program ?? '');
+  if (!legacyPlan && !openPens) return undefined;
+  const rooms = blueprint.rooms.filter(room => legacyPlan ? penNames.has(room.id) : room.id.split('-').includes('pen'));
+  const aisleRoom = blueprint.rooms.find(room => legacyPlan ? room.id === 'aisle' : room.id.split('-').includes('aisle'));
+  const entrance = blueprint.portals.find(portal => portal.from === 'outside' && portal.to === aisleRoom?.id);
   assert.equal(rooms.length, penNames.size);
   assert.ok(entrance && aisleRoom);
   const { at, playerAt } = housePositions(overlay, plan);

@@ -4,23 +4,30 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs';
 import { originalRegionalGrainBarns } from '../src/civilization/original-grain-barns.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output } = process.env;
+const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output,
+  CIV_FERNHOOK: fernhook } = process.env;
 const checkLodging = process.env.CIV_SPINNERBROOK === '1';
-assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-const archive = new URL('../docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz', import.meta.url);
+assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) && !(fernhook && checkLodging));
+const archiveName = fernhook ? 'v395-woodland' : 'v392-negative88-temperate-city';
+const archive = new URL(`../docs/developer-checkpoints/evidence/2026-12-10/${archiveName}.stage.json.gz`, import.meta.url);
 const { placement, paved: paving } = JSON.parse(gunzipSync(await readFile(archive)));
 const identity = villagePlacementStageScope(placement);
 const { stage } = openVillagePlacementStage(placement, identity);
 const { stage: paved } = openVillagePlacementStage(paving, identity);
 const digest = value => createHash('sha256').update(value).digest('hex');
 const expected = [digest(placement), digest(paving)];
-const contract = originalRegionalGrainBarns.find(row => row.key === 'brookrail');
+const contract = fernhook ? originalFiberBarns.find(row => row.key === 'fernhook') :
+  originalRegionalGrainBarns.find(row => row.key === 'brookrail');
+const product = fernhook ? { id: 'artifice:material:plant-fiber', label: 'Plant Fiber', kind: 'fiber' } :
+  { id: 'artifice:material:threshed-grain', label: 'Threshed Grain', kind: 'grain' };
+const worker = fernhook ? 'Fernhook' : 'Brookrail';
 const plot = stage.plots.find(row => row.canonicalId === contract.canonicalId);
 assert.equal(plot.sourceVersion, contract.sourceVersion);
 assert.equal(plot.turns, contract.turns);
@@ -30,7 +37,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();
-const report = { stage: 'reviewed original Brookrail granary installation', identity, sourceVersion: plot.sourceVersion, errors: [] };
+const report = { stage: 'reviewed original ' + worker + ' barn installation', identity, sourceVersion: plot.sourceVersion, errors: [] };
+const saveReport = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const wait = (fn, arg, timeout = 240000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
 const checkout = async () => {
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
@@ -116,31 +124,32 @@ try {
   await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  await saveReport();
   assert.equal(await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  const prepared = await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: 'Brookrail' });
+  const prepared = await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: worker });
   assert.equal(prepared, true);
   await checkout();
-  report.stage = 'stream the original Brookrail worker entrance';
+  report.stage = 'stream the original ' + worker + ' worker entrance';
   await stand(toWorld(contract.routeOffset[0], 0), false);
   await wait(() => window.__mythwroughtTest?.ordinaryVillageWorkday('barn-worker')?.actor?.grounded, undefined, 180000);
-  report.stage = 'staff the original Brookrail loading bay';
+  report.stage = 'staff the original ' + worker + ' loading bay';
   await stand(toWorld(contract.publicCell));
   report.placedWorker = await page.evaluate(() => window.__mythwroughtTest.ordinaryVillageWorkday('barn-worker'));
-  await writeFile(output, JSON.stringify(report, null, 2) + '\n');
-  const actor = await wait(() => {
+  await saveReport();
+  const actor = await wait(intent => {
     const worker = window.__mythwroughtTest?.ordinaryVillageWorkday('barn-worker');
-    return worker?.actor?.grounded && worker.completedCycles >= 1 && worker.intent === 'attend-grain-reception' && worker;
-  }, undefined, 420000).then(value => value.jsonValue());
+    return worker?.actor?.grounded && worker.completedCycles >= 1 && worker.intent === intent && worker;
+  }, `attend-${product.kind}-reception`, 420000).then(value => value.jsonValue());
   const trade = page.getByRole('button', { name: 'Trade', exact: true });
   await trade.waitFor({ state: 'visible', timeout: 420000 });
   await trade.tap();
-  const panel = page.getByRole('dialog', { name: 'Trade at Brookrail Riverside Granary' });
-  await panel.locator('article').filter({ hasText: 'Buy Threshed Grain' }).getByRole('button', { name: 'Review offer' }).tap();
+  const panel = page.getByRole('dialog', { name: 'Trade at ' + contract.building });
+  await panel.locator('article').filter({ hasText: 'Buy ' + product.label }).getByRole('button', { name: 'Review offer' }).tap();
   await panel.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
   await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
   await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
@@ -151,7 +160,7 @@ try {
   const delivery = JSON.parse(supply.outcome);
   assert.equal(delivery.merchantId, contract.canonicalId);
   assert.ok(delivery.cycle >= 1 && delivery.cycle <= actor.completedCycles);
-  assert.equal(delivery.itemId, 'artifice:material:threshed-grain');
+  assert.equal(delivery.itemId, product.id);
   assert.equal(state.inventory.stock[delivery.itemId], 1);
   assert.equal(state.merchantAccount.wallet, 880);
   assert.equal(state.merchantAccount.funds, 1120);
@@ -160,18 +169,18 @@ try {
   if (checkLodging) {
     Object.assign(report, { stage: 'check paid lodging at the original Spinnerbrook reception', actor,
       delivery, account: state.merchantAccount, exactCold: true });
-    await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+    await saveReport();
     report.lodging = await checkSpinnerbrookLodging();
   }
   assert.deepEqual(report.errors, []);
   assert.equal(await page.evaluate(() => navigator.onLine), false);
-  Object.assign(report, { stage: 'original Brookrail worker supplied grain, traded and recovered offline', actor,
+  Object.assign(report, { stage: `original ${worker} worker supplied ${product.kind}, traded and recovered offline`, actor,
     delivery, account: state.merchantAccount, exactCold: true });
 } catch (error) {
   report.failure = error.message;
   throw error;
 } finally {
-  await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+  await saveReport();
   await context.close();
   await browser.close();
 }

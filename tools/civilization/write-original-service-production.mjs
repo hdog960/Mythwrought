@@ -1,12 +1,26 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { gzipSync } from 'node:zlib';
+import { pathToFileURL } from 'node:url';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export async function openOriginalServiceProduction(directory, { builderHead, builderTree }) {
+  const [{ pins }, catalogBytes, approvalBytes] = await Promise.all([
+    import(pathToFileURL(resolve(directory, 'catalog-pins.mjs'))),
+    readFile(resolve(directory, 'catalog.json.gz')).then(gunzipSync),
+    readFile(resolve(directory, 'production-approvals.json.gz')).then(gunzipSync),
+  ]);
+  assert.deepEqual([builderHead, catalogBytes.length, sha(catalogBytes), approvalBytes.length, sha(approvalBytes)],
+    [pins.expectedBuilderHead, pins.expectedIndexBytes, pins.expectedIndexSha256, pins.expectedApprovalBytes, pins.expectedApprovalSha256]);
+  const catalog = JSON.parse(catalogBytes), packet = JSON.parse(approvalBytes);
+  assert.deepEqual([catalog.geometry.builderTree, packet.indexSha256], [builderTree, pins.expectedIndexSha256]);
+  return { catalog, packet, geometry: { ...pins.geometry } };
+}
 
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
 export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads }) {

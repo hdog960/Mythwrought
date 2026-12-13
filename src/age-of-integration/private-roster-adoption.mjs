@@ -2,7 +2,7 @@ import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit
 import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
 import { isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement,
-  grainBarnForStockPolicy, saltwindDeliveryLots } from '../age-of-discovery/commerce-settlement.mjs';
+  barnProductionForStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
@@ -52,10 +52,9 @@ function validSharedMerchantOffer(binding) {
       !/^[a-f0-9]{64}$/.test(terms.placementVersion ?? '') ||
       !['currencyRef', 'catalogRevision', 'valuationRevision', 'stockPolicyRevision'].every(key => validPolicyRef(terms[key])))
     return false;
-  const grainBarn = grainBarnForStockPolicy(terms.stockPolicyRevision);
-  if (grainBarn &&
-      (terms.merchantId !== grainBarn || itemId !== 'artifice:material:threshed-grain' ||
-       stock !== 0 || stockCapacity !== saltwindDeliveryLots)) return false;
+  const production = barnProductionForStockPolicy(terms.stockPolicyRevision);
+  if (production && (terms.merchantId !== production.canonicalId || itemId !== production.itemId ||
+       stock !== 0 || stockCapacity !== production.capacity)) return false;
   if (productionFunding !== undefined && (!productionFunding || !natural(productionFunding.treasury) ||
       !natural(productionFunding.units) || productionFunding.units < 1 || productionFunding.units > productionFunding.treasury ||
       !['recipeId', 'revision', 'fundRef'].every(key => validPolicyRef(productionFunding[key])))) return false;
@@ -115,6 +114,7 @@ function validAdditionalMerchants(state) {
 
 function validMerchantBalance(account, terms) {
   const { treasury, lastSupplyCycle } = account;
+  const production = barnProductionForStockPolicy(terms.stockPolicyRevision);
   const keys = ['wallet', 'funds', 'stock', 'revision', ...(treasury === undefined ? [] : ['treasury']),
     ...(lastSupplyCycle === undefined ? [] : ['lastSupplyCycle'])];
   if (Object.keys(account).length !== keys.length || !keys.every(key => Object.hasOwn(account, key)) ||
@@ -122,7 +122,7 @@ function validMerchantBalance(account, terms) {
         !natural(treasury) || treasury > terms.productionFunding.treasury)) ||
       (lastSupplyCycle !== undefined && (!isWorkdayStockPolicy(terms.stockPolicyRevision) ||
         !natural(lastSupplyCycle) || lastSupplyCycle === 0 ||
-        grainBarnForStockPolicy(terms.stockPolicyRevision) && lastSupplyCycle > saltwindDeliveryLots))) return false;
+        production && lastSupplyCycle > production.capacity))) return false;
   return [account.wallet, account.funds, account.stock, account.revision].every(natural) &&
     account.stock <= terms.stockCapacity;
 }
@@ -162,7 +162,8 @@ function planSharedMerchantRestock({ terms, account, pending, request, primary =
       !natural(sourceRevision) || request.sourceRevision !== String(sourceRevision) ||
       request.actorId !== actorId || request.source !== sharedRestockSource || request.attemptId !== claim ||
       !natural(account.revision + 1)) return null;
-  if (grainBarnForStockPolicy(terms.stockPolicyRevision) && cycle > saltwindDeliveryLots) return null;
+  const production = barnProductionForStockPolicy(terms.stockPolicyRevision);
+  if (production && cycle > production.capacity) return null;
   const quantity = merchantRestockQuantity(terms, account.stock, account.lastSupplyCycle ?? 0, cycle);
   if (quantity <= 0) return null;
   return { claim, account: { ...account, stock: account.stock + quantity,

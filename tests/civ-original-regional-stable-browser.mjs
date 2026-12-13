@@ -36,6 +36,7 @@ const context = await browser.newContext({ viewport: { width: 668, height: 375 }
 const page = await context.newPage();
 page.setDefaultTimeout(420000);
 const report = { stage: 'mount the exact original regional stable', identity, stable, errors: [] };
+const saveReport = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const wait = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 420000, polling: 90 });
 const checkout = async () => {
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
@@ -45,6 +46,17 @@ const checkout = async () => {
       document.querySelector('#scene').dataset.mobWriter === 'active';
   }, identity);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  const receipts = await page.evaluate(async ({ seed, generator, site }) => {
+    const [{ mountainV8Storage }, { readOrdinarySettlementIndex, verifyOrdinarySettlementLocation }] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/civilization/ordinary-settlement-index.mjs'),
+    ]);
+    const index = readOrdinarySettlementIndex(mountainV8Storage(localStorage), seed, generator);
+    const location = index?.sites.find(entry => entry.scope.site === site);
+    if (!location || !await verifyOrdinarySettlementLocation(indexedDB, location, () => true)) return null;
+    return [location.placementSha256, location.pavedStageSha256];
+  }, identity);
+  assert.deepEqual(receipts, expected);
+  return receipts;
 };
 const openMenu = async () => {
   if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
@@ -79,6 +91,7 @@ try {
   await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  await saveReport();
   assert.equal(await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
@@ -86,8 +99,9 @@ try {
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   assert.equal(await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: 'Stable' }), true);
-  await checkout();
+  report.receipts = await checkout();
   report.stage = 'verify the original roof with an owned animal';
+  await saveReport();
   let cow, pen;
   for (const [index, approach] of approaches.slice(0, 10).entries()) {
     await move(approach.stance, approach.yaw);
@@ -114,6 +128,8 @@ try {
   assert.ok((await status()).includes(sheltered));
   const record = await roster();
   assert.ok(record.stayingTames.includes(cow.entityId));
+  report.stage = 'cold reopen of original stable and owned animal';
+  await saveReport();
   await checkout();
   await move(pen.stance, pen.yaw);
   const actor = await wait(id => window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked, cow.entityId).then(value => value.jsonValue());
@@ -131,7 +147,7 @@ try {
   report.failure = error.message;
   throw error;
 } finally {
-  await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+  await saveReport();
   await context.close();
   await browser.close();
 }

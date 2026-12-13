@@ -24,7 +24,7 @@ export function prepareExploredSettlement({
   const world = getWorld();
   const site = world && discoverProceduralSettlementSite(world, regionX, regionZ);
   if (!site || !acceptsSite(site)) return Promise.resolve({ ok: false, state: 'unsuitable-site' });
-  const screenPoses = ['snow', 'temperate', 'mountain'].includes(site.biome);
+  const screenPoses = site.biome !== 'desert';
   const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   return prepareProceduralSettlementRegion({ getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority,

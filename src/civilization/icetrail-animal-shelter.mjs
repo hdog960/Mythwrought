@@ -69,10 +69,12 @@ function regionalShelters(world, plots) {
     if (!stable) return [];
     const [originX, floorY, originZ] = stable.origin;
     const columns = new Map(policy.columns.map(([x, z, height]) => [[x + originX, z + originZ].join(','), floorY + height]));
-    const roofId = resolvePack3BuilderAsset(policy.roofAsset, policy.turns).blockId;
+    const woodRoof = policy.roofAsset === 'live:wood';
+    const roofId = woodRoof ? BLOCK.WOOD : resolvePack3BuilderAsset(policy.roofAsset, policy.turns).blockId;
     const covered = (x, z) => {
       const roofY = columns.get([x, z].join(','));
       if (roofY === undefined || world.get(x, floorY, z) !== policy.floor) return false;
+      if (woodRoof) return world.get(x, roofY, z) === roofId;
       const roof = world.pack3Runtime?.get([x, roofY, z]);
       return roof?.id === roofId && roof.yaw === policy.turns;
     };

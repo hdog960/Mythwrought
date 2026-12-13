@@ -2,6 +2,7 @@ import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { openPlacedIcetrailShelter, openRegionalAnimalShelter } from './icetrail-animal-shelter.mjs';
+import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
@@ -25,7 +26,8 @@ export async function openOrdinaryVillage(ports, scope) {
   if (!plots) return null;
   const biome = plots[0].canonicalId.split(':')[2];
   if (plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
-  const originalBarns = originalRegionalGrainBarns.filter(contract => contract.canonicalId.split(':')[2] === biome);
+  const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
+    .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length) return null;
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
