@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import { compileKeyProgression } from '../../src/forgotten-depths/key-progression.mjs';
+import { applyPuzzle, initialPuzzleState, inspectPuzzleClue, puzzleCatalog } from '../../src/forgotten-depths/puzzles.mjs';
 import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { collides } from '../../src/voxel.mjs';
+import { BLOCK, collides } from '../../src/voxel.mjs';
 
-const [output] = process.argv.slice(2);
+const [output, ...flags] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh Underworld first-hatch report path');
 const source = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json', import.meta.url), 'utf8'));
@@ -76,7 +77,34 @@ layout.projectOpenDoors([]);
 assert.deepEqual(key.gateCells.map(cell => world.get(...cell)), closed);
 assert.equal(routeFor(key.upperRoom, lower), null);
 assert.equal(JSON.stringify(live.save()), pristine);
-await writeFile(output, JSON.stringify({ seed, generator, dungeon, key, prelude, approach, stair, closed,
-  lower, closedNoRoute: true, temporaryNativeProjection: true, unchanged: true }, null, 2) + '\n', { flag: 'wx' });
+const report = { seed, generator, dungeon, key, prelude, approach, stair, closed,
+  lower, closedNoRoute: true, temporaryNativeProjection: true, unchanged: true };
+if (flags.includes('--puzzle')) {
+  const spec = puzzleCatalog(geometry, furnishing).find(row => row.roomId === puzzle);
+  assert.equal(spec.kind, 'weighted-pedestals');
+  const center = centers.get(puzzle);
+  const body = ([x, feet, z]) => [x + .5, feet, z + .5];
+  const read = (...cell) => world.get(...cell);
+  const visits = spec.stations.map((station, index) => {
+    const axis = station.cell[0] === center[0] ? 'z' : 'x';
+    const axisIndex = axis === 'x' ? 0 : 2;
+    const nearer = station.cell[axisIndex] - Math.sign(station.cell[axisIndex] - center[axisIndex]);
+    const clue = inspectPuzzleClue(spec, furnishing.theme, { station: station.id, body: body(station.cell) }, read);
+    assert.ok(clue);
+    return { station, offering: spec.target.slice(0, 2).includes(index), clue,
+      readClue: checked(expand(center, [[axis, station.cell[axisIndex] + .5]])),
+      placeWeight: checked(expand(center, [[axis, nearer + .5]])) };
+  });
+  const initial = initialPuzzleState(spec), event = { type: 'inspect-weights', body: body(center), expectedRevision: 0 };
+  const empty = applyPuzzle(spec, initial, event, read);
+  assert.equal(empty.reason, 'weights-mismatch');
+  assert.equal(empty.state, initial);
+  const projectWeights = new Set(visits.filter(row => row.offering).map(({ station }) => station.cell.join(',')));
+  const projected = applyPuzzle(spec, initial, event, (...cell) => projectWeights.has(cell.join(',')) ? BLOCK.STONE : read(...cell));
+  assert.equal(projected.solvedNow, true);
+  assert.ok(visits.every(({ station }) => read(...station.cell) === BLOCK.AIR));
+  report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
+}
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ seed, hub, rooms: [...new Set(prelude.map(row => row.to))], key: key.keyId, hatch: key.gateId,
   stairPositions: stair.route.length, unchanged: true }));

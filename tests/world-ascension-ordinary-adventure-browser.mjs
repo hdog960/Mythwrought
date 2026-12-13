@@ -15,7 +15,8 @@ const landingCoursePath=process.env.ALPHA_WA_DUNGEON_ROUTE;
 const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePath,'utf8')):null;
 const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
 const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
-assert.ok([approachPath,landingCoursePath,deeperPath].filter(Boolean).length<=1,'Choose one original route scope');
+const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
+assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
   landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
@@ -316,6 +317,97 @@ async function walkOriginalFirstHatch(){
   report.stage='complete';
 }
 
+async function solveOriginalWeightedPuzzle(){
+  const plan=JSON.parse(await readFile(puzzlePath,'utf8'));
+  assert.deepEqual([plan.seed,plan.generator],[seed,generator]);
+  const approach=JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json',import.meta.url),'utf8'));
+  assert.deepEqual(approach.dungeon,plan.dungeon);
+  const socketIndex=approach.route.findIndex(cell=>cell.join(',')===plan.dungeon.socket.join(','));
+  assert.ok(socketIndex>0);
+  const incoming=approach.route.slice(socketIndex-1);
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const original=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  report.stage='enter the original v48 dungeon and walk to the weighted-pedestal room';
+  await place(incoming[0]);
+  const hub=await walkLandingCourse({...approach,route:incoming});
+  const [leg]=plan.prelude;
+  const walked=await walkGroundedCourse(leg.route,{boundedLegs:true});
+  const current=async predicate=>{
+    const end=Date.now()+30000;
+    while(Date.now()<end){
+      const bytes=await read(dungeonGeneration);
+      const record=JSON.parse(bytes);
+      if(record&&predicate(record))return {bytes,record};
+      await page.waitForTimeout(150);
+    }
+    assert.fail('Missing original puzzle state');
+  };
+  const {center,visits,spec}=plan.puzzle;
+  const discovered=await current(record=>record.receipts.at(-1)?.request.attemptId===spec.roomId);
+  const entryReceipt=JSON.parse(discovered.record.receipts.at(-1).outcome);
+  assert.deepEqual([entryReceipt.fromRoom,entryReceipt.edgeId],[leg.from,leg.edge]);
+  const clueRows=[];
+  report.puzzle={hub:{connectorStart:incoming[0],entrance:plan.dungeon.entrance,visited:hub.visited},
+    walked,entryReceipt,clueRows,weights:[]};
+  for(const {station,clue,readClue} of visits){
+    report.stage='read the original pedestal clue '+station.id;
+    await walkGroundedCourse(readClue.route);
+    const message=clue.title+' · '+clue.clue;
+    await page.getByText(message,{exact:true}).waitFor({state:'visible'});
+    clueRows.push({station:station.id,message});
+    await walkGroundedCourse(readClue.route.toReversed());
+  }
+  const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
+  await use.tap();
+  await page.getByText('Dungeon station did not change',{exact:true}).waitFor({state:'visible'});
+  assert.equal(await read(dungeonGeneration),discovered.bytes);
+  report.puzzle.emptyRefused=true;
+  await page.getByRole('button',{name:'Stone',exact:true}).tap();
+  for(const {station,placeWeight} of visits.filter(row=>row.offering)){
+    report.stage='place a native stone weight on the original '+station.id+' pedestal';
+    await walkGroundedCourse(placeWeight.route);
+    await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x+.5,y-.10,z+.5),station.cell);
+    await wait(cell=>document.querySelector('#scene').dataset.targetPlace===cell.join(','),station.cell,25000);
+    await page.getByRole('button',{name:'Place selected block',exact:true}).tap();
+    await wait(cell=>window.__mythwroughtTest.block(...cell)===3,station.cell,15000);
+    report.puzzle.weights.push(station.cell);
+    await walkGroundedCourse(placeWeight.route.toReversed());
+  }
+  report.stage='verify the native weighted puzzle solution';
+  await use.tap();
+  const solved=await current(record=>record.receipts.at(-1)?.request.attemptId===spec.id+'/1');
+  assert.equal(solved.record.revision,discovered.record.revision+1);
+  const receipt=solved.record.receipts.at(-1),outcome=JSON.parse(receipt.outcome);
+  assert.equal(outcome.kind,'dungeon-puzzle-solved');
+  assert.equal(outcome.receipt.puzzleId,spec.id);
+  assert.deepEqual(outcome.progress,plan.puzzle.nativeProjectedWeights);
+  assert.deepEqual(JSON.parse(solved.record.state).dungeon.solvedPuzzles,[spec.id]);
+  await use.waitFor({state:'hidden'});
+  await page.locator('#menu').tap();
+  const advanced=page.locator('#advancedMenu');
+  if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  const terrain=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  const {edits}=JSON.parse(terrain);
+  const preexisting=original===null?[]:JSON.parse(original).edits;
+  assert.deepEqual(edits.map(row=>row.slice(0,4)).sort(),[...preexisting,...report.puzzle.weights.map(cell=>[...cell,3])].sort());
+  report.stage='cold recover the exact puzzle and the two original weights';
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await active();
+  await current(record=>record.receipts.at(-1)?.request.attemptId===spec.id+'/1');
+  assert.equal(await read(dungeonGeneration),solved.bytes);
+  const allWeights=await page.evaluate(stations=>stations.map(({cell})=>window.__mythwroughtTest.block(...cell)),spec.stations);
+  assert.deepEqual(allWeights,visits.map(({offering})=>offering?3:0));
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrain);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  assert.deepEqual(report.errors,[]);
+  Object.assign(report.puzzle,{spec:spec.id,nativeCenter:center,receipt,revision:solved.record.revision,
+    exactColdPuzzleAndWeights:true,exactHistoricalSave:true,stagedOnOriginalConnector:true});
+  report.stage='complete';
+}
+
 async function runUnderworldPassage(){
   report.stage='first descent';
   await pause();
@@ -437,6 +529,7 @@ try {
   });
   if(approachPath)await walkOriginalSurfaceApproach();
   else if(deeperPath)await walkOriginalFirstHatch();
+  else if(puzzlePath)await solveOriginalWeightedPuzzle();
   else await runUnderworldPassage();
 } catch(error) {
   report.failure=String(error);
