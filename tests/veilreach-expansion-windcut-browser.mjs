@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -31,6 +32,7 @@ import {frontierMajorLandmarkMapName} from '../src/veilreach-expansion/frontier-
 import {frontierFormationMapName,observeMountedFrontierFormation} from '../src/veilreach-expansion/frontier-formations.mjs';
 import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
 import {WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../src/veilreach-expansion/mounted-windcut-kite.mjs';
+import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
@@ -145,6 +147,15 @@ const generator=spillwayGenerator??catalogGenerator??(vault?WORLD_ASCENSION_NEED
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR);
 if(spillwayRoute)assert.equal(spillwayRoute.generator,generator);
 if(ordinarySurveyed)assert.equal(generator,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR);
+const windcutStockPath=process.env.FRONTIER_SURVEYED_WINDCUT_STOCK_ROUTE;
+const windcutStock=windcutStockPath?JSON.parse(await readFile(windcutStockPath,'utf8')):null;
+if(windcutStock){
+  assert.ok(ordinarySurveyed&&randomSurveyed&&!surveyedMapOnly&&!firstAscent);
+  assert.deepEqual([windcutStock.seed,windcutStock.generator],[seed,generator]);
+  assert.equal(windcutStock.qualification,'original-v56-windcut');
+  assert.ok(windcutStock.terrainAndPack2Exact&&windcutStock.forward?.ok&&windcutStock.reverse?.ok);
+  assert.equal(createHash('sha256').update(JSON.stringify(windcutStock.route)).digest('hex'),windcutStock.routeSha256);
+}
 if(breakwater)assert.equal(seed,Number(breakwaterArg.split('=')[1]));
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
@@ -2095,19 +2106,45 @@ try{
       await jump();
       await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.01,point.upper);
     };
+    const closeHelp=async()=>{
+      const closer=page.locator('#closeHelp');
+      if(await closer.isVisible())await closer.click();
+    };
+    const readyAt=async point=>{
+      await awaitLanding(point);
+      await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+      const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+      await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
+    };
     const placeAt=async(point,heading)=>{
       await page.evaluate(({point,heading})=>{
         const {x,z,lower}=point;
         window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),{offsetZ:z-Math.floor(z)});
         window.__mythwroughtTest.setOrientation(heading,0);
       },{point,heading});
-      const closer=page.locator('#closeHelp');
-      if(await closer.isVisible())await closer.click();
-      await awaitLanding(point);
-      await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
-      const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
-      await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+24,frame);
+      await closeHelp();
+      await readyAt(point);
     };
+    async function walkStockWindcut(course){
+      assert.deepEqual(course.approach,windcut);
+      await closeHelp();
+      await wait(({x,feet,z})=>{
+        const game=window.__mythwroughtTest,current=game.m5ObservedPose();
+        return current.onGround&&!current.creative&&game.flightInfo().resident&&
+          Math.hypot(current.x-x,current.feet-feet,current.z-z)<.14;
+      },course.spawn);
+      const travel={spawn:await pose(),routeSha256:course.routeSha256,stops:[]};
+      report.stockWindcutApproach=travel;
+      await saveProgress();
+      for(const point of overlandStops(course.route,[],true)){
+        travel.stops.push({point,pose:await walkStockStop(page,point)});
+        if(travel.stops.length%16===0)await saveProgress();
+      }
+      travel.arrival=await pose();
+      await turn(0);
+      await readyAt(windcut);
+      await saveProgress();
+    }
     if(firstAscent){
       const journal=page.getByRole('button',{name:'Adventure Journal',exact:true});
       const firstAscentRow=page.getByRole('article').filter({has:page.getByRole('heading',{name:'The First Ascent'})});
@@ -2745,7 +2782,8 @@ try{
     if(surveyedMapOnly){
       for(const point of [windcut,...ravineVents])await placeAt(point,0);
     }else{
-      await placeAt(windcut,0);
+      if(windcutStock)await walkStockWindcut(windcutStock);
+      else await placeAt(windcut,0);
       await ascend(windcut);
       await jump();
       await awaitLanding(windcut);
