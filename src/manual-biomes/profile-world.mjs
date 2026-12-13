@@ -133,11 +133,16 @@ class MissingSurveyedFrontierError extends Error {
 export function isGeneratedDungeonAdmissionRefusal(error){
   return error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError;
 }
-export function openAdmittedFourRegionWorld(seed,generator,{allowRotatedStairFallback=false}={}){
+export function openAdmittedFourRegionWorld(seed,generator,{
+  allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,
+}={}){
   try{
     return new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   }catch(error){
-    if(!allowRotatedStairFallback||generator!==WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+    const surveyedFallback=allowSurveyedFrontierFallback&&generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+    if(surveyedFallback&&error instanceof MissingSurveyedFrontierError)
+      return openAdmittedFourRegionWorld(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,{allowRotatedStairFallback});
+    if(!allowRotatedStairFallback||!(surveyedFallback||generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR)||
        !isGeneratedDungeonAdmissionRefusal(error))throw error;
     return new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR));
   }

@@ -122,6 +122,9 @@ const kiteMolt=windReader||botany!==null&&process.argv.includes('--frontier-kite
 const kiteWitness=botany!==null&&(kiteMolt||process.argv.includes('--frontier-kite'))?JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v688-native-windcut-kite.json',import.meta.url),'utf8')):null;
 const surveyed=surveyedArg!==undefined||botany!==null&&(process.argv.includes('--frontier-survey')||returnMark);
+const ordinarySurveyed=process.argv.includes('--ordinary-surveyed');
+const randomSurveyed=process.argv.includes('--random-surveyed-world');
+if(randomSurveyed)assert.ok(ordinarySurveyed);
 const surveyedMapOnly=process.argv.includes('--surveyed-map-only');
 const crewCordage=surveyed&&(process.argv.includes('--crew-cordage')||returnMark);
 const surveyorLore=surveyed&&process.argv.includes('--surveyor-lore');
@@ -141,6 +144,7 @@ const generator=spillwayGenerator??catalogGenerator??(vault?WORLD_ASCENSION_NEED
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR);
 if(spillwayRoute)assert.equal(spillwayRoute.generator,generator);
+if(ordinarySurveyed)assert.equal(generator,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR);
 if(breakwater)assert.equal(seed,Number(breakwaterArg.split('=')[1]));
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
@@ -160,8 +164,8 @@ const page=await context.newPage();
 if(springhareWitness)await page.clock.install();
 const report={seed,generator,site:[x,floor,z],browser:browser.version(),errors:[]};
 const output=process.env.WINDCUT_REPORT??join(tmpdir(),'mythwrought-windcut-browser.json');
-async function saveSpillwayProgress(){
-  if(!spillwayRoute||!process.env.WINDCUT_REPORT)return;
+async function saveProgress(){
+  if(!(spillwayRoute||ordinarySurveyed)||!process.env.WINDCUT_REPORT)return;
   await writeFile(output+'.writing',JSON.stringify(report,null,2)+'\n');
   await rename(output+'.writing',output);
 }
@@ -289,15 +293,31 @@ const walk=async(axis,target,yaw)=>{
   assert.ok(Math.abs(ending[axis]-target)<.5,JSON.stringify({axis,target,ending}));
 };
 const oldKey=worldSlotKey(179),oldSave=JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]});
+const occupiedWorlds=randomSurveyed?[180,-743,19,-88,27051,27193].map(value=>
+  [worldSlotKey(value),JSON.stringify({schema:1,seed:value,edits:[]})]):[];
+if(randomSurveyed)assert.ok(occupiedWorlds.every(([key])=>key!==worldSlotKey(seed)));
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try{
-  await page.addInitScript(({selection,key,save})=>{
+  await page.addInitScript(({selection,key,save,occupiedWorlds,randomSeed})=>{
+    if(randomSeed!==null){
+      const random=crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues=values=>{
+        if(values instanceof Int32Array&&values.length===1){
+          values[0]=randomSeed;
+          const attempts='ordinary-frontier-random-seed-requests';
+          sessionStorage.setItem(attempts,String(Number(sessionStorage.getItem(attempts))+1));
+          return values;
+        }
+        return random(values);
+      };
+    }
     if(localStorage.getItem(selection)!==null)return;
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
-  },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave});
-  const launch=catalogGenerator?(botany?'?alpha-preview&frontier-botany='+encodeURIComponent(botany):
+    for(const [slot,value] of occupiedWorlds)localStorage.setItem(slot,value);
+  },{selection:SELECTED_SEED_KEY,key:oldKey,save:oldSave,occupiedWorlds,randomSeed:randomSurveyed?seed:null});
+  const launch=ordinarySurveyed?'?alpha-preview':catalogGenerator?(botany?'?alpha-preview&frontier-botany='+encodeURIComponent(botany):
     frontierDungeon?'?alpha-preview&frontier-dungeon='+encodeURIComponent(frontierDungeon):
     frontierCave?'?alpha-preview&frontier-cavern='+encodeURIComponent(frontierCave):
     structureId?'?alpha-preview&frontier-structure='+encodeURIComponent(structureId):
@@ -308,9 +328,20 @@ try{
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch,{waitUntil:'domcontentloaded',timeout:240000});
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
+  if(ordinarySurveyed){
+    assert.equal(await page.evaluate(async()=>{
+      const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
+      return (await ensureM5OfflineCache()).supported;
+    }),true);
+    await wait(()=>Boolean(navigator.serviceWorker.controller));
+    await context.setOffline(true);
+  }
   await menu();
-  await page.locator('#seedInput').fill(String(seed));
-  await page.locator('#switchWorld').click();
+  if(randomSurveyed)await page.locator('#newWorld').click();
+  else{
+    await page.locator('#seedInput').fill(String(seed));
+    await page.locator('#switchWorld').click();
+  }
   const started=await page.waitForFunction(expected=>{
     const notice=document.querySelector('#notice')?.textContent;
     if(notice?.startsWith('World creation refused'))return notice;
@@ -318,11 +349,22 @@ try{
   },generator,{timeout:480000,polling:150}).then(handle=>handle.jsonValue());
   assert.equal(started,true);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
+  if(ordinarySurveyed){
+    assert.equal(new URL(page.url()).search,launch);
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    report.ordinarySurveyedAdmission={offline:true,plainPreview:true};
+  }
+  if(randomSurveyed){
+    const requests=await page.evaluate(()=>Number(sessionStorage.getItem('ordinary-frontier-random-seed-requests')));
+    assert.ok(requests>0);
+    Object.assign(report.ordinarySurveyedAdmission,{randomSeedRequests:requests,stockNewWorld:true});
+  }
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  console.log('Created',generator,'using the ordinary seed control',report.build);
+  if(ordinarySurveyed)await saveProgress();
+  console.log('Created',generator,randomSurveyed?'using the stock New World button':'using the ordinary seed control',report.build);
   if(spillwayRoute){
     report.stage='approach the original updraft';
-    await saveSpillwayProgress();
+    await saveProgress();
   }
   await menu();
   if(greenReturn){
@@ -983,7 +1025,7 @@ try{
     await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,approach.upper);
     if(spillwayRoute){
       report.spillwayArrival=await pose();
-      await saveSpillwayProgress();
+      await saveProgress();
     }
 
     async function visitCavern(){
@@ -1113,7 +1155,7 @@ try{
           const stance=await pose();
           assert.ok(stance.onGround&&!stance.creative&&Math.abs(stance.feet-island.floor-1)<.04);
           report.islands.push({id:island.id,pose:stance});
-          await saveSpillwayProgress();
+          await saveProgress();
         }
         for(let i=1;i<route.length;i++){
           const [x,feet,z]=route[i];
@@ -1177,7 +1219,7 @@ try{
         }
       }
       report.waterfall={id:watercourse.id,cells,original};
-      await saveSpillwayProgress();
+      await saveProgress();
       if(!breakwaterViewOnly){
         report.stage='reopen and walk to the original spillway offline';
         await context.setOffline(true);
@@ -2708,6 +2750,7 @@ try{
       await jump();
       await awaitLanding(windcut);
       report.windcutLanded=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+      if(ordinarySurveyed)await saveProgress();
       console.log('Windcut touch ascent and descent passed');
       report.gleamstepCrossings=[];
       for(const [index,from] of ravineVents.entries()){
@@ -2728,6 +2771,7 @@ try{
         finally{
           witness.lastPose=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
         }
+        if(ordinarySurveyed)await saveProgress();
         console.log('Gleamstep direction',direction,'passed');
       }
     }
@@ -2743,6 +2787,10 @@ try{
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
     assert.deepEqual(report.errors,[]);
     report.routes={windcut,gleamstep:ravineVents};
+    if(randomSurveyed){
+      assert.deepEqual(await page.evaluate(worlds=>worlds.map(([key])=>[key,localStorage.getItem(key)]),occupiedWorlds),occupiedWorlds);
+      report.ordinarySurveyedAdmission.occupiedWorldsPreserved=true;
+    }
     report.offline=true;
     report.pass=true;
     console.log(surveyedMapOnly?'All three surveyed surface markers recovered offline':
