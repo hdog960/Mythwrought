@@ -30,6 +30,16 @@ if(miningCohort)assert.ok(plainPreview);
 const overlandPath=process.env.AETHERWILDS_OVERLAND_COHORT;
 const overlandCohort=overlandPath?JSON.parse(await readFile(overlandPath,'utf8')):null;
 if(overlandCohort)assert.ok(plainPreview&&!miningCohort);
+const linkedOverland=process.argv.includes('--linked-overland');
+if(linkedOverland){
+  assert.ok(overlandCohort?.cases.length>1&&!process.env.AETHERWILDS_OVERLAND_CASE);
+  for(const [index,row] of overlandCohort.cases.entries()){
+    if(!index)continue;
+    const previous=overlandCohort.cases[index-1];
+    assert.ok(row.path.length>previous.path.length);
+    assert.deepEqual(row.path.slice(0,previous.path.length),previous.path);
+  }
+}
 const withPrismAndMire=plainPreview&&!miningCohort&&!overlandCohort||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
@@ -214,16 +224,27 @@ async function sampleOverland({ready,entry,arrival}){
   const source=(...point)=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
   const originalReceipt=JSON.parse(await readReceipt()),itemName=id=>id.replace(/^aw:/,'').split('-')
     .map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
-  let saved;
+  const linkedLegs=[];
+  if(linkedOverland)report.overland.sharedPath=true;
+  async function walkBack({route,crossed,start,result}){
+    report.stage=linkedOverland?'walk back from '+result.id+' after the cold reopen':'walk back to the paired rod after the cold reopen';
+    await followWildlifeTrail(overlandStops(route.toReversed(),crossed),async()=>{result.inward.push(await readPose());});
+    result.returned=await readPose();
+    assert.ok(Math.hypot(result.returned.x-start.x,result.returned.feet-start.feet,result.returned.z-start.z)<.34);
+  }
+  let saved,previousPath;
   for(const {id,path,digest,resource,crossed} of cases){
     assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
+    const route=linkedOverland&&previousPath?path.slice(previousPath.length-1):path;
+    const [x,feet,z]=route[0];
+    const departure=route===path?entry:{x:x+.5,feet,z:z+.5};
     const start=await readPose();
-    assert.ok(Math.hypot(start.x-entry.x,start.feet-entry.feet,start.z-entry.z)<.34);
+    assert.ok(Math.hypot(start.x-departure.x,start.feet-departure.feet,start.z-departure.z)<.34);
     const result={id,digest,positions:path.length,start,outward:[],inward:[]};
     results.push(result);
-    const sample=async rows=>{const pose=await readPose();rows.push(pose);};
-    report.stage='walk from the original rod to '+itemName(resource.material);
-    await followWildlifeTrail(overlandStops(path,crossed),()=>sample(result.outward));
+    if(linkedOverland)result.segmentPositions=route.length;
+    report.stage=(linkedOverland?'walk the original overland course to ':'walk from the original rod to ')+itemName(resource.material);
+    await followWildlifeTrail(overlandStops(route,crossed),async()=>{result.outward.push(await readPose());});
     await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
       physicalRegionAt(...resource.cell).key);
     await source(...resource.point);
@@ -248,11 +269,12 @@ async function sampleOverland({ready,entry,arrival}){
     result.cold=await readPose();
     assert.ok(Math.hypot(result.cold.x-position.x,result.cold.feet-position.feet,result.cold.z-position.z)<.04);
     result.exactOfflineReadback=true;
-    report.stage='walk back to the paired rod after the cold reopen';
-    await followWildlifeTrail(overlandStops(path.toReversed(),crossed),()=>sample(result.inward));
-    result.returned=await readPose();
-    assert.ok(Math.hypot(result.returned.x-entry.x,result.returned.feet-entry.feet,result.returned.z-entry.z)<.34);
+    const leg={route,crossed,result,start:departure};
+    if(linkedOverland)linkedLegs.push(leg);
+    else await walkBack(leg);
+    previousPath=path;
   }
+  for(const leg of linkedLegs.toReversed())await walkBack(leg);
   report.stage='return to the original world through the paired rod';
   await source(entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5);
   await tap('Return through the rod');
