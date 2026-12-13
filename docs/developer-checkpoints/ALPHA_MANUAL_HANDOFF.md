@@ -851,3 +851,26 @@ Create unused seed 30231 in Alpha Preview. The normal startup first recovers the
 ## v866 First Descent and Cave Surveyor
 
 Enter unused seed 30248 using the normal Alpha Preview world selector. Begin First Descent from the Adventure Journal. Its verified chamber entrance runs from `[648,-34,115]` into `[648,-34,114]`. Complete First Descent and begin Cave Surveyor. The native report lists three distinct grounded cave observations and the original lowest Underworld landing. Save and reopen offline to verify the eight journal receipts. [Native positions and installed verification](evidence/2026-12-12/v866-world-ascension-ordinary-adventure-stock.json)
+
+## Original stock Underworld routes
+
+The original v928 native courses remain the input to the integrated v929 stock replay. The stock spawn file covers the original route up to the first surface entrance. The surface file continues to the original Forgotten Depths hub. Seed 32232 includes two original scenery interactions with the stock Mine control and the exact saved scenery sidecar.
+
+| Seed | Original stock spawn | Original route from the entrance |
+| --- | --- | --- |
+| 20 | [Spawn](evidence/2026-12-13/v928-business-seed20-original-stock-spawn-native.json.gz) | [Surface and hub](evidence/2026-12-13/v928-business-seed20-original-surface-to-hub-native.json.gz) |
+| 32232 | [Spawn](evidence/2026-12-13/v928-business-seed32232-original-stock-spawn-native.json.gz) | [Surface and Mine interactions](evidence/2026-12-13/v928-business-seed32232-original-mine-surface-to-hub-native.json.gz) |
+| 86 | [Spawn](evidence/2026-12-13/v928-business-seed86-rotated-stock-spawn-native.json.gz) | [Rotated surface and hub](evidence/2026-12-13/v928-business-seed86-rotated-surface-to-hub-native.json.gz) |
+| 30248 | [Spawn](evidence/2026-12-13/v928-business-seed30248-original-stock-spawn-native.json.gz) | [Surface and hub with original full native prefix](evidence/2026-12-13/v928-business-seed30248-full-original-spawn-to-hub-native.json.gz) |
+
+Decompress the two inputs to fresh paths. Use the immutable integrated v929 origin and a separate report for each run. Add `--mine-original-scenery` for seed 32232 when using its exact Mine fixture.
+
+```sh
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  ALPHA_WA_SPAWN_ROUTE=/tmp/original-stock-spawn.json \
+  ALPHA_WA_DUNGEON_ROUTE=/tmp/original-surface-to-hub.json \
+  ALPHA_WA_ADVENTURE_REPORT=/tmp/original-stock-underworld-installed.json \
+  node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-hub
+```
