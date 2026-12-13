@@ -20,3 +20,5 @@ VEILREACH_ORIGIN=http://127.0.0.1:4173/ \
 ```
 
 Check the original 18 preceding receipts, seven third-hatch receipts, ten fourth-hatch receipts and nine fifth-hatch receipts. Recover all five stair projections and the historical save offline. The paths through `r3.8` and `r4.4` are original crypt routes. Preserve any installed encounters or traversal failures and record actual stock movement. Later sixth-floor encounters and rewards have their own acceptance.
+
+The separate `--lowest-arena` native mode reproduces the lower-hatch report and verifies the original `e140` approach to Shattered Oracle in `r5.6`. The original boss proposal requires `e159` and a grounded stance outside the spawn body. The native reward owner refuses the original reward before defeat and returns its authenticated proposal after a staged terminal witness. Raw report SHA-256 `04a8aafee46118904c71ee781c817dbe27d1efc0700148b246b961bbb0c92c59`. The installed fight, real reward settlement and cold recovery remain pending.
