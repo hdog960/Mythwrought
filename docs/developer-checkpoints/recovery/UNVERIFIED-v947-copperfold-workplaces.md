@@ -1,0 +1,7 @@
+# Copperfold original workplace replay
+
+Exact private release `20261213-ordinary-desert-village-qualification-rc5` is mounted on loopback port 4194. The 1,261-source offline manifest is `cc804f066f635eb525e6cc2d0b8516beaeed7ac8e5548ab078852a8910f25fed`. The installed browser uses the same private source catalog as v945. It creates Copperfold from the stock New World and stock movement and checks the exact placement and paving against their native references.
+
+The new legs use the archived 189-position street-to-Saltwind course and the 119-position Saltwind-to-Saffron route. They arrive at the actual original cart reception and public warm room. The original citizen owners must produce the Threshed Grain lot, remain on their authored routes and register a grounded public-service witness. The test only counts the native coin and inventory receipts and cold exact map recovery when they appear through stock controls. Full production acceptance remains open.
+
+Use `CIV_ORDINARY_STOCK_APPROACH` and `CIV_ORDINARY_STREET_APPROACH` from the [v945 recovery note](UNVERIFIED-v945-copperfold-map.md). Set `CIV_ORDINARY_SALTWIND_APPROACH` and `CIV_ORDINARY_SAFFRON_APPROACH` to the decompressed native reports linked in the canonical Civilization critical path for Saltwind and the connected workplace route. The current v947 runner reports to `/workspace/scratch/mythwrought-v947-copperfold-workplaces-installed.json` and uses `/workspace/scratch/mythwrought-v947-copperfold-workplaces-chromium-profile` as its persistent browser profile.

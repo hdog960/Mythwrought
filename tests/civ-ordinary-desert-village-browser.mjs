@@ -18,6 +18,12 @@ const doorwayPath = process.env.CIV_ORDINARY_MERCHANT_DOORWAY;
 const exterior = exteriorPath ? JSON.parse(await readFile(exteriorPath, 'utf8')) : null;
 const doorway = doorwayPath ? JSON.parse(await readFile(doorwayPath, 'utf8')) : null;
 assert.equal(Boolean(exterior), Boolean(doorway));
+const barnPath = process.env.CIV_ORDINARY_SALTWIND_APPROACH;
+const bathPath = process.env.CIV_ORDINARY_SAFFRON_APPROACH;
+const barn = barnPath ? JSON.parse(await readFile(barnPath, 'utf8')) : null;
+const bath = bathPath ? JSON.parse(await readFile(bathPath, 'utf8')) : null;
+assert.equal(Boolean(barn), Boolean(bath));
+if (barn) assert.ok(street && !exterior);
 const { seed, generator } = route;
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
 assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
@@ -219,6 +225,62 @@ try {
     assert.equal(sold.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action').length, 2);
     report.merchant = { bought: boughtState.merchantAccount, sold: soldState.merchantAccount };
   }
+  if (barn && bath) {
+    async function walkWorkplace(leg, field) {
+      assert.deepEqual(leg.scope, identity);
+      assert.deepEqual(leg.stages, street.stages);
+      assert.ok(leg.forward.ok && leg.reverse.ok && leg.terrainAndPack2Exact);
+      assert.equal(createHash('sha256').update(JSON.stringify(leg.route)).digest('hex'), leg.routeSha256);
+      report[field] = [];
+      await save();
+      for (const point of overlandStops(leg.route, [])) {
+        report[field].push({ point, reached: await walkStockStop(page, point) });
+        if (report[field].length % 10 === 0) await save();
+      }
+    }
+    report.stage = 'ordinary walk to Saltwind cart reception';
+    await walkWorkplace(barn, 'barnStops');
+    report.stage = 'Saltwind worker supplies the original cart counter';
+    await save();
+    const barnStatus = await wait(() => {
+      const worker = window.__mythwroughtTest.ordinaryVillageWorkday('barn-worker');
+      return worker?.completedCycles >= 1 && worker.intent === 'attend-cart-receiving' && worker.actor?.grounded && worker;
+    }, undefined, 240000).then(handle => handle.jsonValue());
+    const trade = page.getByRole('button', { name: 'Trade', exact: true });
+    const panel = page.getByRole('dialog', { name: 'Trade at Saltwind Threshing Store' });
+    await trade.tap();
+    await panel.locator('article').filter({ hasText: 'Buy Threshed Grain' })
+      .getByRole('button', { name: 'Review offer', exact: true }).tap();
+    await panel.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
+    await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
+    await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
+    await panel.getByRole('button', { name: 'Close', exact: true }).tap();
+    const bought = JSON.parse(await settlementLedger(identity));
+    const state = JSON.parse(bought.state);
+    assert.equal(state.inventory.stock['artifice:material:threshed-grain'], 1);
+    assert.equal(state.merchantAccount.wallet, 880);
+    assert.equal(state.merchantAccount.funds, 1120);
+    const supply = bought.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock');
+    const grain = JSON.parse(supply.outcome);
+    assert.equal(grain.merchantId, 'r1:farm-barn:desert:medium:001');
+    assert.equal(grain.itemId, 'artifice:material:threshed-grain');
+    assert.ok(grain.cycle > 0 && grain.cycle <= Math.min(8, barnStatus.completedCycles));
+    assert.equal(grain.quantity, grain.cycle);
+    assert.equal(state.merchantAccount.stock, grain.quantity - 1);
+    report.barn = { worker: barnStatus, grain, inventory: state.inventory, account: state.merchantAccount };
+    report.stage = 'ordinary walk to Saffron Court warm room';
+    await walkWorkplace(bath, 'bathStops');
+    const warmRoom = page.getByRole('button', { name: 'Use the warm room' });
+    await warmRoom.waitFor({ state: 'visible', timeout: 180000 });
+    const attendant = await page.evaluate(() => window.__mythwroughtTest.ordinaryVillageWorkday('bath-attendant'));
+    assert.equal(attendant.intent, 'attend-warm-room');
+    assert.equal(attendant.actor.grounded, true);
+    await warmRoom.tap();
+    await wait(() => document.querySelector('#status').textContent === 'You use the staffed warm room at Saffron Court Bathhouse.');
+    const bathMapId = settlementLandmarkId(expectedSite, 'saffron-court-bathhouse');
+    await verifyMap(bathMapId, 'Saffron Court Bathhouse');
+    report.bath = { attendant, bathMapId, label: 'Saffron Court Bathhouse' };
+  }
   if (street) {
     report.stage = 'cold offline recovery of the generated village';
     await save();
@@ -244,6 +306,7 @@ try {
     }
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
     await verifyMap(mapId, report.liveVillage.name);
+    if (report.bath) await verifyMap(report.bath.bathMapId, report.bath.label);
     report.cold = { exactReceipts: true, exactLedger: true, restoredCitizens: (await village()).citizens.length };
   }
   assert.equal(await page.evaluate(key => localStorage.getItem(key), prior.key), prior.bytes);

@@ -8,6 +8,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
   canStartAtWorkplace, continueUnloaded = false, startUnloaded = true, participates, workplaceSeconds = restSeconds,
+  servesAtStation, serviceShift = 0,
   scopeToSite = false }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
@@ -43,7 +44,7 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
     if (!receipt.ok || receipt.receipt.claim !== id || receipt.receipt.outcome !== assignmentBytes || !isCurrent()) return null;
     const key = 'mythwrought-civ-' + workplace + '-workday-v1:' + placement.scope.seed;
     const workday = openWorkdayStorage({ storage, key, id, placement: placement.digest, home, shifts, intents,
-      isCurrent, trackCycles, canStartAtWorkplace, workplaceSeconds });
+      isCurrent, trackCycles, canStartAtWorkplace, workplaceSeconds, serviceShift });
     // Optional runtime gate: a registered citizen can stand down (for example on a blocked route) and keep
     // its registration and saved workday, so clearing the obstruction restores the same schedule.
     const active = typeof participates === 'function' ? () => isCurrent() && participates() : isCurrent;
@@ -51,9 +52,10 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       ...(active === isCurrent ? {} : { isRegistered: isCurrent }),
       registrationRevision: receipt.receipt.revision, placementRevision: placementReceipt.revision,
       createWorkday: workday.open, saveWorkday: workday.save,
-      ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace,
-        // The same public-stance witness that admits a first visit keeps the counter staffed while used.
-        servesAtWorkplace: observer => isCurrent() && canStartAtWorkplace(observer) === true } : {}),
+      ...(canStartAtWorkplace ? { firstWorkdayAtWorkplace: workday.openAtWorkplace } : {}),
+      ...(servesAtStation || canStartAtWorkplace ? {
+        servesAtWorkplace: observer => isCurrent() && (servesAtStation ?? canStartAtWorkplace)(observer) === true,
+      } : {}),
       ...(watchHostiles ? { watchHostiles: true } : {}),
       // Opt-in: the schedule keeps walking its authored route while the route lies outside resident terrain.
       ...(continueUnloaded ? { continueUnloaded: true, startUnloaded, unloadedSpeed: species.movement.speed * citizenWalkPace } : {}),
@@ -80,7 +82,7 @@ export function routePosition(movement, home, shifts) {
 }
 
 function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents, isCurrent, trackCycles, canStartAtWorkplace,
-  workplaceSeconds }) {
+  workplaceSeconds, serviceShift }) {
   let savedBytes, restored = null;
   const validCycles = movement => !trackCycles || (movement.completedCycles === undefined ||
     Number.isSafeInteger(movement.completedCycles) && movement.completedCycles >= 0);
@@ -97,10 +99,10 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
   } catch { /* A prior workday is optional when the registration reopens. */ }
   return {
     open: (restart = false) => createCitizenWorkday(shifts, home, intents, restart ? null : restored,
-      trackCycles ? restored?.completedCycles ?? 0 : null, false, workplaceSeconds),
+      trackCycles ? restored?.completedCycles ?? 0 : null, false, workplaceSeconds, serviceShift),
     openAtWorkplace(observer, resident) {
       if (savedBytes !== null || !resident(shifts[0].at(-1)) || !isCurrent() || !canStartAtWorkplace(observer)) return null;
-      return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true, workplaceSeconds);
+      return createCitizenWorkday(shifts, home, intents, null, trackCycles ? 0 : null, true, workplaceSeconds, serviceShift);
     },
     readCompletedCycles: () => isCurrent() ? restored?.completedCycles ?? 0 : null,
     save(movement) {
@@ -124,7 +126,7 @@ function openWorkdayStorage({ storage, key, id, placement, home, shifts, intents
 export const citizenWalkPace = .8;
 
 export function createCitizenWorkday(shifts, home, { travel, rest }, restored, completedCycles, startAtWorkplace = false,
-  workplaceSeconds = restSeconds) {
+  workplaceSeconds = restSeconds, serviceShift = 0) {
   // The v1 save records progress on the original 0–5 scale in both shifts.
   const workplaceRestRate = restSeconds / workplaceSeconds;
   const start = restored ?? (startAtWorkplace ?
@@ -185,9 +187,9 @@ export function createCitizenWorkday(shifts, home, { travel, rest }, restored, c
           Math.abs(mob.position[1] - goal[1]) < .08) {
         if (waypoint === shifts[shift].length - 1) {
           intent = rest[shift];
-          // A citizen at work does not end the shift while a customer is being served there.
+          // Keep the authored public station staffed while its grounded customer is being served.
           wait += dt * (shift === 0 ? workplaceRestRate : 1);
-          if (shift === 0 && serving) wait = Math.min(wait, restSeconds * .99);
+          if (shift === serviceShift && serving) wait = Math.min(wait, restSeconds * .99);
           if (wait < restSeconds) return;
           if (shift === 1 && completedCycles !== null) completedCycles++;
           shift = 1 - shift;

@@ -2635,6 +2635,25 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     });
   }
   const desertCityPublicanCounter=developmentHost?.connectDesertCityPublicanCounter?.(publicanObservation);
+  const warmRoomControls=document.createElement('div');
+  warmRoomControls.className='world-context-actions';
+  warmRoomControls.hidden=true;
+  const useWarmRoom=document.createElement('button');
+  useWarmRoom.type='button';
+  useWarmRoom.className='action';
+  useWarmRoom.textContent='Use the warm room';
+  warmRoomControls.append(useWarmRoom);
+  if(ordinaryVillageQualification)canvas.parentElement.append(warmRoomControls);
+  useWarmRoom.onclick=()=>{
+    const visit=stockSettlement?.readWarmRoom?.();
+    if(!visit)return;
+    if(!exploration.observeInstitution(visit)){
+      message('The warm room visit could not be saved.');
+      return;
+    }
+    message('You use the staffed warm room at '+visit.label+'.');
+    canvas.focus({preventScroll:true});
+  };
   let hospitalControls=null;
   const gardenCourtControls=document.createElement('div');
   gardenCourtControls.className='world-context-actions';
@@ -5616,6 +5635,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
+    if(ordinaryVillageQualification)warmRoomControls.hidden=!stockSettlement?.readWarmRoom?.();
     if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     gardenCourtControls.hidden=nativeDimension||g2CreativeEnabled||!gardenCourtHealth?.observe();
@@ -7932,6 +7952,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinaryVillageAcceptance(){return Object.freeze({site:ordinaryVillageSite,name:canvas.dataset.ordinaryVillageName,
         phase:canvas.dataset.ordinaryVillagePhase,citizens:stockSettlement?.citizens.map(owner=>owner.id)??[],
         tradeAvailable:stockSettlement?.isTradeAvailable?.()??false});},
+      ordinaryVillageWorkday(occupation){
+        const citizen=stockSettlement?.citizens.find(owner=>owner.id.endsWith(':'+occupation));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
       observedWaterImmersion(){return waterImmersion(world,player);},

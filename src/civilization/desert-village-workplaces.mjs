@@ -90,10 +90,16 @@ export async function openDesertVillageWorkplaces(ports, { scope, placement, pla
       }
       return clear && revision() === before;
     }
+    const readPublic = () => publicCell && observeGroundedService({
+      getWorld, readPlayer, isCurrent, point: publicCell, floor: BLOCK.STONE,
+      source: { id: settlementLandmarkId(scope.site, key), label: building, canonicalId, sourceVersion },
+    })?.read();
     const citizen = await openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
       scopeToSite: true, registryGeneration: 'civ-desert-village-' + occupation, workplace: scope.site + ':' + key,
       biome: 'desert', appearance, displayName, participates: routeClear, trackCycles: occupation === 'barn-worker',
+      serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
+        (occupation !== 'barn-worker' || (citizen.readCompletedCycles() ?? 0) > 0),
       assignment: { id, occupation, home: route[0], station, placement: placementSha256 },
       shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
     });
@@ -104,8 +110,7 @@ export async function openDesertVillageWorkplaces(ports, { scope, placement, pla
           status.placementRevision !== citizen.placementRevision || status.intent !== intents.rest[publicShift] ||
           actor?.grounded !== true || Math.abs(actor.position[1] - publicStation[1]) > .025 ||
           Math.hypot(actor.position[0] - publicStation[0], actor.position[2] - publicStation[2]) > .18) return null;
-      return observeGroundedService({ getWorld, readPlayer, isCurrent, point: publicCell, floor: BLOCK.STONE,
-        source: { id: settlementLandmarkId(scope.site, key), label: building, canonicalId, sourceVersion } })?.read() ?? null;
+      return readPublic() ?? null;
     } : null;
     return { citizen, observe, occupation, canonicalId, sourceVersion };
   }));

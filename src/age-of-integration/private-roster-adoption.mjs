@@ -8,7 +8,7 @@ import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs'
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { gameplayTransition, openGameplayTransactions } from './gameplay-transactions.mjs';
 import { applyPrivateCommerceInventory, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe, privateInventoryItems,
-  readPrivateCommerceReservation, readPrivateInventory, replacePrivateInventory, replayPrivateCommerceInventory,
+  privateCommerceInventoryCapacity, readPrivateCommerceReservation, readPrivateInventory, replacePrivateInventory, replayPrivateCommerceInventory,
   replayPrivateCommercePending, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
@@ -45,9 +45,9 @@ function validSharedMerchantOffer(binding) {
   if (!binding || typeof binding.placementReference !== 'string' || !binding.terms) return false;
   const { terms } = binding;
   const { stockCapacity, stock, items, itemId, playerFunds, merchantFunds, productionFunding } = terms;
-  const slots = readPrivateInventory('{}', actorId).capacity;
-  if (!Object.hasOwn(slots, itemId) || ![stockCapacity, stock, items, playerFunds, merchantFunds].every(natural) ||
-      stockCapacity < 1 || stockCapacity > 999 || stock > stockCapacity || items > slots[itemId] ||
+  const itemCapacity = privateCommerceInventoryCapacity(readPrivateInventory('{}', actorId), itemId);
+  if (itemCapacity === undefined || ![stockCapacity, stock, items, playerFunds, merchantFunds].every(natural) ||
+      stockCapacity < 1 || stockCapacity > 999 || stock > stockCapacity || items > itemCapacity ||
       !/^[a-f0-9]{64}$/.test(terms.placementVersion ?? '') ||
       !['currencyRef', 'catalogRevision', 'valuationRevision', 'stockPolicyRevision'].every(key => validPolicyRef(terms[key])))
     return false;
@@ -221,7 +221,7 @@ function sharedCommerceFrame(scope, terms, account, inventory, request, accessib
     catalogRevision: terms.catalogRevision, valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision,
     mode: 'survival', active: true, authorized: accessible, inReach: accessible, aggregateRevision: request.expectedRevision,
     stockCapacity: terms.stockCapacity, balance: account.wallet, merchantFunds: account.funds,
-    inventoryQuantity: inventory.stock[terms.itemId] ?? 0, inventoryCapacity: inventory.capacity[terms.itemId],
+    inventoryQuantity: inventory.stock[terms.itemId] ?? 0, inventoryCapacity: privateCommerceInventoryCapacity(inventory, terms.itemId),
     quoteInput: merchantQuoteInput(terms, account, side, quantity) };
 }
 
@@ -463,7 +463,7 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merch
     isAvailable,
     craftRecipe: privateHandcraftRecipe(terms.productionFunding?.recipeId),
     currencyLabel: label,
-    readInventory: () => saved.ok && isCurrent() ? saved.inventory : undefined,
+    readInventory: () => saved.ok && isCurrent() ? saved.inventory ?? readPrivateInventory('{}', actorId) : undefined,
     /** The player's canonical shared purse, from the same aggregate that settles trades and payouts. */
     readWallet: () => saved.ok && isCurrent() ? (saved.merchantAccount ?? initialMerchantAccount(terms)).wallet : undefined,
     async refresh() {
