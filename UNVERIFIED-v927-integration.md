@@ -18,7 +18,7 @@ VEILREACH_ORIGIN=http://127.0.0.1:4180/ \
   node tests/veilreach-expansion-windcut-browser.mjs --frontier-spillway=eyewall-drain
 ```
 
-For the exact signed worker recovery, set `VEILREACH_PREVIOUS_ROOT` to the immutable v925 recovery root `d43dbd6817010cbd45892a5928a6d53d0d1efd26` and run `node tests/veilreach-home-screen-browser.mjs --upgrade-only --rotated-save --withhold-asset=src/veilreach-expansion/surveyed-source.mjs` with pinned Chromium and Playwright. The worker test preserves the exact v120 seed and v41 historical save.
+For the exact worker recovery, set `VEILREACH_PREVIOUS_ROOT` to the immutable v925 recovery root `d43dbd6817010cbd45892a5928a6d53d0d1efd26` and run `node tests/veilreach-home-screen-browser.mjs --upgrade-only --rotated-save --withhold-asset=src/veilreach-expansion/surveyed-source.mjs` with pinned Chromium and Playwright. The worker test preserves the exact v120 seed and v41 historical save.
 
 ```sh
 VEILREACH_ORIGIN=http://127.0.0.1:4180/ \
@@ -29,3 +29,5 @@ VEILREACH_ORIGIN=http://127.0.0.1:4180/ \
 ```
 
 The last command qualifies the continuous ordinary spawn-to-hub route in one offline save with no initial pose staging. It saves a report after the stock spawn prefix and after the final cold check. Verify completion from the final report and command exit. Physical iPhone and production acceptance remain pending.
+
+The exact combined v927 native replay now traverses all 1,109 original surface and underground positions continuously in both directions with the same mounted scenery, stock player controller and unchanged save. The native current stock spawn, surface join, First Descent location, lowest landing and hub each match the original owner. Reproduce the continuous native scope with `node tools/world-ascension/audit-rotated-underworld-descent.mjs FRESH_OUTPUT docs/developer-checkpoints/evidence/2026-12-13/v923-business-seed-181-native.json docs/developer-checkpoints/evidence/2026-12-13/v925-business-seed-181-spawn-native-fixture.json`. The full installed run retains its separate scope.
