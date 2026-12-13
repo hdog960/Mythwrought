@@ -334,6 +334,9 @@ function newWorldGeneratorFor(seed){
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
   const outerVerdant=regionalAetherwildsGateway('outer-verdant-gateway');
   if(frontier===null&&outerVerdant.seed===seed)return outerVerdant.generator;
+  const alternateVerdant=regionalAetherwildsGateway('alternate-verdant-gateway');
+  if(frontier===null&&alternateVerdant.seed===seed&&!launchOptions.has('aetherwilds-qualification'))
+    return alternateVerdant.generator;
   if(frontier===null&&seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&
      !launchOptions.has('aetherwilds-qualification'))return WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
   if(frontier===null&&reviewedBrassfanCatalog(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
