@@ -14,8 +14,8 @@ import { BLOCK, chunkCoord } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY, upperOccupancy } from '../src/world-height.mjs';
 import { WATER_CANDIDATE_ID, waterSurfaceHeight } from '../src/block-packs/pack-2/water.mjs';
 
-async function verifySpillway(generator, expected) {
-  const seed=27206, records=new Map();
+async function verifySpillway(generator, expected, seed=27206) {
+  const records=new Map();
   const rawStorage={get length(){return records.size;},key:index=>[...records.keys()][index]??null,
     getItem:key=>records.get(key)??null,
     setItem:(key,value)=>records.set(key,String(value)),removeItem:key=>records.delete(key)};
@@ -85,6 +85,17 @@ test('Cloudwell Rim Fall flows down original terrain, drains after a physical ed
     id:'veilreach:watercourse:cloudwell-rim',flow:'south',
     bed:[572,151,630],feed:[572,152,630],first:[572,152,631],last:[572,137,631],receiver:null,falling:16,
   });
+});
+
+test('the original Needlewalk and Cloudwell fall admit the next compatible survey on seed -1247', async () => {
+  const {base}=await verifySpillway(WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,{
+    id:'veilreach:watercourse:cloudwell-rim',flow:'south',
+    bed:[680,151,702],feed:[680,152,702],first:[680,152,703],last:[680,137,703],receiver:null,falling:16,
+  },-1247);
+  const {celestialFrontierGate:gate,celestialFrontierRavine:ravine,celestialFrontierNeedlewalk:needlewalk}=base;
+  assert.deepEqual([gate.x,gate.z,gate.launch],[506,496,8]);
+  assert.deepEqual([ravine.x,ravine.z,ravine.launches],[282,509,[7,7]]);
+  assert.deepEqual([needlewalk.x,needlewalk.z,needlewalk.floor],[453,496,144]);
 });
 
 async function verifyOriginalProfile(generator, predecessor, expected) {
