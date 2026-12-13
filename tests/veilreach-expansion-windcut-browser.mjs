@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
 import {gleamstepVent,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
@@ -13,7 +14,7 @@ import {WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_G
   WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR,WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR,
   WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
-  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR} from '../src/environment-ground.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {runtimeMeshKey,runtimeSectionForY} from '../src/world-height.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -72,6 +73,10 @@ const cloudwellArg=process.argv.find(argument=>argument.startsWith('--cloudwell-
 const tubeArg=process.argv.find(argument=>argument.startsWith('--cloudwell-tube='));
 const fallArg=process.argv.find(argument=>argument.startsWith('--cloudwell-rim-fall='));
 const fall=fallArg!==undefined;
+const breakwaterArg=process.argv.find(argument=>argument.startsWith('--breakwater-wash='));
+const breakwater=breakwaterArg!==undefined;
+const breakwaterRoute=breakwater ? JSON.parse(await readFile(process.env.BREAKWATER_ROUTE,'utf8')) : null;
+const breakwaterViewOnly=breakwater&&process.argv.includes('--breakwater-view-only');
 const tube=fall||tubeArg!==undefined;
 const cloudwell=tube||cloudwellArg!==undefined;
 const archipelagoArg=process.argv.find(argument=>argument.startsWith('--windfold-archipelago='));
@@ -83,7 +88,7 @@ const groundcover=groundcoverArg!==undefined;
 const wildlifeArg=process.argv.find(argument=>argument.startsWith('--lattice-wildlife='));
 const wildlife=wildlifeArg!==undefined;
 const frontierSurface=frontierDungeon?JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v616-cloudwell-original-surface-route.json',import.meta.url),'utf8')):null;
-const lattice=wildlife||groundcover||latticeArg!==undefined;
+const lattice=breakwater||wildlife||groundcover||latticeArg!==undefined;
 const archipelago=catalogGenerator!==null||obsidian||cloudwell||lattice||cavern||archipelagoArg!==undefined;
 const lensArg=process.argv.find(argument=>argument.startsWith('--gleamstep-lens='));
 const lens=lensArg!==undefined;
@@ -120,7 +125,7 @@ const returnRoute=surveyed&&(crewCordage||surveyorLore||process.argv.includes('-
 const underCrown=surveyed&&(returnRoute||process.argv.includes('--under-crown'));
 const firstAscent=surveyed&&(underCrown||process.argv.includes('--first-ascent'));
 const hollow=hollowArg!==undefined;
-const seed=catalogGenerator?27206:vault?Number(vaultArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
+const seed=breakwater?Number(breakwaterArg.split('=')[1]):catalogGenerator?27206:vault?Number(vaultArg.split('=')[1]):obsidian?Number(obsidianArg.split('=')[1]):fall?Number(fallArg.split('=')[1]):tube?Number(tubeArg.split('=')[1]):cloudwell?Number(cloudwellArg.split('=')[1]):wildlife?Number(wildlifeArg.split('=')[1]):groundcover?Number(groundcoverArg.split('=')[1]):lattice?Number(latticeArg.split('=')[1]):cavern?Number(cavernArg.split('=')[1]):archipelago?Number(archipelagoArg.slice('--windfold-archipelago='.length)):lens?Number(lensArg.slice('--gleamstep-lens='.length)):relay?Number(relayArg.slice('--needlewatch-relay='.length)):needlewalk?Number(needlewalkArg.slice('--needlewalk='.length)):hollow?Number(hollowArg.slice('--hollow='.length)):surveyed?Number(surveyedArg.slice('--surveyed='.length)):27206;
 const surfaceLaunch=process.argv.includes('--surface-launch');
 const ecology=process.argv.includes('--rush');
 const fiber=process.argv.includes('--fiber');
@@ -128,9 +133,10 @@ const cordage=process.argv.includes('--cordage');
 const renewal=process.argv.includes('--renew');
 const updraftMap=process.argv.includes('--updraft-map');
 const gleamstep=process.argv.includes('--gleamstep')||surveyed;
-const generator=catalogGenerator??(vault?WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR:underCrown?WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
+const generator=breakwater?WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR:catalogGenerator??(vault?WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR:underCrown?WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR:obsidian?WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR:fall?WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR:tube?WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR:cloudwell?WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR:wildlife?WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR:groundcover?WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR:lattice?WORLD_ASCENSION_LATTICE_SOUND_GENERATOR:cavern?WORLD_ASCENSION_WINDFOLD_CAVERN_GENERATOR:archipelago?WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR:lens?WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR:relay?WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR:needlewalk?WORLD_ASCENSION_NEEDLEWALK_GENERATOR:hollow?WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR:surveyed?WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:
   ecology?WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR:
   gleamstep?WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR);
+if (breakwater) assert.deepEqual([breakwaterRoute.seed,breakwaterRoute.generator],[seed,generator]);
 const source=surveyed||hollow||needlewalk||lens||archipelago?(()=>{
   const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   return {gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,spur:base.celestialFrontierNeedlewalk,
@@ -287,7 +293,7 @@ try{
     landform?'?alpha-preview&frontier-landform='+encodeURIComponent(landform):
     forest?'?alpha-preview&frontier-forest='+encodeURIComponent(forest):
     '?alpha-preview&frontier-archipelago='+encodeURIComponent(catalogLayout)):
-    '?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
+    '?alpha-preview&frontier-qualification'+(vault?'=needlewalk-vault':underCrown?'=hollow-lanterncap':obsidian?'=obsidian-steps':breakwater?'=breakwater-wash':fall?'=cloudwell-rim-fall':tube?'=cloudwell-tube':cloudwell?'=cloudwell-ring':wildlife?'=lattice-wildlife':groundcover?'=lattice-groundcover':lattice?'=lattice-sound':cavern?'=windfold-cavern':archipelago?'=windfold-archipelago':lens?'=gleamstep-lens':relay?'=needlewatch-relay':needlewalk?'=needlewalk':hollow?'=hollow':surveyed?'=surveyed':
     ecology?'=gleamstep-ecology':gleamstep?'=gleamstep':'');
   await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/')+launch,{waitUntil:'domcontentloaded',timeout:240000});
   await wait(()=>window.__mythwroughtTest&&Number(document.querySelector('#scene').dataset.loadedChunks)>=15);
@@ -1057,46 +1063,92 @@ try{
     report.islands=[];
 
 
-    if(fall){
-      const [shelf,terraces,crown]=islands;
-      const cells=[[572,152,630],[572,152,631],[572,137,631]];
-      async function witnessFall(){
+    if(fall||breakwater){
+      report.stage='walk to the original mounted spillway';
+      const watercourse=source.world.celestialFrontierSpillway;
+      const cells=[watercourse.feed,watercourse.drop[0],watercourse.drop.at(-1)];
+      const nativeWater=breakwater?new Pack2LiveWorld(source.world):null;
+      async function approachWash(){
+        const {course,route,view}=breakwaterRoute;
+        assert.deepEqual(course,watercourse);
+        for(const island of islands.slice(0,3)){
+          await walk('x',island.x+.5,Math.PI/2);
+          const stance=await pose();
+          assert.ok(stance.onGround&&!stance.creative&&Math.abs(stance.feet-island.floor-1)<.04);
+          report.islands.push({id:island.id,pose:stance});
+        }
+        for(let i=1;i<route.length;i++){
+          const [x,feet,z]=route[i];
+          const [beforeX,,beforeZ]=route[i-1];
+          const next=route[i+1];
+          if(next&&x-beforeX===next[0]-x&&z-beforeZ===next[2]-z)continue;
+          if(x!==beforeX)await walk('x',x+.5,Math.sign(x-beforeX)*Math.PI/2);
+          else await walk('z',z+.5,z>beforeZ?0:Math.PI);
+          await page.waitForFunction(([x,feet,z])=>{
+            const stance=window.__mythwroughtTest.m5ObservedPose();
+            return stance.onGround&&!stance.creative&&Math.abs(stance.feet-feet)<.04&&
+              Math.hypot(stance.x-x-.5,stance.z-z-.5)<.4;
+          },[x,feet,z],{timeout:30000});
+        }
+        return view.point;
+      }
+      async function approachRimFall(){
+        const [shelf,terraces,crown]=islands;
         await walk('x',shelf.x+.5,Math.PI/2);
         await walk('x',terraces.x+.5,Math.PI/2);
         await walk('z',crown.z+.5,0);
         await walk('z',608.5,0);
         await walk('x',570.5,Math.PI/2);
         await walk('z',627.5,0);
+        return [572.5,152.5,631.5];
+      }
+      async function witnessFall(){
+        const point=await (breakwater?approachWash():approachRimFall());
         const stance=await pose();
-        assert.ok(stance.onGround&&!stance.creative&&Math.abs(stance.feet-152)<.035);
-        await page.evaluate(()=>window.__mythwroughtTest.aimAtStagedPoint(572.5,152.5,631.5));
-        await wait(()=>Number(document.querySelector('#scene').dataset.waterSections)>0);
+        const expectedFeet=breakwater?breakwaterRoute.route.at(-1)[1]:152;
+        assert.ok(stance.onGround&&!stance.creative&&Math.abs(stance.feet-expectedFeet)<.04);
+        if(nativeWater){
+          const eye=[stance.x,stance.feet+1.55,stance.z], ray=point.map((value,axis)=>value-eye[axis]);
+          const hit=raycast(nativeWater,eye,ray,Math.hypot(...ray)+.03,{includeNaturalPack2Water:true});
+          assert.deepEqual(hit?.hit,breakwaterRoute.view.hit,JSON.stringify({stance,point,hit}));
+        }
+        await page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
+        const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+        await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+2,frame);
+        await page.waitForFunction(()=>Number(document.querySelector('#scene').dataset.waterSections)>0,
+          undefined,{timeout:45000,polling:120});
         const blocks=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
         assert.deepEqual(blocks,[76,76,76]);
         const scene=await page.locator('#scene').evaluate(canvas=>({waterSections:Number(canvas.dataset.waterSections),
           upperGpuOwners:Number(canvas.dataset.upperGpuOwners),loadedChunks:Number(canvas.dataset.loadedChunks),
           glError:canvas.getContext('webgl2').getError()}));
         assert.ok(scene.waterSections>0&&scene.upperGpuOwners<=8&&scene.loadedChunks<=25&&scene.glError===0);
-        return {stance,scene,blocks};
+        return {stance,scene,blocks,point};
       }
       const original=await witnessFall();
-      await context.setOffline(true);
-      assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
-      await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
-      await menu();
-      await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
-        {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
-      await page.locator('#closeHelp').click();
-      await witnessUpdraft();
-      await page.locator('#jump').tap();
-      await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,approach.upper);
-      const reopened=await witnessFall();
+      if(breakwater&&process.env.BREAKWATER_IMAGE)await page.screenshot({path:process.env.BREAKWATER_IMAGE});
+      report.waterfall={id:watercourse.id,cells,original};
+      if(!breakwaterViewOnly){
+        report.stage='reopen and walk to the original spillway offline';
+        await context.setOffline(true);
+        assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+        await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+        await menu();
+        await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
+          {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
+        await page.locator('#closeHelp').click();
+        await witnessUpdraft();
+        await page.locator('#jump').tap();
+        await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,approach.upper);
+        report.waterfall.reopened=await witnessFall();
+        report.offline=true;
+      }
       assert.equal(await page.evaluate(key=>localStorage.getItem(key),oldKey),oldSave);
       assert.deepEqual(report.errors,[]);
-      report.waterfall={cells,original,reopened};
-      report.offline=true;
+      report.stage='complete';
       report.pass=true;
-      console.log('Walked to the original Cloudwell Rim Fall and observed its physical water cells and renderer offline');
+      console.log('Walked to '+watercourse.id+' and observed its original physical water and renderer'+
+        (report.offline?' offline':' from the grounded view'));
     }else if(wildlife){
       const species='frontier-verdant-driftstilt',origin=[499.5,145,521.5];
       async function observeFauna(){

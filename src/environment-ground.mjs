@@ -92,6 +92,7 @@ export const WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR='mythwrought-world-ascensi
 export const WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR='mythwrought-world-ascension-v73';
 export const WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR='mythwrought-world-ascension-v75';
 export const WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR='mythwrought-world-ascension-v74';
+export const WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR='mythwrought-world-ascension-v97-breakwater-wash';
 export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR='mythwrought-world-ascension-v76';
 export const WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR='mythwrought-world-ascension-v79';
 export const WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR='mythwrought-world-ascension-v80';
@@ -132,6 +133,7 @@ export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_
   generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR||generator===WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR||
   generator===WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR||generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR||
   generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR||generator===WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR||
+  generator===WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR||
   generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR||generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR||
   generator===WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR||archipelagoForWorldGenerator(generator)!==null||archipelagoForestForGenerator(generator)!==null||landformForWorldGenerator(generator)!==null||structureForWorldGenerator(generator)!==null||frontierCavernForGenerator(generator)!==null||frontierDungeonForGenerator(generator)!==null||archipelagoBotanyForGenerator(generator)!==null;
 export const isGleamstepHarvestGenerator=generator=>generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||
