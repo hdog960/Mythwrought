@@ -37,6 +37,23 @@ Both Desert layouts fell below the CIV9 village target of eight to sixteen resid
 
 The capacity-aware follow-up kept seven buildings, six road links and eight verified original bedroom routes on both fresh Desert seeds. The required roles selected four distinct houses, the original farm barn, Redwash butcher, and either the original inn or bathhouse. The two native layout checks took 19,799 and 13,670 milliseconds. The full cohort took 60,156 milliseconds and read 25 original geometry payloads across 11 offered versions. The new live entry prepares the exact terrain and resident checks before acquiring the original exclusive placement and paving authority. [Population-qualified native layouts](../developer-checkpoints/evidence/2026-12-13/v939-business-civ-ordinary-desert-population-cohort.json.gz)
 
+## First production building admissions
+
+| Measure | Qualified |
+| --- | ---: |
+| Original building versions in the production catalog | 4 / 3,030 |
+| Ordinary villages | 0 / 50 |
+| Ordinary towns | 0 / 50 |
+| Ordinary cities | 0 / 50 |
+| Biome and class combinations | 0 / 15 |
+| Independent qualified world seeds | 0 / 10 |
+
+The four house admissions cover Marrowdune Split-Court House, Emberwell Long Court House, Micasill Step House and Saltbough West Hall House as small Desert village residences. The original versions retain their verified rotations and two original bedrooms apiece. Each admission links to an exact v48 structural and doorway record, its own installed entrance image, both fresh v120 placement and paving witnesses, and room-level evidence from the two fresh mounted layouts. The v55 stock resident replay registered the same eight original rooms and recovered the sampled workday offline. The portable packet retains all 3,030 catalog identities. It qualifies four versions and leaves the other candidates subject to the existing gates. Generating and reopening the packet took 17.6 seconds and authenticated four geometry payloads. [Per-version decisions and room evidence](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-production-housing-admissions.json) · [Pinned production packet](../../assets/civilization/ordinary-desert-production/catalog-pins.mjs) · [Reproduction](../../tools/civilization/pack-production-desert-homes.mjs)
+
+On seed 1467945716 the original Survival spawn connects to discovery range over 315 native positions. Another 155 positions reach the first verified generated cobble. A 74-position course reaches the original Redwash approach from that street, and eight positions reach Redwash's public counter through the original paired door leaves. The doorway needed the clear 0.25-block offset visible in mounted collision. Each leg passed in both directions. Keep the original terrain, paving and door geometry. The installed route started from the random New World control with the preview's six established preferred seeds already occupied. [Native route to discovery range](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-survival-approach.json.gz) · [Native street approach](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-street-approach.json.gz) · [Native Redwash exterior](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-redwash-exterior.json.gz) · [Native Redwash doorway](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-redwash-doorway.json)
+
+The Saltwind Courtyard Threshing Store uses its original cart reception, central portal and threshing pad. The Saffron Court Bathhouse uses its original changing room doorway and warm-stone hammam. The native worker reader proved both barn placements and the Bathhouse's public stance on the second layout. It refused altered source versions and left the stage bytes intact. The same canonical actor owner can attach the two assignments through valid placement and paving receipts. Barn output, live staffed bathing and the lodging alternative require separate gameplay evidence. [Exact native workplace routes](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-workplaces-native.json)
+
 ## Shared exception ledger
 
 | Source family | Receiving decision and next evidence |
