@@ -447,8 +447,7 @@ async function walkOriginalFirstHatch(){
   report.stage='complete';
 }
 
-async function solveOriginalWeightedPuzzle(){
-  const plan=JSON.parse(await readFile(puzzlePath,'utf8'));
+async function enterOriginalPuzzleDungeon(plan){
   assert.deepEqual([plan.seed,plan.generator],[seed,generator]);
   const approach=JSON.parse(await readFile(new URL(
     '../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json',import.meta.url),'utf8'));
@@ -458,11 +457,9 @@ async function solveOriginalWeightedPuzzle(){
   const incoming=approach.route.slice(socketIndex-1);
   const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
   const original=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
-  report.stage='enter the original v48 dungeon and walk to the weighted-pedestal room';
+  report.stage='enter the original v48 dungeon through its connector';
   await place(incoming[0]);
   const hub=await walkLandingCourse({...approach,route:incoming});
-  const [leg]=plan.prelude;
-  const walked=await walkGroundedCourse(leg.route,{boundedLegs:true});
   const current=async predicate=>{
     const end=Date.now()+30000;
     while(Date.now()<end){
@@ -473,12 +470,95 @@ async function solveOriginalWeightedPuzzle(){
     }
     assert.fail('Missing original puzzle state');
   };
+  return {hub:{connectorStart:incoming[0],entrance:plan.dungeon.entrance,visited:hub.visited},terrainKey,original,current};
+}
+
+async function solveOriginalStations(plan){
+  const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
+  const cases=report.stations={hub,puzzles:[]};
+  const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
+  let latest=await current(record=>record.revision===2);
+  const seen=new Set(['r0.0','r0.1']);
+  for(const {spec,course,visits,sequence,progress,receipts} of plan.stations){
+    const result={spec:spec.id,kind:spec.kind,approach:[],clues:[],receipts:[],return:[]};
+    cases.puzzles.push(result);
+    for(const {from,to,edge,route} of course){
+      report.stage='walk the original '+edge+' passage to '+to;
+      result.approach.push({edge,walked:await walkGroundedCourse(route,{boundedLegs:true})});
+      assert.equal(seen.has(to),false);
+      const observed=await current(record=>record.receipts.at(-1)?.request.attemptId===to);
+      assert.equal(observed.record.revision,latest.record.revision+1);
+      assert.deepEqual(observed.record.receipts.slice(0,-1),latest.record.receipts);
+      const outcome=JSON.parse(observed.record.receipts.at(-1).outcome);
+      assert.deepEqual([outcome.fromRoom,outcome.edgeId],[from,edge]);
+      latest=observed;
+      seen.add(to);
+    }
+    for(const {station,route,clue} of visits){
+      report.stage='read the original '+spec.kind+' clue '+station.id;
+      await walkGroundedCourse(route);
+      const label=clue.title+' · '+clue.clue;
+      await use.waitFor({state:'visible'});
+      await page.getByText(label,{exact:true}).waitFor({state:'visible'});
+      result.clues.push({station:station.id,label});
+      await walkGroundedCourse(route.toReversed());
+    }
+    await use.waitFor({state:'hidden'});
+    assert.equal(await read(dungeonGeneration),latest.bytes);
+    let atStation;
+    for(const [step,index] of sequence.entries()){
+      const {station,route}=visits[index];
+      report.stage='use the original '+spec.kind+' station '+station.id;
+      if(atStation!==index){
+        if(atStation!==undefined)await walkGroundedCourse(visits[atStation].route.toReversed());
+        await walkGroundedCourse(route);
+        atStation=index;
+      }
+      await use.tap();
+      const native=receipts[step];
+      const next=await current(record=>record.receipts.at(-1)?.request.attemptId===native.request.attemptId);
+      assert.equal(next.record.revision,latest.record.revision+1);
+      assert.deepEqual(next.record.receipts.slice(0,-1),latest.record.receipts);
+      const receipt=next.record.receipts.at(-1),outcome=JSON.parse(receipt.outcome);
+      const expected=JSON.parse(native.outcome);
+      if(expected.receipt)expected.receipt.receiptId='gi2:'+receipt.revision;
+      assert.equal(receipt.request.source,native.request.source);
+      assert.deepEqual(outcome,expected);
+      result.receipts.push(receipt);
+      latest=next;
+    }
+    await use.waitFor({state:'hidden'});
+    assert.deepEqual(JSON.parse(latest.record.state).puzzleProgress.find(row=>row.id===spec.id),progress[0]);
+    await walkGroundedCourse(visits[atStation].route.toReversed());
+    for(const {edge,route} of course.toReversed()){
+      report.stage='return to the hub through original passage '+edge;
+      result.return.push({edge,walked:await walkGroundedCourse(route.toReversed(),{boundedLegs:true})});
+    }
+    assert.equal(await read(dungeonGeneration),latest.bytes);
+  }
+  report.stage='cold recover both original v48 station puzzles';
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await active();
+  assert.equal(await read(dungeonGeneration),latest.bytes);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),original);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  assert.deepEqual(report.errors,[]);
+  Object.assign(cases,{revision:latest.record.revision,exactOfflineReceipts:true,exactTerrainAndPriorSave:true});
+  report.stage='complete';
+}
+
+async function solveOriginalWeightedPuzzle(plan){
+  const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
+  report.stage='walk to the original weighted-pedestal room';
+  const [leg]=plan.prelude;
+  const walked=await walkGroundedCourse(leg.route,{boundedLegs:true});
   const {center,visits,spec}=plan.puzzle;
   const discovered=await current(record=>record.receipts.at(-1)?.request.attemptId===spec.roomId);
   const entryReceipt=JSON.parse(discovered.record.receipts.at(-1).outcome);
   assert.deepEqual([entryReceipt.fromRoom,entryReceipt.edgeId],[leg.from,leg.edge]);
   const clueRows=[];
-  report.puzzle={hub:{connectorStart:incoming[0],entrance:plan.dungeon.entrance,visited:hub.visited},
+  report.puzzle={hub,
     walked,entryReceipt,clueRows,weights:[]};
   for(const {station,clue,readClue} of visits){
     report.stage='read the original pedestal clue '+station.id;
@@ -659,7 +739,11 @@ try {
   });
   if(approachPath)await walkOriginalSurfaceApproach();
   else if(deeperPath)await walkOriginalFirstHatch();
-  else if(puzzlePath)await solveOriginalWeightedPuzzle();
+  else if(puzzlePath){
+    const plan=JSON.parse(await readFile(puzzlePath,'utf8'));
+    if(plan.stations)await solveOriginalStations(plan);
+    else await solveOriginalWeightedPuzzle(plan);
+  }
   else await runUnderworldPassage();
 } catch(error) {
   report.failure=String(error);
