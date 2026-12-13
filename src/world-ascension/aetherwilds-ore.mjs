@@ -79,29 +79,50 @@ export function createPrivateAetherwildsOre({ site, actorId, observeOre, readDur
     actorId, source: type, expectedRevision: snapshot.revision, attemptId: String(snapshot.revision + 1),
     sourceRevision: revision, evidence: JSON.stringify(pending),
   });
+  async function commitOre(owner, type, propose) {
+    const attempts = 8;
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      const snapshot = await owner.read();
+      if (!snapshot.ok) return snapshot;
+      const state = JSON.parse(snapshot.state);
+      const proposal = propose(state);
+      if (!proposal.pending) return proposal;
+      // The health owner reserves two consecutive revisions for its action
+      // and clearance. Re-read both terrain and journal after it finishes.
+      if (!state.healthPending) {
+        const result = await owner.commit(request(snapshot, type, proposal.pending, proposal.revision));
+        if (result.reason !== 'stale-revision') return result;
+      }
+      if (attempt + 1 < attempts) await new Promise(resolve => setTimeout(resolve, 25));
+    }
+    return { ok: false, reason: 'ore-transaction-busy' };
+  }
   async function recover(owner) {
-    const snapshot = await owner.read();
-    if (!snapshot.ok) return snapshot.reason === 'missing-profile' ? { ok: true } : snapshot;
-    const pending = JSON.parse(snapshot.state).ore?.pending;
-    if (!pending) return { ok: true };
-    const saved = readSaved(pending);
-    if (!saved) return { ok: false, reason: 'ore-save-needs-recovery' };
-    return owner.commit(request(snapshot, source.recover, pending,
-      'world:' + (saved === 'mined' ? pending.after : pending.before)));
+    const result = await commitOre(owner, source.recover, state => {
+      const pending = state.ore?.pending;
+      if (!pending) return { ok: true };
+      const saved = readSaved(pending);
+      if (!saved) return { ok: false, reason: 'ore-save-needs-recovery' };
+      return { pending, revision: 'world:' + (saved === 'mined' ? pending.after : pending.before) };
+    });
+    if (result.reason === 'ore-transaction-busy') return { ok: false, reason: 'ore-save-needs-recovery' };
+    return result.reason === 'missing-profile' ? { ok: true } : result;
   }
   async function harvest(owner, cell, mine) {
     const inProgress = await recover(owner);
     if (!inProgress.ok) return inProgress;
-    const snapshot = await owner.read();
-    if (!snapshot.ok) return snapshot;
-    const pending = expected(cell);
-    if (!pending) return { ok: false, reason: 'ore-unavailable' };
-    const reserved = await owner.commit(request(snapshot, source.reserve, pending, 'terrain:' + pending.terrain));
+    const reserved = await commitOre(owner, source.reserve, state => {
+      if (state.ore?.pending) return { ok: false, reason: 'ore-save-needs-recovery' };
+      const pending = expected(cell);
+      return pending ? { pending, revision: 'terrain:' + pending.terrain } : { ok: false, reason: 'ore-unavailable' };
+    });
     if (!reserved.ok) return reserved;
+    const pending = JSON.parse(reserved.receipt.request.evidence);
     // The original action may become unavailable while the reservation is
     // committed. Only its exact durable voxel edit can settle the reward.
-    if (JSON.stringify(expected(cell)) === JSON.stringify(pending)) mine();
-    return recover(owner);
+    if (!reserved.replayed && JSON.stringify(expected(cell)) === JSON.stringify(pending)) mine();
+    const settled = await recover(owner);
+    return settled.ok ? settled : { ok: false, reason: 'ore-save-needs-recovery' };
   }
   return Object.freeze({
     oreCounts(mined) {
