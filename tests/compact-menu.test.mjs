@@ -41,10 +41,10 @@ test('release ID matches HTML, updater and existing worker cache',()=>{
   assert.ok(worker.includes("CACHE_NAME=CACHE_PREFIX+'"+release+"'"));
 });
 function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK=true,readOnly=false,allClaimed=false,unsafe=[]}={}){
-  const begin=src.indexOf('  async function createLatestMenuWorld(next){');
+  const begin=src.indexOf('  async function createLatestMenuWorld(');
   const end=src.indexOf("  document.getElementById('switchWorld').onclick=",begin);
   assert.ok(begin>=0&&end>begin);
-  const calls=[],seedMessage={textContent:''},newWorld={},createEnchantedButton={},seedInput={value:'179'};
+  const calls=[],surveyed=[],admissions=new Map(),seedMessage={textContent:''},newWorld={},createEnchantedButton={},seedInput={value:'179'};
   const world={seed:179},rawStorage={};
   const ordinaryAlphaAdmission={allowRotatedStairFallback:false,allowSurveyedFrontierFallback:false};
   const scoped=new Map();
@@ -65,10 +65,14 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
     save:()=>{calls.push(['save-old']);return saveOK},
     isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),
-    canAdmitCombinedRandomSeed(n,plannedGenerator,options){
+    surveyCombinedRandomSeed(n,plannedGenerator,options){
       assert.equal(plannedGenerator,generator);
       assert.deepEqual(options,ordinaryAlphaAdmission);
-      return !unsafe.includes(n);
+      surveyed.push(n);
+      if(unsafe.includes(n))return null;
+      const admission=Object.freeze({seed:n,generator:plannedGenerator});
+      admissions.set(n,admission);
+      return admission;
     },
     isGeneratedDungeonGenerator,
     async loadModule(path){
@@ -78,7 +82,8 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
         assert.equal(opts.storage,rawStorage);
         assert.equal(opts.allowRotatedStairFallback,false);
         assert.equal(opts.allowSurveyedFrontierFallback,false);
-        return {world:{seed:Number(seed)}};
+        assert.equal(opts.admission,admissions.get(Number(seed)));
+        return {world:{seed:Number(seed)},base:{generationProfile:{generator}}};
       }};
     },
     mountainV8Storage:raw=>{assert.equal(raw,rawStorage);return storage;},
@@ -89,6 +94,12 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
       calls.push(['save-new']);
       return {ok:writeOK,reason:'fixture write refused'};
     },
+    enableOrdinarySettlementSlot:(scope,seed,profile)=>{
+      assert.equal(scope,storage);
+      assert.equal(seed,7654321);
+      assert.equal(profile,generator);
+      calls.push(['enable-civilization']);
+    },
     setMountainV8Active:(raw,active)=>{
       assert.equal(raw,rawStorage);
       assert.equal(active,true);
@@ -97,12 +108,12 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     location:{reload:()=>calls.push(['reload'])}
   };
   Function(...Object.keys(bindings),chooseSeed+source)(...Object.values(bindings));
-  return {click:()=>newWorld.onclick(),calls,seedMessage};
+  return {click:()=>newWorld.onclick(),calls,seedMessage,surveyed};
 }
 test('NEW WORLD skips current and claimed seeds then uses verified combined world admission',async()=>{
   const f=fixture();await f.click();
   assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,generator]);
-  assert.deepEqual(f.calls.map(x=>x[0]),['confirm','save-old','admit','save-new','select','activate','reload']);
+  assert.deepEqual(f.calls.map(x=>x[0]),['confirm','save-old','admit','save-new','enable-civilization','select','activate','reload']);
 });
 test('cancel NEW WORLD before creating or saving any new seed',async()=>{
   const f=fixture({cancel:true});await f.click();
@@ -123,7 +134,8 @@ test('bounded random search never creates claimed seed',async()=>{
 });
 
 test('random NEW WORLD skips cave-refused seeds before any confirmation or write',async()=>{
-  const f=fixture({candidates:[1606283545,7654321],unsafe:[1606283545]});await f.click();
+  const f=fixture({candidates:[1606283545,1606283545,7654321],unsafe:[1606283545]});await f.click();
+  assert.deepEqual(f.surveyed,[1606283545,7654321]);
   assert.equal(f.calls.filter(x=>x[0]==='confirm').length,1);
   assert.match(f.calls[0][1],/7654321/);
   assert.deepEqual(f.calls.find(x=>x[0]==='admit'),['admit','7654321',true,generator]);

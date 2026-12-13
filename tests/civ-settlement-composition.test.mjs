@@ -6,7 +6,7 @@ import { commitExploredSettlement } from '../src/civilization/ordinary-settlemen
 import { describeOrdinarySettlementLocation, enableOrdinarySettlementSlot, readOrdinarySettlementIndex,
   storeOrdinarySettlementLocation } from '../src/civilization/ordinary-settlement-index.mjs';
 import { villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
-import { openSettlementCatalogOffer } from '../src/civilization/settlement-catalog-offer.mjs';
+import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer } from '../src/civilization/settlement-catalog-offer.mjs';
 
 const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
 const sourceVersion = 'd'.repeat(64);
@@ -73,6 +73,20 @@ test('ordinary composition reserves original beds while preserving required work
   const underCapacity = openSettlementCatalogOffer({ ...host, residentCapacity: () => 1 });
   assert.deepEqual(underCapacity, { ok: false, state: 'insufficient-settlement-housing', beds: 4,
     minimumResidents: 8, selectedCount: 7 });
+});
+
+test('catalog preflight reports which original village counts have enough functions and beds', () => {
+  const catalog = catalogFor(['house', 'house', 'house', 'house', 'farm-barn', 'butcher', 'bathhouse']);
+  const report = inspectSettlementCatalogCapacity({ catalog, biome: site.biome, classification: site.classification,
+    residentCapacity: () => 2 });
+  assert.equal(report.qualifiedVersions, 7);
+  assert.deepEqual(report.missingRoles, []);
+  assert.equal(report.minimumResidents, 8);
+  assert.deepEqual(report.byCount, [
+    { count: 6, possibleBeds: 6, state: 'insufficient-settlement-housing' },
+    { count: 7, possibleBeds: 8, state: 'ready-for-terrain-survey' },
+    { count: 8, possibleBeds: 8, state: 'insufficient-eligible-buildings' },
+  ]);
 });
 
 test('a crowded role keeps a place for another building category within the same probe limit', () => {

@@ -116,6 +116,7 @@ export const isEnvironmentGenerator=generator=>originalEnvironmentGenerator(gene
 // Reuse only the successful survey of the same immutable native entrance.
 // A detached load reconstructs it normally. Authored terrain is surveyed independently.
 const generatedDungeonSites = new WeakMap();
+const admittedRandomWorlds = new WeakMap();
 // World creation uses the native entrance planner. Unknown failures are not
 // retryable and the admission check does not write to storage.
 class IncompleteUnderworldRouteError extends Error {
@@ -135,7 +136,14 @@ export function isGeneratedDungeonAdmissionRefusal(error){
 }
 export function openAdmittedFourRegionWorld(seed,generator,{
   allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,
-}={}){
+}={},admission){
+  const prepared=admittedRandomWorlds.get(admission);
+  if(prepared&&admission.seed===seed&&admission.generator===generator&&
+     prepared.allowRotatedStairFallback===allowRotatedStairFallback&&
+     prepared.allowSurveyedFrontierFallback===allowSurveyedFrontierFallback){
+    admittedRandomWorlds.delete(admission);
+    return prepared.world;
+  }
   try{
     return new FourRegionWorld(seed,fourRegionProfile(seed,generator));
   }catch(error){
@@ -150,17 +158,32 @@ export function openAdmittedFourRegionWorld(seed,generator,{
     return new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR));
   }
 }
-export function canAdmitCombinedRandomSeed(seed,generator,options){
+function inspectCombinedRandomSeed(seed,generator,options){
   try{
-    if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return false;
+    if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return null;
     combinedEnvironmentCaves(seed);
-    if(isFullUnderworldGenerator(generator))openAdmittedFourRegionWorld(seed,generator,options);
-    return true;
+    return {world:isFullUnderworldGenerator(generator)?openAdmittedFourRegionWorld(seed,generator,options):null};
   }
   catch(error){
-    if(isCombinedSeedAdmissionRefusal(error))return false;
+    if(isCombinedSeedAdmissionRefusal(error))return null;
     throw error;
   }
+}
+
+export function canAdmitCombinedRandomSeed(seed,generator,options){
+  return Boolean(inspectCombinedRandomSeed(seed,generator,options));
+}
+
+/** Retain the exact generated candidate through the existing New World confirmation. */
+export function surveyCombinedRandomSeed(seed,generator,options={}){
+  const result=inspectCombinedRandomSeed(seed,generator,options);
+  if(!result)return null;
+  const admission=Object.freeze({seed,generator});
+  if(result.world){
+    const {allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false}=options;
+    admittedRandomWorlds.set(admission,{world:result.world,allowRotatedStairFallback,allowSurveyedFrontierFallback});
+  }
+  return admission;
 }
 
 export function isCombinedSeedAdmissionRefusal(error){

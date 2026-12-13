@@ -74,7 +74,7 @@ import {PACK2_LIVE_IDS,PACK2_LIVE_NAMES,isPack2LiveId,pack2IsHinged,
 import {recordWorldEditFeedback,sampleWorldEditFeedback} from './edit-feedback.mjs';
 import {naturalCaveCorridor,updateCaveDiscovery} from './exploration-cues.mjs';
 import {authoredTerrainSlotKey,authoredTerrainSlotRecord,loadWorldSafe,saveWorldSafe,importWorldData,saveFingerprint,MAX_IMPORT_BYTES} from './persistence.mjs';
-import {FourRegionWorld,M2_FOUR_REGION_GENERATOR,M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,isEnvironmentGenerator,canAdmitCombinedRandomSeed} from './manual-biomes/profile-world.mjs';
+import {FourRegionWorld,M2_FOUR_REGION_GENERATOR,M5_EXPERIMENTAL_GENERATOR,M6_BALANCED_GENERATOR,M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,M8_MOUNTAIN_GENERATOR,isEnvironmentGenerator,canAdmitCombinedRandomSeed,surveyCombinedRandomSeed} from './manual-biomes/profile-world.mjs';
 import {ensureM5OfflineCache} from './manual-biomes/m5-offline-registration.mjs';
 import {isUnclaimedWorldSeed,loadFourRegionWorld,readFourRegionProfile} from './manual-biomes/profile-storage.mjs';
 import {M2_WORLD_MODE,planM2WorldChoice,openM2World,saveM2World,
@@ -231,47 +231,50 @@ async function unusedCombinedSeed(storage,currentSeed){
   if(alphaPreview){
     if(alphaFrontierExpedition&&available(FRONTIER_EXPEDITION_SEED)&&
        canAdmitCombinedRandomSeed(FRONTIER_EXPEDITION_SEED,alphaFrontierExpedition))
-      return FRONTIER_EXPEDITION_SEED;
+      return {seed:FRONTIER_EXPEDITION_SEED};
     if(alphaFrontierFauna&&available(FRONTIER_FAUNA_SEED)&&canAdmitCombinedRandomSeed(FRONTIER_FAUNA_SEED,alphaFrontierFauna))
-      return FRONTIER_FAUNA_SEED;
+      return {seed:FRONTIER_FAUNA_SEED};
     if(alphaFrontierScenario&&available(FRONTIER_SCENARIO_SEED)&&
        canAdmitCombinedRandomSeed(FRONTIER_SCENARIO_SEED,alphaFrontierScenario))
-      return FRONTIER_SCENARIO_SEED;
+      return {seed:FRONTIER_SCENARIO_SEED};
     if(alphaFrontierEncounter&&available(FRONTIER_ENCOUNTER_SEED)&&
        canAdmitCombinedRandomSeed(FRONTIER_ENCOUNTER_SEED,alphaFrontierEncounter))
-      return FRONTIER_ENCOUNTER_SEED;
+      return {seed:FRONTIER_ENCOUNTER_SEED};
     if(alphaVerdantGateway&&available(alphaVerdantGateway.seed)&&
        canAdmitCombinedRandomSeed(alphaVerdantGateway.seed,alphaVerdantGateway.generator))
-      return alphaVerdantGateway.seed;
+      return {seed:alphaVerdantGateway.seed};
     if(alphaReviewedEasternTown&&available(alphaReviewedWesternTownSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedWesternTownSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
-      return alphaReviewedWesternTownSeed;
+      return {seed:alphaReviewedWesternTownSeed};
     if((alphaReviewedTemperateTown||alphaReviewedProceduralSnow)&&available(alphaReviewedGleamstepSnowSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
-      return alphaReviewedGleamstepSnowSeed;
+      return {seed:alphaReviewedGleamstepSnowSeed};
     if(alphaReviewedAlternateSnow&&available(alphaReviewedAlternateSnowSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedAlternateSnowSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
-      return alphaReviewedAlternateSnowSeed;
+      return {seed:alphaReviewedAlternateSnowSeed};
     if(alphaReviewedStonebridle&&available(alphaReviewedStonebridle.seed)&&
        canAdmitCombinedRandomSeed(alphaReviewedStonebridle.seed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
-      return alphaReviewedStonebridle.seed;
+      return {seed:alphaReviewedStonebridle.seed};
     if(alphaReviewedGleamstepVillage&&available(alphaReviewedGleamstepVillageSeed)&&
        canAdmitCombinedRandomSeed(alphaReviewedGleamstepVillageSeed,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR))
-      return alphaReviewedGleamstepVillageSeed;
+      return {seed:alphaReviewedGleamstepVillageSeed};
     const signedSeed=alphaSignedSeeds.find(seed=>available(seed)&&canAdmitCombinedRandomSeed(seed));
-    if(signedSeed!==undefined)return signedSeed;
+    if(signedSeed!==undefined)return {seed:signedSeed};
     if(available(alphaReviewedVillageSeed)&&canAdmitCombinedRandomSeed(alphaReviewedVillageSeed,
-      newWorldGeneratorFor(alphaReviewedVillageSeed)))return alphaReviewedVillageSeed;
+      newWorldGeneratorFor(alphaReviewedVillageSeed)))return {seed:alphaReviewedVillageSeed};
     if(available(GENERATED_AETHERWILDS_GATEWAY_SEED)&&canAdmitCombinedRandomSeed(GENERATED_AETHERWILDS_GATEWAY_SEED,
-      newWorldGeneratorFor(GENERATED_AETHERWILDS_GATEWAY_SEED)))return GENERATED_AETHERWILDS_GATEWAY_SEED;
+      newWorldGeneratorFor(GENERATED_AETHERWILDS_GATEWAY_SEED)))return {seed:GENERATED_AETHERWILDS_GATEWAY_SEED};
   }
+  const sampled=new Set();
   for(let attempt=0;attempt<32;attempt++){
     const seed=crypto.getRandomValues(new Int32Array(1))[0];
-    if(!available(seed))continue;
+    if(sampled.has(seed)||!available(seed))continue;
+    sampled.add(seed);
     const generator=newWorldGeneratorFor(seed);
     if(isGeneratedDungeonGenerator(generator))
       await new Promise(resolve=>setTimeout(resolve,0));
-    if(canAdmitCombinedRandomSeed(seed,generator,ordinaryAlphaAdmission))return seed;
+    const admission=surveyCombinedRandomSeed(seed,generator,ordinaryAlphaAdmission);
+    if(admission)return {seed,admission};
   }
   return null;
 }
@@ -543,8 +546,10 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
       ]);
       const initialized=await initializeFirstMountainV8World({generator:newWorldGeneratorFor,chooseSeed:unusedCombinedSeed,
         ...ordinaryAlphaAdmission,
-        beforeSelection:settlements?(storage,seed,generator)=>
-          settlements.reserveNewReviewedSettlement(storage,seed,generator,undefined,requestedSettlementReview(seed)):undefined,storage:raw});
+        beforeSelection(storage,seed,generator){
+          enableOrdinarySettlementSlot(storage,seed,generator);
+          settlements?.reserveNewReviewedSettlement(storage,seed,generator,undefined,requestedSettlementReview(seed));
+        },storage:raw});
       if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
     }
     const awaitingActivation=()=>raw.getItem(V8_ACTIVE_KEY)!=='1'&&
@@ -1169,7 +1174,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         },
         async loadProtectedCitizens(storage,isHeld){
           const lease=villagePlayLease;
-          if(!lease?.isCurrent()||!ownerWorld.pack5Layer)return civCitizens;
+          if(!lease?.isCurrent())return civCitizens;
           const generator=ownerWorld.base?.generationProfile?.generator;
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
@@ -1178,7 +1183,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
           const index=readOrdinarySettlementIndex(storage,ownerWorld.seed,generator);
           enabled=Boolean(index);
-          if(index?.sites.length){
+          if(index?.sites.length&&!ownerWorld.pack5Layer&&current())
+            await ensurePack5Loaded().catch(()=>false);
+          if(index?.sites.length&&ownerWorld.pack5Layer&&current()){
             const {openOrdinaryDesertVillage}=await import('./civilization/ordinary-desert-village.mjs');
             ordinary=(await Promise.all(index.sites.map(async location=>{
               if(!await verifyOrdinarySettlementLocation(rawDatabase,location,current))return null;
@@ -1187,6 +1194,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             }))).filter(Boolean);
           }
           const citizens=[...civCitizens,...ordinary.flatMap(({owner})=>owner.citizens)];
+          if(!ownerWorld.pack5Layer)return citizens;
           if(isGeneratedDungeonGenerator(generator)){
             const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
             settlement=await openCombinedGeneratedVillageCitizens(ports).catch(()=>null);
@@ -1303,6 +1311,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       for(const citizen of civCitizens)scopedModels.set(citizen.species.id,citizen.mesh);
       for(const citizen of stockDesertCity?.citizens??[])scopedModels.set(citizen.species.id,citizen.mesh);
       for(const {species,mesh} of stockSettlement?.citizens??[])scopedModels.set(species.id,mesh);
+      for(const owner of ordinaryStock)
+        for(const {species,mesh} of owner.citizens)scopedModels.set(species.id,mesh);
       mobRenderer=createLiveMobRenderer(gl,scopedModels);
       mobRuntimeError=null;
     }
@@ -3342,9 +3352,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       keys.clear();cancelAllPointers();
       lease.close();
       try{
-        let failure;
+        let result,failure;
         try{
-          await generation.commitExploredSettlement(ready,{locks:navigator.locks,verifyWriteAuthority:matches,
+          result=await generation.commitExploredSettlement(ready,{locks:navigator.locks,verifyWriteAuthority:matches,
             async beforePlacement(){
               const {inspectCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
               const status=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:scope,isCurrent:matches});
@@ -3359,6 +3369,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const previous=()=>world===active&&villagePlayLease===nextLease&&nextLease.isCurrent();
         if(!await verifyOrdinarySettlementLocation(rawDatabase,location,previous)){
           if(failure)throw failure;
+          if(loopback)canvas.dataset.ordinaryVillagePhase=result?.state??'placement-not-verified';
           ordinaryProbe=performance.now()+3000;
           return;
         }
@@ -7575,7 +7586,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         seedMessage.textContent='Return to the ordinary world before using this generator.';},true);
     }
   }
-  async function createLatestMenuWorld(next){
+  async function createLatestMenuWorld(next,admission){
     requireWorldTransfer();
     if(next===world.seed)throw Error('Choose a different unused seed for a new world');
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
@@ -7588,7 +7599,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
     const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage,
-      ...ordinaryAlphaAdmission});
+      ...ordinaryAlphaAdmission,admission});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
@@ -7610,9 +7621,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       requireWorldTransfer();
       if(alphaPreview)seedMessage.textContent='Checking the new world site…';
-      const next=await unusedCombinedSeed(rawStorage,world.seed);
-      if(next===null)throw Error('Could not find a safe unused seed. Try again.');
-      if(!await createLatestMenuWorld(next)&&alphaPreview)seedMessage.textContent='';
+      const choice=await unusedCombinedSeed(rawStorage,world.seed);
+      if(!choice)throw Error('Could not find a safe unused seed. Try again.');
+      if(!await createLatestMenuWorld(choice.seed,choice.admission)&&alphaPreview)seedMessage.textContent='';
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
     finally{button.disabled=false;}
   };
@@ -7948,6 +7959,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           phase:location?(ordinaryLastPlacement===location.scope.site?'placed':'reopened'):undefined,
           citizens:ordinaryStock.flatMap(owner=>owner.citizens.map(citizen=>citizen.id)),
           tradeAvailable:ordinaryStock.some(owner=>owner.isTradeAvailable())});
+      },
+      ordinarySettlementStatus(){
+        return Object.freeze({enabled:ordinaryEnabled&&ordinaryWorld===world,pack5Ready:Boolean(world.pack5Layer),
+          saveLease:villagePlayLease?.isCurrent()===true,surveying:Boolean(ordinarySurvey),
+          phase:canvas.dataset.ordinaryVillagePhase});
       },
       ordinaryVillageWorkday(occupation){
         const citizen=ordinaryStock.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));

@@ -49,6 +49,45 @@ export function representedSettlementFunctions(classification, categories) {
   return Object.keys(functions).filter(role => functions[role].some(category => present.has(category)));
 }
 
+function catalogEntries(catalog, biome, classification, policy) {
+  return catalog.query({ biome, settlement: classification }).filter(entry =>
+    catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
+    policy.weights[sizes.indexOf(entry.size)] > 0 && sourceVersion.test(entry.sourceVersion ?? '') &&
+    entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion);
+}
+
+function uniqueBuildingCapacity(entries) {
+  return entries.filter(entry => entry.category === 'house').length +
+    new Set(entries.filter(entry => entry.category !== 'house').map(entry => entry.category)).size;
+}
+
+/** Screen every seeded class size using verified metadata before loading geometry or surveying terrain. */
+export function inspectSettlementCatalogCapacity({ catalog, biome, classification, residentCapacity }) {
+  const policy = Object.hasOwn(policies, classification) ? policies[classification] : null;
+  if (!policy || typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' || typeof residentCapacity !== 'function')
+    throw new TypeError('Expected a production catalog, biome and settlement class');
+  const entries = catalogEntries(catalog, biome, classification, policy);
+  const capacity = uniqueBuildingCapacity(entries);
+  const present = new Set(representedSettlementFunctions(classification, entries.map(entry => entry.category)));
+  const roles = Object.keys(requiredFunctions[classification]);
+  const missingRoles = roles.filter(role => !present.has(role));
+  const workingSlots = roles.filter(role => role !== 'housing').length;
+  const beds = entries.filter(entry => entry.category === 'house').map(entry => residentCapacity(entry) ?? 0);
+  if (beds.some(count => !Number.isSafeInteger(count) || count < 0 || count > 64))
+    throw new Error('The production catalog has invalid resident capacity');
+  beds.sort((first, second) => second - first);
+  const byCount = Array.from({ length: policy.max - policy.min + 1 }, (_, offset) => {
+    const count = policy.min + offset;
+    const possibleBeds = beds.slice(0, Math.max(0, count - workingSlots)).reduce((total, next) => total + next, 0);
+    const state = missingRoles.length ? 'insufficient-settlement-functions' :
+      capacity < count ? 'insufficient-eligible-buildings' :
+      possibleBeds < policy.minimumResidents ? 'insufficient-settlement-housing' : 'ready-for-terrain-survey';
+    return { count, possibleBeds, state };
+  });
+  return { biome, classification, originalSizes: [policy.min, policy.max], minimumResidents: policy.minimumResidents,
+    qualifiedVersions: entries.length, uniqueBuildingCapacity: capacity, missingRoles, byCount };
+}
+
 /** Offer the original catalog's admitted building metadata for a surveyed site.
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
 export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false,
@@ -68,17 +107,12 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     return { ok: false, state: 'invalid-settlement-offer' };
   }
   const weights = new Map(sizes.map((size, index) => [size, policy.weights[index]]));
-  const isEligible = entry =>
-    catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
-    weights.get(entry.size) > 0 && sourceVersion.test(entry.sourceVersion ?? '') &&
-    entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion &&
-    isGeographicallyEligible(entry, site) === true;
-  const entries = catalog.query({ biome, settlement: classification }).filter(isEligible);
+  const entries = catalogEntries(catalog, biome, classification, policy).filter(entry =>
+    isGeographicallyEligible(entry, site) === true);
   const admitted = new Map(entries.map(entry => [entry.canonicalId, entry]));
   const groups = new Map(sizes.map(size => [size, entries.filter(entry => entry.size === size)
     .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'))]));
-  const capacity = entries.filter(entry => entry.category === 'house').length +
-    new Set(entries.filter(entry => entry.category !== 'house').map(entry => entry.category)).size;
+  const capacity = uniqueBuildingCapacity(entries);
   const selectedCount = policy.min + roll(id, 0, 'count', policy.max - policy.min + 1);
   if (capacity < policy.min || preserveBuildingCount && capacity < selectedCount)
     return { ok: false, state: 'insufficient-eligible-buildings', eligible: capacity, minimum: policy.min,

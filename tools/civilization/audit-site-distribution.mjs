@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -6,8 +7,35 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs';
 import { mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { inspectSettlementCatalogCapacity } from '../../src/civilization/settlement-catalog-offer.mjs';
 
 const args = process.argv.slice(2);
+const originalBiomes = ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
+const originalClasses = ['village', 'town', 'city'];
+if (args.includes('--catalog-gates')) {
+  assert.deepEqual(args, ['--catalog-gates']);
+  const began = performance.now();
+  const assets = new URL('../../assets/civilization/', import.meta.url);
+  const { openOrdinaryDesertProduction } = await import('../../src/civilization/ordinary-desert-production.mjs');
+  const reads = [];
+  const { catalog, qualifiedVersions, residentCapacity } = await openOrdinaryDesertProduction({
+    assets: new URL('http://localhost/assets/civilization/'),
+    async fetcher(url) {
+      const file = new URL(url).pathname.slice('/assets/civilization/'.length);
+      reads.push(file);
+      return new Response(await readFile(new URL(file, assets)));
+    },
+  });
+  const combinations = originalBiomes.flatMap(biome => originalClasses.map(classification =>
+    inspectSettlementCatalogCapacity({ catalog, biome, classification, residentCapacity })));
+  assert.equal(combinations.length, 15);
+  const geometryReads = reads.filter(file => /\/[a-f0-9]{64}\.json\.gz$/.test(file)).length;
+  assert.equal(geometryReads, 0);
+  console.log(JSON.stringify({ evidenceKind: 'Production catalog capacity before terrain and gameplay',
+    preservedIdentities: catalog.query({}).length, qualifiedVersions, geometryReads,
+    compressedCatalogReads: reads.length, milliseconds: Math.round(performance.now() - began), combinations }, null, 2));
+  process.exit(0);
+}
 const surveyAlternates = args.includes('--mountain-alternates');
 const radiusFlag = args.find(arg => /^--radius=\d+$/.test(arg));
 const seedFlag = args.find(arg => /^--seed=-?\d+$/.test(arg));
@@ -33,8 +61,8 @@ assert.ok(!seedFlag || currentAlpha && exactSeed === (exactSeed | 0), 'A v55 see
 const seeds = seedFlag ? [exactSeed] : currentAlpha ? [27070, 27193, 27206] :
   extendedDungeon ? [27070] : generatedDungeon ? [27051] :
   [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
-const biomes = targetBiome ? [targetBiome] : ['temperate', 'mountain', 'desert', 'snow', 'enchanted-forest'];
-const kinds = targetClass ? [targetClass] : ['village', 'town', 'city'];
+const biomes = targetBiome ? [targetBiome] : originalBiomes;
+const kinds = targetClass ? [targetClass] : originalClasses;
 const groups = new Map(biomes.flatMap(biome => kinds.map(kind => [`${biome}/${kind}`, []])));
 const includeMountainAlternates = currentAlpha || surveyAlternates;
 const reach = radiusFlag ? Number(radiusFlag.slice('--radius='.length)) : 4;

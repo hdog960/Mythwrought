@@ -168,6 +168,9 @@ try {
   assert.ok(Number(await page.evaluate(() => sessionStorage.getItem('civ-ordinary-random-requests'))) > 0);
   const { site, citizens, tradeAvailable } = await village();
   assert.deepEqual({ site, citizens, tradeAvailable }, { site: null, citizens: [], tradeAvailable: false });
+  report.newWorldSettlementStatus = await page.evaluate(() => window.__mythwroughtTest.ordinarySettlementStatus());
+  assert.equal(report.newWorldSettlementStatus.enabled, true);
+  assert.equal(report.newWorldSettlementStatus.saveLease, true);
   const start = await pose();
   assert.ok(start.onGround && !start.creative && Math.hypot(start.x-route.spawn.x, start.feet-route.spawn.feet, start.z-route.spawn.z) < .07);
   report.stockSpawn = start;
@@ -185,7 +188,8 @@ try {
   const finalState = await wait(() => {
     const scene = document.querySelector('#scene');
     const { ordinaryVillagePhase: phase, ordinaryVillageFailure: failure } = scene.dataset;
-    return phase === 'placed' || phase === 'refused' ? { phase, failure } : false;
+    return phase && !['surveying', 'building', 'stale-world', 'stale-survey', 'placement-status-unavailable']
+      .includes(phase) ? { phase, failure } : false;
   }, undefined, 240000).then(handle => handle.jsonValue());
   assert.equal(finalState.phase, 'placed', JSON.stringify(finalState));
   const expectedSite = 'civ:surface-v1:' + seed + ':-1:-1';

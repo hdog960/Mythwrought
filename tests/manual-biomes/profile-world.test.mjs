@@ -24,7 +24,7 @@ import {compileEncounters} from '../../src/forgotten-depths/encounters.mjs';
 import {createLiveMobSession} from '../../src/mobs/live-game.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
-  canAdmitCombinedRandomSeed,restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
+  canAdmitCombinedRandomSeed,restoreFourRegionWorld,surveyCombinedRandomSeed} from '../../src/manual-biomes/profile-world.mjs';
 import {loadFourRegionWorld,saveFourRegionWorld,readFourRegionProfile,
   exportFourRegionWorld,inspectFourRegionExport,activateFourRegionProfile,
   BIOME_PROFILE_SUFFIX,worldStorageKeySeed} from '../../src/manual-biomes/profile-storage.mjs';
@@ -113,9 +113,11 @@ test('ordinary surveyed Frontier admission preserves the original lower world',a
   const historicalBytes=storage.getItem(worldSlotKey(179));
   const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
   const options={allowSurveyedFrontierFallback:true,allowRotatedStairFallback:true};
-  assert.equal(canAdmitCombinedRandomSeed(seed,generator,options),true);
+  const admission=surveyCombinedRandomSeed(seed,generator,options);
+  assert.deepEqual(admission,{seed,generator});
+  assert.equal(storage.getItem(worldSlotKey(seed)),null);
   const {base:surveyed}=await createMountainV8IsolatedWorld(String(seed),{
-    confirmed:true,storage,factory,generator,...options,
+    confirmed:true,storage,factory,generator,...options,admission,
   });
   const historicSource=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR));
   assert.equal(surveyed.generationProfile.generator,generator);
@@ -139,7 +141,8 @@ test('ordinary surveyed Frontier admission keeps the rotated lower route when na
   const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
   assert.equal(canAdmitCombinedRandomSeed(seed,generator),false);
   assert.equal(canAdmitCombinedRandomSeed(seed,generator,options),true);
-  const result=await initializeFirstMountainV8World({storage,factory,generator,...options,chooseSeed:()=>seed});
+  const admission=surveyCombinedRandomSeed(seed,generator,options);
+  const result=await initializeFirstMountainV8World({storage,factory,generator,...options,chooseSeed:()=>({seed,admission})});
   assert.deepEqual(result,{created:true,seed});
   const scope=mountainV8Storage(storage);
   assert.equal(readFourRegionProfile(scope,seed).profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
