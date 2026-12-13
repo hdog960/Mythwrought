@@ -37,6 +37,20 @@ if(defendUpper)assert.ok(defendOriginalEastPassage&&e75Room&&upperBaselinePath,
 const upperBaselineBytes=defendUpper?await readFile(upperBaselinePath):null;
 const upperBaseline=upperBaselineBytes?JSON.parse(upperBaselinePath.endsWith('.gz')?
   gunzipSync(upperBaselineBytes):upperBaselineBytes):null;
+const dungeonGeneration='fd-v48-generated-site-r1';
+const dungeonRecordKey=JSON.stringify(['world:'+seed,generator,dungeonGeneration]);
+const resumePath=process.env.ALPHA_WA_ORIGINAL_SECOND_LANDING;
+const resumeBytes=resumePath?await readFile(resumePath):null;
+const resumeLanding=resumeBytes?JSON.parse(resumePath.endsWith('.gz')?gunzipSync(resumeBytes):resumeBytes):null;
+if(resumeLanding){
+  assert.ok(defendUpper&&deeperPath,'The installed second landing must retain both authentic upper defenses');
+  assert.deepEqual([resumeLanding.stage,resumeLanding.revision,resumeLanding.seed,resumeLanding.generator],
+    ['r2.0',20,seed,generator]);
+  const record=JSON.parse(resumeLanding.bytes);
+  assert.deepEqual([record.revision,record.receipts,JSON.parse(record.state)],
+    [resumeLanding.revision,resumeLanding.receipts,resumeLanding.state]);
+  assert.equal(record.scope,dungeonRecordKey);
+}
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
@@ -46,7 +60,6 @@ if(fullDescent){
   assert.deepEqual(fullDescent.route[0],fullDescent.surface);
   assert.deepEqual(fullDescent.route[fullDescent.firstDescentIndex],ingress.end);
 }
-const dungeonGeneration='fd-v48-generated-site-r1';
 const historical={select:SELECTED_SEED_KEY,key:worldSlotKey(179),raw:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
@@ -83,6 +96,40 @@ const read=(generation='alpha-first-descent')=>page.evaluate(async ({name,store,
     tx.onabort=()=>{db.close();reject(tx.error);};
   };
 }),{name:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,key:JSON.stringify(['world:'+seed,generator,generation])});
+async function restoreInstalledLanding(launch){
+  assert.equal(resumeLanding.release,report.release);
+  report.stage='restore the exact captured second landing journal from the offline package';
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const terrain=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  const sprite=await page.goto(new URL('assets/icon.svg',launch).href,{waitUntil:'domcontentloaded'});
+  assert.ok(sprite?.ok()&&sprite.fromServiceWorker());
+  assert.equal(await page.evaluate(()=>document.documentElement.localName),'svg');
+  const location={name:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
+    key:dungeonRecordKey};
+  await page.evaluate(({name,store,key,bytes})=>new Promise((resolve,reject)=>{
+    const opening=indexedDB.open(name,1);
+    opening.onupgradeneeded=()=>opening.result.createObjectStore(store);
+    opening.onerror=()=>reject(opening.error);
+    opening.onsuccess=()=>{
+      const db=opening.result;
+      const tx=db.transaction(store,'readwrite',{durability:'strict'});
+      const request=tx.objectStore(store).get(key);
+      request.onsuccess=()=>{
+        const value=request.result;
+        if(value!==undefined&&JSON.parse(value)?.revision!==0){tx.abort();return;}
+        tx.objectStore(store).put(bytes,key);
+      };
+      tx.oncomplete=()=>{db.close();resolve();};
+      tx.onabort=()=>{db.close();reject(tx.error??Error('The captured landing could not be restored in a fresh practice world'));};
+    };
+  }),{...location,bytes:resumeLanding.bytes});
+  assert.ok((await page.goto(launch,{waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await active();
+  assert.equal(await read(dungeonGeneration),resumeLanding.bytes);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrain);
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+}
+
 async function receiptCount(count){
   for(let i=0;i<150;i++){
     const raw=await read();
@@ -263,9 +310,12 @@ async function walkOriginalFirstHatch(){
   assert.deepEqual(approach.route[0],lowest);
   const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
   const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
-  report.stage='walk from the original lowest landing to the v48 dungeon hub';
-  await place(lowest);
-  const hub=await walkLandingCourse(approach,{boundedLegs:true});
+  let hub;
+  if(!resumeLanding){
+    report.stage='walk from the original lowest landing to the v48 dungeon hub';
+    await place(lowest);
+    hub=await walkLandingCourse(approach,{boundedLegs:true});
+  }
   const questId='discovery:quest:forgotten-passages';
   const {key,prelude,stair,lower}=plan;
   const originalGateBlocks=(cells=key.gateCells)=>page.evaluate(points=>
@@ -287,14 +337,16 @@ async function walkOriginalFirstHatch(){
     assert.fail('Missing original dungeon revision '+count);
   }
   report.dungeonQuest={hub,walked:[],approach:[],stair:[]};
-  report.stage='accept Forgotten Passages at the original hub';
-  await pause();
-  await journalTap('Begin Forgotten Passages');
-  await journalTap('Close');
-  let revision=3;
+  if(!resumeLanding){
+    report.stage='accept Forgotten Passages at the original hub';
+    await pause();
+    await journalTap('Begin Forgotten Passages');
+    await journalTap('Close');
+  }
+  let revision=resumeLanding?.revision??3;
   let current=await expectRecord(revision);
-  assert.equal(current.receipts.at(-1).claim,questId);
-  const seen=new Set(hub.rooms);
+  if(!resumeLanding)assert.equal(current.receipts.at(-1).claim,questId);
+  const seen=new Set(resumeLanding?current.decoded.dungeon.discovered:hub.rooms);
   async function observePassage(from,to,edge){
     if(seen.has(to))return;
     current=await expectRecord(++revision);
@@ -404,52 +456,70 @@ async function walkOriginalFirstHatch(){
     report.stage='finish original '+target.edge+' in Survival';
     return [...walked,...await walkGroundedCourse(route.slice(index),{boundedLegs:true})];
   }
-  for(const {from,to,edge,route} of prelude){
-    report.stage='walk the original '+edge+' passage to '+to;
-    const target=upperTargets.find(row=>row.edge===edge&&row.room===from);
-    const walked=target?await defendUpperPassage(target,route):await walkGroundedCourse(route,{boundedLegs:true});
-    report.dungeonQuest.walked.push({from,to,edge,walked});
-    await observePassage(from,to,edge);
-    if(to===key.roomId){
-      report.stage='take the original key at its authored station';
-      await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
-      current=await expectRecord(++revision);
-      const pickup=JSON.parse(current.receipts.at(-1).outcome);
-      assert.equal(pickup.kind,'dungeon-key-claimed');
-      assert.equal(pickup.receipt.keyId,key.keyId);
-      report.dungeonQuest.pickup=pickup;
-    }
-  }
-  assert.deepEqual(current.decoded.quest.seen,[...seen].slice(hub.rooms.length).map(room=>
-    [plan.dungeon.id,plan.dungeon.graph,room].join('/')));
-  await pause();
   const progress=journal.getByText('Discover previously unrecorded rooms — 5/5',{exact:true});
-  await progress.waitFor({state:'visible'});
-  await journalTap('Complete Forgotten Passages');
-  await journal.getByText('completed',{exact:true}).waitFor({state:'visible'});
-  await journalTap('Close');
-  current=await expectRecord(++revision);
-  assert.equal(current.receipts.at(-1).claim,questId+':complete');
-  report.stage='reach the original closed hatch and open it with the collected key';
-  report.dungeonQuest.approach=await walkGroundedCourse(plan.approach.route,{boundedLegs:true});
-  assert.deepEqual(await originalGateBlocks(),plan.closed);
-  await page.getByRole('button',{name:'Open stair hatch',exact:true}).tap();
-  current=await expectRecord(++revision);
-  const hatch=JSON.parse(current.receipts.at(-1).outcome);
-  assert.equal(hatch.kind,'dungeon-stair-hatch-opened');
-  assert.equal(hatch.receipt.keyReceiptId,report.dungeonQuest.pickup.receipt.receiptId);
-  assert.equal(hatch.receipt.settledRevision,plan.dungeon.graph);
-  report.dungeonQuest.hatch=hatch;
-  const opened=await openedGateBlocks(key.gateCells,plan.closed);
-  report.stage='walk down the original first stair into '+lower;
-  report.dungeonQuest.stair=await walkGroundedCourse(stair.route,{boundedLegs:true});
-  current=await expectRecord(++revision);
-  assert.deepEqual([current.decoded.quest.status,current.decoded.dungeon.openDoors],['completed',[key.gateId]]);
-  const landing=JSON.parse(current.receipts.at(-1).outcome);
-  assert.ok(landing.semanticId.endsWith('/'+lower));
-  assert.deepEqual([landing.fromRoom,landing.edgeId],[key.upperRoom,key.gateId]);
+  let opened,landing,secondReopened;
+  if(resumeLanding){
+    verifyUpperPrelude(18);
+    const prior=plan.secondHatch;
+    assert.deepEqual(current.decoded.dungeon.openDoors,[key.gateId,prior.key.gateId].sort());
+    const point=prior.stair.route.at(-1);
+    report.stage='start at the independently verified original second landing';
+    await place(point);
+    opened=await openedGateBlocks(key.gateCells,plan.closed);
+    secondReopened=await openedGateBlocks(prior.key.gateCells,prior.closed);
+    landing=JSON.parse(current.receipts.at(-1).outcome);
+    assert.ok(landing.semanticId.endsWith('/'+prior.lower));
+    assert.equal((await expectRecord(revision)).bytes,current.bytes);
+    report.dungeonQuest.resumedSecondLanding={point,initial:current.revision,firstTwoHatches:[key.gateId,prior.key.gateId],
+      originalReceiptBytesExact:true,initialHealth:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
+  }else{
+    for(const {from,to,edge,route} of prelude){
+      report.stage='walk the original '+edge+' passage to '+to;
+      const target=upperTargets.find(row=>row.edge===edge&&row.room===from);
+      const walked=target?await defendUpperPassage(target,route):await walkGroundedCourse(route,{boundedLegs:true});
+      report.dungeonQuest.walked.push({from,to,edge,walked});
+      await observePassage(from,to,edge);
+      if(to===key.roomId){
+        report.stage='take the original key at its authored station';
+        await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
+        current=await expectRecord(++revision);
+        const pickup=JSON.parse(current.receipts.at(-1).outcome);
+        assert.equal(pickup.kind,'dungeon-key-claimed');
+        assert.equal(pickup.receipt.keyId,key.keyId);
+        report.dungeonQuest.pickup=pickup;
+      }
+    }
+    assert.deepEqual(current.decoded.quest.seen,[...seen].slice(hub.rooms.length).map(room=>
+      [plan.dungeon.id,plan.dungeon.graph,room].join('/')));
+    await pause();
+    await progress.waitFor({state:'visible'});
+    await journalTap('Complete Forgotten Passages');
+    await journal.getByText('completed',{exact:true}).waitFor({state:'visible'});
+    await journalTap('Close');
+    current=await expectRecord(++revision);
+    assert.equal(current.receipts.at(-1).claim,questId+':complete');
+    report.stage='reach the original closed hatch and open it with the collected key';
+    report.dungeonQuest.approach=await walkGroundedCourse(plan.approach.route,{boundedLegs:true});
+    assert.deepEqual(await originalGateBlocks(),plan.closed);
+    await page.getByRole('button',{name:'Open stair hatch',exact:true}).tap();
+    current=await expectRecord(++revision);
+    const hatch=JSON.parse(current.receipts.at(-1).outcome);
+    assert.equal(hatch.kind,'dungeon-stair-hatch-opened');
+    assert.equal(hatch.receipt.keyReceiptId,report.dungeonQuest.pickup.receipt.receiptId);
+    assert.equal(hatch.receipt.settledRevision,plan.dungeon.graph);
+    report.dungeonQuest.hatch=hatch;
+    opened=await openedGateBlocks(key.gateCells,plan.closed);
+    report.stage='walk down the original first stair into '+lower;
+    report.dungeonQuest.stair=await walkGroundedCourse(stair.route,{boundedLegs:true});
+    current=await expectRecord(++revision);
+    assert.deepEqual([current.decoded.quest.status,current.decoded.dungeon.openDoors],['completed',[key.gateId]]);
+    landing=JSON.parse(current.receipts.at(-1).outcome);
+    assert.ok(landing.semanticId.endsWith('/'+lower));
+    assert.deepEqual([landing.fromRoom,landing.edgeId],[key.upperRoom,key.gateId]);
+
+    await saveDungeonProgress(lower,current);
+  }
   const first=current, firstRevision=revision;
-  await saveDungeonProgress(lower,current);
   const second=plan.secondHatch;
   const third=plan.thirdHatch;
   const [fourth,fifth]=plan.remainingHatches??[];
@@ -465,7 +535,7 @@ async function walkOriginalFirstHatch(){
     {field:'thirdHatch',ordinal:'third',next:third,receiptCount:7},
     {field:'fourthHatch',ordinal:'fourth',next:fourth,receiptCount:10},
     {field:'fifthHatch',ordinal:'fifth',next:fifth,receiptCount:9},
-  ].filter(({next})=>next);
+  ].filter(({field,next})=>next&&(!resumeLanding||field!=='secondHatch'));
   for(const {field,ordinal,next,receiptCount} of followingHatches){
     const hatchReport=report[field]={walked:[]};
     const nextKey=next.key, predecessor=current;
@@ -700,6 +770,8 @@ async function walkOriginalFirstHatch(){
   assert.equal((await expectRecord(revision)).bytes,current.bytes);
   await wait(({opened,cells})=>opened.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
     {opened,cells:key.gateCells},30000);
+  if(resumeLanding)await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
+    {blocks:secondReopened,cells:second.key.gateCells},30000);
   for(const {field,next} of followingHatches){
     await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
       {blocks:report[field].opened,cells:next.key.gateCells},30000);
@@ -731,7 +803,7 @@ async function walkOriginalFirstHatch(){
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.deepEqual(report.errors,[]);
   Object.assign(report.dungeonQuest,{stage:'complete',exactOfflineReceipts:true,exactTerrainAndPriorSave:true,
-    landing,opened,receipts:first.receipts,stagedAtLowestLanding:true,revision:firstRevision});
+    landing,opened,receipts:first.receipts,stagedAtLowestLanding:!resumeLanding,revision:firstRevision});
   report.stage='complete';
 }
 
@@ -936,6 +1008,7 @@ try {
   await page.locator('#switchWorld').tap();
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  if(resumeLanding)await restoreInstalledLanding(launch);
   await page.evaluate(()=>{
     const trace={messages:[],samples:[]};
     window.__alphaDescentTrace=trace;
