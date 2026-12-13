@@ -1,13 +1,15 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
+import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
-  'live:dirt': BLOCK.DIRT, 'live:deepstone': BLOCK.DEEPSTONE };
+  'live:dirt': BLOCK.DIRT, 'live:deepstone': BLOCK.DEEPSTONE,
+  'builtin:stone': BLOCK.STONE, 'builtin:wood': BLOCK.WOOD };
 
 export function isHearthLiveMaterial(asset) {
-  return Object.hasOwn(liveIds, asset);
+  return Object.hasOwn(liveIds, asset) || asset.startsWith('biome130:');
 }
 
 function requirePlacement(ok, reason) {
@@ -72,8 +74,9 @@ function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualR
   }
   for (const cell of overlay.staticPlacements.filter(cell => isHearthLiveMaterial(cell.asset))) {
     const position = at(cell.at);
+    const block = liveIds[cell.asset] ?? biome130Block(cell.asset).blockId;
     requirePlacement(world.get(...position) === BLOCK.AIR, 'House voxel is occupied');
-    requirePlacement(world.set(...position, liveIds[cell.asset]), 'Native house voxel was refused');
+    requirePlacement(world.set(...position, block), 'Native house voxel was refused');
   }
   for (const cell of overlay.staticPlacements.filter(cell => !isHearthLiveMaterial(cell.asset))) {
     const shape = resolveHearthCell(cell);

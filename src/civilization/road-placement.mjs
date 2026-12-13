@@ -9,12 +9,12 @@ import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 import { BLOCK } from '../voxel.mjs';
 
-const writeRoad = (storage, scope, cells, verifyRoutes) => {
+const writeRoad = (storage, scope, cells, verifyRoutes, constructionOwners) => {
   const { world, base, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || base.generationProfile?.generator !== scope.generator || !paveVillageRoad(world, cells))
     return { ok: false };
   if (verifyRoutes) {
-    mountSettlementConstruction(world, storage);
+    mountSettlementConstruction(world, storage, constructionOwners);
     const navigation = verifyPavedVillageConnections(world, verifyRoutes);
     if (!navigation.ok) return { ok: false, navigation };
   }
@@ -78,14 +78,14 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
   if (!plan) return { ok: false, state: 'road-preflight' };
   const includePack3 = Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null;
-  const saveOwners = { includePack3 };
+  const saveOwners = { includePack3, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
   const before = readVillagePlacementSave(storage, seed, saveOwners);
   if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
     return { ok: false, state: 'unsaved-source' };
   if (includePack3 && (!world.pack3Runtime || before.pack3[0] !== world.pack3Runtime.serialize()))
     return { ok: false, state: 'unsaved-source' };
   const staging = draftVillagePlacementStorage(seed, before);
-  const result = writeRoad(staging, scope, plan.cells, verifyNavigation ? routes ?? [route] : undefined);
+  const result = writeRoad(staging, scope, plan.cells, verifyNavigation ? routes ?? [route] : undefined, saveOwners);
   if (result.navigation) return { ok: false, state: 'road-navigation', ...result.navigation };
   if (!result.ok) return { ok: false, state: 'road-staging' };
   const staged = readVillagePlacementSave(staging, seed, saveOwners);

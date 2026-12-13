@@ -7,6 +7,11 @@ const maxRouteAttempts = 4;
 const routeSearchBatch = 256;
 const maxCachedWalkCells = 8192;
 
+function roadPose(world, [x, feet, z]) {
+  return world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID
+    ? pavedRoadPosition(world, x, feet, z) : { x, feet, z };
+}
+
 // A native walk is synchronous and read-only. Cache repeated block reads
 // within that walk and delegate the remaining collision ports to the world.
 function walkWorld(world) {
@@ -39,9 +44,8 @@ function walkWorld(world) {
 /** Walk each selected connection on the fully constructed, paved draft. */
 export function verifyPavedVillageConnections(world, routes) {
   for (const [routeIndex, route] of routes.entries()) {
-    const poses = route.map(([x, feet, z]) => world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID
-      ? pavedRoadPosition(world, x, feet, z) : { x, feet, z });
     const terrain = walkWorld(world);
+    const poses = route.map(point => roadPose(terrain, point));
     const forward = traverseRetainedDescent(terrain, poses);
     const reverse = traverseRetainedDescent(terrain, poses.toReversed());
     if (!forward.ok || !reverse.ok) return { ok: false, routeIndex, forward, reverse };
@@ -113,11 +117,13 @@ export function* scanVillageConnection(world, site, start, end, reserved, {
     const route = yield* shortestRoute();
     if (!isCurrent()) return null;
     if (!route) break;
-    const poses = route.map(([x, feet, z]) => ({ x, feet, z }));
-    const forward = traverseRetainedDescent(walkWorld(world), poses);
+    const terrain = walkWorld(world);
+    const poses = route.map(point => roadPose(terrain, point));
+    const forward = traverseRetainedDescent(terrain, poses);
     yield 'route-walk';
     if (!isCurrent()) return null;
-    const reverse = traverseRetainedDescent(walkWorld(world), poses.toReversed());
+    const reverseTerrain = walkWorld(world);
+    const reverse = traverseRetainedDescent(reverseTerrain, route.toReversed().map(point => roadPose(reverseTerrain, point)));
     const candidate = { route, forward, reverse };
     if (forward.ok && reverse.ok) return candidate;
     first ??= candidate;

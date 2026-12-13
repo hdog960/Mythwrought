@@ -10,6 +10,29 @@ import { placeVillageTrade, tradePlacementTransform } from './trade-materializer
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
+// Untyped R3 module cells only have the pinned Builder's default orientation.
+// The receiving catalog still controls the source version and settlement admission.
+function originalModulePlot(blueprint, plan) {
+  const { x, y, z, width, height, depth } = blueprint.envelope;
+  if (blueprint.id !== plan.canonicalId || x !== 0 || y !== 0 || z !== 0 || plan.turns !== 0 ||
+      ![width, height, depth].every(value => Number.isSafeInteger(value) && value > 0))
+    throw Error('Original module placement requires the source pose');
+  const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
+  for (const entrance of plan.entrances) {
+    if (!blueprint.openings.some(({ x, y, z, facing }) =>
+      facing === entrance.facing && at([x, y, z]).every((value, axis) => value === entrance.at[axis])))
+      throw Error('Original module entrance differs from its plan');
+  }
+  const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
+    if (extra.length || ![x, y, z].every(Number.isSafeInteger) ||
+        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth ||
+        !/^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[12]:\d{3})$/.test(asset))
+      throw Error('Original module cell needs a verified material and orientation: ' + asset);
+    return { at: [x, y, z], asset };
+  }));
+  return { overlay: { staticPlacements, doors: [] }, at };
+}
+
 export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false } = {}) {
   const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
     createPack3LiveBridge(world, storage) : null;
@@ -38,7 +61,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
     const institution = blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1';
-    if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
+    if (plan.canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
+      const plot = originalModulePlot(blueprint, plan);
+      positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
+    } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
       const overlay = institution ? originalInstitutionPlacement(blueprint, plan.sourceVersion).overlay :
         buildHearthsDoorSuccessor(blueprint);
       positioned.push({ plan, overlay, approach: approaches[0], approachFill, ...housePositions(overlay, plan) });

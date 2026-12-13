@@ -79,3 +79,16 @@ test('checks both directions at the actual staged cobble height', () => {
   assert.equal(refused.routeIndex, 0);
   assert.ok(refused.forward.reason || refused.reverse.reason);
 });
+
+test('joins a natural branch to the physical height of existing cobble', () => {
+  const cobble = groundCell(VILLAGE_ROAD_PAVING_ID, 1);
+  const terrain = world(() => false);
+  const naturalGet = terrain.get;
+  const junction = (x, y, z) => x === end[0] && y === end[1] - 1 && z === end[2];
+  terrain.get = (x, y, z) => junction(x, y, z) ? cobble.id : naturalGet(x, y, z);
+  terrain.getPack2State = (x, y, z) => junction(x, y, z) ? cobble : null;
+  const connection = findVillageConnection(terrain, site, start, end, () => false,
+    { bearingColumnAt: () => ({ topY: 4 }) });
+  assert.deepEqual(connection.route, direct);
+  assert.ok(connection.forward.ok && connection.reverse.ok);
+});
