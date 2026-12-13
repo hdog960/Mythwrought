@@ -374,15 +374,34 @@ async function walkOriginalFirstHatch(){
         const box=await page.locator('#dig').boundingBox();
         assert.ok(box&&box.width>0&&box.height>0);
         const defense=hatchReport.originalHollowBeast={id,start,hits:[],strikes:[]};
+        const aimInReach=async (timeout)=>(await wait(({id,feet})=>{
+          const game=window.__mythwroughtTest;
+          const encounter=game.forgottenDepthsLiveEncounter(id), pose=game.m5ObservedPose();
+          if(!encounter?.visible||!encounter.actor?.grounded||!pose.onGround||pose.creative||
+             Math.abs(pose.feet-feet)>.05)return false;
+          const {position:[x,y,z],height,health:actorHealth}=encounter.actor;
+          const targetY=y+height*.58;
+          const distance=Math.hypot(x-pose.x,targetY-(pose.feet+1.55),z-pose.z);
+          const health=game.mobStatus().health;
+          if(distance>2.3||distance<.1||health<=0)return false;
+          game.aimAtStagedPoint(x,targetY,z);
+          return {pose,actor:[x,y,z],actorHealth,health,distance};
+        },{id,feet:route[stance][1]},timeout)).jsonValue();
+        let firstWitness, lastStance=stance;
+        try{
+          firstWitness=await aimInReach(12000);
+        }catch(error){
+          if(error.name!=='TimeoutError')throw error;
+          defense.outOfReach=await guard();
+          lastStance=stance+3;
+          report.stage='advance to the original e75 center approach';
+          approach.push(...await walkGroundedCourse(route.slice(stance,lastStance+1),{boundedLegs:true}));
+          firstWitness=await aimInReach(15000);
+        }
+        report.stage='fight the original Hollow Beast on e75 with stock Mine';
         for(const remaining of [66,58,50,42,34,26,18,10,2,0]){
-          const witness=await page.evaluate(id=>{
-            const game=window.__mythwroughtTest;
-            const {position:[x,y,z],height,health}=game.forgottenDepthsLiveEncounter(id).actor;
-            const pose=game.m5ObservedPose();
-            game.aimAtStagedPoint(x,y+height*.58,z);
-            return {pose,actor:[x,y,z],actorHealth:health,health:game.mobStatus().health};
-          },id);
-          assert.ok(witness.pose.onGround&&!witness.pose.creative&&witness.health>0);
+          const witness=remaining===66?firstWitness:await aimInReach(8000);
+          assert.equal(witness.actorHealth,remaining===0?2:remaining+8);
           await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
           const updated=await guard();
           defense.strikes.push({...witness,observedActorHealth:updated.actor?.health??null});
@@ -399,7 +418,7 @@ async function walkOriginalFirstHatch(){
         Object.assign(defense,{receipt,defeat,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)});
         await saveDungeonProgress(to+':hollow-beast',current);
         report.stage='finish the original e75 passage in Survival';
-        walked=[...approach,...await walkGroundedCourse(route.slice(stance),{boundedLegs:true})];
+        walked=[...approach,...await walkGroundedCourse(route.slice(lastStance),{boundedLegs:true})];
       }else walked=await walkGroundedCourse(route,{boundedLegs:true});
       hatchReport.walked.push({from,to,edge,walked});
       await observePassage(from,to,edge);
