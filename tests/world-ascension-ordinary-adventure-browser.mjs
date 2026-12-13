@@ -477,10 +477,13 @@ async function enterOriginalPuzzleDungeon(plan){
 async function solveOriginalStations(plan){
   const coldAtSecret=process.argv.includes('--cold-at-original-secret');
   const defendReturn=process.argv.includes('--defend-original-e7');
+  const dialFirst=process.argv.includes('--dial-first');
   if(defendReturn)assert.ok(!coldAtSecret&&plan.stations.at(-1)?.concealed?.id==='e24');
+  if(dialFirst)assert.ok(defendReturn&&plan.stations.length===2);
+  const stations=dialFirst?plan.stations.toReversed():plan.stations;
   if(coldAtSecret)assert.ok(plan.stations.at(-1)?.concealed,'The last original case must contain the concealed passage');
   const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
-  const cases=report.stations={hub,puzzles:[]};
+  const cases=report.stations={hub,puzzles:[],...(dialFirst?{dialFirst:true}:{})};
   const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
   const openDoor=page.getByRole('button',{name:'Open concealed stone door',exact:true});
   const gateBlocks=cells=>page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
@@ -491,7 +494,7 @@ async function solveOriginalStations(plan){
   };
   let latest=await current(record=>record.revision===2);
   const seen=new Set(['r0.0','r0.1']);
-  for(const {spec,course,visits,sequence,progress,receipts,concealed} of plan.stations){
+  for(const {spec,course,visits,sequence,progress,receipts,concealed} of stations){
     const result={spec:spec.id,kind:spec.kind,approach:[],clues:[],receipts:[],return:[]};
     cases.puzzles.push(result);
     for(const {from,to,edge,route} of course){
