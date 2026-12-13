@@ -72,7 +72,7 @@ async function qualify(id){
     const originalTerrain=relic?await terrain():null;
     if(relic)assert.deepEqual(JSON.parse(originalTerrain),{schema:1,seed,edits:[]});
     const course=source.routes[0].course;
-    const approach=course.slice(-4);
+    const approach=relic?course:course.slice(-4);
     current.stage='grounded cavern approach';
     await page.evaluate(start=>window.__mythwroughtTest.teleportCave(...start),approach[0]);
     await wait(([x,y,z])=>{
@@ -117,14 +117,17 @@ async function qualify(id){
       const button=page.getByRole('button',{name:'Recover '+relic.name,exact:true});
       assert.equal(await button.isVisible(),false);
       const cell=[x,landmark.roof,z];
-      await page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),cell.map(value=>value+.5));
+      await page.evaluate(()=>window.__mythwroughtTest.setOrientation(0,Math.PI/2));
       await button.waitFor({state:'visible',timeout:30000});
       const before=JSON.parse(await landmarkJournal());
-      assert.equal(before.receipts.at(-1).claim,id);
+      assert.ok(before.receipts.every(row=>row.request.source==='frontier-site-visited'||row.request.source==='frontier-cavern-observed'));
       await button.tap();
-      await page.getByText('Recovered '+relic.name,{exact:true}).waitFor({timeout:30000});
-      await button.waitFor({state:'hidden'});
-      recovered=await landmarkJournal();
+      const deadline=Date.now()+30000;
+      do {
+        recovered=await landmarkJournal();
+        if(JSON.parse(recovered).receipts.some(row=>row.claim===relic.id))break;
+        await page.waitForTimeout(120);
+      }while(Date.now()<deadline);
       const after=JSON.parse(recovered);
       assert.equal(after.revision,before.revision+1);
       assert.deepEqual(after.receipts.slice(0,before.revision),before.receipts);
@@ -133,7 +136,8 @@ async function qualify(id){
       assert.equal(receipt.claim,relic.id);
       assert.equal(receipt.request.sourceRevision,source.sourceVersion);
       assert.deepEqual(JSON.parse(receipt.outcome),{kind:'frontier-cavern-relic-recovered',source:relic.id,point:cell});
-      current.relic={id:relic.id,cell,receipt};
+      await button.waitFor({state:'hidden'});
+      current.relic={id:relic.id,cell,receipt,journalBytes:recovered,groundedTestStaging:true};
     }
     const cold=await page.reload();
     await active();

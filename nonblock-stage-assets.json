@@ -1,5 +1,5 @@
 {
-  "version": "20261213-v931",
+  "version": "20261213-v932",
   "assets": {
     "./src/veilreach/generation.mjs": "c10ef757af309af54924798a1009fb9129f4f28b3d9e810328aff84a2d36b51d",
     "./src/veilreach/source.mjs": "7a1f3de5bfe4be40cfedb9ead230fcbe618af26c32bca0f0e4552c3502f26b0b",
@@ -13,6 +13,7 @@
     "./src/veilreach-expansion/gleamstep-lens.mjs": "64c8f36a043fd5aadd74c1f3e627145d844d63f70b4227aee7273a532a59edcf",
     "./src/veilreach-expansion/frontier-archipelago.mjs": "525948d667567148c682f362778c1ebe2f0482b2ffa9ffe1fbc8f80a491cc190",
     "./src/veilreach-expansion/frontier-caverns.mjs": "9e00994781432ad8ab3b2eb8106cf77cee65892ab772e4eb324b31cc71fc08bc",
+    "./src/veilreach-expansion/frontier-cave-relics.mjs": "834aa6dda8995d2794b101d631b2f5d7585b9865a82acbb2da0791ce93123e0c",
     "./src/veilreach-expansion/frontier-cavern-catalog.mjs": "568fa50dec402024e480fdf1b96db17acd4fd9b5768d4fde972e89f40f1fcb31",
     "./src/veilreach-expansion/frontier-extra-caverns.mjs": "d2f46e8b9c8f97eb8dba0bfd1fc9fffe13891a5c341ba12aa49b80f0bbc77bbd",
     "./src/veilreach-expansion/frontier-stepped-caverns.mjs": "46c7f4f6e27d7bc325d5159c235586cfd23b610fbd093bcf4cfb50d0846d5111",
@@ -22,7 +23,7 @@
     "./src/age-of-integration/frontier-expedition-adventure.mjs": "0402c83ec7d97d337e5646e894500621c0d21640ba12eac99ed11d945919a27a",
     "./src/age-of-integration/frontier-route-owner.mjs": "4ab6a80f5530aa9967b5d46de8cfeeee358aa25a8a0acca649053271cb29e37e",
     "./src/age-of-integration/halflight-defense-witness.mjs": "477bc924a12b8a5f5fdff956b1672b52dc85187908334865b59b5965af9949cc",
-    "./src/age-of-integration/frontier-landmark-owner.mjs": "849cdb0ac6f3d476c2797d6056419a89ad4fb25b410ebc2f9eeae027b5d12cac",
+    "./src/age-of-integration/frontier-landmark-owner.mjs": "0e46d8204e2aa5d7dd5a463f69eb79a53272739675b66f1fc6e2d2b17405fe30",
     "./src/age-of-integration/frontier-fauna-observation.mjs": "891b4d40eeaeb57cda5e40431fc07ad8941316fd10b22c82779e1eef0372c951",
     "./src/age-of-integration/frontier-timed-scenario.mjs": "5db64169b283e98c7cb31ffa232269046e5983ff4609b51fe4eed3f285365ad2",
     "./src/age-of-integration/frontier-encounter-settlement.mjs": "6a85285da07b0cbacf09e0cdb74b9383643e4681cde8c47b9d6da08278bbfa89",
@@ -959,9 +960,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "af9454dc2f95d132ef728bb38b8b0595ad4f930af79a63bb42ba08979af00900",
+    "./": "d10c575d83b3d8ca52deb61206c3e20e37585b8d0e7e581e4b938b8a57867f99",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "af9454dc2f95d132ef728bb38b8b0595ad4f930af79a63bb42ba08979af00900",
+    "./index.html": "d10c575d83b3d8ca52deb61206c3e20e37585b8d0e7e581e4b938b8a57867f99",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -1108,9 +1109,9 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "15e91d290659cef2322451544c19c7a45b8233d9d0ad9448ff700ef1c0b298e9",
+    "./src/app-update.mjs": "4579ab3a247e460ce7bcdd9ff90b0fd13f2f5f561ea62040ee1b751fcaa76fb8",
     "./src/gameplay-recorder.mjs": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165",
-    "./src/main.mjs": "25e2d4589b4f48d9fa13751e7b80f6763badf5e061a8e2c134bb2c6e5cd703be",
+    "./src/main.mjs": "804f542daaa227571d2e129daf6d73d6cc5523eadd21d02a3d7676f7ae981c23",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
     "./src/manual-biomes/desert-bilateral-rgb.mjs": "7819c6a5ada37da04267dd774e994649c874d891268fd80b71ecd4c7515b6b5e",
     "./src/manual-biomes/desert-seam-vertex-tint.mjs": "4eff1be29be0a18f87050f496d50fb07892b52bf4d69133160ba2a62e9e7ab0f",
@@ -1220,7 +1221,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "163123899bd94b125c1013241aacf6c7c6a089c80e605b3a9fef7f07937fe823",
-    "./sw-m5.js": "14da34b18567c0dc5ffec3bd0db795e1dad4213b271d55065bd2c1c7ef3957b1",
+    "./sw-m5.js": "406062463b28d94ef5e016df1751858c84705d06466eee696660fc1e76c79f80",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -1251,6 +1252,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "34b427796bf0eac81334facb7de1c7457248d17adc45ef9d156453e4f43ea90e"
+    "./sw-nonblock-stage.js": "76e8dcef08dbafc851324e60d4fc25901da47c699f5118b1cb2d93251c6b05ab"
   }
 }

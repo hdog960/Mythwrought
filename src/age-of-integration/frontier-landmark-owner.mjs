@@ -37,7 +37,9 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
   const landmark = { kind, source, point: structure?.structure.point ?? cavern.landmark.point };
   const sites = island ? [{ kind: islandKind, source: requiredIsland.source, point: [island.x, island.floor + 1, island.z] }, landmark] :
     [landmark];
-  if (caveRelic) sites.push({ kind: caveRelicKind, source: caveRelic.id, point: caveRelic.cell });
+  const relicSite = caveRelic ? { kind: caveRelicKind, source: caveRelic.id, point: caveRelic.cell } : null;
+  const siteFor = id => relicSite?.source === id ? relicSite : sites.find(site => site.source === id);
+  const observedLandmarks = ids => ids.filter(id => id !== relicSite?.source);
   const text = JSON.stringify;
 
   function approachedViaSpan() {
@@ -62,7 +64,9 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
   }
   function decodeState(raw) {
     const ids = JSON.parse(raw);
-    return Array.isArray(ids) && ids.length <= sites.length && ids.every((id, index) => id === sites[index].source) ? ids : null;
+    if (!Array.isArray(ids) || new Set(ids).size !== ids.length) return null;
+    const observed = observedLandmarks(ids);
+    return observed.every((id, index) => id === sites[index]?.source) ? ids : null;
   }
   function requestFor(site, revision) {
     return { actorId, source: site.kind, sourceRevision: sourceVersion, attemptId: site.source,
@@ -73,15 +77,11 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
   const store = await openGameplayTransactions({ indexedDB, scope, initialState: '[]', canInitialize: isCurrent,
     readContext: () => ({ ...actorScope, mode: 'survival', active: isCurrent(), writable: isCurrent() }),
     validateState: raw => Boolean(decodeState(raw)),
-    commitGuard: caveRelic ? (prior, _next, request) => {
-      if (request?.source !== caveRelicKind) return true;
-      const current = decodeState(JSON.parse(prior).state);
-      const site = sites[current.length];
-      return site?.kind === caveRelicKind && observe(site);
-    } : undefined,
+    commitGuard: caveRelic ? (_prior, _next, request) => request?.source !== caveRelicKind || observe(relicSite) : undefined,
     plan(request, raw) {
-      const ids = decodeState(raw), site = sites[ids.length];
-      if (!pending || !site || !matches(request, requestFor(site, ids.length)) || !observe(site)) return null;
+      const ids = decodeState(raw);
+      const site = request.source === caveRelicKind ? relicSite : sites[observedLandmarks(ids).length];
+      if (!pending || !site || ids.includes(site.source) || !matches(request, requestFor(site, ids.length)) || !observe(site)) return null;
       return { claim: site.source, state: text([...ids, site.source]), outcome: request.evidence };
     },
   });
@@ -92,12 +92,12 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
     const { state, receipts: events } = JSON.parse(snapshot.raw), ids = decodeState(state);
     if (!ids || events.length !== ids.length) return false;
     for (const [index, receipt] of events.entries()) {
-      const site = sites[index], expected = requestFor(site, index);
+      const site = siteFor(ids[index]), expected = requestFor(site, index);
       if (receipt.revision !== index + 1 || receipt.claim !== site.source || receipt.outcome !== expected.evidence ||
           !matches(receipt.request, expected)) return false;
     }
-    receipts = Object.freeze(events.map(({ revision }, index) =>
-      Object.freeze({ kind: sites[index].kind, source: sites[index].source, revision })));
+    receipts = Object.freeze(events.map(({ claim, revision }) =>
+      Object.freeze({ kind: siteFor(claim).kind, source: claim, revision })));
     return true;
   }
   try {
@@ -109,25 +109,28 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
     throw error;
   }
 
-  const nextSite = () => sites[receipts.length];
-  function record(kind) {
-    const site = nextSite();
-    if (pending || !isCurrent() || !site || site.kind !== kind || !observe(site)) return null;
+  const nextLandmark = () => sites[receipts.filter(row => row.kind !== caveRelicKind).length];
+  const relicRecovered = () => receipts.some(row => row.kind === caveRelicKind);
+  function record(site) {
+    if (pending || !isCurrent() || !site || receipts.some(row => row.source === site.source) || !observe(site)) return null;
     const request = requestFor(site, receipts.length);
     pending = true;
     return store.commit(request).catch(() => store.recover(request)).then(async result =>
-      await refresh() && result.ok && (!result.replayed || kind === caveRelicKind)).finally(() => { pending = false; });
+      await refresh() && result.ok && (!result.replayed || site === relicSite)).finally(() => { pending = false; });
   }
   return Object.freeze({
     readEvidence: () => isCurrent() ? { scope: actorScope, sourceVersion, receipts } : null,
     advance: () => {
-      const kind = nextSite()?.kind;
-      return kind === islandKind || kind === cavernKind ? record(kind) : null;
+      const site = nextLandmark();
+      return site?.kind === islandKind || site?.kind === cavernKind ? record(site) : null;
     },
-    inspect: () => record(structureKind),
-    collectible: () => !pending && isCurrent() && nextSite()?.kind === caveRelicKind && observe(nextSite()) ? caveRelic : null,
-    takeRelic: () => record(caveRelicKind),
-    readLore: () => caveRelic && receipts.some(row => row.source === caveRelic.id) ?
+    inspect: () => {
+      const site = nextLandmark();
+      return site?.kind === structureKind ? record(site) : null;
+    },
+    collectible: () => !pending && isCurrent() && relicSite && !relicRecovered() && observe(relicSite) ? caveRelic : null,
+    takeRelic: () => record(relicSite),
+    readLore: () => caveRelic && relicRecovered() ?
       { name: 'Frontier cave relics', entries: [{ name: caveRelic.name, text: caveRelic.use }] } : null,
     dispose: store.close,
   });

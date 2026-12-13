@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { forwardVector, MAX_PITCH } from '../src/camera.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { frontierCaveRelics, inspectMountedFrontierCaveRelic, mountedFrontierCaveRelic } from '../src/veilreach-expansion/frontier-cave-relics.mjs';
@@ -30,7 +31,7 @@ for (const { id, cavern } of frontierCaveRelics) {
     const cell = [x, landmark.roof, z];
     assert.deepEqual(relic.cell, cell);
     const player = { x: x + .5, feet, z: z + .5, onGround: true };
-    const sight = { eye: [player.x, feet + 1.55, player.z], direction: [0, 1, 0] };
+    const sight = { eye: [player.x, feet + 1.55, player.z], direction: forwardVector(0, MAX_PITCH) };
     const inspect = (pose = player, visible = () => true, aim = sight) =>
       inspectMountedFrontierCaveRelic(relic, world, pose, visible, aim);
     assert.deepEqual(inspect(), { id, cavern, cell });

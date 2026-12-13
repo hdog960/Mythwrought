@@ -2806,6 +2806,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!owner)return;
         frontierLandmarkOwner=owner;
         openAchievementJournal(journal);
+        frontierProgressJournal.refresh();
       }).catch(()=>{
         if(frontierLandmarkMount!==mount||!isCurrent())return;
         frontierLandmarkResolved=true;
