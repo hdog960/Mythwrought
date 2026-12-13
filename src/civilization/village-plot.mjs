@@ -264,11 +264,12 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       tried.add(key);
       const plot = tryPlot(x, z, turns);
       result.attempts++;
-      if (plot.ok && acceptPlacement(plot.candidate) === true) {
+      const accepted = plot.ok && acceptPlacement(plot.candidate);
+      if (accepted === true) {
         result.candidate = plot.candidate;
         return result;
       }
-      const reason = plot.ok ? 'unconnected-plot' : plot.reason;
+      const reason = plot.ok ? typeof accepted === 'string' ? accepted : 'unconnected-plot' : plot.reason;
       result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
       yield;
     }

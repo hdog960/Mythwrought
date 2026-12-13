@@ -289,8 +289,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
           ...options, isReserved: reservedPlot, bearingColumnAt,
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
-            if (skippedForEntry?.has(poseKey(candidate)) || !candidate.approaches[0]?.length ||
-                !(options.acceptPlacement?.(candidate) ?? true) || verifyPlot(entry, candidate) !== true) return false;
+            if (skippedForEntry?.has(poseKey(candidate))) return 'already-refused-pose';
+            if (!candidate.approaches[0]?.length || !(options.acceptPlacement?.(candidate) ?? true)) return false;
+            if (verifyPlot(entry, candidate) !== true) return 'plot-render-budget';
             exit = exactVillage ? roadExit(candidate) : null;
             return !exactVillage || exit !== null;
           },

@@ -9,7 +9,8 @@ import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '..
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
-import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, startText = '0', limitText = '20', roleFlag, ...flags] = process.argv.slice(2);
 const start = Number(startText), limit = Number(limitText);
@@ -68,8 +69,8 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     }
     const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
     geometryReads++;
-    assert.equal(sha(JSON.stringify(blueprint)), sourceVersion, 'Original blueprint bytes differ from the catalog version');
-    assert.equal(blueprint.id, canonicalId);
+    assert.equal(original.version, sourceVersion);
+    row.payloadSha256 = authenticatePinnedBlueprint(blueprint, original);
 
     check = 'native-bearing-and-materials';
     const turns = testedSite?.turns ?? 0;
@@ -77,7 +78,17 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       createTradeFixtureContract(blueprint, { sourceVersion, turns, maxFoundationCells: 3000 });
     if (derived) assert.deepEqual(contract.dimensions, entry.dimensions);
     const phase = coordinate => (coordinate % 16 + 16) % 16;
-    const origin = testedSite ? [phase(testedSite.origin[0]), testedSite.origin[1], phase(testedSite.origin[2])] : [0, 17, 0];
+    const authoredRoof = blueprint.voxels.filter(cell => cell.material.startsWith('pack3:'));
+    let origin;
+    if (testedSite) origin = [phase(testedSite.origin[0]), testedSite.origin[1], phase(testedSite.origin[2])];
+    else {
+      check = 'native-roof-alignment';
+      row.roofAlignment = chooseNorthRoofOrigin(authoredRoof.map(({ x, y, z, material, orientation = 0 }) =>
+        ({ at: [x, y, z], asset: material, orientation: ['north', 'east', 'south', 'west'][orientation] })), [0, 17, 0]);
+      assert.ok(row.roofAlignment.origin, row.roofAlignment.failure);
+      origin = row.roofAlignment.origin;
+    }
+    check = 'native-bearing-and-materials';
     const footing = new Set(contract.foundations.map(([x, z]) => `${x + origin[0]},${z + origin[2]}`));
     const surfaceHeight = (x, z) => origin[1] - 1 - Number(derived && footing.has(`${x},${z}`) && (x + z) % 4 === 0);
     const fresh = () => {
@@ -102,17 +113,24 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     const values = new Map();
     const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)),
       removeItem: key => values.delete(key) };
-    const world = new Pack2LiveWorld(fresh()), layers = mountSettlementConstruction(world, storage);
-    const { doors, doorCells } = placeVillageTrade(world, layers, blueprint, { plan, approachFill: [] }, orient);
+    const construction = { allowCompactPack1: derived, includePack3: authoredRoof.length > 0 };
+    const world = new Pack2LiveWorld(fresh()), layers = mountSettlementConstruction(world, storage, construction);
+    const { doors, doorCells, fixtureChoices } = placeVillageTrade(world, layers, blueprint, { plan, approachFill: [] }, orient);
     assert.equal(doors.length, plan.entrances.length);
+    if (fixtureChoices.length) row.fixtureChoices = fixtureChoices;
 
     check = 'native-cold-save';
     assert.ok(savePack2LiveWorld(storage, world).ok);
     const base = fresh(), edits = world.save();
     for (const [x, y, z, material, rotation] of edits.edits) assert.ok(base.set(x, y, z, material, rotation ?? 0));
-    const { world: cold } = loadPack2LiveWorld(storage, base), restored = mountSettlementConstruction(cold, storage);
+    const { world: cold } = loadPack2LiveWorld(storage, base), restored = mountSettlementConstruction(cold, storage, construction);
     const snapshot = [cold.save(), cold.pack2Snapshot(), restored.manual14.snapshot(), restored.pack5.snapshot()];
-    assert.deepEqual(snapshot, [edits, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot()]);
+    const originalSnapshot = [edits, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot()];
+    if (construction.includePack3) {
+      snapshot.push(restored.pack3.runtime.serialize());
+      originalSnapshot.push(layers.pack3.runtime.serialize());
+    }
+    assert.deepEqual(snapshot, originalSnapshot);
     row.nativeSnapshot = sha(JSON.stringify(snapshot));
 
     check = 'original-physical-circulation';

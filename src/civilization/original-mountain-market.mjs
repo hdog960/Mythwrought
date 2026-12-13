@@ -1,4 +1,4 @@
-import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { readTradeShopFixtures } from './original-trade-shop-fixtures.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 
@@ -18,10 +18,8 @@ const versions = new Map([
   ['r2:market-square:mountain:small:04', '8c6dbfe4dfccb79c5905f8ca4203aa7c69ce92dd3ce039458764e20e6a1e548a'],
 ]);
 
-const counter = 'pack5:086', display = 'pack5:087';
+const counter = 'pack5:086';
 const facing = ['north', 'east', 'south', 'west'];
-// The public counter fascia and display openings face local +Z at turn zero.
-const aisleDirections = [[0, 1], [-1, 0], [0, -1], [1, 0]];
 const cellKey = (x, y, z) => [x, y, z].join(',');
 
 export function isOriginalMountainMarket(canonicalId) {
@@ -29,33 +27,9 @@ export function isOriginalMountainMarket(canonicalId) {
 }
 
 export function readMountainMarketFixtures(blueprint, sourceVersion) {
-  if (!sourceVersion || versions.get(blueprint?.id) !== sourceVersion || !Array.isArray(blueprint.voxels) ||
-      !Array.isArray(blueprint.routeTargets) || !blueprint.routeTargets.length) return null;
-  const cells = new Map(blueprint.voxels.map(cell => [cellKey(cell.x, cell.y, cell.z), cell]));
-  const targets = blueprint.routeTargets.filter(({ x, z }) => Number.isSafeInteger(x) && Number.isSafeInteger(z));
-  if (!targets.length || cells.size !== blueprint.voxels.length) return null;
-  const choices = [];
-  for (const fixture of blueprint.voxels.filter(({ material }) => material === counter || material === display)) {
-    const { x, y, z, material, role, purpose, orientation, physicalVariant } = fixture;
-    if (!cells.has(cellKey(x, y - 1, z))) return null;
-    const variant = physicalVariant ?? (material === counter ? 'ledger-service' :
-      /(?:ore-display|mined-crystals)/.test(role ?? purpose) ? 'curio-arcade' : 'stepped-market-tray');
-    const options = aisleDirections.flatMap(([dx, dz], orientation) => {
-      const a = x + dx, b = z + dz;
-      if (!cells.has(cellKey(a, y - 1, b)) || cells.has(cellKey(a, y, b)) || cells.has(cellKey(a, y + 1, b))) return [];
-      const closest = targets.reduce((best, target) => Math.hypot(target.x - a, target.z - b) <
-        Math.hypot(best.x - a, best.z - b) ? target : best);
-      return [{ orientation, aisle: [a, y, b], closest, distance: Math.hypot(closest.x - a, closest.z - b) }];
-    });
-    const chosen = orientation === undefined ? options.sort((a, b) => a.distance - b.distance)[0] :
-      options.find(option => option.orientation === orientation);
-    if (!chosen) return null;
-    const shape = resolveManualFivePackAsset(material, { orientation: chosen.orientation, variant });
-    if (shape.sourcePack !== 5) return null;
-    choices.push({ at: [x, y, z], asset: material, variant, orientation: chosen.orientation,
-      aisle: chosen.aisle, target: chosen.closest, authoredUse: role ?? purpose });
-  }
-  return choices.length ? choices : null;
+  if (!sourceVersion || versions.get(blueprint?.id) !== sourceVersion) return null;
+  return readTradeShopFixtures(blueprint, ({ material, role, purpose }) => material === counter ? 'ledger-service' :
+    /(?:ore-display|mined-crystals)/.test(role ?? purpose) ? 'curio-arcade' : 'stepped-market-tray');
 }
 
 export function prepareOriginalMountainMarket(blueprint, plan) {

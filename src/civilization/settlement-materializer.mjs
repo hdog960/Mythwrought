@@ -141,7 +141,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     }
   }
   const mixedOwners = positioned.some(place => place.overlay && hearthUsesPack3(place));
-  const includePack3 = mixedOwners || Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
+  const includePack3 = mixedOwners || positioned.some(place => place.blueprint?.voxels.some(cell => cell.material.startsWith('pack3:'))) ||
+    Boolean(priorSave && Object.hasOwn(priorSave, 'pack3'));
   const allowCompactPack1 = world.manual14Layer?.allowCompactPack1 === true;
   const { seed, generationProfile: { generator } } = world.base;
   function place(candidateWorld, layers) {

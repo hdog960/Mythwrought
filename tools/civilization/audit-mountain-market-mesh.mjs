@@ -12,7 +12,7 @@ import { placeHouses } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { prepareOriginalMountainMarket, readMountainMarketFixtures } from '../../src/civilization/original-mountain-market.mjs';
 import { measureNorthRoofBudget } from './north-roof-budget.mjs';
-import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode] = process.argv.slice(2);
 assert.ok(builder && output && (mode === undefined || mode === '--fixture-mounts'),
@@ -25,15 +25,11 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const blueprints = new Map(), fixtureSources = [];
 for (const { canonicalId, sourceVersion } of prior.marketCandidates) {
   const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
-  const { signature, sourceBlob, sourcePath, versionBasis } = sources.get(canonicalId);
-  const payloadSha256 = digest(JSON.stringify(blueprint));
-  if (versionBasis === 'compiled-cells-and-source') {
-    assert.equal(git('rev-parse', builderHead + ':' + sourcePath), sourceBlob);
-    assert.equal(digest(JSON.stringify(blueprint.cells ?? blueprint.voxels ?? blueprint.placements)), signature);
-    assert.equal(digest(sourceBlob + '\n' + signature), sourceVersion);
-  } else {
-    assert.equal(payloadSha256, sourceVersion);
-  }
+  const source = sources.get(canonicalId);
+  const { sourceBlob, sourcePath, versionBasis } = source;
+  assert.equal(git('rev-parse', builderHead + ':' + sourcePath), sourceBlob);
+  assert.equal(source.version, sourceVersion);
+  const payloadSha256 = authenticatePinnedBlueprint(blueprint, source);
   const originalPack5 = blueprint.voxels.filter(row => row.material.startsWith('pack5:')).map(
     ({ x, y, z, material, orientation, physicalVariant, role }) => ({
       at: [x, y, z], asset: material, orientation: orientation ?? null, variant: physicalVariant ?? null, role,

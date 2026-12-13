@@ -1,0 +1,62 @@
+{
+  "stage": "original Fernhook worker supplied fiber, traded and recovered offline",
+  "identity": {
+    "site": "civ:surface-v1:-743:3:-1",
+    "seed": -743,
+    "generator": "mythwrought-world-ascension-v45"
+  },
+  "sourceVersion": "5ecf7a897b1d8a3c4c30f0848186dbe455324ed35d0c1ce2339559c1f32dafb0",
+  "errors": [],
+  "release": "20261213-civilization-original-forest-production-rc1",
+  "placedWorker": {
+    "id": "civ:surface-v1:-743:3:-1:fernhook:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "walk-to-fiber-reception",
+    "restored": false,
+    "completedCycles": 0,
+    "actor": {
+      "id": "mob-1z141eh-1",
+      "position": [
+        2634.5,
+        11,
+        -261.9906666666666
+      ],
+      "state": "active",
+      "grounded": true
+    }
+  },
+  "actor": {
+    "id": "civ:surface-v1:-743:3:-1:fernhook:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-fiber-reception",
+    "restored": false,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-1z141eh-1",
+      "position": [
+        2639.499929883718,
+        11,
+        -271.3845084959722
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "delivery": {
+    "kind": "adventure-merchant-restock",
+    "merchantId": "r1:farm-barn:enchanted-forest:small:001",
+    "itemId": "artifice:material:plant-fiber",
+    "cycle": 1,
+    "quantity": 1
+  },
+  "account": {
+    "wallet": 880,
+    "funds": 1120,
+    "stock": 0,
+    "revision": 2,
+    "lastSupplyCycle": 1
+  },
+  "exactCold": true
+}

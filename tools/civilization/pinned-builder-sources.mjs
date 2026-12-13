@@ -1,8 +1,24 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+
+/** Authenticate a loaded blueprint under its frozen catalog's recorded version basis. */
+export function authenticatePinnedBlueprint(blueprint, { canonicalId, version, signature, sourceBlob, versionBasis }) {
+  const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+  assert.equal(blueprint.id, canonicalId);
+  const payloadSha256 = digest(JSON.stringify(blueprint));
+  if (versionBasis === 'compiled-cells-and-source') {
+    assert.equal(digest(JSON.stringify(blueprint.cells ?? blueprint.voxels ?? blueprint.placements)), signature,
+      'Original compiled cells differ from the authenticated producer signature');
+    assert.equal(digest(sourceBlob + '\n' + signature), version, 'Original compiled version differs from the frozen catalog');
+  } else {
+    assert.equal(payloadSha256, version, 'Original blueprint bytes differ from the catalog version');
+  }
+  return payloadSha256;
+}
 
 export async function openPinnedBuilderSources(builder) {
   const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
