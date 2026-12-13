@@ -9,14 +9,23 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 const fixturePath = process.env.ALPHA_LIVESTOCK_ROUTE;
 const output = process.env.ALPHA_LIVESTOCK_PAIR_REPORT;
 assert.ok(fixturePath && output, 'Set ALPHA_LIVESTOCK_ROUTE and ALPHA_LIVESTOCK_PAIR_REPORT');
+const ownershipPath = process.env.ALPHA_LIVESTOCK_OWNERSHIP;
+const nativeOwnership = ownershipPath ? JSON.parse(await readFile(ownershipPath, 'utf8')) : null;
 const requestedSpecies = process.env.ALPHA_LIVESTOCK_SPECIES;
 assert.ok(!requestedSpecies || ['cow','horse'].includes(requestedSpecies));
-const observedSpecies = requestedSpecies ? [requestedSpecies] : ['cow','horse'];
+const observedSpecies = nativeOwnership ? ['cow'] : requestedSpecies ? [requestedSpecies] : ['cow','horse'];
 const { seed, generator, start, end, route, forward, reverse, routeSha256 } = JSON.parse(await readFile(fixturePath, 'utf8'));
 assert.deepEqual(route[0], start);
 assert.deepEqual(route.at(-1), end);
 assert.ok(forward.ok && reverse.ok);
 assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), routeSha256);
+if(nativeOwnership){
+  assert.deepEqual([nativeOwnership.seed,nativeOwnership.generator],[seed,generator]);
+  assert.ok(nativeOwnership.pass&&nativeOwnership.coldExactRoster&&nativeOwnership.exactTerrainAndPack2);
+  assert.equal(nativeOwnership.west.ownership.length,2);
+  assert.deepEqual(nativeOwnership.west.ownership[0].approach[0],end);
+  assert.deepEqual(nativeOwnership.west.ownership[1].approach[0],nativeOwnership.west.ownership[0].approach.at(-1));
+}
 const historicalKey = worldSlotKey(179);
 const historicalSave = JSON.stringify({ schema:1, seed:179, edits:[[42,64,-42,3]] });
 const terrainKey = V8_STORAGE_PREFIX + worldSlotKey(seed);
@@ -86,27 +95,68 @@ async function walk(point) {
 }
 
 async function observePair(species) {
-  const pair = await (await wait(({species,end}) => {
+  const pair = await (await wait(({species,end,origins}) => {
     const game = window.__mythwroughtTest;
     const actors = game.mobRoster().filter(mob => mob.species===species && ['idle','active'].includes(mob.state))
       .map(mob=>game.mobAcceptanceSnapshot(mob.id).tracked)
       .filter(actor=>actor?.grounded && !actor.juvenile && actor.homeChunk && actor.origin &&
         Math.hypot(actor.position[0]-end[0]-.5, actor.position[1]-end[1], actor.position[2]-end[2]-.5)<=18)
       .filter(actor=>actor.homeChunk===[Math.floor(actor.origin[0]/16),Math.floor(actor.origin[2]/16),0].join(','));
-    if(actors.length<2) return false;
-    return actors.slice(0,2).map(({id,position,origin,homeChunk})=>({id,position,origin,homeChunk}));
-  }, {species,end}, 240000)).jsonValue();
+    const selected=origins?
+      origins.map(origin=>actors.find(actor=>actor.origin.every((value,index)=>Math.abs(value-origin[index])<.02))):
+      actors.slice(0,2);
+    if(selected.length<2||selected.some(actor=>!actor)) return false;
+    return selected.map(({id,position,origin,homeChunk})=>({id,position,origin,homeChunk}));
+  }, {species,end,origins:nativeOwnership?.west.ownership.map(actor=>actor.origin)}, 240000)).jsonValue();
   assert.notEqual(pair[0].id,pair[1].id);
   assert.notDeepEqual(pair[0].origin,pair[1].origin);
   return pair;
 }
 
+async function ownOriginalPair(pair){
+  report.ownership=[];
+  for(const [index,source] of nativeOwnership.west.ownership.entries()){
+    const original=pair[index],entry={original,walked:[]};
+    report.ownership.push(entry);
+    report.stage='approach original cow '+original.id;
+    for(const point of source.approach.slice(1)) entry.walked.push(await walk(point));
+    const witness=await wait(({id,origin})=>{
+      const game=window.__mythwroughtTest,player=game.m5ObservedPose();
+      const {tracked}=game.mobAcceptanceSnapshot(id);
+      if(!player.onGround||player.creative||!tracked?.grounded||tracked.juvenile||
+        !['active','idle'].includes(tracked.state)||!tracked.origin.every((value,index)=>value===origin[index]))return null;
+      const [x,feet,z]=tracked.position;
+      if(Math.hypot(x-player.x,feet-player.feet,z-player.z)>1.75)return null;
+      game.aimAtStagedPoint(x,feet+tracked.species.body.height*.55,z);
+      return {id,actor:tracked.position,player};
+    },original,24000).then(handle=>handle.jsonValue());
+    entry.witness=witness;
+    await page.locator('#menu').tap();
+    if(!await page.locator('#advancedMenu').evaluate(details=>details.open))await page.locator('#advancedMenu summary').tap();
+    await page.locator('#mobInteract').tap();
+    assert.equal(await page.locator('#mobInfo').textContent(),'Cow tamed');
+    let roster=JSON.parse(JSON.parse(await read(rosterKey)).payload);
+    assert.ok(roster.tamed.some(([id,owner])=>id===original.id&&owner==='player'));
+    await page.locator('#mobStay').tap();
+    assert.equal(await page.locator('#mobInfo').textContent(),'Cow ordered to stay');
+    await page.getByRole('button',{name:'GRAZE OWNED ANIMAL',exact:true}).tap();
+    assert.equal(await page.locator('#mobInfo').textContent(),'Cow grazed on natural pasture');
+    roster=JSON.parse(JSON.parse(await read(rosterKey)).payload);
+    assert.ok(roster.stayingTames.includes(original.id));
+    entry.care=roster.livestockCare.find(([id])=>id===original.id);
+    assert.ok(entry.care[1]>0);
+    await page.locator('#closeHelp').tap();
+    await saveReport();
+  }
+}
+
 try {
-  await page.addInitScript(({selection,historicalKey,historicalSave}) => {
+  await page.addInitScript(({selection,historicalKey,historicalSave,rosterKey}) => {
+    window.originalPairInitialRoster=localStorage.getItem(rosterKey);
     if (localStorage.getItem(selection)!==null) return;
     localStorage.setItem(selection,'179');
     localStorage.setItem(historicalKey,historicalSave);
-  }, {selection:SELECTED_SEED_KEY,historicalKey,historicalSave});
+  }, {selection:SELECTED_SEED_KEY,historicalKey,historicalSave,rosterKey});
   await page.goto(new URL('?alpha-preview',process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4181/').href);
   await wait(()=>Boolean(window.__mythwroughtTest));
   assert.equal(await page.evaluate(async () => {
@@ -120,7 +170,7 @@ try {
   await page.locator('#switchWorld').tap();
   await active();
   report.build=await page.locator('meta[data-mw-release]').getAttribute('content');
-  assert.equal(report.build,'20261213-underworld-new-world-rc1');
+  assert.equal(report.build,nativeOwnership?'20261213-frontier-cave-relics-rc1':'20261213-underworld-new-world-rc1');
   if(await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   const terrain=await read(terrainKey);
   assert.ok(terrain);
@@ -136,12 +186,30 @@ try {
     report.pairs[species]=await observePair(species);
     await saveReport();
   }
+  if(nativeOwnership)await ownOriginalPair(report.pairs.cow);
   assert.equal(await read(terrainKey),terrain);
   const roster=await read(rosterKey);
   if(roster) assert.deepEqual(JSON.parse(JSON.parse(roster).payload).creativeSpawnIds??[],[]);
+  if(nativeOwnership){
+    const saved=JSON.parse(JSON.parse(roster).payload);
+    for(const entry of report.ownership){
+      entry.finalCare=saved.livestockCare.find(([id])=>id===entry.original.id);
+      assert.ok(entry.finalCare?.[1]>0);
+    }
+  }
   report.stage='reopen exact terrain and historical save with the origin disconnected';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
+  if(nativeOwnership){
+    assert.equal(await page.evaluate(()=>window.originalPairInitialRoster),roster);
+    const recovered=JSON.parse(JSON.parse(roster).payload);
+    for(const {original,finalCare} of report.ownership){
+      assert.ok(recovered.tamed.some(([id,owner])=>id===original.id&&owner==='player'));
+      assert.ok(recovered.stayingTames.includes(original.id));
+      assert.deepEqual(recovered.livestockCare.find(([id])=>id===original.id),finalCare);
+    }
+    report.exactColdOwnedPair=true;
+  }
   assert.equal(await read(terrainKey),terrain);
   assert.equal(await read(historicalKey),historicalSave);
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
