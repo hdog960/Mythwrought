@@ -19,6 +19,13 @@ export const DRIFTING_STAIR_SPECS=[
  [4,4,-1,7,[1,5,6,11,13,15],1,0,true,2],
  [4,2,-1,5,[1,5,9,10,14],0,0,false,-2]
 ];
+export function turnDriftingStairSpec(spec, quarterTurns){
+ const [lift,top,dir,rot,raises,ox,oz,before,delay]=spec;
+ const [dx,dz]=[[ox,oz],[-oz,ox],[-ox,-oz],[oz,-ox]][quarterTurns];
+ const steps=quarterTurns*4;
+ return [lift,top,dir,(rot+steps)%16,raises.map(index=>(index+steps)%16),dx,dz,before,delay];
+}
+export const DRIFTING_STAIR_QUARTER_TURNS=Object.freeze([1,2,3]);
 export function driftingStairBody(lo,hi,spec){
  const [lift,top,dir,rot,raises,ox,oz,before,delay]=spec;
  let y=lo.y+lift,terminal=hi.y-top,firstTop=-1,route=[];

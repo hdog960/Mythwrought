@@ -1,5 +1,5 @@
 import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
-import { isExtendedDungeonGenerator, WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
+import { isExtendedDungeonGenerator, WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { candidateAt } from '../forgotten-depths/foundation.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
@@ -12,7 +12,7 @@ import { UNDERWORLD_REGION_SIDE } from '../living-underworld/worldwide-network.m
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { Pack2LiveWorld } from '../pack2-world.mjs';
-import { baseBlock, chunkCoord, collides, worldKey } from '../voxel.mjs';
+import { BODY_HEIGHT, BODY_RADIUS, baseBlock, chunkCoord, collides, worldKey } from '../voxel.mjs';
 
 const entries = new Map();
 const nearbyEntries = new Map();
@@ -110,9 +110,10 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   if (middleEntries.has(key)) return middleEntries.get(key);
   const source = composedEntranceSource(world, rawAt);
   const composed = new Pack2LiveWorld(world);
+  const allowRotations = world.generationProfile.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR;
   const options = { source, sourceId: world.generationProfile.generator,
     biomeAt: (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains',
-    getPack2State: (x, y, z) => composed.getPack2State(x, y, z) };
+    getPack2State: (x, y, z) => composed.getPack2State(x, y, z), allowRotations };
   const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
   const extended = isExtendedDungeonGenerator(world.generationProfile.generator);
   const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
@@ -129,9 +130,9 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     }
     qualified.sort((a, b) => a.stagingFaces - b.stagingFaces);
     for (const { candidate } of qualified.slice(0, extended ? 3 : 1)) {
-      const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, candidate, source, conflicts) : null;
+      const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, candidate, source, conflicts, { allowRotations }) : null;
       const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts,
-        { alternateShapes: requireGallery }) : null;
+        { alternateShapes: requireGallery, allowRotations }) : null;
       let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
       if (!gallery && includeNorthGallery && lowest)
         gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
@@ -139,8 +140,14 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
       const descentCells = requireGallery ? candidate.route
         .filter(({ x, feet, z }) => feet < 0 && gallery.cuts.has(worldKey(x, feet, z)))
         .map(({ x, feet, z }) => Object.freeze([x, feet, z])) : [];
+      const retainedRoutes = [];
+      if (allowRotations && lowest) {
+        retainedRoutes.push(gallery?.route ?? lowest.route);
+        // The northern gallery joins the next tread above the lowest landing.
+        if (gallery?.join) retainedRoutes.push(lowest.route.slice(0, gallery.join + 1));
+      }
       entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? candidate.cuts,
-        candidate.openings, lowest?.route[0], descentCells);
+        candidate.openings, lowest?.route[0], descentCells, retainedRoutes);
       break;
     }
     if (entrance) break;
@@ -150,7 +157,38 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   return entrance;
 }
 
-function indexedEntrance(cuts, openings, landing, descentCells = []) {
+// Reserve the body envelope through the retained stairs and gallery, including
+// the transitions between steps and the steering room at switchback corners.
+function passageClearance(routes) {
+  const columns = new Map();
+  const halfWidth = BODY_RADIUS + .12;
+  for (const route of routes) {
+    for (let index = 1; index < route.length; index++) {
+      const a = route[index-1], b = route[index];
+      const box = [Math.min(a.x,b.x)+.5-halfWidth, Math.min(a.feet,b.feet), Math.min(a.z,b.z)+.5-halfWidth,
+        Math.max(a.x,b.x)+.5+halfWidth, Math.max(a.feet,b.feet)+BODY_HEIGHT, Math.max(a.z,b.z)+.5+halfWidth];
+      for (let x = Math.floor(box[0]); x <= Math.floor(box[3]); x++) {
+        for (let z = Math.floor(box[2]); z <= Math.floor(box[5]); z++) {
+          const key = x+','+z;
+          if (!columns.has(key)) columns.set(key, []);
+          columns.get(key).push(box);
+        }
+      }
+    }
+  }
+  return collider => {
+    for (let x = Math.floor(collider[0]); x <= Math.floor(collider[3]); x++) {
+      for (let z = Math.floor(collider[2]); z <= Math.floor(collider[5]); z++) {
+        const boxes = columns.get(x+','+z);
+        if (boxes?.some(box => [0,1,2].every(axis => collider[axis] < box[axis+3] && collider[axis+3] > box[axis])))
+          return true;
+      }
+    }
+    return false;
+  };
+}
+
+function indexedEntrance(cuts, openings, landing, descentCells = [], retainedRoutes = []) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   const surfaceColumns = new Set();
   for (const key of cuts) {
@@ -164,6 +202,7 @@ function indexedEntrance(cuts, openings, landing, descentCells = []) {
   return Object.freeze({
     lowestLanding: landing ? Object.freeze([landing.x, landing.feet, landing.z]) : null,
     descentCells: Object.freeze(descentCells),
+    passageIntersects: retainedRoutes.length ? passageClearance(retainedRoutes) : null,
     cutKeys: () => cuts.values(),
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),

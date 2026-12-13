@@ -1,4 +1,5 @@
-import {usesMountainV8Terrain} from '../environment-ground.mjs';
+import {usesMountainV8Terrain,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR} from '../environment-ground.mjs';
 // Candidate-only explicit V8 seed admission. Native browser APIs, no
 // creation/upgrade/deletion of optional Vault/Mirror databases. The Web Lock
 // serializes cooperating V8 callers only; legacy tabs do NOT honor it.
@@ -7,7 +8,7 @@ import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,worldSeedFromText,worldSlotKey} fro
 import {saveFingerprint,saveWorldSafe} from '../persistence.mjs';
 import {VAULT_DB,VAULT_STORE} from '../vault.mjs';
 import {MIRROR_DB,MIRROR_STORE} from '../mirror.mjs';
-import {M8_MOUNTAIN_GENERATOR,FourRegionWorld,fourRegionProfile} from './profile-world.mjs';
+import {M8_MOUNTAIN_GENERATOR,FourRegionWorld,fourRegionProfile,isGeneratedDungeonAdmissionRefusal} from './profile-world.mjs';
 import {BIOME_PROFILE_SUFFIX,isUnclaimedWorldSeed,readFourRegionProfile,worldStorageKeySeed} from './profile-storage.mjs';
 import {mountainV8Storage,setMountainV8Active,V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from './mountain-v8-isolated-storage.mjs';
 import {openM2World,planM2WorldChoice,saveM2World,inspectM2WorldExport,exportM2World} from './m2-runtime-bridge.mjs';
@@ -115,7 +116,7 @@ function assertLocalUnused(storage,seed){
  */
 export async function createMountainV8CandidateWorld(seedText,{
   confirmed=false,generator=M8_MOUNTAIN_GENERATOR,storage=globalThis.localStorage,factory=globalThis.indexedDB,
-  locks=globalThis.navigator?.locks
+  locks=globalThis.navigator?.locks,allowRotatedStairFallback=false
 }={}){
   if(confirmed!==true)throw Error('Explicit NEW Mountain V8 confirmation required');
   if(!usesMountainV8Terrain(generator))throw Error('Invalid combined world generator');
@@ -128,22 +129,30 @@ export async function createMountainV8CandidateWorld(seedText,{
     const evidence=await inspectMountainV8OptionalSeed(seed,factory);
     if(evidence.claimed)throw Error('Existing Vault/Mirror snapshot claims this seed');
     assertLocalUnused(storage,seed);
-    const profile=fourRegionProfile(seed,generator);
+    let profile=fourRegionProfile(seed,generator);
+    let world;
+    try{
+      world=new FourRegionWorld(seed,profile);
+    }catch(error){
+      if(!allowRotatedStairFallback||generator!==WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+        !isGeneratedDungeonAdmissionRefusal(error))throw error;
+      profile=fourRegionProfile(seed,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
+      world=new FourRegionWorld(seed,profile);
+    }
     const raw=JSON.stringify(profile),record=JSON.stringify({version:1,checksum:saveFingerprint(raw),raw});
     const key=worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
-    const world=new FourRegionWorld(seed,profile);
     // No await between final local audit and checked journal/primary writes.
     // This protects cooperating candidate callers, NOT uncoordinated old tabs.
     storage.setItem(key+'-journal',record);
     if(storage.getItem(key+'-journal')!==record||storage.getItem(key)!==null)
       throw Error('V8 profile journal conflict; preserve existing bytes');
     storage.setItem(key,record);
-    if(storage.getItem(key)!==record||readFourRegionProfile(storage,seed)?.profile.generator!==generator)
+    if(storage.getItem(key)!==record||readFourRegionProfile(storage,seed)?.profile.generator!==profile.generator)
       throw Error('V8 profile readback failed');
     const saved=saveWorldSafe(storage,world,{select:false});
     if(!saved.ok)throw Error('V8 initial save failed; profile reservation retained: '+saved.detail);
     const opened=openM2World(storage,planM2WorldChoice(String(seed)));
-    if(opened.base.generationProfile.generator!==generator||
+    if(opened.base.generationProfile.generator!==profile.generator||
        JSON.stringify(opened.world.save())!==JSON.stringify(world.save()))
       throw Error('V8 initial profile reload mismatch');
     return Object.freeze({...opened,created:true,admissionEvidence:evidence,
@@ -153,7 +162,8 @@ export async function createMountainV8CandidateWorld(seedText,{
 
 // Separate namespace for the real local candidate UI. Check old saves and optional
 // databases before claiming, but subsequent old writers cannot reach these keys.
-export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,generator=M8_MOUNTAIN_GENERATOR,storage=globalThis.localStorage,factory=globalThis.indexedDB,locks=globalThis.navigator?.locks}={}){
+export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,generator=M8_MOUNTAIN_GENERATOR,
+  storage=globalThis.localStorage,factory=globalThis.indexedDB,locks=globalThis.navigator?.locks,allowRotatedStairFallback=false}={}){
  if(confirmed!==true)throw Error('Explicit NEW Mountain V8 confirmation required');
  const seed=worldSeedFromText(seedText);checkSeed(seed);
  assertLocalUnused(storage,seed);
@@ -161,7 +171,8 @@ export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,ge
  if(old.claimed)throw Error('Existing ordinary Vault/Mirror snapshot claims this seed');
  assertLocalUnused(storage,seed);
  const {mountainV8Storage,mountainV8DatabaseFactory}=await import('./mountain-v8-isolated-storage.mjs');
- return createMountainV8CandidateWorld(String(seed),{confirmed:true,generator,storage:mountainV8Storage(storage),factory:mountainV8DatabaseFactory(factory),locks});
+ return createMountainV8CandidateWorld(String(seed),{confirmed:true,generator,storage:mountainV8Storage(storage),
+   factory:mountainV8DatabaseFactory(factory),locks,allowRotatedStairFallback});
 }
 
 // The first Home Screen launch and an opening browser tab share one

@@ -4,7 +4,8 @@ import {VoxelWorld,BLOCK,terrainHeight,meshChunk,chunkCoord} from '../../src/vox
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
 import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
-  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR}
+  WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR}
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
@@ -41,6 +42,42 @@ const center=(region,seed=179)=>{
   const x=region.x,z=region.z,oldTop=terrainHeight(x,z,seed);
   return {x,z,oldTop,top:Math.max(oldTop,surfaceBiomeHeight(x,z,seed))};
 };
+
+test('rotated original stairs admit seed 181 in its own profile',async()=>{
+  const seed=181;
+  const storage=new LocalStorage();
+  const historical=new VoxelWorld(179);
+  historical.set(451,9,449,BLOCK.STONE);
+  assert.equal(saveWorldSafe(storage,historical,{select:false}).ok,true);
+  const historicalBytes=storage.getItem(worldSlotKey(179));
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const options={confirmed:true,storage,factory,generator:WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR};
+  await assert.rejects(createMountainV8IsolatedWorld(String(seed),options),/No complete generated Underworld route/);
+  const scoped=mountainV8Storage(storage);
+  assert.equal(scoped.getItem(worldSlotKey(seed)),null);
+  assert.equal(readFourRegionProfile(scoped,seed),null);
+  const {base:generated}=await createMountainV8IsolatedWorld(String(seed),{...options,allowRotatedStairFallback:true});
+  const profile=readFourRegionProfile(scoped,seed).profile;
+  assert.equal(profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
+  const site=generated.generatedDungeonSite;
+  assert.deepEqual(site.connection,[393,-173,380]);
+  assert.deepEqual(site.socket,[457,-173,380]);
+  assert.equal(site.graphDigest,'fd1:82607a89532faf29');
+  assert.ok(generated.generatedUnderworldCutKeys().next().value);
+  const reopened=restoreFourRegionWorld(generated.save(),profile);
+  assert.deepEqual(reopened.generatedDungeonSite,site);
+  assert.deepEqual(reopened.lowestUnderworldLanding,generated.lowestUnderworldLanding);
+  assert.deepEqual(reopened.save(),generated.save());
+  assert.equal(storage.getItem(worldSlotKey(179)),historicalBytes);
+  const selectedBytes=scoped.getItem(worldSlotKey(seed));
+  await assert.rejects(createMountainV8IsolatedWorld(String(seed),{...options,allowRotatedStairFallback:true}),
+    /Additional local seed ownership/);
+  assert.equal(scoped.getItem(worldSlotKey(seed)),selectedBytes);
+
+  const existingPath=await createMountainV8IsolatedWorld('20',{...options,allowRotatedStairFallback:true});
+  assert.equal(existingPath.base.generationProfile.generator,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR);
+  assert.equal(readFourRegionProfile(scoped,20).profile.generator,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR);
+});
 
 test('V8 admission distinguishes opposite signed seeds in original storage namespaces',async()=>{
   const storage=new LocalStorage();

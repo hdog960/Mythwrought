@@ -64,6 +64,7 @@ export const WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR='mythwrought-world-as
 export const WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR='mythwrought-world-ascension-v46';
 export const WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR='mythwrought-world-ascension-v47';
 export const WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR='mythwrought-world-ascension-v48';
+export const WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR='mythwrought-world-ascension-v120';
 export const WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR='mythwrought-world-ascension-v49';
 export const WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR='mythwrought-world-ascension-v50';
 export const WORLD_ASCENSION_GENERATED_SPORE_GENERATOR='mythwrought-world-ascension-v51';
@@ -159,6 +160,7 @@ export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_
   generator===WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR||
   isSurveyedAetherwildsGenerator(generator)||isGeneratedReliquaryGenerator(generator);
 export const isExtendedDungeonGenerator=generator=>generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+  generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||
   generator===WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_GLEAMSTEP_GENERATOR||
   generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR||isSurveyedFrontierGenerator(generator)||
   isGeneratedGatewayGenerator(generator);

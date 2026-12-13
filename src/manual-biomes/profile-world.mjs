@@ -34,6 +34,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
@@ -130,6 +131,9 @@ class MissingNativeGatewayError extends Error {
 class MissingSurveyedFrontierError extends Error {
   constructor(){super('No complete surveyed Celestial Frontier approach is available for this seed');}
 }
+export function isGeneratedDungeonAdmissionRefusal(error){
+  return error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError;
+}
 export function canAdmitCombinedRandomSeed(seed,generator){
   try{
     if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return false;
@@ -145,7 +149,7 @@ export function canAdmitCombinedRandomSeed(seed,generator){
 }
 
 export function isCombinedSeedAdmissionRefusal(error){
-  if(error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError||
+  if(isGeneratedDungeonAdmissionRefusal(error)||
     error instanceof MissingNativeGatewayError||error instanceof MissingSurveyedFrontierError)return true;
   if(error instanceof Error&&error.message.startsWith('New cave surface entrances not safe: ')){
     const failures=JSON.parse(error.message.slice('New cave surface entrances not safe: '.length));
@@ -206,7 +210,8 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR,WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,
   WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,
+  WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR,WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR,
   WORLD_ASCENSION_GENERATED_SPORE_GENERATOR,WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR,
   WORLD_ASCENSION_GLEAMSTEP_GENERATOR,WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR,WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR,WORLD_ASCENSION_NEEDLEWALK_GENERATOR,
@@ -1086,6 +1091,7 @@ export class FourRegionWorld extends VoxelWorld{
   get lowestUnderworldLanding(){return this.#ascensionMiddleEntrance?.lowestLanding??null;}
   get generatedUnderworldDescentCells(){return this.#ascensionMiddleEntrance?.descentCells??null;}
   generatedUnderworldCutKeys(){return this.#ascensionMiddleEntrance?.cutKeys()??[];}
+  generatedUnderworldPassageIntersects(collider){return this.#ascensionMiddleEntrance?.passageIntersects?.(collider)??false;}
   get generatedDungeonSite(){return this.#generatedDungeonSite??null;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get celestialFrontierGate(){return this.#upperSource?.gate;}

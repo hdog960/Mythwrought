@@ -8,7 +8,7 @@ import {ENVIRONMENT_GROUND as G,isWorldAscensionGenerator,WORLD_ASCENSION_FROSTB
   WORLD_ASCENSION_PEAKS_SANCTUARIES_GENERATOR,WORLD_ASCENSION_PEAKS_VAULT_RIDGE_GENERATOR,
   WORLD_ASCENSION_SLEEPING_COLOSSUS_GENERATOR,WORLD_ASCENSION_WORLDSCAR_GENERATOR,WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,
-  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,isAetherwildsGatewayGenerator} from '../environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,isAetherwildsGatewayGenerator} from '../environment-ground.mjs';
 import {biome130Block} from '../biome130-registry.mjs';
 import {addFrostboundScenery} from '../frostbound/frostbound-scenery.mjs';
 import {FROST_LICHEN_SCENE,RIMED_SEEDHEADS_SCENE,registerWinterGroundCover} from '../frostbound/winter-ground-cover.mjs';
@@ -87,7 +87,7 @@ function caveAnchor(world,anchor){
 
 // Resolve plans against the same exact placement geometry used by gameplay.
 // The planner leaves voxel edits and scenery removal records to their owners.
-export function planStagedHabitat(world,requests,{occupied=()=>false}={}){
+export function planStagedHabitat(world,requests,{occupied=()=>false,reservesPassage}={}){
   if(!Array.isArray(requests)||requests.length>32)throw new TypeError('Invalid scenery site requests');
   const editedAt=(x,y,z)=>world.edits.has(worldKey(x,y,z))||occupied(x,y,z);
   const blockAt=(x,y,z)=>world.get(x,y,z)!==BLOCK.AIR;
@@ -110,6 +110,7 @@ export function planStagedHabitat(world,requests,{occupied=()=>false}={}){
     const blocks=mounted?mount.blocks:rules.ground;
     if(!visible||!visible.supports.every(([x,y,z])=>
       blocks.includes(world.naturalAndLandmarkBlock(x,y,z))))continue;
+    if(reservesPassage&&visible.colliders.some(reservesPassage))continue;
     accepted.push(placement);
     used.add(anchor.join(','));
   }
@@ -194,7 +195,7 @@ function caveSpanLeavesPassage(natural,x,y,z){
   return false;
 }
 
-function findCaveMount(baseline,x,z,section,hash,sceneId){
+function findCaveMount(baseline,x,z,section,hash,sceneId,clearance){
   const family=candidateFamilies.get(sceneId);
   const natural=baseline.get;
   for(let i=0;i<8;i++){
@@ -209,7 +210,7 @@ function findCaveMount(baseline,x,z,section,hash,sceneId){
     for(let r=0;r<directionCount;r++){
       const orientation=family.wall?(r+hash)%4:0;
       const request={habitat:'cave',sceneId,anchor,variant:hash%4,orientation};
-      if(planStagedHabitat(baseline,[request]).length)return request;
+      if(planStagedHabitat(baseline,[request],clearance).length)return request;
     }
   }
   return null;
@@ -218,9 +219,11 @@ function findCaveMount(baseline,x,z,section,hash,sceneId){
 function environmentalCaveSite(world,baseline,x,z,section,hash,options){
   const families=habitats.get('cave').families;
   const sceneId=families[(hash>>>12)%families.length];
-  const plan=findCaveMount(baseline,x,z,section,hash,sceneId)??
+  const clearance=world.generationProfile.generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR?
+    {reservesPassage:collider=>world.generatedUnderworldPassageIntersects(collider)}:undefined;
+  const plan=findCaveMount(baseline,x,z,section,hash,sceneId,clearance)??
     (sceneId!==limestoneSpan&&(hash>>>20)%2===0?
-      findCaveMount(baseline,x,z,section,hash,limestoneSpan):null);
+      findCaveMount(baseline,x,z,section,hash,limestoneSpan,clearance):null);
   return plan?planStagedHabitat(world,[plan],options)[0]??null:null;
 }
 

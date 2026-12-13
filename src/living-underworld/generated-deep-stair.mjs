@@ -1,6 +1,6 @@
 import { BLOCK } from '../voxel.mjs';
 import { compileGalleryConstructionFootprint } from './combined-stair-footprints.mjs';
-import { DRIFTING_STAIR_SPECS, driftingStairBody } from './drifting-stair-shape.mjs';
+import { DRIFTING_STAIR_QUARTER_TURNS, DRIFTING_STAIR_SPECS, driftingStairBody, turnDriftingStairSpec } from './drifting-stair-shape.mjs';
 import { GALLERY_CONSTRUCTION_LIMITS, actualGallerySectionCosts } from './entrance-mesh-costs.mjs';
 import { connectSupportedStair } from './generated-middle-stair.mjs';
 import { measureMiddleStairStaging } from './middle-stair-staging.mjs';
@@ -13,6 +13,9 @@ const coordinates = key => key.split(',').map(Number);
 // does not encode a seed or an absolute site.
 const shapeOrder = [8, 7, 4, 11, 0, 1, 2, 3, 5, 6, 9, 10];
 const deepShapes = shapeOrder.map(shape => ({ shape, spec: DRIFTING_STAIR_SPECS[shape] }));
+const rotatedDeepShapes = DRIFTING_STAIR_QUARTER_TURNS.flatMap(turn => deepShapes.map(({ shape, spec }) => ({
+  shape: shape + turn * DRIFTING_STAIR_SPECS.length, spec: turnDriftingStairSpec(spec, turn),
+})));
 // The lowest corridor has different lateral drift. These offsets passed the
 // full native route and staging checks on the two signed receiving worlds.
 const lowestShapes = [[2, -2, -2], [0, 0, 1]].map(([shape, dx, dz]) => {
@@ -22,14 +25,16 @@ const lowestShapes = [[2, -2, -2], [0, 0, 1]].map(([shape, dx, dz]) => {
 const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
 const walkingPoint = ({ x, y, z }) => ({ x, feet: y, z });
 
-export function planGeneratedDeepStair(world, rx, rz, middle, source, conflicts) {
+export function planGeneratedDeepStair(world, rx, rz, middle, source, conflicts, { allowRotations = false } = {}) {
   const { layers: [, above, below] } = planUnderworldRegion(world.seed, rx, rz);
-  return planLowerStair(world, middle, above, below, deepShapes, source, conflicts);
+  const shapes = allowRotations ? [...deepShapes, ...rotatedDeepShapes] : deepShapes;
+  return planLowerStair(world, middle, above, below, shapes, source, conflicts);
 }
 
-export function planGeneratedLowestStair(world, rx, rz, deep, source, conflicts, { alternateShapes = false } = {}) {
+export function planGeneratedLowestStair(world, rx, rz, deep, source, conflicts,
+  { alternateShapes = false, allowRotations = false } = {}) {
   const { layers: [, , above, below] } = planUnderworldRegion(world.seed, rx, rz);
-  const shapes = alternateShapes ? [...lowestShapes, ...deepShapes] : lowestShapes;
+  const shapes = [...lowestShapes, ...(alternateShapes ? deepShapes : []), ...(allowRotations ? rotatedDeepShapes : [])];
   return planLowerStair(world, deep, above, below, shapes, source, conflicts);
 }
 
