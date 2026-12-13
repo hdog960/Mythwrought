@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {stageEditedChunkBuffers,MAX_EDIT_UPLOAD_BUFFERS,uploadChunkBuffer} from '../src/gpu-recovery.mjs';
 import {veilreachUploadedBounds} from '../src/veilreach/native-volume-frustum.mjs';
+import {createVeilreachNearbyTerrain} from '../src/veilreach/nearby-terrain.mjs';
+import {admitUpperGpuBatch} from '../src/world-height-budget.mjs';
 const v=()=>new Float32Array(9),empty=()=>new Float32Array();
 const batch=()=>[{key:'a',cx:0,cz:0,section:-1,vertices:v(),water:v()},
  {key:'b',cx:1,cz:0,section:1,vertices:v(),water:empty()}];
@@ -72,17 +74,20 @@ assert.ok(start>=0&&end>start);
 const uploadStart=source.indexOf('  function uploadPack2Chunk(vertices,water,section=0){');
 const uploadEnd=source.indexOf('  let editMeshBatches=',uploadStart);
 assert.ok(uploadStart>=0&&uploadEnd>uploadStart);
-const publisher=Function('gl','chunks','world','admitUpperGpuBatch','uploadChunkBuffer','deleteChunkBuffers','traceMeasure','veilreachUploadedBounds',
+const publisher=Function('gl','chunks','world','admitUpperGpuBatch','uploadChunkBuffer','deleteChunkBuffers',
+ 'traceMeasure','veilreachUploadedBounds','nearbyIslandTerrain','rendererFlightCapture',
  source.slice(uploadStart,uploadEnd)+source.slice(start,end)+'\nreturn publishEditedChunkBatch;');
 const ids=items=>items.map(b=>b.id).sort((a,b)=>a-b);
 function ownerFixture(m,{beforeRetire=()=>{},measure=null}={}){
- const old=[{buffer:{id:'old-a'}},{buffer:{id:'old-b'}}],chunks=new Map([['a',old[0]],['b',old[1]]]);
+ const replacements=batch();
+ const old=replacements.map(({key,section})=>({section,count:1,waterCount:0,buffer:{id:'old-'+key}}));
+ const chunks=new Map(replacements.map(({key},index)=>[key,old[index]]));
  const retired=[];
- const publish=publisher(m.gl,chunks,{},()=>{},uploadChunkBuffer,item=>{
+ const publish=publisher(m.gl,chunks,{},admitUpperGpuBatch,uploadChunkBuffer,item=>{
   beforeRetire(item,chunks,old);
   retired.push(item);if(item.buffer)m.gl.deleteBuffer(item.buffer);
   if(item.waterBuffer)m.gl.deleteBuffer(item.waterBuffer);
- },measure,veilreachUploadedBounds);
+ },measure,veilreachUploadedBounds,createVeilreachNearbyTerrain(m.gl),null);
  return {old,chunks,retired,publish};
 }
 test('actual publisher retains both old owners on silent second upload fault',()=>{
