@@ -3836,7 +3836,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         ownerPromise=null;
         throw error;
       });
-    const recoverOre=()=>recovery??=openRelicOwner().then(owner=>owner.recoverOre()).catch(()=>{
+    const recoverOre=()=>recovery??=openRelicOwner().then(async owner=>{
+      // Reconcile any interrupted health reservation before recovering the
+      // gateway journal, which shares the same transaction owner.
+      await bindHealth(owner);
+      return owner.recoverOre();
+    }).catch(()=>{
       recovery=null;
       return {ok:false,reason:'ore-recovery-unavailable'};
     }).finally(()=>{oreReadback=null;});
