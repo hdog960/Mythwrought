@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 
 const root = new URL('../../', import.meta.url);
-const [output, fixture] = process.argv.slice(2);
+const [output, fixture, spawnFixture] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh original route report path');
 const defaultFixture = new URL('docs/developer-checkpoints/evidence/2026-12-13/v923-business-seed-181-native.json', root);
 const lower = JSON.parse(await readFile(fixture ?? defaultFixture, 'utf8'));
@@ -32,7 +32,7 @@ const hook = registerHooks({
 });
 const [
   { FourRegionWorld, fourRegionProfile }, { Pack2LiveWorld }, { mountClosedV41Entrance }, { traverseRetainedDescent },
-  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { stepPlayer }, { naturalCaveCorridor },
+  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { newPlayer, stepPlayer }, { naturalCaveCorridor },
 ] = await Promise.all([
   'src/manual-biomes/profile-world.mjs', 'src/pack2-world.mjs', 'src/forgotten-depths/closed-v41-entrance.mjs',
   'src/living-underworld/retained-switchback-descent-route.mjs', 'src/nonblock/staged-habitats.mjs',
@@ -53,7 +53,15 @@ const { deepestRoute, ...generated } = selection;
 const surfaceToLowest = deepestRoute.toReversed().map(({ x, feet, z }) => [x, feet || 0, z]);
 assert.deepEqual(surfaceToLowest.at(-1), base.lowestUnderworldLanding);
 assert.deepEqual(surfaceToLowest.at(-1), lower.route[0]);
-const route = [...surfaceToLowest, ...lower.route.slice(1)];
+const approach = spawnFixture ? JSON.parse(await readFile(spawnFixture, 'utf8')) : null;
+if (approach) {
+  assert.deepEqual([approach.seed,approach.generator,approach.spawn], [seed,generator,newPlayer(world)]);
+  assert.deepEqual(approach.fixtureCells[0], [Math.floor(approach.spawn.x),approach.spawn.feet,Math.floor(approach.spawn.z)]);
+  assert.deepEqual(approach.fixtureCells.at(-1), surfaceToLowest[0]);
+}
+const prefix = approach?.fixtureCells.slice(0,-1) ?? [];
+const route = [...prefix, ...surfaceToLowest, ...lower.route.slice(1)];
+const landingIndex = prefix.length+surfaceToLowest.length-1;
 const descentCells = new Set(base.generatedUnderworldDescentCells.map(cell => cell.join(',')));
 const cuts = [...base.generatedUnderworldCutKeys()].sort();
 assert.equal(cuts.length, lower.cuts);
@@ -97,13 +105,15 @@ function canObserveDescent(cell) {
   return naturalCaveCorridor(world,pose);
 }
 const firstDescentIndex = route.findIndex(canObserveDescent);
-assert.ok(firstDescentIndex > 0 && firstDescentIndex < surfaceToLowest.length - 1);
+assert.ok(firstDescentIndex > prefix.length && firstDescentIndex < landingIndex);
 const passageCells = route.filter(canObserveDescent);
 assert.equal(JSON.stringify(live.save()), initialSave);
 assert.deepEqual(world.pack2Snapshot().cells, []);
 const digest = createHash('sha256').update(JSON.stringify(route)).digest('hex');
-const result = {seed,generator,generated,dungeon:lower.dungeon,site:lower.site,surface:route[0],firstDescentIndex,passageCells,cutCount:lower.cuts,cutDigest:lower.cutDigest,
-  route,routeSha256:digest,landingIndex:surfaceToLowest.length-1,terrain:{forward,reverse},
+const result = {seed,generator,generated,dungeon:lower.dungeon,site:lower.site,
+  ...(approach?{spawn:approach.spawn,surfaceIndex:prefix.length}:{}),
+  surface:surfaceToLowest[0],firstDescentIndex,passageCells,cutCount:lower.cuts,cutDigest:lower.cutDigest,
+  route,routeSha256:digest,landingIndex,terrain:{forward,reverse},
   mountedScenery:{forward:scenicForward,reverse:scenicReverse,scenes:scenes.size},saveUnchanged:true};
 await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 assert.ok(scenicForward.ok && scenicReverse.ok, JSON.stringify({scenicForward, scenicReverse}));

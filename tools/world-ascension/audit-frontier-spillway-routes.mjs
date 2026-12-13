@@ -7,22 +7,41 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { waterImmersion } from '../../src/physics.mjs';
 import { collides, raycast } from '../../src/voxel.mjs';
 
-const output = process.argv[2];
+const [output, seedText] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh installed fixture path');
+const alternateSeed = seedText === undefined ? null : Number(seedText);
+assert.ok(alternateSeed === null || /^-?\d+$/.test(seedText) && alternateSeed === (alternateSeed | 0),
+  'Pass a signed 32-bit world seed');
 const originals = new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-12/v898-frontier-original-spillway-routes.json', import.meta.url);
 const fixtures = JSON.parse(await readFile(originals, 'utf8'));
 const results = [];
-for (const { qualification, seed, layout, course, axisNodes, route, visibleFall, view, originalSourceVersion } of fixtures) {
+for (const original of fixtures) {
+  const { qualification, layout, originalSourceVersion } = original;
+  const seed = alternateSeed ?? original.seed;
   const generator = worldGeneratorForFrontierSpillway(qualification);
   assert.ok(generator);
   const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
   const world = new Pack2LiveWorld(base);
   assert.equal(base.upperSourceProfile.sourceVersion, originalSourceVersion);
   assert.equal(base.celestialFrontierArchipelago.id, layout);
-  assert.deepEqual(base.celestialFrontierSpillway, course);
   const save = JSON.stringify(world.save());
   const { approach, islands } = base.celestialFrontierArchipelago;
+  const [anchorId, anchorX, anchorFeet, anchorZ] = original.axisNodes[0];
+  const anchor = islands.find(island => island.id === anchorId);
+  assert.ok(anchor, 'The original entrance island must be present');
+  const offset = [anchor.x-anchorX, anchor.floor+1-anchorFeet, anchor.z-anchorZ];
+  if (seed === original.seed) assert.deepEqual(offset, [0,0,0]);
+  const project = point => point.map((coordinate, axis) => coordinate+offset[axis]);
+  const sightline = ({ hit, point, ...rest }) => ({ hit:project(hit), point:project(point), ...rest });
+  const { bed, feed, drop, receiver, ...identity } = original.course;
+  const course = { ...identity, bed:project(bed), feed:project(feed), drop:drop.map(project),
+    receiver:receiver ? project(receiver) : null };
+  assert.deepEqual(base.celestialFrontierSpillway, course);
+  const axisNodes = original.axisNodes.map(([id,...point]) => [id,...project(point)]);
+  const route = original.route.map(project);
+  const visibleFall = original.visibleFall.map(sightline);
+  const view = sightline(original.view);
 
   const isDry = ([x, feet, z]) => !collides(world, x + .5, feet, z + .5) &&
     collides(world, x + .5, feet - .002, z + .5) && waterImmersion(world, { x: x + .5, feet, z: z + .5 }) === 0;
@@ -69,7 +88,8 @@ for (const { qualification, seed, layout, course, axisNodes, route, visibleFall,
   assert.equal(JSON.stringify(world.save()), save);
   assert.deepEqual(world.pack2Snapshot().cells, []);
   results.push({ qualification, seed, generator, course, approach, islands: axisNodes.map(([id]) => id), route,
-    view, visibleFall: observed, crossing, local, saveUnchanged: true });
+    view, visibleFall: observed, crossing, local, saveUnchanged: true,
+    ...(seed===original.seed ? {} : { originalSeed:original.seed, offset }) });
 }
 await writeFile(output, JSON.stringify(results, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify(results.map(({ qualification, course, crossing, local }) =>

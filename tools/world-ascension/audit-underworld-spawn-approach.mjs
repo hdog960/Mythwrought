@@ -9,11 +9,12 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { newPlayer, stepPlayer, waterImmersion } from '../../src/physics.mjs';
 import { BLOCK, terrainHeight } from '../../src/voxel.mjs';
 
-const [output] = process.argv.slice(2);
+const [output, fixture, entranceFixture] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh surface approach report path');
-const input = new URL('../../docs/developer-checkpoints/evidence/2026-12-12/v906-native-underworld-spawn-approach.json', import.meta.url);
+const defaultInput = new URL('../../docs/developer-checkpoints/evidence/2026-12-12/v906-native-underworld-spawn-approach.json', import.meta.url);
+const input = fixture ?? defaultInput;
 const { seed, generator, spawn, routeSha256, fixtureCells, timing } = JSON.parse(await readFile(input, 'utf8'));
-const entrance = JSON.parse(await readFile(new URL('v902-original-underworld-surface-to-lowest.json', input), 'utf8'));
+const entrance = JSON.parse(await readFile(entranceFixture ?? new URL('v902-original-underworld-surface-to-lowest.json', defaultInput), 'utf8'));
 assert.deepEqual([seed, generator, fixtureCells.at(-1)], [entrance.seed, entrance.generator, entrance.route[0]]);
 const route = fixtureCells.map(([x, feet, z]) => [x + .5, feet, z + .5]);
 assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), routeSha256);
