@@ -45,6 +45,9 @@ assert.ok(!secondLandingPath||!thirdLandingPath,'Choose one captured original la
 const resumePath=secondLandingPath??thirdLandingPath;
 const resumeBytes=resumePath?await readFile(resumePath):null;
 const resumeLanding=resumeBytes?JSON.parse(resumePath.endsWith('.gz')?gunzipSync(resumeBytes):resumeBytes):null;
+const landingTargetRelease=process.env.ALPHA_WA_LANDING_TARGET_RELEASE;
+if(landingTargetRelease)assert.ok(resumeLanding&&resumeLanding.release!==landingTargetRelease,
+  'Use an authentic original capture from an earlier release');
 if(resumeLanding){
   assert.ok(defendUpper&&deeperPath,'The captured landing must retain the authentic upper defenses');
   assert.deepEqual([resumeLanding.stage,resumeLanding.revision,resumeLanding.seed,resumeLanding.generator],
@@ -100,7 +103,8 @@ const read=(generation='alpha-first-descent')=>page.evaluate(async ({name,store,
   };
 }),{name:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,key:JSON.stringify(['world:'+seed,generator,generation])});
 async function restoreInstalledLanding(launch,observer){
-  assert.equal(resumeLanding.release,report.release);
+  assert.equal(report.release,landingTargetRelease??resumeLanding.release);
+  if(landingTargetRelease)report.capturedLandingRelease=resumeLanding.release;
   report.stage='restore the exact original '+resumeLanding.stage+' journal while disconnected';
   const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
   const terrain=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
