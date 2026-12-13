@@ -6,8 +6,8 @@ import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
-assert.ok(builder && output && ['--inventory', '--residential'].includes(mode),
-  'Pass the frozen Builder checkout, a new report path and --inventory or --residential.');
+assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential'].includes(mode),
+  'Pass the frozen Builder checkout, a new report path and --inventory, --residential or --derived-residential.');
 const began = performance.now();
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const fixturePath = 'docs/building-pool/unified/qualification/fixture-placement-candidates.json';
@@ -56,7 +56,9 @@ if (mode === '--inventory') {
   const { qualifyResidentialBatch } = await import('./qualify-residential-building-family.mjs');
   const [start = '0', limit = '24'] = options;
   assert.ok(options.length <= 2 && /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
-  const batch = fixtures.filter(row => inherited.get(row.canonicalId)?.category === 'house').slice(Number(start), Number(start) + Number(limit));
+  const houses = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
+    fixtures.filter(row => inherited.get(row.canonicalId)?.category === 'house');
+  const batch = houses.slice(Number(start), Number(start) + Number(limit));
   assert.ok(batch.length > 0);
   Object.assign(report, await qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch,
     geometryDirectory: output + '.geometry' }));

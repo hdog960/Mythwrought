@@ -70,6 +70,12 @@ for (const filename of reports) {
         [sourceVersion, result.producer.path, result.producer.blob]);
       assert.ok(result.nativeAccess.walkableCellsChecked > 0 && result.nativeSnapshot && result.rooms.length > 0);
       assert.ok(result.rooms.every(home => home.route.length > 1 && home.bedVariant));
+      if (!result.originalWitness) {
+        const basis = result.structuralBasis;
+        assert.equal(basis?.sourceVersion, sourceVersion);
+        assert.equal(basis.foundationContacts, result.placement.foundations.length);
+        assert.ok(basis.exercisedFoundationCells > 0 && basis.outsidePortals === result.placement.entrances.length);
+      }
       check = 'exact-geometry-transfer';
       const packed = await readFile(resolve(filename + '.geometry', sourceVersion + '.json.gz'));
       const payload = gunzipSync(packed);
@@ -102,7 +108,8 @@ for (const filename of reports) {
       const visual = typeof visualPath === 'string' ? await readFile(resolve(builder, 'docs/building-pool/unified', visualPath)) : null;
       const representation = ref(blueprint.size === 'small' ? installedSmall : blueprint.size === 'medium' ? installedMedium : installedCity);
       const entry = { canonicalId, sourceVersion, roles: ['residence'], classes: supported, orientation, rooms: result.rooms.length,
-        native, nativeSnapshot: result.nativeSnapshot, originalWitness: result.originalWitness, familyInstalledEvidence: representation,
+        native, nativeSnapshot: result.nativeSnapshot, ...(result.originalWitness ? { originalWitness: result.originalWitness } :
+          { structuralBasis: result.structuralBasis }), familyInstalledEvidence: representation,
         ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
         pack5Bytes, originalSource: result.producer };
@@ -134,7 +141,8 @@ for (const entry of entries) {
   const { result } = newFiles.get(entry.sourceVersion);
   approval.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
     settlements: entry.classes, placement: result.placement, residentCapacity: entry.rooms,
-    receipts: { structural: 'sha256:' + entry.originalWitness.digest + '#' + entry.canonicalId, functional: entry.native,
+    receipts: { structural: entry.originalWitness ? 'sha256:' + entry.originalWitness.digest + '#' + entry.canonicalId : entry.native,
+      functional: entry.native,
       visual: entry.visual.receipt, placement: entry.native, approval: ref(decision, entry.canonicalId) } });
 }
 approval.indexSha256 = sha(packedIndex);

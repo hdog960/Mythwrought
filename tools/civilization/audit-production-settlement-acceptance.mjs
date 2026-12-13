@@ -1,0 +1,88 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { basename, dirname, resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
+import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { chunkCoord } from '../../src/voxel.mjs';
+
+const [input, ...extra] = process.argv.slice(2);
+assert.ok(input && !extra.length, 'Pass the ordinary settlement acceptance evidence index.');
+const index = JSON.parse(await readFile(input));
+assert.equal(index.schema, 'mythwrought.ordinary-settlement-acceptance.v1');
+
+async function evidence({ file, sha256 }) {
+  assert.equal(file, basename(file));
+  const bytes = await readFile(resolve(dirname(input), file));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, file);
+  return JSON.parse(file.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+}
+
+function verifyDesertVillage(row, installed) {
+  assert.equal(row.site.biome, 'desert');
+  assert.equal(row.site.classification, 'village');
+  assert.ok(row.plots.length >= 6 && row.plots.length <= 8);
+  const categories = row.plots.map(plot => plot.canonicalId.split(':')[1]);
+  assert.ok(categories.includes('farm-barn') && categories.includes('butcher') && categories.includes('bathhouse'));
+  assert.deepEqual(representedSettlementFunctions('village', categories), ['housing', 'agriculture', 'rural-production', 'local-service']);
+  const businesses = categories.filter(category => category !== 'house');
+  assert.equal(new Set(businesses).size, businesses.length);
+  assert.ok(row.verifiedHomes.length >= 8 && row.verifiedHomes.length <= 16);
+  assert.ok(row.verifiedHomes.every(home => home.positions > 1));
+  assert.ok(installed.workdayWaits.merchant.ready && installed.workdayWaits['barn-worker'].ready &&
+    installed.workdayWaits['bath-attendant'].ready);
+  assert.ok(installed.merchant.bought.wallet < installed.merchant.sold.wallet);
+  assert.equal(installed.barn.grain.merchantId, row.plots.find(plot => plot.canonicalId.split(':')[1] === 'farm-barn').canonicalId);
+  assert.ok(installed.barn.grain.cycle > 0 && installed.barn.grain.quantity > 0);
+  assert.equal(installed.barn.account.wallet, installed.merchant.sold.wallet - 120);
+  assert.equal(installed.barn.inventory.stock['artifice:material:threshed-grain'], 1);
+  assert.equal(installed.bath.attendant.intent, 'attend-warm-room');
+  assert.equal(installed.bath.attendant.actor.grounded, true);
+  assert.ok(installed.bath.label && installed.bath.bathMapId);
+  return ['groundStops', 'streetStops', 'merchantStops', 'barnStops', 'bathStops'];
+}
+
+const knownSites = new Set(), qualified = [];
+for (const entry of index.sites) {
+  assert.ok(!knownSites.has(entry.site), `Repeated ordinary settlement ${entry.site}`);
+  knownSites.add(entry.site);
+  const [native, installed] = await Promise.all([evidence(entry.native), evidence(entry.installed)]);
+  const row = native.rows.find(candidate => candidate.site.id === entry.site);
+  assert.equal(native.scope, 'Native production catalog cohort');
+  assert.ok(native.requirePopulation && native.qualifiedVersions > 0);
+  assert.equal(row?.state, 'native-draft');
+  assert.deepEqual([row.seed, row.generator], [installed.seed, installed.generator]);
+  assert.equal(installed.release, entry.release);
+  assert.equal(installed.liveVillage.site.site, entry.site);
+  assert.equal(installed.stage, 'ordinary placement, resident registration and offline evidence verified');
+  assert.equal(installed.offline, true);
+  assert.deepEqual(installed.errors, []);
+  assert.ok(installed.newWorldSettlementStatus.enabled && installed.newWorldSettlementStatus.saveLease);
+  assert.ok(installed.stockSpawn.onGround && !installed.stockSpawn.creative);
+  assert.deepEqual([row.placementSha256, row.pavingSha256], [installed.receipts.placement, installed.receipts.paving]);
+  const pose = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
+  assert.deepEqual(row.plots.map(pose), installed.receipts.plots.map(pose));
+  assert.equal(new Set(row.plots.map(plot => plot.canonicalId)).size, row.plots.length);
+  assert.ok(row.roadLengths.length === row.plots.length - 1 && row.roadLengths.every(length => length > 1));
+  const citizens = new Set(installed.liveVillage.citizens);
+  assert.equal(citizens.size, installed.liveVillage.citizens.length);
+  assert.ok(citizens.size >= row.verifiedHomes.length);
+  assert.deepEqual(installed.cold, { exactReceipts: true, exactLedger: true, restoredCitizens: citizens.size });
+  assert.deepEqual(installed.mapDiscovery, { site: entry.site, mapId: settlementLandmarkId(entry.site), label: installed.liveVillage.name });
+  assert.equal(entry.contract, 'desert-village-commerce-agriculture-bathhouse');
+  const journeys = verifyDesertVillage(row, installed).map(field => installed[field]);
+  assert.ok(journeys.every(stops => stops.length > 0));
+  const steps = journeys.flat();
+  assert.ok(steps.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === row.seed));
+  const chunks = new Set(steps.map(({ reached: { x, z } }) => `${chunkCoord(x)},${chunkCoord(z)}`));
+  assert.ok(chunks.size > 1);
+  qualified.push({ site: row.site.id, seed: row.seed, biome: row.site.biome, classification: row.site.classification,
+    name: installed.liveVillage.name, buildings: row.plots.length, roads: row.roadLengths.length, citizens: citizens.size,
+    groundedStops: steps.length, visitedChunks: chunks.size });
+}
+
+console.log(JSON.stringify({ qualified, settlementsByClass: Object.fromEntries(['village', 'town', 'city'].map(classification =>
+  [classification, qualified.filter(site => site.classification === classification).length])),
+  biomeClassPairs: new Set(qualified.map(site => `${site.biome}/${site.classification}`)).size,
+  independentSeeds: new Set(qualified.map(site => site.seed)).size }, null, 2));

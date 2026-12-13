@@ -27,9 +27,11 @@ const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 
 export async function qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
-  const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement }] = await Promise.all([
+  const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
+    { createHearthFixtureContract }, { validateBlueprint }] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
     load('src/building-pool/roadmap-1a/m1-physical-sources.mjs'), load('src/building-pool/unified/placement.mjs'),
+    load('tools/building-pool/fixture-placement-contracts.mjs'), load('src/building-pool/roadmap-1a/legacy-schema.mjs'),
   ]);
   const started = performance.now();
   const evidence = new Map(), producerBlobs = new Map(), results = [];
@@ -44,41 +46,55 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
       if (!producerBlobs.has(original.sourcePath))
         producerBlobs.set(original.sourcePath, git('rev-parse', builderHead + ':' + original.sourcePath));
       assert.equal(producerBlobs.get(original.sourcePath), original.sourceBlob);
-      if (!evidence.has(testedSite.evidence)) {
-        const path = resolve(builder, 'docs/building-pool/unified', testedSite.evidence);
-        const bytes = await readFile(path);
-        evidence.set(testedSite.evidence, { digest: sha(bytes), rows: new Map(JSON.parse(bytes).rows.map(row => [row.canonicalId, row])) });
+      if (testedSite) {
+        if (!evidence.has(testedSite.evidence)) {
+          const path = resolve(builder, 'docs/building-pool/unified', testedSite.evidence);
+          const bytes = await readFile(path);
+          evidence.set(testedSite.evidence, { digest: sha(bytes), rows: new Map(JSON.parse(bytes).rows.map(row => [row.canonicalId, row])) });
+        }
+        const prior = evidence.get(testedSite.evidence), existing = prior.rows.get(canonicalId);
+        assert.equal(prior.digest, testedSite.evidenceSha256);
+        assert.equal(existing.version, sourceVersion);
+        assert.equal(existing.replay.snapshotSha256 ?? existing.replay.snapshotDigest, testedSite.snapshotSha256);
+        result.originalWitness = { file: testedSite.evidence, digest: prior.digest, snapshot: testedSite.snapshotSha256 };
       }
-      const prior = evidence.get(testedSite.evidence), existing = prior.rows.get(canonicalId);
-      assert.equal(prior.digest, testedSite.evidenceSha256);
-      assert.equal(existing.version, sourceVersion);
-      assert.equal(existing.replay.snapshotSha256 ?? existing.replay.snapshotDigest, testedSite.snapshotSha256);
-      result.originalWitness = { file: testedSite.evidence, digest: prior.digest, snapshot: testedSite.snapshotSha256 };
       const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
       geometryReads++;
       const geometry = JSON.stringify(blueprint);
       assert.equal(sha(geometry), sourceVersion);
       assert.equal(blueprint.id, canonicalId);
 
-      check = 'materials-and-entrance';
-      const { overlay, overrides } = nativeHearthOverlay(blueprint, { ...doorSource, auditM1PhysicalSources });
-      const contract = createPlacementContract(placement);
-      const turns = testedSite.turns;
-      const origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
+      check = 'authored-structural-contract';
+      const turns = testedSite?.turns ?? 0;
+      const origin = testedSite ? [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])] : [8, 8, 8];
+      if (!testedSite) validateBlueprint(blueprint);
+      const contract = placement ? createPlacementContract(placement) : createHearthFixtureContract(blueprint, {
+        sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
+      });
+      const recessed = !testedSite ? new Set(contract.foundations.filter((_, index) => index % 4 === 0)
+        .map(([x, z]) => `${origin[0] + x},${origin[2] + z}`)) : new Set();
+      const groundY = (x, z) => origin[1] - 1 - Number(recessed.has(`${x},${z}`));
       const fresh = () => {
         const world = new FourRegionWorld(179, fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR));
-        world.legacyBlockAt = (_x, height, _z) => height < origin[1] ? BLOCK.STONE : BLOCK.AIR;
+        world.legacyBlockAt = (x, height, z) => height <= groundY(x, z) ? BLOCK.STONE : BLOCK.AIR;
         world.naturalAndLandmarkBlock = world.legacyBlockAt;
         world.environmentWaterState = () => null;
         return world;
       };
-      const surface = { kind: contract.surfaceKinds[0], topY: origin[1] - 1, bearing: true };
       const plan = planBuildingPlacement(contract, { origin, turns }, {
-        surfaceAt: () => surface, isClear: ({ min, max }) => min[1] >= origin[1] && max[1] > min[1],
+        surfaceAt: (x, z) => ({ kind: contract.surfaceKinds[0], topY: groundY(x, z), bearing: true }),
+        isClear: ({ min, max }) => min[1] > groundY(min[0], min[2]) && max[1] > min[1],
         canUseEntrance: () => true, canConnectRoad: () => true,
       });
       assert.ok(plan.ok, plan.reason);
       assert.equal(plan.entrances.length, 1);
+      if (!testedSite) {
+        assert.equal(plan.foundationCells, recessed.size);
+        result.structuralBasis = { sourceVersion, foundationContacts: contract.foundations.length,
+          exercisedFoundationCells: plan.foundationCells, outsidePortals: plan.entrances.length };
+      }
+      check = 'materials-and-entrance';
+      const { overlay, overrides } = nativeHearthOverlay(blueprint, { ...doorSource, auditM1PhysicalSources });
       const positions = housePositions(overlay, plan);
       const includePack3 = overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
       const memory = new Map();
@@ -109,7 +125,7 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
       check = 'resident-rooms-and-routes';
       result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
       assert.ok(result.rooms.length > 0);
-      result.placement = placement;
+      result.placement = placement ?? contract;
       result.fixtureOverrides = overrides;
       result.nativeOrigin = origin;
       result.turns = turns;
