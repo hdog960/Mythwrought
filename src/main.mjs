@@ -334,6 +334,9 @@ function newWorldGeneratorFor(seed){
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
   const outerVerdant=regionalAetherwildsGateway('outer-verdant-gateway');
   if(frontier===null&&outerVerdant.seed===seed)return outerVerdant.generator;
+  const primaryVerdant=regionalAetherwildsGateway('verdant-gateway');
+  if(frontier===null&&primaryVerdant.seed===seed&&!launchOptions.has('aetherwilds-qualification'))
+    return primaryVerdant.generator;
   const alternateVerdant=regionalAetherwildsGateway('alternate-verdant-gateway');
   if(frontier===null&&alternateVerdant.seed===seed&&!launchOptions.has('aetherwilds-qualification'))
     return alternateVerdant.generator;
