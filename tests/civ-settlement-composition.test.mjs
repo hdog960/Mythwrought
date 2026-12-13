@@ -89,6 +89,24 @@ test('catalog preflight reports which original village counts have enough functi
   ]);
 });
 
+test('the actual layout planner rechecks catalog identity and geography after candidate selection', () => {
+  const catalog = catalogFor(['house', 'house', 'house', 'house', 'farm-barn', 'butcher', 'bathhouse']);
+  const plans = [];
+  catalog.planPlacement = (...args) => plans.push(args);
+  let eligible = true;
+  const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible: () => eligible });
+  assert.ok(offer.ok);
+  const [candidate] = offer.candidates(0, [], 1);
+  const terrain = {};
+  const placement = { origin: [1, 2, 3], turns: 1 };
+  assert.equal(offer.plan(candidate, placement, terrain), 1);
+  assert.deepEqual(plans, [[candidate.canonicalId, { ...placement, settlement: 'village', version: sourceVersion }, terrain]]);
+  assert.equal(offer.plan({ ...candidate }, placement, terrain), null);
+  eligible = false;
+  assert.equal(offer.plan(candidate, placement, terrain), null);
+  assert.equal(plans.length, 1);
+});
+
 test('a crowded role keeps a place for another building category within the same probe limit', () => {
   const small = catalogFor(['house', 'house', 'house', 'house', 'bakery', 'tavern', 'greenhouse',
     ...Array(96).fill('farm-barn')]).query();

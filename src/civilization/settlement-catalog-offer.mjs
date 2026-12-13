@@ -49,11 +49,10 @@ export function representedSettlementFunctions(classification, categories) {
   return Object.keys(functions).filter(role => functions[role].some(category => present.has(category)));
 }
 
-function catalogEntries(catalog, biome, classification, policy) {
-  return catalog.query({ biome, settlement: classification }).filter(entry =>
-    catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
+function isCatalogEntryEligible(entry, catalog, biome, classification, policy) {
+  return catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
     policy.weights[sizes.indexOf(entry.size)] > 0 && sourceVersion.test(entry.sourceVersion ?? '') &&
-    entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion);
+    entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion;
 }
 
 function uniqueBuildingCapacity(entries) {
@@ -66,7 +65,8 @@ export function inspectSettlementCatalogCapacity({ catalog, biome, classificatio
   const policy = Object.hasOwn(policies, classification) ? policies[classification] : null;
   if (!policy || typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' || typeof residentCapacity !== 'function')
     throw new TypeError('Expected a production catalog, biome and settlement class');
-  const entries = catalogEntries(catalog, biome, classification, policy);
+  const entries = catalog.query({ biome, settlement: classification }).filter(entry =>
+    isCatalogEntryEligible(entry, catalog, biome, classification, policy));
   const capacity = uniqueBuildingCapacity(entries);
   const present = new Set(representedSettlementFunctions(classification, entries.map(entry => entry.category)));
   const roles = Object.keys(requiredFunctions[classification]);
@@ -107,8 +107,9 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     return { ok: false, state: 'invalid-settlement-offer' };
   }
   const weights = new Map(sizes.map((size, index) => [size, policy.weights[index]]));
-  const entries = catalogEntries(catalog, biome, classification, policy).filter(entry =>
-    isGeographicallyEligible(entry, site) === true);
+  const isEligible = entry => isCatalogEntryEligible(entry, catalog, biome, classification, policy) &&
+    isGeographicallyEligible(entry, site) === true;
+  const entries = catalog.query({ biome, settlement: classification }).filter(isEligible);
   const admitted = new Map(entries.map(entry => [entry.canonicalId, entry]));
   const groups = new Map(sizes.map(size => [size, entries.filter(entry => entry.size === size)
     .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'))]));

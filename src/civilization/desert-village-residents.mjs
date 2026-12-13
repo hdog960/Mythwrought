@@ -20,7 +20,7 @@ export function openReviewedDesertVillageResidents(ports, receipts) {
     displayName: 'Desert Village Resident' });
 }
 
-export function inspectOrdinaryDesertVillageHomes(world, site, plots) {
+export function inspectOrdinaryDesertVillageHomes(world, site, plots, templates = desertVillageHomes) {
   if (!world?.pack5Layer) return [];
   const original = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
   const species = { ...original, movement: { ...original.movement, stepHeight: 0 } };
@@ -33,7 +33,7 @@ export function inspectOrdinaryDesertVillageHomes(world, site, plots) {
     const leg = findRoute(query, species, from, target, { quota: 24, radius: 2 });
     return leg.status === 'complete' && leg.nodes.length === 1;
   };
-  return locateSettlementHomes(site, plots, desertVillageHomes).filter(home => {
+  return locateSettlementHomes(site, plots, templates).filter(home => {
     const bed = world.pack5Layer.cell(home.bed);
     return bed?.symbolicId === 'pack5:082' && bed.variant === home.bedVariant && bed.rotation === home.bedRotation &&
       home.route.slice(1).every((point, index) =>

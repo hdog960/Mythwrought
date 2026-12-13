@@ -16,15 +16,15 @@ export function overlandStops(path,crossed,keepDiagonals=false){
   return stops;
 }
 
-export async function walkStockStop(page,target){
-  await page.evaluate(([x,,z])=>{
+export async function walkStockStop(page,target,pitch=0){
+  await page.evaluate(({target:[x,,z],pitch})=>{
     document.activeElement?.blur();
     const game=window.__mythwroughtTest, pose=game.m5ObservedPose();
-    game.setOrientation(Math.atan2(x-pose.x,z-pose.z),0);
-  },target);
+    game.setOrientation(Math.atan2(x-pose.x,z-pose.z),pitch);
+  },{target,pitch});
   await page.keyboard.down('w');
   try{
-    const result=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
+    const result=await page.evaluate(({target:[x,feet,z],pitch})=>new Promise(resolve=>{
       const game=window.__mythwroughtTest, first=game.m5ObservedPose();
       const until=performance.now()+Math.max(24000,Math.hypot(x-first.x,z-first.z)*5500);
       let walking=true;
@@ -42,12 +42,12 @@ export async function walkStockStop(page,target){
           resolve({reached,pose});
           return;
         }
-        if(range>.085)game.setOrientation(Math.atan2(dx,dz),0);
+        if(range>.085)game.setOrientation(Math.atan2(dx,dz),pitch);
         forward(range>.085);
         requestAnimationFrame(observe);
       }
       requestAnimationFrame(observe);
-    }),target);
+    }),{target,pitch});
     assert.ok(result.reached,JSON.stringify({target,actual:result.pose}));
     return result.pose;
   }finally{await page.keyboard.up('w');}

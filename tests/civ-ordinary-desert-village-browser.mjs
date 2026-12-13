@@ -25,6 +25,8 @@ const bath = bathPath ? JSON.parse(await readFile(bathPath, 'utf8')) : null;
 assert.equal(Boolean(barn), Boolean(bath));
 if (barn) assert.ok(street);
 const { seed, generator } = route;
+const walkPitch = Number(process.env.CIV_ORDINARY_WALK_PITCH ?? '0');
+assert.ok(Number.isFinite(walkPitch) && walkPitch >= -1.25 && walkPitch <= 0);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
 assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
 const prior = { selection: SELECTED_SEED_KEY, key: worldSlotKey(179), bytes: JSON.stringify({ schema: 1, seed: 179, edits: [[42,64,-42,3]] }) };
@@ -41,7 +43,7 @@ const context = profileDirectory ? await chromium.launchPersistentContext(profil
 const restoredPages = context.pages();
 const page = await context.newPage();
 await Promise.all(restoredPages.map(restored => restored.close()));
-const report = { seed, generator, approach: route.approach, routeSha256: route.routeSha256, stage: 'install', errors: [], groundStops: [] };
+const report = { seed, generator, approach: route.approach, routeSha256: route.routeSha256, walkPitch, stage: 'install', errors: [], groundStops: [] };
 const wait = (fn, arg, timeout = 120000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
 const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
 const village = () => page.evaluate(() => window.__mythwroughtTest.ordinaryVillageAcceptance());
@@ -70,13 +72,13 @@ const settlementLedger = identity => page.evaluate(async identity => {
 }, identity);
 async function followGroundPoint(point) {
   const initial = await phase();
-  try { return await walkStockStop(page, point); }
+  try { return await walkStockStop(page, point, walkPitch); }
   catch (error) {
     const interrupted = await phase();
     if (initial === 'placed' || !['building', 'placed'].includes(interrupted)) throw error;
     await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
     report.placementMovementPauses = (report.placementMovementPauses ?? 0) + 1;
-    return walkStockStop(page, point);
+    return walkStockStop(page, point, walkPitch);
   }
 }
 async function verifyMap(site, label) {
@@ -215,7 +217,7 @@ try {
     report.streetStops = [];
     await save();
     for (const point of overlandStops(street.route, [])) {
-      report.streetStops.push({ point, reached: await walkStockStop(page, point) });
+      report.streetStops.push({ point, reached: await walkStockStop(page, point, walkPitch) });
       if (report.streetStops.length % 20 === 0) await save();
     }
     await wait(id => document.querySelector('#scene').dataset.ordinaryVillageDiscovered === id, mapId);
@@ -234,7 +236,7 @@ try {
     report.merchantStops = [];
     await save();
     for (const point of [...overlandStops(exterior.route, []), ...doorway.route.slice(1)]) {
-      report.merchantStops.push({ point, reached: await walkStockStop(page, point) });
+      report.merchantStops.push({ point, reached: await walkStockStop(page, point, walkPitch) });
       if (report.merchantStops.length % 10 === 0) await save();
     }
     const button = page.getByRole('button', { name: 'Trade', exact: true });
@@ -274,13 +276,13 @@ try {
       report[field] = [];
       await save();
       for (const point of overlandStops(leg.route, [])) {
-        report[field].push({ point, reached: await walkStockStop(page, point) });
+        report[field].push({ point, reached: await walkStockStop(page, point, walkPitch) });
         if (report[field].length % 10 === 0) await save();
       }
     }
     report.stage = 'ordinary walk to Saltwind cart reception';
     if (doorway) {
-      for (const point of doorway.route.toReversed().slice(1)) await walkStockStop(page, point);
+      for (const point of doorway.route.toReversed().slice(1)) await walkStockStop(page, point, walkPitch);
     }
     await walkWorkplace(barn, 'barnStops');
     report.stage = 'Saltwind worker supplies the original cart counter';
