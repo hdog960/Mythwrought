@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile,writeFile} from 'node:fs/promises';
+import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
-import {dungeonCreatureProfile} from '../../src/forgotten-depths/dungeon-creature-combat.mjs';
 import {compileLiveDungeonEncounters} from '../../src/forgotten-depths/encounters.mjs';
 import {traverseRetainedDescent} from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../../src/manual-biomes/profile-world.mjs';
@@ -21,6 +21,11 @@ const world=mountClosedV41Entrance(live,{getItem:()=>null,setItem:()=>{throw Err
 assert.deepEqual(world.forgottenDepthsSource,dungeon);
 const {roomAt,projectOpenDoors}=world.forgottenDepthsLayout;
 const compiled=compileLiveDungeonEncounters(world.forgottenDepthsLayout);
+const inactive=()=>null;
+const liveEncounter=createForgottenDepthsLiveEncounter({world,
+  owner:{read:inactive,isEncounterTerminal:()=>false},readPlayer:inactive,readSession:inactive,
+  resident:()=>true,isCurrent:()=>false});
+assert.ok(liveEncounter);
 const query=createWorldQuery(createM7MobCollisionReader(world),{resident:()=>true,sectionAt});
 const course=[...fixture.thirdHatch.course,...fixture.remainingHatches[0].course];
 const watched=['r2.6','r2.10','r3.6','r3.5'];
@@ -59,9 +64,10 @@ for(const id of watched){
   const approach=[...new Map(course.flatMap(({route})=>route).filter(cell=>sameRoom(cell,id)).map(cell=>[key(cell),cell])).values()];
   assert.ok(approach.length,id);
   const original=compiled.rows.find(row=>row.roomId===id);
-  const members=(original?.members??[]).map(member=>{
-    const profile=dungeonCreatureProfile(member.speciesId);
-    if(!profile)return {id:member.id,species:member.speciesId,sockets:member.sockets.map(socket=>({point:socket.center,approved:null}))};
+  assert.ok(original?.members.length,id);
+  const members=original.members.map(member=>{
+    const profile=liveEncounter.candidate([dungeon.id,dungeon.graph,member.id].join('/'))?.profile;
+    assert.ok(profile,member.id);
     const sockets=member.sockets.map(({center:point})=>{
       const eye=[point[0],point[1]+profile.body.height*.58,point[2]];
       const nearest=approach.toSorted((a,b)=>distance(center(a),point)-distance(center(b),point));
