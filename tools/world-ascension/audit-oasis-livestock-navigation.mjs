@@ -9,7 +9,9 @@ import { findRoute } from '../../src/mobs/navigation.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 
-const [output, sourceFile, requestedSpecies] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const quarterBlock = args.includes('--quarter-block-positions');
+const [output, sourceFile, requestedSpecies] = args.filter(arg=>arg!=='--quarter-block-positions');
 assert.ok(output && sourceFile, 'Pass a fresh output path and an original oasis stance report');
 const reference = JSON.parse(await readFile(sourceFile, 'utf8'));
 const { seed, generator, center } = reference;
@@ -32,7 +34,9 @@ const {query} = session;
 const {body, movement} = species;
 const dry = ([x,y,z]) => query.medium([x,y+.18,z]) !== 'water';
 const source = (position,action) => observeLivestockCareSource(world,query,{species,position},action);
-const key = ([x,y,z]) => [x,Math.round(y*16),z].join(',');
+const increment = quarterBlock ? .25 : 1;
+const coordinate = value => quarterBlock ? Math.round(value/increment) : value;
+const key = ([x,y,z]) => [coordinate(x),Math.round(y*16),coordinate(z)].join(',');
 const start = sources.filter(({point,waterId})=>dry(point)&&source(point,'drink')===waterId);
 assert.ok(start.length,'No original natural drinking stances for '+speciesId);
 assert.ok(start.every(({point})=>!query.environment(point).hazard), 'Original world host returned a blocked stance');
@@ -52,7 +56,7 @@ for (let index=0; index<pending.length && index<budget; index++) {
     break;
   }
   for (const [dx,dz] of [[0,-1],[1,0],[0,1],[-1,0]]) {
-    const nx=x+dx,nz=z+dz;
+    const nx=x+dx*increment,nz=z+dz*increment;
     if (Math.hypot(nx-center[0],nz-center[1])>radius) continue;
     const level=[nx,y,nz], high=y+movement.stepHeight;
     const next=query.grounded(level,body)?level:supportedPosition(query,nx,nz,
@@ -68,6 +72,9 @@ for (let index=0; index<pending.length && index<budget; index++) {
 }
 session.dispose();
 assert.equal(JSON.stringify(world.save()),initial);
-const report={scope:'Dry original surface ground searched with the native local animal navigator and original live care queries',seed,generator,center,species:speciesId,radius,budget,inspected,queued:pending.length,originalDrinkingStances:start,result,terrainExact:true};
+const scope=quarterBlock?'Native local animal navigator at quarter-block intervals over the original dry surface':
+  'Dry original surface ground searched with the native local animal navigator and original live care queries';
+const report={scope,...(quarterBlock?{increment}:{}),seed,generator,center,species:speciesId,radius,budget,
+  inspected,queued:pending.length,originalDrinkingStances:start,result,terrainExact:true};
 await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({seed,center,species:speciesId,inspected,queued:pending.length,route:result?.route.length??0}));
