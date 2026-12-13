@@ -9,13 +9,14 @@ import {AnimalInteractions} from '../src/mobs/animal-interactions.mjs';
 import {CompanionManager} from '../src/mobs/companion.mjs';
 import {MobCombat} from '../src/mobs/combat.mjs';
 import {BehaviorController} from '../src/mobs/behavior.mjs';
-import {serializeRoster} from '../src/mobs/roster-persistence.mjs';
+import {restoreRoster,serializeRoster} from '../src/mobs/roster-persistence.mjs';
 import {mobSaveKey} from '../src/mobs/live-game.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 
 const seed=179,key=worldSlotKey(seed),rosterKey=mobSaveKey(seed);
 const output=process.env.GESTATION_REPORT;
 const species=process.env.GESTATION_SPECIES??'cow';
+const verifyMaturation=process.argv.includes('--prepared-care-maturation');
 assert.ok(output,'Set GESTATION_REPORT');
 assert.ok(['cow','horse'].includes(species),'Set GESTATION_SPECIES to cow or horse');
 const world=new VoxelWorld(seed),terrain=JSON.stringify(world.save());
@@ -70,6 +71,78 @@ const stageParents=async()=>{
     });
   },parents);
 };
+function prepareOriginalOffspringCare(closedBytes,id){
+  const state=decodeRoster(closedBytes);
+  const restored=restoreRoster(closedBytes,query);
+  const originalCare=state.livestockCare??[];
+  assert.ok(state.tamed.some(([actor,owner])=>actor===id&&owner==='player'));
+  assert.ok(state.engine.entities.some(actor=>actor.id===id&&actor.juvenile&&actor.scaledJuvenile));
+  assert.ok(!originalCare.some(([actor])=>actor===id));
+  const preparedCare=[...originalCare,[id,120000,120000]];
+  const owned=AnimalInteractions.fromCheckpoint(restored.engine,query,state.tamed,state.breedingCooldowns??[],
+    state.stayingTames??[],preparedCare,state.gestations??[]);
+  const raw=serializeRoster({...restored,animals:owned});
+  assert.deepEqual(decodeRoster(raw),{...state,livestockCare:preparedCare});
+  return raw;
+}
+
+async function matureOwnedOffspring(id,adultBody){
+  report.stage='restore the original owned offspring with prepared prior care';
+  await page.close();
+  const beforeCare=await readClosedRoster();
+  const prepared=prepareOriginalOffspringCare(beforeCare,id);
+  await observer.evaluate(({key,raw})=>localStorage.setItem(key,raw),{key:rosterKey,raw:prepared});
+  assert.ok((await attach()).fromServiceWorker());
+  assert.equal(await page.evaluate(()=>window.initialGestationRoster),prepared);
+  await stageParents();
+  assert.deepEqual(await readLiveOffspring(id),report.offspringBody);
+  report.maturation={scope:'Same installed newborn with prepared prior care counters',id};
+  report.stage='save partial maturation during ordinary offline Survival';
+  const partial=await (await wait(({key,id})=>{
+    const state=JSON.parse(JSON.parse(localStorage.getItem(key)).payload);
+    const actor=state.engine.entities.find(row=>row.id===id);
+    const care=state.livestockCare?.find(([actorId])=>actorId===id);
+    return actor?.scaledJuvenile&&care?.[3]>0&&care[3]<60000?care:null;
+  },{key:rosterKey,id})).jsonValue();
+  await page.close();
+  const partiallySaved=await readClosedRoster();
+  const priorMaturation=decodeRoster(partiallySaved).livestockCare.find(([actor])=>actor===id);
+  assert.ok(priorMaturation[3]>=partial[3]&&priorMaturation[3]<60000);
+  report.maturation.beforeOffline=priorMaturation;
+  report.stage='restore maturation and observe the same grown animal offline';
+  assert.ok((await attach()).fromServiceWorker());
+  assert.equal(await page.evaluate(()=>window.initialGestationRoster),partiallySaved);
+  await stageParents();
+  const adult=await (await wait(({key,id})=>{
+    const state=JSON.parse(JSON.parse(localStorage.getItem(key)).payload);
+    const saved=state.engine.entities.find(row=>row.id===id);
+    const animal=window.__mythwroughtTest?.mobAcceptanceSnapshot(id).tracked;
+    if(!saved||!animal?.grounded||animal.juvenile||animal.scaledJuvenile||saved.juvenile||saved.scaledJuvenile||
+      state.gestations||!state.tamed.some(([actor,owner])=>actor===id&&owner==='player'))return null;
+    return {id,origin:animal.origin,body:animal.species.body,position:animal.position};
+  },{key:rosterKey,id},180000)).jsonValue();
+  assert.deepEqual(adult.body,adultBody);
+  assert.deepEqual(adult.origin,report.offspringBody.origin);
+  report.maturation.adult=adult;
+  report.stage='cold reopen the exact grown animal and historical terrain';
+  await page.close();
+  const grownBytes=await readClosedRoster();
+  const grown=decodeRoster(grownBytes);
+  assert.ok(grown.tamed.some(([actor,owner])=>actor===id&&owner==='player'));
+  assert.equal(grown.engine.entities.filter(actor=>actor.id===id&&!actor.juvenile&&!actor.scaledJuvenile).length,1);
+  assert.equal(grown.livestockCare?.find(([actor])=>actor===id)?.[3],undefined);
+  assert.ok((await attach()).fromServiceWorker());
+  assert.equal(await page.evaluate(()=>window.initialGestationRoster),grownBytes);
+  await stageParents();
+  const reopened=await (await wait(id=>{
+    const actor=window.__mythwroughtTest?.mobAcceptanceSnapshot(id).tracked;
+    return actor?.grounded&&{id:actor.id,body:actor.species.body,juvenile:actor.juvenile,origin:actor.origin};
+  },id)).jsonValue();
+  assert.deepEqual(reopened,{id,body:adultBody,juvenile:false,origin:report.offspringBody.origin});
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  report.maturation.exactColdAdult=true;
+}
+
 try{
   await context.addInitScript(({selection,key,rosterKey,terrain,roster})=>{
     window.initialGestationRoster=localStorage.getItem(rosterKey);
@@ -152,12 +225,13 @@ try{
   await stageParents();
   assert.deepEqual(await readLiveOffspring(offspring.id),report.offspringBody);
   assert.ok(parents.every(id=>reopened.tamed.some(([owned,owner])=>owned===id&&owner==='player')));
+  if(verifyMaturation)await matureOwnedOffspring(offspring.id,adultBody);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),key),terrain);
   assert.deepEqual(report.errors,[]);
   report.pass=true;
   report.reserved=reserved.gestations;
   report.offspring=offspring;
-  report.offlineReopens=2;
+  report.offlineReopens=verifyMaturation?5:2;
   report.stage='complete';
   console.log('The stock breeding control restored the attended timer offline and persisted one owned young '+species);
 }finally{
