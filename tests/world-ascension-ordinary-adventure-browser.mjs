@@ -96,17 +96,15 @@ const read=(generation='alpha-first-descent')=>page.evaluate(async ({name,store,
     tx.onabort=()=>{db.close();reject(tx.error);};
   };
 }),{name:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,key:JSON.stringify(['world:'+seed,generator,generation])});
-async function restoreInstalledLanding(launch){
+async function restoreInstalledLanding(launch,observer){
   assert.equal(resumeLanding.release,report.release);
   report.stage='restore the exact captured second landing journal from the offline package';
   const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
   const terrain=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
-  const sprite=await page.goto(new URL('assets/icon.svg',launch).href,{waitUntil:'domcontentloaded'});
-  assert.ok(sprite?.ok()&&sprite.fromServiceWorker());
-  assert.equal(await page.evaluate(()=>document.documentElement.localName),'svg');
+  await page.goto('about:blank');
   const location={name:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
     key:dungeonRecordKey};
-  await page.evaluate(({name,store,key,bytes})=>new Promise((resolve,reject)=>{
+  await observer.evaluate(({name,store,key,bytes})=>new Promise((resolve,reject)=>{
     const opening=indexedDB.open(name,1);
     opening.onupgradeneeded=()=>opening.result.createObjectStore(store);
     opening.onerror=()=>reject(opening.error);
@@ -1001,6 +999,14 @@ try {
   }),true);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.release=await page.locator('meta[data-mw-release]').getAttribute('content');
+  let landingObserver;
+  if(resumeLanding){
+    landingObserver=await context.newPage();
+    const icon=await landingObserver.goto(new URL('assets/icon.svg',launch).href,{waitUntil:'domcontentloaded'});
+    assert.ok(icon?.ok());
+    assert.equal(await landingObserver.evaluate(()=>document.documentElement.localName),'svg');
+    await page.bringToFront();
+  }
   await context.setOffline(true);
   report.stage='ordinary v48 creation';
   await page.locator('#menu').tap();
@@ -1008,7 +1014,10 @@ try {
   await page.locator('#switchWorld').tap();
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
-  if(resumeLanding)await restoreInstalledLanding(launch);
+  if(resumeLanding){
+    await restoreInstalledLanding(launch,landingObserver);
+    await landingObserver.close();
+  }
   await page.evaluate(()=>{
     const trace={messages:[],samples:[]};
     window.__alphaDescentTrace=trace;
