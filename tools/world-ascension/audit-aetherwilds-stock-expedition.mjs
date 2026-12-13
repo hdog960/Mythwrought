@@ -100,25 +100,37 @@ function routeBetween(from,to,accepts=point=>point.join(',')===to.join(',')){
 }
 const legs=[];
 let current=start;
-const aim=point=>point.map(coordinate=>coordinate+.5);
+const aimOffsets=[.5,.25,.75];
+const bodyOffsets=[[0,0],[.14,0],[-.14,0],[0,.14],[0,-.14],[.1,.1],[.1,-.1],[-.1,.1],[-.1,-.1]];
 function runLeg(to,accepts){
   const result=routeBetween(current,to,accepts);
   legs.push(result);
   current=result.to;
   return result;
 }
-function miningAim(from,cell){
-  const [x,feet,z]=from,player={x:x+.5,feet,z:z+.5,onGround:true};
-  const eye=[player.x,feet+1.55,player.z], delta=aim(cell).map((value,i)=>value-eye[i]);
+function miningRay(player,cell,aim){
+  const eye=[player.x,player.feet+1.55,player.z],delta=aim.map((value,i)=>value-eye[i]);
   const distance=Math.hypot(...delta);
   if(distance>6.4)return null;
   const direction=delta.map(value=>value/distance);
   const target=inspectBlockTarget(world,eye,direction,BLOCK.STONE,player);
   const material=base.aetherwildsGatewayMaterial(target.block)?.symbol;
   if(!target.canMine||target.hit.join(',')!==cell.join(',')||!isAetherwildsRecipeOre(plan.site,cell,material))return null;
-  selectScene(x,feet,z);
+  selectScene(player.x,player.feet,player.z);
   if(scene.pick(eye,direction,target.distance))return null;
-  return {eye,direction,player,material,distance:target.distance};
+  return {eye,direction,player,aim,material,distance:target.distance};
+}
+function miningAim([x,feet,z],cell){
+  const player={x:x+.5,feet,z:z+.5,onGround:true};
+  // Check a ray inside the material from the actual stop tolerance, including
+  // small differences in feet height as the collision controller settles.
+  const eyes=bodyOffsets.flatMap(([dx,dz])=>[-.01,.01].map(dy=>({x:player.x+dx,feet:feet+dy,z:player.z+dz,onGround:true})));
+  for(const dx of aimOffsets)for(const dy of aimOffsets)for(const dz of aimOffsets){
+    const aim=[cell[0]+dx,cell[1]+dy,cell[2]+dz];
+    const witness=miningRay(player,cell,aim);
+    if(witness&&eyes.every(eye=>miningRay(eye,cell,aim)))return witness;
+  }
+  return null;
 }
 // Use the same original materials from the first reachable stock Survival stances.
 for(const [label,cell,originalStance] of plan.ore){
@@ -129,7 +141,7 @@ for(const [label,cell,originalStance] of plan.ore){
   assert.ok(edited.ok,edited.reason);
   assert.deepEqual(edited.cell,cell);
   assert.equal(world.get(...cell),BLOCK.AIR);
-  leg.ore={label,cell,material:witness.material,rayDistance:witness.distance,originalStance};
+  leg.ore={label,cell,aim:witness.aim,material:witness.material,rayDistance:witness.distance,originalStance};
   scenes.clear();
   console.log(JSON.stringify({label,cell,from:leg.to,positions:leg.route.length}));
 }
@@ -139,6 +151,7 @@ const mined=plan.ore.map(([,cell])=>[...cell,BLOCK.AIR]).sort((a,b)=>a[0]-b[0]||
 assert.deepEqual(live.save(),{...initial,edits:mined});
 assert.deepEqual(live.pack2Snapshot(),pack2);
 const result={scope:'Original mounted Verdant gateway, stock native walk and five simulated ordinary recipe edits without persisting',
-  seed,generator,site:plan.site,start,stockDigest:entrance.routeSha256,legs,mined,originalPack2Exact:true};
+  seed,generator,site:plan.site,start,stockDigest:entrance.routeSha256,legs,mined,aimTolerance:{horizontal:.14,vertical:.01},
+  originalPack2Exact:true};
 await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
 console.log(JSON.stringify({start,positions:legs.reduce((total,{route})=>total+route.length,0),rod:current}));
