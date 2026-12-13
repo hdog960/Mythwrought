@@ -5,7 +5,7 @@ import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
 import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
   WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR}
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR}
   from '../../src/environment-ground.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
@@ -96,6 +96,48 @@ test('random admission shares rotated stairs with the first Alpha world',async()
   assert.deepEqual(beforeSelection,{chosen:seed,resolvedGenerator:WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR});
   const scope=mountainV8Storage(storage);
   assert.equal(scope.getItem(SELECTED_SEED_KEY),String(seed));
+  assert.equal(readFourRegionProfile(scope,seed).profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
+  assert.deepEqual(JSON.parse(scope.getItem(worldSlotKey(seed))),{schema:1,seed,edits:[]});
+});
+
+test('ordinary surveyed Frontier admission preserves the original lower world',async()=>{
+  const seed=27206,generator=WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+  const storage=new LocalStorage();
+  const historical=new VoxelWorld(179);
+  historical.set(451,9,449,BLOCK.STONE);
+  assert.equal(saveWorldSafe(storage,historical,{select:false}).ok,true);
+  const historicalBytes=storage.getItem(worldSlotKey(179));
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const options={allowSurveyedFrontierFallback:true,allowRotatedStairFallback:true};
+  assert.equal(canAdmitCombinedRandomSeed(seed,generator,options),true);
+  const {base:surveyed}=await createMountainV8IsolatedWorld(String(seed),{
+    confirmed:true,storage,factory,generator,...options,
+  });
+  const historicSource=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR));
+  assert.equal(surveyed.generationProfile.generator,generator);
+  assert.ok(surveyed.celestialFrontierGate&&surveyed.celestialFrontierRavine);
+  assert.deepEqual(surveyed.generatedDungeonSite,historicSource.generatedDungeonSite);
+  assert.deepEqual(surveyed.lowestUnderworldLanding,historicSource.lowestUnderworldLanding);
+  assert.deepEqual([...surveyed.generatedUnderworldCutKeys()],[...historicSource.generatedUnderworldCutKeys()]);
+  const scope=mountainV8Storage(storage),profile=readFourRegionProfile(scope,seed).profile;
+  const reopened=restoreFourRegionWorld(surveyed.save(),profile);
+  assert.deepEqual(reopened.upperSourceProfile,surveyed.upperSourceProfile);
+  assert.deepEqual(reopened.celestialFrontierGate,surveyed.celestialFrontierGate);
+  assert.deepEqual(reopened.celestialFrontierRavine,surveyed.celestialFrontierRavine);
+  assert.deepEqual(reopened.save(),historicSource.save());
+  assert.equal(storage.getItem(worldSlotKey(179)),historicalBytes);
+});
+
+test('ordinary surveyed Frontier admission keeps the rotated lower route when native admission refuses',async()=>{
+  const seed=181,generator=WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+  const options={allowSurveyedFrontierFallback:true,allowRotatedStairFallback:true};
+  const storage=new LocalStorage();
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  assert.equal(canAdmitCombinedRandomSeed(seed,generator),false);
+  assert.equal(canAdmitCombinedRandomSeed(seed,generator,options),true);
+  const result=await initializeFirstMountainV8World({storage,factory,generator,...options,chooseSeed:()=>seed});
+  assert.deepEqual(result,{created:true,seed});
+  const scope=mountainV8Storage(storage);
   assert.equal(readFourRegionProfile(scope,seed).profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
   assert.deepEqual(JSON.parse(scope.getItem(worldSlotKey(seed))),{schema:1,seed,edits:[]});
 });

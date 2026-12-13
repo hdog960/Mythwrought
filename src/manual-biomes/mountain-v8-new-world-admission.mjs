@@ -115,7 +115,7 @@ function assertLocalUnused(storage,seed){
  */
 export async function createMountainV8CandidateWorld(seedText,{
   confirmed=false,generator=M8_MOUNTAIN_GENERATOR,storage=globalThis.localStorage,factory=globalThis.indexedDB,
-  locks=globalThis.navigator?.locks,allowRotatedStairFallback=false
+  locks=globalThis.navigator?.locks,allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false
 }={}){
   if(confirmed!==true)throw Error('Explicit NEW Mountain V8 confirmation required');
   if(!usesMountainV8Terrain(generator))throw Error('Invalid combined world generator');
@@ -128,7 +128,7 @@ export async function createMountainV8CandidateWorld(seedText,{
     const evidence=await inspectMountainV8OptionalSeed(seed,factory);
     if(evidence.claimed)throw Error('Existing Vault/Mirror snapshot claims this seed');
     assertLocalUnused(storage,seed);
-    const world=openAdmittedFourRegionWorld(seed,generator,{allowRotatedStairFallback});
+    const world=openAdmittedFourRegionWorld(seed,generator,{allowRotatedStairFallback,allowSurveyedFrontierFallback});
     const profile=world.generationProfile;
     const raw=JSON.stringify(profile),record=JSON.stringify({version:1,checksum:saveFingerprint(raw),raw});
     const key=worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
@@ -154,7 +154,8 @@ export async function createMountainV8CandidateWorld(seedText,{
 // Separate namespace for the real local candidate UI. Check old saves and optional
 // databases before claiming, but subsequent old writers cannot reach these keys.
 export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,generator=M8_MOUNTAIN_GENERATOR,
-  storage=globalThis.localStorage,factory=globalThis.indexedDB,locks=globalThis.navigator?.locks,allowRotatedStairFallback=false}={}){
+  storage=globalThis.localStorage,factory=globalThis.indexedDB,locks=globalThis.navigator?.locks,
+  allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false}={}){
  if(confirmed!==true)throw Error('Explicit NEW Mountain V8 confirmation required');
  const seed=worldSeedFromText(seedText);checkSeed(seed);
  assertLocalUnused(storage,seed);
@@ -163,13 +164,14 @@ export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,ge
  assertLocalUnused(storage,seed);
  const {mountainV8Storage,mountainV8DatabaseFactory}=await import('./mountain-v8-isolated-storage.mjs');
  return createMountainV8CandidateWorld(String(seed),{confirmed:true,generator,storage:mountainV8Storage(storage),
-   factory:mountainV8DatabaseFactory(factory),locks,allowRotatedStairFallback});
+   factory:mountainV8DatabaseFactory(factory),locks,allowRotatedStairFallback,allowSurveyedFrontierFallback});
 }
 
 // The first Home Screen launch and an opening browser tab share one
 // selection. Keep the selection lock through the save and activation.
 export async function initializeFirstMountainV8World({
-  generator, chooseSeed, beforeSelection, allowRotatedStairFallback=false, storage=globalThis.localStorage, factory=globalThis.indexedDB,
+  generator, chooseSeed, beforeSelection, allowRotatedStairFallback=false, allowSurveyedFrontierFallback=false,
+  storage=globalThis.localStorage, factory=globalThis.indexedDB,
   locks=globalThis.navigator?.locks
 }={}){
   const scope=mountainV8Storage(storage);
@@ -186,7 +188,7 @@ export async function initializeFirstMountainV8World({
     if(seed===null)return {created:false,reason:'no-seed'};
     const selectedGenerator=typeof generator==='function'?generator(seed):generator;
     const {world,base}=await createMountainV8IsolatedWorld(String(seed),
-      {confirmed:true,generator:selectedGenerator,storage,factory,locks,allowRotatedStairFallback});
+      {confirmed:true,generator:selectedGenerator,storage,factory,locks,allowRotatedStairFallback,allowSurveyedFrontierFallback});
     // A historical tab can still select an ordinary world during admission.
     if(!isUnselected())return {created:false,reason:'existing-world'};
     const stored=saveM2World(scope,world,{select:false});

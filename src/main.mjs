@@ -183,6 +183,8 @@ const loopback=['localhost','127.0.0.1'].includes(location.hostname);
 const launchOptions=new URLSearchParams(location.search);
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
+const ordinaryAlphaAdmission={allowRotatedStairFallback:alphaPreview,
+  allowSurveyedFrontierFallback:alphaPreview&&launchOptions.size===1};
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
 const alphaSignedSeeds=[180,-743,19,-88];
 const alphaReviewedVillageSeed=27051;
@@ -264,7 +266,7 @@ async function unusedCombinedSeed(storage,currentSeed){
     const generator=newWorldGeneratorFor(seed);
     if(isGeneratedDungeonGenerator(generator))
       await new Promise(resolve=>setTimeout(resolve,0));
-    if(canAdmitCombinedRandomSeed(seed,generator,{allowRotatedStairFallback:alphaPreview}))return seed;
+    if(canAdmitCombinedRandomSeed(seed,generator,ordinaryAlphaAdmission))return seed;
   }
   return null;
 }
@@ -345,7 +347,9 @@ function newWorldGeneratorFor(seed){
   if(frontier===null&&reviewedBrassfanCatalog(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
-  if(seed===alphaReviewedExtendedVillageSeed||frontier===null)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  if(seed===alphaReviewedExtendedVillageSeed)return WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  if(frontier===null)return ordinaryAlphaAdmission.allowSurveyedFrontierFallback?
+    WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR:WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
   if(frontier==='gleamstep-ecology')return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   return frontier==='gleamstep'?
     WORLD_ASCENSION_GLEAMSTEP_GENERATOR:WORLD_ASCENSION_CELESTIAL_FRONTIER_GENERATOR;
@@ -525,7 +529,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
         alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
       ]);
       const initialized=await initializeFirstMountainV8World({generator:newWorldGeneratorFor,chooseSeed:unusedCombinedSeed,
-        allowRotatedStairFallback:alphaPreview,
+        ...ordinaryAlphaAdmission,
         beforeSelection:settlements?(storage,seed,generator)=>
           settlements.reserveNewReviewedSettlement(storage,seed,generator,undefined,requestedSettlementReview(seed)):undefined,storage:raw});
       if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');
@@ -7406,7 +7410,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
     const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage,
-      allowRotatedStairFallback:alphaPreview});
+      ...ordinaryAlphaAdmission});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
