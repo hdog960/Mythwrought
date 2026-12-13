@@ -1,0 +1,66 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+
+const [builder, output, mode, ...options] = process.argv.slice(2);
+assert.ok(builder && output && ['--inventory', '--residential'].includes(mode),
+  'Pass the frozen Builder checkout, a new report path and --inventory or --residential.');
+const began = performance.now();
+const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
+const fixturePath = 'docs/building-pool/unified/qualification/fixture-placement-candidates.json';
+const fixtureBytes = await readFile(resolve(builder, fixturePath));
+const { rows: fixtures } = JSON.parse(fixtureBytes);
+const originals = inherited.query();
+const originalFixtures = new Map(fixtures.map(row => [row.canonicalId, row]));
+assert.equal(originalFixtures.size, fixtures.length);
+assert.equal(originals.length, 3030);
+const approvalsPath = new URL('../../assets/civilization/ordinary-desert-production/production-approvals.json.gz', import.meta.url);
+const packet = JSON.parse(gunzipSync(await readFile(approvalsPath)));
+assert.equal(packet.builderHead, builderHead);
+const admitted = new Map(packet.admissions.map(row => [row.canonicalId, row.sourceVersion]));
+const producerGroups = new Map();
+const familyGroups = new Map();
+const members = [];
+for (const entry of originals) {
+  const { canonicalId, sourceVersion, category, biome, size, dimensions, predecessorBuilder } = entry;
+  const source = sources.get(canonicalId), fixture = originalFixtures.get(canonicalId);
+  assert.deepEqual([source.version, source.dimensions], [sourceVersion, dimensions]);
+  if (fixture) assert.deepEqual([fixture.sourceVersion, fixture.placement.dimensions], [sourceVersion, dimensions]);
+  if (admitted.has(canonicalId)) assert.equal(admitted.get(canonicalId), sourceVersion);
+  const producer = [source.sourcePath, source.sourceBlob, source.sourceExport ?? null];
+  const producerKey = JSON.stringify(producer);
+  const familyKey = JSON.stringify([category, biome, size]);
+  const state = admitted.has(canonicalId) ? 'already-admitted' : fixture ? 'original-placement-evidence' : 'needs-intrinsic-contract';
+  const item = { canonicalId, sourceVersion, category, biome, size, dimensions, predecessorBuilder, producer,
+    sourceSelection: source.sourceSelection, state, ...(fixture ? { originalFixture: fixture.testedSite.evidence } : {}) };
+  members.push(item);
+  producerGroups.set(producerKey, (producerGroups.get(producerKey) ?? 0) + 1);
+  const family = familyGroups.get(familyKey) ?? { category, biome, size, versions: 0, originalPlacementEvidence: 0, admitted: 0 };
+  family.versions++;
+  family.originalPlacementEvidence += Number(Boolean(fixture));
+  family.admitted += Number(admitted.has(canonicalId));
+  familyGroups.set(familyKey, family);
+}
+const report = { builderHead, builderTree, originalFixtureBlob: git('rev-parse', builderHead + ':' + fixturePath),
+  originalFixtureSha256: createHash('sha256').update(fixtureBytes).digest('hex'), originalVersions: members.length,
+  originalBuildingTypes: new Set(members.map(row => row.category)).size, producerGroups: producerGroups.size,
+  compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size };
+if (mode === '--inventory') {
+  assert.equal(options.length, 0);
+  Object.assign(report, { geometryReads: 0, milliseconds: Math.round(performance.now() - began),
+    groups: [...familyGroups.values()], members });
+} else {
+  const { qualifyResidentialBatch } = await import('./qualify-residential-building-family.mjs');
+  const [start = '0', limit = '24'] = options;
+  assert.ok(options.length <= 2 && /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
+  const batch = fixtures.filter(row => inherited.get(row.canonicalId)?.category === 'house').slice(Number(start), Number(start) + Number(limit));
+  assert.ok(batch.length > 0);
+  Object.assign(report, await qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch,
+    geometryDirectory: output + '.geometry' }));
+}
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ mode, originalVersions: report.originalVersions, originalBuildingTypes: report.originalBuildingTypes,
+  geometryReads: report.geometryReads, passed: report.passed, milliseconds: report.milliseconds }));

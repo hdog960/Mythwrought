@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { rankFoundationCenters } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { discoverSettlementSite, readSettlementBearingColumn } from '../../src/civilization/site-discovery.mjs';
 import { surveyHearthCityPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
@@ -52,6 +53,8 @@ function bearingColumnAt(x, z) {
 }
 
 const screened = [];
+const surveyPlot = village ? surveyHearthVillagePlot : surveyHearthCityPlot;
+const foundationSamples = new Map();
 for (const canonicalId of homes) {
   const entry = inherited.get(canonicalId);
   assert.ok(entry?.category === 'house' && entry.biome === site.biome && entry.size !== (village ? 'large' : 'small'));
@@ -61,14 +64,17 @@ for (const canonicalId of homes) {
   assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: classification, version: sourceVersion }), null);
   const contract = createPlacementContract(fixture.placement);
   const overlay = buildHearthsDoorSuccessor(blueprint);
-  const surveyPlot = village ? surveyHearthVillagePlot : surveyHearthCityPlot;
+  const ranked = village ? rankFoundationCenters(world, site, contract, foundationSamples,
+    { reach: 160, limit: 8, separation: 24, isReserved: reserved, rankClearanceSurfaces: true }) : centers;
   const { candidate, attempts, refusals } = surveyPlot(world, site, contract, planBuildingPlacement, {
-    centers, radius: 24, stride: 4, isReserved: reserved, supportApproach: true, bearingColumnAt,
+    centers: ranked, radius: village ? 16 : 24, stride: village ? 2 : 4, isReserved: reserved,
+    supportApproach: true, detourApproach: village, bearingColumnAt,
     acceptPlacement: plot => probeNaturalHearthEntrance(world, overlay, plot, hearthsDoorCrossing) === true,
   });
   screened.push({ canonicalId, sourceVersion, dimensions: contract.dimensions, attempts, refusals,
+    ...(village ? { rankedCenters: ranked } : {}),
     candidate: candidate ? { origin: candidate.plan.origin, turns: candidate.plan.turns, foundations: candidate.plan.foundationCells } : null });
 }
 assert.deepEqual(world.save(), before);
-console.log(JSON.stringify({ builderHead, site, generator: report.generator, centers, screened, pristineRegion: true,
+console.log(JSON.stringify({ builderHead, site, generator: report.generator, ...(village ? {} : { centers }), screened, pristineRegion: true,
   productionAdmitted: false }, null, 2));

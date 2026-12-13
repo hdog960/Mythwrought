@@ -1,0 +1,165 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
+import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
+import { worldSlotKey } from '../../src/seeds.mjs';
+import { BLOCK } from '../../src/voxel.mjs';
+import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
+import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
+import { walkResidentRoute } from './resident-route-traversal.mjs';
+import { verifyMountedHearthAccess } from './village-plot-replay.mjs';
+
+const sha = value => createHash('sha256').update(value).digest('hex');
+const facingSteps = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
+const species = ELDERWOOD_WORKERS.find(row => row.id === 'aw:seed-trader').species;
+const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } };
+const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
+
+export async function qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory }) {
+  const load = path => import(pathToFileURL(resolve(builder, path)));
+  const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement }] = await Promise.all([
+    load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
+    load('src/building-pool/roadmap-1a/m1-physical-sources.mjs'), load('src/building-pool/unified/placement.mjs'),
+  ]);
+  const started = performance.now();
+  const evidence = new Map(), producerBlobs = new Map(), results = [];
+  let geometryReads = 0;
+  if (geometryDirectory) await mkdir(geometryDirectory);
+  for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
+    const original = sources.get(canonicalId);
+    const result = { canonicalId, sourceVersion, biome: inherited.get(canonicalId).biome,
+      producer: { path: original.sourcePath, blob: original.sourceBlob } };
+    let check = 'source-provenance';
+    try {
+      if (!producerBlobs.has(original.sourcePath))
+        producerBlobs.set(original.sourcePath, git('rev-parse', builderHead + ':' + original.sourcePath));
+      assert.equal(producerBlobs.get(original.sourcePath), original.sourceBlob);
+      if (!evidence.has(testedSite.evidence)) {
+        const path = resolve(builder, 'docs/building-pool/unified', testedSite.evidence);
+        const bytes = await readFile(path);
+        evidence.set(testedSite.evidence, { digest: sha(bytes), rows: new Map(JSON.parse(bytes).rows.map(row => [row.canonicalId, row])) });
+      }
+      const prior = evidence.get(testedSite.evidence), existing = prior.rows.get(canonicalId);
+      assert.equal(prior.digest, testedSite.evidenceSha256);
+      assert.equal(existing.version, sourceVersion);
+      assert.equal(existing.replay.snapshotSha256 ?? existing.replay.snapshotDigest, testedSite.snapshotSha256);
+      result.originalWitness = { file: testedSite.evidence, digest: prior.digest, snapshot: testedSite.snapshotSha256 };
+      const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+      geometryReads++;
+      const geometry = JSON.stringify(blueprint);
+      assert.equal(sha(geometry), sourceVersion);
+      assert.equal(blueprint.id, canonicalId);
+
+      check = 'materials-and-entrance';
+      const { overlay, overrides } = nativeHearthOverlay(blueprint, { ...doorSource, auditM1PhysicalSources });
+      const contract = createPlacementContract(placement);
+      const turns = testedSite.turns;
+      const origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
+      const fresh = () => {
+        const world = new FourRegionWorld(179, fourRegionProfile(179, M7_ENVIRONMENT_GENERATOR));
+        world.legacyBlockAt = (_x, height, _z) => height < origin[1] ? BLOCK.STONE : BLOCK.AIR;
+        world.naturalAndLandmarkBlock = world.legacyBlockAt;
+        world.environmentWaterState = () => null;
+        return world;
+      };
+      const surface = { kind: contract.surfaceKinds[0], topY: origin[1] - 1, bearing: true };
+      const plan = planBuildingPlacement(contract, { origin, turns }, {
+        surfaceAt: () => surface, isClear: ({ min, max }) => min[1] >= origin[1] && max[1] > min[1],
+        canUseEntrance: () => true, canConnectRoad: () => true,
+      });
+      assert.ok(plan.ok, plan.reason);
+      assert.equal(plan.entrances.length, 1);
+      const positions = housePositions(overlay, plan);
+      const includePack3 = overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
+      const memory = new Map();
+      const storage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)),
+        removeItem: key => memory.delete(key) };
+      const world = new Pack2LiveWorld(fresh());
+      const layers = mountSettlementConstruction(world, storage, { includePack3 });
+      check = 'native-construction-and-render-budget';
+      placeHouse(world, layers, overlay, plan, positions.at);
+      check = 'cold-native-save';
+      assert.ok(savePack2LiveWorld(storage, world).ok);
+      const baseImage = world.save(), coldBase = fresh();
+      storage.setItem(worldSlotKey(world.seed), JSON.stringify(baseImage));
+      for (const [x, y, z, id, rotation] of JSON.parse(storage.getItem(worldSlotKey(world.seed))).edits)
+        assert.ok(coldBase.set(x, y, z, id, rotation ?? 0));
+      const { world: cold } = loadPack2LiveWorld(storage, coldBase);
+      const state = mountSettlementConstruction(cold, storage, { includePack3 });
+      const snapshot = [cold.save(), cold.pack2Snapshot(), state.manual14.snapshot(), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
+      assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
+      result.nativeSnapshot = sha(JSON.stringify(snapshot));
+      check = 'native-entrance-and-clearance';
+      const [{ at: [ex, , ez], facing }] = plan.entrances;
+      const [dx, dz] = facingSteps[facing];
+      const approach = [2, 3, 4, 5, 6].map(length => [ex + dx * length, origin[1], ez + dz * length]);
+      const { walkableCellsChecked, doorPairsChecked } = verifyMountedHearthAccess(cold, overlay, plan, approach, doorSource.hearthsDoorCrossing);
+      result.nativeAccess = { walkableCellsChecked, doorPairsChecked };
+
+      check = 'resident-rooms-and-routes';
+      result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
+      assert.ok(result.rooms.length > 0);
+      result.placement = placement;
+      result.fixtureOverrides = overrides;
+      result.nativeOrigin = origin;
+      result.turns = turns;
+      if (geometryDirectory) await writeFile(resolve(geometryDirectory, sourceVersion + '.json.gz'), gzipSync(geometry), { flag: 'wx' });
+      result.state = 'native-compatible';
+    } catch (error) {
+      result.state = 'exception';
+      result.failedCheck = check;
+      result.reason = String(error.message).split('\n')[0];
+    }
+    results.push(result);
+  }
+  return { evidenceScope: 'Residential source and runtime compatibility on bounded native support',
+    inspected: results.length, geometryReads, distinctOriginalEvidenceFiles: evidence.size,
+    passed: results.filter(row => row.state === 'native-compatible').length,
+    failures: Object.groupBy(results.filter(row => row.state === 'exception').map(row => row.canonicalId),
+      id => results.find(row => row.canonicalId === id).failedCheck),
+    milliseconds: Math.round(performance.now() - started), results };
+}
+
+function deriveNativeRooms(world, blueprint, overlay, plan, doorSource) {
+  const positions = housePositions(overlay, plan);
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
+    observe: () => ({ hazard: false }) });
+  const beds = overlay.staticPlacements.filter(cell => cell.role === 'furnishing' && cell.asset === 'pack5:082');
+  const used = new Set();
+  const rooms = beds.map(authored => {
+    const room = blueprint.rooms.find(item => item.id === authored.room);
+    assert.ok(room && !used.has(room.id), 'Missing or repeated original bedroom ' + authored.room);
+    used.add(room.id);
+    const bed = positions.at(authored.at), mounted = world.pack5Layer.cell(bed);
+    assert.deepEqual([mounted?.symbolicId, mounted?.variant, mounted?.anchor], [authored.asset, authored.variant, bed]);
+    const anchorDistance = cell => cell.reduce((distance, value, axis) => distance + Math.abs(value - authored.at[axis]), 0);
+    const reachable = blueprint.walkable.filter(cell => cell.every((value, axis) => value >= room.min[axis] && value < room.max[axis]))
+      .sort((first, second) => anchorDistance(first) - anchorDistance(second)).filter(cell => {
+        const [x, y, z] = positions.at(cell);
+        return query.grounded([x + .5, y, z + .5], resident.body);
+      });
+    return { room: room.id, bed, bedVariant: mounted.variant, bedRotation: mounted.rotation, targets: reachable.slice(0, 6).map(positions.at) };
+  });
+  const routes = traceOriginalHearthRoutes(world, blueprint, positions, rooms.flatMap(room => room.targets),
+    { ...doorSource, buildHearthsDoorSuccessor: () => overlay });
+  return rooms.map(({ targets, ...room }) => {
+    for (const point of targets) {
+      const route = routes.get(point.join(','))?.waypoints;
+      if (!route) continue;
+      const outward = walkResidentRoute(query, route, world.seed, resident);
+      const returning = walkResidentRoute(query, route.toReversed(), world.seed, resident);
+      if (outward.ok && returning.ok) return { ...room, route };
+    }
+    throw Error('Original bedroom has no verified player and resident route: ' + room.room);
+  });
+}

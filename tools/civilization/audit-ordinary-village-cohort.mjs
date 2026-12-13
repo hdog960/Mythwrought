@@ -210,7 +210,7 @@ for (let sequence = cohortStart; sequence < cohortStart + 6 && rows.length < lim
           const reopened = openM2World(reopenedStorage, planM2WorldChoice(String(seed)));
           assert.equal(reopened.source, 'primary');
           mountSettlementConstruction(reopened.world, reopenedStorage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
-          homes = inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, homeTemplates);
+          homes = inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, production?.homeTemplates ?? homeTemplates);
           if (homes.length < 8) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents: 8 });
           if (production) {
             const services = production.verifyServices(reopened.world, site, stage.plots);

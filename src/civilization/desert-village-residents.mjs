@@ -20,18 +20,30 @@ export const expandedDesertVillageHouseIds = Object.freeze(['r1:house:desert:med
 export const ordinaryDesertVillageHomeTemplates = Object.freeze([...desertVillageHomes,
   ...westernDesertTownHomes.filter(home => expandedDesertVillageHouseIds.includes(home.house))]);
 
+let receivingCatalog;
+export function readProductionResidenceCatalog() {
+  return receivingCatalog ??= import('../../assets/civilization/ordinary-desert-production/residential-receiving.mjs')
+    .then(({ templates, fixtureOverlays }) => Object.freeze({
+      templates: Object.freeze([...ordinaryDesertVillageHomeTemplates, ...templates]), fixtureOverlays,
+    }));
+}
+
 export function openReviewedDesertVillageResidents(ports, receipts) {
   return openReviewedSettlementResidents(ports, receipts, { review: villageReview, homes: desertVillageHomes,
     displayName: 'Desert Village Resident' });
 }
 
 export function inspectOrdinaryDesertVillageHomes(world, site, plots, templates = ordinaryDesertVillageHomeTemplates) {
+  return inspectSettlementHomes(world, site, plots, templates, 'desert');
+}
+
+export function inspectSettlementHomes(world, site, plots, templates, biome) {
   if (!world?.pack5Layer) return [];
   const original = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
   const species = { ...original, movement: { ...original.movement, stepHeight: 0 } };
   const query = createWorldQuery(createM7MobCollisionReader(world), {
     resident: () => true, sectionAt: runtimeSectionForY,
-    observe: ([x, feet, z]) => ({ hazard: settlementBiomeAt(x, z, world.seed) !== 'desert' ||
+    observe: ([x, feet, z]) => ({ hazard: settlementBiomeAt(x, z, world.seed) !== biome ||
       waterImmersion(world, { x, feet, z }) > 0 }),
   });
   const certifiedLeg = (from, target) => {
@@ -53,7 +65,9 @@ export async function openOrdinaryDesertVillageResidents(ports, scope) {
   if (!paving || !ports.isCurrent()) return [];
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
   if (!plots) return [];
-  const homes = inspectOrdinaryDesertVillageHomes(ports.getWorld(), scope.site, plots);
+  const { templates } = await readProductionResidenceCatalog();
+  if (!ports.isCurrent()) return [];
+  const homes = inspectOrdinaryDesertVillageHomes(ports.getWorld(), scope.site, plots, templates);
   const residentPorts = { ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   return openReviewedSettlementResidents(residentPorts, { placement, paving }, {
     review: { scope, placementSha256, pavedStageSha256 }, homes, scopeToSite: true,

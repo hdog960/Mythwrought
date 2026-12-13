@@ -2,6 +2,8 @@
 
 The creator assigned Civilization immediate priority on December 13, 2026. The verified receiving checkpoint is `f530951022c873769823943b84d10fcf283b14f9`, sequence 1141. The consolidated Alpha developer now owns original technical decisions about materials, orientations, foundations, gates, catalog eligibility, procedural composition and the inherited service bindings. Record each material decision with the exact source version and the proof used to make it. Physical device acceptance and public release require their own existing authorization. [CIV roadmap](CIV_ROADMAP.md) · [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564)
 
+The subsequent permanent mass integration directive assigns qualification to five levels. Authenticate source identity and per-version physical properties on the building. Verify shared ownership, mesh and fixture compatibility on the relevant family. Verify recurring gameplay behavior against representative and adversarial examples in the canonical subsystem. Check actual terrain, layout, access, services and save integrity on each counted settlement. Qualify installed cross-system journeys and physical device behavior at the applicable runtime level. Inherited evidence may satisfy a requirement at its verified scope. Per-version technical evidence continues to identify the exact original geometry and contract. [Permanent qualification policy](CIV_ROADMAP.md#permanent-mass-integration-directive)
+
 ## Qualification at intake
 
 | Measure | Qualified |
@@ -41,7 +43,7 @@ The capacity-aware follow-up kept seven buildings, six road links and eight veri
 
 | Measure | Qualified |
 | --- | ---: |
-| Original building versions in the production catalog | 9 / 3,030 |
+| Original building versions in the production catalog | 82 / 3,030 |
 | Ordinary villages | 0 / 50 |
 | Ordinary towns | 0 / 50 |
 | Ordinary cities | 0 / 50 |
@@ -95,6 +97,20 @@ The original Siltarch Lantern Court Inn on the other independent Desert seed ret
 Siltarch's innkeeper uses the clear aisle beside the original arrival bench. Native observations rejected the proposed route through the neighboring obstructed cell. The final route traversed in both directions over 92 engine ticks on each of the two mounted layouts, with a separate grounded guest stance and the original bench verified at its recorded facing. The new source-bound workplace uses the existing actor registry and workday owner. [Original reception route and fixture](../developer-checkpoints/evidence/2026-12-13/ordinary-siltarch-original-reception-routes.json)
 
 The same housing census authenticated 40 original Snow village-sized houses in 23.647 seconds. It found four original three-bed medium houses and confirmed that the already reviewed Rimepine, Brumewick and Ivorybirch small houses total five beds. Take the next Snow cohort through the original bearing, entrance, renderer and room-route checks for at least one of the new medium candidates. [Original Snow housing census](../developer-checkpoints/evidence/2026-12-13/ordinary-snow-original-village-housing-census.json.gz)
+
+## Shared residential production batch
+
+The frozen Builder metadata inventory authenticated all 3,030 original identities in 45 building types, covering 914 producer groups and 675 type, biome and size groups. It found individual inherited placement witnesses for 200 originals in 380 milliseconds and read zero geometry payloads. The grouping describes the source metadata. Production still needs evidence of the actual structures and capabilities. [Original family inventory](../developer-checkpoints/evidence/2026-12-13/original-civilization-family-inventory.json.gz)
+
+Four bounded native batches checked all 79 original houses with reusable Builder placement witnesses. Every exact geometry passed the receiving material and doorway checks, bounded native construction, original fixture inspection, physical player and resident movement, and cold save recovery. The batches verified 196 original bedrooms. They read each exact geometry once and completed in 56.651, 78.651, 102.467 and 57.204 seconds while running together. The longest batch took 102.467 seconds. [Batch 1](../developer-checkpoints/evidence/2026-12-13/ordinary-residential-family-native-01.json.gz) · [Batch 2](../developer-checkpoints/evidence/2026-12-13/ordinary-residential-family-native-02.json.gz) · [Batch 3](../developer-checkpoints/evidence/2026-12-13/ordinary-residential-family-native-03.json.gz) · [Batch 4](../developer-checkpoints/evidence/2026-12-13/ordinary-residential-family-native-04.json.gz)
+
+The production bundler added 73 versions in one pass and reopened each through the existing bounded catalog. The resulting catalog qualifies 79 original houses across all five biomes and retains the three existing Desert service buildings. The pass took 8.145 seconds with 73 verified transfer reads, four evaluated Pack 5 mesh forms, and zero exceptions in this housing batch. Each admission preserves its source version, inherited structural witness, exact mounted bed and doorway evidence, and applicable representative installed evidence. The native check bounds the eligible orientation. The procedural planner still has to verify bearing terrain, foundations, entrances, roads and the complete service and population requirements at each proposed site. [Version-specific decisions](../developer-checkpoints/evidence/2026-12-13/ordinary-residential-family-production-decisions.json) · [Batch packer](../../tools/civilization/pack-residential-family-production.mjs)
+
+The expanded v960 catalog opened across all 15 biome and class groups in 638 milliseconds without a geometry read. A new strict Desert seven-building draft used the expanded pool through the same native planner. It mounted six roads and nine verified bedrooms with seven geometry reads. The draft took 24.551 seconds and the full native run took 34.954 seconds. Existing save receipts keep their recorded plots and provenance. [Catalog capacity across the 15 combinations](../developer-checkpoints/evidence/2026-12-13/ordinary-civilization-production-capacity-residential-batch.json) · [Strict native Desert repeat](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-production-residential-batch-native.json.gz)
+
+The v958 prepared six-building installed diagnostic recovered both construction and paving receipts and all eleven actors through an offline reopen. A separate cold recovery of the v956 stock run preserved both real original merchants, all three trade actions, 840 coins and eleven actors. That stock attempt reached the grain purchase before the runner selected the wrong merchant's replenishment receipt. The corrected run checks the receipt against the original Saltwind merchant identifier. These two interim records do not qualify either settlement. [Six-building installed diagnostic](../developer-checkpoints/evidence/2026-12-13/ordinary-desert-production-six-installed-diagnostic.json) · [Copperfold commerce cold recovery](../developer-checkpoints/evidence/2026-12-13/ordinary-copperfold-production-commerce-cold.json.gz)
+
+The 2,948 originals outside the current production packet stay in scope. The next batches need native contracts for originals without inherited placement witnesses and additional installed functional coverage for lodging, commerce, institutional services, crafting and defense. The first Desert village remains the only live procedural production scope. All other biome and class combinations still require their service, terrain and installed settlement qualification.
 
 ## Shared exception ledger
 

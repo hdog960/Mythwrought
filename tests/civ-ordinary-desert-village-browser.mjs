@@ -36,14 +36,18 @@ assert.ok(occupiedWorlds.every(([key]) => key !== worldSlotKey(seed)));
 const { chromium } = createRequire(import.meta.url)('playwright');
 const profileDirectory = process.env.CIV_ORDINARY_CHROMIUM_PROFILE;
 const startup = { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH };
-const viewport = { viewport: { width: 932, height: 430 }, isMobile: true, hasTouch: true };
+const width = Number(process.env.CIV_ORDINARY_VIEWPORT_WIDTH ?? '932');
+const height = Number(process.env.CIV_ORDINARY_VIEWPORT_HEIGHT ?? '430');
+assert.ok(Number.isSafeInteger(width) && Number.isSafeInteger(height) && width > height && height >= 320);
+const viewport = { viewport: { width, height }, isMobile: true, hasTouch: true };
 const browser = profileDirectory ? null : await chromium.launch(startup);
 const context = profileDirectory ? await chromium.launchPersistentContext(profileDirectory, { ...startup, ...viewport }) :
   await browser.newContext(viewport);
 const restoredPages = context.pages();
 const page = await context.newPage();
 await Promise.all(restoredPages.map(restored => restored.close()));
-const report = { seed, generator, approach: route.approach, routeSha256: route.routeSha256, walkPitch, stage: 'install', errors: [], groundStops: [] };
+const report = { seed, generator, approach: route.approach, routeSha256: route.routeSha256, walkPitch,
+  viewport: { width, height }, stage: 'install', errors: [], groundStops: [] };
 const wait = (fn, arg, timeout = 120000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
 const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
 const village = () => page.evaluate(() => window.__mythwroughtTest.ordinaryVillageAcceptance());
@@ -306,7 +310,9 @@ try {
       state.merchantAccount;
     assert.equal(wallet, exterior ? 840 : 880);
     assert.equal(account.funds, 1120);
-    const supply = bought.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock');
+    const supply = bought.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock' &&
+      JSON.parse(receipt.outcome).merchantId === barnId);
+    assert.ok(supply, 'Saltwind must have its own committed replenishment receipt');
     const grain = JSON.parse(supply.outcome);
     assert.equal(grain.merchantId, barnId);
     assert.equal(grain.itemId, 'artifice:material:threshed-grain');

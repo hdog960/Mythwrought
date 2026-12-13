@@ -1,0 +1,174 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { relative, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
+import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+
+const [builder, priorDirectory, output, ...reports] = process.argv.slice(2);
+assert.ok(builder && priorDirectory && output && reports.length && new Set(reports).size === reports.length,
+  'Pass pinned Builder, the prior approved production directory, a new output directory and native housing qualification reports.');
+const root = fileURLToPath(new URL('../../', import.meta.url));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const ref = (bytes, id) => 'sha256:' + sha(bytes) + (id ? '#' + id : '');
+const started = performance.now();
+const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
+const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
+const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity] = await Promise.all([
+  readFile(resolve(priorDirectory, 'catalog.json.gz')).then(gunzipSync),
+  readFile(resolve(priorDirectory, 'production-approvals.json.gz')).then(gunzipSync),
+  readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-13/ordinary-copperfold-production-stock-road-and-map.json.gz')),
+  readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-13/ordinary-desert-production-six-installed-diagnostic.json')),
+  readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-05/v359-stock-city-population.json')),
+]);
+assert.deepEqual([builderHead, indexBytes.length, sha(indexBytes), approvalBytes.length, sha(approvalBytes)],
+  [prior.expectedBuilderHead, prior.expectedIndexBytes, prior.expectedIndexSha256, prior.expectedApprovalBytes, prior.expectedApprovalSha256]);
+const catalog = JSON.parse(indexBytes), approval = JSON.parse(approvalBytes);
+assert.equal(catalog.geometry.builderTree, builderTree);
+assert.equal(approval.indexSha256, sha(indexBytes));
+const installed = JSON.parse(gunzipSync(installedSmall)), medium = JSON.parse(installedMedium), city = JSON.parse(installedCity);
+assert.ok(installed.groundStops.length === 100 && installed.streetStops.length === 74 && installed.liveVillage.citizens.length === 11);
+assert.ok(medium.offline && medium.cold.live.citizens.length === 11 && medium.cold.live.phase === 'reopened');
+assert.equal(city.exactColdOrdinarySave, true);
+assert.equal(city.workday.cityPopulation.residents.length, 32);
+assert.ok(city.workday.cityPopulation.awake <= city.workday.awakeLimit && city.workday.citizen.actor.grounded);
+
+const existing = new Set(approval.admissions.map(row => row.canonicalId));
+const geometry = { ...prior.geometry };
+const previousReceiving = await import(pathToFileURL(resolve(priorDirectory, 'residential-receiving.mjs')))
+  .catch(error => {
+    if (error.code !== 'ERR_MODULE_NOT_FOUND' || error.url !== pathToFileURL(resolve(priorDirectory, 'residential-receiving.mjs')).href) throw error;
+    return { templates: [], fixtureOverlays: {} };
+  });
+const entries = [], exceptions = [], rooms = [...previousReceiving.templates], overrides = { ...previousReceiving.fixtureOverlays };
+const newFiles = new Map(), meshSizes = new Map(), seen = new Set();
+for (const filename of reports) {
+  const archive = await readFile(filename);
+  const report = JSON.parse(filename.endsWith('.gz') ? gunzipSync(archive) : archive);
+  assert.deepEqual([report.builderHead, report.builderTree], [builderHead, builderTree]);
+  assert.equal(report.inspected, report.results.length);
+  assert.equal(report.passed, report.results.filter(row => row.state === 'native-compatible').length);
+  for (const result of report.results) {
+    const { canonicalId, sourceVersion } = result;
+    assert.ok(!seen.has(canonicalId), 'Duplicate native report for ' + canonicalId);
+    seen.add(canonicalId);
+    if (existing.has(canonicalId)) continue;
+    if (result.state !== 'native-compatible') {
+      exceptions.push({ canonicalId, sourceVersion, check: result.failedCheck, reason: result.reason });
+      continue;
+    }
+    let check = 'source-and-native-evidence';
+    try {
+      const original = sources.get(canonicalId);
+      assert.deepEqual([original.version, original.sourcePath, original.sourceBlob],
+        [sourceVersion, result.producer.path, result.producer.blob]);
+      assert.ok(result.nativeAccess.walkableCellsChecked > 0 && result.nativeSnapshot && result.rooms.length > 0);
+      assert.ok(result.rooms.every(home => home.route.length > 1 && home.bedVariant));
+      check = 'exact-geometry-transfer';
+      const packed = await readFile(resolve(filename + '.geometry', sourceVersion + '.json.gz'));
+      const payload = gunzipSync(packed);
+      assert.equal(sha(payload), sourceVersion);
+      const blueprint = JSON.parse(payload);
+      assert.equal(blueprint.id, original.producerId ?? canonicalId);
+
+      check = 'receiving-fixtures-and-mesh';
+      const fixture = { [blueprint.id]: { sourceVersion, overrides: result.fixtureOverrides } };
+      const overlay = buildReviewedHearthOverlay(blueprint, sourceVersion, { fixtureOverlays: fixture }, buildHearthsDoorSuccessor);
+      assert.equal(overlay.doors.length, result.nativeAccess.doorPairsChecked);
+      let pack5Bytes = 0;
+      for (const placement of overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack5:'))) {
+        const { asset, variant } = placement;
+        const rotation = (['north', 'east', 'south', 'west'].indexOf(placement.orientation === 'none' ? 'north' : placement.orientation) + result.turns) % 4;
+        const key = JSON.stringify([asset, variant, rotation]);
+        if (!meshSizes.has(key)) {
+          const { descriptor, mesh } = resolvePack5BuilderAsset(asset, variant);
+          meshSizes.set(key, pack5TerrainVertices(mesh(descriptor, { rotation })).byteLength);
+        }
+        assert.ok(meshSizes.get(key) <= PACK5_GPU_PAGE_BYTES);
+        pack5Bytes += meshSizes.get(key);
+      }
+      const orientation = result.turns;
+      const supported = blueprint.size === 'small' ? ['village', 'town'] : blueprint.size === 'medium' ?
+        ['village', 'town', 'city'] : ['town', 'city'];
+      const native = ref(archive, canonicalId);
+      const visualPath = original.visualEvidence;
+      check = 'version-and-family-evidence';
+      const visual = typeof visualPath === 'string' ? await readFile(resolve(builder, 'docs/building-pool/unified', visualPath)) : null;
+      const representation = ref(blueprint.size === 'small' ? installedSmall : blueprint.size === 'medium' ? installedMedium : installedCity);
+      const entry = { canonicalId, sourceVersion, roles: ['residence'], classes: supported, orientation, rooms: result.rooms.length,
+        native, nativeSnapshot: result.nativeSnapshot, originalWitness: result.originalWitness, familyInstalledEvidence: representation,
+        ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
+        visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
+        pack5Bytes, originalSource: result.producer };
+      const toLocal = point => point.map((coordinate, axis) => coordinate - result.nativeOrigin[axis]);
+      const localRooms = result.rooms.map(home => ({ house: canonicalId, sourceVersion, origin: [0, 0, 0], turns: orientation,
+        room: home.room, bed: toLocal(home.bed), bedVariant: home.bedVariant, bedRotation: home.bedRotation,
+        route: home.route.map(toLocal) }));
+      assert.ok(!newFiles.has(sourceVersion));
+      entries.push(entry);
+      rooms.push(...localRooms);
+      if (result.fixtureOverrides.length) overrides[canonicalId] = { sourceVersion, overrides: result.fixtureOverrides };
+      if (!catalog.sources.some(source => source.canonicalId === canonicalId)) {
+        catalog.sources.push({ ...original, sourceSelection: 'bounded' });
+        catalog.geometry.records.push({ canonicalId, version: sourceVersion, sourcePath: original.sourcePath,
+          sourceExport: original.sourceExport, sourceBlob: original.sourceBlob, producerId: blueprint.id, bytes: payload.byteLength });
+      }
+      geometry[sourceVersion] = 'ordinary-desert-production/housing';
+      newFiles.set(sourceVersion, { packed, payload, result });
+    } catch (error) {
+      exceptions.push({ canonicalId, sourceVersion, check, reason: String(error.message).split('\n')[0] });
+    }
+  }
+}
+assert.ok(entries.length > 0);
+const decision = Buffer.from(JSON.stringify({ schema: 'mythwrought.residential-family-production.v1', builderHead, builderTree,
+  priorProductionVersions: existing.size, newlyAdmitted: entries.length, entries, exceptions }, null, 2) + '\n');
+const packedIndex = Buffer.from(JSON.stringify(catalog));
+for (const entry of entries) {
+  const { result } = newFiles.get(entry.sourceVersion);
+  approval.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
+    settlements: entry.classes, placement: result.placement, residentCapacity: entry.rooms,
+    receipts: { structural: 'sha256:' + entry.originalWitness.digest + '#' + entry.canonicalId, functional: entry.native,
+      visual: entry.visual.receipt, placement: entry.native, approval: ref(decision, entry.canonicalId) } });
+}
+approval.indexSha256 = sha(packedIndex);
+const packedApprovals = Buffer.from(JSON.stringify(approval));
+const pins = { expectedBuilderHead: builderHead, expectedIndexBytes: packedIndex.length, expectedIndexSha256: sha(packedIndex),
+  expectedApprovalBytes: packedApprovals.length, expectedApprovalSha256: sha(packedApprovals), geometry };
+let testedReads = 0;
+const reopened = await openProductionBoundedSettlementCatalog('http://localhost/residential-family/', { ...pins, createBuildingCatalog,
+  fetchGeometry(url) {
+    const name = url.pathname.split('/').at(-1);
+    if (name === 'catalog.json') return new Response(packedIndex);
+    if (name === 'production-approvals.json') return new Response(packedApprovals);
+    testedReads++;
+    return new Response(newFiles.get(name.slice(0, -5)).payload);
+  },
+});
+assert.equal(reopened.qualifiedVersions, existing.size + entries.length);
+assert.equal(reopened.catalog.query({}).length, 3030);
+assert.equal(testedReads, 0);
+for (const entry of entries) {
+  const { blueprint } = await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion);
+  assert.ok(blueprint);
+}
+assert.equal(testedReads, entries.length);
+await mkdir(output);
+await mkdir(resolve(output, 'housing'));
+await Promise.all([...newFiles].map(([version, { packed }]) =>
+  writeFile(resolve(output, 'housing', version + '.json.gz'), packed, { flag: 'wx' })));
+await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(packedIndex)),
+  writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(packedApprovals)),
+  writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
+  writeFile(resolve(output, 'residential-receiving.mjs'), 'export const templates = ' + JSON.stringify(rooms) + ';\n' +
+    'export const fixtureOverlays = ' + JSON.stringify(overrides) + ';\n'),
+  writeFile(resolve(output, 'decision.json'), decision)]);
+console.log(JSON.stringify({ directory: relative(root, output), qualifiedVersions: reopened.qualifiedVersions, newlyAdmitted: entries.length,
+  totalExamined: seen.size, geometryReads: testedReads, meshFamilies: meshSizes.size, exceptions: exceptions.length,
+  milliseconds: Math.round(performance.now() - started), decisionSha256: sha(decision) }));

@@ -816,6 +816,14 @@ Demonstrate an authentic new-world journey involving exploration, settlement dis
 
 All 16 gates must pass before CIV DEV may claim 100% completion.
 
+## Permanent mass integration directive
+
+The December 13 creator directive authorizes qualification at the level that owns each requirement. Authenticate the complete Builder archive once and retain every original version, material, fixture, identity and source witness. Share representative installed evidence across buildings only when the runtime, source contract and applicable limits match. Validate each individual version's materials, geometry, entrances, functional anchors, collision, native navigation, persistence and renderer eligibility. Keep variant-specific failures in the exception ledger.
+
+Use the canonical housing, workday, commerce, lodging, Religion, production, education and defense systems for their verified building families. Determine original anchors from source-local geometry and fixture declarations and transform them with the actual placement. Record any receiving repair as a version-specific decision. A qualified building is eligible for a bounded terrain evaluation. Each generated site must independently pass composition, bearing, local movement, resident capacity, services, persistence and applicable runtime checks. Verify representative installed journeys in all five biomes and all three classes, with targeted evidence for differences in terrain, density or functionality. Physical device and public deployment retain their existing gates and authority.
+
+Preserve the 150-witness matrix, at least ten independent ordinary world seeds and every original content requirement. Run bounded catalog batches during installed replays. Record throughput, geometry reads, failure classes and the exact dependencies behind evidence reuse. Resolve inherited world-generator refusals in their canonical owners. [Production qualification and exception ledger](PRODUCTION_CRITICAL_PATH.md)
+
 ---
 
 # 9. DEPENDENCY ELIMINATION DIRECTIVE

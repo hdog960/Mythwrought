@@ -276,6 +276,10 @@ export function verifyOpenHearthAccess(world, blueprint, placement, exterior) {
   return result;
 }
 
+export function verifyMountedHearthAccess(world, overlay, plan, approach, doorCrossing) {
+  return walkHouse(world, { overlay, plan, approach, ...housePositions(overlay, plan) }, doorCrossing);
+}
+
 function replaySnapshot(loaded, reloaded, staged) {
   const snapshots = { base: loaded.save(), pack2: loaded.pack2Snapshot(),
     manual14: reloaded.manual14.snapshot(), pack5: reloaded.pack5.snapshot(),
