@@ -75,7 +75,8 @@ export function createLiveMobSession({
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
-  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{}
+  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
+  onNativeDefense=null
 }={}){
   if(!world||typeof world.get!=='function'||(world.seed!==undefined&&world.seed!==seed)||
     !storage||!Number.isSafeInteger(seed)||
@@ -589,6 +590,16 @@ export function createLiveMobSession({
             {state:'tamed-calm',heading:[0,0]}:
             {state:'tamed-follow',destination:player.position}):null)
     });
+    if(territorialFauna&&typeof onNativeDefense==='function'&&player.alive&&allowNativeFauna()===true){
+      for(const {owner,actorId} of faunaSlots){
+        if(!owner.territorialCombat||!actorId||!engine.get(actorId))continue;
+        const hit=combat.events.some(event=>event.type==='damage'&&event.target===player.id&&
+          event.source===actorId&&event.amount===owner.species.combat.damage);
+        const cue=hit?'strike':behavior.state(actorId);
+        if(cue==='strike'||cue==='prepare-attack')
+          onNativeDefense({source:owner.species.id,actorId,perch:owner.perch,observer:player.position,cue});
+      }
+    }
     if(moltOwner&&allowNativeFauna()===true){
       for(const slot of faunaSlots){
         const mob=slot.actorId&&engine.get(slot.actorId);

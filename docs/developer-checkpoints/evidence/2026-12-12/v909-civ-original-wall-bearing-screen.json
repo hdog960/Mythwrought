@@ -1,0 +1,194 @@
+{
+  "scope": "Two separate bounded fresh natural corridors. Existing original source criteria, no terrain edits and no wall admission.",
+  "runner": "node tools/civilization/audit-wall-perimeter.mjs PINNED_BUILDER",
+  "frozenRunner": "ccb08c332dcaae1bd73163241abb89f383c84543",
+  "scopes": [
+    {
+      "command": "--v55-site=32050,2,-4 --outer-district --qualify-biome-matches",
+      "report": {
+        "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+        "generator": "mythwrought-world-ascension-v55",
+        "outerDistrict": true,
+        "results": [
+          {
+            "canonicalId": "r3:city-wall:enchanted-forest:medium:3",
+            "sourceVersion": "e0d461e6f84021bc6be6f1798351b3f5a4f4e0a83a4ad2f98e87d32ae50b7e49",
+            "dimensions": [
+              306,
+              19,
+              232
+            ],
+            "contacts": 8841,
+            "criteria": {
+              "sourceVersion": "e0d461e6f84021bc6be6f1798351b3f5a4f4e0a83a4ad2f98e87d32ae50b7e49",
+              "orientations": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surfaceKinds": [
+                "enchanted"
+              ],
+              "maxFoundationDepth": 1,
+              "maxFoundationCells": 8841,
+              "maxSurfaceRise": 0
+            },
+            "cases": [
+              {
+                "id": "civ:surface-v1:32050:2:-4",
+                "seed": 32050,
+                "center": [
+                  1943,
+                  10,
+                  -2640
+                ],
+                "attempted": 2314,
+                "flat": 0,
+                "outerDistrict": {
+                  "innerRadiusExcluded": 48,
+                  "outerRadius": 192,
+                  "stride": 8
+                },
+                "biomeScreen": {
+                  "attempted": 8928,
+                  "matchingBiome": 2314,
+                  "firstMatchingPose": {
+                    "originXZ": [
+                      1846,
+                      -2748
+                    ],
+                    "turns": 0
+                  },
+                  "biomeColumnsChecked": 235883
+                },
+                "distinctColumnReads": 4206,
+                "refusals": {
+                  "surface": 1163,
+                  "surface-rise": 1151
+                },
+                "candidate": null
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "command": "--v55-site=39092,-1,1 --qualify-biome-matches",
+      "report": {
+        "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+        "generator": "mythwrought-world-ascension-v55",
+        "offsets": [
+          -48,
+          -40,
+          -32,
+          -24,
+          -16,
+          -8,
+          0,
+          8,
+          16,
+          24,
+          32,
+          40,
+          48
+        ],
+        "coreOffsets": [
+          -16,
+          -15,
+          -14,
+          -13,
+          -12,
+          -11,
+          -10,
+          -9,
+          -8,
+          -7,
+          -6,
+          -5,
+          -4,
+          -3,
+          -2,
+          -1,
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16
+        ],
+        "centersPerOrientation": 1233,
+        "results": [
+          {
+            "canonicalId": "r3:city-wall:desert:medium:3",
+            "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+            "dimensions": [
+              257,
+              18,
+              282
+            ],
+            "contacts": 8467,
+            "criteria": {
+              "sourceVersion": "9bdb3d2f356901fae94fec14fcd397f083c74eb06d1b477c08a185950f7cc55c",
+              "orientations": [
+                0,
+                1,
+                2,
+                3
+              ],
+              "surfaceKinds": [
+                "desert"
+              ],
+              "maxFoundationDepth": 1,
+              "maxFoundationCells": 8467,
+              "maxSurfaceRise": 0
+            },
+            "cases": [
+              {
+                "id": "civ:surface-v1:39092:-1:1",
+                "seed": 39092,
+                "center": [
+                  -410,
+                  7,
+                  1059
+                ],
+                "attempted": 4932,
+                "flat": 0,
+                "biomeScreen": {
+                  "attempted": 4932,
+                  "matchingBiome": 4932,
+                  "firstMatchingPose": {
+                    "originXZ": [
+                      -586,
+                      870
+                    ],
+                    "turns": 0
+                  },
+                  "biomeColumnsChecked": 133121
+                },
+                "distinctColumnReads": 10117,
+                "refusals": {
+                  "surface-rise": 4818,
+                  "surface": 114
+                },
+                "candidate": null
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

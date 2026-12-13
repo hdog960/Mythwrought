@@ -6,6 +6,8 @@ import {GLEAMSTEP_EXPEDITION_GENERATOR} from '../veilreach-expansion/frontier-bo
 import {createGleamstepCrossingWitness} from '../veilreach-expansion/gleamstep-crossing.mjs';
 import {observeGleamstepRavine} from '../veilreach-expansion/gleamstep-ravine.mjs';
 import {observeMountedGleamstepLens} from '../veilreach-expansion/needlewatch-source.mjs';
+import {bellfloatCommission,FRONTIER_DEFENSE_KIND,hasHalflightCommission} from '../veilreach-expansion/frontier-commissions.mjs';
+import {createHalflightDefenseWitness} from './halflight-defense-witness.mjs';
 import {worldKey} from '../voxel.mjs';
 import {openGameplayTransactions} from './gameplay-transactions.mjs';
 import {privateCivilizationActor} from './private-inventory-ports.mjs';
@@ -26,9 +28,11 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   const base=world.base??world,plan=base.celestialFrontierDungeon,archipelago=base.celestialFrontierArchipelago;
   const sourceVersion=base.upperSourceProfile?.sourceVersion,profileId=base.generationProfile?.generator;
   const readings=profileId===GLEAMSTEP_EXPEDITION_GENERATOR;
-  const chain=frontierExpeditionChains.find(row=>readings?row.id==='gleamstep-two-readings':
+  const halflight=hasHalflightCommission(base);
+  const chain=halflight?{id:'frontier-commission-let-bellfloat-settle',quests:[bellfloatCommission]}:
+    frontierExpeditionChains.find(row=>readings?row.id==='gleamstep-two-readings':
     row.profile===sourceVersion&&row.dungeonId===plan?.id&&row.layout===archipelago?.id);
-  if(!chain||!profileId||!sourceVersion||!base.celestialFrontierBotany||!isCurrent())return null;
+  if(!chain||!profileId||!sourceVersion||(!halflight&&!base.celestialFrontierBotany)||!isCurrent())return null;
   const ravine=base.celestialFrontierRavine,lens=base.celestialFrontierLens;
   const naturalResident=(x,y,z)=>{
     const point=[x,y,z],key=worldKey(...point);
@@ -37,6 +41,8 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   };
   const crossing=readings?createGleamstepCrossingWitness(world,naturalResident):null;
   if(readings&&(!crossing||!ravine||!lens))return null;
+  const defense=halflight?createHalflightDefenseWitness(world,naturalResident):null;
+  if(halflight&&!defense)return null;
   let crossingProof=null;
   const definitions=new Map(chain.quests.map(row=>[row.id,row]));
   const scope={worldId:'world:'+base.seed,profileId,generation:'adventure:'+chain.id};
@@ -78,6 +84,10 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
 
   function objectiveEvidence(objective,saved=null) {
     const {kind,sourceRef}=objective;
+    if(kind===FRONTIER_DEFENSE_KIND){
+      const proof=saved?defense?.validate(saved):defense?.read();
+      return proof?.id===sourceRef?proof:null;
+    }
     if(kind===crossingKind){
       const proof=crossing?.expected.find(row=>row.id===sourceRef);
       if(!proof)return null;
@@ -203,6 +213,7 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
       complete:()=>runs[quest]?.status==='ready'?
         commit(quest,completeSource,quest+':complete',questCompletionPlan(definition,runs[quest])):false,
       nextLandmark:()=>{
+        if(halflight)return 'lantern-basin';
         if(readings){
           const required=outstanding()[0]?.sourceRef;
           if(required==='gleamstep-north-to-south')return 'gleamstep-north-updraft';
@@ -233,11 +244,18 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   }
   function resetMovement() {
     crossing?.reset();
+    defense?.reset();
     crossingProof=null;
   }
-  function sampleMovement(before,after,result) {
+  function sampleMovement(before,after,result,dt) {
     const definition=chain.quests.find(row=>runs[row.id]?.status==='active');
     const run=definition&&runs[definition.id];
+    if(defense){
+      if(isCurrent()&&run&&definition.stages[run.stage].some(row=>row.kind===FRONTIER_DEFENSE_KIND))
+        defense.sample(before,after,result,dt);
+      else defense.reset();
+      return;
+    }
     const objectives=run?definition.stages[run.stage].filter(row=>row.kind===crossingKind&&run.counts[row.id]<row.target):[];
     if(!isCurrent()||!objectives.length){resetMovement();return;}
     const proof=crossing.sample(before,after,result);
@@ -247,7 +265,8 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   const chapters=Object.freeze(chain.quests.map(definition=>Object.freeze({definition,owner:chapter(definition)})));
   return Object.freeze({chapters,
     resetMovement,
-    ...(crossing?{sampleMovement}:{}),
+    ...(crossing||defense?{sampleMovement}:{}),
+    ...(defense?{observeDefense:defense.observe}:{}),
     readLore:()=>frontierExpeditionLore.flatMap(book=>{
       const entries=book.entries.filter(row=>runs[row.unlockedBy]?.status==='completed');
       return entries.length?[{name:book.name,entries:entries.map(({title,text})=>({name:title,text}))}]:[];

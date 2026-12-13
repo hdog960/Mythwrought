@@ -136,6 +136,7 @@ import {FRONTIER_ENCOUNTER_SEED,frontierEncounterForGenerator,worldGeneratorForF
 import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
   worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
+import {hasHalflightCommission} from './veilreach-expansion/frontier-commissions.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {WINDFOLD_FRAME_GENERATOR,worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
 import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
@@ -1065,6 +1066,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const options={
       world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
+      ...(hasHalflightCommission(world.base??world)?{
+        onNativeDefense:event=>{if(world===ownerWorld)frontierExpedition?.observeDefense?.(event);}
+      }:{}),
       canonicalRoster:committedMobRoster,
       protectedCitizens:civCitizens,
       sourceRevision,frontierEncounter,persistEncounterActors:!dungeonEncounter&&!frontierEncounter,
@@ -2863,7 +2867,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       frontierArenaMount=mount;
     }
     if(frontierArenaAction)frontierArenaAction.hidden=!frontierArenaOwner?.collectible();
-    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&isFrontierExpeditionGenerator(profile?.generator)){
+    if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&
+       (isFrontierExpeditionGenerator(profile?.generator)||hasHalflightCommission(currentWorld.base??currentWorld))){
       const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
         const owner=await adventure.openFrontierExpedition({...ports,readResources,
@@ -5326,7 +5331,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const result=stepPlayer(world,player,{strafe,forward,jump:jumpQueued},dt,lift);
       if(prior){
         returnAdventure?.sampleMovement(prior,player,result);
-        frontierExpedition?.sampleMovement?.(prior,player,result);
+        frontierExpedition?.sampleMovement?.(prior,player,result,dt);
         frontierRouteOwner?.sampleMovement(prior,player,result,dt);
         frontierScenarioOwner?.sampleMovement?.(prior,player,result,dt);
       }

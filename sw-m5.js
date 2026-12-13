@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-duneclasp-grouped-gates-rc1';
-const ASSET_RELEASE='20261212-duneclasp-grouped-gates-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-halflight-bellfloat-commission-rc1';
+const ASSET_RELEASE='20261212-halflight-bellfloat-commission-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -26,6 +26,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/frontier-dungeon-owner.mjs",
   "./src/age-of-integration/frontier-expedition-adventure.mjs",
   "./src/age-of-integration/frontier-route-owner.mjs",
+  "./src/age-of-integration/halflight-defense-witness.mjs",
   "./src/age-of-integration/frontier-landmark-owner.mjs",
   "./src/age-of-integration/frontier-fauna-observation.mjs",
   "./src/age-of-integration/frontier-timed-scenario.mjs",
@@ -35,6 +36,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-artifice/lr/needlewalk-surveyors-level.mjs",
   "./src/veilreach-expansion/frontier-quests.mjs",
   "./src/veilreach-expansion/frontier-expedition-quests.mjs",
+  "./src/veilreach-expansion/frontier-commissions.mjs",
   "./src/age-of-integration/windcut-survey-adventure.mjs",
   "./src/age-of-integration/frontier-achievement-owner.mjs",
   "./src/veilreach-expansion/frontier-achievements.mjs",

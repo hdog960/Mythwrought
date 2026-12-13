@@ -13,7 +13,8 @@ import {collectPadScale,witnessRetreat} from './frontier-wallrunner-stock.mjs';
 const testPadScale=process.argv.includes('--cloudwell-pad-scale');
 const testRetreat=testPadScale||process.argv.includes('--cloudwell-retreat');
 const cloudwell=testRetreat||process.argv.includes('--cloudwell-wallrunner');
-const bellfloat=process.argv.includes('--halflight-bellfloat');
+const commission=process.argv.includes('--halflight-commission');
+const bellfloat=commission||process.argv.includes('--halflight-bellfloat');
 assert.ok(!(cloudwell&&bellfloat));
 const plan=cloudwell?{seed:FRONTIER_FAUNA_SEED,results:[{
   layout:'cloudwell-ring',generator:worldGeneratorForArchipelagoBotany('cloudwell-ring'),
@@ -36,7 +37,7 @@ const context=await browser.newContext({viewport:{width:932,height:430},hasTouch
 const page=await context.newPage();
 const report={seed,layout,generator,errors:[],groundedTestStaging:true,sightings:[]};
 const wait=(predicate,arg,timeout=45000)=>page.waitForFunction(predicate,arg,{timeout,polling:100});
-const journal=page.locator('dialog.adventure-fixture-dialog');
+const journal=page.locator('dialog.adventure-fixture-dialog:not(.stock-commerce-dialog)');
 const ready=()=>wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected&&
   document.querySelector('#scene')?.dataset.mobWriter==='active',generator);
 
@@ -163,11 +164,41 @@ async function reopen(){
   await ready();
 }
 
-async function observeOriginalBasinDefense() {
+async function walkBasinTrack(track,onStance=()=>{}){
+  for(const [x,feet,z] of track.slice(1)){
+    await page.evaluate(([x,z])=>{
+      const g=window.__mythwroughtTest,p=g.m5ObservedPose();document.activeElement?.blur();
+      g.setOrientation(Math.atan2(x-p.x,z-p.z),0);
+    },[x+.5,z+.5]);
+    await page.keyboard.down('w');
+    try{
+      const result=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
+        const g=window.__mythwroughtTest,deadline=performance.now()+15000;
+        function sample(){
+          const p=g.m5ObservedPose(),dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);
+          const ok=p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.05&&d<.13;
+          if(ok||performance.now()>deadline){
+            document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
+            resolve({ok,p});
+          }else{
+            if(d>.085)g.setOrientation(Math.atan2(dx,dz),0);
+            requestAnimationFrame(sample);
+          }
+        }
+        requestAnimationFrame(sample);
+      }),[x+.5,feet,z+.5]);
+      if(!result.ok)throw Error('Original Lantern Basin route stopped '+JSON.stringify({x,feet,z,result}));
+      await onStance();
+    }finally{await page.keyboard.up('w');}
+  }
+}
+
+
+async function observeOriginalBasinDefense(reviewedRoute, originalActor) {
   report.stage='enter and leave the original Lantern Basin territory';
-  const route=JSON.parse(await readFile(process.env.HALFLIGHT_DEFENSE_PLAN,'utf8'));
+  const route=reviewedRoute??JSON.parse(await readFile(process.env.HALFLIGHT_DEFENSE_PLAN,'utf8'));
   assert.deepEqual([route.seed,route.generator],[seed,generator]);
-  const {actorId}=report.sightings[0].proof;
+  const actorId=originalActor??report.sightings[0].proof.actorId;
   const probe=()=>page.evaluate(actorId=>{
     const game=window.__mythwroughtTest,pose=game.m5ObservedPose();
     const state=game.mobAcceptanceSnapshot(actorId), mob=state.tracked;
@@ -175,36 +206,9 @@ async function observeOriginalBasinDefense() {
       status:document.querySelector('#status')?.textContent};
   },actorId);
   const walked=[];
-  async function walk(track){
-    for(const [x,feet,z] of track.slice(1)){
-      await page.evaluate(([x,z])=>{
-        const g=window.__mythwroughtTest,p=g.m5ObservedPose();document.activeElement?.blur();
-        g.setOrientation(Math.atan2(x-p.x,z-p.z),0);
-      },[x+.5,z+.5]);
-      await page.keyboard.down('w');
-      try{
-        const result=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
-          const g=window.__mythwroughtTest,deadline=performance.now()+15000;
-          function sample(){
-            const p=g.m5ObservedPose(),dx=x-p.x,dz=z-p.z,d=Math.hypot(dx,dz);
-            const ok=p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.05&&d<.13;
-            if(ok||performance.now()>deadline){
-              document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
-              resolve({ok,p});
-            }else{
-              if(d>.085)g.setOrientation(Math.atan2(dx,dz),0);
-              requestAnimationFrame(sample);
-            }
-          }
-          requestAnimationFrame(sample);
-        }),[x+.5,feet,z+.5]);
-        if(!result.ok)throw Error('Original Lantern Basin route stopped '+JSON.stringify({x,feet,z,result}));
-        walked.push(await probe());
-      }finally{await page.keyboard.up('w');}
-    }
-  }
   const before=await probe();
-  await walk(route.track);
+  const sample=async()=>walked.push(await probe());
+  await walkBasinTrack(route.track,sample);
   const hold=[];
   for(let attempt=0;attempt<36;attempt++){
     const state=await probe();
@@ -212,7 +216,8 @@ async function observeOriginalBasinDefense() {
     if(state.health<before.health)break;
     await page.waitForTimeout(250);
   }
-  await walk(route.track.toReversed());
+  await walkBasinTrack(route.track.toReversed(),sample);
+  if(reviewedRoute)await walkBasinTrack(route.commission.boundary.track.toReversed(),sample);
   const returned=await probe();
   const samples=[...walked,...hold];
   report.territorial={before,inner:hold[0],lastInner:hold.at(-1),returned,walked,hold,
@@ -222,6 +227,63 @@ async function observeOriginalBasinDefense() {
   console.log(JSON.stringify({defend:report.territorial.approachedDefensively,playerHit:report.territorial.playerHit,
     closestActor:report.territorial.closestActor,heldModes:[...new Set(hold.map(p=>p.actor?.mode))],
     heldVisual:[...new Set(hold.map(p=>p.actor?.visual))],returnedHealth:returned.health}));
+}
+
+async function verifyOriginalBellfloatCommission(){
+  const route=JSON.parse(await readFile(process.env.HALFLIGHT_DEFENSE_PLAN,'utf8'));
+  assert.deepEqual([route.seed,route.generator],[seed,generator]);
+  const plan=route.commission;
+  assert.ok(plan.outerDistance>route.territory);
+  const generation='adventure:frontier-commission-let-bellfloat-settle';
+  const definition='discovery:quest:frontier-commission-let-bellfloat-settle';
+  const [visitClaim,defenseClaim]=[1,2].map(stage=>'discovery:objective:commission-let-bellfloat-settle-'+stage+'-1');
+  const name='Let the Bellfloat Settle',id=habitat.observed[0].id;
+  const entry=page.getByRole('button',{name:'Adventure Journal',exact:true});
+  const button=(action)=>journal.getByRole('button',{name:action,exact:true});
+  const openJournal=async()=>{await entry.tap();await journal.waitFor({state:'visible'});};
+  const closeJournal=()=>button('Close').tap();
+  report.stage='accept the original Halflight commission on its natural Basin approach';
+  await place([plan.visit[0]+.5,plan.visit[1],plan.visit[2]+.5]);
+  assert.equal(await page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id).length,id),0);
+  await openJournal();
+  await button('Begin '+name).tap();
+  await waitReceipt(generation,definition);
+  await closeJournal();
+  const visited=await waitReceipt(generation,visitClaim);
+  assert.deepEqual(JSON.parse(visited.outcome),{quest:definition,proof:plan.observe});
+  await walkBasinTrack(plan.approach.track);
+  assert.equal(JSON.parse(await records(generation)).receipts.length,2);
+  await setSky('skySetNight');
+  const actor=await wait(id=>window.__mythwroughtTest.frontierWildlife(id).find(row=>row.health>0),id).then(handle=>handle.jsonValue());
+  await walkBasinTrack(plan.boundary.track);
+  await observeOriginalBasinDefense(route,actor.id);
+  report.stage='settle the original Halflight commission after the grounded exit';
+  const witness=await waitReceipt(generation,defenseClaim);
+  const {quest,proof}=JSON.parse(witness.outcome);
+  assert.equal(quest,definition);
+  assert.equal(proof.id,id);
+  assert.deepEqual(proof.perch,route.perch);
+  assert.equal(proof.challenge.actorId,actor.id);
+  assert.ok(['prepare-attack','strike'].includes(proof.challenge.cue));
+  assert.ok(Math.hypot(...proof.exit.map((value,axis)=>value-route.perch[axis]))>route.territory);
+  assert.equal(witness.revision,3);
+  await openJournal();
+  await button('Complete '+name).tap();
+  await waitReceipt(generation,definition+':complete');
+  await button('Complete '+name).waitFor({state:'hidden'});
+  await closeJournal();
+  const bytes=await records(generation);
+  const {state,receipts}=JSON.parse(bytes);
+  assert.deepEqual(receipts.map(({claim})=>claim),[definition,visitClaim,defenseClaim,definition+':complete']);
+  assert.equal(JSON.parse(state)[definition].status,'completed');
+  await reopen();
+  assert.equal(await records(generation),bytes);
+  report.commission={definition,visit:visited,defense:witness,receipts,exactOfflineRecovery:true,liveSightingRequired:false};
+  await openJournal();
+  await journal.getByText(name,{exact:true}).waitFor({state:'visible'});
+  assert.equal(await button('Complete '+name).count(),0);
+  await closeJournal();
+  report.commission.coldJournalCompleted=true;
 }
 
 page.on('pageerror',error=>report.errors.push(error.message));
@@ -246,13 +308,14 @@ try{
   await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(JSON.parse(await records(frontierFaunaGeneration)).revision,0);
-  if(bellfloat){
+  if(commission)await verifyOriginalBellfloatCommission();
+  if(bellfloat&&!commission){
     const {id,stance}=habitat.observed[0];
     await place(stance);
     assert.equal(await page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id).length,id),0);
     await setSky('skySetNight');
   }
-  for(const [index,source] of habitat.observed.entries()){
+  for(const [index,source] of (commission?[]:habitat.observed).entries()){
     report.stage=source.id;
     const sight=await lookForAnimal(source);
     report.sightings.push(sight);
@@ -263,7 +326,7 @@ try{
       assert.equal(await records(frontierFaunaGeneration),bytes);
     }
   }
-  if(bellfloat&&process.env.HALFLIGHT_DEFENSE_PLAN){
+  if(bellfloat&&!commission&&process.env.HALFLIGHT_DEFENSE_PLAN){
     await observeOriginalBasinDefense();
     const {before,returned,hold}=report.territorial;
     assert.equal(before.health-returned.health,2);
@@ -271,7 +334,9 @@ try{
     assert.ok(hold.some(row=>row.actor?.visual==='prepare-attack'));
   }
   let scale=null;
-  if(award){
+  if(commission){
+    assert.equal(report.commission.coldJournalCompleted,true);
+  }else if(award){
     const badge=await waitReceipt(achievements,award.id);
     assert.equal(JSON.parse(badge.outcome).fauna.length,2);
   }else{
@@ -290,15 +355,15 @@ try{
   }
   const generations=[frontierFaunaGeneration,achievements],snapshots=await Promise.all(generations.map(records));
   if(cloudwell||bellfloat){
-    assert.equal(JSON.parse(snapshots[0]).receipts.length,1);
+    assert.equal(JSON.parse(snapshots[0]).receipts.length,commission?0:1);
     assert.deepEqual(JSON.parse(snapshots[1])?.receipts??[],[]);
   }
-  await reopen();
+  if(!commission)await reopen();
   if(award){
     await page.getByRole('button',{name:'Adventure Journal',exact:true}).tap();
     await journal.getByRole('heading',{name:award.name,exact:true}).waitFor();
   }
-  assert.deepEqual(await Promise.all(generations.map(records)),snapshots);
+  if(!commission)assert.deepEqual(await Promise.all(generations.map(records)),snapshots);
   if(scale){
     assert.equal(await records(scale.generation),scale.raw);
     report.padScale.exactOfflineRecovery=true;
@@ -306,7 +371,8 @@ try{
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',pass:true,badge:award?.id??null,exactOfflineRecovery:true,priorSavePreserved:true});
-  console.log('Recovered',award?.name??(bellfloat?'the original Astral Bellfloat sighting':'the Cloudwell Wallrunner sighting'),
+  console.log('Recovered',commission?'the original Bellfloat commission':award?.name??
+    (bellfloat?'the original Astral Bellfloat sighting':'the Cloudwell Wallrunner sighting'),
     'and exact sighting records offline');
 }catch(error){
   report.failure=error.message;

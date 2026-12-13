@@ -54,7 +54,7 @@ function routeProof(row){
   return kind===islandKind?{source,kind,point}:{source,kind,from,to};
 }
 
-function naturalFooting(world,base,player,resident,allowDescent=false){
+export function naturalFooting(world,base,player,resident,allowDescent=false){
   if(!player.onGround&&!allowDescent)return false;
   // A descent can pass above the next tread before landing. Verify the
   // unchanged terrain under the full collision footprint.
