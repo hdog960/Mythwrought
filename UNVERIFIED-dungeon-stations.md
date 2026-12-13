@@ -42,3 +42,16 @@ The full installed retry can add `--defend-original-e7` to the original station 
 The first installed e7 defensive run hit the original Sentinel ten times and committed `fd:defeat` at revision 9. It solved both stations and retained the locked-door refusal, then respawned before the e24 reveal approach. Native trace instrumentation places the original first successful stock strike at `[847.0395833532459,−146,99.5]`, with its target 2.4604 blocks away. The installed retry now holds at the earlier original grounded waypoint `[847,−146,99]` and sends ten separate touchscreen taps to the actual Mine button without waiting for the button to become stable between strikes. The runner keeps each observed actor response, the player's health and the exact defeat receipt. This earlier position and direct input still require installed verification. The previous installed result and normal cold-at-secret run remain separate.
 
 Add `--dial-first` together with `--defend-original-e7` to test an independent Survival order. The player solves the dial puzzle, checks the locked and revealed e24 passage, visits the original secret and walks back to the hub before visiting the original switch puzzle. The current native staged run reached the secret at 69 health and finished the switch return at 41. It preserved the original terrain and authenticated the same single Sentinel in its native combat scope. Raw native report SHA-256 is `b79f40d57b754d9d0ac2df91dccc18399a682ba1fa511073929638127638b781`. The prior installed earlier-touch route committed its original Sentinel defeat and solved both stations, then respawned before e24. The installed alternate order still needs all 19 authentic chronological receipts, exact gate bytes and exact cold recovery.
+
+The exact installed dial-first attempt committed the original Sentinel at revision 5 and had 73 health after the fight. It opened e24 at revision 14, entered `r0.19` at revision 15, returned to the hub through all four original passages, then reached the paired-switch chamber and committed its first switch at revision 18. It read all eight original clues. The next fight returned Survival to spawn on the second switch approach. The exact raw attempt SHA-256 is `97d7282d5d70325b7d27c79987ac4114728f45663af263644a1fb2d87fd51b91`.
+
+The pending retry keeps the same original coordinates, lock refusal, defender and nineteen receipts. It reads the clues for active stations at the same grounded visit as their stock actions. The remaining clues still have dedicated approaches, and the runner checks all eight clue labels. This removes five repeated station round trips. Use a fresh report on the exact v921 preview.
+
+```sh
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4175/ \
+  ALPHA_WA_DUNGEON_PUZZLE=docs/developer-checkpoints/evidence/2026-12-12/v921-business-underworld-secret-e24-native.json \
+  ALPHA_WA_ADVENTURE_REPORT=/tmp/mythwrought-v921-e24-dial-first-direct-installed.json \
+  node tests/world-ascension-ordinary-adventure-browser.mjs --defend-original-e7 --dial-first --read-stations-in-action-order
+```

@@ -478,12 +478,15 @@ async function solveOriginalStations(plan){
   const coldAtSecret=process.argv.includes('--cold-at-original-secret');
   const defendReturn=process.argv.includes('--defend-original-e7');
   const dialFirst=process.argv.includes('--dial-first');
+  const readDuringActions=process.argv.includes('--read-stations-in-action-order');
   if(defendReturn)assert.ok(!coldAtSecret&&plan.stations.at(-1)?.concealed?.id==='e24');
   if(dialFirst)assert.ok(defendReturn&&plan.stations.length===2);
+  if(readDuringActions)assert.ok(dialFirst,'Read and use the original stations in the dial-first replay');
   const stations=dialFirst?plan.stations.toReversed():plan.stations;
   if(coldAtSecret)assert.ok(plan.stations.at(-1)?.concealed,'The last original case must contain the concealed passage');
   const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
-  const cases=report.stations={hub,puzzles:[],...(dialFirst?{dialFirst:true}:{})};
+  const cases=report.stations={hub,puzzles:[],...(dialFirst?{dialFirst:true}:{}),
+    ...(readDuringActions?{readDuringActions:true}:{})};
   const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
   const openDoor=page.getByRole('button',{name:'Open concealed stone door',exact:true});
   const gateBlocks=cells=>page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
@@ -553,13 +556,19 @@ async function solveOriginalStations(plan){
       latest=observed;
       seen.add(to);
     }
-    for(const {station,route,clue} of visits){
+    const readClue=async({station,clue})=>{
       report.stage='read the original '+spec.kind+' clue '+station.id;
-      await walkGroundedCourse(route);
       const label=clue.title+' · '+clue.clue;
       await use.waitFor({state:'visible'});
       await page.getByText(label,{exact:true}).waitFor({state:'visible'});
       result.clues.push({station:station.id,label});
+    };
+    for(const [index,visit] of visits.entries()){
+      if(readDuringActions&&sequence.includes(index))continue;
+      const {station,route}=visit;
+      report.stage='approach the original '+spec.kind+' clue '+station.id;
+      await walkGroundedCourse(route);
+      await readClue(visit);
       await walkGroundedCourse(route.toReversed());
     }
     await use.waitFor({state:'hidden'});
@@ -577,13 +586,18 @@ async function solveOriginalStations(plan){
     }
     let atStation;
     for(const [step,index] of sequence.entries()){
-      const {station,route}=visits[index];
-      report.stage='use the original '+spec.kind+' station '+station.id;
+      const visit=visits[index], {station,route}=visit;
       if(atStation!==index){
+        report.stage='approach the original '+spec.kind+' station '+station.id;
         if(atStation!==undefined)await walkGroundedCourse(visits[atStation].route.toReversed());
         await walkGroundedCourse(route);
         atStation=index;
+        if(readDuringActions&&!result.clues.some(row=>row.station===station.id)){
+          await readClue(visit);
+          assert.equal(await read(dungeonGeneration),latest.bytes);
+        }
       }
+      report.stage='use the original '+spec.kind+' station '+station.id;
       await use.tap();
       const native=receipts[step];
       const next=await current(record=>record.receipts.at(-1)?.request.attemptId===native.request.attemptId);
@@ -597,6 +611,7 @@ async function solveOriginalStations(plan){
       result.receipts.push(receipt);
       latest=next;
     }
+    assert.equal(result.clues.length,visits.length);
     await use.waitFor({state:'hidden'});
     assert.deepEqual(JSON.parse(latest.record.state).puzzleProgress.find(row=>row.id===spec.id),progress[0]);
     await walkGroundedCourse(visits[atStation].route.toReversed());
