@@ -228,6 +228,11 @@ async function walkOriginalFirstHatch(){
   const {key,prelude,stair,lower}=plan;
   const originalGateBlocks=(cells=key.gateCells)=>page.evaluate(points=>
     points.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
+  const openedGateBlocks=async (cells,closed)=>{
+    await wait(({cells,closed})=>cells.every((cell,index)=>window.__mythwroughtTest.block(...cell)!==closed[index]),
+      {cells,closed},30000);
+    return originalGateBlocks(cells);
+  };
   async function expectRecord(count){
     const deadline=Date.now()+30000;
     while(Date.now()<deadline){
@@ -289,9 +294,8 @@ async function walkOriginalFirstHatch(){
   assert.equal(hatch.kind,'dungeon-stair-hatch-opened');
   assert.equal(hatch.receipt.keyReceiptId,report.dungeonQuest.pickup.receipt.receiptId);
   assert.equal(hatch.receipt.settledRevision,plan.dungeon.graph);
-  const opened=await originalGateBlocks();
-  assert.ok(opened.every((block,index)=>block!==plan.closed[index]));
   report.dungeonQuest.hatch=hatch;
+  const opened=await openedGateBlocks(key.gateCells,plan.closed);
   report.stage='walk down the original first stair into '+lower;
   report.dungeonQuest.stair=await walkGroundedCourse(stair.route,{boundedLegs:true});
   current=await expectRecord(++revision);
@@ -343,8 +347,8 @@ async function walkOriginalFirstHatch(){
     assert.equal(outcome.kind,'dungeon-stair-hatch-opened');
     assert.equal(outcome.receipt.keyReceiptId,hatchReport.pickup.receipt.receiptId);
     assert.equal(outcome.receipt.settledRevision,plan.dungeon.graph);
-    const nextOpened=await originalGateBlocks(nextKey.gateCells);
-    assert.ok(nextOpened.every((block,index)=>block!==next.closed[index]));
+    hatchReport.hatch=outcome;
+    const nextOpened=await openedGateBlocks(nextKey.gateCells,next.closed);
     report.stage='walk into the original '+ordinal+' lower-floor landing';
     const nextStair=await walkGroundedCourse(next.stair.route,{boundedLegs:true});
     current=await expectRecord(++revision);
@@ -356,7 +360,7 @@ async function walkOriginalFirstHatch(){
     assert.deepEqual([arrived.fromRoom,arrived.edgeId],[nextKey.upperRoom,nextKey.gateId]);
     assert.equal(revision-predecessor.revision,receiptCount);
     seen.add(next.lower);
-    Object.assign(hatchReport,{hatch:outcome,opened:nextOpened,landing:arrived,stair:nextStair,
+    Object.assign(hatchReport,{opened:nextOpened,landing:arrived,stair:nextStair,
       originalReceiptsPreserved:true,receipts:current.receipts.slice(predecessor.revision),revision});
     if(next===second&&(third||crushing)){
       const previous=JSON.parse(await readFile(new URL(

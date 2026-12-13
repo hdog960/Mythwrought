@@ -23,6 +23,8 @@ VEILREACH_ORIGIN=http://127.0.0.1:4173/ \
 
 The installed check must verify actual Survival movement, warnings, rendered active geometry, one hit, exact cold journal receipts, the old terrain save and both open hatches. The witness starts with a stage at the lowest landing. Health across a cold reopen and physical iPhone acceptance remain separate.
 
+The first Business installed r1.8 replay hit the original e54 hatch assertion after its committed receipt. The discovery owner refreshes terrain projection after the IndexedDB write, so the revised harness waits for all nine original cells to open before the stock stair walk. It keeps the later cold readback of those exact cells. The first report is attached with raw SHA-256 `06b9112324d3a410cb5ac15151b50d4a24e7c103834f8334527785bed5485493`. The retry uses the same runtime with a fresh browser profile and report path. [First installed attempt](docs/developer-checkpoints/evidence/2026-12-12/v921-business-underworld-crushing-first-attempt.json.gz)
+
 ## Third stair hatch
 
 This snapshot also prepares a separate continuation from `r2.0`. The native `--third-hatch` audit matched the full v918 predecessor fixture and verified the five original corridor legs, key `k2` in `r2.10`, gate `e106` and the 28-position stair into `r3.0`. Projection with only `e54` and `e80` refused passage. Native movement passed both directions, the source save stayed exact, and the temporary gate projection was closed again. The raw report SHA-256 is `8dafeb8418ca094abb0c58ba92e9974fa91b0f0e1f0686e7f8b81b579b67e39e`.
