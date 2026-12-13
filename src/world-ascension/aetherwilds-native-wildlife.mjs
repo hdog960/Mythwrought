@@ -3,6 +3,7 @@ import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WI
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR, WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR, WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
@@ -132,6 +133,12 @@ const surveyedElderwoodAnimals = [...surveyedPrismaticAnimals,
   surveyedAnimal(lantern.id, 'fox', [733.5, 32, 1475.5], nativeIntent),
   surveyedAnimal('aw:root-tortoise', 'rabbit', [746.5, 29, 1461.5], batch2Intent),
 ];
+const surveyedPrismAndMireAnimals = [...surveyedElderwoodAnimals,
+  surveyedAnimal('aw:glass-grazer', 'sheep', [-80.5, 47, 1123.5], batch2Intent),
+  surveyedAnimal('aw:mirror-finch', 'cloudfinch', [-72.5, 44, 1107.5], batch4Intent, [1, 2]),
+  surveyedAnimal('aw:veil-moth', 'cloudfinch', [-873.5, 32, 1057.5], batch2Intent, [1, 2]),
+  surveyedAnimal('aw:bog-sentinel', 'thornwraith', [-896.5, 22, 1066.5], batch2Intent),
+];
 const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR, surveyedVerdantAnimals],
   [WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR, surveyedFungalAnimals],
@@ -141,12 +148,8 @@ const surveyedRegionalAnimals = new Map([
   [WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR, surveyedTrialWildlife],
   [WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR, surveyedPrismaticAnimals],
   [WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR, surveyedElderwoodAnimals],
-  [WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR, [...surveyedElderwoodAnimals,
-    surveyedAnimal('aw:glass-grazer', 'sheep', [-80.5, 47, 1123.5], batch2Intent),
-    surveyedAnimal('aw:mirror-finch', 'cloudfinch', [-72.5, 44, 1107.5], batch4Intent, [1, 2]),
-    surveyedAnimal('aw:veil-moth', 'cloudfinch', [-873.5, 32, 1057.5], batch2Intent, [1, 2]),
-    surveyedAnimal('aw:bog-sentinel', 'thornwraith', [-896.5, 22, 1066.5], batch2Intent),
-  ]],
+  [WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR, surveyedPrismAndMireAnimals],
+  [WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR, surveyedPrismAndMireAnimals],
 ]);
 
 let seed19Actors;

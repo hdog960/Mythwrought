@@ -1,12 +1,16 @@
 import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
 import {VoxelWorld,BLOCK,terrainHeight,meshChunk,chunkCoord} from '../../src/voxel.mjs';
 import {Pack2LiveWorld} from '../../src/pack2-world.mjs';
 import {saveWorldSafe,saveFingerprint,SAVE_BACKUP_SUFFIX,SAVE_JOURNAL_SUFFIX} from '../../src/persistence.mjs';
 import {WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,WORLD_ASCENSION_FULL_UNDERWORLD_GENERATOR,
   WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR}
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR}
   from '../../src/environment-ground.mjs';
+import {aetherwildsMiningFamily} from '../../src/world-ascension/aetherwilds-local-harvest.mjs';
+import {validAetherwildsWildlife} from '../../src/world-ascension/aetherwilds-native-wildlife.mjs';
 import {mountClosedV41Entrance} from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import {createForgottenDepthsLiveEncounter} from '../../src/age-of-integration/forgotten-depths-live-encounter.mjs';
 import {createForgottenDepthsAmbushDoors} from '../../src/age-of-integration/forgotten-depths-ambush-doors.mjs';
@@ -140,6 +144,48 @@ test('ordinary surveyed Frontier admission keeps the rotated lower route when na
   const scope=mountainV8Storage(storage);
   assert.equal(readFourRegionProfile(scope,seed).profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
   assert.deepEqual(JSON.parse(scope.getItem(worldSlotKey(seed))),{schema:1,seed,edits:[]});
+});
+
+test('original surveyed Frontier and Aetherwilds share a new profile with exact source sites',async()=>{
+  const seed=-757,generator=WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR;
+  const originalAetherwilds=WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
+  const aetherwilds=new FourRegionWorld(seed,fourRegionProfile(seed,originalAetherwilds));
+  const frontier=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR));
+  const storage=new LocalStorage();
+  const historical=new VoxelWorld(179);
+  historical.set(451,9,449,BLOCK.STONE);
+  assert.equal(saveWorldSafe(storage,historical,{select:false}).ok,true);
+  const historicalBytes=storage.getItem(worldSlotKey(179));
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const {base:combined}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,storage,factory,generator});
+  assert.ok(frontier.celestialFrontierGate&&frontier.celestialFrontierRavine&&aetherwilds.aetherwildsGatewaySite);
+  assert.deepEqual(combined.celestialFrontierGate,frontier.celestialFrontierGate);
+  assert.deepEqual(combined.celestialFrontierRavine,frontier.celestialFrontierRavine);
+  assert.deepEqual(combined.aetherwildsGatewaySite,aetherwilds.aetherwildsGatewaySite);
+  assert.deepEqual(combined.generatedDungeonSite,aetherwilds.generatedDungeonSite);
+  assert.deepEqual(combined.lowestUnderworldLanding,aetherwilds.lowestUnderworldLanding);
+  assert.deepEqual([...combined.generatedUnderworldCutKeys()],[...aetherwilds.generatedUnderworldCutKeys()]);
+  const {origin:{x,y,z}}=aetherwilds.aetherwildsGatewaySite;
+  for(let dx=-9;dx<=9;dx++)for(let dy=-3;dy<=9;dy++)for(let dz=-9;dz<=9;dz++)
+    assert.equal(combined.get(x+dx,y+dy,z+dz),aetherwilds.get(x+dx,y+dy,z+dz));
+  for(const cell of [[776,41,1513],[83,37,727],[1249,-54,1061],[-282,-56,31],[-794,-55,544]]){
+    const family=aetherwildsMiningFamily(seed,cell,originalAetherwilds);
+    assert.ok(family);
+    assert.equal(aetherwildsMiningFamily(seed,cell,generator),family);
+  }
+  const record=new URL('../../docs/developer-checkpoints/evidence/2026-12-12/v743-prismatic-dreadmire-stock.json',import.meta.url);
+  const {savedWildlife}=JSON.parse(await readFile(record,'utf8'));
+  assert.ok(validAetherwildsWildlife(savedWildlife,seed,originalAetherwilds));
+  assert.ok(validAetherwildsWildlife(savedWildlife,seed,generator));
+  const scope=mountainV8Storage(storage),profile=readFourRegionProfile(scope,seed).profile;
+  assert.equal(profile.generator,generator);
+  const reopened=restoreFourRegionWorld(combined.save(),profile);
+  assert.deepEqual(reopened.celestialFrontierGate,frontier.celestialFrontierGate);
+  assert.deepEqual(reopened.celestialFrontierRavine,frontier.celestialFrontierRavine);
+  assert.deepEqual(reopened.aetherwildsGatewaySite,aetherwilds.aetherwildsGatewaySite);
+  assert.deepEqual(reopened.save(),aetherwilds.save());
+  assert.deepEqual(new Pack2LiveWorld(reopened).pack2Snapshot(),new Pack2LiveWorld(aetherwilds).pack2Snapshot());
+  assert.equal(storage.getItem(worldSlotKey(179)),historicalBytes);
 });
 
 test('V8 admission distinguishes opposite signed seeds in original storage namespaces',async()=>{
