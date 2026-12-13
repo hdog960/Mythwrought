@@ -4,20 +4,25 @@ import { createRequire } from 'node:module';
 import { readFile, writeFile } from 'node:fs/promises';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { mobSaveKey } from '../src/mobs/live-game.mjs';
+import { pack2StorageKey } from '../src/pack2-world.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
 const fixturePath = process.env.ALPHA_LIVESTOCK_PASTURE;
 const output = process.env.ALPHA_LIVESTOCK_PASTURE_REPORT;
 assert.ok(fixturePath && output, 'Set ALPHA_LIVESTOCK_PASTURE and ALPHA_LIVESTOCK_PASTURE_REPORT');
-const { seed, generator, spawn, natural, walked, pass, exactTerrainAndPack2 } = JSON.parse(await readFile(fixturePath, 'utf8'));
+const followAndStay = process.argv.includes('--follow-and-stay');
+const { seed, generator, spawn, natural, walked, follow, stay, pass, exactTerrainAndPack2 } = JSON.parse(await readFile(fixturePath, 'utf8'));
 assert.ok(pass && exactTerrainAndPack2 && natural.homeChunk && walked.length);
 const start = [Math.floor(spawn.x),spawn.feet,Math.floor(spawn.z)];
-const route = [start,...walked.map(row=>row.point)];
+if(followAndStay)assert.ok(follow?.approachStops>0 && follow.route.length>1 && stay?.route.length>1);
+const route = [start,...walked.slice(0,followAndStay?follow.approachStops:walked.length).map(row=>row.point)];
+if(followAndStay)assert.deepEqual(route.at(-1),follow.route[0]);
 const routeSha256 = createHash('sha256').update(JSON.stringify(route)).digest('hex');
 const historicalKey = worldSlotKey(179);
 const historicalSave = JSON.stringify({ schema:1, seed:179, edits:[[42,64,-42,3]] });
 const terrainKey = V8_STORAGE_PREFIX + worldSlotKey(seed);
 const rosterKey = V8_STORAGE_PREFIX + mobSaveKey(seed);
+const pack2Key = V8_STORAGE_PREFIX + pack2StorageKey(seed);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath:process.env.CHROMIUM_EXECUTABLE_PATH, args:[
   '--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
@@ -95,6 +100,57 @@ async function aimedNaturalCow() {
   },natural,35000)).jsonValue();
 }
 
+async function followNaturalCow(id) {
+  async function nearby(aim=false){
+    return (await wait(({id,natural,aim})=>{
+      const game=window.__mythwroughtTest;
+      const {tracked}=game.mobAcceptanceSnapshot(id);
+      const player=game.m5ObservedPose();
+      if(!tracked?.grounded||tracked.juvenile||tracked.homeChunk!==natural.homeChunk||
+        !tracked.origin?.every((value,axis)=>value===natural.origin[axis]))return null;
+      const [x,feet,z]=tracked.position;
+      const range=Math.hypot(x-player.x,feet-player.feet,z-player.z);
+      if(range>1.95||!player.onGround||player.creative||!game.flightInfo().resident)return null;
+      if(aim)game.aimAtStagedPoint(x,feet+tracked.species.body.height*.55,z);
+      return {actor:tracked.position,player,range};
+    },{id,natural,aim},24000)).jsonValue();
+  }
+  const actor=()=>page.evaluate(id=>window.__mythwroughtTest.mobAcceptanceSnapshot(id).tracked,id);
+  const distance=(a,b)=>Math.hypot(...a.map((value,axis)=>value-b[axis]));
+  report.stage='guide the original cow along the supported pasture with stock Follow';
+  const initial=(await actor()).position;
+  await page.locator('#mobFollow').tap();
+  assert.equal(await page.locator('#mobInfo').textContent(),'Cow ordered to follow');
+  await page.locator('#closeHelp').tap();
+  report.follow={initial,steps:[]};
+  for(const point of follow.route.slice(1)){
+    await walk(point);
+    report.follow.steps.push({point,...await nearby()});
+  }
+  const followed=await nearby(true);
+  report.follow.finished=followed;
+  assert.ok(distance(initial,followed.actor)>4.4,JSON.stringify(report.follow));
+  report.stage='check stock Stay while Survival walks away and returns';
+  await page.locator('#menu').tap();
+  if(!await page.locator('#advancedMenu').evaluate(details=>details.open))await page.locator('#advancedMenu summary').tap();
+  await page.locator('#mobStay').tap();
+  assert.equal(await page.locator('#mobInfo').textContent(),'Cow ordered to stay');
+  const saved=await readRoster();
+  assert.ok(saved.stayingTames.includes(id));
+  const stationed=saved.engine.entities.find(row=>row.id===id).position;
+  await page.locator('#closeHelp').tap();
+  for(const point of stay.route.slice(1))await walk(point);
+  const away=await pose();
+  const held=await actor();
+  assert.ok(held?.grounded&&distance(stationed,held.position)<.15);
+  assert.ok(distance([away.x,away.feet,away.z],stationed)>3.25);
+  for(const point of stay.route.toReversed().slice(1))await walk(point);
+  const back=await nearby();
+  assert.ok(distance(stationed,back.actor)<.15);
+  report.stay={stationed,away,originalActor:held.position,back};
+  await page.locator('#menu').tap();
+}
+
 try {
   await page.addInitScript(({selection,historicalKey,historicalSave,rosterKey}) => {
     window.pastureInitialRoster=localStorage.getItem(rosterKey);
@@ -118,6 +174,7 @@ try {
   assert.equal(report.build,'20261213-underworld-new-world-rc1');
   if(await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   const terrain=await read(terrainKey);
+  const pack2=followAndStay?await read(pack2Key):undefined;
   assert.ok(terrain);
   assert.equal(await read(historicalKey),historicalSave);
   await position(start);
@@ -142,6 +199,7 @@ try {
   if(!await page.locator('#advancedMenu').evaluate(details=>details.open))await page.locator('#advancedMenu summary').tap();
   await page.getByRole('button',{name:'GRAZE OWNED ANIMAL',exact:true}).tap();
   assert.match(await page.locator('#mobInfo').textContent(),/Cow grazed on natural pasture/);
+  if(followAndStay)await followNaturalCow(target.id);
   const exact=await read(rosterKey);
   const after=await readRoster();
   report.care=after.livestockCare.find(([id])=>id===target.id);
@@ -155,6 +213,12 @@ try {
   const recovered=await readRoster();
   assert.deepEqual(recovered.livestockCare.find(([id])=>id===target.id),report.care);
   assert.ok(recovered.tamed.some(([id,owner])=>id===target.id&&owner==='player'));
+  if(followAndStay){
+    assert.ok(recovered.stayingTames.includes(target.id));
+    assert.deepEqual(recovered.engine.entities.find(row=>row.id===target.id),after.engine.entities.find(row=>row.id===target.id));
+    assert.equal(await read(pack2Key),pack2);
+    report.exactColdStay=true;
+  }
   assert.equal(await read(terrainKey),terrain);
   assert.equal(await read(historicalKey),historicalSave);
   assert.equal(await page.evaluate(()=>navigator.onLine),false);

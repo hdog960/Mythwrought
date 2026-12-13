@@ -3,6 +3,7 @@ import { writeFile } from 'node:fs/promises';
 import { FourRegionWorld,fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { createLiveMobSession,mobSaveKey } from '../../src/mobs/live-game.mjs';
+import { findRoute } from '../../src/mobs/navigation.mjs';
 import { createMobSourceRevision } from '../../src/mobs/source-edit-epoch.mjs';
 import { newPlayer,stepPlayer } from '../../src/physics.mjs';
 import { BLOCK,chunkCoord,collides,terrainHeight,raycast } from '../../src/voxel.mjs';
@@ -11,7 +12,9 @@ import { planEnvironmentalScenery } from '../../src/nonblock/staged-habitats.mjs
 import { observeLivestockCareSource } from '../../src/civilization/livestock-care-source.mjs';
 import { resolveV6SkyBiome } from '../../src/sky-v6-adapter.mjs';
 
-const [output]=process.argv.slice(2);
+const [output,mode]=process.argv.slice(2);
+assert.ok(!mode||mode==='--follow-and-stay');
+const followAndStay=mode==='--follow-and-stay';
 assert.ok(output,'Pass a fresh natural livestock pasture report path');
 const seed=30248,generator='mythwrought-world-ascension-v48';
 const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
@@ -51,7 +54,9 @@ function open(){
     playerAt:()=>pose(player),playerGrounded:()=>player.onGround});
 }
 let game=open(),frames=0;
-const report={seed,generator,scope:'Native daylight ordinary spawn, stock player movement with original scenery and existing creature and care owners',spawn,walked:[]};
+let followWitness;
+const report={seed,generator,scope:followAndStay?'Native ordinary spawn, natural cow pasture and stock Follow and Stay with exact roster reopen':
+  'Native daylight ordinary spawn, stock player movement with original scenery and existing creature and care owners',spawn,walked:[]};
 const dist=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 const usable=([x,feet,z])=>{
   selectScenery(x+.5,feet,z+.5);
@@ -60,7 +65,7 @@ const usable=([x,feet,z])=>{
 const at=()=>[Math.floor(player.x),Math.round(player.feet),Math.floor(player.z)];
 const coord=([x,feet,z])=>[x+.5,feet,z+.5];
 const key=p=>p.join(',');
-function reach(start,goal){
+function reach(start,goal,extra=()=>true){
   const rows=[{cell:start,prior:null}],visited=new Set([key(start)]);
   for(let i=0;i<rows.length;i++){
     const row=rows[i],[x,feet,z]=row.cell;
@@ -71,7 +76,7 @@ function reach(start,goal){
     }
     for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1]])for(const dy of [0,1,-1]){
       const p=[x+dx,feet+dy,z+dz],id=key(p);
-      if(visited.has(id)||Math.hypot(p[0]-start[0],p[2]-start[2])>26||p[1]<2||p[1]>12||!usable(p))continue;
+      if(visited.has(id)||Math.hypot(p[0]-start[0],p[2]-start[2])>26||p[1]<2||p[1]>12||!usable(p)||!extra(p,row.cell))continue;
       visited.add(id);
       rows.push({cell:p,prior:row});
     }
@@ -90,6 +95,14 @@ function march(path){
       stepPlayer(world,player,{forward:range>.085?1:0,strafe:0,jump:false},1/60);
       game.advance(1/60,regions());
       frames++;
+      if(followWitness){
+        const actor=game.engine.get(followWitness.id);
+        assert.ok(actor&&game.query.residentAt(actor.position));
+        const position=[...actor.position];
+        followWitness.maximumFrameDistance=Math.max(followWitness.maximumFrameDistance,dist(followWitness.last,position));
+        followWitness.last=position;
+        followWitness.samples++;
+      }
     }
     assert.ok(arrived,JSON.stringify({point,player}));
     report.walked.push({point,actual:pose(player)});
@@ -132,6 +145,59 @@ try {
   const {eye,direction}=sight(cow);
   assert.equal(game.aimedMob(eye,direction)?.id,id);
   assert.equal(game.careForAnimal(eye,direction,'graze'),'Cow grazed on natural pasture');
+  if(followAndStay){
+    const originalCare=JSON.parse(JSON.parse(storage.getItem(keyValue)).payload).livestockCare.find(([actor])=>actor===id);
+    assert.deepEqual(originalCare,[id,120000,0]);
+    const command=mode=>{
+      const {eye,direction}=sight(game.engine.get(id));
+      assert.equal(game.aimedMob(eye,direction)?.id,id);
+      assert.equal(game.companionOrder(mode,{aim:{eye,forward:direction}}),'Cow ordered to '+mode);
+    };
+    command('follow');
+    const startPosition=[...cow.position];
+    followWitness={id,from:startPosition,last:startPosition,maximumFrameDistance:0,samples:0};
+    const admit=(point,prior)=>{
+      const from=coord(prior),to=coord(point);
+      return from[1]===to[1]&&findRoute(game.query,cow.species,from,to,{quota:10,radius:2}).status==='complete';
+    };
+    const route=reach(at(),point=>dist(coord(point),startPosition)>7,admit);
+    assert.ok(route,'No longer original same-level player and cow link');
+    const sampleFollow=()=>{
+      const current=[...game.engine.get(id).position];
+      followWitness.maximumFrameDistance=Math.max(followWitness.maximumFrameDistance,dist(followWitness.last,current));
+      followWitness.last=current;
+      followWitness.samples++;
+    };
+    report.follow={route,approachStops:report.walked.length,start:startPosition,visited:[]};
+    for(let index=1;index<route.length;index++){
+      march(route.slice(index-1,index+1));
+      let waited=0;
+      for(;waited<100&&dist(game.engine.get(id).position,pose(player))>1.85;waited++){
+        game.advance(1/60,regions());
+        sampleFollow();
+      }
+      report.follow.visited.push({point:route[index],player:pose(player),cow:[...game.engine.get(id).position],waited});
+    }
+    report.follow.samples=followWitness.samples;
+    report.follow.maximumFrameDistance=followWitness.maximumFrameDistance;
+    followWitness=undefined;
+    cow=game.engine.get(id);
+    report.follow.end=[...cow.position];
+    report.follow.player=pose(player);
+    assert.ok(cow.grounded&&dist(cow.position,startPosition)>5&&dist(cow.position,pose(player))<2.15,JSON.stringify(report.follow));
+    assert.ok(report.follow.maximumFrameDistance<.25,JSON.stringify(report.follow));
+    command('stay');
+    const stationed=[...cow.position];
+    const leave=reach(at(),point=>dist(coord(point),stationed)>4,admit);
+    assert.ok(leave);
+    march(leave);
+    for(let frame=0;frame<60;frame++)game.advance(1/60,regions());
+    assert.ok(dist(game.engine.get(id).position,stationed)<.15);
+    assert.ok(dist(pose(player),stationed)>3.75);
+    report.stay={route:leave,stationed,player:pose(player),actor:[...game.engine.get(id).position]};
+    march(leave.toReversed());
+    assert.ok(game.save());
+  }
   const saved=storage.getItem(keyValue);
   roster=JSON.parse(JSON.parse(saved).payload);
   const care=roster.livestockCare.find(([actor])=>actor===id);
@@ -140,7 +206,13 @@ try {
   game=open();
   assert.equal(storage.getItem(keyValue),saved);
   assert.deepEqual(game.engine.get(id).origin,cow.origin);
-  assert.deepEqual(game.ownedAnimalCare(eye,direction),{graze:care[1],drink:care[2]});
+  if(followAndStay){
+    const reopened=game.engine.get(id);
+    assert.deepEqual(reopened.position,report.stay.actor);
+    assert.ok(roster.stayingTames.includes(id));
+    const aim=sight(reopened);
+    assert.deepEqual(game.ownedAnimalCare(aim.eye,aim.direction),{graze:care[1],drink:care[2]});
+  }else assert.deepEqual(game.ownedAnimalCare(eye,direction),{graze:care[1],drink:care[2]});
   assert.equal(JSON.stringify(world.save()),terrain);
   assert.equal(JSON.stringify(world.pack2Snapshot()),pack2);
   Object.assign(report,{pass:true,frames,grass,care,actorPose:cow.position,coldSameOriginalActor:true,exactTerrainAndPack2:true});
