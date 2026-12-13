@@ -89,6 +89,19 @@ const mounted = await load('v902-original-underworld-mounted-route.json');
 assert.deepEqual([mounted.seed,mounted.generator,mounted.saveUnchanged],[seed,generator,true]);
 const routeWithScenery = mounted.route.map(([x,feet,z]) => [x-.5,feet,z-.5]);
 assert.deepEqual([routeWithScenery[0],routeWithScenery.at(-1)],[route[0],route.at(-1)]);
+const detour={limestoneWest:mounted.wideLimestone};
+if(process.argv.includes('--wide-stalagmite')){
+  const wider=await load('v903-underworld-stalagmite-timing.json');
+  const index=routeWithScenery.findIndex((point,i)=>
+    i>0&&wider.enter.every((value,axis)=>value===routeWithScenery[i-1][axis])&&
+    wider.remove[0].every((value,axis)=>value===point[axis]));
+  assert.ok(index>0);
+  assert.deepEqual(routeWithScenery.slice(index,index+wider.remove.length),wider.remove);
+  assert.deepEqual(routeWithScenery[index+wider.remove.length],wider.rejoin);
+  routeWithScenery.splice(index,wider.remove.length,...wider.insert);
+  assert.equal(routeWithScenery.length,wider.installedRouteLength);
+  detour.widerStalagmite=[wider.enter,...wider.insert,wider.rejoin];
+}
 const scenes = new Map();
 const occupied = (x,y,z) => Boolean(world.getPack2State?.(x,y,z));
 const dependencies = { storage:{getItem:()=>null}, voxelPick:()=>null,
@@ -129,7 +142,7 @@ const landingIndex=routeWithScenery.findIndex(cell=>cell.every((value,axis)=>val
 assert.ok(landingIndex>=upper.route.length-2);
 const report = {
   seed, generator, route:routeWithScenery, site:lower.site, dungeon:lower.dungeon, surface:route[0],
-  firstDescentIndex,passageCells,landingIndex,nativeTerrain:{positions:route.length,forward,reverse},
+  firstDescentIndex,passageCells,landingIndex,detour,nativeTerrain:{positions:route.length,forward,reverse},
   mountedScenery:{positions:routeWithScenery.length,forward:mountedForward,reverse:mountedReverse,blockedCourse,scenes:scenes.size},
   saveUnchanged:true,
   cutCount:lower.cuts,cutDigest:lower.cutDigest,

@@ -13,14 +13,20 @@ const [{seed,generator,ingress,lowest,caves}]=JSON.parse(await readFile(plan,'ut
 assert.equal(caves.length,3);
 const landingCoursePath=process.env.ALPHA_WA_DUNGEON_ROUTE;
 const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePath,'utf8')):null;
-if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,landingCourse.route[0]],[seed,generator,lowest]);
+const fullDescent=landingCourse?.surface?landingCourse:null;
+if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
+  landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
+if(fullDescent){
+  assert.deepEqual(fullDescent.route[0],fullDescent.surface);
+  assert.deepEqual(fullDescent.route[fullDescent.firstDescentIndex],ingress.end);
+}
 const dungeonGeneration='fd-v48-generated-site-r1';
 const historical={select:SELECTED_SEED_KEY,key:worldSlotKey(179),raw:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
 const context=await browser.newContext({viewport:{width:932,height:430},isMobile:true,hasTouch:true});
 const page=await context.newPage();
-const report={seed,generator,ingress,lowest,caves,errors:[],stage:'cache'};
+const report={seed,generator,lowest,...(fullDescent?{}:{ingress,caves}),errors:[],stage:'cache'};
 const journal=page.locator('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)');
 const entry=page.getByRole('button',{name:'Adventure Journal',exact:true});
 const journalTap=name=>journal.getByRole('button',{name,exact:true}).tap();
@@ -75,17 +81,16 @@ async function walk(start,end){
   }finally{await page.keyboard.up('w');}
 }
 
-async function walkLandingCourse(course){
-  const {route,site,dungeon}=course;
-  const identity=()=>page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource());
-  assert.deepEqual(await identity(),dungeon);
-  const terminal=new Set([...site.approach,site.connection,dungeon.socket,dungeon.entrance,dungeon.hub].map(cell=>cell.join(',')));
+async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={}){
   const visited=[];
+  let anchor=0;
   for(let index=1;index<route.length;index++){
     const point=route[index],prior=route[index-1],next=route[index+1];
+    const fractional=!Number.isInteger(point[0])||!Number.isInteger(point[2]);
     const straight=next&&prior[1]===point[1]&&point[1]===next[1]&&
       [0,2].every(axis=>point[axis]-prior[axis]===next[axis]-point[axis]);
-    if(straight&&!terminal.has(point.join(',')))continue;
+    if(!fractional&&straight&&!terminal.has(point.join(','))&&(!boundedLegs||index-anchor<12))continue;
+    anchor=index;
     const [x,feet,z]=point;
     await page.evaluate(([x,z])=>{
       document.activeElement?.blur();
@@ -94,7 +99,7 @@ async function walkLandingCourse(course){
     },[x,z]);
     await page.keyboard.down('w');
     try{
-      const stopped=await page.evaluate(({x,feet,z})=>new Promise(resolve=>{
+      const stopped=await page.evaluate(({x,feet,z,fractional})=>new Promise(resolve=>{
         const start=performance.now();
         const game=window.__mythwroughtTest;
         const initial=game.m5ObservedPose();
@@ -108,21 +113,32 @@ async function walkLandingCourse(course){
         function sample(){
           const pose=game.m5ObservedPose(), dx=x+.5-pose.x, dz=z+.5-pose.z;
           const distance=Math.hypot(dx,dz);
+          const trace=window.__alphaDescentTrace;
+          if(trace){
+            const scene=document.querySelector('#scene');
+            const health=scene.dataset.mobHealth;
+            const last=trace.samples.at(-1);
+            if(!last||last.health!==health||Math.hypot(pose.x-last.pose.x,pose.z-last.pose.z)>4){
+              trace.samples.push({target:[x,feet,z],pose,health,notice:document.querySelector('#status')?.textContent,
+                label:document.querySelector('#targetInfo')?.textContent});
+            }
+          }
           if(pose.onGround&&!pose.creative&&Math.abs(pose.feet-feet)<.05&&
-             distance<.12){
+             distance<(fractional ? .045 : .12)){
             forward(false);
             resolve(pose);
           }else if(performance.now()-start>timeout){
             forward(false);
             resolve(null);
           }else{
-            if(distance>.085)game.setOrientation(Math.atan2(dx,dz),0);
-            forward(distance>.085);
+            const steering=fractional ? .03 : .085;
+            if(distance>steering)game.setOrientation(Math.atan2(dx,dz),0);
+            forward(distance>steering);
             requestAnimationFrame(sample);
           }
         }
         requestAnimationFrame(sample);
-      }),{x,feet,z});
+      }),{x,feet,z,fractional});
       if(!stopped){
         const actual=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
         throw Error('Original Survival route did not reach '+JSON.stringify({point,actual}));
@@ -130,6 +146,15 @@ async function walkLandingCourse(course){
       visited.push({point,stance:stopped});
     }finally{await page.keyboard.up('w');}
   }
+  return visited;
+}
+
+async function walkLandingCourse(course){
+  const {route,site,dungeon}=course;
+  const identity=()=>page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource());
+  assert.deepEqual(await identity(),dungeon);
+  const terminal=new Set([...site.approach,site.connection,dungeon.socket,dungeon.entrance,dungeon.hub].map(cell=>cell.join(',')));
+  const visited=await walkGroundedCourse(route,{terminal});
   const rooms=['r0.0','r0.1'];
   await wait(rooms=>{
     const state=window.__mythwroughtTest.forgottenDepthsDiscovery();
@@ -181,44 +206,72 @@ try {
   await page.locator('#switchWorld').tap();
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  await page.evaluate(()=>{
+    const trace={messages:[],samples:[]};
+    window.__alphaDescentTrace=trace;
+    const status=document.querySelector('#status');
+    new MutationObserver(()=>{
+      trace.messages.push({status:status.textContent,pose:window.__mythwroughtTest.m5ObservedPose(),
+        health:document.querySelector('#scene').dataset.mobHealth});
+    }).observe(status,{childList:true,subtree:true,characterData:true});
+  });
   report.stage='first descent';
   await pause();
   await journalTap('Begin First Descent');
   await receiptCount(1);
   await journalTap('Close');
-  await walk(ingress.start,ingress.end);
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  if(fullDescent){
+    const {route,firstDescentIndex,passageCells}=fullDescent;
+    await place(route[0]);
+    const visited=await walkGroundedCourse(route.slice(0,firstDescentIndex+1),{
+      terminal:new Set(passageCells.map(cell=>cell.join(','))),boundedLegs:true,
+    });
+    report.surface={begin:route[0],toFirstDescent:visited,detour:fullDescent.detour};
+  }else await walk(ingress.start,ingress.end);
   const descent=await receiptCount(2);
-  assert.deepEqual(JSON.parse(descent.state).observation.cell,ingress.end);
+  const observation=JSON.parse(descent.state).observation;
+  if(fullDescent){
+    assert.ok(fullDescent.passageCells.some(cell=>cell.every((value,axis)=>value===observation.cell[axis])));
+    report.surface.firstDescentObservation=observation.cell;
+  }else assert.deepEqual(observation.cell,ingress.end);
   await pause();
   await journalTap('Complete First Descent');
-  await receiptCount(3);
-  await journalTap('Begin Cave Surveyor');
-  await receiptCount(4);
-  await journalTap('Close');
-  report.stage='native cave survey';
-  for(const [i,cave] of caves.entries()){
-    await place(cave.cell);
-    const current=await receiptCount(5+i);
-    assert.equal(current.receipts.at(-1).claim,cave.id);
-    assert.deepEqual(JSON.parse(current.receipts.at(-1).outcome).cell,cave.cell);
+  let before=await receiptCount(3);
+  if(fullDescent){
+    await journalTap('Close');
+    const {route,firstDescentIndex,landingIndex}=fullDescent;
+    report.stage='walk the selected original descent from First Descent to the lowest landing';
+    report.surface.toLowest=await walkGroundedCourse(route.slice(firstDescentIndex,landingIndex+1),{boundedLegs:true});
+  }else{
+    await journalTap('Begin Cave Surveyor');
+    await receiptCount(4);
+    await journalTap('Close');
+    report.stage='native cave survey';
+    for(const [i,cave] of caves.entries()){
+      await place(cave.cell);
+      const current=await receiptCount(5+i);
+      assert.equal(current.receipts.at(-1).claim,cave.id);
+      assert.deepEqual(JSON.parse(current.receipts.at(-1).outcome).cell,cave.cell);
+    }
+    await pause();
+    await journalTap('Complete Cave Surveyor');
+    before=await receiptCount(8);
+    await journalTap('Close');
   }
-  await pause();
-  await journalTap('Complete Cave Surveyor');
-  const before=await receiptCount(8);
-  await journalTap('Close');
   report.stage='lowest landing';
-  await place(lowest);
+  if(!fullDescent)await place(lowest);
   const landingSlot=V8_STORAGE_PREFIX+NAVIGATION_LANDMARK_STORAGE_PREFIX+seed;
   await wait(key=>JSON.parse(localStorage.getItem(key))?.marks.some(mark=>mark.id==='underworld-lowest'),
     landingSlot,30000);
   const landingBefore=await page.evaluate(key=>localStorage.getItem(key),landingSlot);
-  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
-  const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
   let reachedHub=null;
   if(landingCourse){
     report.stage='walk continuously from the original lowest landing to the mounted dungeon hub';
-    reachedHub=await walkLandingCourse(landingCourse);
-    assert.deepEqual(await receiptCount(8),before);
+    const course=fullDescent?{...fullDescent,route:fullDescent.route.slice(fullDescent.landingIndex)}:landingCourse;
+    reachedHub=await walkLandingCourse(course);
+    assert.deepEqual(await receiptCount(before.revision),before);
   }
   await page.locator('#menu').tap();
   const advanced=page.locator('#advancedMenu');
@@ -229,19 +282,26 @@ try {
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   await pause();
-  assert.match(await journal.innerText(),/Cave Surveyor/);
-  assert.deepEqual(await receiptCount(8),before);
+  assert.match(await journal.innerText(),fullDescent?/First Descent/:/Cave Surveyor/);
+  assert.deepEqual(await receiptCount(before.revision),before);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),landingSlot),landingBefore);
   if(reachedHub){
     assert.equal(await read(dungeonGeneration),reachedHub.receiptBytes);
     assert.deepEqual(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource()),reachedHub.dungeon);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
-    report.hub={...reachedHub,originalPositions:landingCourse.route.length,coldDungeonReceiptsExact:true,terrainSaveExact:true};
+    report.hub={...reachedHub,originalPositions:landingCourse.route.length-(fullDescent?.landingIndex??0),
+      coldDungeonReceiptsExact:true,terrainSaveExact:true};
+    if(fullDescent)Object.assign(report.surface,{nativePositions:fullDescent.route.length,stagedSurfaceStartOnly:true,
+      fullRouteContinuous:true,exactOfflineRecovery:true});
   }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',receipts:before.receipts.map(({revision,claim})=>({revision,claim})),
     ordinaryCreation:true,originDisconnected:true,coldReceiptsExact:true,coldLandingMarkerExact:true,historicalPreserved:true});
+} catch(error) {
+  report.failure=String(error);
+  report.trace=await page.evaluate(()=>window.__alphaDescentTrace).catch(()=>null);
+  throw error;
 } finally {
   await writeFile(output,JSON.stringify(report,null,2)+'\n');
   await browser.close();

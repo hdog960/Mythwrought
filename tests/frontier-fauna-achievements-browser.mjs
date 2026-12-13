@@ -13,17 +13,20 @@ import {collectPadScale,witnessRetreat} from './frontier-wallrunner-stock.mjs';
 const testPadScale=process.argv.includes('--cloudwell-pad-scale');
 const testRetreat=testPadScale||process.argv.includes('--cloudwell-retreat');
 const cloudwell=testRetreat||process.argv.includes('--cloudwell-wallrunner');
+const bellfloat=process.argv.includes('--halflight-bellfloat');
+assert.ok(!(cloudwell&&bellfloat));
 const plan=cloudwell?{seed:FRONTIER_FAUNA_SEED,results:[{
   layout:'cloudwell-ring',generator:worldGeneratorForArchipelagoBotany('cloudwell-ring'),
   observed:[{id:'frontier-frostcrown-wallrunner',perch:[577.5,152,521.5],
     stance:testRetreat?[575.5,152,521.5]:[579.5,152,523.5],flyer:false}]
 }]}:JSON.parse(await readFile(process.env.FRONTIER_FAUNA_PLAN,'utf8'));
 const {seed,results}=plan;
-const habitat=results.find(({layout})=>layout===(cloudwell?'cloudwell-ring':process.env.FRONTIER_FAUNA_LAYOUT));
+const habitat=results.find(({layout})=>layout===(cloudwell?'cloudwell-ring':
+  bellfloat?'lantern-confluence':process.env.FRONTIER_FAUNA_LAYOUT));
 assert.ok(habitat);
 const award=frontierProgressAchievements.find(({requires})=>requires.length===habitat?.observed.length&&
   requires.every(({source,kind})=>kind==='frontier-wildlife-observed'&&habitat.observed.some(({id})=>id===source)));
-if(cloudwell)assert.equal(award,undefined);
+if(cloudwell||bellfloat)assert.equal(award,undefined);
 else assert.ok(award);
 const {layout,generator}=habitat,achievements='adventure:frontier-achievements';
 const prior={key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
@@ -69,8 +72,35 @@ async function place(point){
   },point);
 }
 
-async function lookForAnimal({id,perch,stance,flyer}){
-  await place(stance);
+async function lookForAnimal({id,perch,stance,flyer,approach}){
+  await place(approach??stance);
+  if(approach){
+    await page.evaluate(([x,,z])=>{
+      const game=window.__mythwroughtTest,p=game.m5ObservedPose();
+      document.activeElement?.blur();
+      game.setOrientation(Math.atan2(x-p.x,z-p.z),0);
+    },stance);
+    await page.keyboard.down('w');
+    try{
+      const stopped=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
+        const game=window.__mythwroughtTest,expires=performance.now()+18000;
+        function sample(){
+          const pose=game.m5ObservedPose(),dx=x-pose.x,dz=z-pose.z;
+          const distance=Math.hypot(dx,dz);
+          const arrived=pose.onGround&&!pose.creative&&Math.abs(pose.feet-feet)<.04&&distance<.16;
+          if(arrived||performance.now()>expires){
+            document.dispatchEvent(new KeyboardEvent('keyup',{key:'w',code:'KeyW',bubbles:true}));
+            resolve({arrived,pose});
+          }else{
+            if(distance>.085)game.setOrientation(Math.atan2(dx,dz),0);
+            requestAnimationFrame(sample);
+          }
+        }
+        requestAnimationFrame(sample);
+      }),stance);
+      assert.ok(stopped.arrived,JSON.stringify({stance,observed:stopped.pose}));
+    }finally{await page.keyboard.up('w');}
+  }
   await wait(id=>window.__mythwroughtTest.frontierWildlife(id).some(row=>row.state==='active'||row.state==='idle'),id);
   await page.evaluate(({id,flyer})=>{
     window.stopTrackingFrontierFauna=false;
@@ -103,6 +133,17 @@ async function lookForAnimal({id,perch,stance,flyer}){
       sight.resident={origin:resident.origin,position:resident.position,grounded:resident.grounded,
         health:resident.health,damage:resident.species.combat.damage};
     }
+    if(bellfloat){
+      const resident=await page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id)[0],id);
+      assert.equal(resident.id,proof.actorId);
+      assert.deepEqual(resident.origin,perch);
+      assert.equal(resident.species.behavior.defensive,true);
+      assert.equal(resident.species.combat.damage,2);
+      const rendered=await page.evaluate(id=>window.__mythwroughtTest.mobAcceptanceSnapshot(id),proof.actorId);
+      assert.ok(rendered.tracked&&rendered.drawn>0&&rendered.glError===0&&!rendered.contextLost);
+      sight.resident={origin:resident.origin,health:resident.health,damage:resident.species.combat.damage,
+        defensive:resident.species.behavior.defensive,originalGroundedApproach:true};
+    }
     return sight;
   }finally{
     await page.evaluate(()=>{window.stopTrackingFrontierFauna=true;});
@@ -130,8 +171,9 @@ try{
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },{...prior,selection:SELECTED_SEED_KEY});
-  const profileOption=cloudwell?'frontier-botany':'frontier-fauna';
-  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4325/')+'?alpha-preview&'+profileOption+'='+layout,
+  const profileOption=cloudwell?'frontier-botany':bellfloat?'frontier-structure':'frontier-fauna';
+  const reviewedSite=bellfloat?'halflight-cairns':layout;
+  await page.goto((process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4325/')+'?alpha-preview&'+profileOption+'='+reviewedSite,
     {waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await page.locator('#menu').tap();
@@ -143,12 +185,18 @@ try{
   await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(JSON.parse(await records(frontierFaunaGeneration)).revision,0);
+  if(bellfloat){
+    const {id,stance}=habitat.observed[0];
+    await place(stance);
+    assert.equal(await page.evaluate(id=>window.__mythwroughtTest.frontierWildlife(id).length,id),0);
+    await setSky('skySetNight');
+  }
   for(const [index,source] of habitat.observed.entries()){
     report.stage=source.id;
     const sight=await lookForAnimal(source);
     report.sightings.push(sight);
     console.log('Observed',source.id,sight.proof.actorId);
-    if(index===0&&!cloudwell){
+    if(index===0&&!cloudwell&&!bellfloat){
       const bytes=await records(frontierFaunaGeneration);
       await reopen();
       assert.equal(await records(frontierFaunaGeneration),bytes);
@@ -167,12 +215,13 @@ try{
       report.stage='walk to the retreated creature and collect within stock reach';
       scale=await collectPadScale({page,wait,report,records,waitReceipt,id:habitat.observed[0].id});
     }
-    await setSky('skySetNight');
+    await setSky(bellfloat?'skySetDay':'skySetNight');
     await wait(id=>window.__mythwroughtTest.frontierWildlife(id).length===0,habitat.observed[0].id);
-    report.departedAtNight=true;
+    if(bellfloat)report.departedInDaylight=true;
+    else report.departedAtNight=true;
   }
   const generations=[frontierFaunaGeneration,achievements],snapshots=await Promise.all(generations.map(records));
-  if(cloudwell){
+  if(cloudwell||bellfloat){
     assert.equal(JSON.parse(snapshots[0]).receipts.length,1);
     assert.deepEqual(JSON.parse(snapshots[1])?.receipts??[],[]);
   }
@@ -189,7 +238,8 @@ try{
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',pass:true,badge:award?.id??null,exactOfflineRecovery:true,priorSavePreserved:true});
-  console.log('Recovered',award?.name??'the Cloudwell Wallrunner sighting','and exact sighting records offline');
+  console.log('Recovered',award?.name??(bellfloat?'the original Astral Bellfloat sighting':'the Cloudwell Wallrunner sighting'),
+    'and exact sighting records offline');
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(ids=>({status:document.querySelector('#status')?.textContent,

@@ -1,0 +1,404 @@
+{
+  "seed": 27206,
+  "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+  "release": "20261212-halflight-astral-bellfloat-rc1",
+  "scope": "Original Halflight Cairns v87 and its Lantern Basin, installed night flight and remembered sighting, daytime absence, and separate existing Washer regression.",
+  "source": {
+    "seed": 27206,
+    "results": [
+      {
+        "layout": "lantern-confluence",
+        "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+        "observed": [
+          {
+            "id": "frontier-astral-bellfloat",
+            "perch": [
+              634.5,
+              142,
+              594.5
+            ],
+            "stance": [
+              624.5,
+              142,
+              600.5
+            ],
+            "approach": [
+              625.5,
+              142,
+              600.5
+            ],
+            "flyer": true,
+            "forward": {
+              "ok": true,
+              "frames": 16,
+              "reached": 2,
+              "reason": null
+            },
+            "reverse": {
+              "ok": true,
+              "frames": 16,
+              "reached": 2,
+              "reason": null
+            }
+          }
+        ],
+        "source": {
+          "originalInscription": [
+            631.5,
+            142,
+            589.5
+          ],
+          "territorialSight": 9,
+          "originalDamage": 2,
+          "originalHealth": 12,
+          "activePhases": [
+            "night",
+            "dawn"
+          ],
+          "observationDistance": 11.6619037896906,
+          "candidateStances": 55,
+          "ownerDelegatedTerritorialCombat": true,
+          "shapeUnchanged": true
+        }
+      }
+    ]
+  },
+  "installed": {
+    "seed": 27206,
+    "layout": "lantern-confluence",
+    "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+    "errors": [],
+    "groundedTestStaging": true,
+    "sightings": [
+      {
+        "id": "frontier-astral-bellfloat",
+        "revision": 1,
+        "proof": {
+          "source": "frontier-astral-bellfloat",
+          "actorId": "mob-kzq-3",
+          "perch": [
+            634.5,
+            142,
+            594.5
+          ],
+          "airborne": true
+        },
+        "stance": [
+          624.5,
+          142,
+          600.5
+        ],
+        "resident": {
+          "origin": [
+            634.5,
+            142,
+            594.5
+          ],
+          "health": 12,
+          "damage": 2,
+          "defensive": true,
+          "originalGroundedApproach": true
+        }
+      }
+    ],
+    "build": "20261212-halflight-astral-bellfloat-rc1",
+    "stage": "complete",
+    "departedInDaylight": true,
+    "pass": true,
+    "badge": null,
+    "exactOfflineRecovery": true,
+    "priorSavePreserved": true
+  },
+  "retainedCairnWasher": {
+    "seed": 27206,
+    "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+    "ancientCell": [
+      630,
+      146,
+      587
+    ],
+    "errors": [],
+    "stage": "complete",
+    "build": "20261212-halflight-astral-bellfloat-rc1",
+    "pass": true,
+    "bareHandRefused": true,
+    "cutstonePreserved": true,
+    "liveInventory": true,
+    "wedge": {
+      "revision": 7,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "artifice:recipe:bound-wedge",
+        "attemptId": "0983dcb5-5fab-4931-987e-d2dad5ac238c",
+        "expectedRevision": 6,
+        "sourceRevision": "6",
+        "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.99999004424134,529.5]}"
+      },
+      "claim": "craft:0983dcb5-5fab-4931-987e-d2dad5ac238c",
+      "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+    },
+    "sample": {
+      "revision": 8,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "harvest:mining:lantern-cairn-washer",
+        "attemptId": "lantern-cairn-washer:630:146:587:1",
+        "sourceRevision": "8",
+        "expectedRevision": 7,
+        "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-halflight-cairns\",\"actor\":\"civ-builder\",\"attempt\":\"lantern-cairn-washer:630:146:587:1\",\"source\":\"harvest:mining:lantern-cairn-washer\",\"kind\":\"mining\",\"cell\":[630,146,587],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099876910}"
+      },
+      "claim": "lantern-cairn-washer:630:146:587:1",
+      "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[630,146,587],\"itemId\":\"artifice:material:frontier-lantern-cairn-washer\",\"quantity\":1}"
+    },
+    "awarded": null,
+    "digest": [
+      "e0b83d4b2e6c002a76bf81f6371d1db29faf572a5eecfdb0cf417d4759b6b93b"
+    ],
+    "exactOfflineRecovery": true
+  },
+  "focusedNativeRegressions": 3,
+  "sourceLimits": [
+    "Original Bellfloat appearance, night and dawn timing, source perch, behavior class and two-damage combat definition are retained.",
+    "Combat authority is delegated by the native actor owner. A complete installed defensive encounter and return remain open.",
+    "The original Bellfloat Thread requires a verified shed. A sighting earns no thread or craft reward. Ashlar Brush and its material use remain open."
+  ],
+  "optionalEfficiency": "Existing fauna, defense, sighting, harvesting and offline test owners were reused. No comparable elapsed time baseline was measured.",
+  "businessAccountAccessVerified": false,
+  "physicalIPhoneEvidenceVerified": false,
+  "attempts": [
+    {
+      "stage": "initial Halflight installation before final profile isolation",
+      "stock": {
+        "seed": 27206,
+        "layout": "lantern-confluence",
+        "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+        "errors": [],
+        "groundedTestStaging": true,
+        "sightings": [
+          {
+            "id": "frontier-astral-bellfloat",
+            "revision": 1,
+            "proof": {
+              "source": "frontier-astral-bellfloat",
+              "actorId": "mob-kzq-3",
+              "perch": [
+                634.5,
+                142,
+                594.5
+              ],
+              "airborne": true
+            },
+            "stance": [
+              624.5,
+              142,
+              600.5
+            ],
+            "resident": {
+              "origin": [
+                634.5,
+                142,
+                594.5
+              ],
+              "health": 12,
+              "damage": 2,
+              "defensive": true,
+              "originalGroundedApproach": true
+            }
+          }
+        ],
+        "build": "20261212-halflight-astral-bellfloat-rc1",
+        "stage": "complete",
+        "departedInDaylight": true,
+        "pass": true,
+        "badge": null,
+        "exactOfflineRecovery": true,
+        "priorSavePreserved": true
+      },
+      "washer": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+        "ancientCell": [
+          630,
+          146,
+          587
+        ],
+        "errors": [],
+        "stage": "complete",
+        "build": "20261212-halflight-astral-bellfloat-rc1",
+        "pass": true,
+        "bareHandRefused": true,
+        "cutstonePreserved": true,
+        "liveInventory": true,
+        "wedge": {
+          "revision": 7,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "artifice:recipe:bound-wedge",
+            "attemptId": "4c5e19bc-8d69-44b3-8e8c-5018f6ad323e",
+            "expectedRevision": 6,
+            "sourceRevision": "6",
+            "evidence": "{\"elapsedTicks\":16,\"worldRevision\":7,\"pose\":[278.5,164.9999900478302,529.5]}"
+          },
+          "claim": "craft:4c5e19bc-8d69-44b3-8e8c-5018f6ad323e",
+          "outcome": "{\"kind\":\"private-handcraft\",\"recipeId\":\"artifice:recipe:bound-wedge\",\"ingredients\":[{\"itemId\":\"artifice:material:flint-shard\",\"quantity\":3},{\"itemId\":\"artifice:material:dry-twig\",\"quantity\":1},{\"itemId\":\"artifice:material:plant-fiber\",\"quantity\":2}],\"outputs\":[{\"itemId\":\"artifice:tool:bound-wedge\",\"quantity\":1}],\"inventoryRevision\":7}"
+        },
+        "sample": {
+          "revision": 8,
+          "request": {
+            "actorId": "civ-builder",
+            "source": "harvest:mining:lantern-cairn-washer",
+            "attemptId": "lantern-cairn-washer:630:146:587:1",
+            "sourceRevision": "8",
+            "expectedRevision": 7,
+            "evidence": "{\"activity\":{\"version\":\"harvest-activity-v1\",\"world\":\"world:27206\",\"profile\":\"mythwrought-world-ascension-v87-halflight-cairns\",\"actor\":\"civ-builder\",\"attempt\":\"lantern-cairn-washer:630:146:587:1\",\"source\":\"harvest:mining:lantern-cairn-washer\",\"kind\":\"mining\",\"cell\":[630,146,587],\"expectedRevision\":8,\"outcome\":\"mining-request\"},\"time\":1797099874629}"
+          },
+          "claim": "lantern-cairn-washer:630:146:587:1",
+          "outcome": "{\"kind\":\"harvest-collected\",\"cell\":[630,146,587],\"itemId\":\"artifice:material:frontier-lantern-cairn-washer\",\"quantity\":1}"
+        },
+        "awarded": null,
+        "digest": [
+          "53f060b6686e03aab1b1bc37e93418949df969ffb1d66618ed83f6aacc492970"
+        ],
+        "exactOfflineRecovery": true
+      }
+    },
+    {
+      "stage": "first installed run with final isolated source",
+      "passed": false,
+      "reason": "The stock one-block approach overshot between periodic observations. The final harness keeps the original stance tolerance and releases ordinary movement in-frame.",
+      "stock": {
+        "seed": 27206,
+        "layout": "lantern-confluence",
+        "generator": "mythwrought-world-ascension-v87-halflight-cairns",
+        "errors": [],
+        "groundedTestStaging": true,
+        "sightings": [],
+        "build": "20261212-halflight-astral-bellfloat-rc1",
+        "stage": "frontier-astral-bellfloat",
+        "failure": "page.waitForFunction: Timeout 18000ms exceeded.",
+        "observed": {
+          "status": "Sky clock: NIGHT · 00:00 · 24-minute cycle continues",
+          "pose": {
+            "x": 613.2799902622162,
+            "z": 600.5,
+            "feet": 143.00049737950002,
+            "yaw": -1.5707963267948966,
+            "seed": 27206,
+            "creative": false,
+            "onGround": true
+          },
+          "daylight": "0.0000",
+          "playerHealth": 100,
+          "animals": [
+            [
+              {
+                "id": "mob-kzq-3",
+                "species": {
+                  "id": "frontier-astral-bellfloat",
+                  "displayName": "Astral Bellfloat",
+                  "classification": "passive",
+                  "body": {
+                    "radius": 0.22,
+                    "height": 0.59,
+                    "collision": "aabb"
+                  },
+                  "movement": {
+                    "capabilities": [
+                      "fly"
+                    ],
+                    "speed": 1.25,
+                    "stepHeight": 1.01
+                  },
+                  "habitat": {
+                    "biomes": [
+                      "alpine"
+                    ],
+                    "depth": [
+                      -230,
+                      32
+                    ],
+                    "light": [
+                      0,
+                      0.67
+                    ]
+                  },
+                  "combat": {
+                    "health": 12,
+                    "damage": 2,
+                    "reach": 0.6,
+                    "windup": 0.57,
+                    "cooldown": 1.3699999999999999
+                  },
+                  "perception": {
+                    "sight": 9,
+                    "hearing": 12,
+                    "threat": "defend"
+                  },
+                  "population": {
+                    "localLimit": 1,
+                    "rarity": 0.41
+                  },
+                  "behavior": {
+                    "social": "solitary",
+                    "territory": 12,
+                    "defensive": true,
+                    "grazes": false
+                  },
+                  "bonding": {
+                    "eligible": false
+                  },
+                  "breeding": {
+                    "eligible": false
+                  },
+                  "riding": {
+                    "eligible": false
+                  },
+                  "taming": {
+                    "eligible": false
+                  },
+                  "interactions": [],
+                  "render": {
+                    "model": "frontier-astral-bellfloat",
+                    "animation": "floating"
+                  },
+                  "lifecycle": {
+                    "replenishes": true,
+                    "persistence": "transient"
+                  },
+                  "implementation": "preview"
+                },
+                "position": [
+                  634.4995602593275,
+                  142.00000529608147,
+                  594.4705714974023
+                ],
+                "velocity": [
+                  0,
+                  0,
+                  0
+                ],
+                "yaw": 0.014941567156585008,
+                "state": "idle",
+                "health": 12,
+                "grounded": true,
+                "origin": [
+                  634.5,
+                  142,
+                  594.5
+                ],
+                "homeChunk": null,
+                "important": false,
+                "juvenile": false,
+                "motionMode": "walk"
+              }
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "stage": "final isolated source, in-frame observed approach",
+      "passed": true
+    }
+  ]
+}

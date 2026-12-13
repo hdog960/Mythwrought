@@ -7,9 +7,16 @@ import {archipelagoWildlife,findArchipelagoWildlifeSite} from './frontier-archip
 import {FRONTIER_FAUNA_SEED,frontierFaunaLayoutForGenerator} from './frontier-archipelago-catalog.mjs';
 import {worldGeneratorForArchipelagoBotany} from './frontier-botany-catalog.mjs';
 import {frontierScenarioForGenerator} from './frontier-scenario-profiles.mjs';
+import {worldGeneratorForStructure} from './frontier-structure-catalog.mjs';
 
 const cloudwell='cloudwell-ring';
 const cloudwellGenerator=worldGeneratorForArchipelagoBotany(cloudwell);
+const halflightGenerator=worldGeneratorForStructure('halflight-cairns');
+const lanternConfluence='lantern-confluence';
+export const BELLFLOAT_SPECIES='frontier-astral-bellfloat';
+const halflightResidents=[
+  {id:BELLFLOAT_SPECIES,island:'lantern-basin',perch:[634.5,142,594.5],phase:'night',territorial:true},
+];
 export const WALLRUNNER_SPECIES='frontier-frostcrown-wallrunner';
 const wallrunnerRetreat=Object.freeze({
   foot:[576.5,152,521.5],lip:[576.5,155,522.5],
@@ -39,7 +46,7 @@ const samePoint=(a,b)=>Boolean(a?.length===3&&b?.length===3&&a.every((value,axis
 const isFlyer=profile=>profile.species.movement.capabilities.includes('fly');
 export const NEEDLEBEAK_MOLT_SPECIES='frontier-cloudveil-needlebeak';
 export const surveyedFrontierObservationLayout=generator=>
-  generator===cloudwellGenerator?cloudwell:frontierFaunaLayoutForGenerator(generator);
+  generator===cloudwellGenerator?cloudwell:generator===halflightGenerator?lanternConfluence:frontierFaunaLayoutForGenerator(generator);
 
 export function needlebeakMoltPerch(world){
   const base=world.base??world;
@@ -58,7 +65,7 @@ export function surveyedFrontierFauna(world,{readTime=Date.now}={}){
   const base=world.base??world,archipelago=base.celestialFrontierArchipelago;
   const generator=base.generationProfile?.generator;
   const layout=surveyedFrontierObservationLayout(generator)??frontierScenarioForGenerator(generator)?.layout;
-  const rows=base.seed===FRONTIER_FAUNA_SEED?layouts.get(layout):null;
+  const rows=base.seed===FRONTIER_FAUNA_SEED?(generator===halflightGenerator?halflightResidents:layouts.get(layout)):null;
   if(!rows||layout!==archipelago?.id)return [];
   const source={archipelago,profile:base.upperSourceProfile,get:(...cell)=>base.naturalAndLandmarkBlock(...cell)};
   const nativeWorld={get:source.get,generationProfile:base.generationProfile};
@@ -77,11 +84,11 @@ export function surveyedFrontierFauna(world,{readTime=Date.now}={}){
     const selected=findArchipelagoWildlifeSite({...source,archipelago:{...archipelago,islands:[island]}},row.id,
       physical,row.phase??'day',allowedSupport);
     if(!samePoint(selected?.point,row.perch))return [];
-    return [openResident(profile,selected.point,originalSupport,readTime,row.retreat)];
+    return [openResident(profile,selected.point,originalSupport,readTime,row)];
   });
 }
 const models=new Map();
-function openResident(profile,perch,originalSupport,readTime,retreatPlan){
+function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPlan,territorial=false}){
   const {species}=profile,flyer=isFlyer(profile);
   if(!models.has(species.id))models.set(species.id,model(profile.shape));
   const [px,py,pz]=perch;
@@ -98,8 +105,9 @@ function openResident(profile,perch,originalSupport,readTime,retreatPlan){
     },
     ...(flyer?{resumeAtPerch(){molt?.clearAirborne();}}:{}),
     ...(molt?{afterMovement:molt.afterMovement,nearbyMolt:molt.nearbyMolt}:{}),
+    ...(territorial||retreat?{territorialCombat:true}:{}),
     ...(retreat?{
-      territorialCombat:true,climbableAt:retreat.climbableAt,
+      climbableAt:retreat.climbableAt,
       readEncounterPoint(mob,query){
         if(mob.species!==species||!samePoint(mob.origin,perch)||!canPerch(query)||
           !query.grounded(mob.position,species.body))return null;
@@ -122,6 +130,8 @@ function openResident(profile,perch,originalSupport,readTime,retreatPlan){
       if(retreat)return retreat.directive(mob,query,observer);
       const [x,y,z]=mob.position;
       const distance=Math.hypot(x-observer[0],y-observer[1],z-observer[2]);
+      if(territorial&&distance<=species.perception.sight&&
+         Math.hypot(observer[0]-px,observer[1]-py,observer[2]-pz)<=species.behavior.territory)return null;
       if(!flyer){
         if(distance<2.5)return {state:'warn',heading:[0,0]};
         const angle=age*.52,dx=px+Math.sin(angle)*1.55-x,dz=pz+Math.cos(angle)*1.55-z;

@@ -103,6 +103,7 @@ export function createLiveMobSession({
   const faunaOwners=Array.isArray(nativeFauna)?nativeFauna:nativeFauna?[nativeFauna]:[];
   const faunaSpecies=new Map(faunaOwners.map(owner=>[owner.species.id,owner.species]));
   const climbFauna=faunaOwners.find(owner=>typeof owner.climbableAt==='function');
+  const territorialFauna=faunaOwners.some(owner=>owner.territorialCombat===true);
   const engineOptions={
     ...(citizens.size||faunaOwners.length?{resolveSpecies:id=>faunaSpecies.get(id)??
       citizens.get(id)?.owner.species??getSpecies(id)}:{}),
@@ -575,7 +576,7 @@ export function createLiveMobSession({
       }:{}),
       ...(dungeonSound?{disturbances:[dungeonSound]}:{}),
       ...(citizenActors.size?{citizenCommand}:{}),
-      ...(climbFauna?{territorialCombat:mob=>faunaActors.get(mob.id)?.owner.territorialCombat===true}:{}),
+      ...(territorialFauna?{territorialCombat:mob=>faunaActors.get(mob.id)?.owner.territorialCombat===true}:{}),
       override:mob=>mob.id===bossBattle?.actorId||mob.id===frontierEncounter?.actorId?{state:'arena',heading:[0,0]}:
         faunaDirective(mob,observer)??animals.directive(mob)??
         companions.directive(mob,player,threat?.id??null)??
