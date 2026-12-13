@@ -3,11 +3,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import { compileKeyProgression } from '../../src/forgotten-depths/key-progression.mjs';
 import { applyPuzzle, initialPuzzleState, inspectPuzzleClue, puzzleCatalog } from '../../src/forgotten-depths/puzzles.mjs';
+import { advanceTrap, initialTrapState, trapCatalog } from '../../src/forgotten-depths/traps.mjs';
 import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { BLOCK, collides } from '../../src/voxel.mjs';
+import { BLOCK, BODY_HEIGHT, BODY_RADIUS, collides } from '../../src/voxel.mjs';
 
 const [output, ...flags] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh Underworld first-hatch report path');
@@ -106,7 +107,8 @@ if (flags.includes('--puzzle')) {
   assert.ok(visits.every(({ station }) => read(...station.cell) === BLOCK.AIR));
   report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
 }
-if (flags.includes('--second-hatch')) {
+const crushingCeiling = flags.includes('--crushing-ceiling');
+if (flags.includes('--second-hatch') || crushingCeiling) {
   const second = keys[1], secondLower = 'r2.0';
   assert.deepEqual([second.keyId, second.roomId, second.gateId, second.upperRoom],
     ['k1', 'r1.2', 'e80', 'r1.10']);
@@ -136,6 +138,47 @@ if (flags.includes('--second-hatch')) {
   assert.equal(JSON.stringify(live.save()), pristine);
   report.secondHatch = { key: second, lower: secondLower, course, approach: before, stair: stairs,
     closed: closedBlocks, firstHatchRequired: key.gateId, firstHatchAloneRefused: true };
+
+  if (crushingCeiling) {
+    const spec = trapCatalog(geometry, furnishing).find(row => row.roomId === 'r1.8');
+    assert.deepEqual([spec.id, spec.family, spec.axis], ['trap:r1.8', 'crushing-ceiling', 'z']);
+    const [passage] = routeFor(second.upperRoom, spec.roomId, [key.gateId, second.gateId]).legs;
+    assert.deepEqual([passage.from, passage.to, passage.id], [second.upperRoom, spec.roomId, 'e38']);
+    const center = centers.get(spec.roomId);
+    const ready = [center[0], center[1], Math.max(...spec.trigger.map(cell => cell[2])) + 3];
+    const side = [Math.max(...spec.trigger.map(cell => cell[0])) + 1, center[1], center[2]];
+    const route = expand(centers.get(passage.from), passage.points);
+    const readyIndex = route.findIndex(cell => cell.every((value, axis) => value === ready[axis]));
+    assert.ok(readyIndex > 0 && readyIndex < route.length - 1);
+    assert.deepEqual(route.at(-1), center);
+    const approach = checked(route.slice(0, readyIndex + 1));
+    const trigger = checked(route.slice(readyIndex));
+    const sidestep = checked(expand(center, [['x', side[0] + .5]]));
+    assert.ok([...spec.trigger, ...spec.path].every(cell => world.get(...cell) === BLOCK.AIR));
+
+    const observe = (state, tick, [x, y, z]) => advanceTrap(spec, state, {
+      tick, body: [x + .5 - BODY_RADIUS, y, z + .5 - BODY_RADIUS,
+        x + .5 + BODY_RADIUS, y + BODY_HEIGHT, z + .5 + BODY_RADIUS],
+      readCell: (...cell) => world.get(...cell),
+    });
+    const quiet = observe(initialTrapState(), 0, ready);
+    assert.equal(quiet.state.phase, 'ready');
+    const warning = observe(quiet.state, 1, center);
+    assert.deepEqual(warning.cues, ['warning']);
+    assert.deepEqual(warning.exposure, []);
+    const active = observe(warning.state, warning.state.until, center);
+    assert.deepEqual(active.cues, ['activate']);
+    assert.deepEqual(active.exposure, []);
+    const floorTick = active.state.until - 1;
+    const hit = observe(active.state, floorTick, center);
+    assert.deepEqual(hit.exposure, [center]);
+    assert.deepEqual(observe(active.state, floorTick, side).exposure, []);
+    const cooldown = observe(hit.state, hit.state.until, ready);
+    assert.equal(cooldown.state.phase, 'cooldown');
+    assert.equal(JSON.stringify(live.save()), pristine);
+    report.crushingCeiling = { spec, passage, ready, center, side, approach, trigger, sidestep,
+      phases: { quiet, warning, active, hit, cooldown }, sideOutsideStrike: true };
+  }
 }
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ seed, hub, rooms: [...new Set(prelude.map(row => row.to))], key: key.keyId, hatch: key.gateId,

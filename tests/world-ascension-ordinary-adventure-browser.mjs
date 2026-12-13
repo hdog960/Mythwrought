@@ -301,6 +301,7 @@ async function walkOriginalFirstHatch(){
   assert.deepEqual([landing.fromRoom,landing.edgeId],[key.upperRoom,key.gateId]);
   const first=current, firstRevision=revision;
   const second=plan.secondHatch;
+  const crushing=plan.crushingCeiling;
   if(second){
     report.secondHatch={walked:[]};
     const secondKey=second.key;
@@ -351,6 +352,58 @@ async function walkOriginalFirstHatch(){
     Object.assign(report.secondHatch,{hatch:outcome,opened:secondOpened,landing:arrived,stair:secondStair,
       originalReceiptsPreserved:true,receipts:current.receipts.slice(firstRevision),revision});
   }
+  if(crushing){
+    assert.ok(second);
+    const {spec,passage,center}=crushing;
+    const previous=JSON.parse(await readFile(new URL(
+      '../docs/developer-checkpoints/evidence/2026-12-12/v918-underworld-second-hatch.json',import.meta.url),'utf8'));
+    assert.equal(current.revision,previous.installed.revision);
+    assert.deepEqual(current.receipts.slice(firstRevision),previous.installed.receipts);
+    const span=route=>walkGroundedCourse(route,{boundedLegs:true});
+    const trap=phase=>page.waitForFunction(({id,phase})=>{
+      const state=window.__mythwroughtTest.forgottenDepthsTrap();
+      if(state?.id!==id || state.phase!==phase || phase==='active'&&!state.exposure.length)return null;
+      const vertices=Number(document.querySelector('#scene').dataset.dungeonTrapVertices);
+      if((phase==='warning'||phase==='active')?!(vertices>0):vertices!==0)return null;
+      return { ...state,vertices };
+    },{id:spec.id,phase},{timeout:45000}).then(handle=>handle.jsonValue());
+    const health=()=>page.evaluate(()=>window.__mythwroughtTest.mobStatus()?.health);
+    report.stage='return up e80 and walk e38 to the original Crushing Ceiling';
+    const returnStair=await span(second.stair.route.toReversed());
+    const upperRoom=await span(second.approach.route.toReversed());
+    const approach=await span(crushing.approach.route);
+    const predecessor=current;
+    current=await expectRecord(++revision);
+    assert.deepEqual(current.receipts.slice(0,-1),predecessor.receipts);
+    const roomReceipt=current.receipts.at(-1);
+    assert.ok(roomReceipt.claim.endsWith('/'+spec.roomId));
+    const {fromRoom,edgeId}=JSON.parse(roomReceipt.outcome);
+    assert.deepEqual([fromRoom,edgeId],[passage.from,passage.id]);
+    const ready=await trap('ready');
+    assert.deepEqual(ready,{id:spec.id,family:spec.family,phase:'ready',cycle:0,exposure:[],vertices:0});
+    const healthBefore=await health();
+    assert.ok(Number.isFinite(healthBefore)&&healthBefore>13);
+    report.crushingCeiling={returnStair,upperRoom,approach,roomReceipt,ready,healthBefore};
+
+    report.stage='take the original Crushing Ceiling warning and strike in Survival';
+    const [entered,warning,exposed]=await Promise.all([span(crushing.trigger.route),trap('warning'),trap('active')]);
+    assert.equal(warning.cycle,1);
+    assert.ok(warning.vertices>0);
+    assert.deepEqual(warning.exposure,[]);
+    assert.equal(exposed.cycle,1);
+    assert.ok(exposed.vertices>0);
+    assert.ok(exposed.exposure.every(cell=>cell[0]===center[0]&&spec.path.some(point=>
+      point.every((coordinate,axis)=>coordinate===cell[axis]))));
+    const healthAfter=healthBefore-13;
+    await page.getByText('The crushing ceiling hit you',{exact:true}).waitFor({timeout:30000});
+    assert.equal(await health(),healthAfter);
+    const cooldown=await trap('cooldown');
+    assert.equal(cooldown.cycle,1);
+    assert.equal(cooldown.vertices,0);
+    assert.equal(await health(),healthAfter);
+    assert.equal(await page.evaluate(()=>document.querySelector('#scene').getContext('webgl2').getError()),0);
+    Object.assign(report.crushingCeiling,{entered,warning,exposed,cooldown,healthAfter,revision});
+  }
   report.stage='cold recover the original journal and opened stairs offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
@@ -362,6 +415,11 @@ async function walkOriginalFirstHatch(){
     await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
       {blocks:report.secondHatch.opened,cells:second.key.gateCells},30000);
     report.secondHatch.exactOfflineReceiptsAndGates=true;
+  }
+  if(crushing){
+    assert.equal(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsTrap()),null);
+    report.crushingCeiling.exactOfflineDungeonReceipts=true;
+    report.crushingCeiling.noTrapReplayAtSpawn=true;
   }
   await pause();
   await progress.waitFor({state:'visible'});
