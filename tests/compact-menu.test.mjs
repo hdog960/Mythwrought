@@ -46,6 +46,7 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
   assert.ok(begin>=0&&end>begin);
   const calls=[],seedMessage={textContent:''},newWorld={},createEnchantedButton={},seedInput={value:'179'};
   const world={seed:179},rawStorage={};
+  const ordinaryAlphaAdmission={allowRotatedStairFallback:false,allowSurveyedFrontierFallback:false};
   const scoped=new Map();
   const storage={getItem:key=>scoped.get(key)??null,setItem(key,value){
     scoped.set(key,value);
@@ -59,17 +60,24 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     world, rawStorage, document, crypto, createEnchantedButton, seedInput, seedMessage,
     window:{confirm:text=>{calls.push(['confirm',text]);return !cancel}},
     storageReadOnly:readOnly, mountainEnabled:true, changed:false, requireWorldTransfer:()=>{},
-    newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false,
+    newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false, ordinaryAlphaAdmission,
     WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:'mythwrought-world-ascension-v47',
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
     save:()=>{calls.push(['save-old']);return saveOK},
     isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),
-    canAdmitCombinedRandomSeed:n=>!unsafe.includes(n),isGeneratedDungeonGenerator,
+    canAdmitCombinedRandomSeed(n,plannedGenerator,options){
+      assert.equal(plannedGenerator,generator);
+      assert.deepEqual(options,ordinaryAlphaAdmission);
+      return !unsafe.includes(n);
+    },
+    isGeneratedDungeonGenerator,
     async loadModule(path){
       assert.equal(path,'./manual-biomes/mountain-v8-new-world-admission.mjs');
       return {async createMountainV8IsolatedWorld(seed,opts){
         calls.push(['admit',seed,opts.confirmed,opts.generator]);
         assert.equal(opts.storage,rawStorage);
+        assert.equal(opts.allowRotatedStairFallback,false);
+        assert.equal(opts.allowSurveyedFrontierFallback,false);
         return {world:{seed:Number(seed)}};
       }};
     },
