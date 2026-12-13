@@ -160,7 +160,7 @@ function openSettlementHostYield() {
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
-  requireFunctionalComposition = false, retryObstructedLayouts = false }, checkLayout = false) {
+  onPlotSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false }, checkLayout = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -173,8 +173,10 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const site = discoverProceduralSettlementSite(world, regionX, regionZ);
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
-  const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition });
+  const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition,
+    preserveBuildingCount });
   if (!offer.ok) return { ...offer, site };
+  const minimum = preserveBuildingCount ? offer.count : offer.minimum;
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
 
   let oasisAccess;
@@ -237,7 +239,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
         step = search.next();
       }
       if (!isCurrent()) return null;
-      const { candidate } = step.value;
+      const { candidate, attempts, refusals } = step.value;
+      onPlotSurvey?.({ canonicalId: entry.canonicalId, centers: options.centers?.length, attempts, refusals });
       if (!candidate) continue;
       yield;
       if (!isCurrent()) return null;
@@ -277,8 +280,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
 
     const missing = offer.missingFunctions?.(selected);
     let failure;
-    if (plots.length < offer.minimum) {
-      failure = { state: 'incomplete-settlement', plotsFound: plots.length, minimum: offer.minimum };
+    if (plots.length < minimum) {
+      failure = { state: 'incomplete-settlement', plotsFound: plots.length, minimum };
     } else if (missing?.length) {
       failure = { state: 'incomplete-settlement-functions', missing };
     } else {

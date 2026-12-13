@@ -1,5 +1,7 @@
 const versionPattern = /^[a-f0-9]{64}$/;
 const gitPattern = /^[a-f0-9]{40}$/;
+const evidencePattern = /^sha256:[a-f0-9]{64}(?:#[a-z0-9:/_-]+)?$/;
+const productionEvidence = ['structural', 'functional', 'visual', 'placement', 'approval'];
 const compiledVersion = 'compiled-cells-and-source';
 const encoder = new TextEncoder();
 const decoder = new TextDecoder('utf-8', { fatal: true });
@@ -147,4 +149,28 @@ export async function openReviewedBoundedSettlementCatalog(geometryDirectory, {
   const catalog = await openBoundedBuildingCatalog(directory, { ...catalogOptions, expectedBuilderHead, expectedIndexSha256,
     fetchGeometry, admissions });
   return Object.freeze({ catalog, scope: Object.freeze(scope), placementSha256, pavedStageSha256 });
+}
+
+/** Open portable admissions. A reviewed site packet grants only its original scope. */
+export async function openProductionBoundedSettlementCatalog(geometryDirectory, {
+  expectedApprovalBytes, expectedApprovalSha256, expectedBuilderHead, expectedIndexSha256,
+  fetchGeometry = globalThis.fetch, ...catalogOptions
+} = {}) {
+  const directory = new URL(geometryDirectory);
+  if (!['http:', 'https:'].includes(directory.protocol) || !gitPattern.test(expectedBuilderHead ?? '') ||
+      !versionPattern.test(expectedIndexSha256 ?? '') || !versionPattern.test(expectedApprovalSha256 ?? '') ||
+      !Number.isSafeInteger(expectedApprovalBytes) || expectedApprovalBytes < 2 || typeof fetchGeometry !== 'function')
+    throw new TypeError('Invalid production settlement catalog connection');
+  if (!directory.pathname.endsWith('/')) directory.pathname += '/';
+  const bytes = await readGeometryResponse(fetchGeometry, directory, 'production-approvals.json', expectedApprovalBytes);
+  if (await sha256(bytes) !== expectedApprovalSha256) throw Error('Production settlement approval packet content mismatch');
+  const { schema, builderHead, indexSha256, admissions } = JSON.parse(decoder.decode(bytes));
+  if (schema !== 'mythwrought.production-building-approvals.v1' || builderHead !== expectedBuilderHead ||
+      indexSha256 !== expectedIndexSha256 || !Array.isArray(admissions) || admissions.length === 0 ||
+      admissions.some(admission => !productionEvidence.every(gate =>
+        typeof admission?.receipts?.[gate] === 'string' && evidencePattern.test(admission.receipts[gate]))))
+    throw Error('Production settlement evidence does not match the pinned Builder and catalog');
+  const catalog = await openBoundedBuildingCatalog(directory, { ...catalogOptions, expectedBuilderHead,
+    expectedIndexSha256, fetchGeometry, admissions });
+  return Object.freeze({ catalog, qualifiedVersions: admissions.length });
 }

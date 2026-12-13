@@ -3,7 +3,7 @@ import { readVillageCohortPlacements, villagePlacementReceiptReference, villageP
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 export async function openReviewedSettlementResidents({ indexedDB, storage, getWorld, isCurrent }, receipts,
-  { review, homes, displayName, biome = 'desert', workday }) {
+  { review, homes, displayName, biome = 'desert', workday, scopeToSite = false }) {
   const { scope, placementSha256: digest, pavedStageSha256 } = review;
   const placementReference = villagePlacementReceiptReference(scope, digest);
   const pavingReference = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
@@ -37,6 +37,7 @@ export async function openReviewedSettlementResidents({ indexedDB, storage, getW
     const occupation=workday?.(id);
     return openWorkplaceCitizen({ indexedDB, storage, scope: residentScope, placement: { scope, digest },
       placementReceipt: placement, reference: placementReference, isCurrent: atOriginalBed,
+      scopeToSite,
       registryGeneration: id, workplace: id, displayName, appearance: 'aw:seed-trader', biome,
       shifts: [route.toReversed().slice(1), route.slice(1)],
       intents: { travel: ['walk-to-home-door', 'return-to-bedside'], rest: ['pause-at-home-door', 'rest-at-bedside'] },

@@ -41,6 +41,17 @@ test('a bounded procedural offer allocates essential functions before residentia
   assert.deepEqual(offer.missingFunctions(selected.slice(0, 2)), ['rural-production', 'local-service']);
 });
 
+test('an ordinary village preserves its seeded count when the current catalog is too small', () => {
+  const catalog = catalogFor(['house', 'house', 'house', 'greenhouse', 'bakery', 'tavern']);
+  const host = { catalog, site, isGeographicallyEligible: () => true, requireFunctionalComposition: true };
+  assert.equal(openSettlementCatalogOffer(host).count, 6);
+  assert.deepEqual(openSettlementCatalogOffer({ ...host, preserveBuildingCount: true }), {
+    ok: false, state: 'insufficient-eligible-buildings', eligible: 6, minimum: 6, selectedCount: 8,
+  });
+  const fullCatalog = catalogFor(['house', 'house', 'house', 'house', 'greenhouse', 'bakery', 'tavern', 'stable']);
+  assert.equal(openSettlementCatalogOffer({ ...host, catalog: fullCatalog, preserveBuildingCount: true }).count, 8);
+});
+
 test('a crowded role keeps a place for another building category within the same probe limit', () => {
   const small = catalogFor(['house', 'house', 'house', 'house', 'bakery', 'tavern', 'greenhouse',
     ...Array(96).fill('farm-barn')]).query();

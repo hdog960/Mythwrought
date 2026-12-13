@@ -2,12 +2,13 @@ import { openGameplayTransactions } from '../age-of-integration/gameplay-transac
 import { privateCivilizationActor as actorId } from '../age-of-integration/private-inventory-ports.mjs';
 import { saveFingerprint } from '../persistence.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
-import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute } from './placement-stage.mjs';
+import { validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute, villagePlacementSiteWorldId } from './placement-stage.mjs';
 
 export async function openWorkplaceCitizen({ indexedDB, storage, scope, placement, placementReceipt, reference,
   isCurrent, assignment, displayName, appearance, biome, workplace, shifts, intents,
   registryGeneration = 'civ-host-fixture-citizens', stepHeight = 0, trackCycles = false, watchHostiles = false,
-  canStartAtWorkplace, continueUnloaded = false, startUnloaded = true, participates, workplaceSeconds = restSeconds }) {
+  canStartAtWorkplace, continueUnloaded = false, startUnloaded = true, participates, workplaceSeconds = restSeconds,
+  scopeToSite = false }) {
   if (scope.worldId !== 'world:' + placement.scope.seed || scope.profileId !== placement.scope.generator ||
       !isCurrent()) return null;
   const { source, claim } = villagePlacementReceiptRoute(reference);
@@ -15,7 +16,8 @@ export async function openWorkplaceCitizen({ indexedDB, storage, scope, placemen
       placementReceipt.request?.source !== source || placementReceipt.request.evidence !== reference ||
       !validVillagePlacementReceiptOutcome(reference, placementReceipt.outcome)) return null;
 
-  const citizenScope = { ...scope, generation: registryGeneration };
+  const citizenScope = { ...scope, worldId: scopeToSite ? villagePlacementSiteWorldId(placement.scope) : scope.worldId,
+    generation: registryGeneration };
   const { id, home } = assignment;
   const assignmentBytes = JSON.stringify(assignment);
   const model = ELDERWOOD_WORKERS.find(worker => worker.id === appearance);

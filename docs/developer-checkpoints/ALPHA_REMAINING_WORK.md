@@ -1,5 +1,7 @@
 # Alpha 1.0 remaining work
 
+Civilization production is the immediate priority under the creator's December 13 acceleration directive. The current dependency graph, receiving authority, ordinary settlement targets and qualification results are recorded in the [Civilization production critical path](../civilization/PRODUCTION_CRITICAL_PATH.md).
+
 ## Authoritative ownership
 
 The creator’s reconsolidation trigger was met on December 12, 2026 Central. Both satellite branches published a terminal dependency ledger and explicitly relinquished their write ownership. ALPHA 1.0 DEV owns the canonical branch and the inherited Frontier, Civilization, UNI, World Ascension and Aetherwilds work. The creator authorized `personal-20261211-alpha-uni-lead-01` to close its current work and release the canonical lease to Business. The live writer record determines who may write. [Current writer record](active-development.json) · [Current checkpoint](world-ascension.json) · [Current handoff](ALPHA_MANUAL_HANDOFF.md#current-personal-to-business-continuity) · [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564)

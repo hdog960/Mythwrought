@@ -125,7 +125,7 @@ function openCombinedPlacementReader({ indexedDB, identity, isCurrent, allowEmpt
   });
 }
 
-export async function inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent }) {
+export async function inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent, includePaving = false }) {
   const unavailable = { ok: false, state: 'placement-status-unavailable' };
   const empty = { ok: true, state: 'empty' };
   const { seed, site, generator } = identity ?? {};
@@ -149,7 +149,17 @@ export async function inspectCombinedVillagePlacement({ indexedDB, identity, isC
       const { digest } = JSON.parse(evidence);
       if (sourceRevision !== '0' || expectedRevision !== 0 || !/^[a-f0-9]{64}$/.test(digest) ||
           evidence !== villagePlacementReceiptReference(identity, digest, 'placement')) return unavailable;
-      return { ok: true, state: 'placed', receipt, revision: snapshot.revision };
+      const result = { ok: true, state: 'placed', receipt, revision: snapshot.revision };
+      if (!includePaving) return result;
+      const road = receipts.find(entry => entry.claim === site + ':road');
+      if (!road) return result;
+      const { evidence: roadReference, sourceRevision: roadSourceRevision, expectedRevision: roadPredecessor } = road.request;
+      const { digest: pavedDigest } = JSON.parse(roadReference);
+      if (road.revision !== 2 || roadPredecessor !== receipt.revision || roadSourceRevision !== '0' ||
+          !previousPlacement(road, site + ':road', 'civ:road') ||
+          !/^[a-f0-9]{64}$/.test(pavedDigest) || roadReference !== villagePlacementReceiptReference(identity, pavedDigest, 'road') ||
+          road.outcome !== roadReference) return unavailable;
+      return { ...result, paving: road, placementSha256: digest, pavedStageSha256: pavedDigest };
     } finally { tx.close(); }
   } catch {
     return unavailable;

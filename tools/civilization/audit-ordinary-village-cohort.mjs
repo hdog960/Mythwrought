@@ -1,0 +1,175 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { gunzipSync } from 'node:zlib';
+import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../../src/environment-ground.mjs';
+import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
+import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-settlement-region.mjs';
+import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
+import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
+import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
+import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
+import { isCombinedSeedAdmissionRefusal } from '../../src/manual-biomes/profile-world.mjs';
+import { worldSeedFromText } from '../../src/seeds.mjs';
+import { rankFoundationCenters } from './foundation-survey-centers.mjs';
+
+const [output, biome = 'desert', limitText = '2', cohortStartText = '0'] = process.argv.slice(2);
+const limit = Number(limitText), cohortStart = Number(cohortStartText);
+assert.ok(output && ['desert', 'snow'].includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
+  Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64);
+const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
+const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
+const assets = new URL('../../assets/civilization/', import.meta.url);
+const sha = value => createHash('sha256').update(value).digest('hex');
+const tiles = biome === 'desert' ? [
+  ['seed27051-desert-village'],
+  ['negative1247-v55-eastern-desert-town', ['bathhouse', 'greenhouse', 'inn', 'tavern']],
+  ['negative1247-v55-western-desert-town', ['farm-barn']],
+] : [
+  ['seed180-snow'], ['seed30231-v55-icehook', ['house']], ['seed38612-v55-snow', ['house']],
+];
+const sources = new Map(), admissions = new Map(), overlays = new Map(), witnesses = [];
+let ledger, geometryReads = 0;
+for (const [directory, roles] of tiles) {
+  const asset = new URL(directory + '/', assets);
+  const { review } = await import(new URL('review.mjs', asset));
+  const read = name => readFile(new URL(name + '.gz', asset)).then(gunzipSync);
+  const [indexBytes, packetBytes] = await Promise.all([read('catalog.json'), read('approvals.json')]);
+  assert.deepEqual([indexBytes.length, sha(indexBytes), packetBytes.length, sha(packetBytes)],
+    [review.indexBytes, review.indexSha256, review.approvalBytes, review.approvalSha256]);
+  const index = JSON.parse(indexBytes), packet = JSON.parse(packetBytes);
+  assert.deepEqual([index.geometry.builderHead, index.geometry.builderTree, packet.builderHead], [head, tree, head]);
+  assert.deepEqual(packet.scope, review.scope);
+  ledger ??= index.ledger;
+  assert.deepEqual(index.ledger, ledger);
+  const load = createBoundedBuildingSource(index.geometry, {
+    expectedBuilderHead: head,
+    async readBytes(name) { geometryReads++; return read(name); },
+  });
+  for (const admission of packet.admissions) {
+    const { canonicalId, sourceVersion } = admission;
+    const [, role] = canonicalId.split(':');
+    if (roles && !roles.includes(role) || admissions.has(canonicalId)) continue;
+    const source = index.sources.find(row => row.canonicalId === canonicalId);
+    assert.equal(source?.version, sourceVersion);
+    sources.set(canonicalId, { source, load });
+    // A site-specific approval supplies original geometry and a tested pose
+    // to this native comparison. It does not authorize a production entry.
+    admissions.set(canonicalId, { ...admission, settlements: ['village'],
+      receipts: { ...admission.receipts, approval: 'isolated-planner-rehearsal-only' } });
+    overlays.set(canonicalId, review);
+    witnesses.push({ canonicalId, sourceVersion, originalScope: review.scope, packet: review.approvalSha256,
+      orientations: admission.placement.orientations });
+  }
+}
+assert.equal(ledger.rows.length, 3030);
+const catalog = createBuildingCatalog(ledger, { sources: [...sources.values()].map(({ source }) => source),
+  admissions: [...admissions.values()], loadSource: source => sources.get(source.canonicalId).load(source) });
+assert.equal(geometryReads, 0);
+for (const [canonicalId, admission] of admissions) {
+  const inspected = await catalog.inspectPlacementSource(canonicalId, admission.sourceVersion);
+  assert.equal(inspected?.entry.sourceVersion, admission.sourceVersion);
+}
+assert.equal(geometryReads, admissions.size);
+const buildingOverlay = blueprint => buildReviewedHearthOverlay(blueprint, catalog.get(blueprint.id).sourceVersion,
+  overlays.get(blueprint.id), buildHearthsDoorSuccessor);
+const offsets = [];
+for (let z = -3; z <= 3; z++) for (let x = -3; x <= 3; x++) offsets.push([x, z]);
+offsets.sort(([x, z], [a, b]) => Math.hypot(x, z) - Math.hypot(a, b) || z - b || x - a);
+const rows = [], refusedSeeds = [];
+const started = performance.now();
+for (let sequence = cohortStart; sequence < cohortStart + 6 && rows.length < limit; sequence++) {
+  const seed = worldSeedFromText('civilization-production-village-cohort:' + sequence);
+  const bytes = new Map();
+  const storage = { get length() { return bytes.size; }, key: index => [...bytes.keys()][index] ?? null,
+    getItem: key => bytes.get(key) ?? null, setItem: (key, value) => bytes.set(key, value),
+    removeItem: key => bytes.delete(key) };
+  let opened;
+  try {
+    opened = await createMountainV8CandidateWorld(String(seed), { confirmed: true,
+      generator: WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR, storage,
+      factory: { databases: async () => [], open() { throw Error('Native survey has no databases'); } },
+      locks: { request: (name, { mode }, run) => run({ name, mode }) },
+      allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
+  } catch (error) {
+    if (!isCombinedSeedAdmissionRefusal(error)) throw error;
+    assert.equal(bytes.size, 0);
+    refusedSeeds.push({ seed, reason: error.message });
+    continue;
+  }
+  const { world } = opened, generator = world.base.generationProfile.generator;
+  mountSettlementConstruction(world, storage);
+  const initial = [...bytes];
+  const before = JSON.stringify(world.save());
+  const priorPack2 = JSON.stringify(world.pack2Snapshot());
+  for (const [regionX, regionZ] of offsets) {
+    if (rows.length >= limit) break;
+    if (settlementClassAtRegion(seed, regionX, regionZ) !== 'village' ||
+        !mayHaveSettlementBiome(seed, regionX, regionZ, biome, false)) continue;
+    const site = discoverProceduralSettlementSite(world, regionX, regionZ);
+    if (!site || site.biome !== biome) continue;
+    const since = performance.now();
+    console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
+    const samples = new Map();
+    const checks = new Map(), refusedLayouts = {};
+    function rankedOptions(entry, observed, { isReserved }, fallback = false) {
+      const centers = rankFoundationCenters(world, observed, entry.placement, samples, {
+        reach: 160, limit: 16, separation: 24, isReserved, rankClearanceSurfaces: true,
+      }).slice(fallback ? 8 : 0, fallback ? 16 : 8);
+      return { centers, radius: 16, stride: fallback ? 1 : 2, supportApproach: entry.canonicalId.startsWith('r1:'),
+        tradeApproach: !entry.canonicalId.startsWith('r1:'), detourApproach: true };
+    }
+    let draft;
+    const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, catalog,
+      requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
+      preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
+      plotOptions: rankedOptions,
+      fallbackPlotOptions: (entry, observed, reserved) => rankedOptions(entry, observed, reserved, true),
+      onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
+        const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
+        total.searches++;
+        total.attempts += attempts;
+        total.centers += centers;
+        for (const [reason, count] of Object.entries(refusals)) total.refusals[reason] = (total.refusals[reason] ?? 0) + count;
+        checks.set(canonicalId, total);
+      },
+    }, { async verifyLayout(proposal) {
+      function refused(result) {
+        refusedLayouts[result.state] = (refusedLayouts[result.state] ?? 0) + 1;
+        return { ...result, retry: true };
+      }
+      try {
+        const materializer = await prepareSettlementMaterializer({ world, survey: proposal, catalog,
+          buildHearthsDoorSuccessor: buildingOverlay });
+        const placement = materializer.stage(storage);
+        if (!placement.ok) return refused(placement);
+        const road = prepareCombinedSettlementRoad({ ...placement, survey: proposal, verifyNavigation: true });
+        if (!road.ok) return refused(road);
+        draft = { placement: placement.record, paving: road.record };
+        return { ok: true };
+      } catch (error) {
+        if (!(error instanceof SettlementLayoutRefusal)) throw error;
+        return refused({ ok: false, state: 'construction-layout-refused', reason: error.message,
+          ...(error.sectionKey ? { sectionKey: error.sectionKey } : {}) });
+      }
+    } });
+    const row = { seed, generator, site, state: survey.ok ? 'native-draft' : survey.state, nativeMilliseconds: Math.round(performance.now() - since),
+      checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(survey.ok ? {
+        plots: survey.plots.map(({ candidate }) => candidate.plan), roadLengths: survey.links.map(link => link.length),
+        placementSha256: sha(draft.placement), pavingSha256: sha(draft.paving),
+      } : { reason: survey.reason ?? null, plotsFound: survey.plotsFound ?? null }) };
+    rows.push(row);
+    console.log(JSON.stringify({ stage: 'finished', seed, site: site.id, state: row.state, milliseconds: row.nativeMilliseconds,
+      plots: row.plots?.length ?? row.plotsFound, reason: row.reason }));
+    if (survey.ok) await writeFile(output + '.' + rows.length + '.stages.json', JSON.stringify(draft), { flag: 'wx' });
+  }
+  assert.equal(JSON.stringify(world.save()), before);
+  assert.equal(JSON.stringify(world.pack2Snapshot()), priorPack2);
+  assert.deepEqual([...bytes], initial);
+}
+await writeFile(output, JSON.stringify({ scope: 'Source-bound native feasibility diagnostic without production admissions',
+  biome, builderHead: head, builderTree: tree, preservedIdentities: ledger.rows.length, qualifiedVersions: 0,
+  offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });

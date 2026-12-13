@@ -51,7 +51,8 @@ export function representedSettlementFunctions(classification, categories) {
 
 /** Offer the original catalog's admitted building metadata for a surveyed site.
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
-export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false } = {}) {
+export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false,
+  preserveBuildingCount = false } = {}) {
   const policy = site && Object.hasOwn(policies, site.classification) ? policies[site.classification] : null;
   const parts = siteId.exec(site?.id ?? '');
   if (!policy || !parts || typeof site.biome !== 'string' ||
@@ -77,7 +78,10 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'))]));
   const capacity = entries.filter(entry => entry.category === 'house').length +
     new Set(entries.filter(entry => entry.category !== 'house').map(entry => entry.category)).size;
-  if (capacity < policy.min) return { ok: false, state: 'insufficient-eligible-buildings', eligible: capacity, minimum: policy.min };
+  const selectedCount = policy.min + roll(id, 0, 'count', policy.max - policy.min + 1);
+  if (capacity < policy.min || preserveBuildingCount && capacity < selectedCount)
+    return { ok: false, state: 'insufficient-eligible-buildings', eligible: capacity, minimum: policy.min,
+      ...(preserveBuildingCount ? { selectedCount } : {}) };
 
   const functions = requireFunctionalComposition ? requiredFunctions[classification] : {};
   function unrepresented(categories) {
@@ -87,7 +91,7 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   if (missing.length) return { ok: false, state: 'insufficient-settlement-functions', missing };
   const missingFunctions = selected => unrepresented(new Set(selected.map(key => admitted.get(key)?.category)));
 
-  const count = Math.min(capacity, policy.min + roll(id, 0, 'count', policy.max - policy.min + 1));
+  const count = Math.min(capacity, selectedCount);
   const preferredSize = slot => weightedSize(weights, roll(id, slot, 'size', 100));
 
   function candidates(slot, placed, limit = Infinity) {
