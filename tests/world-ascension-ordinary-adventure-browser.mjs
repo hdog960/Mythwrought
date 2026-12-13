@@ -25,11 +25,14 @@ const mineOriginalScenery=process.argv.includes('--mine-original-scenery');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
 const spawnCourse=spawnPath?JSON.parse(await readFile(spawnPath,'utf8')):null;
+const failedSurfaceReplayPath=process.env.ALPHA_WA_FAILED_SURFACE_REPLAY;
+const failedSurfaceReplay=failedSurfaceReplayPath?JSON.parse(await readFile(failedSurfaceReplayPath,'utf8')):null;
 if(spawnCourse){
   assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
   assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
 }
+if(failedSurfaceReplay)assert.equal(failedSurfaceReplay.spawnApproach.routeSha256,spawnCourse?.routeSha256);
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
 if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.length===2&&
@@ -955,6 +958,50 @@ async function runUnderworldPassage(){
     ordinaryCreation:true,originDisconnected:true,coldReceiptsExact:true,coldLandingMarkerExact:true,historicalPreserved:true});
 }
 
+async function diagnoseOriginalSurfaceObstruction(){
+  assert.equal(seed,failedSurfaceReplay.seed);
+  assert.equal(generator,failedSurfaceReplay.generator);
+  const from=failedSurfaceReplay.spawnApproach.visited.at(-1).point;
+  const target=JSON.parse(failedSurfaceReplay.failure.split('did not reach ')[1]).point;
+  const course=spawnCourse.fixtureCells;
+  const first=course.findIndex(point=>point.join()===from.join());
+  const last=course.findIndex((point,index)=>index>first&&point.join()===target.join());
+  assert.ok(first>0&&last>first);
+  const route=course.slice(first,last+1);
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const terrain=()=>page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  const untouched=await terrain();
+  assert.deepEqual(JSON.parse(untouched),{schema:1,seed,edits:[]});
+  report.stage='diagnose the original surface transition from a prepared stance';
+  report.diagnostic={from,target,route,prepared:true,priorFailure:failedSurfaceReplay.failure,passes:[]};
+  for(const boundedLegs of [true,false]){
+    const run={boundedLegs};
+    report.diagnostic.passes.push(run);
+    await place(from);
+    await page.evaluate(()=>{window.__alphaDescentTrace.samples.length=0;});
+    try{
+      run.visited=await walkGroundedCourse(route,boundedLegs?{boundedLegs:true}:{terminal:new Set(route.map(point=>point.join(',')))});
+    }catch(error){run.failure=String(error);}
+    run.snapshot=await page.evaluate(()=>{
+      const game=window.__mythwroughtTest,pose=game.m5ObservedPose(),scene=document.querySelector('#scene');
+      const vx=Math.floor(pose.x),vy=Math.floor(pose.feet+.01),vz=Math.floor(pose.z);
+      const cells=[];
+      for(let x=vx-2;x<=vx+2;x++)for(let z=vz-1;z<=vz+3;z++)for(let y=vy-1;y<=vy+2;y++)cells.push([x,y,z]);
+      return {pose,terrain:game.frontierFormationResidency(cells),water:game.observedWaterImmersion(),
+        trace:window.__alphaDescentTrace.samples,
+        renderedFrames:scene.dataset.renderedFrames,nonblockInstances:scene.dataset.nonblockInstances,
+        nonblockSaveState:scene.dataset.nonblockSaveState,status:document.querySelector('#status').textContent,
+        target:document.querySelector('#targetInfo').textContent,online:navigator.onLine};
+    });
+    await saveReport();
+  }
+  if(process.env.ALPHA_WA_DUNGEON_IMAGE)await page.screenshot({path:process.env.ALPHA_WA_DUNGEON_IMAGE});
+  assert.equal(await terrain(),untouched);
+  assert.deepEqual(report.errors,[]);
+  report.diagnostic.exactTerrain=true;
+  report.stage='original surface obstruction diagnostic complete';
+}
+
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try {
@@ -1009,7 +1056,8 @@ try {
         health:document.querySelector('#scene').dataset.mobHealth});
     }).observe(status,{childList:true,subtree:true,characterData:true});
   });
-  if(landingOnly)await walkAdditionalOriginalHub();
+  if(failedSurfaceReplay)await diagnoseOriginalSurfaceObstruction();
+  else if(landingOnly)await walkAdditionalOriginalHub();
   else if(approachPath)await walkOriginalSurfaceApproach();
   else if(deeperPath)await walkOriginalFirstHatch();
   else if(puzzlePath){
