@@ -9,6 +9,7 @@ import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 import {BLOCK,raycast as raycastLegacy} from '../voxel.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y} from '../depth.mjs';
 import {PHYSICAL_MAX_Y,UPPER_MIN_Y} from '../world-height.mjs';
+import {pack2ShapeOf} from '../pack2-integration.mjs';
 import {buildPack5UpperSections,pack5UpperMesh,Pack5UpperIndex} from './upper-sections.mjs';
 import {makePack5Fixture,orientedParts,rotateCellOffset} from '../block-packs/pack-5/fixture.mjs';
 import {PACK5_BUILDER_FAMILIES,PACK5_BUILDER_CATALOG,resolvePack5BuilderAsset} from './catalog.mjs';
@@ -21,6 +22,8 @@ const offset=(a,b)=>a.map((n,i)=>n+b[i]);
 const within=(cell)=>validCell(cell)&&cell[1]>=WORLD_MIN_Y&&cell[1]<=WORLD_MAX_Y;
 const overlap=(a,b)=>a[0]<b[3]&&a[3]>b[0]&&a[1]<b[4]&&a[4]>b[1]&&a[2]<b[5]&&a[5]>b[2];
 const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
+const pack2PlankId=59;
+const fullCell=[0,0,0,1,1,1];
 // Exact ray/AABB math matches the canonical Pack 5 fixture; only discovery
 // changes, from scanning ALL furnishings to probing nearby occupied cells.
 function hitBox(origin,unit,box){
@@ -55,14 +58,16 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     if(affected.size)upperRebuild(next,affected);
     upperIndex=next;if(affected.size)upperRevision++;
   }
-  // Newer main hosts registered biome or physical asset IDs beyond legacy
-  // 0–8, some of them non-solid. Do not treat *every* nonzero ID as support.
-  // Only a future cross-pack registry can certify non-legacy supports.
+  // Use the placed Pack 2 plank only when its authored collision fills the support cell.
   const supportSolid=cell=>{
     if(!withinHost(cell))return false;
     const id=world.get(...cell);
     if(!Number.isSafeInteger(id)||id<=BLOCK.AIR)return false;
     if(id<=BLOCK.DEEPSTONE)return true;
+    if(id===pack2PlankId){
+      const state=world.getPack2State?.(...cell);
+      if(state?.id===id&&pack2ShapeOf(id,state).boxes.some(box=>box.every((value,index)=>value===fullCell[index])))return true;
+    }
     return typeof world.pack5StructuralSupport==='function'&&
       world.pack5StructuralSupport([...cell],id)===true;
   };

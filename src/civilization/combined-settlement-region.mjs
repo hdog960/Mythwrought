@@ -106,12 +106,13 @@ async function prepareSettlementRegion({
     const cohort = survey.preparePlacement();
     if (!cohort.ok) return cohort;
 
-    const materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
     // Paving uses the primary that just passed native readback in the
     // private draft. The live terrain and receipt stores are untouched.
     let readback;
     let draft;
+    let materializer;
     try {
+      materializer = await prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor });
       draft = materializer.stage(mountainV8Storage(storage), verified => { readback = verified; });
     } catch (error) {
       if (!surveyOptions.retryObstructedLayouts || !(error instanceof SettlementLayoutRefusal)) throw error;

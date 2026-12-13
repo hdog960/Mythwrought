@@ -26,6 +26,8 @@ export async function openOrdinaryDesertVillage(ports, scope) {
     readCounter: () => ports.canTrade?.() === true ? services.readStaffedCounter(ports.readCitizen) : null,
   }, receipts) : null;
   if (!isCurrent()) return null;
-  return Object.freeze({ citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)], redwash,
+  return Object.freeze({ citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
+    get commerce() { return redwash?.commerce; }, commerceLabel: redwash?.label,
+    openCommerce: redwash?.openCommerce, isTradeAvailable: () => redwash?.isTradeAvailable() ?? false,
     observe: () => services?.observe() ?? workplaces.find(site => site.observe)?.observe() ?? null, isCurrent });
 }

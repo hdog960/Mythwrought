@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK,collides} from '../src/voxel.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';
 import {createPack5LiveAdapter} from '../src/pack5-integration/live-adapter.mjs';
 import {pack5TerrainVertices,createPack5GpuStream} from '../src/pack5-integration/terrain-buffer.mjs';
@@ -62,6 +63,25 @@ test('independent Pack 5 checksum sidecar survives new world/session without tou
   assert.equal(JSON.stringify(w.save()),before);
   assert.equal(w.save().schema,1);
   assert.ok([...storage.m.keys()].every(k=>k.startsWith(key)));
+});
+test('original market counter reopens on a full Pack 2 plank and refuses an open door as backing',()=>{
+  const storage=store(),base=new VoxelWorld(179);
+  for(const x of [0,2])for(const y of [18,19])base.set(x,y,0,BLOCK.AIR);
+  const world=new Pack2LiveWorld(base);
+  assert.equal(world.placePack2(0,18,0,59,{rotation:0}),true);
+  assert.equal(world.placePack2(2,18,0,67,{rotation:0,open:true}),true);
+  const before=JSON.stringify(world.save()),pack2=world.pack2Snapshot();
+  const first=createPack5LiveAdapter(world,{storage});
+  assert.equal(first.layer.place('pack5:086',[0,19,0],2,'ledger-service').ok,true);
+  assert.equal(first.layer.place('pack5:086',[2,19,0],2,'ledger-service').ok,false);
+  assert.equal(first.supportsLegacyCell([0,18,0]),true);
+  first.save();
+  const reopened=createPack5LiveAdapter(new Pack2LiveWorld(base,pack2.cells),{storage});
+  assert.equal(reopened.load.source,'journal');
+  assert.equal(reopened.load.count,1);
+  assert.deepEqual(reopened.snapshot(),first.snapshot());
+  assert.equal(JSON.stringify(world.save()),before);
+  assert.deepEqual(world.pack2Snapshot(),pack2);
 });
 test('malformed and cross-seed sidecars fail closed and do not destroy original or current placements',()=>{
   const s=store(),a=createPack5ConstructionLayer(plainWorld());

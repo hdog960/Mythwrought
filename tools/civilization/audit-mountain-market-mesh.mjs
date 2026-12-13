@@ -6,11 +6,17 @@ import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs'
 import { Manual14ChunkBudgetExceeded, manual14ChunkKey, meshManual14Chunk,
   validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { placeHouses } from '../../src/civilization/hearth-materializer.mjs';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { prepareOriginalMountainMarket, readMountainMarketFixtures } from '../../src/civilization/original-mountain-market.mjs';
 import { measureNorthRoofBudget } from './north-roof-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, output] = process.argv.slice(2);
-assert.ok(builder && output, 'Pass the pinned Builder checkout and a fresh report path');
+const [builder, output, mode] = process.argv.slice(2);
+assert.ok(builder && output && (mode === undefined || mode === '--fixture-mounts'),
+  'Pass the pinned Builder checkout and a fresh report path. Use --fixture-mounts for the receiving fixtures.');
 const prior = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-12/v710-original-mountain-market-budget.json', import.meta.url), 'utf8'));
 const { builderHead, builderTree, inherited, sources, git } = await openPinnedBuilderSources(builder);
@@ -36,6 +42,71 @@ for (const { canonicalId, sourceVersion } of prior.marketCandidates) {
   blueprints.set(canonicalId, blueprint);
 }
 assert.equal(fixtureSources.length, 12);
+
+if (mode === '--fixture-mounts') {
+  const records = fixtureSources.map(source => {
+    const blueprint = blueprints.get(source.canonicalId);
+    const original = JSON.stringify(blueprint);
+    const fixtures = readMountainMarketFixtures(blueprint, source.sourceVersion);
+    assert.equal(fixtures?.length, source.originalPack5.length, source.canonicalId);
+    assert.equal(readMountainMarketFixtures(blueprint, '0'.repeat(64)), null);
+    assert.equal(JSON.stringify(blueprint), original);
+    return { ...source, title: blueprint.title, fixtures };
+  });
+  assert.equal(records.reduce((count, row) => count + row.fixtures.length, 0), 83);
+  const mounted = [];
+  for (const [canonicalId, origin] of [
+    ['r2:market-square:mountain:small:02', [9, 17, 15]],
+    ['r2:market-square:mountain:medium:01', [6, 17, 5]],
+  ]) {
+    const original = records.find(row => row.canonicalId === canonicalId);
+    mounted.push(verifyMountedMarket(blueprints.get(canonicalId), original, origin));
+  }
+  await writeFile(output, JSON.stringify({ builderHead, builderTree, geometryOnly: true, records, mounted }, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify({ originals: records.length, fixtures: 83, coldMounts: mounted.length }));
+  process.exit(0);
+}
+
+function verifyMountedMarket(blueprint, original, origin) {
+  const { canonicalId, sourceVersion, fixtures } = original;
+  const seed = 179;
+  // Isolate the native material and save owners on an in-memory bearing pad.
+  const base = () => {
+    const world = new VoxelWorld(seed);
+    world.legacyBlockAt = (_x, y, _z) => y < origin[1] ? BLOCK.STONE : BLOCK.AIR;
+    return world;
+  };
+  const bytes = new Map();
+  const storage = { getItem: key => bytes.get(key) ?? null,
+    setItem: (key, value) => bytes.set(key, String(value)), removeItem: key => bytes.delete(key) };
+  const world = new Pack2LiveWorld(base());
+  const options = { includePack3: true, allowCompactPack1: true };
+  const layers = mountSettlementConstruction(world, storage, options);
+  const entrances = blueprint.openings.filter(opening => opening.type === 'entrance').map(({ x, y, z }) =>
+    ({ at: [origin[0] + x, origin[1] + y, origin[2] + z], facing: 'north', road: true }));
+  const plan = { canonicalId, sourceVersion, origin, turns: 0, entrances, foundation: [], foundationCells: 0 };
+  const market = prepareOriginalMountainMarket(blueprint, plan);
+  placeHouses(world, layers, [{ ...market, plan }]);
+  for (const fixture of fixtures) {
+    const placed = world.pack5Layer.cell(market.at(fixture.at));
+    assert.equal(placed?.symbolicId, fixture.asset);
+    assert.equal(placed?.rotation, fixture.orientation);
+    assert.equal(placed?.variant, fixture.variant);
+  }
+  const aisles = fixtures.map(fixture => {
+    const [x, y, z] = market.at(fixture.aisle);
+    assert.ok(!collides(world, x + .5, y, z + .5) && collides(world, x + .5, y - .002, z + .5));
+    return [x, y, z];
+  });
+  const coldBase = base();
+  for (const [x, y, z, id] of world.save().edits) assert.ok(coldBase.set(x, y, z, id));
+  const reopened = new Pack2LiveWorld(coldBase, world.pack2Snapshot().cells);
+  mountSettlementConstruction(reopened, storage, options);
+  assert.deepEqual(reopened.pack5Layer.snapshot(), world.pack5Layer.snapshot());
+  assert.deepEqual(reopened.manual14Layer.snapshot(), world.manual14Layer.snapshot());
+  assert.equal(reopened.pack3Runtime.serialize(), world.pack3Runtime.serialize());
+  return { canonicalId, sourceVersion, origin, fixtures: fixtures.length, aisles, coldExact: true };
+}
 
 const roofOrientations = ['north', 'east', 'south', 'west'];
 const results = [];
