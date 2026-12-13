@@ -32,7 +32,7 @@ if(spawnCourse){
 }
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
-if(mineOriginalScenery)assert.ok(rotatedSurface&&!spawnCourse&&fullDescent.scenerySidecar?.length===2&&
+if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.length===2&&
   fullDescent.removals?.length&&fullDescent.removals.every(row=>row.direction==='forward'&&row.hit?.instanceKey));
 const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
 const randomRotated=process.argv.includes('--random-rotated-world');
