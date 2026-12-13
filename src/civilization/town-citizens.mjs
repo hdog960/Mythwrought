@@ -14,6 +14,8 @@ import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mj
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 
+const westernDesertTownSite = 'civ:surface-v1:-1247:-4:4';
+
 async function readReviewedServiceAuthority({ indexedDB, getWorld, isCurrent }, { seed, generator, site }) {
   const world = getWorld();
   if (world?.seed !== seed || world.base?.generationProfile?.generator !== generator || !isCurrent()) return null;
@@ -69,6 +71,7 @@ async function openGeneratedTownServices(ports, world, generator) {
   const currentPorts = { ...ports, isCurrent: authority.current };
   const residentPorts = { ...currentPorts, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   const easternTown = authority.receipts.scope.site === 'civ:surface-v1:-1247:2:3';
+  const westernTown = authority.receipts.scope.site === westernDesertTownSite;
   const reviewedCity = world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   const [desert, snow, readAnimalShelter, housing, school] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
@@ -82,6 +85,8 @@ async function openGeneratedTownServices(ports, world, generator) {
       : easternTown
         ? import('./reviewed-eastern-town-publican.mjs').then(({ openReviewedEasternTownPublican }) =>
           openReviewedEasternTownPublican(residentPorts, authority.receipts)).catch(() => null)
+        : westernTown
+        ? openReviewedWesternDesertTownResidents(residentPorts, authority.receipts).catch(() => null)
         : reviewedCity
         ? import('./duneflute-city-workday.mjs').then(({ openReviewedDesertCity }) =>
           openReviewedDesertCity(currentPorts, authority.receipts)).catch(() => null)
@@ -109,6 +114,17 @@ async function openGeneratedTownServices(ports, world, generator) {
 
 const proceduralSnowSites = new Map([[27193, 'civ:surface-v1:27193:-8:-5'], [38612, 'civ:surface-v1:38612:-4:2']]);
 const stonebridleSites = new Map([[28473, 'civ:surface-v1:28473:-1:0'], [-757, 'civ:surface-v1:-757:1:-1']]);
+
+async function openReviewedWesternDesertTownResidents(ports, receipts) {
+  const [{ review }, { westernDesertTownHomes }, { openReviewedSettlementResidents }] = await Promise.all([
+    import('../../assets/civilization/negative1247-v55-western-desert-town/review.mjs'),
+    import('../../assets/civilization/negative1247-v55-western-desert-town/residents.mjs'),
+    import('./reviewed-settlement-residents.mjs'),
+  ]);
+  const citizens = await openReviewedSettlementResidents(ports, receipts,
+    { review, homes: westernDesertTownHomes, displayName: 'Western Desert Town Resident' });
+  return { citizens };
+}
 
 async function openReviewedProceduralSnowResidents(ports, receipts) {
   const alternate = receipts.scope.seed === 38612;

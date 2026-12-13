@@ -8034,6 +8034,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:2:3:'))
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
       },
+      stockWesternDesertTownResidents(){
+        return (stockSettlement?.citizens??[]).filter(owner=>owner.id.startsWith('citizen:desert-town:-1247:-4:4:'))
+          .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);
+      },
       stockTemperateTownResidents(){
         return (stockSettlement?.temperateTownResidents??[])
           .map(owner=>mobSession?.citizenStatus?.(owner.id)).filter(Boolean);

@@ -6,14 +6,17 @@ import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
-const withResidents=process.argv.includes('--east-residents');
-const east=withResidents||process.argv.includes('--east');
+const westResidents=process.argv.includes('--west-residents');
+const east=process.argv.includes('--east-residents')||process.argv.includes('--east');
+assert.ok(!westResidents||!east);
+const withResidents=westResidents||process.argv.includes('--east-residents');
 const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
   await import('../assets/civilization/negative1247-v55-western-desert-town/review.mjs');
 const market=review.selection.find(row=>row.canonicalId==='r2:market-square:desert:medium:04');
 const route=originalCinnabarMarketCourse(market), court=route.at(-1).map(Math.floor);
 const qualification=east?'reviewed-eastern-desert-town':'reviewed-v55';
-const homes=withResidents?(await import('../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs')).easternDesertTownHomes:[];
+const homes=westResidents?(await import('../assets/civilization/negative1247-v55-western-desert-town/residents.mjs')).westernDesertTownHomes:
+  withResidents?(await import('../assets/civilization/negative1247-v55-eastern-desert-town/residents.mjs')).easternDesertTownHomes:[];
 const resident=homes[0];
 const workdayKey=resident?V8_STORAGE_PREFIX+'mythwrought-civ-'+resident.id+'-workday-v1:'+review.scope.seed:null;
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -24,6 +27,9 @@ const page = await context.newPage(), report={ scope:review.scope, chromium:brow
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const location=review.scope.site.split(':').slice(2).join('-');
 const arrivalId='settlement-'+location, marketId='cinnabar-market-'+location;
+const workerId='citizen:cinnabar:'+review.scope.site.split(':').slice(2).join(':')+':market-worker';
+const workerKey=V8_STORAGE_PREFIX+'mythwrought-civ-cinnabar:'+review.scope.site.split(':').slice(2).join(':')+'-workday-v1:'+review.scope.seed;
+const residentProbe=east?'stockEasternDesertTownResidents':'stockWesternDesertTownResidents';
 const quest='Explore Cinnabar Town', questId='discovery:quest:cinnabar-town';
 const menu=()=>page.locator('#menu').tap();
 const tap=name=>page.getByRole('button',{name,exact:true}).tap();
@@ -55,7 +61,7 @@ const readQuest=()=>page.evaluate(({database,table,key})=>new Promise((resolve,r
   key:JSON.stringify(['world:'+review.scope.seed,review.scope.generator,'civ-adventure:'+arrivalId])});
 
 async function visit([x,feet,z]){
-  await menu();
+  if(!await page.locator('#closeHelp').isVisible())await menu();
   await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
     {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),[x,feet,z]);
   await page.locator('#closeHelp').tap();
@@ -65,14 +71,46 @@ async function visit([x,feet,z]){
   },[x,feet,z]);
 }
 
-const readWorkday=()=>page.evaluate(key=>localStorage.getItem(key),workdayKey);
-const readResidents=()=>page.evaluate(()=>window.__mythwroughtTest.stockEasternDesertTownResidents());
+const readWorkday=(key=workdayKey)=>page.evaluate(key=>localStorage.getItem(key),key);
+const readResidents=()=>page.evaluate(method=>window.__mythwroughtTest[method](),residentProbe);
+const saveGame=async()=>{
+  await menu();
+  if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
+  await page.locator('#save').tap();
+  await wait(()=>document.querySelector('#status')?.textContent==='World edits verified and saved',null,15000);
+};
 async function registerResidents(){
-  await wait(size=>window.__mythwroughtTest.stockEasternDesertTownResidents().length===size,homes.length);
+  await wait(({method,size})=>window.__mythwroughtTest[method]().length===size,{method:residentProbe,size:homes.length});
   const all=await readResidents();
   assert.deepEqual(all.map(row=>row.id).sort(),homes.map(row=>row.id).sort());
   assert.ok(all.every(row=>row.registrationRevision===1&&row.placementRevision===1));
   return all;
+}
+
+async function observeWesternMarketWorkday(){
+  report.stage='observe the exact Western Cinnabar worker at the original court';
+  await visit(route.at(-5));
+  await page.evaluate(([x,y,z])=>window.__mythwroughtTest.aimAtStagedPoint(x,y+1.25,z),route.at(-1));
+  const staffed=await wait(({id,court})=>{
+    const game=window.__mythwroughtTest,worker=game.stockCinnabarWorker();
+    if(worker?.id!==id||worker.intent!=='staff-market-court'||!worker.actor?.grounded||
+       Math.hypot(...worker.actor.position.map((value,axis)=>value-court[axis]))>.2)return null;
+    const visual=game.mobAcceptanceSnapshot(worker.actor.id);
+    return visual?.tracked&&visual.drawn>0&&visual.glError===0&&!visual.contextLost?worker:null;
+  },{id:workerId,court:route.at(-1)},90000).then(handle=>handle.jsonValue());
+  assert.deepEqual([staffed.registrationRevision,staffed.placementRevision],[1,1]);
+  const moving=await wait(({id,court})=>{
+    const worker=window.__mythwroughtTest.stockCinnabarWorker();
+    return worker?.id===id&&worker.intent==='return-to-arrival-arcade'&&worker.actor?.grounded&&
+      Math.hypot(worker.actor.position[0]-court[0],worker.actor.position[2]-court[2])>1?worker:null;
+  },{id:workerId,court:route.at(-1)},30000).then(handle=>handle.jsonValue());
+  await saveGame();
+  const workday=await readWorkday(workerKey);
+  assert.ok(workday);
+  const saved=JSON.parse(JSON.parse(workday).payload);
+  assert.equal(saved.id,workerId);
+  assert.equal(saved.placement,review.placementSha256);
+  return {staffed,moving,workday,savedPosition:saved.movement.position};
 }
 
 async function walkMarket(){
@@ -148,25 +186,28 @@ try{
   const run=await readQuest();
   assert.deepEqual(JSON.parse(run).receipts.map(row=>row.claim),[questId,marketId,questId+':complete']);
   await page.getByRole('region',{name:'Adventure journal'}).getByRole('button',{name:'Close',exact:true}).tap();
+  if(westResidents)report.worker=await observeWesternMarketWorkday();
   if(withResidents){
-    report.stage='observe an original Eastern Desert resident leaving the authenticated bedside';
+    report.stage='observe an original '+(east?'Eastern':'Western')+' Desert resident leaving the authenticated bedside';
     const registered=await registerResidents();
     await visit(resident.route.at(-5));
-    const moving=await wait(({id,home})=>{
-      const row=window.__mythwroughtTest.stockEasternDesertTownResidents().find(actor=>actor.id===id);
+    const moving=await wait(({method,id,home})=>{
+      const row=window.__mythwroughtTest[method]().find(actor=>actor.id===id);
       const position=row?.actor?.position;
       return row?.intent==='walk-to-home-door'&&row.actor?.grounded&&
         Math.hypot(position[0]-home[0],position[2]-home[2])>.8?row:null;
-    },{id:resident.id,home:resident.route.at(-1)}).then(handle=>handle.jsonValue());
-    await menu();
-    if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
-    await page.locator('#save').tap();
+    },{method:residentProbe,id:resident.id,home:resident.route.at(-1)}).then(handle=>handle.jsonValue());
+    await saveGame();
     const workday=await readWorkday();
     assert.ok(workday);
     const {id,placement,movement}=JSON.parse(JSON.parse(workday).payload);
     assert.equal(id,resident.id);
     assert.equal(placement,review.placementSha256);
-    report.residents={registered:registered.length,moving,workday,savedPosition:movement.position};
+    report.residents={registered:registered.length,ids:registered.map(row=>row.id),moving,workday,savedPosition:movement.position};
+    if(westResidents){
+      report.worker.workday=await readWorkday(workerKey);
+      report.worker.savedPosition=JSON.parse(JSON.parse(report.worker.workday).payload).movement.position;
+    }
   }
   report.stage='reopen the original town and completed quest offline';
   assert.ok((await page.goto(origin+'?alpha-preview',{waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -179,11 +220,28 @@ try{
     assert.equal(await readWorkday(),report.residents.workday);
     if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
     await visit(resident.route.at(-5));
-    const restored=await wait(id=>window.__mythwroughtTest.stockEasternDesertTownResidents().find(row=>
-      row.id===id&&row.restored&&row.actor?.grounded),resident.id).then(handle=>handle.jsonValue());
+    const restored=await wait(({method,id})=>window.__mythwroughtTest[method]().find(row=>
+      row.id===id&&row.restored&&row.actor?.grounded),{method:residentProbe,id:resident.id}).then(handle=>handle.jsonValue());
     assert.ok(Math.hypot(...restored.actor.position.map((value,axis)=>value-report.residents.savedPosition[axis]))<1.5);
     report.residents.restored=restored;
     report.residents.exactColdWorkday=true;
+  }
+  if(westResidents){
+    report.stage='recover the original Western Cinnabar worker offline';
+    assert.equal(await readWorkday(workerKey),report.worker.workday);
+    const nearby=route.find(point=>{
+      const distance=Math.hypot(point[0]-report.worker.savedPosition[0],point[2]-report.worker.savedPosition[2]);
+      return distance>=2&&distance<=5;
+    });
+    assert.ok(nearby);
+    await visit(nearby);
+    const restored=await wait(id=>{
+      const worker=window.__mythwroughtTest.stockCinnabarWorker();
+      return worker?.id===id&&worker.restored&&worker.actor?.grounded?worker:null;
+    },workerId,60000).then(handle=>handle.jsonValue());
+    assert.ok(Math.hypot(...restored.actor.position.map((value,axis)=>value-report.worker.savedPosition[axis]))<1.5);
+    report.worker.restored=restored;
+    report.worker.exactColdWorkday=true;
   }
   await page.locator('#miniMapButton').tap();
   for(const [id,label] of [[arrivalId,'Cinnabar Town'],[marketId,'Cinnabar Split Yard Exchange']]){

@@ -1,0 +1,8 @@
+# UNVERIFIED Western Desert Town recovery
+
+The last qualified checkpoint is 63324266ce7086fe91912c8cf48474db5b593764, sequence 1040, on dev/business/mythwrought-alpha-civilization-20261203. This isolated recovery ref does not authorize release or a writer switch. Owner personal-20261211-alpha-uni-lead-01.
+
+Runtime candidate v917 connects ten original Western homes to existing citizen registration and leaves the original Cinnabar receipt identity in place. The Git-pinned native audit verified all ten original beds and routes in both directions and the original 21-position market workday. The source cache verified 1,251 assets. Sixteen focused native roster and workday tests passed. The first installed test reached the original court, observed the rendered worker and saved its workday. It then timed out because the replay tried opening Settings over the Settings overlay. The recovery source includes the corrected runner. Installed residential and offline checks still require an accepted run, and the independent Eastern runtime regression remains pending.
+
+Fetch this exact recovery ref separately. Inspect it against 63324266ce7086fe91912c8cf48474db5b593764. If still relevant after the canonical ownership transfer, apply the scoped changes and omit this recovery note from a qualified implementation. From the restored preview set MW_TOWN_ORIGIN and MW_TOWN_REPORT, then run node tests/civ-reviewed-v55-western-desert-town-browser.mjs --west-residents. Run its --east-residents case separately, and node scripts/ci/build-stage-cache-manifest.mjs --check. The frozen CIV source pin, native audit and tool setup are in docs/CROSS_CODEX_CONTINUITY.md. Business account write access has not been verified.
+
