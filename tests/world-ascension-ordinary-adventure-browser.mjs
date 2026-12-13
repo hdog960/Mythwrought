@@ -19,6 +19,8 @@ const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePat
 const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
 const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
 const continuousDungeonWalk=Boolean(deeperPath)&&process.argv.includes('--continuous-dungeon-walk');
+const defendOriginalEastPassage=process.argv.includes('--defend-original-e75');
+if(defendOriginalEastPassage)assert.ok(continuousDungeonWalk,'Use the original third hatch fixture and continuous dungeon walking');
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
@@ -335,6 +337,7 @@ async function walkOriginalFirstHatch(){
   const crushing=plan.crushingCeiling;
   const combat=plan.lowestArenaCombat;
   assert.ok(!third || second && !crushing,'The third-hatch and Crushing Ceiling routes diverge at r2.0');
+  if(defendOriginalEastPassage)assert.ok(third);
   assert.ok(!plan.remainingHatches || third && fourth && fifth && plan.remainingHatches.length===2,
     'Continue both lower hatches from the original third landing');
   seen.add(lower);
@@ -349,7 +352,36 @@ async function walkOriginalFirstHatch(){
     const nextKey=next.key, predecessor=current;
     for(const {from,to,edge,route} of next.course){
       report.stage='walk the original '+edge+' passage to '+to;
-      const walked=await walkGroundedCourse(route,{boundedLegs:true});
+      let walked;
+      if(defendOriginalEastPassage&&edge==='e75'&&to==='r2.6'){
+        const stance=route.findIndex(([x,feet,z])=>x===881&&feet===-170&&z===159);
+        assert.ok(stance>0);
+        const approach=await walkGroundedCourse(route.slice(0,stance+1),{boundedLegs:true});
+        const id=[plan.dungeon.id,plan.dungeon.graph,'encounter:r2.6:member:0'].join('/');
+        const guard=()=>page.evaluate(id=>window.__mythwroughtTest.forgottenDepthsLiveEncounter(id),id);
+        report.stage='fight the original Hollow Beast on e75 with stock Mine';
+        await wait(id=>{
+          const current=window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+          return current?.visible&&current.actor?.grounded;
+        },id,12000);
+        const start=await guard(),hits=[];
+        assert.equal(start.actor.health,74);
+        for(const remaining of [66,58,50,42,34,26,18,10,2,0]){
+          await page.evaluate(id=>{
+            const game=window.__mythwroughtTest;
+            const {position:[x,y,z],height}=game.forgottenDepthsLiveEncounter(id).actor;
+            game.aimAtStagedPoint(x,y+height*.58,z);
+          },id);
+          await page.locator('#dig').tap();
+          const updated=await guard();
+          assert.equal(updated.actor.health,remaining);
+          hits.push(remaining);
+        }
+        assert.equal((await guard()).actor.state,'downed');
+        hatchReport.originalHollowBeast={id,start,hits,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)};
+        report.stage='finish the original e75 passage in Survival';
+        walked=[...approach,...await walkGroundedCourse(route.slice(stance),{boundedLegs:true})];
+      }else walked=await walkGroundedCourse(route,{boundedLegs:true});
       hatchReport.walked.push({from,to,edge,walked});
       if(!seen.has(to)){
         current=await expectRecord(++revision);
