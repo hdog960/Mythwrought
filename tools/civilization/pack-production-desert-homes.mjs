@@ -8,22 +8,26 @@ import { review } from '../../assets/civilization/seed27070-desert-village/revie
 import { desertVillageHomes } from '../../assets/civilization/seed27206-v55-desert-village/residents.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { inspectOrdinaryDesertVillageHomes } from '../../src/civilization/desert-village-residents.mjs';
+import { inspectDesertVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [directory, evidencePath, mode] = process.argv.slice(2);
-assert.ok(directory && evidencePath && (mode === undefined || mode === '--include-redwash'),
-  'Pass an output directory and a new qualification evidence path. Use --include-redwash for the commercial source.');
-const includeRedwash = mode === '--include-redwash';
+const [directory, evidencePath, mode, installedWorkplacesPath] = process.argv.slice(2);
+const includeWorkplaces = mode === '--include-workplaces';
+assert.ok(directory && evidencePath && (mode === undefined || mode === '--include-redwash' || includeWorkplaces) &&
+  includeWorkplaces === Boolean(installedWorkplacesPath),
+  'Pass an output directory and a new qualification evidence path. Workplace admissions require the installed workplace report.');
+const includeRedwash = mode === '--include-redwash' || includeWorkplaces;
 const root = new URL('../../', import.meta.url);
 const day11 = 'docs/developer-checkpoints/evidence/2026-12-11/';
+const day10 = 'docs/developer-checkpoints/evidence/2026-12-10/';
 const day13 = 'docs/developer-checkpoints/evidence/2026-12-13/';
 const nativeDir = day13 + 'v939-business-civ-ordinary-desert-population-';
 const indexDir = 'assets/civilization/seed27070-desert-village/';
-const producerDir = 'assets/civilization/seed27051-desert-village/';
 const read = path => readFile(new URL(path, root));
 const sha = data => createHash('sha256').update(data).digest('hex');
 const ref = (bytes, scope) => 'sha256:' + sha(bytes) + (scope ? '#' + scope : '');
@@ -65,11 +69,13 @@ for (const [sequence, artifact] of ['first-stage', 'second-stage'].entries()) {
   const homes = inspectOrdinaryDesertVillageHomes(world, scope.site, stage.plots);
   assert.equal(homes.length, 8);
   mounted.push({ scope, plotById: new Map(stage.plots.map(plot => [plot.canonicalId, plot])), homes,
+    ...(includeWorkplaces ? { workplaces: inspectDesertVillageWorkplaces(world, stage.plots) } : {}),
     pavingCells: stage.road.length, placementSha256: sha(placement), pavingSha256: sha(paving) });
 }
 assert.equal(new Set(mounted.map(row => row.scope.seed)).size, mounted.length);
 
-const evidence = [], candidates = scoped.admissions.filter(row => row.canonicalId.includes(':house:'));
+const evidence = [], geometry = {};
+const candidates = scoped.admissions.filter(row => row.canonicalId.includes(':house:'));
 assert.equal(candidates.length, 4);
 for (const candidate of candidates) {
   const { canonicalId, sourceVersion, placement } = candidate;
@@ -91,7 +97,7 @@ for (const candidate of candidates) {
     assert.ok(live?.registrationRevision === 1 && live.placementRevision === 1);
     return live.id;
   });
-  const placements = mounted.map(({ scope, plotById, homes, ...stages }) => {
+  const placements = mounted.map(({ scope, plotById, homes, workplaces: _workplaces, ...stages }) => {
     const plot = plotById.get(canonicalId);
     assert.equal(plot.sourceVersion, sourceVersion);
     assert.equal(plot.turns, row.turns);
@@ -128,7 +134,7 @@ if (includeRedwash) {
   assert.equal(supplies.trade.supply.exactOfflineRecovery, true);
   assert.equal(JSON.parse(supplies.trade.supply.receipt.outcome).merchantId, canonicalId);
   for (const trade of commerce.trade.committed) assert.equal(JSON.parse(trade.outcome).merchantId, canonicalId);
-  const placements = mounted.map(({ scope, plotById, homes: _homes, ...stages }) => {
+  const placements = mounted.map(({ scope, plotById, homes: _homes, workplaces: _workplaces, ...stages }) => {
     const plot = plotById.get(canonicalId);
     assert.equal(plot.sourceVersion, row.sourceVersion);
     assert.equal(plot.turns, row.turns);
@@ -151,6 +157,93 @@ if (includeRedwash) {
     exactInstalledRegistration: ref(installedBytes), originalBuySell: ref(commerceBytes), originalSupply: ref(suppliesBytes) });
 }
 
+for (const { sourceVersion } of candidates) geometry[sourceVersion] = 'seed27051-desert-village';
+if (includeWorkplaces) {
+  const [installedBytes, nativeBytes, visualBytes] = await Promise.all([
+    readFile(installedWorkplacesPath),
+    read('docs/developer-checkpoints/evidence/2026-12-05/v362-seed42-supplemental-native.json'),
+    read(day10 + 'v389-seed42-current-entrances/manifest.json'),
+  ]);
+  const installed = JSON.parse(installedBytes), native = JSON.parse(nativeBytes), visual = JSON.parse(visualBytes);
+  const { site } = installed.liveVillage;
+  const fresh = mounted.find(({ scope }) => scope.site === site.site);
+  assert.deepEqual(site, fresh.scope);
+  assert.deepEqual(installed.errors, []);
+  assert.ok(installed.offline && installed.cold.exactReceipts && installed.cold.exactLedger && installed.cold.restoredCitizens >= 11);
+  assert.equal(installed.receipts.placement, fresh.placementSha256);
+  assert.equal(installed.receipts.paving, fresh.pavingSha256);
+  assert.equal(installed.mapDiscovery.mapId, settlementLandmarkId(site.site));
+  assert.equal(native.builderHead, review.builderHead);
+  assert.deepEqual([visual.placementSha256, visual.pavedStageSha256], [native.placementSha256, native.pavedStageSha256]);
+  assert.equal(installed.barn.inventory.stock['artifice:material:threshed-grain'], 1);
+  assert.equal(installed.barn.account.wallet, 880);
+  assert.equal(installed.barn.grain.merchantId, 'r1:farm-barn:desert:medium:001');
+  assert.ok(installed.barn.grain.cycle > 0 && installed.barn.grain.cycle <= installed.barn.worker.completedCycles);
+  assert.equal(installed.bath.bathMapId, settlementLandmarkId(site.site, 'saffron-court-bathhouse'));
+
+  for (const { canonicalId, producer, field, actor, staffed, nativeRoute, expectedPlacements } of [
+    { canonicalId: 'r1:farm-barn:desert:medium:001', producer: 'negative1247-v55-western-desert-town',
+      field: 'barnStops', actor: installed.barn.worker, staffed: 'attend-cart-receiving',
+      nativeRoute: 'ordinary-copperfold-saltwind-public-route.json.gz', expectedPlacements: 2 },
+    { canonicalId: 'r1:bathhouse:desert:medium:001', producer: 'negative1247-v55-eastern-desert-town',
+      field: 'bathStops', actor: installed.bath.attendant, staffed: 'attend-warm-room',
+      nativeRoute: 'ordinary-copperfold-saltwind-to-saffron.json.gz', expectedPlacements: 1 },
+  ]) {
+    const asset = 'assets/civilization/' + producer + '/';
+    const { review: producerReview } = await import(new URL(asset + 'review.mjs', root));
+    const [producerIndexBytes, packetBytes, routeBytes] = await Promise.all([
+      read(asset + 'catalog.json.gz').then(gunzipSync), read(asset + 'approvals.json.gz').then(gunzipSync),
+      read(day13 + nativeRoute).then(gunzipSync),
+    ]);
+    assert.deepEqual([producerIndexBytes.length, sha(producerIndexBytes), packetBytes.length, sha(packetBytes)],
+      [producerReview.indexBytes, producerReview.indexSha256, producerReview.approvalBytes, producerReview.approvalSha256]);
+    const producerIndex = JSON.parse(producerIndexBytes), packet = JSON.parse(packetBytes), route = JSON.parse(routeBytes);
+    assert.deepEqual([producerIndex.geometry.builderHead, producerIndex.geometry.builderTree, packet.builderHead],
+      [review.builderHead, index.geometry.builderTree, review.builderHead]);
+    assert.deepEqual(packet.scope, producerReview.scope);
+    assert.deepEqual(producerIndex.ledger, index.ledger);
+    const candidate = packet.admissions.find(row => row.canonicalId === canonicalId);
+    const source = producerIndex.sources.find(row => row.canonicalId === canonicalId);
+    const record = producerIndex.geometry.records.find(row => row.canonicalId === canonicalId);
+    const structural = native.originalApproachesAndWalkableCells.find(row => row.canonicalId === canonicalId);
+    const capture = visual.captures.find(row => row.canonicalId === canonicalId);
+    assert.deepEqual([candidate.sourceVersion, source.version, record.version, structural.sourceVersion, capture.sourceVersion],
+      Array(5).fill(candidate.sourceVersion));
+    assert.equal(record.sourceBlob, structural.sourceBlob);
+    assert.equal(sha(await read(day10 + 'v389-seed42-current-entrances/' + capture.file)), capture.sha256);
+    assert.ok(structural.native.walkableCellsChecked > 0 && structural.native.exteriorWalk.frames > 0);
+    assert.ok(capture.enteredWithStockControls && capture.render.glError === 0 && !capture.render.contextLost);
+    assert.ok(actor.actor.grounded && actor.intent === staffed && installed.liveVillage.citizens.includes(actor.id));
+    assert.deepEqual(route.scope, fresh.scope);
+    assert.deepEqual(route.stages, { placement: fresh.placementSha256, paving: fresh.pavingSha256 });
+    assert.equal(sha(JSON.stringify(route.route)), route.routeSha256);
+    assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
+    const placements = mounted.flatMap(({ scope, plotById, workplaces, homes: _homes, ...stages }) => {
+      const plot = plotById.get(canonicalId);
+      if (!plot) return [];
+      const workplace = workplaces.find(({ contract }) => contract.canonicalId === canonicalId);
+      assert.equal(plot.sourceVersion, candidate.sourceVersion);
+      assert.equal(plot.turns, structural.turns);
+      assert.ok(workplace);
+      return [{ scope, origin: plot.origin, turns: plot.turns, ...stages, publicCell: workplace.publicCell, workRoute: workplace.route }];
+    });
+    assert.equal(placements.length, expectedPlacements);
+    const witness = placements.find(item => item.scope.site === fresh.scope.site);
+    assert.deepEqual(route.goal, witness.publicCell);
+    const [x, feet, z] = witness.publicCell;
+    assert.deepEqual(installed[field].at(-1).point, [x + .5, feet, z + .5]);
+    assert.ok(installed[field].every(stop => stop.reached.onGround && !stop.reached.creative));
+    evidence.push({ canonicalId, sourceVersion: candidate.sourceVersion, orientation: structural.turns,
+      structural: { ...structural.native, source: ref(nativeBytes) }, visual: { ...capture, scope: native.scope },
+      placements, sourceBlob: structural.sourceBlob, scopedPredecessor: ref(packetBytes), nativePublicRoute: ref(routeBytes),
+      installedWork: { actor: actor.id, intent: actor.intent, report: ref(installedBytes) } });
+    candidates.push(candidate);
+    geometry[candidate.sourceVersion] = producer;
+    index.sources.push(source);
+    index.geometry.records.push(record);
+  }
+}
+
 const decision = Buffer.from(JSON.stringify({ schema: includeRedwash ? 'mythwrought.production-desert-village-decision.v1' :
   'mythwrought.production-desert-homes-decision.v1',
   authority: '2026-12-13 permanent Civilization production acceleration directive',
@@ -162,7 +255,7 @@ const admissions = evidence.map(row => {
   const candidate = candidates.find(entry => entry.canonicalId === row.canonicalId);
   return { ...candidate, placement: { ...candidate.placement, orientations: [row.orientation] },
     settlements: ['village'], ...(row.residentCapacity === undefined ? {} : { residentCapacity: row.residentCapacity }), receipts: {
-      structural: ref(intakeBytes, row.canonicalId), functional: ref(decision, row.canonicalId),
+      structural: row.structural.source ?? ref(intakeBytes, row.canonicalId), functional: ref(decision, row.canonicalId),
       visual: 'sha256:' + row.visual.sha256, placement: ref(cohortBytes, row.canonicalId),
       approval: ref(decision, row.canonicalId),
     } };
@@ -170,7 +263,8 @@ const admissions = evidence.map(row => {
 const approvals = Buffer.from(JSON.stringify({ schema: 'mythwrought.production-building-approvals.v1',
   builderHead: review.builderHead, indexSha256: sha(indexBytes), admissions }));
 const pins = { expectedBuilderHead: review.builderHead, expectedIndexBytes: indexBytes.length,
-  expectedIndexSha256: sha(indexBytes), expectedApprovalBytes: approvals.length, expectedApprovalSha256: sha(approvals) };
+  expectedIndexSha256: sha(indexBytes), expectedApprovalBytes: approvals.length, expectedApprovalSha256: sha(approvals),
+  geometry };
 let geometryReads = 0;
 const verified = await openProductionBoundedSettlementCatalog('http://localhost/ordinary-desert-production/', { ...pins,
   createBuildingCatalog, async fetchGeometry(url) {
@@ -178,11 +272,13 @@ const verified = await openProductionBoundedSettlementCatalog('http://localhost/
     if (name === 'catalog.json') return new Response(indexBytes);
     if (name === 'production-approvals.json') return new Response(approvals);
     geometryReads++;
-    return new Response(gunzipSync(await read(producerDir + name + '.gz')));
+    const producer = geometry[name.slice(0, -5)];
+    assert.ok(producer);
+    return new Response(gunzipSync(await read('assets/civilization/' + producer + '/' + name + '.gz')));
   },
 });
 assert.equal(geometryReads, 0);
-assert.equal(verified.qualifiedVersions, includeRedwash ? 5 : 4);
+assert.equal(verified.qualifiedVersions, includeWorkplaces ? 7 : includeRedwash ? 5 : 4);
 assert.equal(verified.catalog.query({}).length, 3030);
 assert.equal(verified.catalog.query({ biome: 'desert', settlement: 'village' }).length, verified.qualifiedVersions);
 for (const admission of admissions) {

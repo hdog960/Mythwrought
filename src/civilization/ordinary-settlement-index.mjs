@@ -1,0 +1,86 @@
+import { worldSlotKey } from '../seeds.mjs';
+import { settlementLandmarkId } from './settlement-identity.mjs';
+
+const indexKey = seed => worldSlotKey(seed) + '-civ-ordinary-sites-v1';
+const digestPattern = /^[a-f0-9]{64}$/;
+const cellPattern = /^-?\d+,-?\d+,-?\d+$/;
+
+/** Called after normal New World has a verified save. */
+export function enableOrdinarySettlementSlot(storage, seed, generator) {
+  const key = indexKey(seed);
+  if (storage.getItem(key) !== null) return;
+  const bytes = JSON.stringify({ generator, sites: [] });
+  storage.setItem(key, bytes);
+  if (storage.getItem(key) !== bytes) throw Error('The ordinary settlement index could not be saved');
+}
+
+export function readOrdinarySettlementIndex(storage, seed, generator) {
+  try {
+    const bytes = storage.getItem(indexKey(seed));
+    const index = JSON.parse(bytes);
+    if (index?.generator !== generator || !Array.isArray(index.sites)) return null;
+    const ids = new Set();
+    for (const row of index.sites) {
+      const { scope, name, placementSha256, pavedStageSha256, roads } = row;
+      if (scope?.seed !== seed || scope.generator !== generator || !settlementLandmarkId(scope.site) ||
+          !scope.site.startsWith('civ:surface-v1:' + seed + ':') || ids.has(scope.site) ||
+          typeof name !== 'string' || !/^[A-Za-z]{1,48}$/.test(name) ||
+          !digestPattern.test(placementSha256) || !digestPattern.test(pavedStageSha256) ||
+          !Array.isArray(roads) || !roads.length || !roads.every(cell => cellPattern.test(cell))) return null;
+      ids.add(scope.site);
+    }
+    return { bytes, sites: index.sites };
+  } catch { return null; }
+}
+
+export async function describeOrdinarySettlementLocation(ready, scope) {
+  const [{ openVillagePlacementStage }, { settlementStageDigest }] = await Promise.all([
+    import('./placement-stage.mjs'), import('./combined-settlement-region.mjs'),
+  ]);
+  const { stage } = openVillagePlacementStage(ready.roadRecord, scope);
+  const name = ready.settlementIdentity?.name;
+  if (!stage?.road?.length || !name || ready.settlementIdentity.id !== scope.site) return null;
+  const [placementSha256, pavedStageSha256] = await Promise.all([
+    settlementStageDigest(ready.record), settlementStageDigest(ready.roadRecord),
+  ]);
+  return { scope, name, placementSha256, pavedStageSha256, roads: stage.road.map(cell => cell.at.join(',')) };
+}
+
+/** The original startup lease owns updates to this world-local index. */
+export function storeOrdinarySettlementLocation(storage, location) {
+  const { scope } = location;
+  const index = readOrdinarySettlementIndex(storage, scope.seed, scope.generator);
+  if (!index) return false;
+  const previous = index.sites.filter(row => row.scope.site !== scope.site);
+  const next = JSON.stringify({ generator: scope.generator, sites: [...previous, location] });
+  const key = indexKey(scope.seed);
+  if (storage.getItem(key) !== index.bytes) return false;
+  storage.setItem(key, next);
+  return storage.getItem(key) === next;
+}
+
+export async function verifyOrdinarySettlementLocation(indexedDB, location, isCurrent) {
+  const { inspectCombinedVillagePlacement } = await import('./service-placement.mjs');
+  const result = await inspectCombinedVillagePlacement({
+    indexedDB, identity: location.scope, isCurrent, includePaving: true,
+  });
+  return Boolean(isCurrent(location.scope) && result.paving &&
+    result.placementSha256 === location.placementSha256 && result.pavedStageSha256 === location.pavedStageSha256);
+}
+
+/** Recover an interrupted original placement only from its exact saved stage pair. */
+export async function recoverOrdinarySettlementPlacement(host, locations, catalog) {
+  const [{ recoverReviewedVillagePlacement }, { matchesReviewedSettlementDraft }, { openVillagePlacementStage }] = await Promise.all([
+    import('./service-placement.mjs'), import('./combined-settlement-region.mjs'), import('./placement-stage.mjs'),
+  ]);
+  return recoverReviewedVillagePlacement({ ...host, async verifyReview({ scope, record, pavingRecord }) {
+    const location = locations.find(row => row.scope.site === scope.site);
+    if (!location || !await matchesReviewedSettlementDraft(location, { scope, record, roadRecord: pavingRecord })) return false;
+    const { stage } = openVillagePlacementStage(pavingRecord, scope);
+    return Boolean(stage && stage.plots.every(plot => {
+      const entry = catalog.get(plot.canonicalId);
+      return entry?.sourceVersion === plot.sourceVersion && entry.settlements?.includes('village') &&
+        entry.placement?.orientations.includes(plot.turns);
+    }) && JSON.stringify(stage.road.map(cell => cell.at.join(','))) === JSON.stringify(location.roads));
+  } });
+}

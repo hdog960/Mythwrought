@@ -30,13 +30,14 @@ export function prepareExploredSettlement({
   }, scheduling);
 }
 
-export async function commitExploredSettlement(ready, { locks, verifyWriteAuthority }) {
+export async function commitExploredSettlement(ready, { locks, verifyWriteAuthority, beforePlacement = () => true }) {
   if (ready?.state !== 'ready' || !ready.survey.isCurrent()) return { ok: false, state: 'stale-survey' };
   const identity = villagePlacementStageScope(ready.record);
   if (!identity || ready.scope.site !== identity.site || !verifyWriteAuthority(identity))
     return { ok: false, state: 'placement-authority' };
   return withReviewedSettlementStartup(identity.seed, async () => {
     if (!ready.survey.isCurrent() || !verifyWriteAuthority(identity)) return { ok: false, state: 'stale-survey' };
+    if (beforePlacement() !== true) return { ok: false, state: 'location-save' };
     const placement = await ready.place();
     if (!placement.ok) return placement;
     const paving = await ready.pave(placement.receipt);

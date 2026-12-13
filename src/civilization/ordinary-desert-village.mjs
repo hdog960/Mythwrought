@@ -40,14 +40,12 @@ export async function openOrdinaryDesertVillage(ports, scope) {
   } }) : null;
   if (!isCurrent()) return null;
   const trade = routeStockSettlementVenues([redwash, grain].filter(Boolean));
+  const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
   function observe() {
-    for (const workplace of workplaces) {
-      const visit = workplace.observe?.();
-      if (visit) return visit;
-    }
-    return services?.observe() ?? null;
+    return barn?.observe() ?? services?.observe() ?? null;
   }
   return Object.freeze({ citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
-    openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable, observe, isCurrent });
+    openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
+    readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null, observe, isCurrent });
 }

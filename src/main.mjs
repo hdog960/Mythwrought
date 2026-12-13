@@ -39,6 +39,10 @@ import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
 import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
+import {VILLAGE_ROAD_PAVING_ID} from './civilization/village-road.mjs';
+import {settlementLandmarkId} from './civilization/settlement-identity.mjs';
+import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
+  storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream} from './world-height-stream.mjs';
 import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
@@ -488,6 +492,13 @@ async function recoverStockCombinedSettlement({raw,storage,seed,verifyCurrent,wi
     const host={storage:raw,indexedDB:globalThis.indexedDB,seed,generator,
       verifyWriteAuthority:identity=>identity.seed===seed&&identity.generator===generator&&verifyCurrent()};
     let result=await recoverCombinedVillagePlacement(host);
+    const ordinary=result.ok?null:readOrdinarySettlementIndex(storage,seed,generator);
+    if(ordinary?.sites.length){
+      const {openOrdinaryDesertProduction}=await import('./civilization/ordinary-desert-production.mjs');
+      const {catalog}=await openOrdinaryDesertProduction();
+      const resumed=await recoverOrdinarySettlementPlacement(host,ordinary.sites,catalog);
+      if(resumed.ok)result=resumed;
+    }
     if(!result.ok&&seed===alphaReviewedGleamstepCitySeed&&generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR){
       const {openReviewedDesertSchool}=await import('./civilization/reviewed-desert-school.mjs');
       const recovered=await openReviewedDesertSchool({...host,recoverOnly:true});
@@ -583,9 +594,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const authoredSnapshots=new Map();
   if(villagePlayLease?.authoredTerrain)authoredSnapshots.set(villagePlayLease.seed,villagePlayLease.authoredTerrain);
   const snapshotOptions={resolveAuthoredTerrain:seed=>authoredSnapshots.get(seed)};
+  let ordinarySettling=false;
   function requireWorldTransfer(){
     if(developmentHost)throw Error('This Civilization fixture is bound to one world');
     if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
+    if(ordinarySettling)throw Error('Wait for the nearby settlement save to finish.');
   }
   let gameplayRecorder=null;
   let photoMode=null;
@@ -1030,6 +1043,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
+  let ordinaryStock=[],ordinarySurvey=null,ordinaryCatalog=null,ordinaryProbe=0;
+  let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set();
   let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
@@ -1144,7 +1159,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,settlement=null;
+      let population=null,settlement=null,ordinary=[],enabled=false;
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -1161,12 +1176,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
             readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,enableSchool:alphaPreview,
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
+          const index=readOrdinarySettlementIndex(storage,ownerWorld.seed,generator);
+          enabled=Boolean(index);
+          if(index?.sites.length){
+            const {openOrdinaryDesertVillage}=await import('./civilization/ordinary-desert-village.mjs');
+            ordinary=(await Promise.all(index.sites.map(async location=>{
+              if(!await verifyOrdinarySettlementLocation(rawDatabase,location,current))return null;
+              const owner=await openOrdinaryDesertVillage(ports,location.scope);
+              return owner?{location,owner}:null;
+            }))).filter(Boolean);
+          }
+          const citizens=[...civCitizens,...ordinary.flatMap(({owner})=>owner.citizens)];
           if(isGeneratedDungeonGenerator(generator)){
             const {openCombinedGeneratedVillageCitizens}=await import('./civilization/town-citizens.mjs');
             settlement=await openCombinedGeneratedVillageCitizens(ports).catch(()=>null);
-            return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
+            return settlement?[...citizens,...settlement.citizens]:citizens;
           }
-          if(generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return civCitizens;
+          if(generator!==WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR)return citizens;
           let openSettlement;
           switch(ownerWorld.seed){
             case -88:
@@ -1185,7 +1211,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(openSettlement){
             settlement=await openSettlement(ports).catch(()=>null);
             if(ownerWorld.seed!==-88||settlement&&!ownerWorld.base.authoredTerrain)
-              return settlement?[...civCitizens,...settlement.citizens]:civCitizens;
+              return settlement?[...citizens,...settlement.citizens]:citizens;
           }
           if(ownerWorld.base.authoredTerrain?.version===2){
             const {openCombinedDuneclaspMarket}=await import('./civilization/town-citizens.mjs');
@@ -1200,7 +1226,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
             ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current})
             .catch(()=>null);
-          return [...civCitizens,...(settlement?.citizens??[]),...(population?.citizens??[])];
+          return [...citizens,...(settlement?.citizens??[]),...(population?.citizens??[])];
         }
       });
       if(epoch!==mobWriterEpoch){await writer?.close();return;}
@@ -1213,8 +1239,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       mobSession=writer.session;
       stockDesertCity=population;
       stockSettlement=settlement;
+      ordinaryStock=ordinary.map(row=>row.owner);
+      ordinaryWorld=ownerWorld;
+      ordinaryEnabled=enabled;
+      ordinaryRefusals=new Set();
+      ordinaryLocations=new Map(ordinary.map(({location})=>[
+        location.scope.site,{...location,roadCells:new Set(location.roads),discovered:false},
+      ]));
       if(settlement?.createTemperateTreatment)void mountGardenCourtHealth(settlement,writer);
-      if(population||settlement)restartMobRenderer();
+      if(population||settlement||ordinary.length)restartMobRenderer();
       const merchant=stockTradeVenue();
       if(merchant?.commerce)void mountStockCityInventory(merchant);
       canvas.dataset.mobWriter='active';
@@ -1226,6 +1259,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCityInventory=null;
     stockDesertCity=null;
     stockSettlement=null;
+    ordinaryStock=[];
+    ordinaryEnabled=false;
     if(mobWriter){
       mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
       mobWriter=null;
@@ -2532,7 +2567,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     readPlayer:()=>nativeDimension||g2CreativeEnabled||!(mobSession?.status().health>0)?null:shrinePlayer(),
     readCitizen:id=>mobSession?.citizenStatus?.(id)
   };
-  function stockTradeVenue(){return stockDesertCity??(stockSettlement?.openCommerce?stockSettlement:null);}
+  function stockTradeVenue(){
+    return ordinaryStock.find(owner=>owner.isTradeAvailable())??stockDesertCity??(stockSettlement?.openCommerce?stockSettlement:null);
+  }
   function closeStockCommerce(){
     stockCommercePanel?.dispose();
     stockCommercePanel=null;
@@ -2599,6 +2636,33 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     });
   }
   const desertCityPublicanCounter=developmentHost?.connectDesertCityPublicanCounter?.(publicanObservation);
+  const warmRoomControls=document.createElement('div');
+  warmRoomControls.className='world-context-actions';
+  warmRoomControls.hidden=true;
+  const useWarmRoom=document.createElement('button');
+  useWarmRoom.type='button';
+  useWarmRoom.className='action';
+  useWarmRoom.textContent='Use the warm room';
+  warmRoomControls.append(useWarmRoom);
+  if(isolatedMountain&&!developmentHost)canvas.parentElement.append(warmRoomControls);
+  const ordinaryService=method=>{
+    for(const owner of ordinaryStock){
+      const visit=owner[method]();
+      if(visit)return visit;
+    }
+    return null;
+  };
+  const readWarmRoom=()=>ordinaryService('readWarmRoom');
+  useWarmRoom.onclick=()=>{
+    const visit=readWarmRoom();
+    if(!visit)return;
+    if(!exploration.observeInstitution(visit)){
+      message('The warm room visit could not be saved.');
+      return;
+    }
+    message('You use the staffed warm room at '+visit.label+'.');
+    canvas.focus({preventScroll:true});
+  };
   let hospitalControls=null;
   const gardenCourtControls=document.createElement('div');
   gardenCourtControls.className='world-context-actions';
@@ -3207,8 +3271,98 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frontierScenarioOwner?.resetMovement();
   });
 
+  function advanceOrdinarySettlement(){
+    if(!ordinaryEnabled||world!==ordinaryWorld||world.base.authoredTerrain||ordinarySurvey||ordinarySettling||storageReadOnly||
+       nativeDimension||g2CreativeEnabled||caveSession||!player.onGround||!villagePlayLease?.isCurrent())return;
+    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    const x=Math.floor(player.x),y=Math.floor(player.feet-.02),z=Math.floor(player.z);
+    if(ordinaryLocations.size&&resident(x,y,z)&&world.get(x,y,z)===VILLAGE_ROAD_PAVING_ID){
+      const cell=[x,y,z].join(',');
+      for(const location of ordinaryLocations.values()){
+        if(location.discovered||!location.roadCells.has(cell))continue;
+        const id=settlementLandmarkId(location.scope.site);
+        if(exploration.observeInstitution({id,label:location.name,point:[x,y+1,z]}))location.discovered=true;
+        break;
+      }
+    }
+    const now=performance.now();
+    if(now<ordinaryProbe)return;
+    ordinaryProbe=now+900;
+    const active=world,lease=villagePlayLease,generator=active.base.generationProfile.generator;
+    const current=()=>world===active&&villagePlayLease===lease&&(lease.isCurrent()||ordinarySettling);
+    const run=(async()=>{
+      const [generation,sites]=await Promise.all([
+        import('./civilization/ordinary-settlement-generation.mjs'),import('./civilization/site-discovery.mjs'),
+      ]);
+      if(!current())return;
+      const region=generation.observeOrdinarySettlementRegion(active,{...player,creative:false},resident);
+      if(!region)return;
+      const {regionX,regionZ}=region;
+      const id='civ:surface-v1:'+[active.seed,regionX,regionZ].join(':');
+      if(ordinaryLocations.has(id)||ordinaryRefusals.has(id))return;
+      if(!sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,'desert',false)||
+         sites.settlementClassAtRegion(active.seed,regionX,regionZ)!=='village'){
+        ordinaryRefusals.add(id);
+        return;
+      }
+      const site=sites.discoverProceduralSettlementSite(active,regionX,regionZ);
+      if(!site){ordinaryRefusals.add(id);return;}
+      if(Math.hypot(player.x-site.center[0],player.z-site.center[2])>185)return;
+      ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
+        .then(module=>module.openOrdinaryDesertProduction()).catch(error=>{ordinaryCatalog=null;throw error;});
+      const rules=await ordinaryCatalog;
+      if(!current()||changed&&!save())return;
+      const scope={seed:active.seed,site:id,generator};
+      const matches=identity=>current()&&identity.seed===scope.seed&&identity.site===id&&identity.generator===generator;
+      const ready=await generation.prepareExploredSettlement({...rules,...region,getWorld:()=>world,storage:rawStorage,
+        indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches});
+      if(!current())return;
+      if(ready.state!=='ready'){
+        if(!['stale-world','stale-survey','placement-status-unavailable'].includes(ready.state))ordinaryRefusals.add(id);
+        return;
+      }
+      const location=await describeOrdinarySettlementLocation(ready,scope);
+      if(!location||!current()||!ready.survey.isCurrent()||nativeDimension||g2CreativeEnabled||!player.onGround)return;
+      if(ready.survey.plots.some(({candidate:{plan:{bounds:{min,max}}}})=>
+          player.x>=min[0]-1&&player.x<=max[0]+1&&player.z>=min[2]-1&&player.z<=max[2]+1)||
+        ready.survey.links.some(link=>link.some(([x,,z])=>Math.hypot(player.x-x-.5,player.z-z-.5)<2)))return;
+      if(!save()||!current()||!ready.survey.isCurrent())return;
+      const pose={...player};
+      ordinarySettling=true;
+      storageReadOnly=true;
+      keys.clear();cancelAllPointers();
+      lease.close();
+      try{
+        let failure;
+        try{
+          await generation.commitExploredSettlement(ready,{locks:navigator.locks,verifyWriteAuthority:matches,
+            beforePlacement:()=>storeOrdinarySettlementLocation(localStorage,location)});
+        }catch(error){failure=error;}
+        if(!current())return;
+        const nextLease=await openStockCombinedPlayLease(rawStorage,active.seed,current);
+        villagePlayLease=nextLease;
+        storageReadOnly=false;
+        const previous=()=>world===active&&villagePlayLease===nextLease&&nextLease.isCurrent();
+        if(!await verifyOrdinarySettlementLocation(rawDatabase,location,previous)){
+          if(failure)throw failure;
+          ordinaryProbe=performance.now()+3000;
+          return;
+        }
+        const next=loadWorld(active.seed,nextLease.authoredTerrain);
+        ordinarySettling=false;
+        enterPreparedM2World(next,location.name+' nearby');
+        if(!collides(world,pose.x,pose.feet,pose.z)&&collides(world,pose.x,pose.feet-.04,pose.z))Object.assign(player,pose);
+      }finally{ordinarySettling=false;}
+    })().catch(error=>{
+      if(storageReadOnly){message('The settlement save is paused. Reload to recover this world.');}
+      console.error('MYTHWROUGHT ORDINARY SETTLEMENT',error);
+    }).finally(()=>{if(ordinarySurvey===run)ordinarySurvey=null;});
+    ordinarySurvey=run;
+  }
+
   function updateInstitutionDiscovery(){
     if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
+    advanceOrdinarySettlement();
     if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
       const active=world,lease=villagePlayLease;
       stockInstitutionWorld=active;
@@ -3243,7 +3397,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
-      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlement?.observe?.()??readStockInstitution?.()??null;
+      desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlement?.observe?.()??
+      ordinaryService('observe')??readStockInstitution?.()??null;
     if(visit&&visit.id!==institutionPresent&&!observedInstitutions.has(visit.id)&&exploration.observeInstitution(visit))
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
@@ -5348,7 +5503,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
     let ordinaryMotion=false;
-    if(crossingBusy||dungeonDiscovery?.holdsGravity())jumpQueued=false;
+    if(crossingBusy||ordinarySettling||dungeonDiscovery?.holdsGravity())jumpQueued=false;
     else if(nativeDimension){
       const next={...player};
       stepPlayer(nativeDimension.world,next,{strafe,forward,jump:jumpQueued},dt);
@@ -5453,6 +5608,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
+    warmRoomControls.hidden=!readWarmRoom();
     if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     gardenCourtControls.hidden=nativeDimension||g2CreativeEnabled||!gardenCourtHealth?.observe();
@@ -7417,6 +7573,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
+    enableOrdinarySettlementSlot(scoped,next,loaded.base.generationProfile.generator);
     city?.reserveNewReviewedSettlement(scoped,next,loaded.base.generationProfile.generator,undefined,requestedSettlementReview(next));
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');

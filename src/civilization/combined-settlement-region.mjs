@@ -52,7 +52,7 @@ function sameScope(first, second) {
   return first && second && first.seed === second.seed && first.generator === second.generator && first.site === second.site;
 }
 
-async function digestStage(record) {
+export async function settlementStageDigest(record) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(record));
   return [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -60,7 +60,7 @@ async function digestStage(record) {
 export async function matchesReviewedSettlementDraft(reviewed, draft) {
   if (!sameScope(reviewed?.scope, draft?.scope) || typeof draft.record !== 'string' || typeof draft.roadRecord !== 'string')
     return false;
-  const [placement, paving] = await Promise.all([digestStage(draft.record), digestStage(draft.roadRecord)]);
+  const [placement, paving] = await Promise.all([settlementStageDigest(draft.record), settlementStageDigest(draft.roadRecord)]);
   return placement === reviewed.placementSha256 && paving === reviewed.pavedStageSha256;
 }
 

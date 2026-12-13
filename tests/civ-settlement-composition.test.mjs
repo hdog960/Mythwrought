@@ -1,5 +1,11 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { gunzipSync } from 'node:zlib';
+import { commitExploredSettlement } from '../src/civilization/ordinary-settlement-generation.mjs';
+import { describeOrdinarySettlementLocation, enableOrdinarySettlementSlot, readOrdinarySettlementIndex,
+  storeOrdinarySettlementLocation } from '../src/civilization/ordinary-settlement-index.mjs';
+import { villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { openSettlementCatalogOffer } from '../src/civilization/settlement-catalog-offer.mjs';
 
 const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
@@ -112,4 +118,31 @@ test('towns offer lodging and specialized trade while cities reserve education a
     assert.deepEqual(offer.missingFunctions(selected), []);
     assert.ok(offer.count >= minimum);
   }
+});
+
+test('ordinary world startup binds the exact road pair before writing terrain', async () => {
+  const fixture = new URL('../docs/developer-checkpoints/evidence/2026-12-13/v939-business-civ-ordinary-desert-population-second-stage.json.gz',
+    import.meta.url);
+  const { placement, paving } = JSON.parse(gunzipSync(await readFile(fixture)));
+  const scope = villagePlacementStageScope(placement);
+  const ready = { scope, state: 'ready', record: placement, roadRecord: paving,
+    settlementIdentity: { id: scope.site, name: 'Copperfold' }, survey: { isCurrent: () => true },
+    place: () => assert.fail('Terrain changed before the location was durable') };
+  const entries = new Map();
+  const storage = {
+    getItem: key => entries.get(key) ?? null,
+    setItem: (key, value) => entries.set(key, value),
+  };
+  enableOrdinarySettlementSlot(storage, scope.seed, scope.generator);
+  const location = await describeOrdinarySettlementLocation(ready, scope);
+  assert.equal(location.placementSha256, 'f15cc8d3f51ec4db13493e952996edf07c213b03d1b5211d367be43daa2f00d1');
+  assert.equal(location.pavedStageSha256, '762ed9e331ef8f3fb4ee9f577b7b20fa465c054dce86298cf5760b2981a5a13e');
+  assert.equal(location.roads.length, 523);
+  assert.equal(storeOrdinarySettlementLocation(storage, location), true);
+  assert.deepEqual(readOrdinarySettlementIndex(storage, scope.seed, scope.generator).sites, [location]);
+  assert.equal(readOrdinarySettlementIndex(storage, scope.seed + 1, scope.generator), null);
+  assert.deepEqual(await commitExploredSettlement(ready, {
+    locks: { request: (name, { mode }, run) => run({ name, mode }) },
+    verifyWriteAuthority: () => true, beforePlacement: () => false,
+  }), { ok: false, state: 'location-save' });
 });
