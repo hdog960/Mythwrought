@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+
+export function overlandStops(path,crossed,keepDiagonals=false){
+  const required=new Set(crossed.map(({p})=>p.join(',')));
+  const stops=[];
+  let anchor=0;
+  for(let index=1;index<path.length;index++){
+    const cell=path[index],prior=path[index-1],next=path[index+1];
+    const straight=next&&prior[1]===cell[1]&&cell[1]===next[1]&&
+      [0,2].every(axis=>cell[axis]-prior[axis]===next[axis]-cell[axis]);
+    const diagonal=cell[0]!==prior[0]&&cell[2]!==prior[2];
+    if(straight&&(!keepDiagonals||!diagonal)&&index-anchor<12&&!required.has(cell.join(','))&&!required.has(next.join(',')))continue;
+    anchor=index;
+    stops.push([cell[0]+.5,cell[1],cell[2]+.5]);
+  }
+  return stops;
+}
+
+export async function walkStockStop(page,target){
+  await page.evaluate(([x,,z])=>{
+    document.activeElement?.blur();
+    const game=window.__mythwroughtTest, pose=game.m5ObservedPose();
+    game.setOrientation(Math.atan2(x-pose.x,z-pose.z),0);
+  },target);
+  await page.keyboard.down('w');
+  try{
+    const result=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
+      const game=window.__mythwroughtTest, first=game.m5ObservedPose();
+      const until=performance.now()+Math.max(24000,Math.hypot(x-first.x,z-first.z)*5500);
+      let walking=true;
+      function forward(next){
+        if(next===walking)return;
+        walking=next;
+        document.dispatchEvent(new KeyboardEvent(next?'keydown':'keyup',{key:'w',code:'KeyW',bubbles:true}));
+      }
+      function observe(){
+        const pose=game.m5ObservedPose(), dx=x-pose.x, dz=z-pose.z;
+        const range=Math.hypot(dx,dz);
+        const reached=pose.onGround&&!pose.creative&&Math.abs(pose.feet-feet)<.045&&range<.14;
+        if(reached||performance.now()>=until){
+          forward(false);
+          resolve({reached,pose});
+          return;
+        }
+        if(range>.085)game.setOrientation(Math.atan2(dx,dz),0);
+        forward(range>.085);
+        requestAnimationFrame(observe);
+      }
+      requestAnimationFrame(observe);
+    }),target);
+    assert.ok(result.reached,JSON.stringify({target,actual:result.pose}));
+    return result.pose;
+  }finally{await page.keyboard.up('w');}
+}

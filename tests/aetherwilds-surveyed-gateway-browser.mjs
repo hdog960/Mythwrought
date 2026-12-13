@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import {gatewayReceiptExtension,isGatewayHealthReceipt} from './helpers/aetherwilds-gateway-receipts.mjs';
+import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,rename,writeFile} from 'node:fs/promises';
@@ -30,7 +32,8 @@ const plainPreview=process.argv.includes('--plain-preview');
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
 const stockGatewayBytes=stockGatewayPath?await readFile(stockGatewayPath):null;
 const stockGateway=stockGatewayBytes?JSON.parse(stockGatewayPath.endsWith('.gz')?gunzipSync(stockGatewayBytes):stockGatewayBytes):null;
-const verifyExistingStockProfile=process.argv.includes('--verify-existing-stock-profile');
+const existingStockProfileOnly=process.argv.includes('--existing-stock-profile-only');
+const verifyExistingStockProfile=existingStockProfileOnly||process.argv.includes('--verify-existing-stock-profile');
 if(verifyExistingStockProfile)assert.ok(stockGateway,'Provide the exact native stock gateway fixture');
 const seed=stockGateway?.seed??SURVEYED_AETHERWILDS_GATEWAY_SEED;
 const gatewayClaim=stockGateway?.gateway??'aw:gateway:v2:-757:96:-28:155';
@@ -138,7 +141,6 @@ const readReceipt=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,r
 
 async function readSettledGateway(previous,initial){
   const deadline=Date.now()+15000;
-  const healthSources=new Set(['aetherwilds:initialize-health','health:reserve','health:event','health:clear']);
   while(Date.now()<deadline){
     const raw=await readReceipt();
     assert.ok(raw,'The exact installed gateway journal is missing');
@@ -150,14 +152,10 @@ async function readSettledGateway(previous,initial){
     const {health,healthPending,...gatewayState}=state;
     assert.ok(validAetherwildsHealth(state));
     assert.deepEqual(gatewayState,JSON.parse(initial.state));
-    assert.deepEqual([current.version,current.scope],[initial.version,initial.scope]);
-    assert.equal(current.revision,current.receipts.length);
     assert.deepEqual(current.receipts.slice(0,previous.revision),previous.receipts);
     assert.equal(current.receipts.filter(row=>row.claim===gatewayClaim).length,1);
-    const landed=current.receipts.slice(initial.revision);
-    assert.ok(landed.every((row,index)=>row.revision===initial.revision+index+1&&
-      row.request.expectedRevision===row.revision-1&&row.request.actorId===initial.receipts[0].request.actorId&&
-      healthSources.has(row.request.source)), 'Only original gameplay health settlements may extend the gateway journal');
+    const landed=gatewayReceiptExtension(initial,current);
+    assert.ok(landed.every(isGatewayHealthReceipt),'Only original gameplay health settlements may extend the gateway journal');
     return {current,landed,health:health??null};
   }
   assert.fail('The live gameplay health reservation did not settle');
@@ -206,9 +204,13 @@ async function verifyExistingSameSeed(origin){
     };
     await historicalPage.goto(origin+'?alpha-preview',{waitUntil:'domcontentloaded',timeout:180000});
     await check();
+    const build=await historicalPage.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    assert.equal(report.build??build,build);
+    report.build=build;
     await historicalPage.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
     await existing.setOffline(true);
     assert.ok((await historicalPage.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    assert.equal(await historicalPage.evaluate(()=>navigator.onLine),false);
     await check();
     report.existingSameSeed={generator:previousGenerator,edit:fixture.edit,exactSaveAndProfileOffline:true};
   }finally{await existing.close();}
@@ -260,59 +262,6 @@ async function followWildlifeTrail(points,afterStop=()=>{},timeoutPerBlock=0){
     }finally{await page.keyboard.up('w');}
   }
 }
-function overlandStops(path,crossed,keepDiagonals=false){
-  const required=new Set(crossed.map(({p})=>p.join(',')));
-  const stops=[];
-  let anchor=0;
-  for(let index=1;index<path.length;index++){
-    const cell=path[index],prior=path[index-1],next=path[index+1];
-    const straight=next&&prior[1]===cell[1]&&cell[1]===next[1]&&
-      [0,2].every(axis=>cell[axis]-prior[axis]===next[axis]-cell[axis]);
-    const diagonal=cell[0]!==prior[0]&&cell[2]!==prior[2];
-    if(straight&&(!keepDiagonals||!diagonal)&&index-anchor<12&&!required.has(cell.join(','))&&!required.has(next.join(',')))continue;
-    anchor=index;
-    stops.push([cell[0]+.5,cell[1],cell[2]+.5]);
-  }
-  return stops;
-}
-
-async function walkStockStop(target){
-  await page.evaluate(([x,,z])=>{
-    document.activeElement?.blur();
-    const game=window.__mythwroughtTest, pose=game.m5ObservedPose();
-    game.setOrientation(Math.atan2(x-pose.x,z-pose.z),0);
-  },target);
-  await page.keyboard.down('w');
-  try{
-    const result=await page.evaluate(([x,feet,z])=>new Promise(resolve=>{
-      const game=window.__mythwroughtTest, first=game.m5ObservedPose();
-      const until=performance.now()+Math.max(24000,Math.hypot(x-first.x,z-first.z)*5500);
-      let walking=true;
-      function forward(next){
-        if(next===walking)return;
-        walking=next;
-        document.dispatchEvent(new KeyboardEvent(next?'keydown':'keyup',{key:'w',code:'KeyW',bubbles:true}));
-      }
-      function observe(){
-        const pose=game.m5ObservedPose(), dx=x-pose.x, dz=z-pose.z;
-        const range=Math.hypot(dx,dz);
-        const reached=pose.onGround&&!pose.creative&&Math.abs(pose.feet-feet)<.045&&range<.14;
-        if(reached||performance.now()>=until){
-          forward(false);
-          resolve({reached,pose});
-          return;
-        }
-        if(range>.085)game.setOrientation(Math.atan2(dx,dz),0);
-        forward(range>.085);
-        requestAnimationFrame(observe);
-      }
-      requestAnimationFrame(observe);
-    }),target);
-    assert.ok(result.reached,JSON.stringify({target,actual:result.pose}));
-    return result.pose;
-  }finally{await page.keyboard.up('w');}
-}
-
 async function walkStockGateway(name){
   const { route,spawn }=stockGateway;
   const leg={name,stops:[]};
@@ -328,7 +277,7 @@ async function walkStockGateway(name){
   await saveReport();
   for(const target of overlandStops(route,[{p:stockGateway.surface}],true)){
     leg.target=target;
-    leg.stops.push({target,pose:await walkStockStop(target)});
+    leg.stops.push({target,pose:await walkStockStop(page,target)});
     if(leg.stops.length%16===0)await saveReport();
   }
   leg.end=await readPose();
@@ -1435,13 +1384,23 @@ async function expedition(){
 }
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
-try{
+async function runQualification(){
+  const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
+  if(existingStockProfileOnly){
+    report.stage='reopen the original existing v48 world on the same seed';
+    await verifyExistingSameSeed(origin);
+    assert.deepEqual(report.errors,[]);
+    report.stage='complete';
+    report.offline=true;
+    report.pass=true;
+    console.log('Recovered the original existing world and profile offline');
+    return;
+  }
   await page.addInitScript(({selection,key,save})=>{
     if(localStorage.getItem(selection)!==null)return;
     localStorage.setItem(selection,'179');
     localStorage.setItem(key,save);
   },historical);
-  const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
   const qualification=withPrismAndMire||floraCohort?'prism-and-mire':wildlifeRegion?wildlifeRegion+'-wildlife':
     withRegionalWildlife?'regional-wildlife':withDreadmireShadow?'dreadmire-shadow':withGoldenCounterweight?'golden-counterweight':withPropagation?'seed-propagation':withFungalWildlife?'fungal-wildlife':withVerdantWildlife?'verdant-wildlife':withFungal?'fungal-trial':withWind?'wind-reliquary':withWillow?'silver-willow':withStone?'verdant-stone':withDreamwood?'dreamwood':withWildlife?'wildlife':'surveyed';
   const entry=plainPreview?'?alpha-preview':'?alpha-preview&aetherwilds-qualification='+qualification;
@@ -1536,6 +1495,9 @@ try{
   report.offline=true;
   report.pass=true;
   console.log('Claimed the native Aetherheart and recovered the exact receipt offline without a duplicate award');
+}
+try{
+  await runQualification();
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({target:document.querySelector('#scene')?.dataset.targetBlock,
