@@ -6,6 +6,8 @@ The native evidence starts at the actual v96 spawn `[0.5,7,0.5]`. It follows 211
 
 The same installed option accepts the independently archived seed-38612 v104 and seed-−941 v119 courses. They pass 312 and 249 native positions respectively in both directions. The outer course retains the original branching crystal with a two-cell supported detour. Each installed run uses its own original profile, pedestal aim, claim and output file.
 
+The initial exact v928 stock browser replay admitted the original seed −757 v96 and verified eighteen grounded stops through `[27.5,10,60.5]`. Its fixed-heading input missed the next native diagonal stop and ended at `[30.098,10.001,65.769]`. The preserved report SHA-256 is `11467fbbb113cc565b6877e510631fe6e8562445260218c2da2d79b9017c837f`. The pending run keeps the same original coordinates and uses live stock heading correction with a grounded check at each diagonal position. The original three-area expedition keeps its independently qualified path and controls.
+
 ```sh
 node tools/world-ascension/audit-aetherwilds-stock-gateway.mjs /tmp/mythwrought-v928-gateway-native.json
 NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
