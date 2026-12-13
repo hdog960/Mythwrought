@@ -8,7 +8,7 @@ import { BLOCK, collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { runtimeSectionForY } from '../world-height.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
-import { readVillageCohortPlacements } from './placement-stage.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { settlementLandmarkId } from './settlement-identity.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -92,6 +92,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
   const { getWorld, isCurrent, readPlayer, readCitizen } = ports;
   const world = getWorld();
   const reference = placement.request.evidence;
+  if (!/^[a-f0-9]{64}$/.test(placementSha256 ?? '') || reference !== villagePlacementReceiptReference(scope, placementSha256)) return [];
   const plots = readVillageCohortPlacements(reference, placement.outcome);
   if (!plots || !isCurrent()) return [];
   const ownerScope = { worldId: 'world:' + scope.seed, profileId: scope.generator };

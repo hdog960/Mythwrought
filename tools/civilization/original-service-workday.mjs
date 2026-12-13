@@ -14,7 +14,19 @@ const roles = {
   temple: { visitor: /altar(?! (?:ante|foyer))|chancel/i,
     staff: /attendant|vestry|sacristy|prepar|votive|offerings?|registry|records|vestments/i,
     alternateStaff: /linen gallery|scribes room|lamp stores|vessels/i, appearance: 'aw:root-archivist' },
+  bookshop: { visitor: /counter|front orders|front catalog/i, staff: /conservation workroom|binding (?:room|shop)/i,
+    appearance: 'aw:root-archivist' },
+  theater: { visitor: /ticket|box office|warming foyer|forest foyer/i,
+    staff: /costume|wardrobe|performer holding|rehearsal|warmup/i, appearance: 'aw:seed-trader' },
+  jeweler: { visitor: /service counter|public sales|public jewel|ledger and counter|orders|(?:sales|warming sales) (?:hall|room)/i,
+    staff: /lapidary|secure workroom|polishing|setting shop|finework|secured work hall/i, appearance: 'aw:seed-trader' },
+  tailor: { visitor: /orders|sales hall|storefront|order lobby/i,
+    staff: /sewing|cutting|repair and alteration floor/i, appearance: 'aw:seed-trader' },
+  'market-square': { visitor: /stands|stalls|merchant arcade/i,
+    staff: /stock(?:ing)? (?:shed|room|arcade)|reserve (?:store|shed)|loading pavilion|produce hall/i,
+    appearance: 'aw:seed-trader' },
 };
+export const authoredServiceWorkdayCategories = Object.freeze(Object.keys(roles));
 const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const point = ({ x, y, z }) => [x, y, z];
 const horizontalNeighbors = ([x, y, z]) => directions.map(([dx, dz]) => [x + dx, y, z + dz]);

@@ -58,7 +58,19 @@ for (const entry of index.sites) {
   assert.equal(installed.stage, 'ordinary placement, resident registration and offline evidence verified');
   assert.equal(installed.offline, true);
   assert.deepEqual(installed.errors, []);
-  assert.ok(installed.newWorldSettlementStatus.enabled && installed.newWorldSettlementStatus.saveLease);
+  if (installed.stockResume) {
+    const creation = await evidence(entry.creation);
+    assert.equal(creation.stage, 'stock random Survival world created offline');
+    assert.equal(creation.release, installed.release);
+    assert.deepEqual(creation.errors, []);
+    assert.deepEqual([creation.created.seed, creation.created.generator], [row.seed, row.generator]);
+    assert.ok(creation.created.status.enabled && creation.created.status.saveLease && creation.created.offline);
+    assert.deepEqual(creation.created.village, { site: null, citizens: [], tradeAvailable: false });
+    assert.deepEqual(installed.stockSpawn, creation.created.spawn);
+    assert.ok(installed.stockResume.pose.onGround && !installed.stockResume.pose.creative && installed.stockResume.pose.seed === row.seed);
+  } else {
+    assert.ok(installed.newWorldSettlementStatus.enabled && installed.newWorldSettlementStatus.saveLease);
+  }
   assert.ok(installed.stockSpawn.onGround && !installed.stockSpawn.creative);
   assert.deepEqual([row.placementSha256, row.pavingSha256], [installed.receipts.placement, installed.receipts.paving]);
   const pose = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];

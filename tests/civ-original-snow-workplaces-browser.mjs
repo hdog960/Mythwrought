@@ -17,6 +17,7 @@ const { scope, placementSha256, pavedStageSha256 } = review;
 const report = { stage: 'install and commission original Snow services', scope, errors: [] };
 const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
+const workplace = occupation => page.evaluate(occupation => window.__mythwroughtTest?.stockSnowWorkplace?.(occupation), occupation);
 const receipts = identity => page.evaluate(async identity => {
   const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
   return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
@@ -91,11 +92,26 @@ try {
 
   report.stage = 'staffed Snowroot grain purchase';
   report.barnStance = await visit('farm-barn', [8, 1, 5]);
+  report.barnWorkday = await workplace('barn-worker');
   await save();
+  assert.ok(report.barnWorkday, 'The original Snowroot worker must be registered');
   const trade = page.getByRole('button', { name: 'Trade', exact: true });
   const panel = page.getByRole('dialog', { name: 'Trade at Snowroot Provision Barn' });
-  await trade.waitFor({ state: 'visible', timeout: 240000 });
-  await trade.tap();
+  report.counterAttempts = [];
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await trade.tap({ timeout: 240000 });
+    const opened = await panel.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, error => {
+      if (error.name !== 'TimeoutError') throw error;
+      return false;
+    });
+    const current = await workplace('barn-worker');
+    const openDialog = await page.locator('dialog[open]').first().getAttribute('aria-label', { timeout: 1000 }).catch(() => null);
+    report.counterAttempts.push({ opened, openDialog, current });
+    await save();
+    if (opened) break;
+    assert.equal(openDialog, null);
+  }
+  assert.ok(await panel.isVisible(), 'The stocked Snowroot commerce dialog must open');
   const grain = panel.locator('article').filter({ hasText: 'Buy Threshed Grain' }).getByRole('button', { name: 'Review offer', exact: true });
   await grain.tap({ timeout: 240000 });
   await panel.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
@@ -113,7 +129,9 @@ try {
 
   report.stage = 'staffed Hearthfrost bathhouse';
   report.bathStance = await visit('bathhouse', [4, 1, 11]);
+  report.bathWorkday = await workplace('bath-attendant');
   await save();
+  assert.ok(report.bathWorkday, 'The original Hearthfrost attendant must be registered');
   const warm = page.getByRole('button', { name: 'Use the warm room' });
   await warm.waitFor({ state: 'visible', timeout: 240000 });
   await warm.tap();
@@ -134,6 +152,13 @@ try {
   report.stage = 'representative installed Snow workday, service and cold recovery verified';
 } catch (error) {
   report.failure = error.message;
+  report.failedBarnWorkday = await workplace('barn-worker').catch(() => null);
+  report.failedBathWorkday = await workplace('bath-attendant').catch(() => null);
+  const bytes = await ledger(scope).catch(() => null);
+  if (bytes) {
+    const { revision, state, receipts } = JSON.parse(bytes);
+    report.failedLedger = { revision, state: JSON.parse(state), sources: receipts.map(receipt => receipt.request.source) };
+  }
   report.observed = await page.evaluate(() => ({ notice: document.querySelector('#notice')?.textContent,
     status: document.querySelector('#status')?.textContent, writer: document.querySelector('#scene')?.dataset.mobWriter,
     profile: window.__mythwroughtTest?.fourBiomeProfile() })).catch(() => null);

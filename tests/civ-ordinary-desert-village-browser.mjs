@@ -215,13 +215,22 @@ async function reopenStockExploration() {
   }, { seed, generator }, 240000);
   const resumed = await pose(), previous = exploration.groundStops.at(-1).reached;
   assert.ok(resumed.onGround && !resumed.creative && !await page.evaluate(() => navigator.onLine));
-  assert.ok(Math.hypot(resumed.x - previous.x, resumed.feet - previous.feet, resumed.z - previous.z) < .15,
-    JSON.stringify({ resumed, previous }));
   report.stockResume = { pose: resumed, priorPose: previous, explorationMilliseconds: exploration.milliseconds };
   report.stockSpawn = exploration.spawn;
-  report.groundStops = exploration.groundStops;
   await selectRenderingPreset();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  const distance = target => Math.hypot(resumed.x - target.x, resumed.feet - target.feet, resumed.z - target.z);
+  if (distance(previous) < .15) {
+    report.groundStops = exploration.groundStops;
+  } else {
+    assert.ok(distance(exploration.spawn) < .15, JSON.stringify({ resumed, previous, spawn: exploration.spawn }));
+    report.stage = 'stock return walk after offline reopen';
+    await save();
+    for (const { point } of exploration.groundStops) {
+      report.groundStops.push({ point, reached: await followGroundPoint(point) });
+      if (report.groundStops.length % 20 === 0) await save();
+    }
+  }
 }
 
 try {

@@ -227,7 +227,7 @@ async function readScopedReceipts(indexedDB, review, verifyCurrent) {
   const receipts = await Promise.all([read(placement), read(paving)]);
   if (!verifyCurrent() || !receipts.every((result, index) => result?.ok && result.replayed === true && result.receipt.revision === index + 1))
     return null;
-  return { scope, placement: receipts[0].receipt, paving: receipts[1].receipt };
+  return { scope, placement: receipts[0].receipt, paving: receipts[1].receipt, placementSha256, pavedStageSha256 };
 }
 
 /** Finish each reviewed region in order before admitting the first play lease. */

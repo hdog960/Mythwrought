@@ -8221,6 +8221,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:frostmug:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
+      stockSnowWorkplace(occupation){
+        const rooms={'barn-worker':'snowroot-provision-barn','bath-attendant':'hearthfrost-winter-baths'};
+        const key=rooms[occupation];
+        const citizen=key&&stockSettlement?.citizens.find(({id})=>id.endsWith(':'+key+':'+occupation));
+        return citizen?{id:citizen.id,workday:mobSession?.citizenStatus?.(citizen.id)??null,
+          tradeAvailable:stockSettlement.isTradeAvailable?.()===true,warmRoom:readWarmRoom()}:null;
+      },
       stockBrassfanReception(){
         const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:brassfan:'));
         return citizen?{workday:mobSession?.citizenStatus?.(citizen.id)??null,access:stockSettlement.observe?.()??null}:null;

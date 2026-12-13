@@ -8,15 +8,15 @@ import { placeVillageTrade, tradePlacementTransform } from '../../src/civilizati
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
-import { verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
+import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, startText = '0', limitText = '20', roleFlag, ...exceptionFlags] = process.argv.slice(2);
 const start = Number(startText), limit = Number(limitText);
-const role = roleFlag?.match(/^--workday=(butcher|temple)$/)?.[1];
+const role = roleFlag?.match(/^--workday=([a-z-]+)$/)?.[1];
 const exceptionPaths = exceptionFlags.map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
 assert.ok(builder && output && Number.isSafeInteger(start) && start >= 0 && Number.isSafeInteger(limit) && limit > 0 &&
-  limit <= 24 && (!roleFlag || role) && exceptionPaths.every(Boolean) && (!exceptionPaths.length || role));
+  limit <= 24 && (!roleFlag || authoredServiceWorkdayCategories.includes(role)) && exceptionPaths.every(Boolean) && (!exceptionPaths.length || role));
 const sha = value => createHash('sha256').update(value).digest('hex');
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const originalIndex = await readFile(resolve(builder, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
