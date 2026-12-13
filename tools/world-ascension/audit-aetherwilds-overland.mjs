@@ -7,12 +7,26 @@ import { physicalRegionAt } from '../../src/world-height.mjs';
 import { createAetherwildsArrival } from '../../src/world-ascension/aetherwilds-arrival.mjs';
 import { observeAetherwildsHarvest } from '../../src/world-ascension/aetherwilds-local-harvest.mjs';
 
-const [output] = process.argv.slice(2);
+const [output, fixturePath] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh Aetherwilds overland report path');
 const directory = new URL('../../docs/developer-checkpoints/evidence/2026-12-12/', import.meta.url);
 const load = async name => JSON.parse(await readFile(new URL(name, directory), 'utf8'));
-const { seed, generator, arrival, cases } = await load('v910-aetherwilds-overland-fixture.json');
+const { seed, generator, arrival, cases, archivedPrefix } = fixturePath
+  ? JSON.parse(await readFile(fixturePath, 'utf8'))
+  : await load('v910-aetherwilds-overland-fixture.json');
 const { qualifications } = await load('v877-aetherwilds-native-flora.json');
+if (archivedPrefix) {
+  const { route } = await load(archivedPrefix.file);
+  assert.equal(route.length, archivedPrefix.positions);
+  assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), archivedPrefix.digest);
+  const prefix = route.map(({ x, feet, z }) => [x, feet, z]);
+  const { oldResume, newResume, rodBypass } = archivedPrefix;
+  assert.equal(newResume, rodBypass.length - 1);
+  assert.deepEqual(rodBypass[0], prefix[0]);
+  assert.deepEqual(rodBypass.at(-1), prefix[oldResume]);
+  const expected = [...rodBypass.slice(0, -1), ...prefix.slice(oldResume)];
+  for (const { path } of cases) assert.deepEqual(path.slice(0, expected.length), expected);
+}
 const terrain = createAetherwildsArrival(seed, { generator });
 assert.deepEqual(terrain.arrival, arrival);
 const { world } = terrain;
