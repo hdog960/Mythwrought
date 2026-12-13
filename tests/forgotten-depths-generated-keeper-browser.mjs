@@ -34,6 +34,10 @@ const context = await browser.newContext({ viewport:{ width:932, height:430 }, i
 const page = await context.newPage();
 page.on('pageerror', error => report.errors.push(String(error)));
 page.on('console', value => { if (value.type() === 'error' && !value.text().includes('net::ERR_INTERNET_DISCONNECTED')) report.errors.push(value.text()); });
+page.on('dialog', async dialog => {
+  report.worldDialog = dialog.message();
+  await dialog.accept();
+});
 const wait = (fn, arg, timeout = 45000) => page.waitForFunction(fn, arg, { polling:85, timeout });
 const ready = () => wait(({seed,generator}) => {
   const game = window.__mythwroughtTest;
@@ -129,6 +133,8 @@ try {
   await page.locator('#menu').tap();
   await page.locator('#seedInput').fill(String(seed));
   await page.locator('#switchWorld').tap();
+  assert.match(report.worldDialog,new RegExp(`unused seed ${seed}\\?`));
+  await saveReport();
   await ready();
   assert.equal(await page.evaluate(() => navigator.onLine),false);
   assert.deepEqual(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource()),original);
@@ -231,6 +237,12 @@ try {
 } catch (error) {
   report.failure = String(error);
   report.lastObservation = await observation().catch(() => null);
+  report.worldAtFailure = await page.evaluate(() => ({
+    profile:window.__mythwroughtTest?.fourBiomeProfile(),
+    notice:document.querySelector('#notice')?.textContent,
+    status:document.querySelector('#status')?.textContent,
+    writer:document.querySelector('#scene')?.dataset.mobWriter,
+  })).catch(() => null);
   throw error;
 } finally {
   await saveReport();
