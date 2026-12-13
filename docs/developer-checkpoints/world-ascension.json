@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "74615de6d775f5fca67507642fc9efc0ca2fbe69",
+  "head": "075a3f76568b20f33090f04d6025c83325e7d10f",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,27 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha reconsolidation / original Halflight Slat and territorial diagnosis",
+  "phase": "v905 original Halflight territorial flight",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Runtime v904 crafted the original Slat from two distinct native fallen-bough twig receipts alongside the original Washer in installed Survival. Refusals and exact cold recovery passed. The original Bellfloat entered defensive pursuit but used ground steering at its perch. No defensive completion credited.",
-  "blocker": "Original Bellfloat shed and Ashlar Brush effect, 38 wall gate assemblies and outstanding placement and source gates remain scoped. Business account access remains unverified.",
-  "remaining": "Fix and verify the shared flight-only defensive movement branch. Then route exact pinned city wall placement through the settlement writer and test original seed 30248 travel from stock spawn to the Underworld entrance. Full release, 150 ordinary settlements and physical iPhone remain open.",
-  "next": "Inspect the territorial fallback in src/mobs/behavior.mjs and use existing fly steering for flight-only authorized defenders. Run the original Basin audit and installed Halflight route, then audit the pinned Duneclasp wall through the settlement writer.",
+  "done": "Shared combat now uses volume steering for authorized flight-only territorial defenders. Installed original Halflight Bellfloat pursued in flight, visibly prepared an attack and landed exactly two damage. Player walked back at 98 health and the Bellfloat was observed returning toward its original perch. Exact sighting and prior save recovered cold.",
+  "blocker": "The Bellfloat shed source lifecycle and Ashlar Brush effect identity are not established. The source for 38 original wall gate assemblies is missing. Ordinary CIV 0/150 and physical iPhone and production gates remain. Business write access has not been exercised.",
+  "remaining": "Route the original Duneclasp city wall through the common native settlement writer and compare native sidecars exactly. Complete the separate original v48 installed spawn-to-Underworld-entrance walk. Halflight commission and original verified shed still need their original owner bindings.",
+  "next": "Open tools/civilization/audit-duneclasp-city-wall.mjs and src/civilization/settlement-materializer.mjs. Pass the exact native wall plan through the existing settlement writer. Verify the original pinned plan, warm and cold bytes, 157573 cells, all gate lanes and unchanged normal catalogue refusal.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/world-ascension/audit-halflight-slat.mjs REPORT and node tools/world-ascension/audit-halflight-basin-defense.mjs REPORT reproduced exact native fixture bytes.",
-    "Installed Halflight Slat and Washer passed with exact cold recovery. Installed guard diagnostic reproduced ground mode. Windfold and Cloudwell catalogue availability matched clean v903.",
+    "node --test tests/mobs/combat.test.mjs tests/mobs/navigation.test.mjs tests/live-five-system-mobs.test.mjs passed 28. Native Bellfloat hit and full return passed.",
+    "Installed tests/frontier-fauna-achievements-browser.mjs route reproduced via the probe. Original Bellfloat fly pursuit, two damage and cold sighting passed. Two earlier local failures retained.",
     "node scripts/ci/build-stage-cache-manifest.mjs --check verified 1247 source assets."
   ],
   "files": [
-    "docs/developer-checkpoints/evidence/2026-12-12/v904-halflight-slat-and-defense-diagnosis.json",
-    "tools/world-ascension/audit-halflight-slat.mjs",
-    "tools/world-ascension/audit-halflight-basin-defense.mjs",
-    "docs/CROSS_CODEX_CONTINUITY.md"
+    "src/mobs/behavior.mjs",
+    "tests/frontier-fauna-achievements-browser.mjs",
+    "tests/mobs/combat.test.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v905-halflight-territorial-flight.json"
   ],
   "recovery": [
     "docs/CROSS_CODEX_CONTINUITY.md",
-    "docs/developer-checkpoints/evidence/2026-12-12/v904-halflight-slat-and-defense-diagnosis.json"
+    "docs/developer-checkpoints/evidence/2026-12-12/v905-halflight-territorial-flight.json"
   ]
 }
