@@ -35,7 +35,7 @@ const hook = registerHooks({
 });
 const [
   { FourRegionWorld, fourRegionProfile }, { Pack2LiveWorld }, { mountClosedV41Entrance }, { traverseRetainedDescent },
-  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { stepPlayer },
+  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { newPlayer, stepPlayer },
 ] = await Promise.all([
   import('../../src/manual-biomes/profile-world.mjs'), import('../../src/pack2-world.mjs'),
   import('../../src/forgotten-depths/closed-v41-entrance.mjs'), import('../../src/living-underworld/retained-switchback-descent-route.mjs'),
@@ -137,13 +137,34 @@ const terminal=routeWithScenery.at(-1);
 liveScene=sceneAt({x:terminal[0]+.5,feet:terminal[1],z:terminal[2]+.5});
 const mountedReverse=traverseRetainedDescent(world,scenicPoints.toReversed(),scenicController);
 assert.ok(mountedForward.ok&&mountedReverse.ok,JSON.stringify({mountedForward,mountedReverse}));
+const surfaceSceneCount=scenes.size;
+let stockSpawn;
+if(process.argv.includes('--from-stock-spawn')){
+  const approach=await load('v906-native-underworld-spawn-approach.json');
+  assert.deepEqual([approach.seed,approach.generator,approach.spawn],[seed,generator,newPlayer(world)]);
+  assert.deepEqual(approach.fixtureCells[0],[Math.floor(approach.spawn.x),approach.spawn.feet,Math.floor(approach.spawn.z)]);
+  assert.deepEqual(approach.fixtureCells.at(-1),routeWithScenery[0]);
+  const prefix=approach.fixtureCells.slice(0,-1);
+  const course=[...prefix,...routeWithScenery];
+  const coursePoints=course.map(([x,feet,z])=>({x,feet,z}));
+  liveScene=sceneAt(approach.spawn);
+  const outbound=traverseRetainedDescent(world,coursePoints,scenicController);
+  liveScene=sceneAt({x:terminal[0]+.5,feet:terminal[1],z:terminal[2]+.5});
+  const inbound=traverseRetainedDescent(world,coursePoints.toReversed(),scenicController);
+  assert.ok(outbound.ok&&inbound.ok,JSON.stringify({outbound,inbound}));
+  stockSpawn={spawn:approach.spawn,surfaceIndex:prefix.length,
+    route:course,routeSha256:createHash('sha256').update(JSON.stringify(course)).digest('hex'),
+    forward:outbound,reverse:inbound,scenes:scenes.size};
+}
 assert.equal(JSON.stringify(live.save()),unchangedSave);
+assert.deepEqual(world.pack2Snapshot().cells,[]);
 const landingIndex=routeWithScenery.findIndex(cell=>cell.every((value,axis)=>value===upper.landing[axis]));
 assert.ok(landingIndex>=upper.route.length-2);
 const report = {
   seed, generator, route:routeWithScenery, site:lower.site, dungeon:lower.dungeon, surface:route[0],
   firstDescentIndex,passageCells,landingIndex,detour,nativeTerrain:{positions:route.length,forward,reverse},
-  mountedScenery:{positions:routeWithScenery.length,forward:mountedForward,reverse:mountedReverse,blockedCourse,scenes:scenes.size},
+  mountedScenery:{positions:routeWithScenery.length,forward:mountedForward,reverse:mountedReverse,blockedCourse,scenes:surfaceSceneCount},
+  ...(stockSpawn?{stockSpawn}:{}),
   saveUnchanged:true,
   cutCount:lower.cuts,cutDigest:lower.cutDigest,
   originalRouteSha256:createHash('sha256').update(JSON.stringify(route)).digest('hex'),
