@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {createCelestialFrontierSource} from '../src/veilreach-expansion/source.mjs';
@@ -159,6 +159,12 @@ const context=await browser.newContext({viewport:{width:640,height:300},hasTouch
 const page=await context.newPage();
 if(springhareWitness)await page.clock.install();
 const report={seed,generator,site:[x,floor,z],browser:browser.version(),errors:[]};
+const output=process.env.WINDCUT_REPORT??join(tmpdir(),'mythwrought-windcut-browser.json');
+async function saveSpillwayProgress(){
+  if(!spillwayRoute||!process.env.WINDCUT_REPORT)return;
+  await writeFile(output+'.writing',JSON.stringify(report,null,2)+'\n');
+  await rename(output+'.writing',output);
+}
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:360000,polling:120});
 const menu=()=>page.locator('#menu').click();
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
@@ -314,6 +320,10 @@ try{
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created',generator,'using the ordinary seed control',report.build);
+  if(spillwayRoute){
+    report.stage='approach the original updraft';
+    await saveSpillwayProgress();
+  }
   await menu();
   if(greenReturn){
     assert.equal(seed,greenReturn.seed);
@@ -971,6 +981,10 @@ try{
     await witnessUpdraft();
     await page.locator('#jump').tap();
     await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,approach.upper);
+    if(spillwayRoute){
+      report.spillwayArrival=await pose();
+      await saveSpillwayProgress();
+    }
 
     async function visitCavern(){
       const cave=source.cavern,headland=islands.at(-1),[mouthX,mouthY,mouthZ]=cave.approaches[0];
@@ -1099,6 +1113,7 @@ try{
           const stance=await pose();
           assert.ok(stance.onGround&&!stance.creative&&Math.abs(stance.feet-island.floor-1)<.04);
           report.islands.push({id:island.id,pose:stance});
+          await saveSpillwayProgress();
         }
         for(let i=1;i<route.length;i++){
           const [x,feet,z]=route[i];
@@ -1162,6 +1177,7 @@ try{
         }
       }
       report.waterfall={id:watercourse.id,cells,original};
+      await saveSpillwayProgress();
       if(!breakwaterViewOnly){
         report.stage='reopen and walk to the original spillway offline';
         await context.setOffline(true);
@@ -2914,6 +2930,6 @@ try{
   throw error;
 }finally{
   try{
-    await writeFile(process.env.WINDCUT_REPORT??join(tmpdir(),'mythwrought-windcut-browser.json'),JSON.stringify(report,null,2)+'\n');
+    await writeFile(output,JSON.stringify(report,null,2)+'\n');
   }finally{await browser.close();}
 }

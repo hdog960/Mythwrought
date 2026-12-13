@@ -1,0 +1,51 @@
+{
+  "browser": "156.0.8078.79",
+  "id": "harbors-underquay",
+  "generator": "mythwrought-world-ascension-v91-harbors-underquay",
+  "sourceVersion": "celestial-frontier-cavern-harbors-underquay-v1",
+  "roof": [
+    678,
+    140,
+    585
+  ],
+  "wrongAimRefused": true,
+  "claimed": true,
+  "deniedDuplicate": true,
+  "coldBytes": true,
+  "coldDuplicate": true,
+  "lore": {
+    "name": "Frontier cave relics",
+    "entries": [
+      {
+        "name": "Underquay Pier Sounding",
+        "text": "Reports the sheltered route as a loop with an original pier rather than a through cave."
+      }
+    ]
+  },
+  "islandObserved": true,
+  "cavernObserved": true,
+  "state": [
+    "veilreach:artifact:underquay-pier-sounding",
+    "veilreach:island:harbors-open-road",
+    "harbors-underquay"
+  ],
+  "receipts": [
+    {
+      "revision": 1,
+      "claim": "veilreach:artifact:underquay-pier-sounding",
+      "source": "frontier-cavern-relic-recovered"
+    },
+    {
+      "revision": 2,
+      "claim": "veilreach:island:harbors-open-road",
+      "source": "frontier-site-visited"
+    },
+    {
+      "revision": 3,
+      "claim": "harbors-underquay",
+      "source": "frontier-cavern-observed"
+    }
+  ],
+  "exactTerrain": true,
+  "exactPack2": true
+}

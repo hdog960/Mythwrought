@@ -917,7 +917,7 @@ For seed 39092, use the same v931 origin with its primary native inputs. The ins
 
 ## Original Frontier spillways on seeds 27051 and 27193
 
-The original Outwash and Eyewall routes verify the dry crossing and each falling-water ray. Pass the native reports to the existing fluid verifier to repeat the physical dam, cold save recovery and reflow for both seeds. Use the same reports individually for installed Chromium, with `--frontier-spillway=outwash-twin-bank` or `--frontier-spillway=eyewall-drain`. [Seed 27051 native routes](evidence/2026-12-13/v929-business-frontier-seed-27051-native-spillway-routes.json) · [Seed 27193 native routes](evidence/2026-12-13/v929-business-frontier-seed-27193-native-spillway-routes.json)
+The original Outwash and Eyewall routes verify the dry crossing and each falling-water ray. Pass the native reports to the existing fluid verifier to repeat the physical dam, cold save recovery and reflow for both seeds. Use the same reports individually for installed Chromium, with `--frontier-spillway=outwash-twin-bank` or `--frontier-spillway=eyewall-drain`. On exact v930, both seed 27051 courses started at the prepared updraft approach and continued with stock movement and Jump. Outwash crossed four grounded islands and verified nine original water cells. Eyewall crossed three grounded islands and verified seven original water cells. Both passed with eight upper GPU owners and zero WebGL or browser errors before and after disconnected startup through the installed service worker. The dam and reflow were exercised in the native verifier. [Seed 27051 native routes](evidence/2026-12-13/v929-business-frontier-seed-27051-native-spillway-routes.json) · [Seed 27193 native routes](evidence/2026-12-13/v929-business-frontier-seed-27193-native-spillway-routes.json) · [Installed seed 27051 Outwash](evidence/2026-12-13/v930-business-frontier-27051-outwash-twin-bank-installed.json) · [Installed seed 27051 Eyewall](evidence/2026-12-13/v930-business-frontier-27051-eyewall-drain-installed.json)
 
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-13
@@ -925,11 +925,19 @@ FRONTIER_SPILLWAY_WITNESSES="$evidence/v929-business-frontier-seed-27051-native-
   node tests/veilreach-expansion-cloudwell-spillway.test.mjs
 NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
-  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  VEILREACH_ORIGIN=http://127.0.0.1:4183/ \
   FRONTIER_SPILLWAY_ROUTES="$evidence/v929-business-frontier-seed-27051-native-spillway-routes.json" \
-  WINDCUT_REPORT=/tmp/v929-frontier-27051-outwash-installed.json \
+  WINDCUT_REPORT=/tmp/v930-frontier-27051-outwash-installed.json \
   node tests/veilreach-expansion-windcut-browser.mjs --frontier-spillway=outwash-twin-bank
 ```
+
+## Original Vault Keeper reward sites
+
+The native survey mounted the original Forgotten Depths source for 15 seed and generator pairs and compared terrain and Pack2 before and after. It found three `fd:miniboss:vault-keeper` sites for the existing Flint Dirk table. Seed 27051 v55 has one at `r0.7` in the Forbidden Archives, with four original passages from the entrance. Seed 39092 v98 has two in the Sunken Treasury at `r2.6` and `r3.9`. Seed 30248 v48 has ordinary Keepers on the original route and no miniboss reward site for this table. Seed 27051 also has the same original graph, passages, Keeper sockets and reward coordinates on its ordinary Alpha Preview v47 and original v48 profiles, with each profile retaining its own claim ID. On v47, stock physics verified the connected original course from the prepared connector through the four passages, both approaches inside stock Mine range of the Keeper sockets, and the reward cell. Installed combat and settlement still require replay. [Native generated sites](evidence/2026-12-13/v931-business-original-vault-keeper-producer-cohort.ndjson) · [Seed 27051 profile identities](evidence/2026-12-13/v931-business-seed27051-original-vault-keeper-profiles.ndjson) · [Seed 27051 ground course](evidence/2026-12-13/v931-business-seed27051-vault-keeper-native-course.json)
+
+## Original Frontier Underquay relic transaction
+
+The isolated v932 Chromium transaction fixture used the original Harbors Underquay profile with the stock camera pitch limit and existing IndexedDB writer. Wrong aim was refused. The original Underquay Pier Sounding settled once, recovered byte-identically when the writer reopened, and refused a repeat after recovery. The same journal recorded the original island and cave observations afterward. Original terrain and Pack2 remained byte-identical. The full installed route and worker recovery are still in qualification. [Chromium IndexedDB transaction](evidence/2026-12-13/v932-business-frontier-underquay-indexeddb-transaction.json)
 
 ## Original livestock ground around Verdant seed oases
 
