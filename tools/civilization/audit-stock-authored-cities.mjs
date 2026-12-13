@@ -10,6 +10,8 @@ import { reviewedAuthoredReceiptPins } from '../../src/civilization/reviewed-aut
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = resolve(import.meta.dirname, '../..');
 const marketMode = process.argv.includes('--duneclasp-workday');
+const gateMode = process.argv.includes('--duneclasp-gates');
+assert.ok(!(marketMode && gateMode));
 const seed = -88, oldSeed = 180, cell = [-2018, 5, -286];
 const references = reviewedAuthoredReceiptPins(seed, generator, 2).map(
   ({ site, sha256, placementSha256, roadSha256 = sha256, extensionPins = [] }) => {
@@ -114,7 +116,14 @@ try {
   assert.equal(pristine.descriptor.version, 2);
   assert.deepEqual(pristine.edits, []);
   assert.ok(pristine.historicalExact && pristine.retired && pristine.controller && pristine.offline);
-  if (marketMode) {
+  if (gateMode) {
+    phase = 'original Duneclasp grouped stock gates';
+    const gates = await verifyDuneclaspGates(page, ready);
+    assert.deepEqual(await read(), pristine);
+    assert.deepEqual(failures, []);
+    process.stdout.write(JSON.stringify({ engine: 'Chromium', version: browser.version(), build: pristine.build,
+      seed, generator, gates, originalReceipts: pristine.receipts, historicalSaveExact: true }, null, 2) + '\n');
+  } else if (marketMode) {
     phase = 'Duneclasp grounded landmark and market workday';
     const market = await verifyDuneclaspWorkday(page, ready);
     assert.deepEqual(await read(), pristine);
@@ -179,6 +188,104 @@ try {
 } finally {
   await browser?.close();
   await new Promise(done => server.close(done));
+}
+
+async function verifyDuneclaspGates(page, ready) {
+  const gateX = [-6313, -6499], gateZ = 8310, feet = 16;
+  const readImage = () => page.evaluate(async seed => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { readVillagePlacementSave } = await import('/src/civilization/placement-save-repair.mjs');
+    return readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3: true });
+  }, seed);
+  const reloaded = async () => {
+    const response = await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(response.fromServiceWorker(), true);
+    await ready(seed);
+  };
+  assert.equal(await page.evaluate(async seed => {
+    const { V8_STORAGE_PREFIX } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const { worldSlotKey } = await import('/src/seeds.mjs');
+    const name = 'mythwrought-village-placement:' + V8_STORAGE_PREFIX + worldSlotKey(seed);
+    return navigator.locks.request(name, { mode: 'shared', ifAvailable: true }, lock => lock === null);
+  }, seed), true);
+  const before = await readImage(), initial = JSON.parse(before.pack2[0]);
+  async function stage(x, aimX, distance = 3) {
+    await page.evaluate(({ x, feet, gateZ, aimX, distance }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(x, feet, gateZ + distance, { offsetX: .40 });
+      game.aimAtStagedPoint(x + aimX, feet + .55, gateZ + .5);
+    }, { x, feet, gateZ, aimX, distance });
+  }
+  async function toggle(x, opening) {
+    await page.locator('#menu').click();
+    const advanced = page.locator('#advancedMenu');
+    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
+    await page.locator('#pack2Materials [data-block="67"]').click();
+    await page.locator('#closeHelp').click();
+    await stage(x, opening ? .50 : .86);
+    const cell = [x, feet, gateZ].join(',');
+    await page.waitForFunction(cell => window.__mythwroughtTest.m5ObservedPose().onGround &&
+      document.querySelector('#scene').dataset.targetBlock === cell, cell, { timeout: 20000 });
+    await page.locator('#place').click();
+    const status = await page.locator('#status').textContent();
+    assert.equal(status, (opening ? 'Opened' : 'Closed') + ' city gate · saved');
+    return status;
+  }
+  const verifyImage = (image, expected) => {
+    const { pack2, ...unrelated } = image;
+    const { pack2: baseline, ...original } = before;
+    assert.deepEqual(unrelated, original);
+    assert.deepEqual(JSON.parse(pack2[0]), expected);
+    assert.equal(JSON.parse(pack2[1]).raw, pack2[0]);
+  };
+  async function cross(x, blocked) {
+    await stage(x, .40);
+    await page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      document.activeElement?.blur();
+      game.setOrientation(Math.PI, 0);
+    });
+    const observe = () => page.evaluate(() => {
+      const game = window.__mythwroughtTest;
+      return { pose: game.m5ObservedPose(), status: document.querySelector('#status').textContent,
+        targeted: document.querySelector('#scene').dataset.targetBlock };
+    });
+    const from = await observe();
+    await page.keyboard.down('w');
+    try {
+      if (blocked) await page.waitForTimeout(2400);
+      else await page.waitForFunction(z => window.__mythwroughtTest.m5ObservedPose().z < z + .12, gateZ, { timeout: 15000 });
+    } catch (cause) {
+      throw Error('City gate walk stopped ' + JSON.stringify({ x, blocked, from, last: await observe() }), { cause });
+    } finally { await page.keyboard.up('w'); }
+    const pose = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    assert.equal(pose.creative, false);
+    if (blocked) assert.ok(pose.z > gateZ + .57 && pose.z < gateZ + 1.3, JSON.stringify(pose));
+    return pose;
+  }
+  const results = [];
+  for (const x of gateX) {
+    const isGroup = ([px, y, z]) => [x, x - 1].includes(px) && y >= feet && y <= feet + 2 && z === gateZ;
+    const panels = initial.cells.filter(isGroup);
+    assert.equal(panels.length, 6);
+    assert.ok(panels.every(row => row[3] === 67 && row[4].open === true && row[4].rotation === 2));
+    const closed = { ...initial, cells: initial.cells.map(row =>
+      isGroup(row) ? [...row.slice(0, 4), { ...row[4], open: false }] : row) };
+    process.stderr.write('Checking original gate ' + x + '\n');
+    await toggle(x, false);
+    verifyImage(await readImage(), closed);
+    await reloaded();
+    verifyImage(await readImage(), closed);
+    const blocked = [await cross(x, true), await cross(x - 1, true)];
+    await toggle(x, true);
+    verifyImage(await readImage(), initial);
+    const open = [await cross(x, false), await cross(x - 1, false)];
+    results.push({ panels: panels.map(row => row.slice(0, 3)), blocked, open, coldClosedExact: true });
+  }
+  await reloaded();
+  verifyImage(await readImage(), initial);
+  return { groups: results, originalPack2Rows: initial.cells.length, exactlyRestored: true, coldOffline: true,
+    sharedWriterRefused: true, groundedStaging: true };
 }
 
 async function verifyDuneclaspWorkday(page, ready) {

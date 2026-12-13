@@ -26,17 +26,18 @@ export function withReviewedSettlementStartup(seed, prepare, locks = globalThis.
 
 // Keep the normal combined terrain session open under the same slot lock
 // as the exclusive settlement writer. Existing stock tabs may share it.
-export async function openCombinedVillagePlayLease({ storage, seed, locks = globalThis.navigator?.locks }) {
+export async function openCombinedVillagePlayLease({ storage, seed, exclusive = false, locks = globalThis.navigator?.locks }) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof locks?.request !== 'function')
     throw Error('World save lock unavailable');
   const scope = mountainV8Storage(storage);
   const name = placementLockName(seed, true);
+  const mode = exclusive ? 'exclusive' : 'shared';
   let close, ready, rejectReady, current = false;
   const opened = new Promise((resolve, reject) => { ready = resolve; rejectReady = reject; });
   const retired = new Promise(resolve => { close = resolve; });
-  locks.request(name, { mode: 'shared', ifAvailable: true }, async lock => {
+  locks.request(name, { mode, ifAvailable: true }, async lock => {
     if (lock === null) throw Error('World placement is busy in another tab. Try again when it finishes.');
-    if (lock.name !== name || lock.mode !== 'shared') throw Error('World save lock unavailable');
+    if (lock.name !== name || lock.mode !== mode) throw Error('World save lock unavailable');
     if (scope.getItem(villagePlacementWitnessKey(seed)) !== null)
       throw Error('World settlement recovery is pending. Preserve this save until recovery completes.');
     if (scope.getItem(reviewedSettlementReservationKey(seed)) !== null)

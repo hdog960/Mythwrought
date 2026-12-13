@@ -430,9 +430,13 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
     if(!extended.ok)throw Error('Original schoolhouse preparation paused ('+extended.state+'). The reviewed city is still available');
   }
   if(!verifyCurrent())throw Error('Selected world changed. Reload to reopen it.');
-  const lease=await openCombinedVillagePlayLease({storage:raw,seed});
+  const descriptorKey=authoredTerrainSlotKey(seed),descriptor=storage.getItem(descriptorKey);
+  const generator=readFourRegionProfile(storage,seed)?.profile.generator;
+  const groupedGates=descriptor!==null&&seed===-88&&generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR&&
+    (await import('./civilization/reviewed-authored-source.mjs')).reviewedAuthoredDescriptorVersion(seed,generator,descriptor)===2;
+  const lease=await openCombinedVillagePlayLease({storage:raw,seed,exclusive:groupedGates});
   try{
-    const descriptor=storage.getItem(authoredTerrainSlotKey(seed));
+    if(storage.getItem(descriptorKey)!==descriptor||!verifyCurrent())throw Error('World changed before the save lock opened.');
     if(descriptor===null){
       if(seed===-88&&readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
         const {hasReviewedAuthoredReceiptPairs}=await import('./civilization/reviewed-authored-startup.mjs');
@@ -442,13 +446,17 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       }
       return lease;
     }
-    if(preparedTerrain&&verifyCurrent()&&descriptor===authoredTerrainSlotRecord(preparedTerrain))
+    if(!groupedGates&&preparedTerrain&&verifyCurrent()&&descriptor===authoredTerrainSlotRecord(preparedTerrain))
       return Object.freeze({...lease,authoredTerrain:preparedTerrain});
     const {openReadyReviewedAuthoredSlot}=await import('./civilization/reviewed-authored-startup.mjs');
     const ready=await openReadyReviewedAuthoredSlot({storage:raw,indexedDB:globalThis.indexedDB,seed,
-      generator:readFourRegionProfile(storage,seed)?.profile.generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()});
+      generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()});
     if(!ready)throw Error('World requires its verified settlement source and receipts');
-    return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain});
+    if(!groupedGates)return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain});
+    const {openReviewedWallGates}=await import('./civilization/reviewed-wall-gates.mjs');
+    const wallGates=openReviewedWallGates(ready);
+    if(!wallGates)throw Error('World requires its verified original city gates');
+    return Object.freeze({...lease,authoredTerrain:ready.authoredTerrain,wallGates});
   }catch(error){lease.close();throw error;}
 }
 
@@ -5047,6 +5055,27 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(mode==='place'&&pack2IsHinged(selected)){
       const targeted=raycast(world,eye(),facing(),6)?.hit;
       const existing=targeted?world.getPack2State?.(...targeted):null;
+      const lease=villagePlayLease;
+      if(lease?.wallGates?.owns(targeted)){
+        if(existing?.id!==selected||g2CreativeEnabled||nativeDimension){
+          message('Aim at an original city gate with its matching panel selected in Survival');return;
+        }
+        const active=world;
+        const occupants=[{x:player.x,z:player.z,feet:player.feet,radius:BODY_RADIUS,height:BODY_HEIGHT}];
+        for(const mob of mobSession?.engine.all()??[]){
+          if(mob.state!=='active'&&mob.state!=='idle')continue;
+          const [x,feet,z]=mob.position,{radius,height}=mob.species.body;
+          occupants.push({x,feet,z,radius,height});
+        }
+        const result=lease.wallGates.toggle(targeted,{world:active,storage:localStorage,occupants,
+          isCurrent:()=>world===active&&villagePlayLease===lease&&lease.isCurrent()&&!storageReadOnly,
+          rebuild:cells=>refreshEditedMeshes(targeted[0],targeted[2],targeted[1],cells)});
+        if(result.requiresRecovery)storageReadOnly=true;
+        if(!result.ok){message('City gate update refused · '+result.reason);return;}
+        clearCreativeHistory();
+        message((result.open?'Opened':'Closed')+' city gate · saved');
+        return;
+      }
       if(existing?.id===selected){
         const next=pack2CycleState(selected,existing,'toggle');
         const readState=(...cell)=>world.getPack2State(...cell);

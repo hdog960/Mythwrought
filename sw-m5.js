@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-original-city-wall-writer-rc1';
-const ASSET_RELEASE='20261212-original-city-wall-writer-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-duneclasp-grouped-gates-rc1';
+const ASSET_RELEASE='20261212-duneclasp-grouped-gates-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -434,6 +434,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/reviewed-authored-placement-proof.mjs",
   "./src/civilization/reviewed-authored-receipts.mjs",
   "./src/civilization/reviewed-authored-source.mjs",
+  "./src/civilization/reviewed-wall-gates.mjs",
   "./src/civilization/reviewed-authored-startup.mjs",
   "./src/civilization/reviewed-authored-terrain.mjs",
   "./docs/developer-checkpoints/evidence/2026-12-10/v397-snow.stage.json.gz",
