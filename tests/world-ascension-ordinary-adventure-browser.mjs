@@ -986,7 +986,7 @@ page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try {
   await page.addInitScript(({select,key,raw})=>{
-    if(localStorage.getItem(select)!==null)return;
+    if(location.origin==='null'||localStorage.getItem(select)!==null)return;
     localStorage.setItem(select,'179');
     localStorage.setItem(key,raw);
   },historical);
