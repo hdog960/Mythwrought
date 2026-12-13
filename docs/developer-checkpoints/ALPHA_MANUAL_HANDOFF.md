@@ -897,23 +897,23 @@ NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
 
 ## Original connected Verdant expeditions
 
-Use the integrated v929 loopback origin. These expeditions start from their original stock spawn, then reach the pedestal, all five original ore cells and the original rod on supported ground. The native auditor walks both directions along each local leg and verifies the ore rays across the grounded stopping tolerance. The installed runner verifies the durable ore settlements, paired rod, original Meadow Glider, saved realm position and terrain during disconnected play and return. [Alternate Verdant original plan](evidence/2026-12-13/v929-business-alternate-verdant-expedition-plan.json) · [Alternate native stock walk](evidence/2026-12-13/v928-business-alternate-verdant-stock-native.json.gz) · [Alternate native ore and rod legs](evidence/2026-12-13/v929-business-alternate-verdant-robust-stock-expedition-native.json)
+Use the integrated v931 loopback origin. These expeditions start from their original stock spawn, then reach the pedestal, all five original ore cells and the original rod on supported ground. The native auditor walks both directions along each local leg and verifies the ore rays across the grounded stopping tolerance. Installed v931 passed the alternate expedition with actual creature damage between ore receipts. It restored the original Meadow Glider, saved realm position and terrain before returning offline. [Alternate Verdant original plan](evidence/2026-12-13/v929-business-alternate-verdant-expedition-plan.json) · [Alternate native stock walk](evidence/2026-12-13/v928-business-alternate-verdant-stock-native.json.gz) · [Alternate native ore and rod legs](evidence/2026-12-13/v929-business-alternate-verdant-robust-stock-expedition-native.json) · [Installed alternate expedition](evidence/2026-12-13/v931-business-alternate-verdant-connected-stock-installed.json.gz)
 
 ```sh
 evidence=docs/developer-checkpoints/evidence/2026-12-13
 NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
-  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  VEILREACH_ORIGIN=http://127.0.0.1:4184/ \
   AETHERWILDS_GATEWAY_PLAN="$evidence/v929-business-alternate-verdant-expedition-plan.json" \
   AETHERWILDS_STOCK_GATEWAY="$evidence/v928-business-alternate-verdant-stock-native.json.gz" \
   AETHERWILDS_STOCK_EXPEDITION="$evidence/v929-business-alternate-verdant-robust-stock-expedition-native.json" \
-  AETHERWILDS_SURVEY_REPORT=/tmp/v929-verdant-connected-installed.json \
+  AETHERWILDS_SURVEY_REPORT=/tmp/v931-verdant-connected-installed.json \
   node tests/aetherwilds-verdant-gateway-browser.mjs
 ```
 
 For seed −941, use the original outer plan and its two verified native routes. Use a separate report path for each installed replay. [Outer Verdant original plan](evidence/2026-12-12/v850-native-outer-verdant-plan.json) · [Outer native stock walk](evidence/2026-12-13/v928-business-outer-verdant-stock-native.json.gz) · [Outer native ore and rod legs](evidence/2026-12-13/v929-business-outer-verdant-robust-stock-expedition-native.json)
 
-For seed 39092, use the v930 candidate loopback origin on port 4183 and its original native inputs. The installed Chromium run passed from the ordinary disconnected spawn through 143 grounded approach stops and eight local stops. Stock actions claimed the original relic, settled all five ore pairs, crafted and paired the rod, and observed the original Meadow Glider. A disconnected reload restored the exact realm position and all five terrain edits before the stock return. The existing save check uses the primary stock gateway fixture with `tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --existing-stock-profile-only`. [Primary Verdant original plan](evidence/2026-12-13/v929-business-primary-verdant-expedition-plan.json) · [Primary native stock walk](evidence/2026-12-13/v929-business-primary-verdant-stock-gateway-native.json.gz) · [Primary native ore and rod legs](evidence/2026-12-13/v929-business-primary-verdant-robust-stock-expedition-native.json) · [Installed stock expedition](evidence/2026-12-13/v930-business-primary-verdant-connected-stock-installed.json.gz)
+For seed 39092, use the same v931 origin with its primary native inputs. The installed Chromium run passed from the ordinary disconnected spawn through 143 grounded approach stops and eight local stops. Stock actions claimed the original relic, settled all five ore pairs, crafted and paired the rod, and observed the original Meadow Glider. A disconnected reload restored the exact realm position and all five terrain edits before the stock return. The earlier v930 existing-save check uses the primary stock gateway fixture with `tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --existing-stock-profile-only`. [Primary Verdant original plan](evidence/2026-12-13/v929-business-primary-verdant-expedition-plan.json) · [Primary native stock walk](evidence/2026-12-13/v929-business-primary-verdant-stock-gateway-native.json.gz) · [Primary native ore and rod legs](evidence/2026-12-13/v929-business-primary-verdant-robust-stock-expedition-native.json) · [Installed primary expedition](evidence/2026-12-13/v931-business-primary-verdant-connected-stock-installed.json.gz)
 
 ## Original Frontier spillways on seeds 27051 and 27193
 
