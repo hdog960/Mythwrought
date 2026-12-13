@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,rename,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
@@ -89,6 +89,12 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
 const page=await context.newPage();
 const report={seed,generator,browser:browser.version(),errors:[]};
+const reportPath=process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json';
+async function saveReport(){
+  const temporary=reportPath+'.tmp';
+  await writeFile(temporary,JSON.stringify(report,null,2)+'\n');
+  await rename(temporary,reportPath);
+}
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const wait=(fn,arg)=>page.waitForFunction(fn,arg,{timeout:180000,polling:120});
 const menu=()=>page.locator('#menu').tap();
@@ -270,8 +276,12 @@ async function sampleOverland({ready,entry,arrival}){
     assert.ok(Math.hypot(result.cold.x-position.x,result.cold.feet-position.feet,result.cold.z-position.z)<.04);
     result.exactOfflineReadback=true;
     const leg={route,crossed,result,start:departure};
-    if(linkedOverland)linkedLegs.push(leg);
-    else await walkBack(leg);
+    if(linkedOverland){
+      linkedLegs.push(leg);
+      assert.equal(await page.evaluate(()=>navigator.onLine),false);
+      report.stage='recovered the original '+itemName(resource.material)+' destination offline';
+      await saveReport();
+    }else await walkBack(leg);
     previousPath=path;
   }
   for(const leg of linkedLegs.toReversed())await walkBack(leg);
@@ -1342,6 +1352,6 @@ try{
     wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
-  await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');
+  await saveReport();
   await browser.close();
 }

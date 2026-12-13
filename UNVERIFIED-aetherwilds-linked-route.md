@@ -18,17 +18,17 @@ for(const [index,row] of cases.entries())if(index)assert.deepEqual(row.path.slic
 writeFileSync('/tmp/aetherwilds-linked-fixture.json',JSON.stringify({seed,generator,arrival,cases},null,2)+'\n',{flag:'wx'});
 JS
 node tools/world-ascension/audit-aetherwilds-overland.mjs /tmp/aetherwilds-linked-native.json /tmp/aetherwilds-linked-fixture.json
-node tools/devkit/preview.mjs 4173
+node tools/devkit/preview.mjs 4175
 ```
 
 In a separate terminal with Node 24.22.3, Playwright 1.58.2 and system Chromium 156, use:
 
 ```sh
-VEILREACH_ORIGIN=http://127.0.0.1:4173/ \
+VEILREACH_ORIGIN=http://127.0.0.1:4175/ \
   AETHERWILDS_OVERLAND_COHORT=/tmp/aetherwilds-linked-fixture.json \
   AETHERWILDS_SURVEY_REPORT=/tmp/aetherwilds-linked-installed.json \
   CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
   node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --linked-overland
 ```
 
-Observe each untouched original resource and cold position separately. Check the segment returns, unchanged main-world terrain, paired rod receipt and origin disconnection. The existing single-case mode still uses its full independent return. Do not claim physical iPhone acceptance from this Chromium viewport.
+Observe each untouched original resource and cold position separately. The report is replaced atomically after each verified cold stop. A partial report covers the resource observation and cold position at that stop. Full qualification requires the completed paired-rod return, unchanged main terrain, the historical save and `pass: true`. The existing single-case mode still uses its full independent return. The Chromium viewport is desktop evidence.
