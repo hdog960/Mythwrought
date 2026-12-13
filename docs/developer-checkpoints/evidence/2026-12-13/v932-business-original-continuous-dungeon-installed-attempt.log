@@ -1,0 +1,10 @@
+file:///workspace/scratch/mythwrought-v929-historical-dungeon-qualification/tests/world-ascension-ordinary-adventure-browser.mjs:243
+      if(result.point)throw Error('Original Survival route did not reach '+JSON.stringify({point:result.point,actual:result.actual}));
+                            ^
+
+Error: Original Survival route did not reach {"point":[933,-182,189],"actual":{"x":0.5,"z":0.5,"feet":6,"yaw":3.141592653589793,"seed":30248,"creative":false,"onGround":true}}
+    at walkGroundedCourse (file:///workspace/scratch/mythwrought-v929-historical-dungeon-qualification/tests/world-ascension-ordinary-adventure-browser.mjs:243:29)
+    at async walkOriginalFirstHatch (file:///workspace/scratch/mythwrought-v929-historical-dungeon-qualification/tests/world-ascension-ordinary-adventure-browser.mjs:638:20)
+    at async file:///workspace/scratch/mythwrought-v929-historical-dungeon-qualification/tests/world-ascension-ordinary-adventure-browser.mjs:1053:22
+
+Node.js v24.22.3
