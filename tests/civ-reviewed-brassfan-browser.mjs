@@ -8,6 +8,10 @@ import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-sto
 const seed = Number(process.env.BRASSFAN_SEED);
 const output = process.env.BRASSFAN_STOCK_REPORT;
 assert.ok(Number.isSafeInteger(seed) && output, 'Set BRASSFAN_SEED and BRASSFAN_STOCK_REPORT');
+const compoundPath = process.env.BRASSFAN_COMPOUND;
+const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4331/';
+const appUrl = new URL('?alpha-preview', origin).href;
+const draftUrl = new URL('brassfan-disposable-preparation', origin).href;
 const root = new URL('../', import.meta.url);
 const directory = new URL('assets/civilization/seed' + seed + '-v55-brassfan/', root);
 const evidence = new URL('docs/developer-checkpoints/evidence/2026-12-12/', root);
@@ -24,8 +28,27 @@ const { scope, placementSha256, pavedStageSha256 } = review;
 const record = gunzipSync(await readFile(new URL('paving.json.gz', directory))).toString('utf8');
 assert.equal(createHash('sha256').update(record).digest('hex'), pavedStageSha256);
 const { stage } = openVillagePlacementStage(record, scope);
+let compound = null;
+if (compoundPath) {
+  assert.equal(seed, 30231);
+  const bytes = await readFile(compoundPath);
+  const { found, compound: draft, productionAdmitted } = JSON.parse(compoundPath.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+  assert.deepEqual(found.scope, scope);
+  assert.equal(productionAdmitted, false);
+  assert.equal(draft.priorPavingSha256, pavedStageSha256);
+  assert.equal(draft.priorRoadCells, stage.road.length);
+  assert.equal(createHash('sha256').update(draft.extensionRecord).digest('hex'), draft.extensionSha256);
+  const { stage: extension } = openVillagePlacementStage(draft.extensionRecord, scope);
+  assert.equal(extension.extension, 'lumberyard-01');
+  assert.deepEqual(extension.before, stage.staged);
+  assert.deepEqual(extension.plots, draft.sourcePlots);
+  assert.deepEqual(extension.plots.slice(0, -1), stage.plots);
+  assert.equal(draft.originalGeometry.length, 1806);
+  assert.equal(draft.cobbles.length, 28);
+  compound = { ...draft, extension, reference: villagePlacementReceiptReference(scope, draft.extensionSha256, 'extension', extension.extension) };
+}
 let snow = null;
-if (seed === 30231) {
+if (seed === 30231 && !compound) {
   const [{ review: snowReview }, witness, views] = await Promise.all([
     import(new URL('assets/civilization/seed30231-v55-icehook/review.mjs', root)),
     readFile(new URL('v857-icehook/native-witness.json.gz', evidence)).then(gunzipSync).then(JSON.parse),
@@ -51,7 +74,7 @@ const historical = { selection: SELECTED_SEED_KEY, key: worldSlotKey(179), save:
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
 const context = await browser.newContext({ viewport: { width: 720, height: 360 }, isMobile: true, hasTouch: true });
-const page = await context.newPage();
+let page = await context.newPage();
 const report = { scope, stage: 'install and cache exact Alpha candidate', errors: [], rooms: [] };
 const wait = (predicate, values, timeout = 90000) => page.waitForFunction(predicate, values, { timeout, polling: 100 });
 const active = async () => {
@@ -161,15 +184,146 @@ async function observeReception(){
   return bytes;
 }
 
-page.on('pageerror', error => report.errors.push(error.message));
-page.on('dialog', dialog => dialog.accept());
+function observePageErrors() {
+  page.on('pageerror', error => report.errors.push(error.message));
+  page.on('dialog', dialog => dialog.accept());
+}
+
+async function prepareCompoundPredecessor() {
+  await context.route(draftUrl, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
+  const setup = await context.newPage();
+  await setup.goto(draftUrl);
+  await setup.evaluate(async ({ seed, generator }) => {
+    const [{ createMountainV8IsolatedWorld }, { mountainV8Storage }, { reviewedSettlementReservationKey }, service] =
+      await Promise.all([
+        import('/src/manual-biomes/mountain-v8-new-world-admission.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+        import('/src/civilization/placement-owner.mjs'), import('/src/civilization/service-placement.mjs'),
+      ]);
+    await createMountainV8IsolatedWorld(String(seed), { confirmed: true, generator });
+    // Reproduce the supported historical prefix with only the Brassfan reservation.
+    mountainV8Storage(localStorage).setItem(reviewedSettlementReservationKey(seed), generator);
+    window.compoundPlacementService = service;
+  }, scope);
+  return setup;
+}
+
+async function walkCompoundPoint(point) {
+  await page.evaluate(([x,,z]) => {
+    document.activeElement?.blur();
+    const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+    game.setOrientation(Math.atan2(x - pose.x, z - pose.z), 0);
+  }, point);
+  await page.keyboard.down('w');
+  try {
+    const result = await page.evaluate(([x, feet, z]) => new Promise(resolve => {
+      const game = window.__mythwroughtTest, start = performance.now();
+      const sample = () => {
+        const pose = game.m5ObservedPose(), dx = x - pose.x, dz = z - pose.z;
+        const distance = Math.hypot(dx, dz);
+        if (pose.onGround && !pose.creative && Math.abs(pose.feet - feet) < .05 && distance < .12 ||
+            performance.now() - start > 24000) {
+          document.dispatchEvent(new KeyboardEvent('keyup', { key: 'w', code: 'KeyW', bubbles: true }));
+          resolve({ pose, distance });
+          return;
+        }
+        if (distance > .085) game.setOrientation(Math.atan2(dx, dz), 0);
+        requestAnimationFrame(sample);
+      };
+      requestAnimationFrame(sample);
+    }), point);
+    assert.ok(result.pose.onGround && !result.pose.creative && result.distance < .12 &&
+      Math.abs(result.pose.feet - point[1]) < .05, JSON.stringify({ point, ...result }));
+    return result.pose;
+  } finally { await page.keyboard.up('w'); }
+}
+
+async function qualifyCompound(setup, receipts) {
+  report.stage = 'apply the verified extension to the isolated Brassfan-only predecessor';
+  await page.close();
+  const result = await setup.evaluate(({ scope, record, placementReference, pavingReference, extensionReference }) =>
+    window.compoundPlacementService.placeCombinedReviewedExtension({
+      scope, record, placementReference, pavingReference, extensionReference, storage: localStorage, indexedDB,
+      verifyWriteAuthority: candidate => candidate.seed === scope.seed && candidate.site === scope.site &&
+        candidate.generator === scope.generator,
+    }), { scope, record: compound.extensionRecord, placementReference: expectedPlacement,
+      pavingReference: expectedPaving, extensionReference: compound.reference });
+  assert.ok(result.ok, JSON.stringify(result));
+  assert.equal(result.receipt.revision, 3);
+  await setup.close();
+  page = await context.newPage();
+  observePageErrors();
+  assert.ok((await page.goto(appUrl, { waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await active();
+  const verifySave = async () => {
+    assert.deepEqual(await readReceipts(), receipts);
+    assert.deepEqual(await readTerrain(), compound.extension.staged);
+    const record = await page.evaluate(async reference => {
+      const { readCombinedVillagePlacementReceipt } = await import('/src/civilization/service-placement.mjs');
+      return readCombinedVillagePlacementReceipt({ indexedDB, reference, isCurrent: () => true });
+    }, compound.reference);
+    assert.ok(record?.ok && record.replayed);
+    assert.deepEqual(record.receipt, result.receipt);
+  };
+  await verifySave();
+  report.stage = 'walk from the original cobbled road to the exact original lumberyard courtyard';
+  const route = compound.fullRoute;
+  await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.teleportCave(Math.floor(x), Math.ceil(feet), Math.floor(z)), route[0]);
+  await wait(([x,feet,z]) => {
+    const game = window.__mythwroughtTest, p = game.m5ObservedPose();
+    return p.onGround && !p.creative && game.flightInfo().resident && Math.hypot(x-p.x,feet-p.feet,z-p.z) < .05;
+  }, route[0], 18000);
+  const visited = [];
+  const capture = async (suffix, aim) => {
+    const base = process.env.BRASSFAN_COMPOUND_CAPTURE;
+    if (!base) return null;
+    const frames = await page.evaluate(aim => {
+      window.__mythwroughtTest.aimAtStagedPoint(...aim);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, aim);
+    await wait(frames => Number(document.querySelector('#scene').dataset.renderedFrames) > frames + 4, frames);
+    const filename = base + '-' + suffix + '.png';
+    const bytes = await page.screenshot({ path: filename });
+    return { suffix, sha256: createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length };
+  };
+  let approach = null;
+  for (let index = 1; index < route.length; index++) {
+    const point = route[index], prior = route[index - 1], next = route[index + 1];
+    const level = next && prior[1] === point[1] && next[1] === point[1];
+    if (index !== compound.approachIndex && level &&
+        [0,2].every(axis => point[axis] - prior[axis] === next[axis] - point[axis])) continue;
+    visited.push({ point, pose: await walkCompoundPoint(point) });
+    if (index === compound.approachIndex) approach = await capture('approach', [-2617.5, 16, 1168.5]);
+  }
+  const courtyard = await capture('courtyard', [-2617.5, 16, 1156.5]);
+  const verifyBuilt = () => page.evaluate(({ originalGeometry, priorRoad, newRoad }) => {
+    const game = window.__mythwroughtTest;
+    const originalCells = originalGeometry.filter(({ at, id, asset, orientation }) => game.block(...at) === id &&
+      (orientation === undefined || (game.manual14Block(...at)?.asset === asset &&
+        game.manual14Block(...at)?.orientation === orientation))).length;
+    const cobbles = roads => roads.filter(({ at, state }) => game.block(...at) === state.id).length;
+    const { glError, contextLost } = game.mobAcceptanceSnapshot();
+    return { originalCells, priorCobbles: cobbles(priorRoad), newCobbles: cobbles(newRoad), glError, contextLost };
+  }, { originalGeometry: compound.originalGeometry, priorRoad: stage.road, newRoad: compound.cobbles });
+  const expected = { originalCells: 1806, priorCobbles: 44, newCobbles: 28, glError: 0, contextLost: false };
+  assert.deepEqual(await verifyBuilt(), expected);
+  report.stage = 'cold reopen the extension and historical rooms with the origin disconnected';
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await active();
+  await verifySave();
+  assert.deepEqual(await verifyBuilt(), expected);
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  return { ...expected, walkedNativePositions: route.length, visited, captures: [approach, courtyard],
+    placementAndPavingExact: true, extensionReceipt: result.receipt, coldSaveExact: true, productionAdmitted: false };
+}
+
+observePageErrors();
 try {
   await page.addInitScript(({ selection, key, save }) => {
     if (localStorage.getItem(selection) !== null) return;
     localStorage.setItem(selection, '179');
     localStorage.setItem(key, save);
   }, historical);
-  await page.goto((process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4331/') + '?alpha-preview');
+  await page.goto(appUrl);
   await wait(() => Boolean(window.__mythwroughtTest));
   const supported = await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
@@ -178,6 +332,7 @@ try {
   assert.equal(supported, true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   report.build = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  const setup = compound ? await prepareCompoundPredecessor() : null;
   await context.setOffline(true);
   report.stage = 'start an ordinary new seed with the origin disconnected';
   await page.locator('#menu').tap();
@@ -215,11 +370,14 @@ try {
   for (const room of rooms) report.rooms.push({ id: room.room, ...await observeRoom(room) });
   const workday = reception ? await observeReception() : null;
 
-  report.stage = 'reopen exact construction, roads and rooms offline';
-  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  await active();
-  assert.deepEqual(await readReceipts(), receipts);
-  assert.deepEqual(await readTerrain(), finalStage.staged);
+  if (setup) report.compound = await qualifyCompound(setup, receipts);
+  else {
+    report.stage = 'reopen exact construction, roads and rooms offline';
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await active();
+    assert.deepEqual(await readReceipts(), receipts);
+    assert.deepEqual(await readTerrain(), finalStage.staged);
+  }
   if (snow) assert.deepEqual(await readReceipts(snow.review.scope), snowReceipts);
   if(reception){
     assert.equal(await readWorkday(),workday);

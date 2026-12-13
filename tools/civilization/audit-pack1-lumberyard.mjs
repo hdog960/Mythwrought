@@ -9,9 +9,9 @@ const source=path=>import(new URL(path,pathToFileURL(builder+'/')));
 const [{openPinnedBuilderSources},{FourRegionWorld,fourRegionProfile},{Pack2LiveWorld},
   {discoverProceduralSettlementSite,readSettlementBearingColumn},{hearthPlotReservation,surveyHearthTownPlot},
   {createPlacementContract,planBuildingPlacement},{meshManual14Chunk,manual14ChunkKey},{traverseRetainedDescent},
-  {mountSettlementConstruction,prepareSettlementMaterializer},{openVillageDraft,storageForVillageImage},{openVillagePlacementStage},
+  {mountSettlementConstruction,prepareSettlementMaterializer},{openVillageDraft,storageForVillageImage},{encodeVillagePlacementStage,openVillagePlacementStage},
   {openM2World,planM2WorldChoice},{findVillageConnection,verifyPavedVillageConnections},
-  {prepareTownRoadPlacement},
+  {prepareTownRoadPlacement},{pavedRoadPosition,VILLAGE_ROAD_PAVING_ID},
 ]=await Promise.all([
   load('tools/civilization/pinned-builder-sources.mjs'),load('src/manual-biomes/profile-world.mjs'),
   load('src/pack2-world.mjs'),load('src/civilization/site-discovery.mjs'),load('src/civilization/village-plot.mjs'),
@@ -21,6 +21,7 @@ const [{openPinnedBuilderSources},{FourRegionWorld,fourRegionProfile},{Pack2Live
   load('src/civilization/placement-stage.mjs'),
   load('src/manual-biomes/m2-runtime-bridge.mjs'),
   load('src/civilization/village-connection.mjs'),load('src/civilization/road-placement.mjs'),
+  load('src/civilization/village-road.mjs'),
 ]);
 const {inherited,builderHead}=await openPinnedBuilderSources(builder);
 const id='r3:lumberyard:desert:small:1',entry=inherited.get(id),version=entry.sourceVersion;
@@ -163,8 +164,29 @@ async function rehearseBrassfanCompound() {
     const sections = [...new Set(reopened.layers.manual14.snapshot().entries.map(row=>manual14ChunkKey(row.at)))].sort();
     const vertices = sections.map(key=>[key,sectionMeshes(reopened.layers.manual14.layer,key).vertices]);
     assert.ok(vertices.every(([,count])=>count<=12000));
+    const extension = 'lumberyard-01';
+    const extensionRecord = encodeVillagePlacementStage({
+      ...scope, plans:final.plots, before:prior.staged, staged:final.staged, extension,
+    });
+    assert.deepEqual(openVillagePlacementStage(extensionRecord,scope).stage.staged,final.staged);
+    const stand = ([x,feet,z]) => [x+.5,reopened.world.get(x,feet-1,z)===VILLAGE_ROAD_PAVING_ID
+      ?pavedRoadPosition(reopened.world,x,feet,z).feet:feet,z+.5];
+    const branch = link.route.toReversed().map(stand);
+    const fullRoute = [...branch,...found.route.slice(1).map(stand)];
+    const manualByKey = new Map(reopened.layers.manual14.snapshot().entries.map(row=>[row.at.join(','),row]));
+    const originalGeometry = cells.map(([x,y,z,asset]) => {
+      const at = [x,y,z].map((coordinate,axis)=>coordinate+plot.plan.origin[axis]);
+      const manual = manualByKey.get(at.join(','));
+      if(asset.startsWith('pack1:'))assert.ok(manual);
+      else assert.equal(manual,undefined);
+      return {at,asset,id:manual?.numericId??reopened.world.get(...at),...(manual?{orientation:manual.orientation}:{})};
+    });
+    assert.equal(originalGeometry.length,1806);
+    assert.equal(originalGeometry.filter(row=>Object.hasOwn(row,'orientation')).length,760);
     return {state:'native-compound-draft',priorPavingSha256:review.pavedStageSha256,priorRoadCells:prior.road.length,
       sourcePlots:final.plots,refusals,newRoadCells:final.road.length,roadRoute:link.route,vertices,
+      extensionRecord,extensionSha256:sha(extensionRecord),fullRoute,approachIndex:branch.length-1,
+      originalGeometry,cobbles:final.road,
       preservedArchive:{baseEdits:oldBase.length,pack2Cells:oldPack2.length,manual14:old.layers.manual14.layer.size()},
       recordSha256:sha(paving.record),productionAdmitted:false};
   }
@@ -177,5 +199,7 @@ const report={builderHead,id,version,symbols,protectedSourceUnchanged:true,nativ
   sharedMaterializer:{matchesV876NativeAndCold:true,coldTriangleOrderIndependent:true,unadmittedVersionRefused:true,rotatedSourceRefused:true,
     unresolvedMaterialRefused:true,recordSha256:createHash('sha256').update(draft.record).digest('hex')},compound};
 await writeFile(output,JSON.stringify(report,null,2)+'\n');
-console.log(JSON.stringify({...report,found:found&&{origin:found.origin,route:found.route.length,meshes:found.meshes}}));
+console.log(JSON.stringify({builderHead,id,version,origin:found.origin,sourceCells:found.exactCells,manualCells:found.manualRows,
+  compound:{state:compound.state,priorRoadCells:compound.priorRoadCells,newRoadCells:compound.newRoadCells,
+    coursePositions:compound.fullRoute?.length,extensionSha256:compound.extensionSha256,refusals:compound.refusals}}));
 if (compound.state !== 'native-compound-draft') process.exitCode = 1;
