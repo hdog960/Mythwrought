@@ -5,9 +5,10 @@ import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connec
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
 import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_NATURAL_GATEWAY_COHORT_GENERATOR, WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR} from '../src/environment-ground.mjs';
 import {traverseRetainedDescent} from '../src/living-underworld/retained-switchback-descent-route.mjs';
-import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
+import {FourRegionWorld,fourRegionProfile,openAdmittedFourRegionWorld,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {BLOCK,collides} from '../src/voxel.mjs';
 import {createAetherwildsArrival} from '../src/world-ascension/aetherwilds-arrival.mjs';
@@ -87,4 +88,29 @@ test('the Verdant gateway retains the original seed terrain, thresholds, and des
     naturalThresholds:true,routes,ownerFaces:witness.ownerFaces,arrival,budget,
     habitat:{id,home,observation},existingDungeonAndLandingPreserved:true,schema1Reopened:true
   },null,2)+'\n');
+});
+
+test('the new seed 20 gateway shares original Frontier and retains the old seed 20 profile',()=>{
+  const seed=20,generator=WORLD_ASCENSION_NATURAL_GATEWAY_COHORT_GENERATOR;
+  const previous=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR));
+  const base=openAdmittedFourRegionWorld(seed,generator,{allowSurveyedFrontierFallback:true,allowRotatedStairFallback:true});
+  assert.equal(base.generationProfile.generator,generator);
+  assert.equal(previous.aetherwildsGatewaySite,undefined);
+  assert.deepEqual(base.celestialFrontierGate,previous.celestialFrontierGate);
+  assert.deepEqual(base.lowestUnderworldLanding,previous.lowestUnderworldLanding);
+  assert.deepEqual(base.generatedDungeonSite,previous.generatedDungeonSite);
+  const site=base.aetherwildsGatewaySite;
+  assert.deepEqual(site,{id:'aw:gateway:v2:20:-100:-26:147',origin:{x:-100,y:-26,z:147},
+    pedestal:{x:-100,y:-23,z:147},artifactEligible:true});
+  const destination=createAetherwildsArrival(seed,{generator});
+  const {x,feet,z,rod}=destination.arrival;
+  assert.deepEqual([x,feet,z,rod.x,rod.y,rod.z],[1928.5,38,-1296.5,1929,38,-1297]);
+  const home=[1920.5,36,-1305.5];
+  assert.ok(destination.admitNativeHabitat('aw:meadow-glider',home,{
+    playerDistance:Math.hypot(x-home[0],feet-home[1],z-home[2]),resident:true,capacityAvailable:true,occupied:false,
+  }));
+  const world=new Pack2LiveWorld(base);
+  assert.ok(world.set(42,240,-42,BLOCK.STONE));
+  const saved=world.save();
+  assert.deepEqual(restoreFourRegionWorld(saved,base.generationProfile).save(),saved);
 });

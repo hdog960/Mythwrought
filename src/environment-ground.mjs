@@ -119,6 +119,9 @@ export const WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR='mythwrought-w
 export const WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR='mythwrought-world-ascension-v121';
 export const WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR='mythwrought-world-ascension-v122';
 export const WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR='mythwrought-world-ascension-v123';
+export const WORLD_ASCENSION_NATURAL_GATEWAY_COHORT_GENERATOR='mythwrought-world-ascension-v124';
+export const isNaturalGatewayFrontierGenerator=generator=>generator===WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR||
+  generator===WORLD_ASCENSION_NATURAL_GATEWAY_COHORT_GENERATOR;
 export const WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v98';
 export const WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v104';
 export const WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v119';
@@ -145,7 +148,7 @@ export const isSurveyedAetherwildsGenerator=generator=>generator===WORLD_ASCENSI
   usesSurveyedAetherwildsWildlife(generator);
 export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||
   generator===WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR||generator===WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR||
-  generator===WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR||
+  isNaturalGatewayFrontierGenerator(generator)||
   generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR||generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR||
   generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR||generator===WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR||
   generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR||
@@ -162,7 +165,7 @@ export const isGeneratedSporeGenerator=generator=>generator===WORLD_ASCENSION_GE
 export const isGeneratedReliquaryGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_RELIQUARY_GENERATOR||
   isGeneratedSporeGenerator(generator);
 export const isGeneratedGatewayGenerator=generator=>generator===WORLD_ASCENSION_GENERATED_GATEWAY_GENERATOR||
-  generator===WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR||generator===WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR||
+  generator===WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR||isNaturalGatewayFrontierGenerator(generator)||
   generator===WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR||

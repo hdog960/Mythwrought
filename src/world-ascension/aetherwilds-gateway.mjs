@@ -1,7 +1,8 @@
 import { planBoundGateway } from '../aetherwilds/gateway.mjs';
 import { isGeneratedGatewayGenerator, isSurveyedAetherwildsGenerator,
   WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR,
-  WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR,
+  WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR,WORLD_ASCENSION_NATURAL_GATEWAY_COHORT_GENERATOR,
+  isNaturalGatewayFrontierGenerator,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
@@ -33,6 +34,19 @@ export const NATURAL_FRONTIER_GATEWAY = Object.freeze({
   site: Object.freeze({ x: 143, y: -28, z: 114 }), occupied: 221, artifactEligible: true, naturalThresholds: true,
   arrival: Object.freeze([961, 261]), meadowHome: Object.freeze([961.5, 23, 249.5]),
 });
+const naturalFrontierGateways = new Map([
+  [NATURAL_FRONTIER_GATEWAY.seed, NATURAL_FRONTIER_GATEWAY],
+  [20, Object.freeze({
+    generator: WORLD_ASCENSION_NATURAL_GATEWAY_COHORT_GENERATOR,
+    site: Object.freeze({ x: -100, y: -26, z: 147 }), occupied: 246, artifactEligible: true, naturalThresholds: true,
+    meadowHome: Object.freeze([1920.5, 36, -1305.5]),
+  })],
+]);
+export const naturalFrontierGatewayForSeed = seed => naturalFrontierGateways.get(seed) ?? null;
+export function naturalFrontierGateway(seed, generator) {
+  const gateway = naturalFrontierGatewayForSeed(seed);
+  return gateway?.generator === generator ? gateway : null;
+}
 const regionalGateways = new Map([
   ['verdant-gateway', Object.freeze({ seed: VERDANT_AETHERWILDS_GATEWAY_SEED,
     generator: WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
@@ -72,8 +86,8 @@ export function createAscensionAetherwildsGateway(world, readPrior, { includeRel
   const generator = world.generationProfile?.generator;
   const sourceGenerator = regionalAetherwildsSourceGenerator(seed, generator);
   const regional = [...regionalGateways.values()].find(row => row.generator === sourceGenerator);
-  const generatedAdmission = generator === NATURAL_FRONTIER_GATEWAY.generator ?
-    seed === NATURAL_FRONTIER_GATEWAY.seed && NATURAL_FRONTIER_GATEWAY : regional ? seed === regional.seed && regional :
+  const generatedAdmission = isNaturalGatewayFrontierGenerator(generator) ?
+    naturalFrontierGateway(seed, generator) : regional ? seed === regional.seed && regional :
     isSurveyedAetherwildsGenerator(generator) ? seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && surveyedSite :
       generator !== WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR && seed === GENERATED_AETHERWILDS_GATEWAY_SEED && generatedSite;
   const admission = isGeneratedGatewayGenerator(generator)
