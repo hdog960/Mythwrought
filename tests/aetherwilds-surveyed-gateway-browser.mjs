@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,rename,writeFile} from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
 import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR,
@@ -17,7 +19,7 @@ import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
 import {physicalRegionAt} from '../src/world-height.mjs';
 import {aetherwildsFloraRenewal,aetherwildsRenewalRecords} from '../src/world-ascension/aetherwilds-flora-renewal.mjs';
-import {SURVEYED_AETHERWILDS_GATEWAY_SEED as seed} from '../src/world-ascension/aetherwilds-gateway.mjs';
+import {SURVEYED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
 import {aetherwildsItemName} from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 
 const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
@@ -25,11 +27,22 @@ const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
 const plainPreview=process.argv.includes('--plain-preview');
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
-const stockGateway=stockGatewayPath?JSON.parse(await readFile(stockGatewayPath,'utf8')):null;
+const stockGatewayBytes=stockGatewayPath?await readFile(stockGatewayPath):null;
+const stockGateway=stockGatewayBytes?JSON.parse(stockGatewayPath.endsWith('.gz')?gunzipSync(stockGatewayBytes):stockGatewayBytes):null;
+const seed=stockGateway?.seed??SURVEYED_AETHERWILDS_GATEWAY_SEED;
+const gatewayClaim=stockGateway?.gateway??'aw:gateway:v2:-757:96:-28:155';
+let stockPedestal;
 if(stockGateway){
-  assert.ok(plainPreview&&stockGateway.nativeForward.ok&&stockGateway.nativeBackward.ok&&stockGateway.originalRelicRay);
-  assert.equal(stockGateway.seed,seed);
-  assert.deepEqual(stockGateway.route.at(-1),[96,-27,157]);
+  assert.ok(plainPreview&&stockGateway.nativeForward.ok&&stockGateway.nativeBackward.ok&&stockGateway.originalRelicRay&&stockGateway.terrainSaveExact);
+  const claim=gatewayClaim.match(/^aw:gateway:v2:(-?\d+):(-?\d+):(-?\d+):(-?\d+)$/);
+  assert.ok(claim,'The native report must identify the original gateway claim');
+  const [claimSeed,gateX,gateY,gateZ]=claim.slice(1).map(Number);
+  assert.equal(claimSeed,seed);
+  assert.deepEqual(stockGateway.route.at(-1),[gateX,gateY+1,gateZ+2]);
+  assert.equal(stockGateway.nativeForward.reached,stockGateway.route.length);
+  assert.equal(stockGateway.nativeBackward.reached,stockGateway.route.length);
+  const {x,y,z}=gatewayBlueprint().pedestal;
+  stockPedestal=[gateX+x+.5,gateY+y+.5,gateZ+z+.5];
   assert.equal(createHash('sha256').update(JSON.stringify(stockGateway.route)).digest('hex'),stockGateway.routeSha256);
 }
 const miningPath=process.env.AETHERWILDS_MINING_COHORT;
@@ -38,7 +51,7 @@ if(miningCohort)assert.ok(plainPreview);
 const overlandPath=process.env.AETHERWILDS_OVERLAND_COHORT;
 const overlandCohort=overlandPath?JSON.parse(await readFile(overlandPath,'utf8')):null;
 if(overlandCohort)assert.ok(plainPreview&&!miningCohort);
-const withPrismAndMire=plainPreview&&!miningCohort&&!overlandCohort||process.argv.includes('--prism-and-mire');
+const withPrismAndMire=plainPreview&&!stockGateway&&!miningCohort&&!overlandCohort||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
 const withRegionalWildlife=withPrismAndMire||withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
@@ -53,10 +66,10 @@ const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withPrismAndMire||floraCohort||miningCohort||overlandCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
+const generator=stockGateway?.generator??(withPrismAndMire||floraCohort||miningCohort||overlandCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
   withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
-  withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
+  withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR);
 const gliderHome=[315.5,31,1224.5];
 const habitats=withVerdantWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
@@ -110,7 +123,10 @@ const readReceipt=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,r
 }),{dbName:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
   key:JSON.stringify(['world:'+seed,'private-aetherwilds',generator])});
 const waitForWorld=async()=>{
-  await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+  await wait(({seed,generator})=>{
+    const profile=window.__mythwroughtTest?.fourBiomeProfile();
+    return profile?.seed===seed&&profile.generator===generator;
+  },{seed,generator});
   await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:180000});
 };
 
@@ -230,12 +246,15 @@ async function walkStockGateway(name){
       Math.hypot(p.x-x,p.feet-feet,p.z-z)<.06;
   },spawn);
   leg.spawn=await readPose();
+  await saveReport();
   await followWildlifeTrail(overlandStops(route,[{p:stockGateway.surface}]),async point=>{
     leg.stops.push({target:point,pose:await readPose()});
+    if(leg.stops.length%16===0)await saveReport();
   },5500);
   leg.end=await readPose();
-  assert.ok(leg.end.onGround&&!leg.end.creative&&Math.hypot(leg.end.x-96.5,leg.end.feet+27,leg.end.z-157.5)<.34);
-  await page.evaluate(()=>window.__mythwroughtTest.aimAtStagedPoint(96.5,-24.5,155.5));
+  const [x,feet,z]=route.at(-1);
+  assert.ok(leg.end.onGround&&!leg.end.creative&&Math.hypot(leg.end.x-x-.5,leg.end.feet-feet,leg.end.z-z-.5)<.34);
+  await page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),stockPedestal);
   await saveReport();
 }
 
@@ -1301,7 +1320,6 @@ try{
     {waitUntil:'domcontentloaded',timeout:180000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   if(stockGateway){
-    assert.equal(stockGateway.generator,generator);
     assert.equal(await page.evaluate(async()=>{
       const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
       return (await ensureM5OfflineCache()).supported;
@@ -1339,8 +1357,12 @@ try{
   assert.ok(saved,'The original relic receipt did not commit');
   const record=JSON.parse(saved);
   assert.equal(record.revision,1);
-  assert.equal(record.receipts[0].claim,'aw:gateway:v2:-757:96:-28:155');
+  assert.equal(record.receipts[0].claim,gatewayClaim);
   assert.deepEqual(JSON.parse(record.state).inventory,{aetherheart:1});
+  if(stockGateway){
+    report.receipt=record.receipts[0];
+    await saveReport();
+  }
 
   await context.setOffline(true);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
