@@ -41,6 +41,7 @@ import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
 import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './civilization/village-road.mjs';
+import { settlementLandmarkId } from './civilization/settlement-identity.mjs';
 import {planHeightStream} from './world-height-stream.mjs';
 import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
@@ -3246,28 +3247,29 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!ordinaryVillageQualification||ordinaryVillageSurvey||ordinaryVillageSettling||storageReadOnly||
        nativeDimension||g2CreativeEnabled||caveSession||!player.onGround||!villagePlayLease?.isCurrent()||
        !isOrdinaryVillageSlot(world.seed))return;
+    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    if(ordinaryVillageSite?.seed===world.seed){
+      const x=Math.floor(player.x),y=Math.floor(player.feet-.02),z=Math.floor(player.z);
+      if(ordinaryVillageMarker?.has([x,y,z].join(','))&&resident(x,y,z)&&world.get(x,y,z)===VILLAGE_ROAD_PAVING_ID){
+        const id=settlementLandmarkId(ordinaryVillageSite.site),label=canvas.dataset.ordinaryVillageName;
+        if(id&&exploration.observeInstitution({id,label,point:[x,y+1,z]})){
+          ordinaryVillageMarker=null;
+          canvas.dataset.ordinaryVillageDiscovered=id;
+        }
+      }
+      return;
+    }
     const now=performance.now();
     if(now<ordinaryVillageProbe)return;
     ordinaryVillageProbe=now+900;
     const active=world,lease=villagePlayLease;
     const current=()=>world===active&&villagePlayLease===lease&&(lease.isCurrent()||ordinaryVillageSettling)&&
       isOrdinaryVillageSlot(active.seed);
-    const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
     const run=(async()=>{
-      const [generation,sites,identity]=await Promise.all([
-        import('./civilization/ordinary-settlement-generation.mjs'),
-        import('./civilization/site-discovery.mjs'),import('./civilization/settlement-identity.mjs'),
+      const [generation,sites]=await Promise.all([
+        import('./civilization/ordinary-settlement-generation.mjs'),import('./civilization/site-discovery.mjs'),
       ]);
       if(!current())return;
-      if(ordinaryVillageSite?.seed===active.seed){
-        const x=Math.floor(player.x),y=Math.floor(player.feet-.02),z=Math.floor(player.z);
-        if(ordinaryVillageMarker?.has([x,y,z].join(','))&&resident(x,y,z)&&
-           active.get(x,y,z)===VILLAGE_ROAD_PAVING_ID){
-          const label=canvas.dataset.ordinaryVillageName;
-          if(exploration.observeInstitution({id:ordinaryVillageSite.site,label,point:[x,y+1,z]}))ordinaryVillageMarker=null;
-        }
-        return;
-      }
       const region=generation.observeOrdinarySettlementRegion(active,{...player,creative:false},resident);
       if(!region)return;
       const regionKey=[active.seed,region.regionX,region.regionZ].join(':');

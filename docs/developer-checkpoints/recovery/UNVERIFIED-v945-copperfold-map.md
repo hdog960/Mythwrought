@@ -1,0 +1,7 @@
+# Copperfold map and trade replay
+
+Recovery v945 serves `20261213-ordinary-desert-village-qualification-rc4` on private loopback port 4193. Its manifest digest is `b43f8afc46c45b2643c66352fd357599df2edbfcc27e2101d99e8d334fe5b3f3` across 1,261 source assets. The package retains the isolated original source catalog. Canonical production admission and ordinary settlement acceptance are separate decisions.
+
+The earlier v943 installed course generated Copperfold from the ordinary New World menu, matched native placement and paving, registered eleven original roles, and reached the first verified generated cobble. The map rejected punctuation in the internal site key. v945 derives a valid world-local landmark identifier from the same signed region coordinates and adds an explicit map observation wait before using the normal UI. The runner continues through the original Redwash threshold and counter, then attempts stock Save and offline reopen.
+
+Use the same native route variables and runner documented in [v943](UNVERIFIED-v943-copperfold-services.md). The ongoing v945 replay uses `CIV_ORDINARY_CHROMIUM_PROFILE=/workspace/scratch/mythwrought-v945-copperfold-chromium-profile` and reports to `/workspace/scratch/mythwrought-v945-copperfold-installed.json`. This preserves the real created stock slot across harness interruption. The canonical v946 grain capacity and first-transaction repairs postdate this exact served package. An installed grain or staffed bath result needs its own exact package and evidence.

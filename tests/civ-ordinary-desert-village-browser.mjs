@@ -4,6 +4,7 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+import { settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
 
 const input = process.env.CIV_ORDINARY_STOCK_APPROACH;
 const output = process.env.CIV_ORDINARY_VILLAGE_REPORT;
@@ -25,9 +26,13 @@ const occupiedWorlds = [180, -743, 19, -88, 27051, 27193].map(value =>
   [worldSlotKey(value), JSON.stringify({ schema: 1, seed: value, edits: [] })]);
 assert.ok(occupiedWorlds.every(([key]) => key !== worldSlotKey(seed)));
 const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
-const context = await browser.newContext({ viewport: { width: 932, height: 430 }, isMobile: true, hasTouch: true });
-const page = await context.newPage();
+const profileDirectory = process.env.CIV_ORDINARY_CHROMIUM_PROFILE;
+const startup = { executablePath: process.env.CHROMIUM_EXECUTABLE_PATH };
+const viewport = { viewport: { width: 932, height: 430 }, isMobile: true, hasTouch: true };
+const browser = profileDirectory ? null : await chromium.launch(startup);
+const context = profileDirectory ? await chromium.launchPersistentContext(profileDirectory, { ...startup, ...viewport }) :
+  await browser.newContext(viewport);
+const page = context.pages()[0] ?? await context.newPage();
 const report = { seed, generator, approach: route.approach, routeSha256: route.routeSha256, stage: 'install', errors: [], groundStops: [] };
 const wait = (fn, arg, timeout = 120000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
 const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
@@ -142,6 +147,7 @@ try {
   }, undefined, 240000).then(handle => handle.jsonValue());
   assert.equal(finalState.phase, 'placed', JSON.stringify(finalState));
   const expectedSite = 'civ:surface-v1:' + seed + ':-1:-1';
+  const mapId = settlementLandmarkId(expectedSite);
   const identity = { site: expectedSite, seed, generator };
   assert.equal((await village()).site.site, expectedSite);
   const receipts = await placedReceipts(identity);
@@ -166,8 +172,9 @@ try {
       report.streetStops.push({ point, reached: await walkStockStop(page, point) });
       if (report.streetStops.length % 20 === 0) await save();
     }
-    await verifyMap(expectedSite, report.liveVillage.name);
-    report.mapDiscovery = { site: expectedSite, label: report.liveVillage.name };
+    await wait(id => document.querySelector('#scene').dataset.ordinaryVillageDiscovered === id, mapId);
+    await verifyMap(mapId, report.liveVillage.name);
+    report.mapDiscovery = { site: expectedSite, mapId, label: report.liveVillage.name };
   }
   if (exterior && doorway) {
     assert.ok(street);
@@ -236,7 +243,7 @@ try {
       assert.deepEqual(reopened[field], receipts[field]);
     }
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-    await verifyMap(expectedSite, report.liveVillage.name);
+    await verifyMap(mapId, report.liveVillage.name);
     report.cold = { exactReceipts: true, exactLedger: true, restoredCitizens: (await village()).citizens.length };
   }
   assert.equal(await page.evaluate(key => localStorage.getItem(key), prior.key), prior.bytes);
@@ -259,5 +266,6 @@ try {
   throw error;
 } finally {
   await save();
-  await browser.close();
+  await context.close();
+  await browser?.close();
 }

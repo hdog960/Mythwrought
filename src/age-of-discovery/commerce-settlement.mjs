@@ -3,9 +3,17 @@ import {priceQuote} from './commerce-quote.mjs';
 
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
 export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
-export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy;
+export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
+export const saltwindDeliveryLots = 8;
+export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
+  policy === saltwindGrainStockPolicy;
 
-export function merchantRestockQuantity(offer, stock) {
+export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
+  // The founding cart delivers eight unprocessed lots. Each complete barn workday can thresh one lot.
+  if (offer.stockPolicyRevision === saltwindGrainStockPolicy) {
+    const quantity = Math.min(completedCycle, saltwindDeliveryLots) - priorCycle;
+    return quantity <= offer.stockCapacity - stock ? quantity : 0;
+  }
   return Math.min(2, offer.stock - stock);
 }
 export function planCommerceSettlement(request,frame,verify){
