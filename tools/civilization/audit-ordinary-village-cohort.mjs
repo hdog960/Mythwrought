@@ -5,11 +5,11 @@ import { resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { desertVillageHomes } from '../../assets/civilization/seed27206-v55-desert-village/residents.mjs';
-import { westernDesertTownHomes } from '../../assets/civilization/negative1247-v55-western-desert-town/residents.mjs';
 import { WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../../src/environment-ground.mjs';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-settlement-region.mjs';
-import { inspectOrdinaryDesertVillageHomes } from '../../src/civilization/desert-village-residents.mjs';
+import { expandedDesertVillageHouseIds, inspectOrdinaryDesertVillageHomes,
+  ordinaryDesertVillageHomeTemplates } from '../../src/civilization/desert-village-residents.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
@@ -24,21 +24,23 @@ import { isCombinedSeedAdmissionRefusal } from '../../src/manual-biomes/profile-
 import { worldSeedFromText } from '../../src/seeds.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag] = process.argv.slice(2);
+const [output, biome = 'desert', limitText = '2', cohortStartText = '0', populationFlag, countFlag, ...extra] = process.argv.slice(2);
 const limit = Number(limitText), cohortStart = Number(cohortStartText);
 const useProduction = populationFlag === '--production';
 const expandHousing = populationFlag === '--housing-expansion';
+const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=([678])$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || useProduction || expandHousing;
 const packageOnly = populationFlag === '--package-qualification';
 assert.ok(output && ['desert', 'snow'].includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
-  (populationFlag === undefined || ((requirePopulation || packageOnly) && biome === 'desert')));
+  (populationFlag === undefined || ((requirePopulation || packageOnly) && biome === 'desert')) &&
+  (countFlag === undefined || useProduction && targetCount > 0) && !extra.length);
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
 const sha = value => createHash('sha256').update(value).digest('hex');
-const mediumHouses = new Set(['r1:house:desert:medium:011', 'r1:house:desert:medium:018']);
-const homeTemplates = expandHousing ? [...desertVillageHomes, ...westernDesertTownHomes.filter(home => mediumHouses.has(home.house))] : desertVillageHomes;
+const mediumHouses = new Set(expandedDesertVillageHouseIds);
+const homeTemplates = expandHousing || useProduction ? ordinaryDesertVillageHomeTemplates : desertVillageHomes;
 const candidateCapacity = entry => homeTemplates.filter(home => home.house === entry.canonicalId &&
   home.sourceVersion === entry.sourceVersion && entry.placement.orientations.includes(home.turns)).length;
 if (expandHousing) assert.equal(homeTemplates.length - desertVillageHomes.length, 6);
@@ -131,7 +133,7 @@ const buildingOverlay = production?.buildHearthsDoorSuccessor ??
   (blueprint => buildReviewedHearthOverlay(blueprint, catalog.get(blueprint.id).sourceVersion,
     overlays.get(blueprint.id), buildHearthsDoorSuccessor));
 const offsets = [];
-const regionRadius = expandHousing ? 7 : 3;
+const regionRadius = targetCount ? 7 : 3;
 for (let z = -regionRadius; z <= regionRadius; z++) for (let x = -regionRadius; x <= regionRadius; x++) offsets.push([x, z]);
 offsets.sort(([x, z], [a, b]) => Math.hypot(x, z) - Math.hypot(a, b) || z - b || x - a);
 const rows = [], refusedSeeds = [];
@@ -164,11 +166,11 @@ for (let sequence = cohortStart; sequence < cohortStart + 6 && rows.length < lim
     if (rows.length >= limit) break;
     if (settlementClassAtRegion(seed, regionX, regionZ) !== 'village' ||
         !mayHaveSettlementBiome(seed, regionX, regionZ, biome, false)) continue;
-    if (expandHousing) {
+    if (targetCount) {
       const site = { id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, biome, classification: 'village' };
       const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible: () => true,
-        requireFunctionalComposition: true, preserveBuildingCount: true, residentCapacity: candidateCapacity });
-      if (offer.count !== 6) continue;
+        requireFunctionalComposition: true, preserveBuildingCount: true, residentCapacity: production?.residentCapacity ?? candidateCapacity });
+      if (offer.count !== targetCount) continue;
     }
     const site = discoverProceduralSettlementSite(world, regionX, regionZ);
     if (!site || site.biome !== biome) continue;
@@ -243,7 +245,8 @@ for (let sequence = cohortStart; sequence < cohortStart + 6 && rows.length < lim
 }
 await writeFile(output, JSON.stringify({
   scope: production ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
-  requirePopulation, ...(expandHousing ? { originalBuildingCount: 6, regionRadius, diagnosticHousingCandidates: [...mediumHouses] } : {}),
+  requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
+  ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
   biome, builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
   qualifiedVersions: production?.qualifiedVersions ?? 0,
   offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });

@@ -1,5 +1,6 @@
 import { review as villageReview } from '../../assets/civilization/seed27206-v55-desert-village/review.mjs';
 import { desertVillageHomes } from '../../assets/civilization/seed27206-v55-desert-village/residents.mjs';
+import { westernDesertTownHomes } from '../../assets/civilization/negative1247-v55-western-desert-town/residents.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { findRoute } from '../mobs/navigation.mjs';
@@ -15,12 +16,16 @@ import { settlementBiomeAt } from './site-discovery.mjs';
 
 export const desertVillageRoadReference = villagePlacementReceiptReference(villageReview.scope, villageReview.pavedStageSha256, 'road');
 
+export const expandedDesertVillageHouseIds = Object.freeze(['r1:house:desert:medium:011', 'r1:house:desert:medium:018']);
+export const ordinaryDesertVillageHomeTemplates = Object.freeze([...desertVillageHomes,
+  ...westernDesertTownHomes.filter(home => expandedDesertVillageHouseIds.includes(home.house))]);
+
 export function openReviewedDesertVillageResidents(ports, receipts) {
   return openReviewedSettlementResidents(ports, receipts, { review: villageReview, homes: desertVillageHomes,
     displayName: 'Desert Village Resident' });
 }
 
-export function inspectOrdinaryDesertVillageHomes(world, site, plots, templates = desertVillageHomes) {
+export function inspectOrdinaryDesertVillageHomes(world, site, plots, templates = ordinaryDesertVillageHomeTemplates) {
   if (!world?.pack5Layer) return [];
   const original = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
   const species = { ...original, movement: { ...original.movement, stepHeight: 0 } };

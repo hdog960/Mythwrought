@@ -38,6 +38,17 @@ const workplaces = [
     intents: { travel: ['walk-to-warm-room', 'return-to-changing-room'],
       rest: ['attend-warm-room', 'attend-changing-room'] },
   },
+  {
+    key: 'siltarch-lantern-court', canonicalId: 'r1:inn:desert:small:003',
+    sourceVersion: '11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152',
+    extents: { x: 39, z: 33 }, turns: 0, building: 'Siltarch Lantern Court Inn',
+    displayName: 'Siltarch Innkeeper', occupation: 'innkeeper',
+    route: [[12, 1, 3], [12, 1, 4], [13, 1, 4], [13, 1, 5]],
+    publicCell: [12, 1, 5], publicShift: 0,
+    fixture: { at: [14, 1, 5], numericId: 171, orientation: 0 },
+    intents: { travel: ['walk-to-guest-reception', 'walk-to-arrival-hall'],
+      rest: ['staff-guest-reception', 'attend-arrival-hall'] },
+  },
 ];
 
 function supportedFloor(world, [x, feet, z]) {
@@ -54,6 +65,10 @@ export function inspectDesertVillageWorkplaces(world, plots) {
     const plot = plots.find(candidate => candidate.canonicalId === contract.canonicalId);
     if (plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
+    if (contract.fixture) {
+      const original = world.manual14Layer?.get(at(contract.fixture.at));
+      if (original?.numericId !== contract.fixture.numericId || original.orientation !== contract.fixture.orientation) return [];
+    }
     const floor = contract.route.map(atCell => at(atCell));
     const publicCell = contract.publicCell && at(contract.publicCell);
     if (!floor.every(point => supportedFloor(world, point)) || publicCell && !supportedFloor(world, publicCell)) return [];

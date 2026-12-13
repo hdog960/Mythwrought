@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { discoverSettlementSite, readSettlementBearingColumn } from '../../src/civilization/site-discovery.mjs';
-import { surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
+import { surveyHearthCityPlot, surveyHearthVillagePlot } from '../../src/civilization/village-plot.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -13,9 +13,11 @@ import { probeNaturalHearthEntrance } from './village-plot-replay.mjs';
 const [builder, reportPath, ...flags] = process.argv.slice(2);
 const siteFlag = flags.find(flag => flag.startsWith('--site='));
 const siteId = siteFlag?.slice('--site='.length);
-const homes = flags.filter(flag => flag !== siteFlag);
+const village = flags.includes('--village');
+const classification = village ? 'village' : 'city';
+const homes = flags.filter(flag => flag !== siteFlag && flag !== '--village');
 assert.ok(builder && reportPath && (!siteFlag || siteId) && homes.length && new Set(flags).size === flags.length,
-  'Pass pinned Builder, a native city survey report and the exact original residence IDs. For a site distribution pass --site=SITE_ID.');
+  'Pass pinned Builder, a native settlement survey report and the exact original residence IDs. Use --village for a village and --site=SITE_ID for a distribution report.');
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const [{ builderHead, inherited }, reportBytes, { createPlacementContract, planBuildingPlacement },
   { buildHearthsDoorSuccessor, hearthsDoorCrossing }] = await Promise.all([
@@ -29,9 +31,9 @@ const [, , seed, regionX, regionZ] = referenceSite.id.split(':');
 const [worldSeed, rx, rz] = [seed, regionX, regionZ].map(Number);
 const world = new Pack2LiveWorld(new FourRegionWorld(worldSeed, fourRegionProfile(worldSeed, report.generator)));
 const site = discoverSettlementSite(world, rx, rz);
-assert.equal(site?.classification, 'city');
+assert.equal(site?.classification, classification);
 if (siteId) {
-  for (const [key, value] of Object.entries(referenceSite)) assert.deepEqual(site[key], value);
+  for (const [key, value] of Object.entries(referenceSite)) if (key !== 'count') assert.deepEqual(site[key], value);
 } else {
   assert.equal(report.builderHead, builderHead);
   assert.deepEqual(site, referenceSite);
@@ -52,14 +54,15 @@ function bearingColumnAt(x, z) {
 const screened = [];
 for (const canonicalId of homes) {
   const entry = inherited.get(canonicalId);
-  assert.ok(entry?.category === 'house' && entry.biome === site.biome && entry.size !== 'small');
+  assert.ok(entry?.category === 'house' && entry.biome === site.biome && entry.size !== (village ? 'large' : 'small'));
   const { sourceVersion } = entry;
   const { blueprint, fixture } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
   assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'), sourceVersion);
-  assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
+  assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: classification, version: sourceVersion }), null);
   const contract = createPlacementContract(fixture.placement);
   const overlay = buildHearthsDoorSuccessor(blueprint);
-  const { candidate, attempts, refusals } = surveyHearthCityPlot(world, site, contract, planBuildingPlacement, {
+  const surveyPlot = village ? surveyHearthVillagePlot : surveyHearthCityPlot;
+  const { candidate, attempts, refusals } = surveyPlot(world, site, contract, planBuildingPlacement, {
     centers, radius: 24, stride: 4, isReserved: reserved, supportApproach: true, bearingColumnAt,
     acceptPlacement: plot => probeNaturalHearthEntrance(world, overlay, plot, hearthsDoorCrossing) === true,
   });
