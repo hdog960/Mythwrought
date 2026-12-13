@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-village-population-rc1';
-const ASSET_RELEASE='20261213-civilization-village-population-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261213-ordinary-desert-village-qualification-rc2';
+const ASSET_RELEASE='20261213-ordinary-desert-village-qualification-rc2';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -733,6 +733,10 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-survey.mjs",
   "./src/civilization/settlement-foundation-centers.mjs",
   "./src/civilization/ordinary-settlement-generation.mjs",
+  "./src/civilization/ordinary-desert-qualification.mjs",
+  "./assets/civilization/ordinary-desert-qualification/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-qualification/catalog.json.gz",
+  "./assets/civilization/ordinary-desert-qualification/qualification-admissions.json.gz",
   "./src/civilization/village-connection.mjs",
   "./src/civilization/village-plot.mjs",
   "./src/civilization/willowsetting-citizen.mjs",
