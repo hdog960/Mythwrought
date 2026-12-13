@@ -16,7 +16,8 @@ export function inspectVillageGuestRooms(world, plot) {
   const policy = plot && readLodgingPolicy(plot);
   if (!policy) return null;
   const move = tradePlacementTransform(policy, plot);
-  const rooms = policy.rooms.map(room => ({ ...room, bed: move(room.bed), stance: move(room.stance, 0) }));
+  const rooms = policy.rooms.map(room => ({ ...room, bed: move(room.bed), stance: move(room.stance, 0),
+    rotation: (room.rotation + plot.turns) % 4 }));
   return rooms.every(room => {
     const [x, feet, z] = room.stance;
     return mountedBed(world, policy, room) && !collides(world, x, feet, z) && collides(world, x, feet - .002, z);

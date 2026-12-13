@@ -5,10 +5,12 @@ import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { originalRegionalGrainBarns } from '../src/civilization/original-grain-barns.mjs';
+import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output } = process.env;
+const checkLodging = process.env.CIV_SPINNERBROOK === '1';
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const archive = new URL('../docs/developer-checkpoints/evidence/2026-12-10/v392-negative88-temperate-city.stage.json.gz', import.meta.url);
 const { placement, paved: paving } = JSON.parse(gunzipSync(await readFile(archive)));
@@ -54,8 +56,8 @@ const ledger = () => page.evaluate(async scope => {
     };
   });
 }, identity);
-async function stand([x, y, z]) {
-  const px = x + .5, pz = z + .5;
+async function stand([x, y, z], centered = true) {
+  const px = x + (centered ? .5 : 0), pz = z + (centered ? .5 : 0);
   await page.evaluate(([x, y, z]) => {
     const game = window.__mythwroughtTest;
     game.teleportCave(Math.floor(x), y, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
@@ -65,6 +67,41 @@ async function stand([x, y, z]) {
     const pose = window.__mythwroughtTest?.m5ObservedPose();
     return pose?.onGround && !pose.creative && Math.hypot(pose.x - x, pose.feet - y, pose.z - z) < .075;
   }, [px, y, pz]);
+}
+
+async function checkSpinnerbrookLodging() {
+  const inn = originalRegionalInns.find(value => value.key === 'spinnerbrook');
+  const placed = stage.plots.find(value => value.canonicalId === inn.canonicalId);
+  assert.equal(placed.sourceVersion, inn.sourceVersion);
+  const move = tradePlacementTransform(inn, placed);
+  const [first, second] = inn.rooms;
+  await stand(move(inn.publicCell));
+  await page.getByRole('button', { name: 'Rent a room' }).tap({ timeout: 420000 });
+  const offer = page.getByRole('dialog', { name: inn.label });
+  assert.equal(await offer.getByLabel('Guest room').locator('option').count(), inn.rooms.length);
+  await offer.getByLabel('Guest room').selectOption(first.id);
+  await offer.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
+  await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
+  const paid = await ledger();
+  assert.equal(JSON.parse(JSON.parse(paid).state).merchantAccount.wallet, 760);
+  await checkout();
+  assert.equal(await ledger(), paid);
+  const rest = page.getByRole('button', { name: 'Rest in rented room' });
+  await stand(move(second.stance, 0), false);
+  assert.equal(await rest.isVisible(), false);
+  await stand(move(first.stance, 0), false);
+  await rest.tap();
+  await wait(label => document.querySelector('#status').textContent === 'You rest in the ' + label.toLowerCase() + '.', first.label);
+  const used = await ledger(), recovered = JSON.parse(used), state = JSON.parse(recovered.state);
+  assert.equal(recovered.receipts.at(-1).request.source, 'civ:lodging:rest');
+  assert.deepEqual(state.lodging, { funds: 120, stay: null });
+  assert.equal(state.merchantAccount.wallet, 760);
+  await checkout();
+  assert.equal(await ledger(), used);
+  await stand(move(first.stance, 0), false);
+  assert.equal(await rest.isVisible(), false);
+  return { sourceVersion: inn.sourceVersion, canonicalId: inn.canonicalId, guestRooms: inn.rooms.length,
+    spent: 120, wallet: state.merchantAccount.wallet, exactCold: true, wrongRoomRefused: true, repeatRefused: true };
 }
 
 page.on('pageerror', error => report.errors.push(error.message));
@@ -114,6 +151,9 @@ try {
   }, { identity, placement, paving, expected });
   assert.equal(prepared, true);
   await checkout();
+  report.stage = 'stream the original Brookrail worker entrance';
+  await stand(toWorld(contract.routeOffset[0], 0), false);
+  await wait(() => window.__mythwroughtTest?.ordinaryVillageWorkday('barn-worker')?.actor?.grounded, undefined, 180000);
   report.stage = 'staff the original Brookrail loading bay';
   await stand(toWorld(contract.publicCell));
   report.placedWorker = await page.evaluate(() => window.__mythwroughtTest.ordinaryVillageWorkday('barn-worker'));
@@ -143,6 +183,12 @@ try {
   assert.equal(state.merchantAccount.funds, 1120);
   await checkout();
   assert.equal(await ledger(), before);
+  if (checkLodging) {
+    Object.assign(report, { stage: 'check paid lodging at the original Spinnerbrook reception', actor,
+      delivery, account: state.merchantAccount, exactCold: true });
+    await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+    report.lodging = await checkSpinnerbrookLodging();
+  }
   assert.deepEqual(report.errors, []);
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   Object.assign(report, { stage: 'original Brookrail worker supplied grain, traded and recovered offline', actor,

@@ -3,6 +3,7 @@ import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { openPlacedIcetrailShelter, openRegionalAnimalShelter } from './icetrail-animal-shelter.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
+import { originalRegionalInns } from './original-regional-inns.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
@@ -25,7 +26,8 @@ export async function openOrdinaryVillage(ports, scope) {
   const biome = plots[0].canonicalId.split(':')[2];
   if (plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
   const originalBarns = originalRegionalGrainBarns.filter(contract => contract.canonicalId.split(':')[2] === biome);
-  if (!['desert', 'snow'].includes(biome) && !originalBarns.length) return null;
+  const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
+  if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length) return null;
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
   const housing = openOrdinaryVillageResidents(activePorts, receipts, biome);
@@ -38,23 +40,26 @@ export async function openOrdinaryVillage(ports, scope) {
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readWarmRoom: services.readWarmRoom, readAnimalShelter: openPlacedIcetrailShelter(world, plots, isCurrent) });
   }
-  if (originalBarns.length) {
+  if (originalBarns.length || originalInns.length) {
     const [residents, workplaces] = await Promise.all([housing,
-      openVillageWorkplaces(activePorts, receipts, { biome, contracts: originalBarns })]);
+      openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns] })]);
     if (!isCurrent()) return null;
-    const venues = await Promise.all(workplaces.map(workplace => {
+    const venues = await Promise.all(workplaces.filter(workplace => workplace.occupation === 'barn-worker').map(workplace => {
       const contract = originalBarns.find(barn => barn.canonicalId === workplace.canonicalId);
       return openBarnStockCommerce(activePorts, receipts, workplace, {
         label: contract.building, catalogRevision: 'civ:' + contract.key + ':wares-v1',
         valuationRevision: 'adventure:ad5:' + contract.key + '-v1', stockPolicyRevision: contract.stockPolicyRevision,
       });
     }));
+    const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
+    const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
     if (!isCurrent()) return null;
     const trade = routeStockSettlementVenues(venues.filter(Boolean));
     return Object.freeze({ citizens: [...residents, ...workplaces.map(site => site.citizen)], isCurrent,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
-      readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent) });
+      readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
+      readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest });
   }
   const [residents, services, workplaces] = await Promise.all([
     housing,

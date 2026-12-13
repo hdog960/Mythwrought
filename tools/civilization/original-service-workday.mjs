@@ -88,6 +88,48 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   throw Error('Original service rooms have no shared player and employee route');
 }
 
+export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
+  const entry = blueprint.portals.find(portal => portal.from === 'outside');
+  const reception = blueprint.rooms.find(room => room.id === entry?.to);
+  if (!reception) return undefined;
+  const desks = overlay.staticPlacements.filter(cell => cell.room === reception.id && cell.role === 'furnishing' &&
+    cell.asset === 'pack5:086' && cell.variant === 'ledger-service');
+  if (!desks.length) return undefined;
+  assert.equal(desks.length, 1, 'The original inn has ambiguous reception fixtures');
+  const desk = desks[0], yaw = ['north', 'east', 'south', 'west'].indexOf(desk.orientation);
+  assert.ok(yaw >= 0);
+  const { at, playerAt } = housePositions(overlay, plan);
+  const fixture = world.pack5Layer.cell(at(desk.at));
+  assert.deepEqual([fixture.symbolicId, fixture.variant, fixture.rotation], [desk.asset, desk.variant, (yaw + plan.turns) % 4]);
+  const worker = ELDERWOOD_WORKERS.find(member => member.id === 'aw:seed-trader').species;
+  const movement = { ...worker, movement: { ...worker.movement, stepHeight: 0 } };
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
+    observe: () => ({ hazard: false }) });
+  const toWorld = ([x, y, z]) => playerAt([x + .5, y, z + .5]);
+  const walk = new Set(blueprint.walkable.filter(local => local.every((value, axis) =>
+    value >= reception.min[axis] && value < reception.max[axis])).map(cell => cell.join(',')));
+  const [x, y, z] = desk.at;
+  const [dx, dz] = [[0, -1], [1, 0], [0, 1], [-1, 0]][yaw];
+  const side = sign => [1, 2].map(distance => [x + sign * distance * dx, y, z + sign * distance * dz])
+    .find(local => walk.has(local.join(',')) && query.grounded(toWorld(local), worker.body));
+  const visitor = side(1), counter = side(-1);
+  assert.ok(visitor && counter, 'The original reception lacks separate public and innkeeper stances');
+  const floorAt = cell => {
+    const [x, y, z] = at(cell);
+    return world.get(x, y - 1, z);
+  };
+  const floor = floorAt(visitor);
+  for (const home of horizontalNeighbors(counter)) {
+    if (!walk.has(home.join(',')) || floorAt(home) !== floor || floorAt(counter) !== floor) continue;
+    const route = [toWorld(home), toWorld(counter)];
+    const forward = walkResidentRoute(query, route, world.seed, movement);
+    const reverse = walkResidentRoute(query, route.toReversed(), world.seed, movement);
+    if (forward.ok && reverse.ok) return { fixture: { at: desk.at, asset: desk.asset, variant: desk.variant, orientation: yaw },
+      publicCell: visitor, route: [home, counter], floor, verifiedMovementTicks: [forward.ticks, reverse.ticks] };
+  }
+  throw Error('The original reception lacks a bidirectional innkeeper route');
+}
+
 export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
   const policy = roles[blueprint.category];
   assert.ok(policy, 'No established workday contract for original role');

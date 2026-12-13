@@ -6,8 +6,11 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
+import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
@@ -19,7 +22,7 @@ import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workpla
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
-import { verifyAuthoredHearthWorkday } from './original-service-workday.mjs';
+import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { verifyMountedHearthAccess } from './village-plot-replay.mjs';
@@ -181,6 +184,20 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         check = category === 'house' ? 'resident-rooms-and-routes' : 'guest-rooms-and-routes';
         result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
         assert.ok(result.rooms.length > 0);
+        if (category === 'inn') {
+          try {
+            result.reception = verifyAuthoredInnReception(cold, blueprint, plan, overlay);
+            const policy = originalRegionalInns.find(inn => inn.canonicalId === canonicalId && inn.sourceVersion === sourceVersion);
+            if (policy) {
+              const plot = { ...plan, canonicalId };
+              const guestRooms = inspectVillageGuestRooms(cold, plot);
+              assert.equal(guestRooms?.rooms.length, result.rooms.length, 'The original guest rooms failed live physical verification');
+              assert.equal(inspectVillageWorkplaces(cold, [plot], [policy]).length, 1, 'The original desk failed live workplace verification');
+              result.reception.liveCoverage = true;
+            }
+          }
+          catch (error) { result.receptionRefusal = String(error.message).split('\n')[0]; }
+        }
       } else if (category === 'stable') {
         try { result.shelter = verifyOriginalStableShelter(cold, blueprint, plan, overlay); }
         catch (error) { result.shelterRefusal = String(error.message).split('\n')[0]; }

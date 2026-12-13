@@ -68,11 +68,19 @@ export function inspectVillageWorkplaces(world, plots, contracts) {
     if (plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
     if (contract.fixture) {
-      const original = world.manual14Layer?.get(at(contract.fixture.at));
-      if (original?.numericId !== contract.fixture.numericId || original.orientation !== contract.fixture.orientation) return [];
+      const { asset, variant, numericId, orientation } = contract.fixture;
+      const point = at(contract.fixture.at), facing = (orientation + plot.turns) % 4;
+      if (asset?.startsWith('pack5:')) {
+        const original = world.pack5Layer?.cell(point);
+        if (original?.symbolicId !== asset || original.variant !== variant || original.rotation !== facing ||
+          !original.anchor?.every((coordinate, axis) => coordinate === point[axis])) return [];
+      } else {
+        const original = world.manual14Layer?.get(point);
+        if (original?.numericId !== numericId || original.orientation !== facing) return [];
+      }
     }
     const center = ([x, feet, z]) => [x + .5, feet, z + .5];
-    const route = contract.routeOffset ? contract.routeOffset.map(point => point.map((value, axis) => value + plot.origin[axis])) :
+    const route = contract.routeOffset ? contract.routeOffset.map(point => at(point, 0)) :
       contract.route.map(local => center(at(local)));
     const publicCell = contract.publicCell && at(contract.publicCell);
     const floor = contract.floor ?? BLOCK.STONE;

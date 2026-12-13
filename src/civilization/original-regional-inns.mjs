@@ -1,0 +1,72 @@
+// Exact original front desks, guest beds and source-local walking stances.
+const lodgingIntents = Object.freeze({ travel: ['walk-to-guest-reception', 'walk-to-arrival-hall'],
+  rest: ['staff-guest-reception', 'attend-arrival-hall'] });
+
+export const originalRegionalInns = [
+  {
+    key: 'hawthorn', canonicalId: 'r1:inn:enchanted-forest:small:005',
+    sourceVersion: '6e44cebb0a4d36b71cc53f133d5ad61e91fd12f1a5e844ea1b7afa76d8f586b1', turns: 1,
+    extents: { x: 34, z: 28 }, label: 'Hawthorn Lantern Flyway Inn', building: 'Hawthorn Lantern Flyway Inn',
+    displayName: 'Hawthorn Innkeeper', occupation: 'innkeeper',
+    publicCell: [10, 1, 4], route: [[11, 1, 6], [10, 1, 6]], publicShift: 0,
+    fixture: { at: [10, 1, 5], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 },
+    intents: lodgingIntents,
+    rooms: [
+      { id: 'west-guest', label: 'West guest room', bed: [6, 1, 23], stance: [5.5, 1, 23.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'east-guest', label: 'East guest room', bed: [19, 1, 23], stance: [18.5, 1, 23.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+    ],
+  },
+  {
+    key: 'quarrystone', canonicalId: 'r1:inn:mountain:medium:002',
+    sourceVersion: '6dfcb66343b248ae12408dd2af80d329aa80671d61b5556c07dda55a0291effc', turns: 2,
+    extents: { x: 38, z: 32 }, label: 'Quarrystone Terrace Inn', building: 'Quarrystone Terrace Inn',
+    displayName: 'Quarrystone Innkeeper', occupation: 'innkeeper',
+    publicCell: [14, 1, 4], route: [[15, 1, 6], [14, 1, 6]], publicShift: 0,
+    fixture: { at: [14, 1, 5], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 },
+    intents: lodgingIntents,
+    rooms: [
+      { id: 'west-guest', label: 'West guest room', bed: [16, 1, 26], stance: [15.5, 1, 26.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'middle-guest', label: 'Middle guest room', bed: [24, 1, 26], stance: [23.5, 1, 26.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'east-guest', label: 'East guest room', bed: [32, 1, 26], stance: [31.5, 1, 26.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+    ],
+  },
+  {
+    key: 'cloudhollow', canonicalId: 'r1:inn:mountain:medium:004',
+    sourceVersion: 'e299063dcd707ab88eca6b2bf3ef4ff46dd029b450707ca2405b05eb63001c6d', turns: 0,
+    extents: { x: 31, z: 39 }, label: 'Cloudhollow Stair-Ridge Inn', building: 'Cloudhollow Stair-Ridge Inn',
+    displayName: 'Cloudhollow Innkeeper', occupation: 'innkeeper',
+    publicCell: [7, 1, 4], route: [[8, 1, 6], [7, 1, 6]], publicShift: 0,
+    fixture: { at: [7, 1, 5], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 },
+    intents: lodgingIntents,
+    rooms: [
+      { id: 'west-guest', label: 'West guest room', bed: [7, 1, 27], stance: [6.5, 1, 27.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'east-guest', label: 'East guest room', bed: [18, 1, 26], stance: [17.5, 1, 26.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'rear-guest', label: 'Rear guest room', bed: [6, 1, 34], stance: [5.5, 1, 34.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+    ],
+  },
+  {
+    key: 'spinnerbrook', canonicalId: 'r1:inn:temperate:medium:004',
+    sourceVersion: '1e3cabfffc651b3b86f1135cba03e8f6555780b1e07c27483589348ed6eca1d8', turns: 0,
+    extents: { x: 40, z: 31 }, label: 'Spinnerbrook Walled Garden Inn', building: 'Spinnerbrook Walled Garden Inn',
+    displayName: 'Spinnerbrook Innkeeper', occupation: 'innkeeper',
+    publicCell: [15, 1, 4], route: [[16, 1, 6], [15, 1, 6]], publicShift: 0,
+    fixture: { at: [15, 1, 5], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 },
+    intents: lodgingIntents,
+    rooms: [
+      { id: 'west-guest', label: 'West guest room', bed: [5, 1, 25], stance: [4.5, 1, 25.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'middle-guest', label: 'Middle guest room', bed: [15, 1, 26], stance: [14.5, 1, 26.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'east-guest', label: 'East guest room', bed: [25, 1, 26], stance: [24.5, 1, 26.5],
+        variant: 'wanderer-quilt', rotation: 0 },
+    ],
+  },
+];
