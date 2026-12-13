@@ -1,11 +1,13 @@
 {
   "schema": 1,
-  "sequence": 1045,
-  "active": null,
-  "nextOperator": "business",
+  "sequence": 1046,
+  "active": {
+    "operator": "business",
+    "session": "business-20261213-alpha-88692bd7-01"
+  },
+  "nextOperator": null,
   "lastAction": {
-    "type": "release",
-    "previousSession": "personal-20261211-alpha-uni-lead-01",
-    "previousHead": "fb2d7a19447f7659105997806fab6f7dd42946b7"
+    "type": "claim",
+    "previousHead": "134b0711036c861468b9bb00897cab9990ba64e9"
   }
 }
