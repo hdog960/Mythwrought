@@ -117,7 +117,6 @@ async function takeDungeonDamage(){
   const {seed,generator,source,entrance,hub,hatches,trap}=clinicTrap;
   assert.deepEqual([seed,generator],[review.scope.seed,review.scope.generator]);
   await wait(()=>window.__mythwroughtTest.mobStatus().healthAuthority==='canonical');
-  const previous=await readHealth();
   assert.deepEqual(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource()),source);
   const centers=([x,y,z])=>[x+.5,y,z+.5];
   async function walk(route){
@@ -150,8 +149,11 @@ async function takeDungeonDamage(){
     await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
     await follow(toUpper);
     await walk(approach.route);
+    const closed=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),key.gateCells);
     await page.getByRole('button',{name:'Open stair hatch',exact:true}).tap();
     await wait(gate=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.dungeon.openDoors.includes(gate),key.gateId);
+    await wait(({cells,closed})=>cells.every((cell,index)=>window.__mythwroughtTest.block(...cell)!==closed[index]),
+      {cells:key.gateCells,closed},30000);
     await follow([{to:lower,route:descent.route}]);
   }
   report.stage='observe the original Cursed Tiles warning and take one canonical hit';
@@ -160,7 +162,9 @@ async function takeDungeonDamage(){
     const state=window.__mythwroughtTest.forgottenDepthsTrap();
     return state?.id===id&&state.phase==='ready'&&state.cycle===0;
   },trap.spec.id,45000);
+  const previous=await readHealth();
   const healthBefore=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+  assert.equal(healthBefore,JSON.parse(previous.state).health.health);
   const [,warning]=await Promise.all([walk(trap.strike),page.waitForFunction(id=>{
     const state=window.__mythwroughtTest.forgottenDepthsTrap();
     return state?.id===id&&state.phase==='warning'&&state.cycle===1?state:null;
@@ -271,9 +275,12 @@ async function walkLibraryTo(point){
       }
       requestAnimationFrame(sample);
     }),{x,z,ux:dx/distance,uz:dz/distance});
-    const arrived=await pose();
-    assert.ok(reached&&arrived.onGround&&!arrived.creative&&Math.abs(arrived.feet-y)<.04&&
-      Math.hypot(arrived.x-x,arrived.z-z)<.4,JSON.stringify({point,arrived}));
+    if(!reached)assert.fail(JSON.stringify({point,arrived:await pose()}));
+    await wait(([x,y,z])=>{
+      const arrived=window.__mythwroughtTest.m5ObservedPose();
+      return arrived.onGround&&!arrived.creative&&Math.abs(arrived.feet-y)<.04&&
+        Math.hypot(arrived.x-x,arrived.z-z)<.4;
+    },point,15000);
   }finally{await page.keyboard.up('w');}
 }
 
