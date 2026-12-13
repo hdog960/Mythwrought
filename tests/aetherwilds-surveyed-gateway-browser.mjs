@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
@@ -839,18 +840,46 @@ const miningPose=([x,y,z])=>[x+.5,y,z+.5];
 const aimAtMiningPoint=point=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
 const miningLabel=site=>aetherwildsItemName(site.item)+' · Mine';
 
+async function followMiningCourse(course){
+  const points=[];
+  let anchor=0;
+  for(let index=1;index<course.length;index++){
+    const prior=course[index-1],point=course[index],next=course[index+1];
+    const straight=next&&[0,2].every(axis=>point[axis]-prior[axis]===next[axis]-point[axis]);
+    if(!straight||index-anchor>=12){
+      points.push(miningPose(point));
+      anchor=index;
+    }
+  }
+  await followWildlifeTrail(points);
+  return points.length;
+}
+
 async function collectRegionalMining(){
   assert.equal(miningCohort.seed,seed);
   assert.equal(miningCohort.generator,generator);
-  assert.deepEqual(miningCohort.witnesses.map(site=>site.resource),['elder-bark','prism-mineral']);
+  const resources=miningCohort.witnesses.map(site=>site.resource);
+  assert.deepEqual(resources,resources.length===2?['elder-bark','prism-mineral']:
+    ['elder-bark','prism-mineral','fungal-stone','mire-mineral','sun-stone']);
   report.regionalMining={deposits:[]};
   for(const site of miningCohort.witnesses){
     const name=aetherwildsItemName(site.item);
     report.stage='mine the original deposit in '+site.biome;
+    if(site.route)console.log('Walking the original '+site.biome+' ramp to '+name);
     await stageNativePosition(miningPose(site.approach));
-    await followWildlifeTrail([miningPose(site.stance)]);
+    const descent=await followMiningCourse(site.route??[site.approach,site.stance]);
     await aimAtMiningPoint(site.aim);
     await wait(label=>document.querySelector('#targetInfo').textContent===label,miningLabel(site));
+    const reached=await readPose();
+    const capture=process.env.AETHERWILDS_MINING_CAPTURE;
+    let picture=null;
+    if(capture){
+      const {glError,contextLost}=await page.evaluate(()=>window.__mythwroughtTest.mobAcceptanceSnapshot());
+      assert.equal(glError,0);
+      assert.equal(contextLost,false);
+      const data=await page.screenshot({path:capture+'-'+site.resource+'.png'});
+      picture={bytes:data.length,sha256:createHash('sha256').update(data).digest('hex')};
+    }
     const before=JSON.parse(await readReceipt());
     await page.locator('#dig').tap();
     await status('Mined '+name);
@@ -865,13 +894,21 @@ async function collectRegionalMining(){
     await wait(label=>document.querySelector('#targetInfo').textContent!==label,miningLabel(site));
     await page.locator('#dig').tap();
     assert.equal(await readReceipt(),exact);
-    report.regionalMining.deposits.push({deposit,receipt:outcome,duplicateRefused:true});
+    const proof={deposit,receipt:outcome,duplicateRefused:true,reached,descent,
+      ...(picture?{picture}:{}),...(site.route?{nativePositions:site.route.length,ramp:site.ramp}:{})};
+    report.regionalMining.deposits.push(proof);
     console.log('Mined the original '+name+' at '+site.cell.join(','));
+    if(site.route){
+      report.stage='return up the original '+site.biome+' cave ramp';
+      proof.ascent=await followMiningCourse(site.route.toReversed());
+      proof.returnPose=await readPose();
+      console.log('Returned to the original '+site.biome+' cave mouth');
+    }
   }
 }
 
 async function verifyRegionalMining(saved, entry){
-  report.stage='verify both original deposits remain depleted after the cold reopen';
+  report.stage='verify every original deposit remains depleted after the cold reopen';
   for(const site of miningCohort.witnesses){
     await stageNativePosition(miningPose(site.stance));
     await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
@@ -1191,7 +1228,8 @@ try{
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({target:document.querySelector('#scene')?.dataset.targetBlock,
-    status:document.querySelector('#status')?.textContent,wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+    label:document.querySelector('#targetInfo')?.textContent,status:document.querySelector('#status')?.textContent,
+    wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
   await writeFile(process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json',JSON.stringify(report,null,2)+'\n');
