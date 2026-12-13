@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
@@ -13,10 +13,19 @@ import { auditGatewayConnectors } from '../../dev-recovery/aetherwilds-gateway-c
 import { gatewayBlueprint } from '../../src/aetherwilds/gateway.mjs';
 import { observeAetherwildsPedestal } from '../../src/world-ascension/aetherwilds-relic-claim.mjs';
 
-const [output] = process.argv.slice(2);
-assert.ok(output);
-const seed=-757, generator='mythwrought-world-ascension-v96';
-const goal=[121,2,204];
+const [output, originalPath] = process.argv.slice(2);
+assert.ok(output, 'Pass a fresh gateway route output path');
+const original = originalPath ? JSON.parse(await readFile(originalPath, 'utf8')) : null;
+if (original) assert.ok(original.naturalThresholds && original.schema1Reopened);
+const { seed, generator } = original ?? { seed: -757, generator: 'mythwrought-world-ascension-v96' };
+const previousGenerator = original?.previousGenerator ?? 'mythwrought-world-ascension-v48';
+const exposed = original ? [[original.surface.x, original.surface.feet, original.surface.z]] : [
+  [121,2,204], [121,1,203], [120,1,202], [120,0,201], [119,0,200],
+  [119,-1,199], [118,-1,198], [118,-2,197], [118,-3,196],
+];
+const [goal] = exposed;
+const anchor = original?.anchor ?? { x: 104, feet: -27, z: 161 };
+const bounds = original ? [4,251,4,251,-47,33] : [60,160,110,210,-35,10];
 const base = new FourRegionWorld(seed,fourRegionProfile(seed,generator));
 const live = new Pack2LiveWorld(base);
 const initial = JSON.stringify(live.save());
@@ -25,7 +34,8 @@ const storage = { getItem:()=>null, setItem:deny, removeItem:deny };
 const world = mountClosedV41Entrance(live,storage);
 const spawn = newPlayer(world);
 const site=base.aetherwildsGatewaySite;
-assert.equal(site.id,'aw:gateway:v2:-757:96:-28:155');
+if (original) assert.deepEqual(site, original.site);
+else assert.equal(site.id, 'aw:gateway:v2:-757:96:-28:155');
 assert.ok(site.artifactEligible);
 const start=[Math.floor(spawn.x),spawn.feet,Math.floor(spawn.z)];
 const scenes=new Map();
@@ -133,23 +143,30 @@ for(let attempt=0;attempt<24;attempt++){
     found=true;
     assert.equal(JSON.stringify(live.save()),initial);
     assert.deepEqual(world.pack2Snapshot().cells,[]);
-    const exposed=[[121,2,204],[121,1,203],[120,1,202],[120,0,201],[119,0,200],
-      [119,-1,199],[118,-1,198],[118,-2,197],[118,-3,196]];
     const blueprint=gatewayBlueprint();
-    const originalWorld=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,'mythwrought-world-ascension-v48')));
+    const originalWorld=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,previousGenerator)));
     const originalMaterials=[...new Set(blueprint.cells.map(cell=>'aw:'+cell.material))]
       .map(id=>({id,solid:true,boxes:[[0,0,0,1,1,1]]}));
     let galleryError;
     let result={seed,generator,spawn,surface:goal,gateway:site.id,discovery:{checked:checked.size,rejected,forward,backward},
       surfaceRoute:route,terrainSaveExact:true};
     try {
-      const mouth=mapped(exposed).at(-1), anchor={x:104,feet:-27,z:161};
-      const gateway=auditGatewayConnectors(originalWorld,site.origin,blueprint,originalMaterials,anchor,mouth,[60,160,110,210,-35,10]);
+      const mouth=mapped(exposed).at(-1);
+      const gateway=auditGatewayConnectors(originalWorld,site.origin,blueprint,originalMaterials,anchor,mouth,bounds);
+      if (original) assert.deepEqual(gateway.surfaceAccess.complete.map(row=>row.positions), original.routes.map(row=>row.positions));
       const cells=path=>path.map(({x,feet,z})=>[x,feet,z]);
-      const interior=gateway.routes.find(({route})=>route.at(-1).z===159);
+      const { x: gateX, y: gateFloor, z: gateZ } = site.origin;
+      const interior=gateway.routes.find(({route})=>route.at(-1).z===gateZ+4);
       assert.ok(interior);
       const course=[...route,...exposed.slice(1),...cells(gateway.surfaceAccess.projected.route.slice(1)),
-        ...cells(interior.route.slice(1)),[96,-27,158],[96,-27,157]];
+        ...cells(interior.route.slice(1)),[gateX,gateFloor+1,gateZ+3],[gateX,gateFloor+1,gateZ+2]];
+      if (generator === 'mythwrought-world-ascension-v119' && seed === -941) {
+        const blocked = course.findIndex(cell => cell.join(',') === '141,-22,102');
+        assert.deepEqual(course.slice(blocked-1, blocked+3), [
+          [141,-22,101], [141,-22,102], [141,-22,103], [141,-23,104],
+        ]);
+        course.splice(blocked, 2, [142,-22,102], [142,-22,103]);
+      }
       const replay=(path)=>{
         const [x,feet,z]=path[0];selectScene(x+.5,feet,z+.5);
         return traverseRetainedDescent(world,mapped(path),controller);
@@ -158,9 +175,9 @@ for(let attempt=0;attempt<24;attempt++){
       result={...result,route:course,routeSha256:createHash('sha256').update(JSON.stringify(course)).digest('hex'),
         nativeForward,nativeBackward};
       assert.ok(nativeForward.ok&&nativeBackward.ok,JSON.stringify({nativeForward,nativeBackward}));
-      const player={x:96.5,feet:-27,z:157.5,onGround:true};
+      const player={x:gateX+.5,feet:gateFloor+1,z:gateZ+2.5,onGround:true};
       const eye=[player.x,player.feet+1.55,player.z];
-      const facing=[0,-24.5-eye[1],155.5-eye[2]], norm=Math.hypot(...facing);
+      const facing=[0,site.pedestal.y+.5-eye[1],site.pedestal.z+.5-eye[2]], norm=Math.hypot(...facing);
       const seen=observeAetherwildsPedestal(world,player,eye,facing.map(v=>v/norm),()=>true,()=>0);
       assert.deepEqual(seen?.site,site);
       assert.equal(JSON.stringify(live.save()),initial);
