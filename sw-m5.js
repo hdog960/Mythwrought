@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261213-ordinary-desert-village-qualification-rc2';
-const ASSET_RELEASE='20261213-ordinary-desert-village-qualification-rc2';
+const CACHE_NAME=CACHE_PREFIX+'20261213-ordinary-desert-village-qualification-rc3';
+const ASSET_RELEASE='20261213-ordinary-desert-village-qualification-rc3';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -761,6 +761,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/temperate-town-library.mjs",
   "./src/civilization/desert-village-residents.mjs",
   "./src/civilization/ordinary-desert-village.mjs",
+  "./src/civilization/desert-village-workplaces.mjs",
   "./src/civilization/settlement-home-template.mjs",
   "./src/civilization/reviewed-settlement-residents.mjs",
   "./src/civilization/icetrail-animal-shelter.mjs",

@@ -186,7 +186,7 @@ const launchOptions=new URLSearchParams(location.search);
 const civGameFixture=loopback&&launchOptions.has('civ-host-fixture');
 const alphaPreview=loopback&&!civGameFixture&&!launchOptions.has('nonblock-stage')&&launchOptions.has('alpha-preview');
 const ordinaryVillageQualification=alphaPreview&&launchOptions.size===1;
-const ordinaryVillageQualificationSeed='mythwrought-ordinary-village-qualification-new-seed';
+const ordinaryVillageQualificationKey=seed=>worldSlotKey(seed)+'-ordinary-village-qualification-v1';
 const ordinaryAlphaAdmission={allowRotatedStairFallback:alphaPreview,
   allowSurveyedFrontierFallback:alphaPreview&&launchOptions.size===1};
 const developerWorldFixtures=loopback&&!civGameFixture&&!alphaPreview&&!launchOptions.has('production-ui');
@@ -1036,6 +1036,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let ordinaryVillageSite=null,ordinaryVillageSurvey=null,ordinaryVillagePackage=null,ordinaryVillageProbe=0;
   let ordinaryVillageSettling=false,ordinaryVillageMarker=null;
   const ordinaryVillageRefusals=new Set();
+  const isOrdinaryVillageSlot=seed=>ordinaryVillageQualification&&localStorage.getItem(ordinaryVillageQualificationKey(seed))!==null;
+  function readOrdinaryVillageLocation(seed){
+    try{
+      const value=JSON.parse(localStorage.getItem(ordinaryVillageQualificationKey(seed)));
+      return typeof value?.name==='string'&&Array.isArray(value.road)&&value.road.every(point=>typeof point==='string')?value:null;
+    }catch{return null;}
+  }
   let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
@@ -1167,6 +1174,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
             readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,enableSchool:alphaPreview,
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
+          if(!ordinaryVillageSite&&isOrdinaryVillageSlot(ownerWorld.seed)){
+            const key=ordinaryVillageQualificationKey(ownerWorld.seed);
+            const candidate=readOrdinaryVillageLocation(ownerWorld.seed);
+            if(candidate?.scope?.seed===ownerWorld.seed&&candidate.scope.generator===generator){
+              const {inspectCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
+              const verified=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:candidate.scope,
+                isCurrent:current,includePaving:true});
+              if(current()&&verified.paving&&verified.placementSha256===candidate.placement&&
+                 verified.pavedStageSha256===candidate.paving&&localStorage.getItem(key)===JSON.stringify(candidate)){
+                ordinaryVillageSite=candidate.scope;
+                ordinaryVillageMarker=new Set(candidate.road);
+                canvas.dataset.ordinaryVillageSite=candidate.scope.site;
+                canvas.dataset.ordinaryVillageName=candidate.name;
+                canvas.dataset.ordinaryVillagePhase='reopened';
+              }
+            }
+          }
           if(ordinaryVillageSite?.seed===ownerWorld.seed&&ordinaryVillageSite.generator===generator){
             const {openOrdinaryDesertVillage}=await import('./civilization/ordinary-desert-village.mjs');
             settlement=await openOrdinaryDesertVillage(ports,ordinaryVillageSite);
@@ -3221,13 +3245,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function advanceOrdinaryVillage(){
     if(!ordinaryVillageQualification||ordinaryVillageSurvey||ordinaryVillageSettling||storageReadOnly||
        nativeDimension||g2CreativeEnabled||caveSession||!player.onGround||!villagePlayLease?.isCurrent()||
-       sessionStorage.getItem(ordinaryVillageQualificationSeed)!==String(world.seed))return;
+       !isOrdinaryVillageSlot(world.seed))return;
     const now=performance.now();
     if(now<ordinaryVillageProbe)return;
     ordinaryVillageProbe=now+900;
     const active=world,lease=villagePlayLease;
     const current=()=>world===active&&villagePlayLease===lease&&(lease.isCurrent()||ordinaryVillageSettling)&&
-      sessionStorage.getItem(ordinaryVillageQualificationSeed)===String(active.seed);
+      isOrdinaryVillageSlot(active.seed);
     const resident=(x,y,z)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
     const run=(async()=>{
       const [generation,sites,identity]=await Promise.all([
@@ -3267,9 +3291,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches});
       if(!current())return;
       if(ready.state==='placed'){
+        const {inspectCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
+        const verified=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:scope,isCurrent:current,includePaving:true});
+        if(!current()||!verified.paving)return;
+        const candidate=readOrdinaryVillageLocation(scope.seed);
+        if(!candidate||candidate.scope.site!==scope.site||candidate.placement!==verified.placementSha256||
+           candidate.paving!==verified.pavedStageSha256)return;
         ordinaryVillageSite=scope;
+        ordinaryVillageMarker=new Set(candidate.road);
         canvas.dataset.ordinaryVillageSite=site.id;
-        canvas.dataset.ordinaryVillageName=identity.describeProceduralSettlement(site).name;
+        canvas.dataset.ordinaryVillageName=candidate.name;
         canvas.dataset.ordinaryVillagePhase='reopened';
         resetLiveMobSession();
         return;
@@ -3283,6 +3314,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           player.x>=min[0]-1&&player.x<=max[0]+1&&player.z>=min[2]-1&&player.z<=max[2]+1)||
         ready.survey.links.some(link=>link.some(([x,,z])=>Math.hypot(player.x-x-.5,player.z-z-.5)<2)))return;
       if(!save()||!current()||!ready.survey.isCurrent())return;
+      const {openVillagePlacementStage}=await import('./civilization/placement-stage.mjs');
+      const road=openVillagePlacementStage(ready.roadRecord,scope).stage.road.map(cell=>cell.at.join(','));
+      const [placement,paving]=await Promise.all([ready.record,ready.roadRecord].map(async record=>
+        Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(record))),byte=>
+          byte.toString(16).padStart(2,'0')).join('')));
+      if(!current()||!ready.survey.isCurrent())return;
+      const name=ready.settlementIdentity.name;
+      const pointerKey=ordinaryVillageQualificationKey(scope.seed);
+      const pointer=JSON.stringify({scope,name,placement,paving,road});
+      localStorage.setItem(pointerKey,pointer);
+      if(localStorage.getItem(pointerKey)!==pointer)throw Error('The village recovery pointer could not be saved');
       const pose={...player};
       ordinaryVillageSettling=true;
       storageReadOnly=true;
@@ -3291,18 +3333,27 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.ordinaryVillagePhase='building';
       await new Promise(resolve=>setTimeout(resolve,0));
       try{
-        const result=await generation.commitExploredSettlement(ready,{locks:navigator.locks,verifyWriteAuthority:matches});
+        let result,failure;
+        try{result=await generation.commitExploredSettlement(ready,{locks:navigator.locks,verifyWriteAuthority:matches});}
+        catch(error){failure=error;}
         if(!current())return;
         const nextLease=await openStockCombinedPlayLease(rawStorage,active.seed,current);
         villagePlayLease=nextLease;
         storageReadOnly=false;
-        if(!result.ok){canvas.dataset.ordinaryVillagePhase=result.state;return;}
+        if(!result?.ok){
+          const recovered=await import('./civilization/service-placement.mjs').then(({inspectCombinedVillagePlacement})=>
+            inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:scope,
+              isCurrent:()=>active===world&&villagePlayLease===nextLease&&nextLease.isCurrent(),includePaving:true}));
+          if(!recovered.paving){
+            if(failure)throw failure;
+            canvas.dataset.ordinaryVillagePhase=result.state;
+            return;
+          }
+          result={ok:true,placement:recovered.receipt,paving:recovered.paving};
+        }
         const next=loadWorld(active.seed,nextLease.authoredTerrain);
         ordinaryVillageSite=scope;
-        const name=ready.settlementIdentity.name;
-        const {openVillagePlacementStage}=await import('./civilization/placement-stage.mjs');
-        const paved=openVillagePlacementStage(ready.roadRecord,scope).stage.road;
-        ordinaryVillageMarker=new Set(paved.map(cell=>cell.at.join(',')));
+        ordinaryVillageMarker=new Set(road);
         canvas.dataset.ordinaryVillageSite=site.id;
         canvas.dataset.ordinaryVillageName=name;
         canvas.dataset.ordinaryVillagePhase='placed';
@@ -7527,7 +7578,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    if(ordinaryVillageQualification)sessionStorage.setItem(ordinaryVillageQualificationSeed,String(next));
+    if(ordinaryVillageQualification)scoped.setItem(ordinaryVillageQualificationKey(next),'null');
     city?.reserveNewReviewedSettlement(scoped,next,loaded.base.generationProfile.generator,undefined,requestedSettlementReview(next));
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
@@ -7878,7 +7929,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       nearbyIslandStatus(){return {ready:[...nearbyIslandTerrain.entries.keys()],...nearbyIslandTerrain.stats(),...nearbyIslandTerrain.debug()};},
       ordinaryVillageAcceptance(){return Object.freeze({site:ordinaryVillageSite,name:canvas.dataset.ordinaryVillageName,
         phase:canvas.dataset.ordinaryVillagePhase,citizens:stockSettlement?.citizens.map(owner=>owner.id)??[],
-        tradeAvailable:stockSettlement?.redwash?.isTradeAvailable()??false});},
+        tradeAvailable:stockSettlement?.isTradeAvailable?.()??false});},
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
       observedWaterImmersion(){return waterImmersion(world,player);},
