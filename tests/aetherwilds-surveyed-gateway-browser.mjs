@@ -30,6 +30,8 @@ const plainPreview=process.argv.includes('--plain-preview');
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
 const stockGatewayBytes=stockGatewayPath?await readFile(stockGatewayPath):null;
 const stockGateway=stockGatewayBytes?JSON.parse(stockGatewayPath.endsWith('.gz')?gunzipSync(stockGatewayBytes):stockGatewayBytes):null;
+const verifyExistingStockProfile=process.argv.includes('--verify-existing-stock-profile');
+if(verifyExistingStockProfile)assert.ok(stockGateway,'Provide the exact native stock gateway fixture');
 const seed=stockGateway?.seed??SURVEYED_AETHERWILDS_GATEWAY_SEED;
 const gatewayClaim=stockGateway?.gateway??'aw:gateway:v2:-757:96:-28:155';
 let stockPedestal;
@@ -1454,13 +1456,14 @@ try{
     await wait(()=>Boolean(navigator.serviceWorker.controller));
     await context.setOffline(true);
   }
+  report.entry=entry;
+  report.stage='admit the original gateway through typed New World';
   await menu();
   await page.locator('#seedInput').fill(String(seed));
   await page.locator('#switchWorld').tap();
   await waitForWorld();
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   if(plainPreview)assert.equal(new URL(page.url()).search,entry);
-  report.entry=entry;
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
 
@@ -1518,6 +1521,10 @@ try{
     assert.equal(await exactTerrain(),terrain);
     Object.assign(report.stockGateway,{exactTerrain:true,originDisconnected:true,duplicateRefused:true,
       exactOriginalRelicReceipt:true,healthReceipts:recovered.landed,health:recovered.health});
+    if(verifyExistingStockProfile){
+      report.stage='reopen the original existing v48 world on the same seed';
+      await verifyExistingSameSeed(origin);
+    }
   }else{
     assert.equal(await readReceipt(),saved);
     if(floraCohort||miningCohort||overlandCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
@@ -1533,7 +1540,8 @@ try{
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({target:document.querySelector('#scene')?.dataset.targetBlock,
     label:document.querySelector('#targetInfo')?.textContent,status:document.querySelector('#status')?.textContent,
-    wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
+    wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife,
+    profile:window.__mythwroughtTest?.fourBiomeProfile(),pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
   await saveReport();
