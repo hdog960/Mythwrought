@@ -64,6 +64,21 @@ if(stockGatewayPath){
     assert.ok([leg.forward,leg.reverse].every(result=>result.ok&&result.reached===leg.route.length));
   }
 }
+const stockWindcutPath=process.env.AETHERWILDS_STOCK_RETURN_WINDCUT;
+let stockWindcut;
+if(stockWindcutPath){
+  assert.ok(verifySurveyedFrontier&&stockGateway&&stockExpedition);
+  stockWindcut=JSON.parse(await readFile(stockWindcutPath,'utf8'));
+  const {positions,forward,reverse,returned,sourceRoutes}=stockWindcut;
+  assert.deepEqual([stockWindcut.seed,stockWindcut.generator],[seed,generator]);
+  assert.deepEqual(returned,[plan.returned.x,plan.returned.y,plan.returned.z]);
+  assert.deepEqual(positions[0],returned);
+  assert.equal(sourceRoutes[0],stockGateway.routeSha256);
+  assert.deepEqual(stockWindcut.originalFiveOreEdits,stockExpedition.mined);
+  assert.equal(createHash('sha256').update(JSON.stringify(positions)).digest('hex'),stockWindcut.digest);
+  assert.ok(stockWindcut.originalTerrainAndPack2Exact&&[forward,reverse].every(result=>
+    result.ok&&result.reached===positions.length));
+}
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined});
@@ -306,8 +321,27 @@ try {
     report.stage='use original Windcut after returning through the rod';
     const gate=new FourRegionWorld(seed,fourRegionProfile(seed,generator)).celestialFrontierGate;
     const point={...windcutVent(gate),lower:gate.launch};
-    await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
-      {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),point);
+    let approach;
+    if(stockWindcut){
+      report.stage='walk from the paired rod to original Windcut through the native terrain';
+      assert.deepEqual(point,stockWindcut.windcut);
+      await wait(([x,feet,z])=>{
+        const p=window.__mythwroughtTest.m5ObservedPose();
+        return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.03&&Math.hypot(p.x-x-.5,p.z-z-.5)<.08;
+      },stockWindcut.returned);
+      approach={initial:await pose(),stops:[],nativePositions:stockWindcut.positions.length,digest:stockWindcut.digest};
+      report.surveyedFrontier={point,approach,originalApproachPrepared:false};
+      await saveReport();
+      await walkStockLeg(stockWindcut.positions,approach);
+      approach.arrival=await pose();
+      assert.ok(approach.arrival.onGround&&!approach.arrival.creative&&
+        Math.abs(approach.arrival.feet-point.lower)<.03&&
+        Math.hypot(approach.arrival.x-point.x,approach.arrival.z-point.z)<.15);
+    }else{
+      await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
+        {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),point);
+    }
+    report.stage='ascend through original Windcut';
     await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
     await page.locator('#jump').tap();
     await wait(feet=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-feet)<.01,point.upper);
@@ -319,13 +353,24 @@ try {
       return pose.onGround&&!pose.creative&&Math.abs(pose.feet-lower)<.025&&Math.hypot(pose.x-x,pose.z-z)<.4;
     },point);
     const landing=await pose();
+    const recordedBeforeCold=stockWindcut?await recorded():null;
+    if(stockWindcut){
+      const additional=gatewayReceiptExtension(returned,JSON.parse(recordedBeforeCold));
+      assert.ok(additional.every(isGatewayHealthReceipt));
+      assert.equal(await terrain(),savedTerrain);
+      approach.healthReceipts=additional;
+    }
     assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
     await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
     await page.locator('#miniMapButton').tap();
     assert.ok(await page.locator('#navLandmarkList option[value="windcut-updraft"]').textContent({timeout:10000}));
-    assert.deepEqual(JSON.parse(await recorded()),returned);
+    if(stockWindcut){
+      assert.equal(await recorded(),recordedBeforeCold);
+      assert.equal(await terrain(),savedTerrain);
+    }else assert.deepEqual(JSON.parse(await recorded()),returned);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
-    report.surveyedFrontier={point,ascent,landing,offlineNewWorld:true,originalApproachPrepared:true,
+    report.surveyedFrontier={point,ascent,landing,offlineNewWorld:true,originalApproachPrepared:!stockWindcut,
+      ...(approach?{approach}:{}),
       exactAetherwildsColdReceipts:true};
   }
   assert.deepEqual(report.errors,[]);
