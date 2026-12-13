@@ -95,12 +95,33 @@ try {
   console.log('Claimed the original Verdant gateway relic');
 
   for(const [label,cell,from] of plan.ore) {
+    const before=JSON.parse(await recorded());
+    const item=label==='Veil Metal'?'veil-metal':'luminal-stone';
     report.stage='mine '+cell.join(',');
     await approach(from,cell.map(value=>value+.5));
     await wait(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),cell);
     await page.locator('#dig').tap();
     await wait(target=>window.__mythwroughtTest.block(...target)===0,cell);
-    report.ore.push({label,cell,from});
+    // A visible edit can precede the durable ore settlement.
+    let after=JSON.parse(await recorded());
+    const deadline=Date.now()+60000;
+    while(after.revision<before.revision+2&&Date.now()<deadline){
+      await new Promise(resolve=>setTimeout(resolve,120));
+      after=JSON.parse(await recorded());
+    }
+    const attempt={label,cell,from,before:before.revision,after:after.revision,
+      receipts:after.receipts.slice(before.revision)};
+    report.ore.push(attempt);
+    assert.equal(after.revision,before.revision+2,JSON.stringify(attempt));
+    assert.deepEqual(after.receipts.slice(0,before.revision),before.receipts);
+    const [reservation,settlement]=attempt.receipts;
+    assert.equal(reservation.request.source,'aetherwilds:ore-reservation');
+    assert.deepEqual(JSON.parse(reservation.outcome),{pending:true,cell});
+    assert.equal(settlement.request.source,'aetherwilds:ore-settlement');
+    assert.deepEqual(JSON.parse(settlement.outcome),{item,cell,quantity:1});
+    const previous=JSON.parse(before.state),current=JSON.parse(after.state);
+    assert.equal(current.inventory[item],(previous.inventory[item]??0)+1);
+    assert.deepEqual(current.ore,{mined:[...(previous.ore?.mined??[]),cell.join(',')],pending:null});
     console.log('Mined',label,cell);
   }
   const ores=JSON.parse(await recorded());

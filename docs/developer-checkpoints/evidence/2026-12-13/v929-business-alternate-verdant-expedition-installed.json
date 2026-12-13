@@ -1,0 +1,263 @@
+{
+  "seed": 38612,
+  "generator": "mythwrought-world-ascension-v104",
+  "browser": "156.0.8078.79",
+  "errors": [],
+  "ore": [
+    {
+      "label": "Veil Metal",
+      "cell": [
+        97,
+        -21,
+        147
+      ],
+      "from": [
+        95,
+        -25,
+        150
+      ],
+      "before": 1,
+      "after": 3,
+      "receipts": [
+        {
+          "revision": 2,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 1,
+            "attemptId": "2",
+            "sourceRevision": "terrain:1",
+            "evidence": "{\"cell\":[97,-21,147],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"173630a9\",\"after\":\"7b56fbc9\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:reserve:2",
+          "outcome": "{\"pending\":true,\"cell\":[97,-21,147]}"
+        },
+        {
+          "revision": 3,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 2,
+            "attemptId": "3",
+            "sourceRevision": "world:7b56fbc9",
+            "evidence": "{\"cell\":[97,-21,147],\"item\":\"veil-metal\",\"terrain\":1,\"before\":\"173630a9\",\"after\":\"7b56fbc9\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:ore:97:-21:147",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[97,-21,147],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "label": "Veil Metal",
+      "cell": [
+        98,
+        -21,
+        147
+      ],
+      "from": [
+        99,
+        -26,
+        149
+      ],
+      "before": 3,
+      "after": 5,
+      "receipts": [
+        {
+          "revision": 4,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 3,
+            "attemptId": "4",
+            "sourceRevision": "terrain:2",
+            "evidence": "{\"cell\":[98,-21,147],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"7b56fbc9\",\"after\":\"91a73918\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:reserve:4",
+          "outcome": "{\"pending\":true,\"cell\":[98,-21,147]}"
+        },
+        {
+          "revision": 5,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 4,
+            "attemptId": "5",
+            "sourceRevision": "world:91a73918",
+            "evidence": "{\"cell\":[98,-21,147],\"item\":\"veil-metal\",\"terrain\":2,\"before\":\"7b56fbc9\",\"after\":\"91a73918\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:ore:98:-21:147",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[98,-21,147],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "label": "Veil Metal",
+      "cell": [
+        99,
+        -22,
+        147
+      ],
+      "from": [
+        101,
+        -24,
+        145
+      ],
+      "before": 5,
+      "after": 7,
+      "receipts": [
+        {
+          "revision": 6,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 5,
+            "attemptId": "6",
+            "sourceRevision": "terrain:3",
+            "evidence": "{\"cell\":[99,-22,147],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"91a73918\",\"after\":\"32756779\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:reserve:6",
+          "outcome": "{\"pending\":true,\"cell\":[99,-22,147]}"
+        },
+        {
+          "revision": 7,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 6,
+            "attemptId": "7",
+            "sourceRevision": "world:32756779",
+            "evidence": "{\"cell\":[99,-22,147],\"item\":\"veil-metal\",\"terrain\":3,\"before\":\"91a73918\",\"after\":\"32756779\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:ore:99:-22:147",
+          "outcome": "{\"item\":\"veil-metal\",\"cell\":[99,-22,147],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "label": "Luminal Stone",
+      "cell": [
+        91,
+        -27,
+        149
+      ],
+      "from": [
+        90,
+        -27,
+        149
+      ],
+      "before": 7,
+      "after": 9,
+      "receipts": [
+        {
+          "revision": 8,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 7,
+            "attemptId": "8",
+            "sourceRevision": "terrain:4",
+            "evidence": "{\"cell\":[91,-27,149],\"item\":\"luminal-stone\",\"terrain\":4,\"before\":\"32756779\",\"after\":\"67bcbced\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:reserve:8",
+          "outcome": "{\"pending\":true,\"cell\":[91,-27,149]}"
+        },
+        {
+          "revision": 9,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 8,
+            "attemptId": "9",
+            "sourceRevision": "world:67bcbced",
+            "evidence": "{\"cell\":[91,-27,149],\"item\":\"luminal-stone\",\"terrain\":4,\"before\":\"32756779\",\"after\":\"67bcbced\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:ore:91:-27:149",
+          "outcome": "{\"item\":\"luminal-stone\",\"cell\":[91,-27,149],\"quantity\":1}"
+        }
+      ]
+    },
+    {
+      "label": "Luminal Stone",
+      "cell": [
+        91,
+        -27,
+        150
+      ],
+      "from": [
+        90,
+        -27,
+        150
+      ],
+      "before": 9,
+      "after": 11,
+      "receipts": [
+        {
+          "revision": 10,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-reservation",
+            "expectedRevision": 9,
+            "attemptId": "10",
+            "sourceRevision": "terrain:5",
+            "evidence": "{\"cell\":[91,-27,150],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"67bcbced\",\"after\":\"07b914f7\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:reserve:10",
+          "outcome": "{\"pending\":true,\"cell\":[91,-27,150]}"
+        },
+        {
+          "revision": 11,
+          "request": {
+            "actorId": "ordinary-player",
+            "source": "aetherwilds:ore-settlement",
+            "expectedRevision": 10,
+            "attemptId": "11",
+            "sourceRevision": "world:07b914f7",
+            "evidence": "{\"cell\":[91,-27,150],\"item\":\"luminal-stone\",\"terrain\":5,\"before\":\"67bcbced\",\"after\":\"07b914f7\"}"
+          },
+          "claim": "aw:gateway:v2:38612:95:-28:150:ore:91:-27:150",
+          "outcome": "{\"item\":\"luminal-stone\",\"cell\":[91,-27,150],\"quantity\":1}"
+        }
+      ]
+    }
+  ],
+  "groundedTestStaging": true,
+  "physicalIphone": false,
+  "build": "20261213-alternate-verdant-admission-rc1",
+  "stage": "complete",
+  "claim": "aw:gateway:v2:38612:95:-28:150",
+  "arrival": {
+    "x": 492.5,
+    "feet": 23.001,
+    "z": -437.5
+  },
+  "actor": {
+    "id": "mob-tsk-1",
+    "species": "aw:meadow-glider",
+    "originalHome": [
+      480.5,
+      24,
+      -445.5
+    ],
+    "position": [
+      480.5929450784958,
+      24.016139871979057,
+      -445.49418025519225
+    ],
+    "motion": "fly",
+    "intent": "forage",
+    "state": "active",
+    "health": 7,
+    "grounded": true,
+    "clearance": "clear",
+    "modelVertices": 144
+  },
+  "offline": true,
+  "returned": {
+    "dimension": "main",
+    "x": 95,
+    "y": -27,
+    "z": 148
+  },
+  "scopePreserved": true,
+  "pass": true
+}

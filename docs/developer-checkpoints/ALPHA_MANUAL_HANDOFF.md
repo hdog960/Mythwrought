@@ -874,3 +874,23 @@ NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   ALPHA_WA_ADVENTURE_REPORT=/tmp/original-stock-underworld-installed.json \
   node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-hub
 ```
+
+## Original Forgotten Depths historical journal on v929
+
+Use the exact integrated v929 loopback origin and the replay runner at recovery 1106. Decompress the original five-hatch and Oracle native fixture to a fresh path. The journal adapter restores the captured 28-receipt v921 journal while disconnected, then starts Survival at the prepared original third landing on seed 30248. The check uses the stock controls for the last two hatches, the original Oracle and the Lens. The final disconnected launch verifies the five open hatches, terminal boss, Lens and exact 50-receipt journal. [Exact replay runner](https://github.com/hdog960/Mythwrought/commit/1a94044403adae08d6e5dc2d7346198e01a02a1f) · [Original ground course](evidence/2026-12-13/v921-business-original-five-hatches-and-oracle-fixture.json.gz) · [Installed result](evidence/2026-12-13/v929-business-original-historical-dungeon-complete-installed.json.gz)
+
+```sh
+evidence=docs/developer-checkpoints/evidence/2026-12-13
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  ALPHA_WA_DUNGEON_FIRST_HATCH=/tmp/original-five-hatches-and-oracle.json \
+  ALPHA_WA_E75_ROOM_APPROACH="$evidence/v921-business-e75-room-approach-native.json" \
+  ALPHA_WA_UPPER_GUARD_BASELINE="$evidence/v921-business-e75-original-beast-defeat-progress.json.gz" \
+  ALPHA_WA_ORIGINAL_THIRD_LANDING="$evidence/v921-business-original-third-landing-progress.json.gz" \
+  ALPHA_WA_LANDING_TARGET_RELEASE=20261213-alternate-verdant-admission-rc1 \
+  ALPHA_WA_ADVENTURE_REPORT=/tmp/v929-historical-dungeon-installed.json \
+  ALPHA_WA_ADVENTURE_PROGRESS=/tmp/v929-historical-dungeon-progress.json \
+  node tests/world-ascension-ordinary-adventure-browser.mjs \
+    --continuous-dungeon-walk --defend-original-e75 --defend-original-upper-guards
+```

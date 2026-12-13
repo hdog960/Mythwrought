@@ -1,0 +1,30 @@
+Claimed the original Verdant gateway relic
+Mined Veil Metal [ 97, -21, 147 ]
+Mined Veil Metal [ 98, -21, 147 ]
+Mined Veil Metal [ 99, -22, 147 ]
+Mined Luminal Stone [ 91, -27, 149 ]
+Mined Luminal Stone [ 91, -27, 150 ]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
++   'luminal-stone': 1,
+-   'luminal-stone': 2,
+    'veil-metal': 3,
+    aetherheart: 1
+  }
+
+    at file:///workspace/scratch/mythwrought-v929-exact-integration-qualification/tests/aetherwilds-verdant-gateway-browser.mjs:107:10 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: { aetherheart: 1, 'veil-metal': 3, 'luminal-stone': 1 },
+  expected: { aetherheart: 1, 'veil-metal': 3, 'luminal-stone': 2 },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
