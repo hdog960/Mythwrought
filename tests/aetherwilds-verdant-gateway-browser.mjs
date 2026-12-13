@@ -6,7 +6,10 @@ import {gunzipSync} from 'node:zlib';
 import {gatewayReceiptExtension,isGatewayHealthReceipt} from './helpers/aetherwilds-gateway-receipts.mjs';
 import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR}
+  from '../src/environment-ground.mjs';
+import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {VERDANT_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
@@ -26,6 +29,11 @@ const plan=process.env.AETHERWILDS_GATEWAY_PLAN?JSON.parse(await readFile(proces
   arrival:[348.5,34,-569.5],home:[353.5,32,-583.5],returned:{dimension:'main',x:136,y:-25,z:119},
 };
 const {seed,generator}=plan;
+const verifySurveyedFrontier=process.argv.includes('--verify-surveyed-frontier');
+if(verifySurveyedFrontier){
+  assert.equal(generator,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR);
+  assert.equal(plan.edition,undefined);
+}
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
 const stockExpeditionPath=process.env.AETHERWILDS_STOCK_EXPEDITION;
 assert.equal(Boolean(stockGatewayPath),Boolean(stockExpeditionPath),'Supply the original spawn and expedition routes together');
@@ -124,7 +132,7 @@ try {
   await page.goto(origin+'?'+query,{waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  if(stockExpedition){
+  if(stockExpedition||verifySurveyedFrontier){
     assert.equal(await page.evaluate(async()=>{
       const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
       return (await ensureM5OfflineCache()).supported;
@@ -141,6 +149,7 @@ try {
   const opened=await page.evaluate(()=>window.__mythwroughtTest.fourBiomeProfile());
   report.openedGenerator=opened.generator;
   assert.equal(opened.generator,generator);
+  if(verifySurveyedFrontier)assert.equal(await page.evaluate(()=>navigator.onLine),false);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   await page.evaluate(()=>{
     const status=document.querySelector('#status');
@@ -292,6 +301,32 @@ try {
   if(stockExpedition){
     assert.equal(await terrain(),savedTerrain);
     Object.assign(report.stock,{exactColdMiningTerrain:true,terrain:JSON.parse(savedTerrain),offlineNewWorld:true});
+  }
+  if(verifySurveyedFrontier){
+    report.stage='use original Windcut after returning through the rod';
+    const gate=new FourRegionWorld(seed,fourRegionProfile(seed,generator)).celestialFrontierGate;
+    const point={...windcutVent(gate),lower:gate.launch};
+    await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
+      {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),point);
+    await wait(()=>document.querySelector('#status').textContent.includes('Jump to ascend'));
+    await page.locator('#jump').tap();
+    await wait(feet=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-feet)<.01,point.upper);
+    const ascent=await pose();
+    assert.equal(ascent.creative,false);
+    await page.locator('#jump').tap();
+    await wait(({x,z,lower})=>{
+      const pose=window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround&&!pose.creative&&Math.abs(pose.feet-lower)<.025&&Math.hypot(pose.x-x,pose.z-z)<.4;
+    },point);
+    const landing=await pose();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
+    await page.locator('#miniMapButton').tap();
+    assert.ok(await page.locator('#navLandmarkList option[value="windcut-updraft"]').textContent({timeout:10000}));
+    assert.deepEqual(JSON.parse(await recorded()),returned);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
+    report.surveyedFrontier={point,ascent,landing,offlineNewWorld:true,originalApproachPrepared:true,
+      exactAetherwildsColdReceipts:true};
   }
   assert.deepEqual(report.errors,[]);
   report.returned=returnedState.crossing.player;

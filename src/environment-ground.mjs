@@ -116,13 +116,16 @@ export const WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR='mythwrough
 export const WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR='mythwrought-world-ascension-v94';
 export const WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR='mythwrought-world-ascension-v95';
 export const WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR='mythwrought-world-ascension-v96';
+export const WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR='mythwrought-world-ascension-v121';
 export const WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v98';
 export const WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v104';
 export const WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR='mythwrought-world-ascension-v119';
+export const usesSurveyedAetherwildsPrismAndMire=generator=>generator===WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR||
+  generator===WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR;
 export const usesSurveyedAetherwildsRegionalWildlife=generator=>generator===WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR||
-  generator===WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
+  usesSurveyedAetherwildsPrismAndMire(generator);
 export const usesSurveyedAetherwildsSeedPropagation=generator=>generator===WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR||
   generator===WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR||usesSurveyedAetherwildsRegionalWildlife(generator);
@@ -139,6 +142,7 @@ export const usesSurveyedAetherwildsWildlife=generator=>generator===WORLD_ASCENS
 export const isSurveyedAetherwildsGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR||
   usesSurveyedAetherwildsWildlife(generator);
 export const isSurveyedFrontierGenerator=generator=>generator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR||
+  generator===WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR||
   generator===WORLD_ASCENSION_WINDCUT_HOLLOW_GENERATOR||generator===WORLD_ASCENSION_NEEDLEWALK_GENERATOR||
   generator===WORLD_ASCENSION_NEEDLEWATCH_RELAY_GENERATOR||generator===WORLD_ASCENSION_NEEDLEWALK_VAULT_GENERATOR||
   generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR||

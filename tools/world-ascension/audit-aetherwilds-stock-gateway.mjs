@@ -12,12 +12,19 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { auditGatewayConnectors } from '../../dev-recovery/aetherwilds-gateway-connectors.mjs';
 import { gatewayBlueprint } from '../../src/aetherwilds/gateway.mjs';
 import { observeAetherwildsPedestal } from '../../src/world-ascension/aetherwilds-relic-claim.mjs';
+import { WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR } from '../../src/environment-ground.mjs';
 
-const [output, originalPath] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const sharedSurvey = args.includes('--surveyed-frontier');
+const [output, originalPath] = args.filter(arg => arg !== '--surveyed-frontier');
 assert.ok(output, 'Pass a fresh gateway route output path');
+if (sharedSurvey) assert.equal(originalPath, undefined, 'Use the original surveyed gateway for this replay');
 const original = originalPath ? JSON.parse(await readFile(originalPath, 'utf8')) : null;
 if (original) assert.ok(original.naturalThresholds && original.schema1Reopened);
-const { seed, generator } = original ?? { seed: -757, generator: 'mythwrought-world-ascension-v96' };
+const seed = original?.seed ?? -757;
+const generator = original?.generator ?? (sharedSurvey ? WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR :
+  WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR);
 const previousGenerator = original?.previousGenerator ?? 'mythwrought-world-ascension-v48';
 const exposed = original ? [[original.surface.x, original.surface.feet, original.surface.z]] : [
   [121,2,204], [121,1,203], [120,1,202], [120,0,201], [119,0,200],

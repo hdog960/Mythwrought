@@ -18,6 +18,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
   regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
@@ -343,7 +344,8 @@ function newWorldGeneratorFor(seed){
   if(frontier===null&&alternateVerdant.seed===seed&&!launchOptions.has('aetherwilds-qualification'))
     return alternateVerdant.generator;
   if(frontier===null&&seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&
-     !launchOptions.has('aetherwilds-qualification'))return WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
+     !launchOptions.has('aetherwilds-qualification'))return ordinaryAlphaAdmission.allowSurveyedFrontierFallback?
+    WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR:WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
   if(frontier===null&&reviewedBrassfanCatalog(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
