@@ -10,6 +10,7 @@ export async function openStockSettlementCommerce(host, { label, terms, placemen
     const admitted = await adoptSharedMerchantOffer({ ...host, terms, placementReference });
     if (!admitted.ok || !host.isCurrent()) return null;
     commerce = await openSharedMerchantCommerce(host);
+    if (commerce) await commerce.refresh();
     return commerce;
   }
 
@@ -21,4 +22,21 @@ export async function openStockSettlementCommerce(host, { label, terms, placemen
 
   return Object.freeze({ label, get commerce() { return commerce; }, openCommerce,
     isTradeAvailable: () => host.isCurrent() && (commerce?.isAvailable() ?? Boolean(host.readCounter())) });
+}
+
+/** Route the stock commerce panel to the physically available counter. */
+export function routeStockSettlementVenues(venues) {
+  const available = () => venues.find(venue => venue.isTradeAvailable());
+  let lastVenue;
+  return {
+    get commerce() { return (available() ?? lastVenue ?? venues.find(venue => venue.commerce))?.commerce; },
+    get commerceLabel() { return (lastVenue ?? available())?.label; },
+    isTradeAvailable: () => Boolean(available()),
+    openCommerce: venues.length ? () => {
+      const venue = available();
+      if (!venue) return null;
+      lastVenue = venue;
+      return venue.openCommerce();
+    } : undefined,
+  };
 }

@@ -10,11 +10,14 @@ import { openProductionBoundedSettlementCatalog } from '../../src/civilization/b
 import { inspectOrdinaryDesertVillageHomes } from '../../src/civilization/desert-village-residents.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [directory, evidencePath] = process.argv.slice(2);
-assert.ok(directory && evidencePath, 'Pass an output directory and a new qualification evidence path');
+const [directory, evidencePath, mode] = process.argv.slice(2);
+assert.ok(directory && evidencePath && (mode === undefined || mode === '--include-redwash'),
+  'Pass an output directory and a new qualification evidence path. Use --include-redwash for the commercial source.');
+const includeRedwash = mode === '--include-redwash';
 const root = new URL('../../', import.meta.url);
 const day11 = 'docs/developer-checkpoints/evidence/2026-12-11/';
 const day13 = 'docs/developer-checkpoints/evidence/2026-12-13/';
@@ -103,7 +106,53 @@ for (const candidate of candidates) {
     structural: row.structural, functional: row.functional, visual: { ...row.visual, scope: review.scope },
     installedResidents, placements });
 }
-const decision = Buffer.from(JSON.stringify({ schema: 'mythwrought.production-desert-homes-decision.v1',
+
+if (includeRedwash) {
+  const canonicalId = 'r2:butcher:desert:small:01';
+  const candidate = scoped.admissions.find(row => row.canonicalId === canonicalId);
+  const row = intake.buildings.find(source => source.canonicalId === canonicalId);
+  const capture = await read(day11 + 'v469-v48-desert-village-entrances/' + row.visual.file);
+  assert.equal(sha(capture), row.visual.sha256);
+  assert.equal(candidate.sourceVersion, row.sourceVersion);
+  assert.ok(row.structural.sourceCells && row.functional.nativeDoorPairs && row.functional.stockEntryVerified);
+  const [commerceBytes, suppliesBytes, installedBytes, doorBytes] = await Promise.all([
+    read(day11 + 'v539-redwash-stock-browser.json'), read(day11 + 'v539-redwash-stock-supply-browser.json'),
+    read(day13 + 'ordinary-copperfold-installed-registration.json.gz').then(gunzipSync),
+    read(day13 + 'ordinary-desert-redwash-doorway.json'),
+  ]);
+  const commerce = JSON.parse(commerceBytes), supplies = JSON.parse(suppliesBytes), installed = JSON.parse(installedBytes);
+  const door = JSON.parse(doorBytes);
+  assert.deepEqual([commerce.trade.wallet, commerce.trade.funds, commerce.trade.stock], [960, 1040, 8]);
+  assert.equal(commerce.trade.exactOfflineRecovery, true);
+  assert.equal(commerce.trade.neighborRefused, true);
+  assert.equal(supplies.trade.supply.exactOfflineRecovery, true);
+  assert.equal(JSON.parse(supplies.trade.supply.receipt.outcome).merchantId, canonicalId);
+  for (const trade of commerce.trade.committed) assert.equal(JSON.parse(trade.outcome).merchantId, canonicalId);
+  const placements = mounted.map(({ scope, plotById, homes: _homes, ...stages }) => {
+    const plot = plotById.get(canonicalId);
+    assert.equal(plot.sourceVersion, row.sourceVersion);
+    assert.equal(plot.turns, row.turns);
+    return { scope, origin: plot.origin, turns: plot.turns, ...stages };
+  });
+  const witness = placements.find(item => item.scope.site === door.scope.site);
+  assert.deepEqual(witness.scope, door.scope);
+  assert.ok(door.forward.ok && door.reverse.ok && door.nativeWorldUnchanged);
+  assert.equal(sha(JSON.stringify(door.route)), door.routeSha256);
+  const [x, y, z] = tradePlacementTransform({ extents: { x: 31, z: 28 } }, witness)([10, 2, 7]);
+  assert.deepEqual(door.route.at(-1), [x + .5, y, z + .5]);
+  assert.equal(installed.liveVillage.site.site, witness.scope.site);
+  assert.equal(installed.receipts.placement, witness.placementSha256);
+  assert.equal(installed.receipts.paving, witness.pavingSha256);
+  assert.ok(installed.liveVillage.citizens.includes('citizen:redwash:' + witness.scope.site.slice('civ:surface-v1:'.length) + ':merchant'));
+  candidates.push(candidate);
+  evidence.push({ canonicalId, sourceVersion: row.sourceVersion, name: row.title, orientation: row.turns,
+    structural: row.structural, functional: row.functional, visual: { ...row.visual, scope: review.scope },
+    placements, nativePublicCounter: [x, y, z], nativeDoorway: ref(doorBytes),
+    exactInstalledRegistration: ref(installedBytes), originalBuySell: ref(commerceBytes), originalSupply: ref(suppliesBytes) });
+}
+
+const decision = Buffer.from(JSON.stringify({ schema: includeRedwash ? 'mythwrought.production-desert-village-decision.v1' :
+  'mythwrought.production-desert-homes-decision.v1',
   authority: '2026-12-13 permanent Civilization production acceleration directive',
   builderHead: review.builderHead, builderTree: index.geometry.builderTree, geography: 'desert', settlements: ['village'],
   originalReviews: { intake: ref(intakeBytes), scopedApproval: ref(reviewBytes), installedResidents: ref(residentBytes) },
@@ -112,7 +161,7 @@ const indexBytes = Buffer.from(JSON.stringify(index));
 const admissions = evidence.map(row => {
   const candidate = candidates.find(entry => entry.canonicalId === row.canonicalId);
   return { ...candidate, placement: { ...candidate.placement, orientations: [row.orientation] },
-    settlements: ['village'], residentCapacity: row.residentCapacity, receipts: {
+    settlements: ['village'], ...(row.residentCapacity === undefined ? {} : { residentCapacity: row.residentCapacity }), receipts: {
       structural: ref(intakeBytes, row.canonicalId), functional: ref(decision, row.canonicalId),
       visual: 'sha256:' + row.visual.sha256, placement: ref(cohortBytes, row.canonicalId),
       approval: ref(decision, row.canonicalId),
@@ -133,15 +182,15 @@ const verified = await openProductionBoundedSettlementCatalog('http://localhost/
   },
 });
 assert.equal(geometryReads, 0);
-assert.equal(verified.qualifiedVersions, 4);
+assert.equal(verified.qualifiedVersions, includeRedwash ? 5 : 4);
 assert.equal(verified.catalog.query({}).length, 3030);
-assert.equal(verified.catalog.query({ biome: 'desert', settlement: 'village' }).length, 4);
+assert.equal(verified.catalog.query({ biome: 'desert', settlement: 'village' }).length, verified.qualifiedVersions);
 for (const admission of admissions) {
   const building = await verified.catalog.inspectPlacementSource(admission.canonicalId, admission.sourceVersion);
   assert.ok(building?.blueprint);
-  assert.equal(verified.residentCapacity(building.entry), 2);
+  assert.equal(verified.residentCapacity(building.entry), admission.residentCapacity ?? 0);
 }
-assert.equal(geometryReads, 4);
+assert.equal(geometryReads, verified.qualifiedVersions);
 await mkdir(directory);
 await Promise.all([
   writeFile(resolve(directory, 'catalog.json.gz'), gzipSync(indexBytes), { flag: 'wx' }),

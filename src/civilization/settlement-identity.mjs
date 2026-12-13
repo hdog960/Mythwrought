@@ -16,6 +16,23 @@ const settlementNames = {
 };
 const surfaceId = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/;
 
+function settlementCoordinates(id) {
+  const matches = typeof id === 'string' && surfaceId.exec(id);
+  if (!matches) return null;
+  const [seed, regionX, regionZ] = matches.slice(1).map(Number);
+  return seed === (seed | 0) && Math.max(Math.abs(regionX), Math.abs(regionZ)) <= 1_000_000 &&
+    id === 'civ:surface-v1:' + [seed, regionX, regionZ].join(':') ? [seed, regionX, regionZ] : null;
+}
+
+/** Map records already live within a world seed. Encode the region in its landmark identifier grammar. */
+export function settlementLandmarkId(site, service = '') {
+  const coordinates = settlementCoordinates(site);
+  if (!coordinates || typeof service !== 'string' || !/^[a-z0-9-]{0,28}$/.test(service)) return null;
+  const [, x, z] = coordinates;
+  const marker = 'civ_' + x.toString(36) + '_' + z.toString(36);
+  return service ? marker + '_' + service : marker;
+}
+
 function namePart(id, purpose, parts) {
   return parts[(worldSeedFromText(id + ':name-v1:' + purpose) >>> 0) % parts.length];
 }
@@ -23,12 +40,10 @@ function namePart(id, purpose, parts) {
 /** Derive a display identity from the source site without creating another saved owner. */
 export function describeProceduralSettlement(site, survey) {
   const { id, biome, classification } = site ?? {};
-  const parts = typeof id === 'string' && surfaceId.exec(id);
+  const parts = settlementCoordinates(id);
   if (!parts || !Object.hasOwn(regionalNames, biome) || !Object.hasOwn(settlementNames, classification)) return null;
-  const [seed, regionX, regionZ] = parts.slice(1).map(Number);
-  if (seed !== (seed | 0) || Math.max(Math.abs(regionX), Math.abs(regionZ)) > 1_000_000 ||
-      id !== 'civ:surface-v1:' + [seed, regionX, regionZ].join(':') ||
-      settlementClassAtRegion(seed, regionX, regionZ) !== classification) return null;
+  const [seed, regionX, regionZ] = parts;
+  if (settlementClassAtRegion(seed, regionX, regionZ) !== classification) return null;
 
   const names = regionalNames[biome];
   const prefix = namePart(id, 'region', names);

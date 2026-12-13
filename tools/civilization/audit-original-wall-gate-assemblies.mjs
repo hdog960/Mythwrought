@@ -1,18 +1,23 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
-import { deriveOriginalWallGateAssemblies } from '../../src/civilization/original-wall-gate-assemblies.mjs';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { deriveOriginalWallGateContract } from '../../src/civilization/original-wall-gate-assemblies.mjs';
+import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
-const [builder, output] = process.argv.slice(2);
-assert.ok(builder && output, 'Pass the pinned Builder checkout and a new report path');
+const [builder, output, mode] = process.argv.slice(2);
+assert.ok(builder && output && (mode === undefined || mode === '--small-controls'),
+  'Pass the pinned Builder checkout and a new report path. Use --small-controls for one original wall per biome.');
 const { inherited, sources, git, builderHead, builderTree } = await openPinnedBuilderSources(builder);
-const entries = inherited.query({ category: 'city-wall' });
-assert.equal(entries.length, 45);
+const small = mode === '--small-controls';
+const originals = inherited.query({ category: 'city-wall' });
+const entries = small ? originals.filter(entry => entry.canonicalId.endsWith(':small:1')) : originals;
+assert.equal(entries.length, small ? 5 : 45);
 const digest = value => createHash('sha256').update(value).digest('hex');
 const results = [];
 for (const { canonicalId, sourceVersion } of entries) {
@@ -23,18 +28,18 @@ for (const { canonicalId, sourceVersion } of entries) {
   const before = digest(JSON.stringify(blueprint));
   assert.equal(before, sourceVersion);
   if (blueprint.gateAssemblies) {
-    assert.equal(deriveOriginalWallGateAssemblies(blueprint), null);
+    assert.equal(deriveOriginalWallGateContract(blueprint), null);
     results.push({ canonicalId, sourceVersion, state: 'existing-authored-assembly', assemblies: blueprint.gateAssemblies.length });
     continue;
   }
-  const assemblies = deriveOriginalWallGateAssemblies(blueprint);
-  if (!assemblies) {
+  const contract = deriveOriginalWallGateContract(blueprint);
+  if (!contract) {
     results.push({ canonicalId, sourceVersion, state: 'unsupported-original-clearance-or-backing' });
     continue;
   }
   assert.equal(digest(JSON.stringify(blueprint)), before);
-  const checks = [0, 1, 2, 3].map(turns => verifyRotatedPassage(blueprint, assemblies, turns));
-  results.push({ canonicalId, sourceVersion, state: 'native-gate-geometry', assemblies, checks });
+  const checks = [0, 1, 2, 3].map(turns => verifyRotatedPassage(blueprint, contract, turns));
+  results.push({ canonicalId, sourceVersion, state: 'native-gate-geometry', ...contract, checks });
   console.error(canonicalId + ' authenticated in four native rotations');
 }
 const native = results.filter(row => row.state === 'native-gate-geometry');
@@ -43,7 +48,7 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, originals: re
 console.log(JSON.stringify({ originals: results.length, matched: native.length,
   receivingAssemblies: native.length * 2, authored: results.filter(row => row.state === 'existing-authored-assembly').length }));
 
-function verifyRotatedPassage(blueprint, assemblies, turns) {
+function verifyRotatedPassage(blueprint, { assemblies, supports, surfaceFeet }, turns) {
   const origin = [0, 10, 0];
   const { width, depth } = blueprint.envelope;
   const { x, y } = blueprint.openings.find(opening => opening.id === 'outer-gate');
@@ -51,21 +56,48 @@ function verifyRotatedPassage(blueprint, assemblies, turns) {
   const at = ([px, py, pz]) => point([px + .5, py, pz + .5], 0).map(Math.floor);
   const freshPad = () => {
     const world = new VoxelWorld(179);
-    world.legacyBlockAt = (_x, py, _z) => py < origin[1] + y ? BLOCK.STONE : BLOCK.AIR;
+    world.legacyBlockAt = (_x, py, _z) => py < origin[1] + 1 ? BLOCK.STONE : BLOCK.AIR;
     return world;
   };
+  const bytes = new Map();
+  const storage = { getItem: key => bytes.get(key) ?? null,
+    setItem: (key, value) => bytes.set(key, String(value)), removeItem: key => bytes.delete(key) };
   const world = new Pack2LiveWorld(freshPad());
+  const options = { allowCompactPack1: true };
+  const { manual14 } = mountSettlementConstruction(world, storage, options);
+  const approach = [-1, 6].flatMap(z => supports.filter(({ at }) => at[2] === 0)
+    .map(({ at: [x, y], asset }) => ({ at: [x, y, z], asset })));
+  const manual = [];
+  for (const support of [...supports, ...approach]) {
+    const cell = at(support.at), { asset } = support;
+    if (asset === 'builtin:stone' || asset === 'builtin:wood') assert.ok(world.set(...cell, asset === 'builtin:stone' ? BLOCK.STONE : BLOCK.WOOD));
+    else {
+      const shape = resolveManualFivePackAsset(asset, { orientation: asset === 'pack2:013' ? 0 : turns });
+      if (shape.sourcePack === 2) assert.ok(world.placePack2(...cell, shape.numericId, { rotation: shape.orientation }));
+      else manual.push({ at: cell, asset, numericId: shape.numericId, orientation: shape.orientation, variant: shape.variant });
+    }
+  }
+  if (manual.length) {
+    const placed = manual14.placeMany(manual);
+    assert.ok(placed.ok, JSON.stringify({ id: blueprint.id, turns, ...placed }));
+  }
   const doorId = 67;
   for (const assembly of assemblies) for (const local of assembly.cells) {
     assert.ok(world.placePack2(...at(local), doorId, { rotation: (assembly.orientation + turns) % 4, open: true }));
   }
   const opened = world.pack2Snapshot();
-  const moving = new Pack2LiveWorld(freshPad(), opened.cells);
+  const coldBase = () => {
+    const base = freshPad();
+    for (const [x, y, z, id] of world.save().edits) assert.ok(base.set(x, y, z, id));
+    return base;
+  };
+  const moving = new Pack2LiveWorld(coldBase(), opened.cells);
+  mountSettlementConstruction(moving, storage, options);
   assert.deepEqual(moving.pack2Snapshot(), opened);
   const crossings = [];
   for (let lane = 0; lane < 3; lane++) {
     const route = [[.64, -.5], [.64, .5], [.58, 1.5], [.51, 2.5], [.44, 3.5], [.36, 4.5], [.36, 5.5], [.36, 6.5]]
-      .map(([dx, z]) => point([x + lane + dx, y, z], 0))
+      .map(([dx, z]) => point([x + lane + dx, surfaceFeet, z], 0))
       .map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
     const forward = traverseRetainedDescent(moving, route), reverse = traverseRetainedDescent(moving, route.toReversed());
     assert.ok(forward.ok && reverse.ok, JSON.stringify({ id: blueprint.id, turns, lane, forward, reverse }));
@@ -75,10 +107,12 @@ function verifyRotatedPassage(blueprint, assemblies, turns) {
     assert.ok(moving.updatePack2State(...at(local), { rotation: (assembly.orientation + turns) % 4, open: false }));
   }
   const closed = moving.pack2Snapshot();
-  const cold = new Pack2LiveWorld(freshPad(), closed.cells);
+  const cold = new Pack2LiveWorld(coldBase(), closed.cells);
+  mountSettlementConstruction(cold, storage, options);
   assert.deepEqual(cold.pack2Snapshot(), closed);
-  for (const assembly of assemblies) for (const [px, py, pz] of assembly.cells.filter(cell => cell[1] === y)) {
-    assert.ok(collides(cold, ...point([px + .5, py, pz + .5], 0)));
+  for (const assembly of assemblies) for (const [px, , pz] of assembly.cells.filter(cell => cell[1] === y)) {
+    assert.ok(collides(cold, ...point([px + .5, surfaceFeet, pz + .5], 0)));
   }
-  return { turns, crossings, openPanels: opened.cells.length, coldClosedPanels: closed.cells.length };
+  return { turns, crossings, openPanels: opened.cells.filter(cell => cell[3] === doorId).length,
+    coldClosedPanels: closed.cells.filter(cell => cell[3] === doorId).length };
 }

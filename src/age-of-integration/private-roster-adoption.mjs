@@ -1,13 +1,14 @@
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
 import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
-import { isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement } from '../age-of-discovery/commerce-settlement.mjs';
+import { isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement,
+  saltwindDeliveryLots, saltwindGrainStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
 import { createCanonicalRosterOwner } from './canonical-roster-owner.mjs';
 import { gameplayTransition, openGameplayTransactions } from './gameplay-transactions.mjs';
 import { applyPrivateCommerceInventory, craftPrivateHandcraft, privateCivilizationActor as actorId, privateHandcraftOutcome, privateHandcraftRecipe, privateInventoryItems,
-  readPrivateCommerceReservation, readPrivateInventory, replacePrivateInventory, replayPrivateCommerceInventory,
+  privateCommerceInventoryCapacity, readPrivateCommerceReservation, readPrivateInventory, replacePrivateInventory, replayPrivateCommerceInventory,
   replayPrivateCommercePending, validPrivateInventory, verifyStarterAward } from './private-inventory-ports.mjs';
 import { retireOriginalMobWriter } from './original-mob-writer-retirement.mjs';
 import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/live-game.mjs';
@@ -44,12 +45,15 @@ function validSharedMerchantOffer(binding) {
   if (!binding || typeof binding.placementReference !== 'string' || !binding.terms) return false;
   const { terms } = binding;
   const { stockCapacity, stock, items, itemId, playerFunds, merchantFunds, productionFunding } = terms;
-  const slots = readPrivateInventory('{}', actorId).capacity;
-  if (!Object.hasOwn(slots, itemId) || ![stockCapacity, stock, items, playerFunds, merchantFunds].every(natural) ||
-      stockCapacity < 1 || stockCapacity > 999 || stock > stockCapacity || items > slots[itemId] ||
+  const itemCapacity = privateCommerceInventoryCapacity(readPrivateInventory('{}', actorId), itemId);
+  if (itemCapacity === undefined || ![stockCapacity, stock, items, playerFunds, merchantFunds].every(natural) ||
+      stockCapacity < 1 || stockCapacity > 999 || stock > stockCapacity || items > itemCapacity ||
       !/^[a-f0-9]{64}$/.test(terms.placementVersion ?? '') ||
       !['currencyRef', 'catalogRevision', 'valuationRevision', 'stockPolicyRevision'].every(key => validPolicyRef(terms[key])))
     return false;
+  if (terms.stockPolicyRevision === saltwindGrainStockPolicy &&
+      (terms.merchantId !== 'r1:farm-barn:desert:medium:001' || itemId !== 'artifice:material:threshed-grain' ||
+       stock !== 0 || stockCapacity !== saltwindDeliveryLots)) return false;
   if (productionFunding !== undefined && (!productionFunding || !natural(productionFunding.treasury) ||
       !natural(productionFunding.units) || productionFunding.units < 1 || productionFunding.units > productionFunding.treasury ||
       !['recipeId', 'revision', 'fundRef'].every(key => validPolicyRef(productionFunding[key])))) return false;
@@ -115,7 +119,8 @@ function validMerchantBalance(account, terms) {
       (treasury !== undefined && (!terms.productionFunding ||
         !natural(treasury) || treasury > terms.productionFunding.treasury)) ||
       (lastSupplyCycle !== undefined && (!isWorkdayStockPolicy(terms.stockPolicyRevision) ||
-        !natural(lastSupplyCycle) || lastSupplyCycle === 0))) return false;
+        !natural(lastSupplyCycle) || lastSupplyCycle === 0 ||
+        terms.stockPolicyRevision === saltwindGrainStockPolicy && lastSupplyCycle > saltwindDeliveryLots))) return false;
   return [account.wallet, account.funds, account.stock, account.revision].every(natural) &&
     account.stock <= terms.stockCapacity;
 }
@@ -155,7 +160,8 @@ function planSharedMerchantRestock({ terms, account, pending, request, primary =
       !natural(sourceRevision) || request.sourceRevision !== String(sourceRevision) ||
       request.actorId !== actorId || request.source !== sharedRestockSource || request.attemptId !== claim ||
       !natural(account.revision + 1)) return null;
-  const quantity = merchantRestockQuantity(terms, account.stock);
+  if (terms.stockPolicyRevision === saltwindGrainStockPolicy && cycle > saltwindDeliveryLots) return null;
+  const quantity = merchantRestockQuantity(terms, account.stock, account.lastSupplyCycle ?? 0, cycle);
   if (quantity <= 0) return null;
   return { claim, account: { ...account, stock: account.stock + quantity,
     revision: account.revision + 1, lastSupplyCycle: cycle },
@@ -215,7 +221,7 @@ function sharedCommerceFrame(scope, terms, account, inventory, request, accessib
     catalogRevision: terms.catalogRevision, valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision,
     mode: 'survival', active: true, authorized: accessible, inReach: accessible, aggregateRevision: request.expectedRevision,
     stockCapacity: terms.stockCapacity, balance: account.wallet, merchantFunds: account.funds,
-    inventoryQuantity: inventory.stock[terms.itemId] ?? 0, inventoryCapacity: inventory.capacity[terms.itemId],
+    inventoryQuantity: inventory.stock[terms.itemId] ?? 0, inventoryCapacity: privateCommerceInventoryCapacity(inventory, terms.itemId),
     quoteInput: merchantQuoteInput(terms, account, side, quantity) };
 }
 
@@ -457,7 +463,7 @@ export async function openSharedMerchantCommerce({ indexedDB, scope, seed, merch
     isAvailable,
     craftRecipe: privateHandcraftRecipe(terms.productionFunding?.recipeId),
     currencyLabel: label,
-    readInventory: () => saved.ok && isCurrent() ? saved.inventory : undefined,
+    readInventory: () => saved.ok && isCurrent() ? saved.inventory ?? readPrivateInventory('{}', actorId) : undefined,
     /** The player's canonical shared purse, from the same aggregate that settles trades and payouts. */
     readWallet: () => saved.ok && isCurrent() ? (saved.merchantAccount ?? initialMerchantAccount(terms)).wallet : undefined,
     async refresh() {

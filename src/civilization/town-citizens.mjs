@@ -13,6 +13,7 @@ import { reviewedAuthoredReceiptPins } from './reviewed-authored-source.mjs';
 import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
+import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 
 const westernDesertTownSite = 'civ:surface-v1:-1247:-4:4';
 
@@ -104,23 +105,15 @@ async function openGeneratedTownServices(ports, world, generator) {
         readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
   if (!currentPorts.isCurrent()) return null;
   const venues = [housing?.commerce, redwash].filter(Boolean);
-  const availableVenue = () => venues.find(venue => venue.isTradeAvailable());
-  let lastVenue;
+  const trade = routeStockSettlementVenues(venues);
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
     readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
     readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
     easternTownGuard: easternTown ? housing?.citizens.find(citizen => citizen.watchHostiles) : undefined,
     readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
-    get commerce() { return (availableVenue() ?? lastVenue ?? venues.find(venue => venue.commerce))?.commerce; },
-    get commerceLabel() { return (lastVenue ?? availableVenue())?.label; },
-    isTradeAvailable: () => Boolean(availableVenue()),
-    openCommerce: venues.length ? () => {
-      const venue = availableVenue();
-      if (!venue) return null;
-      lastVenue = venue;
-      return venue.openCommerce();
-    } : undefined };
+    get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
+    isTradeAvailable: trade.isTradeAvailable, openCommerce: trade.openCommerce };
 }
 
 const proceduralSnowSites = new Map([[27193, 'civ:surface-v1:27193:-8:-5'], [38612, 'civ:surface-v1:38612:-4:2']]);

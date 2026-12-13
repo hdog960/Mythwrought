@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createObservationCatalog,sampleNearbyObservations,SAMPLE_LIMIT} from '../src/navigation00/navigation-observation-catalog.mjs';
 import {worldStorageKeySeed} from '../src/manual-biomes/profile-storage.mjs';
+import {settlementLandmarkId} from '../src/civilization/settlement-identity.mjs';
 import {classifyHeightObservation,inspectUpperCover,createPhysicalNavigationReader,observePhysicalNavigationSurface,flightDiscoveryRadius} from '../src/navigation00/navigation-height-observation.mjs';
 const discovery=()=>({seen:new Set(Array.from({length:49},(_,i)=>(i%7-3)+','+(Math.floor(i/7)-3))),has(x,z){return this.seen.has(Math.floor(x/4)+','+Math.floor(z/4));}});
 const store=()=>{const m=new Map();return {getItem:k=>m.get(k)??null,setItem:(k,v)=>m.set(k,v)};};
@@ -13,6 +14,18 @@ test('witnessed terrain and landmarks persist per seed without changing fog',()=
  assert.ok(c.observeLandmark({id:'cave-0-0',kind:'cave',x:1,y:-4,z:1},{witnessed:true}));
  assert.ok(c.flush());const reopened=open(4);assert.equal(reopened.ink(0,0),'#abcdef');assert.equal(reopened.height(0,0),5);assert.equal(reopened.visible()[0].y,-4);assert.equal(open(5).visible().length,0);
  assert.deepEqual([...d.seen],before);
+});
+test('ordinary sites and their services reopen as distinct stock map landmarks',()=>{
+ const seed=1467945716,storage=store(),d=discovery(),site='civ:surface-v1:1467945716:-1:-1';
+ const open=()=>createObservationCatalog({seed,storage,discovery:d}),catalog=open();
+ const village={id:settlementLandmarkId(site),kind:'institution',label:'Copperfold',x:1,y:10,z:1};
+ const baths={...village,id:settlementLandmarkId(site,'saffron-court-bathhouse'),label:'Saffron Court Bathhouse'};
+ assert.notEqual(village.id,settlementLandmarkId('civ:surface-v1:1467945716:-1:1'));
+ assert.equal(settlementLandmarkId('civ:surface-v1:1467945716:-01:-1'),null);
+ assert.ok(catalog.observeLandmark(village,{witnessed:true}));
+ assert.ok(catalog.observeLandmark(baths,{witnessed:true}));
+ assert.ok(catalog.flush());
+ assert.deepEqual(open().visible(),[village,baths]);
 });
 test('sampling is resident-only and bounded; paint is source free',()=>{
  const d=discovery(),c=createObservationCatalog({seed:4,discovery:d});let reads=0;

@@ -73,8 +73,9 @@ const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKit
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
 const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierWallrunnerPadScale,...atmosphereItems.values()];
+const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
-  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts]);
+  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
   ...[...botanicalItems,privateWeatherSealant,privateSurveyMarkerPlates,...gatheredItems,...instrumentParts].map(item=>item.id)]);
@@ -89,6 +90,7 @@ const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
 outputLimits.set(frontierKiteQuill.id,frontierKiteQuill.stackMax);
+outputLimits.set(threshedGrain.id, threshedGrain.stackMax);
 for (const { id, stackMax } of [...botanicalItems,...gatheredItems]) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
@@ -124,16 +126,23 @@ export function replacePrivateInventory(raw, actor, inventory) {
   return validPrivateInventory(inventory) ? JSON.stringify({ ...state, inventory }) : null;
 }
 
+export function privateCommerceInventoryCapacity(inventory, itemId) {
+  return Object.hasOwn(inventory.capacity, itemId) ? inventory.capacity[itemId] :
+    itemId === threshedGrain.id ? threshedGrain.stackMax : undefined;
+}
+
 export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta }) {
   if (!inventory || (inventory !== emptyStarterInventory && !validPrivateInventory(inventory)) ||
-      !Object.hasOwn(inventory.capacity, itemId) || !Number.isSafeInteger(playerItemDelta) || playerItemDelta === 0) return null;
+      !Number.isSafeInteger(playerItemDelta) || playerItemDelta === 0) return null;
+  const limit = privateCommerceInventoryCapacity(inventory, itemId);
   const quantity = (inventory.stock[itemId] ?? 0) + playerItemDelta;
-  if (!Number.isSafeInteger(quantity) || quantity < 0 || quantity > inventory.capacity[itemId] ||
+  if (limit === undefined || !Number.isSafeInteger(quantity) || quantity < 0 || quantity > limit ||
       inventory.revision >= Number.MAX_SAFE_INTEGER) return null;
   const stock = { ...inventory.stock };
   if (quantity === 0) delete stock[itemId];
   else stock[itemId] = quantity;
-  return { ...inventory, stock, revision: inventory.revision + 1 };
+  const capacity = Object.hasOwn(inventory.capacity, itemId) ? inventory.capacity : { ...inventory.capacity, [itemId]: limit };
+  return { ...inventory, stock, capacity, revision: inventory.revision + 1 };
 }
 export { applyPrivateInventoryDelta as applyPrivateCommerceInventory };
 

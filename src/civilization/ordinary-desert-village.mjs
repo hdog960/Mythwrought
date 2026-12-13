@@ -1,7 +1,10 @@
+import { saltwindDeliveryLots, saltwindGrainStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
+import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { openOrdinaryDesertVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
-import { inspectCombinedVillagePlacement } from './service-placement.mjs';
+import { openRedwashStockCommerce, redwashTerms } from './redwash-stock-commerce.mjs';
+import { combinedVillagePlacementScope, inspectCombinedVillagePlacement } from './service-placement.mjs';
+import { openStockSettlementCommerce, routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
 
 /** Attach one actual generated village to the existing actor and trade owners. */
@@ -25,9 +28,26 @@ export async function openOrdinaryDesertVillage(ports, scope) {
     indexedDB: ports.indexedDB, isCurrent, readSupplyCycle: services.readSupplyCycle,
     readCounter: () => ports.canTrade?.() === true ? services.readStaffedCounter(ports.readCitizen) : null,
   }, receipts) : null;
+  const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
+  const grain = barn ? await openStockSettlementCommerce({ indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
+    scope: combinedVillagePlacementScope(scope), seed: scope.seed, isCurrent,
+    readCounter: () => ports.canTrade?.() === true ? barn.observe() : null,
+    readSupplyCycle: () => Math.min(barn.citizen.readCompletedCycles() ?? 0, saltwindDeliveryLots),
+  }, { label: 'Saltwind Threshing Store', placementReference: placement.request.evidence, terms: {
+    ...redwashTerms, itemId: 'artifice:material:threshed-grain', catalogRevision: 'civ:saltwind:wares-v1',
+    valuationRevision: 'adventure:ad5:saltwind-v1', stockPolicyRevision: saltwindGrainStockPolicy,
+    stockCapacity: saltwindDeliveryLots, stock: 0, merchantId: barn.canonicalId, placementVersion: barn.sourceVersion,
+  } }) : null;
   if (!isCurrent()) return null;
+  const trade = routeStockSettlementVenues([redwash, grain].filter(Boolean));
+  function observe() {
+    for (const workplace of workplaces) {
+      const visit = workplace.observe?.();
+      if (visit) return visit;
+    }
+    return services?.observe() ?? null;
+  }
   return Object.freeze({ citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
-    get commerce() { return redwash?.commerce; }, commerceLabel: redwash?.label,
-    openCommerce: redwash?.openCommerce, isTradeAvailable: () => redwash?.isTradeAvailable() ?? false,
-    observe: () => services?.observe() ?? workplaces.find(site => site.observe)?.observe() ?? null, isCurrent });
+    get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
+    openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable, observe, isCurrent });
 }

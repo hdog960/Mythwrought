@@ -83,7 +83,7 @@ function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualR
     const orientation = (shape.orientation + plan.turns) % 4;
     const position = at(cell.at);
     if (shape.sourcePack === 2) {
-      const rotation = cell.asset === 'pack2:022' ? 0 : orientation;
+      const rotation = cell.asset === 'pack2:013' || cell.asset === 'pack2:022' ? 0 : orientation;
       requirePlacement(world.placePack2(...position, shape.numericId, { rotation }), 'House Pack 2 placement was refused');
     } else if (shape.sourcePack === 3) {
       roofRows.push({ at: position, asset: cell.asset, orientation });

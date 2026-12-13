@@ -5,7 +5,7 @@ import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
 import { originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
-import { deriveOriginalWallGateAssemblies } from './original-wall-gate-assemblies.mjs';
+import { deriveOriginalWallGateContract } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -42,7 +42,7 @@ function originalWallPlot(blueprint, plan) {
       entrance.road !== true || !anchor.at.every((value, axis) => value === entrance.at[axis]);
   })) throw Error('Original wall entrances differ from the plan');
 
-  const assemblies = blueprint.gateAssemblies ?? deriveOriginalWallGateAssemblies(blueprint);
+  const assemblies = blueprint.gateAssemblies ?? deriveOriginalWallGateContract(blueprint)?.assemblies;
   if (!Array.isArray(assemblies) || assemblies.length !== blueprint.openings.length)
     throw new SettlementLayoutRefusal('Original wall requires a complete gate assembly for each opening');
   const usedPanels = new Set();

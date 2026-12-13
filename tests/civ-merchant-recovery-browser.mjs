@@ -19,14 +19,16 @@ const sharedPanel = process.argv[3] === '--shared-panel';
 const sharedSettlement = process.argv[3] === '--shared-settlement';
 const sharedFunding = process.argv[3] === '--shared-funding';
 const sharedTownMerchants = process.argv[3] === '--shared-town-merchants';
+const saltwindGrain = process.argv[3] === '--saltwind-grain';
 let sharedOffer;
 if (fixture) {
   const bytes = await readFile(fixture);
   const { placement } = JSON.parse(fixture.endsWith('.gz') ? gunzipSync(bytes) : bytes);
   const placementScope = villagePlacementStageScope(placement);
   const { stage } = openVillagePlacementStage(placement, placementScope);
-  const original = stage.plots.find(plot => plot.canonicalId === 'r1:tavern:desert:medium:001');
-  assert.ok(original, 'The exact recorded Saffroncup placement must be present');
+  const original = stage.plots.find(plot => plot.canonicalId ===
+    (saltwindGrain ? 'r1:farm-barn:desert:medium:001' : 'r1:tavern:desert:medium:001'));
+  assert.ok(original, 'The exact recorded merchant placement must be present');
   const reference = villagePlacementReceiptReference(placementScope, createHash('sha256').update(placement).digest('hex'), 'placement');
   sharedOffer = { placementScope, scope: combinedVillagePlacementScope(placementScope), original,
     redwash: stage.plots.find(plot => plot.canonicalId === 'r2:butcher:desert:small:01'),
@@ -60,6 +62,87 @@ try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH });
   const context = await browser.newContext();
   const url = 'http://127.0.0.1:' + server.address().port;
+  async function rehearseSaltwind(write) {
+    const page = await context.newPage();
+    await page.goto(url);
+    try {
+      return await page.evaluate(async ({ write, fixture }) => {
+        const require = (condition, message) => { if (!condition) throw Error(message); };
+        const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+        const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
+        const { adoptSharedMerchantOffer, openSharedMerchantCommerce, readPrivateCreatureRoster, validPrivateCivilizationState } =
+          await import('/age-of-integration/private-roster-adoption.mjs');
+        const { saltwindDeliveryLots, saltwindGrainStockPolicy } = await import('/age-of-discovery/commerce-settlement.mjs');
+        const { redwashTerms } = await import('/civilization/redwash-stock-commerce.mjs');
+        const { scope, placementScope, reference, outcome, original, redwash } = fixture;
+        const itemId = 'artifice:material:threshed-grain', seed = placementScope.seed, actorId = 'civ-builder';
+        const isCurrent = () => true;
+        const common = { indexedDB, scope, seed, isCurrent, placementReference: reference };
+        const open = plan => openGameplayTransactions({ indexedDB, scope, canInitialize: () => write,
+          readContext: () => ({ ...scope, actorId, mode: 'survival', active: true, writable: true }),
+          initialState: '{}', validateState: raw => raw === '{}' || validPrivateCivilizationState(raw), plan });
+        let cycle = 0;
+        const venue = (plot, terms) => ({ ...common, merchantId: plot.canonicalId,
+          terms: { ...terms, merchantId: plot.canonicalId, placementVersion: plot.sourceVersion },
+          readCounter: () => ({ canonicalId: plot.canonicalId, sourceVersion: plot.sourceVersion, sourceRevision: 1 }),
+          readSupplyCycle: () => cycle });
+        const butcher = venue(redwash, redwashTerms);
+        const barn = venue(original, { ...redwashTerms, itemId, catalogRevision: 'civ:saltwind:wares-v1',
+          valuationRevision: 'adventure:ad5:saltwind-v1', stockPolicyRevision: saltwindGrainStockPolicy,
+          stockCapacity: saltwindDeliveryLots, stock: 0 });
+        async function read() {
+          const owner = await open(() => null);
+          try {
+            const snapshot = await owner.snapshot();
+            require(snapshot.ok, 'The settlement ledger is unavailable');
+            return JSON.parse(snapshot.raw);
+          } finally { owner.close(); }
+        }
+        if (write) {
+          const owner = await open(request => request.evidence === reference ? { claim: placementScope.site,
+            state: JSON.stringify({ settlement: placementScope.site }), outcome } : null);
+          try {
+            require((await owner.initialize()).ok, 'The original settlement aggregate could not initialize');
+            require((await owner.commit({ actorId, source: 'civ:placement', sourceRevision: '0',
+              attemptId: placementScope.site, expectedRevision: 0, evidence: reference })).ok, 'Original placement refused');
+          } finally { owner.close(); }
+          require((await adoptSharedMerchantOffer(butcher)).ok, 'Original Redwash offer refused');
+          require((await adoptSharedMerchantOffer(barn)).ok, 'Original Saltwind offer refused');
+          const commerce = await openSharedMerchantCommerce(barn);
+          require(commerce, 'The farm commerce owner is unavailable');
+          const untouched = await read();
+          require(await commerce.refresh() && !commerce.readOffers().rows.length && same(await read(), untouched),
+            'Unprocessed cargo was offered for sale');
+          require(!Object.hasOwn(commerce.readInventory().capacity, itemId), 'Opening the barn changed earlier inventory capacity');
+          cycle = 1;
+          require(await commerce.refresh(), 'The first completed workday was refused');
+          const first = await read();
+          require(JSON.parse(first.receipts.at(-1).outcome).quantity === 1, 'The first cycle produced an incorrect number of lots');
+          await commerce.refresh();
+          require(same(await read(), first), 'The workday was credited twice');
+          const quote = await commerce.requestQuote('buy');
+          require(quote.ok && quote.totalUnits === 120 && (await commerce.submitTrade({ quoteId: quote.quoteId, offerId: 'buy' })).committed,
+            'The barn sale did not use the existing quote and inventory owner');
+          require(commerce.readWallet() === 880 && commerce.readInventory().stock[itemId] === 1, 'The canonical purse or grain inventory differs');
+          cycle = saltwindDeliveryLots;
+          await commerce.refresh();
+          const delivered = await read();
+          require(JSON.parse(delivered.receipts.at(-1).outcome).quantity === saltwindDeliveryLots - 1, 'The remaining delivery was not recovered');
+          cycle++;
+          await commerce.refresh();
+          require(same(await read(), delivered), 'The finished delivery yielded extra grain');
+        }
+        const [first, second] = await Promise.all([readPrivateCreatureRoster(butcher), readPrivateCreatureRoster(barn)]);
+        require(first.ok && second.ok, 'Cold stock owner verification refused');
+        require(first.merchantAccount?.wallet === 880 && second.merchantAccount?.wallet === 880 && same(first.inventory, second.inventory),
+          'The counters did not recover one shared purse and inventory');
+        require(first.merchantAccount.stock === redwashTerms.stock && second.merchantAccount.stock === saltwindDeliveryLots - 1 &&
+          second.merchantAccount.lastSupplyCycle === saltwindDeliveryLots, 'Cold stock and workday accounting differ');
+        return { wallet: second.merchantAccount.wallet, grain: second.inventory.stock[itemId], redwash: first.merchantAccount,
+          saltwind: second.merchantAccount, ledger: await read() };
+      }, { write, fixture: sharedOffer });
+    } finally { await page.close(); }
+  }
   async function rehearseTownMerchants(testContext, write, reverseOrder) {
     const page = await testContext.newPage();
     await page.goto(url);
@@ -496,7 +579,13 @@ try {
     } finally { await page.close(); }
   }
 
-  if (sharedTownMerchants) {
+  if (saltwindGrain) {
+    const initial = await rehearseSaltwind(true);
+    const cold = await rehearseSaltwind(false);
+    assert.deepEqual(cold, initial);
+    console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
+      isolatedCompletedWorkdays: true, canonicalTrade: true, exactColdState: true, ...cold }, null, 2));
+  } else if (sharedTownMerchants) {
     const orders = [];
     for (const reverseOrder of [false, true]) {
       const testContext = reverseOrder ? await browser.newContext() : context;
