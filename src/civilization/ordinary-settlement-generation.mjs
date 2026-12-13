@@ -1,0 +1,46 @@
+import { prepareProceduralSettlementRegion } from './combined-settlement-region.mjs';
+import { withReviewedSettlementStartup } from './placement-owner.mjs';
+import { villagePlacementStageScope } from './placement-stage.mjs';
+import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementRegionAt } from './site-discovery.mjs';
+
+/** Region admission starts with a resident, grounded Survival player. */
+export function observeOrdinarySettlementRegion(world, pose, isResident) {
+  if (!world || pose?.onGround !== true || pose.creative !== false || typeof isResident !== 'function') return null;
+  const { x, feet, z } = pose;
+  if (![x, feet, z].every(Number.isFinite) || !isResident(x, feet, z)) return null;
+  const region = settlementRegionAt(x, z);
+  if (!region) return null;
+  const bearing = readSettlementBearingColumn(world, Math.floor(x), Math.floor(z));
+  if (!bearing || bearing.water || Math.abs(feet - bearing.topY - 1) >= .04) return null;
+  return region;
+}
+
+/** Draft on the active terrain. A later exclusive owner commits the original pair. */
+export function prepareExploredSettlement({
+  getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
+  storage, indexedDB, locks, verifyWriteAuthority, acceptsSite, verifyServices,
+}, scheduling) {
+  const world = getWorld();
+  const site = world && discoverProceduralSettlementSite(world, regionX, regionZ);
+  if (!site || !acceptsSite(site)) return Promise.resolve({ ok: false, state: 'unsuitable-site' });
+  return prepareProceduralSettlementRegion({ getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
+    storage, indexedDB, locks, verifyWriteAuthority,
+    isGeographicallyEligible: entry => entry.biome === site.biome,
+    verifyServices,
+  }, scheduling);
+}
+
+export async function commitExploredSettlement(ready, { locks, verifyWriteAuthority }) {
+  if (ready?.state !== 'ready' || !ready.survey.isCurrent()) return { ok: false, state: 'stale-survey' };
+  const identity = villagePlacementStageScope(ready.record);
+  if (!identity || ready.scope.site !== identity.site || !verifyWriteAuthority(identity))
+    return { ok: false, state: 'placement-authority' };
+  return withReviewedSettlementStartup(identity.seed, async () => {
+    if (!ready.survey.isCurrent() || !verifyWriteAuthority(identity)) return { ok: false, state: 'stale-survey' };
+    const placement = await ready.place();
+    if (!placement.ok) return placement;
+    const paving = await ready.pave(placement.receipt);
+    if (!paving.ok) return paving;
+    return { ok: true, state: 'placed', identity, placement: placement.receipt, paving: paving.receipt };
+  }, locks);
+}

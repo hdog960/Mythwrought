@@ -168,9 +168,16 @@ export async function openProductionBoundedSettlementCatalog(geometryDirectory, 
   if (schema !== 'mythwrought.production-building-approvals.v1' || builderHead !== expectedBuilderHead ||
       indexSha256 !== expectedIndexSha256 || !Array.isArray(admissions) || admissions.length === 0 ||
       admissions.some(admission => !productionEvidence.every(gate =>
-        typeof admission?.receipts?.[gate] === 'string' && evidencePattern.test(admission.receipts[gate]))))
+        typeof admission?.receipts?.[gate] === 'string' && evidencePattern.test(admission.receipts[gate])) ||
+        admission.residentCapacity !== undefined && (!Number.isSafeInteger(admission.residentCapacity) ||
+          admission.residentCapacity < 1 || admission.residentCapacity > 64)))
     throw Error('Production settlement evidence does not match the pinned Builder and catalog');
   const catalog = await openBoundedBuildingCatalog(directory, { ...catalogOptions, expectedBuilderHead,
     expectedIndexSha256, fetchGeometry, admissions });
-  return Object.freeze({ catalog, qualifiedVersions: admissions.length });
+  const residences = new Map(admissions.filter(admission => admission.residentCapacity !== undefined).map(admission =>
+    [admission.canonicalId, admission.residentCapacity]));
+  if ([...residences.keys()].some(id => catalog.get(id)?.category !== 'house'))
+    throw Error('Production residence capacity requires an original house');
+  return Object.freeze({ catalog, qualifiedVersions: admissions.length,
+    residentCapacity: entry => catalog.get(entry?.canonicalId) === entry ? residences.get(entry.canonicalId) ?? 0 : 0 });
 }

@@ -84,12 +84,13 @@ export function prepareCombinedSettlementRegion(host, scheduling) {
 /** Prepare a new procedural region through the same staged placement and paving owners. */
 export function prepareProceduralSettlementRegion(host, scheduling) {
   return prepareSettlementRegion({ ...host, requireFunctionalComposition: true, preserveBuildingCount: true, preserveOasisAccess: true,
-    retryObstructedLayouts: true, verifyPavedNavigation: true }, scheduling, false);
+    rankVillageFoundations: true, retryObstructedLayouts: true, verifyPavedNavigation: true }, scheduling, false);
 }
 
 // Run before admitting a normal gameplay lease for this slot.
 async function prepareSettlementRegion({
-  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, verifyPavedNavigation = false, ...surveyOptions
+  storage, indexedDB, locks, verifyWriteAuthority, buildHearthsDoorSuccessor, verifyPavedNavigation = false,
+  verifyServices, ...surveyOptions
 }, scheduling, reviewed) {
   const { getWorld, regionX, regionZ, catalog } = surveyOptions;
   const world = getWorld();
@@ -120,7 +121,19 @@ async function prepareSettlementRegion({
     if (!draft.ok) return draft;
     const road = prepareSettlementRoad({ ...draft, survey, isReserved: surveyOptions.isReserved,
       verifyNavigation: verifyPavedNavigation }, readback);
-    return road.ok ? { ok: true, cohort, materializer, draft, road } : road;
+    if (!road.ok) return road;
+    if (verifyServices) {
+      const { stage } = openVillagePlacementStage(road.record, draft.scope);
+      const snapshot = draftVillagePlacementStorage(draft.scope.seed, stage.staged);
+      const reopened = openM2World(snapshot, planM2WorldChoice(String(draft.scope.seed)));
+      if (reopened.source !== 'primary' || reopened.world.base.generationProfile?.generator !== draft.scope.generator)
+        return { ok: false, state: 'unsaved-source' };
+      mountSettlementConstruction(reopened.world, snapshot, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
+        allowCompactPack1: readback?.allowCompactPack1 });
+      const services = verifyServices(reopened.world, survey.site, stage.plots);
+      if (services?.ok !== true) return { ok: false, ...services, state: 'incomplete-settlement-services' };
+    }
+    return { ok: true, cohort, materializer, draft, road };
   }
 
   const getCurrentWorld = () => isCurrent() ? world : null;
@@ -132,7 +145,8 @@ async function prepareSettlementRegion({
         preview = await previewLayout(candidate);
         if (preview.ok) return preview;
         return { ...preview,
-          retry: ['road-preflight', 'road-navigation', 'plot-changed', 'construction-layout-refused'].includes(preview.state) };
+          retry: ['road-preflight', 'road-navigation', 'plot-changed', 'construction-layout-refused',
+            'incomplete-settlement-services'].includes(preview.state) };
       },
     } : scheduling);
   if (!survey.ok) return survey;

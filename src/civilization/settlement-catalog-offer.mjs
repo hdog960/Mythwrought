@@ -3,9 +3,9 @@ import { settlementClassAtRegion } from './site-discovery.mjs';
 
 const sizes = ['small', 'medium', 'large'];
 const policies = {
-  village: { min: 6, max: 8, weights: [80, 20, 0] },
-  town: { min: 12, max: 16, weights: [15, 70, 15] },
-  city: { min: 20, max: 30, weights: [0, 60, 40] },
+  village: { min: 6, max: 8, weights: [80, 20, 0], minimumResidents: 8 },
+  town: { min: 12, max: 16, weights: [15, 70, 15], minimumResidents: 16 },
+  city: { min: 20, max: 30, weights: [0, 60, 40], minimumResidents: 32 },
 };
 const craft = ['armorer', 'blacksmith', 'carpenter', 'lumberyard', 'mill', 'mining-workshop', 'stonemason'];
 const requiredFunctions = {
@@ -52,12 +52,13 @@ export function representedSettlementFunctions(classification, categories) {
 /** Offer the original catalog's admitted building metadata for a surveyed site.
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
 export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false,
-  preserveBuildingCount = false } = {}) {
+  preserveBuildingCount = false, residentCapacity } = {}) {
   const policy = site && Object.hasOwn(policies, site.classification) ? policies[site.classification] : null;
   const parts = siteId.exec(site?.id ?? '');
   if (!policy || !parts || typeof site.biome !== 'string' ||
       typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' ||
-      typeof catalog.planPlacement !== 'function' || typeof isGeographicallyEligible !== 'function') {
+      typeof catalog.planPlacement !== 'function' || typeof isGeographicallyEligible !== 'function' ||
+      residentCapacity !== undefined && typeof residentCapacity !== 'function') {
     return { ok: false, state: 'invalid-settlement-offer' };
   }
   const { id, biome, classification } = site;
@@ -92,6 +93,24 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   const missingFunctions = selected => unrepresented(new Set(selected.map(key => admitted.get(key)?.category)));
 
   const count = Math.min(capacity, selectedCount);
+  const housing = new Map(residentCapacity ? entries.filter(entry => entry.category === 'house').map(entry =>
+    [entry.canonicalId, residentCapacity(entry) ?? 0]) : []);
+  if ([...housing.values()].some(beds => !Number.isSafeInteger(beds) || beds < 0 || beds > 64))
+    return { ok: false, state: 'invalid-resident-capacity' };
+  const capacityOrder = [...housing].sort((first, second) => second[1] - first[1]);
+  const placedHousing = selected => selected.reduce((total, key) => total + (housing.get(key) ?? 0), 0);
+  function possibleHousing(selected) {
+    const reserved = missingFunctions(selected).filter(role => role !== 'housing').length;
+    const availableSlots = Math.max(0, count - selected.length - reserved);
+    const future = capacityOrder.filter(([key]) => !selected.includes(key)).slice(0, availableSlots);
+    return placedHousing(selected) + future.reduce((total, [, beds]) => total + beds, 0);
+  }
+  if (residentCapacity) {
+    const availableBeds = possibleHousing([]);
+    if (availableBeds < policy.minimumResidents)
+      return { ok: false, state: 'insufficient-settlement-housing', beds: availableBeds,
+        minimumResidents: policy.minimumResidents, selectedCount: count };
+  }
   const preferredSize = slot => weightedSize(weights, roll(id, slot, 'size', 100));
 
   function candidates(slot, placed, limit = Infinity) {
@@ -104,7 +123,8 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     if (usedTypes.size !== placedTypes.length) return [];
     const required = functions[missingFunctions(placed)[0]];
     const available = new Map(sizes.map(size => [size, groups.get(size).filter(entry =>
-      !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || required.includes(entry.category)))]));
+      !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || required.includes(entry.category)) &&
+      (!residentCapacity || possibleHousing([...placed, entry.canonicalId]) >= policy.minimumResidents))]));
     const availableSizes = sizes.filter(size => available.get(size).length);
     if (!availableSizes.length) return [];
     const preferred = preferredSize(slot);
@@ -155,5 +175,6 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   }
 
   return Object.freeze({ ok: true, count, minimum: policy.min, preferredSize, candidates, plan,
-    ...(requireFunctionalComposition ? { missingFunctions } : {}) });
+    ...(requireFunctionalComposition ? { missingFunctions } : {}),
+    ...(residentCapacity ? { placedHousing, minimumResidents: policy.minimumResidents } : {}) });
 }

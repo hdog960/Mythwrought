@@ -35,6 +35,8 @@ The first fresh Desert cohort verified 11 original versions through one bounded 
 
 Both Desert layouts fell below the CIV9 village target of eight to sixteen residents. The functional class planner currently requires the presence of housing. Production also needs a capacity check that reserves enough original beds while retaining the seeded count and the other essential roles. The resident binding now rechecks original beds and routes against mounted terrain and reads the exact placement and paving receipts. [Original population targets](CIV_ROADMAP.md#civ9--citizens-and-population)
 
+The capacity-aware follow-up kept seven buildings, six road links and eight verified original bedroom routes on both fresh Desert seeds. The required roles selected four distinct houses, the original farm barn, Redwash butcher, and either the original inn or bathhouse. The two native layout checks took 19,799 and 13,670 milliseconds. The full cohort took 60,156 milliseconds and read 25 original geometry payloads across 11 offered versions. The new live entry prepares the exact terrain and resident checks before acquiring the original exclusive placement and paving authority. [Population-qualified native layouts](../developer-checkpoints/evidence/2026-12-13/v939-business-civ-ordinary-desert-population-cohort.json.gz)
+
 ## Shared exception ledger
 
 | Source family | Receiving decision and next evidence |

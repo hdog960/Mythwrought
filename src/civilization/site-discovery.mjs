@@ -25,6 +25,13 @@ const usesLatestTerraces = generator => latestTerraces.has(generator) || isConne
 const bearingMaterial = id => id !== BLOCK.AIR &&
   (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
 
+export function settlementRegionAt(x, z) {
+  if (![x, z].every(Number.isFinite)) return null;
+  const regionX = Math.floor(x / spacing), regionZ = Math.floor(z / spacing);
+  if (Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
+  return { regionX, regionZ };
+}
+
 function siteRoll(seed, x, z, salt) {
   let n = (seed ^ Math.imul(x, 0x7feb352d) ^ Math.imul(z, 0x846ca68b) ^ salt) >>> 0;
   n = Math.imul(n ^ (n >>> 16), 0x45d9f3b);

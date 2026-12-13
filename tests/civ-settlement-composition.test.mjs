@@ -52,6 +52,23 @@ test('an ordinary village preserves its seeded count when the current catalog is
   assert.equal(openSettlementCatalogOffer({ ...host, catalog: fullCatalog, preserveBuildingCount: true }).count, 8);
 });
 
+test('ordinary composition reserves original beds while preserving required working buildings', () => {
+  const scope = { id: 'civ:surface-v1:1417612859:-3:2', biome: 'desert', classification: 'village' };
+  const catalog = catalogFor(['house', 'house', 'house', 'house', 'greenhouse', 'bakery', 'tavern', 'temple'], scope);
+  const host = { catalog, site: scope, isGeographicallyEligible: () => true, requireFunctionalComposition: true,
+    preserveBuildingCount: true, residentCapacity: entry => entry.category === 'house' ? 2 : 0 };
+  const offer = openSettlementCatalogOffer(host);
+  assert.equal(offer.count, 7);
+  const selected = [];
+  for (let slot = 0; slot < offer.count; slot++) selected.push(offer.candidates(slot, selected, 1)[0].canonicalId);
+  assert.equal(offer.placedHousing(selected), 8);
+  assert.deepEqual(offer.missingFunctions(selected), []);
+  assert.equal(selected.some(id => id.includes('temple')), false);
+  const underCapacity = openSettlementCatalogOffer({ ...host, residentCapacity: () => 1 });
+  assert.deepEqual(underCapacity, { ok: false, state: 'insufficient-settlement-housing', beds: 4,
+    minimumResidents: 8, selectedCount: 7 });
+});
+
 test('a crowded role keeps a place for another building category within the same probe limit', () => {
   const small = catalogFor(['house', 'house', 'house', 'house', 'bakery', 'tavern', 'greenhouse',
     ...Array(96).fill('farm-barn')]).query();

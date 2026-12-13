@@ -4,6 +4,7 @@ import { runtimeSectionForY } from '../world-height.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
+import { scanVillageFoundationPlot } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -160,7 +161,8 @@ function openSettlementHostYield() {
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
-  onPlotSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false }, checkLayout = false) {
+  onPlotSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
+  residentCapacity, rankVillageFoundations = false }, checkLayout = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -174,7 +176,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
   const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition,
-    preserveBuildingCount });
+    preserveBuildingCount, residentCapacity });
   if (!offer.ok) return { ...offer, site };
   const minimum = preserveBuildingCount ? offer.count : offer.minimum;
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
@@ -191,6 +193,12 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const plots = [], selected = [], reservations = [], placementOptions = [];
   const reservedPlot = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
+  const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
+  const villageSamples = new Map();
+  const villageOptions = (entry, fallback) =>
+    scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
+  const primary = rankedVillage ? entry => villageOptions(entry, false) : plotOptions;
+  const secondary = rankedVillage ? entry => villageOptions(entry, true) : fallbackPlotOptions;
   const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
@@ -211,13 +219,13 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     if (plotPriority || skipped) candidates.sort((a, b) =>
       (plotPriority?.(b) ?? 0) - (plotPriority?.(a) ?? 0) ||
       Number(skipped?.has(a.canonicalId) ?? false) - Number(skipped?.has(b.canonicalId) ?? false));
-    const retryPriority = fallbackPlotOptions && searchOptions !== fallbackPlotOptions &&
+    const retryPriority = secondary && searchOptions !== secondary &&
       plotPriority && candidates.length > 0 && plotPriority(candidates[0]) > 0;
     for (const entry of candidates) {
       // Exhaust the wider search for a priority plot before lower-priority
       // infill can reserve the remaining terrain.
       if (retryPriority && plotPriority(entry) <= 0) break;
-      const options = searchOptions ? searchOptions(entry, site, surveyGround) : site.classification === 'city'
+      const options = rankedVillage ? yield* searchOptions(entry) : searchOptions ? searchOptions(entry, site, surveyGround) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
       if (!isCurrent()) return null;
@@ -264,7 +272,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return { ok: true, site, plots: proposedPlots, links, isCurrent, preparePlacement, ...(oasisAccess ? { oasisAccess } : {}) };
   }
 
-  let searchOptions = plotOptions, firstFailure, nativeRefusal, fallbackAttempt = 0;
+  let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0;
   const rewinds = retryObstructedLayouts ? layoutRewindDepths : [];
   const targetedSections = new Set();
   for (let attempt = 0; ; attempt++) {
@@ -272,8 +280,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       const placed = yield* scanSlot(plots.length, searchOptions);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
       if (placed) continue;
-      if (!fallbackPlotOptions || searchOptions === fallbackPlotOptions) break;
-      searchOptions = fallbackPlotOptions;
+      if (!secondary || searchOptions === secondary) break;
+      searchOptions = secondary;
       yield 'fallback-district';
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
     }
@@ -284,6 +292,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       failure = { state: 'incomplete-settlement', plotsFound: plots.length, minimum };
     } else if (missing?.length) {
       failure = { state: 'incomplete-settlement-functions', missing };
+    } else if (offer.placedHousing && offer.placedHousing(selected) < offer.minimumResidents) {
+      failure = { state: 'incomplete-settlement-housing', beds: offer.placedHousing(selected), minimumResidents: offer.minimumResidents };
     } else {
       const links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };

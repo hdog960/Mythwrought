@@ -13,7 +13,7 @@ const original = JSON.parse(await read('approvals.json'));
 const [geometry] = original.admissions;
 const receipt = 'sha256:' + 'd'.repeat(64) + '#' + geometry.canonicalId;
 const accepted = { schema: 'mythwrought.production-building-approvals.v1', builderHead: review.builderHead,
-  indexSha256: review.indexSha256, admissions: [{ ...geometry, receipts: {
+  indexSha256: review.indexSha256, admissions: [{ ...geometry, residentCapacity: 2, receipts: {
     structural: receipt, functional: receipt, visual: receipt, placement: receipt, approval: receipt,
   } }] };
 
@@ -36,11 +36,14 @@ function connection(packet) {
 
 test('a pinned production packet admits only the exact verified original source', async () => {
   const { open, requests } = connection(accepted);
-  const { catalog, qualifiedVersions } = await open();
+  const { catalog, qualifiedVersions, residentCapacity } = await open();
   assert.equal(qualifiedVersions, 1);
   assert.deepEqual(requests, ['production-approvals.json', 'catalog.json']);
   assert.deepEqual(catalog.query({ biome: 'desert', settlement: 'village' }).map(entry => entry.canonicalId),
     [geometry.canonicalId]);
+  const house = catalog.get(geometry.canonicalId);
+  assert.equal(residentCapacity(house), 2);
+  assert.equal(residentCapacity({ ...house }), 0);
   const loaded = await catalog.loadBlueprint(geometry.canonicalId, { settlement: 'village', version: geometry.sourceVersion });
   assert.equal(loaded.id, geometry.canonicalId);
   assert.deepEqual(requests, ['production-approvals.json', 'catalog.json', geometry.sourceVersion + '.json']);

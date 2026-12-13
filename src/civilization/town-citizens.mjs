@@ -264,10 +264,10 @@ export async function openCombinedDuneclaspMarket({ indexedDB, storage, getWorld
   return { citizens: [worker], observe: () => observeTownLandmark(getWorld, readPlayer, current, landmarks) };
 }
 
-export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent }, receipts) {
+export async function openReviewedTownServices({ indexedDB, storage, getWorld, readPlayer, isCurrent, scopeToSite = false }, receipts) {
   const { scope, placement: placementReceipt } = receipts;
   const ports = { indexedDB: mountainV8DatabaseFactory(indexedDB), storage,
-    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent };
+    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator }, placementReceipt, isCurrent, scopeToSite };
   const redwash = readRedwashWorkday(placementReceipt, ports.scope);
   const court = readSunshaleCourt(placementReceipt);
   const cinnabar = readCinnabarWorkday(placementReceipt);
