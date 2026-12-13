@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "4bceda6106e46df5b05f931e80afdf58dba7796a",
+  "head": "fe017209447ffe982bc504613b380984694b92b9",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,28 +48,28 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "v902 original Pearvesper interior and scenery-mounted Underworld routes",
+  "phase": "v903 installed natural Underworld descent and original Halflight Bellfloat",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "Exact reviewed seed-180 v45 Brookmere shrine native paths reached the west offering table and orchard altar in 25 and 36 positions, both directions. Installed Chromium walked both courses from the original inscription, matched original table and altar geometry, kept joined Verdant affiliation exact, and recovered it offline before a real Leave. On seed 30248 v48, the original surface-to-hub route passed 721 voxel stations and 725 all-resident native scenery stations in both directions. The published mounted route retains all original cave formations and unchanged saves. Installed First Descent and limestone bypass passed; full installed route remains unqualified.",
-  "blocker": "v48 installed fourth attempt cleared the limestone at full health and stopped at [646.27999,-84.24594,123.5] while walking toward the original Y-86 grade. The native mounted route passes. Pearvesper lacks source-backed devotional earning, quality and live effect mappings. Snowbud's original producer specifies decorative trays with growth disabled. Business access remains unverified.",
-  "remaining": "Installed Underworld continuation past the later small stalagmite and authentic hostile encounters, exact Pearvesper devotion, renewal botanical and prayer ability contracts, remaining UNI, CIV, World Ascension, Frontier and Aetherwilds. Ordinary CIV remains 0/150. Physical iPhone and separate production authorization remain open.",
-  "next": "Run node tools/world-ascension/audit-surface-dungeon-route.mjs REPORT for exact route replay and the current scenery diagnosis. Check wider original support around the Y-86 waypoint before another installed full-route retry. In parallel, use existing Halflight Cairns seed-27206 v87 stock Lantern Cairn Washer source and exact native Lantern Basin Astral Bellfloat at [634.5,142,594.5] to advance the original Ashlar Brush materials through the shared MOB and Gathering owners.",
+  "done": "Installed Chromium on runtime v901 walked continuously from the original seed-30248 v48 surface entrance through First Descent, the lowest landing, original socket and Forgotten Depths hub. The 726-position scenery route passed both native directions. The original cave formations stayed intact, and all three First Descent receipts, two room receipts, lowest mark and historical save recovered exactly offline. Runtime v903 mounts the actual Lantern Basin Astral Bellfloat on original Halflight v87. Grounded approach, night flight, exact sighting, daytime absence, original Washer and offline receipts passed.",
+  "blocker": "No remaining blocker for the qualified Underworld surface entrance through hub or Halflight flight and existing Washer. Stock defense progression and original verified-shed witness remain open. Ashlar’s effect statement gives neither exact dust identity nor the receiving inscription. Business access is unverified.",
+  "remaining": "Travel from the ordinary spawn to the original Underworld surface entrance, deeper rooms and integrated physical iPhone. Halflight's full live defensive encounter, original commission, verified shed and Ashlar Brush await the source and owner bindings. Continue remaining CIV, UNI, World Ascension, Aetherwilds and Frontier work. Ordinary CIV remains 0/150. Production authorization still required.",
+  "next": "Use the original stock Halflight Cairns v87 seed-27206 source. Through the existing Gathering and Handcraft owners, prepare its original Splitwood Slat from two distinct original Dry Twig cells [40,9,94] and [42,9,94] after the existing Bound Wedge and Washer. Verify exact debit, historical save and offline readback. Independently use the original rooted 19-position Lantern Basin route to assess live Bellfloat defense and safe return.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node tools/civilization/audit-pearvesper-interior.mjs REPORT matched the direct native run's exact shape data and both directions of the 25 and 36-position routes.",
-    "Set PEARVESPER_INTERIOR_PLAN to the direct native report and run node tools/civilization/audit-new-reviewed-city.mjs --snow --offline --reviewed-archive --brookmere-visit --pearvesper-covenant. Installed exact interior, recovered affiliation and Leave passed. The earlier manually transcribed box mismatch is recorded.",
-    "node tools/world-ascension/audit-surface-dungeon-route.mjs REPORT passed 721 voxel positions and 725 positions with 49 mounted scenery scenes in both directions. Four partial installed attempts preserved; no full installed credit. Clean v901 GitHub checkout reproduced the five-source mining report byte-for-byte and verified 1247 cache assets."
+    "node tools/world-ascension/audit-surface-dungeon-route.mjs REPORT --wide-stalagmite verified 721 original voxel positions and 726 with real scenery, both directions. Wider path passed all 120 timing trials under original movement tolerances.",
+    "ALPHA_WA_DUNGEON_ROUTE and ALPHA_WA_ADVENTURE_REPORT with tests/world-ascension-ordinary-adventure-browser.mjs completed the fifth installed runtime-v901 run. Connected surface-to-hub receipts preserved, earlier attempts and exact in-game safety scope published.",
+    "node tools/world-ascension/audit-halflight-bellfloat.mjs REPORT and tests/frontier-fauna-achievements-browser.mjs --halflight-bellfloat passed with original authored support. Three shared surveyed source tests passed. Separate tests/frontier-frame-browser.mjs confirmed Halflight Washer and exact offline source and receipt. Source-verified cache assets 1247."
   ],
   "files": [
-    "tools/civilization/audit-pearvesper-interior.mjs",
-    "tools/civilization/audit-new-reviewed-city.mjs",
-    "tools/world-ascension/audit-surface-dungeon-route.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v902-pearvesper-interior.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v902-original-underworld-mounted-route.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v902-original-underworld-surface-to-lowest.json"
+    "src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs",
+    "src/mobs/live-game.mjs",
+    "tests/world-ascension-ordinary-adventure-browser.mjs",
+    "tests/frontier-fauna-achievements-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v903-underworld-surface-installed.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v903-halflight-bellfloat.json"
   ],
   "recovery": [
-    "Fetch the verified canonical branch, read docs/CROSS_CODEX_CONTINUITY.md, and follow the sole-owner handoff. v902 uses the v901 runtime. Portable proofs need Node v26.15.0, the existing original sources and Playwright 1.58.2 with Chromium. Clean v901 GitHub replay matches SHA-256 764bc1405b5e13e1029c346d696b88429113d0b41140f16652d7b18815919ceb. Business access was not exercised. No comparative speedup claimed."
+    "Fetch canonical, read docs/CROSS_CODEX_CONTINUITY.md and the current writer lease. Node v26.15.0, Chromium 159 and Playwright 1.58.2. Full installed route, robust native timing trials and fauna evidence are Git assets. v901 exact Underworld evidence and v903 Bellfloat release are identified separately. Physical iPhone and Business account access were not exercised. No comparative net speedup measured."
   ]
 }
