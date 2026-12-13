@@ -894,3 +894,37 @@ NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
   node tests/world-ascension-ordinary-adventure-browser.mjs \
     --continuous-dungeon-walk --defend-original-e75 --defend-original-upper-guards
 ```
+
+## Original connected Verdant expeditions
+
+Use the integrated v929 loopback origin. Both expeditions start from their original stock spawn, then reach the pedestal, all five original ore cells and the original rod on supported ground. The native auditor walks both directions along each local leg and verifies the five original Mine targets. The installed runner verifies the durable ore settlements, paired rod, original Meadow Glider, saved realm position and terrain during disconnected play and return. [Alternate Verdant original plan](evidence/2026-12-13/v929-business-alternate-verdant-expedition-plan.json) · [Alternate native stock walk](evidence/2026-12-13/v928-business-alternate-verdant-stock-native.json.gz) · [Alternate native ore and rod leg](evidence/2026-12-13/v929-business-alternate-verdant-stock-expedition-native.json)
+
+```sh
+evidence=docs/developer-checkpoints/evidence/2026-12-13
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  AETHERWILDS_GATEWAY_PLAN="$evidence/v929-business-alternate-verdant-expedition-plan.json" \
+  AETHERWILDS_STOCK_GATEWAY="$evidence/v928-business-alternate-verdant-stock-native.json.gz" \
+  AETHERWILDS_STOCK_EXPEDITION="$evidence/v929-business-alternate-verdant-stock-expedition-native.json" \
+  AETHERWILDS_SURVEY_REPORT=/tmp/v929-verdant-connected-installed.json \
+  node tests/aetherwilds-verdant-gateway-browser.mjs
+```
+
+For seed −941, use the original outer plan and its two verified native routes. Use a separate report path for each installed replay. [Outer Verdant original plan](evidence/2026-12-12/v850-native-outer-verdant-plan.json) · [Outer native stock walk](evidence/2026-12-13/v928-business-outer-verdant-stock-native.json.gz) · [Outer native ore and rod leg](evidence/2026-12-13/v929-business-outer-verdant-stock-expedition-native.json)
+
+## Original Frontier spillways on seeds 27051 and 27193
+
+The original Outwash and Eyewall routes verify the dry crossing and each falling-water ray. Pass the native reports to the existing fluid verifier to repeat the physical dam, cold save recovery and reflow for both seeds. Use the same reports individually for installed Chromium, with `--frontier-spillway=outwash-twin-bank` or `--frontier-spillway=eyewall-drain`. [Seed 27051 native routes](evidence/2026-12-13/v929-business-frontier-seed-27051-native-spillway-routes.json) · [Seed 27193 native routes](evidence/2026-12-13/v929-business-frontier-seed-27193-native-spillway-routes.json)
+
+```sh
+evidence=docs/developer-checkpoints/evidence/2026-12-13
+FRONTIER_SPILLWAY_WITNESSES="$evidence/v929-business-frontier-seed-27051-native-spillway-routes.json:$evidence/v929-business-frontier-seed-27193-native-spillway-routes.json" \
+  node tests/veilreach-expansion-cloudwell-spillway.test.mjs
+NODE_PATH=/workspace/scratch/mythwrought-tools/node_modules \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  VEILREACH_ORIGIN=http://127.0.0.1:4182/ \
+  FRONTIER_SPILLWAY_ROUTES="$evidence/v929-business-frontier-seed-27051-native-spillway-routes.json" \
+  WINDCUT_REPORT=/tmp/v929-frontier-27051-outwash-installed.json \
+  node tests/veilreach-expansion-windcut-browser.mjs --frontier-spillway=outwash-twin-bank
+```

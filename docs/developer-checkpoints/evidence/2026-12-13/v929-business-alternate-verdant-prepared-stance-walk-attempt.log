@@ -1,0 +1,17 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"from":[95,-27,152],"to":[95,-25,150],"rejected":[]}
+    at routeBetween (file:///workspace/scratch/mythwrought-v929-alternate-verdant-native-expedition.mjs:86:12)
+    at runLeg (file:///workspace/scratch/mythwrought-v929-alternate-verdant-native-expedition.mjs:103:16)
+    at file:///workspace/scratch/mythwrought-v929-alternate-verdant-native-expedition.mjs:109:13 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
