@@ -16,8 +16,10 @@ const candidate=process.cwd();
 const upgradeOnly=process.argv.includes('--upgrade-only');
 const webkitUpgrade=process.argv.includes('--webkit');
 const completeOnly=process.argv.includes('--complete-only');
+const preinstallPredecessor=process.argv.includes('--preinstall-predecessor');
 const deviceReport=process.argv.includes('--device-report');
 assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
+assert.ok(!preinstallPredecessor||upgradeOnly,'Preinstall the previous worker only for an installed upgrade rehearsal');
 const withheldAssetOption=process.argv.find(arg=>arg.startsWith('--withhold-asset='));
 assert.ok(!completeOnly||upgradeOnly&&!withheldAssetOption,'Use --complete-only with --upgrade-only and no withheld asset');
 const withheldAsset=withheldAssetOption?.slice('--withhold-asset='.length) ?? 'src/veilreach/native-volume-mounted.mjs';
@@ -49,6 +51,8 @@ const server=createServer(async(req,res)=>{
     const url=new URL(req.url,'http://localhost'),pathname=url.pathname;
     if(!pathname.startsWith(scope))return res.writeHead(404).end();
     const path=decodeURIComponent(pathname.slice(scope.length));
+    if(preinstallPredecessor&&path==='_install_previous')
+      return res.writeHead(200,{'Content-Type':'text/html','Cache-Control':'no-store'}).end('<title>Previous installation</title>');
     if(source===candidate&&withholdCandidateAsset&&path===withheldAsset){
       withheldRequests++;
       return res.writeHead(404).end();
@@ -127,6 +131,12 @@ try{
       return original(a);
     };
   });
+  if(preinstallPredecessor){
+    await page.goto(new URL('_install_previous',appUrl).href,{waitUntil:'domcontentloaded'});
+    await page.evaluate(()=>navigator.serviceWorker.register('./sw-m5.js',{scope:'./',updateViaCache:'none'}).then(()=>true));
+    await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),undefined,{timeout:120000});
+    assert.ok((await cacheInventory(priorRelease)).length>320);
+  }
   await page.goto(appUrl,{waitUntil:'domcontentloaded'});
   await settle();
   assert.equal((await state()).generator,priorGenerator);
@@ -237,6 +247,7 @@ try{
     const version=(browser??context.browser())?.version()??await page.evaluate(()=>navigator.userAgent);
     console.log(JSON.stringify({priorRelease,release:GAME_RELEASE,[webkitUpgrade?'webkit':'chromium']:version,
       ...(webkitProfile?{persistentWebKitProfile:true}:{}),
+      ...(preinstallPredecessor?{preinstalledPredecessor:true}:{}),
       ...(withheldAssetOption?{withheldAsset}:{}),
       ...(deviceReport?{offlineDeviceReportMatchedBuildAndWorld:true}:{}),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
