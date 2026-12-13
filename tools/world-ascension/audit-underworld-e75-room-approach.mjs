@@ -28,7 +28,8 @@ const center=(p)=>[p[0]+.5,p[1],p[2]+.5];
 const placement=([x,feet,z])=>({x,feet,z});
 const source=passage.route.find(([x])=>x===875);
 const other=room=>room!==null&&room!==undefined&&room.id!=='r2.6';
-const usable=p=>!other(roomAt(placement(center(p))))&&!collides(world,...center(p))&&collides(world,p[0]+.5,p[1]-.002,p[2]+.5);
+const usable=p=>!other(roomAt({...placement(center(p)),onGround:true}))&&
+  !collides(world,...center(p))&&collides(world,p[0]+.5,p[1]-.002,p[2]+.5);
 const line=p=>{
   const eye=center(p);eye[1]+=1.55;
   return {range:Math.hypot(...eye.map((value,index)=>value-target[index])),visible:query.lineOfSight(eye,target)};
