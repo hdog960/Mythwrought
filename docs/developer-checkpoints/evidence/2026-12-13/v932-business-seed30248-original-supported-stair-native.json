@@ -1,0 +1,164 @@
+{
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v48",
+  "begin": [
+    644.625,
+    -143,
+    121.875
+  ],
+  "finish": [
+    647,
+    -144,
+    123
+  ],
+  "index": 405,
+  "originalRouteSha256": "5b66d67c59c5926f7ee7bf1455683d0446edde0125351818b8ad6f5c4a2747f1",
+  "updatedRouteSha256": "26ab1b38a5d2158fa4d3b61cc5c67c66d5deae06ca2f41e95198c64e7db5130f",
+  "direct": {
+    "ok": false,
+    "frames": 120,
+    "reached": 1,
+    "reason": "TARGET_NOT_REACHED",
+    "blockedAt": {
+      "x": 647,
+      "feet": -144,
+      "z": 123
+    }
+  },
+  "timing": [
+    [
+      0.03333333333333333
+    ],
+    [
+      0.016666666666666666
+    ],
+    [
+      0.006944444444444444
+    ],
+    [
+      0.016666666666666666,
+      0.03333333333333333,
+      0.041,
+      0.006944444444444444
+    ],
+    [
+      0.08,
+      0.016666666666666666,
+      0.05,
+      0.08
+    ]
+  ],
+  "attempts": [
+    {
+      "points": [
+        [
+          646,
+          -143,
+          122.375
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 56,
+        "reached": 3,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 44,
+        "reached": 3,
+        "reason": null
+      },
+      "trials": 90,
+      "passes": 90
+    },
+    {
+      "points": [
+        [
+          647,
+          -144,
+          122
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 68,
+        "reached": 3,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 51,
+        "reached": 3,
+        "reason": null
+      },
+      "trials": 90,
+      "passes": 90
+    },
+    {
+      "points": [
+        [
+          646.25,
+          -143,
+          122
+        ],
+        [
+          647,
+          -144,
+          122
+        ]
+      ],
+      "forward": {
+        "ok": true,
+        "frames": 69,
+        "reached": 4,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 52,
+        "reached": 4,
+        "reason": null
+      },
+      "trials": 90,
+      "passes": 90
+    }
+  ],
+  "selected": {
+    "points": [
+      [
+        646,
+        -143,
+        122.375
+      ]
+    ],
+    "forward": {
+      "ok": true,
+      "frames": 56,
+      "reached": 3,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 44,
+      "reached": 3,
+      "reason": null
+    },
+    "trials": 90,
+    "passes": 90
+  },
+  "fullForward": {
+    "ok": true,
+    "frames": 14071,
+    "reached": 727,
+    "reason": null
+  },
+  "fullReverse": {
+    "ok": true,
+    "frames": 11219,
+    "reached": 727,
+    "reason": null
+  },
+  "terrainAndPack2Exact": true,
+  "previousCombinedRouteSha256": "5a19f30e466ae6e9402c40533f04016b60db89bce0eba2705b217a78d50b57c2"
+}

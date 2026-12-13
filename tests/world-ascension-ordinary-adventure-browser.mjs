@@ -31,6 +31,11 @@ if(spawnCourse){
   assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
   assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
+  if(spawnCourse.requiredStops!==undefined){
+    assert.ok(Array.isArray(spawnCourse.requiredStops)&&spawnCourse.requiredStops.length>0);
+    const routeCells=new Set(spawnCourse.fixtureCells.map(point=>point.join(',')));
+    for(const point of spawnCourse.requiredStops)assert.ok(Array.isArray(point)&&routeCells.has(point.join(',')));
+  }
 }
 if(failedSurfaceReplay)assert.equal(failedSurfaceReplay.spawnApproach.routeSha256,spawnCourse?.routeSha256);
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
@@ -853,17 +858,21 @@ async function runUnderworldPassage(){
     const {route,firstDescentIndex,passageCells}=fullDescent;
     if(spawnCourse){
       report.stage='walk from the stock spawn to the original surface entrance';
-      const {spawn,fixtureCells,routeSha256}=spawnCourse;
+      const {spawn,fixtureCells,routeSha256,requiredStops=[]}=spawnCourse;
       const current=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
       const initial=await current();
       assert.ok(initial.onGround&&!initial.creative&&
         Math.hypot(initial.x-spawn.x,initial.feet-spawn.feet,initial.z-spawn.z)<.05,JSON.stringify(initial));
       report.spawnApproach={initial,visited:[],routeSha256,nativePositions:fixtureCells.length};
+      if(requiredStops.length)report.spawnApproach.requiredStops=requiredStops;
       await saveReport();
-      report.spawnApproach.visited=await walkGroundedCourse(fixtureCells,{boundedLegs:true,async saveProgress(visited){
-        report.spawnApproach.visited=visited;
-        await saveReport();
-      }});
+      report.spawnApproach.visited=await walkGroundedCourse(fixtureCells,{
+        boundedLegs:true,terminal:new Set(requiredStops.map(point=>point.join(','))),
+        async saveProgress(visited){
+          report.spawnApproach.visited=visited;
+          await saveReport();
+        },
+      });
       report.spawnApproach.entrance=await current();
       await saveReport();
     }else await place(route[0]);

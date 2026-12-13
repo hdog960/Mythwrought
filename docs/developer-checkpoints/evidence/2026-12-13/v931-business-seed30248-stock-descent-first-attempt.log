@@ -1,0 +1,10 @@
+file:///workspace/Mythwrought/tests/world-ascension-ordinary-adventure-browser.mjs:178
+        throw Error('Original Survival route did not reach '+JSON.stringify({point,actual}));
+              ^
+
+Error: Original Survival route did not reach {"point":[647,-144,123],"actual":{"x":646.7200099833133,"z":123.50000000000013,"feet":-142.2498865047507,"yaw":1.5707963267950606,"seed":30248,"creative":false,"onGround":true}}
+    at walkGroundedCourse (file:///workspace/Mythwrought/tests/world-ascension-ordinary-adventure-browser.mjs:178:15)
+    at async runUnderworldPassage (file:///workspace/Mythwrought/tests/world-ascension-ordinary-adventure-browser.mjs:889:29)
+    at async file:///workspace/Mythwrought/tests/world-ascension-ordinary-adventure-browser.mjs:1020:8
+
+Node.js v24.22.3
