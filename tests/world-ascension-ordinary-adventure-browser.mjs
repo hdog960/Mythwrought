@@ -114,7 +114,7 @@ async function walk(start,end){
   }finally{await page.keyboard.up('w');}
 }
 
-async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false,timeoutPerBlock=0}={}){
+async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false,timeoutPerBlock=0,saveProgress}={}){
   const visited=[];
   let anchor=0;
   for(let index=1;index<route.length;index++){
@@ -179,6 +179,7 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false,ti
       }
       visited.push({point,stance:stopped});
     }finally{await page.keyboard.up('w');}
+    if(saveProgress&&visited.length%24===0)await saveProgress(visited);
   }
   return visited;
 }
@@ -207,6 +208,7 @@ async function walkOriginalCourse(route,options){
     assert.ok(rows[0][1]);
     assert.equal(rows[0][1],rows[1][1]);
     assert.deepEqual(JSON.parse(rows[0][1]).tombstones,report.sceneryRemovals.map(row=>row.instanceKey).sort());
+    await saveReport();
   }
   walked.push(...await walkGroundedCourse(route.slice(offset),options));
   return walked;
@@ -853,9 +855,13 @@ async function runUnderworldPassage(){
       const initial=await current();
       assert.ok(initial.onGround&&!initial.creative&&
         Math.hypot(initial.x-spawn.x,initial.feet-spawn.feet,initial.z-spawn.z)<.05,JSON.stringify(initial));
-      const visited=await walkGroundedCourse(fixtureCells,{boundedLegs:true});
-      const entrance=await current();
-      report.spawnApproach={initial,entrance,visited,routeSha256,nativePositions:fixtureCells.length};
+      report.spawnApproach={initial,visited:[],routeSha256,nativePositions:fixtureCells.length};
+      await saveReport();
+      report.spawnApproach.visited=await walkGroundedCourse(fixtureCells,{boundedLegs:true,async saveProgress(visited){
+        report.spawnApproach.visited=visited;
+        await saveReport();
+      }});
+      report.spawnApproach.entrance=await current();
       await saveReport();
     }else await place(route[0]);
     const visited=await walkOriginalCourse(route.slice(0,firstDescentIndex+1),{
