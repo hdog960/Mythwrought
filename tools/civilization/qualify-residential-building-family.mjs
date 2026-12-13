@@ -17,6 +17,7 @@ import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workpla
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
+import { verifyAuthoredHearthWorkday } from './original-service-workday.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { verifyMountedHearthAccess } from './village-plot-replay.mjs';
 
@@ -26,14 +27,15 @@ const species = ELDERWOOD_WORKERS.find(row => row.id === 'aw:seed-trader').speci
 const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } };
 const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 
-export async function qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
+export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
   previous, previousGeometryDirectory }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
-    { createHearthFixtureContract }, { validateBlueprint }] = await Promise.all([
+    { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
     load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
     load('src/building-pool/roadmap-1a/m1-physical-sources.mjs'), load('src/building-pool/unified/placement.mjs'),
     load('tools/building-pool/fixture-placement-contracts.mjs'), load('src/building-pool/roadmap-1a/legacy-schema.mjs'),
+    load('src/building-pool/roadmap-1b/legacy-stable-schema.mjs'),
   ]);
   const started = performance.now();
   const evidence = new Map(), producerBlobs = new Map(), results = [];
@@ -41,7 +43,8 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
   if (geometryDirectory) await mkdir(geometryDirectory);
   for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     const original = sources.get(canonicalId);
-    const result = { canonicalId, sourceVersion, biome: inherited.get(canonicalId).biome,
+    const { biome, category } = inherited.get(canonicalId);
+    const result = { canonicalId, sourceVersion, biome, category,
       producer: { path: original.sourcePath, blob: original.sourceBlob } };
     const previousResult = previous?.get(canonicalId);
     if (previousResult?.sourceVersion === sourceVersion && previousResult.producer.path === original.sourcePath &&
@@ -103,7 +106,10 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
       }
       check = 'authored-structural-contract';
       const turns = testedSite?.turns ?? 0;
-      if (!testedSite) validateBlueprint(blueprint);
+      if (!testedSite) {
+        const schema = Object.hasOwn(hearthSchema.QUOTAS, category) ? hearthSchema : communitySchema;
+        schema.validateBlueprint(blueprint);
+      }
       const contract = placement ? createPlacementContract(placement) : createHearthFixtureContract(blueprint, {
         sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
       });
@@ -156,9 +162,14 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
       const { walkableCellsChecked, doorPairsChecked } = verifyMountedHearthAccess(cold, overlay, plan, approach, doorSource.hearthsDoorCrossing);
       result.nativeAccess = { walkableCellsChecked, doorPairsChecked };
 
-      check = 'resident-rooms-and-routes';
-      result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
-      assert.ok(result.rooms.length > 0);
+      if (category === 'house' || category === 'inn') {
+        check = category === 'house' ? 'resident-rooms-and-routes' : 'guest-rooms-and-routes';
+        result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
+        assert.ok(result.rooms.length > 0);
+      } else if (biome === 'snow') {
+        try { result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource); }
+        catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }
+      }
       result.placement = placement ?? contract;
       result.fixtureOverrides = overrides;
       result.nativeOrigin = origin;
@@ -172,7 +183,7 @@ export async function qualifyResidentialBatch({ builder, builderHead, inherited,
     }
     results.push(result);
   }
-  return { evidenceScope: 'Residential source and runtime compatibility on bounded native support',
+  return { evidenceScope: 'Original Hearths source and runtime compatibility on bounded native support',
     inspected: results.length, geometryReads, reusedNative, transferReads, distinctOriginalEvidenceFiles: evidence.size,
     passed: results.filter(row => row.state === 'native-compatible').length,
     failures: Object.groupBy(results.filter(row => row.state === 'exception').map(row => row.canonicalId),

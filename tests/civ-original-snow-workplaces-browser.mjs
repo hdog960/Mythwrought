@@ -1,0 +1,130 @@
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
+
+const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch({ executablePath });
+const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
+const page = await context.newPage();
+const { scope, placementSha256, pavedStageSha256 } = review;
+const report = { stage: 'install and commission original Snow services', scope, errors: [] };
+const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
+const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
+const receipts = identity => page.evaluate(async identity => {
+  const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
+  return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
+}, identity);
+const ledger = identity => page.evaluate(async identity => {
+  const [{ combinedVillagePlacementScope }, { GAMEPLAY_DB, GAMEPLAY_STORE }, { V8_STORAGE_PREFIX }] = await Promise.all([
+    import('/src/civilization/service-placement.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
+    import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+  ]);
+  const { worldId, profileId, generation } = combinedVillagePlacementScope(identity);
+  return new Promise((resolve, reject) => {
+    const opening = indexedDB.open(V8_STORAGE_PREFIX + GAMEPLAY_DB);
+    opening.onerror = () => reject(opening.error);
+    opening.onsuccess = () => {
+      const database = opening.result, txn = database.transaction(GAMEPLAY_STORE);
+      const row = txn.objectStore(GAMEPLAY_STORE).get(JSON.stringify([worldId, profileId, generation]));
+      txn.oncomplete = () => { database.close(); resolve(row.result); };
+      txn.onabort = () => { database.close(); reject(txn.error); };
+    };
+  });
+}, identity);
+
+async function visit(category, anchor) {
+  const plot = review.selection.find(row => row.canonicalId.split(':')[1] === category);
+  assert.ok(plot && plot.turns === 0);
+  const point = plot.origin.map((value, axis) => value + anchor[axis] + (axis === 1 ? 0 : .5));
+  await page.evaluate(point => {
+    const game = window.__mythwroughtTest;
+    game.teleportCave(...point);
+    game.setOrientation(0, -1.15);
+  }, point);
+  return wait(point => {
+    const pose = window.__mythwroughtTest?.m5ObservedPose();
+    return pose?.onGround && !pose.creative && Math.hypot(pose.x - point[0], pose.feet - point[1], pose.z - point[2]) < .03 && pose;
+  }, point).then(value => value.jsonValue());
+}
+
+page.on('pageerror', error => report.errors.push(error.message));
+page.on('dialog', dialog => dialog.accept());
+try {
+  await page.goto(origin + '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612', { waitUntil: 'domcontentloaded' });
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  await page.waitForFunction(() => Boolean(window.__mythwroughtTest));
+  assert.equal(await page.evaluate(async () => {
+    const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
+    return (await ensureM5OfflineCache()).supported;
+  }), true);
+  await wait(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+  await page.locator('#menu').tap();
+  await page.locator('#newWorld').tap();
+  await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest;
+    const profile = game?.fourBiomeProfile();
+    return profile?.seed === seed && profile.generator === generator && document.querySelector('#scene').dataset.mobWriter === 'active';
+  }, scope, 420000);
+  const placed = await receipts(scope);
+  assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
+  report.receipts = { placementSha256, pavedStageSha256 };
+  const advanced = page.locator('#advancedMenu');
+  if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#renderPreset').selectOption('battery');
+  await page.locator('#closeHelp').tap();
+
+  report.stage = 'staffed Snowroot grain purchase';
+  report.barnStance = await visit('farm-barn', [8, 1, 5]);
+  await save();
+  const trade = page.getByRole('button', { name: 'Trade', exact: true });
+  const panel = page.getByRole('dialog', { name: 'Trade at Snowroot Provision Barn' });
+  await trade.waitFor({ state: 'visible', timeout: 240000 });
+  await trade.tap();
+  const grain = panel.locator('article').filter({ hasText: 'Buy Threshed Grain' }).getByRole('button', { name: 'Review offer', exact: true });
+  await grain.tap({ timeout: 240000 });
+  await panel.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
+  await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
+  await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
+  await panel.getByRole('button', { name: 'Close', exact: true }).tap();
+  const tradeBytes = await ledger(scope), gameplay = JSON.parse(tradeBytes), state = JSON.parse(gameplay.state);
+  const merchantId = 'r1:farm-barn:snow:small:001';
+  assert.equal(state.inventory.stock['artifice:material:threshed-grain'], 1);
+  assert.equal(state.merchantAccount.wallet, 880);
+  const restock = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock' &&
+    JSON.parse(receipt.outcome).merchantId === merchantId);
+  assert.ok(restock && JSON.parse(restock.outcome).cycle > 0);
+  report.grain = { account: state.merchantAccount, inventory: state.inventory, restock: JSON.parse(restock.outcome) };
+
+  report.stage = 'staffed Hearthfrost bathhouse';
+  report.bathStance = await visit('bathhouse', [4, 1, 11]);
+  await save();
+  const warm = page.getByRole('button', { name: 'Use the warm room' });
+  await warm.waitFor({ state: 'visible', timeout: 240000 });
+  await warm.tap();
+  await wait(() => document.querySelector('#status').textContent === 'You use the staffed warm room at Hearthfrost Winter Baths.');
+  await page.locator('#miniMapButton').tap();
+  await page.locator('#navLandmarkList option').filter({ hasText: /^Hearthfrost Winter Baths$/ }).waitFor({ state: 'attached' });
+  await page.locator('#closeExploration').tap();
+
+  report.stage = 'cold reviewed Snow services';
+  await save();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await wait(() => document.querySelector('#scene').dataset.mobWriter === 'active');
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  const reopened = await receipts(scope);
+  assert.deepEqual([reopened.placementSha256, reopened.pavedStageSha256], [placementSha256, pavedStageSha256]);
+  assert.equal(await ledger(scope), tradeBytes);
+  assert.deepEqual(report.errors, []);
+  report.stage = 'representative installed Snow workday, service and cold recovery verified';
+} catch (error) {
+  report.failure = error.message;
+  throw error;
+} finally {
+  await save();
+  await browser.close();
+}

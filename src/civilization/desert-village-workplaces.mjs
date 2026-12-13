@@ -51,17 +51,19 @@ const workplaces = [
   },
 ];
 
-function supportedFloor(world, [x, feet, z]) {
-  return world.get(x, feet - 1, z) === BLOCK.STONE && !collides(world, x + .5, feet, z + .5) &&
-    collides(world, x + .5, feet - .002, z + .5) && waterImmersion(world, { x: x + .5, feet, z: z + .5 }) === 0;
+function supportedFloor(world, [x, feet, z], floor) {
+  return world.get(Math.floor(x), Math.floor(feet) - 1, Math.floor(z)) === floor && !collides(world, x, feet, z) &&
+    collides(world, x, feet - .002, z) && waterImmersion(world, { x, feet, z }) === 0;
 }
 
-export function inspectDesertVillageWorkplaces(world, plots) {
+export const inspectDesertVillageWorkplaces = (world, plots) => inspectVillageWorkplaces(world, plots, workplaces);
+
+export function inspectVillageWorkplaces(world, plots, contracts) {
   const query = createWorldQuery(createM7MobCollisionReader(world), {
     resident: () => true, sectionAt: runtimeSectionForY,
     observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }),
   });
-  return workplaces.flatMap(contract => {
+  return contracts.flatMap(contract => {
     const plot = plots.find(candidate => candidate.canonicalId === contract.canonicalId);
     if (plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
@@ -69,10 +71,12 @@ export function inspectDesertVillageWorkplaces(world, plots) {
       const original = world.manual14Layer?.get(at(contract.fixture.at));
       if (original?.numericId !== contract.fixture.numericId || original.orientation !== contract.fixture.orientation) return [];
     }
-    const floor = contract.route.map(atCell => at(atCell));
+    const center = ([x, feet, z]) => [x + .5, feet, z + .5];
+    const route = contract.routeOffset ? contract.routeOffset.map(point => point.map((value, axis) => value + plot.origin[axis])) :
+      contract.route.map(local => center(at(local)));
     const publicCell = contract.publicCell && at(contract.publicCell);
-    if (!floor.every(point => supportedFloor(world, point)) || publicCell && !supportedFloor(world, publicCell)) return [];
-    const route = floor.map(([x, feet, z]) => [x + .5, feet, z + .5]);
+    const floor = contract.floor ?? BLOCK.STONE;
+    if (!route.every(point => supportedFloor(world, point, floor)) || publicCell && !supportedFloor(world, center(publicCell), floor)) return [];
     const traversable = (from, to) => {
       const leg = findRoute(query, worker, from, to, { quota: 8, radius: 5 });
       return leg.status === 'complete' && leg.nodes.length === 1;
@@ -82,7 +86,9 @@ export function inspectDesertVillageWorkplaces(world, plots) {
   });
 }
 
-export async function openDesertVillageWorkplaces(ports, { scope, placement, placementSha256 }) {
+export const openDesertVillageWorkplaces = (ports, receipts) => openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: workplaces });
+
+export async function openVillageWorkplaces(ports, { scope, placement, placementSha256 }, { biome, contracts }) {
   const { getWorld, isCurrent, readPlayer, readCitizen } = ports;
   const world = getWorld();
   const reference = placement.request.evidence;
@@ -90,7 +96,7 @@ export async function openDesertVillageWorkplaces(ports, { scope, placement, pla
   if (!plots || !isCurrent()) return [];
   const ownerScope = { worldId: 'world:' + scope.seed, profileId: scope.generator };
   const revision = createMobSourceRevision(world);
-  const active = await Promise.all(inspectDesertVillageWorkplaces(world, plots).map(async ({ contract, route, publicCell }) => {
+  const active = await Promise.all(inspectVillageWorkplaces(world, plots, contracts).map(async ({ contract, route, publicCell }) => {
     const { key, displayName, occupation, intents, building, publicShift, canonicalId, sourceVersion } = contract;
     const id = scope.site + ':' + key + ':' + occupation;
     const station = route.at(-1);
@@ -100,19 +106,19 @@ export async function openDesertVillageWorkplaces(ports, { scope, placement, pla
       if (!isCurrent()) return false;
       const before = revision();
       if (checkedRevision !== before) {
-        clear = inspectDesertVillageWorkplaces(world, plots).some(match => match.contract === contract);
+        clear = inspectVillageWorkplaces(world, plots, [contract]).length === 1;
         checkedRevision = before;
       }
       return clear && revision() === before;
     }
     const readPublic = () => publicCell && observeGroundedService({
-      getWorld, readPlayer, isCurrent, point: publicCell, floor: BLOCK.STONE,
+      getWorld, readPlayer, isCurrent, point: publicCell, floor: contract.floor ?? BLOCK.STONE,
       source: { id: settlementLandmarkId(scope.site, key), label: building, canonicalId, sourceVersion },
     })?.read();
     const citizen = await openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
-      scopeToSite: true, registryGeneration: 'civ-desert-village-' + occupation, workplace: scope.site + ':' + key,
-      biome: 'desert', appearance, displayName, participates: routeClear, trackCycles: occupation === 'barn-worker',
+      scopeToSite: true, registryGeneration: 'civ-' + biome + '-village-' + occupation, workplace: scope.site + ':' + key,
+      biome, appearance, displayName, participates: routeClear, trackCycles: occupation === 'barn-worker',
       serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
         (occupation !== 'barn-worker' || (citizen.readCompletedCycles() ?? 0) > 0),
       assignment: { id, occupation, home: route[0], station, placement: placementSha256 },

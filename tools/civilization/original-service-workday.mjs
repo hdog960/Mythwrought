@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { findRoute } from '../../src/mobs/navigation.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
+import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 
 const roles = {
@@ -16,6 +18,51 @@ const roles = {
 const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const point = ({ x, y, z }) => [x, y, z];
 const horizontalNeighbors = ([x, y, z]) => directions.map(([dx, dz]) => [x + dx, y, z + dz]);
+const snowHearthRoles = {
+  'farm-barn': { visitor: 'sled-loading-hall', staff: 'cold-grain-store', occupation: 'barn-worker' },
+  bathhouse: { visitor: 'dry-warming-zone', staff: 'snow-entry-changing', occupation: 'bath-attendant' },
+  tavern: { visitor: 'taproom', staff: 'kitchen', occupation: 'publican' },
+};
+
+export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
+  const roles = blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
+  if (!roles) return undefined;
+  const visitorRoom = blueprint.rooms.find(room => room.id === roles.visitor);
+  const staffRoom = blueprint.rooms.find(room => room.id === roles.staff);
+  if (!visitorRoom || !staffRoom) return undefined;
+  const appearance = 'aw:seed-trader';
+  const species = ELDERWOOD_WORKERS.find(worker => worker.id === appearance).species;
+  const worker = { ...species, movement: { ...species.movement, stepHeight: 0 } };
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
+    observe: () => ({ hazard: false }) });
+  const positions = housePositions(overlay, plan);
+  const grounded = local => query.grounded(positions.playerAt(local.map((value, axis) => value + (axis === 1 ? 0 : .5))), worker.body);
+  function inRoom(room) {
+    const distance = local => local.reduce((sum, value, axis) => sum + Math.abs(value - (room.min[axis] + room.max[axis] - 1) / 2), 0);
+    return blueprint.walkable.filter(local => local.every((value, axis) => value >= room.min[axis] && value < room.max[axis]) && grounded(local))
+      .sort((a, b) => distance(a) - distance(b));
+  }
+  const publicCells = inRoom(visitorRoom), staffCells = inRoom(staffRoom);
+  const visits = new Set(publicCells.map(local => local.join(',')));
+  const visit = publicCells.find(local => horizontalNeighbors(local).some(neighbor => visits.has(neighbor.join(','))));
+  assert.ok(visit && staffCells.length, 'Original service room has no separate supported public and staff stances');
+  const stations = horizontalNeighbors(visit).filter(local => visits.has(local.join(',')));
+  const targetKeys = stations.map(local => positions.at(local).join(','));
+  const routes = traceOriginalHearthRoutes(world, blueprint, positions, stations.map(positions.at),
+    { ...doors, buildHearthsDoorSuccessor: () => overlay }, staffCells[0]);
+  for (const key of targetKeys) {
+    const route = routes.get(key)?.waypoints;
+    if (!route || route.length < 2) continue;
+    const outward = walkResidentRoute(query, route, world.seed, worker);
+    const returning = walkResidentRoute(query, route.toReversed(), world.seed, worker);
+    if (!outward.ok || !returning.ok) continue;
+    const [x, y, z] = positions.at(visit);
+    return { appearance, occupation: roles.occupation, visitor: { room: visitorRoom.id, cell: visit, floor: world.get(x, y - 1, z) },
+      staff: { room: staffRoom.id, cell: staffCells[0] }, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
+      verifiedMovementTicks: [outward.ticks, returning.ticks] };
+  }
+  throw Error('Original service rooms have no shared player and employee route');
+}
 
 export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
   const policy = roles[blueprint.category];

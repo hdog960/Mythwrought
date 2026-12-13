@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyPrivateCommerceInventory, privateCivilizationActor,
   readPrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending } from '../src/age-of-integration/private-inventory-ports.mjs';
-import { merchantRestockQuantity, saltwindDeliveryLots, saltwindGrainStockPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
+import { grainBarnForStockPolicy, merchantRestockQuantity, saltwindDeliveryLots, saltwindGrainStockPolicy,
+  snowrootGrainStockPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
 
 test('commerce applies one catalog item delta to the existing inventory', () => {
   const inventory = readPrivateInventory('{}', privateCivilizationActor);
@@ -22,14 +23,18 @@ test('commerce applies one catalog item delta to the existing inventory', () => 
   assert.equal(applyPrivateCommerceInventory(stocked, { itemId: 'foreign', playerItemDelta: 1 }), null);
 });
 
-test('Saltwind grain is bounded by completed workdays and adds capacity only on acquisition', () => {
-  const offer = { stockCapacity: saltwindDeliveryLots, stockPolicyRevision: saltwindGrainStockPolicy };
-  assert.equal(merchantRestockQuantity(offer, 0, 0, 0), 0);
-  assert.equal(merchantRestockQuantity(offer, 0, 0, 1), 1);
-  assert.equal(merchantRestockQuantity(offer, 1, 1, 1), 0);
-  assert.equal(merchantRestockQuantity(offer, 1, 1, saltwindDeliveryLots), saltwindDeliveryLots - 1);
-  assert.equal(merchantRestockQuantity(offer, 7, 1, saltwindDeliveryLots), 0);
-  assert.equal(merchantRestockQuantity(offer, 7, saltwindDeliveryLots, saltwindDeliveryLots + 1), 0);
+test('original barn grain is bounded by completed workdays and adds capacity only on acquisition', () => {
+  for (const [policy, canonicalId] of [[saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
+    [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001']]) {
+    assert.equal(grainBarnForStockPolicy(policy), canonicalId);
+    const offer = { stockCapacity: saltwindDeliveryLots, stockPolicyRevision: policy };
+    assert.equal(merchantRestockQuantity(offer, 0, 0, 0), 0);
+    assert.equal(merchantRestockQuantity(offer, 0, 0, 1), 1);
+    assert.equal(merchantRestockQuantity(offer, 1, 1, 1), 0);
+    assert.equal(merchantRestockQuantity(offer, 1, 1, saltwindDeliveryLots), saltwindDeliveryLots - 1);
+    assert.equal(merchantRestockQuantity(offer, 7, 1, saltwindDeliveryLots), 0);
+    assert.equal(merchantRestockQuantity(offer, 7, saltwindDeliveryLots, saltwindDeliveryLots + 1), 0);
+  }
   const itemId = 'artifice:material:threshed-grain';
   const before = readPrivateInventory('{}', privateCivilizationActor);
   assert.equal(Object.hasOwn(before.capacity, itemId), false);

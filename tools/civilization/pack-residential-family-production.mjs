@@ -82,6 +82,7 @@ for (const filename of reports) {
       assert.equal(sha(payload), sourceVersion);
       const blueprint = JSON.parse(payload);
       assert.equal(blueprint.id, original.producerId ?? canonicalId);
+      assert.equal(blueprint.category, 'house', 'Residential admissions require an original house');
 
       check = 'receiving-fixtures-and-mesh';
       const fixture = { [blueprint.id]: { sourceVersion, overrides: result.fixtureOverrides } };

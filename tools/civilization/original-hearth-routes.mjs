@@ -2,8 +2,8 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 
 const cardinals = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const walkingPoints = points => points.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
-export function traceOriginalHearthRoutes(world, original, { at, playerAt }, targets, doors) {
-  const entry = original.portals.find(portal => portal.from === 'outside' && portal.passable);
+export function traceOriginalHearthRoutes(world, original, { at, playerAt }, targets, doors, start) {
+  const entry = start ?? original.portals.find(portal => portal.from === 'outside' && portal.passable).at;
   const { doors: panels } = doors.buildHearthsDoorSuccessor(original);
   const panelsByCell = new Map(panels.map(panel => [panel.portalAt.join(','), panel]));
   const byCell = new Map(original.walkable.map(cell => [cell.join(','), cell]));
@@ -18,8 +18,8 @@ export function traceOriginalHearthRoutes(world, original, { at, playerAt }, tar
     }
     return point;
   }
-  const queue = [{ cell: entry.at, prior: null, segment: [playerAt(lane(entry.at, panelsByCell.get(entry.at.join(','))))] }];
-  const reached = new Set([entry.at.join(',')]);
+  const queue = [{ cell: entry, prior: null, segment: [playerAt(lane(entry, panelsByCell.get(entry.join(','))))] }];
+  const reached = new Set([entry.join(',')]);
   const tested = new Set();
   for (let index = 0; index < queue.length && pending.size; index++) {
     const current = queue[index];

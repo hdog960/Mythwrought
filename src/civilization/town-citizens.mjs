@@ -74,7 +74,7 @@ async function openGeneratedTownServices(ports, world, generator) {
   const easternTown = authority.receipts.scope.site === 'civ:surface-v1:-1247:2:3';
   const westernTown = authority.receipts.scope.site === westernDesertTownSite;
   const reviewedCity = world.seed === 32231 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
-  const [desert, snow, readAnimalShelter, housing, school] = await Promise.all([
+  const [desert, snow, readAnimalShelter, housing, school, snowWorkplaces] = await Promise.all([
     openReviewedTownServices(currentPorts, authority.receipts).catch(() => null),
     openCombinedFrostmugInnkeeper(currentPorts).catch(() => null),
     openIcetrailAnimalShelter(currentPorts).catch(() => null),
@@ -94,8 +94,10 @@ async function openGeneratedTownServices(ports, world, generator) {
         : null,
     reviewedCity ? import('./saffrongate-teacher.mjs').then(({ openSaffrongateTeacher }) =>
       openSaffrongateTeacher(currentPorts)).catch(() => null) : null,
+    snowSite ? import('./snow-village-workplaces.mjs').then(({ openSnowVillageWorkplaces }) =>
+      openSnowVillageWorkplaces(currentPorts, authority.receipts)).catch(() => null) : null,
   ]);
-  const residents = [...(housing?.citizens ?? []), ...(school?.citizens ?? [])];
+  const residents = [...(housing?.citizens ?? []), ...(school?.citizens ?? []), ...(snowWorkplaces?.citizens ?? [])];
   if (!currentPorts.isCurrent() || (!desert && !snow && !readAnimalShelter && !residents.length)) return null;
   const redwash = (world.seed === 27206 && generator === WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR || easternTown) &&
     desert?.readStaffedCounter
@@ -104,14 +106,14 @@ async function openGeneratedTownServices(ports, world, generator) {
         ? desert.readStaffedCounter(ports.readCitizen) : null,
         readSupplyCycle: desert.readSupplyCycle }, authority.receipts)).catch(() => null) : null;
   if (!currentPorts.isCurrent()) return null;
-  const venues = [housing?.commerce, redwash].filter(Boolean);
+  const venues = [housing?.commerce, redwash, snowWorkplaces?.commerce].filter(Boolean);
   const trade = routeStockSettlementVenues(venues);
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
     observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
     readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
     readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
     easternTownGuard: easternTown ? housing?.citizens.find(citizen => citizen.watchHostiles) : undefined,
-    readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter,
+    readStaffedCounter: desert?.readStaffedCounter, readAnimalShelter, readWarmRoom: snowWorkplaces?.readWarmRoom,
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     isTradeAvailable: trade.isTradeAvailable, openCommerce: trade.openCommerce };
 }

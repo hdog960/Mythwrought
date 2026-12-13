@@ -1,10 +1,9 @@
-import { saltwindDeliveryLots, saltwindGrainStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
-import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
+import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { openOrdinaryDesertVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { openRedwashStockCommerce, redwashTerms } from './redwash-stock-commerce.mjs';
-import { combinedVillagePlacementScope, inspectCombinedVillagePlacement } from './service-placement.mjs';
-import { openStockSettlementCommerce, routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
+import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
+import { inspectCombinedVillagePlacement } from './service-placement.mjs';
+import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
 
 /** Attach one actual generated village to the existing actor and trade owners. */
@@ -29,15 +28,9 @@ export async function openOrdinaryDesertVillage(ports, scope) {
     readCounter: () => ports.canTrade?.() === true ? services.readStaffedCounter(ports.readCitizen) : null,
   }, receipts) : null;
   const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
-  const grain = barn ? await openStockSettlementCommerce({ indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
-    scope: combinedVillagePlacementScope(scope), seed: scope.seed, isCurrent,
-    readCounter: () => ports.canTrade?.() === true ? barn.observe() : null,
-    readSupplyCycle: () => Math.min(barn.citizen.readCompletedCycles() ?? 0, saltwindDeliveryLots),
-  }, { label: 'Saltwind Threshing Store', placementReference: placement.request.evidence, terms: {
-    ...redwashTerms, itemId: 'artifice:material:threshed-grain', catalogRevision: 'civ:saltwind:wares-v1',
-    valuationRevision: 'adventure:ad5:saltwind-v1', stockPolicyRevision: saltwindGrainStockPolicy,
-    stockCapacity: saltwindDeliveryLots, stock: 0, merchantId: barn.canonicalId, placementVersion: barn.sourceVersion,
-  } }) : null;
+  const grain = barn ? await openBarnStockCommerce(activePorts, receipts, barn, {
+    label: 'Saltwind Threshing Store', catalogRevision: 'civ:saltwind:wares-v1', valuationRevision: 'adventure:ad5:saltwind-v1',
+  }) : null;
   if (!isCurrent()) return null;
   const trade = routeStockSettlementVenues([redwash, grain].filter(Boolean));
   const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');

@@ -7,8 +7,8 @@ import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
-assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential'].includes(mode),
-  'Pass the frozen Builder checkout, a new report path and --inventory, --residential or --derived-residential.');
+assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services', '--selected-hearth-services'].includes(mode),
+  'Pass the frozen Builder checkout, a new report path and a supported qualification mode.');
 const began = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
@@ -56,13 +56,22 @@ if (mode === '--inventory') {
     groups: [...familyGroups.values()], members });
 } else {
   const reuse = options.find(option => option.startsWith('--reuse='))?.slice('--reuse='.length);
-  const ranges = options.filter(option => !option.startsWith('--reuse='));
+  const sourceList = options.find(option => option.startsWith('--sources='))?.slice('--sources='.length);
+  const selection = new Set(sourceList?.split(','));
+  const ranges = options.filter(option => !option.startsWith('--reuse=') && !option.startsWith('--sources='));
   const [start = '0', limit = '24'] = ranges;
-  assert.ok(options.length === ranges.length + Number(Boolean(reuse)) && ranges.length <= 2 &&
+  assert.ok(options.length === ranges.length + Number(Boolean(reuse)) + Number(Boolean(sourceList)) && ranges.length <= 2 &&
+    Boolean(sourceList) === (mode === '--selected-hearth-services') &&
     /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
-  const houses = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
-    fixtures.filter(row => inherited.get(row.canonicalId)?.category === 'house');
-  const batch = houses.slice(Number(start), Number(start) + Number(limit));
+  const candidates = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
+    mode === '--selected-hearth-services' ? members.filter(row => selection.has(row.canonicalId) && row.canonicalId.startsWith('r1:') &&
+      row.category !== 'house').map(row => originalFixtures.get(row.canonicalId) ?? row) :
+    fixtures.filter(({ canonicalId }) => {
+      const entry = inherited.get(canonicalId);
+      return mode === '--hearth-services' ? canonicalId.startsWith('r1:') && entry.category !== 'house' : entry.category === 'house';
+    });
+  if (sourceList) assert.equal(candidates.length, selection.size);
+  const batch = candidates.slice(Number(start), Number(start) + Number(limit));
   assert.ok(batch.length > 0);
   const root = new URL('../../', import.meta.url).href;
   const modules = new Set([import.meta.url]);
@@ -71,7 +80,7 @@ if (mode === '--inventory') {
     return next(url, context);
   } });
   try {
-    const { qualifyResidentialBatch } = await import('./qualify-residential-building-family.mjs');
+    const { qualifyHearthBatch } = await import('./qualify-residential-building-family.mjs');
     const capture = async () => {
       const names = [...modules].sort();
       const files = await Promise.all(names.map(async name => [name.slice(root.length), sha(await readFile(new URL(name)))]));
@@ -82,7 +91,7 @@ if (mode === '--inventory') {
     const previous = reusable?.scopeMode === mode && reusable.builderTree === builderTree &&
       reusable.originalFixtureSha256 === report.originalFixtureSha256 && reusable.dependencies?.digest === dependencies.digest ?
       new Map(reusable.results.map(row => [row.canonicalId, row])) : null;
-    Object.assign(report, await qualifyResidentialBatch({ builder, builderHead, inherited, sources, git, batch,
+    Object.assign(report, await qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch,
       geometryDirectory: output + '.geometry', previous, previousGeometryDirectory: reuse && reuse + '.geometry' }));
     report.dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
     report.scopeMode = mode;

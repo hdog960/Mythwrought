@@ -4,13 +4,19 @@ import {priceQuote} from './commerce-quote.mjs';
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
 export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
 export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
+export const snowrootGrainStockPolicy = 'adventure:ad6:snowroot-grain-v1';
 export const saltwindDeliveryLots = 8;
+const grainBarns = new Map([
+  [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
+  [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001'],
+]);
+export const grainBarnForStockPolicy = policy => grainBarns.get(policy);
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
-  policy === saltwindGrainStockPolicy;
+  grainBarns.has(policy);
 
 export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
   // The founding cart delivers eight unprocessed lots. Each complete barn workday can thresh one lot.
-  if (offer.stockPolicyRevision === saltwindGrainStockPolicy) {
+  if (grainBarns.has(offer.stockPolicyRevision)) {
     const quantity = Math.min(completedCycle, saltwindDeliveryLots) - priorCycle;
     return quantity <= offer.stockCapacity - stock ? quantity : 0;
   }

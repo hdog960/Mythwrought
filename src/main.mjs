@@ -2663,7 +2663,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const visit=owner[method]();
       if(visit)return visit;
     }
-    return null;
+    return stockSettlement?.[method]?.()??null;
   };
   const readWarmRoom=()=>ordinaryService('readWarmRoom');
   useWarmRoom.onclick=()=>{
