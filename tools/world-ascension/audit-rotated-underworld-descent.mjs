@@ -4,10 +4,12 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
 
 const root = new URL('../../', import.meta.url);
-const [output] = process.argv.slice(2);
+const [output, fixture] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh original route report path');
-const seed = 181;
-const generator = 'mythwrought-world-ascension-v120';
+const defaultFixture = new URL('docs/developer-checkpoints/evidence/2026-12-13/v923-business-seed-181-native.json', root);
+const lower = JSON.parse(await readFile(fixture ?? defaultFixture, 'utf8'));
+const {seed,generator} = lower;
+assert.equal(generator, 'mythwrought-world-ascension-v120');
 const capture = Symbol.for('mythwrought-rotated-stair-audit');
 let selection;
 let hooked = false;
@@ -30,16 +32,14 @@ const hook = registerHooks({
 });
 const [
   { FourRegionWorld, fourRegionProfile }, { Pack2LiveWorld }, { mountClosedV41Entrance }, { traverseRetainedDescent },
-  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { stepPlayer },
+  { planEnvironmentalScenery }, { createCandidateScene }, { BLOCK, collides, terrainHeight }, { stepPlayer }, { naturalCaveCorridor },
 ] = await Promise.all([
   'src/manual-biomes/profile-world.mjs', 'src/pack2-world.mjs', 'src/forgotten-depths/closed-v41-entrance.mjs',
   'src/living-underworld/retained-switchback-descent-route.mjs', 'src/nonblock/staged-habitats.mjs',
-  'src/nonblock/candidate-scene.mjs', 'src/voxel.mjs', 'src/physics.mjs',
+  'src/nonblock/candidate-scene.mjs', 'src/voxel.mjs', 'src/physics.mjs', 'src/exploration-cues.mjs',
 ].map(rel => import(new URL(rel, root))));
 hook.deregister();
 assert.ok(hooked);
-const lower = JSON.parse(await readFile(new URL('docs/developer-checkpoints/evidence/2026-12-13/v923-business-seed-181-native.json', root), 'utf8'));
-assert.deepEqual([lower.seed, lower.generator], [seed,generator]);
 const base = new FourRegionWorld(seed, fourRegionProfile(seed,generator));
 delete globalThis[capture];
 assert.ok(selection?.deepestRoute?.length);
@@ -55,9 +55,6 @@ assert.deepEqual(surfaceToLowest.at(-1), base.lowestUnderworldLanding);
 assert.deepEqual(surfaceToLowest.at(-1), lower.route[0]);
 const route = [...surfaceToLowest, ...lower.route.slice(1)];
 const descentCells = new Set(base.generatedUnderworldDescentCells.map(cell => cell.join(',')));
-const firstDescentIndex = route.findIndex(cell => descentCells.has(cell.join(',')));
-assert.ok(firstDescentIndex > 0 && firstDescentIndex < surfaceToLowest.length - 1);
-const passageCells = route.filter(cell => descentCells.has(cell.join(',')));
 const cuts = [...base.generatedUnderworldCutKeys()].sort();
 assert.equal(cuts.length, lower.cuts);
 assert.equal(createHash('sha256').update(cuts.join(';')).digest('hex'), lower.cutDigest);
@@ -92,7 +89,16 @@ const scenicController = { collides, stepPlayer(world,player,input,dt) {
 const scenicForward = traverseRetainedDescent(world,points,scenicController);
 scene = sceneAt({x:points.at(-1).x+.5,feet:points.at(-1).feet,z:points.at(-1).z+.5});
 const scenicReverse = traverseRetainedDescent(world,points.toReversed(),scenicController);
-assert.ok(scenicForward.ok && scenicReverse.ok, JSON.stringify({scenicForward, scenicReverse}));
+function canObserveDescent(cell) {
+  if (!descentCells.has(cell.join(','))) return false;
+  const [x,feet,z] = cell;
+  const pose = { x:x+.5, feet, z:z+.5 };
+  scene = sceneAt(pose);
+  return naturalCaveCorridor(world,pose);
+}
+const firstDescentIndex = route.findIndex(canObserveDescent);
+assert.ok(firstDescentIndex > 0 && firstDescentIndex < surfaceToLowest.length - 1);
+const passageCells = route.filter(canObserveDescent);
 assert.equal(JSON.stringify(live.save()), initialSave);
 assert.deepEqual(world.pack2Snapshot().cells, []);
 const digest = createHash('sha256').update(JSON.stringify(route)).digest('hex');
@@ -100,4 +106,5 @@ const result = {seed,generator,generated,dungeon:lower.dungeon,site:lower.site,s
   route,routeSha256:digest,landingIndex:surfaceToLowest.length-1,terrain:{forward,reverse},
   mountedScenery:{forward:scenicForward,reverse:scenicReverse,scenes:scenes.size},saveUnchanged:true};
 await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+assert.ok(scenicForward.ok && scenicReverse.ok, JSON.stringify({scenicForward, scenicReverse}));
 console.log(JSON.stringify({generated,count:route.length,first:route[0],landing:route[result.landingIndex],hub:route.at(-1),terrain:result.terrain,mountedScenery:result.mountedScenery}));

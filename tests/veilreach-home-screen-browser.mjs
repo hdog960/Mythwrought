@@ -6,7 +6,8 @@ import {tmpdir} from 'node:os';
 import {resolve,extname,join,sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
-import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR} from '../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,
+  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR} from '../src/environment-ground.mjs';
 
 const {chromium,webkit}=createRequire(import.meta.url)('playwright');
 
@@ -17,6 +18,8 @@ const upgradeOnly=process.argv.includes('--upgrade-only');
 const webkitUpgrade=process.argv.includes('--webkit');
 const completeOnly=process.argv.includes('--complete-only');
 const deviceReport=process.argv.includes('--device-report');
+const rotatedSave=process.argv.includes('--rotated-save');
+assert.ok(!rotatedSave||upgradeOnly&&!deviceReport,'Use --rotated-save with the isolated installed upgrade scope');
 assert.ok(!webkitUpgrade||upgradeOnly,'Use --webkit with --upgrade-only for the installed upgrade rehearsal');
 const withheldAssetOption=process.argv.find(arg=>arg.startsWith('--withhold-asset='));
 assert.ok(!completeOnly||upgradeOnly&&!withheldAssetOption,'Use --complete-only with --upgrade-only and no withheld asset');
@@ -109,12 +112,25 @@ const cacheInventory=release=>page.evaluate(async release=>{
   if(!await caches.has(name))return [];
   return (await (await caches.open(name)).keys()).map(r=>new URL(r.url).pathname).sort();
 },release);
-const oldSave=()=>page.evaluate(async()=>{
+const isolatedSave=seed=>page.evaluate(async seed=>{
   const storageUrl=new URL('./src/manual-biomes/mountain-v8-isolated-storage.mjs',location.href);
   const {mountainV8Storage}=await import(storageUrl.href);
-  const storage=mountainV8Storage(localStorage),slot='mythwrought-v002-world-2026';
+  const storage=mountainV8Storage(localStorage),slot='mythwrought-v002-world-'+seed;
   return [storage.getItem(slot),storage.getItem(slot+'-four-biomes-profile-v1')];
-});
+},seed);
+const oldSave=()=>isolatedSave(2026);
+async function readRotatedSave(){
+  const seed=181,generator=WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR;
+  await page.waitForFunction(({seed,generator})=>{
+    const profile=window.__mythwroughtTest?.fourBiomeProfile();
+    return profile?.seed===seed&&profile.generator===generator&&document.querySelector('#notice').hidden;
+  },{seed,generator},{timeout:150000});
+  const source=await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource());
+  assert.deepEqual([source.id,source.graph,source.socket],['fd:v1:181:0:0','fd1:82607a89532faf29',[457,-173,380]]);
+  const bytes=await isolatedSave(seed);
+  assert.ok(bytes.every(Boolean));
+  return {source,bytes};
+}
 try{
   await page.addInitScript(()=>{
     const original=crypto.getRandomValues.bind(crypto);
@@ -149,6 +165,16 @@ try{
   assert.deepEqual(await oldSave(),saved,'Historical save after online reload of the previous app');
   console.log('Prior Home Screen shell ready',priorRelease,priorFiles.length);
 
+  let rotated;
+  if(rotatedSave){
+    await page.goto(appUrl+'&alpha-preview',{waitUntil:'domcontentloaded'});
+    await settle();
+    await page.locator('#menu').click();
+    await page.locator('#seedInput').fill('181');
+    await page.locator('#switchWorld').click();
+    rotated=await readRotatedSave();
+  }
+
   source=candidate;
   if(!completeOnly){
     // An incomplete package must preserve the previous-good shell.
@@ -171,6 +197,7 @@ try{
     await reload();
     assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),priorRelease);
     assert.deepEqual(await oldSave(),saved,'Historical save after offline fallback to the previous app');
+    if(rotated)assert.deepEqual(await readRotatedSave(),rotated,'Rotated save after offline fallback');
     console.log('PASS missing candidate dependency preserves the previous offline installation',withheldAsset);
     withholdCandidateAsset=false;
     await setOffline(false);
@@ -217,7 +244,8 @@ try{
   await reload();
   assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),GAME_RELEASE);
   assert.deepEqual(await oldSave(),saved);
-  assert.equal((await state()).generator,priorGenerator);
+  assert.equal((await state()).generator,rotated?WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR:priorGenerator);
+  if(rotated)assert.deepEqual(await readRotatedSave(),rotated,'Rotated save after complete offline upgrade');
   console.log('Upgraded same installation and preserved historical edit bytes offline',verified);
   if(deviceReport){
     await page.locator('#menu').click();
@@ -239,6 +267,7 @@ try{
       ...(webkitProfile?{persistentWebKitProfile:true}:{}),
       ...(withheldAssetOption?{withheldAsset}:{}),
       ...(deviceReport?{offlineDeviceReportMatchedBuildAndWorld:true}:{}),
+      ...(rotated?{rotatedSeed:181,rotatedProfilePreserved:true,originalRotatedDungeon:rotated.source}:{}),
       historicalGenerator:priorGenerator,retainedPreviousAssets:priorFiles.length,verifiedCandidateAssets:verified,
       ...(!completeOnly?{incompleteCandidateRefused:true,previousColdOfflineBoot:true}:{}),
       updatedColdOfflineBoot:true,historicalBytesPreserved:true}));

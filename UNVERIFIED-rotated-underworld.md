@@ -51,3 +51,27 @@ VEILREACH_ORIGIN=http://127.0.0.1:4177/ \
 This installed check is pending, as are the full spawn approach and physical iPhone acceptance. The last integrated runtime is v922.
 
 The v48 seed-30248 regression also passed all 721 native positions and the established 726-position mounted detour, keeping the original fixture's scenery refusal at position 106.
+
+## v925 original gallery clearance and observation
+
+A separate v924 five-seed native replay exposed one original clearance failure after seed 43’s lowest landing. The giant stalagmite at `[195,−180,350]` occupied the source-owned gallery route. v925 passes the original bridge and gallery route through the same swept-body clearance check as the original stairs. It retains the lower tread segment when the gallery joins above the first tread. Terrain cuts, supports, dungeon graph and mounted object source geometry stay exact. The final native movement checks passed all five source routes in both directions with scenery collision enabled. Their position counts were 627 on seed 181, 695 on 43, 656 on 22403, 651 on 27194 and 658 on 160000001. The original v48 native path, earlier scenery refusal and established 726-position detour also passed their existing checks.
+
+The installed v924 seed-181 run reached the first below-ground stair at `[460,−1,430]` in Survival and stopped before an eligible quiet-cave corridor. The v925 native fixture qualifies the actual First Descent witness with the original production cave observation function, including mounted scenery. It identifies `[384,−35,408]` at index 102 and preserves all 627 original movement positions. The corrected fixture SHA-256 is `0203771f314c72e6a05791ecd264e2df11324e4b5abb96efd635861f5754be5b`.
+
+Candidate v925 `20261213-rotated-underworld-stairs-rc3` verifies 1,251 exact source assets with manifest SHA-256 `8e25d5f9bb6985d18f47d9027b5769f8e0fd7008f7b66210d79d0ede4e204c98`. The installed v925 seed-181 run is separate from the passing v923 hub-only start. The last integrated runtime stays v922 until the recorded installed gates are satisfied.
+
+```sh
+node tools/world-ascension/audit-rotated-underworld-descent.mjs /tmp/rotated-181-qualified-observation.json
+node scripts/ci/build-stage-cache-manifest.mjs --check
+node tools/devkit/preview.mjs 4178
+```
+
+```sh
+VEILREACH_ORIGIN=http://127.0.0.1:4178/ \
+  ALPHA_WA_DUNGEON_ROUTE=docs/developer-checkpoints/evidence/2026-12-13/v925-business-seed-181-observed-descent-native.json \
+  ALPHA_WA_ADVENTURE_REPORT=/tmp/v925-181-full-installed.json \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-hub
+```
+
+The isolated update runner can preserve the exact existing v923 v120 world across the rejected and complete candidate packages. Use the immutable v923 root at `d5dbbedec7a88207effff5ab7c7ce83fccb36461` as `VEILREACH_PREVIOUS_ROOT` on the same trusted local origin. `node tests/veilreach-home-screen-browser.mjs --upgrade-only --rotated-save --withhold-asset=src/world-ascension/underworld-entrance.mjs` reuses the original worker, retained cache inventory and historical seed-2026 fixture while checking the installed seed-181 profile, terrain and original dungeon. Its installed result and the public predecessor upgrade still need verification on the new package.

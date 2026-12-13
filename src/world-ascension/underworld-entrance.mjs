@@ -140,8 +140,14 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
       const descentCells = requireGallery ? candidate.route
         .filter(({ x, feet, z }) => feet < 0 && gallery.cuts.has(worldKey(x, feet, z)))
         .map(({ x, feet, z }) => Object.freeze([x, feet, z])) : [];
+      const retainedRoutes = [];
+      if (allowRotations && lowest) {
+        retainedRoutes.push(gallery?.route ?? lowest.route);
+        // The northern gallery joins the next tread above the lowest landing.
+        if (gallery?.join) retainedRoutes.push(lowest.route.slice(0, gallery.join + 1));
+      }
       entrance = indexedEntrance(gallery?.cuts ?? lowest?.cuts ?? deep?.cuts ?? candidate.cuts,
-        candidate.openings, lowest?.route[0], descentCells, allowRotations ? lowest?.route : null);
+        candidate.openings, lowest?.route[0], descentCells, retainedRoutes);
       break;
     }
     if (entrance) break;
@@ -151,20 +157,22 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   return entrance;
 }
 
-// Preserve a walkable body envelope through the retained stair route, including
+// Reserve the body envelope through the retained stairs and gallery, including
 // the transitions between steps and the steering room at switchback corners.
-function passageClearance(route) {
+function passageClearance(routes) {
   const columns = new Map();
   const halfWidth = BODY_RADIUS + .12;
-  for (let index = 1; index < route.length; index++) {
-    const a = route[index-1], b = route[index];
-    const box = [Math.min(a.x,b.x)+.5-halfWidth, Math.min(a.feet,b.feet), Math.min(a.z,b.z)+.5-halfWidth,
-      Math.max(a.x,b.x)+.5+halfWidth, Math.max(a.feet,b.feet)+BODY_HEIGHT, Math.max(a.z,b.z)+.5+halfWidth];
-    for (let x = Math.floor(box[0]); x <= Math.floor(box[3]); x++) {
-      for (let z = Math.floor(box[2]); z <= Math.floor(box[5]); z++) {
-        const key = x+','+z;
-        if (!columns.has(key)) columns.set(key, []);
-        columns.get(key).push(box);
+  for (const route of routes) {
+    for (let index = 1; index < route.length; index++) {
+      const a = route[index-1], b = route[index];
+      const box = [Math.min(a.x,b.x)+.5-halfWidth, Math.min(a.feet,b.feet), Math.min(a.z,b.z)+.5-halfWidth,
+        Math.max(a.x,b.x)+.5+halfWidth, Math.max(a.feet,b.feet)+BODY_HEIGHT, Math.max(a.z,b.z)+.5+halfWidth];
+      for (let x = Math.floor(box[0]); x <= Math.floor(box[3]); x++) {
+        for (let z = Math.floor(box[2]); z <= Math.floor(box[5]); z++) {
+          const key = x+','+z;
+          if (!columns.has(key)) columns.set(key, []);
+          columns.get(key).push(box);
+        }
       }
     }
   }
@@ -180,7 +188,7 @@ function passageClearance(route) {
   };
 }
 
-function indexedEntrance(cuts, openings, landing, descentCells = [], retainedRoute = null) {
+function indexedEntrance(cuts, openings, landing, descentCells = [], retainedRoutes = []) {
   const low = [Infinity, Infinity, Infinity], high = [-Infinity, -Infinity, -Infinity];
   const surfaceColumns = new Set();
   for (const key of cuts) {
@@ -194,7 +202,7 @@ function indexedEntrance(cuts, openings, landing, descentCells = [], retainedRou
   return Object.freeze({
     lowestLanding: landing ? Object.freeze([landing.x, landing.feet, landing.z]) : null,
     descentCells: Object.freeze(descentCells),
-    passageIntersects: retainedRoute ? passageClearance(retainedRoute) : null,
+    passageIntersects: retainedRoutes.length ? passageClearance(retainedRoutes) : null,
     cutKeys: () => cuts.values(),
     cutsAt: (x, y, z) => x >= low[0] && x <= high[0] && y >= low[1] && y <= high[1] &&
       z >= low[2] && z <= high[2] && cuts.has(worldKey(x, y, z)),
