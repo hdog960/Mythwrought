@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createForgottenDepthsPuzzleOwner } from '../../src/age-of-integration/forgotten-depths-puzzle-owner.mjs';
+import { createForgottenDepthsSecretOwner } from '../../src/age-of-integration/forgotten-depths-secret-owner.mjs';
 import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import { compileKeyProgression } from '../../src/forgotten-depths/key-progression.mjs';
 import { applyPuzzle, initialPuzzleState, inspectPuzzleClue, puzzleCatalog } from '../../src/forgotten-depths/puzzles.mjs';
 import { compileRewardSites } from '../../src/forgotten-depths/rewards.mjs';
+import { secretCatalog } from '../../src/forgotten-depths/secrets.mjs';
 import { STATE_FIELDS } from '../../src/forgotten-depths/state.mjs';
 import { advanceTrap, initialTrapState, trapCatalog } from '../../src/forgotten-depths/traps.mjs';
 import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
@@ -146,6 +148,23 @@ if (flags.includes('--stations')) {
       visit.clue = owner.clueAt(dungeonState);
       assert.equal(visit.clue.station, visit.station.id);
     }
+    const secret = flags.includes('--secret-e24') && room === 'r0.14'
+      ? secretCatalog(graph, geometry, furnishing).find(row => row.requiredPuzzle === spec.id) : null;
+    let door;
+    if (secret) {
+      assert.deepEqual([secret.id,secret.to,secret.anchor], ['e24','r0.19',[903,-146,112]]);
+      const gate = createForgottenDepthsSecretOwner({ world, binding, readPlayer: () => player,
+        readGate: () => secret.gate, resident: () => true });
+      const approach = checked(expand(center,[['z',secret.anchor[2]+.5]]));
+      assert.deepEqual(approach.route.at(-1),secret.anchor);
+      const closed = secret.gate.cells.map(cell => world.get(...cell));
+      stand(secret.anchor);
+      assert.deepEqual(gate.interaction(dungeonState),{ id: secret.id, locked: true });
+      const request = { source: gate.source, attemptId: secret.id, expectedRevision: sequence.length };
+      assert.equal(gate.settle(request,dungeonState),null);
+      assert.equal(routeFor(room,secret.to),null);
+      door = { gate, approach, closed, request };
+    }
     stand(center);
     assert.equal(owner.interaction(dungeonState, []), null);
     let progress = [];
@@ -165,8 +184,30 @@ if (flags.includes('--stations')) {
     assert.equal(owner.interaction(dungeonState, progress), null);
     assert.equal(owner.verifiedSnapshot(dungeonState, progress, { receipts }), true);
     assert.equal(owner.verifiedSnapshot(dungeonState, progress, { receipts: receipts.slice(0, -1) }), false);
+    let concealed;
+    if (door) {
+      stand(secret.anchor);
+      assert.deepEqual(door.gate.interaction(dungeonState),{ id: secret.id, locked: false });
+      const revealed = door.gate.settle(door.request,dungeonState);
+      assert.deepEqual(revealed.dungeon.openDoors,[secret.id]);
+      assert.ok(door.gate.validate(revealed.dungeon,[revealed.receipt]));
+      assert.equal(door.gate.verifiedSnapshot(revealed.dungeon,[revealed.receipt],{ receipts: [{
+        request: door.request, revision: sequence.length+1, outcome: JSON.stringify({ receipt: revealed.receipt }),
+      }] }),true);
+      const [leg] = routeFor(room,secret.to,[secret.id]).legs;
+      assert.equal(leg.id,secret.id);
+      layout.projectOpenDoors([secret.id]);
+      const opened = secret.gate.cells.map(cell => world.get(...cell));
+      assert.ok(opened.every((block,index) => block !== door.closed[index]));
+      const passage = checked(expand(center,leg.points));
+      assert.deepEqual(passage.route.at(-1),centers.get(secret.to));
+      layout.projectOpenDoors([]);
+      assert.deepEqual(secret.gate.cells.map(cell => world.get(...cell)),door.closed);
+      concealed = { id: secret.id, to: secret.to, anchor: secret.anchor, cells: secret.gate.cells,
+        approach: door.approach, passage, closed: door.closed, opened, receipt: revealed.receipt };
+    }
     assert.equal(JSON.stringify(live.save()), pristine);
-    return { spec, center, course, visits, sequence, progress, receipts, unchanged: true };
+    return { spec, center, course, visits, sequence, progress, receipts, unchanged: true, ...(concealed?{ concealed }:{}) };
   });
 }
 const crushingCeiling = flags.includes('--crushing-ceiling');

@@ -1,0 +1,88 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:27193:-2:-4",
+    "seed": 27193,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "156.0.8078.79",
+  "errors": [],
+  "stage": "recover k0 and use the original e47 hatch",
+  "build": "20261212-dungeon-clinic-health-rc1",
+  "libraryPose": {
+    "x": -890.5165109437941,
+    "z": -2469.499901693145,
+    "feet": 11.001535641999995,
+    "yaw": 1.570770848890041,
+    "seed": 27193,
+    "creative": false,
+    "onGround": true
+  },
+  "services": {
+    "library": {
+      "neighboring": {
+        "citizen": {
+          "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-room",
+          "restored": false,
+          "actor": {
+            "id": "mob-kzd-1",
+            "position": [
+              -890.6138451141836,
+              11,
+              -2469.4999994298178
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "witness": null
+      },
+      "staffed": {
+        "citizen": {
+          "id": "citizen:temperate-town-library:27193:-2:-4:librarian",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "tend-reading-room",
+          "restored": false,
+          "actor": {
+            "id": "mob-kzd-1",
+            "position": [
+              -890.6138451141836,
+              11,
+              -2469.4999994298178
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "witness": {
+          "id": "temperate-town-athenaeum",
+          "label": "Twin-Wing Athenaeum",
+          "sourceRevision": 0,
+          "point": [
+            -891,
+            11,
+            -2470
+          ]
+        }
+      }
+    }
+  },
+  "failure": "{\"point\":[601.5,-159,132.5],\"arrived\":{\"x\":601.5540407319749,\"z\":132.5091080011026,\"feet\":-158.02012593500007,\"yaw\":-1.5700796761870113,\"seed\":27193,\"creative\":false,\"onGround\":false}}",
+  "observed": {
+    "notice": "",
+    "status": "Stair hatch opened",
+    "pose": {
+      "x": 601.5540407319749,
+      "z": 132.5091080011026,
+      "feet": -158.02012593500007,
+      "yaw": -1.5700796761870113,
+      "seed": 27193,
+      "creative": false,
+      "onGround": false
+    },
+    "registered": 19
+  }
+}
