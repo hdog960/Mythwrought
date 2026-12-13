@@ -116,9 +116,8 @@ export const isEnvironmentGenerator=generator=>originalEnvironmentGenerator(gene
 // Reuse only the successful survey of the same immutable native entrance.
 // A detached load reconstructs it normally. Authored terrain is surveyed independently.
 const generatedDungeonSites = new WeakMap();
-// Random world selection may skip a seed whose read-only existing cave
-// entrance planner refused it. Explicit seed admission remains unchanged;
-// unknown failures are not retryable and no geometry or storage is altered.
+// World creation uses the native entrance planner. Unknown failures are not
+// retryable and the admission check does not write to storage.
 class IncompleteUnderworldRouteError extends Error {
   constructor(){super('No complete generated Underworld route is available for this seed');}
 }
@@ -134,12 +133,20 @@ class MissingSurveyedFrontierError extends Error {
 export function isGeneratedDungeonAdmissionRefusal(error){
   return error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError;
 }
-export function canAdmitCombinedRandomSeed(seed,generator){
+export function openAdmittedFourRegionWorld(seed,generator,{allowRotatedStairFallback=false}={}){
+  try{
+    return new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  }catch(error){
+    if(!allowRotatedStairFallback||generator!==WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+       !isGeneratedDungeonAdmissionRefusal(error))throw error;
+    return new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR));
+  }
+}
+export function canAdmitCombinedRandomSeed(seed,generator,options){
   try{
     if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return false;
     combinedEnvironmentCaves(seed);
-    if(isFullUnderworldGenerator(generator))
-      new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+    if(isFullUnderworldGenerator(generator))openAdmittedFourRegionWorld(seed,generator,options);
     return true;
   }
   catch(error){

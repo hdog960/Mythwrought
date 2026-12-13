@@ -264,7 +264,7 @@ async function unusedCombinedSeed(storage,currentSeed){
     const generator=newWorldGeneratorFor(seed);
     if(isGeneratedDungeonGenerator(generator))
       await new Promise(resolve=>setTimeout(resolve,0));
-    if(canAdmitCombinedRandomSeed(seed,generator))return seed;
+    if(canAdmitCombinedRandomSeed(seed,generator,{allowRotatedStairFallback:alphaPreview}))return seed;
   }
   return null;
 }
@@ -519,6 +519,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
         alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
       ]);
       const initialized=await initializeFirstMountainV8World({generator:newWorldGeneratorFor,chooseSeed:unusedCombinedSeed,
+        allowRotatedStairFallback:alphaPreview,
         beforeSelection:settlements?(storage,seed,generator)=>
           settlements.reserveNewReviewedSettlement(storage,seed,generator,undefined,requestedSettlementReview(seed)):undefined,storage:raw});
       if(initialized.reason==='no-seed')throw Error('No safe unused world seed available');

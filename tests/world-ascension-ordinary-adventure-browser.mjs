@@ -5,6 +5,7 @@ import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-stora
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {GENERATED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
 const output=process.env.ALPHA_WA_ADVENTURE_REPORT;
 assert.ok(output,'Set ALPHA_WA_ADVENTURE_REPORT');
@@ -31,6 +32,10 @@ if(spawnCourse){
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
 const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
+const randomRotated=process.argv.includes('--random-rotated-world');
+if(randomRotated)assert.ok(landingOnly&&seed===181&&generator==='mythwrought-world-ascension-v120');
+const occupiedWorlds=randomRotated?[180,-743,19,-88,27051,GENERATED_AETHERWILDS_GATEWAY_SEED].map(seed=>
+  [worldSlotKey(seed),JSON.stringify({schema:1,seed,edits:[]})]):[];
 const lowest=rotatedSurface?fullDescent.route[fullDescent.landingIndex]:landingOnly?landingCourse.route[0]:ordinary.lowest;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
   landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
@@ -680,11 +685,24 @@ async function runUnderworldPassage(){
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try {
-  await page.addInitScript(({select,key,raw})=>{
+  await page.addInitScript(({select,key,raw,randomSeed,occupiedWorlds})=>{
+    if(randomSeed!==null){
+      const original=crypto.getRandomValues.bind(crypto);
+      crypto.getRandomValues=value=>{
+        if(value instanceof Int32Array&&value.length===1){
+          value[0]=randomSeed;
+          const key='alpha-test-random-seed-requests';
+          sessionStorage.setItem(key,String(Number(sessionStorage.getItem(key))+1));
+          return value;
+        }
+        return original(value);
+      };
+    }
     if(localStorage.getItem(select)!==null)return;
     localStorage.setItem(select,'179');
     localStorage.setItem(key,raw);
-  },historical);
+    for(const [key,bytes] of occupiedWorlds)localStorage.setItem(key,bytes);
+  },{...historical,randomSeed:randomRotated?seed:null,occupiedWorlds});
   const launch=(process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4331/')+'?alpha-preview';
   await page.goto(launch);
   await wait(()=>Boolean(window.__mythwroughtTest));
@@ -697,10 +715,18 @@ try {
   await context.setOffline(true);
   report.stage='ordinary '+generator.split('-').at(-1)+' creation';
   await page.locator('#menu').tap();
-  await page.locator('#seedInput').fill(String(seed));
-  await page.locator('#switchWorld').tap();
+  if(randomRotated)await page.locator('#newWorld').tap();
+  else{
+    await page.locator('#seedInput').fill(String(seed));
+    await page.locator('#switchWorld').tap();
+  }
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  if(randomRotated){
+    const requests=await page.evaluate(()=>Number(sessionStorage.getItem('alpha-test-random-seed-requests')));
+    assert.ok(requests>0);
+    report.randomCreation={requests,seed,generator,stockNewWorld:true};
+  }
   await page.evaluate(()=>{
     const trace={messages:[],samples:[]};
     window.__alphaDescentTrace=trace;
@@ -715,6 +741,10 @@ try {
   else if(deeperPath)await walkOriginalFirstHatch();
   else if(puzzlePath)await solveOriginalWeightedPuzzle();
   else await runUnderworldPassage();
+  if(randomRotated){
+    assert.deepEqual(await page.evaluate(worlds=>worlds.map(([key])=>[key,localStorage.getItem(key)]),occupiedWorlds),occupiedWorlds);
+    report.randomCreation.occupiedWorldsPreserved=true;
+  }
 } catch(error) {
   report.failure=String(error);
   report.trace=await page.evaluate(()=>window.__alphaDescentTrace).catch(()=>null);
