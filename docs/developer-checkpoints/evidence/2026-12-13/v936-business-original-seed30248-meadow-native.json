@@ -1,0 +1,88 @@
+{
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v123",
+  "originalArrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 961.5,
+    "feet": 24,
+    "z": 261.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 962,
+      "y": 24,
+      "z": 261
+    }
+  },
+  "candidates": 1,
+  "chosen": {
+    "home": [
+      961.5,
+      23,
+      249.5
+    ],
+    "distance": 12.041594578792294,
+    "actor": {
+      "id": "mob-nc8-1",
+      "species": "aw:meadow-glider",
+      "originalHome": [
+        961.5,
+        23,
+        249.5
+      ],
+      "position": [
+        961.515517290408,
+        23.002793112273437,
+        249.5
+      ],
+      "motion": "fly",
+      "intent": "forage",
+      "state": "active",
+      "health": 7,
+      "grounded": true,
+      "clearance": "clear",
+      "modelVertices": 144
+    },
+    "checkpoint": {
+      "seed": 30248,
+      "next": 1,
+      "maxEntities": 1,
+      "maxActive": 1,
+      "entities": [
+        {
+          "id": "mob-nc8-1",
+          "species": "aw:meadow-glider",
+          "origin": [
+            961.5,
+            23,
+            249.5
+          ],
+          "position": [
+            961.515517290408,
+            23.002793112273437,
+            249.5
+          ],
+          "velocity": [
+            0.4655187122395579,
+            0.08379336820312029,
+            0
+          ],
+          "yaw": 1.5707963267948966,
+          "state": "active",
+          "health": 7,
+          "homeChunk": null,
+          "important": false,
+          "juvenile": false,
+          "randomState": 2654408593
+        }
+      ]
+    },
+    "coldExact": true
+  },
+  "owned": [
+    "sky:60,16,0",
+    "sky:59,16,0",
+    "sky:60,15,0",
+    "sky:59,15,0"
+  ],
+  "scope": "Read-only original Meadow Glider model, native habitat admission, actual resident section test and cold record"
+}
