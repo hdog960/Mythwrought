@@ -1,0 +1,281 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {BLOCK, VoxelWorld, baseBlock, meshChunk, raycast, terrainHeight} from '../src/voxel.mjs';
+import {voxelLandmarksForChunk} from '../src/voxel-landmarks.mjs';
+import {PHYSICAL_LAYER_COUNT, PHYSICAL_MAX_Y, PHYSICAL_MIN_Y} from '../src/world-height.mjs';
+import {ColumnIndex, TemporalTerrain, crossedColumns} from '../src/duplicative-rpg/columns.mjs';
+import {createMotionDriver, planCanonicalSpawn} from '../src/duplicative-rpg/driver.mjs';
+import {EchoInstances, INSTANCES_PER_BATCH} from '../src/duplicative-rpg/echo-instances.mjs';
+import {integrity, LifetimeRecording, LifetimeWriter} from '../src/duplicative-rpg/recording.mjs';
+import {projectBaseVoxel, projectReceipts} from '../src/duplicative-rpg/projection.mjs';
+import {DuplicativeSession} from '../src/duplicative-rpg/session.mjs';
+import {CURRENT_GENERATOR, LEGACY_GENERATOR, openCanonicalOverworld} from '../src/duplicative-rpg/voxel-adapter.mjs';
+
+const p = (x, z, y = 3, yaw = 0) => ({x, y, z, yaw, pitch: 0});
+const identity = {seed: 179, generator: 'qualification-source-v1', startTime: 42000000,
+  dimension: 'overworld', spawn: p(.5, .5)};
+const fixed = (record = []) => ({
+  openSource(original, dimension) {
+    assert.equal(original.seed, 179);
+    const edits = new Map();
+    const terrain = (_x, y) => y < 3 ? BLOCK.STONE : BLOCK.AIR;
+    return {seed: original.seed, natural: terrain, edited: (...cell) => edits.get(cell.join(',')),
+      set(x, y, z, id) { edits.set([x, y, z].join(','), id); return true; }};
+  },
+  openProjection({terrain}) {
+    const observe = outcome => { record.push(outcome); return true; };
+    const edit = projectBaseVoxel(terrain);
+    return projectReceipts({voxel: e => edit(e) && observe(e),
+      owners: Object.fromEntries(['storage', 'farm', 'craft', 'boss', 'combat', 'magic', 'explore',
+        'civilization', 'quest', 'equip', 'survival'].map(domain => [domain, observe])),
+      transition: observe, death: observe});
+  }
+});
+const gather = (item = 'quartz') => ({domain: 'gather', operation: 'base-voxel',
+  inventory: [['bag:0', {item, count: 1}]], outcome: {cell: [0, 2, 0], before: BLOCK.STONE, after: BLOCK.AIR}});
+
+test('full canonical-height columns, exact stencil, progressive features and read isolation', () => {
+  const sampled = new Set(), yValues = new Set();
+  const source = (x, y, z) => {
+    sampled.add(x + ',' + z);
+    yValues.add(y);
+    return x === 2 && z >= -1 && z <= 3 && y === PHYSICAL_MAX_Y ? BLOCK.WOOD : BLOCK.STONE;
+  };
+  const terrain = new TemporalTerrain(() => ({natural: source}));
+  const view = terrain.view('overworld');
+  assert.equal(view.get(2, PHYSICAL_MAX_Y, 0), 0);
+  assert.equal(sampled.size, 0);
+  assert.equal(terrain.occupy('overworld', 0, 0).length, 9);
+  assert.equal(yValues.size, PHYSICAL_LAYER_COUNT);
+  assert.equal(view.get(0, PHYSICAL_MIN_Y, 0), BLOCK.STONE);
+  assert.equal(view.get(0, PHYSICAL_MAX_Y + 1, 0), 0);
+  assert.equal(terrain.occupy('overworld', 0, 0).length, 0);
+  assert.equal(terrain.occupy('overworld', 1, 0).length, 3);
+  assert.equal(view.get(2, PHYSICAL_MAX_Y, -1), BLOCK.WOOD);
+  assert.equal(view.get(2, PHYSICAL_MAX_Y, 2), 0);
+  assert.equal(terrain.occupy('overworld', 2, 1).length, 5);
+  assert.equal(view.get(2, PHYSICAL_MAX_Y, 2), BLOCK.WOOD);
+  assert.equal(view.get(2, PHYSICAL_MAX_Y, 3), 0);
+  assert.equal(terrain.materializedCount, 17);
+  assert.equal(sampled.size, 17);
+  assert.equal(view.get(0.5, PHYSICAL_MAX_Y, 0), 0);
+});
+
+test('failed generation publishes neither partial columns nor minimap cells, retries cleanly', () => {
+  let failed = true;
+  const terrain = new TemporalTerrain(() => ({natural(x) {
+    if (x === 1 && failed) throw new Error('source unavailable');
+    return 0;
+  }}));
+  assert.throws(() => terrain.occupy('world', 0, 0), /unavailable/);
+  assert.equal(terrain.materializedCount, 0);
+  assert.equal(terrain.discoveredCount, 0);
+  failed = false;
+  assert.equal(terrain.occupy('world', 0, 0).length, 9);
+});
+
+test('negative columns, exact corner crossings and independent dimension discovery', () => {
+  assert.deepEqual([...crossedColumns(p(.5,.5), p(-1.5,-1.5))],
+    [[-1,-1,.25],[-2,-2,.75]]);
+  assert.deepEqual([...crossedColumns(p(.5,.5), p(-1,-1))],
+    [[-1,-1,1/3]]);
+  const index = new ColumnIndex();
+  index.add('home', -1, -1);
+  index.add('home', -16, -16);
+  index.add('other', -1, -1);
+  assert.equal(index.coverage('home', -16, -16, 16), 2);
+  assert.equal(index.coverage('home', -2, -2, 2), 1);
+  assert.equal(index.coverage('other', -16, -16, 16), 1);
+  const rows = [...index.tiles()];
+  assert.deepEqual([...ColumnIndex.restore(rows).tiles()], rows);
+  assert.throws(() => ColumnIndex.restore([...rows, rows[0]]), /Duplicate/);
+});
+
+test('real canonical source span is identical before and after death, reads and meshes preserve void', () => {
+  const original = {seed: 179, generator: LEGACY_GENERATOR, startTime: 5000, dimension: 'overworld'};
+  original.spawn = planCanonicalSpawn(openCanonicalOverworld(original));
+  const base = new VoxelWorld(original.seed);
+  const session = new DuplicativeSession(original, {openSource: openCanonicalOverworld,
+    openProjection: ({terrain}) => projectReceipts({voxel: projectBaseVoxel(terrain)})});
+  const view = session.view();
+  const x = Math.floor(original.spawn.x), z = Math.floor(original.spawn.z);
+  const samples = () => Array.from({length: PHYSICAL_LAYER_COUNT}, (_, i) => session.view().get(x, i + PHYSICAL_MIN_Y, z));
+  const initial = samples();
+  assert.deepEqual(initial, Array.from({length: PHYSICAL_LAYER_COUNT}, (_, i) => base.get(x, i + PHYSICAL_MIN_Y, z)));
+  assert.ok(meshChunk(view, Math.floor(x/16), Math.floor(z/16)).length > 0);
+  assert.equal(view.get(x + 2, PHYSICAL_MIN_Y, z), 0);
+  assert.equal(session.statistics().materializedColumns, 9);
+  const hit = raycast(view, [x+.5, original.spawn.y+1.5, z+.5], [0,-1,0], 8);
+  assert.ok(hit);
+  session.action(5, {domain: 'gather', operation: 'base-voxel', outcome: {cell: hit.hit, before: view.get(...hit.hit), after: 0}});
+  assert.equal(session.view().get(...hit.hit), 0);
+  session.die(10,'test-reset');
+  assert.deepEqual(samples(), initial);
+  assert.equal(session.worldTime, original.startTime);
+  assert.deepEqual(session.player.pose, original.spawn);
+  session.advanceTo(5);
+  assert.equal(session.view().get(...hit.hit), 0);
+});
+
+test('production profile samples a real upper source through physical Y=256 with column parity', () => {
+  // Existing canonical Veilreach seed fixture. No candidate generator substituted.
+  const original = {seed: 179, generator: CURRENT_GENERATOR, startTime: 0, dimension: 'overworld'};
+  const source = openCanonicalOverworld(original);
+  original.spawn = planCanonicalSpawn(source);
+  const session = new DuplicativeSession(original, {openSource: openCanonicalOverworld,
+    openProjection: () => ({apply: () => true})});
+  const x = Math.floor(original.spawn.x), z = Math.floor(original.spawn.z), view = session.view();
+  for (let y = PHYSICAL_MIN_Y; y <= PHYSICAL_MAX_Y; y++) assert.equal(view.get(x, y, z), source.natural(x, y, z));
+  assert.equal(session.statistics().materializedColumns, 9);
+});
+
+test('same tick events are ordered by older lifetime then capture sequence, including contested acquisition', () => {
+  const observed = [], s = new DuplicativeSession(identity, fixed(observed));
+  s.action(20, gather());
+  s.action(20, {domain:'storage', operation:'deposit', inventory:[['bag:0',null]], outcome:{container:'chest', qty:1}});
+  s.action(21, {domain:'equip', operation:'equip', equipment:[['hand',{item:'pickaxe'}]], outcome:{hand:'pickaxe'}});
+  s.die(40,'fall');
+  s.action(1, gather('current-quartz'));
+  observed.length = 0;
+  s.advanceTo(20);
+  assert.deepEqual(observed.map(e => [e.actor,e.receipt.domain]), [[1,'gather'],[1,'storage']]);
+  assert.deepEqual(s.actorState(2).inventory.get('bag:0'), {item:'current-quartz',count:1});
+  assert.equal(s.actorState(1).inventory.has('bag:0'), false);
+  s.advanceTo(21);
+  assert.equal(s.actorState(1).equipment.get('hand').item, 'pickaxe');
+  s.die(50,'fall');
+  assert.equal(s.statistics().activeHistoricalLives, 2);
+  s.advanceTo(40);
+  assert.equal(s.actorState(1), null);
+  assert.equal(s.actorState(2).inventory.get('bag:0').item, 'current-quartz');
+  s.advanceTo(50);
+  assert.equal(s.statistics().activeHistoricalLives, 0);
+});
+
+test('budget slicing preserves exact ordered receipts, storage, boss, magic and dimensional transitions', () => {
+  const receipts = [], original = new DuplicativeSession(identity, fixed(receipts));
+  original.move(10,p(1.25,.25,3.2));
+  original.arrive(20,'underworld',p(50.25,50.25,-12));
+  for (const domain of ['storage','farm','craft','civilization','combat','quest','magic','explore'])
+    original.action(25,{domain,operation:'accepted-by-owner',outcome:{id:domain,count:2}});
+  original.action(25,{domain:'boss',operation:'cleared',boss:'confirmed-boss',success:true});
+  original.die(30,'health');
+  const save = original.checkpoint();
+  receipts.length = 0;
+  original.advanceTo(30);
+  const expected = structuredClone(receipts);
+  receipts.length = 0;
+  const restored = DuplicativeSession.restore(save, fixed(receipts));
+  let slices = 0;
+  while (!restored.advanceTo(30,{eventBudget:1}).reached) slices++;
+  assert.ok(slices > 4);
+  assert.deepEqual(receipts, expected);
+  assert.deepEqual(restored.statistics(), original.statistics());
+  assert.equal(restored.statistics().fastestSuccessful, 25);
+  assert.equal(restored.mapCoverage('underworld',50,50).physical, 1);
+  assert.equal(restored.mapCoverage('overworld',50,50).historical, 0);
+});
+
+test('reset retains discovery but no physical edits, active save restores movement and interleaving', () => {
+  const s = new DuplicativeSession(identity, fixed());
+  s.move(10,p(3.5,.5));
+  s.die(20,'fall');
+  assert.equal(s.statistics().materializedColumns, 9);
+  assert.deepEqual(s.mapCoverage('overworld',4,0), {historical:1,physical:0});
+  s.move(4,p(-1.5,-1.5));
+  s.action(5,gather());
+  s.advanceTo(12);
+  const restored = DuplicativeSession.restore(structuredClone(s.checkpoint()), fixed());
+  assert.deepEqual(restored.statistics(), s.statistics());
+  assert.deepEqual(restored.actorState(1),s.actorState(1));
+  assert.deepEqual(restored.actorState(2),s.actorState(2));
+  assert.equal(restored.view().get(0,2,0),0);
+  assert.deepEqual(restored.mapCoverage('overworld',4,0), {historical:1,physical:1});
+  restored.die(15,'fall');
+  assert.equal(restored.view().get(0,2,0),BLOCK.STONE);
+});
+
+test('binary pose codec preserves float bits and verifies checksums, grammar and terminal death', () => {
+  const writer = new LifetimeWriter(99);
+  writer.append({kind:'move', at:1,pose:p(-0,-3.7499999999999996,1/3,-Math.PI)});
+  writer.append({kind:'death',at:Number.MAX_SAFE_INTEGER,cause:'fall'});
+  const snapshot = writer.snapshot(), record = new LifetimeRecording(snapshot,true);
+  const cursor = record.cursor();
+  assert.deepEqual(cursor.read().pose,p(-0,-3.7499999999999996,1/3,-Math.PI));
+  assert.equal(cursor.nextTick(),Number.MAX_SAFE_INTEGER);
+  assert.equal(cursor.read().cause,'fall');
+  snapshot.data[0] = 0;
+  assert.throws(() => new LifetimeRecording(snapshot,true), /Corrupted/);
+  const damaged = record.bytes();
+  damaged.data = damaged.data.slice(0,-1);
+  damaged.hash = integrity(damaged.data);
+  assert.throws(() => new LifetimeRecording(damaged,true), /Truncated/);
+  assert.throws(() => writer.append({kind:'death',at:1,cause:'twice'}), /ended/);
+});
+
+test('accepted owner callbacks receive immutable results and cannot silently drop a replay', () => {
+  const s = new DuplicativeSession(identity, fixed());
+  const input = gather();
+  s.transact(1, () => input);
+  input.inventory[0][1].item = 'mutated';
+  assert.equal(s.actorState(1).inventory.get('bag:0').item,'quartz');
+  s.die(2,'fall');
+  const ports = fixed();
+  ports.openProjection = () => ({apply: () => false});
+  const bad = DuplicativeSession.restore(s.checkpoint(), ports);
+  assert.throws(() => bad.advanceTo(1), /did not acknowledge/);
+  assert.throws(() => bad.checkpoint(), /halted/);
+});
+
+test('current player uses native physics and only accepted motion reveals columns', () => {
+  const s = new DuplicativeSession(identity,fixed()), driver = createMotionDriver(s);
+  for (let i = 0; i < 90; i++) driver.step({forward:1});
+  assert.ok(s.player.pose.z > 3);
+  assert.equal(s.player.pose.y,3);
+  assert.equal(s.statistics().materializedColumns, (Math.floor(s.player.pose.z) + 3) * 3);
+  const end = s.player.pose;
+  s.die(910000,'test-reset');
+  driver.step({});
+  assert.deepEqual(s.player.pose,identity.spawn);
+  s.advanceTo(900000);
+  assert.deepEqual(s.actorState(1).pose,end);
+});
+
+test('instance batching processes all visible actors, spatial culling leaves simulation intact', () => {
+  const lives = INSTANCES_PER_BATCH + 8;
+  const s = new DuplicativeSession(identity, fixed());
+  for (let i = 1; i <= lives; i++) s.die(100, 'fall');
+  const batch = new EchoInstances(), groups = [];
+  const size = batch.collect(s, {dimension:'overworld', x:.5,y:3,z:.5},
+    (lod, buffer, count) => groups.push([lod, count, buffer[0]]));
+  assert.equal(size,lives);
+  assert.deepEqual(groups,[['near',INSTANCES_PER_BATCH,0],['near',8,0]]);
+  assert.equal(batch.collect(s, {dimension:'overworld',x:150,y:3,z:150}, () => {}),0);
+  assert.equal(s.statistics().activeHistoricalLives,lives);
+  s.advanceTo(100);
+  assert.equal(s.statistics().activeHistoricalLives,0);
+});
+
+test('a genuine seeded legacy landmark is exposed column by column through the same world reader', () => {
+  const seed = 179;
+  const options = {heightAt: terrainHeight, baseAt: baseBlock};
+  let landmark;
+  for (let cx = -5; cx < 30 && !landmark; cx++)
+    for (let cz = -5; cz < 30 && !landmark; cz++) {
+      const plan = voxelLandmarksForChunk(cx,cz,seed,options);
+      if (plan.sites.some(site => site.kind === 'watchtower' || site.kind === 'arch')) landmark = plan;
+    }
+  assert.ok(landmark?.blocks.size);
+  const cells = [...landmark.blocks].map(([key,id]) => [...key.split(',').map(Number),id]);
+  const [x,,z] = cells[0];
+  const s = new DuplicativeSession({...identity,generator:LEGACY_GENERATOR,spawn:p(x+.5,z+.5,20)},
+    {openSource:openCanonicalOverworld,openProjection:()=>({apply:()=>true})});
+  const view = s.view();
+  const outside = cells.filter(([a,,c]) => Math.abs(a-x)>1 || Math.abs(c-z)>1);
+  assert.ok(outside.length);
+  assert.ok(cells.some(([a,b,c,id]) => view.get(a,b,c)===id));
+  for (const [a,b,c] of outside) assert.equal(view.get(a,b,c),0);
+  const [tx,ty,tz,id] = outside.at(-1);
+  s.move(100,p(tx+.5,tz+.5,20));
+  assert.equal(view.get(tx,ty,tz),id);
+});
