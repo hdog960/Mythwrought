@@ -9,7 +9,9 @@ import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-stora
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {temperateHealthScope} from '../src/civilization/garden-court-health.mjs';
 
-const verifyHealing=process.argv.includes('--healing');
+const clinicTrapPath=process.env.MW_TEMPERATE_TRAP_ROUTE;
+const clinicTrap=clinicTrapPath?JSON.parse(await readFile(clinicTrapPath,'utf8')):null;
+const verifyHealing=Boolean(clinicTrap)||process.argv.includes('--healing');
 const verifyServices=verifyHealing||process.argv.includes('--services');
 const verifyResidents=verifyServices||process.argv.includes('--residents');
 const homes=verifyResidents?(await import('../assets/civilization/seed27193-v55-temperate-town/residents.mjs')).temperateTownHomes:[];
@@ -78,16 +80,17 @@ async function saveStaffRole(role){
   return present;
 }
 
-const readHealth=()=>page.evaluate(({database,table,scope})=>new Promise((resolve,reject)=>{
+const readRecord=scope=>page.evaluate(({database,table,scope})=>new Promise((resolve,reject)=>{
   const open=indexedDB.open(database);
   open.onerror=()=>reject(open.error);
   open.onsuccess=()=>{
     const db=open.result,transaction=db.transaction(table);
     const request=transaction.objectStore(table).get(JSON.stringify([scope.worldId,scope.profileId,scope.generation]));
-    transaction.oncomplete=()=>{db.close();resolve(JSON.parse(request.result));};
+    transaction.oncomplete=()=>{db.close();resolve(request.result?JSON.parse(request.result):null);};
     transaction.onabort=()=>{db.close();reject(transaction.error);};
   };
-}),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,scope:temperateHealthScope});
+}),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,scope});
+const readHealth=()=>readRecord(temperateHealthScope);
 
 async function takeNativeDamage(){
   await wait(()=>window.__mythwroughtTest.mobStatus().healthAuthority==='canonical');
@@ -107,6 +110,91 @@ async function takeNativeDamage(){
   const hit=harmed.receipts.slice(previous.revision).find(row=>row.request.source==='health:event');
   assert.equal(JSON.parse(hit.request.evidence).source,hostile.entityId);
   assert.equal(JSON.parse(hit.outcome).healthAfter,93);
+  return {harmed,hit};
+}
+
+async function takeDungeonDamage(){
+  const {seed,generator,source,entrance,hub,hatches,trap}=clinicTrap;
+  assert.deepEqual([seed,generator],[review.scope.seed,review.scope.generator]);
+  await wait(()=>window.__mythwroughtTest.mobStatus().healthAuthority==='canonical');
+  assert.deepEqual(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource()),source);
+  const centers=([x,y,z])=>[x+.5,y,z+.5];
+  async function walk(route){
+    let anchor=0;
+    for(let index=1;index<route.length;index++){
+      const prior=route[index-1],point=route[index],next=route[index+1];
+      const straight=next&&prior[1]===point[1]&&point[1]===next[1]&&
+        [0,2].every(axis=>point[axis]-prior[axis]===next[axis]-point[axis]);
+      if(straight&&index-anchor<12)continue;
+      await walkLibraryTo(centers(point));
+      anchor=index;
+    }
+  }
+  async function follow(legs){
+    for(const {to,route} of legs){
+      await walk(route);
+      await wait(room=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.dungeon.discovered.includes(room),to,45000);
+    }
+  }
+  const scope={worldId:'world:'+seed,profileId:generator,generation:'fd-v48-generated-site-r1'};
+  const open=()=>page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.dungeon.openDoors);
+  report.stage='enter the original dungeon from the grounded connector';
+  await arriveAt(centers(entrance.route[0]));
+  await walk(entrance.route);
+  await wait(()=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.dungeon.discovered.includes('r0.0'));
+  await follow(hub);
+  for(const {key,toKey,toUpper,approach,descent,lower} of hatches){
+    report.stage='recover '+key.keyId+' and use the original '+key.gateId+' hatch';
+    await follow(toKey);
+    await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
+    await follow(toUpper);
+    await walk(approach.route);
+    const closed=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),key.gateCells);
+    await page.getByRole('button',{name:'Open stair hatch',exact:true}).tap();
+    await wait(gate=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.dungeon.openDoors.includes(gate),key.gateId);
+    await wait(({cells,closed})=>cells.every((cell,index)=>window.__mythwroughtTest.block(...cell)!==closed[index]),
+      {cells:key.gateCells,closed},30000);
+    await follow([{to:lower,route:descent.route}]);
+  }
+  report.stage='observe the original Cursed Tiles warning and take one canonical hit';
+  await follow(trap.toTrap);
+  await wait(id=>{
+    const state=window.__mythwroughtTest.forgottenDepthsTrap();
+    return state?.id===id&&state.phase==='ready'&&state.cycle===0;
+  },trap.spec.id,45000);
+  const previous=await readHealth();
+  const healthBefore=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+  assert.equal(healthBefore,JSON.parse(previous.state).health.health);
+  const [,warning]=await Promise.all([walk(trap.strike),page.waitForFunction(id=>{
+    const state=window.__mythwroughtTest.forgottenDepthsTrap();
+    return state?.id===id&&state.phase==='warning'&&state.cycle===1?state:null;
+  },trap.spec.id,{timeout:45000}).then(handle=>handle.jsonValue())]);
+  assert.equal(warning.family,'cursed-tiles');
+  await wait(expected=>window.__mythwroughtTest.mobStatus().health===expected,healthBefore-6,35000);
+  await wait(id=>{
+    const state=window.__mythwroughtTest.forgottenDepthsTrap();
+    return state?.id===id&&state.phase==='cooldown'&&state.cycle===1;
+  },trap.spec.id,35000);
+  await menu();
+  const harmed=await readHealth();
+  const hits=harmed.receipts.slice(previous.revision).filter(row=>row.request.source==='health:event');
+  assert.equal(hits.length,1);
+  const [hit]=hits;
+  assert.deepEqual(harmed.receipts.slice(-3).map(row=>row.request.source),['health:reserve','health:event','health:clear']);
+  assert.equal(JSON.parse(hit.request.evidence).source,'dungeon-trap:'+trap.spec.id+':1');
+  assert.deepEqual([JSON.parse(hit.outcome).healthBefore,JSON.parse(hit.outcome).healthAfter],[healthBefore,healthBefore-6]);
+  assert.equal(JSON.parse(harmed.state).healthPending,null);
+  const dungeon=await readRecord(scope);
+  assert.ok(dungeon);
+  assert.deepEqual(await open(),hatches.map(({key})=>key.gateId));
+  report.stage='recover the dungeon and exact canonical trap hit offline';
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await ready();
+  await wait(()=>window.__mythwroughtTest.mobStatus().healthAuthority==='canonical');
+  assert.deepEqual(await readHealth(),harmed);
+  assert.deepEqual(await readRecord(scope),dungeon);
+  assert.equal(await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health),healthBefore-6);
+  report.dungeonTrap={source,warning,hit,exactColdHealth:true,exactColdDungeon:true,stagedAtConnector:true};
   return {harmed,hit};
 }
 
@@ -187,9 +275,12 @@ async function walkLibraryTo(point){
       }
       requestAnimationFrame(sample);
     }),{x,z,ux:dx/distance,uz:dz/distance});
-    const arrived=await pose();
-    assert.ok(reached&&arrived.onGround&&!arrived.creative&&Math.abs(arrived.feet-y)<.04&&
-      Math.hypot(arrived.x-x,arrived.z-z)<.4,JSON.stringify({point,arrived}));
+    if(!reached)assert.fail(JSON.stringify({point,arrived:await pose()}));
+    await wait(([x,y,z])=>{
+      const arrived=window.__mythwroughtTest.m5ObservedPose();
+      return arrived.onGround&&!arrived.creative&&Math.abs(arrived.feet-y)<.04&&
+        Math.hypot(arrived.x-x,arrived.z-z)<.4;
+    },point,15000);
   }finally{await page.keyboard.up('w');}
 }
 
@@ -244,8 +335,8 @@ try{
     assert.deepEqual(ids.sort(),Object.values(staff).map(row=>row.id).sort());
     report.services={library:await saveStaffRole('library')};
     if(verifyHealing){
-      report.stage='take ordinary hostile damage and receive aid only at the staffed clinic';
-      report.healing=await recoverFromDamage(await takeNativeDamage());
+      report.stage='take native damage and receive aid only at the staffed clinic';
+      report.healing=await recoverFromDamage(await (clinicTrap?takeDungeonDamage():takeNativeDamage()));
     }
     report.services.treatment=await saveStaffRole('treatment');
   }
