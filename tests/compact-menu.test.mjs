@@ -1,4 +1,4 @@
-import {WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator,isGeneratedDungeonGenerator} from '../src/environment-ground.mjs';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 import {SELECTED_SEED_KEY} from '../src/seeds.mjs';
 import test from 'node:test';
@@ -64,7 +64,7 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,
     save:()=>{calls.push(['save-old']);return saveOK},
     isUnclaimedWorldSeed:(_,n)=>!allClaimed&&(n===7654321||unsafe.includes(n)),
-    canAdmitCombinedRandomSeed:n=>!unsafe.includes(n),
+    canAdmitCombinedRandomSeed:n=>!unsafe.includes(n),isGeneratedDungeonGenerator,
     async loadModule(path){
       assert.equal(path,'./manual-biomes/mountain-v8-new-world-admission.mjs');
       return {async createMountainV8IsolatedWorld(seed,opts){
