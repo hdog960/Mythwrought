@@ -1,5 +1,4 @@
-import {usesMountainV8Terrain,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR} from '../environment-ground.mjs';
+import {usesMountainV8Terrain} from '../environment-ground.mjs';
 // Candidate-only explicit V8 seed admission. Native browser APIs, no
 // creation/upgrade/deletion of optional Vault/Mirror databases. The Web Lock
 // serializes cooperating V8 callers only; legacy tabs do NOT honor it.
@@ -8,7 +7,7 @@ import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,worldSeedFromText,worldSlotKey} fro
 import {saveFingerprint,saveWorldSafe} from '../persistence.mjs';
 import {VAULT_DB,VAULT_STORE} from '../vault.mjs';
 import {MIRROR_DB,MIRROR_STORE} from '../mirror.mjs';
-import {M8_MOUNTAIN_GENERATOR,FourRegionWorld,fourRegionProfile,isGeneratedDungeonAdmissionRefusal} from './profile-world.mjs';
+import {M8_MOUNTAIN_GENERATOR,openAdmittedFourRegionWorld} from './profile-world.mjs';
 import {BIOME_PROFILE_SUFFIX,isUnclaimedWorldSeed,readFourRegionProfile,worldStorageKeySeed} from './profile-storage.mjs';
 import {mountainV8Storage,setMountainV8Active,V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from './mountain-v8-isolated-storage.mjs';
 import {openM2World,planM2WorldChoice,saveM2World,inspectM2WorldExport,exportM2World} from './m2-runtime-bridge.mjs';
@@ -129,16 +128,8 @@ export async function createMountainV8CandidateWorld(seedText,{
     const evidence=await inspectMountainV8OptionalSeed(seed,factory);
     if(evidence.claimed)throw Error('Existing Vault/Mirror snapshot claims this seed');
     assertLocalUnused(storage,seed);
-    let profile=fourRegionProfile(seed,generator);
-    let world;
-    try{
-      world=new FourRegionWorld(seed,profile);
-    }catch(error){
-      if(!allowRotatedStairFallback||generator!==WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
-        !isGeneratedDungeonAdmissionRefusal(error))throw error;
-      profile=fourRegionProfile(seed,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
-      world=new FourRegionWorld(seed,profile);
-    }
+    const world=openAdmittedFourRegionWorld(seed,generator,{allowRotatedStairFallback});
+    const profile=world.generationProfile;
     const raw=JSON.stringify(profile),record=JSON.stringify({version:1,checksum:saveFingerprint(raw),raw});
     const key=worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
     // No await between final local audit and checked journal/primary writes.
@@ -178,7 +169,7 @@ export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,ge
 // The first Home Screen launch and an opening browser tab share one
 // selection. Keep the selection lock through the save and activation.
 export async function initializeFirstMountainV8World({
-  generator, chooseSeed, beforeSelection, storage=globalThis.localStorage, factory=globalThis.indexedDB,
+  generator, chooseSeed, beforeSelection, allowRotatedStairFallback=false, storage=globalThis.localStorage, factory=globalThis.indexedDB,
   locks=globalThis.navigator?.locks
 }={}){
   const scope=mountainV8Storage(storage);
@@ -194,12 +185,13 @@ export async function initializeFirstMountainV8World({
     if(!isUnselected())return {created:false,reason:'existing-world'};
     if(seed===null)return {created:false,reason:'no-seed'};
     const selectedGenerator=typeof generator==='function'?generator(seed):generator;
-    const {world}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,generator:selectedGenerator,storage,factory,locks});
+    const {world,base}=await createMountainV8IsolatedWorld(String(seed),
+      {confirmed:true,generator:selectedGenerator,storage,factory,locks,allowRotatedStairFallback});
     // A historical tab can still select an ordinary world during admission.
     if(!isUnselected())return {created:false,reason:'existing-world'};
     const stored=saveM2World(scope,world,{select:false});
     if(!stored.ok)throw Error('Initial world save not verified: '+stored.reason);
-    beforeSelection?.(scope,seed,selectedGenerator);
+    beforeSelection?.(scope,seed,base.generationProfile.generator);
     scope.setItem(SELECTED_SEED_KEY,String(seed));
     if(scope.getItem(SELECTED_SEED_KEY)!==String(seed))throw Error('Initial world selection could not be verified');
     setMountainV8Active(storage,true);

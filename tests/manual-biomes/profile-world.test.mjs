@@ -20,7 +20,7 @@ import {compileEncounters} from '../../src/forgotten-depths/encounters.mjs';
 import {createLiveMobSession} from '../../src/mobs/live-game.mjs';
 import {SURFACE_BIOME_REGIONS,surfaceBiomeHeight} from '../../src/surface-regions/regions.mjs';
 import {FourRegionWorld,fourRegionProfile,validateFourRegionProfile,
-  restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
+  canAdmitCombinedRandomSeed,restoreFourRegionWorld} from '../../src/manual-biomes/profile-world.mjs';
 import {loadFourRegionWorld,saveFourRegionWorld,readFourRegionProfile,
   exportFourRegionWorld,inspectFourRegionExport,activateFourRegionProfile,
   BIOME_PROFILE_SUFFIX,worldStorageKeySeed} from '../../src/manual-biomes/profile-storage.mjs';
@@ -77,6 +77,27 @@ test('rotated original stairs admit seed 181 in its own profile',async()=>{
   const existingPath=await createMountainV8IsolatedWorld('20',{...options,allowRotatedStairFallback:true});
   assert.equal(existingPath.base.generationProfile.generator,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR);
   assert.equal(readFourRegionProfile(scoped,20).profile.generator,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR);
+});
+
+test('random admission shares rotated stairs with the first Alpha world',async()=>{
+  const seed=181,generator=WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const options={allowRotatedStairFallback:true};
+  assert.equal(canAdmitCombinedRandomSeed(seed,generator),false);
+  const storage=new LocalStorage();
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  let beforeSelection;
+  const created=await initializeFirstMountainV8World({storage,factory,generator,...options,
+    chooseSeed:()=>canAdmitCombinedRandomSeed(seed,generator,options)?seed:null,
+    beforeSelection(scope,chosen,resolvedGenerator){
+      assert.equal(scope.getItem(SELECTED_SEED_KEY),null);
+      beforeSelection={chosen,resolvedGenerator};
+    }});
+  assert.deepEqual(created,{created:true,seed});
+  assert.deepEqual(beforeSelection,{chosen:seed,resolvedGenerator:WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR});
+  const scope=mountainV8Storage(storage);
+  assert.equal(scope.getItem(SELECTED_SEED_KEY),String(seed));
+  assert.equal(readFourRegionProfile(scope,seed).profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
+  assert.deepEqual(JSON.parse(scope.getItem(worldSlotKey(seed))),{schema:1,seed,edits:[]});
 });
 
 test('V8 admission distinguishes opposite signed seeds in original storage namespaces',async()=>{
