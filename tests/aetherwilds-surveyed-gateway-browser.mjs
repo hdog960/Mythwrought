@@ -1049,18 +1049,50 @@ async function expedition(){
     {name:'Luminal Stone',cell:[92,-27,154],from:[93,-27,155]},
     {name:'Luminal Stone',cell:[92,-27,155],from:[94,-27,155]}
   ];
+  report.oreAttempts=[];
   for(const {name,cell,from} of ore){
+    const item=name==='Veil Metal'?'veil-metal':'luminal-stone';
+    const previous=JSON.parse(await readReceipt());
     report.stage='aim at '+name+' '+cell.join(',');
     await page.evaluate(({cell,from})=>{
       const game=window.__mythwroughtTest;
       game.teleportCave(...from);
       game.aimAt(...cell);
     },{cell,from});
-    await page.waitForFunction(target=>document.querySelector('#scene').dataset.targetBlock===target.join(','),cell,{timeout:45000});
+    await page.waitForFunction(([x,y,z])=>{
+      const game=window.__mythwroughtTest;
+      const pose=game.m5ObservedPose();
+      return pose.onGround&&!pose.creative&&game.flightInfo().resident&&
+        document.querySelector('#scene').dataset.targetBlock===[x,y,z].join(',');
+    },cell,{timeout:45000});
     report.stage='mine '+name+' '+cell.join(',');
+    const attempt={cell,item,previousRevision:previous.revision};
+    report.oreAttempts.push(attempt);
     await page.locator('#dig').tap();
-    await wait(({name,cell})=>document.querySelector('#status').textContent==='Collected '+name&&
-      window.__mythwroughtTest.block(...cell)===0,{name,cell});
+    let current;
+    const deadline=Date.now()+90000;
+    while(Date.now()<deadline){
+      current=JSON.parse(await readReceipt());
+      if(current.revision>=previous.revision+2)break;
+      await new Promise(resolve=>setTimeout(resolve,250));
+    }
+    attempt.revision=current?.revision;
+    attempt.current=await page.evaluate(cell=>({block:window.__mythwroughtTest.block(...cell),
+      target:document.querySelector('#scene').dataset.targetBlock,
+      notices:window.surveyRelicMessages?.slice(-12)??[]}),cell);
+    assert.equal(current?.revision,previous.revision+2,JSON.stringify(attempt));
+    assert.deepEqual(current.receipts.slice(0,previous.revision),previous.receipts);
+    const [reserved,settled]=current.receipts.slice(previous.revision);
+    attempt.receipts=[reserved,settled];
+    assert.equal(reserved.request.source,'aetherwilds:ore-reservation');
+    assert.deepEqual(JSON.parse(reserved.outcome),{pending:true,cell});
+    assert.equal(settled.request.source,'aetherwilds:ore-settlement');
+    assert.deepEqual(JSON.parse(settled.outcome),{item,cell,quantity:1});
+    const state=JSON.parse(current.state), before=JSON.parse(previous.state);
+    assert.equal(state.inventory[item],(before.inventory[item]??0)+1);
+    assert.deepEqual(state.ore,{mined:[...(before.ore?.mined??[]),cell.join(',')],pending:null});
+    assert.equal(attempt.current.block,0);
+    if(linkedOverland) await saveReport();
     console.log('Collected',name,'from',cell.join(','));
   }
   const mined=JSON.parse(await readReceipt());
