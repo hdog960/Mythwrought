@@ -1,0 +1,35 @@
+✔ current release is explicit and update navigation stays on same app URL (3.424053ms)
+✔ rejects old or unexpected online shell; accepts exact current recorder shell (0.299111ms)
+✔ no existing worker means absolutely no registration or cache mutation (0.234794ms)
+✔ only updates previously registered worker when online (0.158519ms)
+✔ missing Service Worker is safely unsupported (0.21276ms)
+✔ same-app update verifies live shell before navigating and leaves saves unmodified (3.224552ms)
+✔ dirty world prevents reload and browser storage never changes (0.616319ms)
+✔ offline app never navigates or destroys its cached shell (0.208644ms)
+✔ invalid online response fails closed, no forced navigation (0.381175ms)
+✔ an expired sign-in opens the recovery page as a browser navigation (0.374955ms)
+✔ checked-in staged asset manifest matches every source shell byte (532.331043ms)
+✔ solid/water seam stages three buffers with exactly two checks (0.658222ms)
+✔ bounded stale errors drain before the first allocation (0.202785ms)
+✔ ninth stale error cannot permit any allocation (0.40414ms)
+✔ null second allocation retires all and only newly allocated buffers (0.163306ms)
+✔ silent allocation error retires all and only newly allocated buffers (0.177017ms)
+✔ first upload error retires all and only newly allocated buffers (0.129385ms)
+✔ last upload error retires all and only newly allocated buffers (0.155575ms)
+✔ second upload exception retires all and only newly allocated buffers (0.138579ms)
+✔ context loss refuses publication (0.234604ms)
+✔ all geometry is validated before any GL allocation (0.252071ms)
+✔ empty upper owner has no allocation, legacy empty owner still has one (0.18579ms)
+✔ actual publisher retains both old owners on silent second upload fault (4.129837ms)
+✔ actual publisher retains old handles on context loss (0.33112ms)
+✔ actual publisher retires old handles only after both replacements are visible (0.381355ms)
+✔ actual publisher refuses owner identity change and retires staged buffers (0.379622ms)
+✔ enabled trace observes actual publisher and upload without replacing handles (0.344259ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 769.209798
