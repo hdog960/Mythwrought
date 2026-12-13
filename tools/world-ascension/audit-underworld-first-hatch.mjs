@@ -1,0 +1,82 @@
+import assert from 'node:assert/strict';
+import { readFile, writeFile } from 'node:fs/promises';
+import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
+import { compileKeyProgression } from '../../src/forgotten-depths/key-progression.mjs';
+import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
+import { collides } from '../../src/voxel.mjs';
+
+const [output] = process.argv.slice(2);
+assert.ok(output, 'Pass a fresh Underworld first-hatch report path');
+const source = JSON.parse(await readFile(new URL(
+  '../../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json', import.meta.url), 'utf8'));
+const { seed, generator, dungeon } = source;
+const live = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+const pristine = JSON.stringify(live.save());
+const deny = () => { throw Error('The original first-hatch terrain audit is read-only'); };
+const world = mountClosedV41Entrance(live, { getItem: () => null, setItem: deny, removeItem: deny });
+assert.deepEqual(world.forgottenDepthsSource, dungeon);
+const layout = world.forgottenDepthsLayout, { graph, geometry, furnishing, binding } = layout;
+const centers = new Map(geometry.rooms.map(({ id, x, y, z }) => [id, [x, y + 1, z]]));
+const hub = 'r0.1', puzzle = 'r0.5', lower = 'r1.0';
+const key = compileKeyProgression(graph, geometry, furnishing, binding).rows[0];
+assert.deepEqual([centers.get(hub), key.keyId, key.roomId, key.upperRoom, key.gateId],
+  [dungeon.hub, 'k0', 'r0.4', 'r0.15', 'e54']);
+const routeFor = (from, to, opened = []) => physicalRoute(graph, geometry, furnishing, from, to, opened);
+assert.equal(routeFor(key.upperRoom, lower), null);
+
+function supported(x, feet, z) {
+  return !collides(world, x + .5, feet, z + .5) && collides(world, x + .5, feet - .002, z + .5);
+}
+function expand(from, points) {
+  let [x, feet, z] = from;
+  const route = [from];
+  for (const [axis, coordinate] of points) {
+    const end = Math.floor(coordinate);
+    let along = axis === 'x' ? x : z;
+    const step = Math.sign(end - along);
+    while (along !== end) {
+      along += step;
+      if (axis === 'x') x = along;
+      else z = along;
+      const next = [feet, feet - 1, feet + 1].find(level => supported(x, level, z));
+      assert.ok(Number.isInteger(next), JSON.stringify({ x, feet, z, axis, end }));
+      feet = next;
+      route.push([x, feet, z]);
+    }
+  }
+  return route;
+}
+function checked(route) {
+  const points = route.map(([x, feet, z]) => ({ x, feet, z }));
+  const forward = traverseRetainedDescent(world, points), reverse = traverseRetainedDescent(world, points.toReversed());
+  assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
+  return { route, forward, reverse };
+}
+const prelude = [routeFor(hub, puzzle), routeFor(puzzle, key.roomId), routeFor(key.roomId, key.upperRoom)]
+  .flatMap(route => route.legs)
+  .map(({ from, to, id, feet, points }) => {
+    const course = checked(expand(centers.get(from), points));
+    assert.deepEqual(course.route.at(-1), centers.get(to));
+    assert.equal(course.route.at(-1)[1], feet);
+    return { from, to, edge: id, ...course };
+  });
+const hatch = routeFor(key.upperRoom, lower, [key.gateId]).legs[0];
+assert.deepEqual(hatch.points.slice(0, 2), [['x', 909.5], ['z', 164.5]]);
+const approach = checked(expand(centers.get(key.upperRoom), hatch.points.slice(0, 2)));
+assert.deepEqual(approach.route.at(-1), key.hatchCell);
+const closed = key.gateCells.map(cell => world.get(...cell));
+layout.projectOpenDoors([key.gateId]);
+assert.ok(key.gateCells.every((cell, index) => world.get(...cell) !== closed[index]));
+const stair = checked(expand(key.hatchCell, hatch.points.slice(2)));
+assert.deepEqual(stair.route.at(-1), centers.get(lower));
+layout.projectOpenDoors([]);
+assert.deepEqual(key.gateCells.map(cell => world.get(...cell)), closed);
+assert.equal(routeFor(key.upperRoom, lower), null);
+assert.equal(JSON.stringify(live.save()), pristine);
+await writeFile(output, JSON.stringify({ seed, generator, dungeon, key, prelude, approach, stair, closed,
+  lower, closedNoRoute: true, temporaryNativeProjection: true, unchanged: true }, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ seed, hub, rooms: [...new Set(prelude.map(row => row.to))], key: key.keyId, hatch: key.gateId,
+  stairPositions: stair.route.length, unchanged: true }));

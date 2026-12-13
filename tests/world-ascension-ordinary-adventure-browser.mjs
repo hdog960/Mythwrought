@@ -14,7 +14,8 @@ assert.equal(caves.length,3);
 const landingCoursePath=process.env.ALPHA_WA_DUNGEON_ROUTE;
 const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePath,'utf8')):null;
 const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
-assert.ok(!(approachPath&&landingCoursePath),'Choose one original route scope');
+const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
+assert.ok([approachPath,landingCoursePath,deeperPath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
   landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
@@ -210,6 +211,111 @@ async function walkOriginalSurfaceApproach(){
     historicalPreserved:true});
 }
 
+async function walkOriginalFirstHatch(){
+  const plan=JSON.parse(await readFile(deeperPath,'utf8'));
+  assert.deepEqual([plan.seed,plan.generator],[seed,generator]);
+  const approach=JSON.parse(await readFile(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json',import.meta.url),'utf8'));
+  assert.deepEqual(approach.dungeon,plan.dungeon);
+  assert.deepEqual(approach.route[0],lowest);
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  report.stage='walk from the original lowest landing to the v48 dungeon hub';
+  await place(lowest);
+  const hub=await walkLandingCourse(approach);
+  const questId='discovery:quest:forgotten-passages';
+  const {key,prelude,stair,lower}=plan;
+  const originalGateBlocks=()=>page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),key.gateCells);
+  async function expectRecord(count){
+    const deadline=Date.now()+30000;
+    while(Date.now()<deadline){
+      const bytes=await read(dungeonGeneration);
+      const record=JSON.parse(bytes);
+      if(record?.revision===count)return {bytes,...record,decoded:JSON.parse(record.state)};
+      assert.ok((record?.revision??0)<count,'Unexpected original dungeon revision '+record?.revision);
+      await page.waitForTimeout(150);
+    }
+    assert.fail('Missing original dungeon revision '+count);
+  }
+  report.dungeonQuest={hub,walked:[],approach:[],stair:[]};
+  report.stage='accept Forgotten Passages at the original hub';
+  await pause();
+  await journalTap('Begin Forgotten Passages');
+  await journalTap('Close');
+  let revision=3;
+  let current=await expectRecord(revision);
+  assert.equal(current.receipts.at(-1).claim,questId);
+  const seen=new Set(hub.rooms);
+  for(const {from,to,edge,route} of prelude){
+    report.stage='walk the original '+edge+' passage to '+to;
+    const walked=await walkGroundedCourse(route,{boundedLegs:true});
+    report.dungeonQuest.walked.push({from,to,edge,walked});
+    if(!seen.has(to)){
+      current=await expectRecord(++revision);
+      const receipt=current.receipts.at(-1);
+      assert.equal(receipt.request.attemptId,to);
+      const observed=JSON.parse(receipt.outcome);
+      assert.deepEqual([observed.fromRoom,observed.edgeId],[from,edge]);
+      seen.add(to);
+    }
+    if(to===key.roomId){
+      report.stage='take the original key at its authored station';
+      await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
+      current=await expectRecord(++revision);
+      const pickup=JSON.parse(current.receipts.at(-1).outcome);
+      assert.equal(pickup.kind,'dungeon-key-claimed');
+      assert.equal(pickup.receipt.keyId,key.keyId);
+      report.dungeonQuest.pickup=pickup;
+    }
+  }
+  assert.deepEqual(current.decoded.quest.seen,[...seen].slice(hub.rooms.length).map(room=>
+    [plan.dungeon.id,plan.dungeon.graph,room].join('/')));
+  await pause();
+  const progress=journal.getByText('Discover previously unrecorded rooms — 5/5',{exact:true});
+  await progress.waitFor({state:'visible'});
+  await journalTap('Complete Forgotten Passages');
+  await journal.getByText('completed',{exact:true}).waitFor({state:'visible'});
+  await journalTap('Close');
+  current=await expectRecord(++revision);
+  assert.equal(current.receipts.at(-1).claim,questId+':complete');
+  report.stage='reach the original closed hatch and open it with the collected key';
+  report.dungeonQuest.approach=await walkGroundedCourse(plan.approach.route,{boundedLegs:true});
+  assert.deepEqual(await originalGateBlocks(),plan.closed);
+  await page.getByRole('button',{name:'Open stair hatch',exact:true}).tap();
+  current=await expectRecord(++revision);
+  const hatch=JSON.parse(current.receipts.at(-1).outcome);
+  assert.equal(hatch.kind,'dungeon-stair-hatch-opened');
+  assert.equal(hatch.receipt.keyReceiptId,report.dungeonQuest.pickup.receipt.receiptId);
+  assert.equal(hatch.receipt.settledRevision,plan.dungeon.graph);
+  const opened=await originalGateBlocks();
+  assert.ok(opened.every((block,index)=>block!==plan.closed[index]));
+  report.dungeonQuest.hatch=hatch;
+  report.stage='walk down the original first stair into '+lower;
+  report.dungeonQuest.stair=await walkGroundedCourse(stair.route,{boundedLegs:true});
+  current=await expectRecord(++revision);
+  assert.deepEqual([current.decoded.quest.status,current.decoded.dungeon.openDoors],['completed',[key.gateId]]);
+  const landing=JSON.parse(current.receipts.at(-1).outcome);
+  assert.ok(landing.semanticId.endsWith('/'+lower));
+  assert.deepEqual([landing.fromRoom,landing.edgeId],[key.upperRoom,key.gateId]);
+  report.stage='cold recover the original journal and first stair offline';
+  assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await active();
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  assert.equal((await expectRecord(revision)).bytes,current.bytes);
+  await wait(({opened,cells})=>opened.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
+    {opened,cells:key.gateCells},30000);
+  await pause();
+  await progress.waitFor({state:'visible'});
+  await journal.getByText('completed',{exact:true}).waitFor({state:'visible'});
+  assert.equal(await journal.getByRole('button',{name:'Complete Forgotten Passages',exact:true}).count(),0);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
+  assert.deepEqual(report.errors,[]);
+  Object.assign(report.dungeonQuest,{stage:'complete',exactOfflineReceipts:true,exactTerrainAndPriorSave:true,
+    landing,opened,receipts:current.receipts,stagedAtLowestLanding:true,revision});
+  report.stage='complete';
+}
+
 async function runUnderworldPassage(){
   report.stage='first descent';
   await pause();
@@ -330,6 +436,7 @@ try {
     }).observe(status,{childList:true,subtree:true,characterData:true});
   });
   if(approachPath)await walkOriginalSurfaceApproach();
+  else if(deeperPath)await walkOriginalFirstHatch();
   else await runUnderworldPassage();
 } catch(error) {
   report.failure=String(error);

@@ -1,0 +1,111 @@
+{
+  "scope": "Installed v909 on the genuine paired rod and original v96 seed -757. The intact Coral Cap was observed through the stock ray. Route, streaming, offline destination and paired return are individually witnessed.",
+  "runtimeHead": "76f67e65f17bc1d88811aeb03a4377ec9a7a2ac9",
+  "fixture": "v910-aetherwilds-overland-fixture.json",
+  "endpoint": {
+    "actualArrival": {
+      "x": 296.5,
+      "z": 1225.5,
+      "feet": 23.001,
+      "yaw": -2.356194490192345,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "arrivalAtOriginalPlant": {
+      "x": 674.4793458456663,
+      "z": 839.5014297380383,
+      "feet": 41.000789192261294,
+      "yaw": 1.5715038886488664,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "cold": {
+      "x": 674.4793458456663,
+      "z": 839.5014297380383,
+      "feet": 41.000789192261294,
+      "yaw": 1.5715038886488664,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "originalPlantLabel": "Coral Cap · Gather with Mine",
+    "returned": {
+      "x": 296.50238082023037,
+      "z": 1225.4065382604135,
+      "feet": 23.000914134313987,
+      "yaw": -0.025468233962136606,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "exactColdReadback": true,
+  "worldTerrainUnchanged": true,
+  "actualOffline": true,
+  "positions": {
+    "native": 765,
+    "installedOutward": 252,
+    "installedInward": 251,
+    "recordedTransition": {
+      "from": {
+        "x": 595.4764119073392,
+        "z": 934.5000000000008,
+        "feet": 26.99999042564096,
+        "yaw": 1.5707963267951612,
+        "seed": -757,
+        "creative": false,
+        "onGround": true
+      },
+      "to": {
+        "x": 596.4313991579079,
+        "z": 934.5000000000008,
+        "feet": 26.99999042564096,
+        "yaw": 1.5707963267956742,
+        "seed": -757,
+        "creative": false,
+        "onGround": true
+      },
+      "predecessor": [
+        595,
+        27,
+        934
+      ],
+      "boundary": [
+        596,
+        27,
+        934
+      ],
+      "boundaryIndex": 591
+    },
+    "sectionKeysInNativeTrack": 51
+  },
+  "returnReceipt": {
+    "revision": 19,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:17",
+      "expectedRevision": 18,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:17\",\"revision\":17,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":23,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:17",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:17\",\"expectedRevision\":18,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "trace": {
+    "path": "v912-aetherwilds-verdant-to-fungal-trace.json.gz",
+    "uncompressedSha256": "d6100768f4a5cf6af22fe43305643de3568a7f30af1eac427f60f77f5df0fac6"
+  },
+  "toolPortability": {
+    "overlandClean": {
+      "head": "8979aa07e66862a5ce415a46732932108a5a200f",
+      "nativeSha256": "a324e0893d84f80214d1593cb4522dfbf54f78639ecde71b42ad5efd092c6233"
+    },
+    "marketClean": {
+      "head": "73ec72d205fe79316eb79f60b0e30b37a72cc9ff",
+      "nativeSha256": "aeff9a95e1f314f914f21a8503c6683e701ec76da0085e5cea32a0f030e3a6a1"
+    }
+  }
+}
