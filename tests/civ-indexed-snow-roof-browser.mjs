@@ -17,6 +17,8 @@ const candidates = {
     sourceVersion: '36de683cb4b88c7fed96e38ac076088bed54a76eb69e2da0035304b86fee7d8d' },
   'snow-medium': { canonicalId: 'r1:house:snow:medium:004', alignment: [4, 13, 6], asset: 'pack3:025', section: 1, count: 60,
     sourceVersion: '3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270' },
+  'snow-large-mixed': { canonicalId: 'r1:house:snow:large:003', alignment: [4, 10, 8], section: 1, count: 54,
+    sourceVersion: '17c62a4b1076ad7c1a17993913935e5e6a348779da4c0ab2c91a76fbe4411161' },
   'temperate-small': { canonicalId: 'r1:house:temperate:small:002', alignment: [7, 14, 7], asset: 'pack3:023', section: 0, count: 45,
     sourceVersion: 'ed2c0a885d59b0f09f5a716746527357833fca385b840d7d0c6054c073a10593' },
 };
@@ -25,9 +27,16 @@ assert.ok(Object.hasOwn(candidates, candidate));
 const selection = candidates[candidate];
 const fixture = await readOriginalRoof(selection);
 assert.equal(new Set(fixture.geometry.map(row => row.at.join(','))).size, selection.count);
-const cost = pack3AssetBudget(selection.asset, 0);
-const roofVertices = selection.count * cost.vertices, roofBytes = selection.count * cost.bytes;
-assert.ok(selection.count * cost.raw > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+const counts = new Map();
+let roofVertices = 0, roofBytes = 0, rawVertices = 0;
+for (const { asset } of fixture.geometry) {
+  counts.set(asset, (counts.get(asset) ?? 0) + 1);
+  const cost = pack3AssetBudget(asset, 0);
+  roofVertices += cost.vertices;
+  roofBytes += cost.bytes;
+  rawVertices += cost.raw;
+}
+assert.ok(rawVertices > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
 assert.ok(roofVertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && roofBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
 const { chromium } = createRequire(import.meta.url)('playwright');
 async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, section, count }) {
@@ -36,17 +45,20 @@ async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, 
   assert.equal(createHash('sha256').update(payload).digest('hex'), sourceVersion);
   const blueprint = JSON.parse(payload);
   assert.equal(blueprint.id, canonicalId);
-  const geometry = blueprint.placements.filter(cell => cell.asset === asset && ['none', 'north'].includes(cell.orientation))
-    .map(({ at }) => ({ at: at.map((value, axis) => value + alignment[axis]), asset, orientation: 'north' }))
+  const geometry = blueprint.placements.filter(cell => asset ? cell.asset === asset : cell.asset.startsWith('pack3:'))
+    .map(row => ({ at: row.at.map((value, axis) => value + alignment[axis]), asset: row.asset, orientation: row.orientation }))
     .filter(({ at: [x, y, z] }) => chunkCoord(x) === 0 && chunkCoord(z) === 0 && runtimeSectionForY(y) === section);
   assert.equal(geometry.length, count);
-  return { canonicalId, sourceVersion, geometry, blockId: resolvePack3BuilderAsset(asset).blockId };
+  assert.ok(geometry.every(row => ['none', 'north'].includes(row.orientation)));
+  return { canonicalId, sourceVersion, geometry: geometry.map(row => ({ ...row, orientation: 'north' })) };
 }
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();
 const report = { source: fixture.canonicalId, sourceVersion: fixture.sourceVersion,
-  asset: selection.asset, yaw: 0, roofVertices, roofBytes, stage: 'install original indexed roof candidate', errors: [] };
+  asset: selection.asset, yaw: 0, roofVertices, roofBytes,
+  ...(selection.asset ? {} : { layout: selection.alignment, section: [0, selection.section, 0], materials: Object.fromEntries(counts) }),
+  stage: 'install original indexed roof candidate', errors: [] };
 const wait = (fn, value, timeout = 120000) => page.waitForFunction(fn, value, { timeout, polling: 90 });
 const waitForIndexedDraw = () => wait(() => Number(document.querySelector('#scene').dataset.pack3IndexedDraws) > 0);
 const aimAtRoof = () => page.evaluate(at => window.__mythwroughtTest.aimAt(...at), fixture.geometry.at(Math.floor(selection.count / 2)).at);
@@ -80,7 +92,7 @@ try {
   await waitForIndexedDraw();
   const before = await readRoof({ seed, geometry: fixture.geometry });
   assert.ok(before.raw, 'Canonical Pack 3 roof overlay is missing');
-  assert.ok(before.cells.every(cell => cell?.id === fixture.blockId && cell?.yaw === 0),
+  assert.ok(before.cells.every((cell, index) => cell?.id === resolvePack3BuilderAsset(fixture.geometry[index].asset).blockId && cell?.yaw === 0),
     'Live roof changed one or more original Pack 3 cells');
   assert.deepEqual(before.faults, []);
   report.stage = 'restore the indexed original roof offline';

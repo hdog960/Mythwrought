@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
@@ -95,7 +96,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       assert.equal(blueprint.id, canonicalId);
 
       check = 'materials-and-entrance';
-      const { overlay, overrides } = nativeHearthOverlay(blueprint, { ...doorSource, auditM1PhysicalSources });
+      const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources });
       let origin;
       if (testedSite) {
         origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
@@ -179,7 +180,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         check = category === 'house' ? 'resident-rooms-and-routes' : 'guest-rooms-and-routes';
         result.rooms = deriveNativeRooms(cold, blueprint, overlay, plan, doorSource);
         assert.ok(result.rooms.length > 0);
-      } else if (biome === 'snow') {
+      } else {
         try { result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource); }
         catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }
       }

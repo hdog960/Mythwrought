@@ -35,13 +35,24 @@ const snowHearthRoles = {
   bathhouse: { visitor: 'dry-warming-zone', staff: 'snow-entry-changing', occupation: 'bath-attendant' },
   tavern: { visitor: 'taproom', staff: 'kitchen', occupation: 'publican' },
 };
+const originalBarnRoles = new Map([
+  ['r1:farm-barn:temperate:small:001', { visitor: 'wagon-unload', staff: 'grain-and-hay', activity: 'grain handling' }],
+  ['r1:farm-barn:temperate:medium:001', { visitor: 'front-carts-and-loading', staff: 'west-high-grain-store', activity: 'grain handling' }],
+  ['r1:farm-barn:mountain:small:001', { visitor: 'stone-unloading-deck', staff: 'west-dry-granary-bin', activity: 'grain handling' }],
+  ['r1:farm-barn:enchanted-forest:small:001', { visitor: 'front-empty-cart-and-fiber', staff: 'west-shaded-drying-bay', activity: 'fiber drying' }],
+  ['r1:farm-barn:enchanted-forest:medium:001', { visitor: 'wagon-inbound-and-loading', staff: 'west-drying-bay', activity: 'drying and sorting' }],
+]);
 
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
-  const roles = blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
+  const barn = originalBarnRoles.get(blueprint.id);
+  const roles = barn ? { ...barn, occupation: 'barn-worker' } : blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
   if (!roles) return undefined;
   const visitorRoom = blueprint.rooms.find(room => room.id === roles.visitor);
   const staffRoom = blueprint.rooms.find(room => room.id === roles.staff);
-  if (!visitorRoom || !staffRoom) return undefined;
+  if (!visitorRoom || !staffRoom) {
+    assert.ok(!barn, 'Original barn service rooms are missing');
+    return undefined;
+  }
   const appearance = 'aw:seed-trader';
   const species = ELDERWOOD_WORKERS.find(worker => worker.id === appearance).species;
   const worker = { ...species, movement: { ...species.movement, stepHeight: 0 } };
@@ -69,7 +80,8 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
     const returning = walkResidentRoute(query, route.toReversed(), world.seed, worker);
     if (!outward.ok || !returning.ok) continue;
     const [x, y, z] = positions.at(visit);
-    return { appearance, occupation: roles.occupation, visitor: { room: visitorRoom.id, cell: visit, floor: world.get(x, y - 1, z) },
+    return { appearance, occupation: roles.occupation, ...(barn && { activity: barn.activity }),
+      visitor: { room: visitorRoom.id, cell: visit, floor: world.get(x, y - 1, z) },
       staff: { room: staffRoom.id, cell: staffCells[0] }, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
       verifiedMovementTicks: [outward.ticks, returning.ticks] };
   }

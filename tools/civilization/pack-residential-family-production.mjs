@@ -10,6 +10,7 @@ import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hear
 import { pack3AssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
 import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
+import { measureNorthRoofSections } from './north-roof-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, priorDirectory, output, ...options] = process.argv.slice(2);
@@ -24,17 +25,26 @@ const ref = (bytes, id) => 'sha256:' + sha(bytes) + (id ? '#' + id : '');
 const started = performance.now();
 const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
 const indexedByAsset = new Map();
+const indexedMixedBySource = new Map();
 for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))) {
   const indexed = JSON.parse(bytes);
   assert.equal(indexed.stage, 'indexed original roof rendered and recovered exactly offline');
   assert.equal(sources.get(indexed.source)?.version, indexed.sourceVersion);
   assert.equal(indexed.yaw, 0);
-  assert.ok(!indexedByAsset.has(indexed.asset));
   assert.ok(Number.isSafeInteger(indexed.exactOriginalCells) && indexed.exactOriginalCells > 0);
   assert.ok(indexed.indexedSections > 0);
-  const cost = pack3AssetBudget(indexed.asset, indexed.yaw);
-  const vertices = indexed.exactOriginalCells * cost.vertices, meshBytes = indexed.exactOriginalCells * cost.bytes;
-  assert.ok(indexed.exactOriginalCells * cost.raw > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+  const materials = new Map(Object.entries(indexed.materials ?? { [indexed.asset]: indexed.exactOriginalCells }));
+  assert.ok([...materials.values()].every(count => Number.isSafeInteger(count) && count > 0));
+  let raw = 0, vertices = 0, meshBytes = 0, cells = 0;
+  for (const [asset, count] of materials) {
+    const cost = pack3AssetBudget(asset, indexed.yaw);
+    raw += count * cost.raw;
+    vertices += count * cost.vertices;
+    meshBytes += count * cost.bytes;
+    cells += count;
+  }
+  assert.equal(cells, indexed.exactOriginalCells);
+  assert.ok(raw > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
   assert.ok(vertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && meshBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
   if (indexed.roofVertices !== undefined) {
     assert.deepEqual([indexed.roofVertices, indexed.roofBytes], [vertices, meshBytes]);
@@ -42,7 +52,41 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
   }
   assert.match(indexed.overlaySha256, /^[a-f0-9]{64}$/);
   assert.deepEqual(indexed.errors, []);
-  indexedByAsset.set(indexed.asset, { bytes, source: indexed.source, vertices, meshBytes });
+  const evidence = { receipt: ref(bytes, indexed.source), vertices, meshBytes, materials };
+  if (indexed.materials) {
+    assert.ok(materials.size > 1 && Number.isSafeInteger(indexed.indexedDraws) && indexed.indexedDraws > 0);
+    assert.ok([indexed.layout, indexed.section].every(point => point.length === 3 && point.every(Number.isSafeInteger)));
+    const mixed = indexedMixedBySource.get(indexed.sourceVersion) ?? [];
+    mixed.push({ ...evidence, layout: indexed.layout, section: indexed.section.join(',') });
+    indexedMixedBySource.set(indexed.sourceVersion, mixed);
+  } else {
+    assert.ok(!indexedByAsset.has(indexed.asset));
+    indexedByAsset.set(indexed.asset, evidence);
+  }
+}
+
+function indexedRoofReceipts(blueprint, result) {
+  const originalRoof = blueprint.placements.filter(cell => cell.asset.startsWith('pack3:'));
+  assert.ok(result.turns === 0 && originalRoof.every(cell => ['none', 'north'].includes(cell.orientation)));
+  const sections = measureNorthRoofSections(originalRoof, result.roofAlignment.origin);
+  const mixed = indexedMixedBySource.get(result.sourceVersion) ?? [];
+  const coveredMixed = mixed.filter(witness => {
+    const sourceSection = sections.get(witness.section);
+    if (witness.layout.join(',') !== result.roofAlignment.origin.join(',') || !sourceSection) return false;
+    assert.deepEqual(sourceSection.counts, witness.materials, 'Installed mix differs from the exact source section');
+    return true;
+  });
+  const receipts = new Set();
+  for (const section of sections.values()) {
+    if (section.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) continue;
+    const candidates = section.counts.size === 1 ? [indexedByAsset.get(section.counts.keys().next().value)] : coveredMixed;
+    const witness = candidates.find(evidence => evidence && section.vertices <= evidence.vertices &&
+      section.bytes <= evidence.meshBytes && [...section.counts].every(([asset, count]) => count <= evidence.materials.get(asset)));
+    assert.ok(witness, 'Missing installed indexed roof evidence at the original material and density');
+    receipts.add(witness.receipt);
+  }
+  assert.ok(receipts.size > 0);
+  return [...receipts].sort();
 }
 const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
 const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity, installedCompactPack1] = await Promise.all([
@@ -80,6 +124,7 @@ const previousReceiving = await import(pathToFileURL(resolve(priorDirectory, 're
   });
 const entries = [], exceptions = [], rooms = [...previousReceiving.templates], overrides = { ...previousReceiving.fixtureOverlays };
 const newFiles = new Map(), meshSizes = new Map(), seen = new Set();
+let transferGeometryReads = 0;
 for (const filename of reports) {
   const archive = await readFile(filename);
   const report = JSON.parse(filename.endsWith('.gz') ? gunzipSync(archive) : archive);
@@ -110,6 +155,7 @@ for (const filename of reports) {
       }
       check = 'exact-geometry-transfer';
       const packed = await readFile(resolve(filename + '.geometry', sourceVersion + '.json.gz'));
+      transferGeometryReads++;
       const payload = gunzipSync(packed);
       assert.equal(sha(payload), sourceVersion);
       const blueprint = JSON.parse(payload);
@@ -130,15 +176,7 @@ for (const filename of reports) {
 
       check = 'indexed-roof-runtime-evidence';
       const indexedRoof = result.roofAlignment?.indexedBytes === undefined ? null : result.roofAlignment;
-      let indexedEvidence;
-      if (indexedRoof) {
-        const originalRoof = blueprint.placements.filter(cell => cell.asset.startsWith('pack3:'));
-        const asset = originalRoof[0]?.asset;
-        assert.ok(result.turns === 0 && originalRoof.every(cell => cell.asset === asset && ['none', 'north'].includes(cell.orientation)));
-        indexedEvidence = indexedByAsset.get(asset);
-        assert.ok(indexedEvidence && indexedRoof.peak <= indexedEvidence.vertices && indexedRoof.indexedBytes <= indexedEvidence.meshBytes,
-          'Missing installed indexed roof evidence at the original material and density');
-      }
+      const indexedReceipts = indexedRoof ? indexedRoofReceipts(blueprint, result) : [];
       check = 'receiving-fixtures-and-mesh';
       const fixture = { [blueprint.id]: { sourceVersion, overrides: result.fixtureOverrides } };
       const overlay = buildReviewedHearthOverlay(blueprint, sourceVersion, { fixtureOverlays: fixture }, buildHearthsDoorSuccessor);
@@ -168,7 +206,7 @@ for (const filename of reports) {
           { structuralBasis: result.structuralBasis }), familyInstalledEvidence: representation,
         ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
         ...(compactSections.length ? { compactPack1: { sections: compactSections, installed: ref(installedCompactPack1) } } : {}),
-        ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: ref(indexedEvidence.bytes, indexedEvidence.source) } } : {}),
+        ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: indexedReceipts } } : {}),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
         pack5Bytes, originalSource: result.producer };
       const toLocal = point => point.map((coordinate, axis) => coordinate - result.nativeOrigin[axis]);
@@ -191,7 +229,6 @@ for (const filename of reports) {
     }
   }
 }
-assert.ok(entries.length > 0);
 const decision = Buffer.from(JSON.stringify({ schema: 'mythwrought.residential-family-production.v1', builderHead, builderTree,
   priorProductionVersions: existing.size, newlyAdmitted: entries.length, entries, exceptions }, null, 2) + '\n');
 const packedIndex = Buffer.from(JSON.stringify(catalog));
@@ -236,5 +273,5 @@ await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(packed
     'export const fixtureOverlays = ' + JSON.stringify(overrides) + ';\n'),
   writeFile(resolve(output, 'decision.json'), decision)]);
 console.log(JSON.stringify({ directory: relative(root, output), qualifiedVersions: reopened.qualifiedVersions, newlyAdmitted: entries.length,
-  totalExamined: seen.size, geometryReads: testedReads, meshFamilies: meshSizes.size, exceptions: exceptions.length,
+  totalExamined: seen.size, transferGeometryReads, geometryReads: testedReads, meshFamilies: meshSizes.size, exceptions: exceptions.length,
   milliseconds: Math.round(performance.now() - started), decisionSha256: sha(decision) }));

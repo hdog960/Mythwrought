@@ -8,6 +8,22 @@ const roofCosts = placements => placements.filter(cell => cell.asset.startsWith(
     at: cell.at, vertices: meshPack3PhysicalAsset(cell.asset, cell.orientation === 'none' ? 'north' : cell.orientation).vertexCount,
 }));
 
+export function measureNorthRoofSections(placements, [x, y, z]) {
+  const sections = new Map();
+  const costs = new Map();
+  for (const { at: [dx, dy, dz], asset } of placements) {
+    const key = [Math.floor((x + dx) / CHUNK_SIZE), runtimeSectionForY(y + dy), Math.floor((z + dz) / CHUNK_SIZE)].join(',');
+    if (!sections.has(key)) sections.set(key, { counts: new Map(), raw: 0, vertices: 0, bytes: 0 });
+    if (!costs.has(asset)) costs.set(asset, pack3AssetBudget(asset, 0));
+    const section = sections.get(key), cost = costs.get(asset);
+    section.counts.set(asset, (section.counts.get(asset) ?? 0) + 1);
+    section.raw += cost.raw;
+    section.vertices += cost.vertices;
+    section.bytes += cost.bytes;
+  }
+  return sections;
+}
+
 function sectionPeak(roof, [x, y, z], stopAt = Infinity) {
   const buckets = new Map();
   let peak = 0;

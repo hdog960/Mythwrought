@@ -330,7 +330,7 @@ function createBuildingCatalog(ledger, {
 }
 
 // src/building-pool/builder-b-hearths/session08-door-successors.mjs
-import { isOriginalOpenStableBay, readOriginalStableDoorJamb } from "../../../src/civilization/legacy-stable-doors.mjs";
+import { isOriginalOpenStableBay, isOriginalSolidPack1Jamb, readOriginalStableDoorJamb } from "../../../src/civilization/legacy-stable-doors.mjs";
 
 // src/building-pool/roadmap-1a/legacy-schema.mjs
 var BIOMES = Object.freeze(["temperate", "desert", "snow", "enchanted-forest", "mountain"]);
@@ -903,7 +903,7 @@ function buildHearthsDoorSuccessor(original) {
     if (leaves.length !== 1) throw Error("Missing unique historical stowed leaf");
     const old = leaves[0], jamb = readOriginalStableDoorJamb(original, portal, old, map);
     const solidStoneJamb = jamb?.asset === "live:stone" && jamb.occupancy?.kind === "full-cell";
-    if (!jamb || !["wall", "partition"].includes(jamb.role) || !solidStoneJamb && !["live:wood", "pack1:006", "pack2:013", "pack5:080"].includes(jamb.asset)) throw Error("Unknown historical jamb material " + original.id + " " + key(old.at));
+    if (!jamb || !["wall", "partition"].includes(jamb.role) || !solidStoneJamb && !["live:wood", "pack1:006", "pack2:013", "pack5:080"].includes(jamb.asset) && !isOriginalSolidPack1Jamb(jamb, old, map)) throw Error("Unknown historical jamb material " + original.id + " " + key(old.at));
     const cells = [[x, y, z], [x, y + 1, z]];
     if (cells.some((c) => map.has(key(c)) || claimed.has(key(c)))) throw Error("Portal overlay occupancy conflict");
     cells.forEach((c) => claimed.add(key(c)));

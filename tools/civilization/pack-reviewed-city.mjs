@@ -145,16 +145,18 @@ export { buildHearthsDoorSuccessor } from './src/building-pool/builder-b-hearths
     }));
     plugin.onLoad({ filter: /session08-door-successors\.mjs$/ }, async args => {
       if (resolve(args.path) !== builderDoors) return;
-      // Keep the frozen Builder solver and route the two receiving lookups
-      // through the same original stable policy used by every game caller.
+      // Keep the frozen Builder solver and use the same receiving policy as the game.
       const source = await readFile(builderDoors, 'utf8');
       const leafGuard = "  if(leaves.length!==1)throw Error('Missing unique historical stowed leaf');";
       const jambRead = 'map.get(key([old.at[0],3,old.at[2]]))';
+      const knownJamb = "['live:wood','pack1:006','pack2:013','pack5:080'].includes(jamb.asset)";
       assert.equal(source.split(leafGuard).length, 2, 'Pinned Builder leaf guard changed');
       assert.equal(source.split(jambRead).length, 2, 'Pinned Builder jamb lookup changed');
-      const contents = `import { isOriginalOpenStableBay, readOriginalStableDoorJamb } from '${stableDoorPolicy}';\n` +
+      assert.equal(source.split(knownJamb).length, 2, 'Pinned Builder jamb material rule changed');
+      const contents = `import { isOriginalOpenStableBay, isOriginalSolidPack1Jamb, readOriginalStableDoorJamb } from '${stableDoorPolicy}';\n` +
         source.replace(leafGuard, '  if(isOriginalOpenStableBay(original,portal,leaves,map))continue;\n' + leafGuard)
-          .replace(jambRead, 'readOriginalStableDoorJamb(original,portal,old,map)');
+          .replace(jambRead, 'readOriginalStableDoorJamb(original,portal,old,map)')
+          .replace(knownJamb, `(${knownJamb}||isOriginalSolidPack1Jamb(jamb,old,map))`);
       return { contents, loader: 'js', resolveDir: dirname(builderDoors) };
     });
     plugin.onResolve({ filter: /^\./ }, args => {

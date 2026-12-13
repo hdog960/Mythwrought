@@ -1,3 +1,5 @@
+import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+
 const legacySchema = 'mythwrought.building-pool.roadmap-1.v1';
 const stableBays = new Set(['west-front', 'east-front', 'west-rear', 'east-rear']);
 const isLegacyStable = blueprint => blueprint.schema === legacySchema &&
@@ -22,4 +24,15 @@ export function readOriginalStableDoorJamb(blueprint, portal, leaf, cells) {
   if (short?.role === 'partition' && short.asset === 'live:wood' && short.orientation === 'none' &&
       short.occupancy?.kind === 'full-cell' && short.occupancy.bounds?.join(',') === '0,0,0,1,1,1') return short;
   return undefined;
+}
+
+export function isOriginalSolidPack1Jamb(jamb, leaf, cells) {
+  if (!jamb?.asset.startsWith('pack1:') || !['wall', 'partition'].includes(jamb.role)) return false;
+  const [x, y, z] = leaf.at;
+  const continuity = cells.get([x, y + 1, z].join(','));
+  if (continuity?.asset !== jamb.asset || continuity.role !== jamb.role || continuity.orientation !== jamb.orientation ||
+      continuity.numericId !== jamb.numericId || continuity.variant !== jamb.variant) return false;
+  const { collisionBoxes, supportPolicy } = resolveManualFivePackAsset(jamb.asset, { numericId: jamb.numericId,
+    orientation: jamb.orientation === 'none' ? 'north' : jamb.orientation, variant: jamb.variant });
+  return supportPolicy === 'none' && collisionBoxes.length === 1 && collisionBoxes[0].join(',') === '0,0,0,1,1,1';
 }

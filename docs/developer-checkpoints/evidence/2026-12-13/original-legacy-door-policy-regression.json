@@ -1,0 +1,1762 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "originalPR": 121,
+  "originalHead": "88a9e410a0eda7cf961cb6b624241666eb3a48a1",
+  "stables": [
+    {
+      "id": "r1:stable:temperate:small:001",
+      "title": "Meadowgate Empty Stalls",
+      "sourceVersion": "e3b748631d3833a0399ad1b100eee3ed28ed0d2a18378917a8ef5fc51c2948c8",
+      "staticPlacements": 660,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:temperate:small:001#portal:6,1,1",
+          "portalAt": [
+            6,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            5,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:temperate:small:001#portal:6,1,9",
+          "portalAt": [
+            6,
+            1,
+            9
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            5,
+            1,
+            9
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            8,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            4,
+            1,
+            7
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            8,
+            1,
+            7
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          5,
+          2,
+          9
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 4,
+          "uses": [
+            "furnishing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:temperate:medium:002",
+      "title": "Coachroad Carriage Barn",
+      "sourceVersion": "6c869bb8957c22a9e533442f8a154f35fa256b964458768f8056f1a27bb0ec9f",
+      "staticPlacements": 1097,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:temperate:medium:002#portal:9,1,1",
+          "portalAt": [
+            9,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:temperate:medium:002#portal:9,1,12",
+          "portalAt": [
+            9,
+            1,
+            12
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            12
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            7,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            11,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            7,
+            1,
+            8
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            11,
+            1,
+            8
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          8,
+          2,
+          12
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 10,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:temperate:large:003",
+      "title": "Grand Pasture Yard",
+      "sourceVersion": "137c5e7421b5b86c38821d48e7549e33cf72d6f89b51208b701dd934752fd989",
+      "staticPlacements": 1855,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:temperate:large:003#portal:12,1,1",
+          "portalAt": [
+            12,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:temperate:large:003#portal:12,1,17",
+          "portalAt": [
+            12,
+            1,
+            17
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            17
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            10,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            14,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            10,
+            1,
+            11
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            14,
+            1,
+            11
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          11,
+          2,
+          17
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 20,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:desert:small:001",
+      "title": "Duneshade Open Stable",
+      "sourceVersion": "a15699127943c77df57ce082540183d7dd000df38649a370c6c4a762c55972ad",
+      "staticPlacements": 663,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:desert:small:001#portal:7,1,1",
+          "portalAt": [
+            7,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            6,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:desert:small:001#portal:7,1,7",
+          "portalAt": [
+            7,
+            1,
+            7
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            6,
+            1,
+            7
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            9,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            9,
+            1,
+            6
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          6,
+          2,
+          7
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:080",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 181,
+          "uses": [
+            "support",
+            "wall"
+          ]
+        },
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 4,
+          "uses": [
+            "furnishing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:desert:medium:002",
+      "title": "Sandway Covered Pens",
+      "sourceVersion": "7bb465fa62c3ab7c5b4c23497694a489b3c114df9c9689f71f90eb21b6b4ac6e",
+      "staticPlacements": 1080,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:desert:medium:002#portal:9,1,1",
+          "portalAt": [
+            9,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:desert:medium:002#portal:9,1,11",
+          "portalAt": [
+            9,
+            1,
+            11
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            11
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            7,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            11,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            7,
+            1,
+            6
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            11,
+            1,
+            6
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          8,
+          2,
+          11
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:080",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 325,
+          "uses": [
+            "support",
+            "wall"
+          ]
+        },
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 10,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:desert:large:003",
+      "title": "Oasis Caravansary Stables",
+      "sourceVersion": "84a6fb54a791374225866b2d24905f5775c6d464ebbd73e55abad9fd5afb3a9f",
+      "staticPlacements": 1895,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:desert:large:003#portal:12,1,1",
+          "portalAt": [
+            12,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:desert:large:003#portal:12,1,16",
+          "portalAt": [
+            12,
+            1,
+            16
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            16
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            10,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            14,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            10,
+            1,
+            9
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            14,
+            1,
+            9
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          11,
+          2,
+          16
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:080",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 521,
+          "uses": [
+            "support",
+            "wall"
+          ]
+        },
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 18,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:snow:small:001",
+      "title": "Driftside Shelter Stalls",
+      "sourceVersion": "6fe2f16a190efd2347f7efc12b51eaf4c94453977262027be144ed5aac696912",
+      "staticPlacements": 736,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:snow:small:001#portal:7,1,1",
+          "portalAt": [
+            7,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            6,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:snow:small:001#portal:7,1,9",
+          "portalAt": [
+            7,
+            1,
+            9
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            6,
+            1,
+            9
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            9,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            5,
+            1,
+            8
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            9,
+            1,
+            8
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          6,
+          2,
+          9
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 6,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:snow:medium:002",
+      "title": "Icepath Insulated Barn",
+      "sourceVersion": "1a3a22744498f95c4abab5274138f97fd6f2c450d4542a7668248d5408376a0a",
+      "staticPlacements": 1199,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:snow:medium:002#portal:9,1,1",
+          "portalAt": [
+            9,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:snow:medium:002#portal:9,1,13",
+          "portalAt": [
+            9,
+            1,
+            13
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            13
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            7,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            11,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            7,
+            1,
+            10
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            11,
+            1,
+            10
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          8,
+          2,
+          13
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 12,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:snow:large:003",
+      "title": "Whitepine Winter Stable",
+      "sourceVersion": "7559f907dbdbda6dd0e0447cde371bff11133a8b2d6f5f6fb6365bc5e3665c56",
+      "staticPlacements": 2085,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:snow:large:003#portal:12,1,1",
+          "portalAt": [
+            12,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:snow:large:003#portal:12,1,18",
+          "portalAt": [
+            12,
+            1,
+            18
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            18
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            10,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            14,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            10,
+            1,
+            12
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            14,
+            1,
+            12
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          11,
+          2,
+          18
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 22,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:enchanted-forest:small:001",
+      "title": "Mossbridge Empty Pens",
+      "sourceVersion": "39bd556eab26ff32da3e1a3c405db1ed0544d914a6b79f8b9cedcf4682eefe7b",
+      "staticPlacements": 724,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:enchanted-forest:small:001#portal:6,1,1",
+          "portalAt": [
+            6,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            5,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:enchanted-forest:small:001#portal:6,1,10",
+          "portalAt": [
+            6,
+            1,
+            10
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            5,
+            1,
+            10
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            4,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            8,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            4,
+            1,
+            7
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            8,
+            1,
+            7
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          5,
+          2,
+          10
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 6,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:enchanted-forest:medium:002",
+      "title": "Rootlantern Shelter",
+      "sourceVersion": "3021817f15ab060400324d67f5fc1641e67eaa91bf79344ffb08314d323a4d37",
+      "staticPlacements": 1211,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:enchanted-forest:medium:002#portal:9,1,1",
+          "portalAt": [
+            9,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:enchanted-forest:medium:002#portal:9,1,13",
+          "portalAt": [
+            9,
+            1,
+            13
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            13
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            7,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            11,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            7,
+            1,
+            9
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            11,
+            1,
+            9
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          8,
+          2,
+          13
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 12,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:enchanted-forest:large:003",
+      "title": "Faelight Sanctuary Stable",
+      "sourceVersion": "f688ba019f8ea9b54645457c85095142cb22deba5c5813e90e0dfb7c0e844d6c",
+      "staticPlacements": 1839,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:enchanted-forest:large:003#portal:12,1,1",
+          "portalAt": [
+            12,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:enchanted-forest:large:003#portal:12,1,16",
+          "portalAt": [
+            12,
+            1,
+            16
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            11,
+            1,
+            16
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            10,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            14,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            10,
+            1,
+            10
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            14,
+            1,
+            10
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          11,
+          2,
+          16
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 18,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:mountain:small:001",
+      "title": "Talus Road Stable",
+      "sourceVersion": "272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b",
+      "staticPlacements": 729,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:mountain:small:001#portal:7,1,1",
+          "portalAt": [
+            7,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            6,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:mountain:small:001#portal:7,1,8",
+          "portalAt": [
+            7,
+            1,
+            8
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            6,
+            1,
+            8
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            5,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            9,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            5,
+            1,
+            6
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            9,
+            1,
+            6
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          6,
+          2,
+          8
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 4,
+          "uses": [
+            "furnishing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:mountain:medium:002",
+      "title": "Highpass Shelter Barn",
+      "sourceVersion": "9518c7a35382f4559b4179365f59852a6dbeadf578fcc32c0cc52cd5525e2344",
+      "staticPlacements": 1271,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:mountain:medium:002#portal:9,1,1",
+          "portalAt": [
+            9,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:mountain:medium:002#portal:9,1,12",
+          "portalAt": [
+            9,
+            1,
+            12
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            8,
+            1,
+            12
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            7,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            11,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            7,
+            1,
+            8
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            11,
+            1,
+            8
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          8,
+          2,
+          12
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 10,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r1:stable:mountain:large:003",
+      "title": "Cliffwatch Pack Stable",
+      "sourceVersion": "b0bd5a52a717d1a56299a28d45fff7ce7fa641c3977c0e9fa46936561d481a10",
+      "staticPlacements": 2049,
+      "hingedDoors": [
+        {
+          "id": "r1:stable:mountain:large:003#portal:13,1,1",
+          "portalAt": [
+            13,
+            1,
+            1
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            12,
+            1,
+            1
+          ]
+        },
+        {
+          "id": "r1:stable:mountain:large:003#portal:13,1,15",
+          "portalAt": [
+            13,
+            1,
+            15
+          ],
+          "yaw": 0,
+          "openOffset": 0.1,
+          "sourceStowedAt": [
+            12,
+            1,
+            15
+          ]
+        }
+      ],
+      "openBays": [
+        {
+          "to": "west-front",
+          "at": [
+            11,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "east-front",
+          "at": [
+            15,
+            1,
+            3
+          ]
+        },
+        {
+          "to": "west-rear",
+          "at": [
+            11,
+            1,
+            10
+          ]
+        },
+        {
+          "to": "east-rear",
+          "at": [
+            15,
+            1,
+            10
+          ]
+        }
+      ],
+      "restoredTackJamb": {
+        "at": [
+          12,
+          2,
+          15
+        ],
+        "role": "partition",
+        "asset": "live:wood",
+        "orientation": "none",
+        "occupancy": {
+          "kind": "full-cell",
+          "bounds": [
+            0,
+            0,
+            0,
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      "unresolvedVariants": [
+        {
+          "asset": "pack5:085",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 1,
+          "uses": [
+            "furnishing"
+          ]
+        },
+        {
+          "asset": "pack5:096",
+          "reason": "Pack 5 requires an explicit authored variant",
+          "placements": 16,
+          "uses": [
+            "furnishing",
+            "partition"
+          ]
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "canonicalId": "r1:house:desert:medium:014",
+      "sourceVersion": "30803a4ee222d920a6478970ff142489fc2ad710215da89616ba6ce1b6aed978",
+      "doors": 9
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:015",
+      "sourceVersion": "b256f2e8b47e266823c8c33e2ceec5c7d4c23a42524473cb0745fb31105744e2",
+      "doors": 9
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:018",
+      "sourceVersion": "f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd",
+      "doors": 9
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:011",
+      "sourceVersion": "912ba45cad6d17792ed1cd0dfcfb7e36754c425335ee8650f6cc94a46eb7bcf4",
+      "doors": 10
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:019",
+      "sourceVersion": "d2d49f26517d9c94aa7b74225de49e63c9963f437924bbd2514b3a997904ee0b",
+      "doors": 9
+    },
+    {
+      "canonicalId": "r1:house:desert:medium:010",
+      "sourceVersion": "36770197b6debcb95140b6f3c8c6b39d0031c56874f15b0a5435be211e6ce2fc",
+      "doors": 8
+    },
+    {
+      "canonicalId": "r1:tavern:desert:medium:001",
+      "sourceVersion": "7759cee2c1d425e665f34aec72e27c5d4c3bc83a7d6bdab732d96e848b81d2d9",
+      "doors": 9
+    },
+    {
+      "canonicalId": "r1:house:desert:large:012",
+      "sourceVersion": "68e2e9f4a419a93f9984f5469b1872deac1732d3e188a0668919ade3e9502c89",
+      "doors": 11
+    },
+    {
+      "canonicalId": "r1:house:desert:large:017",
+      "sourceVersion": "e3477dacadd0066d64e8d6c7dc6b87ea7fa4b8ea48f96f0e77abd4823e360029",
+      "doors": 12
+    }
+  ],
+  "refusedOccupiedBay": true,
+  "refusedNonStructuralJamb": true,
+  "productionPlacements": 0
+}

@@ -67,7 +67,8 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
   const entrance = blueprint.portals.find(portal => portal.from === 'outside');
   const sourceAudit = auditM1PhysicalSources(glazing.size ? { ...blueprint, placements: blueprint.placements.map(cell =>
     glazing.has(cell.at.join(',')) ? { ...cell, ...glazing.get(cell.at.join(',')) } : cell) } : blueprint);
-  assert.deepEqual(sourceAudit.errors, []);
+  assert.equal(sourceAudit.errors.length, 0,
+    sourceAudit.errors.map(({ asset, at, reason }) => `${asset} at ${at.join(',')} ${reason}`).join('; '));
   const variants = new Map(sourceAudit.descriptors.filter(row => row.startsWith('pack5:')).map(row => {
     const [asset, facing, variant] = row.split('/');
     return [asset + '/' + facing, variant];
