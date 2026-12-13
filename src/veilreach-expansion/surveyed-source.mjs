@@ -37,12 +37,26 @@ export function surveyFrontierLaunch(world,{x,z,upper},gleamstep){
   return null;
 }
 
-function findSite(sites,place,launches,allowSite){
+function* surveyedSites(sites,place,launches,allowSite){
   for(const point of surveyPoints(sites)){
     const site=place(point);
     if(!site)continue;
     const supports=launches(site);
-    if(supports.every(feet=>feet!==null)&&allowSite(site))return {site,supports};
+    if(supports.every(feet=>feet!==null)&&allowSite(site))yield {site,supports};
+  }
+}
+
+function tryNeedlewalkPair(terrain,gatePlans,ravinePlans,allowSite){
+  let ravines;
+  for(const gate of gatePlans){
+    const spur=placeNeedlewalk(terrain,gate.site,null);
+    if(!spur||!allowSite(spur))continue;
+    ravines??=[...ravinePlans];
+    for(const ravine of ravines){
+      const point=[ravine.site.x,ravine.site.z];
+      if(!placeGleamstepRavine(terrain,gate.site,[point]))continue;
+      if(placeNeedlewalk(terrain,gate.site,ravine.site))return {gate,ravine,spur};
+    }
   }
   return null;
 }
@@ -52,13 +66,22 @@ function findSite(sites,place,launches,allowSite){
 export function openSurveyedCelestialFrontierSource(seed,natural,options={}){
   const {allowSite=()=>true,windcutHollow=false,needlewalk=false}=typeof options==='function'?{allowSite:options}:options;
   const inherited=createSkylands(seed,VEILREACH_SOURCE_V2);
-  const gatePlan=findSite(windcutSites,point=>placeWindcutGate(inherited,[point]),
+  const surveyGates=()=>surveyedSites(windcutSites,point=>placeWindcutGate(inherited,[point]),
     site=>[surveyFrontierLaunch(natural,windcutVent(site),false)],allowSite);
-  const gate=gatePlan&&Object.freeze({...gatePlan.site,launch:gatePlan.supports[0]});
-  const ravinePlan=findSite(gleamstepSites,point=>placeGleamstepRavine(inherited,gate,[point]),
+  const surveyRavines=gate=>surveyedSites(gleamstepSites,point=>placeGleamstepRavine(inherited,gate,[point]),
     site=>[-1,1].map(side=>surveyFrontierLaunch(natural,gleamstepVent(site,side),true)),allowSite);
+  let gatePlan=surveyGates().next().value??null;
+  let ravinePlan=surveyRavines(gatePlan?.site).next().value??null;
+  let spur=needlewalk?placeNeedlewalk(inherited,gatePlan?.site,ravinePlan?.site):null;
+  if(spur&&!allowSite(spur))spur=null;
+  // Retain the previously admitted pair. Search the same surveyed sites only
+  // when the advanced route cannot mount its original Needlewalk beside them.
+  if(needlewalk&&(!ravinePlan||!spur)){
+    const paired=tryNeedlewalkPair(inherited,surveyGates(),surveyRavines(null),allowSite);
+    if(paired){gatePlan=paired.gate;ravinePlan=paired.ravine;spur=paired.spur;}
+  }
+  const gate=gatePlan&&Object.freeze({...gatePlan.site,launch:gatePlan.supports[0]});
   const ravine=ravinePlan&&Object.freeze({...ravinePlan.site,launches:Object.freeze(ravinePlan.supports)});
-  const spur=needlewalk?placeNeedlewalk(inherited,gate,ravine):null;
   return openCelestialFrontierSource(seed,{rushes:true,
-    surveyedSites:{gate,ravine,needlewalk:spur&&allowSite(spur)?spur:null},windcutHollow,needlewalk});
+    surveyedSites:{gate,ravine,needlewalk:spur},windcutHollow,needlewalk});
 }

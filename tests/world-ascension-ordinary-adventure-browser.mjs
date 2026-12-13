@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
-import {readFile,writeFile} from 'node:fs/promises';
+import {readFile,rename,writeFile} from 'node:fs/promises';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
@@ -21,6 +21,13 @@ assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean)
 const landingOnly=process.argv.includes('--landing-to-hub-only');
 const rotatedSurface=process.argv.includes('--rotated-surface-to-hub');
 const fullDescent=landingCourse?.surface?landingCourse:null;
+const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
+const spawnCourse=spawnPath?JSON.parse(await readFile(spawnPath,'utf8')):null;
+if(spawnCourse){
+  assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
+  assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
+    [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
+}
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
 const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
@@ -38,6 +45,11 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTA
 const context=await browser.newContext({viewport:{width:932,height:430},isMobile:true,hasTouch:true});
 const page=await context.newPage();
 const report={seed,generator,lowest,...(fullDescent||landingOnly?{}:{ingress,caves}),errors:[],stage:'cache'};
+async function saveReport(){
+  const temporary=output+'.writing';
+  await writeFile(temporary,JSON.stringify(report,null,2)+'\n');
+  await rename(temporary,output);
+}
 const journal=page.locator('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)');
 const entry=page.getByRole('button',{name:'Adventure Journal',exact:true});
 const journalTap=name=>journal.getByRole('button',{name,exact:true}).tap();
@@ -577,7 +589,18 @@ async function runUnderworldPassage(){
   const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
   if(fullDescent){
     const {route,firstDescentIndex,passageCells}=fullDescent;
-    await place(route[0]);
+    if(spawnCourse){
+      report.stage='walk from the stock spawn to the original surface entrance';
+      const {spawn,fixtureCells,routeSha256}=spawnCourse;
+      const current=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+      const initial=await current();
+      assert.ok(initial.onGround&&!initial.creative&&
+        Math.hypot(initial.x-spawn.x,initial.feet-spawn.feet,initial.z-spawn.z)<.05,JSON.stringify(initial));
+      const visited=await walkGroundedCourse(fixtureCells,{boundedLegs:true});
+      const entrance=await current();
+      report.spawnApproach={initial,entrance,visited,routeSha256,nativePositions:fixtureCells.length};
+      await saveReport();
+    }else await place(route[0]);
     const visited=await walkGroundedCourse(route.slice(0,firstDescentIndex+1),{
       terminal:new Set(passageCells.map(cell=>cell.join(','))),boundedLegs:true,
     });
@@ -644,8 +667,9 @@ async function runUnderworldPassage(){
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
     report.hub={...reachedHub,originalPositions:landingCourse.route.length-(fullDescent?.landingIndex??0),
       coldDungeonReceiptsExact:true,terrainSaveExact:true};
-    if(fullDescent)Object.assign(report.surface,{nativePositions:fullDescent.route.length,stagedSurfaceStartOnly:true,
+    if(fullDescent)Object.assign(report.surface,{nativePositions:fullDescent.route.length,stagedSurfaceStartOnly:!spawnCourse,
       fullRouteContinuous:true,exactOfflineRecovery:true});
+    if(spawnCourse)report.spawnApproach.stockSpawnThroughHubAndColdRecovery=true;
   }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.deepEqual(report.errors,[]);
@@ -696,7 +720,7 @@ try {
   report.trace=await page.evaluate(()=>window.__alphaDescentTrace).catch(()=>null);
   throw error;
 } finally {
-  await writeFile(output,JSON.stringify(report,null,2)+'\n');
+  await saveReport();
   await browser.close();
 }
 console.log(JSON.stringify(report));
