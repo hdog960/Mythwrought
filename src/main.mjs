@@ -136,7 +136,7 @@ import {FRONTIER_ENCOUNTER_SEED,frontierEncounterForGenerator,worldGeneratorForF
 import {isFrontierExpeditionGenerator,FRONTIER_EXPEDITION_SEED,worldGeneratorForFrontierDungeon,
   worldGeneratorForFrontierExpedition} from './veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {worldGeneratorForFrontierCavern} from './veilreach-expansion/frontier-cavern-catalog.mjs';
-import {hasHalflightCommission} from './veilreach-expansion/frontier-commissions.mjs';
+import {hasHalflightCommission,hasWindfoldCommission} from './veilreach-expansion/frontier-commissions.mjs';
 import {worldGeneratorForLandform} from './veilreach-expansion/frontier-landform-catalog.mjs';
 import {WINDFOLD_FRAME_GENERATOR,worldGeneratorForStructure} from './veilreach-expansion/frontier-structure-catalog.mjs';
 import {readMountedArchipelagoInscription} from './veilreach-expansion/frontier-archipelago-structures.mjs';
@@ -2868,7 +2868,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     if(frontierArenaAction)frontierArenaAction.hidden=!frontierArenaOwner?.collectible();
     if(!frontierExpeditionMount&&!frontierExpedition&&isCurrent()&&
-       (isFrontierExpeditionGenerator(profile?.generator)||hasHalflightCommission(currentWorld.base??currentWorld))){
+       (isFrontierExpeditionGenerator(profile?.generator)||hasHalflightCommission(currentWorld.base??currentWorld)||
+        hasWindfoldCommission(currentWorld.base??currentWorld))){
       const mount=Promise.all([import('./age-of-integration/frontier-expedition-adventure.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
         const owner=await adventure.openFrontierExpedition({...ports,readResources,

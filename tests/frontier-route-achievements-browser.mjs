@@ -8,11 +8,14 @@ import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-wo
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
+import {windfoldShouldersCommission} from '../src/veilreach-expansion/frontier-commissions.mjs';
 
 const {seed,proofs,results}=JSON.parse(await readFile(process.env.FRONTIER_ROUTE_PLAN,'utf8'));
 const landmarkId=process.env.FRONTIER_LANDMARK_ID;
 const landmark=results?.find(row=>row.id===landmarkId);
 const layout=landmark?.archipelago??process.env.FRONTIER_ROUTE_LAYOUT;
+const testCommission=process.env.FRONTIER_ROUTE_COMMISSION==='windfold-shoulders';
+if(testCommission)assert.ok(!landmark&&layout===windfoldShouldersCommission.scope);
 const routes=landmark?(landmark.span?[{...landmark.span,span:landmark.span.layout,
   from:landmark.span.layout.from,to:landmark.span.layout.to,results:landmark.span}]:[]):
   proofs.filter(row=>row.layout===layout);
@@ -148,6 +151,65 @@ async function reopen(){
   await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
 }
 
+async function qualifyWindfoldCommission(oldRouteAndBadge,generations){
+  const definition=windfoldShouldersCommission;
+  const generation='adventure:frontier-commission-windfold-shoulders';
+  const [visit,ascent,descent]=definition.stages.map(([objective])=>objective);
+  const verge=islands.get(visit.sourceRef);
+  const startingPoint=[verge.x+.5,verge.floor+1,verge.z+.5];
+  const [,firstEnd]=endpoints(routes.find(row=>routeKey(row)===ascent.sourceRef));
+  const [,lastEnd]=endpoints(routes.find(row=>routeKey(row)===descent.sourceRef));
+  report.commission={quest:definition.id,stagedFirstApproach:startingPoint};
+  report.stage='begin the original Windfold commission after walking the old achievement';
+  await tap('Begin '+definition.name,journal);
+  await untilReceipt(generation,definition.id);
+  await tap('Close',journal);
+  await place(startingPoint);
+  await untilReceipt(generation,visit.id);
+  const checkpoint=await records(generation);
+  assert.equal(JSON.parse(checkpoint).revision,2);
+  await place(center(firstEnd));
+  await page.waitForTimeout(750);
+  assert.equal(await records(generation),checkpoint,'Existing achievement and staged endpoint cannot settle an active span');
+  await reopen();
+  assert.equal(await records(generation),checkpoint);
+  report.commission.shortcutAndPriorAwardRefused=true;
+  report.commission.activeRecoveredOffline=true;
+  report.stage='walk both original grades in one continuous stock-input trip';
+  await place(startingPoint);
+  await page.evaluate(()=>window.__mythwroughtTest.setOrientation(Math.PI/2,0));
+  await page.keyboard.down('w');
+  try{
+    await wait(({x,z,feet})=>{
+      const at=window.__mythwroughtTest.m5ObservedPose();
+      return at.onGround&&at.x>=x&&at.x<x+2&&Math.abs(at.z-z-.5)<.2&&Math.abs(at.feet-feet)<.04;
+    },lastEnd,55000);
+  }finally{await page.keyboard.up('w');}
+  const left=await untilReceipt(generation,ascent.id);
+  const right=await untilReceipt(generation,descent.id);
+  const spanProof=objective=>{
+    const [start,end]=endpoints(routes.find(row=>routeKey(row)===objective.sourceRef));
+    return {source:objective.sourceRef,kind:objective.kind,from:[start.x,start.z],to:[end.x,end.z]};
+  };
+  assert.deepEqual([left.revision,right.revision],[3,4]);
+  assert.deepEqual(JSON.parse(left.outcome).proof,spanProof(ascent));
+  assert.deepEqual(JSON.parse(right.outcome).proof,spanProof(descent));
+  report.stage='complete the commission and verify the separate records offline';
+  await tap('Adventure Journal');
+  await tap('Complete '+definition.name,journal);
+  await untilReceipt(generation,definition.id+':complete');
+  const raw=await records(generation);
+  const {receipts,state,revision}=JSON.parse(raw);
+  assert.equal(revision,5);
+  assert.equal(JSON.parse(state)[definition.id].status,'completed');
+  await reopen();
+  await tap('Adventure Journal');
+  await journal.getByRole('heading',{name:definition.name,exact:true}).waitFor();
+  assert.equal(await records(generation),raw);
+  assert.deepEqual(await Promise.all([...generations,awards].map(records)),oldRouteAndBadge);
+  Object.assign(report.commission,{continuous:true,receipts,state,exactCompletedRecovery:true,priorAwardBytesPreserved:true});
+}
+
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try{
@@ -212,6 +274,7 @@ try{
   await tap('Adventure Journal');
   await journal.getByRole('heading',{name:definition.name,exact:true}).waitFor();
   assert.deepEqual(await Promise.all([...generations,awards].map(records)),snapshots);
+  if(testCommission)await qualifyWindfoldCommission(snapshots,generations);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{pass:true,stage:'complete',badge:definition.id,exactOfflineRecovery:true,priorSavePreserved:true});

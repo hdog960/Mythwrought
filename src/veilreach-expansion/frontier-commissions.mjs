@@ -1,16 +1,38 @@
-import { FRONTIER_FAUNA_SEED } from './frontier-archipelago-catalog.mjs';
+import { FRONTIER_FAUNA_SEED,worldGeneratorForArchipelago } from './frontier-archipelago-catalog.mjs';
 import { worldGeneratorForStructure } from './frontier-structure-catalog.mjs';
 
 export const HALFLIGHT_COMMISSION_GENERATOR = worldGeneratorForStructure('halflight-cairns');
 export const HALFLIGHT_COMMISSION_SOURCE = 'celestial-frontier-structure-halflight-cairns-v1';
 export const FRONTIER_DEFENSE_KIND = 'frontier-defense-survived';
 export const BELLFLOAT_COMMISSION_ID = 'discovery:quest:frontier-commission-let-bellfloat-settle';
-const objective = (stage, kind, sourceRef, description) => Object.freeze({
+export const FRONTIER_SPAN_KIND = 'frontier-route-segment-completed';
+const WINDFOLD_COMMISSION_GENERATOR = worldGeneratorForArchipelago('windfold-chain');
+const WINDFOLD_COMMISSION_SOURCE = 'celestial-frontier-windfold-chain-v1';
+const objective = (slug, stage, kind, sourceRef, description) => Object.freeze({
   kind, sourceRef, description, target: 1, optional: false,
-  id: 'discovery:objective:commission-let-bellfloat-settle-' + stage + '-1',
+  id: 'discovery:objective:commission-' + slug + '-' + stage + '-1',
 });
 
 // Frozen original 433491938147a485115b0674dbfcc90d76ed3a61.
+export const windfoldShouldersCommission = Object.freeze({
+  id: 'discovery:quest:frontier-commission-windfold-shoulders',
+  version: 1,
+  repeatable: false,
+  category: 'discovery',
+  scope: 'windfold-chain',
+  name: 'Across the Two Shoulders',
+  description: 'Follow the two different grades of the Windfold line.',
+  prerequisites: Object.freeze([]),
+  stages: Object.freeze([
+    Object.freeze([objective('windfold-shoulders', 1, 'frontier-site-visited',
+      'veilreach:island:windfold-verge', 'Stand on the landing verge.')]),
+    Object.freeze([objective('windfold-shoulders', 2, FRONTIER_SPAN_KIND,
+      'windfold-verge:paired-spurs', 'Walk the first ascent from the verge.')]),
+    Object.freeze([objective('windfold-shoulders', 3, FRONTIER_SPAN_KIND,
+      'paired-spurs:windfold-headland', 'Follow the exposed declining span to the headland.')]),
+  ]),
+});
+
 export const bellfloatCommission = Object.freeze({
   id: BELLFLOAT_COMMISSION_ID,
   version: 1,
@@ -21,11 +43,18 @@ export const bellfloatCommission = Object.freeze({
   description: 'Read the Bellfloat’s defensive behavior and then leave the inner bowl.',
   prerequisites: Object.freeze([]),
   stages: Object.freeze([
-    Object.freeze([objective(1, 'frontier-site-visited', 'veilreach:island:lantern-basin', 'Approach by the basin surface.')]),
-    Object.freeze([objective(2, FRONTIER_DEFENSE_KIND, 'frontier-astral-bellfloat',
+    Object.freeze([objective('let-bellfloat-settle', 1, 'frontier-site-visited',
+      'veilreach:island:lantern-basin', 'Approach by the basin surface.')]),
+    Object.freeze([objective('let-bellfloat-settle', 2, FRONTIER_DEFENSE_KIND, 'frontier-astral-bellfloat',
       'Survive an authenticated territorial encounter and return safely.')]),
   ]),
 });
+
+export function hasWindfoldCommission({ seed, generationProfile, upperSourceProfile, celestialFrontierArchipelago }) {
+  return seed === FRONTIER_FAUNA_SEED && generationProfile?.generator === WINDFOLD_COMMISSION_GENERATOR &&
+    upperSourceProfile?.sourceVersion === WINDFOLD_COMMISSION_SOURCE &&
+    celestialFrontierArchipelago?.id === windfoldShouldersCommission.scope;
+}
 
 export function hasHalflightCommission({ seed, generationProfile, upperSourceProfile, celestialFrontierArchipelago }) {
   return seed === FRONTIER_FAUNA_SEED && generationProfile?.generator === HALFLIGHT_COMMISSION_GENERATOR &&
