@@ -2469,7 +2469,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
   let frontierInscription=null;
   function updateFrontierInscription(){
-    if(!frontierInscription&&!world.base?.celestialFrontierStructure)return;
+    const relic=frontierLandmarkOwner?.collectible();
+    if(!frontierInscription&&!world.base?.celestialFrontierStructure&&!relic)return;
     if(!frontierInscription){
       const controls=document.createElement('div');
       controls.className='world-context-actions';
@@ -2481,6 +2482,23 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.parentElement.append(controls);
       frontierInscription={controls,button};
       button.onclick=event=>{
+        const owner=frontierLandmarkOwner;
+        const artifact=owner?.collectible();
+        if(artifact){
+          const take=owner.takeRelic();
+          if(!take)return;
+          button.disabled=true;
+          void take.then(saved=>{
+            if(saved&&frontierLandmarkOwner===owner){
+              frontierProgressJournal?.refresh();
+              message('Recovered '+artifact.name);
+            }
+          }).catch(()=>{
+            if(frontierLandmarkOwner===owner)message('The Frontier relic could not be saved');
+          }).finally(()=>{button.disabled=false;});
+          if(event.detail>0)canvas.focus({preventScroll:true});
+          return;
+        }
         const inscription=readFrontierInscription();
         if(inscription){
           message(inscription);
@@ -2495,7 +2513,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(event.detail>0)canvas.focus({preventScroll:true});
       };
     }
-    frontierInscription.controls.hidden=!readFrontierInscription();
+    const label=relic?'Recover '+relic.name:'Read inscription';
+    if(frontierInscription.button.textContent!==label)frontierInscription.button.textContent=label;
+    frontierInscription.controls.hidden=!relic&&!readFrontierInscription();
   }
   function readFrontierInscription(){
     return !nativeDimension&&!g2CreativeEnabled?readMountedArchipelagoInscription(world,shrinePlayer(),
@@ -2755,7 +2775,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     function openAchievementJournal(journal){
       frontierProgressJournal??=journal.mountFrontierAchievementJournal({root:status.parentElement,
         readAchievements:()=>frontierAchievementOwner?.read()??[],
-        readLore:()=>[frontierArenaOwner?.readLore(),frontierScenarioOwner?.readLore()],
+        readLore:()=>[frontierArenaOwner?.readLore(),frontierScenarioOwner?.readLore(),frontierLandmarkOwner?.readLore()],
         pauseWorld:()=>isCurrent()&&pauseAdventure(),resumeWorld:resumeAdventure});
     }
     if(!frontierRouteResolved&&!frontierRouteMount&&isCurrent()&&currentWorld.base?.celestialFrontierArchipelago){

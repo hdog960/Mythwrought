@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
-const [reportPath,output,...ids]=process.argv.slice(2);
+import {frontierLandmarkGeneration} from '../src/age-of-integration/frontier-landmark-owner.mjs';
+import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {frontierCaveRelics} from '../src/veilreach-expansion/frontier-cave-relics.mjs';
+
+const recoverRelics=process.argv.includes('--recover-original-relics');
+const [reportPath,output,...ids]=process.argv.slice(2).filter(arg=>arg!=='--recover-original-relics');
 assert.ok(reportPath&&output,'Pass the native report and the installed report output paths');
 const origin=process.env.VEILREACH_ORIGIN||'http://127.0.0.1:4331';
 const {accepted}=JSON.parse(await readFile(reportPath,'utf8'));
@@ -15,6 +20,8 @@ async function qualify(id){
   const source=accepted.find(row=>row.id===id);
   assert.ok(source&&source.routes.every(row=>row.forward.ok&&row.reverse.ok));
   const {seed,generator,landmark}=source;
+  const relic=recoverRelics?frontierCaveRelics.find(row=>row.cavern===id):null;
+  if(recoverRelics)assert.ok(relic,'Pass an original Frontier relic cavern ID');
   const context=await browser.newContext({viewport:{width:932,height:430},isMobile:true,hasTouch:true});
   const page=await context.newPage(),errors=[];
   const current={id,seed,generator,sourceVersion:source.sourceVersion,stage:'release cache',errors};
@@ -28,6 +35,19 @@ async function qualify(id){
   },{seed,generator},150000);
   const key=V8_STORAGE_PREFIX+'mythwrought-navigation00-observations-v1-'+seed;
   const observation=()=>page.evaluate(({key,id})=>JSON.parse(localStorage.getItem(key))?.marks.find(row=>row.id===id)??null,{key,id});
+  const terrain=()=>page.evaluate(key=>localStorage.getItem(key),V8_STORAGE_PREFIX+worldSlotKey(seed));
+  const landmarkJournal=()=>page.evaluate(({database,table,key})=>new Promise((resolve,reject)=>{
+    const open=indexedDB.open(database);
+    open.onerror=()=>reject(open.error);
+    open.onsuccess=()=>{
+      const db=open.result;
+      const transaction=db.transaction(table);
+      const request=transaction.objectStore(table).get(key);
+      transaction.oncomplete=()=>{db.close();resolve(request.result);};
+      transaction.onabort=()=>{db.close();reject(transaction.error);};
+    };
+  }),{database:V8_STORAGE_PREFIX+GAMEPLAY_DB,table:GAMEPLAY_STORE,
+    key:JSON.stringify(['world:'+seed,generator,frontierLandmarkGeneration])});
   try{
     await page.addInitScript(({selection,key,value})=>{
       if(localStorage.getItem(selection)!==null)return;
@@ -49,6 +69,8 @@ async function qualify(id){
     await page.locator('#switchWorld').tap();
     await active();
     assert.equal(await observation(),null);
+    const originalTerrain=relic?await terrain():null;
+    if(relic)assert.deepEqual(JSON.parse(originalTerrain),{schema:1,seed,edits:[]});
     const course=source.routes[0].course;
     const approach=course.slice(-4);
     current.stage='grounded cavern approach';
@@ -89,11 +111,44 @@ async function qualify(id){
     const marker=await wait(({key,id})=>JSON.parse(localStorage.getItem(key))?.marks.find(row=>row.id===id),{key,id},25000).then(handle=>handle.jsonValue());
     const [x,y,z]=landmark.point;
     assert.deepEqual(marker,{id,kind:'cave',x:x+.5,y,z:z+.5});
-    await page.reload();
+    let recovered;
+    if(relic){
+      current.stage='recover the original relic through the grounded cave roof';
+      const button=page.getByRole('button',{name:'Recover '+relic.name,exact:true});
+      assert.equal(await button.isVisible(),false);
+      const cell=[x,landmark.roof,z];
+      await page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),cell.map(value=>value+.5));
+      await button.waitFor({state:'visible',timeout:30000});
+      const before=JSON.parse(await landmarkJournal());
+      assert.equal(before.receipts.at(-1).claim,id);
+      await button.tap();
+      await page.getByText('Recovered '+relic.name,{exact:true}).waitFor({timeout:30000});
+      await button.waitFor({state:'hidden'});
+      recovered=await landmarkJournal();
+      const after=JSON.parse(recovered);
+      assert.equal(after.revision,before.revision+1);
+      assert.deepEqual(after.receipts.slice(0,before.revision),before.receipts);
+      assert.deepEqual(JSON.parse(after.state),[...JSON.parse(before.state),relic.id]);
+      const receipt=after.receipts.at(-1);
+      assert.equal(receipt.claim,relic.id);
+      assert.equal(receipt.request.sourceRevision,source.sourceVersion);
+      assert.deepEqual(JSON.parse(receipt.outcome),{kind:'frontier-cavern-relic-recovered',source:relic.id,point:cell});
+      current.relic={id:relic.id,cell,receipt};
+    }
+    const cold=await page.reload();
     await active();
     assert.deepEqual(await observation(),marker);
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.value);
+    if(relic){
+      assert.ok(cold.fromServiceWorker());
+      assert.equal(await landmarkJournal(),recovered);
+      assert.equal(await terrain(),originalTerrain);
+      await page.getByRole('button',{name:'Adventure Journal',exact:true}).tap();
+      await page.getByText(relic.name,{exact:true}).waitFor();
+      await page.getByText(relic.use,{exact:true}).waitFor();
+      Object.assign(current.relic,{coldExact:true,originalLore:true,terrainExact:true,duplicateRefused:true});
+    }
     assert.deepEqual(errors,[]);
     Object.assign(current,{stage:'complete',marker,groundedApproach:approach,fullNativeRoute:course.length,
       nativeCutSha256:source.cutSha256,coldExact:true,historicalPreserved:true});
@@ -107,6 +162,6 @@ async function qualify(id){
   console.log(JSON.stringify(current));
 }
 try{
-  for(const id of (ids.length ? ids : accepted.map(row=>row.id)))await qualify(id);
+  for(const id of (ids.length ? ids : recoverRelics?frontierCaveRelics.map(row=>row.cavern):accepted.map(row=>row.id)))await qualify(id);
 }finally{await browser.close();}
 assert.ok(result.every(row=>row.stage==='complete'));

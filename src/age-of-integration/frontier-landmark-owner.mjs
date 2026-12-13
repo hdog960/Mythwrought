@@ -1,5 +1,6 @@
 import { observeExpeditionIsland } from '../veilreach-expansion/frontier-expedition-quests.mjs';
 import { mountedArchipelagoStructure, observeArchipelagoStructure } from '../veilreach-expansion/frontier-archipelago-structures.mjs';
+import { inspectMountedFrontierCaveRelic, mountedFrontierCaveRelic } from '../veilreach-expansion/frontier-cave-relics.mjs';
 import { observeMountedFrontierCavern } from '../veilreach-expansion/frontier-caverns.mjs';
 import { frontierProgressAchievements } from '../veilreach-expansion/frontier-progress-achievements.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
@@ -9,29 +10,34 @@ export const frontierLandmarkGeneration = 'adventure:frontier-landmarks';
 const actorId = 'player:veilreach';
 const spanKind = 'frontier-route-segment-completed', islandKind = 'frontier-site-visited';
 const structureKind = 'frontier-structure-observed', cavernKind = 'frontier-cavern-observed';
+const caveRelicKind = 'frontier-cavern-relic-recovered';
 const landmarkAwards = frontierProgressAchievements.filter(({ requires }) =>
   requires.some(({ kind }) => kind === structureKind || kind === cavernKind));
 const landmarkAwardIds = new Set(landmarkAwards.map(({ id }) => id));
 export const isFrontierLandmarkAward = id => landmarkAwardIds.has(id);
 
-export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, resident, isCurrent, readRoutes }) {
+export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, resident, isCurrent, readRoutes, readSight }) {
   const base = world.base ?? world, archipelago = base.celestialFrontierArchipelago;
   const structure = mountedArchipelagoStructure(world), cavern = base.celestialFrontierCavern;
   const kind = structure ? structureKind : cavernKind;
   const source = structure?.structure.id ?? cavern?.id;
   const definition = landmarkAwards.find(({ requires }) => requires.some(row => row.kind === kind && row.source === source));
-  const sourceVersion = base.upperSourceProfile?.sourceVersion, profileId = base.generationProfile?.generator;
-  if (!definition || !archipelago || !sourceVersion || !profileId || !isCurrent()) return null;
+  const profile = base.upperSourceProfile, sourceVersion = profile?.sourceVersion;
+  const profileId = base.generationProfile?.generator;
+  if (!archipelago || !sourceVersion || !profileId || !isCurrent()) return null;
+  const geography = { archipelago, get: (...cell) => base.naturalAndLandmarkBlock(...cell) };
+  const caveRelic = structure ? null : mountedFrontierCaveRelic(world);
+  if (!definition && !caveRelic) return null;
   const scope = { worldId: 'world:' + base.seed, profileId, generation: frontierLandmarkGeneration };
   const actorScope = { ...scope, actorId };
-  const geography = { archipelago, get: (...cell) => base.naturalAndLandmarkBlock(...cell) };
-  const requiredIsland = definition.requires.find(row => row.kind === islandKind);
+  const requiredIsland = definition?.requires.find(row => row.kind === islandKind);
   const island = archipelago.islands.find(row => 'veilreach:island:' + row.id === requiredIsland?.source);
   if (requiredIsland && !island) return null;
-  const requiredSpan = definition.requires.find(row => row.kind === spanKind);
+  const requiredSpan = definition?.requires.find(row => row.kind === spanKind);
   const landmark = { kind, source, point: structure?.structure.point ?? cavern.landmark.point };
   const sites = island ? [{ kind: islandKind, source: requiredIsland.source, point: [island.x, island.floor + 1, island.z] }, landmark] :
     [landmark];
+  if (caveRelic) sites.push({ kind: caveRelicKind, source: caveRelic.id, point: caveRelic.cell });
   const text = JSON.stringify;
 
   function approachedViaSpan() {
@@ -44,6 +50,10 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
   function observe(site) {
     const player = readPlayer();
     if (!player) return false;
+    if (site.kind === caveRelicKind) {
+      const witness = inspectMountedFrontierCaveRelic(caveRelic, world, player, resident, readSight?.());
+      return witness?.id === site.source && text(witness.cell) === text(site.point);
+    }
     if (site === landmark && !approachedViaSpan()) return false;
     const witness = site.kind === islandKind ? observeExpeditionIsland(geography, world, player, resident) :
       site.kind === structureKind ? observeArchipelagoStructure(structure, world, player, resident) :
@@ -63,6 +73,12 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
   const store = await openGameplayTransactions({ indexedDB, scope, initialState: '[]', canInitialize: isCurrent,
     readContext: () => ({ ...actorScope, mode: 'survival', active: isCurrent(), writable: isCurrent() }),
     validateState: raw => Boolean(decodeState(raw)),
+    commitGuard: caveRelic ? (prior, _next, request) => {
+      if (request?.source !== caveRelicKind) return true;
+      const current = decodeState(JSON.parse(prior).state);
+      const site = sites[current.length];
+      return site?.kind === caveRelicKind && observe(site);
+    } : undefined,
     plan(request, raw) {
       const ids = decodeState(raw), site = sites[ids.length];
       if (!pending || !site || !matches(request, requestFor(site, ids.length)) || !observe(site)) return null;
@@ -93,18 +109,26 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
     throw error;
   }
 
-  function record(inspecting) {
-    const site = sites[receipts.length];
-    if (pending || !isCurrent() || !site || (site.kind === structureKind) !== inspecting || !observe(site)) return null;
+  const nextSite = () => sites[receipts.length];
+  function record(kind) {
+    const site = nextSite();
+    if (pending || !isCurrent() || !site || site.kind !== kind || !observe(site)) return null;
     const request = requestFor(site, receipts.length);
     pending = true;
     return store.commit(request).catch(() => store.recover(request)).then(async result =>
-      await refresh() && result.ok && !result.replayed).finally(() => { pending = false; });
+      await refresh() && result.ok && (!result.replayed || kind === caveRelicKind)).finally(() => { pending = false; });
   }
   return Object.freeze({
     readEvidence: () => isCurrent() ? { scope: actorScope, sourceVersion, receipts } : null,
-    advance: () => record(false),
-    inspect: () => record(true),
+    advance: () => {
+      const kind = nextSite()?.kind;
+      return kind === islandKind || kind === cavernKind ? record(kind) : null;
+    },
+    inspect: () => record(structureKind),
+    collectible: () => !pending && isCurrent() && nextSite()?.kind === caveRelicKind && observe(nextSite()) ? caveRelic : null,
+    takeRelic: () => record(caveRelicKind),
+    readLore: () => caveRelic && receipts.some(row => row.source === caveRelic.id) ?
+      { name: 'Frontier cave relics', entries: [{ name: caveRelic.name, text: caveRelic.use }] } : null,
     dispose: store.close,
   });
 }

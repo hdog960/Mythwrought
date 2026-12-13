@@ -18,6 +18,7 @@ const SOURCE_ASSETS=[
   "./src/veilreach-expansion/gleamstep-lens.mjs",
   "./src/veilreach-expansion/frontier-archipelago.mjs",
   "./src/veilreach-expansion/frontier-caverns.mjs",
+  "./src/veilreach-expansion/frontier-cave-relics.mjs",
   "./src/veilreach-expansion/frontier-cavern-catalog.mjs",
   "./src/veilreach-expansion/frontier-extra-caverns.mjs",
   "./src/veilreach-expansion/frontier-stepped-caverns.mjs",
