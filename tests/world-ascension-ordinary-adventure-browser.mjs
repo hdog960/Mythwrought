@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 import {readFile,rename,writeFile} from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {DUNGEON_DEFEAT_SOURCE} from '../src/age-of-integration/dungeon-defeat-settlement.mjs';
@@ -29,6 +30,13 @@ if(e75Room){
   assert.deepEqual([e75Room.seed,e75Room.generator],[seed,generator]);
   assert.ok(e75Room.qualified.witness.range<2.3&&e75Room.qualified.forward.ok&&e75Room.qualified.back.ok);
 }
+const defendUpper=process.argv.includes('--defend-original-upper-guards');
+const upperBaselinePath=process.env.ALPHA_WA_UPPER_GUARD_BASELINE;
+if(defendUpper)assert.ok(defendOriginalEastPassage&&e75Room&&upperBaselinePath,
+  'Upper defense uses the exact original room approach and prior installed receipt baseline');
+const upperBaselineBytes=defendUpper?await readFile(upperBaselinePath):null;
+const upperBaseline=upperBaselineBytes?JSON.parse(upperBaselinePath.endsWith('.gz')?
+  gunzipSync(upperBaselineBytes):upperBaselineBytes):null;
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
@@ -296,9 +304,110 @@ async function walkOriginalFirstHatch(){
     assert.deepEqual([observed.fromRoom,observed.edgeId],[from,edge]);
     seen.add(to);
   }
+  function liveGuard(id){
+    return page.evaluate(id=>window.__mythwroughtTest.forgottenDepthsLiveEncounter(id),id);
+  }
+  async function aimGuardInReach(id,feet,timeout){
+    return (await wait(({id,feet})=>{
+      const game=window.__mythwroughtTest;
+      const encounter=game.forgottenDepthsLiveEncounter(id), pose=game.m5ObservedPose();
+      if(!encounter?.visible||!encounter.actor?.grounded||!pose.onGround||pose.creative||
+         Math.abs(pose.feet-feet)>.05)return false;
+      const {position:[x,y,z],height,health:actorHealth}=encounter.actor;
+      const targetY=y+height*.58;
+      const distance=Math.hypot(x-pose.x,targetY-(pose.feet+1.55),z-pose.z);
+      const health=game.mobStatus().health;
+      if(distance>2.3||distance<.1||health<=0)return false;
+      game.aimAtStagedPoint(x,targetY,z);
+      return {pose,actor:[x,y,z],actorHealth,health,distance};
+    },{id,feet},timeout)).jsonValue();
+  }
+  const upperTargets=defendUpper?[
+    {edge:'e12',room:'r0.10',member:0,health:74,firstX:845,lastX:852,afterOriginalRevision:7},
+    {edge:'e15',room:'r0.12',member:2,health:24,firstX:875,lastX:881,afterOriginalRevision:8},
+  ].map(target=>({...target,id:[plan.dungeon.id,plan.dungeon.graph,
+    'encounter:'+target.room+':member:'+target.member].join('/')})):[];
+  if(defendUpper){
+    assert.equal(upperBaseline.stage,'r2.6:hollow-beast');
+    assert.deepEqual([upperBaseline.seed,upperBaseline.generator,upperBaseline.revision],[seed,generator,21]);
+    assert.equal(upperBaseline.receipts.at(-1).request.source,DUNGEON_DEFEAT_SOURCE);
+    report.upperGuardDefense=[];
+  }
+  const shiftRevision=original=>original+upperTargets.filter(target=>target.afterOriginalRevision<original).length;
+  function shiftOriginalReceipt(original){
+    const revision=shiftRevision(original.revision);
+    const outcome=JSON.parse(original.outcome);
+    if(Number.isInteger(outcome.lastObjectiveRevision))outcome.lastObjectiveRevision=shiftRevision(outcome.lastObjectiveRevision);
+    for(const field of ['keyReceiptId','receiptId']){
+      const identity=outcome.receipt?.[field];
+      if(typeof identity!=='string')continue;
+      const match=/^gi2:(\d+)$/.exec(identity);
+      assert.ok(match,identity);
+      outcome.receipt[field]='gi2:'+shiftRevision(Number(match[1]));
+    }
+    return {...original,revision,request:{...original.request,expectedRevision:revision-1},outcome:JSON.stringify(outcome)};
+  }
+  function verifyUpperPrelude(originalCount){
+    if(!defendUpper)return;
+    const extras=upperTargets.map(({id})=>id);
+    const added=current.receipts.filter(row=>row.request.source===DUNGEON_DEFEAT_SOURCE);
+    assert.deepEqual(added.map(row=>row.request.attemptId),extras);
+    assert.deepEqual(current.receipts.filter(row=>row.request.source!==DUNGEON_DEFEAT_SOURCE),
+      upperBaseline.receipts.slice(0,originalCount).map(shiftOriginalReceipt));
+  }
+  async function defendUpperPassage(target,route){
+    const first=route.findIndex(([x])=>x===target.firstX);
+    const last=route.findIndex(([x])=>x===target.lastX);
+    assert.ok(first>0&&last>first);
+    const walked=await walkGroundedCourse(route.slice(0,first),{boundedLegs:true});
+    const defense={id:target.id,room:target.room,approach:[],strikes:[]};
+    report.upperGuardDefense.push(defense);
+    report.stage='approach the original upper guard in '+target.room;
+    let witness,index=first;
+    while(index<=last){
+      const leg=await walkGroundedCourse(route.slice(index-1,index+1),{boundedLegs:true});
+      walked.push(...leg);
+      defense.approach.push({point:route[index],actor:await liveGuard(target.id)});
+      try{
+        witness=await aimGuardInReach(target.id,route[index][1],index===last?2800:350);
+        break;
+      }catch(error){
+        if(error.name!=='TimeoutError'||index===last)throw error;
+        index++;
+      }
+    }
+    assert.equal(witness.actorHealth,target.health);
+    report.stage='defend against the original upper guard in '+target.room+' with stock Mine';
+    const box=await page.locator('#dig').boundingBox();
+    assert.ok(box&&box.width>0&&box.height>0);
+    const count=Math.ceil(target.health/8);
+    for(let hit=0;hit<count;hit++){
+      const next=hit===0?witness:await aimGuardInReach(target.id,route[index][1],3200);
+      const before=target.health-8*hit;
+      const after=Math.max(0,before-8);
+      assert.equal(next.actorHealth,before);
+      await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2);
+      const observed=await liveGuard(target.id);
+      defense.strikes.push({...next,observedActorHealth:observed.actor?.health??null});
+      if(after>0)assert.equal(observed.actor?.health,after);
+      else if(observed.actor)assert.deepEqual([observed.actor.health,observed.actor.state],[0,'downed']);
+    }
+    const earlier=current;
+    current=await expectRecord(++revision);
+    assert.deepEqual(current.receipts.slice(0,-1),earlier.receipts);
+    const receipt=current.receipts.at(-1),outcome=JSON.parse(receipt.outcome);
+    assert.deepEqual([receipt.request.source,receipt.request.attemptId,outcome.kind,outcome.receipt.actorIds],
+      [DUNGEON_DEFEAT_SOURCE,target.id,'dungeon-defeat',[target.id]]);
+    assert.equal(receipt.revision,shiftRevision(target.afterOriginalRevision)+1);
+    Object.assign(defense,{receipt,health:await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health)});
+    await saveDungeonProgress(target.room+':original-upper-guard',current);
+    report.stage='finish original '+target.edge+' in Survival';
+    return [...walked,...await walkGroundedCourse(route.slice(index),{boundedLegs:true})];
+  }
   for(const {from,to,edge,route} of prelude){
     report.stage='walk the original '+edge+' passage to '+to;
-    const walked=await walkGroundedCourse(route,{boundedLegs:true});
+    const target=upperTargets.find(row=>row.edge===edge&&row.room===from);
+    const walked=target?await defendUpperPassage(target,route):await walkGroundedCourse(route,{boundedLegs:true});
     report.dungeonQuest.walked.push({from,to,edge,walked});
     await observePassage(from,to,edge);
     if(to===key.roomId){
@@ -370,7 +479,8 @@ async function walkOriginalFirstHatch(){
         await observePassage(from,to,edge);
         await saveDungeonProgress(to,current);
         const id=[plan.dungeon.id,plan.dungeon.graph,'encounter:r2.6:member:0'].join('/');
-        const guard=()=>page.evaluate(id=>window.__mythwroughtTest.forgottenDepthsLiveEncounter(id),id);
+        const guard=()=>liveGuard(id);
+        verifyUpperPrelude(20);
         report.stage='fight the original Hollow Beast on e75 with stock Mine';
         await wait(id=>{
           const current=window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
@@ -381,19 +491,7 @@ async function walkOriginalFirstHatch(){
         const box=await page.locator('#dig').boundingBox();
         assert.ok(box&&box.width>0&&box.height>0);
         const defense=hatchReport.originalHollowBeast={id,start,hits:[],strikes:[]};
-        const aimInReach=async (timeout)=>(await wait(({id,feet})=>{
-          const game=window.__mythwroughtTest;
-          const encounter=game.forgottenDepthsLiveEncounter(id), pose=game.m5ObservedPose();
-          if(!encounter?.visible||!encounter.actor?.grounded||!pose.onGround||pose.creative||
-             Math.abs(pose.feet-feet)>.05)return false;
-          const {position:[x,y,z],height,health:actorHealth}=encounter.actor;
-          const targetY=y+height*.58;
-          const distance=Math.hypot(x-pose.x,targetY-(pose.feet+1.55),z-pose.z);
-          const health=game.mobStatus().health;
-          if(distance>2.3||distance<.1||health<=0)return false;
-          game.aimAtStagedPoint(x,targetY,z);
-          return {pose,actor:[x,y,z],actorHealth,health,distance};
-        },{id,feet:route[stance][1]},timeout)).jsonValue();
+        const aimInReach=timeout=>aimGuardInReach(id,route[stance][1],timeout);
         let firstWitness, lastStance=stance;
         let enteredRoomRoute=null;
         try{
@@ -490,8 +588,11 @@ async function walkOriginalFirstHatch(){
     if(next===second&&(third||crushing)){
       const previous=JSON.parse(await readFile(new URL(
         '../docs/developer-checkpoints/evidence/2026-12-12/v918-underworld-second-hatch.json',import.meta.url),'utf8'));
-      assert.equal(current.revision,previous.installed.revision);
-      assert.deepEqual(hatchReport.receipts,previous.installed.receipts);
+      if(defendUpper)verifyUpperPrelude(previous.installed.revision);
+      else {
+        assert.equal(current.revision,previous.installed.revision);
+        assert.deepEqual(hatchReport.receipts,previous.installed.receipts);
+      }
     }
   }
   if(crushing){
