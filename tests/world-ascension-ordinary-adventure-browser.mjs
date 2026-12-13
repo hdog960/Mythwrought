@@ -27,6 +27,8 @@ const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
 const spawnCourse=spawnPath?JSON.parse(await readFile(spawnPath,'utf8')):null;
 const failedSurfaceReplayPath=process.env.ALPHA_WA_FAILED_SURFACE_REPLAY;
 const failedSurfaceReplay=failedSurfaceReplayPath?JSON.parse(await readFile(failedSurfaceReplayPath,'utf8')):null;
+const lowerStairReplayPath=process.env.ALPHA_WA_ORIGINAL_LOWER_STAIR_REPLAY;
+const lowerStairReplay=lowerStairReplayPath?JSON.parse(await readFile(lowerStairReplayPath,'utf8')):null;
 if(spawnCourse){
   assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
   assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
@@ -38,6 +40,7 @@ if(spawnCourse){
   }
 }
 if(failedSurfaceReplay)assert.equal(failedSurfaceReplay.spawnApproach.routeSha256,spawnCourse?.routeSha256);
+if(lowerStairReplay)assert.ok(rotatedSurface&&fullDescent&&!spawnCourse&&!failedSurfaceReplay);
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
 if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.length===2&&
@@ -1011,6 +1014,42 @@ async function diagnoseOriginalSurfaceObstruction(){
   report.stage='original surface obstruction diagnostic complete';
 }
 
+async function diagnoseOriginalLowerStair(){
+  assert.equal(seed,lowerStairReplay.seed);
+  assert.equal(generator,lowerStairReplay.generator);
+  const target=JSON.parse(lowerStairReplay.failure.split('did not reach ')[1]).point;
+  const last=fullDescent.route.findIndex(point=>point.join()===target.join());
+  assert.ok(last>fullDescent.firstDescentIndex+6&&last+4<fullDescent.landingIndex);
+  const anchor=fullDescent.route[last-5];
+  assert.deepEqual(anchor,[648,-134,125]);
+  assert.deepEqual(target,[646,-137,122]);
+  const segment=fullDescent.route.slice(last-5,last+4);
+  const candidates=[[],[[646.625,-136,122.75]],[[646.5,-136,122.5]],
+    [[646.625,-136,122.75],[646.5,-137,122.125]]];
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const originalTerrain=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  assert.deepEqual(JSON.parse(originalTerrain),{schema:1,seed,edits:[]});
+  report.stage='diagnose the original lower stair from a prepared stance';
+  report.lowerStair={anchor,target,last,original:segment,prepared:true,variants:[]};
+  for(const points of candidates){
+    const course=segment.toSpliced(5,0,...points);
+    const result={points,course};
+    report.lowerStair.variants.push(result);
+    await place(anchor);
+    await page.evaluate(()=>{window.__alphaDescentTrace.samples.length=0;});
+    try{result.visited=await walkGroundedCourse(course,{terminal:new Set(course.map(point=>point.join()))});}
+    catch(error){result.failure=String(error);}
+    result.observed=await page.evaluate(()=>({pose:window.__mythwroughtTest.m5ObservedPose(),
+      trace:window.__alphaDescentTrace.samples,online:navigator.onLine}));
+    await saveReport();
+  }
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),originalTerrain);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
+  assert.deepEqual(report.errors,[]);
+  report.lowerStair.exactTerrainAndHistorical=true;
+  report.stage='original lower stair diagnostic complete';
+}
+
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try {
@@ -1065,7 +1104,8 @@ try {
         health:document.querySelector('#scene').dataset.mobHealth});
     }).observe(status,{childList:true,subtree:true,characterData:true});
   });
-  if(failedSurfaceReplay)await diagnoseOriginalSurfaceObstruction();
+  if(lowerStairReplay)await diagnoseOriginalLowerStair();
+  else if(failedSurfaceReplay)await diagnoseOriginalSurfaceObstruction();
   else if(landingOnly)await walkAdditionalOriginalHub();
   else if(approachPath)await walkOriginalSurfaceApproach();
   else if(deeperPath)await walkOriginalFirstHatch();
