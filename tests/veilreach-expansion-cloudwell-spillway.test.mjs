@@ -1,4 +1,6 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { delimiter } from 'node:path';
 import test from 'node:test';
 import { WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR, WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
   WORLD_ASCENSION_EYEWALL_SPILLWAY_GENERATOR, WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
@@ -132,3 +134,16 @@ test('Eyewall Drain flows north into its original receiver while preserving v85 
     first:[599,179,503],last:[599,174,503],receiver:[599,173,503],falling:6,
   });
 });
+
+const additionalWitnesses=(process.env.FRONTIER_SPILLWAY_WITNESSES??'').split(delimiter).filter(Boolean);
+for(const file of additionalWitnesses){
+  const witnesses=JSON.parse(await readFile(file,'utf8'));
+  assert.ok(witnesses.length);
+  for(const {seed,generator,qualification,course,saveUnchanged} of witnesses){
+    assert.ok(saveUnchanged);
+    const {id,flow,bed,feed,drop,receiver}=course;
+    test(`signed seed ${seed} original ${qualification} drains, cold-recovers and reflows`,async()=>{
+      await verifySpillway(generator,{id,flow,bed,feed,first:drop[0],last:drop.at(-1),receiver,falling:drop.length},seed);
+    });
+  }
+}
