@@ -5,6 +5,7 @@ import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-stora
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
+import {fightStockDungeonBoss} from './helpers/forgotten-depths-stock-boss.mjs';
 
 const output=process.env.ALPHA_WA_ADVENTURE_REPORT;
 assert.ok(output,'Set ALPHA_WA_ADVENTURE_REPORT');
@@ -153,12 +154,12 @@ async function walkGroundedCourse(route,{terminal=new Set(),boundedLegs=false}={
   return visited;
 }
 
-async function walkLandingCourse(course){
+async function walkLandingCourse(course,{boundedLegs=false}={}){
   const {route,site,dungeon}=course;
   const identity=()=>page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource());
   assert.deepEqual(await identity(),dungeon);
   const terminal=new Set([...site.approach,site.connection,dungeon.socket,dungeon.entrance,dungeon.hub].map(cell=>cell.join(',')));
-  const visited=await walkGroundedCourse(route,{terminal});
+  const visited=await walkGroundedCourse(route,{terminal,boundedLegs});
   const rooms=['r0.0','r0.1'];
   await wait(rooms=>{
     const state=window.__mythwroughtTest.forgottenDepthsDiscovery();
@@ -223,7 +224,7 @@ async function walkOriginalFirstHatch(){
   const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
   report.stage='walk from the original lowest landing to the v48 dungeon hub';
   await place(lowest);
-  const hub=await walkLandingCourse(approach);
+  const hub=await walkLandingCourse(approach,{boundedLegs:true});
   const questId='discovery:quest:forgotten-passages';
   const {key,prelude,stair,lower}=plan;
   const originalGateBlocks=(cells=key.gateCells)=>page.evaluate(points=>
@@ -308,6 +309,7 @@ async function walkOriginalFirstHatch(){
   const third=plan.thirdHatch;
   const [fourth,fifth]=plan.remainingHatches??[];
   const crushing=plan.crushingCeiling;
+  const combat=plan.lowestArenaCombat;
   assert.ok(!third || second && !crushing,'The third-hatch and Crushing Ceiling routes diverge at r2.0');
   assert.ok(!plan.remainingHatches || third && fourth && fifth && plan.remainingHatches.length===2,
     'Continue both lower hatches from the original third landing');
@@ -422,6 +424,53 @@ async function walkOriginalFirstHatch(){
     assert.equal(await page.evaluate(()=>document.querySelector('#scene').getContext('webgl2').getError()),0);
     Object.assign(report.crushingCeiling,{entered,warning,exposed,cooldown,healthAfter,revision});
   }
+  if(combat){
+    assert.ok(fifth&&!crushing);
+    const {approach,passage,plan:arena}=plan.lowestArena;
+    const {strikeCourse,rewardCourse,rewardSite}=combat;
+    const item='artifice:material:oracle-lens';
+    const span=route=>walkGroundedCourse(route,{boundedLegs:true});
+    report.stage='walk through e140 into the original Shattered Oracle arena';
+    const walked=await span(approach.route);
+    const previous=current;
+    current=await expectRecord(++revision);
+    assert.deepEqual(current.receipts.slice(0,-1),previous.receipts);
+    const roomReceipt=current.receipts.at(-1);
+    const arrival=JSON.parse(roomReceipt.outcome);
+    assert.deepEqual([roomReceipt.request.attemptId,arrival.fromRoom,arrival.edgeId],
+      [arena.roomId,fifth.lower,passage]);
+    report.lowestArena={walked,roomReceipt,arrival};
+    report.stage='fight the original lowest Shattered Oracle with stock Mine';
+    const fight=await fightStockDungeonBoss(page,{name:arena.type.name,phases:arena.type.moves.map(move=>move.name),
+      walkToStrike:()=>span(strikeCourse.route)});
+    assert.deepEqual([fight.id,fight.encounterId],[arena.actorId,arena.id]);
+    report.lowestArena.fight=fight;
+    const entered=current;
+    current=await expectRecord(++revision);
+    assert.deepEqual(current.receipts.slice(0,-1),entered.receipts);
+    const defeat=JSON.parse(current.receipts.at(-1).outcome);
+    assert.equal(defeat.kind,'dungeon-defeat');
+    assert.deepEqual(defeat.receipt.actorIds,[arena.actorId]);
+    assert.deepEqual(current.decoded.dungeon.defeatedBosses,[arena.id]);
+    assert.equal(current.decoded.inventory,undefined);
+    report.lowestArena.defeat=defeat;
+
+    report.stage='walk to the original reward and settle one Oracle Lens with stock Place';
+    const rewardWalk=await span(rewardCourse.route);
+    await wait(claim=>window.__mythwroughtTest.forgottenDepthsReward()?.site.claimId===claim,rewardSite.claimId,60000);
+    await page.locator('#place').tap();
+    const defeated=current;
+    current=await expectRecord(++revision);
+    assert.deepEqual(current.receipts.slice(0,-1),defeated.receipts);
+    const claim=current.receipts.at(-1);
+    assert.equal(claim.claim,rewardSite.claimId);
+    assert.deepEqual(JSON.parse(claim.outcome).awards,[{itemId:item,quantity:1}]);
+    assert.deepEqual(current.decoded.inventory.stock,{[item]:1});
+    await page.locator('#place').tap();
+    assert.equal(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsReward()),null);
+    assert.equal((await expectRecord(revision)).bytes,current.bytes);
+    Object.assign(report.lowestArena,{rewardWalk,claim,revision});
+  }
   report.stage='cold recover the original journal and opened stairs offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
@@ -443,6 +492,19 @@ async function walkOriginalFirstHatch(){
   await progress.waitFor({state:'visible'});
   await journal.getByText('completed',{exact:true}).waitFor({state:'visible'});
   assert.equal(await journal.getByRole('button',{name:'Complete Forgotten Passages',exact:true}).count(),0);
+  if(combat){
+    const {actorId,id}=plan.lowestArena.plan;
+    assert.equal(await page.evaluate(({actorId,id})=>window.__mythwroughtTest.forgottenDepthsEncounterTerminal(actorId,id),
+      {actorId,id}),true);
+    await journalTap('Close');
+    await page.locator('#menu').tap();
+    if(!await page.locator('#advancedMenu').evaluate(menu=>menu.open))await page.locator('#advancedMenu > summary').tap();
+    const lens=page.locator('[aria-label="Dungeon inventory"] li').filter({hasText:'1 × Oracle Lens'});
+    await lens.waitFor();
+    await lens.locator('img').evaluate(image=>image.decode());
+    assert.equal(await lens.locator('button').count(),0);
+    report.lowestArena.exactColdRewardAndTerminal=true;
+  }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.deepEqual(report.errors,[]);

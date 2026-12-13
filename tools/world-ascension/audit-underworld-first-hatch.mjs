@@ -111,7 +111,8 @@ if (flags.includes('--puzzle')) {
   report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
 }
 const crushingCeiling = flags.includes('--crushing-ceiling');
-const lowestArena = flags.includes('--lowest-arena');
+const lowestArenaCombat = flags.includes('--lowest-arena-combat');
+const lowestArena = flags.includes('--lowest-arena') || lowestArenaCombat;
 const remainingHatches = flags.includes('--remaining-hatches') || lowestArena;
 const thirdHatch = flags.includes('--third-hatch') || remainingHatches;
 function auditHatch(next, landing, visits) {
@@ -212,6 +213,16 @@ if (flags.includes('--second-hatch') || crushingCeiling || thirdHatch) {
     assert.equal(JSON.stringify(live.save()), pristine);
     report.lowestArena = { approach, passage: passage.id, plan, admitted, reward: eligible.request,
       gateRequired: gates.at(-1), beforeDefeatRefused: true, overlapRefused: true, nativeProposalsOnly: true };
+    if (lowestArenaCombat) {
+      const strike = [903, -206, 131];
+      assert.ok(plan.patterns.every(pattern => pattern.safe.some(cell =>
+        cell.every((value, axis) => value === strike[axis]))));
+      const strikeCourse = checked(expand(ready, [['z', strike[2] + .5]]));
+      assert.deepEqual(strikeCourse.route.at(-1), strike);
+      const rewardCourse = checked(expand(strike, [['x', loot.cell[0] + .5], ['z', loot.cell[2] + .5]]));
+      assert.deepEqual(rewardCourse.route.at(-1), loot.cell);
+      report.lowestArenaCombat = { strikeCourse, rewardCourse, rewardSite: loot };
+    }
   }
 
   if (crushingCeiling) {
