@@ -1,0 +1,1203 @@
+{
+  "seed": 30248,
+  "generator": "mythwrought-world-ascension-v48",
+  "source": {
+    "id": "fd:v1:30248:0:0",
+    "graph": "fd1:3108ee8d7a856891",
+    "entrance": [
+      783,
+      -146,
+      129
+    ],
+    "hub": [
+      813,
+      -146,
+      129
+    ],
+    "socket": [
+      772,
+      -146,
+      129
+    ],
+    "theme": "forbidden-archives",
+    "architecture": 6,
+    "closedGates": 19
+  },
+  "scope": "Native original guard traversal from the lowest landing with staged room observations",
+  "framesPerSecond": 60,
+  "openedInOrder": [
+    "e54",
+    "e80",
+    "e106",
+    "e133",
+    "e159"
+  ],
+  "stages": [
+    {
+      "from": "r0.0",
+      "to": "r0.1",
+      "edge": "native-connector",
+      "health": 100,
+      "tick": 3241
+    },
+    {
+      "from": "r0.1",
+      "to": "r0.5",
+      "edge": "e17",
+      "health": 100,
+      "tick": 3681
+    },
+    {
+      "from": "r0.5",
+      "to": "r0.4",
+      "edge": "e5",
+      "health": 100,
+      "tick": 4121
+    },
+    {
+      "from": "r0.4",
+      "to": "r0.5",
+      "edge": "e5",
+      "health": 100,
+      "tick": 4561
+    },
+    {
+      "from": "r0.5",
+      "to": "r0.10",
+      "edge": "e10",
+      "health": 100,
+      "tick": 5001
+    },
+    {
+      "from": "r0.10",
+      "to": "r0.12",
+      "edge": "e12",
+      "health": 87,
+      "tick": 5441
+    },
+    {
+      "from": "r0.12",
+      "to": "r0.15",
+      "edge": "e15",
+      "health": 81,
+      "tick": 5881
+    },
+    {
+      "from": "r0.15",
+      "to": "r0.15",
+      "edge": "e54-approach",
+      "health": 81,
+      "tick": 6056
+    },
+    {
+      "from": "r0.15",
+      "to": "r1.0",
+      "edge": "e54",
+      "health": 81,
+      "tick": 6686
+    },
+    {
+      "from": "r1.0",
+      "to": "r1.1",
+      "edge": "e28",
+      "health": 81,
+      "tick": 7126
+    },
+    {
+      "from": "r1.1",
+      "to": "r1.2",
+      "edge": "e29",
+      "health": 81,
+      "tick": 7566
+    },
+    {
+      "from": "r1.2",
+      "to": "r1.1",
+      "edge": "e29",
+      "health": 81,
+      "tick": 8006
+    },
+    {
+      "from": "r1.1",
+      "to": "r1.0",
+      "edge": "e28",
+      "health": 81,
+      "tick": 8446
+    },
+    {
+      "from": "r1.0",
+      "to": "r1.10",
+      "edge": "e48",
+      "health": 81,
+      "tick": 8886
+    },
+    {
+      "from": "r1.10",
+      "to": "r1.10",
+      "edge": "e80-approach",
+      "health": 81,
+      "tick": 9061
+    },
+    {
+      "from": "r1.10",
+      "to": "r2.0",
+      "edge": "e80",
+      "health": 81,
+      "tick": 9691
+    },
+    {
+      "from": "r2.0",
+      "to": "r2.1",
+      "edge": "e55",
+      "health": 81,
+      "tick": 10131
+    },
+    {
+      "from": "r2.1",
+      "to": "r2.6",
+      "edge": "e75",
+      "health": 68,
+      "tick": 10617
+    },
+    {
+      "from": "r2.6",
+      "to": "r2.10",
+      "edge": "e65",
+      "health": 49,
+      "tick": 11197
+    },
+    {
+      "from": "r2.10",
+      "to": "r2.6",
+      "edge": "e65",
+      "health": 43,
+      "tick": 11637
+    },
+    {
+      "from": "r2.6",
+      "to": "r2.5",
+      "edge": "e61",
+      "health": 43,
+      "tick": 12077
+    },
+    {
+      "from": "r2.5",
+      "to": "r2.5",
+      "edge": "e106-approach",
+      "health": 43,
+      "tick": 12252
+    },
+    {
+      "from": "r2.5",
+      "to": "r3.0",
+      "edge": "e106",
+      "health": 43,
+      "tick": 12882
+    },
+    {
+      "from": "r3.0",
+      "to": "r3.1",
+      "edge": "e81",
+      "health": 43,
+      "tick": 13322
+    },
+    {
+      "from": "r3.1",
+      "to": "r3.6",
+      "edge": "e87",
+      "health": 30,
+      "tick": 13762
+    },
+    {
+      "from": "r3.6",
+      "to": "r3.1",
+      "edge": "e87",
+      "health": 30,
+      "tick": 14202
+    },
+    {
+      "from": "r3.1",
+      "to": "r3.0",
+      "edge": "e81",
+      "health": 30,
+      "tick": 14642
+    },
+    {
+      "from": "r3.0",
+      "to": "r3.3",
+      "edge": "e84",
+      "health": 30,
+      "tick": 15082
+    },
+    {
+      "from": "r3.3",
+      "to": "r3.4",
+      "edge": "e85",
+      "health": 30,
+      "tick": 15522
+    },
+    {
+      "from": "r3.4",
+      "to": "r3.5",
+      "edge": "e86",
+      "health": 24,
+      "tick": 15962
+    },
+    {
+      "from": "r3.5",
+      "to": "r3.8",
+      "edge": "e89",
+      "health": 11,
+      "tick": 16402
+    },
+    {
+      "from": "r3.8",
+      "to": "r3.17",
+      "edge": "e100",
+      "health": 11,
+      "tick": 16842
+    },
+    {
+      "from": "r3.17",
+      "to": "r3.17",
+      "edge": "e133-approach",
+      "health": 11,
+      "tick": 17017
+    },
+    {
+      "from": "r3.17",
+      "to": "r4.0",
+      "edge": "e133",
+      "health": 11,
+      "tick": 17647
+    },
+    {
+      "from": "r4.0",
+      "to": "r4.1",
+      "edge": "e107",
+      "health": 11,
+      "tick": 18087
+    },
+    {
+      "from": "r4.1",
+      "to": "r4.2",
+      "edge": "e108",
+      "health": 11,
+      "tick": 18527
+    },
+    {
+      "from": "r4.2",
+      "to": "r4.4",
+      "edge": "e111",
+      "health": 11,
+      "tick": 18967
+    },
+    {
+      "from": "r4.4",
+      "to": "r4.17",
+      "edge": "e124",
+      "health": 11,
+      "tick": 19407
+    },
+    {
+      "from": "r4.17",
+      "to": "r4.15",
+      "edge": "e126",
+      "health": 11,
+      "tick": 19847
+    },
+    {
+      "from": "r4.15",
+      "to": "r4.16",
+      "edge": "e123",
+      "health": 11,
+      "tick": 20287
+    },
+    {
+      "from": "r4.16",
+      "to": "r4.15",
+      "edge": "e123",
+      "health": 11,
+      "tick": 20727
+    },
+    {
+      "from": "r4.15",
+      "to": "r4.15",
+      "edge": "e159-approach",
+      "health": 11,
+      "tick": 20902
+    },
+    {
+      "from": "r4.15",
+      "to": "r5.0",
+      "edge": "e159",
+      "health": 11,
+      "tick": 21532
+    }
+  ],
+  "damage": [
+    {
+      "tick": 5112,
+      "room": "r0.10",
+      "point": [
+        851.1479166666675,
+        -146,
+        159.5
+      ],
+      "event": {
+        "health": 87,
+        "amount": 13,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+          "health": 26,
+          "position": [
+            849.5,
+            -146,
+            159.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 5492,
+      "room": "r0.12",
+      "point": [
+        876.8979167033531,
+        -146,
+        159.5
+      ],
+      "event": {
+        "health": 81,
+        "amount": 6,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:0",
+          "health": 74,
+          "position": [
+            873.5,
+            -146,
+            153.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:1",
+          "health": 24,
+          "position": [
+            876.5,
+            -146,
+            156.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+          "health": 24,
+          "position": [
+            879.5,
+            -146,
+            159.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 10496,
+      "room": "r2.6",
+      "point": [
+        878.5636904761637,
+        -170,
+        159.5
+      ],
+      "event": {
+        "health": 68,
+        "amount": 13,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+          "health": 26,
+          "position": [
+            879.5,
+            -170,
+            159.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:1",
+          "health": 24,
+          "position": [
+            870.5,
+            -170,
+            156.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:2",
+          "health": 24,
+          "position": [
+            876.5,
+            -170,
+            162.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 10668,
+      "room": "r2.6",
+      "point": [
+        870.1020832966469,
+        -170,
+        159.5
+      ],
+      "event": {
+        "health": 62,
+        "amount": 6,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:1",
+          "health": 24,
+          "position": [
+            870.5,
+            -170,
+            156.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:2",
+          "health": 24,
+          "position": [
+            876.5,
+            -170,
+            162.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 11098,
+      "room": "r2.10",
+      "point": [
+        843.605357142823,
+        -170,
+        159.5
+      ],
+      "event": {
+        "health": 49,
+        "amount": 13,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.10:member:0",
+          "health": 74,
+          "position": [
+            837.5,
+            -170,
+            159.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.10:member:1",
+          "health": 74,
+          "position": [
+            843.5,
+            -170,
+            165.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.10:member:2",
+          "health": 74,
+          "position": [
+            840.5,
+            -170,
+            162.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 11586,
+      "room": "r2.6",
+      "point": [
+        870.8395833333636,
+        -170,
+        159.5
+      ],
+      "event": {
+        "health": 43,
+        "amount": 6,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:1",
+          "health": 24,
+          "position": [
+            870.5,
+            -170,
+            156.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:2",
+          "health": 24,
+          "position": [
+            876.5,
+            -170,
+            162.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 13718,
+      "room": "r3.6",
+      "point": [
+        931.3354166666977,
+        -182,
+        189.5
+      ],
+      "event": {
+        "health": 30,
+        "amount": 13,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.6:member:0",
+          "health": 74,
+          "position": [
+            939.5,
+            -182,
+            189.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.6:member:1",
+          "health": 74,
+          "position": [
+            933.5,
+            -182,
+            195.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.6:member:2",
+          "health": 74,
+          "position": [
+            930.5,
+            -182,
+            192.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 15912,
+      "room": "r3.5",
+      "point": [
+        846.0895833333029,
+        -182,
+        129.5
+      ],
+      "event": {
+        "health": 24,
+        "amount": 6,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.5:member:0",
+          "health": 24,
+          "position": [
+            843.5,
+            -182,
+            123.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.5:member:1",
+          "health": 74,
+          "position": [
+            840.5,
+            -182,
+            126.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.5:member:2",
+          "health": 24,
+          "position": [
+            846.5,
+            -182,
+            132.5
+          ],
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "tick": 16000,
+      "room": "r3.5",
+      "point": [
+        841.0229147192883,
+        -182,
+        129.5
+      ],
+      "event": {
+        "health": 11,
+        "amount": 13,
+        "down": false
+      },
+      "actors": [
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.5:member:0",
+          "health": 24,
+          "position": [
+            843.5,
+            -182,
+            123.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.5:member:1",
+          "health": 74,
+          "position": [
+            840.5,
+            -182,
+            126.5
+          ],
+          "grounded": true
+        },
+        {
+          "id": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r3.5:member:2",
+          "health": 24,
+          "position": [
+            846.5,
+            -182,
+            132.5
+          ],
+          "grounded": true
+        }
+      ]
+    }
+  ],
+  "defense": [
+    {
+      "tick": 5060,
+      "room": "r0.10",
+      "position": [
+        847.4645833365174,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 2.0354166634825788,
+      "healthBefore": 74,
+      "healthAfter": 66,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 66,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5070,
+      "room": "r0.10",
+      "position": [
+        848.1729166668166,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 1.3270833331833956,
+      "healthBefore": 66,
+      "healthAfter": 58,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 58,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5080,
+      "room": "r0.10",
+      "position": [
+        848.8812500000071,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.6187499999929287,
+      "healthBefore": 58,
+      "healthAfter": 50,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 50,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5090,
+      "room": "r0.10",
+      "position": [
+        849.5895833333337,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.08958333333373503,
+      "healthBefore": 50,
+      "healthAfter": 42,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 42,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5100,
+      "room": "r0.10",
+      "position": [
+        850.2979166666662,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 0.7979166666661968,
+      "healthBefore": 42,
+      "healthAfter": 34,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 34,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5110,
+      "room": "r0.10",
+      "position": [
+        851.0062500000006,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 1.5062500000005912,
+      "healthBefore": 34,
+      "healthAfter": 26,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 26,
+        "downed": false
+      },
+      "playerHealth": 100
+    },
+    {
+      "tick": 5120,
+      "room": "r0.10",
+      "position": [
+        851.714583333335,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.10:member:0",
+      "distance": 2.2145833333349856,
+      "healthBefore": 26,
+      "healthAfter": 18,
+      "hit": {
+        "name": "Soulbound Guardian",
+        "health": 18,
+        "downed": false
+      },
+      "playerHealth": 87
+    },
+    {
+      "tick": 5500,
+      "room": "r0.12",
+      "position": [
+        877.4645833365174,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+      "distance": 2.0354166634825788,
+      "healthBefore": 24,
+      "healthAfter": 16,
+      "hit": {
+        "name": "Grave Crawler",
+        "health": 16,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 5510,
+      "room": "r0.12",
+      "position": [
+        878.1729166668166,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+      "distance": 1.3270833331833956,
+      "healthBefore": 16,
+      "healthAfter": 8,
+      "hit": {
+        "name": "Grave Crawler",
+        "health": 8,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 5520,
+      "room": "r0.12",
+      "position": [
+        878.8812500000071,
+        -146,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r0.12:member:2",
+      "distance": 0.6187499999929287,
+      "healthBefore": 8,
+      "healthAfter": 0,
+      "hit": {
+        "name": "Grave Crawler",
+        "health": 0,
+        "downed": true
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10440,
+      "room": "r2.6",
+      "position": [
+        881.8270833333115,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 2.3270833333115206,
+      "healthBefore": 74,
+      "healthAfter": 66,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 66,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10450,
+      "room": "r2.6",
+      "position": [
+        881.1187499999771,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 1.6187499999771262,
+      "healthBefore": 66,
+      "healthAfter": 58,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 58,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10460,
+      "room": "r2.6",
+      "position": [
+        880.4104166666427,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.9104166666427318,
+      "healthBefore": 58,
+      "healthAfter": 50,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 50,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10470,
+      "room": "r2.6",
+      "position": [
+        879.7020833333083,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.2020833333083374,
+      "healthBefore": 50,
+      "healthAfter": 42,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 42,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10480,
+      "room": "r2.6",
+      "position": [
+        878.9937499999739,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.506250000026057,
+      "healthBefore": 42,
+      "healthAfter": 34,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 34,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10490,
+      "room": "r2.6",
+      "position": [
+        878.5636904764654,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.9363095235346464,
+      "healthBefore": 34,
+      "healthAfter": 26,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 26,
+        "downed": false
+      },
+      "playerHealth": 81
+    },
+    {
+      "tick": 10500,
+      "room": "r2.6",
+      "position": [
+        878.5636904761637,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.866109523836144,
+      "healthBefore": 26,
+      "healthAfter": 18,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 18,
+        "downed": false
+      },
+      "playerHealth": 68
+    },
+    {
+      "tick": 10510,
+      "room": "r2.6",
+      "position": [
+        878.5636904761637,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.866109523836144,
+      "healthBefore": 18,
+      "healthAfter": 10,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 10,
+        "downed": false
+      },
+      "playerHealth": 68
+    },
+    {
+      "tick": 10520,
+      "room": "r2.6",
+      "position": [
+        878.5636904761637,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.866109523836144,
+      "healthBefore": 10,
+      "healthAfter": 2,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 2,
+        "downed": false
+      },
+      "playerHealth": 68
+    },
+    {
+      "tick": 10530,
+      "room": "r2.6",
+      "position": [
+        878.5636904761637,
+        -170,
+        159.5
+      ],
+      "aimedAt": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r2.6:member:0",
+      "distance": 0.866109523836144,
+      "healthBefore": 2,
+      "healthAfter": 0,
+      "hit": {
+        "name": "Hollow Beast",
+        "health": 0,
+        "downed": true
+      },
+      "playerHealth": 68
+    }
+  ],
+  "terrainSaveExact": true,
+  "combat": {
+    "passage": "e140",
+    "entrance": {
+      "ok": true,
+      "frames": 312,
+      "reached": 23,
+      "reason": null
+    },
+    "healthAtLastHatch": 11,
+    "strike": {
+      "ok": true,
+      "frames": 87,
+      "reached": 7,
+      "reason": null
+    },
+    "warnings": [
+      {
+        "tick": 21845,
+        "ability": "fracture-field",
+        "vertices": 384,
+        "health": 11
+      },
+      {
+        "tick": 21981,
+        "ability": "prophetic-grid",
+        "vertices": 576,
+        "health": 11
+      },
+      {
+        "tick": 22018,
+        "ability": "shattered-ray",
+        "vertices": 504,
+        "health": 11
+      }
+    ],
+    "hits": [
+      {
+        "tick": 21932,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 66,
+        "playerHealth": 11
+      },
+      {
+        "tick": 21944,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 58,
+        "playerHealth": 11
+      },
+      {
+        "tick": 21956,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 50,
+        "playerHealth": 11
+      },
+      {
+        "tick": 21968,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 42,
+        "playerHealth": 11
+      },
+      {
+        "tick": 21981,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 34,
+        "playerHealth": 11
+      },
+      {
+        "tick": 21993,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 26,
+        "playerHealth": 11
+      },
+      {
+        "tick": 22005,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 18,
+        "playerHealth": 11
+      },
+      {
+        "tick": 22018,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 10,
+        "playerHealth": 11
+      },
+      {
+        "tick": 22030,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 2,
+        "playerHealth": 11
+      },
+      {
+        "tick": 22042,
+        "actor": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+        "health": 0,
+        "playerHealth": 11
+      }
+    ],
+    "rewardApproach": {
+      "ok": true,
+      "frames": 30,
+      "reached": 3,
+      "reason": null
+    },
+    "downed": "fd:v1:30248:0:0/fd1:3108ee8d7a856891/encounter:r5.6:boss",
+    "playerHealth": 11
+  }
+}
