@@ -41,17 +41,21 @@ const dungeonGeneration='fd-v48-generated-site-r1';
 const dungeonRecordKey=JSON.stringify(['world:'+seed,generator,dungeonGeneration]);
 const secondLandingPath=process.env.ALPHA_WA_ORIGINAL_SECOND_LANDING;
 const thirdLandingPath=process.env.ALPHA_WA_ORIGINAL_THIRD_LANDING;
-assert.ok(!secondLandingPath||!thirdLandingPath,'Choose one captured original landing');
-const resumePath=secondLandingPath??thirdLandingPath;
+const undefendedThirdLandingPath=process.env.ALPHA_WA_ORIGINAL_UNDEFENDED_THIRD_LANDING;
+assert.ok([secondLandingPath,thirdLandingPath,undefendedThirdLandingPath].filter(Boolean).length<=1,
+  'Choose one captured original landing');
+const resumePath=secondLandingPath??thirdLandingPath??undefendedThirdLandingPath;
 const resumeBytes=resumePath?await readFile(resumePath):null;
 const resumeLanding=resumeBytes?JSON.parse(resumePath.endsWith('.gz')?gunzipSync(resumeBytes):resumeBytes):null;
 const landingTargetRelease=process.env.ALPHA_WA_LANDING_TARGET_RELEASE;
 if(landingTargetRelease)assert.ok(resumeLanding&&resumeLanding.release!==landingTargetRelease,
   'Use an authentic original capture from an earlier release');
 if(resumeLanding){
-  assert.ok(defendUpper&&deeperPath,'The captured landing must retain the authentic upper defenses');
-  assert.deepEqual([resumeLanding.stage,resumeLanding.revision,resumeLanding.seed,resumeLanding.generator],
-    secondLandingPath?['r2.0',20,seed,generator]:['r3.0',28,seed,generator]);
+  assert.ok(deeperPath,'Use the original course alongside its captured journal');
+  if(undefendedThirdLandingPath)assert.ok(!defendOriginalEastPassage&&!defendUpper);
+  else assert.ok(defendUpper,'The captured landing must retain the authentic upper defenses');
+  const [room,revision]=secondLandingPath?['r2.0',20]:['r3.0',undefendedThirdLandingPath?25:28];
+  assert.deepEqual([resumeLanding.stage,resumeLanding.revision,resumeLanding.seed,resumeLanding.generator],[room,revision,seed,generator]);
   const record=JSON.parse(resumeLanding.bytes);
   assert.deepEqual([record.revision,record.receipts,JSON.parse(record.state)],
     [resumeLanding.revision,resumeLanding.receipts,resumeLanding.state]);
@@ -75,7 +79,8 @@ const report={seed,generator,lowest,...(fullDescent?{}:{ingress,caves}),errors:[
 const saveDungeonProgress=async (stage,record)=>{
   if(!progressPath)return;
   const {revision,receipts,decoded,bytes}=record;
-  const milestone={seed,generator,release:report.release,stage,revision,receipts,state:decoded,bytes,
+  const health=await page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+  const milestone={seed,generator,release:report.release,stage,revision,health,receipts,state:decoded,bytes,
     scope:'Installed progress observed before the final cold recovery'};
   const temporary=progressPath+'.writing';
   await writeFile(temporary,JSON.stringify(milestone,null,2)+'\n');
@@ -465,11 +470,14 @@ async function walkOriginalFirstHatch(){
   let opened,landing;
   const reopenedHatches=[];
   if(resumeLanding){
-    verifyUpperPrelude(18,current.receipts.slice(0,20));
-    assert.deepEqual(current.receipts.filter(row=>row.request.source===DUNGEON_DEFEAT_SOURCE)
-      .map(row=>row.request.attemptId),[...upperTargets.map(({id})=>id),...(thirdLandingPath?
+    const defeats=current.receipts.filter(row=>row.request.source===DUNGEON_DEFEAT_SOURCE).map(row=>row.request.attemptId);
+    if(undefendedThirdLandingPath)assert.deepEqual(defeats,[]);
+    else{
+      verifyUpperPrelude(18,current.receipts.slice(0,20));
+      assert.deepEqual(defeats,[...upperTargets.map(({id})=>id),...(thirdLandingPath?
         [[plan.dungeon.id,plan.dungeon.graph,'encounter:r2.6:member:0'].join('/')]:[])]);
-    const capturedHatches=thirdLandingPath?[plan.secondHatch,plan.thirdHatch]:[plan.secondHatch];
+    }
+    const capturedHatches=secondLandingPath?[plan.secondHatch]:[plan.secondHatch,plan.thirdHatch];
     const prior=capturedHatches.at(-1);
     assert.equal(prior?.lower,resumeLanding.stage);
     assert.deepEqual(current.decoded.dungeon.openDoors,[key.gateId,...capturedHatches.map(({key})=>key.gateId)].sort());
