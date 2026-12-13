@@ -43,6 +43,8 @@ const mountainVisit = process.argv.includes('--mountain-visit');
 const larkhollowVisit = process.argv.includes('--larkhollow-visit');
 const brookmereVisit = process.argv.includes('--brookmere-visit');
 const pearvesperCovenant = process.argv.includes('--pearvesper-covenant');
+const pearvesperInteriorPath = process.env.PEARVESPER_INTERIOR_PLAN;
+assert.ok(!pearvesperInteriorPath || pearvesperCovenant, 'Use PEARVESPER_INTERIOR_PLAN with --pearvesper-covenant');
 const athenaeum = process.argv.includes('--athenaeum');
 const gardenCourt = process.argv.includes('--garden-court');
 const cloverbridge = process.argv.includes('--cloverbridge');
@@ -585,6 +587,8 @@ async function preparePearvesperCovenant(page) {
   assert.deepEqual(state.pearvesper, { known: true, revision: 1 });
   assert.equal(state.divinityPending, null);
   assert.ok(state.divinity.core.records.every(record => record.devotion === 0));
+  const interior = pearvesperInteriorPath ? await observePearvesperInterior(page) : null;
+  if (interior) assert.deepEqual(await read(), joined);
   return async () => {
     assert.deepEqual(await read(), joined);
     await visit(3441);
@@ -595,8 +599,69 @@ async function preparePearvesperCovenant(page) {
     assert.deepEqual(departed.receipts.slice(0, 4), joined.receipts);
     assert.equal(JSON.parse(departed.state).divinity.core.active, null);
     return { covenant: c, exactColdAffiliation: true, originalDiscoveryPreserved: true,
-      leftThroughOriginalOwner: true, noDevotionGranted: true, revisions: [joined.revision, departed.revision] };
+      leftThroughOriginalOwner: true, noDevotionGranted: true, revisions: [joined.revision, departed.revision],
+      ...(interior ? { interior, pathLeftAffiliationExact: true } : {}) };
   };
+}
+
+async function observePearvesperInterior(page) {
+  const draft = JSON.parse(await readFile(pearvesperInteriorPath, 'utf8'));
+  const exactReview = await import('../../assets/civilization/seed180-brookmere/review.mjs');
+  assert.equal(draft.pavedSha256, exactReview.review.pavedStageSha256);
+  assert.equal(draft.result.length, 2);
+  const across = async course => {
+    const poses = [];
+    for (let index = 1; index < course.length; index++) {
+      const point = course[index], prior = course[index - 1], next = course[index + 1];
+      if (next && point.feet === prior.feet && next.feet === point.feet &&
+          ['x','z'].every(axis => point[axis] - prior[axis] === next[axis] - point[axis])) continue;
+      await page.evaluate(({ x, z }) => {
+        const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+        document.activeElement?.blur();
+        game.setOrientation(Math.atan2(x + .5 - pose.x, z + .5 - pose.z), 0);
+      }, point);
+      await page.keyboard.down('w');
+      try {
+        const grounded = await page.evaluate(({ x, feet, z }) => new Promise(resolve => {
+          const game = window.__mythwroughtTest, started = performance.now();
+          function sample() {
+            const pose = game.m5ObservedPose(), dx = x + .5 - pose.x, dz = z + .5 - pose.z;
+            const distance = Math.hypot(dx, dz);
+            const arrived = distance < .12 && Math.abs(pose.feet - feet) < .05 && pose.onGround && !pose.creative;
+            if (arrived || performance.now() - started > 18000) {
+              document.dispatchEvent(new KeyboardEvent('keyup', { key: 'w', code: 'KeyW', bubbles: true }));
+              resolve({ arrived, pose });
+            } else {
+              if (distance > .085) game.setOrientation(Math.atan2(dx, dz), 0);
+              requestAnimationFrame(sample);
+            }
+          }
+          requestAnimationFrame(sample);
+        }), point);
+        assert.ok(grounded.arrived, JSON.stringify({ point, pose: grounded.pose }));
+        poses.push({ point, pose: grounded.pose });
+      } finally { await page.keyboard.up('w'); }
+    }
+    return poses;
+  };
+  const results = [];
+  for (const row of draft.result) {
+    const { name, path, destination, fixture, fixtureRecord } = row;
+    assert.ok(row.forward.ok && row.reverse.ok);
+    assert.deepEqual(path[0], { x: 3441, feet: 10, z: -1092 });
+    assert.deepEqual(path.at(-1), destination);
+    const outward = await across(path);
+    const observed = await page.evaluate(at => {
+      const game = window.__mythwroughtTest;
+      const snapshot = game.mobAcceptanceSnapshot();
+      return { fixture: game.manual14Block(...at) ?? game.block(...at), glError: snapshot.glError,
+        contextLost: snapshot.contextLost };
+    }, fixture);
+    assert.deepEqual(observed, { fixture: fixtureRecord, glError: 0, contextLost: false });
+    const returnWalk = await across(path.toReversed());
+    results.push({ name, destination, fixture, fixtureRecord, nativePositions: path.length, outward, returnWalk });
+  }
+  return results;
 }
 
 async function prepareCitizenReopen(page) {
