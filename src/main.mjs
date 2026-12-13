@@ -2343,6 +2343,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     dungeonDiscovery?.tickFloods();
     dungeonDiscovery?.tickPlatforms();
     dungeonDiscovery?.tickTraps();
+    const clinicHealth=gardenCourtHealth?.health??avalancheHealth?.health;
+    if(mobSession&&clinicHealth?.isCurrent()&&dungeonDiscovery?.trapStatus()?.exposure.length)
+      void dungeonDiscovery.settleTrapDamage(mobSession.settleDamage).catch(()=>{});
     dungeonDiscovery?.tickGravity();
     dungeonDiscovery?.tickAmbushes();
     if(dungeonPlatformButton){
@@ -2586,6 +2589,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         isCurrent,legacyHealth:()=>session.status().health,now:()=>Math.floor(session.status().elapsed*1000),
         authorizeDamage(event){
           if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          if(dungeonDiscovery?.authorizesTrapDamage(event))return true;
           const source=session.engine.get(event.source);
           return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
             session.query.residentAt(source.position);
@@ -2636,6 +2640,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         now:()=>Math.floor(session.status().elapsed*1000),
         authorizeDamage(event){
           if(!readPlayer()||event?.type!=='damage'||event.target!=='player')return false;
+          if(dungeonDiscovery?.authorizesTrapDamage(event))return true;
           const source=session.engine.get(event.source);
           return source?.species.classification==='hostile'&&source.species.combat.damage===event.amount&&
             session.query.residentAt(source.position);

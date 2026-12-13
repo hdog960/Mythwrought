@@ -5,10 +5,10 @@ import { compileKeyProgression } from '../../src/forgotten-depths/key-progressio
 import { applyPuzzle, initialPuzzleState, inspectPuzzleClue, puzzleCatalog } from '../../src/forgotten-depths/puzzles.mjs';
 import { advanceTrap, initialTrapState, trapCatalog } from '../../src/forgotten-depths/traps.mjs';
 import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
-import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
-import { BLOCK, BODY_HEIGHT, BODY_RADIUS, collides } from '../../src/voxel.mjs';
+import { BLOCK, BODY_HEIGHT, BODY_RADIUS } from '../../src/voxel.mjs';
+import { expandDungeonCourse, verifyDungeonCourse } from './dungeon-course.mjs';
 
 const [output, ...flags] = process.argv.slice(2);
 assert.ok(output, 'Pass a fresh Underworld first-hatch report path');
@@ -30,34 +30,8 @@ assert.deepEqual([centers.get(hub), key.keyId, key.roomId, key.upperRoom, key.ga
 const routeFor = (from, to, opened = []) => physicalRoute(graph, geometry, furnishing, from, to, opened);
 assert.equal(routeFor(key.upperRoom, lower), null);
 
-function supported(x, feet, z) {
-  return !collides(world, x + .5, feet, z + .5) && collides(world, x + .5, feet - .002, z + .5);
-}
-function expand(from, points) {
-  let [x, feet, z] = from;
-  const route = [from];
-  for (const [axis, coordinate] of points) {
-    const end = Math.floor(coordinate);
-    let along = axis === 'x' ? x : z;
-    const step = Math.sign(end - along);
-    while (along !== end) {
-      along += step;
-      if (axis === 'x') x = along;
-      else z = along;
-      const next = [feet, feet - 1, feet + 1].find(level => supported(x, level, z));
-      assert.ok(Number.isInteger(next), JSON.stringify({ x, feet, z, axis, end }));
-      feet = next;
-      route.push([x, feet, z]);
-    }
-  }
-  return route;
-}
-function checked(route) {
-  const points = route.map(([x, feet, z]) => ({ x, feet, z }));
-  const forward = traverseRetainedDescent(world, points), reverse = traverseRetainedDescent(world, points.toReversed());
-  assert.ok(forward.ok && reverse.ok, JSON.stringify({ forward, reverse }));
-  return { route, forward, reverse };
-}
+const expand = (from, points) => expandDungeonCourse(world, from, points);
+const checked = route => verifyDungeonCourse(world, route);
 const prelude = [routeFor(hub, puzzle), routeFor(puzzle, key.roomId), routeFor(key.roomId, key.upperRoom)]
   .flatMap(route => route.legs)
   .map(({ from, to, id, feet, points }) => {

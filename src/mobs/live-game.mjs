@@ -968,7 +968,7 @@ export function createLiveMobSession({
   const rosterView=projection?Object.freeze({checkpoint:()=>engine.checkpoint()}):engine;
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
-  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,
+  const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,settleDamage,
     ...(moltOwner?{nearbyFaunaMolt:()=>allowNativeFauna()===true&&canAct()&&player.alive?
       moltOwner.nearbyMolt(query,player.position):[]}:{}),
     ...(faunaSlots.length?{
