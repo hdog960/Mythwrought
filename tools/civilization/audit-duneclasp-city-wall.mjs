@@ -7,10 +7,12 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 import { createManual14SavedBridge } from '../../src/builder-assets/manual14-layer.mjs';
 import { encodeVillagePlacementStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH } from '../../src/civilization/placement-stage.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
+import { prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { discoverSettlementSite, settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { pack2NormalizeState } from '../../src/pack2-integration.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -66,50 +68,73 @@ for (const { x, z, fromY, toYExclusive } of [...plan.foundation, ...approachFill
   for (let y = fromY; y < toYExclusive; y++) {
     assert.equal(settlementCellProtected(world, x, y, z), false, 'Wall support overlaps an original protected cell');
     assert.equal(staged.get(x, y, z), BLOCK.AIR);
-    assert.ok(staged.set(x, y, z, BLOCK.STONE));
   }
 }
+const candidate = { plan, approaches, approachFill };
+const survey = { site, plots: [{ candidate }], isCurrent: () => true };
+await assert.rejects(prepareSettlementMaterializer({ world, survey, catalog: inherited }), /did not admit/);
+// This catalog port admits only the independently verified original wall and exact disposable site.
+const reviewedCatalog = {
+  loadBlueprint(id, scope) {
+    assert.equal(id, canonicalId);
+    assert.deepEqual(scope, { settlement: 'city', version });
+    return blueprint;
+  },
+};
+const missingGate = { ...reviewedCatalog,
+  loadBlueprint: () => ({ ...blueprint, gateAssemblies: blueprint.gateAssemblies.slice(1) }) };
+await assert.rejects(prepareSettlementMaterializer({ world, survey, catalog: missingGate }), /complete gate assembly/);
+const materializer = await prepareSettlementMaterializer({ world, survey, catalog: reviewedCatalog });
+const [placed] = materializer.place(staged, layers);
+assert.deepEqual(placed.plan, plan);
+
 const [ox, oy, oz] = origin;
-const at = ([x,y,z]) => [ox + w - 1 - x, oy + y, oz + d - 1 - z];
+const at = ([x, y, z]) => [ox + w - 1 - x, oy + y, oz + d - 1 - z];
 const baseIds = new Map([['builtin:stone', BLOCK.STONE], ['builtin:wood', BLOCK.WOOD]]);
 const stairs = resolveManualFivePackAsset('pack2:017', { orientation: turns });
 const lantern = resolveManualFivePackAsset('pack4:035', { orientation: turns });
-const fittings = [];
-let authored = 0, stairsPlaced = 0;
+let authored = 0, stairsPlaced = 0, fixturesPlaced = 0;
 for (const { cells } of blueprint.modules) for (const [x, y, z, asset] of cells) {
-  const position = at([x,y,z]);
-  assert.equal(staged.get(...position), BLOCK.AIR, 'Original wall cell is occupied');
+  const position = at([x, y, z]);
   if (baseIds.has(asset)) {
-    assert.ok(staged.set(...position, baseIds.get(asset)));
+    assert.equal(staged.get(...position), baseIds.get(asset));
   } else if (asset === stairs.symbol) {
-    assert.ok(staged.placePack2(...position, stairs.numericId, { rotation: turns }));
+    assert.equal(staged.get(...position), stairs.numericId);
+    assert.equal(staged.getPack2State(...position).rotation, turns);
     stairsPlaced++;
   } else {
     assert.equal(asset, lantern.symbol);
-    fittings.push({ at: position, asset, numericId: lantern.numericId, orientation: turns });
+    const fixture = layers.manual14.layer.get(position);
+    assert.equal(fixture.asset, lantern.symbol);
+    assert.equal(fixture.orientation, turns);
+    fixturesPlaced++;
   }
   authored++;
 }
 assert.equal(authored, original.authoredCells);
 assert.equal(stairsPlaced, original.pack2Stairs);
-assert.equal(fittings.length, original.pack4Fixtures);
-assert.ok(layers.manual14.placeMany(fittings).ok);
+assert.equal(fixturesPlaced, original.pack4Fixtures);
 const gatePanels = [];
 for (const { asset, orientation, defaultState, cells } of blueprint.gateAssemblies) {
   const rotation = (orientation + turns) % 4;
   const door = resolveManualFivePackAsset(asset, { orientation: rotation, state: defaultState });
   for (const cell of cells) {
     const position = at(cell);
-    const state = { rotation, ...defaultState };
-    assert.ok(staged.placePack2(...position, door.numericId, state));
+    assert.equal(staged.get(...position), door.numericId);
+    assert.deepEqual(staged.getPack2State(...position), pack2NormalizeState(door.numericId, { rotation, ...defaultState }));
     gatePanels.push(position);
   }
 }
 assert.equal(gatePanels.length, original.nativeGatePanels);
-assert.equal(staged.save().edits.length + stairsPlaced + fittings.length, authored + plan.foundationCells + accepted.approachFill);
+assert.equal(staged.save().edits.length + stairsPlaced + fixturesPlaced, authored + plan.foundationCells + accepted.approachFill);
 const saved = saveM2World(storage, staged);
 assert.ok(saved.ok, saved.reason);
 const exactSave = readVillagePlacementSave(storage, seed);
+const historicalNative = await read(new URL('v318-duneclasp-city-native.json', archive));
+assert.equal(hash(JSON.stringify(exactSave)), historicalNative.constructionSha256);
+const transactionDraft = await openVillageDraft(world);
+materializer.writeNative(transactionDraft.storage);
+assert.deepEqual(readVillagePlacementSave(transactionDraft.storage, seed), exactSave);
 const loaded = openM2World(storage, planM2WorldChoice(String(seed)));
 assert.equal(loaded.source, 'primary');
 assert.equal(loaded.recovered, false);
@@ -160,6 +185,6 @@ try {
 if (stagePath) await writeFile(stagePath, JSON.stringify({ scope, plans, before, staged: exactSave, placement, layout: 'duneclasp-city-wall' }), { flag: 'wx' });
 console.log(JSON.stringify({ builderHead, scope, canonicalId, version, origin, turns, foundationCells: plan.foundationCells,
   foundationLimit, maximumSupport: accepted.maximumSupport, supportCellsAtGates: accepted.approachFill,
-  authored, stairsPlaced, fittings: fittings.length, gatePanels: gatePanels.length, routes,
-  exactClosedAndReopenedGates: true, exactNativeSave: true, protectedTerrainRetained: true, constructionSha256: hash(JSON.stringify(exactSave)),
+  authored, stairsPlaced, fittings: fixturesPlaced, gatePanels: gatePanels.length, routes,
+  sharedWriter: true, exactClosedAndReopenedGates: true, exactNativeSave: true, protectedTerrainRetained: true, constructionSha256: hash(JSON.stringify(exactSave)),
   baseBytes: Buffer.byteLength(exactSave.base[0]), journalBytes: Buffer.byteLength(exactSave.base[1]), witness }, null, 2));

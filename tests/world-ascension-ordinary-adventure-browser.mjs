@@ -13,6 +13,8 @@ const [{seed,generator,ingress,lowest,caves}]=JSON.parse(await readFile(plan,'ut
 assert.equal(caves.length,3);
 const landingCoursePath=process.env.ALPHA_WA_DUNGEON_ROUTE;
 const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePath,'utf8')):null;
+const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
+assert.ok(!(approachPath&&landingCoursePath),'Choose one original route scope');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
   landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
@@ -182,39 +184,33 @@ async function walkLandingCourse(course){
     await page.screenshot({path:process.env.ALPHA_WA_DUNGEON_IMAGE});
   return {visited,rooms,receiptBytes,dungeon};
 }
-page.on('pageerror',error=>report.errors.push(error.message));
-page.on('dialog',dialog=>dialog.accept());
-try {
-  await page.addInitScript(({select,key,raw})=>{
-    if(localStorage.getItem(select)!==null)return;
-    localStorage.setItem(select,'179');
-    localStorage.setItem(key,raw);
-  },historical);
-  const launch=(process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4331/')+'?alpha-preview';
-  await page.goto(launch);
-  await wait(()=>Boolean(window.__mythwroughtTest));
-  assert.equal(await page.evaluate(async()=>{
-    const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
-    return (await ensureM5OfflineCache()).supported;
-  }),true);
-  await wait(()=>Boolean(navigator.serviceWorker.controller));
-  report.release=await page.locator('meta[data-mw-release]').getAttribute('content');
-  await context.setOffline(true);
-  report.stage='ordinary v48 creation';
-  await page.locator('#menu').tap();
-  await page.locator('#seedInput').fill(String(seed));
-  await page.locator('#switchWorld').tap();
-  await active();
+async function walkOriginalSurfaceApproach(){
+  const approach=JSON.parse(await readFile(approachPath,'utf8'));
+  assert.deepEqual([approach.seed,approach.generator],[seed,generator]);
+  const {fixtureCells}=approach;
+  assert.deepEqual(fixtureCells[0],[0,6,0]);
+  assert.deepEqual(fixtureCells.at(-1),[579,8,114]);
+  const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const terrainBefore=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
+  const currentPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const startPose=await currentPose();
+  assert.ok(startPose.onGround&&!startPose.creative);
+  assert.ok(Math.hypot(startPose.x-.5,startPose.feet-6,startPose.z-.5)<.04,JSON.stringify(startPose));
+  report.stage='walk the original surface approach from stock spawn';
+  const visited=await walkGroundedCourse(fixtureCells,{boundedLegs:true});
+  const endPose=await currentPose();
+  assert.ok(endPose.onGround&&!endPose.creative);
+  assert.ok(Math.hypot(endPose.x-579.5,endPose.feet-8,endPose.z-114.5)<.23);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
+  assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
-  await page.evaluate(()=>{
-    const trace={messages:[],samples:[]};
-    window.__alphaDescentTrace=trace;
-    const status=document.querySelector('#status');
-    new MutationObserver(()=>{
-      trace.messages.push({status:status.textContent,pose:window.__mythwroughtTest.m5ObservedPose(),
-        health:document.querySelector('#scene').dataset.mobHealth});
-    }).observe(status,{childList:true,subtree:true,characterData:true});
-  });
+  assert.deepEqual(report.errors,[]);
+  Object.assign(report,{stage:'complete',startPose,endPose,visited,routeSha256:approach.routeSha256,
+    originalPositions:fixtureCells.length,ordinaryCreation:true,originDisconnected:true,terrainUnchanged:true,
+    historicalPreserved:true});
+}
+
+async function runUnderworldPassage(){
   report.stage='first descent';
   await pause();
   await journalTap('Begin First Descent');
@@ -298,6 +294,43 @@ try {
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{stage:'complete',receipts:before.receipts.map(({revision,claim})=>({revision,claim})),
     ordinaryCreation:true,originDisconnected:true,coldReceiptsExact:true,coldLandingMarkerExact:true,historicalPreserved:true});
+}
+
+page.on('pageerror',error=>report.errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+try {
+  await page.addInitScript(({select,key,raw})=>{
+    if(localStorage.getItem(select)!==null)return;
+    localStorage.setItem(select,'179');
+    localStorage.setItem(key,raw);
+  },historical);
+  const launch=(process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4331/')+'?alpha-preview';
+  await page.goto(launch);
+  await wait(()=>Boolean(window.__mythwroughtTest));
+  assert.equal(await page.evaluate(async()=>{
+    const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
+    return (await ensureM5OfflineCache()).supported;
+  }),true);
+  await wait(()=>Boolean(navigator.serviceWorker.controller));
+  report.release=await page.locator('meta[data-mw-release]').getAttribute('content');
+  await context.setOffline(true);
+  report.stage='ordinary v48 creation';
+  await page.locator('#menu').tap();
+  await page.locator('#seedInput').fill(String(seed));
+  await page.locator('#switchWorld').tap();
+  await active();
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  await page.evaluate(()=>{
+    const trace={messages:[],samples:[]};
+    window.__alphaDescentTrace=trace;
+    const status=document.querySelector('#status');
+    new MutationObserver(()=>{
+      trace.messages.push({status:status.textContent,pose:window.__mythwroughtTest.m5ObservedPose(),
+        health:document.querySelector('#scene').dataset.mobHealth});
+    }).observe(status,{childList:true,subtree:true,characterData:true});
+  });
+  if(approachPath)await walkOriginalSurfaceApproach();
+  else await runUnderworldPassage();
 } catch(error) {
   report.failure=String(error);
   report.trace=await page.evaluate(()=>window.__alphaDescentTrace).catch(()=>null);

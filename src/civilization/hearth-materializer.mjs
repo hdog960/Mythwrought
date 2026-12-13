@@ -29,8 +29,8 @@ export function validateHearthRoofBudget(overlay, plan, at) {
   validatePack3ChunkVertexBudget(roofs);
 }
 
-export function placeHouse(world, layers, overlay, plan, at, approachFill) {
-  placeHouses(world, layers, [{ overlay, plan, at, approachFill }]);
+export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true } = {}) {
+  placeHouses(world, layers, [{ overlay, plan, at, approachFill, writePack5 }]);
 }
 
 export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
@@ -54,7 +54,7 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
       }
     }
   }
-  pack5.save();
+  if (plots.some(({ writePack5 = true }) => writePack5)) pack5.save();
 }
 
 function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualRows, roofRows) {

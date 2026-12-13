@@ -10,6 +10,62 @@ import { placeVillageTrade, tradePlacementTransform } from './trade-materializer
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
+const bearings = ['north', 'east', 'south', 'west'];
+const wallMaterials = new Set(['builtin:stone', 'builtin:wood', 'pack2:017', 'pack4:035']);
+
+function originalWallPlot(blueprint, plan) {
+  const { x, y, z, width, height, depth } = blueprint.envelope;
+  const dimensions = [width, height, depth];
+  if (blueprint.id !== plan.canonicalId || !plan.ok || x !== 0 || y !== 0 || z !== 0 ||
+      ![0, 1, 2, 3].includes(plan.turns) || !dimensions.every(value => Number.isSafeInteger(value) && value > 0))
+    throw Error('Original wall requires its verified placement plan');
+  const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
+  const inEnvelope = cell => cell.length === 3 && cell.every((value, axis) =>
+    Number.isSafeInteger(value) && value >= 0 && value < dimensions[axis]);
+  const anchors = blueprint.openings.flatMap(opening => {
+    const bearing = bearings.indexOf(opening.facing);
+    if (bearing < 0 || !Number.isSafeInteger(opening.width) || opening.width <= 0)
+      throw Error('Original wall opening has invalid geometry');
+    const acrossX = bearing % 2 === 0;
+    return Array.from({ length: opening.width }, (_, lane) => ({
+      openingId: opening.id,
+      at: at([opening.x + (acrossX ? lane : 0), opening.y, opening.z + (acrossX ? 0 : lane)]),
+      facing: bearings[(bearing + plan.turns) % bearings.length],
+    }));
+  });
+  if (plan.entrances.length !== anchors.length || anchors.some((anchor, index) => {
+    const entrance = plan.entrances[index];
+    return entrance.openingId !== anchor.openingId || entrance.facing !== anchor.facing ||
+      entrance.road !== true || !anchor.at.every((value, axis) => value === entrance.at[axis]);
+  })) throw Error('Original wall entrances differ from the plan');
+
+  const assemblies = blueprint.gateAssemblies;
+  if (!Array.isArray(assemblies) || assemblies.length !== blueprint.openings.length)
+    throw Error('Original wall requires a complete gate assembly for each opening');
+  const usedPanels = new Set();
+  const doors = blueprint.openings.map(opening => {
+    const gate = assemblies.find(({ openingId }) => openingId === opening.id);
+    if (!gate || gate.facing !== opening.facing || gate.asset !== 'pack2:020' ||
+        ![0, 1, 2, 3].includes(gate.orientation) || gate.defaultState?.open !== true ||
+        Object.keys(gate.defaultState).length !== 1 || !Array.isArray(gate.cells) ||
+        gate.cells.length === 0 || gate.cells.length !== opening.width * opening.height)
+      throw Error('Original wall gate assembly differs from its opening');
+    for (const cell of gate.cells) {
+      if (!Array.isArray(cell) || !inEnvelope(cell) || usedPanels.has(cell.join(',')))
+        throw Error('Original wall gate has a missing or duplicate panel');
+      usedPanels.add(cell.join(','));
+    }
+    return { asset: gate.asset, yaw: gate.orientation, cells: gate.cells };
+  });
+  const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
+    const cell = [x, y, z];
+    if (extra.length || !inEnvelope(cell) || !wallMaterials.has(asset))
+      throw Error('Original wall cell needs a verified material and orientation: ' + asset);
+    return { at: cell, asset };
+  }));
+  return { overlay: { staticPlacements, doors }, at, writePack5: false };
+}
+
 // Untyped R3 module cells only have the pinned Builder's default orientation.
 // The receiving catalog still controls the source version and settlement admission.
 function originalModulePlot(blueprint, plan) {
@@ -61,7 +117,10 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
     const institution = blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1';
-    if (plan.canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
+    if (blueprint.type === 'city-wall') {
+      const plot = originalWallPlot(blueprint, plan);
+      positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
+    } else if (plan.canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
       const plot = originalModulePlot(blueprint, plan);
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {
@@ -84,7 +143,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
     return positioned.map(plot => {
       if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };
-      if (!mixedOwners) placeHouse(candidateWorld, layers, plot.overlay, plot.plan, plot.at, plot.approachFill);
+      if (!mixedOwners) placeHouse(candidateWorld, layers, plot.overlay, plot.plan, plot.at, plot.approachFill,
+        { writePack5: plot.writePack5 });
       return plot;
     });
   }
