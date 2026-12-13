@@ -7372,12 +7372,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
     ]);
-    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage});
+    const loaded=await createMountainV8IsolatedWorld(String(next),{confirmed:true,generator,storage:rawStorage,
+      allowRotatedStairFallback:alphaPreview});
     if(world!==former||changed)throw Error('Current world changed; new world retained separately');
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
-    city?.reserveNewReviewedSettlement(scoped,next,generator,undefined,requestedSettlementReview(next));
+    city?.reserveNewReviewedSettlement(scoped,next,loaded.base.generationProfile.generator,undefined,requestedSettlementReview(next));
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
     setMountainV8Active(rawStorage,true);

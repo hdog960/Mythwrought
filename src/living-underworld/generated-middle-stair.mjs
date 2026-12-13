@@ -3,12 +3,14 @@ import { surveyUnderworldEntrance } from './ordinary-surface-entrance.mjs';
 import { isCandidateGeologyMaterial } from './protected-entrance-envelope.mjs';
 import { traverseRetainedDescent } from './retained-switchback-descent-route.mjs';
 import { networkAirAt, planUnderworldRegion } from './worldwide-network.mjs';
-import { DRIFTING_STAIR_SPECS, driftingStairBody } from './drifting-stair-shape.mjs';
+import { DRIFTING_STAIR_QUARTER_TURNS, DRIFTING_STAIR_SPECS, driftingStairBody, turnDriftingStairSpec } from './drifting-stair-shape.mjs';
 import { stepPlayer } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 
 const coordinates = key => key.split(',').map(Number);
 const cardinal = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+const rotatedStairSpecs = [...DRIFTING_STAIR_SPECS, ...DRIFTING_STAIR_QUARTER_TURNS.flatMap(turn =>
+  DRIFTING_STAIR_SPECS.map(spec => turnDriftingStairSpec(spec, turn)))];
 
 const cellKey = ({ x, y, z }) => [x, y, z].join(',');
 
@@ -48,12 +50,12 @@ export function connectSupportedStair(terminal, upper, canClear, canSupport) {
 
 // Qualify a region against the receiving world's own blocks and movement.
 // Candidate cuts are returned for staging by the caller after its mesh gate.
-export function planGeneratedMiddleStairs(world, rx, rz, { source, sourceId, biomeAt, getPack2State, buildShapes }){
+export function planGeneratedMiddleStairs(world, rx, rz, { source, sourceId, biomeAt, getPack2State, buildShapes, allowRotations = false }){
   const { seed } = world;
   const { layers } = planUnderworldRegion(seed, rx, rz);
   const upper = layers[0].hub, middle = layers[1].room;
-  const shapes = buildShapes ? buildShapes(upper) :
-    DRIFTING_STAIR_SPECS.map(spec => driftingStairBody(layers[1].hub, upper, spec));
+  const specs = allowRotations ? rotatedStairSpecs : DRIFTING_STAIR_SPECS;
+  const shapes = buildShapes ? buildShapes(upper) : specs.map(spec => driftingStairBody(layers[1].hub, upper, spec));
   const refusals = {}, nearestFailures = [], candidates = [];
   function refuse(reason) {
     refusals[reason] = (refusals[reason] ?? 0) + 1;

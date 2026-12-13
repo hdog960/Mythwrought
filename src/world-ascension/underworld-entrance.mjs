@@ -1,5 +1,5 @@
 import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
-import { isExtendedDungeonGenerator, WORLD_ASCENSION_GENERATOR } from '../environment-ground.mjs';
+import { isExtendedDungeonGenerator, WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
 import { candidateAt } from '../forgotten-depths/foundation.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
@@ -110,9 +110,10 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
   if (middleEntries.has(key)) return middleEntries.get(key);
   const source = composedEntranceSource(world, rawAt);
   const composed = new Pack2LiveWorld(world);
+  const allowRotations = world.generationProfile.generator === WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR;
   const options = { source, sourceId: world.generationProfile.generator,
     biomeAt: (x, z) => v6BiomeAt(x, z, seed)?.name ?? 'plains',
-    getPack2State: (x, y, z) => composed.getPack2State(x, y, z) };
+    getPack2State: (x, y, z) => composed.getPack2State(x, y, z), allowRotations };
   const { ownedCarves, faceGrowth, perChunkFaceGrowth } = GALLERY_CONSTRUCTION_LIMITS;
   const extended = isExtendedDungeonGenerator(world.generationProfile.generator);
   const conflicts = rows => priorEntrances.some(prior => prior.sharesOwnerWindow(rows));
@@ -129,9 +130,9 @@ export function middleAscensionEntrance(world, rawAt, priorEntrances, {
     }
     qualified.sort((a, b) => a.stagingFaces - b.stagingFaces);
     for (const { candidate } of qualified.slice(0, extended ? 3 : 1)) {
-      const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, candidate, source, conflicts) : null;
+      const deep = includeDeep ? planGeneratedDeepStair(composed, rx, rz, candidate, source, conflicts, { allowRotations }) : null;
       const lowest = includeLowest && deep ? planGeneratedLowestStair(composed, rx, rz, deep, source, conflicts,
-        { alternateShapes: requireGallery }) : null;
+        { alternateShapes: requireGallery, allowRotations }) : null;
       let gallery = includeGallery && lowest ? planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts) : null;
       if (!gallery && includeNorthGallery && lowest)
         gallery = planGeneratedLowestGallery(composed, rx, rz, lowest, source, conflicts, true);
