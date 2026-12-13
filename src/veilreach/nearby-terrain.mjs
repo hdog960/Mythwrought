@@ -1,5 +1,5 @@
 import {physicalRegionAt,runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY,UPPER_SECTION_COUNT,upperOccupancy} from '../world-height.mjs';
-import {UPPER_SECTION_BYTES,UPPER_RESIDENT_BYTES,UPPER_STAGE_BYTES,upperGpuStats} from '../world-height-budget.mjs';
+import {UPPER_SECTION_BYTES,UPPER_RESIDENT_BYTES,UPPER_STAGE_BYTES,terrainGpuChunkBytes,upperGpuStats} from '../world-height-budget.mjs';
 import {GpuUploadRetry} from '../gpu-recovery.mjs';
 import {veilreachProductionVP} from './native-volume-appearance.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './native-volume-frustum.mjs';
@@ -157,10 +157,12 @@ export function createVeilreachNearbyTerrain(gl){
   }
   function prepare(item,mesh){
     return (function*(){
-      const {vertices,water}=yield*mesh(item.x,item.z,item.section);
-      const originalBytes=vertices.byteLength+water.byteLength;
+      const {vertices,indices,water}=yield*mesh(item.x,item.z,item.section);
+      const originalBytes=vertices.byteLength+water.byteLength+(indices?.byteLength??0);
       if(originalBytes>UPPER_SECTION_BYTES)throw Error('Nearby terrain section exceeds the original mesh budget');
-      const opaque=yield*pack(vertices,originalBytes), transparent=yield*pack(water,originalBytes);
+      const opaque=indices?{vertices,indices,count:indices.length,bounds:veilreachUploadedBounds(vertices),exact:true}:
+        yield*pack(vertices,originalBytes);
+      const transparent=yield*pack(water,originalBytes);
       const size=opaque.vertices.byteLength+opaque.indices.byteLength+transparent.vertices.byteLength+transparent.indices.byteLength;
       if(originalBytes*2>UPPER_STAGE_BYTES||size>UPPER_SECTION_BYTES)
         throw Error('Nearby terrain staging exceeds the renderer budget');
@@ -177,7 +179,7 @@ export function createVeilreachNearbyTerrain(gl){
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);
       gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,cpu.indices,gl.STATIC_DRAW);
       if(gl.isContextLost()||gl.getError()!==gl.NO_ERROR)throw Error('Nearby terrain GPU upload failed');
-      return {buffer,index,count:cpu.count,bounds:cpu.bounds};
+      return {buffer,index,count:cpu.count,bounds:cpu.bounds,exact:cpu.exact};
     }catch(error){
       if(buffer)gl.deleteBuffer(buffer);
       if(index)gl.deleteBuffer(index);
@@ -300,22 +302,29 @@ export function createVeilreachNearbyTerrain(gl){
     const {atPos,atColor,atUv,atMat}=attributes;
     gl.bindBuffer(gl.ARRAY_BUFFER,part.buffer);
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.index);
-    gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,stride,0);
-    gl.vertexAttribPointer(atColor,3,gl.UNSIGNED_BYTE,true,stride,24);
-    gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,stride,12);
-    gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,stride,20);
+    if(part.exact){
+      gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
+      gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
+      gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
+      gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
+    }else{
+      gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,stride,0);
+      gl.vertexAttribPointer(atColor,3,gl.UNSIGNED_BYTE,true,stride,24);
+      gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,stride,12);
+      gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,stride,20);
+    }
     gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_SHORT,0);
     return true;
   }
   function retain(key,chunk){
-    const size=(chunk.count+chunk.waterCount)*36;
+    const size=terrainGpuChunkBytes(chunk);
     if(chunk.section<=0||!size||entries.has(key)||!ranks.has(key))return false;
     const retired=retirement(key,size);
     if(!retired)return false;
     for(const id of retired)remove(id);
-    const {x,z,section,buffer,count,waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
+    const {x,z,section,buffer,count,indexBuffer,indexCount,waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
     register(key,{x,z,section,bytes:size,
-      opaque:buffer?{buffer,count,bounds:visualBounds}:null,
+      opaque:buffer?{buffer,count:indexBuffer?indexCount:count,index:indexBuffer,exact:Boolean(indexBuffer),bounds:visualBounds}:null,
       water:waterBuffer?{buffer:waterBuffer,count:waterCount,bounds:waterVisualBounds}:null});
     return true;
   }

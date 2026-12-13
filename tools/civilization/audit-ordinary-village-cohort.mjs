@@ -210,13 +210,14 @@ for (const seed of seeds) {
     if (!site || site.biome !== biome) continue;
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
-    const checks = new Map(), refusedLayouts = {};
+    const checks = new Map(), refusedLayouts = {}, roads = [];
     let draft, homes;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, catalog,
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: biome === 'snow' && (useProduction || snowCandidate),
+      ...(selectedRegion ? { onRoadSurvey: road => roads.push(road) } : {}),
       onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
@@ -263,7 +264,7 @@ for (const seed of seeds) {
       }
     } });
     const row = { seed, generator, site, state: survey.ok ? 'native-draft' : survey.state, nativeMilliseconds: Math.round(performance.now() - since),
-      checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(survey.ok ? {
+      checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(selectedRegion ? { roads } : {}), ...(survey.ok ? {
         plots: survey.plots.map(({ candidate }) => candidate.plan), roadLengths: survey.links.map(link => link.length),
         placementSha256: sha(draft.placement), pavingSha256: sha(draft.paving),
         ...(requirePopulation ? { verifiedHomes: homes.map(({ id, house, bed, route }) => ({ id, house, bed, positions: route.length })) } : {}),

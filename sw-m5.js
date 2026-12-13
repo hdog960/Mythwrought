@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-snow-road-exits-rc1';
-const ASSET_RELEASE='20261213-civilization-snow-road-exits-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-indexed-roof-homes-rc1';
+const ASSET_RELEASE='20261213-civilization-indexed-roof-homes-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -761,6 +761,8 @@ const SOURCE_ASSETS=[
   "./src/civilization/ordinary-desert-production.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
   "./assets/civilization/ordinary-desert-production/residential-receiving.mjs",
+  "./assets/civilization/ordinary-desert-production/housing/36de683cb4b88c7fed96e38ac076088bed54a76eb69e2da0035304b86fee7d8d.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/7e01556afdb6daedea1372e397d0e58278b9b6982487926e8270ceeaa848dca6.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/efb56353ef4fa9c23cfbc65c43cf23d8dfc3f59e6122aeb082cd7ee0fbf7bbf0.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/fe4f348ad2062c1e35a174e86d3b3c6ea52c99c30a84d855bae6620936bc39da.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/2c674758e894eb5f6af92f0d4f58b114414adcc01ceb52ca3190d54274d966ff.json.gz",
@@ -1201,6 +1203,7 @@ const SOURCE_ASSETS=[
   "./src/foreground.mjs",
   "./src/gpu-pipeline.mjs",
   "./src/gpu-recovery.mjs",
+  "./src/indexed-terrain-geometry.mjs",
   "./src/grotto.mjs",
   "./src/grove.mjs",
   "./src/input.mjs",

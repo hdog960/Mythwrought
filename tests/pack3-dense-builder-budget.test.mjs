@@ -8,6 +8,7 @@ import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS} from '../src/builder-assets/pac
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
  PACK3_RUNTIME_LIMIT,validatePack3ChunkVertexBudget} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_MAX_ADDED_VERTICES_PER_CHUNK} from '../src/builder-assets/pack3-live.mjs';
+import {indexTerrainTriangles} from '../src/indexed-terrain-geometry.mjs';
 const world=seed=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
 const yawFor=(id,i)=>id<=112?0:i%4;
 test('256 real shaped blueprint voxels compile across 64 separate chunks with bounded GPU uploads and exact restore',()=>{
@@ -78,6 +79,29 @@ test('physical chunk cap is independently enforced in underground sections',()=>
  assert.ok(top.length/9<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
  assert.ok(below.length/9<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
  assert.equal(rt.chunkMesh(0,0,-2).length,0);
+});
+test('indexed roof placement preserves exact triangles and the original vertex and byte limits',()=>{
+ const rows=Array.from({length:61},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
+ const roof=rows.slice(0,56),stage=createPack3RuntimeStage(world(92),{allowIndexed:true});
+ assert.throws(()=>validatePack3ChunkVertexBudget(roof),/GPU budget/);
+ assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof,{allowIndexed:true}));
+ assert.equal(stage.placeMany(roof),56);
+ assert.equal(stage.chunkNeedsIndex(0,0,1),true);
+ const original=stage.chunkMesh(0,0,1);
+ const {vertices,indices}=indexTerrainTriangles([original]);
+ assert.equal(vertices.length/9,10304);
+ assert.ok(vertices.byteLength+indices.byteLength<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*36);
+ const reconstructed=new Float32Array(original.length);
+ for(const [position,index] of indices.entries())reconstructed.set(vertices.subarray(index*9,index*9+9),position*9);
+ assert.deepEqual(reconstructed,original);
+ const saved=stage.serialize();
+ assert.throws(()=>stage.placeMany(rows.slice(56)),/GPU budget/);
+ assert.equal(stage.serialize(),saved);
+ const reopened=createPack3RuntimeStage(world(92),{allowIndexed:true});
+ assert.equal(reopened.restore(saved),56);
+ assert.deepEqual(reopened.chunkMesh(0,0,1),original);
+ assert.equal(reopened.remove(roof[0].at),true);
+ assert.ok(reopened.chunkMesh(0,0,1).length<original.length);
 });
 test('bulk plan rejects any edited legacy or biome world cell without partly registering its other shapes',()=>{
  const w=world(147),rt=createPack3RuntimeStage(w,{worldId:'seed-147'});

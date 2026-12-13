@@ -26,7 +26,7 @@ export function validateHearthRoofBudget(overlay, plan, at) {
     const { orientation } = resolveHearthCell(cell);
     roofs.push({ at: at(cell.at), asset: cell.asset, orientation: (orientation + plan.turns) % 4 });
   }
-  validatePack3ChunkVertexBudget(roofs);
+  validatePack3ChunkVertexBudget(roofs, { allowIndexed: true });
 }
 
 export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true } = {}) {

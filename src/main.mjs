@@ -98,7 +98,8 @@ import {adoptOrdinaryCreatureRoster,readOrdinaryCreatureRoster} from './age-of-i
 import {createLiveMobRenderer} from './mobs/live-render.mjs';
 import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
-import {GpuUploadRetry,uploadChunkBuffer} from './gpu-recovery.mjs';
+import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer} from './gpu-recovery.mjs';
+import {indexTerrainTriangles} from './indexed-terrain-geometry.mjs';
 import {buildGpuPipeline} from './gpu-pipeline.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
@@ -3965,8 +3966,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         for(const section of new Set([y-1,y,y+1].map(runtimeSectionForY))){
           const key=runtimeMeshKey(cx,cz,section);
           if(chunks.has(key))continue;
-          const vertices=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section);
-          const staged=uploadPack2Chunk(vertices,water,section);
+          const mesh=meshPlayableChunk(cx,cz,section),water=meshPlayableWater(cx,cz,section);
+          const staged=uploadPack2Chunk(mesh,water,section);
           chunks.set(key,{x:cx,z:cz,section,...staged});
           pending.delete(key);
         }
@@ -4729,18 +4730,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(!chunk)return;
     if(chunk.buffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.buffer));else gl.deleteBuffer(chunk.buffer);}
     if(chunk.waterBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.waterBuffer));else gl.deleteBuffer(chunk.waterBuffer);}
+    if(chunk.indexBuffer){if(traceMeasure)traceMeasure('glDeleteRetiredBuffer',()=>gl.deleteBuffer(chunk.indexBuffer));else gl.deleteBuffer(chunk.indexBuffer);}
   }
   // Both buffers stage before publishing; on failure neither can leak.
-  function uploadPack2Chunk(vertices,water,section=0){
-    let buffer=null,waterBuffer=null;
+  function uploadPack2Chunk({vertices,indices},water,section=0){
+    let buffer=null,waterBuffer=null,indexBuffer=null;
     try{
       if(section<=0||vertices.length)buffer=uploadChunkBuffer(gl,vertices,traceMeasure);
       if(water.length)waterBuffer=uploadChunkBuffer(gl,water,traceMeasure);
-      if(section>0)rendererFlightCapture?.uploadUpper(vertices.byteLength+water.byteLength);
-      return {buffer,count:vertices.length/9,waterBuffer,waterCount:water.length/9,visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
+      if(indices?.length)indexBuffer=uploadChunkIndexBuffer(gl,indices,traceMeasure);
+      if(section>0)rendererFlightCapture?.uploadUpper(vertices.byteLength+water.byteLength+(indices?.byteLength??0));
+      return {buffer,count:vertices.length/9,indexBuffer,indexCount:indices?.length??0,waterBuffer,waterCount:water.length/9,
+        visualBounds:section>0||world.base?.upperSourceProfile?veilreachUploadedBounds(vertices):null,waterVisualBounds:world.base?.upperSourceProfile?veilreachUploadedBounds(water):null};
     }catch(error){
       if(buffer)gl.deleteBuffer(buffer);
       if(waterBuffer)gl.deleteBuffer(waterBuffer);
+      if(indexBuffer)gl.deleteBuffer(indexBuffer);
       throw error;
     }
   }
@@ -4765,20 +4770,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function finishPlayableMesh(original,cx,cz,section,upperPack5Override){
     const key=runtimeMeshKey(cx,cz,section);
+    const fittings=manual14AtChunk(cx,cz,section).opaque;
+    const upper=section>0?(upperPack5Override??world.pack5Layer?.upperMesh?.(key)):null;
+    if(pack3.runtime.chunkNeedsIndex(cx,cz,section)){
+      const roof=pack3.runtime.chunkMesh(cx,cz,section,{maxVertices:24000});
+      const parts=[original,roof,fittings];
+      if(upper)parts.push(upper);
+      const rawBytes=parts.reduce((total,part)=>total+part.byteLength,0);
+      if(section>0&&2*rawBytes+rawBytes/18>UPPER_STAGE_BYTES)throw Error('Indexed upper terrain exceeds the staging budget');
+      return indexTerrainTriangles(parts);
+    }
     const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
-    const combined=combineVertices(pack3Mesh,manual14AtChunk(cx,cz,section).opaque);
-    return section>0?combineVertices(combined,upperPack5Override??world.pack5Layer?.upperMesh?.(key)??new Float32Array()):combined;
+    const combined=combineVertices(pack3Mesh,fittings);
+    return {vertices:upper?combineVertices(combined,upper):combined};
   }
   function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
-    if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return new Float32Array();
+    if(section>0&&!upperOccupancy(world,key)&&!upperPack5Override?.length)return {vertices:new Float32Array()};
     const original=section>=0?meshChunk(world,cx,cz,section,readBlock):
       meshDepthSection(world,cx,cz,section,readBlock,world.base?.aetherwildsGatewayMaterial);
     return finishPlayableMesh(original,cx,cz,section,upperPack5Override);
   }
   function* prepareNearbyIslandMesh(cx,cz,section){
     const original=yield*prepareChunkMesh(world,cx,cz,section);
-    return {vertices:finishPlayableMesh(original,cx,cz,section),water:meshPlayableWater(cx,cz,section)};
+    return {...finishPlayableMesh(original,cx,cz,section),water:meshPlayableWater(cx,cz,section)};
   }
   function meshPlayableWater(cx,cz,section){
     return combineVertices(pack2WaterSectionVertices(world,cx,cz,section),
@@ -4800,7 +4815,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     try{
       for(const item of batch){
         if(gl.isContextLost())throw Error('Graphics context lost during edit mesh staging');
-        ready.push({...item,...uploadPack2Chunk(item.vertices,item.water,item.section)});
+        ready.push({...item,...uploadPack2Chunk(item,item.water,item.section)});
       }
       if(gl.isContextLost()||world!==owner||
          batch.some((item,i)=>chunks.get(item.key)!==originals[i]))
@@ -4810,7 +4825,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       throw error;
     }
     for(const item of ready)chunks.set(item.key,{x:item.cx,z:item.cz,section:item.section,
-      buffer:item.buffer,count:item.count,waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
+      buffer:item.buffer,count:item.count,indexBuffer:item.indexBuffer,indexCount:item.indexCount,
+      waterBuffer:item.waterBuffer,waterCount:item.waterCount,visualBounds:item.visualBounds,waterVisualBounds:item.waterVisualBounds});
     // All replacements are visible before any old handle is retired.
     if(!gl.isContextLost())for(const old of originals)deleteChunkBuffers(old);
     return ready;
@@ -4834,11 +4850,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const key=runtimeMeshKey(cx,cz,section);
         if(seen.has(key)||section<=0&&!chunks.has(key))continue;
         seen.add(key);
-        const vertices=traceMeasure?
+        const mesh=traceMeasure?
           traceMeasure('cpuOpaqueMesh',()=>meshPlayableChunk(cx,cz,section,null,readBlock)):
           meshPlayableChunk(cx,cz,section,null,readBlock);
         const water=traceMeasure?traceMeasure('cpuWaterMesh',()=>meshPlayableWater(cx,cz,section)):meshPlayableWater(cx,cz,section);
-        staged.add({key,cx,cz,section,vertices,water});
+        staged.add({key,cx,cz,section,...mesh,water});
       }
     const ready=publishEditedChunkBatch(staged.finish());
     nearbyIslandTerrain.invalidate(seen);
@@ -4852,9 +4868,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
     for(const key of affected){
       const [cx,cz,s]=key.slice(4).split(',').map(Number),section=s+1;
-      const vertices=meshPlayableChunk(cx,cz,section,next.get(key)??new Float32Array());
+      const mesh=meshPlayableChunk(cx,cz,section,next.get(key)??new Float32Array());
       const water=meshPlayableWater(cx,cz,section);
-      staged.add({key,cx,cz,section,vertices,water});
+      staged.add({key,cx,cz,section,...mesh,water});
     }
     publishEditedChunkBatch(staged.finish());
     nearbyIslandTerrain.invalidate(affected);
@@ -4865,11 +4881,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(section===null)throw Error('Physical Pack 3 block is outside loaded depth');
     const cx=chunkCoord(x),cz=chunkCoord(z),key=runtimeMeshKey(cx,cz,section);
     if(!chunks.has(key)&&section<=0)return;
-    const vertices=meshPlayableChunk(cx,cz,section);
+    const mesh=meshPlayableChunk(cx,cz,section);
     const water=meshPlayableWater(cx,cz,section);
-    if(section>0)validateUpperSectionGeometry(vertices,water);
+    if(section>0)validateUpperSectionGeometry(mesh.vertices,water,mesh.indices);
     if(!chunks.has(key)){nearbyIslandTerrain.invalidate([key]);return;}
-    publishEditedChunkBatch([{key,cx,cz,section,vertices,water}]);
+    publishEditedChunkBatch([{key,cx,cz,section,...mesh,water}]);
     nearbyIslandTerrain.invalidate([key]);
     editMeshBatches++;
     lastEditMeshKeys=[key];
@@ -4891,7 +4907,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const staged=createUpperBatchBuilder(key=>chunks.has(key));
     for(const item of unique.values())staged.add({...item,
-      vertices:meshPlayableChunk(item.cx,item.cz,item.section),
+      ...meshPlayableChunk(item.cx,item.cz,item.section),
       water:meshPlayableWater(item.cx,item.cz,item.section)});
     const ready=publishEditedChunkBatch(staged.finish());
     nearbyIslandTerrain.invalidate(unique.keys());
@@ -5482,10 +5498,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const water=meshPlayableWater(x,z,section);
         // Swap physical owners only after their replacement has uploaded.
         const retiring=bufferedSky?planVeilreachRetirement(chunks,wanted,player,
-          {section,bytes:data.byteLength+water.byteLength}):[];
+          {section,bytes:data.vertices.byteLength+water.byteLength+(data.indices?.byteLength??0)}):[];
         const finalResidents=retiring.length?new Map(chunks):chunks;
         for(const key of retiring)finalResidents.delete(key);
-        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,vertices:data,water}]);
+        const admission=admitUpperGpuBatch(finalResidents,[{key:k,section,...data,water}]);
         const buffers=uploadPack2Chunk(data,water,section);
         if(gl.isContextLost())throw Error('Context lost before chunk publication');
         if(bufferedSky){
@@ -5912,6 +5928,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.upperGpuBytes=String(upperStats.bytes);
       canvas.dataset.upperGpuOwners=String(upperStats.owners);
       canvas.dataset.pack3PhysicalCount=String(pack3.runtime.size());
+      if(loopback)canvas.dataset.pack3IndexedSections=String([...chunks.values()].filter(chunk=>chunk.indexBuffer).length);
       canvas.dataset.pack3SelectedId=String(isPack3BlockId(selected)?selected:0);
       canvas.dataset.manual14PhysicalCount=String(manual14.layer.size());
       canvas.dataset.manual14SelectedId=String(manual14Ids.has(selected)?selected:0);
@@ -5933,13 +5950,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const terrainAttributes={atPos,atColor,atUv,atMat};
       const nearbyIslandStats=nearbyIslandTerrain.stats();
       const visibleIslandExtras=[];
-      const drawTerrainBuffer=(buffer,count)=>{
+      const drawTerrainBuffer=(buffer,count,indexBuffer,indexCount)=>{
         gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
         gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,36,0);
         gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,36,12);
         gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,36,24);
         gl.vertexAttribPointer(atMat,1,gl.FLOAT,false,36,32);
-        gl.drawArrays(gl.TRIANGLES,0,count);
+        if(indexBuffer){
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+          gl.drawElements(gl.TRIANGLES,indexCount,gl.UNSIGNED_SHORT,0);
+          gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+        }else gl.drawArrays(gl.TRIANGLES,0,count);
       };
       for(const [key,c] of chunks){
         if(!c.buffer||!c.count)continue;
@@ -5948,7 +5969,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           else{groundCulled++;groundCulledVertices+=c.count;}
           continue;
         }
-        drawTerrainBuffer(c.buffer,c.count);
+        drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount);
         if(c.section>0){upperDrawnVertices+=c.count;visibleIslandOwners?.push(key);}
       }
       for(const [key,c] of nearbyIslandTerrain.entries){

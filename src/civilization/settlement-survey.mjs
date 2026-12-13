@@ -165,7 +165,7 @@ function openSettlementHostYield() {
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
-  onPlotSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
+  onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false }, checkLayout = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -329,7 +329,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     } else if (offer.placedHousing && offer.placedHousing(selected) < offer.minimumResidents) {
       failure = { state: 'incomplete-settlement-housing', beds: offer.placedHousing(selected), minimumResidents: offer.minimumResidents };
     } else {
-      const links = yield* connectSettlementPlots(world, site, plots, reservedRoad, isCurrent, bearingColumnAt);
+      const links = yield* connectSettlementPlots(world, site, plots, reservedRoad, isCurrent, bearingColumnAt, onRoadSurvey);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
       if (!links) {
         failure = { state: 'disconnected-settlement', plotsFound: plots.length };
@@ -379,10 +379,11 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   }
 }
 
-function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearingColumnAt) {
+function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearingColumnAt, onRoadSurvey) {
   // Reserve every chosen plot before routing so an early path cannot claim
   // the footprint of a building later in the catalog order.
   const endpoints = plots.map(({ candidate }) => candidate.approaches[0].at(-1));
+  const checks = onRoadSurvey ? [] : null;
   const pairs = [];
   for (const [i, [x, , z]] of endpoints.entries()) {
     for (let j = i + 1; j < endpoints.length; j++) {
@@ -410,6 +411,8 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
         found = yield* scanVillageConnection(world, site, start, end, reserved, { bearingColumnAt, isCurrent, detourMargin });
         if (!isCurrent()) return null;
       }
+      checks?.push({ pair: [i, j], detourMargin, length: found?.route.length ?? 0,
+        forward: found?.forward, reverse: found?.reverse });
       if (!found?.forward.ok || !found.reverse.ok) continue;
       let { route } = found;
       if (site.classification !== 'city' &&
@@ -433,7 +436,11 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
       joined = true;
       break;
     }
-    if (!joined) return null;
+    if (!joined) break;
   }
-  return links;
+  const complete = connected.size === endpoints.length;
+  if (onRoadSurvey) onRoadSurvey({ complete, endpoints, connected: [...connected], checks,
+    plots: plots.map(({ candidate: { plan, approaches }, entry }) => ({ canonicalId: entry.canonicalId, origin: plan.origin,
+      turns: plan.turns, bounds: plan.bounds, approaches })) });
+  return complete ? links : null;
 }

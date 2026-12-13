@@ -9,24 +9,49 @@ import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five
 const facings = ['north', 'east', 'south', 'west'];
 const solidWall = new Set(['live:wood', 'live:stone', 'pack1:006', 'pack2:013']);
 
-function authoredLampMount(cell, occupied, entrance) {
+function authoredLampMount(cell, occupied, blueprint, entrance) {
   if (cell.asset !== 'pack4:064' || cell.role !== 'furnishing' || cell.supportAt) return null;
-  const mount = orientation => {
+  const mount = (at, orientation) => {
     const [offset] = resolveManualFivePackAsset(cell.asset, { orientation }).supportOffsets;
     if (!offset) return false;
-    const backing = occupied.get(cell.at.map((value, axis) => value + offset[axis]).join(','));
+    const backing = occupied.get(at.map((value, axis) => value + offset[axis]).join(','));
     return backing && ['wall', 'partition', 'support'].includes(backing.role) && solidWall.has(backing.asset) ? backing : null;
   };
-  if (mount(cell.orientation === 'none' ? 'north' : cell.orientation)) return null;
+  const originalFacing = cell.orientation === 'none' ? 'north' : cell.orientation;
+  if (mount(cell.at, originalFacing)) return null;
   const supported = facings.flatMap(facing => {
-    const wall = mount(facing);
+    const wall = mount(cell.at, facing);
     return wall ? [{ facing, wall }] : [];
   });
   // The original reviewed legacy placement uses the entrance wall when a
   // corner furnishing has two structural backing faces.
   const entranceWall = supported.find(({ wall }) => wall.at[2] === entrance?.at[2]);
   const selected = supported.length === 1 ? supported[0] : entranceWall;
-  return selected ? { orientation: selected.facing } : null;
+  if (selected) return { orientation: selected.facing };
+  if (supported.length) return null;
+
+  // Some original room lamps specify a freestanding coordinate for a wall fixture.
+  // Keep the same fixture and room, and keep the original height when the walk lane allows it.
+  const room = blueprint.rooms.find(room => room.id === cell.room);
+  if (!room) return null;
+  const doors = new Set(blueprint.portals.map(portal => portal.at.join(',')));
+  const stances = new Set(blueprint.walkable.map(at => at.join(',')));
+  const distance = at => Math.abs(at[0] - cell.at[0]) + Math.abs(at[2] - cell.at[2]);
+  const orientations = [originalFacing, ...facings.filter(facing => facing !== originalFacing)];
+  const candidates = [];
+  for (let y = cell.at[1]; y < Math.min(room.max[1], cell.at[1] + 3); y++) {
+    for (let x = room.min[0]; x < room.max[0]; x++) {
+      for (let z = room.min[2]; z < room.max[2]; z++) {
+        const at = [x, y, z], key = at.join(',');
+        if (occupied.has(key) || doors.has(key) || doors.has([x, y - 1, z].join(',')) ||
+            stances.has(key) || stances.has([x, y - 1, z].join(','))) continue;
+        const orientation = orientations.find(facing => mount(at, facing));
+        if (orientation) candidates.push({ at, orientation });
+      }
+    }
+  }
+  candidates.sort((a, b) => a.at[1] - b.at[1] || distance(a.at) - distance(b.at) || a.at[0] - b.at[0] || a.at[2] - b.at[2]);
+  return candidates[0] ?? null;
 }
 
 export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, mount }) {
@@ -66,9 +91,13 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
       overrides.push([index, patch]);
       return { ...cell, ...patch };
     }
-    const lamp = authoredLampMount(cell, occupied, entrance);
+    const lamp = authoredLampMount(cell, occupied, blueprint, entrance);
     if (lamp) {
       overrides.push([index, lamp]);
+      if (lamp.at) {
+        occupied.delete(cell.at.join(','));
+        occupied.set(lamp.at.join(','), { ...cell, ...lamp });
+      }
       return { ...cell, ...lamp };
     }
     if (!cell.asset.startsWith('pack5:') || cell.variant) return cell;

@@ -1,4 +1,5 @@
-import { meshPack3PhysicalAsset, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { meshPack3PhysicalAsset, pack3AssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+  PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { CHUNK_SIZE } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 
@@ -35,6 +36,18 @@ export function chooseNorthRoofOrigin(placements, preferred) {
       const origin = [x, y, z], peak = sectionPeak(roof, origin, limit);
       if (peak <= limit) return { roofCells: roof.length, count, origin, peak };
     }
+  }
+  const indexed = placements.filter(cell => cell.asset.startsWith('pack3:')).map(({ at, asset, orientation }) => ({
+    at, ...pack3AssetBudget(asset, orientation === 'none' ? 'north' : orientation),
+  }));
+  const vertexFits = measureNorthRoofCost(indexed.map(({ at, vertices }) => ({ at, vertices })), limit);
+  const byteLimit = limit * 9 * Float32Array.BYTES_PER_ELEMENT;
+  const byteFits = measureNorthRoofCost(indexed.map(({ at, bytes }) => ({ at, vertices: bytes })), byteLimit);
+  const bytesAt = new Map(byteFits.viable.map(({ x, y, z, peak }) => [`${x},${y},${z}`, peak]));
+  const first = vertexFits.viable.find(({ x, y, z }) => bytesAt.has(`${x},${y},${z}`));
+  if (first) {
+    const origin = [first.x, first.y, first.z];
+    return { roofCells: roof.length, count, origin, peak: first.peak, indexedBytes: bytesAt.get(origin.join(',')) };
   }
   return { roofCells: roof.length, count, failure: 'Pack 3 section limit across bounded roof alignments' };
 }

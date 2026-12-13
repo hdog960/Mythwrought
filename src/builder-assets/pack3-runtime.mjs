@@ -10,12 +10,14 @@ import {veilreachPlant} from '../veilreach/flora.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
+import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
 import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY,UpperIndexedMap} from '../world-height.mjs';
 
 export const PACK3_RUNTIME_FORMAT='mythwrought.pack3-construction-overlay.v1';
 export const PACK3_RUNTIME_LIMIT=4096;
 // Equal to the Pack 3 live chunk GPU vertex budget; checked before any write.
 export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=12000;
+const chunkByteLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*9*Float32Array.BYTES_PER_ELEMENT;
 export class Pack3ChunkBudgetExceeded extends RangeError {
   constructor(sectionKey){
     super('Pack 3 physical chunk GPU budget exceeded');
@@ -27,6 +29,7 @@ const KEY=/^-?(0|[1-9]\d*),-?(0|[1-9]\d*),-?(0|[1-9]\d*)$/;
 const LIGHTS=[[.73,.77],[.48,1],[.67,.85]];
 const colorCache=new Map();
 const meshCache=new Map();
+const indexedAssetCost=new WeakMap();
 const coord=at=>{
   if(!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger))
     throw new TypeError('Pack 3 cell coordinates must be safe integers');
@@ -120,31 +123,42 @@ const compare=(a,b)=>a.at[0]-b.at[0]||a.at[1]-b.at[1]||a.at[2]-b.at[2];
 const bucketKey=at=>Math.floor(at[0]/CHUNK_SIZE)+','+
   Math.floor(at[2]/CHUNK_SIZE)+','+sectionForY(at[1]);
 
-function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined){
-  const added=new Map();
+export function pack3AssetBudget(asset,yaw){
+  const mesh=meshPack3PhysicalAsset(asset,yaw);
+  if(!indexedAssetCost.has(mesh)){
+    const {vertices,indices}=indexTerrainTriangles([mesh.vertices]);
+    indexedAssetCost.set(mesh,Object.freeze({raw:mesh.vertexCount,vertices:vertices.length/9,bytes:vertices.byteLength+indices.byteLength}));
+  }
+  return indexedAssetCost.get(mesh);
+}
+
+function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
+  const sums=new Map();
+  function add(sums,bucket,entry){
+    if(allowIndexed){
+      const cost=pack3AssetBudget(entry.asset,entry.yaw);
+      sums.raw+=cost.raw;sums.vertices+=cost.vertices;sums.bytes+=cost.bytes;
+    }else sums.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
+    if(sums.raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&
+        (!allowIndexed||sums.vertices>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||sums.bytes>chunkByteLimit))
+      throw new Pack3ChunkBudgetExceeded(bucket);
+  }
   for(const entry of entries){
     const bucket=bucketKey(entry.at);
-    const count=(added.get(bucket)??0)+meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
-    if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
-      throw new Pack3ChunkBudgetExceeded(bucket);
-    added.set(bucket,count);
+    if(!sums.has(bucket))sums.set(bucket,{raw:0,vertices:0,bytes:0});
+    add(sums.get(bucket),bucket,entry);
   }
-  for(const [bucket,additional] of added){
-    let count=additional;
-    for(const entry of existingInBucket(bucket)?.values()??[]){
-      count+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
-      if(count>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)
-        throw new Pack3ChunkBudgetExceeded(bucket);
-    }
+  for(const [bucket,sum] of sums){
+    for(const entry of existingInBucket(bucket)?.values()??[])add(sum,bucket,entry);
   }
 }
 
 // Intrinsic GPU cost for a proposed group, independently of existing edits
 // and collision. The writer checks occupied buckets again at placement time.
-export function validatePack3ChunkVertexBudget(records){
+export function validatePack3ChunkVertexBudget(records,{allowIndexed=false}={}){
   if(!Array.isArray(records)||records.length>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction placements');
-  requirePack3ChunkBudget(records.map(({at,asset,orientation})=>({at:coord(at),asset,yaw:orientation})));
+  requirePack3ChunkBudget(records.map(({at,asset,orientation})=>({at:coord(at),asset,yaw:orientation})),undefined,allowIndexed);
 }
 
 function validWorld(world){
@@ -159,7 +173,7 @@ function worldIdentity(worldId){
 // Stage for eventual integration: fully shaped read/target/fit/mesh and
 // separate bounded orientation persistence. Does NOT mutate the live game
 // or claim to replace VoxelWorld.set / schema-1 saves.
-export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCells=PACK3_RUNTIME_LIMIT}={}){
+export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCells=PACK3_RUNTIME_LIMIT,allowIndexed=false}={}){
   validWorld(world);worldIdentity(worldId);
   if(!Number.isSafeInteger(maxCells)||maxCells<1||maxCells>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction overlay budget');
@@ -211,7 +225,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     // overlay changes, rather than leaving an unrenderable, saved settlement.
     // Count only touched (chunk, vertical section) buckets and include any
     // already committed physical blocks in each bucket.
-    requirePack3ChunkBudget(planned.values(),bucket=>byChunk.get(bucket));
+    requirePack3ChunkBudget(planned.values(),bucket=>byChunk.get(bucket),allowIndexed);
     if(playerBody){
       const proposed=(x,y,z)=>{
         const k=[x,y,z].join(','),e=planned.get(k);
@@ -309,6 +323,15 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     }
     return out;
   }
+  function chunkNeedsIndex(cx,cz,section=0){
+    if(!allowIndexed)return false;
+    let raw=0;
+    for(const entry of byChunk.get(`${cx},${cz},${section}`)?.values()??[]){
+      raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
+      if(raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)return true;
+    }
+    return false;
+  }
   function serialize(){
     const doc={format:PACK3_RUNTIME_FORMAT,seed:world.seed,worldId,
       entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw}))};
@@ -328,7 +351,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   return Object.freeze({
     format:PACK3_RUNTIME_FORMAT,liveGameRegistered:false,
-    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,
+    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,
     serialize,restore,size:()=>overlays.size,
     upperOccupied:key=>overlays.upperOccupied(key),get upperRevision(){return overlays.upperRevision;}
   });

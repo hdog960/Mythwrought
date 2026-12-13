@@ -43,7 +43,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||
       typeof storage.removeItem!=='function')
     throw new TypeError('Invalid Pack 3 live bridge inputs');
-  const runtime=createPack3RuntimeStage(world,{worldId,maxCells:PACK3_RUNTIME_LIMIT});
+  const runtime=createPack3RuntimeStage(world,{worldId,maxCells:PACK3_RUNTIME_LIMIT,allowIndexed:true});
   const key=pack3OverlayKey(world.seed);
   const backupKey=key+PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX;
   let blocked=null,lastSeenRaw=null;

@@ -1,5 +1,5 @@
 import {physicalBodyRegions,runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY,UPPER_SECTION_COUNT,upperOccupancy} from '../world-height.mjs';
-import {UPPER_GPU_OWNERS,UPPER_RESIDENT_BYTES,upperGpuStats} from '../world-height-budget.mjs';
+import {UPPER_GPU_OWNERS,UPPER_RESIDENT_BYTES,terrainGpuChunkBytes,upperGpuStats} from '../world-height-budget.mjs';
 
 const maxOwners=25;
 const maxLookaheadOwners=6;
@@ -131,7 +131,7 @@ export function planVeilreachRetirement(chunks,wanted,player,incoming,hasVisual=
     const optional=wanted.has(key);
     const safe=!owner.count||hasVisual(key);
     if(optional&&(!protectedKeys||!safe))continue;
-    const upperBytes=owner.section>0?(owner.count+owner.waterCount)*36:0;
+    const upperBytes=owner.section>0?terrainGpuChunkBytes(owner):0;
     outgoing.push({key,upperBytes,rank:safe?Number(optional):2,
       distance:distanceToOwner(player,owner.x,owner.z,owner.section)});
   }

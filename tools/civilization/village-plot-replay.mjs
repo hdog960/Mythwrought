@@ -11,6 +11,7 @@ import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { pack3OverlayKey } from '../../src/builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { housePositions, placeHouse, placeHouses, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
+import { indexTerrainTriangles } from '../../src/indexed-terrain-geometry.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from '../../src/civilization/cohort-placement.mjs';
 import { prepareSurveyedRoadPlacement } from '../../src/civilization/combined-settlement-region.mjs';
 import { classifyVillagePlacementRecovery } from '../../src/civilization/placement-recovery.mjs';
@@ -1044,9 +1045,15 @@ function upperConstruction(loaded, cells) {
   for (const [key, section] of sections) {
     const terrain = meshChunk(loaded, ...section), water = pack2WaterSectionVertices(loaded, ...section);
     const fixtures = meshManual14Chunk(loaded.manual14Layer, ...section);
-    const roof = loaded.pack3Runtime?.chunkMesh(...section, { maxVertices: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
-    const total = terrain.byteLength + water.byteLength + fixtures.opaque.byteLength + fixtures.transparent.byteLength +
-      loaded.pack5Layer.upperMesh(key).byteLength + (roof?.byteLength ?? 0);
+    const needsIndex = loaded.pack3Runtime?.chunkNeedsIndex(...section);
+    const roof = loaded.pack3Runtime?.chunkMesh(...section, { maxVertices: needsIndex ? 24000 : PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
+    const upper = loaded.pack5Layer.upperMesh(key);
+    let opaqueBytes = terrain.byteLength + fixtures.opaque.byteLength + upper.byteLength + (roof?.byteLength ?? 0);
+    if (needsIndex) {
+      const indexed = indexTerrainTriangles([terrain, roof, fixtures.opaque, upper]);
+      opaqueBytes = indexed.vertices.byteLength + indexed.indices.byteLength;
+    }
+    const total = opaqueBytes + water.byteLength + fixtures.transparent.byteLength;
     assert.ok(total <= UPPER_SECTION_BYTES, 'Original upper section limit at ' + key);
     maximumUpperBytes = Math.max(maximumUpperBytes, total);
   }
