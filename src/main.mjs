@@ -1044,8 +1044,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
   let ordinaryStock=[],ordinarySurvey=null,ordinaryCatalog=null,ordinaryProbe=0;
-  let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set();
-  let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null;
+  let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
+  let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null,stockInventoryVenue=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
   const athenaeumLibrarian=civCitizens.find(citizen=>citizen.id.startsWith('citizen:twin-wing-athenaeum:'));
@@ -1257,6 +1257,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     closeStockCommerce();
     stockCityInventory?.dispose();
     stockCityInventory=null;
+    stockInventoryVenue=null;
     stockDesertCity=null;
     stockSettlement=null;
     ordinaryStock=[];
@@ -2575,18 +2576,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockCommercePanel=null;
     if(stockCommerceDialog?.open)stockCommerceDialog.close();
     if(stockCommerceControls)stockCommerceControls.hidden=true;
-    if(stockCityInventory)stockCityInventory(stockTradeVenue()?.commerce?.readInventory());
+    if(stockCityInventory)stockCityInventory(stockInventoryVenue?.commerce?.readInventory());
   }
   async function mountStockCityInventory(city){
     try{
       const {mountPrivateInventory}=await import('./civilization/private-inventory-view.mjs');
-      if(stockTradeVenue()!==city||stockCityInventory)return;
+      if(stockTradeVenue()!==city||stockInventoryVenue===city)return;
       const host=city.commerce;
       if(!host)return;
       const paidUnits=receipt=>JSON.parse(receipt.outcome).units;
       const recovered=city.production?.funded??[];
       if(recovered.length)message('Paid '+recovered.reduce((total,receipt)=>total+paidUnits(receipt),0)+' '+host.currencyLabel+
         ' for earlier crafting.');
+      stockCityInventory?.dispose();
       stockCityInventory=mountPrivateInventory(document.getElementById('advancedMenu'),host.readInventory(),async recipe=>{
         if(stockTradeVenue()!==city)return false;
         try{
@@ -2600,6 +2602,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         }catch{return false;}
       },null,{recipes:host.craftRecipe?[host.craftRecipe]:[],
         purse:{read:()=>city.commerce?.readWallet(),label:host.currencyLabel}});
+      stockInventoryVenue=city;
     }catch{if(stockTradeVenue()===city)message('City inventory unavailable.');}
   }
   if(!developmentHost){
@@ -2627,7 +2630,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           import('./age-of-discovery/commerce-interface.mjs'),city.openCommerce()
         ]);
         if(!host||!(previous?await host.refresh():host.isAvailable())||stockTradeVenue()!==city)return;
-        if(!stockCityInventory)void mountStockCityInventory(city);
+        if(stockInventoryVenue!==city)void mountStockCityInventory(city);
         stockCommercePanel=mountCommercePanel(stockCommerceDialog,{...host,onClose:closeStockCommerce});
         stockCommerceDialog.setAttribute('aria-label','Trade at '+(city.commerceLabel??'Saffroncup'));
         stockCommerceDialog.showModal();
@@ -3281,7 +3284,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       for(const location of ordinaryLocations.values()){
         if(location.discovered||!location.roadCells.has(cell))continue;
         const id=settlementLandmarkId(location.scope.site);
-        if(exploration.observeInstitution({id,label:location.name,point:[x,y+1,z]}))location.discovered=true;
+        if(exploration.observeInstitution({id,label:location.name,point:[x,y+1,z]})){
+          location.discovered=true;
+          if(loopback)canvas.dataset.ordinaryVillageDiscovered=id;
+        }
         break;
       }
     }
@@ -3314,10 +3320,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!current()||changed&&!save())return;
       const scope={seed:active.seed,site:id,generator};
       const matches=identity=>current()&&identity.seed===scope.seed&&identity.site===id&&identity.generator===generator;
+      if(loopback)canvas.dataset.ordinaryVillagePhase='surveying';
       const ready=await generation.prepareExploredSettlement({...rules,...region,getWorld:()=>world,storage:rawStorage,
         indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches});
       if(!current())return;
       if(ready.state!=='ready'){
+        if(loopback)canvas.dataset.ordinaryVillagePhase=ready.state;
         if(!['stale-world','stale-survey','placement-status-unavailable'].includes(ready.state))ordinaryRefusals.add(id);
         return;
       }
@@ -3330,13 +3338,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const pose={...player};
       ordinarySettling=true;
       storageReadOnly=true;
+      if(loopback)canvas.dataset.ordinaryVillagePhase='building';
       keys.clear();cancelAllPointers();
       lease.close();
       try{
         let failure;
         try{
           await generation.commitExploredSettlement(ready,{locks:navigator.locks,verifyWriteAuthority:matches,
-            beforePlacement:()=>storeOrdinarySettlementLocation(localStorage,location)});
+            async beforePlacement(){
+              const {inspectCombinedVillagePlacement}=await import('./civilization/service-placement.mjs');
+              const status=await inspectCombinedVillagePlacement({indexedDB:rawDatabase,identity:scope,isCurrent:matches});
+              return status.ok&&status.state==='empty'&&matches(scope)&&storeOrdinarySettlementLocation(localStorage,location);
+            },
+          });
         }catch(error){failure=error;}
         if(!current())return;
         const nextLease=await openStockCombinedPlayLease(rawStorage,active.seed,current);
@@ -3349,12 +3363,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           return;
         }
         const next=loadWorld(active.seed,nextLease.authoredTerrain);
+        ordinaryLastPlacement=id;
+        if(loopback)canvas.dataset.ordinaryVillagePhase='placed';
         ordinarySettling=false;
         enterPreparedM2World(next,location.name+' nearby');
         if(!collides(world,pose.x,pose.feet,pose.z)&&collides(world,pose.x,pose.feet-.04,pose.z))Object.assign(player,pose);
       }finally{ordinarySettling=false;}
     })().catch(error=>{
       if(storageReadOnly){message('The settlement save is paused. Reload to recover this world.');}
+      if(loopback){
+        canvas.dataset.ordinaryVillagePhase='refused';
+        canvas.dataset.ordinaryVillageFailure=String(error.message??error);
+      }
       console.error('MYTHWROUGHT ORDINARY SETTLEMENT',error);
     }).finally(()=>{if(ordinarySurvey===run)ordinarySurvey=null;});
     ordinarySurvey=run;
@@ -7922,6 +7942,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return {cell:[x,y,z],key,resident:chunks.has(key),nearbyResident:nearbyIslandTerrain.entries.has(key),value:world.get(x,y,z)};
       });},
       nearbyIslandStatus(){return {ready:[...nearbyIslandTerrain.entries.keys()],...nearbyIslandTerrain.stats(),...nearbyIslandTerrain.debug()};},
+      ordinaryVillageAcceptance(){
+        const location=ordinaryLocations.values().next().value;
+        return Object.freeze({site:location?.scope??null,name:location?.name,
+          phase:location?(ordinaryLastPlacement===location.scope.site?'placed':'reopened'):undefined,
+          citizens:ordinaryStock.flatMap(owner=>owner.citizens.map(citizen=>citizen.id)),
+          tradeAvailable:ordinaryStock.some(owner=>owner.isTradeAvailable())});
+      },
+      ordinaryVillageWorkday(occupation){
+        const citizen=ordinaryStock.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));
+        return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
       observedWaterImmersion(){return waterImmersion(world,player);},
@@ -8192,7 +8223,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         return mobSession?.citizenStatus?.(id)??null;
       },
       stockRedwashMerchant(){
-        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'));
+        const citizen=stockSettlement?.citizens.find(({id})=>id.startsWith('citizen:redwash:'))??
+          ordinaryStock.flatMap(owner=>owner.citizens).find(({id})=>id.startsWith('citizen:redwash:'));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
       },
       latticeWildlife(){return mobSession?.nativeFaunaStatus?.()??null;},

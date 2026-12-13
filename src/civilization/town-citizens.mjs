@@ -266,7 +266,9 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
   const cinnabar = readCinnabarWorkday(placementReceipt);
   const market = cinnabar && readCinnabarMarket(cinnabar);
   const [merchant, attendant, worker] = await Promise.all([
-    redwash ? openRedwashCitizen({ ...ports, registryGeneration: 'civ-stock-redwash-merchant' }).catch(() => null) : null,
+    redwash ? openRedwashCitizen({ ...ports, registryGeneration: 'civ-stock-redwash-merchant',
+      ...(scopeToSite ? { servesAtStation: () => Boolean(readPublicCounter()) } : {}),
+    }).catch(() => null) : null,
     court ? openSunshaleAttendant({ ...ports, registryGeneration: 'civ-stock-sunshale-attendant' }).catch(() => null) : null,
     cinnabar ? openCinnabarWorker(ports, { ...cinnabar, registryGeneration: 'civ-stock-cinnabar-worker' }).catch(() => null) : null,
   ]);
@@ -278,10 +280,11 @@ export async function openReviewedTownServices({ indexedDB, storage, getWorld, r
     const pose = readPlayer();
     return pose?.onGround === true && Math.floor(pose.x) === x && Math.floor(pose.z) === z;
   }
-  function readCounter() {
-    if (!merchant || !onTile(redwash.placement.point)) return null;
+  function readPublicCounter() {
+    if (!redwash || !onTile(redwash.placement.point)) return null;
     return openPrivateRedwashCounter({ getWorld, readPlayer, verifyLease: isCurrent, placementReceipt })?.read() ?? null;
   }
+  const readCounter = () => merchant ? readPublicCounter() : null;
   const observe = () => observeTownLandmark(getWorld, readPlayer, isCurrent, landmarks);
   const readStaffedCounter = readCitizen => merchant && isCurrent() ?
     readStaffedRedwashCounter(redwash, placementReceipt.revision, readCounter, readCitizen) : null;

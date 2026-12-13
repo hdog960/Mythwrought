@@ -62,13 +62,18 @@ if (mode === '--fixture-mounts') {
     const original = records.find(row => row.canonicalId === canonicalId);
     mounted.push(verifyMountedMarket(blueprints.get(canonicalId), original, origin));
   }
+  const cairnwalk = records.find(row => row.canonicalId === 'r2:market-square:mountain:large:02');
+  const levy = cairnwalk.fixtures.find(({ authoredUse }) => authoredUse === 'caravan-levy');
+  assert.ok(levy);
+  mounted.push(verifyMountedMarket(blueprints.get(cairnwalk.canonicalId), cairnwalk, [12, 17, 9], levy));
   await writeFile(output, JSON.stringify({ builderHead, builderTree, geometryOnly: true, records, mounted }, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ originals: records.length, fixtures: 83, coldMounts: mounted.length }));
   process.exit(0);
 }
 
-function verifyMountedMarket(blueprint, original, origin) {
-  const { canonicalId, sourceVersion, fixtures } = original;
+function verifyMountedMarket(blueprint, original, origin, isolatedFixture) {
+  const { canonicalId, sourceVersion } = original;
+  const fixtures = isolatedFixture ? [isolatedFixture] : original.fixtures;
   const seed = 179;
   // Isolate the native material and save owners on an in-memory bearing pad.
   const base = () => {
@@ -86,7 +91,25 @@ function verifyMountedMarket(blueprint, original, origin) {
     ({ at: [origin[0] + x, origin[1] + y, origin[2] + z], facing: 'north', road: true }));
   const plan = { canonicalId, sourceVersion, origin, turns: 0, entrances, foundation: [], foundationCells: 0 };
   const market = prepareOriginalMountainMarket(blueprint, plan);
+  let backing;
+  if (isolatedFixture) {
+    const [x, y, z] = isolatedFixture.at, [aisleX, aisleY, aisleZ] = isolatedFixture.aisle;
+    const cells = new Set([[x, y, z], [x, y - 1, z], [aisleX, aisleY - 1, aisleZ]].map(at => at.join(',')));
+    const staticPlacements = market.overlay.staticPlacements.filter(row => cells.has(row.at.join(',')));
+    const support = staticPlacements.find(row => row.at.join(',') === [x, y - 1, z].join(','));
+    assert.equal(support?.asset, 'pack1:005');
+    backing = { asset: support.asset, at: market.at(support.at) };
+    market.overlay = { staticPlacements, doors: [] };
+  }
   placeHouses(world, layers, [{ ...market, plan }]);
+  if (backing) {
+    assert.deepEqual(world.manual14Layer.get(backing.at).shape.collisionBoxes, [[0, 0, 0, 1, 1, 1]]);
+    assert.ok(world.pack5Layer.supportsLegacyCell(backing.at));
+    assert.throws(() => world.manual14Layer.remove(backing.at), /backing block/);
+    const prior = world.manual14Layer.snapshot();
+    assert.throws(() => world.manual14Layer.restore({ ...prior, entries: [] }), /supports an existing furnishing/);
+    assert.deepEqual(world.manual14Layer.snapshot(), prior);
+  }
   for (const fixture of fixtures) {
     const placed = world.pack5Layer.cell(market.at(fixture.at));
     assert.equal(placed?.symbolicId, fixture.asset);
@@ -105,7 +128,8 @@ function verifyMountedMarket(blueprint, original, origin) {
   assert.deepEqual(reopened.pack5Layer.snapshot(), world.pack5Layer.snapshot());
   assert.deepEqual(reopened.manual14Layer.snapshot(), world.manual14Layer.snapshot());
   assert.equal(reopened.pack3Runtime.serialize(), world.pack3Runtime.serialize());
-  return { canonicalId, sourceVersion, origin, fixtures: fixtures.length, aisles, coldExact: true };
+  return { canonicalId, sourceVersion, origin, fixtures: fixtures.length, aisles, coldExact: true,
+    ...(backing ? { scope: 'original levy counter and its authored Pack 1 backing', backing } : {}) };
 }
 
 const roofOrientations = ['north', 'east', 'south', 'west'];

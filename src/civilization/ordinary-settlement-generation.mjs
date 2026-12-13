@@ -37,7 +37,8 @@ export async function commitExploredSettlement(ready, { locks, verifyWriteAuthor
     return { ok: false, state: 'placement-authority' };
   return withReviewedSettlementStartup(identity.seed, async () => {
     if (!ready.survey.isCurrent() || !verifyWriteAuthority(identity)) return { ok: false, state: 'stale-survey' };
-    if (beforePlacement() !== true) return { ok: false, state: 'location-save' };
+    if (await beforePlacement(identity) !== true) return { ok: false, state: 'location-save' };
+    if (!ready.survey.isCurrent() || !verifyWriteAuthority(identity)) return { ok: false, state: 'stale-survey' };
     const placement = await ready.place();
     if (!placement.ok) return placement;
     const paving = await ready.pave(placement.receipt);

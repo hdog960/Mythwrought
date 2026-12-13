@@ -176,7 +176,7 @@ if (includeWorkplaces) {
   assert.equal(native.builderHead, review.builderHead);
   assert.deepEqual([visual.placementSha256, visual.pavedStageSha256], [native.placementSha256, native.pavedStageSha256]);
   assert.equal(installed.barn.inventory.stock['artifice:material:threshed-grain'], 1);
-  assert.equal(installed.barn.account.wallet, 880);
+  assert.equal(installed.barn.account.wallet, installed.merchant ? 840 : 880);
   assert.equal(installed.barn.grain.merchantId, 'r1:farm-barn:desert:medium:001');
   assert.ok(installed.barn.grain.cycle > 0 && installed.barn.grain.cycle <= installed.barn.worker.completedCycles);
   assert.equal(installed.bath.bathMapId, settlementLandmarkId(site.site, 'saffron-court-bathhouse'));

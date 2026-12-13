@@ -138,6 +138,7 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
   if(!bounded(at))throw TypeError('Invalid removal cell');
   const k=key(at),found=placed.get(k);
   if(!found)return false;
+  if(world.pack5Layer?.supportsLegacyCell?.(at))throw Error('Remove the furnishing before its backing block');
   for(const entry of placed.values())if(entry!==found&&entry.supports.some(c=>key(c)===k))
    throw Error('Remove mounted dependent objects before their backing block');
   const next=new UpperIndexedMap(placed),nextSections=new Map(sections);
@@ -176,6 +177,12 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
    const item=decodeRecord(row),k=key(item.at);
    if(rebuilt.has(k))throw Error('Duplicate saved physical cell');
    rebuilt.set(k,item);
+  }
+  for(const [k,previous] of placed){
+   const next=rebuilt.get(k);
+   if((!next||JSON.stringify(next.shape.collisionBoxes)!==JSON.stringify(previous.shape.collisionBoxes))&&
+      world.pack5Layer?.supportsLegacyCell?.(previous.at))
+    throw Error('The saved block supports an existing furnishing');
   }
   verifyEntries(rebuilt);
   validateManual14ChunkBudgets([...rebuilt.values()],{allowCompactPack1});

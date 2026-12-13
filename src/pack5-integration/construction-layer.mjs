@@ -24,6 +24,14 @@ const overlap=(a,b)=>a[0]<b[3]&&a[3]>b[0]&&a[1]<b[4]&&a[4]>b[1]&&a[2]<b[5]&&a[5]
 const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
 const pack2PlankId=59;
 const fullCell=[0,0,0,1,1,1];
+const fullCollision=boxes=>boxes.some(box=>box.length===fullCell.length&&box.every((value,index)=>value===fullCell[index]));
+
+function attachmentCells(descriptor,anchor,rotation,parts){
+  if(descriptor.attachment==='floor')return parts.map(part=>[part.cell[0],part.cell[1]-1,part.cell[2]]);
+  if(descriptor.attachment==='ceiling')return [offset(anchor,[0,1,0])];
+  if(descriptor.attachment==='wall')return [offset(anchor,rotateCellOffset([0,0,-1],rotation))];
+  return [];
+}
 // Exact ray/AABB math matches the canonical Pack 5 fixture; only discovery
 // changes, from scanning ALL furnishings to probing nearby occupied cells.
 function hitBox(origin,unit,box){
@@ -58,15 +66,17 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     if(affected.size)upperRebuild(next,affected);
     upperIndex=next;if(affected.size)upperRevision++;
   }
-  // Use the placed Pack 2 plank only when its authored collision fills the support cell.
+  // Both registered structural materials must fill the actual support cell.
   const supportSolid=cell=>{
     if(!withinHost(cell))return false;
+    const masonry=world.manual14Layer?.get?.(cell);
+    if(masonry?.sourcePack===1&&fullCollision(masonry.shape.collisionBoxes))return true;
     const id=world.get(...cell);
     if(!Number.isSafeInteger(id)||id<=BLOCK.AIR)return false;
     if(id<=BLOCK.DEEPSTONE)return true;
     if(id===pack2PlankId){
       const state=world.getPack2State?.(...cell);
-      if(state?.id===id&&pack2ShapeOf(id,state).boxes.some(box=>box.every((value,index)=>value===fullCell[index])))return true;
+      if(state?.id===id&&fullCollision(pack2ShapeOf(id,state).boxes))return true;
     }
     return typeof world.pack5StructuralSupport==='function'&&
       world.pack5StructuralSupport([...cell],id)===true;
@@ -77,12 +87,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     Number.isSafeInteger(world.get(...cell))&&
     world.get(...cell)>BLOCK.AIR&&world.get(...cell)<=BLOCK.DEEPSTONE;
   const supportsFor=(into,descriptor,anchor,rotation,parts)=>{
-    const need=[];
-    if(descriptor.attachment==='floor')
-      for(const p of parts)need.push([p.cell[0],p.cell[1]-1,p.cell[2]]);
-    if(descriptor.attachment==='ceiling')need.push(offset(anchor,[0,1,0]));
-    if(descriptor.attachment==='wall')
-      need.push(offset(anchor,rotateCellOffset([0,0,-1],rotation)));
+    const need=attachmentCells(descriptor,anchor,rotation,parts);
     if(need.some(cell=>world.ownsForgottenDepthsConstructionCell?.(...cell)))return false;
     for(const cell of need)into.setSupport(cell,supportSolid(cell));
     return need.every(supportSolid);
@@ -117,6 +122,14 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     get seed(){return seed;},
     count(){return fixture.count();},
     list(){return readRows();},
+    supportsLegacyCell(cell){
+      if(!validCell(cell))throw Error('Invalid Pack 5 backing query');
+      return readRows().some(row=>{
+        const {descriptor}=resolvePack5BuilderAsset(row.symbolicId,row.variant);
+        const parts=orientedParts(descriptor,row.rotation).map(part=>({cell:offset(row.anchor,part.cell)}));
+        return attachmentCells(descriptor,row.anchor,row.rotation,parts).some(required=>required.every((n,axis)=>n===cell[axis]));
+      });
+    },
     cell(cell){return fixture.cell(cell);},
     place(id,anchor,rotation=0,variant=null,{playerBox=null}={}){
       if(fixture.count()>=PACK5_BUILDER_MAX_INSTANCES)

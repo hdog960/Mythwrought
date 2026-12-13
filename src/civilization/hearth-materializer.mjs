@@ -34,15 +34,19 @@ export function placeHouse(world, layers, overlay, plan, at, approachFill, { wri
 }
 
 export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
-  const manualRows = [], roofRows = [];
+  const manualRows = [], roofRows = [], furnishingRows = [];
   for (const { overlay, plan, at, approachFill = [] } of plots)
-    placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualRows, roofRows);
+    placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows);
   if (roofRows.length) {
     requirePlacement(pack3, 'House requires its Pack 3 construction owner');
     requireFittedConstruction(pack3.placeMany(roofRows));
   }
   if (manualRows.length) {
     requireFittedConstruction(manual14.placeMany(manualRows));
+  }
+  for (const { asset, position, orientation, variant } of furnishingRows) {
+    const result = pack5.layer.place(asset, position, orientation, variant);
+    requirePlacement(result.ok, result.reason);
   }
   for (const { overlay, plan, at } of plots) {
     for (const door of overlay.doors) {
@@ -57,7 +61,7 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
   if (plots.some(({ writePack5 = true }) => writePack5)) pack5.save();
 }
 
-function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualRows, roofRows) {
+function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows) {
   const originalEditCount = world.edits.size;
   for (const { x, z, fromY, toYExclusive } of plan.foundation) {
     for (let y = fromY; y < toYExclusive; y++) {
@@ -96,8 +100,7 @@ function placeHearthShell(world, pack5, overlay, plan, at, approachFill, manualR
       manualRows.push(row);
     } else {
       requirePlacement(shape.sourcePack === 5, 'Unknown house material owner');
-      const result = pack5.layer.place(cell.asset, position, orientation, shape.variant);
-      requirePlacement(result.ok, result.reason);
+      furnishingRows.push({ asset: cell.asset, position, orientation, variant: shape.variant });
     }
   }
 }
