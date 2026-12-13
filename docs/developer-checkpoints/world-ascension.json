@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "26b6e00e21d3652e8fd3ebdeb4a54cb148027817",
+  "head": "c0eadca2fa7a656fc9880b92194e3f92040ae0ea",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,26 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "v898 original Outwash and Eyewall watercourses on shared Liquid",
+  "phase": "v899 original lowest Underworld landing to Forgotten Depths hub",
   "session": "personal-20261211-alpha-uni-lead-01",
   "operator": "personal",
-  "done": "All four original Frontier spillways now mount through one profile map and shared Liquid owner in their scoped worlds. Outwash preserves native west flow across eight fall cells and its receiver. Eyewall preserves native north flow across six and its receiver. Real dams, drainage, immersion, original terrain, transient mesh, cold recovery and reflow passed all four native tests. Installed Chromium walked the original approaches twice for both new courses, checked every flowing cell offline and reported zero GL errors. The original Breakwater view passed its shared-profile regression.",
-  "blocker": "No release or Business account access was exercised. Wider stock camera coverage of distant waterfalls and natural ordinary integrated progression still require evidence. The native Underworld route reaches the original hub, but its installed connection has not been walked yet.",
-  "remaining": "Continue natural integrated Frontier qualification, broad visual access, the exact original UNI/World Ascension and CIV requirements, Aetherwilds resources and final physical iPhone and production gates. Known candidate cow pasture and water stances on v48 seed 27070 require a real timed route and two naturally admitted parents. Ordinary CIV remains 0/150.",
-  "next": "Extend tests/world-ascension-ordinary-adventure-browser.mjs with the pinned 216-position native witness v898-native-lowest-to-dungeon-hub.json. Preserve seed 30248 v48, source graph fd1:3108ee8d7a856891, 4,290 cuts and lowest landing. Start at the exact lowest landing and use continuous stock movement through the original approach, socket and hub, no intermediate position setup. Verify cold recovery of eight original Adventure receipts, landing discovery and dungeon source. Then test the next original shared dependency.",
+  "done": "Native seed 30248 v48 reopens the original 4,290 cave cuts and exact generated dungeon graph. All 216 positions from the lowest landing through the original socket and entrance to the hub pass both native directions with an unchanged world. Installed v898 Survival in an ordinary new seed completed the existing First Descent and staged cave survey, then walked the continuous lowest-to-hub route with 50 graded stances from the staged landing. Both original dungeon room receipts, all eight earlier quest receipts, the landing mark, primary terrain and a historical schema-1 slot recovered exactly offline.",
+  "blocker": "No new gameplay blocker on the qualified seed-30248 lowest-to-hub segment. The tested v48 seed-27070 drink isolated five stock cow navigation stations, with nearest grazing 136.62 blocks away. Further original water search is independent. Production requires separate authorization and physical iPhone evidence. Business account access is unverified.",
+  "remaining": "Complete continuous surface-to-landing and deeper room encounters, other seed coverage, pending original CIV, UNI, Frontier and Aetherwilds work and all physical iPhone and production gates. CIV remains 0/150 and all Builder source and qualification requirements remain open at their recorded scopes.",
+  "next": "Continue the authenticated seed-30231 v55 Brassfan-lumberyard draft through the reviewed extension owner. Reuse tools/civilization/audit-pack1-lumberyard.mjs and the exact v895 stage, original source and road. Verify the original inn and courtyard route in the installed disposable game, all original materials and cobbles, and cold exact receipts. Keep ordinary admission separate.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "node --test tests/veilreach-expansion-cloudwell-spillway.test.mjs, 4 passed including original v85 terrain and known Cloudwell and Breakwater.",
-    "node tools/world-ascension/audit-frontier-spillway-routes.mjs REPORT, 164+35 Outwash and 112+37 Eyewall positions both directions. Exact native rays to every fall cell. Original Underworld proof separately verified 216 positions in both directions.",
-    "Installed stock --frontier-spillway=outwash-twin-bank and --frontier-spillway=eyewall-drain completed physical render and cold checks. Installed --breakwater-wash=27206 --breakwater-view-only passed. First Outwash aim hit the neighboring original cell and the corrected camera sample hit the same specified target. Manifest verified 1247 assets."
+    "node tools/world-ascension/audit-dungeon-landing-route.mjs REPORT, pass with 216 positions in both original native directions.",
+    "Set ALPHA_WA_DUNGEON_ROUTE and ALPHA_WA_ADVENTURE_REPORT and run node tests/world-ascension-ordinary-adventure-browser.mjs. Installed third run passed with Chrome 159 and Playwright 1.58.2; original failures were controller overshoot and the test assuming a wrapped save. Full notes in evidence.",
+    "Independent clean GitHub checkout of aa9734cdbee2192da6fb2c6501846104ec802dfd reproduced the native Outwash and Eyewall route report byte-for-byte and verified all 1247 source cache assets. Node syntax and git diff checks passed."
   ],
   "files": [
-    "src/environment-ground.mjs",
-    "src/manual-biomes/profile-world.mjs",
-    "src/main.mjs",
-    "tools/world-ascension/audit-frontier-spillway-routes.mjs",
-    "tests/veilreach-expansion-cloudwell-spillway.test.mjs",
-    "tests/veilreach-expansion-windcut-browser.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-12/v898-original-frontier-watercourses.json",
-    "docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json"
+    "tools/world-ascension/audit-dungeon-landing-route.mjs",
+    "tests/world-ascension-ordinary-adventure-browser.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-12/v899-underworld-dungeon-continuity.json",
+    "docs/developer-checkpoints/evidence/2026-12-12/v899-generated-hub-stock.png"
   ],
   "recovery": [
-    "Use docs/CROSS_CODEX_CONTINUITY.md for the fetch, ownership protocol, exact commands and dependencies. The route fixture and all installed evidence are durable on the shared remote after verified publication. Business account access was not exercised. Native cow endpoint candidate for later v48 seed 27070 is pasture [244.5,8,1559.5] and oasis [108.5,8,1545.5], 136.72 blocks straight line at fixed speed 1.4. Preserve the 120-second care window and exact source records. No throughput claim."
+    "Read docs/CROSS_CODEX_CONTINUITY.md after fetching the verified canonical branch. v899 is a qualification checkpoint and uses runtime v898 20261212-original-frontier-watercourses-rc1. The original native report and mounted proof are durable Git assets. Work uses the documented Node, Chromium, Playwright and pinned Builder checkout. Business account access remains unverified. No speedup claim from this qualification."
   ]
 }
