@@ -27,7 +27,10 @@ const plainPreview=process.argv.includes('--plain-preview');
 const miningPath=process.env.AETHERWILDS_MINING_COHORT;
 const miningCohort=miningPath?JSON.parse(await readFile(miningPath,'utf8')):null;
 if(miningCohort)assert.ok(plainPreview);
-const withPrismAndMire=plainPreview&&!miningCohort||process.argv.includes('--prism-and-mire');
+const overlandPath=process.env.AETHERWILDS_OVERLAND_COHORT;
+const overlandCohort=overlandPath?JSON.parse(await readFile(overlandPath,'utf8')):null;
+if(overlandCohort)assert.ok(plainPreview&&!miningCohort);
+const withPrismAndMire=plainPreview&&!miningCohort&&!overlandCohort||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
 const withRegionalWildlife=withPrismAndMire||withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
@@ -42,7 +45,7 @@ const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=withPrismAndMire||floraCohort||miningCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
+const generator=withPrismAndMire||floraCohort||miningCohort||overlandCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
   withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR;
@@ -154,7 +157,8 @@ const status=expected=>wait(label=>document.querySelector('#status').textContent
 const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:90000});
 
 const readPose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
-async function followWildlifeTrail(points){
+async function followWildlifeTrail(points,afterStop=()=>{}){
+  await page.evaluate(()=>document.activeElement?.blur());
   for(const [x,feet,z] of points){
     const initial=await readPose();
     const dx=x-initial.x,dz=z-initial.z,range=Math.hypot(dx,dz);
@@ -179,8 +183,88 @@ async function followWildlifeTrail(points){
         const p=window.__mythwroughtTest.m5ObservedPose();
         return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04&&Math.hypot(p.x-x,p.z-z)<.34;
       },[x,feet,z],{timeout:12000,polling:'raf'});
+      await afterStop([x,feet,z]);
     }finally{await page.keyboard.up('w');}
   }
+}
+function overlandStops(path,crossed){
+  const required=new Set(crossed.map(({p})=>p.join(',')));
+  const stops=[];
+  let anchor=0;
+  for(let index=1;index<path.length;index++){
+    const cell=path[index],prior=path[index-1],next=path[index+1];
+    const straight=next&&prior[1]===cell[1]&&cell[1]===next[1]&&
+      [0,2].every(axis=>cell[axis]-prior[axis]===next[axis]-cell[axis]);
+    if(straight&&index-anchor<12&&!required.has(cell.join(','))&&!required.has(next.join(',')))continue;
+    anchor=index;
+    stops.push([cell[0]+.5,cell[1],cell[2]+.5]);
+  }
+  return stops;
+}
+
+async function sampleOverland({ready,entry,arrival}){
+  assert.deepEqual([overlandCohort.seed,overlandCohort.generator,overlandCohort.arrival],[seed,generator,entry]);
+  const cases=overlandCohort.cases.filter(row=>!process.env.AETHERWILDS_OVERLAND_CASE||
+    row.id===process.env.AETHERWILDS_OVERLAND_CASE);
+  assert.ok(cases.length);
+  const results=[];
+  report.overland={actualArrival:arrival,cases:results,groundedDestinationStaging:false};
+  const slot=V8_STORAGE_PREFIX+worldSlotKey(seed);
+  const originalBefore=await page.evaluate(slot=>localStorage.getItem(slot),slot);
+  const source=(...point)=>page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),point);
+  const originalReceipt=JSON.parse(await readReceipt()),itemName=id=>id.replace(/^aw:/,'').split('-')
+    .map(word=>word[0].toUpperCase()+word.slice(1)).join(' ');
+  let saved;
+  for(const {id,path,digest,resource,crossed} of cases){
+    assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
+    const start=await readPose();
+    assert.ok(Math.hypot(start.x-entry.x,start.feet-entry.feet,start.z-entry.z)<.34);
+    const result={id,digest,positions:path.length,start,outward:[],inward:[]};
+    results.push(result);
+    const sample=async rows=>{const pose=await readPose();rows.push(pose);};
+    report.stage='walk from the original rod to '+itemName(resource.material);
+    await followWildlifeTrail(overlandStops(path,crossed),()=>sample(result.outward));
+    await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+      physicalRegionAt(...resource.cell).key);
+    await source(...resource.point);
+    await wait(label=>document.querySelector('#targetInfo').textContent.includes(label),
+      itemName(resource.material)+' · Gather with Mine');
+    assert.deepEqual(JSON.parse(await readReceipt()).receipts, (saved?JSON.parse(saved):originalReceipt).receipts);
+    result.reached=await readPose();
+    result.originalPlantLabel=await page.locator('#targetInfo').textContent();
+    result.crossed=crossed;
+    report.stage='save and cold reopen the original overland destination';
+    await menu();
+    const advanced=page.locator('#advancedMenu');
+    if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
+    await page.locator('#save').tap();
+    await status('Aetherwilds position saved');
+    saved=await readReceipt();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await ready();
+    await status('Restored your Aetherwilds position');
+    assert.equal(await readReceipt(),saved);
+    const position=JSON.parse(JSON.parse(saved).state).aetherwildsPosition.pose;
+    result.cold=await readPose();
+    assert.ok(Math.hypot(result.cold.x-position.x,result.cold.feet-position.feet,result.cold.z-position.z)<.04);
+    result.exactOfflineReadback=true;
+    report.stage='walk back to the paired rod after the cold reopen';
+    await followWildlifeTrail(overlandStops(path.toReversed(),crossed),()=>sample(result.inward));
+    result.returned=await readPose();
+    assert.ok(Math.hypot(result.returned.x-entry.x,result.returned.feet-entry.feet,result.returned.z-entry.z)<.34);
+  }
+  report.stage='return to the original world through the paired rod';
+  await source(entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5);
+  await tap('Return through the rod');
+  await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
+  const returned=JSON.parse(await readReceipt()),before=JSON.parse(saved);
+  assert.deepEqual(returned.receipts.slice(0,before.revision),before.receipts);
+  assert.deepEqual(JSON.parse(returned.state).crossing.player,{dimension:'main',x:96,y:-27,z:153});
+  assert.equal(await page.evaluate(slot=>localStorage.getItem(slot),slot),originalBefore);
+  report.overland.exactMainTerrain=true;
+  report.overland.returnReceipt=returned.receipts.at(-1);
+  report.overland.originDisconnected=await page.evaluate(()=>!navigator.onLine);
+  assert.equal(report.overland.originDisconnected,true);
 }
 async function stageNativePosition([x,feet,z]){
   await page.evaluate(([x,feet,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),feet,Math.floor(z),
@@ -979,6 +1063,10 @@ async function expedition(){
   const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
   assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
   assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
+  if(overlandCohort){
+    await sampleOverland({ready,entry:expected,arrival});
+    return;
+  }
   if(floraCohort){
     await sampleNaturalFlora({ready,entry:expected});
     return;
@@ -1217,8 +1305,8 @@ try{
   await page.getByRole('button',{name:'Inspect pedestal',exact:true}).tap({timeout:90000});
   await wait(()=>window.surveyRelicMessages.includes('Aetherheart already collected'));
   assert.equal(await readReceipt(),saved);
-  if(floraCohort||miningCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
-  if(plainPreview&&!miningCohort){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
+  if(floraCohort||miningCohort||overlandCohort||withDreadmireShadow||withGoldenCounterweight||withPropagation||withFungal||withWind||withWillow||withStone||withWildlife||process.argv.includes('--expedition'))await expedition();
+  if(plainPreview&&!miningCohort&&!overlandCohort){report.stage='reopen existing v48 on the same seed';await verifyExistingSameSeed(origin);}
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.save);
   assert.deepEqual(report.errors,[]);
   report.receipt=record.receipts[0];
