@@ -8,7 +8,8 @@ import { usesSurveyedAetherwildsWildlife, WORLD_ASCENSION_AETHERWILDS_VERDANT_WI
   WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
 import { ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED, SURVEYED_AETHERWILDS_GATEWAY_SEED,
-  OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED, VERDANT_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+  OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED, VERDANT_AETHERWILDS_GATEWAY_SEED,
+  regionalAetherwildsSourceGenerator } from './aetherwilds-gateway.mjs';
 import { nativeModel17 } from '../aetherwilds/native-admission-seventeen.mjs';
 import { batch2Intent } from '../aetherwilds/native-batch-two.mjs';
 import { batch4Intent } from '../aetherwilds/native-batch-four.mjs';
@@ -154,13 +155,14 @@ const surveyedRegionalAnimals = new Map([
 
 let seed19Actors;
 function sourceAnimals(seed, generator) {
+  const sourceGenerator = regionalAetherwildsSourceGenerator(seed, generator);
   if (seed === OUTER_VERDANT_AETHERWILDS_GATEWAY_SEED &&
-      generator === WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR)
+      sourceGenerator === WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR)
     return [outerVerdantMeadow];
   if (seed === ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED &&
-      generator === WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR)
+      sourceGenerator === WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR)
     return [alternateVerdantMeadow];
-  if (seed === VERDANT_AETHERWILDS_GATEWAY_SEED && generator === WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR)
+  if (seed === VERDANT_AETHERWILDS_GATEWAY_SEED && sourceGenerator === WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR)
     return [verdantMeadow];
   if (seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && usesSurveyedAetherwildsWildlife(generator))
     return surveyedRegionalAnimals.get(generator) ?? [surveyedMeadow];

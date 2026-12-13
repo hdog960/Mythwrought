@@ -20,7 +20,7 @@ import { createAetherwildsUndergroundCatalog } from './aetherwilds-underground-c
 import { createAetherwildsWorkplaces } from './aetherwilds-workplaces.mjs';
 import { aetherwildsMiningFamily } from './aetherwilds-local-harvest.mjs';
 import { ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED, GENERATED_AETHERWILDS_GATEWAY_SEED,
-  SURVEYED_AETHERWILDS_GATEWAY_SEED } from './aetherwilds-gateway.mjs';
+  SURVEYED_AETHERWILDS_GATEWAY_SEED, regionalAetherwildsSourceGenerator } from './aetherwilds-gateway.mjs';
 import { aetherwildsFloraRenewal } from './aetherwilds-flora-renewal.mjs';
 import { aetherwildsSeedPlot } from './aetherwilds-seed-propagation.mjs';
 import { isGeneratedReliquaryGenerator, isGeneratedSporeGenerator, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
@@ -226,7 +226,7 @@ export function createAetherwildsArrival(seed, { generator } = {}) {
     },
   });
   const alternateVerdant = seed === ALTERNATE_VERDANT_AETHERWILDS_GATEWAY_SEED &&
-    generator === WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR;
+    regionalAetherwildsSourceGenerator(seed, generator) === WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR;
   const arrival = alternateVerdant ? composedVerdantArrivalAt(composed, 492, -438) : composed.arrival();
   if (!arrival) throw Error('Surveyed Aetherwilds arrival lost its original support');
   const { x, feet, z, rod } = arrival;

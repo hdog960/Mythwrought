@@ -6,7 +6,8 @@ import {gunzipSync} from 'node:zlib';
 import {gatewayReceiptExtension,isGatewayHealthReceipt} from './helpers/aetherwilds-gateway-receipts.mjs';
 import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR}
+import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
+  WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR}
   from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
@@ -31,7 +32,7 @@ const plan=process.env.AETHERWILDS_GATEWAY_PLAN?JSON.parse(await readFile(proces
 const {seed,generator}=plan;
 const verifySurveyedFrontier=process.argv.includes('--verify-surveyed-frontier');
 if(verifySurveyedFrontier){
-  assert.equal(generator,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR);
+  assert.ok([WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR].includes(generator));
   assert.equal(plan.edition,undefined);
 }
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;

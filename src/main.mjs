@@ -18,7 +18,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR,WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
-  WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
   regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
@@ -337,12 +337,10 @@ function newWorldGeneratorFor(seed){
   if(frontier==='lattice-wildlife')return WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
   const outerVerdant=regionalAetherwildsGateway('outer-verdant-gateway');
   if(frontier===null&&outerVerdant.seed===seed)return outerVerdant.generator;
-  const primaryVerdant=regionalAetherwildsGateway('verdant-gateway');
-  if(frontier===null&&primaryVerdant.seed===seed&&!launchOptions.has('aetherwilds-qualification'))
-    return primaryVerdant.generator;
-  const alternateVerdant=regionalAetherwildsGateway('alternate-verdant-gateway');
-  if(frontier===null&&alternateVerdant.seed===seed&&!launchOptions.has('aetherwilds-qualification'))
-    return alternateVerdant.generator;
+  const verdant=['verdant-gateway','alternate-verdant-gateway'].map(regionalAetherwildsGateway)
+    .find(gateway=>gateway.seed===seed);
+  if(frontier===null&&verdant&&!launchOptions.has('aetherwilds-qualification'))
+    return ordinaryAlphaAdmission.allowSurveyedFrontierFallback?WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR:verdant.generator;
   if(frontier===null&&seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&
      !launchOptions.has('aetherwilds-qualification'))return ordinaryAlphaAdmission.allowSurveyedFrontierFallback?
     WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR:WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;

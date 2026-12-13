@@ -5,6 +5,8 @@ import {auditGatewayConnectors} from '../dev-recovery/aetherwilds-gateway-connec
 import {gatewayBlueprint} from '../src/aetherwilds/gateway.mjs';
 import {WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR,WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
+  WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR,
   WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile,restoreFourRegionWorld} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
@@ -16,6 +18,56 @@ import {aetherwildsMiningFamily,observeAetherwildsHarvest} from '../src/world-as
 import {createAetherwildsPositionOwner} from '../src/world-ascension/aetherwilds-position.mjs';
 import {observeAetherwildsPedestal} from '../src/world-ascension/aetherwilds-relic-claim.mjs';
 import {aetherwildsRodFootprint,aetherwildsRodPair} from '../src/world-ascension/aetherwilds-rod.mjs';
+
+for(const {seed,previous,home} of [
+  {seed:39092,previous:WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,home:[353.5,32,-583.5]},
+  {seed:38612,previous:WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,home:[480.5,24,-445.5]},
+])test(`Verdant gateway and original Frontier share seed ${seed}`,()=>{
+  const generator=WORLD_ASCENSION_VERDANT_FRONTIER_GENERATOR,profile=fourRegionProfile(seed,generator);
+  const original=new FourRegionWorld(seed,fourRegionProfile(seed,previous));
+  const frontier=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR));
+  const combined=new FourRegionWorld(seed,profile);
+  const site=original.aetherwildsGatewaySite;
+  assert.ok(site?.artifactEligible&&frontier.celestialFrontierGate&&frontier.celestialFrontierRavine);
+  assert.deepEqual(combined.aetherwildsGatewaySite,site);
+  assert.deepEqual(combined.generatedDungeonSite,original.generatedDungeonSite);
+  assert.deepEqual(combined.lowestUnderworldLanding,original.lowestUnderworldLanding);
+  assert.deepEqual([...combined.generatedUnderworldCutKeys()],[...original.generatedUnderworldCutKeys()]);
+  assert.deepEqual(combined.celestialFrontierGate,frontier.celestialFrontierGate);
+  assert.deepEqual(combined.celestialFrontierRavine,frontier.celestialFrontierRavine);
+  const {x,y,z}=site.origin;
+  for(let dx=-9;dx<=9;dx++)for(let dy=-3;dy<=9;dy++)for(let dz=-9;dz<=9;dz++)
+    assert.equal(combined.get(x+dx,y+dy,z+dz),original.get(x+dx,y+dy,z+dz));
+  const reopened=restoreFourRegionWorld(combined.save(),profile);
+  assert.deepEqual(reopened.save(),original.save());
+  assert.deepEqual(reopened.aetherwildsGatewaySite,site);
+  assert.deepEqual(reopened.celestialFrontierGate,frontier.celestialFrontierGate);
+  assert.deepEqual(new Pack2LiveWorld(reopened).pack2Snapshot(),new Pack2LiveWorld(original).pack2Snapshot());
+
+  const originalTerrain=createAetherwildsArrival(seed,{generator:previous});
+  const combinedTerrain=createAetherwildsArrival(seed,{generator});
+  assert.deepEqual(combinedTerrain.arrival,originalTerrain.arrival);
+  assert.deepEqual(combinedTerrain.stageArrival(),originalTerrain.stageArrival());
+  const handle=()=>({}),noop=()=>{};
+  const gl={
+    createProgram:handle,createShader:handle,deleteProgram:noop,deleteShader:noop,compileShader:noop,
+    shaderSource:noop,attachShader:noop,linkProgram:noop,getUniformLocation:handle,
+    getProgramParameter:()=>true,getShaderParameter:()=>true,drawArraysInstanced:noop,isContextLost:()=>false,
+  };
+  const view={resident:()=>true,requestHabitat:noop};
+  const {x:playerX,feet,z:playerZ}=originalTerrain.arrival;
+  const pose={x:playerX,feet,z:playerZ,yaw:0,pitch:0};
+  const animals=createAetherwildsWildlife(gl,originalTerrain,view);
+  animals.advance(pose,1/30);
+  const checkpoint=animals.checkpoint();
+  assert.ok(checkpoint);
+  assert.deepEqual(animals.snapshot().meadowGlider.originalHome,home);
+  assert.ok(validAetherwildsWildlife(checkpoint,seed,generator));
+  const recovered=createAetherwildsWildlife(gl,combinedTerrain,view,checkpoint);
+  assert.deepEqual(recovered.checkpoint(),checkpoint);
+  recovered.close();
+  animals.close();
+});
 
 test('surveyed seed -757 mounts the native gateway and stable rod pair without rewriting the earlier profile',()=>{
   const seed=-757;
