@@ -75,3 +75,7 @@ VEILREACH_ORIGIN=http://127.0.0.1:4178/ \
 ```
 
 The isolated update runner can preserve the exact existing v923 v120 world across the rejected and complete candidate packages. Use the immutable v923 root at `d5dbbedec7a88207effff5ab7c7ce83fccb36461` as `VEILREACH_PREVIOUS_ROOT` on the same trusted local origin. `node tests/veilreach-home-screen-browser.mjs --upgrade-only --rotated-save --withhold-asset=src/world-ascension/underworld-entrance.mjs` reuses the original worker, retained cache inventory and historical seed-2026 fixture while checking the installed seed-181 profile, terrain and original dungeon. Its installed result and the public predecessor upgrade still need verification on the new package.
+
+Installed Chromium ran exact v925 from the staged original seed-181 surface entry. It completed First Descent at `[384,−35,408]`, walked to the original lowest landing and hub, then recovered the completed First Descent journal, landing marker, both original dungeon receipts, terrain bytes and historical save with the origin disconnected. The raw installed proof SHA-256 is `7cda766631283de8ee6ca98d5ac31276efbda64be414ea15d27bdb30b3b18aec`.
+
+The first local v923 upgrade attempt stopped before candidate admission. It exposed the predecessor’s actual production profile as v41, while the older generic harness expected Mountain V8. The `--rotated-save` mode now uses the observed v41 profile for the historical seed-2026 fixture, then creates the actual v120 slot through the same installation. The corrected worker rehearsal remains active.

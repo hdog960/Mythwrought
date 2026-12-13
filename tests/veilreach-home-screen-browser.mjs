@@ -7,7 +7,7 @@ import {resolve,extname,join,sep} from 'node:path';
 import {createRequire} from 'node:module';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 import {VEILREACH_GENERATOR,VEILREACH_V1_GENERATOR,M8_MOUNTAIN_GENERATOR,WORLD_ASCENSION_PEAKS_GENERATOR,
-  WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR} from '../src/environment-ground.mjs';
 
 const {chromium,webkit}=createRequire(import.meta.url)('playwright');
 
@@ -31,7 +31,8 @@ assert.ok(completeOnly||entries.some(([name])=>name==='./'+withheldAsset),'Withh
 const marker=html=>html.match(/data-mw-release="([^"]+)"/)?.[1];
 const priorRelease=marker(await readFile(resolve(prior,'index.html'),'utf8'));
 assert.ok(priorRelease&&priorRelease!==GAME_RELEASE);
-const priorGenerator=priorRelease==='20261129-veilreach-corrective-v2'?VEILREACH_GENERATOR:
+const priorGenerator=rotatedSave?WORLD_ASCENSION_LOWEST_STAIR_GENERATOR:
+  priorRelease==='20261129-veilreach-corrective-v2'?VEILREACH_GENERATOR:
   ['20261127-veilreach-v1','20261128-veilreach-launch-v2',
   '20261128-unified-veilreach-v2','20261128-minimap-flight-v1','20261128-physics-v1'].includes(priorRelease)?VEILREACH_V1_GENERATOR:M8_MOUNTAIN_GENERATOR;
 const mime={'.html':'text/html','.mjs':'text/javascript','.js':'text/javascript',
