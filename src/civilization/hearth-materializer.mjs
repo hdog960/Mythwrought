@@ -1,7 +1,8 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
-import { validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
+import { Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
+import { Pack3UncertifiedRotation } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
-import { BLOCK } from '../voxel.mjs';
+import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
@@ -27,6 +28,38 @@ export function validateHearthRoofBudget(overlay, plan, at) {
     roofs.push({ at: at(cell.at), asset: cell.asset, orientation: (orientation + plan.turns) % 4 });
   }
   validatePack3ChunkVertexBudget(roofs, { allowIndexed: true });
+}
+
+/** Keep only the verified roof cells while comparing alternate poses in one survey. */
+export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
+  const profiles = new Map();
+  return Object.freeze({
+    async preparePlot(entry, site) {
+      if (!entry.canonicalId.startsWith('r1:') || profiles.has(entry)) return;
+      const blueprint = await catalog.loadBlueprint(entry.canonicalId, { settlement: site.classification, version: entry.sourceVersion });
+      if (!blueprint) throw Error('Original roof source is unavailable: ' + entry.canonicalId);
+      const overlay = buildHearthsDoorSuccessor(blueprint);
+      profiles.set(entry, { original: { footprint: blueprint.footprint },
+        staticPlacements: overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')), decisions: new Map() });
+    },
+    verifyPlot(entry, { plan }) {
+      const profile = profiles.get(entry);
+      if (!profile?.staticPlacements.length) return true;
+      const [x, y, z] = plan.origin;
+      // Horizontal alignment repeats every chunk. The exact height selects the inherited section boundaries.
+      const key = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
+      if (profile.decisions.has(key)) return profile.decisions.get(key);
+      let fits = true;
+      try {
+        validateHearthRoofBudget(profile, plan, housePositions(profile, plan).at);
+      } catch (error) {
+        if (!(error instanceof Pack3ChunkBudgetExceeded || error instanceof Pack3UncertifiedRotation)) throw error;
+        fits = false;
+      }
+      if (profile.decisions.size < 1024) profile.decisions.set(key, fits);
+      return fits;
+    },
+  });
 }
 
 export function placeHouse(world, layers, overlay, plan, at, approachFill, { writePack5 = true } = {}) {

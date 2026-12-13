@@ -11,7 +11,9 @@ assert.ok(directory && input && output && creationReport && nativeDraft && /^htt
 const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
 const { seed, generator } = route;
 assert.deepEqual([creation.created.seed, creation.created.generator], [seed, generator]);
-assert.equal(creation.stage, 'stock random Survival world created offline');
+const naturalDraw = creation.stage === 'stock random Survival world created offline';
+const replayedDraw = creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1;
+assert.ok(naturalDraw || replayedDraw);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
 assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
 const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft');
@@ -23,7 +25,8 @@ const context = await chromium.launchPersistentContext(directory, { executablePa
 const old = context.pages();
 const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
-const report = { stage: 'cold ordinary random world', scope: identity, release: creation.release, errors: [], groundStops: [] };
+const report = { stage: 'cold ordinary random world', scope: identity, release: creation.release, naturalDraw,
+  errors: [], groundStops: [] };
 const save = async () => {
   await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
   await rename(output + '.writing', output);

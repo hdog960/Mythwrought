@@ -109,27 +109,29 @@ export function surveySettlement(options) {
 
 /** Suspend between pose batches and optionally verify an entire linked layout. */
 export async function surveySettlementBatched(options, {
-  yieldToHost, posesPerBatch = 8, verifyLayout,
+  yieldToHost, posesPerBatch = 8, verifyLayout, preparePlot,
 } = {}) {
   if (yieldToHost !== undefined && typeof yieldToHost !== 'function' ||
       verifyLayout !== undefined && typeof verifyLayout !== 'function' ||
+      preparePlot !== undefined && typeof preparePlot !== 'function' ||
       !Number.isSafeInteger(posesPerBatch) || posesPerBatch < 1 || posesPerBatch > 32)
     throw TypeError('Invalid settlement survey scheduling options');
   const host = yieldToHost === undefined ? openSettlementHostYield() : null;
   const yieldNow = yieldToHost ?? host.schedule;
-  const survey = scanSettlement(options, Boolean(verifyLayout));
+  const survey = scanSettlement(options, Boolean(verifyLayout), Boolean(preparePlot));
   let poses = 0;
   try {
     let step = survey.next();
     while (!step.done) {
       let verification;
       if (typeof step.value === 'object') {
-        const { layout } = step.value;
-        await yieldNow('layout-preflight');
+        const { layout, entry, site, isCurrent } = step.value;
+        await yieldNow(layout ? 'layout-preflight' : 'plot-source');
         try {
-          if (layout.isCurrent()) verification = await verifyLayout(layout);
+          if (layout?.isCurrent()) verification = await verifyLayout(layout);
+          else if (isCurrent?.()) await preparePlot(entry, site);
         } catch (error) {
-          if (layout.isCurrent()) throw error;
+          if (layout?.isCurrent() || isCurrent?.()) throw error;
         }
         poses = 0;
       } else if (step.value || ++poses === posesPerBatch) {
@@ -166,7 +168,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
-  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false }, checkLayout = false) {
+  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -196,7 +198,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   const reservedGround = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
   const reservedRoad = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
-  const reservedPlot = (x, z) => reservedRoad(x, z) || roadExits.some(exit => exit?.[0] === x && exit[1] === z);
+  const reservedPlot = (x, z) => reservedRoad(x, z) || roadExits.some(exit => exit?.has(x + ',' + z));
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
   const villageSamples = new Map();
@@ -232,13 +234,29 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   };
 
   function roadExit(candidate) {
-    const [x, feet, z] = candidate.approaches[0].at(-1);
+    const approach = candidate.approaches[0], start = approach.at(-1);
+    const distance = Math.min(4, approach.length - 1);
     const structure = hearthPlotReservation(candidate);
-    for (const [dx, dz] of roadDirections) {
-      const nx = x + dx, nz = z + dz;
-      if (structure(nx, nz) || reservedRoad(nx, nz) || settlementBiomeAt(nx, nz, world.seed) !== site.biome) continue;
-      const surface = bearingColumnAt(nx, nz);
-      if (surface && !surface.water && Math.abs(surface.topY + 1 - feet) <= STEP_HEIGHT) return [nx, nz];
+    const key = (x, z) => x + ',' + z;
+    const seen = new Set([key(start[0], start[2])]);
+    const queue = [{ point: start, prior: null }];
+    for (const current of queue) {
+      const [x, feet, z] = current.point;
+      // Protect the lane past the immediate entrance until roads are planned.
+      // A dry adjacent cell can still be trapped by the building and its own approach.
+      if (current.prior && Math.abs(x - start[0]) + Math.abs(z - start[2]) >= distance) {
+        const outlet = new Set();
+        for (let step = current; step.prior; step = step.prior) outlet.add(key(step.point[0], step.point[2]));
+        return outlet;
+      }
+      for (const [dx, dz] of roadDirections) {
+        const nx = x + dx, nz = z + dz, id = key(nx, nz);
+        if (seen.has(id) || structure(nx, nz) || reservedRoad(nx, nz) || settlementBiomeAt(nx, nz, world.seed) !== site.biome) continue;
+        const surface = bearingColumnAt(nx, nz);
+        if (!surface || surface.water || Math.abs(surface.topY + 1 - feet) > STEP_HEIGHT) continue;
+        seen.add(id);
+        queue.push({ point: [nx, surface.topY + 1, nz], prior: current });
+      }
     }
     return null;
   }
@@ -260,6 +278,10 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
       if (!isCurrent()) return null;
+      if (loadPlotSource && options.centers?.length) {
+        yield { entry, site, isCurrent };
+        if (!isCurrent()) return null;
+      }
       const skippedForEntry = skipped?.get(entry.canonicalId);
       let exit;
       const search = scanHearthPlot(world, site, entry.placement,

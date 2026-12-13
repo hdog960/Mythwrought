@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {stageEditedChunkBuffers,MAX_EDIT_UPLOAD_BUFFERS,uploadChunkBuffer} from '../src/gpu-recovery.mjs';
+import {stageEditedChunkBuffers,MAX_EDIT_UPLOAD_BUFFERS,uploadChunkBuffer,uploadChunkIndexBuffer} from '../src/gpu-recovery.mjs';
 import {veilreachUploadedBounds} from '../src/veilreach/native-volume-frustum.mjs';
 import {createVeilreachNearbyTerrain} from '../src/veilreach/nearby-terrain.mjs';
 import {admitUpperGpuBatch} from '../src/world-height-budget.mjs';
@@ -11,7 +11,7 @@ const batch=()=>[{key:'a',cx:0,cz:0,section:-1,vertices:v(),water:v()},
 function mock({stale=0,failAllocation=0,failUpload=0,throwUpload=0,lostAt=0,allocationError=0}={}){
  let calls=0,alloc=0,uploads=0,lost=false,error=0;
  const deleted=[],created=[],events=[];
- const gl={NO_ERROR:0,ARRAY_BUFFER:34962,STATIC_DRAW:35044,
+ const gl={NO_ERROR:0,ARRAY_BUFFER:34962,ELEMENT_ARRAY_BUFFER:34963,STATIC_DRAW:35044,
   isContextLost:()=>lost,
   getError(){calls++;events.push('check');if(stale>0){stale--;return 1280;}const e=error;error=0;return e;},
   createBuffer(){alloc++;events.push('allocate');if(alloc===failAllocation)return null;
@@ -71,10 +71,10 @@ const end=source.indexOf('  function refreshEditedMeshes(',start);
 assert.ok(start>=0&&end>start);
 // Execute the exact released publisher and its original per-buffer upload
 // function together. The detached batch helper above remains independently tested.
-const uploadStart=source.indexOf('  function uploadPack2Chunk(vertices,water,section=0){');
+const uploadStart=source.indexOf('  function uploadPack2Chunk(');
 const uploadEnd=source.indexOf('  let editMeshBatches=',uploadStart);
 assert.ok(uploadStart>=0&&uploadEnd>uploadStart);
-const publisher=Function('gl','chunks','world','admitUpperGpuBatch','uploadChunkBuffer','deleteChunkBuffers',
+const publisher=Function('gl','chunks','world','admitUpperGpuBatch','uploadChunkBuffer','uploadChunkIndexBuffer','deleteChunkBuffers',
  'traceMeasure','veilreachUploadedBounds','nearbyIslandTerrain','rendererFlightCapture',
  source.slice(uploadStart,uploadEnd)+source.slice(start,end)+'\nreturn publishEditedChunkBatch;');
 const ids=items=>items.map(b=>b.id).sort((a,b)=>a-b);
@@ -83,7 +83,7 @@ function ownerFixture(m,{beforeRetire=()=>{},measure=null}={}){
  const old=replacements.map(({key,section})=>({section,count:1,waterCount:0,buffer:{id:'old-'+key}}));
  const chunks=new Map(replacements.map(({key},index)=>[key,old[index]]));
  const retired=[];
- const publish=publisher(m.gl,chunks,{},admitUpperGpuBatch,uploadChunkBuffer,item=>{
+ const publish=publisher(m.gl,chunks,{},admitUpperGpuBatch,uploadChunkBuffer,uploadChunkIndexBuffer,item=>{
   beforeRetire(item,chunks,old);
   retired.push(item);if(item.buffer)m.gl.deleteBuffer(item.buffer);
   if(item.waterBuffer)m.gl.deleteBuffer(item.waterBuffer);
@@ -101,6 +101,13 @@ test('actual publisher retains old handles on context loss',()=>{
  assert.throws(()=>f.publish(batch()),/context lost/);
  assert.equal(f.chunks.get('a'),f.old[0]);assert.equal(f.chunks.get('b'),f.old[1]);
  assert.equal(f.retired.length,0);
+});
+test('indexed upload failure retires each staged handle and keeps both original owners',()=>{
+ const m=mock({failUpload:4}),f=ownerFixture(m),replacement=batch();
+ replacement[1].indices=new Uint16Array([0,0,0]);
+ assert.throws(()=>f.publish(replacement),/buffer upload error 1285/);
+ assert.equal(f.chunks.get('a'),f.old[0]);assert.equal(f.chunks.get('b'),f.old[1]);
+ assert.ok(f.retired.every(chunk=>!f.old.includes(chunk)));assert.deepEqual(ids(m.deleted),ids(m.created));
 });
 test('actual publisher retires old handles only after both replacements are visible',()=>{
  const m=mock(),f=ownerFixture(m,{beforeRetire:(item,chunks,old)=>{

@@ -58,11 +58,12 @@ if (mode === '--inventory') {
 } else {
   const reuse = options.find(option => option.startsWith('--reuse='))?.slice('--reuse='.length);
   const sourceList = options.find(option => option.startsWith('--sources='))?.slice('--sources='.length);
+  const allowCompactPack1 = options.includes('--compact-pack1');
   const selection = new Set(sourceList?.split(','));
-  const ranges = options.filter(option => !option.startsWith('--reuse=') && !option.startsWith('--sources='));
+  const ranges = options.filter(option => !option.startsWith('--reuse=') && !option.startsWith('--sources=') && option !== '--compact-pack1');
   const [start = '0', limit = '24'] = ranges;
   const selected = mode === '--selected-hearth-services' || mode === '--selected-houses';
-  assert.ok(options.length === ranges.length + Number(Boolean(reuse)) + Number(Boolean(sourceList)) && ranges.length <= 2 &&
+  assert.ok(options.length === ranges.length + Number(Boolean(reuse)) + Number(Boolean(sourceList)) + Number(allowCompactPack1) && ranges.length <= 2 &&
     Boolean(sourceList) === selected &&
     /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
   const candidates = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
@@ -91,12 +92,14 @@ if (mode === '--inventory') {
     const dependencies = await capture();
     const reusable = reuse ? JSON.parse(await readFile(reuse)) : null;
     const previous = reusable?.scopeMode === mode && reusable.builderTree === builderTree &&
+      Boolean(reusable.allowCompactPack1) === allowCompactPack1 &&
       reusable.originalFixtureSha256 === report.originalFixtureSha256 && reusable.dependencies?.digest === dependencies.digest ?
       new Map(reusable.results.map(row => [row.canonicalId, row])) : null;
     Object.assign(report, await qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch,
-      geometryDirectory: output + '.geometry', previous, previousGeometryDirectory: reuse && reuse + '.geometry' }));
+      geometryDirectory: output + '.geometry', previous, previousGeometryDirectory: reuse && reuse + '.geometry', allowCompactPack1 }));
     report.dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
     report.scopeMode = mode;
+    if (allowCompactPack1) report.allowCompactPack1 = true;
   } finally { hook.deregister(); }
 }
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

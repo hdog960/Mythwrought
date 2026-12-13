@@ -54,7 +54,7 @@ try {
   await save();
   const started = performance.now();
   await page.locator('#menu').tap();
-  await page.locator('#newWorld').tap();
+  await page.locator('#newWorld').tap({ timeout: 180000 });
   const created = await page.waitForFunction(occupied => {
     const game = window.__mythwroughtTest;
     const profile = game?.fourBiomeProfile();

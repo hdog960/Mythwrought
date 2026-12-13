@@ -43,6 +43,45 @@ function verifyDesertVillage(row, installed) {
   return ['groundStops', 'streetStops', 'merchantStops', 'barnStops', 'bathStops'];
 }
 
+async function verifySnowVillage(row, installed) {
+  assert.equal(row.site.biome, 'snow');
+  assert.equal(row.site.classification, 'village');
+  assert.ok(row.plots.length >= 6 && row.plots.length <= 8);
+  const categories = row.plots.map(plot => plot.canonicalId.split(':')[1]);
+  assert.deepEqual(representedSettlementFunctions('village', categories), ['housing', 'agriculture', 'rural-production', 'local-service']);
+  assert.ok(row.verifiedHomes.length >= 8 && row.verifiedHomes.length <= 16);
+  assert.ok(row.verifiedHomes.every(home => home.positions > 1));
+  const originalBarn = row.plots.find(plot => plot.canonicalId === 'r1:farm-barn:snow:small:001');
+  assert.ok(originalBarn);
+  assert.equal(installed.barn.grain.merchantId, originalBarn.canonicalId);
+  assert.ok(installed.barn.grain.cycle > 0 && installed.barn.grain.quantity > 0);
+  assert.equal(installed.barn.worker.intent, 'attend-sled-receiving');
+  assert.equal(installed.barn.worker.actor.grounded, true);
+  assert.equal(installed.barn.account.wallet, 880);
+  assert.equal(installed.barn.inventory.stock['artifice:material:threshed-grain'], 1);
+  assert.ok(row.plots.some(plot => plot.canonicalId === 'r1:bathhouse:snow:small:001'));
+  assert.equal(installed.bath.attendant.intent, 'attend-warm-room');
+  assert.equal(installed.bath.attendant.actor.grounded, true);
+  assert.equal(installed.bath.label, 'Hearthfrost Winter Baths');
+  assert.equal(installed.bath.bathMapId, settlementLandmarkId(row.site.id, 'hearthfrost-winter-baths'));
+  const stable = row.plots.find(plot => plot.canonicalId === 'r1:stable:snow:small:004');
+  assert.ok(stable);
+  const structure = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
+  assert.deepEqual(structure(stable), structure(installed.shelter));
+  const representative = await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-12/v758-snow-resident-shelter-stock.json', import.meta.url));
+  assert.equal(createHash('sha256').update(representative).digest('hex'), 'bf8b6ba81d8aa395b946f27adb0c2a10f82747f3ddbdc0e0f21875a4abbf7081');
+  const { shelter } = JSON.parse(representative);
+  assert.deepEqual([stable.canonicalId, stable.sourceVersion, stable.turns],
+    [shelter.stable.canonicalId, shelter.stable.sourceVersion, shelter.stable.turns]);
+  assert.ok(shelter.exactOfflineOwnership && shelter.untamedRefused && shelter.cow.entityId === shelter.recoveredId);
+  return ['groundStops', 'barnStops', 'bathStops', 'stableStops'];
+}
+
+const verifiers = {
+  'desert-village-commerce-agriculture-bathhouse': verifyDesertVillage,
+  'snow-village-commerce-agriculture-bathhouse-animal-shelter': verifySnowVillage,
+};
+
 const knownSites = new Set(), qualified = [];
 for (const entry of index.sites) {
   assert.ok(!knownSites.has(entry.site), `Repeated ordinary settlement ${entry.site}`);
@@ -60,7 +99,8 @@ for (const entry of index.sites) {
   assert.deepEqual(installed.errors, []);
   if (installed.stockResume) {
     const creation = await evidence(entry.creation);
-    assert.equal(creation.stage, 'stock random Survival world created offline');
+    assert.ok(creation.stage === 'stock random Survival world created offline' ||
+      creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1);
     assert.equal(creation.release, installed.release);
     assert.deepEqual(creation.errors, []);
     assert.deepEqual([creation.created.seed, creation.created.generator], [row.seed, row.generator]);
@@ -82,8 +122,8 @@ for (const entry of index.sites) {
   assert.ok(citizens.size >= row.verifiedHomes.length);
   assert.deepEqual(installed.cold, { exactReceipts: true, exactLedger: true, restoredCitizens: citizens.size });
   assert.deepEqual(installed.mapDiscovery, { site: entry.site, mapId: settlementLandmarkId(entry.site), label: installed.liveVillage.name });
-  assert.equal(entry.contract, 'desert-village-commerce-agriculture-bathhouse');
-  const journeys = verifyDesertVillage(row, installed).map(field => installed[field]);
+  assert.ok(Object.hasOwn(verifiers, entry.contract));
+  const journeys = (await verifiers[entry.contract](row, installed)).map(field => installed[field]);
   assert.ok(journeys.every(stops => stops.length > 0));
   const steps = journeys.flat();
   assert.ok(steps.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === row.seed));

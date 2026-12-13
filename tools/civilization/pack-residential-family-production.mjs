@@ -7,15 +7,15 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
-import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { pack3AssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
 import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, priorDirectory, output, ...options] = process.argv.slice(2);
-const evidenceFlag = options.filter(option => option.startsWith('--indexed-roof-evidence='));
-assert.ok(evidenceFlag.length <= 1);
-const reports = options.filter(option => !evidenceFlag.includes(option));
+const evidencePrefix = '--indexed-roof-evidence=';
+const evidencePaths = options.filter(option => option.startsWith(evidencePrefix)).map(option => option.slice(evidencePrefix.length));
+const reports = options.filter(option => !option.startsWith(evidencePrefix));
 assert.ok(builder && priorDirectory && output && reports.length && new Set(reports).size === reports.length,
   'Pass pinned Builder, the prior approved production directory, a new output directory and native housing qualification reports.');
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -23,17 +23,26 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const ref = (bytes, id) => 'sha256:' + sha(bytes) + (id ? '#' + id : '');
 const started = performance.now();
 const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
-const indexedBytes = evidenceFlag.length ? await readFile(evidenceFlag[0].slice('--indexed-roof-evidence='.length)) : null;
-const indexed = indexedBytes ? JSON.parse(indexedBytes) : null;
-if (indexed) {
+const indexedByAsset = new Map();
+for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))) {
+  const indexed = JSON.parse(bytes);
   assert.equal(indexed.stage, 'indexed original roof rendered and recovered exactly offline');
   assert.equal(sources.get(indexed.source)?.version, indexed.sourceVersion);
-  assert.equal(indexed.asset, 'pack3:025');
   assert.equal(indexed.yaw, 0);
-  assert.equal(indexed.exactOriginalCells, 56);
+  assert.ok(!indexedByAsset.has(indexed.asset));
+  assert.ok(Number.isSafeInteger(indexed.exactOriginalCells) && indexed.exactOriginalCells > 0);
   assert.ok(indexed.indexedSections > 0);
+  const cost = pack3AssetBudget(indexed.asset, indexed.yaw);
+  const vertices = indexed.exactOriginalCells * cost.vertices, meshBytes = indexed.exactOriginalCells * cost.bytes;
+  assert.ok(indexed.exactOriginalCells * cost.raw > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+  assert.ok(vertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && meshBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
+  if (indexed.roofVertices !== undefined) {
+    assert.deepEqual([indexed.roofVertices, indexed.roofBytes], [vertices, meshBytes]);
+    assert.ok(indexed.indexedDraws > 0);
+  }
   assert.match(indexed.overlaySha256, /^[a-f0-9]{64}$/);
   assert.deepEqual(indexed.errors, []);
+  indexedByAsset.set(indexed.asset, { bytes, source: indexed.source, vertices, meshBytes });
 }
 const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
 const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity] = await Promise.all([
@@ -81,6 +90,7 @@ for (const filename of reports) {
     }
     let check = 'source-and-native-evidence';
     try {
+      assert.ok(!report.allowCompactPack1, 'Compact Pack 1 residence lacks a corresponding installed dwelling witness');
       const original = sources.get(canonicalId);
       assert.deepEqual([original.version, original.sourcePath, original.sourceBlob],
         [sourceVersion, result.producer.path, result.producer.blob]);
@@ -102,12 +112,14 @@ for (const filename of reports) {
 
       check = 'indexed-roof-runtime-evidence';
       const indexedRoof = result.roofAlignment?.indexedBytes === undefined ? null : result.roofAlignment;
+      let indexedEvidence;
       if (indexedRoof) {
-        assert.ok(indexedBytes && result.turns === 0, 'Missing installed north-facing indexed roof evidence');
-        assert.ok(indexedRoof.peak <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT &&
-          indexedRoof.indexedBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
         const originalRoof = blueprint.placements.filter(cell => cell.asset.startsWith('pack3:'));
-        assert.ok(originalRoof.length && originalRoof.every(cell => cell.asset === indexed.asset && cell.orientation === 'north'));
+        const asset = originalRoof[0]?.asset;
+        assert.ok(result.turns === 0 && originalRoof.every(cell => cell.asset === asset && ['none', 'north'].includes(cell.orientation)));
+        indexedEvidence = indexedByAsset.get(asset);
+        assert.ok(indexedEvidence && indexedRoof.peak <= indexedEvidence.vertices && indexedRoof.indexedBytes <= indexedEvidence.meshBytes,
+          'Missing installed indexed roof evidence at the original material and density');
       }
       check = 'receiving-fixtures-and-mesh';
       const fixture = { [blueprint.id]: { sourceVersion, overrides: result.fixtureOverrides } };
@@ -137,7 +149,7 @@ for (const filename of reports) {
         native, nativeSnapshot: result.nativeSnapshot, ...(result.originalWitness ? { originalWitness: result.originalWitness } :
           { structuralBasis: result.structuralBasis }), familyInstalledEvidence: representation,
         ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
-        ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: ref(indexedBytes, indexed.source) } } : {}),
+        ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: ref(indexedEvidence.bytes, indexedEvidence.source) } } : {}),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
         pack5Bytes, originalSource: result.producer };
       const toLocal = point => point.map((coordinate, axis) => coordinate - result.nativeOrigin[axis]);

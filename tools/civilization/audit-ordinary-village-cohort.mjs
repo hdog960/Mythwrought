@@ -19,6 +19,7 @@ import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.m
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
 import { inspectSnowVillageWorkplaces } from '../../src/civilization/snow-village-workplaces.mjs';
+import { createHearthRoofScreen } from '../../src/civilization/hearth-materializer.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { isCombinedSeedAdmissionRefusal } from '../../src/manual-biomes/profile-world.mjs';
@@ -211,12 +212,14 @@ for (const seed of seeds) {
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
+    const roof = biome === 'snow' && useProduction ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, catalog,
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: biome === 'snow' && (useProduction || snowCandidate),
+      ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
       ...(selectedRegion ? { onRoadSurvey: road => roads.push(road) } : {}),
       onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
@@ -226,7 +229,7 @@ for (const seed of seeds) {
         for (const [reason, count] of Object.entries(refusals)) total.refusals[reason] = (total.refusals[reason] ?? 0) + count;
         checks.set(canonicalId, total);
       },
-    }, { async verifyLayout(proposal) {
+    }, { ...(roof ? { preparePlot: roof.preparePlot } : {}), async verifyLayout(proposal) {
       function refused(result) {
         refusedLayouts[result.state] = (refusedLayouts[result.state] ?? 0) + 1;
         return { ...result, retry: true };

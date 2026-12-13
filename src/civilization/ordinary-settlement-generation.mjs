@@ -1,4 +1,5 @@
 import { prepareProceduralSettlementRegion } from './combined-settlement-region.mjs';
+import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
 import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementRegionAt } from './site-discovery.mjs';
@@ -23,12 +24,14 @@ export function prepareExploredSettlement({
   const world = getWorld();
   const site = world && discoverProceduralSettlementSite(world, regionX, regionZ);
   if (!site || !acceptsSite(site)) return Promise.resolve({ ok: false, state: 'unsuitable-site' });
+  const roof = site.biome === 'snow' ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   return prepareProceduralSettlementRegion({ getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority,
     isGeographicallyEligible: entry => entry.biome === site.biome,
     rankExactVillageFoundations: site.biome === 'snow',
+    ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
     verifyServices,
-  }, scheduling);
+  }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
 }
 
 export async function commitExploredSettlement(ready, { locks, verifyWriteAuthority, beforePlacement = () => true }) {

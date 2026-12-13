@@ -5946,6 +5946,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // residency, collision, masks, edits and retirement remain untouched.
       const upperPlanes=world.base?.upperSourceProfile?veilreachSideFrustum(veilreachProductionVP(veilreachCamera)):null;
       let upperCulled=0,upperCulledVertices=0,upperDrawnVertices=0,groundCulled=0,groundCulledVertices=0;
+      let pack3IndexedDraws=0;
       const visibleIslandOwners=loopback?[]:null;
       const terrainAttributes={atPos,atColor,atUv,atMat};
       const nearbyIslandStats=nearbyIslandTerrain.stats();
@@ -5970,6 +5971,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           continue;
         }
         drawTerrainBuffer(c.buffer,c.count,c.indexBuffer,c.indexCount);
+        if(loopback&&c.indexBuffer)pack3IndexedDraws++;
         if(c.section>0){upperDrawnVertices+=c.count;visibleIslandOwners?.push(key);}
       }
       for(const [key,c] of nearbyIslandTerrain.entries){
@@ -5977,6 +5979,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const part=c.opaque;
         if(part&&!veilreachOutsideSideFrustum(upperPlanes,part.bounds)){
           if(!nearbyIslandTerrain.draw(part,terrainAttributes))drawTerrainBuffer(part.buffer,part.count);
+          if(loopback&&part.exact)pack3IndexedDraws++;
           upperDrawnVertices+=part.count;
           visibleIslandOwners?.push(key);
         }
@@ -5984,7 +5987,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           waterBuffer:c.water.buffer,waterCount:c.water.count,waterVisualBounds:c.water.bounds,indexedWater:c.water});
       }
       if(nearbyIslandStats.owners)gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
-      if(loopback)canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
+      if(loopback){
+        canvas.dataset.veilreachVisibleOwners=visibleIslandOwners.join(';');
+        canvas.dataset.pack3IndexedDraws=String(pack3IndexedDraws);
+      }
       if(relicRuntime)canvas.dataset.aetherwildsRodVertices=String(relicRuntime.drawRod());
       else delete canvas.dataset.aetherwildsRodVertices;
       canvas.dataset.veilreachPhysicalCulled=String(upperCulled);

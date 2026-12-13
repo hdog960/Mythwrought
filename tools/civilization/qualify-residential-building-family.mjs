@@ -28,7 +28,7 @@ const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } 
 const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
-  previous, previousGeometryDirectory }) {
+  previous, previousGeometryDirectory, allowCompactPack1 = false }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
@@ -141,7 +141,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       const storage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)),
         removeItem: key => memory.delete(key) };
       const world = new Pack2LiveWorld(fresh());
-      const layers = mountSettlementConstruction(world, storage, { includePack3 });
+      const layers = mountSettlementConstruction(world, storage, { includePack3, allowCompactPack1 });
       check = 'native-construction-and-render-budget';
       placeHouse(world, layers, overlay, plan, positions.at);
       check = 'cold-native-save';
@@ -151,7 +151,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       for (const [x, y, z, id, rotation] of JSON.parse(storage.getItem(worldSlotKey(world.seed))).edits)
         assert.ok(coldBase.set(x, y, z, id, rotation ?? 0));
       const { world: cold } = loadPack2LiveWorld(storage, coldBase);
-      const state = mountSettlementConstruction(cold, storage, { includePack3 });
+      const state = mountSettlementConstruction(cold, storage, { includePack3, allowCompactPack1 });
       const snapshot = [cold.save(), cold.pack2Snapshot(), state.manual14.snapshot(), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
       assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
       result.nativeSnapshot = sha(JSON.stringify(snapshot));
