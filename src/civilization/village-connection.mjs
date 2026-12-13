@@ -62,15 +62,17 @@ export function findVillageConnection(...args) {
 
 export function* scanVillageConnection(world, site, start, end, reserved, {
   canUseStep, bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
-  isCurrent = () => true,
+  isCurrent = () => true, detourMargin = 12,
 } = {}) {
+  if (!Number.isSafeInteger(detourMargin) || detourMargin < 12 || detourMargin > 32)
+    throw new RangeError('Invalid settlement road search margin');
   const { seed } = world;
   const key = (x, z) => x + ',' + z;
   const edge = (a, b) => a < b ? a + ':' + b : b + ':' + a;
   const cellKey = ([x, , z]) => key(x, z);
   const endKey = key(end[0], end[2]);
-  const x0 = Math.min(start[0], end[0]) - 12, x1 = Math.max(start[0], end[0]) + 12;
-  const z0 = Math.min(start[2], end[2]) - 12, z1 = Math.max(start[2], end[2]) + 12;
+  const x0 = Math.min(start[0], end[0]) - detourMargin, x1 = Math.max(start[0], end[0]) + detourMargin;
+  const z0 = Math.min(start[2], end[2]) - detourMargin, z1 = Math.max(start[2], end[2]) + detourMargin;
   const neighbors = [[1, 0], [0, -1], [-1, 0], [0, 1]];
   const surfaces = new Map();
   const blocked = new Set();

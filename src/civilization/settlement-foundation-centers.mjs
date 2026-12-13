@@ -69,7 +69,7 @@ export function* scanVillageBearingTerrain(world, site, readBearing, isCurrent, 
   return { top, missing, size, stride, startX, startZ };
 }
 
-export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved) {
+export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = []) {
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
   const { top, missing, size, stride, startX, startZ } = terrain;
@@ -87,17 +87,44 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
       const h = [top[z * size + x], top[z * size + x + spanX - 1], top[(z + spanZ - 1) * size + x],
         top[(z + spanZ - 1) * size + x + spanX - 1], top[(z + middleZ) * size + x + middleX]];
       const relief = Math.max(...h) - Math.min(...h);
+      const minX = startX + x, minZ = startZ + z;
+      const conflicts = competingFootprints.reduce((cost, [left, front, right, back, beds]) =>
+        cost + (minX < right && minX + spanX > left && minZ < back && minZ + spanZ > front ? beds : 0), 0);
       const key = `${wx},${wz}`;
       const prior = collect.get(key);
-      if (!prior || relief < prior.relief) collect.set(key, { wx, wz, y: h[4] + 1, distant, relief });
+      if (!prior || conflicts < prior.conflicts || conflicts === prior.conflicts && relief < prior.relief)
+        collect.set(key, { wx, wz, y: h[4] + 1, distant, relief, conflicts });
     }
   }
   const centers = [];
-  for (const { wx, wz, y } of [...collect.values()].sort((a, b) => a.relief - b.relief || a.distant - b.distant)) {
+  for (const { wx, wz, y } of [...collect.values()].sort((a, b) => a.conflicts - b.conflicts || a.relief - b.relief || a.distant - b.distant)) {
     if (centers.every(([x, , z]) => Math.abs(x - wx) + Math.abs(z - wz) >= 12)) centers.push([wx, y, wz]);
     if (centers.length === 16) break;
   }
   return centers;
+}
+
+export function scarceVillageResidentialFootprints(site, terrain, entries, residentCapacity) {
+  const footprints = new Map();
+  for (const entry of entries) {
+    const contract = entry.placement;
+    if (entry.category !== 'house' || !contract || contract.orientations.length !== 1) continue;
+    const beds = residentCapacity(entry);
+    if (beds < 2) continue;
+    const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
+    if (centers.length > 4) continue;
+    const [width, , depth] = contract.dimensions;
+    const [w, d] = contract.orientations[0] % 2 ? [depth, width] : [width, depth];
+    const margin = contract.setbacks;
+    for (const [x, , z] of centers) {
+      const left = x - Math.floor(w / 2) - margin, front = z - Math.floor(d / 2) - margin;
+      const bounds = [left, front, left + w + 2 * margin, front + d + 2 * margin];
+      const key = bounds.join(',');
+      const previous = footprints.get(key);
+      if (!previous || beds > previous[4]) footprints.set(key, [...bounds, beds]);
+    }
+  }
+  return [...footprints.values()];
 }
 
 function orientedContacts(contract, turns, foundations) {

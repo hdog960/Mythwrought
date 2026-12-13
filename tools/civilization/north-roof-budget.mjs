@@ -42,16 +42,19 @@ export function chooseNorthRoofOrigin(placements, preferred) {
 // Every horizontal alignment repeats after one chunk. Keep the runtime's own
 // section and vertex arithmetic while inspecting the authored north-facing pose.
 export function measureNorthRoofBudget(placements) {
-  const roof = roofCosts(placements);
+  return measureNorthRoofCost(roofCosts(placements), PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+}
+
+export function measureNorthRoofCost(roof, limit) {
   const viable = [];
   let smallestPeak = Infinity;
   for (let y = minFoundationY; y <= maxFoundationY; y++) {
     for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
       const peak = sectionPeak(roof, [x, y, z]);
       smallestPeak = Math.min(smallestPeak, peak);
-      if (peak <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) viable.push({ x, y, z, peak });
+      if (peak <= limit) viable.push({ x, y, z, peak });
     }
   }
-  return { roofCells: roof.length, vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, smallestPeak, minFoundationY, maxFoundationY,
+  return { roofCells: roof.length, vertexLimit: limit, smallestPeak, minFoundationY, maxFoundationY,
     poseCount: (maxFoundationY - minFoundationY + 1) * CHUNK_SIZE ** 2, viable };
 }

@@ -1,10 +1,12 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { chunkCoord } from '../voxel.mjs';
 import { runtimeSectionForY } from '../world-height.mjs';
+import { STEP_HEIGHT } from '../physics.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
-import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot } from './settlement-foundation-centers.mjs';
+import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot,
+  scarceVillageResidentialFootprints } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -19,6 +21,8 @@ const villageDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [1, -1], [-1, 0], [1,
 const townDistricts = [[0, 0], [0, -1], [1, 0], [0, 1], [-1, 1], [-1, 0], [1, 1], [-1, -1]];
 const maxSurveyBearingColumns = 32768;
 const layoutRewindDepths = [1, 1, 2, 1, 2, 3, 1, 4];
+const scarceVillageRewindDepths = [1, 2, 3, 4, 5, 2, 5, 8];
+const roadDirections = [[1, 0], [0, -1], [-1, 0], [0, 1]];
 const poseKey = ({ plan: { origin, turns } }) => origin.join(',') + ':' + turns;
 
 function lastPlotInSection(plots, sectionKey) {
@@ -190,18 +194,24 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   }
   const oasisApproach = new Set(oasisAccess?.route.map(([x, , z]) => x + ',' + z));
   const reservedGround = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z);
-  const plots = [], selected = [], reservations = [], placementOptions = [];
-  const reservedPlot = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
+  const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
+  const reservedRoad = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
+  const reservedPlot = (x, z) => reservedRoad(x, z) || roadExits.some(exit => exit?.[0] === x && exit[1] === z);
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
   const villageSamples = new Map();
   const exactVillage = rankedVillage && rankExactVillageFoundations;
-  let villageTerrain;
+  let villageTerrain, residentialClearings;
   function* villageOptions(entry, fallback) {
     if (!exactVillage) return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
     villageTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent);
     if (!villageTerrain) return { centers: [], radius: 2, stride: 1 };
-    const ranked = rankExactVillageFoundationCenters(site, entry.placement, villageTerrain, reservedPlot);
+    if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {
+      residentialClearings = scarceVillageResidentialFootprints(site, villageTerrain,
+        catalog.query({ biome: site.biome, settlement: site.classification }), residentCapacity);
+    }
+    const conflicts = entry.category === 'house' ? undefined : residentialClearings;
+    const ranked = rankExactVillageFoundationCenters(site, entry.placement, villageTerrain, reservedPlot, conflicts);
     const hearth = entry.canonicalId.startsWith('r1:');
     return { centers: ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8), radius: 4, stride: 1,
       supportApproach: hearth, tradeApproach: !hearth, detourApproach: true };
@@ -221,6 +231,18 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return bearingColumns.get(key);
   };
 
+  function roadExit(candidate) {
+    const [x, feet, z] = candidate.approaches[0].at(-1);
+    const structure = hearthPlotReservation(candidate);
+    for (const [dx, dz] of roadDirections) {
+      const nx = x + dx, nz = z + dz;
+      if (structure(nx, nz) || reservedRoad(nx, nz) || settlementBiomeAt(nx, nz, world.seed) !== site.biome) continue;
+      const surface = bearingColumnAt(nx, nz);
+      if (surface && !surface.water && Math.abs(surface.topY + 1 - feet) <= STEP_HEIGHT) return [nx, nz];
+    }
+    return null;
+  }
+
   const usedSearchOptions = [], skippedPoses = [];
   function* scanSlot(slot, searchOptions) {
     const skipped = skippedPoses[slot];
@@ -239,14 +261,16 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
         : defaultPlotOptions(entry, site);
       if (!isCurrent()) return null;
       const skippedForEntry = skipped?.get(entry.canonicalId);
+      let exit;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
-            return !skippedForEntry?.has(poseKey(candidate)) && Boolean(candidate.approaches[0]?.length) &&
-              (options.acceptPlacement?.(candidate) ?? true) &&
-              verifyPlot(entry, candidate) === true;
+            if (skippedForEntry?.has(poseKey(candidate)) || !candidate.approaches[0]?.length ||
+                !(options.acceptPlacement?.(candidate) ?? true) || verifyPlot(entry, candidate) !== true) return false;
+            exit = exactVillage ? roadExit(candidate) : null;
+            return !exactVillage || exit !== null;
           },
         });
       let step = search.next();
@@ -266,6 +290,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach });
       selected.push(entry.canonicalId);
       reservations.push(hearthPlotReservation(candidate));
+      roadExits.push(exit);
       usedSearchOptions.push(searchOptions);
       return true;
     }
@@ -281,8 +306,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     return { ok: true, site, plots: proposedPlots, links, isCurrent, preparePlacement, ...(oasisAccess ? { oasisAccess } : {}) };
   }
 
-  let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0;
-  const rewinds = retryObstructedLayouts ? layoutRewindDepths : [];
+  let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0, mostPlaced = 0;
+  const rewinds = retryObstructedLayouts ? (exactVillage ? scarceVillageRewindDepths : layoutRewindDepths) : [];
   const targetedSections = new Set();
   for (let attempt = 0; ; attempt++) {
     while (plots.length < offer.count) {
@@ -304,7 +329,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     } else if (offer.placedHousing && offer.placedHousing(selected) < offer.minimumResidents) {
       failure = { state: 'incomplete-settlement-housing', beds: offer.placedHousing(selected), minimumResidents: offer.minimumResidents };
     } else {
-      const links = yield* connectSettlementPlots(world, site, plots, reservedPlot, isCurrent, bearingColumnAt);
+      const links = yield* connectSettlementPlots(world, site, plots, reservedRoad, isCurrent, bearingColumnAt);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
       if (!links) {
         failure = { state: 'disconnected-settlement', plotsFound: plots.length };
@@ -321,7 +346,10 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
       }
     }
 
-    firstFailure ??= failure;
+    if (!firstFailure || exactVillage && plots.length > mostPlaced) {
+      firstFailure = failure;
+      mostPlaced = plots.length;
+    }
     if (!plots.length || attempt === rewinds.length) {
       const { retry, ...refusal } = nativeRefusal ?? firstFailure;
       return { ok: false, ...refusal, site };
@@ -345,7 +373,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     skippedPoses.length = rewind + 1;
     skippedPoses[rewind] = refused;
     searchOptions = usedSearchOptions[rewind];
-    plots.length = selected.length = reservations.length = placementOptions.length = usedSearchOptions.length = rewind;
+    plots.length = selected.length = reservations.length = placementOptions.length = usedSearchOptions.length = roadExits.length = rewind;
     yield 'alternate-layout';
     if (!isCurrent()) return { ok: false, state: 'stale-world' };
   }
@@ -374,8 +402,14 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
       yield 'route';
       if (!isCurrent()) return null;
       const start = endpoints[i], end = endpoints[j];
-      const found = yield* scanVillageConnection(world, site, start, end, reserved, { bearingColumnAt, isCurrent });
+      let detourMargin = 12;
+      let found = yield* scanVillageConnection(world, site, start, end, reserved, { bearingColumnAt, isCurrent });
       if (!isCurrent()) return null;
+      if ((!found?.forward.ok || !found.reverse.ok) && site.biome === 'snow') {
+        detourMargin = 32;
+        found = yield* scanVillageConnection(world, site, start, end, reserved, { bearingColumnAt, isCurrent, detourMargin });
+        if (!isCurrent()) return null;
+      }
       if (!found?.forward.ok || !found.reverse.ok) continue;
       let { route } = found;
       if (site.classification !== 'city' &&
@@ -385,7 +419,7 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
         yield 'route';
         if (!isCurrent()) return null;
         const alternate = yield* scanVillageConnection(world, site, start, end, reserved, {
-          bearingColumnAt, isCurrent,
+          bearingColumnAt, isCurrent, detourMargin,
           canUseStep: (from, to) =>
             (from !== start || canStepFromPaving(to[1], start[1])) &&
             (to[0] !== end[0] || to[2] !== end[2] || canStepFromPaving(from[1], end[1])),

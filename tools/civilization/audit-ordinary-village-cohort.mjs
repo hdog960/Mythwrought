@@ -32,7 +32,9 @@ const expandHousing = populationFlag === '--housing-expansion';
 const snowCandidate = populationFlag === '--snow-candidate';
 const countFlag = flags.find(flag => flag.startsWith('--count='));
 const seedFlag = flags.find(flag => flag.startsWith('--seed='));
+const regionFlag = flags.find(flag => flag.startsWith('--region='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
+const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=([678])$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || useProduction || expandHousing || snowCandidate;
 const packageOnly = populationFlag === '--package-qualification';
@@ -41,7 +43,8 @@ assert.ok(output && ['desert', 'snow'].includes(biome) && Number.isSafeInteger(l
   (populationFlag === undefined || useProduction || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
   (countFlag === undefined || (useProduction || snowCandidate) && targetCount > 0) &&
   (seedFlag === undefined || (useProduction || snowCandidate) && selectedSeed === (selectedSeed | 0)) &&
-  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)));
+  (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
+  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -159,9 +162,11 @@ if (packageOnly) {
 const buildingOverlay = blueprint => useProduction || snowCandidate && !admissions.has(blueprint.id) ?
   production.buildHearthsDoorSuccessor(blueprint) : buildReviewedHearthOverlay(blueprint,
     catalog.get(blueprint.id).sourceVersion, overlays.get(blueprint.id), buildHearthsDoorSuccessor);
-const offsets = [];
+const offsets = selectedRegion ? [selectedRegion] : [];
 const regionRadius = targetCount || selectedSeed !== undefined ? 7 : 3;
-for (let z = -regionRadius; z <= regionRadius; z++) for (let x = -regionRadius; x <= regionRadius; x++) offsets.push([x, z]);
+if (!selectedRegion) {
+  for (let z = -regionRadius; z <= regionRadius; z++) for (let x = -regionRadius; x <= regionRadius; x++) offsets.push([x, z]);
+}
 offsets.sort(([x, z], [a, b]) => Math.hypot(x, z) - Math.hypot(a, b) || z - b || x - a);
 const rows = [], refusedSeeds = [];
 const started = performance.now();
