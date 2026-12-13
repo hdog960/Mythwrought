@@ -1,0 +1,27 @@
+// The mounted source and original guest-room routes establish these local anchors.
+const siltarch = Object.freeze({
+  canonicalId: 'r1:inn:desert:small:003',
+  sourceVersion: '11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152',
+  turns: 0,
+  currencyRef: 'adventure:coin',
+  revision: 'civ:lodging:v1',
+  tariff: 120,
+  label: 'Siltarch Lantern Court Inn',
+  bedAsset: 'pack5:082',
+  extents: Object.freeze({ x: 39, z: 33 }),
+  rooms: Object.freeze([
+    Object.freeze({ id: 'west-sleeping', label: 'West guest room', bed: Object.freeze([5, 1, 12]),
+      stance: Object.freeze([7, 1, 13.375]), variant: 'wanderer-quilt', rotation: 0 }),
+    Object.freeze({ id: 'south-sleeping', label: 'South guest room', bed: Object.freeze([12, 1, 27]),
+      stance: Object.freeze([14, 1, 26.625]), variant: 'wanderer-quilt', rotation: 0 }),
+    Object.freeze({ id: 'east-sleeping', label: 'East guest room', bed: Object.freeze([21, 1, 26]),
+      stance: Object.freeze([20.25, 1, 27.625]), variant: 'wanderer-quilt', rotation: 0 }),
+  ]),
+});
+
+const innPolicies = new Map([[siltarch.canonicalId, siltarch]]);
+
+export function readLodgingPolicy({ canonicalId, sourceVersion, turns } = {}) {
+  const policy = innPolicies.get(canonicalId);
+  return policy?.sourceVersion === sourceVersion && policy?.turns === turns ? policy : null;
+}

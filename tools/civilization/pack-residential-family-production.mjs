@@ -45,12 +45,13 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
   indexedByAsset.set(indexed.asset, { bytes, source: indexed.source, vertices, meshBytes });
 }
 const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
-const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity] = await Promise.all([
+const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity, installedCompactPack1] = await Promise.all([
   readFile(resolve(priorDirectory, 'catalog.json.gz')).then(gunzipSync),
   readFile(resolve(priorDirectory, 'production-approvals.json.gz')).then(gunzipSync),
   readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-13/ordinary-copperfold-production-stock-road-and-map.json.gz')),
   readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-13/ordinary-desert-production-six-installed-diagnostic.json')),
   readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-05/v359-stock-city-population.json')),
+  readFile(resolve(root, 'docs/developer-checkpoints/evidence/2026-12-12/v876-pack1-lumberyard/dense-section.json')),
 ]);
 assert.deepEqual([builderHead, indexBytes.length, sha(indexBytes), approvalBytes.length, sha(approvalBytes)],
   [prior.expectedBuilderHead, prior.expectedIndexBytes, prior.expectedIndexSha256, prior.expectedApprovalBytes, prior.expectedApprovalSha256]);
@@ -58,11 +59,17 @@ const catalog = JSON.parse(indexBytes), approval = JSON.parse(approvalBytes);
 assert.equal(catalog.geometry.builderTree, builderTree);
 assert.equal(approval.indexSha256, sha(indexBytes));
 const installed = JSON.parse(gunzipSync(installedSmall)), medium = JSON.parse(installedMedium), city = JSON.parse(installedCity);
+const compact = JSON.parse(installedCompactPack1);
 assert.ok(installed.groundStops.length === 100 && installed.streetStops.length === 74 && installed.liveVillage.citizens.length === 11);
 assert.ok(medium.offline && medium.cold.live.citizens.length === 11 && medium.cold.live.phase === 'reopened');
 assert.equal(city.exactColdOrdinarySave, true);
 assert.equal(city.workday.cityPopulation.residents.length, 32);
 assert.ok(city.workday.cityPopulation.awake <= city.workday.awakeLimit && city.workday.citizen.actor.grounded);
+assert.equal(compact.exactColdSidecar, true);
+assert.deepEqual(compact.errors, []);
+assert.deepEqual(compact.renderErrors, []);
+assert.deepEqual(compact.rendered, compact.restored);
+assert.equal(compact.placed.rows, compact.rendered.instances);
 
 const existing = new Set(approval.admissions.map(row => row.canonicalId));
 const geometry = { ...prior.geometry };
@@ -90,7 +97,6 @@ for (const filename of reports) {
     }
     let check = 'source-and-native-evidence';
     try {
-      assert.ok(!report.allowCompactPack1, 'Compact Pack 1 residence lacks a corresponding installed dwelling witness');
       const original = sources.get(canonicalId);
       assert.deepEqual([original.version, original.sourcePath, original.sourceBlob],
         [sourceVersion, result.producer.path, result.producer.blob]);
@@ -109,6 +115,18 @@ for (const filename of reports) {
       const blueprint = JSON.parse(payload);
       assert.equal(blueprint.id, original.producerId ?? canonicalId);
       assert.equal(blueprint.category, 'house', 'Residential admissions require an original house');
+
+      check = 'compact-pack1-runtime-evidence';
+      const compactSections = result.compactPack1Sections ?? [];
+      if (report.allowCompactPack1) {
+        assert.ok(Array.isArray(result.compactPack1Sections), 'Compact Pack 1 native evidence is missing its section measurements');
+        for (const section of compactSections) {
+          assert.ok(section.compactInstances > 0 && section.compactInstances <= section.instances && section.instances <= compact.rendered.instances &&
+            section.vertices > 0 && section.vertices <= compact.rendered.vertices && section.opaqueBytes <= section.vertices * 36 &&
+            section.materialIds.length && section.materialIds.every(id => compact.placed.originalShapeIds.includes(id)),
+          'Compact Pack 1 section is outside the installed material and density evidence');
+        }
+      }
 
       check = 'indexed-roof-runtime-evidence';
       const indexedRoof = result.roofAlignment?.indexedBytes === undefined ? null : result.roofAlignment;
@@ -149,6 +167,7 @@ for (const filename of reports) {
         native, nativeSnapshot: result.nativeSnapshot, ...(result.originalWitness ? { originalWitness: result.originalWitness } :
           { structuralBasis: result.structuralBasis }), familyInstalledEvidence: representation,
         ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
+        ...(compactSections.length ? { compactPack1: { sections: compactSections, installed: ref(installedCompactPack1) } } : {}),
         ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: ref(indexedEvidence.bytes, indexedEvidence.source) } } : {}),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
         pack5Bytes, originalSource: result.producer };

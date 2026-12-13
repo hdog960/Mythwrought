@@ -1,0 +1,45 @@
+{
+  "stage": "original Siltarch paid lodging and one-time rest recovered offline",
+  "identity": {
+    "site": "civ:surface-v1:1417612859:1:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+  "errors": [],
+  "release": "20261213-civilization-paid-lodging-rc1",
+  "checkIn": {
+    "receipt": {
+      "revision": 4,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:lodging:check-in",
+        "evidence": "{\"placementReference\":\"{\\\"site\\\":\\\"civ:surface-v1:1417612859:1:5\\\",\\\"seed\\\":1417612859,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"0ac28fc743c2b06f1006b61b027467faf176710ef07ae619e99d7cdc87517455\\\"}\",\"canonicalId\":\"r1:inn:desert:small:003\",\"sourceVersion\":\"11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152\",\"room\":\"west-sleeping\"}",
+        "expectedRevision": 3,
+        "sourceRevision": "0",
+        "attemptId": "lodging:book:4"
+      },
+      "claim": "lodging:book:4",
+      "outcome": "{\"kind\":\"lodging-check-in\",\"canonicalId\":\"r1:inn:desert:small:003\",\"room\":\"west-sleeping\",\"currencyRef\":\"adventure:coin\",\"units\":120,\"stayRevision\":4}"
+    },
+    "exactPurse": 880
+  },
+  "rest": {
+    "receipt": {
+      "revision": 5,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:lodging:rest",
+        "evidence": "{\"placementReference\":\"{\\\"site\\\":\\\"civ:surface-v1:1417612859:1:5\\\",\\\"seed\\\":1417612859,\\\"generator\\\":\\\"mythwrought-world-ascension-v120\\\",\\\"digest\\\":\\\"0ac28fc743c2b06f1006b61b027467faf176710ef07ae619e99d7cdc87517455\\\"}\",\"canonicalId\":\"r1:inn:desert:small:003\",\"sourceVersion\":\"11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152\",\"room\":\"west-sleeping\"}",
+        "expectedRevision": 4,
+        "sourceRevision": "4",
+        "attemptId": "lodging:rest:4"
+      },
+      "claim": "lodging:rest:4",
+      "outcome": "{\"kind\":\"lodging-rest\",\"canonicalId\":\"r1:inn:desert:small:003\",\"room\":\"west-sleeping\",\"stayRevision\":4}"
+    },
+    "exactCold": true,
+    "wrongRoomRefused": true,
+    "repeatRefused": true
+  }
+}

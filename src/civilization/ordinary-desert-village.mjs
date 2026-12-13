@@ -8,6 +8,7 @@ import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
+import { openVillageLodging } from './village-lodging.mjs';
 
 /** Attach one actual generated village to the existing actor and trade owners. */
 export async function openOrdinaryVillage(ports, scope) {
@@ -48,6 +49,8 @@ export async function openOrdinaryVillage(ports, scope) {
   const grain = barn ? await openBarnStockCommerce(activePorts, receipts, barn, {
     label: 'Saltwind Threshing Store', catalogRevision: 'civ:saltwind:wares-v1', valuationRevision: 'adventure:ad5:saltwind-v1',
   }) : null;
+  const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
+  const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
   if (!isCurrent()) return null;
   const trade = routeStockSettlementVenues([redwash, grain].filter(Boolean));
   const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
@@ -57,5 +60,6 @@ export async function openOrdinaryVillage(ports, scope) {
   return Object.freeze({ citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
-    readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null, observe, isCurrent });
+    readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null,
+    readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }

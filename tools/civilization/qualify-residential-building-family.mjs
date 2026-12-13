@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
+import { manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
@@ -155,6 +156,18 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       const snapshot = [cold.save(), cold.pack2Snapshot(), state.manual14.snapshot(), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
       assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
       result.nativeSnapshot = sha(JSON.stringify(snapshot));
+      if (allowCompactPack1) {
+        const layer = state.manual14.layer;
+        const sections = new Set(layer.entries().map(row => manual14ChunkKey(row.at)));
+        result.compactPack1Sections = [...sections].flatMap(key => {
+          const section = key.split(',').map(Number);
+          const mesh = meshManual14Chunk(layer, ...section);
+          if (!mesh.compactPack1) return [];
+          const ids = layer.entriesInSection(...section).filter(row => row.sourcePack === 1).map(row => row.numericId);
+          return [{ key, compactInstances: ids.length, materialIds: [...new Set(ids)].sort((a, b) => a - b),
+            instances: mesh.instances, vertices: mesh.vertices, opaqueBytes: mesh.opaque.byteLength }];
+        });
+      }
       check = 'native-entrance-and-clearance';
       const [{ at: [ex, , ez], facing }] = plan.entrances;
       const [dx, dz] = facingSteps[facing];

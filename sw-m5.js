@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-indexed-housing-cohort-rc1';
-const ASSET_RELEASE='20261213-civilization-indexed-housing-cohort-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261213-civilization-original-siltarch-production-rc1';
+const ASSET_RELEASE='20261213-civilization-original-siltarch-production-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -290,6 +290,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/canonical-roster-owner.mjs",
   "./src/age-of-integration/original-mob-writer-retirement.mjs",
   "./src/age-of-integration/private-roster-adoption.mjs",
+  "./src/age-of-integration/shared-lodging-plan.mjs",
   "./src/age-of-integration/private-merchant-transactions.mjs",
   "./src/age-of-integration/private-temple-discovery.mjs",
   "./src/age-of-integration/private-temple-affiliation.mjs",
@@ -758,9 +759,16 @@ const SOURCE_ASSETS=[
   "./src/civilization/temperate-town-library.mjs",
   "./src/civilization/desert-village-residents.mjs",
   "./src/civilization/ordinary-desert-village.mjs",
+  "./src/civilization/lodging-policy.mjs",
+  "./src/civilization/village-lodging.mjs",
   "./src/civilization/ordinary-desert-production.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
   "./assets/civilization/ordinary-desert-production/residential-receiving.mjs",
+  "./assets/civilization/ordinary-desert-production/housing/12d11ffcc89f645eff366a31dda4ef1d0ebf0c35a965445cc7dc0863128ecfdf.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/673cfa8c6b5e2a4e7d89e6c65911fd31d48fc0a550504bdf4d82453637666df7.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/734cecbb2a84afe7279ddfb1b08f316990a53b6e06b0183694107745191850c9.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/920fe4a424b964debcacc6a4ba3a1aa818f9cd303d82f0f189ede40bf5b470c1.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/aed4fe7cd504d5fc0616a6825bd2a1cd571b63beb8630965c3cb338224007059.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/c0678361426b03b1cc3a65753184c10dfd271584094fd266f05e7ca5184dd88e.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/cef1c8fc3a0a9293c1a86bae7e94a13f4673c9d19c2e3d31858fa96f2ffa3fec.json.gz",

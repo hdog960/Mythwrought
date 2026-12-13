@@ -1,0 +1,33 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 100,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:inn:desert:small:003",
+      "sourceVersion": "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "staffed paid lodging",
+      "originalWitness": {
+        "file": "qualification/natural-desert-originals.json",
+        "digest": "7bfee842e5711dc92906ad15cfe4320099c6090debe03d3f8b079a7399f90997",
+        "snapshot": "1d5b21daf3677e434d930f7d077697c568bbee13c9c229702ede5fd2b4fa04d6"
+      },
+      "guestRooms": 3,
+      "native": "sha256:b40bf29508b40b4d0d9763223c9785dfe5e3d991f1425f7dbd34aad556742782#r1:inn:desert:small:003",
+      "functional": "sha256:54de02ec9d043103cf477d8f41adce831637b3f47c0f829466e7f7b10b4aa358",
+      "originalVisual": "sha256:35f9a6672d4a554417af52990983796890c78e095554dc5f6be47133784d1d00",
+      "nativeSnapshot": "a3ef943fd91f91910e87696ffbeb37d009583e983098dd8fa9366dd32a40e8e9",
+      "source": {
+        "path": "src/building-pool/unified/housing-hospitality-originals.mjs",
+        "blob": "a7f0e19b35c9a4573a9d66f7bf554c837bf350aa"
+      },
+      "placementContractSha256": "5f0a3c8e2cd0ced02f23f3763dd816eaaf58937addf138c1fa175c384af13717"
+    }
+  ]
+}

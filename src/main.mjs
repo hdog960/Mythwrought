@@ -2683,6 +2683,57 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     message('You use the staffed warm room at '+visit.label+'.');
     canvas.focus({preventScroll:true});
   };
+  const lodgingControls=document.createElement('div');
+  lodgingControls.className='world-context-actions';
+  const bookRoom=document.createElement('button'),restInRoom=document.createElement('button');
+  for(const [button,label] of [[bookRoom,'Rent a room'],[restInRoom,'Rest in rented room']]){
+    button.type='button';button.className='action';button.textContent=label;button.hidden=true;
+    lodgingControls.append(button);
+  }
+  const lodgingDialog=document.createElement('dialog');
+  lodgingDialog.className='adventure-fixture-dialog stock-commerce-dialog';
+  if(isolatedMountain&&!developmentHost){
+    canvas.parentElement.append(lodgingControls);
+    document.body.append(lodgingDialog);
+  }
+  bookRoom.onclick=()=>{
+    const offer=ordinaryService('readLodgingOffer');
+    if(!offer||lodgingDialog.open)return;
+    lodgingDialog.setAttribute('aria-label',offer.label);
+    const form=document.createElement('form'),label=document.createElement('label'),rooms=document.createElement('select');
+    const confirm=document.createElement('button'),cancel=document.createElement('button');
+    label.append('Guest room',rooms);
+    for(const room of offer.rooms){
+      const option=document.createElement('option');option.value=room.id;option.textContent=room.label;rooms.append(option);
+    }
+    confirm.textContent='Rent room for '+offer.tariff+' coins';
+    cancel.type='button';cancel.textContent='Cancel';cancel.onclick=()=>lodgingDialog.close();
+    form.append(label,confirm,cancel);lodgingDialog.replaceChildren(form);
+    form.onsubmit=async event=>{
+      event.preventDefault();
+      confirm.disabled=true;cancel.disabled=true;
+      try{
+        const result=await offer.book(rooms.value);
+        lodgingDialog.close();
+        let text='The room could not be rented.';
+        if(result.ok)text='Room rented. Rest at your guest bed.';
+        if(result.state==='shared-coins-unavailable')text='Open the settlement purse at a staffed merchant first.';
+        message(text);
+      }catch{lodgingDialog.close();message('The room could not be rented.');}
+      finally{canvas.focus({preventScroll:true});}
+    };
+    lodgingDialog.showModal();
+  };
+  restInRoom.onclick=async()=>{
+    const rest=ordinaryService('readGuestRest');
+    if(!rest||restInRoom.disabled)return;
+    restInRoom.disabled=true;
+    try{
+      const result=await rest.use();
+      message(result.ok?'You rest in the '+rest.label.toLowerCase()+'.':'The lodging stay could not be used.');
+    }catch{message('The lodging stay could not be used.');}
+    finally{restInRoom.disabled=false;canvas.focus({preventScroll:true});}
+  };
   let hospitalControls=null;
   const gardenCourtControls=document.createElement('div');
   gardenCourtControls.className='world-context-actions';
@@ -5662,6 +5713,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
     warmRoomControls.hidden=!readWarmRoom();
+    if(isolatedMountain&&!developmentHost){
+      bookRoom.hidden=lodgingDialog.open||!ordinaryService('readLodgingOffer');
+      restInRoom.hidden=!ordinaryService('readGuestRest');
+    }
     if(stockCommerceControls)stockCommerceControls.hidden=stockCommerceDialog.open||!stockTradeVenue()?.isTradeAvailable();
     if(hospitalControls)hospitalControls.hidden=!avalancheHealth?.observe();
     gardenCourtControls.hidden=nativeDimension||g2CreativeEnabled||!gardenCourtHealth?.observe();

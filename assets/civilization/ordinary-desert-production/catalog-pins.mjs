@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1013741,
-  "expectedIndexSha256": "fffeb259cb75371dd74095c4522da1ae839a7ac713a59d20562fdb1bfbc8c817",
-  "expectedApprovalBytes": 872844,
-  "expectedApprovalSha256": "4dc21435fc31a0d9ee127f4c213b43d47370af1f4dc6919ef1cf5bb2fce2dc6a",
+  "expectedIndexBytes": 1019771,
+  "expectedIndexSha256": "8c846f784c53c7953affcdb5c7e4aa3c86827e59ed0b324e53fd84157895c27b",
+  "expectedApprovalBytes": 899370,
+  "expectedApprovalSha256": "b3ebc5ebb6fd5b665ee4fed767fd013e2575ab8993b2e7f516f5e436dff767a1",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -99,6 +99,12 @@ export const pins = {
     "c0678361426b03b1cc3a65753184c10dfd271584094fd266f05e7ca5184dd88e": "ordinary-desert-production/housing",
     "3e4cefa2b7c4e6ca8ad8ac84892a145d94a1efe933ed3de0ba9a1629d5c46270": "ordinary-desert-production/housing",
     "cef1c8fc3a0a9293c1a86bae7e94a13f4673c9d19c2e3d31858fa96f2ffa3fec": "ordinary-desert-production/housing",
-    "ed2c0a885d59b0f09f5a716746527357833fca385b840d7d0c6054c073a10593": "ordinary-desert-production/housing"
+    "ed2c0a885d59b0f09f5a716746527357833fca385b840d7d0c6054c073a10593": "ordinary-desert-production/housing",
+    "12d11ffcc89f645eff366a31dda4ef1d0ebf0c35a965445cc7dc0863128ecfdf": "ordinary-desert-production/housing",
+    "920fe4a424b964debcacc6a4ba3a1aa818f9cd303d82f0f189ede40bf5b470c1": "ordinary-desert-production/housing",
+    "734cecbb2a84afe7279ddfb1b08f316990a53b6e06b0183694107745191850c9": "ordinary-desert-production/housing",
+    "aed4fe7cd504d5fc0616a6825bd2a1cd571b63beb8630965c3cb338224007059": "ordinary-desert-production/housing",
+    "673cfa8c6b5e2a4e7d89e6c65911fd31d48fc0a550504bdf4d82453637666df7": "ordinary-desert-production/housing",
+    "11266ba0d7921545e0c7caf0a5ed0b17307784a3ae0ad364fb604d0ef85a8152": "negative1247-v55-eastern-desert-town"
   }
 };
