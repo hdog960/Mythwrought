@@ -1,8 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
+import { bossArena } from '../../src/forgotten-depths/bosses.mjs';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import { compileKeyProgression } from '../../src/forgotten-depths/key-progression.mjs';
 import { applyPuzzle, initialPuzzleState, inspectPuzzleClue, puzzleCatalog } from '../../src/forgotten-depths/puzzles.mjs';
+import { compileRewardSites } from '../../src/forgotten-depths/rewards.mjs';
+import { STATE_FIELDS } from '../../src/forgotten-depths/state.mjs';
 import { advanceTrap, initialTrapState, trapCatalog } from '../../src/forgotten-depths/traps.mjs';
 import { physicalRoute } from '../../src/forgotten-depths/traversal.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -108,7 +111,9 @@ if (flags.includes('--puzzle')) {
   report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
 }
 const crushingCeiling = flags.includes('--crushing-ceiling');
-const thirdHatch = flags.includes('--third-hatch');
+const lowestArena = flags.includes('--lowest-arena');
+const remainingHatches = flags.includes('--remaining-hatches') || lowestArena;
+const thirdHatch = flags.includes('--third-hatch') || remainingHatches;
 function auditHatch(next, landing, visits) {
   assert.equal(routeFor(next.upperRoom, landing, next.prior), null);
   const course = visits.slice(1).map((to, index) => {
@@ -152,6 +157,61 @@ if (flags.includes('--second-hatch') || crushingCeiling || thirdHatch) {
       priorHatchesAloneRefused: true };
     assert.deepEqual(report.thirdHatch.course.map(leg => leg.edge), ['e55', 'e75', 'e65', 'e65', 'e61']);
     assert.deepEqual(second.gateCells.map(cell => world.get(...cell)), report.secondHatch.closed);
+  }
+
+  if (remainingHatches) {
+    const gates = keys.flatMap(row => row.gateCells).map(cell => ({ cell, block: world.get(...cell) }));
+    const courses = [
+      { from: 'r3.0', to: 'r4.0', keyId: 'k3', gateId: 'e133',
+        edges: ['e81', 'e87', 'e87', 'e81', 'e84', 'e85', 'e86', 'e89', 'e100'] },
+      { from: 'r4.0', to: 'r5.0', keyId: 'k4', gateId: 'e159',
+        edges: ['e107', 'e108', 'e111', 'e124', 'e126', 'e123', 'e123'] },
+    ];
+    report.remainingHatches = courses.map(({ from, to, keyId, gateId, edges }, index) => {
+      const next = keys[index + 3];
+      assert.deepEqual([next.keyId, next.gateId, ...next.prior],
+        [keyId, gateId, ...keys.slice(0, index + 3).map(row => row.gateId)]);
+      const toKey = routeFor(from, next.roomId, next.prior);
+      const toUpper = routeFor(next.roomId, next.upperRoom, next.prior);
+      const visits = [from, ...[...toKey.legs, ...toUpper.legs].map(leg => leg.to)];
+      const result = auditHatch(next, to, visits);
+      assert.deepEqual(result.course.map(leg => leg.edge), edges);
+      assert.ok(gates.every(({ cell, block }) => world.get(...cell) === block));
+      return { ...result, priorHatchesAloneRefused: true, originalGatesPreserved: true };
+    });
+  }
+
+  if (lowestArena) {
+    const arena = bossArena(graph, geometry, furnishing, binding);
+    const { plan } = arena;
+    const gates = keys.map(row => row.gateId);
+    const [passage] = routeFor('r5.0', plan.roomId, gates).legs;
+    assert.deepEqual([plan.roomId, passage.id], ['r5.6', 'e140']);
+    const ready = [903, -206, 137];
+    const approach = checked(expand(centers.get('r5.0'), [['z', ready[2] + .5]]));
+    assert.deepEqual(approach.route.at(-1), ready);
+    const id = binding.identity;
+    const state = { schema: 1, ...id, ...Object.fromEntries(STATE_FIELDS.map(field => [field, []])),
+      discovered: ['r5.0', plan.roomId], openDoors: gates };
+    const revision = () => graph.digest;
+    const read = (...cell) => world.get(...cell);
+    const midpoint = ([x,y,z]) => [x + .5,y,z + .5];
+    const observation = { ...id, revision: revision(), player: midpoint(ready), live: 0, awake: 0, existingIds: [], occupied: [] };
+    assert.equal(arena.admission({ ...state, openDoors: gates.slice(0, -1) }, observation, read, revision).reason, 'unreachable');
+    const admitted = arena.admission(state, observation, read, revision);
+    assert.equal(admitted.reason, 'owner-review');
+    assert.deepEqual([admitted.request.id, admitted.request.archetype], [plan.actorId, plan.type.id]);
+    assert.equal(arena.admission(state, { ...observation, player: plan.center }, read, revision).reason, 'obstructed');
+    const rewards = compileRewardSites(graph, geometry, furnishing, binding);
+    const loot = rewards.rows.find(row => row.roomId === plan.roomId);
+    const reward = { ...id, revision: revision(), rewardId: loot.id, player: midpoint(loot.cell) };
+    assert.equal(rewards.proposal(state, reward, read, revision).reason, 'progression-locked');
+    const eligible = rewards.proposal({ ...state, defeatedBosses: [plan.id] }, reward, read, revision);
+    assert.equal(eligible.reason, 'owner-review');
+    assert.equal(eligible.request.claimId, loot.claimId);
+    assert.equal(JSON.stringify(live.save()), pristine);
+    report.lowestArena = { approach, passage: passage.id, plan, admitted, reward: eligible.request,
+      gateRequired: gates.at(-1), beforeDefeatRefused: true, overlapRefused: true, nativeProposalsOnly: true };
   }
 
   if (crushingCeiling) {
