@@ -27,12 +27,13 @@ const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
 const spawnCourse=spawnPath?JSON.parse(await readFile(spawnPath,'utf8')):null;
 if(spawnCourse){
   assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
+  assert.deepEqual(fullDescent.route[0],fullDescent.surface,'Use the surface-to-hub report with the separate spawn fixture');
   assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
 }
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
-if(mineOriginalScenery)assert.ok(rotatedSurface&&!spawnCourse&&fullDescent.scenerySidecar?.length===2&&
+if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.length===2&&
   fullDescent.removals?.length&&fullDescent.removals.every(row=>row.direction==='forward'&&row.hit?.instanceKey));
 const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
 const randomRotated=process.argv.includes('--random-rotated-world');
