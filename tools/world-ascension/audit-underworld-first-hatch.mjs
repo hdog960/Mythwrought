@@ -108,7 +108,8 @@ if (flags.includes('--puzzle')) {
   report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
 }
 const crushingCeiling = flags.includes('--crushing-ceiling');
-const thirdHatch = flags.includes('--third-hatch');
+const remainingHatches = flags.includes('--remaining-hatches');
+const thirdHatch = flags.includes('--third-hatch') || remainingHatches;
 function auditHatch(next, landing, visits) {
   assert.equal(routeFor(next.upperRoom, landing, next.prior), null);
   const course = visits.slice(1).map((to, index) => {
@@ -152,6 +153,28 @@ if (flags.includes('--second-hatch') || crushingCeiling || thirdHatch) {
       priorHatchesAloneRefused: true };
     assert.deepEqual(report.thirdHatch.course.map(leg => leg.edge), ['e55', 'e75', 'e65', 'e65', 'e61']);
     assert.deepEqual(second.gateCells.map(cell => world.get(...cell)), report.secondHatch.closed);
+  }
+
+  if (remainingHatches) {
+    const gates = keys.flatMap(row => row.gateCells).map(cell => ({ cell, block: world.get(...cell) }));
+    const courses = [
+      { from: 'r3.0', to: 'r4.0', keyId: 'k3', gateId: 'e133',
+        edges: ['e81', 'e87', 'e87', 'e81', 'e84', 'e85', 'e86', 'e89', 'e100'] },
+      { from: 'r4.0', to: 'r5.0', keyId: 'k4', gateId: 'e159',
+        edges: ['e107', 'e108', 'e111', 'e124', 'e126', 'e123', 'e123'] },
+    ];
+    report.remainingHatches = courses.map(({ from, to, keyId, gateId, edges }, index) => {
+      const next = keys[index + 3];
+      assert.deepEqual([next.keyId, next.gateId, ...next.prior],
+        [keyId, gateId, ...keys.slice(0, index + 3).map(row => row.gateId)]);
+      const toKey = routeFor(from, next.roomId, next.prior);
+      const toUpper = routeFor(next.roomId, next.upperRoom, next.prior);
+      const visits = [from, ...[...toKey.legs, ...toUpper.legs].map(leg => leg.to)];
+      const result = auditHatch(next, to, visits);
+      assert.deepEqual(result.course.map(leg => leg.edge), edges);
+      assert.ok(gates.every(({ cell, block }) => world.get(...cell) === block));
+      return { ...result, priorHatchesAloneRefused: true, originalGatesPreserved: true };
+    });
   }
 
   if (crushingCeiling) {

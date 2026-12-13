@@ -1,0 +1,22 @@
+# UNVERIFIED v48 lower-hatch installation replay
+
+Qualified base `953864c757a87af2f85a4a66e36fe61d6f6e3a59`, sequence 1048. Runtime v921 from `a4028552370a9855f07365c1e9c5ac63e5898039` retains the exact seed 30248 dungeon. The native `--remaining-hatches` report reproduces the complete third-hatch report and adds all original routes for `k3` / `e133` and `k4` / `e159`. The nine fourth-hatch legs, seven fifth-hatch legs and both 28-position stairs passed in both directions. The native audit refused each unopened stair with its prior gates open and restored all original gate cells with exact terrain save bytes. Raw report SHA-256 `b16677c28dd9fba5549039e34a1a1965e6c1c477723c2ed6648d096eaddfb3`.
+
+The separate installed continuation walks from the original lowest landing to all five hatches in Survival. The first r1.8 attempt read the original gate cells after the IndexedDB receipt and before terrain projection. The harness now waits for every exact gate cell to reopen before proceeding. Use the same narrow Chromium runner and keep all original receipt and cold checks.
+
+```sh
+node tools/world-ascension/audit-underworld-first-hatch.mjs /tmp/lower-hatches-native.json --remaining-hatches
+node tools/devkit/preview.mjs 4173
+```
+
+With pinned Playwright 1.58.2 in `NODE_PATH`, run in a second terminal.
+
+```sh
+VEILREACH_ORIGIN=http://127.0.0.1:4173/ \
+  ALPHA_WA_DUNGEON_FIRST_HATCH=/tmp/lower-hatches-native.json \
+  ALPHA_WA_ADVENTURE_REPORT=/tmp/lower-hatches-installed.json \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  node tests/world-ascension-ordinary-adventure-browser.mjs
+```
+
+Check the original 18 preceding receipts, seven third-hatch receipts, ten fourth-hatch receipts and nine fifth-hatch receipts. Recover all five stair projections and the historical save offline. The paths through `r3.8` and `r4.4` are original crypt routes. Preserve any installed encounters or traversal failures and record actual stock movement. Later sixth-floor encounters and rewards have their own acceptance.

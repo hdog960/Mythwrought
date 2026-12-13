@@ -228,6 +228,11 @@ async function walkOriginalFirstHatch(){
   const {key,prelude,stair,lower}=plan;
   const originalGateBlocks=(cells=key.gateCells)=>page.evaluate(points=>
     points.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
+  const openedGateBlocks=async (cells,closed)=>{
+    await wait(({cells,closed})=>cells.every((cell,index)=>window.__mythwroughtTest.block(...cell)!==closed[index]),
+      {cells,closed},30000);
+    return originalGateBlocks(cells);
+  };
   async function expectRecord(count){
     const deadline=Date.now()+30000;
     while(Date.now()<deadline){
@@ -289,9 +294,8 @@ async function walkOriginalFirstHatch(){
   assert.equal(hatch.kind,'dungeon-stair-hatch-opened');
   assert.equal(hatch.receipt.keyReceiptId,report.dungeonQuest.pickup.receipt.receiptId);
   assert.equal(hatch.receipt.settledRevision,plan.dungeon.graph);
-  const opened=await originalGateBlocks();
-  assert.ok(opened.every((block,index)=>block!==plan.closed[index]));
   report.dungeonQuest.hatch=hatch;
+  const opened=await openedGateBlocks(key.gateCells,plan.closed);
   report.stage='walk down the original first stair into '+lower;
   report.dungeonQuest.stair=await walkGroundedCourse(stair.route,{boundedLegs:true});
   current=await expectRecord(++revision);
@@ -301,14 +305,26 @@ async function walkOriginalFirstHatch(){
   assert.deepEqual([landing.fromRoom,landing.edgeId],[key.upperRoom,key.gateId]);
   const first=current, firstRevision=revision;
   const second=plan.secondHatch;
-  if(second){
-    report.secondHatch={walked:[]};
-    const secondKey=second.key;
-    seen.add(lower);
-    for(const {from,to,edge,route} of second.course){
+  const third=plan.thirdHatch;
+  const [fourth,fifth]=plan.remainingHatches??[];
+  const crushing=plan.crushingCeiling;
+  assert.ok(!third || second && !crushing,'The third-hatch and Crushing Ceiling routes diverge at r2.0');
+  assert.ok(!plan.remainingHatches || third && fourth && fifth && plan.remainingHatches.length===2,
+    'Continue both lower hatches from the original third landing');
+  seen.add(lower);
+  const followingHatches=[
+    {field:'secondHatch',ordinal:'second',next:second,receiptCount:6},
+    {field:'thirdHatch',ordinal:'third',next:third,receiptCount:7},
+    {field:'fourthHatch',ordinal:'fourth',next:fourth,receiptCount:10},
+    {field:'fifthHatch',ordinal:'fifth',next:fifth,receiptCount:9},
+  ].filter(({next})=>next);
+  for(const {field,ordinal,next,receiptCount} of followingHatches){
+    const hatchReport=report[field]={walked:[]};
+    const nextKey=next.key, predecessor=current;
+    for(const {from,to,edge,route} of next.course){
       report.stage='walk the original '+edge+' passage to '+to;
       const walked=await walkGroundedCourse(route,{boundedLegs:true});
-      report.secondHatch.walked.push({from,to,edge,walked});
+      hatchReport.walked.push({from,to,edge,walked});
       if(!seen.has(to)){
         current=await expectRecord(++revision);
         const receipt=current.receipts.at(-1);
@@ -317,39 +333,94 @@ async function walkOriginalFirstHatch(){
         assert.deepEqual([observed.fromRoom,observed.edgeId],[from,edge]);
         seen.add(to);
       }
-      if(to===secondKey.roomId){
-        report.stage='take the original second key in '+to;
+      if(to===nextKey.roomId){
+        report.stage='take the original '+ordinal+' key in '+to;
         await page.getByRole('button',{name:'Take dungeon key',exact:true}).tap();
         current=await expectRecord(++revision);
         const pickup=JSON.parse(current.receipts.at(-1).outcome);
         assert.equal(pickup.kind,'dungeon-key-claimed');
-        assert.equal(pickup.receipt.keyId,secondKey.keyId);
-        report.secondHatch.pickup=pickup;
+        assert.equal(pickup.receipt.keyId,nextKey.keyId);
+        hatchReport.pickup=pickup;
       }
     }
-    report.stage='walk to and open the original second stair hatch';
-    report.secondHatch.approach=await walkGroundedCourse(second.approach.route,{boundedLegs:true});
-    assert.deepEqual(await originalGateBlocks(secondKey.gateCells),second.closed);
+    report.stage='walk to and open the original '+ordinal+' stair hatch';
+    hatchReport.approach=await walkGroundedCourse(next.approach.route,{boundedLegs:true});
+    assert.deepEqual(await originalGateBlocks(nextKey.gateCells),next.closed);
     await page.getByRole('button',{name:'Open stair hatch',exact:true}).tap();
     current=await expectRecord(++revision);
     const outcome=JSON.parse(current.receipts.at(-1).outcome);
     assert.equal(outcome.kind,'dungeon-stair-hatch-opened');
-    assert.equal(outcome.receipt.keyReceiptId,report.secondHatch.pickup.receipt.receiptId);
+    assert.equal(outcome.receipt.keyReceiptId,hatchReport.pickup.receipt.receiptId);
     assert.equal(outcome.receipt.settledRevision,plan.dungeon.graph);
-    const secondOpened=await originalGateBlocks(secondKey.gateCells);
-    assert.ok(secondOpened.every((block,index)=>block!==second.closed[index]));
-    report.stage='walk into the original second lower-floor landing';
-    const secondStair=await walkGroundedCourse(second.stair.route,{boundedLegs:true});
+    hatchReport.hatch=outcome;
+    const nextOpened=await openedGateBlocks(nextKey.gateCells,next.closed);
+    report.stage='walk into the original '+ordinal+' lower-floor landing';
+    const nextStair=await walkGroundedCourse(next.stair.route,{boundedLegs:true});
     current=await expectRecord(++revision);
     assert.deepEqual([current.decoded.quest.status,current.decoded.dungeon.openDoors],
-      ['completed',[key.gateId,secondKey.gateId]]);
-    assert.deepEqual(current.receipts.slice(0,firstRevision),first.receipts);
+      ['completed',[...nextKey.prior,nextKey.gateId]]);
+    assert.deepEqual(current.receipts.slice(0,predecessor.revision),predecessor.receipts);
     const arrived=JSON.parse(current.receipts.at(-1).outcome);
-    assert.ok(arrived.semanticId.endsWith('/'+second.lower));
-    assert.deepEqual([arrived.fromRoom,arrived.edgeId],[secondKey.upperRoom,secondKey.gateId]);
-    assert.equal(revision-firstRevision,6);
-    Object.assign(report.secondHatch,{hatch:outcome,opened:secondOpened,landing:arrived,stair:secondStair,
-      originalReceiptsPreserved:true,receipts:current.receipts.slice(firstRevision),revision});
+    assert.ok(arrived.semanticId.endsWith('/'+next.lower));
+    assert.deepEqual([arrived.fromRoom,arrived.edgeId],[nextKey.upperRoom,nextKey.gateId]);
+    assert.equal(revision-predecessor.revision,receiptCount);
+    seen.add(next.lower);
+    Object.assign(hatchReport,{opened:nextOpened,landing:arrived,stair:nextStair,
+      originalReceiptsPreserved:true,receipts:current.receipts.slice(predecessor.revision),revision});
+    if(next===second&&(third||crushing)){
+      const previous=JSON.parse(await readFile(new URL(
+        '../docs/developer-checkpoints/evidence/2026-12-12/v918-underworld-second-hatch.json',import.meta.url),'utf8'));
+      assert.equal(current.revision,previous.installed.revision);
+      assert.deepEqual(hatchReport.receipts,previous.installed.receipts);
+    }
+  }
+  if(crushing){
+    assert.ok(second);
+    const {spec,passage,center}=crushing;
+    const span=route=>walkGroundedCourse(route,{boundedLegs:true});
+    const trap=phase=>page.waitForFunction(({id,phase})=>{
+      const state=window.__mythwroughtTest.forgottenDepthsTrap();
+      if(state?.id!==id || state.phase!==phase || phase==='active'&&!state.exposure.length)return null;
+      const vertices=Number(document.querySelector('#scene').dataset.dungeonTrapVertices);
+      if((phase==='warning'||phase==='active')?!(vertices>0):vertices!==0)return null;
+      return { ...state,vertices };
+    },{id:spec.id,phase},{timeout:45000}).then(handle=>handle.jsonValue());
+    const health=()=>page.evaluate(()=>window.__mythwroughtTest.mobStatus()?.health);
+    report.stage='return up e80 and walk e38 to the original Crushing Ceiling';
+    const returnStair=await span(second.stair.route.toReversed());
+    const upperRoom=await span(second.approach.route.toReversed());
+    const approach=await span(crushing.approach.route);
+    const predecessor=current;
+    current=await expectRecord(++revision);
+    assert.deepEqual(current.receipts.slice(0,-1),predecessor.receipts);
+    const roomReceipt=current.receipts.at(-1);
+    assert.ok(roomReceipt.claim.endsWith('/'+spec.roomId));
+    const {fromRoom,edgeId}=JSON.parse(roomReceipt.outcome);
+    assert.deepEqual([fromRoom,edgeId],[passage.from,passage.id]);
+    const ready=await trap('ready');
+    assert.deepEqual(ready,{id:spec.id,family:spec.family,phase:'ready',cycle:0,exposure:[],vertices:0});
+    const healthBefore=await health();
+    assert.ok(Number.isFinite(healthBefore)&&healthBefore>13);
+    report.crushingCeiling={returnStair,upperRoom,approach,roomReceipt,ready,healthBefore};
+
+    report.stage='take the original Crushing Ceiling warning and strike in Survival';
+    const [entered,warning,exposed]=await Promise.all([span(crushing.trigger.route),trap('warning'),trap('active')]);
+    assert.equal(warning.cycle,1);
+    assert.ok(warning.vertices>0);
+    assert.deepEqual(warning.exposure,[]);
+    assert.equal(exposed.cycle,1);
+    assert.ok(exposed.vertices>0);
+    assert.ok(exposed.exposure.every(cell=>cell[0]===center[0]&&spec.path.some(point=>
+      point.every((coordinate,axis)=>coordinate===cell[axis]))));
+    const healthAfter=healthBefore-13;
+    await page.getByText('The crushing ceiling hit you',{exact:true}).waitFor({timeout:30000});
+    assert.equal(await health(),healthAfter);
+    const cooldown=await trap('cooldown');
+    assert.equal(cooldown.cycle,1);
+    assert.equal(cooldown.vertices,0);
+    assert.equal(await health(),healthAfter);
+    assert.equal(await page.evaluate(()=>document.querySelector('#scene').getContext('webgl2').getError()),0);
+    Object.assign(report.crushingCeiling,{entered,warning,exposed,cooldown,healthAfter,revision});
   }
   report.stage='cold recover the original journal and opened stairs offline';
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
@@ -358,10 +429,15 @@ async function walkOriginalFirstHatch(){
   assert.equal((await expectRecord(revision)).bytes,current.bytes);
   await wait(({opened,cells})=>opened.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
     {opened,cells:key.gateCells},30000);
-  if(second){
+  for(const {field,next} of followingHatches){
     await wait(({blocks,cells})=>blocks.every((block,index)=>block===window.__mythwroughtTest.block(...cells[index])),
-      {blocks:report.secondHatch.opened,cells:second.key.gateCells},30000);
-    report.secondHatch.exactOfflineReceiptsAndGates=true;
+      {blocks:report[field].opened,cells:next.key.gateCells},30000);
+    report[field].exactOfflineReceiptsAndGates=true;
+  }
+  if(crushing){
+    assert.equal(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsTrap()),null);
+    report.crushingCeiling.exactOfflineDungeonReceipts=true;
+    report.crushingCeiling.noTrapReplayAtSpawn=true;
   }
   await pause();
   await progress.waitFor({state:'visible'});
