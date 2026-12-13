@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261212-windfold-shoulders-commission-rc1';
-const ASSET_RELEASE='20261212-windfold-shoulders-commission-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261212-west-cinnabar-residents-rc1';
+const ASSET_RELEASE='20261212-west-cinnabar-residents-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -640,6 +640,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/negative1247-v55-western-desert-town/dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/f19234c4a3b8a02add27c44b236ceefb8c8a87f24fe20a54b0080262e37dc3dd.json.gz",
   "./assets/civilization/negative1247-v55-western-desert-town/review.mjs",
+  "./assets/civilization/negative1247-v55-western-desert-town/residents.mjs",
   "./assets/civilization/seed32231-v55-desert-city/residents.mjs",
   "./assets/civilization/seed32231-v55-desert-city/tavern-workday.mjs",
   "./assets/civilization/seed27070-desert-village/approvals.json.gz",

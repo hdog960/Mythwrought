@@ -22,7 +22,8 @@ assert.deepEqual(world.forgottenDepthsSource, dungeon);
 const layout = world.forgottenDepthsLayout, { graph, geometry, furnishing, binding } = layout;
 const centers = new Map(geometry.rooms.map(({ id, x, y, z }) => [id, [x, y + 1, z]]));
 const hub = 'r0.1', puzzle = 'r0.5', lower = 'r1.0';
-const key = compileKeyProgression(graph, geometry, furnishing, binding).rows[0];
+const keys = compileKeyProgression(graph, geometry, furnishing, binding).rows;
+const key = keys[0];
 assert.deepEqual([centers.get(hub), key.keyId, key.roomId, key.upperRoom, key.gateId],
   [dungeon.hub, 'k0', 'r0.4', 'r0.15', 'e54']);
 const routeFor = (from, to, opened = []) => physicalRoute(graph, geometry, furnishing, from, to, opened);
@@ -104,6 +105,37 @@ if (flags.includes('--puzzle')) {
   assert.equal(projected.solvedNow, true);
   assert.ok(visits.every(({ station }) => read(...station.cell) === BLOCK.AIR));
   report.puzzle = { spec, center, visits, emptyRefused: true, nativeProjectedWeights: projected.state };
+}
+if (flags.includes('--second-hatch')) {
+  const second = keys[1], secondLower = 'r2.0';
+  assert.deepEqual([second.keyId, second.roomId, second.gateId, second.upperRoom],
+    ['k1', 'r1.2', 'e80', 'r1.10']);
+  assert.equal(routeFor(second.upperRoom, secondLower, [key.gateId]), null);
+  const visits = [lower, 'r1.1', second.roomId, 'r1.1', lower, second.upperRoom];
+  const course = visits.slice(1).map((to, index) => {
+    const from = visits[index];
+    const [leg, ...other] = routeFor(from, to, [key.gateId]).legs;
+    assert.deepEqual(other, []);
+    const path = checked(expand(centers.get(from), leg.points));
+    assert.deepEqual(path.route.at(-1), centers.get(to));
+    return { from, to, edge: leg.id, ...path };
+  });
+  assert.deepEqual(course.map(leg => leg.edge), ['e28', 'e29', 'e29', 'e28', 'e48']);
+  const [descent] = routeFor(second.upperRoom, secondLower, [key.gateId, second.gateId]).legs;
+  const before = checked(expand(centers.get(second.upperRoom), descent.points.slice(0, 2)));
+  assert.deepEqual(before.route.at(-1), second.hatchCell);
+  layout.projectOpenDoors([key.gateId]);
+  const closedBlocks = second.gateCells.map(cell => world.get(...cell));
+  layout.projectOpenDoors([key.gateId, second.gateId]);
+  assert.ok(second.gateCells.every((cell, index) => world.get(...cell) !== closedBlocks[index]));
+  const stairs = checked(expand(second.hatchCell, descent.points.slice(2)));
+  assert.deepEqual(stairs.route.at(-1), centers.get(secondLower));
+  layout.projectOpenDoors([]);
+  assert.deepEqual(second.gateCells.map(cell => world.get(...cell)), closedBlocks);
+  assert.deepEqual(key.gateCells.map(cell => world.get(...cell)), closed);
+  assert.equal(JSON.stringify(live.save()), pristine);
+  report.secondHatch = { key: second, lower: secondLower, course, approach: before, stair: stairs,
+    closed: closedBlocks, firstHatchRequired: key.gateId, firstHatchAloneRefused: true };
 }
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ seed, hub, rooms: [...new Set(prelude.map(row => row.to))], key: key.keyId, hatch: key.gateId,

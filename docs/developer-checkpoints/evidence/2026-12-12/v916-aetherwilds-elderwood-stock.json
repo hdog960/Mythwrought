@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "checkpoint": "v916",
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v96",
+  "browser": "159.0.8154.58",
+  "build": "20261212-windfold-shoulders-commission-rc1",
+  "fixture": "v915-aetherwilds-elderwood-overland-fixture.json",
+  "native": "v915-aetherwilds-elderwood-native.json",
+  "scope": "Continuous installed Chromium Survival from the actual paired rod to the original Elderwood Rootbell and back. Reaches the original resident harvest ray and leaves the plant untouched. No physical iPhone or release claim.",
+  "actualArrival": {
+    "x": 296.5,
+    "z": 1225.5,
+    "feet": 23.001,
+    "yaw": -2.356194490192345,
+    "seed": -757,
+    "creative": false,
+    "onGround": true
+  },
+  "route": {
+    "id": "elderwood-rootbell",
+    "digest": "d3ebaec3b34d2c5d1f4c8f6c84531787e76c60076ecb78750f2fc150bc1c338a",
+    "positions": 784,
+    "start": {
+      "x": 296.5,
+      "z": 1225.5,
+      "feet": 23.001,
+      "yaw": -2.356194490192345,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "reached": {
+      "x": 778.4946402035869,
+      "z": 1512.4999963678163,
+      "feet": 42.00072721540547,
+      "yaw": -1.5707945058230102,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "originalPlantLabel": "Rootbell · Gather with Mine",
+    "crossed": [
+      {
+        "p": [
+          739,
+          32,
+          1464
+        ],
+        "biome": "elderwood"
+      }
+    ],
+    "cold": {
+      "x": 778.4946402035869,
+      "z": 1512.4999963678163,
+      "feet": 42.00072721540547,
+      "yaw": -1.5707945058230102,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    },
+    "exactOfflineReadback": true,
+    "returned": {
+      "x": 296.50081828983286,
+      "z": 1225.5702926715558,
+      "feet": 22.99999078085779,
+      "yaw": -3.129951996695566,
+      "seed": -757,
+      "creative": false,
+      "onGround": true
+    }
+  },
+  "groundedStops": {
+    "outward": 339,
+    "inward": 339
+  },
+  "unstagedDestination": true,
+  "exactMainTerrain": true,
+  "originDisconnected": true,
+  "returnReceipt": {
+    "revision": 19,
+    "request": {
+      "actorId": "ordinary-player",
+      "source": "aetherwilds:crossing-settled",
+      "attemptId": "crossing:17",
+      "expectedRevision": 18,
+      "sourceRevision": "pair:aw:pair:-757:96:-28:155",
+      "evidence": "{\"id\":\"crossing:17\",\"revision\":17,\"pairId\":\"aw:pair:-757:96:-28:155\",\"source\":{\"dimension\":\"aetherwilds_v1\",\"x\":296,\"y\":22,\"z\":1225},\"sourceRod\":{\"dimension\":\"aetherwilds_v1\",\"x\":297,\"y\":23,\"z\":1225},\"targetRod\":{\"dimension\":\"main\",\"x\":97,\"y\":-27,\"z\":154},\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153}}"
+    },
+    "claim": "aw:crossed:crossing:17",
+    "outcome": "{\"type\":\"commit-dimensional-location\",\"id\":\"crossing:17\",\"expectedRevision\":18,\"destination\":{\"dimension\":\"main\",\"x\":96,\"y\":-27,\"z\":153},\"pairId\":\"aw:pair:-757:96:-28:155\"}"
+  },
+  "errors": [],
+  "trace": {
+    "file": "v916-aetherwilds-elderwood-stock-trace.json.gz",
+    "sha256": "19b1887a87f5c11f86d86f05bebc1a7ce41d3979d6effb69ff4bd7d703af7cba",
+    "originalReportSha256": "ed68f2d953079d03fed28163743ddd1ef413446fb1cefff7fc901f4074deef93"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1247:2:3",
+    "seed": -1247,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "159.0.8154.58",
+  "errors": [],
+  "stage": "observe an original Eastern Desert resident leaving the authenticated bedside",
+  "build": "20261212-west-cinnabar-residents-rc1",
+  "failure": "page.waitForFunction: Timeout 180000ms exceeded.",
+  "observed": {
+    "status": "Cinnabar market recorded in the Adventure Journal",
+    "notice": "",
+    "pose": {
+      "x": 1998.5,
+      "z": 2693.5,
+      "feet": 11.001800633999999,
+      "yaw": 1.5913782226709186,
+      "seed": -1247,
+      "creative": false,
+      "onGround": true
+    },
+    "worker": {
+      "id": "citizen:cinnabar:-1247:2:3:market-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-market-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-1z1410h-1",
+        "position": [
+          1871.4999077777961,
+          14,
+          2731.557134236582
+        ],
+        "state": "dormant",
+        "grounded": true
+      }
+    }
+  },
+  "diagnosis": "The generic residence replay selected the existing publican from the first bedroom. The original Saffroncup service overrides this citizen’s route and intent. The adapted replay uses the original guard and publican definitions to exclude those two assignments from this residential path check."
+}
