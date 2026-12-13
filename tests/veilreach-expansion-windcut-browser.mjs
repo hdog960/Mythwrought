@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
@@ -31,6 +32,7 @@ import {frontierMajorLandmarkMapName} from '../src/veilreach-expansion/frontier-
 import {frontierFormationMapName,observeMountedFrontierFormation} from '../src/veilreach-expansion/frontier-formations.mjs';
 import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
 import {WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../src/veilreach-expansion/mounted-windcut-kite.mjs';
+import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
@@ -80,6 +82,14 @@ const spillwayGenerator=worldGeneratorForFrontierSpillway(frontierSpillway);
 const spillwayInput=frontierSpillway?JSON.parse(await readFile(process.env.FRONTIER_SPILLWAY_ROUTES??process.env.BREAKWATER_ROUTE,'utf8')):null;
 const spillwayRoute=Array.isArray(spillwayInput)?spillwayInput.find(row=>row.qualification===frontierSpillway):spillwayInput;
 if(frontierSpillway)assert.ok(spillwayRoute&&spillwayGenerator,'A verified native spillway fixture is required');
+const stockSpillwayPath=process.env.FRONTIER_SPILLWAY_STOCK_ROUTE;
+const stockSpillway=stockSpillwayPath?JSON.parse(await readFile(stockSpillwayPath,'utf8')):null;
+if(stockSpillway){
+  assert.ok(spillwayRoute&&stockSpillway.forward.ok&&stockSpillway.reverse.ok&&stockSpillway.terrainAndPack2Exact);
+  assert.deepEqual([stockSpillway.seed,stockSpillway.generator,stockSpillway.qualification,stockSpillway.approach],
+    [spillwayRoute.seed,spillwayGenerator,frontierSpillway,spillwayRoute.approach]);
+  assert.equal(createHash('sha256').update(JSON.stringify(stockSpillway.route)).digest('hex'),stockSpillway.routeSha256);
+}
 const breakwaterViewOnly=breakwater&&process.argv.includes('--breakwater-view-only');
 const tube=fall||tubeArg!==undefined;
 const cloudwell=tube||cloudwellArg!==undefined;
@@ -967,9 +977,33 @@ try{
     const formation=page.locator('#navLandmarkList option[value="'+formationId+'"]');
     if(wildlife)await page.locator('#skySetDay').click();
     const marker=page.locator('#navLandmarkList option[value="frontier-archipelago-updraft"]');
-    await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
-      {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
-    await page.locator('#closeHelp').click();
+    async function approachUpdraft(phase){
+      if(!stockSpillway){
+        await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
+          {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
+        await page.locator('#closeHelp').click();
+        return;
+      }
+      await page.locator('#closeHelp').click();
+      const origin=stockSpillway.spawn;
+      await wait(({x,feet,z})=>{
+        const game=window.__mythwroughtTest,current=game.m5ObservedPose();
+        return current.onGround&&!current.creative&&game.flightInfo().resident&&
+          Math.hypot(current.x-x,current.feet-feet,current.z-z)<.14;
+      },origin);
+      const stock={phase,spawn:await pose(),routeSha256:stockSpillway.routeSha256,stops:[]};
+      (report.stockApproaches??=[]).push(stock);
+      report.stage='walk from ordinary spawn to the original updraft '+phase;
+      await saveSpillwayProgress();
+      for(const point of overlandStops(stockSpillway.route,[],true)){
+        stock.stops.push({point,pose:await walkStockStop(page,point)});
+        if(stock.stops.length%16===0)await saveSpillwayProgress();
+      }
+      stock.updraft=await pose();
+      assert.ok(Math.hypot(stock.updraft.x-approach.x,stock.updraft.z-approach.z)<.18);
+      await saveSpillwayProgress();
+    }
+    await approachUpdraft('before disconnect');
     async function witnessUpdraft(){
       const frame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
       await wait(previous=>Number(document.querySelector('#scene').dataset.renderedFrames)>previous+48,frame);
@@ -1184,9 +1218,8 @@ try{
         assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
         await wait(expected=>window.__mythwroughtTest?.fourBiomeProfile()?.generator===expected,generator);
         await menu();
-        await page.evaluate(({x,z,lower})=>window.__mythwroughtTest.teleportCave(Math.floor(x),lower,Math.floor(z),
-          {offsetX:x-Math.floor(x),offsetZ:z-Math.floor(z)}),approach);
-        await page.locator('#closeHelp').click();
+        await approachUpdraft('offline');
+        if(stockSpillway)assert.equal(await page.evaluate(()=>navigator.onLine),false);
         await witnessUpdraft();
         await page.locator('#jump').tap();
         await wait(upper=>Math.abs(window.__mythwroughtTest.m5ObservedPose().feet-upper)<.015,approach.upper);
