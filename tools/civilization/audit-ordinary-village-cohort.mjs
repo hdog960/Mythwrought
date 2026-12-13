@@ -38,7 +38,7 @@ const requirePopulation = populationFlag === '--population' || useProduction || 
 const packageOnly = populationFlag === '--package-qualification';
 assert.ok(output && ['desert', 'snow'].includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
-  (populationFlag === undefined || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
+  (populationFlag === undefined || useProduction || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
   (countFlag === undefined || (useProduction || snowCandidate) && targetCount > 0) &&
   (seedFlag === undefined || (useProduction || snowCandidate) && selectedSeed === (selectedSeed | 0)) &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)));
@@ -211,7 +211,7 @@ for (const seed of seeds) {
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
-      rankVillageFoundations: true, rankExactVillageFoundations: snowCandidate,
+      rankVillageFoundations: true, rankExactVillageFoundations: biome === 'snow' && (useProduction || snowCandidate),
       onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
@@ -239,7 +239,7 @@ for (const seed of seeds) {
           const reopened = openM2World(reopenedStorage, planM2WorldChoice(String(seed)));
           assert.equal(reopened.source, 'primary');
           mountSettlementConstruction(reopened.world, reopenedStorage, { includePack3: Object.hasOwn(stage.staged, 'pack3') });
-          homes = snowCandidate ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, 'snow') :
+          homes = biome === 'snow' && production ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, 'snow') :
             inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, production?.homeTemplates ?? homeTemplates);
           if (homes.length < 8) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents: 8 });
           if (useProduction) {

@@ -13,6 +13,25 @@ const label = 'Icetrail Hollow Windbreak Stable';
 const penRoof = [0, 0, 7, 8, 8, 9, 9, 0, 0, 0, 0, 0, 9, 9, 8, 8, 7];
 const penColumns = x => x >= 2 && x < 7 || x >= 12 && x < 17;
 const penRows = z => z >= 3 && z < 9 || z >= 10 && z < 17;
+const originalStable = plots => plots.find(plot => plot.canonicalId === stableId && plot.sourceVersion === stableVersion && plot.turns === 0);
+
+export function inspectIcetrailShelter(world, plots) {
+  const stable = originalStable(plots);
+  if (!stable) return null;
+  const [x, floor, z] = stable.origin;
+  for (let column = 0; column < penRoof.length; column++) for (let row = 3; row < 17; row++) {
+    if (penColumns(column) && penRows(row) &&
+        (world.get(x + column, floor, z + row) !== BLOCK.STONE ||
+         world.get(x + column, floor + penRoof[column], z + row) !== BLOCK.WOOD)) return null;
+  }
+  return stable;
+}
+
+export function openPlacedIcetrailShelter(world, plots, isCurrent) {
+  const stable = originalStable(plots);
+  if (!stable) return null;
+  return (mob, query) => isCurrent() ? observeIcetrailRoof(world, stable.origin, mob, query) : null;
+}
 
 export async function openIcetrailAnimalShelter({ indexedDB, getWorld, isCurrent }) {
   const world = getWorld();
@@ -30,9 +49,7 @@ export async function openIcetrailAnimalShelter({ indexedDB, getWorld, isCurrent
   if (!receipts || !current()) return null;
   const { placement } = receipts;
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
-  const stable = plots?.find(plot => plot.canonicalId === stableId && plot.sourceVersion === stableVersion && plot.turns === 0);
-  if (!stable) return null;
-  return (mob, query) => current() ? observeIcetrailRoof(world, stable.origin, mob, query) : null;
+  return plots ? openPlacedIcetrailShelter(world, plots, current) : null;
 }
 
 export function observeIcetrailRoof(world, [originX, floorY, originZ], mob, query) {

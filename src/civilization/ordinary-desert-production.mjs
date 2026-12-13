@@ -1,9 +1,11 @@
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from './bounded-building-source.mjs';
-import { inspectOrdinaryDesertVillageHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
+import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces } from './desert-village-workplaces.mjs';
+import { inspectIcetrailShelter } from './icetrail-animal-shelter.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
+import { inspectSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 
 /** Use the same pinned asset transport in installed Survival and the native cohort. */
 export async function openOrdinaryDesertProduction({
@@ -27,14 +29,16 @@ export async function openOrdinaryDesertProduction({
   return Object.freeze({
     ...opened,
     homeTemplates: residences.templates,
-    acceptsSite: site => site.biome === 'desert' && site.classification === 'village',
+    acceptsSite: site => ['desert', 'snow'].includes(site.biome) && site.classification === 'village',
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, residences, buildHearthsDoorSuccessor),
     verifyServices(world, site, plots) {
-      const beds = inspectOrdinaryDesertVillageHomes(world, site.id, plots, residences.templates).length;
-      const workplaces = inspectDesertVillageWorkplaces(world, plots);
+      const beds = inspectSettlementHomes(world, site.id, plots, residences.templates, site.biome).length;
+      const snow = site.biome === 'snow';
+      const workplaces = snow ? inspectSnowVillageWorkplaces(world, plots) : inspectDesertVillageWorkplaces(world, plots);
       const missing = ['barn-worker', 'bath-attendant'].filter(occupation =>
         !workplaces.some(({ contract }) => contract.occupation === occupation));
+      if (snow && !inspectIcetrailShelter(world, plots)) missing.push('animal-shelter');
       return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
     },
   });

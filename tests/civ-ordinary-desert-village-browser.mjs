@@ -238,14 +238,16 @@ try {
   else await installReplayWorld();
   report.stage = 'verify generated placement and residents';
   await save();
-  const finalState = await wait(() => {
+  const expectedSite = street?.scope.site ?? ('civ:surface-v1:' + seed + ':-1:-1');
+  const finalState = await wait(({ expectedSite, reopened }) => {
+    const live = window.__mythwroughtTest?.ordinaryVillageAcceptance();
+    if (reopened) return live?.site?.site === expectedSite && ['placed', 'reopened'].includes(live.phase) && { phase: live.phase };
     const scene = document.querySelector('#scene');
     const { ordinaryVillagePhase: phase, ordinaryVillageFailure: failure } = scene.dataset;
     return phase && !['surveying', 'building', 'stale-world', 'stale-survey', 'placement-status-unavailable']
       .includes(phase) ? { phase, failure } : false;
-  }, undefined, 240000).then(handle => handle.jsonValue());
+  }, { expectedSite, reopened: Boolean(exploration) }, 240000).then(handle => handle.jsonValue());
   assert.ok((exploration ? ['placed', 'reopened'] : ['placed']).includes(finalState.phase), JSON.stringify(finalState));
-  const expectedSite = street?.scope.site ?? ('civ:surface-v1:' + seed + ':-1:-1');
   const mapId = settlementLandmarkId(expectedSite);
   const identity = { site: expectedSite, seed, generator };
   const receipts = await placedReceipts(identity);

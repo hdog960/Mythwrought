@@ -11,7 +11,6 @@ import { runtimeSectionForY } from '../world-height.mjs';
 import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { openReviewedSettlementResidents } from './reviewed-settlement-residents.mjs';
 import { locateSettlementHomes } from './settlement-home-template.mjs';
-import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementBiomeAt } from './site-discovery.mjs';
 
 export const desertVillageRoadReference = villagePlacementReceiptReference(villageReview.scope, villageReview.pavedStageSha256, 'road');
@@ -58,19 +57,16 @@ export function inspectSettlementHomes(world, site, plots, templates, biome) {
   });
 }
 
-export async function openOrdinaryDesertVillageResidents(ports, scope) {
-  const { receipt: placement, paving, placementSha256, pavedStageSha256 } = await inspectCombinedVillagePlacement({
-    indexedDB: ports.indexedDB, identity: scope, isCurrent: ports.isCurrent, includePaving: true,
-  });
+export async function openOrdinaryVillageResidents(ports, { scope, placement, paving, placementSha256, pavedStageSha256 }, biome) {
   if (!paving || !ports.isCurrent()) return [];
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
   if (!plots) return [];
   const { templates } = await readProductionResidenceCatalog();
   if (!ports.isCurrent()) return [];
-  const homes = inspectOrdinaryDesertVillageHomes(ports.getWorld(), scope.site, plots, templates);
+  const homes = inspectSettlementHomes(ports.getWorld(), scope.site, plots, templates, biome);
   const residentPorts = { ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB) };
   return openReviewedSettlementResidents(residentPorts, { placement, paving }, {
     review: { scope, placementSha256, pavedStageSha256 }, homes, scopeToSite: true,
-    displayName: 'Desert Village Resident',
+    biome, displayName: (biome === 'snow' ? 'Snow' : 'Desert') + ' Village Resident',
   });
 }

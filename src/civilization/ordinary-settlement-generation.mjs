@@ -26,6 +26,7 @@ export function prepareExploredSettlement({
   return prepareProceduralSettlementRegion({ getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority,
     isGeographicallyEligible: entry => entry.biome === site.biome,
+    rankExactVillageFoundations: site.biome === 'snow',
     verifyServices,
   }, scheduling);
 }

@@ -1186,10 +1186,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(index?.sites.length&&!ownerWorld.pack5Layer&&current())
             await ensurePack5Loaded().catch(()=>false);
           if(index?.sites.length&&ownerWorld.pack5Layer&&current()){
-            const {openOrdinaryDesertVillage}=await import('./civilization/ordinary-desert-village.mjs');
+            const {openOrdinaryVillage}=await import('./civilization/ordinary-desert-village.mjs');
             ordinary=(await Promise.all(index.sites.map(async location=>{
               if(!await verifyOrdinarySettlementLocation(rawDatabase,location,current))return null;
-              const owner=await openOrdinaryDesertVillage(ports,location.scope);
+              const owner=await openOrdinaryVillage(ports,location.scope);
               return owner?{location,owner}:null;
             }))).filter(Boolean);
           }
@@ -1384,7 +1384,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   mobActions.querySelector('#mobStatus').onclick=()=>{
     const state=mobSession?.status();
     const shelter=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
-      mobSession?.ownedAnimalShelter(eye(),facing(),stockSettlement?.readAnimalShelter):null;
+      mobSession?.ownedAnimalShelter(eye(),facing(),(mob,query)=>{
+        for(const settlement of ordinaryStock){
+          const observation=settlement.readAnimalShelter?.(mob,query);
+          if(observation)return observation;
+        }
+        return stockSettlement?.readAnimalShelter?.(mob,query)??null;
+      }):null;
     const care=alphaPreview&&!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError?
       mobSession?.ownedAnimalCare(eye(),facing()):null;
     mobInfo.textContent=mobRuntimeError?'Creature system paused: '+mobRuntimeError:state?
@@ -2660,7 +2666,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(isolatedMountain&&!developmentHost)canvas.parentElement.append(warmRoomControls);
   const ordinaryService=method=>{
     for(const owner of ordinaryStock){
-      const visit=owner[method]();
+      const visit=owner[method]?.();
       if(visit)return visit;
     }
     return stockSettlement?.[method]?.()??null;
@@ -3316,8 +3322,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {regionX,regionZ}=region;
       const id='civ:surface-v1:'+[active.seed,regionX,regionZ].join(':');
       if(ordinaryLocations.has(id)||ordinaryRefusals.has(id))return;
-      if(!sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,'desert',false)||
-         sites.settlementClassAtRegion(active.seed,regionX,regionZ)!=='village'){
+      if(sites.settlementClassAtRegion(active.seed,regionX,regionZ)!=='village'||
+         !['desert','snow'].some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
         ordinaryRefusals.add(id);
         return;
       }
