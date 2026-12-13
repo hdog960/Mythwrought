@@ -10,6 +10,9 @@ const { webkit } = createRequire(import.meta.url)('playwright');
 const previous = process.env.MYTHWROUGHT_PREVIOUS_INSTALL;
 const publicPredecessor = process.argv.includes('--public-predecessor');
 const previousPoisoned = !process.argv.includes('--clean-predecessor');
+const manifest = JSON.parse(await readFile('nonblock-stage-assets.json', 'utf8'));
+const candidateAssetCount = Object.keys(manifest.assets).filter(path =>
+  path !== './src/nonblock/stage-offline.mjs' && path !== './sw-nonblock-stage.js').length;
 assert.ok(previous, 'Pass the exact predecessor folder with MYTHWROUGHT_PREVIOUS_INSTALL');
 const before = publicPredecessor ?
   (await readFile(resolve(previous, 'index.html'), 'utf8')).match(/data-mw-release="([^"]+)"/)?.[1] :
@@ -131,7 +134,7 @@ try {
   await page.getByRole('link', { name: 'Open Mythwrought' }).waitFor({ timeout: 120000 });
   assert.match(await page.locator('#recoveryStatus').textContent(), /game is repaired/);
   const corrected = await inspectCache(GAME_RELEASE);
-  if (publicPredecessor) assert.equal(corrected?.count, 1249);
+  assert.equal(corrected?.count, candidateAssetCount);
   assert.equal(corrected.root, false);
   assert.equal(corrected.index, false);
   assert.deepEqual(await inspectCache(before), legacy);
