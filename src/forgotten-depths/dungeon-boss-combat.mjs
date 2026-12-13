@@ -27,12 +27,19 @@ export function createDungeonBossBattle({ plan, world, readRevision, resident })
   const read = (...cell) => resident(cell) ? world.get(...cell) : null;
   let progress = initialBossProgress(plan), visible = null, latest = null, tick = 0;
 
-  function step(actor, player) {
+  function step(actor, player, onGround = false) {
     if (actor?.encounter !== true || actor.id !== plan.actorId || actor.species.id !== profile.id ||
         actor.species.combat.health !== profile.combat.health ||
         actor.species.combat.damage !== profile.combat.damage || actor.health <= 0) {
       visible = latest = null;
       return null;
+    }
+    if (onGround === true && player && player[1] < plan.room.inner.y0) {
+      const [x, feet, z] = player;
+      const room = world.forgottenDepthsLayout?.roomAt({ x, feet, z, onGround });
+      // The room owner already resolves the collision solver's floor contact.
+      // Use that plane for both the warning and the corresponding hit test.
+      if (room?.id === plan.roomId && resident(room.cell)) player = [x, room.cell[1], z];
     }
     const observation = { ...plan, player, tick: ++tick, healthFraction: actor.health / actor.species.combat.health,
       revision: readRevision() };

@@ -1090,6 +1090,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             sunlight.sunDirection[0]>0?'dawn':'dusk'};
       },
       playerAt:()=>[player.x,player.feet,player.z],
+      playerGrounded:()=>player.onGround,
       allowWrites:()=>!storageReadOnly&&(!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
       onPlayerDamage:event=>{
         if(event.down){

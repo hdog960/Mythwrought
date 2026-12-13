@@ -71,7 +71,7 @@ export function classifyLiveBiome(name,feet,cave){
 }
 
 export function createLiveMobSession({
-  world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,
+  world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,playerGrounded=()=>false,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
@@ -472,7 +472,7 @@ export function createLiveMobSession({
   function encounterExposure(target){
     const mob=engine.get(bossBattle.actorId);
     const current=mob&&drawDungeon().some(actor=>actor.id===mob.id);
-    return bossBattle.step(mob,current?target?.position??null:null);
+    return bossBattle.step(mob,current?target?.position??null:null,playerGrounded()===true);
   }
   function updateNativeFauna(observer){
     const phase=skyAt(observer)?.dayPhase;

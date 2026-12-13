@@ -33,7 +33,8 @@ const alphaRandomSurvey = process.argv.includes('--alpha-random-survey');
 const alphaRandomQuest = alphaRandomSurvey || process.argv.includes('--alpha-random-quest');
 const alphaRandomDungeonQuest = process.argv.includes('--alpha-random-dungeon-quest');
 const alphaRandomDungeonStair = process.argv.includes('--alpha-random-dungeon-stair');
-const alphaOracleCombat = process.argv.includes('--alpha-generated-oracle-combat');
+const alphaOracleLens = process.argv.includes('--alpha-oracle-lens-playthrough');
+const alphaOracleCombat = alphaOracleLens || process.argv.includes('--alpha-generated-oracle-combat');
 const alphaDrownedMonarch = process.argv.includes('--alpha-generated-drowned-monarch');
 const alphaBossRelic = process.argv.find(arg => arg.startsWith('--alpha-boss-relic='))?.split('=')[1];
 const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
@@ -2930,26 +2931,48 @@ async function verifyGeneratedDungeonExpedition(appUrl) {
   assert.equal(terminal.kind, 'dungeon-defeat');
   assert.deepEqual(terminal.receipt.actorIds, [actorId]);
 
-  startPhase('reenter the generated arena offline and verify the terminal actor and reward site');
+  let lens;
+  if (alphaOracleLens) {
+    startPhase('walk from the actual Oracle fight to the original Lens reward');
+    const pose = () => page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+    const from = await pose();
+    assert.ok(from.onGround);
+    assert.equal(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward()), null);
+    await walkToDungeonPoint(reward.cell);
+    const to = await pose();
+    assert.ok(to.onGround && Math.hypot(to.x - from.x, to.z - from.z) > 1);
+    assert.equal(await readBytes(), committed);
+    const loot = await takeGeneratedBossRelic({ readBytes, previous: ledger, reward, encounterId,
+      itemId: 'artifice:material:oracle-lens', name: 'Oracle Lens' });
+    lens = { ...loot, approach: { from, to } };
+  }
+
+  startPhase(alphaOracleLens ? 'recover the claimed Oracle Lens and terminal actor offline' :
+    'reenter the generated arena offline and verify the terminal actor and reward site');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
-  await waitForDungeonRevision(revision);
+  await waitForDungeonRevision(revision + Number(Boolean(lens)));
   await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
   await moveToDungeonStation(reward.cell);
-  const result = await page.waitForFunction(({ id, encounterId }) => {
+  const result = await page.waitForFunction(({ id, encounterId, claimed }) => {
     const game = window.__mythwroughtTest, proposal = game.forgottenDepthsReward();
     const actor = game.forgottenDepthsLiveEncounter(true);
-    if (!proposal || !actor || game.forgottenDepthsEncounterTerminal(id, encounterId) !== true) return null;
+    if (Boolean(proposal) === claimed || !actor ||
+        game.forgottenDepthsEncounterTerminal(id, encounterId) !== true) return null;
     return { proposal, actor };
-  }, { id: actorId, encounterId }).then(handle => handle.jsonValue());
+  }, { id: actorId, encounterId, claimed: Boolean(lens) }).then(handle => handle.jsonValue());
   assert.equal(result.actor.actor, null);
   assert.equal(result.actor.visible, false);
-  assert.equal(result.proposal.site.claimId, reward.claimId);
+  if (lens) await readInstalledDungeonRelic('Oracle Lens');
+  else assert.equal(result.proposal.site.claimId, reward.claimId);
   assert.deepEqual(await save(seed), fresh);
-  assert.equal(await readBytes(), committed);
+  assert.equal(await readBytes(), lens?.committed ?? committed);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, generation,
-    prepared, keyReceipts: progress.keyReceipts, terminal, rewardSiteReopened: result.proposal.site,
+    prepared, keyReceipts: progress.keyReceipts, terminal,
+    ...(lens ? { reward, oracleLens: { approach: lens.approach, claim: lens.claim, exactOfflineInventory: true,
+      duplicateRefused: true, decodedInventoryIcon: true, claimStillClosedOffline: true } } :
+      { rewardSiteReopened: result.proposal.site }),
     ...(combat ? { combat } : {}),
     exactOfflineColdRecovery: true, noRespawn: true, terrainSaveExact: true, startupTimings }, null, 2));
   await context.close();
@@ -3021,6 +3044,36 @@ async function verifyGeneratedDrownedMonarch(appUrl) {
   await context.close();
 }
 
+async function takeGeneratedBossRelic({ readBytes, previous, reward, encounterId, itemId, name }) {
+  assert.equal(JSON.parse(previous.state).inventory, undefined);
+  await page.waitForFunction(claim => window.__mythwroughtTest.forgottenDepthsReward()?.site.claimId === claim,
+    reward.claimId, { timeout: 60000 });
+  startPhase('take ' + name + ' with stock Place after the original defeat receipt');
+  await page.locator('#place').tap();
+  await waitForDungeonRevision(previous.revision + 1);
+  const committed = await readBytes(), ledger = JSON.parse(committed), state = JSON.parse(ledger.state);
+  assert.deepEqual(ledger.receipts.slice(0, -1), previous.receipts);
+  assert.deepEqual(state.dungeon.defeatedBosses, [encounterId]);
+  assert.deepEqual(state.inventory.stock, { [itemId]: 1 });
+  assert.equal(state.inventory.capacity[itemId], 1);
+  const claim = ledger.receipts.at(-1);
+  assert.equal(claim.claim, reward.claimId);
+  assert.deepEqual(JSON.parse(claim.outcome).awards, [{ itemId, quantity: 1 }]);
+  await page.locator('#place').tap();
+  assert.equal(await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsReward()), null);
+  assert.equal(await readBytes(), committed);
+  return { committed, claim };
+}
+
+async function readInstalledDungeonRelic(name) {
+  await page.locator('#menu').tap();
+  await page.locator('#advancedMenu > summary').tap();
+  const row = page.locator('[aria-label="Dungeon inventory"] li').filter({ hasText: '1 × ' + name });
+  await row.waitFor();
+  await row.locator('img').evaluate(image => image.decode());
+  assert.equal(await row.locator('button').count(), 0);
+}
+
 async function verifyGeneratedBossRelic(appUrl) {
   const { seed, generator, generation, roomId, itemId, name } = alphaBossRelic === 'oracle' ? {
     seed: 27051, generator: WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR, generation: 'fd-v47-generated-site-r1',
@@ -3040,39 +3093,20 @@ async function verifyGeneratedBossRelic(appUrl) {
   assert.equal(reward.tier, 'legendary');
   await waitForDungeonRevision(prepared.revision);
   const previous = JSON.parse(await readBytes());
-  assert.equal(JSON.parse(previous.state).inventory, undefined);
   await moveToDungeonStation(reward.cell);
-  await page.waitForFunction(claim => window.__mythwroughtTest.forgottenDepthsReward()?.site.claimId === claim,
-    reward.claimId, { timeout: 60000 });
-  startPhase('take ' + name + ' with stock Place after the original defeat receipt');
-  await page.locator('#place').tap();
-  await waitForDungeonRevision(prepared.revision + 1);
-  const committed = await readBytes(), ledger = JSON.parse(committed), state = JSON.parse(ledger.state);
-  assert.deepEqual(ledger.receipts.slice(0, -1), previous.receipts);
-  assert.deepEqual(state.dungeon.defeatedBosses, [encounterId]);
-  assert.deepEqual(state.inventory.stock, { [itemId]: 1 });
-  assert.equal(state.inventory.capacity[itemId], 1);
-  assert.equal(ledger.receipts.at(-1).claim, reward.claimId);
-  assert.deepEqual(JSON.parse(ledger.receipts.at(-1).outcome).awards, [{ itemId, quantity: 1 }]);
-  await page.locator('#place').tap();
-  assert.equal(await readBytes(), committed);
+  const { claim, committed } = await takeGeneratedBossRelic({ readBytes, previous, reward, encounterId, itemId, name });
 
   startPhase('reopen ' + name + ' from the exact offline dungeon save');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
   await waitForDungeonRevision(prepared.revision + 1);
-  await page.locator('#menu').tap();
-  await page.locator('#advancedMenu > summary').tap();
-  const row = page.locator('[aria-label="Dungeon inventory"] li').filter({ hasText: '1 × ' + name });
-  await row.waitFor();
-  await row.locator('img').evaluate(image => image.decode());
-  assert.equal(await row.locator('button').count(), 0);
+  await readInstalledDungeonRelic(name);
   assert.equal(await readBytes(), committed);
   assert.deepEqual(await save(seed), fresh);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, generation,
     controlledDefeatSetup: true, originalKeyGates: prepared.openDoors, lockedBeforeDefeat, reward, itemId,
-    claim: ledger.receipts.at(-1), exactOfflineColdRecovery: true, decodedInventoryIcon: true,
+    claim, exactOfflineColdRecovery: true, decodedInventoryIcon: true,
     unchangedTerrain: true, startupTimings }, null, 2));
   await context.close();
 }
@@ -3214,6 +3248,8 @@ try {
       dungeon: window.__mythwroughtTest?.forgottenDepthsSource?.(), mobWriter: dataset?.mobWriter,
       discovery: window.__mythwroughtTest?.forgottenDepthsDiscovery?.()?.dungeon?.discovered,
       dungeonRevision: window.__mythwroughtTest?.forgottenDepthsDiscovery?.()?.revision,
+      boss: window.__mythwroughtTest?.forgottenDepthsLiveEncounter?.(true),
+      bossWarningVertices: dataset?.dungeonBossVertices,
       pose: window.__mythwroughtTest?.m5ObservedPose(),
       loadedChunks: dataset?.loadedChunks, upperGpuBytes: dataset?.upperGpuBytes, targetBlock: dataset?.targetBlock };
   }).catch(() => undefined);

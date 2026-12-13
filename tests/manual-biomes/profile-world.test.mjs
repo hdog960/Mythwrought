@@ -420,6 +420,34 @@ test('generated dungeon admits all six original native boss profiles and keeps h
   assert.equal(dungeonBossProfile('unknown-boss',generator),null);
 });
 
+test('a grounded Oracle approach uses its original room floor in the live boss arena',()=>{
+  const seed=27051,generator=WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const world=mountClosedV41Entrance(new Pack2LiveWorld(base),new LocalStorage());
+  const {graph,geometry,furnishing,binding,roomAt}=world.forgottenDepthsLayout;
+  const {plan}=bossArena(graph,geometry,furnishing,binding);
+  const species=dungeonBossProfile(plan.type.id,generator);
+  const actor={id:plan.actorId,species,encounter:true,health:species.combat.health};
+  const resident=()=>true;
+  const battle=createDungeonBossBattle({plan,world,resident,readRevision:()=>graph.digest});
+  const approach=[472.5,-208.00000994768374,169.5];
+  assert.deepEqual(roomAt({x:approach[0],feet:approach[1],z:approach[2],onGround:true}),{id:'r6.7',cell:[472,-208,169]});
+  assert.equal(battle.step(actor,approach,false),null);
+  assert.equal(battle.status().mode,'ready');
+  assert.equal(battle.picture(),null);
+  assert.equal(battle.step(actor,[472.5,-208.015,169.5],true),null);
+  assert.equal(battle.status().mode,'ready');
+  assert.equal(battle.step(actor,approach,true),null);
+  assert.equal(battle.status().ability,'fracture-field');
+  assert.equal(battle.status().mode,'warning');
+  assert.ok(battle.picture()?.vertices.length);
+  const unresident=createDungeonBossBattle({plan,world,
+    resident:([x,y,z])=>x!==472||y!==-208||z!==169,readRevision:()=>graph.digest});
+  assert.equal(unresident.step(actor,approach,true),null);
+  assert.equal(unresident.status().mode,'ready');
+  assert.equal(unresident.picture(),null);
+});
+
 test('extended dungeon admission connects two previously refused native worlds',()=>{
   const generator=WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
   for(const [seed,graphId,connection,socket,boss] of [
