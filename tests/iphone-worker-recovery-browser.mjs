@@ -8,9 +8,16 @@ import { worldSlotKey } from '../src/seeds.mjs';
 
 const { webkit } = createRequire(import.meta.url)('playwright');
 const previous = process.env.MYTHWROUGHT_PREVIOUS_INSTALL;
+const publicPredecessor = process.argv.includes('--public-predecessor');
 const previousPoisoned = !process.argv.includes('--clean-predecessor');
-assert.ok(previous, 'Pass the exact previous private package with MYTHWROUGHT_PREVIOUS_INSTALL');
-const before = JSON.parse(await readFile(resolve(previous, 'build.json'), 'utf8')).release;
+assert.ok(previous, 'Pass the exact predecessor folder with MYTHWROUGHT_PREVIOUS_INSTALL');
+const before = publicPredecessor ?
+  (await readFile(resolve(previous, 'index.html'), 'utf8')).match(/data-mw-release="([^"]+)"/)?.[1] :
+  JSON.parse(await readFile(resolve(previous, 'build.json'), 'utf8')).release;
+if (publicPredecessor) {
+  assert.equal(before, '20261129-veilreach-corrective-v2');
+  assert.equal(previousPoisoned, false, 'The public predecessor uses its original unmodified install responses');
+}
 const mime = {
   '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
@@ -105,7 +112,8 @@ try {
   });
   await page.waitForFunction(() => !!navigator.serviceWorker.controller, null, { timeout: 120000 });
   const legacy = await inspectCache(before);
-  assert.ok(legacy.count > 970);
+  if (publicPredecessor) assert.equal(legacy?.count, 371);
+  else assert.ok(legacy?.count > 970);
   assert.equal(legacy.root, previousPoisoned);
   assert.equal(legacy.index, previousPoisoned);
   console.error('Installed previous worker', before, legacy);
@@ -123,6 +131,7 @@ try {
   await page.getByRole('link', { name: 'Open Mythwrought' }).waitFor({ timeout: 120000 });
   assert.match(await page.locator('#recoveryStatus').textContent(), /game is repaired/);
   const corrected = await inspectCache(GAME_RELEASE);
+  if (publicPredecessor) assert.equal(corrected?.count, 1249);
   assert.equal(corrected.root, false);
   assert.equal(corrected.index, false);
   assert.deepEqual(await inspectCache(before), legacy);
