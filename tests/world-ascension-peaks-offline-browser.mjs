@@ -16,7 +16,10 @@ import { V8_ACTIVE_KEY, V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-
 import { BIOME_PROFILE_SUFFIX } from '../src/manual-biomes/profile-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { expandTerrainStorage } from '../src/terrain-save-runs.mjs';
-import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
+import { openVillagePlacementStage, villagePlacementReceiptReference, readVillageExtensionPlacements } from '../src/civilization/placement-stage.mjs';
+import { resolveManualFivePackAsset } from '../src/builder-assets/manual-five-pack.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
+import { BLOCK } from '../src/voxel.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../src/world-ascension/aetherwilds-gateway.mjs';
 import { physicalRegionAt } from '../src/world-height.mjs';
 import { DEFAULT_ACTIVE_MOBS } from '../src/mobs/engine.mjs';
@@ -50,6 +53,8 @@ const stonebridleAnimal = process.argv.find(arg => arg.startsWith('--stonebridle
 assert.ok(!stonebridleAnimal || alphaReviewedStonebridle && ['cow', 'horse'].includes(stonebridleAnimal),
   'Choose the original Stonebridle cow or horse shelter in the reviewed district test');
 const alternateSnowStage = process.argv.find(arg => arg.startsWith('--alternate-snow-stage='))?.slice('--alternate-snow-stage='.length);
+const snowbudBranch = process.argv.find(arg => arg.startsWith('--snowbud-branch='))?.slice('--snowbud-branch='.length);
+assert.ok(!snowbudBranch || alternateSnowStage, 'Snowbud requires the original alternate Snow predecessor');
 const alternateSnowViews = process.argv.find(arg => arg.startsWith('--alternate-snow-views='))?.slice('--alternate-snow-views='.length);
 const alternateSnowPictures = process.argv.find(arg => arg.startsWith('--alternate-snow-pictures='))?.slice('--alternate-snow-pictures='.length);
 assert.ok(!alternateSnowViews && !alternateSnowPictures || alternateSnowStage && alternateSnowViews && alternateSnowPictures,
@@ -1438,6 +1443,7 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   await page.goto(reviewedUrl);
   await page.waitForFunction(() => window.__mythwroughtTest?.block(27, 100, 12) === 3, null, { timeout: startupTimeout });
   await installCandidateCache();
+  const setup = snowbudBranch ? await prepareSnowbudExtensionPage(context) : null;
   await context.setOffline(true);
 
   startPhase('create the exact reviewed Snow village with the origin disconnected');
@@ -1464,7 +1470,7 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   const residence = proceduralSnowStage && qualifyServices ? await verifyProceduralSnowResident(identity) : null;
   const brumewick = alternateSnowServices ? await verifyBrumewickResidents(identity) : null;
   const shelter = proceduralSnowShelter || alternateSnowServices ? await verifyProceduralSnowShelter(identity) : null;
-  if (proceduralSnowStage) {
+  if (proceduralSnowStage && !snowbudBranch) {
     startPhase('reopen the procedural Snow layout without an active placement reservation');
     const response = await page.goto(appUrl + '&civ-qualification=reviewed-v55', { waitUntil: 'domcontentloaded' });
     assert.ok(response.fromServiceWorker());
@@ -1476,6 +1482,7 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
   assert.deepEqual(await dungeonSource(), dungeon);
   assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
     historical.map(([, bytes]) => bytes));
+  const snowbud = setup ? await verifySnowbudBranch({ appUrl, context, setup, identity, stage, snow, historical }) : null;
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), identity, confirmations,
     reviewedStageBytes: true, buildings: stage.plots.length, pavingCells: stage.road.length,
@@ -1485,8 +1492,121 @@ async function verifyAlphaReviewedV55Snow(appUrl) {
     ...(residence ? { residence } : {}),
     ...(brumewick ? { brumewick } : {}),
     ...(shelter ? { shelter } : {}),
+    ...(snowbud ? { snowbud } : {}),
     startupTimings }, null, 2));
   await context.close();
+}
+
+async function prepareSnowbudExtensionPage(context) {
+  const setup = await context.newPage();
+  await setup.goto(url + fixture);
+  await setup.evaluate(async scope => {
+    window.snowbudPlacementOwner = await import(scope + 'src/civilization/service-placement.mjs');
+  }, scope);
+  return setup;
+}
+
+async function verifySnowbudBranch({ appUrl, context, setup, identity, stage, snow, historical }) {
+  const fixtureBytes = await readFile(snowbudBranch);
+  const evidence = JSON.parse(snowbudBranch.endsWith('.gz') ? gunzipSync(fixtureBytes) : fixtureBytes);
+  assert.deepEqual(evidence.scope, identity);
+  assert.equal(evidence.productionAdmitted, false);
+  const record = evidence.extensionRecord;
+  const { stage: extension } = openVillagePlacementStage(record, identity);
+  assert.equal(extension.extension, 'snowbud-01');
+  assert.deepEqual(extension.before, stage.staged);
+  assert.deepEqual(extension.plots.slice(0, -1), stage.plots);
+  assert.equal(extension.plots.at(-1).sourceVersion, evidence.sourceVersion);
+  const extensionReference = villagePlacementReceiptReference(identity,
+    createHash('sha256').update(record).digest('hex'), 'extension', extension.extension);
+  const inputs = { identity, record, extensionReference,
+    placementReference: snow.receipts.placement.request.evidence,
+    pavingReference: snow.receipts.paving.request.evidence };
+  startPhase('extend the exact six-plot Snow save within the disposable offline profile');
+  await page.close();
+  const first = await setup.evaluate(({ identity, ...inputs }) => {
+    const { placeCombinedReviewedExtension } = window.snowbudPlacementOwner;
+    return placeCombinedReviewedExtension({ ...inputs, scope: identity, storage: localStorage, indexedDB,
+      verifyWriteAuthority: candidate => candidate.seed === identity.seed && candidate.site === identity.site &&
+        candidate.generator === identity.generator });
+  }, inputs);
+  assert.ok(first.ok, JSON.stringify(first));
+  assert.equal(first.receipt.revision, 3);
+  assert.deepEqual(readVillageExtensionPlacements(extensionReference, first.receipt.outcome), extension.plots);
+  await setup.close();
+  page = await context.newPage();
+  page.on('pageerror', error => errors.push(error.message));
+  const opened = await page.goto(appUrl, { waitUntil: 'domcontentloaded' });
+  assert.ok(opened.fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  const readExtension = () => page.evaluate(async ({ scope, extensionReference }) => {
+    const { readCombinedVillagePlacementReceipt } = await import(scope + 'src/civilization/service-placement.mjs');
+    return readCombinedVillagePlacementReceipt({ indexedDB, reference: extensionReference, isCurrent: () => true });
+  }, { scope, extensionReference });
+  const verifySave = async () => {
+    assert.deepEqual(await readGeneratedVillage(identity, true), { bytes: extension.staged, receipts: snow.receipts });
+    const receipt = await readExtension();
+    assert.ok(receipt.ok && receipt.replayed);
+    assert.deepEqual(receipt.receipt, first.receipt);
+    assert.deepEqual(await page.evaluate(keys => keys.map(key => localStorage.getItem(key)), historical.map(([key]) => key)),
+      historical.map(([, bytes]) => bytes));
+  };
+  await verifySave();
+  const originals = evidence.authoredCells.map(({ at, asset, orientation }) => {
+    if (asset === 'live:stone' || asset === 'live:wood') return { at, id: asset === 'live:stone' ? BLOCK.STONE : BLOCK.WOOD };
+    const shape = resolveManualFivePackAsset(asset, { orientation: orientation === 'none' ? 'north' : orientation });
+    return { at, id: shape.numericId, orientation: shape.orientation };
+  });
+  startPhase('check the original cells and walk both the new branch and north entrance');
+  const route = [...evidence.road.branch, ...evidence.road.approach.slice(1)];
+  const start = route[0];
+  await page.evaluate(([x, feet, z]) =>
+    window.__mythwroughtTest.teleportCave(Math.floor(x), Math.ceil(feet), Math.floor(z)), start);
+  await page.waitForFunction(([x, feet, z]) => {
+    const pose = window.__mythwroughtTest.m5ObservedPose();
+    return pose.onGround && Math.hypot(pose.x - x, pose.feet - feet, pose.z - z) < .05;
+  }, start, { timeout: 15000 });
+  const visit = ([x, feet, z]) => walkToDungeonPoint([x - .5, feet, z - .5], 18000);
+  const equalDirection = ([x,,z], [a,,b], [c,,d]) => x - a === a - c && z - b === b - d;
+  for (let index = 1; index < route.length; index++) {
+    if (route[index + 1] && equalDirection(route[index - 1], route[index], route[index + 1])) continue;
+    await visit(route[index]);
+  }
+  const capture = async (file, point) => {
+    const frames = await page.evaluate(point => {
+      window.__mythwroughtTest.aimAtStagedPoint(...point);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, point);
+    await page.waitForFunction(frames => Number(document.querySelector('#scene').dataset.renderedFrames) > frames + 4, frames);
+    const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.equal(glError, 0);
+    assert.equal(contextLost, false);
+    if (!process.env.SNOWBUD_PICTURES) return null;
+    await mkdir(process.env.SNOWBUD_PICTURES, { recursive: true });
+    const photo = await page.screenshot({ path: resolve(process.env.SNOWBUD_PICTURES, file) });
+    return { file, sha256: createHash('sha256').update(photo).digest('hex'), bytes: photo.length };
+  };
+  const exterior = await capture('snowbud-north-entrance.png', [-2819.5, 16, 1802.5]);
+  await visit([-2819.5, 12, 1796.5]);
+  const inside = await page.evaluate(() => window.__mythwroughtTest.m5ObservedPose());
+  assert.ok(inside.onGround && !inside.creative && inside.z > 1796);
+  const interior = await capture('snowbud-interior-glazing.png', [-2819.5, 17, 1807.5]);
+  const checked = await page.evaluate(({ rows, roads, roadId }) => {
+    const game = window.__mythwroughtTest;
+    return {
+      originalCells: rows.filter(row => game.block(...row.at) === row.id &&
+        (row.orientation === undefined || game.manual14Block(...row.at)?.orientation === row.orientation)).length,
+      cobbles: roads.filter(({ at }) => game.block(...at) === roadId).length,
+    };
+  }, { rows: originals, roads: [...stage.road, ...evidence.cobbles], roadId: VILLAGE_ROAD_PAVING_ID });
+  assert.deepEqual(checked, { originalCells: originals.length, cobbles: stage.road.length + evidence.cobbles.length });
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await settle(page, identity.seed, identity.generator);
+  await page.locator('#scene[data-mob-writer=active]').waitFor({ timeout: startupTimeout });
+  await verifySave();
+  return { ...checked, inside, views: [exterior, interior], roadPositions: route.length, originalReceiptsExact: true,
+    extensionReceipt: first.receipt, exactColdReadback: true, productionAdmitted: false };
 }
 
 async function captureAlternateSnowViews(plots) {

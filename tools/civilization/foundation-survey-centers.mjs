@@ -1,5 +1,52 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from '../../src/civilization/site-discovery.mjs';
 
+// Screen every origin in the bounded window using the same complete clearance
+// rectangle that the plot owner reads. The owner still decides every placement.
+export function scanFoundationBearingWindow(world, site, contract, [minX, minZ, maxX, maxZ], {
+  turns = 0, isReserved = () => false,
+} = {}) {
+  const [width, , depth] = contract.dimensions;
+  const margin = contract.setbacks;
+  const reachX = (turns % 2 ? depth : width) + 2 * margin;
+  const reachZ = (turns % 2 ? width : depth) + 2 * margin;
+  const columns = maxX - minX + reachX, rows = maxZ - minZ + reachZ;
+  const stride = columns + 1;
+  const failures = ['reserved', 'differentBiome', 'water', 'noNaturalBearing'];
+  if (![minX, minZ, maxX, maxZ].every(Number.isSafeInteger) || minX > maxX || minZ > maxZ ||
+      !Number.isSafeInteger(columns * rows) || !contract.orientations.includes(turns))
+    throw Error('Invalid original bearing survey window');
+  const sums = failures.map(() => new Uint32Array(stride * (rows + 1)));
+  for (let z = 0; z < rows; z++) for (let x = 0; x < columns; x++) {
+    const wx = minX - margin + x, wz = minZ - margin + z;
+    let refusal;
+    if (isReserved(wx, wz)) refusal = 'reserved';
+    else if (settlementBiomeAt(wx, wz, world.seed) !== site.biome) refusal = 'differentBiome';
+    else {
+      const bearing = readSettlementBearingColumn(world, wx, wz);
+      if (!bearing || bearing.water) refusal = bearing?.water ? 'water' : 'noNaturalBearing';
+    }
+    const at = (z + 1) * stride + x + 1;
+    sums.forEach((sum, index) => {
+      sum[at] = sum[at - 1] + sum[at - stride] - sum[at - stride - 1] + Number(failures[index] === refusal);
+    });
+  }
+  const eligible = [];
+  const refused = Object.fromEntries(failures.map(reason => [reason, 0]));
+  for (let z = minZ; z <= maxZ; z++) for (let x = minX; x <= maxX; x++) {
+    const at = (z - minZ) * stride + x - minX;
+    const right = at + reachX, bottom = at + reachZ * stride;
+    let clear = true;
+    sums.forEach((sum, index) => {
+      if (sum[bottom + reachX] - sum[bottom] - sum[right] + sum[at] > 0) {
+        refused[failures[index]]++;
+        clear = false;
+      }
+    });
+    if (clear) eligible.push([x, z]);
+  }
+  return { attempted: (maxX - minX + 1) * (maxZ - minZ + 1), examinedColumns: columns * rows, eligible, refused };
+}
+
 function orientedContacts(contract, turns, foundations) {
   const [width, , depth] = contract.dimensions;
   const [w, d] = turns % 2 ? [depth, width] : [width, depth];
