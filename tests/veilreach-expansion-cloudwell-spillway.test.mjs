@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR, WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,
-  WORLD_ASCENSION_LATTICE_SOUND_GENERATOR } from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_EYEWALL_SPILLWAY_GENERATOR, WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,
+  WORLD_ASCENSION_OUTWASH_SPILLWAY_GENERATOR } from '../src/environment-ground.mjs';
 import { initializeFirstMountainV8World } from '../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -25,9 +26,8 @@ async function verifySpillway(generator, expected) {
   const storage=mountainV8Storage(rawStorage);
   const {base,world}=openM2World(storage,planM2WorldChoice(String(seed)));
   const { id,flow,feed,bed,drop,receiver } = base.celestialFrontierSpillway;
-  assert.deepEqual({id,flow,feed,bed,first:drop[0],last:drop.at(-1)},expected);
-  assert.equal(drop.length,16);
-  assert.equal(receiver,null);
+  assert.deepEqual({id,flow,feed,bed,first:drop[0],last:drop.at(-1),receiver,falling:drop.length},expected);
+  if(receiver)assert.notEqual(base.get(...receiver),BLOCK.AIR);
   assert.equal(world.get(...feed),WATER_CANDIDATE_ID);
   assert.equal(world.getPack2State(...feed).source,true);
   const [x,y,z] = drop.at(-1);
@@ -37,8 +37,10 @@ async function verifySpillway(generator, expected) {
   assert.deepEqual(world.pack2Snapshot().cells,[]);
   assert.equal(base.get(x,y,z),BLOCK.AIR);
   const regional = [chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)];
+  const feedRegion = [chunkCoord(feed[0]),chunkCoord(feed[2]),runtimeSectionForY(feed[1])];
   assert.ok(upperOccupancy(world,runtimeMeshKey(...regional)));
-  assert.ok(pack2WaterSectionVertices(world,...regional).length>0);
+  const fullMeshLength=pack2WaterSectionVertices(world,...regional).length;
+  assert.ok(fullMeshLength>0);
   const approach = base.celestialFrontierArchipelago.approach;
   assert.equal(waterImmersion(world,{ x:approach.x,feet:approach.lower,z:approach.z }),0);
 
@@ -51,7 +53,13 @@ async function verifySpillway(generator, expected) {
   for (let i=2;i<drop.length;i++) world.advanceNaturalWater(.075);
   assert.ok(drop.every(cell=>world.getPack2State(...cell)===null));
   assert.ok(world.getPack2State(...feed));
-  assert.equal(pack2WaterSectionVertices(world,...regional).length,0);
+  const drainedMeshLength=pack2WaterSectionVertices(world,...regional).length;
+  if(feedRegion.every((value,index)=>value===regional[index])){
+    assert.ok(drainedMeshLength>0&&drainedMeshLength<fullMeshLength);
+    assert.deepEqual(Array.from(world.pack2WaterSectionEntries(...regional),([key])=>key),[feed.join(',')]);
+  }else{
+    assert.equal(drainedMeshLength,0);
+  }
   assert.deepEqual(world.pack2Snapshot().cells,[]);
 
   const saved=saveM2World(storage,world,{includeReadback:true});
@@ -75,17 +83,14 @@ async function verifySpillway(generator, expected) {
 test('Cloudwell Rim Fall flows down original terrain, drains after a physical edit and keeps the Pack 2 sidecar empty', async () => {
   await verifySpillway(WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,{
     id:'veilreach:watercourse:cloudwell-rim',flow:'south',
-    bed:[572,151,630],feed:[572,152,630],first:[572,152,631],last:[572,137,631],
+    bed:[572,151,630],feed:[572,152,630],first:[572,152,631],last:[572,137,631],receiver:null,falling:16,
   });
 });
 
-test('Breakwater Wash uses original Lattice terrain, the shared spillway and an isolated profile', async () => {
-  const {base,feed,bed,drop}=await verifySpillway(WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,{
-    id:'veilreach:watercourse:breakwater-wash',flow:'east',
-    bed:[614,169,505],feed:[614,170,505],first:[615,170,505],last:[615,155,505],
-  });
+async function verifyOriginalProfile(generator, predecessor, expected) {
+  const {base,feed,bed,drop}=await verifySpillway(generator,expected);
   const seed=base.seed;
-  const originalBase=new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR));
+  const originalBase=new FourRegionWorld(seed,fourRegionProfile(seed,predecessor));
   const original=new Pack2LiveWorld(originalBase);
   assert.deepEqual(base.celestialFrontierArchipelago,originalBase.celestialFrontierArchipelago);
   assert.deepEqual(base.save(),originalBase.save());
@@ -94,4 +99,25 @@ test('Breakwater Wash uses original Lattice terrain, the shared spillway and an 
     assert.equal(base.naturalAndLandmarkBlock(...cell),original.get(...cell));
     assert.equal(original.getPack2State(...cell),null);
   }
+}
+
+test('Breakwater Wash uses original Lattice terrain, the shared spillway and an isolated profile', async () => {
+  await verifyOriginalProfile(WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,{
+    id:'veilreach:watercourse:breakwater-wash',flow:'east',bed:[614,169,505],feed:[614,170,505],
+    first:[615,170,505],last:[615,155,505],receiver:null,falling:16,
+  });
+});
+
+test('Outwash Twin Bank flows west into its original receiver while preserving v85 Cradle', async () => {
+  await verifyOriginalProfile(WORLD_ASCENSION_OUTWASH_SPILLWAY_GENERATOR,'mythwrought-world-ascension-v85-cradle-run',{
+    id:'veilreach:watercourse:outwash-twin-bank',flow:'west',bed:[526,146,633],feed:[526,147,633],
+    first:[525,147,633],last:[525,140,633],receiver:[525,139,633],falling:8,
+  });
+});
+
+test('Eyewall Drain flows north into its original receiver while preserving v85 Storm', async () => {
+  await verifyOriginalProfile(WORLD_ASCENSION_EYEWALL_SPILLWAY_GENERATOR,'mythwrought-world-ascension-v85-storm-outworks',{
+    id:'veilreach:watercourse:eyewall-drain',flow:'north',bed:[599,178,504],feed:[599,179,504],
+    first:[599,179,503],last:[599,174,503],receiver:[599,173,503],falling:6,
+  });
 });

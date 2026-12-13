@@ -53,7 +53,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
   WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR,
-  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,
+  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,frontierSpillwayForGenerator,frontierSpillwayGenerators,
   isAetherwildsGatewayGenerator,isConnectedUnderworldGenerator,isExtendedDungeonGenerator,isFullUnderworldGenerator,isGeneratedDungeonGenerator,isGeneratedGatewayGenerator,
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
@@ -226,7 +226,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
   WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR,WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR,WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR,
   WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR,WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR,WORLD_ASCENSION_WINDCUT_LANTERNCAP_GENERATOR,
-  WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR,WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,
+  ...frontierSpillwayGenerators,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR,WORLD_ASCENSION_DEEP_STAIR_GENERATOR,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR,
@@ -485,10 +485,10 @@ export class FourRegionWorld extends VoxelWorld{
         const windfold=cavern||identity.generator===WORLD_ASCENSION_WINDFOLD_ARCHIPELAGO_GENERATOR;
         const groundcover=identity.generator===WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR||
           identity.generator===WORLD_ASCENSION_LATTICE_WILDLIFE_GENERATOR;
-        const breakwaterWash=identity.generator===WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR;
-        const lattice=groundcover||breakwaterWash||identity.generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
-        const rimFall=identity.generator===WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR;
-        const tube=rimFall||identity.generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
+        const lattice=groundcover||identity.generator===WORLD_ASCENSION_LATTICE_SOUND_GENERATOR;
+        const spillway=frontierSpillwayForGenerator(identity.generator);
+        const tube=identity.generator===WORLD_ASCENSION_CLOUDWELL_SPILLWAY_GENERATOR||
+          identity.generator===WORLD_ASCENSION_CLOUDWELL_TUBE_GENERATOR;
         const cloudwell=tube||identity.generator===WORLD_ASCENSION_CLOUDWELL_RING_GENERATOR;
         const obsidian=identity.generator===WORLD_ASCENSION_OBSIDIAN_FAULT_GENERATOR;
         const harbors=identity.generator===WORLD_ASCENSION_HARBORS_UNDERQUAY_GENERATOR;
@@ -500,7 +500,7 @@ export class FourRegionWorld extends VoxelWorld{
           (scenario?.gathering?scenario.layout:null);
         const frontierCavern=frontierCavernForGenerator(identity.generator);
         const frontierDungeon=frontierDungeonForGenerator(identity.generator);
-        const archipelago=frontierDungeon?.layout??frontierCavern?.layout??structure?.layout??botany??forest??archipelagoForWorldGenerator(identity.generator)??
+        const archipelago=frontierDungeon?.layout??frontierCavern?.layout??structure?.layout??botany??forest??archipelagoForWorldGenerator(identity.generator)??spillway?.layout??
           (harbors?'twin-harbors':obsidian?'obsidian-steps':windfold?'windfold-chain':lattice?'lattice-sound':cloudwell?'cloudwell-ring':null);
         const landform=landformForWorldGenerator(identity.generator);
         const lens=landform!==null||archipelago!==null||identity.generator===WORLD_ASCENSION_GLEAMSTEP_LENS_GENERATOR;
@@ -539,9 +539,8 @@ export class FourRegionWorld extends VoxelWorld{
           if(this.#upperSource&&botany)this.#upperSource=mountArchipelagoBotany(this.#upperSource,(x,y,z)=>this.get(x,y,z));
           if(this.#upperSource&&frontierDungeon)this.#upperSource=mountArchipelagoDungeon(this.#upperSource,frontierDungeon.id);
           if(this.#upperSource&&groundcover)this.#upperSource=mountArchipelagoGroundcover(this.#upperSource,(x,y,z)=>this.get(x,y,z));
-          if(this.#upperSource&&(rimFall||breakwaterWash)){
-            this.#frontierSpillway=planFrontierSpillway(this.#upperSource,breakwaterWash?
-              'veilreach:watercourse:breakwater-wash':'veilreach:watercourse:cloudwell-rim');
+          if(this.#upperSource&&spillway){
+            this.#frontierSpillway=planFrontierSpillway(this.#upperSource,'veilreach:watercourse:'+spillway.course);
             if(!this.#frontierSpillway)throw new MissingSurveyedFrontierError();
             this.#frontierWaterSections=new Set([this.#frontierSpillway.feed,...this.#frontierSpillway.drop]
               .map(([x,y,z])=>runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))));
