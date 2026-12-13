@@ -7,6 +7,7 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
   frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
   frontierWallrunnerPadScale, grantPrivateWallrunnerPadScale, wallrunnerPadScaleResource, grantPrivateFrontierAtmosphere,
+  frontierColdSampler, frontierColdSamplerRecipe,
   frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
@@ -89,6 +90,7 @@ export function frontierInventoryCatalog(world) {
   const pegRecipe=privateHandcraftRecipe('artifice:recipe:wooden-peg');
   const peg=privateInventoryItems.find(item=>item.id==='artifice:material:wooden-peg');
   const field=hasFrontierFieldVial(world);
+  const wallrunner=wallrunnerEncounterPerch(world);
   const blank=privateInventoryItems.find(item=>item.id==='artifice:material:clay-blank');
   const slat=privateInventoryItems.find(item=>item.id==='artifice:material:splitwood-slat');
   const slatRecipe=privateHandcraftRecipe('artifice:recipe:splitwood-slat');
@@ -99,7 +101,7 @@ export function frontierInventoryCatalog(world) {
       ...(boundWedge?frontierStarterItems:[]),
       ...(mining?[...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
-      ...(wallrunnerEncounterPerch(world)?[frontierWallrunnerPadScale]:[]),
+      ...(wallrunner?[frontierWallrunnerPadScale]:[]),...(field&&wallrunner?[frontierColdSampler]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
       ...(marker?[lightDustMarker]:[]),
@@ -109,6 +111,7 @@ export function frontierInventoryCatalog(world) {
       ...(mining?[flintFlakeRecipe,privateSplitSlate,stoneGritRecipe,frontierWindWindow]:[]),
       ...(hasLichen?[frontierLichenDye]:[]),...(kites||field?[pegRecipe]:[]),...(kites?[frontierKiteVane]:[]),
       ...(field?[privateHandcraftRecipe('artifice:recipe:clay-blank'),frontierFieldVialRecipe]:[]),
+      ...(field&&wallrunner?[frontierColdSamplerRecipe]:[]),
       ...(marker?[lightDustMarkerRecipe]:[]),
       ...(kites&&hasLichen?[slatRecipe,frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
   };

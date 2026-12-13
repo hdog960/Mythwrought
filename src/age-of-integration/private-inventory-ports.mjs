@@ -11,7 +11,7 @@ import { frontierMaterialBindings, frontierRecipes } from '../veilreach-expansio
 import { frontierAncientItems, frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
 import { frontierAtmosphereBindings, frontierFieldVial, frontierFieldVialRecipe, lightDustMarker,
   lightDustMarkerRecipe } from '../veilreach-expansion/frontier-field-vial.mjs';
-import { frontierFieldBindings } from '../veilreach-expansion/frontier-field-recipes.mjs';
+import { frontierFieldBindings, frontierFieldRecipes } from '../veilreach-expansion/frontier-field-recipes.mjs';
 
 export const privateCivilizationActor = 'civ-builder';
 
@@ -59,6 +59,8 @@ export const wallrunnerPadScaleResource='veilreach:resource:wallrunner-pad-scale
 export const frontierWallrunnerPadScale=Object.freeze({
   id:frontierFieldBindings[wallrunnerPadScaleResource],name:'Wallrunner Pad Scale',stackMax:32,
 });
+export const frontierColdSamplerRecipe=frontierFieldRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-cold-sampler');
+export const frontierColdSampler=Object.freeze({id:frontierColdSamplerRecipe.outputs[0].itemId,name:'Cold Sampler',stackMax:1});
 export const frontierVaneFletching=Object.freeze({id:frontierKiteVane.outputs[0].itemId,name:'Vane Fletching',stackMax:32});
 export const frontierRimeSightWindow=Object.freeze({
   id:frontierWindWindow.outputs[0].itemId,name:'Rime Sight Window',stackMax:32,
@@ -67,7 +69,7 @@ export const frontierLichenMordant=Object.freeze({
   id:frontierLichenDye.outputs[0].itemId,name:'Lichen Mordant',stackMax:32,
 });
 const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,
-  frontierSparBearing,frontierFieldVial,lightDustMarker];
+  frontierSparBearing,frontierFieldVial,frontierColdSampler,lightDustMarker];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
 const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierWallrunnerPadScale,...atmosphereItems.values()];
@@ -81,7 +83,7 @@ export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingReci
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
 const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,
-  frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe,frontierFieldVialRecipe,lightDustMarkerRecipe]
+  frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe,frontierFieldVialRecipe,frontierColdSamplerRecipe,lightDustMarkerRecipe]
   .map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));

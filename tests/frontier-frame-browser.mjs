@@ -8,7 +8,9 @@ import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { WINDFOLD_FRAME_GENERATOR } from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
 import { frontierAtmosphereBindings, lightDustMarker, lightDustMarkerRecipe } from '../src/veilreach-expansion/frontier-field-vial.mjs';
 import { SKY_DAY_MS } from '../src/world-clock.mjs';
+import { collectPadScale, witnessRetreat } from './frontier-wallrunner-stock.mjs';
 
+const coldSampler = process.argv.includes('--cloudwell-cold-sampler');
 const native = JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
 const { twig, shards, fiber } = JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json', import.meta.url), 'utf8'));
@@ -23,6 +25,7 @@ if (dew) assert.deepEqual([dew.seed, dew.generator], [seed, WINDFOLD_FRAME_GENER
 if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
   'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
 if (markPlan) assert.ok(layout === 'windfold-chain' && markPlan.generator === generator && markPlan.lichen.length >= 2);
+if (coldSampler) assert.ok(layout === 'cloudwell-ring' && dew.mud.length >= 5);
 const slot = { key: worldSlotKey(179), save: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
@@ -167,7 +170,8 @@ async function craftFieldVial() {
   const inventory = page.locator('#frontierInventory');
   const equip = label => inventory.getByRole('button', { name: label + ' Field Vial', exact: true }).tap();
 
-  for (const witness of [twig, ...dew.mud.slice(0, 2)]) await gather(witness);
+  const mud = coldSampler ? [dew.mud[0], dew.mud[1], dew.mud[2], dew.mud[4]] : dew.mud.slice(0, 2);
+  for (const witness of [twig, ...mud]) await gather(witness);
   for (let turn = 0; turn < 3; turn++) {
     const source = await gather(fiber), renew = JSON.parse(source.outcome).readyAt;
     if (turn < 2) {
@@ -179,12 +183,23 @@ async function craftFieldVial() {
   await menu();
   const advanced = page.locator('#advancedMenu');
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
-  for (const [name, recipe] of [
-    ['Clay Blank', 'artifice:recipe:clay-blank'], ['Cordage', 'artifice:recipe:cordage'],
-    ['Wooden Peg', 'artifice:recipe:wooden-peg'], ['Field Vial', fieldRecipe],
-  ]) {
+  const blank = ['Clay Blank', 'artifice:recipe:clay-blank'];
+  const preparation = [blank, ...(coldSampler ? [blank] : []), ['Cordage', 'artifice:recipe:cordage'],
+    ['Wooden Peg', 'artifice:recipe:wooden-peg'], ['Field Vial', fieldRecipe]];
+  let revision = harvestRevision;
+  const blanks = [];
+  for (const [name, recipe] of preparation) {
     await inventory.getByRole('button', { name: 'Craft ' + name, exact: true }).tap();
-    await receipt(gathering, row => row.request.source === recipe);
+    const record = await receipt(gathering, row => row.request.source === recipe && row.revision === revision + 1);
+    revision = record.revision;
+    if (recipe === blank[1]) blanks.push(record);
+  }
+  if (coldSampler) {
+    assert.equal(blanks.length, 2);
+    assert.ok(blanks.every(record => JSON.parse(record.request.evidence).elapsedTicks === 7));
+    assert.notEqual(blanks[0].claim, blanks[1].claim);
+    assert.equal(JSON.parse(JSON.parse(await read(gathering)).state).inventory.stock['artifice:material:clay-blank'], 1);
+    report.clayBlanks = blanks;
   }
   const craft = await receipt(gathering, row => row.request.source === fieldRecipe);
   assert.deepEqual(JSON.parse(craft.outcome).outputs, [{ itemId: vial, quantity: 1 }]);
@@ -255,9 +270,21 @@ async function verifyDew() {
 }
 
 async function verifyAtmosphere() {
+  if (coldSampler) {
+    report.stage = 'complete the original Cloudwell Wallrunner encounter';
+    await selectSky('#skySetDay');
+    await place([575.5, 152, 521.5]);
+    const id = 'frontier-frostcrown-wallrunner';
+    await witnessRetreat({ page, wait, report, id });
+    await collectPadScale({ page, wait, report, id, records: read,
+      waitReceipt: (generation, claim) => receipt(generation, row => row.claim === claim) });
+    harvestRevision = report.padScale.receipt.revision;
+  }
   const { craft, equip, advanced } = await craftFieldVial();
   const recovered = [];
-  for (const row of samples) {
+  const currentSamples = coldSampler ? samples.filter(({ id }) => id === 'veilreach:resource:rime-needle-cluster') : samples;
+  if (coldSampler) assert.equal(currentSamples.length, 1);
+  for (const row of currentSamples) {
     const binding = frontierAtmosphereBindings.find(({ resourceId }) => resourceId === row.id);
     const site = row.cells[0], [opens, closes] = row.hours, isDew = binding.slug === 'meadow-dawn-dew';
     const label = isDew ? 'Collect dawn dew' : 'Collect ' + binding.item.name;
@@ -292,8 +319,9 @@ async function verifyAtmosphere() {
     await closeHelp();
     recovered.push({ source: row.id, receipt: recovery, wrongHourRefused: true, unequippedRefused: true, duplicateRefused: true });
   }
+  if (coldSampler) report.coldSampler = await handcraftColdSampler(advanced);
   const generations = [gathering];
-  if (samples.some(({ id }) => id === 'veilreach:resource:meadow-dawn-dew')) {
+  if (currentSamples.some(({ id }) => id === 'veilreach:resource:meadow-dawn-dew')) {
     await receipt(achievements, row => row.claim === 'veilreach:achievement:filled-at-dawn');
     generations.push(achievements);
   }
@@ -311,6 +339,35 @@ async function verifyAtmosphere() {
   assert.deepEqual(report.errors, []);
   Object.assign(report, { stage: 'complete', pass: true, layout, craft, recovered, exactOfflineRecovery: true,
     digest: exact.map(raw => createHash('sha256').update(raw).digest('hex')) });
+}
+
+async function handcraftColdSampler(advanced) {
+  report.stage = 'handcraft the original Cold Sampler from the three collected ingredients';
+  const recipe = 'artifice:recipe:frontier-cold-sampler', itemId = 'artifice:tool:frontier-cold-sampler';
+  const ingredients = ['artifice:material:clay-blank', 'artifice:material:frontier-wallrunner-pad-scale',
+    'artifice:material:frontier-rime-needle-cluster'];
+  const saved = JSON.parse(await read(gathering)), before = JSON.parse(saved.state).inventory.stock;
+  assert.ok(ingredients.every(id => before[id] === 1));
+  assert.equal(before[itemId], undefined);
+  await menu();
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  const inventory = page.locator('#frontierInventory');
+  const button = inventory.getByRole('button', { name: 'Craft Cold Sampler', exact: true });
+  assert.equal(await button.isEnabled(), true);
+  await button.tap();
+  const crafted = await receipt(gathering, row => row.request.source === recipe);
+  assert.equal(crafted.revision, saved.revision + 1);
+  assert.equal(JSON.parse(crafted.request.evidence).elapsedTicks, 29);
+  assert.deepEqual(JSON.parse(crafted.outcome).outputs, [{ itemId, quantity: 1 }]);
+  await inventory.getByText('1 × Cold Sampler', { exact: true }).waitFor();
+  assert.equal(await button.isDisabled(), true);
+  const exact = await read(gathering), after = JSON.parse(JSON.parse(exact).state).inventory.stock;
+  const expected = { ...before, [itemId]: 1 };
+  for (const id of ingredients) delete expected[id];
+  assert.deepEqual(after, expected);
+  await closeHelp();
+  assert.equal(await read(gathering), exact);
+  return { crafted, debits: ingredients.map(itemId => ({ itemId, quantity: 1 })), duplicateRefused: true };
 }
 
 async function verifyLightDustMarker() {
