@@ -1,5 +1,5 @@
 {
-  "version": "20261213-v923",
+  "version": "20261213-v924",
   "assets": {
     "./src/veilreach/generation.mjs": "c10ef757af309af54924798a1009fb9129f4f28b3d9e810328aff84a2d36b51d",
     "./src/veilreach/source.mjs": "7a1f3de5bfe4be40cfedb9ead230fcbe618af26c32bca0f0e4552c3502f26b0b",
@@ -111,7 +111,7 @@
     "./src/veilreach/nearby-terrain.mjs": "4c4c30f05236fb206a77b722b9504e0ea4d7dfc584c4312032b7cc120448cce4",
     "./src/veilreach/flora.mjs": "5eb554340553de2218e5e26db712774575a8949d4c81ddb92d574d0b66ed976b",
     "./src/mining-trace.mjs": "c8c186674a362042f791047f5e2ccff2e47844579dfbeec4e24cdadf5c638397",
-    "./src/nonblock/staged-habitats.mjs": "012d8ac5e33824241a6516ef7bd5dc01fe9eacc794be61469ed64e28449f5adb",
+    "./src/nonblock/staged-habitats.mjs": "abd2623581eb4281e985cf052f6e95631a98dc5bc7ff50e13c01beea434d4c4f",
     "./src/environment-ground.mjs": "a6f381139635dc6c930f9dd690b56d3f1ed9cc6b8d59cde43622d4e7ac28e12c",
     "./src/forgotten-depths/foundation.mjs": "3a28b14f5dd60db92b62dc6026ebbbfebb11204c68a0b1a404d0eec223267ad7",
     "./src/forgotten-depths/generated-site-admission.mjs": "e97c8fa91919797014802293a7a256664d171094ceca4d5a2a05fe11125deaf1",
@@ -819,7 +819,7 @@
     "./src/frostbound/frostfire-effects.mjs": "8836050fe946706da9728551d197a387b95f6b598ecc239b7cc5eebeca8b099a",
     "./src/world-ascension/surface-columns.mjs": "1f41df53bcab2bbe5a2ab6be3bac7d1b512760160d1b2039ff6a35fa3ef67542",
     "./src/frostbound/winter-ground-cover.mjs": "0b18e876c12ac4712d983b7ad209d368476ef2a743fd735e5a77354fa31bf4c9",
-    "./src/world-ascension/underworld-entrance.mjs": "a53107874311b4083ce8285442fb76e9de9ac545fd903affa3e43efea12bc04a",
+    "./src/world-ascension/underworld-entrance.mjs": "1dba4cf03f46a8f63f8959dee501799e785c195e7294ea0da942845d3f46cd5d",
     "./src/world-ascension/mirrorfrost-pond.mjs": "0cc5229535907ceadf7750ecb64b9d8de9579a7914ffabf86b57e4ee50b1a5ea",
     "./src/world-ascension/shattered-peaks-source.mjs": "640b1b3d5b3894e3f50dffde9693c131ae3c0f036c70770bf2013ab6c85dd447",
     "./src/world-ascension/glass-cathedral.mjs": "87cefbf58cd3f6628c1d6c0013b66ab7cc6b72d458f5ba63e80cd3edc7b7dd41",
@@ -959,9 +959,9 @@
     "./src/sky-stars.mjs": "92c65df7f06b0fb94c6591c8b8a067271c42a88153e60a8437a6ce85df793438",
     "./src/world-clock.mjs": "de6848e90c98f598bfad13a9e4e0dea379d0f75f543c8cb30c5259e5e70370a4",
     "./src/sky-v6-adapter.mjs": "b0a44a8c103a11af026578e47484ecaf3fa19110638dd903b3d4398f853c25dd",
-    "./": "fab8cdb2546eda08fdca6fe34b8eb25d42dc39b3dd9c7034cf3a68872690f695",
+    "./": "e5ad469ce18731a239dd1dd6ff7f95984620e2b9e7764041bf71db7d4a5af5fd",
     "./assets/icon.svg": "23db589fabc2394a9415cb553465524d3e1041e14363660f80e9fc91c3c4919f",
-    "./index.html": "fab8cdb2546eda08fdca6fe34b8eb25d42dc39b3dd9c7034cf3a68872690f695",
+    "./index.html": "e5ad469ce18731a239dd1dd6ff7f95984620e2b9e7764041bf71db7d4a5af5fd",
     "./manifest.webmanifest": "0e9e0ab922ba9a1239982ae35b665503dc1f5772737e78e950c9baf0c82fc3b8",
     "./src/auto-block-catalog/biome130/ancient-ruin-details.mjs": "bc9f916c76bd32789ed2b482cf887528f4e519e20e8062592d2d4d0368d0359e",
     "./src/auto-block-catalog/biome130/ancient-ruin-foundations.mjs": "a0be2ccba487cd44db302d95773bbae2dd296efcab51e53b85b0a19837b6a0d5",
@@ -1108,7 +1108,7 @@
     "./src/interactions/shape-edit-transaction.mjs": "6e2605bbaa9894e3a130baff1622f7ee92b46a2e0a1eef47329b8892b859d6b1",
     "./src/layout.mjs": "237a5529c726300291cde7fbed0b7ecc98ae545748aff23e31528aecbc1beea0",
     "./src/live-voxel-world.mjs": "1c48475c9584a66648d34c7b3fce9ac1849a8bf0aaa86aeca50501e8c4f17085",
-    "./src/app-update.mjs": "6170627af60f1b2201de02f513af42cfee6d1f618ee173e73405774e50492fa3",
+    "./src/app-update.mjs": "49e5c6cffefdbf928d7c3756cf625d6eac7b6d5c5966aa8e05f6c82c2f6f3d47",
     "./src/gameplay-recorder.mjs": "bb43cec99d2bf28d892d01322e92568dcf9bcdd508257b8ecb9aeabbafe30165",
     "./src/main.mjs": "cfde54f9c2a2182e1b75800a4fc2b6163bc18d35aebccc637928aa9be9708790",
     "./src/manual-biomes/desert-m3.mjs": "7fada685d2887a495ee9d097c2d62909408d4cddee764260066d9952eeab518e",
@@ -1122,7 +1122,7 @@
     "./src/manual-biomes/v6-balanced-biomes.mjs": "8ecae4258684b63148ca548af8f27771fa70fe6a0e84a55ac1ef75ff43f182cc",
     "./src/manual-biomes/overland-walk-m5.mjs": "aba7a6568996f431fd984c5f090a03ce14534aabd4792d69198ba99ddccba3d7",
     "./src/manual-biomes/profile-storage.mjs": "8f74753d74eca942a3e20beac3cb84f0f6c3f16aaf4bb4ec32ea53ab5ada26ed",
-    "./src/manual-biomes/profile-world.mjs": "8078d4246dfe66fe9052794510e1ae3379beb94025aae813c31ce797307e6294",
+    "./src/manual-biomes/profile-world.mjs": "45e515683afbabf8c555b50e121f082b13b65085970f1b407c18e08fb05b9ba8",
     "./src/manual-biomes/snowy-s17-fresh-source.mjs": "de3db9032fd4250512ca9fe7fdbbab9f23e561319e804809c6fa91eb01874a49",
     "./src/manual-biomes/snowy-s12-natural-conifer-prototypes.mjs": "a4d442c69bffd32afae0a4d0260d553439827da00f091127f7d16c2dee05e1fa",
     "./src/manual-biomes/snowy-s14-edge-pigment.mjs": "847d5a269f51056f116f7822bafe8bbca22f4461df3efef344bcb88f20876630",
@@ -1220,7 +1220,7 @@
     "./src/west-gallery-world.mjs": "916fcf64548e967102a2c57c5109b6629eb0cddd563fc1e0159fc5d781f9f8de",
     "./src/world-atmosphere/canopy-bridges.mjs": "bbe5465cccd8b5e70dbd9cc344f2ff71233df31d0f4ccc4abf14e6c949106dd2",
     "./styles.css": "163123899bd94b125c1013241aacf6c7c6a089c80e605b3a9fef7f07937fe823",
-    "./sw-m5.js": "d4aca89b0559841efabe3f2c75a0d06b5cae552de6a19cea4255ed4cce0e311f",
+    "./sw-m5.js": "a21c6479f3d8c8c3580c5ff8e5c58dd823c7f0f855ba851d8759b0e770c26756",
     "./src/creative-integration/creative-catalog.mjs": "72a76b50e101ae5bea974abc6777c8bb4f764721c77de043f093b66979bbe797",
     "./src/creative-integration/creative-history.mjs": "e37efc8732e8da68af46977db0e4f4b6ade09bd5fc4123b5e08a97d71ff43585",
     "./src/creative-integration/creative-voxel-batch.mjs": "4f917f319753bae1f90ab179d1a7b4829379fa874d2f7d7ec5f7da57081c0548",
@@ -1251,6 +1251,6 @@
     "./src/navigation00/observed-landmarks.mjs": "db1ebda10858507e499d970389fcdeb1cf1817b08691fbb4a0350d254b1948ba",
     "./src/navigation00/observed-navigation.mjs": "367f9eda050601e47c517c96cdd1b692ea1d90788120a5192cd7ec90645b258d",
     "./src/nonblock/stage-offline.mjs": "da998c5e067defd0d9c1b3678ed56bfeba00230e6358328fc095ce72de7597c5",
-    "./sw-nonblock-stage.js": "deb199328e7a7533b1514d171d31cb387795b9414add5f3fe5072a061b06ac8b"
+    "./sw-nonblock-stage.js": "83110febe59435f75c13b7d8e60109e18e4995200ad76d1077f76c0ad6755b0a"
   }
 }

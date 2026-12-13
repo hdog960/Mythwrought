@@ -25,3 +25,29 @@ VEILREACH_ORIGIN=http://127.0.0.1:4176/ \
 ```
 
 The installed replay should admit an unused typed seed 181 while the origin is disconnected, begin from the staged original lowest landing, follow stock Survival input to the exact original hub and recover both room receipts, terrain and the prior schema-1 save. The full installed surface route, broader generation cohort and physical iPhone qualification retain separate acceptance.
+
+## v924 original stair scenery clearance
+
+The installed v923 seed-181 replay completed the 111-position hub approach from its staged original lowest landing. Both room receipts, the exact terrain and the historical schema-1 save reopened offline. The dedicated full native route audit then found two cave scenery obstructions before the lowest landing. Runtime v924 validates scenery mounts against the swept body envelope of the retained stair route in the new v120 profile. Unobstructed original mounts retain their appearance and position. The placement owner can try its next fitting original orientation or support at an obstructed site. The original cuts, terrain, blocks and dungeon source retain their exact identities.
+
+All 627 original positions pass both directions with mounted scenery at 60 simulation steps per second. The route begins at `[479,7,433]`, reaches the original lowest landing after position 516 and ends in the original hub. First Descent has 202 source-owned passage positions along this route. Native terrain and mounted movement both used 12,575 forward and 9,265 reverse steps. The new full native fixture SHA-256 is `c156bdcd3d1f3e13804d90803ad9732227928d3aea35587ea8c1422726846108`. Candidate v924 `20261213-rotated-underworld-stairs-rc2` verifies all 1,251 stage assets with manifest SHA-256 `58f84eec4a3801742dd08a73b900767131fe23dea5b34176841fa692ee982c85`.
+
+```sh
+node tools/world-ascension/audit-rotated-underworld-descent.mjs /tmp/rotated-181-exact-descent.json
+node scripts/ci/build-stage-cache-manifest.mjs --check
+node tools/devkit/preview.mjs 4177
+```
+
+In a separate terminal, with the pinned Playwright in `NODE_PATH`, use the original surface entry as the sole staged pose. The ordinary typed seed admission, First Descent, underground course, original room observations and cold recovery of both journals use the normal isolated preview runtime.
+
+```sh
+VEILREACH_ORIGIN=http://127.0.0.1:4177/ \
+  ALPHA_WA_DUNGEON_ROUTE=docs/developer-checkpoints/evidence/2026-12-13/v924-business-seed-181-exact-descent-native.json \
+  ALPHA_WA_ADVENTURE_REPORT=/tmp/v924-181-full-installed.json \
+  CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium \
+  node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-hub
+```
+
+This installed check is pending, as are the full spawn approach and physical iPhone acceptance. The last integrated runtime is v922.
+
+The v48 seed-30248 regression also passed all 721 native positions and the established 726-position mounted detour, keeping the original fixture's scenery refusal at position 106.

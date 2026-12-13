@@ -19,15 +19,17 @@ const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
 assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
 const landingOnly=process.argv.includes('--landing-to-hub-only');
+const rotatedSurface=process.argv.includes('--rotated-surface-to-hub');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
-const {seed,generator}=landingOnly?landingCourse:ordinary;
-const lowest=landingOnly?landingCourse.route[0]:ordinary.lowest;
+if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
+const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
+const lowest=rotatedSurface?fullDescent.route[fullDescent.landingIndex]:landingOnly?landingCourse.route[0]:ordinary.lowest;
 if(landingCourse)assert.deepEqual([landingCourse.seed,landingCourse.generator,
   landingCourse.route[fullDescent?.landingIndex??0]],[seed,generator,lowest]);
 if(fullDescent){
   assert.deepEqual(fullDescent.route[0],fullDescent.surface);
-  assert.deepEqual(fullDescent.route[fullDescent.firstDescentIndex],ingress.end);
+  if(!rotatedSurface)assert.deepEqual(fullDescent.route[fullDescent.firstDescentIndex],ingress.end);
 }
 const dungeonGeneration='fd-v48-generated-site-r1';
 const historical={select:SELECTED_SEED_KEY,key:worldSlotKey(179),raw:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
@@ -669,7 +671,7 @@ try {
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.release=await page.locator('meta[data-mw-release]').getAttribute('content');
   await context.setOffline(true);
-  report.stage='ordinary v48 creation';
+  report.stage='ordinary '+generator.split('-').at(-1)+' creation';
   await page.locator('#menu').tap();
   await page.locator('#seedInput').fill(String(seed));
   await page.locator('#switchWorld').tap();

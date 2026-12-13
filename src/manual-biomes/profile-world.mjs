@@ -1091,6 +1091,7 @@ export class FourRegionWorld extends VoxelWorld{
   get lowestUnderworldLanding(){return this.#ascensionMiddleEntrance?.lowestLanding??null;}
   get generatedUnderworldDescentCells(){return this.#ascensionMiddleEntrance?.descentCells??null;}
   generatedUnderworldCutKeys(){return this.#ascensionMiddleEntrance?.cutKeys()??[];}
+  generatedUnderworldPassageIntersects(collider){return this.#ascensionMiddleEntrance?.passageIntersects?.(collider)??false;}
   get generatedDungeonSite(){return this.#generatedDungeonSite??null;}
   get upperSourceProfile(){return this.#upperSource?.profile;}
   get celestialFrontierGate(){return this.#upperSource?.gate;}
