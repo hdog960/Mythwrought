@@ -1,0 +1,19 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+74 !== 66
+
+    at walkOriginalFirstHatch (file:///workspace/scratch/mythwrought-lowest-arena/tests/world-ascension-ordinary-adventure-browser.mjs:381:33)
+    at async file:///workspace/scratch/mythwrought-lowest-arena/tests/world-ascension-ordinary-adventure-browser.mjs:790:22 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 74,
+  expected: 66,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
