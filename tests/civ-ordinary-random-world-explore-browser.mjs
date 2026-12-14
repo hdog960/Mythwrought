@@ -116,14 +116,13 @@ async function readPlacementReceipt() {
 }
 
 async function readPlacedSettlement({ reopened = false } = {}) {
-  const storedReceipt = reopened ? await readPlacementReceipt() : null;
   await wait(({ site, minimumResidents, residentIds }) => {
     const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
     return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
   }, { site: identity.site, minimumResidents, residentIds }, city ? 900000 : town ? 480000 : undefined);
   const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
   if (reopened) assert.equal(live.phase, 'reopened', 'City resume requires the already verified profile');
-  return { live, receipt: storedReceipt ?? await readPlacementReceipt() };
+  return { live, receipt: await readPlacementReceipt() };
 }
 
 try {
@@ -151,10 +150,7 @@ try {
   if (cityResume) {
     const { prior, priorExplorationSha256, last } = cityResume;
     assert.deepEqual(prior.spawn, spawn);
-    reopened = await readPlacedSettlement({ reopened: true });
-    assert.deepEqual(reopened.live.site, identity);
-    assert.equal(reopened.live.name, prior.live.name);
-    assert.deepEqual(reopened.live.citizens.toSorted(), prior.live.citizens.toSorted());
+    await readPlacementReceipt();
 
     const { x, feet, z, yaw } = last.reached;
     const [, height] = last.point;
@@ -173,8 +169,12 @@ try {
         game.flightInfo().resident && pose.seed === seed && pose.onGround && !pose.creative &&
         Math.abs(pose.feet - feet) < .045 && Math.hypot(pose.x - x, pose.z - z) < .125 && pose;
     }, { x, feet, z, seed, frames }).then(handle => handle.jsonValue());
+    reopened = await readPlacedSettlement({ reopened: true });
+    assert.deepEqual(reopened.live.site, identity);
+    assert.equal(reopened.live.name, prior.live.name);
+    assert.deepEqual(reopened.live.citizens.toSorted(), prior.live.citizens.toSorted());
     report.groundStops = prior.groundStops;
-    report.serviceResume = { priorExplorationSha256, reached };
+    report.serviceResume = { priorExplorationSha256, priorServiceStops: prior.serviceStops.length, reached };
   } else if (verifiedTownWalk) {
     const raw = await readFile(verifiedTownWalk);
     const prior = JSON.parse(raw);

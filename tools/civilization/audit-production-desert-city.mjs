@@ -140,5 +140,13 @@ export async function verifyDesertCity(row, installed, entry, evidence) {
   assert.equal(structures.size, 0);
   assert.deepEqual(Object.keys(services).toSorted(), visits.map(visit => visit.service).toSorted());
   assert.deepEqual(serviceStops.map(stop => stop.point), expectedStops);
+  if (installed.serviceResume) {
+    const { priorExplorationSha256, priorServiceStops, reached } = installed.serviceResume;
+    assert.match(priorExplorationSha256, /^[a-f0-9]{64}$/);
+    assert.ok(Number.isSafeInteger(priorServiceStops) && priorServiceStops > 0 && priorServiceStops <= serviceStops.length);
+    const previous = serviceStops[priorServiceStops - 1].reached;
+    assert.ok(reached.seed === seed && reached.onGround && !reached.creative);
+    assert.ok(Math.abs(reached.feet - previous.feet) < .045 && Math.hypot(reached.x - previous.x, reached.z - previous.z) < .125);
+  }
   return { name: live.name, citizens: citizens.size, journeys: [groundStops, serviceStops] };
 }
