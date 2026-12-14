@@ -7,11 +7,13 @@ import { gunzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { review as historicCity } from '../../assets/civilization/seed42/review.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
-import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const [builder, output, ...extra] = process.argv.slice(2);
-assert.ok(builder && output && !extra.length, 'Pass the pinned Builder checkout and output JSON path');
-const { builderHead, builderTree, inherited } = await openPinnedBuilderSources(builder);
+const houseJambs = extra[0] === '--original-house-jambs';
+assert.ok(builder && output && extra.length === Number(houseJambs),
+  'Pass the pinned Builder checkout, output JSON path and optional --original-house-jambs');
+const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const key = cell => cell.join(',');
@@ -100,7 +102,37 @@ const leaf = disallowedJamb.placements.find(cell => cell.role === 'door' &&
 disallowedJamb.placements.find(cell => key(cell.at) === key([leaf.at[0], 2, leaf.at[2]])).role = 'furnishing';
 assert.throws(() => buildHearthsDoorSuccessor(disallowedJamb), /Unknown historical jamb material/);
 
+const houses = [];
+if (houseJambs) {
+  const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/original-builder-doorway-compatibility-inputs.json.gz', import.meta.url);
+  const inputs = JSON.parse(gunzipSync(await readFile(archive)));
+  assert.deepEqual([inputs.builderHead, inputs.builderTree], [builderHead, builderTree]);
+  for (const { canonicalId, sourceVersion, reason } of inputs.results.filter(row => row.reason.startsWith('Unknown historical jamb'))) {
+    const source = sources.get(canonicalId);
+    assert.equal(source.version, sourceVersion);
+    const { blueprint } = await readPinnedBlueprint(inherited, source);
+    const stowed = reason.split(' ').at(-1);
+    assert.throws(() => pinnedDoors.buildHearthsDoorSuccessor(blueprint), error => error.message === reason);
+    const overlay = buildHearthsDoorSuccessor(blueprint);
+    const placement = overlay.restoredJambs.find(row => key(row.at) === stowed);
+    const [x, y, z] = placement.at;
+    const middle = blueprint.placements.find(row => key(row.at) === key([x, y + 1, z]));
+    const high = blueprint.placements.find(row => key(row.at) === key([x, 3, z]));
+    assert.deepEqual(placement, { ...high, at: [x, y, z] });
+    assert.ok(overlay.staticPlacements.includes(middle), 'The authored window or timber above the jamb must stay intact');
+    const conflicting = structuredClone(blueprint);
+    conflicting.placements.find(row => key(row.at) === key(middle.at)).orientation = 'east';
+    assert.throws(() => buildHearthsDoorSuccessor(conflicting), error => error.message === reason);
+    assert.equal(hash(blueprint), sourceVersion);
+    houses.push({ canonicalId, sourceVersion, doors: overlay.doors.length,
+      jamb: placement, retainedPlacement: middle, conflictingOrientationRefused: true });
+  }
+  assert.equal(houses.length, 4);
+}
+
 const result = { builderHead, builderTree, originalPR: inheritance.originalPR, originalHead: inheritance.originalHead,
-  stables, controls, refusedOccupiedBay: true, refusedNonStructuralJamb: true, productionPlacements: 0 };
+  stables, controls, refusedOccupiedBay: true, refusedNonStructuralJamb: true, productionPlacements: 0,
+  ...(houseJambs && { houses }) };
 await writeFile(output, JSON.stringify(result, null, 2) + '\n');
-console.log(stables.length + ' original stable door overlays, ' + controls.length + ' unchanged reviewed controls');
+console.log(stables.length + ' original stable door overlays, ' + controls.length + ' unchanged reviewed controls' +
+  (houseJambs ? ', ' + houses.length + ' original house jambs' : ''));

@@ -26,12 +26,36 @@ export function readOriginalStableDoorJamb(blueprint, portal, leaf, cells) {
   return undefined;
 }
 
-export function isOriginalSolidPack1Jamb(jamb, leaf, cells) {
-  if (!jamb?.asset.startsWith('pack1:') || !['wall', 'partition'].includes(jamb.role)) return false;
+function sameMaterial(first, second) {
+  return first?.asset === second.asset && first.orientation === second.orientation &&
+    first.numericId === second.numericId && first.variant === second.variant;
+}
+
+export function isOriginalContinuousDoorJamb(blueprint, portal, jamb, leaf, cells) {
+  const structural = cell => ['wall', 'partition'].includes(cell?.role);
+  if (!structural(jamb)) return false;
+  const isPack1 = jamb.asset.startsWith('pack1:');
+  if (!isPack1 && jamb.asset !== 'pack2:014') return false;
   const [x, y, z] = leaf.at;
-  const continuity = cells.get([x, y + 1, z].join(','));
-  if (continuity?.asset !== jamb.asset || continuity.role !== jamb.role || continuity.orientation !== jamb.orientation ||
-      continuity.numericId !== jamb.numericId || continuity.variant !== jamb.variant) return false;
+  const [px, py, pz] = portal.at, dx = x - px, dz = z - pz;
+  const above = cells.get([x, y + 1, z].join(','));
+  const sameCourse = cell => cell?.role === jamb.role && sameMaterial(cell, jamb);
+  const vertical = sameCourse(above);
+  const originalHouseDoor = blueprint.schema === legacySchema && blueprint.category === 'house' &&
+    portal.passable === true && portal.opening === 'hinged-leaf' &&
+    leaf.asset === 'pack2:020' && leaf.doorState === 'open-stowed' && py === y && Math.abs(dx) + Math.abs(dz) === 1;
+  const adjacent = () => cells.get([x + dx, y, z + dz].join(','));
+  const opposite = () => cells.get([px - dx, y, pz - dz].join(','));
+  if (!isPack1) {
+    // Peeled ash keeps its original orientation and non-full collision shape.
+    const sameTimber = cell => structural(cell) && sameMaterial(cell, jamb);
+    const adjacentUpper = cells.get([x + dx, jamb.at[1], z + dz].join(','));
+    return originalHouseDoor && vertical && (sameTimber(adjacent()) || sameTimber(adjacentUpper)) && sameTimber(opposite());
+  }
+  if (!vertical) {
+    if (!originalHouseDoor || portal.from !== 'outside' || above?.asset !== 'pack4:030' || above.role !== 'window' ||
+        above.orientation !== jamb.orientation || !sameCourse(adjacent()) || !sameCourse(opposite())) return false;
+  }
   const { collisionBoxes, supportPolicy } = resolveManualFivePackAsset(jamb.asset, { numericId: jamb.numericId,
     orientation: jamb.orientation === 'none' ? 'north' : jamb.orientation, variant: jamb.variant });
   return supportPolicy === 'none' && collisionBoxes.length === 1 && collisionBoxes[0].join(',') === '0,0,0,1,1,1';
