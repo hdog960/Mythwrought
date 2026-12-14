@@ -28,6 +28,22 @@ The qualified v921 game and evidence are at `a4028552370a9855f07365c1e9c5ac63e58
 
 Keep the exclusive New-Series audit baseline at December 11, 2026, 3:40:30 PM CST, commit `01342db22d829293ce49f23cddce4c427cfca773`. Its weights are Civilization 30, UNI 25, Frontier 15, World Ascension 12, Aetherwilds 8, Floating 5 and Final 5. Preserve the audit history and count each scoped result once. The account exchange earns no qualification credit. All 3,030 original Builder versions and the 150 ordinary Civilization qualification requirement remain in scope. Final Alpha still requires integrated qualification, Recorder and Share, creator verification on the physical iPhone Home Screen and separate production authorization. [Remaining work](ALPHA_REMAINING_WORK.md) · [Physical device acceptance](FLOATING_FIX_IPHONE_ACCEPTANCE.md)
 
+### Current parallel resource ledger
+
+December 14, 2026 Central. The Personal environment provides four concurrent agent positions including the canonical owner. Helpers can edit and test in isolated Git worktrees using the same repository tools. The Windows host exposes 16 logical processors and 15.7 GiB RAM. Two real Chromium instances run at a time on this host while the long City replay is active. The three helper checkouts share Git objects and keep their own files and temporary state.
+
+| Assignment | State and handoff |
+| --- | --- |
+| Canonical owner | Active on exact Dungeon admission and the installed Copperhall approach, staffed services and cold intake. Owns all review, checkpoint and release decisions. |
+| Recorder and Share | Active in the isolated Recorder checkout at checkpoint 1258. Comparing failed genuine WebGL2 [run 49366062395](https://github.com/hdog960/Mythwrought/actions/runs/49366062395) to the prior passing run. Await a real browser slot before launching local capture. |
+| Frostgate paid lodging | Active in the isolated Snow inn checkout at checkpoint 1258. Reusing natural bearing, original inn, Snow agriculture and common purse evidence for a joint scoped stage. |
+| Aetherwilds original harvest | Active in the isolated Aetherwilds checkout at checkpoint 1258. Extending the exact installed harvest with original Dreadmire or Golden Savannah evidence after checking the authored harvest owner. |
+| Completed earlier | Brassfan source intake found the approved original desk, beds and same-purse tariff. Review identified the failure path that could suppress the yard and reception. Both findings were integrated at `a1e0745f8711cce595e66ae38d24269aa11e6759` and verified in the exact installed v1222 scenario. |
+| Unused slots and next opportunities | All four agent positions are assigned. Schedule the next local browser check when a live browser closes. Reuse the released position for the next independent qualified task after integration. |
+| Throughput and overhead | New parallel assignments have no accepted-throughput result yet. Three isolated worktrees took roughly 10 seconds of shared setup. Renderer contention is the active constraint, so helper native work proceeds while both stock browsers are occupied. |
+
+Resume using the current checkpoint and the repository portfolio of scoped tests. Assignments marked active describe the checkpoint-time state. Verify actual availability on takeover. [Permanent resource directive](../DEVELOPER_EFFICIENCY.md#parallel-development-and-qualification)
+
 ## Historical Business-to-Personal transfer
 
 The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
