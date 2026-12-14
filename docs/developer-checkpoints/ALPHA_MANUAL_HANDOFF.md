@@ -6,6 +6,14 @@ The temporary parallel assignments have ended. Start from the single Alpha owner
 
 The creator approved private renderer candidate v512 on December 11, 2026 Central. Earlier iPhone delivery notes below preserve that test history. The active checkpoint coordinates Civilization, UNI, World Ascension, Aetherwilds and Celestial Frontier under the canonical writer. The final Alpha iPhone Home Screen and production release gates remain open. [Renderer acceptance](FLOATING_FIX_IPHONE_ACCEPTANCE.md) · [Remaining work](ALPHA_REMAINING_WORK.md)
 
+## Business usage cutoff recovery
+
+The creator authorized Personal Codex to assume the existing Alpha lease after Business ceases writing. Business remains the exclusive writer until release or creator-authorized interrupted-session recovery. Verify the live owner record before making changes. [Owner and checkpoint](active-development.json) · [Transfer and interrupted recovery](../CROSS_CODEX_CONTINUITY.md#transfer-ownership)
+
+The permanent mass-development directive retains all 3,030 buildings, all 150 ordinary settlements, the original Alpha scope, physical iPhone acceptance and creator release approval. Reuse the completed frozen census, compatible family proofs and exact native City draft. Continue the Civilization production critical path while independent Alpha qualification runs safely in bounded profiles. [Production critical path](../civilization/PRODUCTION_CRITICAL_PATH.md) · [Remaining Alpha work](ALPHA_REMAINING_WORK.md)
+
+The detached recovery snapshot at `95ac7bd74ef41c43d146a5293101cfdf5c324a30` preserves the in-flight stock City runner, native Snow evidence and transfers, source census reports and journals, and the independent Town approach. Its documented commands recreate required test worlds from a clean checkout. Existing canonical settlement credit remains based on the strict acceptance index. [Recovery instructions and exact commands](https://github.com/hdog960/Mythwrought/blob/95ac7bd74ef41c43d146a5293101cfdf5c324a30/docs/developer-checkpoints/recovery/2026-12-14-business-1236/UNVERIFIED.md)
+
 ## Current Personal-to-Business continuity
 
 Start at the published canonical HEAD and its active writer record. The current checkpoint and remaining-work register separate qualified scope, known failures and the next executable task. The recovery and setup instructions apply even after an abrupt usage cutoff. [Business takeover prompt](../CROSS_CODEX_CONTINUITY.md#business-codex-continuation-prompt) · [Shared setup and verification](../CROSS_CODEX_CONTINUITY.md#shared-tool-setup) · [Current writer](active-development.json) · [Current checkpoint](world-ascension.json) · [Remaining work](ALPHA_REMAINING_WORK.md)
