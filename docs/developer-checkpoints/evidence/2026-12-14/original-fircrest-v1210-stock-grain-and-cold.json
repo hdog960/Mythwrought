@@ -1,0 +1,143 @@
+{
+  "stage": "original Snow workplace staffed, served its visitor and recovered offline",
+  "scope": {
+    "site": "civ:surface-v1:1775983142:-3:3",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v56"
+  },
+  "errors": [],
+  "original": {
+    "canonicalId": "r1:farm-barn:snow:medium:001",
+    "sourceVersion": "ee311556bb44858344079f3ddf50c9703840f7fdd1b5f21355b94a6d78e8af7b",
+    "occupation": "barn-worker"
+  },
+  "initial": null,
+  "release": "20261214-original-snow-workplaces-rc1",
+  "receipts": {
+    "placementSha256": "ab93d44b856c66c391172dcea844550d1c3bede95c6bb44824d58b73809a9326",
+    "pavedStageSha256": "7d1a418e07ad944ac5983c089408702fb9f95abe76e1f98424fb0bdb8330b42b"
+  },
+  "settlement": {
+    "site": {
+      "site": "civ:surface-v1:1775983142:-3:3",
+      "seed": 1775983142,
+      "generator": "mythwrought-world-ascension-v56",
+      "isolated": true
+    },
+    "name": "Pinewick",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1775983142:-3:3:r1-farm-barn-snow-medium-001:barn-worker"
+    ],
+    "tradeAvailable": false
+  },
+  "barnStance": {
+    "x": -1914.5,
+    "z": 2818.5,
+    "feet": 11.000996249999998,
+    "yaw": 0,
+    "seed": 1775983142,
+    "creative": false,
+    "onGround": true
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:1775983142:-3:3:r1-farm-barn-snow-medium-001:barn-worker",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-grain-reception",
+    "restored": true,
+    "completedCycles": 1,
+    "actor": {
+      "id": "mob-tddhd2-c",
+      "position": [
+        -1913.5000066200437,
+        11,
+        2818.594053226772
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "counterAttempts": [
+    {
+      "opened": true,
+      "openDialog": "Trade at Fircrest Raised-Ridge Sled Barn",
+      "current": {
+        "id": "civ:surface-v1:1775983142:-3:3:r1-farm-barn-snow-medium-001:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-grain-reception",
+        "restored": true,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-tddhd2-c",
+          "position": [
+            -1913.5000066200437,
+            11,
+            2818.594053226772
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      }
+    }
+  ],
+  "grain": {
+    "account": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 0,
+      "revision": 2,
+      "lastSupplyCycle": 1
+    },
+    "inventory": {
+      "revision": 1,
+      "stock": {
+        "artifice:material:threshed-grain": 1
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100,
+        "artifice:material:threshed-grain": 32
+      }
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:snow:medium:001",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    },
+    "purchase": {
+      "revision": 6,
+      "request": {
+        "actorId": "civ-builder",
+        "source": "civ:commerce:action",
+        "sourceRevision": "0",
+        "attemptId": "a00ce7e5-039a-4698-815c-a03c092a9d2f:action",
+        "expectedRevision": 5,
+        "evidence": "{\"scope\":{\"worldId\":\"world:1775983142:civ:surface-v1:1775983142:-3:3\",\"profileId\":\"mythwrought-world-ascension-v56\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"a00ce7e5-039a-4698-815c-a03c092a9d2f:action\",\"itemId\":\"artifice:material:threshed-grain\",\"merchantId\":\"r1:farm-barn:snow:medium:001\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":5,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:r1-farm-barn-snow-medium-001:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:r1-farm-barn-snow-medium-001-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:r1-farm-barn-snow-medium-001-grain-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+      },
+      "claim": "a00ce7e5-039a-4698-815c-a03c092a9d2f:action",
+      "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"a00ce7e5-039a-4698-815c-a03c092a9d2f\",\"quoteId\":\"a00ce7e5-039a-4698-815c-a03c092a9d2f\",\"merchantId\":\"r1:farm-barn:snow:medium:001\",\"itemId\":\"artifice:material:threshed-grain\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+    }
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "recoveredWorker": "civ:surface-v1:1775983142:-3:3:r1-farm-barn-snow-medium-001:barn-worker",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  }
+}

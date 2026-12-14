@@ -3,7 +3,7 @@ export async function recoverScopedSettlementFixture(page, { identity, placement
   return page.evaluate(async ({ identity, placement, paving, expected, name }) => {
     const [{ mountainV8Storage, setMountainV8Active }, { withVillagePlacementOwner },
       { recoverReviewedVillagePlacement }, { openVillagePlacementStage }, { villagePlacementSaveKeys },
-      { enableOrdinarySettlementSlot, storeOrdinarySettlementLocation }, { SELECTED_SEED_KEY }] = await Promise.all([
+      { enableOrdinarySettlementSlot, readOrdinarySettlementIndex, storeOrdinarySettlementLocation }, { SELECTED_SEED_KEY }] = await Promise.all([
       import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/civilization/placement-owner.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-stage.mjs'),
       import('/src/civilization/placement-save-repair.mjs'), import('/src/civilization/ordinary-settlement-index.mjs'), import('/src/seeds.mjs'),
@@ -23,7 +23,9 @@ export async function recoverScopedSettlementFixture(page, { identity, placement
     if (!recovered.ok) throw Error('Reviewed settlement native stage could not recover: ' + recovered.state);
     enableOrdinarySettlementSlot(storage, scope.seed, scope.generator);
     if (!storeOrdinarySettlementLocation(storage, { scope, name, placementSha256: expected[0],
-      pavedStageSha256: expected[1], roads: roads.road.map(row => row.at.join(',')) })) throw Error('Reviewed settlement index was not recorded');
+      pavedStageSha256: expected[1], roads: roads.road.map(row => row.at.join(',')) }) ||
+      !readOrdinarySettlementIndex(storage, scope.seed, scope.generator)?.sites.some(site => site.scope.site === scope.site && site.name === name))
+      throw Error('The canonical ordinary reader refused the reviewed settlement index');
     storage.setItem(SELECTED_SEED_KEY, String(scope.seed));
     setMountainV8Active(localStorage, true);
     return recovered.ok;

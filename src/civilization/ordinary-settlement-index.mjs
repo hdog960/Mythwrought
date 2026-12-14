@@ -14,9 +14,8 @@ export function enableOrdinarySettlementSlot(storage, seed, generator) {
   if (storage.getItem(key) !== bytes) throw Error('The ordinary settlement index could not be saved');
 }
 
-export function readOrdinarySettlementIndex(storage, seed, generator) {
+function parseOrdinarySettlementIndex(bytes, seed, generator) {
   try {
-    const bytes = storage.getItem(indexKey(seed));
     const index = JSON.parse(bytes);
     if (index?.generator !== generator || !Array.isArray(index.sites)) return null;
     const ids = new Set();
@@ -30,6 +29,12 @@ export function readOrdinarySettlementIndex(storage, seed, generator) {
       ids.add(scope.site);
     }
     return { bytes, sites: index.sites };
+  } catch { return null; }
+}
+
+export function readOrdinarySettlementIndex(storage, seed, generator) {
+  try {
+    return parseOrdinarySettlementIndex(storage.getItem(indexKey(seed)), seed, generator);
   } catch { return null; }
 }
 
@@ -53,6 +58,7 @@ export function storeOrdinarySettlementLocation(storage, location) {
   if (!index) return false;
   const previous = index.sites.filter(row => row.scope.site !== scope.site);
   const next = JSON.stringify({ generator: scope.generator, sites: [...previous, location] });
+  if (!parseOrdinarySettlementIndex(next, scope.seed, scope.generator)) return false;
   const key = indexKey(scope.seed);
   if (storage.getItem(key) !== index.bytes) return false;
   storage.setItem(key, next);

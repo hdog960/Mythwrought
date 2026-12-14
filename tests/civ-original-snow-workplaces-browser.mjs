@@ -4,20 +4,29 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
+import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-hearth-workplaces.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
-  CIV_SNOW_WORKPLACE_PROFILE: directory, CIV_FROSTGATE_SCOPED_STAGES: frostgatePath } = process.env;
+  CIV_SNOW_WORKPLACE_PROFILE: directory, CIV_SNOW_SCOPED_STAGES: workplacePath, CIV_SNOW_ORIGINAL_WORKPLACE: originalId,
+  CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-const scoped = frostgatePath ? JSON.parse(await readFile(frostgatePath)) : null;
+const scopedPath = workplacePath ?? frostgatePath;
+const scoped = scopedPath ? JSON.parse(await readFile(scopedPath)) : null;
+const original = originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === originalId);
+assert.ok(!originalId || original && workplacePath && !frostgatePath);
+assert.ok(!reuseScopedFixture || original && directory && reuseScopedFixture === '1');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   scope: villagePlacementStageScope(scoped.placement), placementSha256: sha(scoped.placement),
   pavedStageSha256: sha(scoped.paving), selection: openVillagePlacementStage(scoped.placement,
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
+const originalSettlement = original && describeProceduralSettlement({ id: scope.site, biome: 'snow', classification: 'village' });
+if (original) assert.ok(originalSettlement);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = directory ? null : await chromium.launch({ executablePath });
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
@@ -26,6 +35,11 @@ const old = context.pages();
 const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
 const report = { stage: 'install and commission original Snow services', scope, errors: [] };
+if (original) {
+  const plot = selection.find(({ canonicalId }) => canonicalId === original.canonicalId);
+  assert.deepEqual([plot?.sourceVersion, plot?.turns], [original.sourceVersion, original.turns]);
+  report.original = { canonicalId: original.canonicalId, sourceVersion: original.sourceVersion, occupation: original.occupation };
+}
 const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const workplace = occupation => page.evaluate(({ occupation, site }) => site ?
@@ -52,6 +66,34 @@ const ledger = identity => page.evaluate(async identity => {
     };
   });
 }, identity);
+
+async function reuseExactScopedFixture() {
+  const placed = await receipts(scope);
+  assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
+  return page.evaluate(async ({ scope, oldName, name, placementSha256, pavedStageSha256 }) => {
+    const [{ mountainV8Storage }, { worldSlotKey }, { readOrdinarySettlementIndex }] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/seeds.mjs'),
+      import('/src/civilization/ordinary-settlement-index.mjs'),
+    ]);
+    const storage = mountainV8Storage(localStorage);
+    const key = worldSlotKey(scope.seed) + '-civ-ordinary-sites-v1';
+    const raw = storage.getItem(key), index = JSON.parse(raw);
+    const location = index?.sites?.[0];
+    if (index?.generator !== scope.generator || index.sites.length !== 1 || ![name, oldName].includes(location?.name) ||
+        location.scope?.site !== scope.site || location.placementSha256 !== placementSha256 ||
+        location.pavedStageSha256 !== pavedStageSha256) throw Error('The exact disposable Snow fixture was not found');
+    const repaired = location.name !== name;
+    if (repaired) {
+      location.name = name;
+      storage.setItem(key, JSON.stringify(index));
+    }
+    if (readOrdinarySettlementIndex(storage, scope.seed, scope.generator)?.sites[0]?.name !== name) {
+      if (repaired) storage.setItem(key, raw);
+      throw Error('The Snow fixture name did not recover');
+    }
+    return true;
+  }, { scope, oldName: original.building, name: originalSettlement.name, placementSha256, pavedStageSha256 });
+}
 
 async function stand(point) {
   await page.evaluate(point => {
@@ -110,25 +152,43 @@ async function verifyFrostgateLodging(wallet) {
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
-  await page.goto(origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612'),
-    { waitUntil: 'domcontentloaded' });
-  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  const launch = origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612');
+  if (original) {
+    const bootstrap = origin + 'native-stage-start';
+    await page.route(bootstrap, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
+    await page.goto(bootstrap);
+    await page.unroute(bootstrap);
+  } else {
+    await page.goto(launch, { waitUntil: 'domcontentloaded' });
+    report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  }
+  report.stage = original ? 'start the recovery shell for the scoped Snow receipt' : 'start the exact Snow browser runtime';
   await save();
-  await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
+  if (!original) await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
+  report.stage = 'install and verify the complete offline cache';
+  await save();
   assert.equal(await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  const initial = await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
+  const initial = original ? null : await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
   report.initial = initial;
+  report.stage = 'recover the original placement and road';
   await save();
   if (scoped) {
-    const recovered = await recoverScopedSettlementFixture(page, { identity: scope, ...scoped,
-      expected: [placementSha256, pavedStageSha256], name: 'Frostgate reception qualification' });
+    const recovered = reuseScopedFixture ? await reuseExactScopedFixture() : await recoverScopedSettlementFixture(page, {
+      identity: scope, ...scoped, expected: [placementSha256, pavedStageSha256], name: originalSettlement?.name ?? 'Frostgate',
+    });
     assert.ok(recovered);
-    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    if (original) await page.evaluate(async () => {
+      const { RENDER_PREF } = await import('/src/render-budget.mjs');
+      localStorage.setItem(RENDER_PREF, 'battery');
+    });
+    const response = original ? await page.goto(launch, { waitUntil: 'domcontentloaded' }) :
+      await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.ok(response.fromServiceWorker());
   } else if (initial?.seed !== scope.seed || initial?.generator !== scope.generator) {
     await page.locator('#menu').tap();
     await page.locator('#newWorld').tap();
@@ -138,80 +198,113 @@ try {
     const profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && document.querySelector('#scene').dataset.mobWriter === 'active';
   }, scope, 420000);
+  if (original) {
+    report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content', { timeout: 120000 });
+    assert.ok(report.release);
+  }
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
   report.receipts = { placementSha256, pavedStageSha256 };
+  if (original) {
+    report.settlement = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), scope.site);
+    assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
+  }
   const advanced = page.locator('#advancedMenu');
   if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await page.locator('#renderPreset').selectOption('battery');
   await page.locator('#closeHelp').tap();
 
-  report.stage = 'staffed Snowroot grain purchase';
-  report.barnStance = await visit('farm-barn', [8, 1, 5]);
-  if (!scoped) {
-    report.firstVisit = await workplace('barn-worker');
-    if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
-  }
-  report.barnWorkday = await wait(site => {
-    const game = window.__mythwroughtTest;
-    const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
-    const worker = site ? observed : observed?.workday;
-    return worker?.actor?.grounded && worker.intent === 'attend-sled-receiving' && worker.completedCycles > 0 && observed;
-  }, scoped && scope.site, 240000).then(handle => handle.jsonValue());
-  await save();
-  assert.ok(report.barnWorkday, 'The original Snowroot worker must be registered');
-  const trade = page.getByRole('button', { name: 'Trade', exact: true });
-  const panel = page.getByRole('dialog', { name: 'Trade at Snowroot Provision Barn' });
-  report.counterAttempts = [];
-  for (let attempt = 0; attempt < 4; attempt++) {
-    await trade.tap({ timeout: 240000 });
-    const opened = await panel.waitFor({ state: 'visible', timeout: 8000 }).then(() => true, error => {
-      if (error.name !== 'TimeoutError') throw error;
-      return false;
-    });
-    const current = await workplace('barn-worker');
-    const openDialog = await page.locator('dialog[open]').first().getAttribute('aria-label', { timeout: 1000 }).catch(() => null);
-    report.counterAttempts.push({ opened, openDialog, current });
+  let expectedLedger, grainWallet;
+  if (!original || original.occupation === 'barn-worker') {
+    const staffIntent = original ? original.intents.rest[original.publicShift] : 'attend-sled-receiving';
+    const merchantId = original?.canonicalId ?? 'r1:farm-barn:snow:small:001';
+    report.stage = 'staffed Snow grain purchase';
+    report.barnStance = await visit('farm-barn', original?.publicCell ?? [8, 1, 5]);
+    if (!scoped) {
+      report.firstVisit = await workplace('barn-worker');
+      if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
+    }
+    report.barnWorkday = await wait(({ site, staffIntent }) => {
+      const game = window.__mythwroughtTest;
+      const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
+      const worker = site ? observed : observed?.workday;
+      return worker?.actor?.grounded && worker.intent === staffIntent && worker.completedCycles > 0 && observed;
+    }, { site: scoped && scope.site, staffIntent }, 240000).then(handle => handle.jsonValue());
     await save();
-    if (opened) break;
-    assert.equal(openDialog, null);
+    assert.ok(report.barnWorkday, 'The original Snowroot worker must be registered');
+    const trade = page.getByRole('button', { name: 'Trade', exact: true });
+    const panelName = 'Trade at ' + (original?.building ?? 'Snowroot Provision Barn');
+    const panel = page.getByRole('dialog', { name: panelName, exact: true });
+    report.counterAttempts = [];
+    for (let attempt = 0; attempt < 4; attempt++) {
+      await trade.tap({ timeout: 240000 }).catch(async error => {
+        if (error.name !== 'TimeoutError' || !await panel.isVisible()) throw error;
+      });
+      const visible = await panel.waitFor({ state: 'visible', timeout: 15000 }).then(() => true, error => {
+        if (error.name !== 'TimeoutError') throw error;
+        return false;
+      });
+      const current = await workplace('barn-worker');
+      const openDialog = await page.locator('dialog[open]').first().getAttribute('aria-label', { timeout: 1000 }).catch(() => null);
+      const opened = visible || openDialog === panelName;
+      report.counterAttempts.push({ opened, openDialog, current });
+      await save();
+      if (opened) break;
+      assert.equal(openDialog, null);
+    }
+    await panel.waitFor({ state: 'visible', timeout: 120000 });
+    const grain = panel.locator('article').filter({ hasText: 'Buy Threshed Grain' }).getByRole('button', { name: 'Review offer', exact: true });
+    await grain.tap({ timeout: 240000 });
+    await panel.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
+    await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
+    await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
+    await panel.getByRole('button', { name: 'Close', exact: true }).tap();
+    const tradeBytes = await ledger(scope), gameplay = JSON.parse(tradeBytes), state = JSON.parse(gameplay.state);
+    assert.equal(state.inventory.stock['artifice:material:threshed-grain'], 1);
+    assert.equal(state.merchantAccount.wallet, 880);
+    const restock = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock' &&
+      JSON.parse(receipt.outcome).merchantId === merchantId);
+    assert.ok(restock && JSON.parse(restock.outcome).cycle > 0);
+    report.grain = { account: state.merchantAccount, inventory: state.inventory, restock: JSON.parse(restock.outcome) };
+    if (original) {
+      const purchase = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:action' &&
+        JSON.parse(receipt.outcome).merchantId === merchantId);
+      assert.ok(purchase?.revision > restock.revision);
+      const { itemId, side, quantity, totalUnits } = JSON.parse(purchase.outcome);
+      assert.deepEqual([itemId, side, quantity, totalUnits], ['artifice:material:threshed-grain', 'buy', 1, 120]);
+      report.grain.purchase = purchase;
+    }
+    expectedLedger = tradeBytes;
+    grainWallet = state.merchantAccount.wallet;
   }
-  assert.ok(await panel.isVisible(), 'The stocked Snowroot commerce dialog must open');
-  const grain = panel.locator('article').filter({ hasText: 'Buy Threshed Grain' }).getByRole('button', { name: 'Review offer', exact: true });
-  await grain.tap({ timeout: 240000 });
-  await panel.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
-  await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
-  await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
-  await panel.getByRole('button', { name: 'Close', exact: true }).tap();
-  const tradeBytes = await ledger(scope), gameplay = JSON.parse(tradeBytes), state = JSON.parse(gameplay.state);
-  const merchantId = 'r1:farm-barn:snow:small:001';
-  assert.equal(state.inventory.stock['artifice:material:threshed-grain'], 1);
-  assert.equal(state.merchantAccount.wallet, 880);
-  const restock = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock' &&
-    JSON.parse(receipt.outcome).merchantId === merchantId);
-  assert.ok(restock && JSON.parse(restock.outcome).cycle > 0);
-  report.grain = { account: state.merchantAccount, inventory: state.inventory, restock: JSON.parse(restock.outcome) };
 
-  report.stage = 'staffed Hearthfrost bathhouse';
-  report.bathStance = await visit('bathhouse', [4, 1, 11]);
-  report.bathWorkday = await workplace('bath-attendant');
-  await save();
-  assert.ok(report.bathWorkday, 'The original Hearthfrost attendant must be registered');
-  const warm = page.getByRole('button', { name: 'Use the warm room' });
-  await warm.waitFor({ state: 'visible', timeout: 240000 });
-  await warm.tap();
-  await wait(() => document.querySelector('#status').textContent === 'You use the staffed warm room at Hearthfrost Winter Baths.');
-  await page.locator('#miniMapButton').tap();
-  await page.locator('#navLandmarkList option').filter({ hasText: /^Hearthfrost Winter Baths$/ }).waitFor({ state: 'attached' });
-  await page.locator('#closeExploration').tap();
-
-  let expectedLedger = tradeBytes;
-  if (scoped) {
+  if (!original || original.occupation === 'bath-attendant') {
+    const bathLabel = original?.building ?? 'Hearthfrost Winter Baths';
+    report.stage = 'staffed Snow bathhouse';
+    report.bathStance = await visit('bathhouse', original?.publicCell ?? [4, 1, 11]);
+    report.bathWorkday = await workplace('bath-attendant');
+    await save();
+    if (!original) assert.ok(report.bathWorkday, 'The original Hearthfrost attendant must be registered');
+    const warm = page.getByRole('button', { name: 'Use the warm room' });
+    await warm.waitFor({ state: 'visible', timeout: 240000 });
+    if (original) {
+      report.bathWorkday = await workplace('bath-attendant');
+      assert.equal(report.bathWorkday?.intent, original.intents.rest[original.publicShift]);
+      assert.ok(report.bathWorkday.actor.grounded);
+    }
+    await warm.tap();
+    await wait(label => document.querySelector('#status').textContent === 'You use the staffed warm room at ' + label + '.', bathLabel);
+    await page.locator('#miniMapButton').tap();
+    await page.locator('#navLandmarkList').getByRole('option', { name: bathLabel, exact: true }).waitFor({ state: 'attached' });
+    await page.locator('#closeExploration').tap();
+  }
+  if (scoped && !original) {
     report.stage = 'staffed Frostgate table and paid guest room';
     await save();
-    expectedLedger = await verifyFrostgateLodging(state.merchantAccount.wallet);
+    expectedLedger = await verifyFrostgateLodging(grainWallet);
   }
+  expectedLedger ??= await ledger(scope);
 
   report.stage = 'cold reviewed Snow services';
   await save();
@@ -223,7 +316,18 @@ try {
   assert.equal(await ledger(scope), expectedLedger);
   assert.deepEqual(report.errors, []);
   report.stage = 'representative installed Snow workday, service and cold recovery verified';
-  if (scoped) {
+  if (original) {
+    const worker = report.barnWorkday ?? report.bathWorkday;
+    await wait(({ occupation, site, id, registrationRevision }) => {
+      const citizen = window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site);
+      return citizen?.id === id && citizen.registrationRevision === registrationRevision;
+    }, { occupation: original.occupation, site: scope.site, id: worker.id, registrationRevision: worker.registrationRevision });
+    const gpu = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.deepEqual([gpu.glError, gpu.contextLost], [0, false]);
+    report.cold = { exactLedger: true, exactReceipts: true, recoveredWorker: worker.id,
+      offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
+    report.stage = 'original Snow workplace staffed, served its visitor and recovered offline';
+  } else if (scoped) {
     report.lodging.exactCold = true;
     report.stage = 'original Frostgate paid check-in and rest recovered offline in scoped Snow service fixture';
   }
@@ -236,9 +340,10 @@ try {
     const { revision, state, receipts } = JSON.parse(bytes);
     report.failedLedger = { revision, state: JSON.parse(state), sources: receipts.map(receipt => receipt.request.source) };
   }
-  report.observed = await page.evaluate(() => ({ notice: document.querySelector('#notice')?.textContent,
+  report.observed = await page.evaluate(site => ({ notice: document.querySelector('#notice')?.textContent,
     status: document.querySelector('#status')?.textContent, writer: document.querySelector('#scene')?.dataset.mobWriter,
-    profile: window.__mythwroughtTest?.fourBiomeProfile() })).catch(() => null);
+    profile: window.__mythwroughtTest?.fourBiomeProfile(), settlement: window.__mythwroughtTest?.ordinaryVillageAcceptance(site),
+    ordinaryStatus: window.__mythwroughtTest?.ordinarySettlementStatus() }), scope.site).catch(() => null);
   throw error;
 } finally {
   await save();

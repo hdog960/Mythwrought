@@ -64,12 +64,14 @@ const report = { builderHead, builderTree, originalFixtureBlob: git('rev-parse',
   originalBuildingTypes: new Set(members.map(row => row.category)).size, producerGroups: producerGroups.size,
   compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size };
 if (mode === '--reconcile') {
-  const [architecturePath, ...runtimeReports] = options.filter(option => option !== alternateApprovals);
+  const candidateOption = options.find(option => option.startsWith('--ready-service-packet='));
+  const [architecturePath, ...runtimeReports] = options.filter(option => option !== alternateApprovals && option !== candidateOption);
   assert.ok(architecturePath);
   const { reconcileBuilderHandoff } = await import('./builder-handoff-reconciliation.mjs');
   Object.assign(report, await reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members,
     approvals: packet.admissions,
-    architecturePath, fixtures, runtimeReports }), { approvalsSha256: sha(approvalBytes) });
+    architecturePath, fixtures, runtimeReports,
+    candidateDirectory: candidateOption?.slice('--ready-service-packet='.length) }), { approvalsSha256: sha(approvalBytes) });
 } else if (mode === '--inventory') {
   assert.equal(options.length, 0);
   Object.assign(report, { geometryReads: 0, milliseconds: Math.round(performance.now() - began),

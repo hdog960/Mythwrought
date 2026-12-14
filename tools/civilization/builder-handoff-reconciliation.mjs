@@ -6,6 +6,7 @@ import { gunzipSync } from 'node:zlib';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { classificationContractSha256 } from './original-building-architecture.mjs';
+import { openOriginalServiceProduction } from './write-original-service-production.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const readJson = async path => {
@@ -27,9 +28,35 @@ function originalModuleOverlayBound(row) {
   return cells > MANUAL14_MAX_CELLS ? { owner: 'manual14', minimumCells: cells, limit: MANUAL14_MAX_CELLS } : null;
 }
 
+async function readReadyServiceCandidates(directory, { builderHead, builderTree, sources, approvals }) {
+  const [{ data, digest }, { catalog, packet }] = await Promise.all([readJson(resolve(directory, 'decision.json')),
+    openOriginalServiceProduction(directory, { builderHead, builderTree })]);
+  const { schema, priorProductionVersions, newlyAdmitted, entries } = data;
+  assert.deepEqual([schema, data.builderHead, data.builderTree, priorProductionVersions, newlyAdmitted, packet.admissions.length],
+    ['mythwrought.original-service-production.v1', builderHead, builderTree, approvals.length, entries.length, approvals.length + entries.length]);
+  assert.deepEqual(packet.admissions.slice(0, approvals.length), approvals);
+  const candidateApprovals = new Map(packet.admissions.slice(approvals.length).map(row => [row.canonicalId, row]));
+  const catalogSources = new Map(catalog.sources.map(row => [row.canonicalId, row]));
+  const candidates = new Map();
+  for (const entry of entries) {
+    const { canonicalId, sourceVersion, source, classes, placementContractSha256, native, functional } = entry;
+    const frozen = sources.get(canonicalId);
+    const approval = candidateApprovals.get(canonicalId);
+    const reference = 'sha256:' + digest + '#' + canonicalId;
+    assert.ok(!candidates.has(canonicalId) && frozen && approval && catalogSources.get(canonicalId)?.version === sourceVersion);
+    assert.deepEqual([sourceVersion, source.path, source.blob, approval.sourceVersion, approval.settlements],
+      [frozen.version, frozen.sourcePath, frozen.sourceBlob, frozen.version, classes]);
+    assert.deepEqual([sha(JSON.stringify(approval.placement)), approval.receipts.placement, approval.receipts.functional, approval.receipts.approval],
+      [placementContractSha256, native, functional, reference]);
+    candidates.set(canonicalId, { classes, reference });
+  }
+  return { candidates, digest };
+}
+
 export async function reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members, approvals, architecturePath,
-  fixtures, runtimeReports }) {
+  fixtures, runtimeReports, candidateDirectory }) {
   const began = performance.now();
+  const ready = candidateDirectory && await readReadyServiceCandidates(candidateDirectory, { builderHead, builderTree, sources, approvals });
   const [architecture, ...runtime] = await Promise.all([architecturePath, ...runtimeReports].map(readJson));
   const census = architecture.data;
   assert.deepEqual([census.builderHead, census.builderTree, census.classificationContractSha256, census.inspected],
@@ -166,6 +193,7 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
     if (applicableTerrain.some(({ state }) => state === 'exception')) reusable.sourceMatchedTerrainRefusal++;
     let action = 'production-admitted', dependency;
     let constructionBound;
+    const candidate = ready?.candidates.get(canonicalId);
     if (!admitted.has(canonicalId)) {
       if (inherited.authoredPlacement || inherited.originalNativeReplay || inherited.originalVisual) reusable.pendingWithAdditionalBuilderEvidence++;
       const evaluated = receipts.filter(receipt => receipt.state === 'native-compatible' || receipt.state === 'exception' && !receipt.terrain);
@@ -175,7 +203,11 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       const message = `${failure?.failedCheck ?? ''} ${failure?.reason ?? ''}`;
       const covered = sharedRoles.get(role(member));
       constructionBound = !native && originalModuleOverlayBound(censusRow);
-      if (!inherited.geometry || !native && /zero .*bedroom|authored room.*no .*portal/i.test(message)) {
+      if (candidate) {
+        assert.ok(inherited.geometry && candidate.classes.length && candidate.classes.every(value => eligibleClasses.includes(value)));
+        action = 'ready-for-admission';
+        dependency = 'exact installed production catalog check';
+      } else if (!inherited.geometry || !native && /zero .*bedroom|authored room.*no .*portal/i.test(message)) {
         action = 'individual-remediation';
         dependency = 'original source or room geometry';
       } else if (!native && /historical jamb|authentic portal approach/i.test(message)) {
@@ -213,12 +245,14 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
     }
     output.push({ canonicalId, sourceVersion, family: censusRow.family, category, biome, size, eligibleClasses, action,
       ...(dependency && { dependency }), ...(constructionBound && { constructionBound }), inherited,
+      ...(candidate && { candidate }),
       ...(receipts.length && { runtimeEvidence: receipts }) });
   }
   assert.equal(admitted.size + Object.values(totals).reduce((sum, value) => sum + value, 0), members.length);
+  assert.equal(totals['ready-for-admission'], ready?.candidates.size ?? 0);
   return { evidenceScope: 'Frozen Builder evidence and source-matched runtime qualification queue',
     architectureSha256: architecture.digest, geometryReads: 0, evidenceDocuments: documents.size, reconciled: output.length,
     milliseconds: Math.round(performance.now() - began), inheritedEvidence: reusable, pendingActions: totals,
-    runtimeInputs, staleRuntimeSources,
+    runtimeInputs, staleRuntimeSources, ...(ready && { candidateDecisionSha256: ready.digest }),
     sharedDependencies: [...dependencies].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en')), reconciliation: output };
 }

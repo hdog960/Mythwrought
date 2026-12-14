@@ -1,0 +1,68 @@
+{
+  "stage": "original Snow workplace staffed, served its visitor and recovered offline",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-1:3",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "errors": [],
+  "original": {
+    "canonicalId": "r1:bathhouse:snow:medium:001",
+    "sourceVersion": "34b82292aa5b24593f5a92b5971c30ff9fee35b2682fbfaab78ec3b3e6ec4e5d",
+    "occupation": "bath-attendant"
+  },
+  "initial": null,
+  "release": "20261214-original-snow-workplaces-rc1",
+  "receipts": {
+    "placementSha256": "eac011444986677909569a26f46ee371efa2bd8cdf12260125384058dc2da42b",
+    "pavedStageSha256": "37662684ed3776d0668c072f6267de4cbf948186a92f1e54ac7ba69d6e3b1ab2"
+  },
+  "settlement": {
+    "site": {
+      "site": "civ:surface-v1:1518278573:-1:3",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Frostfold",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1518278573:-1:3:r1-bathhouse-snow-medium-001:bath-attendant"
+    ],
+    "tradeAvailable": false
+  },
+  "bathStance": {
+    "x": -404.5,
+    "z": 2787.5,
+    "feet": 9.000996249999998,
+    "yaw": 0,
+    "seed": 1518278573,
+    "creative": false,
+    "onGround": true
+  },
+  "bathWorkday": {
+    "id": "civ:surface-v1:1518278573:-1:3:r1-bathhouse-snow-medium-001:bath-attendant",
+    "registrationRevision": 1,
+    "placementRevision": 1,
+    "intent": "attend-bathing-court",
+    "restored": false,
+    "actor": {
+      "id": "mob-p3xz8t-9",
+      "position": [
+        -403.4993408577195,
+        9,
+        2787.4134274529843
+      ],
+      "state": "idle",
+      "grounded": true
+    }
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "recoveredWorker": "civ:surface-v1:1518278573:-1:3:r1-bathhouse-snow-medium-001:bath-attendant",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  }
+}

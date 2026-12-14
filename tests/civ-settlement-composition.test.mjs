@@ -289,6 +289,10 @@ test('ordinary world startup binds the exact road pair before writing terrain', 
   assert.equal(location.pavedStageSha256, '762ed9e331ef8f3fb4ee9f577b7b20fa465c054dce86298cf5760b2981a5a13e');
   assert.equal(location.roads.length, 523);
   assert.equal(storeOrdinarySettlementLocation(storage, location), true);
+  const saved = readOrdinarySettlementIndex(storage, scope.seed, scope.generator);
+  assert.equal(storeOrdinarySettlementLocation(storage, { ...location, name: 'Original building title' }), false);
+  assert.equal(storeOrdinarySettlementLocation(storage, { ...location, roads: [] }), false);
+  assert.equal(readOrdinarySettlementIndex(storage, scope.seed, scope.generator).bytes, saved.bytes);
   assert.deepEqual(readOrdinarySettlementIndex(storage, scope.seed, scope.generator).sites, [location]);
   assert.equal(readOrdinarySettlementIndex(storage, scope.seed + 1, scope.generator), null);
   assert.deepEqual(await commitExploredSettlement(ready, {
