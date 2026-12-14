@@ -1,9 +1,11 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
+import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-hearth-workplaces.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
@@ -14,9 +16,13 @@ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-s
 
 const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_SNOW_WORKPLACE_PROFILE: directory, CIV_SNOW_SCOPED_STAGES: workplacePath, CIV_SNOW_ORIGINAL_WORKPLACE: originalId,
-  CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture } = process.env;
+  CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture,
+  CIV_FROSTGATE_VISUAL_DIR: visualDirectory, CIV_FROSTGATE_PAID_PROOF: paidProof } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(!workplacePath || !frostgatePath);
+assert.ok(!visualDirectory || frostgatePath);
+assert.equal(Boolean(paidProof), Boolean(visualDirectory && reuseScopedFixture),
+  'A visual-only Frostgate reopen requires the accepted paid-service report and its disposable profile');
 const scopedPath = workplacePath ?? frostgatePath;
 const bytes = scopedPath && await readFile(scopedPath);
 const scoped = bytes ? JSON.parse(scopedPath.endsWith('.gz') ? gunzipSync(bytes) : bytes) : null;
@@ -42,9 +48,19 @@ if (frostgatePath) {
   assert.deepEqual([qualification.identity, qualification.placementSha256, qualification.pavingSha256, qualification.plots],
     [scope, placementSha256, pavedStageSha256, selection]);
 }
+const paidBytes = paidProof && await readFile(paidProof);
+const acceptedStay = paidBytes ? JSON.parse(paidProof.endsWith('.gz') ? gunzipSync(paidBytes) : paidBytes) : null;
+if (acceptedStay) {
+  assert.deepEqual([acceptedStay.scope, acceptedStay.receipts], [scope, { placementSha256, pavedStageSha256 }]);
+  assert.ok(acceptedStay.lodging.exactColdEntitlement && acceptedStay.lodging.exactCold && acceptedStay.cold.offline &&
+    acceptedStay.cold.exactLedger && acceptedStay.cold.glError === 0 && !acceptedStay.cold.contextLost);
+  assert.deepEqual(acceptedStay.errors, []);
+  assert.equal(sha(acceptedStay.lodging.ledgerAfterRest), acceptedStay.cold.ledgerSha256);
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = directory ? null : await chromium.launch({ executablePath });
-const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
+const viewport = { viewport: visualDirectory ? { width: 932, height: 430 } : { width: 668, height: 375 },
+  isMobile: true, hasTouch: true };
 const context = directory ? await chromium.launchPersistentContext(directory, { executablePath, ...viewport }) : await browser.newContext(viewport);
 const old = context.pages();
 const page = await context.newPage();
@@ -87,8 +103,9 @@ async function reuseExactScopedFixture() {
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
   if (frostgatePath) {
-    const saved = JSON.parse(await ledger(scope));
-    assert.deepEqual(saved.receipts.map(receipt => receipt.request.source), ['civ:placement', 'civ:road'],
+    const saved = await ledger(scope);
+    if (acceptedStay) assert.ok(saved === acceptedStay.lodging.ledgerAfterRest, 'Frostgate paid ledger differs on reopen');
+    else assert.deepEqual(JSON.parse(saved).receipts.map(receipt => receipt.request.source), ['civ:placement', 'civ:road'],
       'The disposable Frostgate resume must precede the first grain trade');
   }
   return page.evaluate(async ({ scope, oldName, name, placementSha256, pavedStageSha256 }) => {
@@ -189,9 +206,82 @@ async function verifyFrostgateLodging(wallet) {
   return final;
 }
 
+async function captureFrostgate(receiptBytes) {
+  const inn = originalRegionalInns.find(entry => entry.key === 'frostgate');
+  const plot = selection.find(entry => entry.canonicalId === inn.canonicalId);
+  assert.deepEqual([plot.sourceVersion, plot.turns], [inn.sourceVersion, inn.turns]);
+  const at = tradePlacementTransform(inn, plot);
+  const { stage } = openVillagePlacementStage(scoped.paving, scope);
+  const roofBytes = stage.staged.pack3[0];
+  const roof = JSON.parse(roofBytes).entries;
+  assert.equal(roof.length, 306);
+  const table = at(inn.fixture.at);
+  const sconce = at([7, 3, 2]);
+  const guests = scoped.qualification.guests;
+  assert.equal(guests.length, inn.rooms.length);
+  const exterior = scoped.qualification.linkedRoad.find(point => point.join(',') === '-433,11,2813');
+  assert.ok(exterior, 'The original Frostfold road has no exterior capture stance');
+  const center = ([x, y, z]) => [x + .5, y, z + .5];
+  const reception = center(at(inn.publicCell));
+  const views = [
+    ['exterior-roof', center(exterior), at([9, 6, 8.5], 0)],
+    ['reception', reception, at([10.5, 1.4, 4.5], 0)],
+    ['commons-sconce', reception, at([7.5, 3.5, 2.5], 0)],
+    ...guests.map(({ id, bed, stance }) => [id, stance, [bed[0] + .5, bed[1] + .35, bed[2] + .5]]),
+  ];
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await mkdir(visualDirectory);
+  report.visual = { canonicalId: inn.canonicalId, sourceVersion: inn.sourceVersion, turns: plot.turns, scope,
+    viewport: viewport.viewport, paidLedgerSha256: sha(receiptBytes), ...(paidBytes && { paidEvidenceSha256: sha(paidBytes) }),
+    captures: [] };
+  for (const [id, stance, aim] of views) {
+    report.stage = 'capture Frostgate ' + id;
+    await save();
+    await stand(stance);
+    const frame = await page.evaluate(point => {
+      window.__mythwroughtTest.aimAtStagedPoint(...point);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, aim);
+    await wait(({ frame, exterior }) => {
+      const canvas = document.querySelector('#scene');
+      return Number(canvas.dataset.renderedFrames) > frame + 4 && Number(canvas.dataset.pendingChunks) === 0 &&
+        (!exterior || Number(canvas.dataset.pack3IndexedDraws) > 0);
+    }, { frame, exterior: id === 'exterior-roof' });
+    const observed = await page.evaluate(async ({ roof, table, sconce, guests, key }) => {
+      const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
+      const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      const roofOverlay = mountainV8Storage(localStorage).getItem(key) ?? localStorage.getItem(key);
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { pose: game.m5ObservedPose(), draws: Number(scene.pack3IndexedDraws),
+        indexedSections: Number(scene.pack3IndexedSections), roofOverlay,
+        roof: roof.map(({ at }) => game.pack3Block(...at)), table: game.manual14Block(...table),
+        sconce: game.manual14Block(...sconce), beds: guests.map(({ bed }) => game.pack5Block(...bed)),
+        faults: game.gpuUploadFaults(), glError, contextLost, offline: !navigator.onLine };
+    }, { roof, table, sconce, guests, key: pack3OverlayKey(scope.seed) });
+    assert.ok(observed.pose.onGround && !observed.pose.creative && observed.offline && observed.glError === 0 && !observed.contextLost);
+    assert.ok(Math.hypot(observed.pose.x - stance[0], observed.pose.feet - stance[1], observed.pose.z - stance[2]) < .06);
+    assert.deepEqual(observed.faults, []);
+    assert.ok(observed.roofOverlay === roofBytes, 'The mounted Pack 3 save differs from the paired stage');
+    assert.deepEqual(observed.roof.map(({ at, asset, yaw }) => [at, asset, yaw]),
+      roof.map(({ at, asset, orientation }) => [at, asset, orientation]));
+    assert.deepEqual([observed.table?.asset, observed.table?.orientation, observed.sconce?.asset, observed.sconce?.orientation],
+      ['pack4:059', 0, 'pack4:064', 2]);
+    assert.deepEqual(observed.beds.map(({ anchor, symbolicId, variant, rotation }) => [anchor, symbolicId, variant, rotation]),
+      guests.map(({ bed, variant, rotation }) => [bed, 'pack5:082', variant, rotation]));
+    const filename = id + '.png';
+    const screenshot = await page.screenshot({ path: join(visualDirectory, filename) });
+    report.visual.captures.push({ id, filename, sha256: sha(screenshot), bytes: screenshot.length,
+      pose: observed.pose, aim, draws: observed.draws, indexedSections: observed.indexedSections });
+  }
+  assert.deepEqual(report.errors, []);
+  assert.ok(await ledger(scope) === receiptBytes, 'The original paid ledger changed during visual verification');
+  Object.assign(report.visual, { roofCells: roof.length, roofOverlaySha256: sha(roofBytes), table, sconce,
+    beds: guests.map(({ id, bed }) => ({ id, bed })), offline: true, glError: 0, contextLost: false });
+  report.stage = 'original Frostgate stock visual evidence captured for review';
+}
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
-try {
+async function runQualification() {
   const launch = origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612');
   const reopenFrostgate = Boolean(frostgatePath && reuseScopedFixture);
   if (reopenFrostgate) {
@@ -265,6 +355,11 @@ try {
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await page.locator('#renderPreset').selectOption('battery');
   await page.locator('#closeHelp').tap();
+  if (acceptedStay) {
+    assert.equal(report.release, acceptedStay.release);
+    await captureFrostgate(acceptedStay.lodging.ledgerAfterRest);
+    return;
+  }
 
   let expectedLedger, grainWallet;
   if (!original || original.occupation === 'barn-worker') {
@@ -416,7 +511,14 @@ try {
     report.cold = { exactLedger: true, exactReceipts: true, ledgerSha256: sha(coldLedger),
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
     report.stage = 'original Frostgate paid check-in and rest recovered offline in scoped Snow service fixture';
+    if (visualDirectory) {
+      await save();
+      await captureFrostgate(coldLedger);
+    }
   }
+}
+try {
+  await runQualification();
 } catch (error) {
   report.failure = error.message;
   report.failedBarnWorkday = await workplace('barn-worker').catch(() => null);
