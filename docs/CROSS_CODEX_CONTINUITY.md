@@ -122,6 +122,22 @@ Fetch the frozen Builder ref for checks that take `BUILDER_CHECKOUT`. Use `git f
 
 Native commands above require Node and the specified Git checkouts. Browser commands use the shared preview and pinned Playwright installation. Each rerun uses fresh output and retains the original evidence separately. Use the active checkpoint and owner records to identify additional scoped tools and reports. GitHub write permission, authorized access to any pinned private sources, and the creator’s physical device are separate from the clean-checkout proof.
 
+### Copperhall ordinary City replay
+
+Use the exact archived v1190 runtime at `d9182d163a69314233393bfe40a0ce3b0934c102`. Its materialized stage has 1,456 manifest entries and SHA-256 `67dcdee62e00ce6275c726da13471ea9e862579d477014b790680742ac2a65f3`. Serve that immutable stage on a private loopback port. Run the browser harnesses below from the receiving canonical checkout with the pinned Chromium and Playwright setup.
+
+Set `VEILREACH_ORIGIN`, a fresh `CIV_ORDINARY_CHROMIUM_PROFILE`, `CIV_ORDINARY_RANDOM_REPORT` and `CIV_ORDINARY_REPLAY_RANDOM_DRAW=1775983142`. Run `node tests/civ-ordinary-random-world-browser.mjs`. Keep the creation output and that same profile. Decompress the following three canonical fixtures from `docs/developer-checkpoints/evidence/2026-12-14` to disposable JSON files.
+
+| Variable | Compressed fixture |
+| --- | --- |
+| `CIV_ORDINARY_STOCK_APPROACH` | `ordinary-sunford-city-v1190-native-overland-bidirectional.json.gz` |
+| `CIV_ORDINARY_NATIVE_DRAFT` | `ordinary-sunford-city-v1190-third-stock-district-native.json.gz` |
+| `CIV_ORDINARY_CITY_SERVICES` | `ordinary-sunford-city-v1190-native-service-routes.json.gz` |
+
+Set `CIV_ORDINARY_BATCH_WALK=1` and `CIV_ORDINARY_EXPLORATION_REPORT` to a fresh destination. Run `node tests/civ-ordinary-random-world-explore-browser.mjs`. The runner writes progress after grounded batches and service transitions. Keep the creation report, exact release package, and exact native route and draft together. Use the existing strict `desert-city-original-services-and-recovery` intake only after the entire stock report and exact cold reopen pass.
+
+The Business recovery preserved the actual 4,326-stop approach and first staffed purchase as partial evidence. Its browser profile was not published. A fresh profile repeats stock creation and the actual grounded approach before services. [Business recovery 1251 at its verified GitHub commit](https://github.com/hdog960/Mythwrought/blob/3220671bcbcaee30c22355b9190cfe564a1783c2/docs/developer-checkpoints/recovery/2026-12-14-business-1236/UNVERIFIED.md)
+
 ## Business Codex continuation prompt
 
 > Fetch `hdog960/Mythwrought` branch `dev/business/mythwrought-alpha-civilization-20261203` and run `node tools/devkit/continuity.mjs status`. Read the reported checkpoint, ALPHA_REMAINING_WORK and the shared tool setup here. Inspect any recorded UNVERIFIED recovery ref separately. Confirm Personal ceased canonical writes, then claim its recorded release or use creator-authorized exact-HEAD recovery after an interruption. Restore the tools needed for the checkpoint's `next` command, execute it, and publish the next verified milestone through the same lease. Keep the final physical iPhone and production gates.

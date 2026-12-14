@@ -7,7 +7,8 @@ import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aeth
 const { VEILREACH_ORIGIN: origin, CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_ORDINARY_STOCK_APPROACH: input, CIV_ORDINARY_EXPLORATION_REPORT: output, CIV_ORDINARY_RANDOM_REPORT: creationReport,
   CIV_ORDINARY_NATIVE_DRAFT: nativeDraft, CIV_ORDINARY_BATCH_WALK: batchWalk,
-  CIV_ORDINARY_TOWN_SERVICES: townServices, CIV_ORDINARY_VERIFIED_TOWN_WALK: verifiedTownWalk } = process.env;
+  CIV_ORDINARY_TOWN_SERVICES: townServices, CIV_ORDINARY_CITY_SERVICES: cityServices,
+  CIV_ORDINARY_VERIFIED_TOWN_WALK: verifiedTownWalk } = process.env;
 assert.ok(directory && input && output && creationReport && nativeDraft && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
 const { seed, generator } = route;
@@ -17,6 +18,12 @@ const replayedDraw = creation.stage === 'stock Survival world created offline af
 assert.ok(naturalDraw || replayedDraw);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
 assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
+if (route.stockWalk) {
+  const { stops, sha256, forward, reverse } = route.stockWalk;
+  assert.ok(forward.ok && reverse.ok && stops.length > 1);
+  assert.equal(createHash('sha256').update(JSON.stringify(stops)).digest('hex'), sha256);
+  assert.deepEqual([stops[0], stops.at(-1)], [route.route[0], route.route.at(-1)]);
+}
 const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft' &&
   (!route.approach.site || row.site.id === route.approach.site));
 assert.ok(draft);
@@ -24,6 +31,8 @@ if (route.surveyedCenter) assert.deepEqual(route.surveyedCenter, draft.site.cent
 const identity = { seed, generator, site: draft.site.id };
 const town = draft.site.classification === 'town';
 const city = draft.site.classification === 'city';
+assert.ok(!townServices || town);
+assert.ok(!cityServices || city);
 assert.ok(!verifiedTownWalk || (town && townServices && verifiedTownWalk !== output));
 const verifyPopulation = town || city;
 const residentIds = verifyPopulation ? draft.verifiedHomes.map(home => home.id) : [];
@@ -79,7 +88,9 @@ try {
   await wait(() => document.querySelector('#scene').dataset.renderPreset === 'battery');
   report.stage = 'stock Survival walk to generated region';
   await save();
-  const points = overlandStops(route.route, []);
+  const standardStops = overlandStops(route.route, []);
+  const points = route.stockWalk && route.stockWalk.stops.length - 1 < standardStops.length ?
+    route.stockWalk.stops.slice(1).map(([x, feet, z]) => [x + .5, feet, z + .5]) : standardStops;
   if (verifiedTownWalk) {
     const raw = await readFile(verifiedTownWalk);
     const prior = JSON.parse(raw);
@@ -148,11 +159,16 @@ try {
     placementSha256: receipt.placementSha256, pavingSha256: receipt.pavedStageSha256,
     milliseconds: Math.round(performance.now() - started) });
   if (townServices) {
-    assert.ok(town);
     await save();
     const { verifyOrdinaryDesertTownServices } = await import('./helpers/civ-ordinary-desert-town-services.mjs');
     await verifyOrdinaryDesertTownServices({ page, identity, report, save, residentIds,
       fixture: JSON.parse(await readFile(townServices, 'utf8')), resume: Boolean(verifiedTownWalk) });
+  }
+  if (cityServices) {
+    await save();
+    const { verifyOrdinaryDesertCityServices } = await import('./helpers/civ-ordinary-desert-city-services.mjs');
+    await verifyOrdinaryDesertCityServices({ page, identity, draft, arrival: route.route.at(-1), report, save,
+      fixture: JSON.parse(await readFile(cityServices, 'utf8')) });
   }
 } catch (error) {
   report.failure = error.message;
