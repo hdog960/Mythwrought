@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { GLEAMSTEP_RUSH_ID } from '../src/veilreach/flora.mjs';
+import { TICKS_PER_SECOND } from '../src/duplicative-rpg/session.mjs';
 import { aimStockVoxel, overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 import { readCheckpointLifecycle, verifyCheckpointLifecycle } from './helpers/duplicative-rpg-checkpoint-lifecycle.mjs';
 import { readRecordedQuestRows, readRecordedVoxelRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
@@ -22,7 +23,9 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile,
   DUPLICATIVE_STOCK_WEDGE_GROUND: wedgeGroundFile, DUPLICATIVE_STOCK_WEDGE_UPPER: wedgeUpperFile,
   DUPLICATIVE_STOCK_WEDGE_RESUME: wedgeResumeFile, DUPLICATIVE_STOCK_CHECKPOINT_LIFECYCLE: checkpointLifecycle,
-  DUPLICATIVE_STOCK_RUSH_GOAL: rushGoal, DUPLICATIVE_STOCK_RUSH_RESUME: rushResumeFile } = process.env;
+  DUPLICATIVE_STOCK_RUSH_GOAL: rushGoal, DUPLICATIVE_STOCK_RUSH_RESUME: rushResumeFile,
+  DUPLICATIVE_STOCK_WIND_RIDE: verifyWindRide, DUPLICATIVE_STOCK_WIND_RELEASE: windRideRelease,
+  DUPLICATIVE_STOCK_WIND_MANIFEST: windRideManifest } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -56,6 +59,20 @@ assert.ok(!rushGoal || ['approach', 'acquire'].includes(rushGoal) && mode === 'd
   !resumeFile && !hollowFile && !replayFile && !wedgeGroundFile && !damageFixture && !verifyBuild && !verifyWindcut);
 assert.ok(!rushResumeFile || rushGoal === 'acquire' && !expectedInstalledRelease);
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
+let windRideEnvironment;
+if (verifyWindRide) {
+  assert.ok(verifyWindRide==='1' && mode==='duplicative-rpg' && seed===1775983142 && journey && windRideRelease &&
+    !expectedInstalledRelease && !damageFixture && !verifyWindcut && !resumeFile && !hollowFile && !wedgeGroundFile && !replayFile &&
+    !rushGoal && !verifyBuild && !verifyHealth && !checkpointLifecycle,'Use the original fresh v56 stock wind-ride mode alone');
+  assert.match(windRideManifest??'',/^[a-f0-9]{64}$/,'Pin the exact installed wind-ride manifest');
+  assert.ok(journey.every(stage=>stage.generator==='mythwrought-world-ascension-v56'));
+  assert.deepEqual(journey[1].lift,{x:272.5,z:251.3,upper:145.12,lower:6});
+  const reply=await fetch(new URL('nonblock-stage-assets.json',origin),{signal:AbortSignal.timeout(15000)});
+  assert.ok(reply.ok);
+  const bytes=Buffer.from(await reply.arrayBuffer());
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),windRideManifest);
+  windRideEnvironment={manifest:JSON.parse(bytes).version,manifestSha256:windRideManifest,origin,node:process.version};
+}
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
 const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
@@ -103,6 +120,11 @@ const page = await context.newPage();
 await Promise.all(previousTabs.map(tab => tab.close()));
 page.setDefaultTimeout(180000);
 const report = { stage: 'install exact Alpha package', mode, seed, errors: [], confirmations: [] };
+if (windRideEnvironment) {
+  const protocol=await context.newCDPSession(page);
+  report.windRideEnvironment={...windRideEnvironment,chromium:await protocol.send('Browser.getVersion')};
+  await protocol.detach();
+}
 const historical = JSON.stringify({ schema: 1, seed: 179, edits: [] });
 const occupied = [180, -743, 19, -88, 27051, 27193].filter(value => value !== seed).map(value =>
   [worldSlotKey(value), JSON.stringify({ schema: 1, seed: value, edits: [] })]);
@@ -343,6 +365,86 @@ async function saveActiveLifetime() {
   await page.locator('#save').tap();
   await page.getByText('Lifetime and discoveries verified and saved', { exact: true }).waitFor();
   return page.evaluate(() => window.__mythwroughtTest.duplicativeStatus());
+}
+
+async function verifyColdWindRide() {
+  const [ground, upper] = journey;
+  const {x,z,lower,upper:crown} = upper.lift;
+  const result = report.windRide = { vent: upper.lift, routeDigests: journey.map(stage=>stage.routeSha256),
+    controls: 'stock movement, Save and cold checkpoint recovery', walk: [], legs: [] };
+  assert.equal(report.created.profile.generator, upper.generator);
+  async function readCheckpoint() {
+    return page.evaluate(async seed => {
+      const {openCheckpointStore} = await import('/src/duplicative-rpg/checkpoint-store.mjs');
+      const store = await openCheckpointStore(indexedDB,'mythwrought-duplicative-rpg-checkpoints-v1',{existingOnly:true});
+      try {
+        const {revision,state,runtime} = await store.load(String(seed));
+        const bytes = await crypto.subtle.digest('SHA-256',state.active.data);
+        return {revision,clock:state.clock,lives:state.lives,identity:state.identity,runtime,
+          activeRecordingSha256:Array.from(new Uint8Array(bytes),byte=>byte.toString(16).padStart(2,'0')).join('')};
+      } finally { store.close(); }
+    },seed);
+  }
+  const heightGate = (above,below) => wait(({above,below,x,z})=>{
+    const observed = window.__mythwroughtTest?.m5ObservedPose();
+    return observed && Math.abs(observed.x-x)<.2 && Math.abs(observed.z-z)<.2 && !observed.onGround &&
+      observed.feet>=above && observed.feet<=below && observed;
+  },{above,below,x,z});
+  const openControls = async () => {
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  };
+
+  report.stage = 'walk from ordinary v56 spawn to the original Windcut lift';
+  await openControls();
+  for (const point of [...overlandStops(ground.route,[]),[x,lower,z]]) {
+    result.walk.push({point,reached:await walkStockStop(page,point,-.22)});
+    if (result.walk.length%20===0) await save();
+  }
+  await page.evaluate(()=>window.__mythwroughtTest.setOrientation(0,-.22));
+  for (const [direction,name] of [[1,'ascent'],[-1,'descent']]) {
+    const leg = {direction};
+    result.legs.push(leg);
+    if (direction<0) await heightGate(lower+36,crown-12);
+    report.stage = 'save during the original Windcut '+name;
+    await page.keyboard.press('Space');
+    leg.beforeMenu = await heightGate(lower+14,direction>0?lower+28:lower+34);
+    leg.beforeReload = await saveActiveLifetime();
+    leg.checkpoint = await readCheckpoint();
+    assert.deepEqual(leg.checkpoint.runtime.windRide,{direction,x,z,lower,upper:crown});
+    assert.equal(leg.checkpoint.revision,leg.beforeReload.revision);
+    assert.equal(leg.checkpoint.clock,leg.beforeReload.statistics.currentTime);
+    assert.deepEqual([leg.checkpoint.lives,leg.beforeReload.player.id,leg.checkpoint.runtime.pending],[0,1,null]);
+    assert.equal(leg.checkpoint.runtime.movement.onGround,false);
+    assert.equal(leg.checkpoint.runtime.movement.vY,8*direction);
+    const { pose } = leg.beforeReload.player;
+    assert.ok(pose.y>lower+6&&pose.y<crown-6);
+    await save();
+
+    report.stage = 'resume the original Windcut '+name+' through a disconnected cold launch';
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'),windRideRelease);
+    await wait(({revision,seed,source})=>{
+      const game = window.__mythwroughtTest, status = game?.duplicativeStatus(), profile = game?.fourBiomeProfile();
+      return profile?.seed===seed&&profile.generator===source&&status?.revision===revision&&status.player.id===1;
+    },{revision:leg.checkpoint.revision,seed,source:upper.generator});
+    assert.deepEqual(await readCheckpoint(),leg.checkpoint);
+    await openControls();
+    leg.firstColdMotion = await wait(({revision,minimumClock})=>{
+      const game = window.__mythwroughtTest, temporal = game?.duplicativeStatus(), player = game?.m5ObservedPose();
+      return temporal?.revision===revision&&player&&!player.onGround&&temporal.statistics.currentTime>=minimumClock ?
+        {clock:temporal.statistics.currentTime,pose:temporal.player.pose,observed:player,stats:temporal.statistics} : null;
+    },{revision:leg.checkpoint.revision,minimumClock:leg.checkpoint.clock+.12*TICKS_PER_SECOND},30000);
+    const advance = (leg.firstColdMotion.clock-leg.checkpoint.clock)/TICKS_PER_SECOND;
+    const expectedFeet = pose.y+direction*8*advance;
+    assert.ok(expectedFeet>lower&&expectedFeet<crown);
+    assert.ok(Math.abs(leg.firstColdMotion.pose.y-expectedFeet)<.002,JSON.stringify({expectedFeet,actual:leg.firstColdMotion.pose.y,advance}));
+    assert.deepEqual([leg.firstColdMotion.pose.x,leg.firstColdMotion.pose.z],[pose.x,pose.z]);
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    assert.equal(await historicalBytes(),historical);
+    leg.checkpointExactAfterCold=true;
+    leg.resumedWithoutJump=true;
+    await save();
+  }
 }
 
 async function verifyPhysicalColumns() {
@@ -928,6 +1030,7 @@ try {
     const response = await page.goto(stockUrl, { waitUntil: 'domcontentloaded' });
     await wait(() => Boolean(window.__mythwroughtTest));
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    if (verifyWindRide) assert.equal(report.release,windRideRelease);
     if (expectedInstalledRelease) {
       assert.ok(response.fromServiceWorker());
       assert.equal(report.release, expectedInstalledRelease);
@@ -974,6 +1077,8 @@ try {
     await verifyBoundWedge();
   } else if (verifyWindcut) {
     await verifyWindcutQuest();
+  } else if (verifyWindRide) {
+    await verifyColdWindRide();
   } else if (journey) {
     if (!resume) {
       report.firstGather = await walkToResource(1);
@@ -1049,6 +1154,7 @@ try {
     wedge ? 'stock Bound Wedge gathering, equipment and historical recovery verified' :
     hollow ? 'stock Under the Crown progression and offline recovery verified' :
     verifyWindcut ? 'stock Windcut quest, historical quest progression and offline recovery verified' :
+    verifyWindRide ? 'original stock Windcut ascent and descent recovered mid-ride offline' :
     journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
     abortAction ? 'interrupted construction checkpoint recovered and retried offline' :
       buildReplay ? 'stock current and historical construction and removal recovered offline' :
