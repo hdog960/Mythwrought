@@ -16,7 +16,8 @@ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-s
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output,
   CIV_FERNHOOK: fernhook, CIV_SWITCHBACK_SCOPED_STAGES: switchback, CIV_SWITCHBACK_PROFILE: directory,
-  CIV_SWITCHBACK_VISUAL_PLAN: visualPath, CIV_SWITCHBACK_VISUAL_DIR: images, CIV_SWITCHBACK_PAID_VISUAL_RESUME: resume } = process.env;
+  CIV_SWITCHBACK_VISUAL_PLAN: visualPath, CIV_SWITCHBACK_VISUAL_DIR: images, CIV_SWITCHBACK_PAID_VISUAL_RESUME: resume,
+  CIV_SWITCHBACK_DRYING_ONLY: dryOnly } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 const checkLodging = process.env.CIV_SPINNERBROOK === '1';
@@ -26,6 +27,7 @@ assert.ok(!(fernhook && checkLodging) && !(switchback && (fernhook || checkLodgi
 assert.ok(!(directory || visualPath || images || resume) || switchback);
 assert.ok(!(images || resume) || visualPath && images && directory);
 assert.ok(!visualPath || preflight || images);
+assert.ok(!dryOnly || dryOnly === '1' && !preflight && resume);
 const archiveName = fernhook ? 'v395-woodland' : 'v392-negative88-temperate-city';
 const archive = switchback ?? new URL(`../docs/developer-checkpoints/evidence/2026-12-10/${archiveName}.stage.json.gz`, import.meta.url);
 const bytes = await readFile(archive);
@@ -49,6 +51,7 @@ assert.ok(paved.road.length);
 const toWorld = tradePlacementTransform(contract, plot);
 const visualBytes = visualPath && await readFile(visualPath);
 const visualPlan = visualBytes && JSON.parse(visualPath.endsWith('.gz') ? gunzipSync(visualBytes) : visualBytes);
+assert.ok(!dryOnly || visualPlan?.supplemental === true);
 let settlementName = worker;
 if (switchback) {
   const proof = JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-switchback-quarry-granitestead-stock-preflight.json', import.meta.url)));
@@ -184,6 +187,59 @@ async function checkSpinnerbrookLodging() {
     spent: 120, wallet: state.merchantAccount.wallet, exactCold: true, wrongRoomRefused: true, repeatRefused: true };
 }
 
+async function waitForDryingSightlines(landmarks) {
+  const deadline = performance.now() + 48000;
+  const details = { samples: 0, obstructedSamples: 0, missingRosterSamples: 0, consecutiveClear: 0,
+    deadlineMilliseconds: 48000 };
+  report.visual.pending.naturalMovement = details;
+  do {
+    const sample = await page.evaluate(async ({ seed, cells }) => {
+      const [{ mobSaveKey }, { V8_STORAGE_PREFIX }, { raycast }] = await Promise.all([
+        import('/src/mobs/live-game.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/voxel.mjs'),
+      ]);
+      const raw = localStorage.getItem(V8_STORAGE_PREFIX + mobSaveKey(seed));
+      const saved = raw && JSON.parse(JSON.parse(raw).payload).engine;
+      if (saved?.seed !== seed) return { rosterAvailable: false };
+      const game = window.__mythwroughtTest;
+      const { x, feet, z } = game.m5ObservedPose(), eye = [x, feet + 1.55, z];
+      const directions = cells.map(cell => cell.map((value, axis) => value + .5 - eye[axis]));
+      const firstHits = directions.map(direction =>
+        raycast({ get: game.block }, eye, direction, Math.hypot(...direction) + .05)?.hit ?? null);
+      const sheep = saved.entities.filter(actor => actor.species === 'sheep').flatMap(({ id }) => {
+        const snapshot = game.mobAcceptanceSnapshot(id);
+        if (snapshot.glError || snapshot.contextLost || !snapshot.visible) throw Error('Original wildlife renderer is unavailable');
+        const actor = snapshot.tracked;
+        if (!actor) return [];
+        const { radius, height } = actor.species.body;
+        const relative = actor.position.map((value, axis) => value - eye[axis]);
+        relative[1] += height / 2;
+        const clearance = directions.map(direction => {
+          const projection = relative.reduce((sum, value, axis) => sum + value * direction[axis], 0);
+          const lengthSquared = direction.reduce((sum, value) => sum + value ** 2, 0);
+          const along = Math.max(0, Math.min(1, projection / lengthSquared));
+          return Math.hypot(...relative.map((value, axis) => value - along * direction[axis]));
+        });
+        // The body sphere includes room for the visible head and coat around the physical body.
+        const requiredClearance = Math.hypot(radius * 2, height / 2) + .2;
+        return [{ id, position: actor.position, clearance, requiredClearance,
+          blocks: clearance.some(distance => distance <= requiredClearance) }];
+      });
+      return { rosterAvailable: true, rosterNext: saved.next, firstHits, sheep,
+        clear: firstHits.every((hit, index) => hit?.every((coordinate, axis) => coordinate === cells[index][axis])) &&
+          sheep.every(actor => !actor.blocks) };
+    }, { seed: identity.seed, cells: landmarks });
+    details.samples++;
+    if (!sample.rosterAvailable) details.missingRosterSamples++;
+    else if (!sample.clear) details.obstructedSamples++;
+    details.first ??= sample;
+    details.last = sample;
+    details.consecutiveClear = sample.clear ? details.consecutiveClear + 1 : 0;
+    if (details.consecutiveClear >= 3) return details;
+    await page.waitForTimeout(350);
+  } while (performance.now() < deadline);
+  assert.fail('Original drying furnishings did not acquire a sustained, unobstructed sightline within 48 seconds');
+}
+
 async function captureSwitchback(paidLedger) {
   assert.equal(await ledger(), paidLedger);
   assert.deepEqual(await receipts(), report.receipts);
@@ -191,7 +247,8 @@ async function captureSwitchback(paidLedger) {
   report.visual = { ...visualPlan.original, scope: identity, viewport: view.viewport, pendingCanonicalReview: true,
     nativePlanSha256: digest(visualBytes), paidLedgerSha256: digest(paidLedger), captures: [],
     ...(visualPlan.supplemental && { supplemental: true }) };
-  for (const { id, stance, aim, grounded, pavement, visibleCells } of visualPlan.views) {
+  const selectedViews = dryOnly ? visualPlan.views.filter(({ id }) => id === 'drying-corner') : visualPlan.views;
+  for (const { id, stance, aim, grounded, pavement, visibleCells } of selectedViews) {
     report.stage = 'capture original Switchback ' + id;
     report.visual.pending = { id, stance, aim, grounded };
     await saveReport();
@@ -211,6 +268,7 @@ async function captureSwitchback(paidLedger) {
       await saveReport();
       await wait(cells => window.__mythwroughtTest.frontierFormationResidency(cells).every(row => row.resident), landmarks, 90000);
     }
+    const naturalMovement = dryOnly && await waitForDryingSightlines(landmarks);
     const observed = await page.evaluate(({ roof, windows, furnishings, pavement, landmarks }) => {
       const game = window.__mythwroughtTest;
       const { glError, contextLost } = game.mobAcceptanceSnapshot();
@@ -238,7 +296,8 @@ async function captureSwitchback(paidLedger) {
     const filename = id + '.png';
     const png = await page.screenshot({ path: join(images, filename) });
     report.visual.captures.push({ id, filename, sha256: digest(png), bytes: png.length, aim, pose: observed.pose,
-      vertices: observed.vertices, ...(landmarks && { residency: observed.residency }) });
+      vertices: observed.vertices, ...(landmarks && { residency: observed.residency }),
+      ...(naturalMovement && { naturalMovement }) });
     delete report.visual.pending;
     await saveReport();
   }
