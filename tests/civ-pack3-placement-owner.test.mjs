@@ -22,7 +22,7 @@ import { prepareVillageBridgePlacement, prepareVillageRoadPlacement, writeStaged
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
-import { BLOCK } from '../src/voxel.mjs';
+import { BLOCK, collides } from '../src/voxel.mjs';
 import { openVillageDraft, storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 
 test('a mixed settlement witness owns its original Pack 3 bytes and recovers the interrupted native primary', async () => {
@@ -561,18 +561,31 @@ test('a cold original Yarrowbrook journal can receive the next stock furnishing 
   const [primary, journal, backup] = villagePlacementSaveKeys(seed, owners).pack5;
   const source = storageForVillageImage(seed, stage.staged);
   const image = storage => readVillagePlacementSave(storage, seed, owners);
-  const mount = storage => mountSettlementConstruction(openM2World(storage, choice).world, storage, owners).pack5;
+  function mount(storage) {
+    const { world } = openM2World(storage, choice);
+    return { world, pack5: mountSettlementConstruction(world, storage, owners).pack5 };
+  }
+  function aimAtQuilt(world, adapter, stance, cell) {
+    const [x, feet, z] = stance;
+    assert.equal(collides(world, x, feet, z), false);
+    assert.equal(collides(world, x, feet - .05, z), true);
+    const eye = [x, feet + 1.55, z], vector = cell.map((value, axis) => value + .5 - eye[axis]);
+    const length = Math.hypot(...vector), direction = vector.map(value => value / length);
+    const target = adapter.inspect(eye, direction);
+    assert.deepEqual(target.shape.cell, cell);
+    assert.ok(target.legacy && target.shape.distance < target.legacy.distance);
+    return [eye, direction];
+  }
   let interrupted;
   const capture = { ...source, setItem(key, bytes) {
     source.setItem(key, bytes);
     if (key === journal) interrupted = image(source);
   } };
-  const first = mount(capture);
-  const firstQuilt = [-1172, 10, 258], secondQuilt = [-1157, 10, 264], aim = [0, -1, 0];
-  const firstStance = [-1171.5, 11.6, 258.5], secondStance = [-1156.5, 11.6, 264.5];
+  const { world: initialWorld, pack5: first } = mount(capture);
+  const firstQuilt = [-1172, 10, 258], secondQuilt = [-1157, 10, 264];
+  const firstStance = [-1171.5, 10.01, 257.5], secondStance = [-1156.5, 10.01, 263.5];
   assert.equal(first.layer.count(), 14);
-  assert.deepEqual(first.inspect(firstStance, aim).shape.cell, firstQuilt);
-  assert.ok(first.removeFacing(firstStance, aim).ok);
+  assert.ok(first.removeFacing(...aimAtQuilt(initialWorld, first, firstStance, firstQuilt)).ok);
   assert.equal(first.layer.count(), 13);
   assert.equal(interrupted.pack5[0], stage.staged.pack5[0]);
   const acceptedRaw = JSON.parse(interrupted.pack5[1]).raw;
@@ -587,15 +600,15 @@ test('a cold original Yarrowbrook journal can receive the next stock furnishing 
       throw Error('Interrupted continuation write');
     }
   } };
-  const resumed = mount(writable);
+  const { world: resumedWorld, pack5: resumed } = mount(writable);
   assert.deepEqual(resumed.load, { source: 'journal', recovered: true, count: 13 });
   assert.equal(JSON.stringify(resumed.snapshot()), acceptedRaw);
   assert.equal(resumed.layer.cell(firstQuilt), null);
-  assert.deepEqual(resumed.inspect(secondStance, aim).shape.cell, secondQuilt);
+  const secondAim = aimAtQuilt(resumedWorld, resumed, secondStance, secondQuilt);
 
   for (const key of [backup, journal, primary]) {
     refuse = key;
-    const rejected = resumed.removeFacing(secondStance, aim);
+    const rejected = resumed.removeFacing(...secondAim);
     assert.equal(refuse, null);
     assert.equal(rejected.ok, false);
     assert.match(rejected.reason, /placement rolled back/);
@@ -603,14 +616,14 @@ test('a cold original Yarrowbrook journal can receive the next stock furnishing 
     assert.equal(JSON.stringify(resumed.snapshot()), acceptedRaw);
   }
 
-  assert.ok(resumed.removeFacing(secondStance, aim).ok);
+  assert.ok(resumed.removeFacing(...secondAim).ok);
   const saved = image(retained);
   assert.equal(saved.pack5[2], acceptedRaw);
   assert.equal(JSON.parse(saved.pack5[1]).raw, saved.pack5[0]);
   for (const owner of Object.keys(saved)) {
     if (owner !== 'pack5') assert.equal(digest(saved[owner]), digest(interrupted[owner]));
   }
-  const cold = mount(retained);
+  const { pack5: cold } = mount(retained);
   const expected = JSON.parse(acceptedRaw);
   expected.entries = expected.entries.filter(row => row.slice(0, 3).join(',') !== secondQuilt.join(','));
   assert.equal(expected.entries.length, 12);

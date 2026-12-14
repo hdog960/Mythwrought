@@ -13,3 +13,18 @@ node --test --test-name-pattern='cold original Yarrowbrook journal' tests/civ-pa
 node --test --test-concurrency=2 tests/pack5-integration-live.test.mjs tests/manual14-layer.test.mjs
 node --test --test-concurrency=2 tests/pack5-mixed-settlement-stress.test.mjs tests/pack5-blueprint-mixed.test.mjs tests/creative-integration/creative-pack5-history.test.mjs tests/shared-world-height-h5-pack5.test.mjs
 ~~~
+## Installed continuation proof
+
+Use immutable v1245 release `20261214-exact-opaque-and-residency-rc1` with manifest SHA-256 `ed2e10a28097d79f7496e78cc19ec4f9ea872093646145fec305e3f1a8b3041a`. Use the existing project Playwright 1.58.2 installation and a fresh report path and profile. The separate journal mode reuses the installed Yarrowbrook setup and original receipted save. [Browser runner](../../../../tests/civ-pack5-hydration-browser.mjs)
+
+~~~powershell
+$env:VEILREACH_ORIGIN = 'http://127.0.0.1:49213/'
+$env:CIV_PACK5_HYDRATION_RELEASE = '20261214-exact-opaque-and-residency-rc1'
+$env:CIV_PACK5_HYDRATION_MANIFEST_SHA256 = 'ed2e10a28097d79f7496e78cc19ec4f9ea872093646145fec305e3f1a8b3041a'
+$env:CIV_PACK5_HYDRATION_REPORT = 'FRESH_REPORT_PATH'
+node tests/civ-pack5-hydration-browser.mjs --journal-continuation
+~~~
+
+Supply the matching private stage's loopback port. Adding `--prepare` authenticates native inputs and lists the expected three slot digests after each action without launching Chromium. The local camera uses the grounded positions `[-1171.5, 10.01, 257.5]` and `[-1156.5, 10.01, 263.5]`. The native regression verified the quilt ray at each stance before the terrain hit. The browser selects Pack 5 through stock Settings and uses stock Mine at both stances after disconnecting the origin.
+
+After the first stock edit, the runner authenticates its full write. It restores only the original Pack 5 primary in the disposable profile to reproduce the exact prefix after the backup and journal were written. The exact journal and backup remain from the stock edit. It then reloads offline and verifies the real recovered furnishings, both exact receipts, and valid unchanged owner bytes. The second stock edit must put the exact recovered journal image into the backup, and a fresh offline reload must retain the expected 12 furnishings and both original receipts. Runtime save failure injection is covered by the native tests.
