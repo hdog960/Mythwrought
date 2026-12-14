@@ -116,8 +116,15 @@ export function createAetherwildsStream(gl, meshChunk, mainResidents, initial, i
     return contains(destination);
   }
   function refresh(now) {
-    const key = dirty.values().next().value;
-    if (!key || !retry.ready(key, now)) return;
+    // One failed physical section must not hold every other dirty section behind its retry delay.
+    let key;
+    for (const candidate of dirty) {
+      if (retry.ready(candidate, now)) {
+        key = candidate;
+        break;
+      }
+    }
+    if (!key) return;
     const owner = owners.get(key);
     if (!owner) { dirty.delete(key); return; }
     try {
