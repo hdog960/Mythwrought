@@ -1,6 +1,6 @@
 // Same-install PWA refresh support. No world storage, cache deletion, or worker replacement.
 // Existing M5 registrations are checked across all world profiles; registration remains opt-in.
-export const GAME_RELEASE='20261214-ordinary-desert-town-bearing-rc1';
+export const GAME_RELEASE='20261214-town-sites-and-exact-refresh-rc1';
 export const GAME_REFRESH_PARAM='mw-refresh';
 export const ASSET_RELEASE_PARAM='mw-release';
 
@@ -91,9 +91,9 @@ export function installGameUpdater({
       }catch(_){/* URL-bypassed navigation still permits an online recovery. */}
       if(hasUnsavedChanges())throw Error('Unsaved game edits; SAVE and try again');
       setStatus('Game verified. Reloading this same app with the fresh release…');
-      // The worker currently controlling this page recognizes this build's
-      // refresh token. A newly activated worker already has the new shell.
-      locationObject.assign(versionedGameUrl(locationObject.href));
+      // Navigate to the verified target release URL. A previous refresh of
+      // the current release can still be in the browser's navigation cache.
+      locationObject.assign(versionedGameUrl(locationObject.href,release));
     }catch(error){
       setStatus('Update not applied: '+String(error?.message||error)+
         '. Your saved worlds and installed app are unchanged.');

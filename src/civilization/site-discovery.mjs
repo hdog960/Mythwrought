@@ -16,6 +16,7 @@ const mountainCenterOffsets = [[0, -120], [0, 120], [-120, 0], [120, 0],
   [-120, -120], [-120, 120], [120, -120], [120, 120], [0, 0]];
 const forestClearingOffsets = [[0, -48], [-48, 0], [48, 0], [0, 48], [-48, -48], [48, -48], [-48, 48], [48, 48],
   [0, -96], [-96, 0], [96, 0], [0, 96]];
+const desertTownOffsets = [[0, -120], [-120, 0], [120, 0], [0, 120], [-120, -120], [120, -120], [-120, 120], [120, 120]];
 const siteLimits = {
   village: { radius: 16, relief: 6 },
   town: { radius: 30, relief: 7 },
@@ -34,6 +35,11 @@ export function settlementRegionAt(x, z) {
   const regionX = Math.floor(x / spacing), regionZ = Math.floor(z / spacing);
   if (Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000) return null;
   return { regionX, regionZ };
+}
+
+export function settlementRegionContains(regionX, regionZ, x, z) {
+  return x >= regionX * spacing && x < (regionX + 1) * spacing &&
+    z >= regionZ * spacing && z < (regionZ + 1) * spacing;
 }
 
 function siteRoll(seed, x, z, salt) {
@@ -138,7 +144,27 @@ export function* proceduralSettlementSites(world, regionX, regionZ) {
   yield* forestVillageAlternates(world, regionX, regionZ);
   if (!primary) {
     const mountain = readMountainAlternate(world, regionX, regionZ);
-    if (mountain) yield mountain;
+    if (mountain) {
+      yield mountain;
+      return;
+    }
+  }
+  if (!primary || primary.biome === 'desert' && primary.classification === 'town')
+    yield* desertTownAlternates(world, regionX, regionZ);
+}
+
+function* desertTownAlternates(world, regionX, regionZ) {
+  const base = world.base ?? world, { seed } = base;
+  if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
+      !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
+      Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000 ||
+      settlementClassAtRegion(seed, regionX, regionZ) !== 'town') return;
+  const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
+  if (settlementBiomeAt(x, z, seed) !== 'desert') return;
+  for (const [dx, dz] of desertTownOffsets) {
+    if (settlementBiomeAt(x + dx, z + dz, seed) !== 'desert') continue;
+    const alternate = readSettlementSite(world, seed, regionX, regionZ, 'town', x + dx, z + dz);
+    if (alternate) yield alternate;
   }
 }
 

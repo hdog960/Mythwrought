@@ -9,7 +9,8 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 export async function loadRegionalVillageCandidates({ builder, biome, innPath, stablePath, barnPath, onGeometryRead }) {
   const { builderHead, builderTree, ledger, sources, createBuildingCatalog } = await openPinnedBuilderSources(builder);
   const admissions = [], candidates = new Map(), overlays = new Map(), loaded = new Map();
-  const archives = [[innPath, row => row.reception?.liveCoverage], [stablePath, row => row.shelter?.liveCoverage]];
+  const archives = [[innPath, row => row.reception?.liveCoverage]];
+  if (stablePath) archives.push([stablePath, row => row.shelter?.liveCoverage]);
   if (barnPath) archives.push([barnPath, row => row.workday?.occupation === 'barn-worker']);
   for (const [path, hasEvidence] of archives) {
     const archive = await readFile(path);

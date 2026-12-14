@@ -39,13 +39,14 @@ const classFlag = flags.find(flag => flag.startsWith('--class='));
 const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
 const clearingFlag = flags.find(flag => flag.startsWith('--forest-clearing='));
+const townSiteFlag = flags.find(flag => flag.startsWith('--town-site='));
 const builderFlag = flags.find(flag => flag.startsWith('--builder='));
 const innFlag = flags.find(flag => flag.startsWith('--inn-evidence='));
 const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
 const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
-const siteCandidate = clearingFlag ? Number(clearingFlag.match(/^--forest-clearing=(\d+)$/)?.[1]) : 0;
+const siteCandidate = clearingFlag || townSiteFlag ? Number((clearingFlag ?? townSiteFlag).match(/=(\d+)$/)?.[1]) : 0;
 const classification = classFlag ? classFlag.slice('--class='.length) : 'village';
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=(\d+)$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
@@ -60,10 +61,13 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
   (!clearingFlag || useProduction && biome === 'enchanted-forest' && classification === 'village' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
-  [builderFlag, innFlag, stableFlag].every(flag => Boolean(flag) === regionalCandidate) &&
-  Boolean(barnFlag) === (regionalCandidate && biome === 'enchanted-forest') &&
+  (!townSiteFlag || !clearingFlag && useProduction && biome === 'desert' && classification === 'town' &&
+    selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
+  [builderFlag, innFlag].every(flag => Boolean(flag) === regionalCandidate) && (!stableFlag || regionalCandidate) &&
+  (!barnFlag || regionalCandidate && biome === 'enchanted-forest') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
-    Number(Boolean(clearingFlag)) + (regionalCandidate ? 3 : 0) + Number(Boolean(barnFlag)));
+    Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + (regionalCandidate ? 2 : 0) +
+    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -140,7 +144,7 @@ if (snowCandidate) assert.equal(admissions.size, 3);
 const scopedCatalog = useProduction || regionalCandidate ? null : createBuildingCatalog(ledger, { sources: [...sources.values()].map(({ source }) => source),
   admissions: [...admissions.values()], loadSource: source => sources.get(source.canonicalId).load(source) });
 const regional = regionalCandidate ? await loadRegionalVillageCandidates({ builder: builderFlag.slice('--builder='.length), biome,
-  innPath: innFlag.slice('--inn-evidence='.length), stablePath: stableFlag.slice('--stable-evidence='.length),
+  innPath: innFlag.slice('--inn-evidence='.length), stablePath: stableFlag?.slice('--stable-evidence='.length),
   barnPath: barnFlag?.slice('--barn-evidence='.length),
   onGeometryRead() { geometryReads++; } }) : null;
 const catalog = useProduction ? production.catalog : regional ? overlayCandidateCatalog(regional.catalog, production.catalog, regional.versions) :
@@ -254,7 +258,7 @@ for (const seed of seeds) {
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
-    let surveyedPoses = 0, indexedRejections = 0, nextProgress = since + 60_000;
+    let surveyedPoses = 0, indexedRejections = 0, bestPlotCount = 0, nextProgress = since + 60_000;
     const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification === 'town');
     const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes, verifiedServices;
@@ -265,12 +269,16 @@ for (const seed of seeds) {
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
       ...(selectedRegion ? { onRoadSurvey: road => roads.push(road) } : {}),
-      onPlotSurvey({ canonicalId, centers, attempts, refusals, indexedRefusals = 0 }) {
+      onPlotSurvey({ canonicalId, slot, selectedCount, placed, centers, attempts, refusals, indexedRefusals = 0 }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
         total.attempts += attempts;
         surveyedPoses += attempts;
         indexedRejections += indexedRefusals;
+        if (placed) {
+          total.fits = (total.fits ?? 0) + 1;
+          bestPlotCount = Math.max(bestPlotCount, slot + 1);
+        }
         if (indexedRefusals) total.indexedRefusals = (total.indexedRefusals ?? 0) + indexedRefusals;
         total.centers += centers;
         for (const [reason, count] of Object.entries(refusals)) total.refusals[reason] = (total.refusals[reason] ?? 0) + count;
@@ -278,11 +286,13 @@ for (const seed of seeds) {
         if (classification !== 'village' && performance.now() >= nextProgress) {
           const now = performance.now();
           console.log(JSON.stringify({ stage: 'placement progress', site: site.id, versions: checks.size, surveyedPoses,
-            indexedRejections, latestVersion: canonicalId, latestRefusals: total.refusals, milliseconds: Math.round(now - since) }));
+            indexedRejections, bestPlotCount, selectedCount, latestVersion: canonicalId, latestRefusals: total.refusals,
+            milliseconds: Math.round(now - since) }));
           nextProgress = now + 60_000;
         }
       },
-    }, { ...(roof ? { preparePlot: roof.preparePlot } : {}), async verifyLayout(proposal) {
+    }, { ...(classification === 'town' ? { posesPerBatch: 32 } : {}),
+      ...(roof ? { preparePlot: roof.preparePlot } : {}), async verifyLayout(proposal) {
       function refused(result) {
         refusedLayouts[result.state] = (refusedLayouts[result.state] ?? 0) + 1;
         return { ...result, retry: true };
@@ -350,6 +360,7 @@ await writeFile(output, JSON.stringify({
   scope: useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
   ...(clearingFlag ? { forestClearing: siteCandidate } : {}),
+  ...(townSiteFlag ? { townSiteCandidate: siteCandidate } : {}),
   ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
   biome, ...(classFlag ? { classification } : {}), builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
   ...(regional ? { diagnosticServiceCandidates: [...regional.versions] } : {}),

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
-import { discoverSettlementSite, surveyMountainSettlementAlternate } from '../src/civilization/site-discovery.mjs';
+import { discoverSettlementSite, proceduralSettlementSites, settlementRegionAt, surveyMountainSettlementAlternate } from '../src/civilization/site-discovery.mjs';
 import { rankExactVillageFoundationCenters } from '../src/civilization/settlement-foundation-centers.mjs';
 import { settlementClassForSite } from '../src/civilization/settlement-identity.mjs';
 import { openSettlementSiteSurvey } from '../src/civilization/site-survey.mjs';
@@ -58,6 +58,24 @@ test('procedural discovery leaves a suitable primary site first and unique', () 
   const bounds = { minX: rx, maxX: rx, minZ: rz, maxZ: rz };
   const survey = openSettlementSiteSurvey(() => world, bounds, { includeMountainAlternates: true });
   assert.deepEqual(survey.read(1).sites, [primary]);
+});
+
+test('Desert Town terrain alternatives preserve the primary, region and seeded class', () => {
+  const world = { seed: 1467945716, generationProfile: { generator }, edits: new Map(), environmentCaves: new Map(),
+    naturalUnderworldCutAt: () => false, shatteredPeaksDiscoveryReserves: () => false,
+    shatteredPeaksTerraceTopY: () => undefined, get: (_x, y) => y <= 5 ? BLOCK.STONE : BLOCK.AIR };
+  const regionX = 5, regionZ = 1;
+  const alternatives = [...proceduralSettlementSites(world, regionX, regionZ)];
+  assert.ok(alternatives.length > 1);
+  assert.deepEqual(alternatives[0], discoverSettlementSite(world, regionX, regionZ));
+  assert.equal(new Set(alternatives.map(site => site.center.join(','))).size, alternatives.length);
+  for (const site of alternatives) {
+    assert.equal(site.id, alternatives[0].id);
+    assert.equal(site.classification, 'town');
+    assert.equal(site.biome, 'desert');
+    assert.deepEqual(settlementRegionAt(site.center[0], site.center[2]), { regionX, regionZ });
+  }
+  assert.equal(world.edits.size, 0);
 });
 
 function obstructedVillage({ spareLots = 1, houseAlternate = false } = {}) {

@@ -7,7 +7,7 @@ import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot,
   scarceVillageResidentialFootprints, screenIndexedFoundation } from './settlement-foundation-centers.mjs';
-import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
+import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
@@ -195,7 +195,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     if (!isCurrent()) return { ok: false, state: 'stale-world' };
   }
   const oasisApproach = new Set(oasisAccess?.route.map(([x, , z]) => x + ',' + z));
-  const reservedGround = (x, z) => isReserved(x, z) || oasisApproach.has(x + ',' + z);
+  const preserveTownRegion = rankTownFoundations && site.classification === 'town';
+  const reservedGround = (x, z) => preserveTownRegion && !settlementRegionContains(regionX, regionZ, x, z) ||
+    isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
   const reservedRoad = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
   const reservedPlot = (x, z) => reservedRoad(x, z) || roadExits.some(exit => exit?.has(x + ',' + z));
@@ -312,7 +314,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       }
       if (!isCurrent()) return null;
       const { candidate, attempts, refusals, indexedRefusals } = step.value;
-      onPlotSurvey?.({ canonicalId: entry.canonicalId, centers: options.centers?.length, attempts, refusals,
+      onPlotSurvey?.({ canonicalId: entry.canonicalId, slot, selectedCount: offer.count, placed: Boolean(candidate),
+        centers: options.centers?.length, attempts, refusals,
         ...(indexedRefusals ? { indexedRefusals } : {}) });
       if (!candidate) continue;
       yield;

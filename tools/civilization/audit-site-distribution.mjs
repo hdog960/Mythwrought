@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR } from '../../src/environment-ground.mjs';
+  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, WORLD_ASCENSION_PEAKS_GENERATOR,
+  WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
+import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { openSettlementSiteSurvey } from '../../src/civilization/site-survey.mjs';
@@ -49,22 +51,26 @@ const [profile, ...extra] = args.filter(arg => arg !== '--mountain-alternates' &
 const connectedGalleries = profile === '--connected-galleries';
 const generatedDungeon = profile === '--generated-dungeon';
 const currentAlpha = profile === '--current-alpha';
+const surveyedFrontier = profile === '--surveyed-frontier';
 const extendedDungeon = profile === '--extended-dungeon';
-assert.ok(args.length === new Set(args).size && !extra.length && (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon || currentAlpha),
-  'Use --connected-galleries for v45, --generated-dungeon for v47, --extended-dungeon for v48, or --current-alpha for v55. Add --mountain-alternates or --radius=N. For v55, --seed=N surveys one previously admitted seed. Use --class=city|town|village and --biome=mountain to restrict the terrain survey. Use --region-center=X,Z to shift the survey window.');
-const generator = currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
+assert.ok(args.length === new Set(args).size && !extra.length &&
+  (profile === undefined || connectedGalleries || generatedDungeon || extendedDungeon || currentAlpha || surveyedFrontier),
+  'Choose a generator, optionally restrict class, biome, region center and radius. For --surveyed-frontier pass --seed=N from an ordinary world.');
+const generator = surveyedFrontier ? WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR :
+  currentAlpha ? WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR :
   extendedDungeon ? WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR :
   generatedDungeon ? WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_GENERATOR;
 const exactSeed = seedFlag ? Number(seedFlag.slice('--seed='.length)) : null;
-assert.ok(!seedFlag || currentAlpha && exactSeed === (exactSeed | 0), 'A v55 seed must be a signed 32-bit integer');
+assert.ok((!surveyedFrontier || seedFlag) && (!seedFlag || (currentAlpha || surveyedFrontier) && exactSeed === (exactSeed | 0)),
+  'Supply a signed 32-bit seed for the surveyed Frontier');
 const seeds = seedFlag ? [exactSeed] : currentAlpha ? [27070, 27193, 27206] :
   extendedDungeon ? [27070] : generatedDungeon ? [27051] :
   [180, -743, 3912, 42, -88, 179, 2026, 10301, 19777, connectedGalleries ? 19 : 9502];
 const biomes = targetBiome ? [targetBiome] : originalBiomes;
 const kinds = targetClass ? [targetClass] : originalClasses;
 const groups = new Map(biomes.flatMap(biome => kinds.map(kind => [`${biome}/${kind}`, []])));
-const includeMountainAlternates = currentAlpha || surveyAlternates;
+const includeMountainAlternates = surveyedFrontier || currentAlpha || surveyAlternates;
 const reach = radiusFlag ? Number(radiusFlag.slice('--radius='.length)) : 4;
 assert.ok(reach <= 12, 'Survey radius must be at most 12 regions');
 const [centerX, centerZ] = centerFlag ? centerFlag.slice('--region-center='.length).split(',').map(Number) : [0, 0];
@@ -73,9 +79,19 @@ assert.ok([centerX, centerZ].every(value => Number.isSafeInteger(value) && Math.
 const bounds = Object.freeze({ minX: centerX - reach, maxX: centerX + reach, minZ: centerZ - reach, maxZ: centerZ + reach });
 const surveyOptions = { includeMountainAlternates };
 assert.equal(openSettlementSiteSurvey(() => null, { ...bounds, maxX: 40 }), null);
-const fields = seeds.map(seed => {
-  const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
-  const world = new Pack2LiveWorld(base), original = world.save();
+const fields = [];
+for (const seed of seeds) {
+  let world;
+  if (surveyedFrontier) {
+    const values = new Map();
+    const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
+      getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
+    ({ world } = await createMountainV8CandidateWorld(String(seed), { confirmed: true, generator, storage,
+      factory: { databases: async () => [], open() { throw Error('Native site distribution is read-only'); } },
+      locks: { request: (name, { mode }, run) => run({ name, mode }) },
+      allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true }));
+  } else world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const original = world.save();
   let active = world, surveyed = 0;
   const sites = [];
   const windows = [];
@@ -126,8 +142,8 @@ const fields = seeds.map(seed => {
     assert.deepEqual(world.save(), original);
   }
   if (currentAlpha || surveyAlternates || radiusFlag) console.error('Seed ' + seed + ': ' + sites.length + ' sites in ' + surveyed + ' regions');
-  return { seed, surveyed, sites: sites.length };
-});
+  fields.push({ seed, surveyed, sites: sites.length, ...(surveyedFrontier && { generator: world.base.generationProfile.generator }) });
+}
 const counts = Object.fromEntries([...groups].map(([group, sites]) => [group, sites.length]));
 const totals = Object.fromEntries(kinds.map(kind => [kind, biomes.reduce((total, biome) => total + counts[`${biome}/${kind}`], 0)]));
 if (!seedFlag && !radiusFlag && !centerFlag && !targetClass && !targetBiome)

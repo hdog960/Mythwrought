@@ -15,7 +15,7 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction,
   DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut,
   DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
-  DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile } = process.env;
+  DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -25,17 +25,24 @@ assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
 assert.ok(!verifyHealth || verifyHealth === '1' && mode === 'duplicative-rpg' && !groundFile && !verifyBuild && damageFixture === 'goblin');
 assert.ok(!verifyWindcut || verifyWindcut === '1' && groundFile && (hollowFile || damageFixture === 'goblin'));
 assert.ok(!hollowFile || verifyWindcut && !resumeFile && !damageFixture);
-assert.ok(!(hollowReplayFile && returnReplayFile));
-const replayFile = hollowReplayFile || returnReplayFile;
+const replayChapters = [
+  { file: hollowReplayFile, name: 'Under the Crown', suffix: 'hollow-record', completed: 'completedHollow',
+    receipts: 'hollowReceipts', archive: 'archivedHollow', recovered: 'recoveredHollow', receiptCount: 4 },
+  { file: returnReplayFile, name: 'Return Route', suffix: 'return-route', completed: 'completedReturn',
+    receipts: 'returnReceipts', archive: 'archivedReturn', recovered: 'recoveredReturn', receiptCount: 4,
+    priorStages: ['stock Return Route resumed at the original south landing and recovered offline',
+      'stock Return Route completed on both original crossings and recovered offline'] },
+  { file: crewReplayFile, name: 'Crew Cordage', suffix: 'crew-cordage', archive: 'archivedCrew', recovered: 'recoveredCrew',
+    receiptCount: 6, itemId: 'artifice:material:cordage' },
+].filter(({ file }) => file);
+assert.ok(replayChapters.length <= 1);
+const [replayChapter] = replayChapters;
+const replayFile = replayChapter?.file;
 assert.ok(!replayFile || !groundFile && !resumeFile && !hollowFile && mode === 'duplicative-rpg' && damageFixture === 'goblin');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
 const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
-const replayChapter = returnReplayFile ? { name: 'Return Route', questId: 'discovery:quest:frontier-survey-return-route',
-  completed: 'completedReturn', receipts: 'returnReceipts', archive: 'archivedReturn', recovered: 'recoveredReturn' } :
-  { name: 'Under the Crown', questId: 'discovery:quest:frontier-survey-hollow-record', completed: 'completedHollow',
-    receipts: 'hollowReceipts', archive: 'archivedHollow', recovered: 'recoveredHollow' };
 const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '');
 if (resume) {
   assert.ok(journey && resume.seed === seed && resume.mode === mode);
@@ -459,13 +466,13 @@ async function verifyWindcutReplay(quest, x, z, lower) {
 }
 
 async function verifyFrontierChapterReplay() {
-  const { name, questId, completed, receipts, archive, recovered } = replayChapter;
-  const expectedQuest = chapterReplay[completed];
-  const qualifiedStages = [`stock ${name} progression and offline recovery verified`];
-  if (returnReplayFile) qualifiedStages.push('stock Return Route resumed at the original south landing and recovered offline',
-    'stock Return Route completed on both original crossings and recovered offline');
+  const { name, suffix, completed, receipts, archive, recovered, receiptCount, itemId, priorStages = [] } = replayChapter;
+  const questId = 'discovery:quest:frontier-survey-' + suffix;
+  const expectedQuest = completed ? chapterReplay[completed] : chapterReplay.saved.actor.quests[questId];
+  const expectedReceipts = receipts ? chapterReplay[receipts] : chapterReplay.recorded.map(row => row.receipt);
+  const qualifiedStages = [`stock ${name} progression and offline recovery verified`, ...priorStages];
   assert.ok(qualifiedStages.includes(chapterReplay.stage));
-  assert.ok(expectedQuest?.status === 'completed' && chapterReplay[receipts]?.length === 4);
+  assert.ok(expectedQuest?.status === 'completed' && expectedReceipts.length === receiptCount);
   assert.equal(chapterReplay.seed, seed);
   await context.setOffline(true);
   assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
@@ -474,20 +481,23 @@ async function verifyFrontierChapterReplay() {
   report.created = await modeReady();
   assert.equal(report.created.temporal.revision, chapterReplay.reopened.temporal.revision);
   assert.deepEqual(report.created.temporal.original, chapterReplay.reopened.temporal.original);
-  const accounts = (expected, timeout) => wait(({ questId, expected }) => {
+  const accounts = (expected, timeout) => wait(({ questId, expected, itemId }) => {
     const game = window.__mythwroughtTest, life = game?.duplicativeStatus()?.player.id;
-    const prior = game?.duplicativeActor(1)?.quests?.[questId], current = game?.duplicativeActor(2);
-    return life === expected && prior?.status === 'completed' && (expected === 1 || current) &&
-      { historical: prior, current: current?.quests?.[questId] ?? null };
-  }, { questId, expected }, timeout);
-  assert.deepEqual((await accounts(1)).historical, expectedQuest);
+    const prior = game?.duplicativeActor(1), current = game?.duplicativeActor(2);
+    const quest = prior?.quests?.[questId];
+    return life === expected && quest?.status === 'completed' && (expected === 1 || current) &&
+      { historical: quest, current: current?.quests?.[questId] ?? null,
+        ...(itemId && { historicalItem: prior.inventory?.[itemId] ?? null, currentItem: current?.inventory?.[itemId] ?? null }) };
+  }, { questId, expected, itemId }, timeout);
+  const accountsAfterDeath = { historical: expectedQuest, current: null,
+    ...(itemId && { historicalItem: { count: 1 }, currentItem: null }) };
+  assert.deepEqual(await accounts(1), accountsAfterDeath);
   await combatDeath();
   report[archive] = await readRecordedQuestRows(page, seed, questId, true);
-  assert.deepEqual(report[archive].map(row => row.receipt), chapterReplay[receipts]);
+  assert.deepEqual(report[archive].map(row => row.receipt), expectedReceipts);
   report.stage = `play the sealed original ${name} outcomes`;
   await save();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  const accountsAfterDeath = { historical: expectedQuest, current: null };
   assert.deepEqual(await accounts(2, 600000), accountsAfterDeath);
   report.saved = await saveActiveLifetime();
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());

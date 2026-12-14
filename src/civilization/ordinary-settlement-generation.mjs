@@ -4,9 +4,9 @@ import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
 import { proceduralSettlementSites, readSettlementPlotBearing, settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
 
-const retryableForestLayouts = new Set(['incomplete-settlement', 'incomplete-settlement-functions', 'incomplete-settlement-housing',
+const retryableLayouts = new Set(['incomplete-settlement', 'incomplete-settlement-functions', 'incomplete-settlement-housing',
   'disconnected-settlement', 'incomplete-settlement-services', 'construction-layout-refused', 'road-preflight', 'road-navigation']);
-const forestClearingAttempts = 3;
+const regionalSiteAttempts = 3;
 
 /** Region admission starts with a resident, grounded Survival player. */
 export function observeOrdinarySettlementRegion(world, pose, isResident) {
@@ -39,12 +39,14 @@ export async function prepareExploredSettlement({
     rankExactVillageFoundations: screenPoses, ...(roof ? { verifyPlot: roof.verifyPlot } : {}), verifyServices,
   }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
   let result = await prepareAt(0);
-  if (site.biome !== 'enchanted-forest' || site.classification !== 'village') return result;
-  // The regional identity and class remain fixed while a refused placement checks another original clearing.
-  for (let index = 1; index < forestClearingAttempts && retryableForestLayouts.has(result.state); index++) {
+  const hasRegionalAlternates = site.biome === 'enchanted-forest' && site.classification === 'village' ||
+    site.biome === 'desert' && site.classification === 'town';
+  if (!hasRegionalAlternates) return result;
+  // The regional identity and class remain fixed while a refused placement checks another natural site.
+  for (let index = 1; index < regionalSiteAttempts && retryableLayouts.has(result.state); index++) {
     if (getWorld() !== world) return { ok: false, state: 'stale-world' };
     const alternate = candidates.next().value;
-    if (!alternate || !acceptsSite(alternate)) break;
+    if (!alternate || alternate.biome !== site.biome || alternate.classification !== site.classification || !acceptsSite(alternate)) break;
     result = await prepareAt(index);
   }
   return result;

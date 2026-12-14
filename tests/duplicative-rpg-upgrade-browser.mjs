@@ -8,13 +8,17 @@ import { worldSlotKey } from '../src/seeds.mjs';
 const { DUPLICATIVE_UPGRADE_PREVIOUS: previousRoot, DUPLICATIVE_UPGRADE_NEXT: nextRoot,
   DUPLICATIVE_UPGRADE_PROFILE: directory, DUPLICATIVE_UPGRADE_REPORT: output,
   DUPLICATIVE_UPGRADE_WITNESS: witnessPath, DUPLICATIVE_UPGRADE_PORT: portText,
+  DUPLICATIVE_UPGRADE_TARGET_NAVIGATION_FROM: requireTargetNavigationFrom,
   CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
 const port = Number(portText);
 assert.ok(previousRoot && nextRoot && directory && output && witnessPath && Number.isInteger(port) && port > 1024);
 const origin = `http://127.0.0.1:${port}/`;
 const witness = JSON.parse(await readFile(witnessPath));
-assert.equal(witness.stage, 'stock construction and removal recovered offline');
+assert.ok(['stock construction and removal recovered offline',
+  'stock mode creation, installed cold reload and original save preservation verified'].includes(witness.stage));
 assert.equal(witness.mode, 'duplicative-rpg');
+const expectedRevision = witness.construction?.removed ?? witness.reopened.temporal.revision;
+const original = witness.reopened?.temporal?.original ?? witness.created.temporal.original;
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 
@@ -79,12 +83,12 @@ try {
       const state = game?.duplicativeStatus(), pose = game?.m5ObservedPose();
       return state?.original.seed === seed && pose?.onGround && {
         original: state.original, revision: state.revision, discoveries: state.statistics.discoveredColumns,
-        block: game.block(...cell), historical: localStorage.getItem(history), offline: !navigator.onLine,
+        ...(cell && { block: game.block(...cell) }), historical: localStorage.getItem(history), offline: !navigator.onLine,
       };
-    }, { seed: witness.seed, cell: witness.construction.cell, history: worldSlotKey(179) });
-    assert.equal(state.revision, witness.construction.removed);
-    assert.deepEqual(state.original, witness.created.temporal.original);
-    assert.equal(state.block, 0);
+    }, { seed: witness.seed, cell: witness.construction?.cell, history: worldSlotKey(179) });
+    assert.equal(state.revision, expectedRevision);
+    assert.deepEqual(state.original, original);
+    if (witness.construction) assert.equal(state.block, 0);
     assert.ok(state.offline);
     assert.equal(state.historical, JSON.stringify({ schema: 1, seed: 179, edits: [] }));
     return state;
@@ -123,6 +127,7 @@ try {
   }
 
   async function changeRelease(candidate) {
+    const from = active.release;
     active = candidate;
     await context.setOffline(false);
     if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
@@ -130,6 +135,9 @@ try {
     if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
     await page.locator('#checkGameUpdate').tap();
     await page.waitForURL(url => url.searchParams.has('mw-refresh'), { waitUntil: 'domcontentloaded' });
+    const token = new URL(page.url()).searchParams.get('mw-refresh');
+    const shell = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    if (from === requireTargetNavigationFrom) assert.deepEqual([token, shell], [candidate.release, candidate.release]);
     await wait(async release => {
       const controller = navigator.serviceWorker.controller;
       if (!controller) return false;
@@ -147,7 +155,7 @@ try {
     report.checkedCandidateAssets = await verifyInstalledAssets(candidate);
     await save();
     const state = await coldRead(candidate.release);
-    return { release: candidate.release, state, assets: report.checkedCandidateAssets };
+    return { release: candidate.release, navigation: { token, shell }, state, assets: report.checkedCandidateAssets };
   }
 
   report.before = { release: previous.release, state: await coldRead(previous.release) };
