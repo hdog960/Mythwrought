@@ -54,11 +54,72 @@ test('atomic rollback on GPU rebuild failure preserves previous persisted state 
  const first=placed(live,[80,17,80],116,1);
  assert.equal(first.ok,true);
  const snap=s.getItem(key);
+ const backup=s.getItem(live.backupKey);
  const failure=placed(live,[81,17,80],117,1,()=>{throw Error('GPU staging fault')});
  assert.equal(failure.ok,false);
  assert.equal(live.getAt(81,17,80),null);
  assert.equal(s.getItem(key),snap);
+ assert.equal(s.getItem(live.backupKey),backup);
  assert.equal(JSON.stringify(w.save()),before);
+});
+
+test('refused individual placement and empty mining preserve the previous-good generation',()=>{
+ const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);
+ const cell=[80,17,80],adjacent=[81,17,80],empty=[82,17,80];
+ assert.ok(placed(live,cell).ok);
+ const oldest=s.getItem(live.key);
+ assert.ok(placed(live,adjacent).ok);
+ const primary=s.getItem(live.key);
+ assert.equal(s.getItem(live.backupKey),oldest);
+
+ assert.equal(placed(live,adjacent).ok,false);
+ assert.deepEqual(live.mutate({mode:'mine',cell:empty,rebuild:()=>{}}),
+   {ok:false,reason:'No shaped block at target'});
+ assert.equal(s.getItem(live.key),primary);
+ assert.equal(s.getItem(live.backupKey),oldest);
+ assert.equal(live.runtime.serialize(),primary);
+});
+
+test('deleting a verified empty overlay refuses stale edits without replacing its previous-good record',()=>{
+ const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);
+ const cell=[80,17,80];
+ assert.ok(placed(live,cell).ok);
+ const prior=s.getItem(live.key);
+ assert.ok(live.mutate({mode:'mine',cell,rebuild:()=>{}}).ok);
+ assert.equal(live.runtime.size(),0);
+ assert.ok(s.getItem(live.key));
+ s.removeItem(live.key);
+
+ const outcome=placed(live,cell);
+ assert.equal(outcome.ok,false);
+ assert.match(outcome.reason,/outside this session/);
+ assert.equal(s.getItem(live.key),null);
+ assert.equal(s.getItem(live.backupKey),prior);
+ assert.equal(live.runtime.size(),0);
+});
+
+test('a competing primary written while securing the backup survives an individual edit',()=>{
+ const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);
+ const initial=[80,17,80],external=[81,17,80],attempt=[82,17,80];
+ assert.ok(placed(live,initial).ok);
+ const prior=s.getItem(live.key);
+ const independentStore=storage();
+ independentStore.setItem(live.key,prior);
+ const independent=createPack3LiveBridge(new VoxelWorld(179),independentStore);
+ assert.ok(placed(independent,external).ok);
+ const newer=independentStore.getItem(live.key);
+ const originalWrite=s.setItem;
+ s.setItem=(key,raw)=>{
+  originalWrite(key,raw);
+  if(key===live.backupKey)originalWrite(live.key,newer);
+ };
+
+ const outcome=placed(live,attempt);
+ assert.equal(outcome.ok,false);
+ assert.match(outcome.reason,/outside this session/);
+ assert.equal(s.getItem(live.key),newer);
+ assert.equal(s.getItem(live.backupKey),prior);
+ assert.equal(live.runtime.serialize(),prior);
 });
 test('rollback on storage write/readback failure and protected corrupt overlays',()=>{
  const w=new VoxelWorld(179),s=storage(),live=createPack3LiveBridge(w,s);
