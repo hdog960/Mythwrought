@@ -1,11 +1,23 @@
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
+import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
+import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
-  CIV_SNOW_WORKPLACE_PROFILE: directory } = process.env;
+  CIV_SNOW_WORKPLACE_PROFILE: directory, CIV_FROSTGATE_SCOPED_STAGES: frostgatePath } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const scoped = frostgatePath ? JSON.parse(await readFile(frostgatePath)) : null;
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
+  scope: villagePlacementStageScope(scoped.placement), placementSha256: sha(scoped.placement),
+  pavedStageSha256: sha(scoped.paving), selection: openVillagePlacementStage(scoped.placement,
+    villagePlacementStageScope(scoped.placement)).stage.plots,
+} : review;
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = directory ? null : await chromium.launch({ executablePath });
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
@@ -13,11 +25,12 @@ const context = directory ? await chromium.launchPersistentContext(directory, { 
 const old = context.pages();
 const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
-const { scope, placementSha256, pavedStageSha256 } = review;
 const report = { stage: 'install and commission original Snow services', scope, errors: [] };
 const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
-const workplace = occupation => page.evaluate(occupation => window.__mythwroughtTest?.stockSnowWorkplace?.(occupation), occupation);
+const workplace = occupation => page.evaluate(({ occupation, site }) => site ?
+  window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site) :
+  window.__mythwroughtTest?.stockSnowWorkplace?.(occupation), { occupation, site: scoped && scope.site });
 const receipts = identity => page.evaluate(async identity => {
   const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
   return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
@@ -40,10 +53,7 @@ const ledger = identity => page.evaluate(async identity => {
   });
 }, identity);
 
-async function visit(category, anchor) {
-  const plot = review.selection.find(row => row.canonicalId.split(':')[1] === category);
-  assert.ok(plot && plot.turns === 0);
-  const point = plot.origin.map((value, axis) => value + anchor[axis] + (axis === 1 ? 0 : .5));
+async function stand(point) {
   await page.evaluate(point => {
     const game = window.__mythwroughtTest;
     const [x, y, z] = point;
@@ -56,10 +66,52 @@ async function visit(category, anchor) {
   }, point).then(value => value.jsonValue());
 }
 
+function visit(category, anchor) {
+  const plot = selection.find(row => row.canonicalId.split(':')[1] === category);
+  assert.ok(plot && plot.turns === 0);
+  return stand(plot.origin.map((value, axis) => value + anchor[axis] + (axis === 1 ? 0 : .5)));
+}
+
+async function verifyFrostgateLodging(wallet) {
+  const inn = originalRegionalInns.find(entry => entry.key === 'frostgate');
+  const plot = selection.find(entry => entry.canonicalId === inn.canonicalId);
+  assert.deepEqual([plot.sourceVersion, plot.turns], [inn.sourceVersion, inn.turns]);
+  const at = tradePlacementTransform(inn, plot);
+  await stand(at(inn.publicCell.map((coordinate, axis) => coordinate + (axis === 1 ? 0 : .5)), 0));
+  await page.getByRole('button', { name: 'Rent a room' }).tap({ timeout: 240000 });
+  const innkeeper = await workplace('innkeeper');
+  assert.equal(innkeeper.intent, 'staff-guest-reception');
+  assert.ok(innkeeper.actor.grounded);
+  const lodging = page.getByRole('dialog', { name: inn.label });
+  const guest = lodging.getByLabel('Guest room');
+  assert.equal(await guest.locator('option').count(), inn.rooms.length);
+  const [first, second] = inn.rooms;
+  await guest.selectOption(first.id);
+  await lodging.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
+  await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
+  const paid = JSON.parse(await ledger(scope));
+  assert.equal(JSON.parse(paid.state).merchantAccount.wallet, wallet - 120);
+  assert.equal(paid.receipts.at(-1).request.source, 'civ:lodging:check-in');
+  const rest = page.getByRole('button', { name: 'Rest in rented room' });
+  await stand(at(second.stance, 0));
+  assert.equal(await rest.isVisible(), false);
+  await stand(at(first.stance, 0));
+  await rest.tap();
+  await wait(label => document.querySelector('#status').textContent === 'You rest in the ' + label.toLowerCase() + '.', first.label);
+  const final = await ledger(scope), saved = JSON.parse(final);
+  assert.deepEqual(JSON.parse(saved.state).lodging, { funds: 120, stay: null });
+  assert.equal(saved.receipts.at(-1).request.source, 'civ:lodging:rest');
+  assert.equal(await rest.isVisible(), false);
+  report.lodging = { canonicalId: inn.canonicalId, sourceVersion: inn.sourceVersion, guestRooms: inn.rooms.length,
+    innkeeper, spent: 120, wallet: JSON.parse(saved.state).merchantAccount.wallet, wrongRoomRefused: true, repeatRefused: true };
+  return final;
+}
+
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
-  await page.goto(origin + '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612', { waitUntil: 'domcontentloaded' });
+  await page.goto(origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612'),
+    { waitUntil: 'domcontentloaded' });
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   await save();
   await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
@@ -72,7 +124,12 @@ try {
   const initial = await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
   report.initial = initial;
   await save();
-  if (initial?.seed !== scope.seed || initial?.generator !== scope.generator) {
+  if (scoped) {
+    const recovered = await recoverScopedSettlementFixture(page, { identity: scope, ...scoped,
+      expected: [placementSha256, pavedStageSha256], name: 'Frostgate reception qualification' });
+    assert.ok(recovered);
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  } else if (initial?.seed !== scope.seed || initial?.generator !== scope.generator) {
     await page.locator('#menu').tap();
     await page.locator('#newWorld').tap();
   }
@@ -92,7 +149,12 @@ try {
 
   report.stage = 'staffed Snowroot grain purchase';
   report.barnStance = await visit('farm-barn', [8, 1, 5]);
-  report.barnWorkday = await workplace('barn-worker');
+  report.barnWorkday = await wait(site => {
+    const game = window.__mythwroughtTest;
+    const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
+    const worker = site ? observed : observed?.workday;
+    return worker?.actor?.grounded && worker.intent === 'attend-sled-receiving' && worker.completedCycles > 0 && observed;
+  }, scoped && scope.site, 240000).then(handle => handle.jsonValue());
   await save();
   assert.ok(report.barnWorkday, 'The original Snowroot worker must be registered');
   const trade = page.getByRole('button', { name: 'Trade', exact: true });
@@ -140,6 +202,13 @@ try {
   await page.locator('#navLandmarkList option').filter({ hasText: /^Hearthfrost Winter Baths$/ }).waitFor({ state: 'attached' });
   await page.locator('#closeExploration').tap();
 
+  let expectedLedger = tradeBytes;
+  if (scoped) {
+    report.stage = 'staffed Frostgate table and paid guest room';
+    await save();
+    expectedLedger = await verifyFrostgateLodging(state.merchantAccount.wallet);
+  }
+
   report.stage = 'cold reviewed Snow services';
   await save();
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
@@ -147,9 +216,13 @@ try {
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   const reopened = await receipts(scope);
   assert.deepEqual([reopened.placementSha256, reopened.pavedStageSha256], [placementSha256, pavedStageSha256]);
-  assert.equal(await ledger(scope), tradeBytes);
+  assert.equal(await ledger(scope), expectedLedger);
   assert.deepEqual(report.errors, []);
   report.stage = 'representative installed Snow workday, service and cold recovery verified';
+  if (scoped) {
+    report.lodging.exactCold = true;
+    report.stage = 'original Frostgate paid check-in and rest recovered offline in scoped Snow service fixture';
+  }
 } catch (error) {
   report.failure = error.message;
   report.failedBarnWorkday = await workplace('barn-worker').catch(() => null);

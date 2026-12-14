@@ -1,6 +1,7 @@
 import { snowrootGrainStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { inspectVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
+import { originalRegionalInns } from './original-regional-inns.mjs';
 
 // The source-version-bound room routes were derived on the original Snow geometry.
 const contracts = [
@@ -32,6 +33,7 @@ const contracts = [
     publicShift: 0,
     intents: {"travel": ["walk-to-sled-receiving", "return-to-grain-store"], "rest": ["attend-sled-receiving", "work-in-grain-store"]},
   },
+  ...originalRegionalInns.filter(({ canonicalId }) => canonicalId.split(':')[2] === 'snow'),
 ];
 
 export const inspectSnowVillageWorkplaces = (world, plots) => inspectVillageWorkplaces(world, plots, contracts);
@@ -41,12 +43,13 @@ export async function openSnowVillageWorkplaces(ports, receipts) {
   if (!ports.isCurrent() || !workplaces.length) return null;
   const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
   const baths = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
+  const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
   const commerce = barn ? await openBarnStockCommerce(ports, receipts, barn, {
     label: 'Snowroot Provision Barn', catalogRevision: 'civ:snowroot:wares-v1', valuationRevision: 'adventure:ad5:snowroot-v1',
     stockPolicyRevision: snowrootGrainStockPolicy,
   }) : null;
   return ports.isCurrent() ? {
-    citizens: workplaces.map(workplace => workplace.citizen), commerce,
+    citizens: workplaces.map(workplace => workplace.citizen), commerce, reception,
     readWarmRoom: () => ports.canTrade?.() === true ? baths?.observe() ?? null : null,
   } : null;
 }

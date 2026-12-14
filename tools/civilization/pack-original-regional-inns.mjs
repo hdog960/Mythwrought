@@ -30,7 +30,9 @@ assert.ok(lodging.exactCold && lodging.wrongRoomRefused && lodging.repeatRefused
 const payloads = new Map(), entries = [];
 const priorSpinnerbrook = 'negative88-temperate';
 const archived = new URL('../../assets/civilization/' + priorSpinnerbrook + '/', import.meta.url);
-for (const inn of originalRegionalInns) {
+// This packet reconstructs the four-version intake from the original scoped evidence.
+for (const key of ['hawthorn', 'quarrystone', 'cloudhollow', 'spinnerbrook']) {
+  const inn = originalRegionalInns.find(candidate => candidate.key === key);
   const { canonicalId, sourceVersion, turns } = inn;
   const row = native.results.find(entry => entry.canonicalId === canonicalId);
   const source = sources.get(canonicalId);

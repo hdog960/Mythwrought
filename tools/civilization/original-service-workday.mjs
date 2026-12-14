@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
@@ -132,13 +133,26 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
   if (!reception) return undefined;
   const desks = overlay.staticPlacements.filter(cell => cell.room === reception.id && cell.role === 'furnishing' &&
     cell.asset === 'pack5:086' && cell.variant === 'ledger-service');
-  if (!desks.length) return undefined;
-  assert.equal(desks.length, 1, 'The original inn has ambiguous reception fixtures');
-  const desk = desks[0], yaw = ['north', 'east', 'south', 'west'].indexOf(desk.orientation);
+  // Some compact originals have a single authored table in the arrival room.
+  // It can host check-in without adding fixtures or displacing the original geometry.
+  const tables = desks.length ? [] : overlay.staticPlacements.filter(cell =>
+    cell.room === reception.id && cell.role === 'furnishing' && cell.asset === 'pack4:059');
+  if (!desks.length && tables.length !== 1) return undefined;
+  assert.ok(desks.length <= 1, 'The original inn has ambiguous reception fixtures');
+  const desk = desks[0] ?? tables[0], yaw = ['north', 'east', 'south', 'west'].indexOf(desk.orientation);
   assert.ok(yaw >= 0);
   const { at, playerAt } = housePositions(overlay, plan);
-  const fixture = world.pack5Layer.cell(at(desk.at));
-  assert.deepEqual([fixture.symbolicId, fixture.variant, fixture.rotation], [desk.asset, desk.variant, (yaw + plan.turns) % 4]);
+  const facing = (yaw + plan.turns) % 4;
+  const fixture = { at: desk.at, asset: desk.asset, orientation: yaw };
+  if (desks.length) {
+    const mounted = world.pack5Layer.cell(at(desk.at));
+    assert.deepEqual([mounted.symbolicId, mounted.variant, mounted.rotation], [desk.asset, desk.variant, facing]);
+    fixture.variant = desk.variant;
+  } else {
+    const mounted = world.manual14Layer.get(at(desk.at));
+    fixture.numericId = resolveManualFivePackAsset(desk.asset).numericId;
+    assert.deepEqual([mounted.numericId, mounted.orientation], [fixture.numericId, facing]);
+  }
   const worker = ELDERWOOD_WORKERS.find(member => member.id === 'aw:seed-trader').species;
   const movement = { ...worker, movement: { ...worker.movement, stepHeight: 0 } };
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
@@ -162,7 +176,7 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
     const route = [toWorld(home), toWorld(counter)];
     const forward = walkResidentRoute(query, route, world.seed, movement);
     const reverse = walkResidentRoute(query, route.toReversed(), world.seed, movement);
-    if (forward.ok && reverse.ok) return { fixture: { at: desk.at, asset: desk.asset, variant: desk.variant, orientation: yaw },
+    if (forward.ok && reverse.ok) return { fixture,
       publicCell: visitor, route: [home, counter], floor, verifiedMovementTicks: [forward.ticks, reverse.ticks] };
   }
   throw Error('The original reception lacks a bidirectional innkeeper route');
