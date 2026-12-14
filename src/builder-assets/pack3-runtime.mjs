@@ -11,7 +11,7 @@ import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
 import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
-import {compactPack3Surface} from './pack3-roof-compaction.mjs';
+import {compactPack3LiteralSurface,compactPack3Surface,PACK3_LITERAL_ROOF_MIN_Y} from './pack3-roof-compaction.mjs';
 import {removeHiddenRoofUnderlayFaces,touchingRoofUnderlays} from './pack3-roof-contact.mjs';
 import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY,UpperIndexedMap} from '../world-height.mjs';
 
@@ -144,32 +144,34 @@ export function pack3AssetBudget(asset,yaw,authoredRoof=false){
   return indexedAssetCost.get(mesh);
 }
 
-function compactRoofMesh(asset,yaw,authoredRoof,contacts=0){
+function compactRoofMesh(asset,yaw,authoredRoof,contacts=0,literal=false){
   if(resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')return null;
   const mesh=meshPack3PhysicalAsset(asset,yaw,authoredRoof);
   if(!compactAssetMeshes.has(mesh))compactAssetMeshes.set(mesh,new Map());
   const variants=compactAssetMeshes.get(mesh);
-  if(!variants.has(contacts)){
+  const key=literal?contacts+16:contacts;
+  if(!variants.has(key)){
     const source=contacts?removeHiddenRoofUnderlayFaces(mesh.vertices,contacts):mesh.vertices;
-    variants.set(contacts,compactPack3Surface(source));
+    variants.set(key,(literal?compactPack3LiteralSurface:compactPack3Surface)(source));
   }
-  return variants.get(contacts);
+  return variants.get(key);
 }
 
-export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false,contacts=0){
-  const compact=compactRoofMesh(asset,yaw,authoredRoof,contacts);
+export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false,contacts=0,literal=false){
+  const compact=compactRoofMesh(asset,yaw,authoredRoof,contacts,literal);
   return compact?{raw:compact.indices.length,vertices:compact.vertices.length/9,
     bytes:compact.vertices.byteLength+compact.indices.byteLength}:pack3AssetBudget(asset,yaw,authoredRoof);
 }
 
-function measureChunk(entries,allowIndexed,compact=false,contacts){
+function measureChunk(entries,allowIndexed,compact=false,contacts,literal=false){
   const totals={raw:0,vertices:0,bytes:0};
   for(const entry of entries){
     if(!allowIndexed){
       totals.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
       continue;
     }
-    const cost=(compact?pack3CompactAssetBudget:pack3AssetBudget)(entry.asset,entry.yaw,entry.authoredRoof,contacts?.get(entry));
+    const cost=(compact?pack3CompactAssetBudget:pack3AssetBudget)(entry.asset,entry.yaw,entry.authoredRoof,contacts?.get(entry),
+      literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y);
     totals.raw+=cost.raw;
     totals.vertices+=cost.vertices;
     totals.bytes+=cost.bytes;
@@ -403,10 +405,15 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(fitsIndexed(totals.vertices,totals.bytes))return null;
     const compact=compactSection(entries,totals.raw);
     if(!compact)return null;
-    const vertices=new Float32Array(compact.totals.vertices*9), indices=new Uint16Array(compact.totals.raw);
+    const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
+      ?measureChunk(entries,true,true,compact.contacts,true):null;
+    const literal=literalTotals&&fitsCompact(literalTotals);
+    const packed=literal?literalTotals:compact.totals;
+    const vertices=new Float32Array(packed.vertices*9), indices=new Uint16Array(packed.raw);
     let vertexOffset=0,indexOffset=0;
     for(const entry of entries){
-      const part=compactRoofMesh(entry.asset,entry.yaw,entry.authoredRoof,compact.contacts?.get(entry))??
+      const part=compactRoofMesh(entry.asset,entry.yaw,entry.authoredRoof,compact.contacts?.get(entry),
+        literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)??
         indexTerrainTriangles([meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertices]);
       vertices.set(part.vertices,vertexOffset*9);
       for(let field=vertexOffset*9,end=field+part.vertices.length;field<end;field+=9){

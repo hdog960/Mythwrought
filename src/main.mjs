@@ -132,7 +132,7 @@ import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder} from './builder-assets/manual-five-pack-live.mjs';
 import {createPack3LiveBridge,isPack3BlockId} from './builder-assets/pack3-live.mjs';
-import {withCompactPack3RoofSampling} from './builder-assets/pack3-roof-compaction.mjs';
+import {withCompactPack3RoofSampling,withCompactPack3RoofVertex} from './builder-assets/pack3-roof-compaction.mjs';
 import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
 import {exportPack3Portable,inspectPack3Portable,restorePack3Portable} from './builder-assets/pack3-portable.mjs';
 import {createCaveFarWallGpu} from './manual-caves/c6-far-wall-gpu.mjs';
@@ -978,7 +978,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
   }
   paintSkyClock(performance.now(),true);
-  const VS=[
+  const VS=withCompactPack3RoofVertex([
     '#version 300 es','precision highp float;',
     'in vec3 aPos; in vec3 aColor; in vec2 aUv; in float aMat;',
     'uniform vec3 uEye,uForward,uRight,uUp;',
@@ -991,7 +991,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     'gl_Position=vec4(x/(uAspect*uTan),y/uTan,1.0015*z-0.1501,z);',
     'vColor=aColor; vSkyWorld=aPos; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001));'+
     'vPack2Alpha=fract(aMat); vRoofAnchor=aPos; vRoofColor=aColor; vRoofFaceSize=aUv; vRoofAxes=int(vPack2Alpha*32.0+.5); }'
-  ].join('\n');
+  ].join('\n'));
   // Reserved transparent-water material 20; legacy materials stay unchanged.
   const terrainFragment=STORYBOOK_MATERIAL_FRAGMENT_SHADER
     .replace('uniform vec3 uFog;',

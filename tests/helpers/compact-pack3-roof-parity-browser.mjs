@@ -3,18 +3,20 @@ export function capturePack3TerrainSources() {
   const sources = window.__pack3RoofParitySources = {};
   const prototype = WebGL2RenderingContext.prototype, shaderSource = prototype.shaderSource;
   prototype.shaderSource = function (shader, source) {
-    if (source.includes('flat out int vRoofAxes;') && source.includes('vRoofAnchor=aPos')) sources.vertex = source;
+    if (source.includes('flat out int vRoofAxes;') && /vRoofAnchor=(?:aPos|d);/.test(source)) sources.vertex = source;
     if (source.includes('float veilreachArtFilter(') && source.includes('bool compactRoof=')) sources.fragment = source;
     return shaderSource.call(this, shader, source);
   };
 }
 
-export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit, probe }) {
+export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit, probeBaseline }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
-    { touchingRoofUnderlays, removeHiddenRoofUnderlayFaces }, { runtimeSectionForY }] = await Promise.all([
+    { touchingRoofUnderlays, removeHiddenRoofUnderlayFaces }, { runtimeSectionForY },
+    { COMPACT_PACK3_ROOF_MATERIAL, PACK3_LITERAL_ROOF_TAG, PACK3_LITERAL_ROOF_CODE_SCALE }] = await Promise.all([
     import('/src/builder-assets/pack3-runtime.mjs'), import('/src/builder-assets/pack3-roof-contact.mjs'), import('/src/world-height.mjs'),
+    import('/src/builder-assets/pack3-roof-compaction.mjs'),
   ]);
   const { vertex, fragment } = window.__pack3RoofParitySources;
   if (!vertex || !fragment?.includes('veilreachArtFilter(roofArtUv)')) throw Error('The installed terrain shader lacks compact-roof art reconstruction');
@@ -63,14 +65,19 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   if (written !== original.length || !masks.size) throw Error('The original visible triangle stream differs');
 
   let maxUvError = 0;
+  let literalTriangles = 0;
   const uvTolerance = 2 ** -15;
   for (let first = 0; first < compact.indices.length; first += 3) {
     const anchor = compact.indices[first + 2] * 9;
-    const encoded = (compact.vertices[anchor + 8] - 32) * 32;
+    const tag = compact.vertices[anchor + 8] - COMPACT_PACK3_ROOF_MATERIAL;
+    const literal = tag >= PACK3_LITERAL_ROOF_TAG;
+    if (literal) literalTriangles++;
+    const encoded = tag * 32;
     const u = encoded % 3, v = Math.floor(encoded / 3) % 3, diagonal = Math.floor(encoded / 9);
-    if (!Number.isInteger(encoded) || encoded < 0 || encoded >= 18 || u === v) throw Error('Invalid compact roof descriptor');
+    if (!literal && (!Number.isInteger(encoded) || encoded < 0 || encoded >= 18 || u === v))
+      throw Error('Invalid compact roof descriptor');
     const vertices = [0, 1, 2].map(i => compact.indices[first + i] * 9);
-    const shift = [0, 1, 2].find(shift => vertices.every((point, i) => {
+    const shift = (literal ? [0] : [0, 1, 2]).find(shift => vertices.every((point, i) => {
       const before = (first + (i + shift) % 3) * 9;
       return [0, 1, 2].every(axis => compact.vertices[point + axis] === original[before + axis] &&
         compact.vertices[anchor + axis + 3] === original[before + axis + 3]) && original[before + 8] === 3;
@@ -79,7 +86,16 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     for (const [i, point] of vertices.entries()) {
       const before = (first + (i + shift) % 3) * 9;
       for (const [uv, axis] of [u, v].entries()) {
-        const value = diagonal + (compact.vertices[point + axis] - compact.vertices[anchor + axis]) / compact.vertices[anchor + 6 + uv];
+        let value;
+        if (literal) {
+          const channel = compact.vertices[anchor + 6 + uv];
+          const bits = (compact.vertices[point + 8] - COMPACT_PACK3_ROOF_MATERIAL - PACK3_LITERAL_ROOF_TAG) * PACK3_LITERAL_ROOF_CODE_SCALE;
+          if (!Number.isInteger(channel) || channel < 0 || channel >= 12 || !Number.isInteger(bits) || bits < 0 || bits >= 64)
+            throw Error('Invalid literal roof descriptor');
+          value = ((bits >> (channel >> 1)) & 1) ^ (channel & 1);
+        } else {
+          value = diagonal + (compact.vertices[point + axis] - compact.vertices[anchor + axis]) / compact.vertices[anchor + 6 + uv];
+        }
         maxUvError = Math.max(maxUvError, Math.abs(value - original[before + 6 + uv]));
       }
     }
@@ -242,6 +258,8 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     }
   }
   const views = [];
+  const overlaySha256 = await digest(encoder.encode(raw));
+  let detail;
   let diagnostic;
   try {
     for (const [title, offset, tanHalfFov] of [['above-detail', [.75, 2, -1.1], .3], ['beneath', [-7, -10, 12], .58]]) {
@@ -263,20 +281,28 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
       }
       views.push({ title, offset, tanHalfFov, visible, artPixels, silhouette, changed, aboveTolerance, maxRgbDelta, firstFailures,
         referenceSha256: await digest(reference), indexedSha256: await digest(indexed) });
-      if (probe && title === 'above-detail') {
-        try {
-          diagnostic = probeDetail({ offset, tanHalfFov }, reference, indexed);
-        } catch (error) {
-          diagnostic = { failure: error.message };
-        }
+      if (probeBaseline && title === 'above-detail') detail = { offset, tanHalfFov, reference, indexed };
+    }
+    const glError = gl.getError();
+    if (probeBaseline) {
+      try {
+        if (glError || overlaySha256 !== probeBaseline.overlaySha256 ||
+            views.some((view, i) => ['referenceSha256', 'indexedSha256'].some(key => view[key] !== probeBaseline.views[i][key])))
+          throw Error('Strict reference and indexed views did not reproduce the pinned first result');
+        diagnostic = probeDetail(detail, detail.reference, detail.indexed);
+        diagnostic.glError = gl.getError();
+      } catch (error) {
+        diagnostic = { failure: error.message };
       }
     }
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
     return { scope: 'installed upper roof shader replay', rise, owner, observedCells: observedCells.length,
-      overlaySha256: await digest(encoder.encode(raw)), installedAssets,
+      overlaySha256, installedAssets,
       shaders: { vertex: await digest(encoder.encode(vertex)), fragment: await digest(encoder.encode(fragment)) },
-      renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER), glError: gl.getError(),
-      attributes: { triangles: compact.indices.length / 3, packedVertices: compact.vertices.length / 9, uvTolerance, maxUvError,
+      renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER),
+      varyingVectors: gl.getParameter(gl.MAX_VARYING_VECTORS), glError,
+      attributes: { triangles: compact.indices.length / 3, packedVertices: compact.vertices.length / 9, literalTriangles,
+        packedBytes: compact.vertices.byteLength + compact.indices.byteLength, uvTolerance, maxUvError,
         sourceSha256: await digest(original), packedSha256: await digest(compact.vertices), indicesSha256: await digest(compact.indices) },
       framebuffer: [canvas.width, canvas.height], rgbTolerance: 1, silhouetteTolerance: 0, views, ...(diagnostic && { diagnostic }) };
   } finally {

@@ -1,0 +1,140 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { createPack3RuntimeStage, meshPack3PhysicalAsset, pack3CompactAssetBudget, pack3HasFullRoofUnderlay,
+  PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
+import { compactPack3LiteralSurface, compactPack3Surface, COMPACT_PACK3_ROOF_MATERIAL, PACK3_LITERAL_ROOF_TAG,
+  PACK3_LITERAL_ROOF_CODE_SCALE } from '../src/builder-assets/pack3-roof-compaction.mjs';
+import { removeHiddenRoofUnderlayFaces, touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
+import { runtimeSectionForY } from '../src/world-height.mjs';
+import { indexedRoofFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
+
+const lowerRoofDigest = 'f91c8fe4dd97e4d924dc629fa7c8af01084df76de213ddb8adacf9e248d7737a';
+const originalSourceDigest = 'cc7993847b30b168ff5da59768dc57d0af19ffcbbbc867c67dc4715fad8d9943';
+const isLiteral = tag => tag >= COMPACT_PACK3_ROOF_MATERIAL + PACK3_LITERAL_ROOF_TAG;
+const budget = (vertices, indices) => ({ vertices: vertices.length / 9, indices: indices.length,
+  bytes: vertices.byteLength + indices.byteLength });
+const asBytes = values => Buffer.from(values.buffer, values.byteOffset, values.byteLength);
+const world = { seed: 179, edits: new Map(), get: () => 0 };
+
+function verifySourceVertices(source, mesh) {
+  const { vertices, indices } = mesh;
+  assert.equal(indices.length * 9, source.length);
+  for (const [index, packed] of indices.entries()) {
+    const point = packed * 9, first = index * 9;
+    const anchor = indices[index + 2 - index % 3] * 9;
+    const material = vertices[point + 8];
+    assert.ok(isLiteral(material) && Math.floor(material + .001) === COMPACT_PACK3_ROOF_MATERIAL);
+    const bits = (material - COMPACT_PACK3_ROOF_MATERIAL - PACK3_LITERAL_ROOF_TAG) * PACK3_LITERAL_ROOF_CODE_SCALE;
+    assert.ok(Number.isInteger(bits) && bits >= 0 && bits < 64);
+    for (let axis = 0; axis < 3; axis++) {
+      assert.equal(vertices[point + axis], source[first + axis]);
+      assert.equal(vertices[anchor + 3 + axis], source[first + 3 + axis]);
+    }
+    for (let axis = 0; axis < 2; axis++) {
+      const channel = vertices[anchor + 6 + axis];
+      assert.ok(Number.isInteger(channel) && channel >= 0 && channel < 12);
+      const endpoint = ((bits >> (channel >> 1)) & 1) ^ (channel & 1);
+      assert.equal(endpoint, source[first + 6 + axis]);
+    }
+    assert.equal(source[first + 8], 3);
+  }
+}
+
+test('256 original roof orientations and contact masks keep exact ordered triangles and literal UVs', () => {
+  const lower = createHash('sha256');
+  for (const asset of ['pack3:023', 'pack3:024', 'pack3:025', 'pack3:026']) {
+    for (const yaw of [0, 1, 2, 3]) {
+      for (let mask = 0; mask < 16; mask++) {
+        const source = removeHiddenRoofUnderlayFaces(meshPack3PhysicalAsset(asset, yaw, true).vertices, mask);
+        const literal = compactPack3LiteralSurface(source), current = compactPack3Surface(source);
+        verifySourceVertices(source, literal);
+        lower.update(asBytes(current.vertices)).update(asBytes(current.indices));
+        // Bound any roof-only section by the worst allowed per-input ratios.
+        const cost = budget(literal.vertices, literal.indices);
+        assert.ok(cost.vertices * PACK3_RUNTIME_INDEX_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * cost.indices);
+        assert.ok(cost.bytes * PACK3_RUNTIME_INDEX_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36 * cost.indices);
+      }
+    }
+  }
+  assert.equal(lower.digest('hex'), lowerRoofDigest);
+});
+
+test('nine exact fixture sections fit the original literal roof vertex, byte and input limits', async () => {
+  const expected = {
+    'snow-small': [5992, 15456, 246624],
+    'snow-medium': [6420, 16560, 264240],
+    'snow-large-mixed': [7104, 16200, 288144],
+    'temperate-small': [6165, 15930, 253800],
+    'desert-compact-medium': [9153, 23814, 377136],
+    'desert-contact-medium': [9028, 22908, 370824],
+    'desert-contact-upper': [9054, 23052, 372048],
+    'desert-windcatcher': [9040, 23520, 372480],
+    'forest-compact-cottage': [9042, 23364, 372240],
+  };
+  for (const [name, fixture] of Object.entries(indexedRoofFixtures)) {
+    const { geometry } = await readOriginalRoof(fixture);
+    const cells = geometry.map(row => ({ ...row, yaw: 0 }));
+    const masks = fixture.contacts ? touchingRoofUnderlays(cells, pack3HasFullRoofUnderlay) : new Map();
+    const total = cells.reduce(([vertices, indices, bytes], cell) => {
+      const cost = pack3CompactAssetBudget(cell.asset, cell.yaw, false, masks.get(cell), true);
+      return [vertices + cost.vertices, indices + cost.raw, bytes + cost.bytes];
+    }, [0, 0, 0]);
+    assert.deepEqual(total, expected[name], name);
+    assert.ok(total[0] <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && total[1] <= PACK3_RUNTIME_INDEX_INPUT_LIMIT &&
+      total[2] <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36, name);
+  }
+});
+
+test('upper exact roof triggers original-order literal packing and restores the same span', async () => {
+  const { geometry } = await readOriginalRoof(indexedRoofFixtures['desert-contact-upper']);
+  const cells = geometry.map(row => ({ ...row, at: [row.at[0], row.at[1] + 32, row.at[2]] }));
+  const section = runtimeSectionForY(cells[0].at[1]);
+  const stage = createPack3RuntimeStage(world, { allowIndexed: true });
+  assert.equal(stage.placeMany(cells), 84);
+  const literal = stage.compactChunkMesh(0, 0, section);
+  assert.deepEqual(budget(literal.vertices, literal.indices), { vertices: 9054, indices: 23052, bytes: 372048 });
+  const entries = stage.entries(), masks = touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay);
+  const source = new Float32Array(literal.indices.length * 9);
+  let offset = 0;
+  for (const entry of entries) {
+    const { asset, yaw, at, authoredRoof } = entry;
+    const mesh = meshPack3PhysicalAsset(asset, yaw, authoredRoof);
+    const native = removeHiddenRoofUnderlayFaces(mesh.vertices, masks.get(entry) ?? 0);
+    source.set(native, offset);
+    for (let index = 0; index < native.length; index += 9) {
+      for (let axis = 0; axis < 3; axis++) source[offset + index + axis] += at[axis];
+    }
+    offset += native.length;
+  }
+  assert.equal(createHash('sha256').update(asBytes(source)).digest('hex'), originalSourceDigest);
+  verifySourceVertices(source, literal);
+  const saved = stage.serialize(), reopened = createPack3RuntimeStage(world, { allowIndexed: true });
+  assert.equal(reopened.restore(saved), cells.length);
+  assert.deepEqual(reopened.compactChunkMesh(0, 0, section), literal);
+});
+
+test('an upper mixed section that exhausts the literal budget retains the existing compact mesh', () => {
+  const stageAt = y => {
+    const stage = createPack3RuntimeStage(world, { allowIndexed: true });
+    const cells = Array.from({ length: 60 }, (_, i) => ({ at: [i % 16, y, Math.floor(i / 16)],
+      asset: i < 35 ? 'pack3:024' : 'pack3:077', orientation: 0 }));
+    assert.equal(stage.placeMany(cells), cells.length);
+    return stage.compactChunkMesh(0, 0, runtimeSectionForY(y));
+  };
+  const lower = stageAt(18), upper = stageAt(50);
+  assert.deepEqual(budget(upper.vertices, upper.indices), { vertices: 10650, indices: 22590, bytes: 428580 });
+  assert.deepEqual(lower.indices, upper.indices);
+  for (let i = 1; i < lower.vertices.length; i += 9) lower.vertices[i] += 32;
+  assert.deepEqual(lower.vertices, upper.vertices);
+});
+
+test('ordinary noncompact upper Pack 3 roofs keep original artwork vertices', () => {
+  const stage = createPack3RuntimeStage(world, { allowIndexed: true });
+  const roof = { at: [0, 52, 0], asset: 'pack3:024', orientation: 0 };
+  assert.equal(stage.placeMany([roof]), 1);
+  assert.equal(stage.compactChunkMesh(0, 0, 3), null);
+  const expected = meshPack3PhysicalAsset(roof.asset, 0).vertices.slice();
+  for (let i = 1; i < expected.length; i += 9) expected[i] += 52;
+  assert.deepEqual(stage.chunkMesh(0, 0, 3), expected);
+});
