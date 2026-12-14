@@ -14,10 +14,12 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, output, ...options] = process.argv.slice(2);
-const supplement = options.includes('--supplement'), transfers = options.filter(value => value !== '--supplement');
+const supplement = options.includes('--supplement'), rearOnly = options.includes('--rear');
+const transfers = options.filter(value => value !== '--supplement' && value !== '--rear');
 const [transfer] = transfers;
-assert.ok(builder && output && transfers.length <= 1 && options.length === transfers.length + Number(supplement),
-  'Pass BUILDER OUTPUT and optionally --supplement and an authenticated geometry transfer directory');
+assert.ok(builder && output && transfers.length <= 1 && !(supplement && rearOnly) &&
+  options.length === transfers.length + Number(supplement) + Number(rearOnly),
+  'Pass BUILDER OUTPUT and optionally --supplement or --rear plus an authenticated geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const fixturePath = new URL('original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
 const intrinsicPath = new URL('mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz', evidence);
@@ -75,7 +77,14 @@ const supplementalCameras = {
     ],
   },
 };
-const originals = await Promise.all(stage.plots.map(async plot => {
+const rearCamera = {
+  'r1:farm-barn:desert:medium:002': {
+    rear: { stance: [1341.5, 11, 4287.5], aim: [1348, 18.7, 4267], width: .82 },
+    interiors: [],
+  },
+};
+const selectedCameras = rearOnly ? rearCamera : supplement ? supplementalCameras : cameras;
+const originals = await Promise.all(stage.plots.filter(plot => selectedCameras[plot.canonicalId]).map(async plot => {
   const { canonicalId, sourceVersion, turns } = plot;
   const contract = originalDesertHearthWorkplaces.find(row => row.canonicalId === canonicalId);
   const prior = results.find(row => row.canonicalId === canonicalId);
@@ -85,8 +94,7 @@ const originals = await Promise.all(stage.plots.map(async plot => {
   const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, transfer);
   assert.deepEqual([blueprint.id, sha(JSON.stringify(blueprint)), blueprint.footprint.width, blueprint.footprint.depth],
     [canonicalId, sourceVersion, contract.extents.x, contract.extents.z]);
-  return { plot, contract, source, blueprint, archiveRead,
-    camera: (supplement ? supplementalCameras : cameras)[canonicalId], overrides: new Map(prior.fixtureOverrides) };
+  return { plot, contract, source, blueprint, archiveRead, camera: selectedCameras[canonicalId], overrides: new Map(prior.fixtureOverrides) };
 }));
 
 const center = cell => cell.map(value => value + .5);
@@ -161,7 +169,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const xs = sightlines.map(({ firstHit }) => firstHit[0]);
     const span = (Math.max(...xs) - Math.min(...xs)) / (blueprint.footprint.width - 1);
     assert.ok(sightlines.length >= 3 && span >= width, plot.canonicalId + ' ' + id + ' original facade coverage was ' + span);
-    if (supplement) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
+    if (supplement || rearOnly) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
       'The full authored structure needs margin inside the actual game frame');
     let doorway;
     if (opening) {
@@ -206,7 +214,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
 
 const report = {
   status: 'native capture locations verified', pendingCanonicalReview: true, productionQualified: false, scope, builderHead, builderTree,
-  ...(supplement && { supplemental: true }),
+  ...(supplement && { supplemental: true }), ...(rearOnly && { rearOnly: true }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
   archiveReads: originals.filter(row => row.archiveRead).length, selections,
 };

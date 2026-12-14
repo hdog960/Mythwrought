@@ -63,11 +63,15 @@ async function verifiedCapture(path) {
     const visual = await through(path), capture = visual.row.visual;
     assert.deepEqual([visual.row.scope, visual.row.release, visual.row.receipts, visual.row.errors],
       [scope, release, paid.row.receipts, []]);
-    assert.match(visual.row.stage, /^original Desert workplace (?:supplemental )?visual evidence captured for review$/);
+    assert.match(visual.row.stage, /^original Desert workplace (?:supplemental |rear )?visual evidence captured for review$/);
     assert.deepEqual([capture.paidEvidenceSha256, capture.paidLedgerSha256, capture.pendingCanonicalReview,
       capture.exactPaidLedgerAndBathLandmarkRetained, capture.viewport],
     [paid.sha256, cold.ledgerSha256, true, true, { width: 932, height: 430 }]);
-    assert.deepEqual(capture.selections.map(({ plot }) => plot), plots);
+    if (visual.row.stage.includes(' workplace rear ')) {
+      assert.deepEqual(capture.selections.map(({ plot, captures }) => [plot, captures.map(({ id }) => id)]), [[plots[0], ['rear']]]);
+      const supplement = await verifiedCapture('sunbreak-sunharp-v1242-visual-supplement/capture-report.json.gz');
+      assert.equal(capture.priorSupplementSha256, supplement.sha256);
+    } else assert.deepEqual(capture.selections.map(({ plot }) => plot), plots);
     if (capture.initialVisualProofSha256) {
       assert.notEqual(path, initialVisualPath, 'The initial capture cannot reference itself as an earlier visual report');
       const original = await verifiedCapture(initialVisualPath);
@@ -99,7 +103,7 @@ for (const [index, plot] of plots.entries()) {
     assert.match(id, /^[a-z0-9-]+$/);
     const captured = await verifiedCapture(captureReport);
     assert.equal(captured.sha256, reportSha256);
-    const capturedOriginal = captured.row.visual.selections[index];
+    const capturedOriginal = captured.row.visual.selections.find(({ plot }) => plot.canonicalId === canonicalId);
     assert.equal(capturedOriginal.mountedOriginals, geometryPlan.visibleSources.length);
     const { name, sha256, observation } = capturedOriginal.captures.find(view => view.id === id);
     assert.equal(sha256, screenshotSha256);

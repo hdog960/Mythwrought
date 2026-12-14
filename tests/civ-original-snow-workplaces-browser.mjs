@@ -27,7 +27,8 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_PAID_INTERRUPTION: desertResumePath, CIV_DESERT_HEARTH_UPDATED_RELEASE: desertUpdatedRelease,
   CIV_DESERT_HEARTH_COMPLETED_COURT: desertCourtPath,
   CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
-  CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof, CIV_DESERT_HEARTH_INITIAL_VISUAL_PROOF: desertInitialProof } = process.env;
+  CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof, CIV_DESERT_HEARTH_INITIAL_VISUAL_PROOF: desertInitialProof,
+  CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -36,7 +37,7 @@ assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Bool
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
 assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
   alderlampsPath && alderlampsVisual && alderlampsPaid && alderlampsVisualPlan && reuseScopedFixture && !preflight);
-assert.ok(!(desertPictures || desertPlanPath || desertVisualProof || desertInitialProof) ||
+assert.ok(!(desertPictures || desertPlanPath || desertVisualProof || desertInitialProof || desertPreviousSupplementPath) ||
   desertPath && desertPictures && desertPlanPath && desertVisualProof && reuseScopedFixture && !desertResumePath && !preflight);
 const innVisualDirectory = frostgateVisual ?? alderlampsVisual;
 const visualDirectory = innVisualDirectory ?? desertPictures;
@@ -150,16 +151,20 @@ const desertCourt = desertCourtBytes && JSON.parse(desertCourtPath.endsWith('.gz
 const desertPlanBytes = desertPlanPath && await readFile(desertPlanPath);
 const desertVisualBytes = desertVisualProof && await readFile(desertVisualProof);
 const desertInitialBytes = desertInitialProof && await readFile(desertInitialProof);
+const desertPriorSupplementBytes = desertPreviousSupplementPath && await readFile(desertPreviousSupplementPath);
 const desertPlan = desertPlanBytes && JSON.parse(desertPlanPath.endsWith('.gz') ? gunzipSync(desertPlanBytes) : desertPlanBytes);
 const desertPaid = desertVisualBytes && JSON.parse(desertVisualProof.endsWith('.gz') ? gunzipSync(desertVisualBytes) : desertVisualBytes);
 const desertInitial = desertInitialBytes && JSON.parse(desertInitialProof.endsWith('.gz') ? gunzipSync(desertInitialBytes) : desertInitialBytes);
+const desertPriorSupplement = desertPriorSupplementBytes && JSON.parse(desertPreviousSupplementPath.endsWith('.gz') ?
+  gunzipSync(desertPriorSupplementBytes) : desertPriorSupplementBytes);
 if (desertPlan) {
   assert.deepEqual([desertPlan.scope, desertPlan.fixtureSha256, desertPlan.placementSha256, desertPlan.pavingSha256],
     [scope, sha(bytes), placementSha256, pavedStageSha256]);
-  assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), selection);
-  assert.equal(Boolean(desertPlan.supplemental), Boolean(desertInitial));
+  assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), desertPlan.rearOnly ? [selection[0]] : selection);
+  assert.equal(Boolean(desertPlan.supplemental || desertPlan.rearOnly), Boolean(desertInitial));
+  assert.equal(Boolean(desertPlan.rearOnly), Boolean(desertPriorSupplement));
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
-    desertInitial ? [[913, 4], [570, 3]] : [[913, 8], [570, 7]]);
+    desertPlan.rearOnly ? [[913, 1]] : desertInitial ? [[913, 4], [570, 3]] : [[913, 8], [570, 7]]);
   assert.equal(desertPlan.status, 'native capture locations verified');
   assert.equal(desertPlan.pendingCanonicalReview, true);
   assert.equal(desertPlan.productionQualified, false);
@@ -174,7 +179,14 @@ if (desertPlan) {
       [sha(desertVisualBytes), desertPaid.cold.ledgerSha256]);
     assert.deepEqual(desertInitial.visual.selections.map(({ plot }) => plot), selection);
     assert.deepEqual(desertPlan.selections.map(({ views }) => views.map(({ id }) => id)),
-      [['front', 'rear', 'inert-dune-scale', 'shipping-arch-sign'], ['entrance', 'quartz-cloak-seal', 'sunset-bath-route']]);
+      desertPlan.rearOnly ? [['rear']] : [['front', 'rear', 'inert-dune-scale', 'shipping-arch-sign'], ['entrance', 'quartz-cloak-seal', 'sunset-bath-route']]);
+  }
+  if (desertPriorSupplement) {
+    assert.deepEqual([desertPriorSupplement.scope, desertPriorSupplement.receipts, desertPriorSupplement.release, desertPriorSupplement.errors],
+      [scope, desertPaid.receipts, desertPaid.release, []]);
+    assert.equal(desertPriorSupplement.stage, 'original Desert workplace supplemental visual evidence captured for review');
+    assert.deepEqual([desertPriorSupplement.visual.initialVisualProofSha256, desertPriorSupplement.visual.paidEvidenceSha256,
+      desertPriorSupplement.visual.paidLedgerSha256], [sha(desertInitialBytes), sha(desertVisualBytes), desertPaid.cold.ledgerSha256]);
   }
 }
 if (desertResume) {
@@ -488,7 +500,8 @@ async function captureDesertWorkplaces(receiptBytes) {
   assert.equal(sha(receiptBytes), desertPaid.cold.ledgerSha256);
   report.visual = { pendingCanonicalReview: true, planSha256: sha(desertPlanBytes), paidEvidenceSha256: sha(desertVisualBytes),
     paidLedgerSha256: sha(receiptBytes), viewport: viewport.viewport, selections: [],
-    ...(desertInitialBytes && { initialVisualProofSha256: sha(desertInitialBytes) }) };
+    ...(desertInitialBytes && { initialVisualProofSha256: sha(desertInitialBytes) }),
+    ...(desertPriorSupplementBytes && { priorSupplementSha256: sha(desertPriorSupplementBytes) }) };
   await mkdir(desertPictures);
   for (const { plot, visibleSources, views } of desertPlan.selections) {
     const { canonicalId } = plot;
@@ -545,7 +558,8 @@ async function captureDesertWorkplaces(receiptBytes) {
   assert.equal(await ledger(scope), receiptBytes);
   assert.deepEqual(await readBathLandmark(landmark.id), landmark);
   report.visual.exactPaidLedgerAndBathLandmarkRetained = true;
-  report.stage = 'original Desert workplace ' + (desertInitial ? 'supplemental ' : '') + 'visual evidence captured for review';
+  const phase = desertPlan.rearOnly ? 'rear ' : desertInitial ? 'supplemental ' : '';
+  report.stage = 'original Desert workplace ' + phase + 'visual evidence captured for review';
 }
 
 async function capturePairedInn(receiptBytes) {
