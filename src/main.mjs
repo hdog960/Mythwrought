@@ -139,6 +139,7 @@ import {environmentalWaterEffects,MAX_EFFECTS,prepareCandidateEffects,prepareEnv
 import {prepareFrostfireShrineEffects} from './frostbound/frostfire-effects.mjs';
 import {planEnvironmentalScenery} from './nonblock/staged-habitats.mjs';
 import {LEAF_WEAVING,SEED_EXCHANGE} from './world-ascension/aetherwilds-workplace-inventory.mjs';
+import {ELDERWOOD_WORKERS} from './world-ascension/aetherwilds-workplace-actors.mjs';
 import {FRONTIER_FAUNA_SEED,worldGeneratorForArchipelago,worldGeneratorForFrontierFauna} from './veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {FRONTIER_SCENARIO_SEED,frontierScenarioForGenerator,worldGeneratorForFrontierScenario} from './veilreach-expansion/frontier-scenario-profiles.mjs';
 import {FRONTIER_ENCOUNTER_SEED,frontierEncounterForGenerator,worldGeneratorForFrontierEncounter} from './veilreach-expansion/frontier-encounter-profiles.mjs';
@@ -606,6 +607,7 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
 function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null,villagePlayLease=null,temporal=null){
   const rawStorage=developmentHost?.rawStorage??window.localStorage;
   const temporalSlot=temporal?.slot??null;
+  const temporalView=temporalSlot?.session.view();
   const temporalPorts=temporalSlot&&duplicativeLifePorts(rawStorage,globalThis.indexedDB,
     temporalSlot.world.seed,temporalSlot.session.player.id);
   // Combined production profile uses internal storage isolation, not a player opt-in.
@@ -620,7 +622,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(villagePlayLease?.authoredTerrain)authoredSnapshots.set(villagePlayLease.seed,villagePlayLease.authoredTerrain);
   const snapshotOptions={resolveAuthoredTerrain:seed=>authoredSnapshots.get(seed)};
   let ordinarySettling=false;
-  let temporalReset=false,temporalElapsed=0;
+  let temporalReset=false,temporalPendingDeath=null,temporalElapsed=0;
   function requireWorldTransfer(){
     if(developmentHost)throw Error('This Civilization fixture is bound to one world');
     if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
@@ -1070,6 +1072,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   if(temporalSlot)copyTemporalPose();
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
+  const temporalEchoSpecies={id:'duplicative-rpg:echo'};
+  function* visibleWorldActors(){
+    yield* mobSession.drawEntities();
+    yield* dungeonDiscovery?.mimicCofferDraw()??[];
+    if(!temporalSlot)return;
+    const {session}=temporalSlot;
+    for(const {id,pose} of session.echoes(session.player.dimension,player.x-32,player.z-32,player.x+32,player.z+32)){
+      yield {id,species:temporalEchoSpecies,position:[pose.x,pose.y,pose.z],yaw:pose.yaw,
+        velocity:[0,0,0],state:'active'};
+    }
+  }
   let dungeonEncounterRuntime=null;
   let needlewatchEncounter=null;
   let frontierLiveArena=null,frontierArenaOwner=null,frontierArenaOwnerWorld=null;
@@ -1173,10 +1186,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       playerAt:()=>[player.x,player.feet,player.z],
       playerGrounded:()=>player.onGround,
-      allowWrites:()=>!storageReadOnly&&(!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
+      allowWrites:()=>!storageReadOnly&&(!temporalSlot||!temporalSlot.paused)&&
+        (!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
       onPlayerDamage:event=>{
         if(event.down){
-          if(temporalSlot){void resetDuplicativeLife('combat');return;}
+          if(temporalSlot){temporalPendingDeath='combat';void resetDuplicativeLife();return;}
           respawnPrototype();
           void mobSession?.revive();
           message('CREATURE ENCOUNTER · returned safely to spawn');
@@ -1342,6 +1356,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     if(mobRenderer){mobRenderer.dispose();mobRenderer=null;}
     try{
       const scopedModels=new Map(dungeonModels);
+      if(temporalSlot)scopedModels.set(temporalEchoSpecies.id,ELDERWOOD_WORKERS[0].mesh);
       if(needlewatchEncounter)scopedModels.set('frontier-needlewatch-warden',buildNeedlewatchWardenModel());
       for(const [id,mesh] of frontierLiveArena?.models??[])scopedModels.set(id,mesh);
       for(const fauna of nativeFauna)scopedModels.set(fauna.species.id,fauna.mesh);
@@ -1787,10 +1802,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       overlay.hidden=false;
       document.getElementById('closeExploration').focus();
     },true);
-    overlay.addEventListener('click',event=>{
-      if(event.target!==overlay&&event.target.id!=='closeExploration')return;
+    const closeTemporalMap=event=>{
       event.stopImmediatePropagation();
+      event.preventDefault();
       overlay.hidden=true;canvas.focus({preventScroll:true});
+    };
+    overlay.addEventListener('click',event=>{
+      if(event.target.id==='closeExploration')closeTemporalMap(event);
+    },true);
+    overlay.addEventListener('pointerdown',event=>{
+      if(event.target===overlay)closeTemporalMap(event);
+    },true);
+    document.addEventListener('keydown',event=>{
+      if(!overlay.hidden&&event.key==='Escape')closeTemporalMap(event);
     },true);
   }
   let jumpQueued=false;
@@ -2088,7 +2112,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
       const residentAt=(x,y,z)=>{
         const section=runtimeSectionForY(y);
-        return section!==null&&(!temporalSlot||temporalSlot.session.view().hasColumn(x,z))&&
+        return section!==null&&(!temporalView||temporalView.hasColumn(x,z))&&
           chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
       };
       const projectHarvest=changes=>{
@@ -5692,12 +5716,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     jumpQueued=false;
     message('Returned to a safe surface near spawn (prototype void recovery)');
   }
-  async function resetDuplicativeLife(cause){
-    if(temporalReset||!temporalSlot||storageReadOnly)return;
+  async function resetDuplicativeLife(){
+    if(temporalReset||!temporalPendingDeath||!temporalSlot||temporalSlot.paused||storageReadOnly)return;
     temporalReset=true;
     try{
       cancelAllPointers();
-      await temporalSlot.endLife(cause);
+      await temporalSlot.endLife(temporalPendingDeath);
       location.reload();
     }catch(error){
       storageReadOnly=true;
@@ -5711,16 +5735,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
     let ordinaryMotion=false;
     if(temporalSlot){
-      if(!temporalReset&&!storageReadOnly){
+      if(!temporalReset&&!temporalPendingDeath&&!storageReadOnly){
         temporalElapsed=Math.min(.08,temporalElapsed+dt);
+        const lift=world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine?
+          point=>readFrontierLift(world,point):undefined;
         try{
           while(temporalElapsed>=.01){
-            if(!temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch}))break;
+            if(!temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch},{readWind:lift}))break;
             temporalElapsed-=.01;jumpQueued=false;
             copyTemporalPose();
           }
         }catch(error){storageReadOnly=true;message('Lifetime replay paused: '+String(error.message||error));}
-        if(player.feet<WORLD_MIN_Y-12)void resetDuplicativeLife('void');
+        if(player.feet<WORLD_MIN_Y-12){temporalPendingDeath='void';void resetDuplicativeLife();}
       }
     }else if(crossingBusy||ordinarySettling||dungeonDiscovery?.holdsGravity())jumpQueued=false;
     else if(nativeDimension){
@@ -5803,6 +5829,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function drawOriginal(now){
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+    if(temporalPendingDeath)void resetDuplicativeLife();
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     redwashCommerceView?.update(help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost);
     if(!temporalSlot)syncRelicRuntime();
@@ -6202,7 +6229,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // Real depth-tested 40-model instancing, inside the existing WebGL pass.
       if(mobRenderer&&mobSession&&!mobRuntimeError){
         try{
-        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:[...mobSession.drawEntities(),...(dungeonDiscovery?.mimicCofferDraw()??[])],{
+        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:visibleWorldActors(),{
           eye:veilreachCamera.eye,forward:veilreachCamera.forward,
           right:veilreachCamera.right,up:veilreachCamera.up,
           aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:program

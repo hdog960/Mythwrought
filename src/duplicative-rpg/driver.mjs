@@ -28,7 +28,7 @@ export function createMotionDriver(session, begin = {}) {
   sync(begin);
   return Object.freeze({
     sync,
-    step(input, {eventBudget = 1024} = {}) {
+    step(input, {eventBudget = 1024, readWind} = {}) {
       const player = session.player;
       if (player.id !== lifetime || player.dimension !== dimension ||
           player.pose.x !== actor.x || player.pose.z !== actor.z || player.pose.y !== actor.feet) sync();
@@ -37,7 +37,7 @@ export function createMotionDriver(session, begin = {}) {
       const before = player.pose;
       actor.yaw = input.yaw ?? actor.yaw;
       actor.pitch = input.pitch ?? actor.pitch;
-      stepPlayer(view, actor, input, PLAYER_STEP / TICKS_PER_SECOND);
+      stepPlayer(view, actor, input, PLAYER_STEP / TICKS_PER_SECOND, readWind);
       if (actor.x !== before.x || actor.feet !== before.y || actor.z !== before.z ||
           actor.yaw !== before.yaw || actor.pitch !== before.pitch)
         session.move(target, {x: actor.x, y: actor.feet, z: actor.z, yaw: actor.yaw, pitch: actor.pitch});
