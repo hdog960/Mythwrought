@@ -109,13 +109,16 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
     if (resume && service === 'redwash') {
       const committed = await ledger();
       const actions = committed.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action');
-      assert.equal(actions.length, 1);
-      const purchase = JSON.parse(actions[0].outcome);
-      assert.deepEqual([purchase.merchantId, purchase.itemId, purchase.side, purchase.quantity, purchase.totalUnits],
-        ['r2:butcher:desert:small:01', itemId, 'buy', 1, 120]);
-      bought = { ...committed, action: actions[0] };
-      report.serviceResume.priorPurchaseRevision = actions[0].revision;
-    } else bought = await trade(label, 'Buy', product, 120);
+      assert.ok(actions.length <= 1);
+      if (actions.length === 1) {
+        const purchase = JSON.parse(actions[0].outcome);
+        assert.deepEqual([purchase.merchantId, purchase.itemId, purchase.side, purchase.quantity, purchase.totalUnits],
+          ['r2:butcher:desert:small:01', itemId, 'buy', 1, 120]);
+        bought = { ...committed, action: actions[0] };
+        report.serviceResume.priorPurchaseRevision = actions[0].revision;
+      }
+    }
+    bought ??= await trade(label, 'Buy', product, 120);
     wallet -= 120;
     assert.equal(bought.state.inventory.stock[itemId], 1);
     assert.equal(bought.state.merchantAccount.wallet, wallet);

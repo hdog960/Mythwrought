@@ -4,7 +4,6 @@ import { WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR, WORLD_ASCENSION_GLEAMSTE
 import { BLOCK } from '../voxel.mjs';
 import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
-import { readReviewedSettlementReceipts } from './reviewed-settlement-startup.mjs';
 
 const stableId = 'r1:stable:snow:small:004';
 const stableVersion = '6911280dc0fbba4aa2e007b9cf1412467b99196a457899ef1ab1192a46c5fdec';
@@ -47,6 +46,8 @@ export async function openIcetrailAnimalShelter({ indexedDB, getWorld, isCurrent
       ? 'civ:surface-v1:38612:-4:2' : null;
   if (!site) return null;
   const current = () => getWorld() === world && isCurrent();
+  const { readReviewedSettlementReceipts } = await import('./reviewed-settlement-startup.mjs');
+  if (!current()) return null;
   const receipts = await readReviewedSettlementReceipts({ indexedDB, seed: world.seed, generator,
     site, verifyCurrent: current });
   if (!receipts || !current()) return null;

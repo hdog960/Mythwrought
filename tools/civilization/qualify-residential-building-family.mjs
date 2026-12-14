@@ -26,7 +26,7 @@ import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
-import { verifyMountedHearthAccess } from './village-plot-replay.mjs';
+import { verifyMountedHearthAccess } from './mounted-hearth-access.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const facingSteps = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };

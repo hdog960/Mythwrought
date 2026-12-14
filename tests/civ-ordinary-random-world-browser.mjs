@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 
@@ -9,6 +9,9 @@ assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const replayDraw = process.env.CIV_ORDINARY_REPLAY_RANDOM_DRAW;
 const expectedSeed = replayDraw === undefined ? null : Number(replayDraw);
 assert.ok(expectedSeed === null || /^-?(0|[1-9]\d*)$/.test(replayDraw) && expectedSeed === (expectedSeed | 0));
+const decisionPath = process.env.CIV_ORDINARY_CATALOG_DECISION;
+const decision = decisionPath ? JSON.parse(await readFile(decisionPath, 'utf8')) : null;
+if (decision) assert.equal(decision.entries.length, decision.newlyAdmitted);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
@@ -77,6 +80,40 @@ try {
   }
   Object.assign(report, { stage: expectedSeed === null ? 'stock random Survival world created offline' :
     'stock Survival world created offline after a controlled random draw', created });
+  if (decision) {
+    const expected = decision.entries.map(({ canonicalId, sourceVersion, classes, originalPlacement, turns }) => {
+      const orientation = originalPlacement?.turns ?? turns;
+      return { canonicalId, sourceVersion, classes, ...(orientation === undefined ? {} : { turns: [orientation] }) };
+    });
+    const catalog = await page.evaluate(async expected => {
+      const [{ openOrdinaryDesertProduction }, { inspectSettlementCatalogCapacity }] = await Promise.all([
+        import('/src/civilization/ordinary-desert-production.mjs'), import('/src/civilization/settlement-catalog-offer.mjs'),
+      ]);
+      const fetched = [];
+      const production = await openOrdinaryDesertProduction({ fetcher(url, options) {
+        fetched.push(new URL(url).pathname);
+        return fetch(url, options);
+      } });
+      const checked = [];
+      for (const { canonicalId, sourceVersion, classes, turns } of expected) {
+        const entry = production.catalog.get(canonicalId);
+        for (const settlement of classes) {
+          const blueprint = await production.catalog.loadBlueprint(canonicalId, { settlement, version: sourceVersion });
+          if (blueprint?.id !== canonicalId) throw Error('Original catalog payload is unavailable offline');
+        }
+        checked.push({ canonicalId, sourceVersion: entry.sourceVersion, classes: entry.settlements,
+          ...(turns && { turns: entry.placement.orientations }) });
+      }
+      const city = inspectSettlementCatalogCapacity({ ...production, biome: 'desert', classification: 'city' });
+      return { checked, city, fetched, offline: !navigator.onLine, qualifiedVersions: production.qualifiedVersions,
+        originalVersions: production.catalog.query({}).length };
+    }, expected);
+    assert.deepEqual(catalog.checked, expected);
+    assert.equal(catalog.qualifiedVersions, decision.priorProductionVersions + decision.newlyAdmitted);
+    assert.ok(catalog.offline && catalog.originalVersions === 3030);
+    assert.deepEqual(report.errors, []);
+    report.catalogVerification = catalog;
+  }
 } catch (error) {
   report.failure = error.message;
   throw error;

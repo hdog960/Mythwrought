@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
-import { Pack3UncertifiedRotation } from '../../src/builder-assets/pack3.mjs';
+import { Pack3UncertifiedRotation, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
 import { validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
@@ -22,12 +22,16 @@ import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
-import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
-const [builder, output, seedText, generator, regionText, ...ids] = process.argv.slice(2);
+const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
+const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
+const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
+const ids = selection.filter(value => value !== directoryOption);
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
-  region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length,
+  region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
+  (!directoryOption || geometryDirectory && selection.length === ids.length + 1),
 'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original medium or large City building designs.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
@@ -52,7 +56,7 @@ const before = snapshot();
 const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
-let terrain, production;
+let terrain, production, archiveReads = 0;
 const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
@@ -61,8 +65,8 @@ for (const canonicalId of ids) {
   if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
   const { sourceVersion } = entry;
-  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
-  assert.equal(authenticatePinnedBlueprint(blueprint, source), sourceVersion);
+  const { blueprint, archiveRead } = await readPinnedBlueprint(inherited, source, geometryDirectory);
+  archiveReads += Number(archiveRead);
   let institution, contract, home;
   try {
     if (role === 'housing') {
@@ -96,6 +100,32 @@ for (const canonicalId of ids) {
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
+  const promising = [], seenPlots = new Set(), refusals = {};
+  const hearth = home && production.buildHearthsDoorSuccessor(blueprint);
+  const roof = home || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
+    blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
+      .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ?? [];
+  const forms = new Map(roof.map(({ asset, orientation = 'north' }) => [asset + ':' + orientation, { asset, orientation }]));
+  const originalTurns = contract.orientations;
+  const orientations = originalTurns.filter(turn => {
+    try {
+      for (const { asset, orientation } of forms.values()) {
+        const { yaw } = resolvePack3BuilderAsset(asset, orientation);
+        resolvePack3BuilderAsset(asset, (yaw + turn) % 4);
+      }
+      return true;
+    } catch (error) {
+      if (error instanceof Pack3UncertifiedRotation) return false;
+      throw error;
+    }
+  });
+  const refusedTurns = originalTurns.filter(turn => !orientations.includes(turn));
+  if (!orientations.length) {
+    results.push({ canonicalId, sourceVersion, role, state: 'intrinsic-orientation-refusal', refusedTurns, attempts: 0 });
+    console.log(JSON.stringify(results.at(-1)));
+    continue;
+  }
+  if (refusedTurns.length) contract = createPlacementContract({ ...contract, orientations });
   if (!terrain) {
     const scan = scanVillageBearingTerrain(world, site, bearing, () => true);
     let step = scan.next();
@@ -103,11 +133,6 @@ for (const canonicalId of ids) {
     terrain = step.value;
   }
   const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
-  const promising = [], seenPlots = new Set(), refusals = {};
-  const hearth = home && production.buildHearthsDoorSuccessor(blueprint);
-  const roof = home || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
-    blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
-      .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ?? [];
   const roofHeights = [...new Set(roof.map(({ at }) => at[1]))], roofAlignments = new Map();
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
@@ -187,10 +212,11 @@ for (const canonicalId of ids) {
     }
   }
   const result = { canonicalId, sourceVersion, role, state: accepted ? 'native-placement' : 'exception', centers: centers.length,
-    attempts, indexedRefusals, refusals, mountedRefusals, accepted };
+    attempts, indexedRefusals, refusals, mountedRefusals, ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);
   console.log(JSON.stringify(result));
 }
 assert.equal(snapshot(), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: ids.length,
-  results, saveUnchanged: true, productionQualified: false, milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
+  archiveReads, transferReads: ids.length - archiveReads, results, saveUnchanged: true, productionQualified: false,
+  milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });

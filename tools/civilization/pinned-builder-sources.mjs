@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { link, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -18,6 +18,38 @@ export function authenticatePinnedBlueprint(blueprint, { canonicalId, version, s
     assert.equal(payloadSha256, version, 'Original blueprint bytes differ from the catalog version');
   }
   return payloadSha256;
+}
+
+/** Reuse an exact full-blueprint payload across independent qualification stages. */
+export async function readPinnedBlueprint(inherited, original, geometryDirectory) {
+  const { canonicalId, version, versionBasis } = original;
+  const filename = geometryDirectory && versionBasis !== 'compiled-cells-and-source' ? resolve(geometryDirectory, version + '.json') : null;
+  const cached = filename && await readFile(filename).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  if (cached) {
+    assert.equal(createHash('sha256').update(cached).digest('hex'), version, 'Transferred Builder payload hash differs');
+    const blueprint = JSON.parse(cached);
+    authenticatePinnedBlueprint(blueprint, original);
+    return { blueprint, archiveRead: false };
+  }
+  const blueprint = await inherited.inspectBlueprint(canonicalId, version);
+  authenticatePinnedBlueprint(blueprint, original);
+  if (filename) {
+    const bytes = Buffer.from(JSON.stringify(blueprint));
+    await mkdir(geometryDirectory, { recursive: true });
+    const temporary = await mkdtemp(resolve(geometryDirectory, '.incoming-'));
+    try {
+      const staged = resolve(temporary, 'original.json');
+      await writeFile(staged, bytes, { flag: 'wx' });
+      await link(staged, filename).catch(async error => {
+        if (error.code !== 'EEXIST') throw error;
+        assert.deepEqual(await readFile(filename), bytes);
+      });
+    } finally { await rm(temporary, { recursive: true, force: true }); }
+  }
+  return { blueprint, archiveRead: true };
 }
 
 export async function openPinnedBuilderSources(builder) {

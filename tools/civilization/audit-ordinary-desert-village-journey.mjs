@@ -8,16 +8,20 @@ import { createCandidateScene } from '../../src/nonblock/candidate-scene.mjs';
 import { stepPlayer, waterImmersion } from '../../src/physics.mjs';
 import { BLOCK, collides, terrainHeight } from '../../src/voxel.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
-import { inspectDesertVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
+import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
+import { cinnabarProduceWorkday } from '../../src/civilization/original-cinnabar-produce.mjs';
+import { desertLumberyardWorkday } from '../../src/civilization/original-desert-lumberyard.mjs';
 import { redwashCounterAt } from '../../src/civilization/redwash-counter.mjs';
 import { VILLAGE_ROAD_PAVING_ID, pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [output, stagesPath, nativePath, approachPath] = process.argv.slice(2);
-assert.ok(output && stagesPath && nativePath && approachPath, 'Pass OUTPUT STAGES NATIVE_DRAFT SPAWN_APPROACH.');
+const [output, stagesPath, nativePath, approachPath, guestReferencePath, ...extra] = process.argv.slice(2);
+assert.ok(output && stagesPath && nativePath && approachPath && !extra.length,
+  'Pass OUTPUT STAGES NATIVE_DRAFT SPAWN_APPROACH and an original guest room course for a Town.');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = async filename => {
   const bytes = await readFile(filename);
@@ -31,7 +35,9 @@ assert.equal(digest(JSON.stringify(overland.route)), overland.routeSha256);
 assert.ok(overland.forward.ok && overland.reverse.ok && overland.terrainAndPack2Exact);
 const { stage } = openVillagePlacementStage(paving, scope), { seed, generator } = scope;
 const draft = rows.find(row => row.site.id === scope.site && row.state === 'native-draft');
-assert.ok(draft?.verifiedServices?.ok && draft.site.biome === 'desert' && draft.site.classification === 'village');
+assert.ok(draft?.verifiedServices?.ok && draft.site.biome === 'desert');
+const town = draft.site.classification === 'town';
+assert.ok(town ? guestReferencePath : draft.site.classification === 'village' && !guestReferencePath);
 assert.deepEqual([digest(placement), digest(paving)], [draft.placementSha256, draft.pavingSha256]);
 const storage = storageForVillageImage(seed, stage.staged);
 const initialStorage = Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]);
@@ -52,7 +58,8 @@ const counter = redwashCounterAt(redwash);
 const workplaces = inspectDesertVillageWorkplaces(world, stage.plots);
 const barn = workplaces.find(row => row.contract.occupation === 'barn-worker');
 const bath = workplaces.find(row => row.contract.occupation === 'bath-attendant');
-assert.ok(barn && bath, 'Original barn and bathhouse workplace owners required');
+const inn = workplaces.find(row => row.contract.occupation === 'innkeeper');
+assert.ok(town ? inn : barn && (bath || inn), 'Missing original settlement workplace');
 let start, goal;
 const scenes=new Map();
 const occupied=(x,y,z)=>Boolean(world.getPack2State(x,y,z));
@@ -185,7 +192,7 @@ function verifiedLane(approach, entrance) {
   const path = [...before, entrance.at, [x + dx, y, z + dz], inner];
   const start = before[0];
   const refusals = [];
-  for (const offset of [.6, .4, .375, .625, .25, .75, .1875, .8125]) {
+  for (const offset of [.6, .4, .375, .625, .25, .75, .1875, .8125, .5]) {
     const route = [precise(start), ...path.map(point => {
       const pose = precise(point);
       pose[axis] += offset - .5;
@@ -212,39 +219,100 @@ for (const point of roads.slice(0, 8)) {
 }
 assert.ok(street, 'The generated approach must lead to a physical village road');
 console.log(JSON.stringify({ site: scope.site, leg: 'street', positions: street.route.length }));
-const approach = draft.travel.approaches.find(row => row.canonicalId === redwash.canonicalId);
-const plot = draft.plots.find(row => row.canonicalId === redwash.canonicalId);
 const outward = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
-const entrance = plot.entrances.find(({ at: [x, , z], facing }) => {
-  const [dx, dz] = outward[facing];
-  return approach.positions[0][0] === x + dx && approach.positions[0][2] === z + dz;
-});
-assert.ok(entrance, 'The paved approach must match an original Redwash entrance');
-const lane = verifiedLane(approach.positions, entrance);
-assert.ok(lane.route, JSON.stringify(lane));
-const legs = [['exterior', street.to, lane.from], ['inside', lane.to, counter],
-  ['barn', lane.from, barn.publicCell], ['bath', barn.publicCell, bath.publicCell]];
-const { exterior, inside, barn: barnWalk, bath: bathWalk } = Object.fromEntries(legs.map(([name, from, to]) => {
+function publicLane(canonicalId) {
+  const { positions } = draft.travel.approaches.find(row => row.canonicalId === canonicalId);
+  const { entrances } = draft.plots.find(row => row.canonicalId === canonicalId);
+  if (town) {
+    const placed = draft.roads?.find(attempt => attempt.complete)?.plots.find(row => row.canonicalId === canonicalId);
+    for (const [index, entrance] of entrances.entries()) {
+      const approach = placed?.approaches[index] ?? (index === 0 ? positions : null);
+      if (!approach?.length) continue;
+      const lane = verifiedLane(approach, entrance);
+      if (lane.route) return lane;
+    }
+    throw Error('Original Town entrance is unusable for ' + canonicalId);
+  }
+  const entrance = entrances.find(({ at: [x, , z], facing }) => {
+    const [dx, dz] = outward[facing];
+    return [1, 2].some(distance => positions[0][0] === x + dx * distance && positions[0][2] === z + dz * distance);
+  });
+  assert.ok(entrance, 'The paved approach must match an original entrance for ' + canonicalId);
+  const lane = verifiedLane(positions, entrance);
+  assert.ok(lane.route, JSON.stringify(lane));
+  return lane;
+}
+function verifyLeg(name, from, to) {
   const leg = connect(from, to);
   assert.ok(leg.route, JSON.stringify({ name, ...leg }));
   console.log(JSON.stringify({ site: scope.site, leg: name, positions: leg.route.length }));
-  return [name, leg];
-}));
-const doorway = {
-  route: [...lane.route, ...inside.route.slice(1)].map(([x, feet, z]) => [x + .5, feet, z + .5]),
-};
-const doorwayPoints = mapped(doorway.route.map(([x, feet, z]) => [x - .5, feet, z - .5]));
-selectScene(...doorway.route[0]);
-doorway.forward = traverseRetainedDescent(world, doorwayPoints, controller);
-selectScene(...doorway.route.at(-1));
-doorway.reverse = traverseRetainedDescent(world, doorwayPoints.toReversed(), controller);
-assert.ok(doorway.forward.ok && doorway.reverse.ok);
+  return leg;
+}
+function verifyCourse(cells) {
+  const points = mapped(cells);
+  const select = ([x, feet, z]) => selectScene(x + .5, feet, z + .5);
+  select(cells[0]);
+  const forward = traverseRetainedDescent(world, points, controller);
+  select(cells.at(-1));
+  const reverse = traverseRetainedDescent(world, points.toReversed(), controller);
+  assert.ok(forward.ok && reverse.ok);
+  return { forward, reverse };
+}
+function verifyDoorway(lane, inside) {
+  const cells = [...lane.route, ...inside.route.slice(1)];
+  return { route: cells.map(([x, feet, z]) => [x + .5, feet, z + .5]), ...verifyCourse(cells) };
+}
+const evidence = leg => ({ scope, ...leg, routeSha256: digest(JSON.stringify(leg.route)), terrainAndPack2Exact: true,
+  stages: { placement: draft.placementSha256, paving: draft.pavingSha256 } });
+let report;
+if (town) {
+  const vendors = inspectVillageWorkplaces(world, stage.plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
+  assert.equal(vendors.length, 2);
+  const visits = [{ service: 'map-discovery', ...street }];
+  const services = [['redwash', redwash.canonicalId, counter],
+    ...vendors.map(({ contract, publicCell }) => [contract.key, contract.canonicalId, publicCell]),
+    [inn.contract.key, inn.contract.canonicalId, inn.publicCell]];
+  for (const [service, canonicalId, point] of services) {
+    const direct = service === 'desert-lumberyard' ? connect(street.to, point) : null;
+    if (direct?.route) visits.push({ service, ...direct });
+    else {
+      const lane = publicLane(canonicalId);
+      visits.push({ service, lane, road: verifyLeg(service + ' approach', street.to, lane.from),
+        inside: verifyLeg(service + ' interior', lane.to, point) });
+    }
+  }
+  const original = await read(guestReferencePath);
+  const plot = stage.plots.find(row => row.canonicalId === inn.contract.canonicalId);
+  assert.deepEqual([original.canonicalId, original.sourceVersion, plot.turns], [plot.canonicalId, plot.sourceVersion, 0]);
+  assert.equal(original.unchanged, true);
+  const { rooms: guestRooms } = inspectVillageGuestRooms(world, plot);
+  const room = guestRooms.find(row => row.id === 'west-sleeping');
+  const prior = original.rooms.find(row => row.room === room.id);
+  assert.ok(prior.forward.ok && prior.reverse.ok);
+  const move = point => point.map((coordinate, axis) => coordinate - original.arrival[axis] + inn.publicCell[axis]);
+  assert.deepEqual([move(prior.bed), prior.variant, prior.rotation], [room.bed, room.variant, room.rotation]);
+  const route = prior.path.map(point => {
+    const [x, feet, z] = move(point);
+    return [x - .5, feet, z - .5];
+  });
+  assert.deepEqual(route[0], inn.publicCell);
+  assert.deepEqual(route.at(-1), [room.stance[0] - .5, room.stance[1], room.stance[2] - .5]);
+  const guest = { room, inside: { route, ...verifyCourse(route), routeSha256: digest(JSON.stringify(route)) } };
+  report = { scope, originalStart, visits, guestRooms, guest, terrainAndPack2Exact: true,
+    stages: { placement: draft.placementSha256, paving: draft.pavingSha256 } };
+} else {
+  const lane = publicLane(redwash.canonicalId);
+  const exterior = verifyLeg('exterior', street.to, lane.from), inside = verifyLeg('inside', lane.to, counter);
+  const barnWalk = verifyLeg('barn', lane.from, barn.publicCell);
+  report = { street: evidence(street), exterior: evidence(exterior), doorway: evidence(verifyDoorway(lane, inside)), barn: evidence(barnWalk) };
+  if (bath) report.bath = evidence(verifyLeg('bath', barn.publicCell, bath.publicCell));
+  else {
+    const innLane = publicLane(inn.contract.canonicalId);
+    report.lodging = evidence(verifyLeg('inn', barn.publicCell, innLane.from));
+    report.lodgingDoor = evidence(verifyDoorway(innLane, verifyLeg('reception', innLane.to, inn.publicCell)));
+  }
+}
 assert.equal(JSON.stringify(live.save()), initial);
 assert.equal(JSON.stringify(world.pack2Snapshot()), initialPack2);
 assert.deepEqual(Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]), initialStorage);
-const evidence = leg => ({ scope, ...leg, routeSha256: digest(JSON.stringify(leg.route)), terrainAndPack2Exact: true,
-  stages: { placement: draft.placementSha256, paving: draft.pavingSha256 } });
-const routes = { street: evidence(street), exterior: evidence(exterior), doorway: evidence(doorway),
-  barn: evidence(barnWalk), bath: evidence(bathWalk) };
-await writeFile(output, JSON.stringify(routes, null, 2) + '\n', { flag: 'wx' });
-console.log(JSON.stringify({ scope, positions: Object.fromEntries(Object.entries(routes).map(([name, leg]) => [name, leg.route.length])) }));
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
