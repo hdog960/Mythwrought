@@ -28,6 +28,7 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../../src
 import { inspectOrdinarySaffrongateSchool } from '../../src/civilization/saffrongate-teacher.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { desertTempleServices, inspectPlacedSettlementTemple } from '../../src/civilization/settlement-temple.mjs';
+import { findWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
@@ -253,7 +254,15 @@ const outward = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 function publicLane(canonicalId) {
   const { positions } = draft.travel.approaches.find(row => row.canonicalId === canonicalId);
   const { entrances } = draft.plots.find(row => row.canonicalId === canonicalId);
-  if (town || city) {
+  if (city) {
+    const placed = draft.roads?.find(attempt => attempt.complete)?.plots.find(row => row.canonicalId === canonicalId);
+    const course = findWalkableSettlementEntrance(world, { plan: { entrances }, approaches: placed?.approaches ?? [positions] });
+    assert.ok(course, 'Original City entrance is unusable for ' + canonicalId);
+    const route = course.map(({ x, feet, z }) => [x, feet, z]);
+    const from = positions.at(-1), to = route.at(-1);
+    return { from, to, route, ...verifyCourse(route), routeSha256: digest(JSON.stringify(route)) };
+  }
+  if (town) {
     const placed = draft.roads?.find(attempt => attempt.complete)?.plots.find(row => row.canonicalId === canonicalId);
     for (const [index, entrance] of entrances.entries()) {
       const approach = placed?.approaches[index] ?? (index === 0 ? positions : null);
