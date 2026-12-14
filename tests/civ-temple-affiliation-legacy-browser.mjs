@@ -14,7 +14,8 @@ const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path === '/') return res.end('<!doctype html><title>Private affiliation legacy save check</title>');
     const source = resolve(root, '.' + path);
-    if (!source.startsWith(root + sep + 'src' + sep) || !path.endsWith('.mjs')) return res.writeHead(404).end();
+    const inSource = ['src', 'mob-preview'].some(directory => source.startsWith(resolve(root, directory) + sep));
+    if (!inSource || !path.endsWith('.mjs')) return res.writeHead(404).end();
     res.setHeader('Content-Type', 'text/javascript');
     res.end(path === prefix + 'private-temple-discovery-v93.mjs' ? old : await readFile(source));
   } catch { res.writeHead(404).end(); }

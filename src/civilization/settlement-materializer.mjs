@@ -59,8 +59,8 @@ function originalWallPlot(blueprint, plan) {
   return { overlay: { staticPlacements, doors }, at, writePack5: false };
 }
 
-// Untyped R3 module cells only have the pinned Builder's default orientation.
-// The receiving catalog still controls the source version and settlement admission.
+// R3 module cells use the Builder's default orientation and the existing material owners.
+// The receiving catalog controls the source version and settlement admission.
 function originalModulePlot(blueprint, plan) {
   const { x, y, z, width, height, depth } = blueprint.envelope;
   if (blueprint.id !== plan.canonicalId || x !== 0 || y !== 0 || z !== 0 || plan.turns !== 0 ||
@@ -73,11 +73,14 @@ function originalModulePlot(blueprint, plan) {
       throw Error('Original module entrance differs from its plan');
   }
   const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
+    const cell = [x, y, z];
+    const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
+      feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
+    const registeredMaterial = /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
     if (extra.length || ![x, y, z].every(Number.isSafeInteger) ||
-        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth ||
-        !/^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[12]:\d{3})$/.test(asset))
+        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil))
       throw Error('Original module cell needs a verified material and orientation: ' + asset);
-    return { at: [x, y, z], asset };
+    return { at: cell, asset, ...(anvil && { variant: 'blackiron-horn' }) };
   }));
   return { overlay: { staticPlacements, doors: [] }, at };
 }

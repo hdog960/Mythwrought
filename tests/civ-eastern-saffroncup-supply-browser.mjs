@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { writeFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { gunzipSync } from 'node:zlib';
 import { originalCinnabarMarketCourse } from '../src/civilization/cinnabar-citizen.mjs';
 import { cinnabarProduceWorkday } from '../src/civilization/original-cinnabar-produce.mjs';
 import { combinedVillagePlacementScope } from '../src/civilization/service-placement.mjs';
@@ -9,16 +11,17 @@ import { readRedwashWorkday } from '../src/civilization/redwash-citizen.mjs';
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
-import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
 const east=process.argv.includes('--east');
 const supplyOnly=process.argv.includes('--supply-only');
 const verifySupply=supplyOnly||process.argv.includes('--supply');
 const twoMerchants=process.argv.includes('--two-merchants');
 const produce=process.argv.includes('--produce');
+const temple=process.argv.includes('--temple');
 const skipQuest=supplyOnly||twoMerchants||produce;
 assert.equal(east,true);
-assert.ok([twoMerchants,verifySupply,produce].filter(Boolean).length<=1);
+assert.ok([twoMerchants,verifySupply,produce,temple].filter(Boolean).length<=1);
 const {tavernWorkday}=await import('../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs');
 const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
   await import('../assets/civilization/negative1247-v55-western-desert-town/review.mjs');
@@ -96,9 +99,74 @@ async function walkMarket(){
   }
 }
 
-page.on('pageerror',error=>report.errors.push(error.message));
-page.on('dialog',dialog=>dialog.accept());
-try{
+async function verifyTemple(origin, town){
+  const plot=review.selection.find(row=>row.canonicalId==='r2:temple:desert:medium:04');
+  const bytes=gunzipSync(await readFile(new URL('../assets/civilization/negative1247-v55-eastern-desert-town/'+
+    plot.sourceVersion+'.json.gz',import.meta.url)));
+  const blueprint=JSON.parse(bytes);
+  assert.equal(createHash('sha256').update(JSON.stringify(blueprint)).digest('hex'),plot.sourceVersion);
+  assert.equal(blueprint.id,plot.canonicalId);
+  const at=tradePlacementTransform(blueprint,plot);
+  const target=name=>{
+    const {x,y,z}=blueprint.routeTargets.find(row=>row.name===name);
+    return [x,y,z];
+  };
+  const start=target('Offset north entrance'), altar=target('Southeast altar chapel');
+  const cells=new Set(blueprint.voxels.map(({x,y,z})=>[x,y,z].join(',')));
+  const canStand=([x,y,z])=>cells.has([x,y-1,z].join(','))&&!cells.has([x,y,z].join(','))&&!cells.has([x,y+1,z].join(','));
+  const queue=[[start]], seen=new Set([start.join(',')]);
+  let route;
+  for(const path of queue){
+    const [x,y,z]=path.at(-1);
+    if(x===altar[0]&&z===altar[2]){route=path;break;}
+    for(const [dx,dz] of [[0,1],[1,0],[-1,0],[0,-1]]){
+      const next=[x+dx,y,z+dz], key=next.join(',');
+      if(!seen.has(key)&&canStand(next)){seen.add(key);queue.push([...path,next]);}
+    }
+  }
+  assert.ok(route?.length>2,'Original authored altar must be connected to its interior entrance');
+  const course=overlandStops(route.map(point=>at(point)),[]);
+  const read=()=>readGameplayBytes('world:'+review.scope.seed,review.scope.generator,'divinity-v1');
+  const inscription=page.getByRole('button',{name:'Read inscription',exact:true});
+  const covenant='The Veiled Order';
+  const landmark='saffronvault-hall-of-quiet';
+  report.stage='walk the original Saffronvault entrance to the altar';
+  await visit(at(start).map((value,axis)=>value+(axis===1?0:.5)));
+  assert.equal(await inscription.isVisible(),false);
+  assert.equal(await read(),undefined);
+  const walking=await walkStockStopBatch(page,course);
+  assert.deepEqual(walking.completed.map(step=>step.point),course,JSON.stringify(walking.blocked));
+  await inscription.tap();
+  await page.getByRole('button',{name:'Join '+covenant,exact:true}).tap();
+  await page.getByRole('button',{name:'Leave '+covenant,exact:true}).waitFor();
+  const exact=await read(), saved=JSON.parse(exact), state=JSON.parse(saved.state);
+  const discovery=saved.receipts[0], witness=JSON.parse(discovery.request.evidence);
+  assert.equal(discovery.claim,'civ:saffronvault-inscription');
+  assert.deepEqual([witness.canonicalId,witness.sourceVersion,witness.placementDigest,witness.point],
+    [plot.canonicalId,plot.sourceVersion,review.placementSha256,at(altar)]);
+  assert.deepEqual(state.saffronvault,{known:true,revision:1});
+  assert.equal(state.divinity.core.active,'divinity:covenant:veiled-order');
+  await page.locator('#miniMapButton').tap();
+  assert.equal(await page.locator('#navLandmarkList option[value="'+landmark+'"]').textContent(),blueprint.title);
+  report.stage='recover the original Saffronvault covenant and discovery offline';
+  assert.ok((await page.goto(origin+'?alpha-preview&civ-qualification='+qualification,{waitUntil:'domcontentloaded'})).fromServiceWorker());
+  await active();
+  assert.deepEqual(await settled(),town);
+  assert.equal(await read(),exact);
+  await visit(at(altar).map((value,axis)=>value+(axis===1?0:.5)));
+  await inscription.tap();
+  await page.getByRole('button',{name:'Leave '+covenant,exact:true}).waitFor();
+  assert.equal(await read(),exact);
+  assert.equal(await page.evaluate(()=>navigator.onLine),false);
+  report.temple={plot,landmark,footsteps:walking.completed,witness,discovery,revision:saved.revision,
+    covenant:state.divinity.core.active,exactColdRecovery:true,duplicateDiscoveryRetainsExactBytes:true};
+  report.placementSha256=review.placementSha256;
+  report.pavedStageSha256=review.pavedStageSha256;
+  assert.deepEqual(report.errors,[]);
+  report.pass=true;
+}
+
+async function run(){
   await page.addInitScript(({selection,key,save})=>{
     if(localStorage.getItem(selection)!==null)return;
     localStorage.setItem(selection,'179');
@@ -129,6 +197,7 @@ try{
   assert.equal(await settled(otherScope),null);
   console.log('The stock owner commissioned '+review.selection.length+' original Desert buildings offline');
 
+  if(temple)return verifyTemple(origin,town);
   if(!skipQuest){
     report.stage='accept the original Cinnabar quest and walk to the market';
     await visit(route[1]);
@@ -425,6 +494,12 @@ try{
   console.log(twoMerchants?'Recovered both original Eastern merchant accounts and the shared purse offline':
     supplyOnly?'Recovered the Eastern town, trades and replenishment offline':
     'Walked the original Desert Cinnabar route and recovered the completed Adventure quest offline');
+}
+
+page.on('pageerror',error=>report.errors.push(error.message));
+page.on('dialog',dialog=>dialog.accept());
+try{
+  await run();
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,

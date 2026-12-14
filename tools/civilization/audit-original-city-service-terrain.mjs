@@ -3,6 +3,10 @@ import { createHash } from 'node:crypto';
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
+import { Pack3UncertifiedRotation } from '../../src/builder-assets/pack3.mjs';
+import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
+import { validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenIndexedFoundation } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
@@ -11,7 +15,8 @@ import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../sr
 import { hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
 import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
-import { collides } from '../../src/voxel.mjs';
+import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
+import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { originalModulePlacement } from './original-module-placement.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -42,10 +47,7 @@ mountSettlementConstruction(world, storage, { allowCompactPack1: true });
 const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...values]]);
 const before = snapshot();
 const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
-const scan = scanVillageBearingTerrain(world, site, bearing, () => true);
-let step = scan.next();
-while (!step.done) step = scan.next();
-const terrain = step.value;
+let terrain;
 const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
@@ -62,6 +64,14 @@ for (const canonicalId of ids) {
       institution = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
       contract = institution.contract;
     } else if (canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
+      const manualCells = blueprint.modules.reduce((count, { cells }) =>
+        count + cells.filter(([, , , asset]) => asset.startsWith('pack1:') || asset.startsWith('pack4:')).length, 0);
+      if (manualCells > MANUAL14_MAX_CELLS) {
+        results.push({ canonicalId, sourceVersion, role, state: 'intrinsic-construction-limit',
+          owner: 'manual14', cells: manualCells, limit: MANUAL14_MAX_CELLS, attempts: 0 });
+        console.log(JSON.stringify(results.at(-1)));
+        continue;
+      }
       contract = createPlacementContract(originalModulePlacement(blueprint, sourceVersion, site.biome));
     } else if (Array.isArray(blueprint.voxels)) {
       contract = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
@@ -71,8 +81,17 @@ for (const canonicalId of ids) {
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
+  if (!terrain) {
+    const scan = scanVillageBearingTerrain(world, site, bearing, () => true);
+    let step = scan.next();
+    while (!step.done) step = scan.next();
+    terrain = step.value;
+  }
   const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
   const promising = [], seenPlots = new Set(), refusals = {};
+  const roof = blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
+    .map(([x, y, z, asset]) => ({ at: [x, y, z], asset }))) ?? [];
+  const roofHeights = [...new Set(roof.map(({ at }) => at[1]))], roofAlignments = new Map();
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, 'city', {
@@ -82,11 +101,30 @@ for (const canonicalId of ids) {
         const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
         if (seenPlots.has(key)) return 'already-tested-pose';
         seenPlots.add(key);
+        if (roof.length) {
+          const { plan } = candidate, [x, y, z] = plan.origin;
+          const alignment = [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
+            ...roofHeights.map(height => runtimeSectionForY(y + height))].join(',');
+          if (!roofAlignments.has(alignment)) {
+            const { width, depth } = blueprint.envelope;
+            const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
+            let refusal = null;
+            try { validateHearthRoofBudget({ staticPlacements: roof }, plan, at); }
+            catch (error) {
+              if (error instanceof Pack3ChunkBudgetExceeded) refusal = 'pack3-section-budget';
+              else if (error instanceof Pack3UncertifiedRotation) refusal = 'pack3-uncertified-rotation';
+              else throw error;
+            }
+            roofAlignments.set(alignment, refusal);
+          }
+          const refusal = roofAlignments.get(alignment);
+          if (refusal) return refusal;
+        }
         promising.push(candidate);
         return promising.length === 4;
       },
     });
-    step = search.next();
+    let step = search.next();
     while (!step.done) step = search.next();
     attempts += step.value.attempts;
     indexedRefusals += step.value.indexedRefusals ?? 0;

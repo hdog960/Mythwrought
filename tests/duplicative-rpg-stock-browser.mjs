@@ -17,7 +17,8 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
   DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
   DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile,
-  DUPLICATIVE_STOCK_WEDGE_GROUND: wedgeGroundFile, DUPLICATIVE_STOCK_WEDGE_UPPER: wedgeUpperFile } = process.env;
+  DUPLICATIVE_STOCK_WEDGE_GROUND: wedgeGroundFile, DUPLICATIVE_STOCK_WEDGE_UPPER: wedgeUpperFile,
+  DUPLICATIVE_STOCK_WEDGE_RESUME: wedgeResumeFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -45,6 +46,7 @@ assert.ok(!chapterResumeFile || replayFile);
 assert.equal(Boolean(crewReplayFile && !chapterResumeFile), Boolean(crewGroundFile));
 assert.equal(Boolean(wedgeGroundFile), Boolean(wedgeUpperFile));
 assert.ok(!wedgeGroundFile || mode === 'duplicative-rpg' && !replayFile && !groundFile && !resumeFile && damageFixture === 'goblin');
+assert.ok(!wedgeResumeFile || wedgeGroundFile);
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
@@ -52,6 +54,7 @@ const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
 const chapterResume = chapterResumeFile && JSON.parse(await readFile(chapterResumeFile));
 const crewGround = crewGroundFile && JSON.parse(await readFile(crewGroundFile));
 const wedge = wedgeGroundFile && await Promise.all([wedgeGroundFile, wedgeUpperFile].map(async file => JSON.parse(await readFile(file))));
+const wedgeResume = wedgeResumeFile && JSON.parse(await readFile(wedgeResumeFile));
 const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '') +
   (wedge ? '&frontier-botany=windfold-chain' : '');
 if (resume) {
@@ -595,7 +598,7 @@ async function verifyBoundWedge() {
   const [ground, upper] = wedge;
   for (const course of wedge) assert.deepEqual([course.seed, course.generator], [seed, report.created.profile.generator]);
   assert.ok(ground.terrainAndPack2Exact && upper.unchanged);
-  report.wedgeWalk = [];
+  report.wedgeWalk = wedgeResume?.wedgeWalk ?? [];
   async function walk({ route, routeSha256, forward, reverse }) {
     assert.ok(forward.ok && reverse.ok);
     assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), routeSha256);
@@ -605,9 +608,10 @@ async function verifyBoundWedge() {
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   const twig = 'artifice:material:dry-twig', shard = 'artifice:material:flint-shard';
   const item = 'artifice:tool:bound-wedge', slot = 'frontier-tool';
-  report.wedgeHarvests = [];
+  report.wedgeHarvests = wedgeResume?.wedgeHarvests ?? [];
   async function gather(cell, height, item, count) {
     report.stage = 'harvest original Bound Wedge material at ' + cell.join(',');
+    await save();
     await aimStockVoxel(page, cell, height);
     await page.locator('#dig').tap();
     await wait(({ item, count }) => window.__mythwroughtTest.duplicativeStatus()?.inventory[item] === count, { item, count });
@@ -616,20 +620,38 @@ async function verifyBoundWedge() {
     report.wedgeHarvests.push(accepted);
     await save();
   }
-  report.stage = 'walk to the original fallen bough';
-  await walk(ground.legs[0]);
-  await gather([38, 9, 94], .32, twig, 1);
-  report.stage = 'walk to the original Gleamstep north vent';
-  await walk(ground.legs[1]);
-  const { x, z, lower, upper: height } = upper.vent;
-  await walkStockStop(page, [x, lower, z], -.22);
-  await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.22));
-  await page.keyboard.press('Space');
-  await wait(height => window.__mythwroughtTest.m5ObservedPose().feet >= height - .04, height);
-  await walkStockStop(page, [upper.exit[0] + .5, upper.exit[1], upper.exit[2] + .5], -.22);
-  for (const [index, leg] of upper.legs.entries()) {
-    await walk(leg);
-    await gather(leg.cell, leg.aim[1] - leg.cell[1], index < 3 ? shard : plantFiber, index < 3 ? index + 1 : index - 2);
+  if (wedgeResume) {
+    assert.equal(report.wedgeHarvests.length, 5);
+    assert.deepEqual(await readStockFrontierReceipts(page, seed, 1), report.wedgeHarvests);
+    const { pose } = report.resumedWedge;
+    const leg = upper.legs.at(-1);
+    const positionIndex = leg.route.findIndex(([x, feet, z]) => Math.abs(pose.feet - feet) < .05 &&
+      Math.hypot(pose.x - x - .5, pose.z - z - .5) < .15);
+    assert.ok(positionIndex >= 0, JSON.stringify(pose));
+    for (const point of overlandStops(leg.route.slice(positionIndex), []))
+      report.wedgeWalk.push({ point, reached: await walkStockStop(page, point, -.22) });
+    const [x, feet, z] = leg.route.at(-1);
+    report.wedgeAlternate = await walkStockStop(page, [x + .5, feet, z + 1.5], -.22);
+    report.wedgePlant = await page.evaluate(cell => window.__mythwroughtTest.block(...cell), leg.cell);
+    assert.equal(report.wedgePlant, GLEAMSTEP_RUSH_ID);
+    await gather(leg.cell, .32, plantFiber, 2);
+    await walkStockStop(page, [x + .5, feet, z + .5], -.22);
+  } else {
+    report.stage = 'walk to the original fallen bough';
+    await walk(ground.legs[0]);
+    await gather([38, 9, 94], .32, twig, 1);
+    report.stage = 'walk to the original Gleamstep north vent';
+    await walk(ground.legs[1]);
+    const { x, z, lower, upper: height } = upper.vent;
+    await walkStockStop(page, [x, lower, z], -.22);
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.22));
+    await page.keyboard.press('Space');
+    await wait(height => window.__mythwroughtTest.m5ObservedPose().feet >= height - .04, height);
+    await walkStockStop(page, [upper.exit[0] + .5, upper.exit[1], upper.exit[2] + .5], -.22);
+    for (const [index, leg] of upper.legs.entries()) {
+      await walk(leg);
+      await gather(leg.cell, leg.aim[1] - leg.cell[1], index < 3 ? shard : plantFiber, index < 3 ? index + 1 : index - 2);
+    }
   }
   report.stage = 'craft and equip Bound Wedge through the stock inventory';
   await page.locator('#menu').tap();
@@ -677,6 +699,17 @@ async function verifyBoundWedge() {
 try {
   if (chapterReplay) {
     await verifyFrontierChapterReplay();
+  } else if (wedgeResume) {
+    assert.equal(wedgeResume.seed, seed);
+    assert.deepEqual(wedgeResume.errors, []);
+    await context.setOffline(true);
+    assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+    report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    assert.equal(report.release, wedgeResume.release);
+    report.created = wedgeResume.created;
+    report.resumedWedge = await modeReady();
+    assert.deepEqual(report.resumedWedge.temporal.original, report.created.temporal.original);
+    assert.equal(report.resumedWedge.temporal.player.id, 1);
   } else if (resume && verifyWindcut) {
     await context.setOffline(true);
     assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());

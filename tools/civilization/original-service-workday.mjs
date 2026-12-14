@@ -5,6 +5,7 @@ import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../sr
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { findRoute } from '../../src/mobs/navigation.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { waterImmersion } from '../../src/physics.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
@@ -110,22 +111,28 @@ const originalBarnRoles = new Map([
   ['r1:farm-barn:enchanted-forest:small:001', { visitor: 'front-empty-cart-and-fiber', staff: 'west-shaded-drying-bay', activity: 'fiber drying' }],
   ['r1:farm-barn:enchanted-forest:medium:001', { visitor: 'wagon-inbound-and-loading', staff: 'west-drying-bay', activity: 'drying and sorting' }],
 ]);
+const originalBathRoles = new Map([
+  ['r1:bathhouse:enchanted-forest:small:001', { visitor: 'middle-open-moon-court', staff: 'dry-service-shelter' }],
+  ['r1:bathhouse:enchanted-forest:medium:001', { visitor: 'center-open-cloister', staff: 'rear-dry-towel-gallery' }],
+]);
 
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
-  const roles = barn ? { ...barn, occupation: 'barn-worker' } : blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
+  const baths = originalBathRoles.get(blueprint.id);
+  const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
+    blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
   if (!roles) return undefined;
   const visitorRoom = blueprint.rooms.find(room => room.id === roles.visitor);
   const staffRoom = blueprint.rooms.find(room => room.id === roles.staff);
   if (!visitorRoom || !staffRoom) {
-    assert.ok(!barn, 'Original barn service rooms are missing');
+    assert.ok(!barn && !baths, 'Original service rooms are missing');
     return undefined;
   }
   const appearance = 'aw:seed-trader';
   const species = ELDERWOOD_WORKERS.find(worker => worker.id === appearance).species;
   const worker = { ...species, movement: { ...species.movement, stepHeight: 0 } };
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
-    observe: () => ({ hazard: false }) });
+    observe: ([x, feet, z]) => ({ hazard: Boolean(baths && waterImmersion(world, { x, feet, z }) > 0) }) });
   const positions = housePositions(overlay, plan);
   const grounded = local => query.grounded(positions.playerAt(local.map((value, axis) => value + (axis === 1 ? 0 : .5))), worker.body);
   function inRoom(room) {
