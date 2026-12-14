@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { performance } from 'node:perf_hooks';
 import { writeFile } from 'node:fs/promises';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { deriveOriginalWallGateContract } from '../../src/civilization/original-wall-gate-assemblies.mjs';
@@ -12,11 +13,12 @@ import { BLOCK, VoxelWorld, collides } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode] = process.argv.slice(2);
-const grouped = mode === '--grouped-controls';
+const grouped = mode === '--grouped-controls' || mode === '--grouped-all';
 assert.ok(builder && output && (mode === undefined || mode === '--small-controls' || grouped),
-  'Pass the pinned Builder checkout and a new report path. Use --small-controls or --grouped-controls for one original wall per biome.');
+  'Pass a pinned Builder checkout and a new report path. Use --small-controls or --grouped-controls for one wall per biome, or --grouped-all for all original assemblies.');
+const started = performance.now();
 const { inherited, sources, git, builderHead, builderTree } = await openPinnedBuilderSources(builder);
-const small = mode === '--small-controls' || grouped;
+const small = mode === '--small-controls' || mode === '--grouped-controls';
 const originals = inherited.query({ category: 'city-wall' });
 const entries = small ? originals.filter(entry => entry.canonicalId.endsWith(':small:1')) : originals;
 assert.equal(entries.length, small ? 5 : 45);
@@ -45,10 +47,14 @@ for (const { canonicalId, sourceVersion } of entries) {
   console.error(canonicalId + ' authenticated in four native rotations');
 }
 const native = results.filter(row => row.state === 'native-gate-geometry');
+const operationChecks = native.flatMap(row => row.checks).flatMap(check => check.actuatorChecks ?? []);
+const measurements = { geometryReads: results.length, groupedTraversals: operationChecks.length,
+  elapsedMs: Math.round(performance.now() - started) };
 await writeFile(output, JSON.stringify({ builderHead, builderTree, originals: results.length,
-  matched: native.length, receivingAssemblies: native.length * 2, results }, null, 2) + '\n', { flag: 'wx' });
+  matched: native.length, receivingAssemblies: native.length * 2, measurements, results }, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ originals: results.length, matched: native.length,
-  receivingAssemblies: native.length * 2, authored: results.filter(row => row.state === 'existing-authored-assembly').length }));
+  receivingAssemblies: native.length * 2, authored: results.filter(row => row.state === 'existing-authored-assembly').length,
+  ...measurements }));
 
 function verifyRotatedPassage(blueprint, { assemblies, supports, surfaceFeet }, turns) {
   const origin = [0, 10, 0];
@@ -124,7 +130,14 @@ function verifyRotatedPassage(blueprint, { assemblies, supports, surfaceFeet }, 
       assert.deepEqual(owner.toggle(selected, { ...port, occupants: [] }), { ok: true, open: false });
       assert.deepEqual(rebuilt.at(-1), group.cells);
       assert.deepEqual(loadPack2LiveWorld(storage, coldBase()).world.pack2Snapshot(), moving.pack2Snapshot());
-      actuatorChecks.push({ panels: group.cells.length, occupantRefused: true, coldExact: true });
+      const closed = moving.pack2Snapshot();
+      assert.deepEqual(owner.toggle(group.cells.at(-1), { ...port, occupants: [] }), { ok: true, open: true });
+      assert.deepEqual(rebuilt.at(-1), group.cells);
+      assert.deepEqual(moving.pack2Snapshot(), before);
+      assert.deepEqual(loadPack2LiveWorld(storage, coldBase()).world.pack2Snapshot(), before);
+      assert.deepEqual(owner.toggle(selected, { ...port, occupants: [] }), { ok: true, open: false });
+      assert.deepEqual(moving.pack2Snapshot(), closed);
+      actuatorChecks.push({ panels: group.cells.length, occupantRefused: true, reopenedFromOtherPanel: true, coldExact: true });
     }
   } else {
     for (const assembly of assemblies) for (const local of assembly.cells) {
