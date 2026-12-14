@@ -133,4 +133,21 @@ export const originalRegionalInns = [
         variant: 'wanderer-quilt', rotation: 0 },
     ],
   },
+  {
+    key: 'ridgekettle', canonicalId: 'r1:inn:mountain:medium:003',
+    sourceVersion: '54bca8841dcc9e94366d121f372ade4dd7220fd48a9435a1907b78c5b00b59ad', turns: 0,
+    extents: { x: 41, z: 33 }, label: 'Ridgekettle Pass Inn', building: 'Ridgekettle Pass Inn',
+    displayName: 'Ridgekettle Innkeeper', occupation: 'innkeeper',
+    publicCell: [14, 1, 4], route: [[15, 1, 6], [14, 1, 6]], publicShift: 0,
+    fixture: { at: [14, 1, 5], asset: 'pack5:086', variant: 'ledger-service', orientation: 0 },
+    intents: lodgingIntents,
+    rooms: [
+      { id: 'east-guest', label: 'East guest room', bed: [35, 1, 17],
+        stance: [34.5, 1, 17.5], variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'west-guest', label: 'West guest room', bed: [14, 1, 27],
+        stance: [13.5, 1, 27.5], variant: 'wanderer-quilt', rotation: 0 },
+      { id: 'rear-guest', label: 'Rear guest room', bed: [23, 1, 27],
+        stance: [22.5, 1, 27.5], variant: 'wanderer-quilt', rotation: 0 },
+    ],
+  },
 ];

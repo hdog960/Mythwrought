@@ -23,12 +23,13 @@ import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
+import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { traceOriginalHearthRoutes } from './original-hearth-routes.mjs';
 import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './original-service-workday.mjs';
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { verifyMountedHearthAccess } from './mounted-hearth-access.mjs';
-import { readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { authenticatePinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const facingSteps = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
@@ -70,7 +71,10 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         }
         if (packed) {
           transferReads++;
-          assert.equal(sha(gunzipSync(packed)), sourceVersion);
+          const payload = gunzipSync(packed);
+          const expected = original.versionBasis === 'compiled-cells-and-source' ? previousResult.payloadSha256 : sourceVersion;
+          assert.equal(sha(payload), expected, 'Transferred original Hearth payload differs from its verified bytes');
+          authenticatePinnedBlueprint(JSON.parse(payload), original);
           await writeFile(resolve(geometryDirectory, filename), packed, { flag: 'wx' });
           results.push(previousResult);
           reusedNative++;
@@ -100,11 +104,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         assert.equal(existing.replay.snapshotSha256 ?? existing.replay.snapshotDigest, testedSite.snapshotSha256);
         result.originalWitness = { file: testedSite.evidence, digest: prior.digest, snapshot: testedSite.snapshotSha256 };
       }
-      const { blueprint, archiveRead } = await readPinnedBlueprint(inherited, original, transfers);
+      const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, original, transfers);
       geometryReads += Number(archiveRead);
       transferReads += Number(!archiveRead);
       const geometry = JSON.stringify(blueprint);
-      assert.equal(sha(geometry), sourceVersion);
+      // The frozen catalog authenticates compiled geometry through its producer
+      // blob and cell signature. Keep the full payload digest for transport.
+      if (original.versionBasis === 'compiled-cells-and-source') result.payloadSha256 = sha(geometry);
       assert.equal(blueprint.id, canonicalId);
 
       check = 'materials-and-entrance';

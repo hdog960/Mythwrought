@@ -1,0 +1,45 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 174,
+  "newlyAdmitted": 1,
+  "entries": [
+    {
+      "canonicalId": "r1:inn:mountain:medium:003",
+      "sourceVersion": "54bca8841dcc9e94366d121f372ade4dd7220fd48a9435a1907b78c5b00b59ad",
+      "turns": 0,
+      "classes": [
+        "village",
+        "town"
+      ],
+      "role": "staffed paid lodging",
+      "originalWitness": {
+        "file": "qualification/guesthouses-and-taprooms-native.json",
+        "digest": "5d1cded6e3f356fce497b613ddfffcebcac342c56223b39e7f973368d3842a53",
+        "snapshot": "4acd0d08247ac4d950a2d2acdb47f5a0ceab59e1b92c3cc0040469a19f12c020"
+      },
+      "guestRooms": 3,
+      "nativeSnapshot": "4e76beebb5183524edeb08e45592004bf9684ee5d8043ca3b76922862d4c0938",
+      "materials": [
+        "live:stone/",
+        "live:wood/",
+        "pack2:020/",
+        "pack2:022/",
+        "pack4:030/",
+        "pack4:058/",
+        "pack4:059/",
+        "pack5:082/wanderer-quilt",
+        "pack5:086/ledger-service"
+      ],
+      "representative": "r1:inn:mountain:medium:002",
+      "native": "sha256:d7f90610567586a019da0e2b6bc1fc33362be6e3cfb924cc0cb16406f1835874#r1:inn:mountain:medium:003",
+      "functional": "sha256:f50218144125027abce0672d563aeeeee7da8472da47c73755ec80da187d83dd#r1:inn:mountain:medium:002",
+      "source": {
+        "path": "src/building-pool/unified/guesthouses-and-taprooms.mjs",
+        "blob": "18bbd6bb8906dab61ea1641464084fb4f7ae5ff1"
+      },
+      "placementContractSha256": "6350e7e0d0ac100714f0316a33de9c27cc6a8d85a8cbaea1be88db922f99900a"
+    }
+  ]
+}

@@ -135,9 +135,10 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
     let action = 'production-admitted', dependency;
     if (!admitted.has(canonicalId)) {
       if (inherited.authoredPlacement || inherited.originalNativeReplay || inherited.originalVisual) reusable.pendingWithAdditionalBuilderEvidence++;
-      const native = receipts.some(receipt => receipt.state === 'native-compatible');
-      const failure = receipts.find(receipt => receipt.state === 'exception' && receipt.currentDependencies) ??
-        receipts.find(receipt => receipt.state === 'exception');
+      const evaluated = receipts.filter(receipt => receipt.state === 'native-compatible' || receipt.state === 'exception');
+      const latest = evaluated.findLast(receipt => receipt.currentDependencies) ?? evaluated.at(-1);
+      const native = latest?.state === 'native-compatible';
+      const failure = latest?.state === 'exception' ? latest : null;
       const message = `${failure?.failedCheck ?? ''} ${failure?.reason ?? ''}`;
       const covered = sharedRoles.get(role(member));
       if (!inherited.geometry || !native && /jamb|zero .*bedroom|authentic portal approach|authored room.*no .*portal/i.test(message)) {

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
@@ -35,6 +36,7 @@ if (sharedDeskFamily) {
 }
 
 const payloads = new Map(), entries = [];
+let sourceReads = 0, transferReads = 0;
 const priorSpinnerbrook = 'negative88-temperate';
 const archived = new URL('../../assets/civilization/' + priorSpinnerbrook + '/', import.meta.url);
 const materialKey = ({ asset, variant, physicalVariant }) => [asset, variant ?? physicalVariant ?? null].join('/');
@@ -68,11 +70,19 @@ for (const inn of covered) {
   assert.equal(row.compactPack1Sections.length, 0);
   assert.equal(row.roofAlignment?.indexedBytes, undefined);
   const reused = !sharedDeskFamily && canonicalId === representative.canonicalId;
-  const payload = sharedDeskFamily ? Buffer.from(JSON.stringify(await inherited.inspectBlueprint(canonicalId, sourceVersion))) :
-    gunzipSync(await readFile(reused ? new URL(sourceVersion + '.json.gz', archived) :
+  let payload;
+  if (sharedDeskFamily) {
+    const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, nativePath + '.geometry');
+    sourceReads += Number(archiveRead);
+    transferReads += Number(!archiveRead);
+    payload = Buffer.from(JSON.stringify(blueprint));
+  } else {
+    payload = gunzipSync(await readFile(reused ? new URL(sourceVersion + '.json.gz', archived) :
       resolve(nativePath + '.geometry', sourceVersion + '.json.gz')));
+  }
   const blueprint = JSON.parse(payload);
-  assert.deepEqual([sha(payload), blueprint.id, blueprint.category], [sourceVersion, canonicalId, 'inn']);
+  const compiled = source.versionBasis === 'compiled-cells-and-source';
+  assert.deepEqual([sha(payload), blueprint.id, blueprint.category], [compiled ? row.payloadSha256 : sourceVersion, canonicalId, 'inn']);
   const materials = sharedDeskFamily ? [...new Set(blueprint.placements.map(materialKey))].sort() : [];
   if (sharedDeskFamily) {
     assert.ok(materials.every(material => representativeMaterials.has(material)), 'A different original material requires its own installed evidence');
@@ -82,7 +92,7 @@ for (const inn of covered) {
   assert.ok(!packet.admissions.some(entry => entry.canonicalId === canonicalId));
   catalog.sources.push({ ...source, sourceSelection: 'bounded' });
   catalog.geometry.records.push({ canonicalId, version: sourceVersion, sourcePath: source.sourcePath, sourceExport: source.sourceExport,
-    sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: payload.length });
+    sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: payload.length, ...(compiled && { payloadSha256: row.payloadSha256 }) });
   payloads.set(sourceVersion, payload);
   geometry[sourceVersion] = reused ? priorSpinnerbrook : 'ordinary-desert-production/services';
   entries.push({ canonicalId, sourceVersion, turns, classes: sharedDeskFamily ? ['village', 'town'] : ['village'], role: 'staffed paid lodging',
@@ -92,5 +102,5 @@ for (const inn of covered) {
     source: row.producer, placement: row.placement });
 }
 const outcome = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads });
-console.log(JSON.stringify({ ...outcome, ...(sharedDeskFamily && { sourceReads: entries.length, representativeReads: 1 }),
+console.log(JSON.stringify({ ...outcome, ...(sharedDeskFamily && { sourceReads, transferReads, representativeReads: 1 }),
   milliseconds: Math.round(performance.now() - started) }));
