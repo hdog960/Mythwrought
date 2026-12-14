@@ -161,7 +161,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         return { ...result, ownerState: confirmed.state };
       }
       let accepted;
-      const binding = bindCanonicalOwner({ session, ledger, map(...values) {
+      const binding = bindCanonicalOwner({ session, ledger, recoverInPlace: true, map(...values) {
         accepted = map(...values);
         return accepted;
       },

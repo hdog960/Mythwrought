@@ -19,27 +19,38 @@ export function canonicalOutcome(row, map, provenance) {
 // Use this with an existing GI2 writer for the *current* life. The provided
 // durable intent is responsible for cross-store crash recovery. A disposable
 // demo can instead supply an in-memory intent.
-export function bindCanonicalOwner({session, owner, ledger, map, intent}) {
+export function bindCanonicalOwner({session, owner, ledger, map, intent, recoverInPlace = false}) {
   if (!textId(ledger) || typeof map !== 'function' || typeof session?.transactOwner !== 'function' ||
       typeof owner?.commit !== 'function' || typeof owner?.recover !== 'function' ||
       typeof intent?.stage !== 'function')
     throw new Error('Canonical temporal transaction ports are incomplete');
 
+  async function submit(request) {
+    try { return await owner.commit(request); }
+    catch (failure) {
+      const recovered = await owner.recover(request);
+      if (!recovered?.ok && recovered?.reason !== 'not-committed') throw failure;
+      return recovered;
+    }
+  }
   return Object.freeze({
     async commit(at, input) {
       const request = Object.freeze({...input});
       if (!tick(request.expectedRevision) || !['actorId','source','sourceRevision','attemptId'].every(key => textId(request[key])) ||
           typeof request.evidence !== 'string') throw new Error('Invalid canonical transaction request');
-      let result;
+      let result, unavailable;
       const recorded = await session.transactOwner(at, async () => {
         if (request.expectedRevision > session.canonicalRevision(ledger))
           throw new Error('Recover missing accepted receipts before attempting a new transaction');
         const durable = Object.freeze({ledger, at, lifetime:session.player.id, request});
         await intent.stage(durable);
-        try { result = await owner.commit(durable.request); }
-        catch (failure) {
-          result = await owner.recover(durable.request);
-          if (!result?.ok && result?.reason !== 'not-committed') throw failure;
+        try { result = await submit(durable.request); }
+        catch (error) {
+          if (!recoverInPlace) throw error;
+          // The stock host keeps this exact staged intent active. No temporal
+          // event has been accepted, and replay itself did not fail.
+          unavailable = {error};
+          return null;
         }
         if (!result || typeof result.ok !== 'boolean') throw new Error('Malformed canonical transaction result');
         if (!result.ok) return null;
@@ -52,6 +63,7 @@ export function bindCanonicalOwner({session, owner, ledger, map, intent}) {
         }
         return canonicalOutcome(row, (outcome, receipt) => map(outcome, receipt, result.ownerState), {ledger});
       });
+      if (unavailable) throw unavailable.error;
       return {result, recorded};
     }
   });

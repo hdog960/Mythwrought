@@ -717,6 +717,72 @@ test('stock recovery completes a previously accepted Frontier voxel projection i
   }
 });
 
+test('stock can recover the same GI2 attempt after both owner replies are unavailable', async () => {
+  const settings = nativeStockFixture();
+  const live = await openStockDuplicativeWorld({...settings, create: true});
+  const checkpoint = await openCheckpointStore(settings.indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
+  const transition = nativeStockGI2({initialState: '{"cordage":0}',
+    validateState: raw => Number.isSafeInteger(JSON.parse(raw).cordage),
+    plan(request, raw) {
+      const state = JSON.stringify({cordage: JSON.parse(raw).cordage + 1});
+      return {claim: request.attemptId, state, outcome: state};
+    },
+  });
+  const request = {actorId: 'player', source: 'artifice:recipe:cordage', sourceRevision: '0',
+    attemptId: 'stock-cordage-lost-owner-replies', expectedRevision: 0, evidence: '{}'};
+  const recoveries = [];
+  let unavailable = true, malformed = false, projections = 0, cold;
+  const binding = {ledger: 'gi2:frontier-gathering', owner: {
+    commit(input) {
+      const result = transition('commit', input);
+      if (unavailable) throw Error('Owner commit reply unavailable');
+      return malformed ? {...result, receipt: {...result.receipt, request: {...input, evidence: 'different'}}} : result;
+    },
+    recover(input) {
+      recoveries.push(input);
+      if (unavailable) throw Error('Owner recovery reply unavailable');
+      return transition('recover', input);
+    },
+    read: () => transition('read'),
+  }, map({cordage}) {
+    return {domain: 'craft', operation: 'frontier-handcraft', inventory: [['cordage', {count: cordage}]]};
+  }, project() { projections++; }};
+  try {
+    const initial = live.session.checkpoint();
+    await assert.rejects(live.commitOwner(binding, request), /Owner recovery reply unavailable/);
+    assert.equal(live.paused, true);
+    assert.equal(live.step({forward: 1}), false);
+    assert.equal(transition('read').revision, 1);
+    assert.equal(projections, 0);
+    const staged = await checkpoint.load(String(settings.seed));
+    assert.deepEqual(staged.state, initial.state);
+    assert.deepEqual(staged.runtime.pending.request, request);
+
+    unavailable = false;
+    assert.equal((await live.recoverOwner(binding)).receipt.revision, 1);
+    assert.equal(live.paused, false);
+    assert.deepEqual(recoveries, [request, request]);
+    assert.equal(projections, 1);
+    assert.equal(live.session.actorState(1).inventory.get('cordage').count, 1);
+    const accepted = live.session.checkpoint();
+    live.close();
+    cold = await openStockDuplicativeWorld(settings);
+    assert.deepEqual(cold.session.checkpoint(), accepted);
+    assert.equal(cold.session.actorState(1).inventory.get('cordage').count, 1);
+    assert.equal((await checkpoint.load(String(settings.seed))).runtime.pending, null);
+
+    malformed = true;
+    await assert.rejects(cold.commitOwner(binding, {...request, attemptId: 'different-cordage', expectedRevision: 1}),
+      /Recovered canonical attempt does not match/);
+    assert.ok(cold.session.fault);
+    assert.equal(projections, 1);
+  } finally {
+    cold?.close();
+    checkpoint.close();
+    live.close();
+  }
+});
+
 test('a save during historical backlog preserves the partially reached movement target', () => {
   const observed = [], live = new DuplicativeSession(identity, fixed(observed));
   const craft = operation => ({domain: 'craft', operation});
