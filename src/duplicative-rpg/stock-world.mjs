@@ -115,14 +115,14 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       revision = await store.commit(slot, session);
     }
     mountStockColumnGate(world, session.view());
-    driver = createMotionDriver(session, movement);
+    driver = createMotionDriver(session, movement, saved?.runtime?.stepTarget);
   } catch (error) {
     store.close();
     throw error;
   }
 
   async function persist() {
-    const runtime = { pending, health, movement: driver.movementState() };
+    const runtime = { pending, health, movement: driver.movementState(), stepTarget: driver.stepTarget };
     revision = await store.commit(slot, session, revision, { runtime });
     return revision;
   }

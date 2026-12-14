@@ -13,7 +13,7 @@ export function planCanonicalSpawn(source, originX = 0, originZ = 0) {
   return {x, y: feet, z, yaw: Math.PI, pitch: -.12};
 }
 
-export function createMotionDriver(session, begin = {}) {
+export function createMotionDriver(session, begin = {}, savedTarget = null) {
   let view, lifetime, dimension, actor, target = null;
   function sync(velocities = {}) {
     const player = session.player;
@@ -26,9 +26,13 @@ export function createMotionDriver(session, begin = {}) {
     target = null;
   }
   sync(begin);
+  if (savedTarget !== null && (!Number.isSafeInteger(savedTarget) || savedTarget < session.clock ||
+      savedTarget - session.clock > PLAYER_STEP)) throw new Error('Saved lifetime movement target requires recovery');
+  target = savedTarget;
   return Object.freeze({
     sync,
     get backlog() { return target !== null; },
+    get stepTarget() { return target; },
     step(input, {eventBudget = 1024, readWind, sampleMovement} = {}) {
       const player = session.player;
       if (player.id !== lifetime || player.dimension !== dimension ||

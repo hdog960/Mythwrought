@@ -465,6 +465,36 @@ test('stock lifetime saves resume native momentum and accept older checkpoints t
   }
 });
 
+test('a save during historical backlog preserves the partially reached movement target', () => {
+  const observed = [], live = new DuplicativeSession(identity, fixed(observed));
+  const craft = operation => ({domain: 'craft', operation});
+  live.action(5000, craft('first'));
+  live.action(5000, craft('second'));
+  live.action(12000, craft('later'));
+  live.die(20000, 'fall');
+
+  observed.length = 0;
+  const driver = createMotionDriver(live);
+  assert.equal(driver.step({forward: 1}, {eventBudget: 1}), false);
+  assert.equal(live.clock, 5000);
+  assert.equal(driver.stepTarget, 10000);
+  assert.equal(live.advanceTo(live.clock).reached, true);
+  assert.deepEqual(observed.map(row => row.receipt.operation), ['first', 'second']);
+  const replayed = [], resumed = DuplicativeSession.restore(live.checkpoint(), fixed(replayed));
+  const recovered = createMotionDriver(resumed, driver.movementState(), driver.stepTarget);
+  assert.equal(recovered.backlog, true);
+  assert.throws(() => createMotionDriver(resumed, undefined, 4999), /movement target requires recovery/);
+  assert.throws(() => createMotionDriver(resumed, undefined, 15001), /movement target requires recovery/);
+
+  assert.ok(driver.step({forward: 1}));
+  assert.ok(recovered.step({forward: 1}));
+  assert.equal(resumed.clock, 10000);
+  assert.equal(recovered.stepTarget, null);
+  assert.deepEqual(replayed.map(row => row.receipt.operation), ['first', 'second']);
+  assert.deepEqual(recovered.movementState(), driver.movementState());
+  assert.deepEqual(resumed.checkpoint(), live.checkpoint());
+});
+
 test('instance batching processes all visible actors, spatial culling leaves simulation intact', () => {
   const lives = INSTANCES_PER_BATCH + 8;
   const s = new DuplicativeSession(identity, fixed());
