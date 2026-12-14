@@ -63,6 +63,8 @@ test('real shaped collision differs from the full-cube placeholder for an arched
   const pierBody=[.16,10.45,.35,.25,10.70,.65];
   assert.equal(rt.playerFits(voidBody).fits,true,'slit should be empty');
   assert.equal(rt.playerFits(pierBody).fits,false,'stone pier must be solid');
+  assert.equal(rt.playerFits(voidBody,{overlayOnly:true}).fits,true);
+  assert.equal(rt.playerFits(pierBody,{overlayOnly:true}).fits,false);
 });
 
 test('body fit reads native terrain once per sampled cell',()=>{
@@ -85,12 +87,18 @@ test('distant construction keeps generated slate solid and Veil grass passable',
     if(x===1&&y===7)return 99999;
     return BLOCK.AIR;
   }};
+  const contact=7-1e-6;
+  assert.equal(collides(world,.5,contact,.5),false);
   const runtime=createPack3RuntimeStage(world);
   world.pack3Runtime=runtime;
   runtime.placeMany([{at:[16,7,0],asset:'pack3:023'}]);
-  // Grounding intentionally tests fractions of a cell from the native surface.
-  assert.equal(collides(world,.5,7-1e-6,.5),true);
+  // A distant foundation adds a Pack 3 overlay without changing local terrain contact.
+  assert.equal(collides(world,.5,contact,.5),false);
+  assert.equal(collides(world,.5,contact-.04,.5),true);
   assert.equal(collides(world,.5,7,.5),false);
+  const contactBody=[.22,contact,.22,.78,contact+1.78,.78];
+  assert.deepEqual(runtime.playerFits(contactBody),{fits:false,cell:[0,6,0],box:[0,6,0,1,7,1]});
+  assert.equal(runtime.playerFits(contactBody,{overlayOnly:true}).fits,true);
   assert.deepEqual(runtime.target([.5,6.5,-2],[0,0,1])?.cell,[0,6,0]);
   assert.deepEqual(runtime.target([.31,7.2,-2],[0,0,1])?.cell,[0,7,0]);
   assert.throws(()=>runtime.readShape(1,7,0),/Unknown live block identity/);

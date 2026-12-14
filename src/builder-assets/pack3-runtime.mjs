@@ -304,13 +304,17 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     for(const e of planned.values())register(e);
     return records.length;
   }
+  function readOverlayShape(x,y,z){
+    const e=overlays.get(x+','+y+','+z);
+    return e?resolveAsset(e.asset,e.yaw,e.authoredRoof).shape:null;
+  }
   function shapeAt(x,y,z,sampledId){
     // Player eyes and targeting rays may legitimately be above the highest
     // voxel or below the minimum depth. Treat those empty cells as air.
     if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||!Number.isSafeInteger(z))throw new TypeError('Invalid shape cell');
     if(y<WORLD_MIN_Y||y>WORLD_MAX_Y)return null;
-    const e=overlays.get(x+','+y+','+z);
-    if(e)return resolveAsset(e.asset,e.yaw,e.authoredRoof).shape;
+    const overlay=readOverlayShape(x,y,z);
+    if(overlay)return overlay;
     const id=sampledId??world.get(x,y,z);
     if(id===BLOCK.AIR)return null;
     const mountain=mountainV8Material(id);
@@ -353,7 +357,9 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   function target(origin,direction,reach=6){
     return raycastShapes(origin,direction,readShape,reach);
   }
-  function playerFits(bounds){return inspectBodyFit(bounds,readCollisionShape);}
+  function playerFits(bounds,{overlayOnly=false}={}){
+    return inspectBodyFit(bounds,overlayOnly?readOverlayShape:readCollisionShape);
+  }
   function chunkMesh(cx,cz,section=0,{maxVertices=100000}={}){
     if(![cx,cz,section].every(Number.isInteger)||section>15||
         !Number.isSafeInteger(maxVertices)||maxVertices<1)throw new TypeError('Invalid chunk request');
