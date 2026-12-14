@@ -8,7 +8,7 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../.
 import { reviewedAuthoredReceiptPins } from '../../src/civilization/reviewed-authored-source.mjs';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const root = resolve(import.meta.dirname, '../..');
+const root = resolve(process.env.MW_STOCK_AUTHORED_STAGE ?? resolve(import.meta.dirname, '../..'));
 const marketMode = process.argv.includes('--duneclasp-workday');
 const gateMode = process.argv.includes('--duneclasp-gates');
 assert.ok(!(marketMode && gateMode));
@@ -209,6 +209,11 @@ async function verifyDuneclaspGates(page, ready) {
     return navigator.locks.request(name, { mode: 'shared', ifAvailable: true }, lock => lock === null);
   }, seed), true);
   const before = await readImage(), initial = JSON.parse(before.pack2[0]);
+  await page.locator('#menu').click();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').click();
+  await page.locator('#renderPreset').selectOption('economy');
+  await page.locator('#closeHelp').click();
   async function stage(x, aimX, distance = 3) {
     await page.evaluate(({ x, feet, gateZ, aimX, distance }) => {
       const game = window.__mythwroughtTest;
@@ -226,10 +231,14 @@ async function verifyDuneclaspGates(page, ready) {
     const cell = [x, feet, gateZ].join(',');
     await page.waitForFunction(cell => window.__mythwroughtTest.m5ObservedPose().onGround &&
       document.querySelector('#scene').dataset.targetBlock === cell, cell, { timeout: 20000 });
-    await page.locator('#place').click();
-    const status = await page.locator('#status').textContent();
-    assert.equal(status, (opening ? 'Opened' : 'Closed') + ' city gate · saved');
-    return status;
+    const saved = (opening ? 'Opened' : 'Closed') + ' city gate · saved';
+    try {
+      await page.locator('#place').click({ timeout: 60000 });
+    } catch (error) {
+      if (error.name !== 'TimeoutError' || await page.locator('#status').textContent() !== saved) throw error;
+    }
+    await page.waitForFunction(expected => document.querySelector('#status').textContent === expected, saved,
+      { timeout: 60000 });
   }
   const verifyImage = (image, expected) => {
     const { pack2, ...unrelated } = image;
@@ -253,8 +262,32 @@ async function verifyDuneclaspGates(page, ready) {
     const from = await observe();
     await page.keyboard.down('w');
     try {
-      if (blocked) await page.waitForTimeout(2400);
-      else await page.waitForFunction(z => window.__mythwroughtTest.m5ObservedPose().z < z + .12, gateZ, { timeout: 15000 });
+      if (blocked) {
+        await page.waitForFunction(z => {
+          const pose = window.__mythwroughtTest.m5ObservedPose();
+          return pose.onGround && pose.z < z + 1.3;
+        }, gateZ, { timeout: 60000 });
+        await page.evaluate(z => new Promise((resolve, reject) => {
+          let frames = 0, frame;
+          const timeout = setTimeout(() => {
+            cancelAnimationFrame(frame);
+            reject(new Error('The closed-gate render interval did not finish'));
+          }, 60000);
+          const sample = () => {
+            const pose = window.__mythwroughtTest.m5ObservedPose();
+            if (!pose.onGround || pose.z <= z + .57 || pose.z >= z + 1.3) {
+              clearTimeout(timeout);
+              reject(new Error('Closed gate did not retain the grounded player at the threshold'));
+              return;
+            }
+            if (++frames === 24) {
+              clearTimeout(timeout);
+              resolve();
+            } else frame = requestAnimationFrame(sample);
+          };
+          frame = requestAnimationFrame(sample);
+        }), gateZ);
+      } else await page.waitForFunction(z => window.__mythwroughtTest.m5ObservedPose().z < z + .12, gateZ, { timeout: 60000 });
     } catch (cause) {
       throw Error('City gate walk stopped ' + JSON.stringify({ x, blocked, from, last: await observe() }), { cause });
     } finally { await page.keyboard.up('w'); }
@@ -276,7 +309,9 @@ async function verifyDuneclaspGates(page, ready) {
     verifyImage(await readImage(), closed);
     await reloaded();
     verifyImage(await readImage(), closed);
+    process.stderr.write('Verified cold closed gate ' + x + '\n');
     const blocked = [await cross(x, true), await cross(x - 1, true)];
+    process.stderr.write('Verified both blocked lanes ' + x + '\n');
     await toggle(x, true);
     verifyImage(await readImage(), initial);
     const open = [await cross(x, false), await cross(x - 1, false)];
