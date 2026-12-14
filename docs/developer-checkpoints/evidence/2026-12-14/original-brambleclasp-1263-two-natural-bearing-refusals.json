@@ -1,0 +1,150 @@
+{
+  "scope": "Independent natural bearing for the exact north-facing Brambleclasp original",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "testedImplementation": "d69f633948345075a2b2e400269a0d1ebb590ab0",
+  "node": "v26.15.0",
+  "inheritedNativeScope": {
+    "file": "docs/developer-checkpoints/evidence/2026-12-14/original-brambleclasp-mixed-roof-1263-live-native.json.gz",
+    "sha256": "9325c254d96b62a6f5c2ce09b1b68d0a28f93829457fa66702a3a8abe9f98f58",
+    "canonicalId": "r1:stable:enchanted-forest:medium:005",
+    "sourceVersion": "a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044",
+    "pack3Cells": 480,
+    "dimensions": [
+      46,
+      30,
+      50
+    ],
+    "authoredTurns": [
+      0
+    ]
+  },
+  "replay": {
+    "source": "Decompress the linked inherited native report to SCOPED_NATIVE_REPORT.json without changing its bytes.",
+    "command": "node tools/civilization/audit-original-city-service-terrain.mjs PINNED_BUILDER OUTPUT SEED mythwrought-world-ascension-v120 REGION --regional-shelters=SCOPED_NATIVE_REPORT.json --turn=0 r1:stable:enchanted-forest:medium:005",
+    "cases": [
+      {
+        "seed": -1928978366,
+        "region": [
+          -2,
+          -4
+        ]
+      },
+      {
+        "seed": 17666723,
+        "region": [
+          0,
+          -3
+        ]
+      }
+    ],
+    "relevantFileSha256": {
+      "tools/civilization/audit-original-city-service-terrain.mjs": "040890118970d69e079280a9895a4dcad7049c59fb9e6adbcfd35a291fd0bba3",
+      "src/civilization/settlement-foundation-centers.mjs": "0041212aceeb7aaad2deceb1247c34e467fb7a5622eb617879a2facd53c585cd",
+      "src/civilization/site-discovery.mjs": "f6debb2ed29f5663735217bb983e73a1f77c0f610db14dc81fe66e620e89ba34",
+      "src/civilization/icetrail-animal-shelter.mjs": "32ef76477231808adc0373201cc602577eaa5928d9997230bffd987d50892fac",
+      "src/civilization/original-stable-shelters.mjs": "1f0f1a69e41ea9457c1ba9fb49ab013d4835c70e6e9d5e0cc94293a98a25ac32"
+    }
+  },
+  "results": [
+    {
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "seed": -1928978366,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": {
+        "id": "civ:surface-v1:-1928978366:-2:-4",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          -1097,
+          5,
+          -2720
+        ],
+        "radius": 16,
+        "minY": 4,
+        "maxY": 9,
+        "bearingSamples": 22,
+        "surfaceMaterials": [
+          403,
+          405
+        ],
+        "waterSamples": 0
+      },
+      "geometryReads": 1,
+      "requestedTurn": 0,
+      "archiveReads": 1,
+      "transferReads": 0,
+      "rejectedBeforeRead": 0,
+      "results": [
+        {
+          "canonicalId": "r1:stable:enchanted-forest:medium:005",
+          "sourceVersion": "a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044",
+          "role": "auxiliary",
+          "state": "exception",
+          "centers": 0,
+          "attempts": 0,
+          "indexedRefusals": 0,
+          "screenedPoseRefusals": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        }
+      ],
+      "worldMilliseconds": 10189,
+      "saveUnchanged": true,
+      "productionQualified": false,
+      "milliseconds": 50619
+    },
+    {
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "seed": 17666723,
+      "generator": "mythwrought-world-ascension-v120",
+      "site": {
+        "id": "civ:surface-v1:17666723:0:-3",
+        "classification": "village",
+        "biome": "enchanted-forest",
+        "center": [
+          444,
+          6,
+          -1977
+        ],
+        "radius": 16,
+        "minY": 3,
+        "maxY": 9,
+        "bearingSamples": 21,
+        "surfaceMaterials": [
+          403,
+          404,
+          405
+        ],
+        "waterSamples": 0
+      },
+      "geometryReads": 1,
+      "requestedTurn": 0,
+      "archiveReads": 1,
+      "transferReads": 0,
+      "rejectedBeforeRead": 0,
+      "results": [
+        {
+          "canonicalId": "r1:stable:enchanted-forest:medium:005",
+          "sourceVersion": "a4856d0aa4c958f408acb35e7649c102dfcf94566c63a69699aa98caad3a2044",
+          "role": "auxiliary",
+          "state": "exception",
+          "centers": 0,
+          "attempts": 0,
+          "indexedRefusals": 0,
+          "screenedPoseRefusals": 0,
+          "refusals": {},
+          "mountedRefusals": []
+        }
+      ],
+      "worldMilliseconds": 17231,
+      "saveUnchanged": true,
+      "productionQualified": false,
+      "milliseconds": 47278
+    }
+  ],
+  "outcome": "No original footprint qualified in either bounded bearing index. Each run read one original and stopped before pose validation, construction transport, or service acceptance. Both source saves stayed unchanged.",
+  "productionQualified": false
+}
