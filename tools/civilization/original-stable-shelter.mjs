@@ -11,6 +11,9 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 
 const penNames = new Set(['west-front', 'east-front', 'west-rear', 'east-rear']);
+const brambleclaspPens = new Set([
+  'west-root-stalls-front', 'west-root-stalls-back', 'east-high-lantern-front', 'east-high-lantern-back',
+]);
 const stableFloor = new Map([['live:stone', BLOCK.STONE], ['live:wood', BLOCK.WOOD]]);
 const facings = ['north', 'east', 'south', 'west'];
 const center = ([x, feet, z]) => [x + .5, feet, z + .5];
@@ -19,9 +22,12 @@ const distanceTo = (point, target) => point.reduce((sum, value, axis) => sum + M
 export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
   if (blueprint.category !== 'stable') return undefined;
-  const rooms = blueprint.rooms.filter(room => legacyPlan ? penNames.has(room.id) :
+  const brambleclasp = blueprint.id === 'r1:stable:enchanted-forest:medium:005';
+  const authoredPens = legacyPlan ? penNames : brambleclasp ? brambleclaspPens : null;
+  const rooms = blueprint.rooms.filter(room => authoredPens ? authoredPens.has(room.id) :
     /^(?:west|east)-(?:forward|middle|rear)$|^(?:west|east)-.+-(?:stall|shelter)$|^(?:west|east)-.+-pen(?:-|$)/.test(room.id));
-  const namedAisle = blueprint.rooms.find(room => legacyPlan ? room.id === 'aisle' : /aisle|carriage-lane/.test(room.id));
+  const authoredAisle = legacyPlan ? 'aisle' : brambleclasp ? 'front-bough-reception' : null;
+  const namedAisle = blueprint.rooms.find(room => authoredAisle ? room.id === authoredAisle : /aisle|carriage-lane/.test(room.id));
   const penIds = new Set(rooms.map(room => room.id));
   const adjoining = new Map();
   for (const { from, to } of blueprint.portals) {
@@ -34,8 +40,8 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const junctions = blueprint.rooms.filter(room => adjoining.get(room.id)?.size === rooms.length);
   const aisleRoom = namedAisle ?? (!legacyPlan && junctions.length === 1 ? junctions[0] : undefined);
   const entrance = blueprint.portals.find(portal => portal.from === 'outside');
-  if (!legacyPlan && (!aisleRoom || rooms.length < 4)) return undefined;
-  if (legacyPlan) assert.equal(rooms.length, penNames.size);
+  if (!authoredPens && (!aisleRoom || rooms.length < 4)) return undefined;
+  if (authoredPens) assert.equal(rooms.length, authoredPens.size);
   assert.ok(entrance && aisleRoom);
   const { at, playerAt } = housePositions(overlay, plan);
   const placements = new Map(overlay.staticPlacements.map(cell => [cell.at.join(','), cell]));
@@ -47,7 +53,7 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const inRoom = (point, room) => point.every((value, axis) => value >= room.min[axis] && value < room.max[axis]);
   const groundedInside = (point, room) => inRoom(point, room) && query.grounded(playerAt(center(point)), animal.body);
   const aisleCenter = aisleRoom.min.map((value, axis) => (value + aisleRoom.max[axis] - 1) / 2);
-  const aislePoints = rooms.length > 4 ? blueprint.walkable.filter(point => inRoom(point, aisleRoom))
+  const aislePoints = rooms.length > 4 || brambleclasp ? blueprint.walkable.filter(point => inRoom(point, aisleRoom))
     .sort((first, second) => distanceTo(first, aisleCenter) - distanceTo(second, aisleCenter)) : blueprint.walkable;
   const aisleStance = aislePoints.find(point => groundedInside(point, aisleRoom));
   assert.ok(aisleStance, 'No grounded livestock stance inside the original aisle');
@@ -67,6 +73,7 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
       'No reversible livestock route from the original loading room');
   }
   const pens = [];
+  const reachedRooms = new Map([[aisleRoom.id, aisle]]);
   for (const room of rooms) {
     const stances = blueprint.walkable.filter(point => inRoom(point, room));
     const certified = [];
@@ -83,13 +90,19 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
       } else if (world.get(...at(roof.at)) !== roofId) continue;
       certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset });
     }
+    // The split wings enter each rear pen through its already verified front pen.
+    const linked = brambleclasp && blueprint.portals.find(({ from, to, passable }) =>
+      to === room.id && passable && reachedRooms.has(from));
+    if (brambleclasp) assert.ok(linked, 'No reached authored passage to the original covered pen ' + room.id);
+    const departure = linked ? reachedRooms.get(linked.from) : aisle;
     const stance = certified.find(cell => {
       const target = playerAt(center(cell.at));
       if (!query.grounded(target, animal.body)) return false;
-      return traversable(aisle, target);
+      return traversable(departure, target);
     });
     assert.ok(stance, 'No reversible native cow route to the original covered pen ' + room.id);
-    pens.push({ room: room.id, stance: stance.at, certified });
+    reachedRooms.set(room.id, playerAt(center(stance.at)));
+    pens.push({ room: room.id, stance: stance.at, certified, ...(linked && { via: linked.from }) });
   }
   const inspect = openRegionalAnimalShelter(world, [{ ...plan, canonicalId: blueprint.id }], () => true);
   if (inspect) for (const { stance } of pens) {
