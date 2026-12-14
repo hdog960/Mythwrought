@@ -12,6 +12,7 @@ import { newPlayer } from '../src/physics.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { cloudwellRimCircuit, hasCloudwellRimCircuit } from '../src/veilreach-expansion/frontier-commissions.mjs';
 import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
+import { observeCloudwellSettlementInput } from './helpers/cloudwell-settlement-input.mjs';
 
 const args = process.argv.slice(2);
 const checkPlan = args[0] === '--check-plan';
@@ -70,7 +71,7 @@ if (checkPlan) {
   assert.equal(response.status, 200, 'The exact package must be served before launching Chromium');
   assert.equal(digest(Buffer.from(await response.arrayBuffer())), manifestSha256);
   const report = { seed, generator, sourceVersion, release, manifestSha256, routeSha256: plan.routeSha256,
-    planSha256: digest(inputBytes), stage: 'launch', errors: [], surfaceStops: [], directedSpans: [] };
+    planSha256: digest(inputBytes), stage: 'launch', errors: [], surfaceStops: [], settlementTransitions: [], directedSpans: [] };
   await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   const save = async () => {
     await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
@@ -143,11 +144,22 @@ if (checkPlan) {
     await tap('Close', journal);
     report.stage = 'walk from the stock spawn to the original Cloudwell updraft';
     await save();
-    for (let i = 0; i < stops.length; i += 32) {
-      const walked = await walkStockStopBatch(page, stops.slice(i, i + 32));
-      report.surfaceStops.push(...walked.completed);
-      assert.equal(walked.blocked, undefined, JSON.stringify(walked.blocked));
-      await save();
+    const settlementInput = await page.evaluateHandle(observeCloudwellSettlementInput, {
+      seed, site: 'civ:surface-v1:27206:0:0', name: 'Willowfield',
+    });
+    try {
+      for (let i = 0; i < stops.length; i += 32) {
+        const walked = await walkStockStopBatch(page, stops.slice(i, i + 32));
+        report.surfaceStops.push(...walked.completed);
+        report.settlementTransitions = await settlementInput.evaluate(observer => observer.transitions);
+        assert.ok(report.settlementTransitions.every(transition => transition.posePreserved),
+          JSON.stringify({ blocked: walked.blocked, settlementTransitions: report.settlementTransitions }));
+        assert.equal(walked.blocked, undefined, JSON.stringify(walked.blocked));
+        await save();
+      }
+    } finally {
+      await settlementInput.evaluate(observer => observer.close()).catch(() => {});
+      await settlementInput.dispose();
     }
     const { x, z, lower, upper } = approach;
     report.updraft = await walkStockStop(page, [x, lower, z]);
