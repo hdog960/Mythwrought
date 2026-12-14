@@ -1,0 +1,5 @@
+# UNVERIFIED linked Aetherwilds return in progress
+
+The exact v1224 stage ran the linked stock qualification on seed -757 with the v121 generator. All three original harvests and cold depletion receipts are retained in the compressed progress snapshot. It also contains each actual grounded outward and recorded return position. The paired return to the main world was still in progress at capture. This snapshot carries no separate journal qualification and must not give duplicate credit when the complete route is published.
+
+Canonical checkpoint e87be201e44204631faa522cdd12a2fc1d460d86 records the active writer and qualified base. Use the pinned provider paths in CROSS_CODEX_CONTINUITY.md under Linked original Aetherwilds harvest and the existing exact v1224 worker. Preserve the individual live receipts and reproduce the continuous installed route if the original disposable Chromium context is unavailable. The profile is not portable. A final canonical report supersedes this snapshot for the linked scope.
