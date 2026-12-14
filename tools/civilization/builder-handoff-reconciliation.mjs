@@ -141,15 +141,24 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       const failure = latest?.state === 'exception' ? latest : null;
       const message = `${failure?.failedCheck ?? ''} ${failure?.reason ?? ''}`;
       const covered = sharedRoles.get(role(member));
-      if (!inherited.geometry || !native && /jamb|zero .*bedroom|authentic portal approach|authored room.*no .*portal/i.test(message)) {
+      if (!inherited.geometry || !native && /zero .*bedroom|authored room.*no .*portal/i.test(message)) {
         action = 'individual-remediation';
         dependency = 'original source or room geometry';
+      } else if (!native && /historical jamb|authentic portal approach/i.test(message)) {
+        action = 'shared-correction';
+        dependency = 'authored doorway compatibility';
+      } else if (!native && /overlay placement limit/i.test(message)) {
+        action = 'shared-correction';
+        dependency = 'canonical construction overlay residency';
       } else if (!native && /budget|vertex|mesh|overlay|section limit/i.test(message)) {
         action = 'shared-correction';
         dependency = 'renderer and construction section compatibility';
       } else if (!native && /unreserved|blocked physical extra cell|variant|backing/i.test(message)) {
         action = 'shared-correction';
         dependency = 'original fixture mounting compatibility';
+      } else if (failure?.failedCheck === 'native-placement-contract') {
+        action = 'shared-correction';
+        dependency = 'original placement contract compatibility';
       } else if (receipts.some(receipt => gateProofs.has(receipt.state))) {
         action = 'shared-correction';
         dependency = 'ordinary terrain and installed grouped wall gates';

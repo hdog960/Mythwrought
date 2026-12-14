@@ -52,11 +52,12 @@ export function walkHouse(loaded, { overlay, plan, approach, at, playerAt }, doo
     const position = door ? center(door) : playerAt([a + .5, b, c + .5]);
     assert.equal(collides(loaded, ...position), false, 'Blocked source walk cell ' + cell);
   }
-  const exterior = overlay.doors.find(door => door.from === 'outside');
   const { at: entrance, facing } = plan.entrances[0];
+  const atEntrance = local => at(local).every((value, axis) => value === entrance[axis]);
+  const exterior = overlay.doors.find(door => door.from === 'outside' && atEntrance(door.portalAt));
   const cross = facing === 'east' || facing === 'west' ? 2 : 0;
   if (!exterior) {
-    const opening = overlay.original.portals.find(portal => portal.from === 'outside' && portal.passable);
+    const opening = overlay.original.portals.find(portal => portal.from === 'outside' && portal.passable && atEntrance(portal.at));
     assert.ok(opening, 'Expected an original open exterior portal');
     assert.deepEqual(at(opening.at), entrance);
     assert.ok(!overlay.original.placements.some(cell => cell.role === 'door' &&

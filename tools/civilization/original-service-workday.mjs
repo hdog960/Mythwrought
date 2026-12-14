@@ -137,11 +137,31 @@ const originalBathRoles = new Map([
   ['r1:bathhouse:enchanted-forest:large:001', { visitor: 'west-therapy-pavilion', staff: 'rear-dressing-vault' }],
 ]);
 
+function deriveDesertHearthRoles(blueprint) {
+  if (blueprint.biome !== 'desert') return undefined;
+  const outside = blueprint.portals.find(portal => portal.from === 'outside')?.to;
+  const matchRoom = pattern => {
+    const rooms = blueprint.rooms.filter(({ id }) => pattern.test(id));
+    return rooms.length === 1 ? rooms[0].id : undefined;
+  };
+  if (blueprint.category === 'farm-barn' && /receiving|cart-bay|warehouse/.test(outside ?? '')) {
+    const staff = matchRoom(/threshing-(?:pad|court)$/) ?? matchRoom(/(?:wind-barn|feed-annex)$/);
+    if (staff) return { visitor: outside, staff, occupation: 'barn-worker', activity: 'grain handling' };
+  }
+  if (blueprint.category === 'bathhouse') {
+    const visitor = matchRoom(/(?:ablution-court|shaded-ablution|shadow-therapy|shallow-hot-stone|high-bath)$/);
+    const staff = matchRoom(/(?:dry-mud-room|linen-and-drying|wardrobe-hall|cloak-house|cloak-archive)$/);
+    if (visitor && staff) return { visitor, staff, occupation: 'bath-attendant' };
+  }
+  return undefined;
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
+  const derived = !barn && !baths && deriveDesertHearthRoles(blueprint);
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
-    blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
+    blueprint.biome === 'snow' ? snowHearthRoles[blueprint.category] : derived;
   if (!roles) return undefined;
   const visitorRoom = blueprint.rooms.find(room => room.id === roles.visitor);
   const staffRoom = blueprint.rooms.find(room => room.id === roles.staff);
@@ -153,7 +173,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const species = ELDERWOOD_WORKERS.find(worker => worker.id === appearance).species;
   const worker = { ...species, movement: { ...species.movement, stepHeight: 0 } };
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
-    observe: ([x, feet, z]) => ({ hazard: Boolean(baths && waterImmersion(world, { x, feet, z }) > 0) }) });
+    observe: ([x, feet, z]) => ({ hazard: roles.occupation === 'bath-attendant' && waterImmersion(world, { x, feet, z }) > 0 }) });
   const positions = housePositions(overlay, plan);
   const grounded = local => query.grounded(positions.playerAt(local.map((value, axis) => value + (axis === 1 ? 0 : .5))), worker.body);
   function inRoom(room) {
@@ -176,7 +196,8 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
     const returning = walkResidentRoute(query, route.toReversed(), world.seed, worker);
     if (!outward.ok || !returning.ok) continue;
     const [x, y, z] = positions.at(visit);
-    return { appearance, occupation: roles.occupation, ...(barn && { activity: barn.activity }),
+    return { appearance, occupation: roles.occupation, ...(roles.activity && { activity: roles.activity }),
+      ...(derived && { derivedFromOriginalRooms: true }),
       visitor: { room: visitorRoom.id, cell: visit, floor: world.get(x, y - 1, z) },
       staff: { room: staffRoom.id, cell: staffCells[0] }, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
       verifiedMovementTicks: [outward.ticks, returning.ticks] };

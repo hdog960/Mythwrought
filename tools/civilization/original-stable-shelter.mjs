@@ -14,12 +14,13 @@ const penNames = new Set(['west-front', 'east-front', 'west-rear', 'east-rear'])
 const stableFloor = new Map([['live:stone', BLOCK.STONE], ['live:wood', BLOCK.WOOD]]);
 const facings = ['north', 'east', 'south', 'west'];
 const center = ([x, feet, z]) => [x + .5, feet, z + .5];
+const distanceTo = (point, target) => point.reduce((sum, value, axis) => sum + Math.abs(value - target[axis]), 0);
 
 export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
   if (blueprint.category !== 'stable') return undefined;
   const rooms = blueprint.rooms.filter(room => legacyPlan ? penNames.has(room.id) :
-    /^(?:west|east)-.+-(?:stall|shelter)$|^(?:west|east)-.+-pen(?:-|$)/.test(room.id));
+    /^(?:west|east)-(?:forward|middle|rear)$|^(?:west|east)-.+-(?:stall|shelter)$|^(?:west|east)-.+-pen(?:-|$)/.test(room.id));
   const namedAisle = blueprint.rooms.find(room => legacyPlan ? room.id === 'aisle' : /aisle|carriage-lane/.test(room.id));
   const penIds = new Set(rooms.map(room => room.id));
   const adjoining = new Map();
@@ -44,8 +45,11 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
     observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
   const inRoom = (point, room) => point.every((value, axis) => value >= room.min[axis] && value < room.max[axis]);
-  const findGrounded = room => blueprint.walkable.find(point => inRoom(point, room) && query.grounded(playerAt(center(point)), animal.body));
-  const aisleStance = findGrounded(aisleRoom);
+  const groundedInside = (point, room) => inRoom(point, room) && query.grounded(playerAt(center(point)), animal.body);
+  const aisleCenter = aisleRoom.min.map((value, axis) => (value + aisleRoom.max[axis] - 1) / 2);
+  const aislePoints = rooms.length > 4 ? blueprint.walkable.filter(point => inRoom(point, aisleRoom))
+    .sort((first, second) => distanceTo(first, aisleCenter) - distanceTo(second, aisleCenter)) : blueprint.walkable;
+  const aisleStance = aislePoints.find(point => groundedInside(point, aisleRoom));
   assert.ok(aisleStance, 'No grounded livestock stance inside the original aisle');
   const aisle = playerAt(center(aisleStance));
   const options = { quota: 384, radius: 24 };
@@ -54,8 +58,13 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   if (entrance.to !== aisleRoom.id) {
     const loading = blueprint.rooms.find(room => room.id === entrance.to);
     assert.ok(loading, 'The original animal entrance does not name an interior room');
-    const stance = findGrounded(loading);
-    assert.ok(stance && traversable(playerAt(center(stance)), aisle), 'No reversible livestock route from the original loading room');
+    const portal = rooms.length > 4 && blueprint.portals.find(({ from, to }) =>
+      from === loading.id && to === aisleRoom.id || to === loading.id && from === aisleRoom.id);
+    const loadingPoints = portal ? blueprint.walkable.filter(point => inRoom(point, loading))
+      .sort((first, second) => distanceTo(first, portal.at) - distanceTo(second, portal.at)) : blueprint.walkable;
+    const stance = loadingPoints.find(point => groundedInside(point, loading));
+    assert.ok(stance && traversable(playerAt(center(stance)), aisle),
+      'No reversible livestock route from the original loading room');
   }
   const pens = [];
   for (const room of rooms) {

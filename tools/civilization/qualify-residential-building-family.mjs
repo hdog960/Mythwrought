@@ -36,6 +36,44 @@ const facingSteps = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0]
 const species = ELDERWOOD_WORKERS.find(row => row.id === 'aw:seed-trader').species;
 const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } };
 const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
+const derivedWorkdayIntents = {
+  'barn-worker': { travel: ['walk-to-grain-reception', 'return-to-grain-store'],
+    rest: ['attend-grain-reception', 'work-in-grain-store'] },
+  'bath-attendant': { travel: ['walk-to-bathing-court', 'return-to-changing-room'],
+    rest: ['attend-bathing-court', 'attend-changing-room'] },
+};
+
+function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract) {
+  const { width, height, depth } = blueprint.footprint;
+  const occupied = new Set(blueprint.placements.map(({ at }) => at.join(',')));
+  const walk = new Set(blueprint.walkable.map(at => at.join(',')));
+  const inside = (x, z) => x >= 0 && x < width && z >= 0 && z < depth;
+  const foundations = blueprint.placements.filter(cell => cell.role === 'foundation').map(({ at: [x, , z] }) => [x, z]);
+  const entrances = blueprint.portals.filter(({ from }) => from === 'outside').map(({ at, to, opening, passable }) => {
+    const [x, y, z] = at;
+    const room = blueprint.rooms.find(({ id }) => id === to);
+    assert.ok(room, 'The original exterior portal must name an interior room');
+    assert.ok(passable && opening === 'two-high-physical-opening', 'Expected a passable original open exterior portal');
+    const clearance = ([dx, dz]) => {
+      let px = x + dx, pz = z + dz;
+      const inward = [x - dx, y, z - dz];
+      if (!inward.every((value, axis) => value >= room.min[axis] && value < room.max[axis]) ||
+          !walk.has(inward.join(',')) || walk.has([px, y, pz].join(','))) return false;
+      while (inside(px, pz)) {
+        if (occupied.has([px, y, pz].join(',')) || occupied.has([px, y + 1, pz].join(','))) return false;
+        px += dx;
+        pz += dz;
+      }
+      return true;
+    };
+    const facings = Object.entries(facingSteps).filter(([, step]) => clearance(step));
+    assert.equal(facings.length, 1, 'Cannot uniquely face the original exterior portal at ' + at.join(','));
+    return { at, facing: facings[0][0], road: true };
+  });
+  return createPlacementContract({ canonicalId: blueprint.id, sourceVersion, dimensions: [width, height, depth],
+    foundations, entrances, orientations: [turns], surfaceKinds: [blueprint.biome === 'enchanted-forest' ? 'enchanted' : blueprint.biome],
+    setbacks: 1, maxFoundationDepth: 4, maxFoundationCells: foundations.length * 4, maxSurfaceRise: 4 });
+}
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
   transfers, previous, allowCompactPack1 = false }) {
@@ -133,9 +171,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         const schema = Object.hasOwn(hearthSchema.QUOTAS, category) ? hearthSchema : communitySchema;
         schema.validateBlueprint(blueprint);
       }
-      const contract = placement ? createPlacementContract(placement) : createHearthFixtureContract(blueprint, {
-        sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
-      });
+      check = 'native-placement-contract';
+      const portals = blueprint.portals.filter(({ from }) => from === 'outside');
+      const standardEntrance = portals.length === 1 && portals[0].at[2] === 1;
+      const contract = placement ? createPlacementContract(placement) : standardEntrance ?
+        createHearthFixtureContract(blueprint, {
+          sourceVersion, turns, maxFoundationCells: blueprint.placements.filter(cell => cell.role === 'foundation').length * 4,
+        }) : openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract);
       const recessed = !testedSite ? new Set(contract.foundations.filter((_, index) => index % 4 === 0)
         .map(([x, z]) => `${origin[0] + x},${origin[2] + z}`)) : new Set();
       const groundY = (x, z) => origin[1] - 1 - Number(recessed.has(`${x},${z}`));
@@ -152,9 +194,10 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         canUseEntrance: () => true, canConnectRoad: () => true,
       });
       assert.ok(plan.ok, plan.reason);
-      assert.equal(plan.entrances.length, 1);
+      assert.equal(plan.entrances.length, contract.entrances.length, 'A planned placement lost an original outside portal');
       if (!testedSite) {
-        assert.equal(plan.foundationCells, recessed.size);
+        assert.equal(plan.foundationCells, recessed.size,
+          'The mounted foundation did not exercise every unique recessed bearing contact');
         result.structuralBasis = { sourceVersion, foundationContacts: contract.foundations.length,
           exercisedFoundationCells: plan.foundationCells, outsidePortals: plan.entrances.length };
       }
@@ -191,11 +234,15 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         });
       }
       check = 'native-entrance-and-clearance';
-      const [{ at: [ex, , ez], facing }] = plan.entrances;
-      const [dx, dz] = facingSteps[facing];
-      const approach = [2, 3, 4, 5, 6].map(length => [ex + dx * length, origin[1], ez + dz * length]);
-      const { walkableCellsChecked, doorPairsChecked } = verifyMountedHearthAccess(cold, overlay, plan, approach, doorSource.hearthsDoorCrossing);
-      result.nativeAccess = { walkableCellsChecked, doorPairsChecked };
+      const verifiedEntrances = plan.entrances.map(entrance => {
+        const { at: [ex, , ez], facing } = entrance;
+        const [dx, dz] = facingSteps[facing];
+        const approach = [2, 3, 4, 5, 6].map(length => [ex + dx * length, origin[1], ez + dz * length]);
+        return verifyMountedHearthAccess(cold, overlay, { ...plan, entrances: [entrance] }, approach, doorSource.hearthsDoorCrossing);
+      });
+      const [{ walkableCellsChecked, doorPairsChecked }] = verifiedEntrances;
+      result.nativeAccess = { walkableCellsChecked, doorPairsChecked,
+        ...(verifiedEntrances.length > 1 && { exteriorWalks: verifiedEntrances.map(({ exteriorWalk }) => exteriorWalk) }) };
 
       if (category === 'house' || category === 'inn') {
         check = category === 'house' ? 'resident-rooms-and-routes' : 'guest-rooms-and-routes';
@@ -229,6 +276,18 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
             assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [policy]).length, 1,
               'The original service rooms failed live workplace verification');
             row.liveCoverage = true;
+          }
+          if (result.workday?.derivedFromOriginalRooms) {
+            const { appearance, occupation, visitor, route } = result.workday;
+            const [x, , z] = original.dimensions;
+            const binding = { key: canonicalId.replaceAll(':', '-'), canonicalId, sourceVersion, turns,
+              extents: { x, z }, building: blueprint.title,
+              displayName: blueprint.title + (occupation === 'barn-worker' ? ' Barn Worker' : ' Bath Attendant'),
+              occupation, appearance, routeOffset: route, publicCell: visitor.cell, floor: visitor.floor,
+              publicShift: 0, intents: derivedWorkdayIntents[occupation] };
+            assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [binding]).length, 1,
+              'The derived room binding failed the existing physical workplace owner');
+            result.workday.nativeBinding = binding;
           }
         }
         catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }
