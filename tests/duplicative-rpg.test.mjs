@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {BLOCK, VoxelWorld, baseBlock, meshChunk, raycast, terrainHeight} from '../src/voxel.mjs';
+import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
 import {createSkylands} from '../src/veilreach/generation.mjs';
 import {voxelLandmarksForChunk} from '../src/voxel-landmarks.mjs';
 import {PHYSICAL_LAYER_COUNT, PHYSICAL_MAX_Y, PHYSICAL_MIN_Y, runtimeSectionForY} from '../src/world-height.mjs';
@@ -17,7 +18,7 @@ import {mountStockColumnGate, openStockDuplicativeWorld} from '../src/duplicativ
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {worldSlotKey} from '../src/seeds.mjs';
-import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR} from '../src/environment-ground.mjs';
+import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR, WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR} from '../src/environment-ground.mjs';
 import {WATER_CANDIDATE_ID} from '../src/block-packs/pack-2/water.mjs';
 import {waterImmersion} from '../src/physics.mjs';
 import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
@@ -437,7 +438,7 @@ test('current player uses native physics and only accepted motion reveals column
   assert.deepEqual(s.actorState(1).pose,end);
 });
 
-function nativeStockFixture() {
+function nativeStockFixture({seed = 179, generator = CURRENT_GENERATOR} = {}) {
   // Model the IndexedDB request boundary and cloning of checkpoint metadata.
   // This case keeps one active life and does not read the completed-life store.
   let head;
@@ -468,8 +469,7 @@ function nativeStockFixture() {
       return request;
     },
   };
-  const seed = 179;
-  const openNative = () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, CURRENT_GENERATOR)));
+  const openNative = () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
   return {indexedDB, seed, openNative};
 }
 
@@ -566,29 +566,33 @@ test('stock lifetime saves resume native momentum and accept older checkpoints t
   }
 });
 
+function nativeStockGI2({initialState, validateState, plan}) {
+  const scope = {worldId: 'stock', profileId: 'player', generation: 'lifetime-one'};
+  const host = {scope, initialState, validateState, plan,
+    readContext: () => ({...scope, actorId: 'player', mode: 'survival', active: true, writable: true}),
+    canInitialize: () => true,
+  };
+  let bytes = gameplayTransition(undefined, {kind: 'initialize'}, host).next;
+  return (kind, request) => {
+    const change = gameplayTransition(bytes, {kind, request}, host);
+    if (Object.hasOwn(change, 'next')) bytes = change.next;
+    return change.result;
+  };
+}
+
 test('stock retries earlier accepted GI2 outcomes without changing current inventory or poisoning recovery', async () => {
   const settings = nativeStockFixture();
   const live = await openStockDuplicativeWorld({...settings, create: true});
   const checkpoint = await openCheckpointStore(settings.indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
-  const scope = {worldId: 'stock', profileId: 'player', generation: 'lifetime-one'};
-  const host = {
-    scope,
-    readContext: () => ({...scope, actorId: 'player', mode: 'survival', active: true, writable: true}),
-    canInitialize: () => true,
+  const transition = nativeStockGI2({
     initialState: '{"cordage":0}',
     validateState: raw => Number.isSafeInteger(JSON.parse(raw).cordage),
     plan(request, raw) {
       const next = JSON.stringify({cordage: JSON.parse(raw).cordage + 1});
       return {claim: request.attemptId, state: next, outcome: next};
     },
-  };
-  let ownerBytes = gameplayTransition(undefined, {kind: 'initialize'}, host).next;
+  });
   let attestations = 0, projections = 0, wrongAttestation = false;
-  function transition(kind, request) {
-    const change = gameplayTransition(ownerBytes, {kind, request}, host);
-    if (Object.hasOwn(change, 'next')) ownerBytes = change.next;
-    return change.result;
-  }
   const binding = {
     ledger: 'gi2:frontier-gathering',
     owner: {
@@ -649,6 +653,63 @@ test('stock retries earlier accepted GI2 outcomes without changing current inven
     assert.equal(recovered.session.canonicalRevision(binding.ledger), 3);
     assert.equal(recovered.session.actorState(1).inventory.get('cordage').count, 3);
     assert.equal(projections, 3);
+  } finally {
+    recovered?.close();
+    checkpoint.close();
+    live.close();
+  }
+});
+
+test('stock recovery completes a previously accepted Frontier voxel projection in the same lifetime', async () => {
+  const settings = nativeStockFixture({seed: 1775983142, generator: WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR});
+  const live = await openStockDuplicativeWorld({...settings, create: true});
+  const checkpoint = await openCheckpointStore(settings.indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
+  // Use the original v1020 upper-course rush and its last native approach.
+  const cell = [421, 167, 275];
+  assert.equal(live.world.get(...cell), BLOCK.AIR);
+  live.session.arrive(10000, 'overworld', p(420.5, 275.5, 167));
+  const before = live.world.get(...cell);
+  assert.equal(before, GLEAMSTEP_RUSH_ID);
+  const outcome = {cell, before, after: BLOCK.AIR};
+  const transition = nativeStockGI2({initialState: '{"fiber":0}',
+    validateState: raw => [0, 1].includes(JSON.parse(raw).fiber),
+    plan: request => ({claim: request.attemptId, state: '{"fiber":1}', outcome: JSON.stringify(outcome)}),
+  });
+  const request = {actorId: 'player', source: 'harvest:foraging:gleamstep-rush', sourceRevision: '0',
+    attemptId: 'frontier-harvest-refused-projection', expectedRevision: 0, evidence: '{}'};
+  let projections = 0, recovered;
+  const binding = {ledger: 'gi2:frontier-gathering', owner: {
+    commit: input => transition('commit', input), recover: input => transition('recover', input),
+    read: () => transition('read'),
+  }, map(result, _receipt, state) {
+    return {domain: 'gather', operation: 'base-voxel', outcome: result, inventory: [['fiber', {count: JSON.parse(state).fiber}]]};
+  }, project({outcome: {cell, after}}) {
+    projections++;
+    if (projections === 1) throw Error('Original harvested cell refused projection');
+    assert.ok(live.world.set(...cell, after));
+  }};
+  try {
+    const initial = live.session.checkpoint();
+    await assert.rejects(live.commitOwner(binding, request), /refused projection/);
+    assert.equal(live.world.get(...cell), before);
+    assert.equal(live.paused, true);
+    assert.equal(transition('read').revision, 1);
+    const accepted = live.session.checkpoint();
+    const staged = await checkpoint.load(String(settings.seed));
+    assert.deepEqual(staged.runtime.pending.request, request);
+    assert.deepEqual(staged.state, initial.state);
+
+    assert.equal((await live.recoverOwner(binding)).receipt.revision, 1);
+    assert.equal(live.world.get(...cell), BLOCK.AIR);
+    assert.equal(projections, 2);
+    assert.equal(live.paused, false);
+    assert.deepEqual(live.session.checkpoint(), accepted);
+    assert.equal(live.session.actorState(1).inventory.get('fiber').count, 1);
+    recovered = await openStockDuplicativeWorld(settings);
+    assert.equal(recovered.world.get(...cell), BLOCK.AIR);
+    assert.equal(recovered.paused, false);
+    assert.deepEqual(recovered.session.checkpoint(), accepted);
+    assert.equal(transition('read').revision, 1);
   } finally {
     recovered?.close();
     checkpoint.close();

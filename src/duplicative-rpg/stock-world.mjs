@@ -69,6 +69,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const slot = String(seed);
   const store = await openCheckpointStore(indexedDB, storeName, { existingOnly: !create });
   let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
+  let pendingProjection = null;
   const openFresh = () => {
     const candidate = first ?? openNative();
     first = null;
@@ -171,8 +172,16 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         } },
       });
       const { result, recorded } = await binding.commit(pending.at, request);
-      if (recovery && !result.ok && result.reason !== 'not-committed') throw Error('Canonical owner recovery was refused');
-      if (recorded) project?.(accepted);
+      if (recovery && !result.ok && (pendingProjection || result.reason !== 'not-committed'))
+        throw Error('Canonical owner recovery was refused');
+      // A same-process retry can find the receipt already in the recording
+      // even though its separate physical projection failed before the save.
+      if (recorded && project) pendingProjection = immutableJSON(accepted);
+      if (pendingProjection) {
+        if (typeof project !== 'function') throw Error('Canonical owner projection is still pending');
+        project(pendingProjection);
+        pendingProjection = null;
+      }
       const durable = pending;
       pending = null;
       try { await persist(); }
