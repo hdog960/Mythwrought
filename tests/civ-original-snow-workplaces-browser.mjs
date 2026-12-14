@@ -149,6 +149,10 @@ try {
 
   report.stage = 'staffed Snowroot grain purchase';
   report.barnStance = await visit('farm-barn', [8, 1, 5]);
+  if (!scoped) {
+    report.firstVisit = await workplace('barn-worker');
+    if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
+  }
   report.barnWorkday = await wait(site => {
     const game = window.__mythwroughtTest;
     const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
