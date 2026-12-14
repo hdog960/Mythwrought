@@ -3,6 +3,7 @@ import { validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mj
 import { Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
+import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
@@ -102,13 +103,15 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
     requirePlacement(pack3, 'House requires its Pack 3 construction owner');
     requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
   }
-  if (manualRows.length) {
-    requireFittedConstruction(manual14.placeMany(manualRows));
-  }
-  for (const { asset, position, orientation, variant } of furnishingRows) {
+  function placeFurnishing({ asset, position, orientation, variant }) {
     const result = pack5.layer.place(asset, position, orientation, variant);
     requirePlacement(result.ok, result.reason);
   }
+  for (const row of furnishingRows) if (row.asset === PACK5_FIRED_BRICK) placeFurnishing(row);
+  if (manualRows.length) {
+    requireFittedConstruction(manual14.placeMany(manualRows));
+  }
+  for (const row of furnishingRows) if (row.asset !== PACK5_FIRED_BRICK) placeFurnishing(row);
   for (const { overlay, plan, at } of plots) {
     for (const door of overlay.doors) {
       const rotation = (door.yaw + plan.turns) % 4;

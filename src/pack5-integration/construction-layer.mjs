@@ -25,6 +25,14 @@ const worldBox=(box,cell)=>box.map((v,i)=>v+cell[i%3]);
 const pack2PlankId=59;
 const fullCell=[0,0,0,1,1,1];
 const fullCollision=boxes=>boxes.some(box=>box.length===fullCell.length&&box.every((value,index)=>value===fullCell[index]));
+export const PACK5_FIRED_BRICK='pack5:080';
+function firedBrickBackingAt(fixture,cell){
+  const record=fixture.cell(cell);
+  if(record?.symbolicId!==PACK5_FIRED_BRICK)return false;
+  const {descriptor}=resolvePack5BuilderAsset(record.symbolicId,record.variant);
+  return descriptor.attachment==='none'&&orientedParts(descriptor,record.rotation).some(part=>
+    offset(record.anchor,part.cell).every((coordinate,axis)=>coordinate===cell[axis])&&fullCollision(part.collisionBoxes));
+}
 
 function attachmentCells(descriptor,anchor,rotation,parts){
   if(descriptor.attachment==='floor')return parts.map(part=>[part.cell[0],part.cell[1]-1,part.cell[2]]);
@@ -131,6 +139,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
       });
     },
     cell(cell){return fixture.cell(cell);},
+    firedBrickBackingAt(cell){return firedBrickBackingAt(fixture,cell);},
     place(id,anchor,rotation=0,variant=null,{playerBox=null}={}){
       if(fixture.count()>=PACK5_BUILDER_MAX_INSTANCES)
         return {ok:false,reason:'Pack 5 builder instance budget reached'};
@@ -144,6 +153,7 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
     },
     remove(cell){
       const record=fixture.cell(cell);if(!record)return false;
+      if(firedBrickBackingAt(fixture,cell)&&world.manual14Layer?.supportsLegacyCell?.(cell))return false;
       const prior=record.anchor[1]>=UPPER_MIN_Y?record:null;
       const removed=fixture.remove(cell);
       if(removed)markMobSourceMutation(world);
@@ -266,22 +276,39 @@ export function createPack5ConstructionLayer(world,{upperRebuild=null}={}){
         entries:fixture.snapshot().entries.map(row=>[...row])};
     },
     /** Atomic: on rejected incoming state, the old layer remains intact. */
-    restore(snapshot){
+    restore(snapshot,{mountManual14=null}={}){
       if(!snapshot||typeof snapshot!=='object'||snapshot.schema!==undefined||
          snapshot.format!==PACK5_BUILDER_SIDECAR||snapshot.seed!==seed||
          !Array.isArray(snapshot.entries)||snapshot.entries.length>PACK5_BUILDER_MAX_INSTANCES)
         throw Error('Invalid or cross-seed Pack 5 builder sidecar');
       const replacement=makePack5Fixture(PACK5_BUILDER_FAMILIES);
-      for(const row of snapshot.entries){
+      function placeRow(row){
         if(!Array.isArray(row)||(row.length!==5&&row.length!==6))
           throw Error('Invalid Pack 5 builder sidecar row');
         const placed=attempt(replacement,row[3],row.slice(0,3),row[4],row[5]??null);
         if(!placed.ok)throw Error('Invalid Pack 5 builder sidecar placement: '+placed.reason);
       }
-      if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
-      markMobSourceMutation(world);
-      fixture=replacement;
-      return true;
+      const previousManual14=world.manual14Layer;
+      let restoredManual14;
+      try{
+        if(mountManual14){
+          for(const row of snapshot.entries)if(row?.[3]===PACK5_FIRED_BRICK)placeRow(row);
+          // This projection only exposes the validated independent masonry while the coupled save is prepared.
+          restoredManual14=mountManual14({occupied:cell=>Boolean(replacement.cell(cell)),
+            backing:cell=>firedBrickBackingAt(replacement,cell)});
+          world.manual14Layer=restoredManual14.layer;
+        }
+        for(const row of snapshot.entries)if(!mountManual14||row?.[3]!==PACK5_FIRED_BRICK)placeRow(row);
+        for(const row of readRows())if(row.symbolicId===PACK5_FIRED_BRICK&&
+          world.manual14Layer?.supportsLegacyCell?.(row.anchor)&&!firedBrickBackingAt(replacement,row.anchor))
+          throw Error('The saved masonry supports a mounted Pack 1/4 object');
+        if(upperEnabled)publishUpper(buildPack5UpperSections(replacement.snapshot().entries));
+        markMobSourceMutation(world);
+        fixture=replacement;
+        return restoredManual14??true;
+      }finally{
+        if(mountManual14)world.manual14Layer=previousManual14;
+      }
     }
   };
   return Object.freeze(api);

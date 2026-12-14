@@ -38,7 +38,7 @@ import {DUPLICATIVE_RPG_MODE,GAME_MODES,persistWorldGameMode,readWorldGameMode,r
 import {activeDuplicativeSeed,createStockDuplicativeSlot,duplicativeLifePorts,openSelectedDuplicativeSlot,selectDuplicativeSeed} from './duplicative-rpg/stock-world-slots.mjs';
 import {TemporalMinimap} from './duplicative-rpg/minimap.mjs';
 import {LIVE_CREATURE_DRAW_DISTANCE,LIVE_CREATURE_DRAW_LIMIT} from './mobs/live-projectile-budget.mjs';
-import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
+import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,CHUNK_SIZE,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
 import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
@@ -47,7 +47,7 @@ import {VILLAGE_ROAD_PAVING_ID} from './civilization/village-road.mjs';
 import {settlementClassForSite,settlementLandmarkId} from './civilization/settlement-identity.mjs';
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
-import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
+import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeSectionBounds,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
 import {planHeightStream} from './world-height-stream.mjs';
 import {UPPER_SECTION_BYTES,UPPER_STAGE_BYTES,admitUpperGpuBatch,upperGpuStats,validateUpperSectionGeometry,createUpperBatchBuilder} from './world-height-budget.mjs';
 import {DEFAULT_WORLD_SEED,SELECTED_SEED_KEY,LEGACY_WORLD_KEY,worldSeedFromText,worldSlotKey} from './seeds.mjs';
@@ -127,7 +127,7 @@ import {createG2ControlState,enterG2ControlOwnership,dispatchG2Control,
   releaseG2ControlOwnership} from './creative-integration/g2-control-state.mjs';
 import {inspectG2Landing,commitG2Landing} from './creative-integration/g2-landing.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './builder-assets/manual-five-pack.mjs';
-import {createManual14SavedBridge} from './builder-assets/manual14-layer.mjs';
+import {createManual14SavedBridge,prepareManual14MasonryRecovery} from './builder-assets/manual14-layer.mjs';
 import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder} from './builder-assets/manual-five-pack-live.mjs';
@@ -7035,16 +7035,42 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         import('./pack5-integration/terrain-buffer.mjs')
       ]);
       if(world!==requestedWorld)return false;
-      const candidate=createPack5LiveAdapter(world,{storage:localStorage,upperRebuild:rebuildUpperPack5});
+      const manualOptions={rebuild:refreshManual14Cells,allowCompactPack1:alphaPreview};
+      const mountManual14=prepareManual14MasonryRecovery(world,localStorage,manual14,manualOptions);
+      const recoveredUpper=new Set();
+      let mounting=Boolean(mountManual14);
+      const candidate=createPack5LiveAdapter(world,{storage:localStorage,mountManual14,upperRebuild(next,affected){
+        if(mounting){for(const key of affected)recoveredUpper.add(key);}
+        else rebuildUpperPack5(next,affected);
+      }});
       const box=[player.x-.28,player.feet,player.z-.28,
         player.x+.28,player.feet+1.78,player.z+.28];
-      if(candidate.layer.collidesPack5(box))
+      if(candidate.layer.collidesPack5(box)||candidate.restoredManual14?.collision(box))
         throw Error('Stored furnishing overlaps player. Move clear before loading.');
       const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20});
       if(world!==requestedWorld){renderer.dispose();return false;}
+      const priorManual14=manual14;
       pack5Builder=candidate;pack5Gpu=renderer;
       world.pack5Collision=box=>candidate.collision(box);
       world.pack5Layer=candidate.layer;
+      if(candidate.restoredManual14){
+        manual14=candidate.restoredManual14;
+        world.manual14Layer=manual14.layer;
+        const cells=manual14.layer.entries().map(row=>row.at);
+        for(const key of recoveredUpper){
+          const [cx,cz,index]=key.slice(4).split(',').map(Number);
+          cells.push([cx*CHUNK_SIZE,runtimeSectionBounds(index+1).minY,cz*CHUNK_SIZE]);
+        }
+        try{refreshManual14Cells(cells);}
+        catch(error){
+          manual14=priorManual14;world.manual14Layer=priorManual14.layer;
+          world.pack5Layer=null;world.pack5Collision=null;
+          pack5Builder=null;pack5Gpu=null;renderer.dispose();throw error;
+        }
+        const status=document.getElementById('manual14Status');
+        if(status)status.textContent='Ready · '+manual14.layer.size()+' saved shaped Pack 1/4 pieces for seed '+world.seed;
+      }
+      mounting=false;
       if(developmentHost?.connectDesertCityResidents&&!desertCityResidents.length){
         void developmentHost.connectDesertCityResidents(requestedWorld).then(residents=>{
           if(world!==requestedWorld||!residents.length||desertCityResidents.length)return;

@@ -1,4 +1,4 @@
-import { createManual14SavedBridge } from '../builder-assets/manual14-layer.mjs';
+import { createManual14SavedBridge, prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
 import { meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
@@ -103,14 +103,18 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
     createPack3LiveBridge(world, storage) : null;
   if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
-  const manual14 = createManual14SavedBridge(world, storage, { allowCompactPack1 });
-  if (manual14.blocked) throw Error('Stored Manual 1–4 construction is damaged');
-  world.manual14Layer = manual14.layer;
-  world.manual14Collision = manual14.collision;
+  const manualOptions = { allowCompactPack1 };
+  const initialManual14 = createManual14SavedBridge(world, storage, manualOptions);
+  const mountManual14 = prepareManual14MasonryRecovery(world, storage, initialManual14, manualOptions);
+  if (initialManual14.blocked && !mountManual14) throw Error('Stored Manual 1–4 construction is damaged');
+  world.manual14Layer = initialManual14.layer;
   const upperFurnitureOwners = new Set();
-  const pack5 = createPack5LiveAdapter(world, { storage, upperRebuild: (_next, affected) => {
+  const pack5 = createPack5LiveAdapter(world, { storage, mountManual14, upperRebuild: (_next, affected) => {
     for (const key of affected) upperFurnitureOwners.add(key);
   } });
+  const manual14 = pack5.restoredManual14 ?? initialManual14;
+  world.manual14Layer = manual14.layer;
+  world.manual14Collision = manual14.collision;
   world.pack5Layer = pack5.layer;
   world.pack5Collision = pack5.collision;
   function validateUpperFurnishings() {

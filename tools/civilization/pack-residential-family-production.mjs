@@ -7,6 +7,8 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
+import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
   PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
@@ -16,8 +18,11 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, priorDirectory, output, ...options] = process.argv.slice(2);
 const evidencePrefix = '--indexed-roof-evidence=';
-const evidencePaths = options.filter(option => option.startsWith(evidencePrefix)).map(option => option.slice(evidencePrefix.length));
-const reports = options.filter(option => !option.startsWith(evidencePrefix));
+const galleryTerrainPrefix = '--gallery-terrain=';
+const galleryInstalledPrefix = '--gallery-installed=';
+const optionPaths = prefix => options.filter(option => option.startsWith(prefix)).map(option => option.slice(prefix.length));
+const evidencePaths = optionPaths(evidencePrefix);
+const reports = options.filter(option => !option.startsWith('--'));
 assert.ok(builder && priorDirectory && output && reports.length && new Set(reports).size === reports.length,
   'Pass pinned Builder, the prior approved production directory, a new output directory and native housing qualification reports.');
 const root = fileURLToPath(new URL('../../', import.meta.url));
@@ -25,8 +30,23 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const ref = (bytes, id) => 'sha256:' + sha(bytes) + (id ? '#' + id : '');
 const started = performance.now();
 const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
+const evidenceReports = prefix => Promise.all(optionPaths(prefix).map(async path => {
+  const bytes = await readFile(path);
+  return { bytes, data: JSON.parse(bytes) };
+}));
+const [galleryTerrain, galleryInstalled] = await Promise.all([
+  evidenceReports(galleryTerrainPrefix), evidenceReports(galleryInstalledPrefix),
+]);
+for (const { data } of galleryTerrain) {
+  assert.deepEqual([data.builderHead, data.builderTree], [builderHead, builderTree]);
+  assert.ok(data.saveUnchanged && data.site.biome === 'desert' && settlementClassForSite(data.site.id) === 'city');
+}
+assert.equal(new Set(galleryTerrain.map(({ data }) => data.seed)).size, galleryTerrain.length);
+assert.equal(new Set(galleryInstalled.map(({ data }) => data.canonicalId)).size, galleryInstalled.length);
+assert.equal(options.length, reports.length + evidencePaths.length + galleryTerrain.length + galleryInstalled.length);
 const indexedByAsset = new Map();
 const indexedMixedBySource = new Map();
+const indexedContactsBySource = new Map();
 for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))) {
   const indexed = JSON.parse(bytes);
   assert.equal(indexed.stage, 'indexed original roof rendered and recovered exactly offline');
@@ -36,6 +56,17 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
   assert.ok(indexed.indexedSections > 0);
   const materials = new Map(Object.entries(indexed.materials ?? { [indexed.asset]: indexed.exactOriginalCells }));
   assert.ok([...materials.values()].every(count => Number.isSafeInteger(count) && count > 0));
+  if (indexed.contacts) {
+    assert.ok(indexed.compact && indexed.rawVertices > PACK3_RUNTIME_INDEX_INPUT_LIMIT && indexed.visibleVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT &&
+      indexed.indexedDraws > 0 && indexed.roofVertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && indexed.roofBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
+    assert.ok([indexed.layout, indexed.section].every(point => point?.length === 3 && point.every(Number.isSafeInteger)));
+    assert.match(indexed.overlaySha256, /^[a-f0-9]{64}$/);
+    assert.deepEqual(indexed.errors, []);
+    const witnesses = indexedContactsBySource.get(indexed.sourceVersion) ?? [];
+    witnesses.push({ ...indexed, materials, receipt: ref(bytes, indexed.source) });
+    indexedContactsBySource.set(indexed.sourceVersion, witnesses);
+    continue;
+  }
   let raw = 0, vertices = 0, meshBytes = 0, cells = 0;
   for (const [asset, count] of materials) {
     const cost = (indexed.compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, indexed.yaw);
@@ -76,6 +107,17 @@ function indexedRoofReceipts(blueprint, result) {
   assert.ok(result.turns === 0 && originalRoof.every(cell => ['none', 'north'].includes(cell.orientation)));
   const compact = result.roofAlignment.compact === true;
   const sections = measureNorthRoofSections(originalRoof, result.roofAlignment.origin, { compact });
+  const contacts = result.roofAlignment.contacts ? measureNorthRoofSections(originalRoof, result.roofAlignment.origin,
+    { compact, contacts: true }) : null;
+  const coveredContacts = (indexedContactsBySource.get(result.sourceVersion) ?? []).filter(witness => {
+    if (!contacts || witness.layout.join(',') !== result.roofAlignment.origin.join(',')) return false;
+    const [cx, index, cz] = witness.section, key = [cx, index, cz].join(',');
+    const original = sections.get(key), visible = contacts.get(key);
+    if (!original || !visible) return false;
+    assert.deepEqual([witness.rawVertices, witness.visibleVertices, witness.roofVertices, witness.roofBytes, witness.materials],
+      [original.raw, visible.raw, visible.vertices, visible.bytes, visible.counts]);
+    return true;
+  });
   const mixed = indexedMixedBySource.get(result.sourceVersion) ?? [];
   const coveredMixed = mixed.filter(witness => {
     const sourceSection = sections.get(witness.section);
@@ -84,8 +126,16 @@ function indexedRoofReceipts(blueprint, result) {
     return true;
   });
   const receipts = new Set();
-  for (const section of sections.values()) {
+  for (const [key, section] of sections) {
     if (section.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) continue;
+    if (contacts && section.raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT) {
+      const visible = contacts.get(key);
+      const witness = coveredContacts.find(row => visible.raw <= row.visibleVertices && visible.vertices <= row.roofVertices &&
+        visible.bytes <= row.roofBytes && [...visible.counts].every(([asset, count]) => count <= row.materials.get(asset)));
+      assert.ok(witness, 'Missing installed same-source roof contact evidence at the original material and density');
+      receipts.add(witness.receipt);
+      continue;
+    }
     const candidates = section.counts.size === 1 ? [indexedByAsset.get([section.counts.keys().next().value, compact].join(':'))] : coveredMixed;
     const witness = candidates.find(evidence => evidence && section.vertices <= evidence.vertices &&
       evidence.compact === compact && section.bytes <= evidence.meshBytes &&
@@ -95,6 +145,49 @@ function indexedRoofReceipts(blueprint, result) {
   }
   assert.ok(receipts.size > 0);
   return [...receipts].sort();
+}
+
+function verifyGalleryMount(result, overlay) {
+  const { canonicalId, sourceVersion } = result;
+  const mounted = result.fixtureOverrides.flatMap(([index, patch]) => {
+    const fixture = overlay.staticPlacements[index];
+    if (!patch.at || fixture.asset !== 'pack4:064') return [];
+    const shape = resolveManualFivePackAsset(fixture.asset, { numericId: fixture.numericId, orientation: fixture.orientation });
+    const localBacking = patch.at.map((value, axis) => value + shape.supportOffsets[0][axis]);
+    const wall = overlay.staticPlacements.find(row => row.asset === 'pack5:080' && row.at.every((value, axis) => value === localBacking[axis]));
+    return wall ? [{ fixture, wall, localBacking, orientation: shape.orientation }] : [];
+  });
+  if (!mounted.length) return null;
+  assert.equal(mounted.length, 1);
+  assert.equal(result.turns, 0);
+  const proof = galleryInstalled.find(({ data }) => data.canonicalId === canonicalId && data.sourceVersion === sourceVersion);
+  assert.ok(proof && proof.data.stage === 'original gallery mounting, grounded bedroom route and cold stock recovery verified',
+    'Original cross-pack gallery needs its installed physical and recovery evidence');
+  const { scope, stageSha256, recovered, groundStops, errors } = proof.data;
+  assert.ok(recovered.exactSave && recovered.historical && recovered.offline && recovered.mesh.furnishingVertices > 0);
+  assert.ok(groundStops.length > 3 && groundStops.every(({ reached }) => reached.onGround && !reached.creative));
+  assert.deepEqual(errors, []);
+  const placements = galleryTerrain.flatMap(({ bytes, data }) => {
+    const row = data.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion && row.state === 'native-placement');
+    if (!row) return [];
+    const { accepted } = row;
+    assert.ok(accepted.turns === 0 && accepted.foundations > 0 && accepted.mountedEntrances.every(door => door.road));
+    assert.ok(accepted.interiors.exactColdHousing);
+    assert.deepEqual(accepted.interiors.rooms.map(({ room, bedVariant, bedRotation, routePositions }) => ({ room, bedVariant,
+      bedRotation, routePositions })), result.rooms.map(({ room, bedVariant, bedRotation, route }) => ({ room, bedVariant,
+      bedRotation, routePositions: route.length })));
+    return [{ scope: { seed: data.seed, site: data.site.id, generator: data.generator }, stageSha256: accepted.stageSha256,
+      origin: accepted.origin, evidence: ref(bytes, canonicalId) }];
+  });
+  assert.ok(placements.length >= 2, 'Original gallery mounting needs independent ordinary terrain evidence');
+  const placement = placements.find(row => row.stageSha256 === stageSha256 && row.scope.site === scope.site &&
+    row.scope.seed === scope.seed && row.scope.generator === scope.generator);
+  assert.ok(placement);
+  const [{ fixture, wall, localBacking, orientation }] = mounted;
+  const worldAt = point => point.map((value, axis) => value + placement.origin[axis]);
+  assert.deepEqual([recovered.lamp, recovered.backing, recovered.light, recovered.wall.asset, recovered.wall.variant],
+    [worldAt(fixture.at), worldAt(localBacking), { asset: fixture.asset, orientation, supports: [worldAt(localBacking)] }, wall.asset, wall.variant]);
+  return { installed: ref(proof.bytes, canonicalId), placements };
 }
 const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
 const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity, installedCompactPack1] = await Promise.all([
@@ -189,6 +282,7 @@ for (const filename of reports) {
       const fixture = { [blueprint.id]: { sourceVersion, overrides: result.fixtureOverrides } };
       const overlay = buildReviewedHearthOverlay(blueprint, sourceVersion, { fixtureOverlays: fixture }, buildHearthsDoorSuccessor);
       assert.equal(overlay.doors.length, result.nativeAccess.doorPairsChecked);
+      const galleryMount = verifyGalleryMount(result, overlay);
       let pack5Bytes = 0;
       for (const placement of overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack5:'))) {
         const { asset, variant } = placement;
@@ -202,7 +296,7 @@ for (const filename of reports) {
         pack5Bytes += meshSizes.get(key);
       }
       const orientation = result.turns;
-      const supported = blueprint.size === 'small' ? ['village', 'town'] : blueprint.size === 'medium' ?
+      const supported = galleryMount ? ['city'] : blueprint.size === 'small' ? ['village', 'town'] : blueprint.size === 'medium' ?
         ['village', 'town', 'city'] : ['town', 'city'];
       const native = ref(archive, canonicalId);
       const visualPath = original.visualEvidence;
@@ -215,6 +309,7 @@ for (const filename of reports) {
         ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
         ...(compactSections.length ? { compactPack1: { sections: compactSections, installed: ref(installedCompactPack1) } } : {}),
         ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: indexedReceipts } } : {}),
+        ...(galleryMount && { galleryMount }),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },
         pack5Bytes, originalSource: result.producer };
       const toLocal = point => point.map((coordinate, axis) => coordinate - result.nativeOrigin[axis]);
@@ -245,7 +340,7 @@ for (const entry of entries) {
   approval.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
     settlements: entry.classes, placement: result.placement, residentCapacity: entry.rooms,
     receipts: { structural: entry.originalWitness ? 'sha256:' + entry.originalWitness.digest + '#' + entry.canonicalId : entry.native,
-      functional: entry.native,
+      functional: entry.galleryMount?.installed ?? entry.native,
       visual: entry.visual.receipt, placement: entry.native, approval: ref(decision, entry.canonicalId) } });
 }
 approval.indexSha256 = sha(packedIndex);

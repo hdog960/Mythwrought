@@ -2,11 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK,collides} from '../src/voxel.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {createManual14SavedBridge,prepareManual14MasonryRecovery} from '../src/builder-assets/manual14-layer.mjs';
 import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';
 import {createPack5LiveAdapter} from '../src/pack5-integration/live-adapter.mjs';
 import {pack5TerrainVertices,createPack5GpuStream} from '../src/pack5-integration/terrain-buffer.mjs';
 import {pack5SidecarKey,loadPack5SidecarSafe,savePack5SidecarSafe} from '../src/pack5-integration/sidecar-storage.mjs';
-const store=()=>{const m=new Map();return {m,getItem:k=>m.has(k)?m.get(k):null,setItem(k,v){m.set(k,v);}};};
+import {saveFingerprint} from '../src/persistence.mjs';
+const store=()=>{const m=new Map();return {m,getItem:k=>m.has(k)?m.get(k):null,setItem(k,v){m.set(k,v);},removeItem:k=>m.delete(k)};};
 const plainWorld=(seed=7)=>{const m=new Map();return {seed,get(x,y,z){return m.get([x,y,z].join(','))??0;},
   set(x,y,z,id){m.set([x,y,z].join(','),id);return true;}};};
 function mockGl(){
@@ -82,6 +84,47 @@ test('original market counter reopens on a full Pack 2 plank and refuses an open
   assert.deepEqual(reopened.snapshot(),first.snapshot());
   assert.equal(JSON.stringify(world.save()),before);
   assert.deepEqual(world.pack2Snapshot(),pack2);
+});
+test('Fired Brick and mounted Pack 1/4 fixtures restore together with both attachment directions intact',()=>{
+  const storage=store(),world=plainWorld(),manual=createManual14SavedBridge(world,storage);
+  world.manual14Layer=manual.layer;
+  const furnishings=createPack5LiveAdapter(world,{storage});
+  world.pack5Layer=furnishings.layer;
+  const backing=[2,19,3],lamp=[2,19,2],counterFloor=[4,18,2];
+  assert.ok(furnishings.layer.place('pack5:080',backing,1,'kiln-soldier-course').ok);
+  assert.ok(manual.placeMany([{asset:'pack4:064',numericId:177,orientation:0,at:lamp},
+    {asset:'pack1:002',numericId:10,at:counterFloor}]).ok);
+  assert.ok(furnishings.layer.place('pack5:086',[4,19,2],2,'ledger-service').ok);
+  assert.ok(furnishings.save().ok);
+  const exact=JSON.stringify([...storage.m]);
+  const reopened=plainWorld(),initial=createManual14SavedBridge(reopened,storage);
+  assert.match(initial.blocked,/Missing certified structural mount/);
+  reopened.manual14Layer=initial.layer;
+  const mountManual14=prepareManual14MasonryRecovery(reopened,storage,initial,{});
+  const recovered=createPack5LiveAdapter(reopened,{storage,mountManual14});
+  assert.equal(reopened.manual14Layer,initial.layer);
+  assert.deepEqual(recovered.snapshot(),furnishings.snapshot());
+  assert.deepEqual(recovered.restoredManual14.snapshot(),manual.snapshot());
+  assert.equal(JSON.stringify([...storage.m]),exact);
+  reopened.manual14Layer=recovered.restoredManual14.layer;
+  reopened.pack5Layer=recovered.layer;
+  assert.equal(recovered.layer.remove(backing),false);
+  assert.throws(()=>recovered.layer.restore({...recovered.snapshot(),entries:recovered.snapshot().entries.slice(1)}),/supports a mounted/);
+  assert.equal(recovered.restoredManual14.remove(counterFloor).ok,false);
+
+  const key=pack5SidecarKey(world.seed),raw=JSON.stringify({...recovered.snapshot(),entries:[[...backing,'pack5:081',0,'sunburst-encaustic']]});
+  storage.setItem(key+'.journal',JSON.stringify({version:1,seed:world.seed,checksum:saveFingerprint(raw),raw}));
+  const journalBytes=JSON.stringify([...storage.m]);
+  const fresh=plainWorld(),old=createManual14SavedBridge(fresh,storage);
+  const fallback=createPack5LiveAdapter(fresh,{storage,mountManual14:prepareManual14MasonryRecovery(fresh,storage,old,{})});
+  assert.equal(fallback.load.source,'primary');
+  assert.deepEqual(fallback.restoredManual14.snapshot(),manual.snapshot());
+  assert.equal(JSON.stringify([...storage.m]),journalBytes);
+  storage.removeItem(key);
+  assert.throws(()=>createPack5LiveAdapter(fresh,{storage,mountManual14:prepareManual14MasonryRecovery(fresh,storage,old,{})}),
+    /no saved bytes changed/);
+  assert.ok(recovered.restoredManual14.remove(lamp).ok);
+  assert.equal(recovered.layer.remove(backing),true);
 });
 test('malformed and cross-seed sidecars fail closed and do not destroy original or current placements',()=>{
   const s=store(),a=createPack5ConstructionLayer(plainWorld());

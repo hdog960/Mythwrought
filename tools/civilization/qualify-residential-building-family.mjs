@@ -27,6 +27,7 @@ import { verifyAuthoredHearthWorkday, verifyAuthoredInnReception } from './origi
 import { verifyOriginalStableShelter } from './original-stable-shelter.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { verifyMountedHearthAccess } from './mounted-hearth-access.mjs';
+import { readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const sha = value => createHash('sha256').update(value).digest('hex');
 const facingSteps = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
@@ -35,7 +36,7 @@ const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } 
 const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
-  previous, previousGeometryDirectory, allowCompactPack1 = false }) {
+  transfers, previous, previousGeometryDirectory, allowCompactPack1 = false }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
@@ -94,8 +95,9 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         assert.equal(existing.replay.snapshotSha256 ?? existing.replay.snapshotDigest, testedSite.snapshotSha256);
         result.originalWitness = { file: testedSite.evidence, digest: prior.digest, snapshot: testedSite.snapshotSha256 };
       }
-      const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
-      geometryReads++;
+      const { blueprint, archiveRead } = await readPinnedBlueprint(inherited, original, transfers);
+      geometryReads += Number(archiveRead);
+      transferReads += Number(!archiveRead);
       const geometry = JSON.stringify(blueprint);
       assert.equal(sha(geometry), sourceVersion);
       assert.equal(blueprint.id, canonicalId);

@@ -5,9 +5,10 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { pack4BuilderAsset } from '../../src/block-packs/pack-4/builder-handoff.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { PACK5_FIRED_BRICK } from '../../src/pack5-integration/construction-layer.mjs';
 
 const facings = ['north', 'east', 'south', 'west'];
-const solidWall = new Set(['live:wood', 'live:stone', 'pack1:006', 'pack2:013']);
+const solidWall = new Set(['live:wood', 'live:stone', 'pack1:006', 'pack2:013', PACK5_FIRED_BRICK]);
 const legacyStablePens = new Set(['west-front', 'east-front', 'west-rear', 'east-rear']);
 
 function originalStableTroughs(blueprint) {

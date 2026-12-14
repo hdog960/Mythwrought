@@ -12,9 +12,14 @@ const playerBounds=p=>{
   if(!p||![p.x,p.feet,p.z].every(Number.isFinite))throw Error('Invalid Pack 5 builder player');
   return [p.x-BODY_RADIUS,p.feet,p.z-BODY_RADIUS,p.x+BODY_RADIUS,p.feet+BODY_HEIGHT,p.z+BODY_RADIUS];
 };
-export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null}={}){
+export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null,mountManual14=null}={}){
   const layer=createPack5ConstructionLayer(world,{upperRebuild});
-  const load=storage?loadPack5SidecarSafe(storage,layer):{source:'new',recovered:false,count:0};
+  let restoredManual14;
+  const recovery=mountManual14?{
+    restore(doc){restoredManual14=layer.restore(doc,{mountManual14});}
+  }:undefined;
+  const load=storage?loadPack5SidecarSafe(storage,layer,recovery):{source:'new',recovered:false,count:0};
+  if(mountManual14&&!restoredManual14)throw Error('The original Pack 1/4 fixture needs its saved Pack 5 masonry');
   const persist=action=>{
     const old=layer.snapshot(),result=action();
     if(result===false||result?.ok===false)return result;
@@ -32,7 +37,7 @@ export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null}={}
     return result;
   };
   const api={
-    layer,load,
+    layer,load,...(restoredManual14&&{restoredManual14}),
     collision(box){return layer.collidesPack5(box);},
     // Live terrain mining must never remove the backing support beneath an
     // existing floor, wall or ceiling furnishing or a multi-cell floor piece.

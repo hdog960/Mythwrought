@@ -73,10 +73,11 @@ function groupSections(entries){
  }
  return groups;
 }
-export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalCell=null,allowCompactPack1=false}={}){
+export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalCell=null,externalBacking=null,allowCompactPack1=false}={}){
  if(!world||!Number.isSafeInteger(world.seed)||typeof world.get!=='function'||
    !Number.isSafeInteger(maxCells)||maxCells<1||maxCells>MANUAL14_MAX_CELLS||
-   (externalCell!==null&&typeof externalCell!=='function')||typeof allowCompactPack1!=='boolean')
+   (externalCell!==null&&typeof externalCell!=='function')||
+   (externalBacking!==null&&typeof externalBacking!=='function')||typeof allowCompactPack1!=='boolean')
    throw TypeError('Invalid manual 1/4 layer host');
  let placed=new UpperIndexedMap(),sections=new Map(),upperRevision=0;
  function commitPlaced(next,nextSections){
@@ -92,6 +93,7 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
  const solidAt=(at,future)=>{
   const own=future.get(key(at));
   if(own)return own.shape.collisionBoxes.length>0;
+  if(world.pack5Layer?.firedBrickBackingAt?.(at)||externalBacking?.(at)===true)return true;
   if(world.pack3Runtime?.get?.(at))
    return Boolean(world.pack3Runtime.readShape(...at)?.boxes?.length);
   const id=world.get(...at);
@@ -295,4 +297,17 @@ export function createManual14SavedBridge(world,storage,opts={}){
    snapshot:()=>layer.snapshot(),target:(...a)=>layer.target(...a),
    supportsLegacyCell:at=>layer.supportsLegacyCell(at),
    collision:b=>layer.collision(b)});
+}
+
+export function prepareManual14MasonryRecovery(world,storage,previous,options){
+  if(!previous?.blocked?.includes('Missing certified structural mount at '))return null;
+  return projection=>{
+    let staged=projection;
+    try{
+      const bridge=createManual14SavedBridge(world,storage,{...options,
+        externalCell:at=>staged?.occupied(at)===true,externalBacking:at=>staged?.backing(at)===true});
+      if(bridge.blocked)throw Error(bridge.blocked);
+      return bridge;
+    }finally{staged=null;}
+  };
 }

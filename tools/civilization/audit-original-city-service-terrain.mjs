@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
@@ -12,10 +13,11 @@ import { inspectDesertVillageWorkplaces } from '../../src/civilization/desert-vi
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
+import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenIndexedFoundation } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { isOriginalModuleBlueprint, mountSettlementConstruction, originalModuleStaticPlacements, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
-import { discoverProceduralSettlementSite, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
+import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
 import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
@@ -30,14 +32,19 @@ import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
 const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
+const homeOption = selection.find(value => value.startsWith('--native-homes='));
+const homeReport = homeOption && JSON.parse(await readFile(homeOption.slice('--native-homes='.length)));
+const siteOption = selection.find(value => value.startsWith('--city-site='));
+const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/^--city-site=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
-const ids = selection.filter(value => value !== directoryOption && value !== orientationOption);
+const ids = selection.filter(value => value !== directoryOption && value !== orientationOption && value !== homeOption && value !== siteOption);
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
   (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
-  selection.length === ids.length + Number(Boolean(directoryOption)) + Number(Boolean(orientationOption)),
+  Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
+    Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(siteOption)),
 'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original medium or large City designs, with optional --turn=0..3.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
@@ -47,6 +54,7 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
   load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
 ]);
+if (homeReport) assert.deepEqual([homeReport.builderHead, homeReport.builderTree], [builderHead, builderTree]);
 const values = new Map();
 const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
   getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
@@ -54,12 +62,13 @@ const { world } = await createMountainV8CandidateWorld(seedText, { confirmed: tr
   factory: { databases: async () => [], open() { throw Error('Native City service assessment is read-only'); } },
   locks: { request: (name, { mode }, run) => run({ name, mode }) },
   allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
-const site = discoverProceduralSettlementSite(world, ...region);
+const site = discoverProceduralSettlementSite(world, ...region, alternateSite);
 assert.ok(site?.classification === 'city');
 mountSettlementConstruction(world, storage, { allowCompactPack1: true });
 const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...values]]);
 const before = snapshot();
 const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
+const outsideRegion = (x, z) => !settlementRegionContains(...region, x, z);
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
 let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
@@ -87,9 +96,21 @@ for (const canonicalId of ids) {
   // producer payload and its verified archive identity stay intact.
   const blueprint = producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
-  let institution, contract, hearthEntry, moduleCells;
+  let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
   try {
-    if (role === 'housing' || auxiliary) {
+    const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
+    if (reviewedHome) {
+      assert.ok(reviewedHome.state === 'native-compatible' && reviewedHome.nativeAccess.walkableCellsChecked > 0 && reviewedHome.rooms.length > 0);
+      assert.deepEqual(reviewedHome.producer, { path: source.sourcePath, blob: source.sourceBlob });
+      hearthEntry = reviewedHome;
+      contract = createPlacementContract(reviewedHome.placement);
+      buildingOverlay = candidate => buildReviewedHearthOverlay(candidate, sourceVersion, {
+        fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: reviewedHome.fixtureOverrides } },
+      }, buildHearthsDoorSuccessor);
+      const toLocal = point => point.map((coordinate, axis) => coordinate - reviewedHome.nativeOrigin[axis]);
+      homeTemplates = reviewedHome.rooms.map(row => ({ ...row, house: canonicalId, sourceVersion, origin: [0, 0, 0],
+        turns: reviewedHome.turns, bed: toLocal(row.bed), route: row.route.map(toLocal) }));
+    } else if (role === 'housing' || auxiliary) {
       production ??= await openOrdinaryDesertProduction({ assets: catalogRoot, async fetcher(url) {
         const relative = new URL(url).pathname.slice(catalogRoot.pathname.length);
         return new Response(await readFile(new URL(relative, assetRoot)));
@@ -100,6 +121,8 @@ for (const canonicalId of ids) {
       else assert.ok(hearthEntry.settlements?.includes('town') && production.residentCapacity(hearthEntry) > 0,
         'Exact medium or large residence needs a qualified shared house contract');
       contract = createPlacementContract(hearthEntry.placement);
+      homeTemplates = production.homeTemplates;
+      buildingOverlay = production.buildHearthsDoorSuccessor;
     } else if (isOriginalInstitutionBlueprint(blueprint)) {
       institution = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
       contract = institution.contract;
@@ -122,7 +145,7 @@ for (const canonicalId of ids) {
     continue;
   }
   const promising = [], seenPlots = new Set(), refusals = {};
-  const hearth = hearthEntry && production.buildHearthsDoorSuccessor(blueprint);
+  const hearth = buildingOverlay?.(blueprint);
   const roof = hearth || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
     blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
       .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ??
@@ -161,17 +184,20 @@ for (const canonicalId of ids) {
   if (refusedTurns.length || requestedTurn !== undefined)
     contract = createPlacementContract({ ...contract, orientations: requestedTurn === undefined ? orientations : [requestedTurn] });
   if (!terrain) {
-    const scan = scanVillageBearingTerrain(world, site, bearing, () => true);
+    const scan = scanVillageBearingTerrain(world, site, bearing, () => true, homeReport ? 256 : 192);
     let step = scan.next();
     while (!step.done) step = scan.next();
     terrain = step.value;
   }
-  const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
+  const centers = rankExactVillageFoundationCenters(site, contract, terrain, homeReport ? outsideRegion : () => false,
+    [], homeReport ? 320 : 240, Boolean(hearthEntry));
   const materialHeights = [...new Set([...roof, ...(moduleCells ?? [])].map(({ at }) => at[1]))], materialAlignments = new Map();
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, 'city', {
-      centers: centers.slice(offset, offset + 8), radius: 8, stride: 1, tradeApproach: !hearthEntry,
+      centers: centers.slice(offset, offset + 8), radius: homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
+      supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
+      ...(homeReport && { isReserved: outsideRegion }),
       screenFoundation: (x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns),
       acceptPlacement(candidate) {
         const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
@@ -219,7 +245,7 @@ for (const canonicalId of ids) {
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === 'city' ? blueprint : null };
       const writer = await prepareSettlementMaterializer({ world, survey, catalog,
-        buildHearthsDoorSuccessor: hearthEntry && production.buildHearthsDoorSuccessor });
+        buildHearthsDoorSuccessor: buildingOverlay });
       let readback;
       const stage = writer.stage(storage, value => { readback = value; });
       assert.ok(stage.ok && readback.reopened?.source === 'primary');
@@ -234,8 +260,10 @@ for (const canonicalId of ids) {
           assert.ok(verified?.publicCell, 'The original staffed service requires its mounted workday and public stance');
           interiors = { occupation: verified.contract.occupation, route: verified.route, publicCell: verified.publicCell };
         } else {
-          const homes = inspectSettlementHomes(cold, site.id, plots, production.homeTemplates, site.biome);
-          assert.equal(homes.length, production.residentCapacity(hearthEntry), 'Every original room requires its verified bed and grounded two-way course');
+          const homes = inspectSettlementHomes(cold, site.id, plots, homeTemplates, site.biome);
+          assert.equal(homes.length, homeTemplates.filter(row => row.house === canonicalId && row.sourceVersion === sourceVersion &&
+            row.turns === plan.turns).length, 'Every original room requires its verified bed and grounded two-way course');
+          assert.ok(homes.length > 0);
           interiors = { rooms: homes.map(({ id, room, bed, bedVariant, bedRotation, route }) =>
             ({ id, room, bed, bedVariant, bedRotation, routePositions: route.length })), exactColdHousing: true };
         }

@@ -26,7 +26,7 @@ function readJournal(raw,seed){
   parseRaw(journal.raw,seed);
   return journal.raw;
 }
-export function loadPack5SidecarSafe(storage,layer){
+export function loadPack5SidecarSafe(storage,layer,{restore=doc=>layer.restore(doc)}={}){
   if(!storage||typeof storage.getItem!=='function'||!layer||!Number.isSafeInteger(layer.seed))
     throw Error('Invalid Pack 5 sidecar loader');
   const key=pack5SidecarKey(layer.seed);
@@ -40,7 +40,7 @@ export function loadPack5SidecarSafe(storage,layer){
   if(backup!==null){try{parseRaw(backup,layer.seed);entries.push({source:'backup',raw:backup});}catch(e){errors.push(String(e));}}
   for(const entry of entries){
     try{
-      layer.restore(parseRaw(entry.raw,layer.seed));
+      restore(parseRaw(entry.raw,layer.seed));
       return {source:entry.source,recovered:entry.source!=='primary'||(journal!==null&&entry.raw!==primary),
         count:layer.count()};
     }catch(e){errors.push(String(e));}

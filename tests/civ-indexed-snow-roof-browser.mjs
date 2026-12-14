@@ -27,6 +27,10 @@ const candidates = {
     sourceVersion: '44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95', compact: true, elevationOffset: 9 },
   'desert-contact-medium': { canonicalId: 'r1:house:desert:medium:005', alignment: [2, 14, 4], asset: 'pack3:024', section: 0, count: 84,
     sourceVersion: '14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f', compact: true, contacts: true },
+  'desert-contact-upper': { canonicalId: 'r1:house:desert:medium:005', alignment: [2, 14, 4], asset: 'pack3:024', section: 1, count: 84,
+    sourceVersion: '14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f', compact: true, contacts: true },
+  'desert-windcatcher': { canonicalId: 'r1:house:desert:medium:003', alignment: [5, 13, 6], asset: 'pack3:024', section: 0, count: 80,
+    sourceVersion: '97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8', compact: true },
 };
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(Object.hasOwn(candidates, candidate));
@@ -75,7 +79,8 @@ const report = { source: fixture.canonicalId, sourceVersion: fixture.sourceVersi
   asset: selection.asset, yaw: 0, roofVertices, roofBytes,
   ...(selection.compact && { compact: true, rawVertices, elevationOffset: selection.elevationOffset }),
   ...(selection.contacts && { contacts: true, visibleVertices }),
-  ...(selection.asset ? {} : { layout: selection.alignment, section: [0, selection.section, 0], materials: Object.fromEntries(counts) }),
+  layout: selection.alignment, section: [0, selection.section, 0],
+  ...(selection.asset ? {} : { materials: Object.fromEntries(counts) }),
   stage: 'install original indexed roof candidate', errors: [] };
 const wait = (fn, value, timeout = 180000) => page.waitForFunction(fn, value, { timeout, polling: 90 });
 const waitForIndexedDraw = () => wait(() => Number(document.querySelector('#scene').dataset.pack3IndexedDraws) > 0);
