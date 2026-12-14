@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { gunzipSync } from 'node:zlib';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-hearth-workplaces.mjs';
@@ -14,8 +15,10 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_SNOW_WORKPLACE_PROFILE: directory, CIV_SNOW_SCOPED_STAGES: workplacePath, CIV_SNOW_ORIGINAL_WORKPLACE: originalId,
   CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+assert.ok(!workplacePath || !frostgatePath);
 const scopedPath = workplacePath ?? frostgatePath;
-const scoped = scopedPath ? JSON.parse(await readFile(scopedPath)) : null;
+const bytes = scopedPath && await readFile(scopedPath);
+const scoped = bytes ? JSON.parse(scopedPath.endsWith('.gz') ? gunzipSync(bytes) : bytes) : null;
 const original = originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === originalId);
 assert.ok(!originalId || original && workplacePath && !frostgatePath);
 assert.ok(!reuseScopedFixture || original && directory && reuseScopedFixture === '1');
@@ -25,8 +28,19 @@ const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   pavedStageSha256: sha(scoped.paving), selection: openVillagePlacementStage(scoped.placement,
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
-const originalSettlement = original && describeProceduralSettlement({ id: scope.site, biome: 'snow', classification: 'village' });
-if (original) assert.ok(originalSettlement);
+const isolated = Boolean(original || frostgatePath);
+const originalSettlement = isolated && describeProceduralSettlement({ id: scope.site, biome: 'snow', classification: 'village' });
+if (isolated) assert.ok(originalSettlement);
+const frostgateBarn = frostgatePath && originalSnowHearthWorkplaces.find(contract =>
+  contract.occupation === 'barn-worker' && selection.some(plot => plot.canonicalId === contract.canonicalId &&
+    plot.sourceVersion === contract.sourceVersion && plot.turns === contract.turns));
+if (frostgatePath) {
+  const { qualification } = scoped;
+  assert.ok(frostgateBarn && qualification?.originalSaveUnchanged && qualification.wholeSettlementQualified === false &&
+    qualification.productionQualified === false && qualification.pavingCells > 0);
+  assert.deepEqual([qualification.identity, qualification.placementSha256, qualification.pavingSha256, qualification.plots],
+    [scope, placementSha256, pavedStageSha256, selection]);
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = directory ? null : await chromium.launch({ executablePath });
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
@@ -131,9 +145,26 @@ async function verifyFrostgateLodging(wallet) {
   await guest.selectOption(first.id);
   await lodging.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
   await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
-  const paid = JSON.parse(await ledger(scope));
+  const paidBytes = await ledger(scope), paid = JSON.parse(paidBytes);
+  const checkIn = paid.receipts.at(-1);
   assert.equal(JSON.parse(paid.state).merchantAccount.wallet, wallet - 120);
-  assert.equal(paid.receipts.at(-1).request.source, 'civ:lodging:check-in');
+  assert.equal(JSON.parse(paid.state).lodging.stay.binding.room, first.id);
+  assert.equal(checkIn.request.source, 'civ:lodging:check-in');
+  assert.deepEqual(JSON.parse(checkIn.outcome), { kind: 'lodging-check-in', canonicalId: inn.canonicalId,
+    room: first.id, currencyRef: 'adventure:coin', units: 120, stayRevision: checkIn.revision });
+
+  report.lodging = { canonicalId: inn.canonicalId, sourceVersion: inn.sourceVersion, guestRooms: inn.rooms.length,
+    innkeeper, checkIn, spent: 120, wallet: wallet - 120, ledgerAfterBooking: paidBytes };
+  report.stage = 'cold reopen the paid Frostgate room entitlement';
+  await save();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await wait(() => document.querySelector('#scene').dataset.mobWriter === 'active');
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  const coldPaid = await ledger(scope);
+  assert.equal(coldPaid, paidBytes);
+  report.lodging.coldEntitlementSha256 = sha(coldPaid);
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+
   const rest = page.getByRole('button', { name: 'Rest in rented room' });
   await stand(at(second.stance, 0));
   assert.equal(await rest.isVisible(), false);
@@ -144,8 +175,10 @@ async function verifyFrostgateLodging(wallet) {
   assert.deepEqual(JSON.parse(saved.state).lodging, { funds: 120, stay: null });
   assert.equal(saved.receipts.at(-1).request.source, 'civ:lodging:rest');
   assert.equal(await rest.isVisible(), false);
-  report.lodging = { canonicalId: inn.canonicalId, sourceVersion: inn.sourceVersion, guestRooms: inn.rooms.length,
-    innkeeper, spent: 120, wallet: JSON.parse(saved.state).merchantAccount.wallet, wrongRoomRefused: true, repeatRefused: true };
+  assert.deepEqual(saved.receipts.slice(0, paid.revision), paid.receipts);
+  assert.equal(JSON.parse(saved.state).merchantAccount.wallet, wallet - 120);
+  Object.assign(report.lodging, { rest: saved.receipts.at(-1), ledgerAfterRest: final,
+    exactColdEntitlement: true, wrongRoomRefused: true, repeatRefused: true });
   return final;
 }
 
@@ -153,7 +186,7 @@ page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
   const launch = origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612');
-  if (original) {
+  if (isolated) {
     const bootstrap = origin + 'native-stage-start';
     await page.route(bootstrap, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
     await page.goto(bootstrap);
@@ -162,9 +195,9 @@ try {
     await page.goto(launch, { waitUntil: 'domcontentloaded' });
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   }
-  report.stage = original ? 'start the recovery shell for the scoped Snow receipt' : 'start the exact Snow browser runtime';
+  report.stage = isolated ? 'start the recovery shell for the scoped Snow receipt' : 'start the exact Snow browser runtime';
   await save();
-  if (!original) await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
+  if (!isolated) await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
   report.stage = 'install and verify the complete offline cache';
   await save();
   assert.equal(await page.evaluate(async () => {
@@ -173,7 +206,7 @@ try {
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  const initial = original ? null : await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
+  const initial = isolated ? null : await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
   report.initial = initial;
   report.stage = 'recover the original placement and road';
   await save();
@@ -182,11 +215,11 @@ try {
       identity: scope, ...scoped, expected: [placementSha256, pavedStageSha256], name: originalSettlement?.name ?? 'Frostgate',
     });
     assert.ok(recovered);
-    if (original) await page.evaluate(async () => {
+    if (isolated) await page.evaluate(async () => {
       const { RENDER_PREF } = await import('/src/render-budget.mjs');
       localStorage.setItem(RENDER_PREF, 'battery');
     });
-    const response = original ? await page.goto(launch, { waitUntil: 'domcontentloaded' }) :
+    const response = isolated ? await page.goto(launch, { waitUntil: 'domcontentloaded' }) :
       await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(response.fromServiceWorker());
   } else if (initial?.seed !== scope.seed || initial?.generator !== scope.generator) {
@@ -198,14 +231,14 @@ try {
     const profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && document.querySelector('#scene').dataset.mobWriter === 'active';
   }, scope, 420000);
-  if (original) {
+  if (isolated) {
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content', { timeout: 120000 });
     assert.ok(report.release);
   }
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
   report.receipts = { placementSha256, pavedStageSha256 };
-  if (original) {
+  if (isolated) {
     report.settlement = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), scope.site);
     assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
   }
@@ -217,10 +250,11 @@ try {
 
   let expectedLedger, grainWallet;
   if (!original || original.occupation === 'barn-worker') {
-    const staffIntent = original ? original.intents.rest[original.publicShift] : 'attend-sled-receiving';
-    const merchantId = original?.canonicalId ?? 'r1:farm-barn:snow:small:001';
+    const barn = original ?? frostgateBarn;
+    const staffIntent = barn ? barn.intents.rest[barn.publicShift] : 'attend-sled-receiving';
+    const merchantId = barn?.canonicalId ?? 'r1:farm-barn:snow:small:001';
     report.stage = 'staffed Snow grain purchase';
-    report.barnStance = await visit('farm-barn', original?.publicCell ?? [8, 1, 5]);
+    report.barnStance = await visit('farm-barn', barn?.publicCell ?? [8, 1, 5]);
     if (!scoped) {
       report.firstVisit = await workplace('barn-worker');
       if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
@@ -234,7 +268,7 @@ try {
     await save();
     assert.ok(report.barnWorkday, 'The original Snowroot worker must be registered');
     const trade = page.getByRole('button', { name: 'Trade', exact: true });
-    const panelName = 'Trade at ' + (original?.building ?? 'Snowroot Provision Barn');
+    const panelName = 'Trade at ' + (barn?.building ?? 'Snowroot Provision Barn');
     const panel = page.getByRole('dialog', { name: panelName, exact: true });
     report.counterAttempts = [];
     for (let attempt = 0; attempt < 4; attempt++) {
@@ -267,7 +301,7 @@ try {
       JSON.parse(receipt.outcome).merchantId === merchantId);
     assert.ok(restock && JSON.parse(restock.outcome).cycle > 0);
     report.grain = { account: state.merchantAccount, inventory: state.inventory, restock: JSON.parse(restock.outcome) };
-    if (original) {
+    if (barn) {
       const purchase = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:action' &&
         JSON.parse(receipt.outcome).merchantId === merchantId);
       assert.ok(purchase?.revision > restock.revision);
@@ -279,7 +313,7 @@ try {
     grainWallet = state.merchantAccount.wallet;
   }
 
-  if (!original || original.occupation === 'bath-attendant') {
+  if (!frostgatePath && (!original || original.occupation === 'bath-attendant')) {
     const bathLabel = original?.building ?? 'Hearthfrost Winter Baths';
     report.stage = 'staffed Snow bathhouse';
     report.bathStance = await visit('bathhouse', original?.publicCell ?? [4, 1, 11]);
@@ -299,7 +333,8 @@ try {
     await page.locator('#navLandmarkList').getByRole('option', { name: bathLabel, exact: true }).waitFor({ state: 'attached' });
     await page.locator('#closeExploration').tap();
   }
-  if (scoped && !original) {
+  if (frostgatePath) {
+    report.wholeSettlementQualified = false;
     report.stage = 'staffed Frostgate table and paid guest room';
     await save();
     expectedLedger = await verifyFrostgateLodging(grainWallet);
@@ -313,7 +348,8 @@ try {
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   const reopened = await receipts(scope);
   assert.deepEqual([reopened.placementSha256, reopened.pavedStageSha256], [placementSha256, pavedStageSha256]);
-  assert.equal(await ledger(scope), expectedLedger);
+  const coldLedger = await ledger(scope);
+  assert.equal(coldLedger, expectedLedger);
   assert.deepEqual(report.errors, []);
   report.stage = 'representative installed Snow workday, service and cold recovery verified';
   if (original) {
@@ -327,8 +363,18 @@ try {
     report.cold = { exactLedger: true, exactReceipts: true, recoveredWorker: worker.id,
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
     report.stage = 'original Snow workplace staffed, served its visitor and recovered offline';
-  } else if (scoped) {
+  } else if (frostgatePath) {
+    for (const [occupation, worker] of [['barn-worker', report.barnWorkday], ['innkeeper', report.lodging.innkeeper]]) {
+      await wait(({ site, occupation, id, registrationRevision }) => {
+        const citizen = window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site);
+        return citizen?.id === id && citizen.registrationRevision === registrationRevision;
+      }, { site: scope.site, occupation, id: worker.id, registrationRevision: worker.registrationRevision });
+    }
+    const gpu = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.deepEqual([gpu.glError, gpu.contextLost], [0, false]);
     report.lodging.exactCold = true;
+    report.cold = { exactLedger: true, exactReceipts: true, ledgerSha256: sha(coldLedger),
+      offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
     report.stage = 'original Frostgate paid check-in and rest recovered offline in scoped Snow service fixture';
   }
 } catch (error) {
