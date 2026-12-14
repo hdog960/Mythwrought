@@ -115,7 +115,8 @@ function assertLocalUnused(storage,seed){
  */
 export async function createMountainV8CandidateWorld(seedText,{
   confirmed=false,generator=M8_MOUNTAIN_GENERATOR,storage=globalThis.localStorage,factory=globalThis.indexedDB,
-  locks=globalThis.navigator?.locks,allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,admission
+  locks=globalThis.navigator?.locks,allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,admission,
+  verifyUnused=()=>{}
 }={}){
   if(confirmed!==true)throw Error('Explicit NEW Mountain V8 confirmation required');
   if(!usesMountainV8Terrain(generator))throw Error('Invalid combined world generator');
@@ -124,6 +125,7 @@ export async function createMountainV8CandidateWorld(seedText,{
   return locks.request(V8_ADMISSION_LOCK,{mode:'exclusive'},async lock=>{
     if(!lock||lock.name!==V8_ADMISSION_LOCK||lock.mode!=='exclusive')
       throw Error('V8 admission lock unavailable');
+    verifyUnused();
     assertLocalUnused(storage,seed);
     const evidence=await inspectMountainV8OptionalSeed(seed,factory);
     if(evidence.claimed)throw Error('Existing Vault/Mirror snapshot claims this seed');
@@ -134,6 +136,7 @@ export async function createMountainV8CandidateWorld(seedText,{
     const key=worldSlotKey(seed)+BIOME_PROFILE_SUFFIX;
     // No await between final local audit and checked journal/primary writes.
     // This protects cooperating candidate callers, NOT uncoordinated old tabs.
+    verifyUnused();
     storage.setItem(key+'-journal',record);
     if(storage.getItem(key+'-journal')!==record||storage.getItem(key)!==null)
       throw Error('V8 profile journal conflict; preserve existing bytes');
@@ -155,7 +158,7 @@ export async function createMountainV8CandidateWorld(seedText,{
 // databases before claiming, but subsequent old writers cannot reach these keys.
 export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,generator=M8_MOUNTAIN_GENERATOR,
   storage=globalThis.localStorage,factory=globalThis.indexedDB,locks=globalThis.navigator?.locks,
-  allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,admission}={}){
+  allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,admission,isolatedStorage}={}){
  if(confirmed!==true)throw Error('Explicit NEW Mountain V8 confirmation required');
  const seed=worldSeedFromText(seedText);checkSeed(seed);
  assertLocalUnused(storage,seed);
@@ -163,8 +166,10 @@ export async function createMountainV8IsolatedWorld(seedText,{confirmed=false,ge
  if(old.claimed)throw Error('Existing ordinary Vault/Mirror snapshot claims this seed');
  assertLocalUnused(storage,seed);
  const {mountainV8Storage,mountainV8DatabaseFactory}=await import('./mountain-v8-isolated-storage.mjs');
- return createMountainV8CandidateWorld(String(seed),{confirmed:true,generator,storage:mountainV8Storage(storage),
-   factory:mountainV8DatabaseFactory(factory),locks,allowRotatedStairFallback,allowSurveyedFrontierFallback,admission});
+ const ordinary=mountainV8Storage(storage);
+ return createMountainV8CandidateWorld(String(seed),{confirmed:true,generator,storage:isolatedStorage??ordinary,
+   factory:mountainV8DatabaseFactory(factory),locks,allowRotatedStairFallback,allowSurveyedFrontierFallback,admission,
+   verifyUnused:isolatedStorage?()=>{assertLocalUnused(storage,seed);assertLocalUnused(ordinary,seed);}:undefined});
 }
 
 // The first Home Screen launch and an opening browser tab share one

@@ -1,6 +1,7 @@
 import {WORLD_ASCENSION_LOWEST_STAIR_GENERATOR as generator,isGeneratedDungeonGenerator} from '../src/environment-ground.mjs';
 import {GAME_RELEASE} from '../src/app-update.mjs';
 import {SELECTED_SEED_KEY} from '../src/seeds.mjs';
+import {DUPLICATIVE_RPG_MODE,GAME_MODES,resolveGameMode} from '../src/duplicative-rpg/game-mode.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -10,7 +11,7 @@ const worker=read('sw-m5.js'),updater=read('src/app-update.mjs');
 const menu=html.slice(html.indexOf('<div id="help" hidden>'),html.indexOf('<script type="module"'));
 const primary=menu.split('<details id="advancedMenu">')[0],advanced=menu.split('<div id="advancedTools">')[1];
 test('compact default menu retains requested controls without old generators or diagnostics',()=>{
-  for(const id of ['closeHelp','skySetDay','skySetNight','newWorld','seedInput','switchWorld'])assert.ok(primary.includes('id="'+id+'"'),id);
+  for(const id of ['closeHelp','skySetDay','skySetNight','newWorld','newWorldMode','seedInput','switchWorld'])assert.ok(primary.includes('id="'+id+'"'),id);
   for(const id of ['startMiningTrace','runAudit','caveCreateWorld','caveLoadWorld','pack2Materials','vaultBackup','mirrorSync','renderPreset','checkGameUpdate'])assert.ok(!primary.includes('id="'+id+'"')&&advanced.includes('id="'+id+'"'),id);
   assert.ok(!html.includes('id="g2bFlightProfile"'));
   assert.ok(!html.includes('id="newSnowWorld"'));
@@ -41,7 +42,7 @@ test('release ID matches HTML, updater and existing worker cache',()=>{
   assert.ok(worker.includes("CACHE_NAME=CACHE_PREFIX+'"+release+"'"));
 });
 function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK=true,readOnly=false,allClaimed=false,unsafe=[]}={}){
-  const begin=src.indexOf('  async function createLatestMenuWorld(');
+  const begin=src.indexOf("  const newWorldMode=document.getElementById('newWorldMode');");
   const end=src.indexOf("  document.getElementById('switchWorld').onclick=",begin);
   assert.ok(begin>=0&&end>begin);
   const calls=[],surveyed=[],admissions=new Map(),seedMessage={textContent:''},newWorld={},createEnchantedButton={},seedInput={value:'179'};
@@ -52,14 +53,24 @@ function fixture({candidates=[179,2026,7654321],cancel=false,saveOK=true,writeOK
     scoped.set(key,value);
     if(key===SELECTED_SEED_KEY)calls.push(['select',value]);
   }};
-  const document={getElementById:id=>{assert.equal(id,'newWorld');return newWorld}};
+  const modeOptions=[];
+  const modeSelect={append:choice=>modeOptions.push(choice)};
+  const document={getElementById:id=>{
+    assert.ok(id==='newWorld'||id==='newWorldMode');
+    return id==='newWorld'?newWorld:modeSelect;
+  },createElement:tag=>{assert.equal(tag,'option');return {}}};
   const crypto={getRandomValues:a=>{a[0]=candidates.shift()??179;return a}};
   const source=src.slice(begin,end).replace(/\bimport\(/g,'loadModule(');
   const chooseSeed=src.slice(src.indexOf('async function unusedCombinedSeed('),src.indexOf('if(!gl)fatal('));
   const bindings={
     world, rawStorage, document, crypto, createEnchantedButton, seedInput, seedMessage,
+    DUPLICATIVE_RPG_MODE,GAME_MODES,resolveGameMode,
+    persistWorldGameMode:(scope,seed,mode)=>{
+      assert.equal(scope,storage);assert.equal(seed,7654321);assert.equal(mode,modeSelect.value);
+    },
     window:{confirm:text=>{calls.push(['confirm',text]);return !cancel}},
     storageReadOnly:readOnly, mountainEnabled:true, changed:false, requireWorldTransfer:()=>{},
+    temporalSlot:null,
     newWorldGenerator:generator, newWorldLabel:'CREATE NEW WORLD', alphaPreview:false, ordinaryAlphaAdmission,
     WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR:'mythwrought-world-ascension-v47',
     DEFAULT_WORLD_SEED:179, SELECTED_SEED_KEY, worldSeedFromText:Number,

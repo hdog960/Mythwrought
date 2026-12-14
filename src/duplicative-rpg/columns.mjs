@@ -207,6 +207,7 @@ export class TemporalTerrain {
     const source = this.#source(dimension);
     return Object.freeze({
       seed: source.seed, generationProfile: source.profile,
+      hasColumn: (x, z) => this.has(dimension, x, z),
       hasNaturalNonCubeShapes: source.naturalShapes === true,
       get biomeCellCount() { return source.biomeCount?.() ?? 0; },
       pack2Cells: Object.freeze({get size() { return source.overlayCells?.size ?? 0; }}),

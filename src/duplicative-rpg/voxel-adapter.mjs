@@ -12,6 +12,9 @@ export function adaptVoxelWorld(world) {
   const base = world.base ?? world;
   if (typeof base.naturalAndLandmarkBlock !== 'function' || base.edits?.size ||
       world.pack2Cells?.size) throw new Error('Expected a fresh canonical voxel world');
+  const set = world.set.bind(world);
+  const rotationAt = world.rotationAt.bind(world);
+  const getPack2State = world.getPack2State?.bind(world);
   return {
     seed: world.seed,
     profile: base.generationProfile,
@@ -20,9 +23,9 @@ export function adaptVoxelWorld(world) {
     biomeCount: () => world.biomeCellCount ?? 0,
     natural: (x, y, z) => base.naturalAndLandmarkBlock(x, y, z),
     edited: (x, y, z) => world.pack2Cells?.get(x + ',' + y + ',' + z)?.id ?? base.edits?.get(x + ',' + y + ',' + z),
-    set: (x, y, z, id, rotation) => world.set(x, y, z, id, rotation),
-    rotationAt: (x, y, z) => world.rotationAt(x, y, z),
-    getPack2State: (x, y, z) => world.getPack2State?.(x, y, z)
+    set,
+    rotationAt,
+    getPack2State,
   };
 }
 

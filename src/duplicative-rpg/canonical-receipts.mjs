@@ -50,7 +50,7 @@ export function bindCanonicalOwner({session, owner, ledger, map, intent}) {
           if (result.replayed !== true) throw new Error('Unexpected previously committed revision');
           return null;
         }
-        return canonicalOutcome(row, map, {ledger});
+        return canonicalOutcome(row, (outcome, receipt) => map(outcome, receipt, result.ownerState), {ledger});
       });
       return {result, recorded};
     }

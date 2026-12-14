@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-civilization-regional-stables-rc1';
-const ASSET_RELEASE='20261214-civilization-regional-stables-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-duplicative-rpg-stock-integration-rc1';
+const ASSET_RELEASE='20261214-duplicative-rpg-stock-integration-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -750,6 +750,20 @@ const SOURCE_ASSETS=[
   "./src/liquids/water/content/original-oasis-fishing.mjs",
   "./src/age-of-harvest/activity.mjs",
   "./src/age-of-harvest/fishing-owner-observer.mjs",
+  "./src/duplicative-rpg/canonical-receipts.mjs",
+  "./src/duplicative-rpg/checkpoint-store.mjs",
+  "./src/duplicative-rpg/columns.mjs",
+  "./src/duplicative-rpg/driver.mjs",
+  "./src/duplicative-rpg/game-mode.mjs",
+  "./src/duplicative-rpg/minimap.mjs",
+  "./src/duplicative-rpg/projection.mjs",
+  "./src/duplicative-rpg/receipts.mjs",
+  "./src/duplicative-rpg/recording.mjs",
+  "./src/duplicative-rpg/replay.mjs",
+  "./src/duplicative-rpg/session.mjs",
+  "./src/duplicative-rpg/stock-world.mjs",
+  "./src/duplicative-rpg/stock-world-slots.mjs",
+  "./src/duplicative-rpg/voxel-adapter.mjs",
   "./src/civilization/redwash-counter.mjs",
   "./src/civilization/redwash-citizen.mjs",
   "./src/civilization/redwash-stock-commerce.mjs",

@@ -1,0 +1,174 @@
+import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
+import { bindCanonicalOwner } from './canonical-receipts.mjs';
+import { openCheckpointStore } from './checkpoint-store.mjs';
+import { createMotionDriver, planCanonicalSpawn } from './driver.mjs';
+import { projectBaseVoxel, projectReceipts } from './projection.mjs';
+import { immutableJSON } from './receipts.mjs';
+import { DuplicativeSession } from './session.mjs';
+import { adaptVoxelWorld } from './voxel-adapter.mjs';
+
+const storeName = 'mythwrought-duplicative-rpg-checkpoints-v1';
+const dimension = 'overworld';
+
+/** Install the physical column gate at the original world read/write boundary. */
+export function mountStockColumnGate(world, view) {
+  const permitted = (x, z) => view.hasColumn(x, z);
+  const set = world.set.bind(world);
+  const place = world.placePack2.bind(world);
+  const update = world.updatePack2State.bind(world);
+  const waterEntries = world.pack2WaterSectionEntries.bind(world);
+  const original = world.legacyBlockAt.bind(world);
+  const natural = world.naturalAndLandmarkBlock.bind(world);
+  Object.assign(world, {
+    get: view.get,
+    getPack2State: view.getPack2State,
+    rotationAt: view.rotationAt,
+    legacyBlockAt: (x, y, z) => permitted(x, z) ? original(x, y, z) : 0,
+    naturalAndLandmarkBlock: (x, y, z) => permitted(x, z) ? natural(x, y, z) : 0,
+    set: (x, y, z, ...args) => permitted(x, z) && set(x, y, z, ...args),
+    placePack2: (x, y, z, ...args) => permitted(x, z) && place(x, y, z, ...args),
+    updatePack2State: (x, y, z, ...args) => permitted(x, z) && update(x, y, z, ...args),
+    pack2WaterSectionEntries: (...section) => Array.from(waterEntries(...section)).filter(([key]) => {
+      const [x, , z] = key.split(',').map(Number);
+      return permitted(x, z);
+    }),
+  });
+  return world;
+}
+
+/** Give stock owners one admitted native world for each recorded lifetime. */
+export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, create = false,
+  changed = () => {}, columns = () => {}, owners = {} }) {
+  if (seed !== (seed | 0) || typeof openNative !== 'function') throw new Error('A pinned stock world is required');
+  const slot = String(seed);
+  const store = await openCheckpointStore(indexedDB, storeName);
+  let world, session, driver, revision, pending = null, busy = false, closed = false, first;
+  const openFresh = () => {
+    const candidate = first ?? openNative();
+    first = null;
+    if (candidate.seed !== seed) throw new Error('Native world identity differs from the temporal slot');
+    return candidate;
+  };
+  const source = (identity, requested) => {
+    if (requested !== dimension) throw new Error('No stock temporal projection for ' + requested);
+    const native = openFresh();
+    const adapter = adaptVoxelWorld(native);
+    if (JSON.stringify(immutableJSON(adapter.profile)) !== JSON.stringify(identity.profile))
+      throw new Error('Native generator profile differs from the recorded lifetime');
+    world = native;
+    return adapter;
+  };
+  const ports = {
+    openSource: source,
+    openProjection({ terrain }) {
+      return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns, owners });
+    },
+  };
+  try {
+    const saved = await store.load(slot);
+    if (create === Boolean(saved)) throw new Error(create ? 'Duplicative RPG slot already exists' : 'Saved lifetime checkpoint is unavailable');
+    if (saved) {
+      if (saved.state.identity.seed !== seed) throw new Error('Saved lifetime checkpoint belongs to another seed');
+      session = DuplicativeSession.restore(saved, ports);
+      revision = saved.revision;
+      pending = saved.runtime?.pending ?? null;
+    } else {
+      first = openFresh();
+      const adapter = adaptVoxelWorld(first);
+      const profile = adapter.profile;
+      session = new DuplicativeSession({ seed, generator: profile.generator, profile,
+        dimension, spawn: planCanonicalSpawn(adapter), startTime: SKY_DAY_TARGET_MS * 1000 }, ports);
+      revision = await store.commit(slot, session);
+    }
+    mountStockColumnGate(world, session.view());
+    driver = createMotionDriver(session);
+  } catch (error) {
+    store.close();
+    throw error;
+  }
+
+  async function persist() {
+    revision = await store.commit(slot, session, revision, { runtime: pending ? { pending } : null });
+    return revision;
+  }
+
+  async function resolveOwner({ ledger, owner, map, project }, request, recovery) {
+    const pendingRecord = { ledger, request, at: session.clock, lifetime: session.player.id };
+    if (busy || closed || session.fault) throw Error('Lifetime owner transaction is busy or requires recovery');
+    if (recovery) {
+      if (JSON.stringify(immutableJSON(pendingRecord)) !== JSON.stringify(pending))
+        throw Error('Lifetime owner recovery differs from the stored intent');
+    } else if (pending) throw Error('Recover the pending lifetime owner before continuing');
+    busy = true;
+    try {
+      if (!recovery) {
+        pending = immutableJSON(pendingRecord);
+        await persist();
+      }
+      async function withState(result) {
+        if (!result.ok) return result;
+        const confirmed = await owner.read();
+        if (!confirmed.ok || confirmed.revision !== result.receipt.revision)
+          throw Error('Owner receipt and current state differ');
+        return { ...result, ownerState: confirmed.state };
+      }
+      const binding = bindCanonicalOwner({ session, ledger, map,
+        owner: { commit: async input => withState(await (recovery ? owner.recover(input) : owner.commit(input))),
+          recover: async input => withState(await owner.recover(input)) },
+        intent: { async stage(value) {
+          if (JSON.stringify(immutableJSON(value)) !== JSON.stringify(pending)) throw Error('Lifetime owner intent changed');
+        } },
+      });
+      const { result, recorded } = await binding.commit(pending.at, request);
+      if (recovery && !result.ok && result.reason !== 'not-committed') throw Error('Canonical owner recovery was refused');
+      if (recorded) project(map(JSON.parse(result.receipt.outcome), result.receipt, result.ownerState));
+      const durable = pending;
+      pending = null;
+      try { await persist(); }
+      catch (error) { pending = durable; throw error; }
+      return result;
+    } finally { busy = false; }
+  }
+
+  return Object.freeze({
+    get world() { return world; },
+    get revision() { return revision; },
+    get paused() { return busy || closed || pending !== null || session.fault !== null; },
+    get session() { return session; },
+    movementState: driver.movementState,
+    step(input, budget) {
+      return !this.paused && driver.step(input, budget);
+    },
+    async save() {
+      if (this.paused) throw new Error('Lifetime save is busy or requires recovery');
+      busy = true;
+      try { return await persist(); }
+      finally { busy = false; }
+    },
+    commitOwner(binding, request) { return resolveOwner(binding, request, false); },
+    recoverOwner(binding) {
+      if (!pending) return Promise.resolve(null);
+      if (pending.ledger !== binding.ledger) throw Error('The pending lifetime owner is unavailable');
+      return resolveOwner(binding, pending.request, true);
+    },
+    async endLife(cause) {
+      if (this.paused) throw new Error('Lifetime reset is busy or requires recovery');
+      busy = true;
+      try {
+        session.die(session.clock, cause);
+        mountStockColumnGate(world, session.view());
+        driver.sync();
+        await persist();
+        return world;
+      } catch (error) {
+        closed = true;
+        store.close();
+        throw error;
+      } finally { busy = false; }
+    },
+    close() {
+      closed = true;
+      store.close();
+    },
+  });
+}

@@ -2,8 +2,9 @@ import {ColumnIndex, TemporalTerrain, crossedColumns} from './columns.mjs';
 import {LifetimeRecording, LifetimeWriter} from './recording.mjs';
 import {ActorSpatialIndex, ReplayQueue} from './replay.mjs';
 import {event, immutableJSON, pose, textId, tick} from './receipts.mjs';
+import {DUPLICATIVE_RPG_MODE} from './game-mode.mjs';
 
-export const MODE = 'duplicative-rpg';
+export const MODE = DUPLICATIVE_RPG_MODE;
 export const SAVE_SCHEMA = 1;
 export const TICKS_PER_SECOND = 1000000;
 const RESTORE = Symbol();

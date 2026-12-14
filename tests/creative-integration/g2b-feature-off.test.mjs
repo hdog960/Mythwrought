@@ -5,13 +5,13 @@ import {createG2FlightState,armG2Flight} from '../../src/creative-integration/g2
 import {createG2ControlState,readG2ControlIntent} from '../../src/creative-integration/g2-control-state.mjs';
 const main=readFileSync(new URL('../../src/main.mjs',import.meta.url),'utf8');
 const html=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
-test('G2B feature is OFF on initial boot, requires explicit user gesture',()=>{
+test('Flight starts off for RPG and Freeplay and requires an explicit launch gesture',()=>{
  const s=createG2FlightState({position:{x:0,y:6,z:0},
   heightBounds:{minFeet:-210,maxFeet:20},worldToken:'seed:179'});
  assert.equal(s.mode,'off');
  assert.equal(armG2Flight(s,{enabled:false}).mode,'off');
  assert.equal(readG2ControlIntent(createG2ControlState()).forward,0);
- assert.ok(main.includes('g2Toggle.checked=false'));
+ assert.ok(main.includes("g2CreativeEnabled=!storageReadOnly&&stockGameMode==='freeplay';g2Sync()"));
  assert.ok(html.includes('type="checkbox" id="g2bFlightEnable"'));
 });
 test('G2B no G1 inventory activation or new flight save format',()=>{
@@ -23,12 +23,12 @@ test('G2B no G1 inventory activation or new flight save format',()=>{
 test('G2B basic compatibility with saved-world loader is unchanged',()=>{
  assert.ok(main.includes('saveWorldSafe(localStorage,world)'));
  assert.ok(main.includes('savePack2LiveWorld(localStorage,world)'));
- assert.ok(main.includes("let world,storageReadOnly=false"));
+ assert.ok(main.includes("let world,stockGameMode='rpg',storageReadOnly=false"));
  assert.ok(main.includes('if(storageReadOnly){'));
 });
 test('G2B source never creates independent mesh upload on flight',()=>{
  const start=main.indexOf('function g2Move(dt)');
- const end=main.indexOf('g2Toggle.checked=false',start);
+ const end=main.indexOf("g2CreativeEnabled=!storageReadOnly&&stockGameMode==='freeplay';g2Sync()",start);
  assert.ok(start>0&&end>start);
  const slice=main.slice(start,end);
  for(const banned of ['uploadPack2Chunk(', 'meshPlayableChunk(', 'gl.bufferData(', 'gl.drawArrays('])

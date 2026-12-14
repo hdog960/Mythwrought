@@ -304,6 +304,8 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .compact-menu-actions .sky-clock-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
 .compact-menu-actions button,.compact-menu-heading button,.compact-menu .seedrow button,.compact-menu summary{min-height:44px;border:1px solid #e3bb79;border-radius:9px;color:#fff4d5;background:linear-gradient(#557469,#284a43);font-size:13px;font-weight:850;touch-action:manipulation;padding:8px 10px}
 .compact-menu-actions #newWorld{background:linear-gradient(#b48843,#775225);color:#fff8da}
+.world-mode-choice{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px;color:#fff4d5;font-size:13px}
+.world-mode-choice select{min-height:44px;max-width:62%;padding:5px 9px;border:1px solid #e3bb79;border-radius:9px;background:#263f39;color:#fff4d5;font:inherit}
 .compact-menu-heading button{white-space:nowrap}
 .compact-menu .compact-code{margin:0;padding:8px;background:#172a2c;border-radius:9px}
 .compact-code label{font-size:11px;margin-bottom:4px;letter-spacing:.05em}

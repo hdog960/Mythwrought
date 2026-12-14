@@ -34,6 +34,9 @@ import {buildCreativeCatalog} from './creative-integration/creative-catalog.mjs'
 import {installCreativeInventory} from './creative-integration/creative-inventory.mjs';
 import {createCreativeHistory} from './creative-integration/creative-history.mjs';
 import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-batch.mjs';
+import {DUPLICATIVE_RPG_MODE,GAME_MODES,persistWorldGameMode,readWorldGameMode,resolveGameMode} from './duplicative-rpg/game-mode.mjs';
+import {activeDuplicativeSeed,createStockDuplicativeSlot,duplicativeLifePorts,openSelectedDuplicativeSlot,selectDuplicativeSeed} from './duplicative-rpg/stock-world-slots.mjs';
+import {TemporalMinimap} from './duplicative-rpg/minimap.mjs';
 import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
 import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
@@ -56,7 +59,7 @@ import {hasValidatedFourBiomeProfile,resolveS6Biome,sampleS6BiomeSky,
   S6_SKY_CONTRACT} from './sky-biome-adapter.mjs';
 import {hasValidatedV6SkyProfile,resolveV6SkyBiome} from './sky-v6-adapter.mjs';
 import {SKY_DAY_MS,SKY_DAY_TARGET_MS,SKY_NIGHT_TARGET_MS,
-  loadSkyClock,sampleSkyClock,selectSkyClockTime,formatSkyTime} from './world-clock.mjs';
+  loadSkyClock,normalizeSkyPhase,sampleSkyClock,selectSkyClockTime,formatSkyTime} from './world-clock.mjs';
 import {STORYBOOK_MATERIAL_FRAGMENT_SHADER} from './storybook-materials.mjs';
 import {VEILREACH_DEEPSTONE_ART} from './veilreach/native-volume-material-art.mjs';
 import {clampLook,forwardVector,compassDegrees,MAX_PITCH} from './camera.mjs';
@@ -536,9 +539,21 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
   // A completely new installation gets the same combined generator as
   // NEW WORLD. Existing selections and historical saves are never migrated.
   if(developerWorldFixtures){start();return;}
-  let villagePlayLease;
+  let villagePlayLease,temporal;
   try{
     const raw=window.localStorage,scope=mountainV8Storage(raw);
+    if(alphaPreview&&activeDuplicativeSeed(raw)!==null){
+      const invalidated=new Set();
+      const dirty=(x,z)=>{
+        for(const dx of [-1,0,1])for(const dz of [-1,0,1])invalidated.add(chunkKey(chunkCoord(x+dx),chunkCoord(z+dz)));
+      };
+      temporal=await openSelectedDuplicativeSlot({rawStorage:raw,indexedDB:globalThis.indexedDB,ports:{
+        changed:(_,[x,,z])=>dirty(x,z),
+        columns:({columns})=>columns.forEach(([x,z])=>dirty(x,z)),
+      }});
+      start(null,null,mountForgottenDepths,dungeonModels,null,{...temporal,invalidated});
+      return;
+    }
     if(raw.getItem(SELECTED_SEED_KEY)===null&&raw.getItem(V8_ACTIVE_KEY)!=='1'&&
        scope.getItem(SELECTED_SEED_KEY)===null&&isUnclaimedWorldSeed(raw,DEFAULT_WORLD_SEED)){
       const [{initializeFirstMountainV8World},settlements]=await Promise.all([
@@ -582,25 +597,30 @@ async function startLatestProductionWorld(mountForgottenDepths=null,dungeonModel
     start(null,null,mountForgottenDepths,dungeonModels,villagePlayLease);
   }catch(error){
     villagePlayLease?.close();
+    temporal?.release();
     notice.hidden=false;notice.textContent='World creation refused: '+String(error.message||error)+'. Existing saves were not replaced.';
     message('World not created');
   }
 }
 
-function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null,villagePlayLease=null){
+function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null,dungeonModels=null,villagePlayLease=null,temporal=null){
   const rawStorage=developmentHost?.rawStorage??window.localStorage;
+  const temporalSlot=temporal?.slot??null;
+  const temporalPorts=temporalSlot&&duplicativeLifePorts(rawStorage,globalThis.indexedDB,
+    temporalSlot.world.seed,temporalSlot.session.player.id);
   // Combined production profile uses internal storage isolation, not a player opt-in.
   const mountainEnabled=!nonblockStage;
-  const isolatedMountain=mountainEnabled&&rawStorage.getItem(V8_ACTIVE_KEY)==='1';
+  const isolatedMountain=!temporalSlot&&mountainEnabled&&rawStorage.getItem(V8_ACTIVE_KEY)==='1';
   // Bind once for the lifetime of this game session; no closure can retain an
   // ordinary storage writer after entering the isolated candidate.
-  const localStorage=developmentHost?.storage??(isolatedMountain?mountainV8Storage(rawStorage):rawStorage);
+  const localStorage=temporalPorts?.storage??developmentHost?.storage??(isolatedMountain?mountainV8Storage(rawStorage):rawStorage);
   const rawDatabase=developmentHost?.databaseFactory??globalThis.indexedDB;
-  const databaseFactory=isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase;
+  const databaseFactory=temporalPorts?.indexedDB??(isolatedMountain?mountainV8DatabaseFactory(rawDatabase):rawDatabase);
   const authoredSnapshots=new Map();
   if(villagePlayLease?.authoredTerrain)authoredSnapshots.set(villagePlayLease.seed,villagePlayLease.authoredTerrain);
   const snapshotOptions={resolveAuthoredTerrain:seed=>authoredSnapshots.get(seed)};
   let ordinarySettling=false;
+  let temporalReset=false,temporalElapsed=0;
   function requireWorldTransfer(){
     if(developmentHost)throw Error('This Civilization fixture is bound to one world');
     if(nativeDimension)throw Error('Use the Aetherwilds return rod before switching worlds.');
@@ -613,12 +633,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let cameraEffects=null,cameraMotion=null;
   const cameraControl=document.getElementById('worldCameraMotion');
   const reducedMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)');
-  let world,storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
+  let world,stockGameMode='rpg',storageReadOnly=false,recoveryNote='',caveSession=null,caveOps=null,nativeDimension=null,crossingBusy=false;
   const buttonForageEnabled=loopback&&!civGameFixture&&!nonblockStage&&
     (alphaPreview||launchOptions.has('button-mushroom-fixture'));
   let buttonForage=null,buttonForageWorld=null,buttonForageView=null;
   const combinedWorld=()=>isEnvironmentGenerator(world.base?.generationProfile?.generator);
-  const hasLiveScenery=()=>Boolean(nonblockStage||combinedWorld());
+  const hasLiveScenery=()=>!temporalSlot&&Boolean(nonblockStage||combinedWorld());
   async function enterCombinedVillageSlot(seed, enter){
     const previous=villagePlayLease;
     if(!previous)return enter();
@@ -666,8 +686,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     return p2.world;
   }
   try{
-    const choice=localStorage.getItem(SELECTED_SEED_KEY);
-    world=loadWorld(choice===null?DEFAULT_WORLD_SEED:worldSeedFromText(choice),villagePlayLease?.authoredTerrain);
+    if(temporalSlot){
+      stockGameMode=DUPLICATIVE_RPG_MODE;
+      world=temporalSlot.world;
+    }else{
+      const choice=localStorage.getItem(SELECTED_SEED_KEY);
+      const selectedSeed=choice===null?DEFAULT_WORLD_SEED:worldSeedFromText(choice);
+      stockGameMode=readWorldGameMode(localStorage,selectedSeed);
+      world=loadWorld(selectedSeed,villagePlayLease?.authoredTerrain);
+    }
   }catch(err){
     // A damaged seed is NEVER replaced by auto-saving a fresh starter world.
     storageReadOnly=true;world=new Pack2LiveWorld(new VoxelWorld(DEFAULT_WORLD_SEED));
@@ -874,11 +901,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   if(shouldRegisterWorldOfflineCache())void ensureWorldOfflineCache();
   seedLabel.textContent='WORLD '+world.seed;
+  canvas.dataset.gameMode=stockGameMode;
   // S1: separate per-seed clock sidecar; never modify original schema-1 saves.
   // The monotonic clock advances even while settings overlay is open.
   // S3 uses the unchanged S1 clock for sky time and a separate safe lunar epoch.
   let skyClock=loadSkyClock({seed:world.seed,storage:localStorage,
-    wallNowMs:Date.now(),monoNowMs:performance.now(),allowWrites:!storageReadOnly});
+    wallNowMs:Date.now(),monoNowMs:performance.now(),allowWrites:!storageReadOnly&&!temporalSlot});
+  const skyPhase=now=>temporalSlot?normalizeSkyPhase(temporalSlot.session.worldTime/1000):sampleSkyClock(skyClock,now);
   let lunarClock=loadLunarEpoch({seed:world.seed,storage:localStorage,
     wallNowMs:Date.now(),monoNowMs:performance.now(),allowWrites:!storageReadOnly});
   // Fail closed. The separately staged M5 source does not exist in this
@@ -912,7 +941,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // Avoid five unnecessary DOM mutations per rendered WebGL2 frame.
     if(!force&&now-lastSkyClockUiAt<250)return;
     lastSkyClockUiAt=now;
-    const phase=sampleSkyClock(skyClock,now);
+    const phase=skyPhase(now);
     const formatted=formatSkyTime(phase);
     canvas.dataset.skyClockPhaseMs=String(Math.floor(phase));
     canvas.dataset.skyClockCycleMs=String(SKY_DAY_MS);
@@ -935,7 +964,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     ['skySetDay',SKY_DAY_TARGET_MS,'DAY · 12:00'],
     ['skySetNight',SKY_NIGHT_TARGET_MS,'NIGHT · 00:00']]){
     document.getElementById(id).onclick=()=>{
-      if(help.hidden)return;
+      if(help.hidden||temporalSlot)return;
       const now=performance.now();
       skyClock=selectSkyClockTime(skyClock,phase,{storage:localStorage,
         monoNowMs:now,wallNowMs:Date.now(),allowWrites:!storageReadOnly});
@@ -1020,7 +1049,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     gl.viewport(0,0,canvas.width,canvas.height);
   }
   try{initializeGpuPipeline();}
-  catch(error){villagePlayLease?.close();fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
+  catch(error){villagePlayLease?.close();temporal?.release();fatal('Voxel/sky shader failed to initialize: '+error.message);return;}
 
   let caveDiscovery={inside:false,last:-Infinity,discoveries:0};
   let caveObservationWorld=null;
@@ -1035,6 +1064,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const caveFarGpu=createCaveFarWallGpu(gl);
   const name=chunkKey;
   const player=newPlayer(world);
+  const copyTemporalPose=()=>{
+    const {x,y:feet,z,yaw,pitch}=temporalSlot.session.player.pose;
+    Object.assign(player,temporalSlot.movementState(),{x,feet,z,yaw,pitch});
+  };
+  if(temporalSlot)copyTemporalPose();
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
   let dungeonEncounterRuntime=null;
   let needlewatchEncounter=null;
@@ -1131,7 +1165,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       caveAt:point=>({underground:point[1]<-3.5}),
       skyAt:point=>{
         const sunlight=mobEnvironment??sampleSkyAtmosphere(
-          sampleSkyClock(skyClock,performance.now()));
+          skyPhase(performance.now()));
         const under=point[1]<-3.5;
         return {light:under?.29:Math.max(.42,Math.min(1,sunlight.daylight)),
           dayPhase:sunlight.daylight>.8?'day':sunlight.daylight<.17?'night':
@@ -1142,6 +1176,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       allowWrites:()=>!storageReadOnly&&(!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
       onPlayerDamage:event=>{
         if(event.down){
+          if(temporalSlot){void resetDuplicativeLife('combat');return;}
           respawnPrototype();
           void mobSession?.revive();
           message('CREATURE ENCOUNTER · returned safely to spawn');
@@ -1345,7 +1380,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     mobInfo.textContent=result;message(result);
   };
   for(const [id,action] of [
-    ['mobMount',session=>g2Active()?'Exit Creative flight before mounting':session.toggleMount()],
+    ['mobMount',session=>g2Active()?'Exit Freeplay flight before mounting':session.toggleMount()],
     ['mobFollow',session=>session.companionOrder('follow',{allowTamed:!g2CreativeEnabled,aim:{eye:eye(),forward:facing()}})],
     ['mobStay',session=>session.companionOrder('stay',{allowTamed:!g2CreativeEnabled,aim:{eye:eye(),forward:facing()}})]
   ]){
@@ -1367,7 +1402,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   mobActions.querySelector('#mobRelease').onclick=()=>{
     const session=mobSession;
     const target=!g2CreativeEnabled&&!mobRuntimeError&&mobRenderer?session?.releaseCandidate():null;
-    if(!target){mobInfo.textContent='No nearby tamed animal can be released in Survival';return;}
+    if(!target){mobInfo.textContent='No nearby tamed animal can be released in RPG';return;}
     if(!window.confirm('Release the nearby '+target.name+' into the wild?'))return;
     const result=session===mobSession&&!g2CreativeEnabled?session.releaseTamedAnimal(target.id,true):'Creature release is unavailable';
     mobInfo.textContent=result;message(result);
@@ -1378,7 +1413,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     button.onclick=()=>{
       const result=!g2CreativeEnabled&&!nativeDimension&&!mobRuntimeError&&mobRenderer?
         mobSession?.careForAnimal(eye(),facing(),command):null;
-      mobInfo.textContent=result??'Livestock care is available in Survival';
+      mobInfo.textContent=result??'Livestock care is available in RPG';
       message(mobInfo.textContent);
     };
     mobActions.querySelector('.helpbuttons').append(button);
@@ -1492,12 +1527,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     for(const [id,label,aria] of [
       ['dig',on?'DOWN':'MINE',on?'Hold to descend':'Mine targeted block'],
       ['place',on?'UP':'PLACE',on?'Hold to ascend':'Place selected block'],
-      ['jump',on?'LAND ×2':'JUMP',on?'Double-tap for safe landing':'Jump; double-tap to toggle Creative flight']]){
+      ['jump',on?'LAND ×2':'JUMP',on?'Double-tap for safe landing':'Jump; double-tap to toggle Freeplay flight']]){
       const el=document.getElementById(id);el.textContent=label;el.setAttribute('aria-label',aria);
     }
-    g2Status.textContent=on?'CREATIVE FLIGHT · '+g2Flight.profile+' · '+g2Flight.reason:
-      (g2CreativeEnabled?'CREATIVE ON · double-tap JUMP to fly · ground controls active':
-      'CREATIVE OFF · normal Explore controls');
+    g2Status.textContent=on?'FREEPLAY FLIGHT · '+g2Flight.profile+' · '+g2Flight.reason:
+      (g2CreativeEnabled?'FREEPLAY ON · double-tap JUMP to fly · ground controls active':
+      'FREEPLAY OFF · normal Explore controls');
     canvas.dataset.g2bFlight=String(on);
     canvas.dataset.g2bProfile=on?g2Flight.profile:'off';
   }
@@ -1536,7 +1571,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         {featureEnabled:true,flightReady:true});
       player.vX=player.vY=player.vZ=0;player.onGround=false;player.coyote=0;
       player.jumpBuffer=0;jumpQueued=false;g2Sync();
-      message('CREATIVE FLIGHT · MOVE/LOOK and hold UP or DOWN to fly');return true;
+      message('FREEPLAY FLIGHT · MOVE/LOOK and hold UP or DOWN to fly');return true;
     }catch(e){g2Status.textContent='Flight refused: '+e.message;message(g2Status.textContent);return false;}
   }
   function g2LandingHost(){
@@ -1641,15 +1676,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       g2Status.textContent=g2Flight.reason;
     }catch(e){g2Pause('Flight failed safely: '+e.message);}
   }
-  g2CreativeEnabled=false;g2Toggle.checked=false;g2Sync();
+  g2CreativeEnabled=!storageReadOnly&&stockGameMode==='freeplay';g2Sync();
   // Creative enablement is separate from flying: enabling never lifts the player.
   // A failed physical landing cannot silently turn Creative off midair.
   g2Toggle.addEventListener('change',()=>{
-    if(nativeDimension||crossingBusy){g2Toggle.checked=g2CreativeEnabled;return;}
+    if(temporalSlot||nativeDimension||crossingBusy){g2Toggle.checked=g2CreativeEnabled;return;}
     if(g2Toggle.checked)g2CreativeEnabled=true;
     else if(g2Active()&&!g2Land()){
       g2CreativeEnabled=true;
-      message('Creative remains enabled: land safely before switching off');
+      message('Freeplay remains enabled: land safely before switching off');
     }else {
       g2CreativeEnabled=false;creativeActivationEpoch++;creativeSpawnSpecies=null;creativeHistory.reset();
       if(creativePack5Owned){pack5ToggleEpoch++;pack5Mode=false;pack5Enabled.checked=false;creativePack5Owned=false;}
@@ -1717,7 +1752,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
   const exploration=installExplorationMap({storage:localStorage,getWorld:()=>world,getPlayer:()=>player,
     readDungeonMap:()=>dungeonDiscovery?.readMap(player)??null,
-    canDiscoverFrontier:()=>!g2CreativeEnabled&&!storageReadOnly,
+    canDiscoverFrontier:()=>!temporalSlot&&!g2CreativeEnabled&&!storageReadOnly,
     frontierFormationResidentAt:(x,y,z)=>{
       const section=runtimeSectionForY(y);
       if(section===null)return false;
@@ -1725,11 +1760,39 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       return chunks.has(key)||nearbyIslandTerrain.entries.has(key);
     },
     onOpen:()=>{worldEditSound?.suspend();worldEditParticles?.pause();cancelAllPointers();},
-    canOpen:()=>!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
+    canOpen:()=>!temporalSlot&&!nativeDimension&&!crossingBusy&&help.hidden&&!document.hidden&&!graphicsLost,
     residentAt:(x,y,z)=>{const s=runtimeSectionForY(y);return s!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s));},
     upperOccupiedAt:(x,z,s)=>upperOccupancy(world,runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
     upperResidentAt:(x,z,s)=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),s)),
     readUpper:(x,y,z)=>manual14.layer.get([x,y,z])?.numericId??pack3.getAt(x,y,z)?.id??(pack5Builder?.layer.cell([x,y,z])?1:world.get(x,y,z))});
+  const temporalMinimap=temporalSlot?new TemporalMinimap(document.getElementById('miniMap')):null;
+  if(temporalMinimap){
+    const overlay=document.getElementById('explorationOverlay');
+    const map=document.getElementById('expandedMap');
+    map.width=256;map.height=256;
+    const expanded=new TemporalMinimap(map);
+    const summary=document.getElementById('explorationSummary');
+    summary.textContent='Green shows this lifetime. Purple shows earlier discoveries.';
+    const heading=overlay.querySelector('strong');
+    heading.textContent='DISCOVERED COLUMNS';
+    for(const child of overlay.querySelector('.exploration-panel').children)
+      if(!['HEADER','CANVAS'].includes(child.tagName)&&child!==summary&&child.id!=='explorationCoordinates')child.hidden=true;
+    document.getElementById('miniMapButton').addEventListener('click',event=>{
+      if(!help.hidden||document.hidden||graphicsLost)return;
+      event.stopImmediatePropagation();
+      cancelAllPointers();
+      const {x,z}=temporalSlot.session.player.pose;
+      document.getElementById('explorationCoordinates').textContent=`X ${Math.floor(x)} · Z ${Math.floor(z)}`;
+      expanded.paint(temporalSlot.session);
+      overlay.hidden=false;
+      document.getElementById('closeExploration').focus();
+    },true);
+    overlay.addEventListener('click',event=>{
+      if(event.target!==overlay&&event.target.id!=='closeExploration')return;
+      event.stopImmediatePropagation();
+      overlay.hidden=true;canvas.focus({preventScroll:true});
+    },true);
+  }
   let jumpQueued=false;
   const keys=new Set(),joystick={x:0,y:0},lookStick={x:0,y:0};
   const heldPointers=new Map();
@@ -2021,22 +2084,30 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
       const readRevision=createMobSourceRevision(next);
       const growthTimeOrigin=Date.now()-performance.now();
-      const readTime=botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
+      const readTime=temporalSlot?()=>Math.floor(temporalSlot.session.worldTime/1000):
+        botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
       const residentAt=(x,y,z)=>{
         const section=runtimeSectionForY(y);
-        return section!==null&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
+        return section!==null&&(!temporalSlot||temporalSlot.session.view().hasColumn(x,z))&&
+          chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),section));
       };
       const projectHarvest=changes=>{
         if(!current())return false;
         const affected=[];
         let complete=true;
         for(const [x,y,z,block] of changes){
+          if(temporalSlot&&next.get(x,y,z)===block)continue;
           if(!next.set(x,y,z,block)){complete=false;break;}
           affected.push([x,y,z]);
         }
         if(!affected.length)return complete;
-        changed=true;
+        if(!temporalSlot)changed=true;
         const [x,y,z]=affected[0];
+        if(temporalSlot){
+          for(const [ax,,az] of affected)for(const dx of [-1,0,1])for(const dz of [-1,0,1])
+            temporal.invalidated.add(chunkKey(chunkCoord(ax+dx),chunkCoord(az+dz)));
+          return complete;
+        }
         refreshEditedMeshes(x,z,y,affected);
         return save()&&complete;
       };
@@ -2046,12 +2117,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const canGather=()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&
             help.hidden&&!exploration.isOpen();
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
+            temporalCapture:temporalSlot,
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             readEquipped:()=>frontierEquippedTool,
             readNearbyMolts:()=>canGather()&&player.onGround?mobSession?.nearbyFaunaMolt?.()??[]:[],
             readEncounterYield:()=>canGather()&&player.onGround?mobSession?.observeNativeFaunaYield?.(eye(),facing()):null,
             readAtmosphere:()=>canGather()?observeFrontierAtmosphere({world:next,player,tool:frontierEquippedTool,residentAt,
-              phaseMs:sampleSkyClock(skyClock,performance.now())}):null,
+              phaseMs:skyPhase(performance.now())}):null,
             canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&
               !intersectsPlayerBlock(player,[x,y,z])&&!(hasLiveScenery()&&stagedScene()?.bodyIntersects([x,y,z,x+1,y+1,z+1])),
             readTarget:()=>canGather()?harvest.observeFrontierHarvest({world:next,player,eye:eye(),direction:facing(),
@@ -2186,7 +2258,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const now=performance.now();
-    if(owner&&now>=frontierRenewalCheck){
+    if(owner&&!temporalSlot&&now>=frontierRenewalCheck){
       frontierRenewalCheck=now+1000;
       try{owner.renew();}catch{if(frontierHarvest===owner)message(label+' regrowth needs a verified save');}
     }
@@ -4725,6 +4797,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   const saveHealth=document.getElementById('saveHealth');
   function save(){return traceMeasure?traceMeasure('saveAndExistingReadback',saveOriginal):saveOriginal();}
   function saveOriginal(){
+    if(temporalSlot)return false;
     if(nativeDimension){message('Gateway crossing saved');return true;}
     if(villagePlayLease&&(villagePlayLease.seed!==world.seed||!villagePlayLease.isCurrent())){
       saveHealth.textContent='World save lock closed. Reload before saving.';
@@ -5107,10 +5180,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     message(result.ok?(direction==='undo'?'Undid':'Redid')+' physical construction · verified save':result.reason);
   }
   function edit(mode){return miningTrace?miningTrace.action(mode,traceContext(),()=>editOriginal(mode)):editOriginal(mode);}
+  function temporalEdit(mode){
+    if(temporalSlot.paused)return;
+    if(mode==='mine'&&frontierHarvest?.start(Math.floor(performance.now()))){
+      message('Gathering original resource…');
+      return;
+    }
+    message('No qualified gathering source in reach');
+  }
   function editOriginal(mode){
     // No world mutation behind settings, during app suspension, or on lost WebGL.
     if(!help.hidden||exploration.isOpen()||document.hidden||graphicsLost||g2Active())return;
     if(storageReadOnly){message('Protected world is read-only; edit refused');return;}
+    if(temporalSlot){temporalEdit(mode);return;}
     if(crossingBusy)return;
     if(world.forgottenDepthsSource){
       const discovery=mode==='place'?dungeonDiscovery:null;
@@ -5371,7 +5453,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const lease=villagePlayLease;
       if(lease?.wallGates?.owns(targeted)){
         if(existing?.id!==selected||g2CreativeEnabled||nativeDimension){
-          message('Aim at an original city gate with its matching panel selected in Survival');return;
+          message('Aim at an original city gate with its matching panel selected in RPG');return;
         }
         const active=world;
         const occupants=[{x:player.x,z:player.z,feet:player.feet,radius:BODY_RADIUS,height:BODY_HEIGHT}];
@@ -5482,6 +5564,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let veilreachStreamStats=null;
   function stream(){return traceMeasure?traceMeasure('stream',streamOriginal):streamOriginal();}
   function streamOriginal(){
+    if(temporal?.invalidated.size){
+      for(const [key,chunk] of chunks){
+        if(temporal.invalidated.has(name(chunk.x,chunk.z)))
+          pending.set(key,[chunk.x,chunk.z,chunk.section]);
+      }
+      temporal.invalidated.clear();
+    }
     const horizontalCenter=name(chunkCoord(player.x),chunkCoord(player.z));
     const nearShaft=player.feet<3&&surfaceOpeningNearby(world,player.x,player.z);
     const visibleSections=sectionWindow(player.feet,nearShaft);
@@ -5603,13 +5692,37 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     jumpQueued=false;
     message('Returned to a safe surface near spawn (prototype void recovery)');
   }
+  async function resetDuplicativeLife(cause){
+    if(temporalReset||!temporalSlot||storageReadOnly)return;
+    temporalReset=true;
+    try{
+      cancelAllPointers();
+      await temporalSlot.endLife(cause);
+      location.reload();
+    }catch(error){
+      storageReadOnly=true;
+      message('Lifetime recovery needed: '+String(error.message||error));
+    }
+  }
   function jump(){if(!g2Active()&&help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost)jumpQueued=true;}
   let windcutPrompt=null;
   function move(dt){
     const strafe=(keys.has('KeyD')?1:0)-(keys.has('KeyA')?1:0)+joystick.x;
     const forward=(keys.has('KeyW')?1:0)-(keys.has('KeyS')?1:0)-joystick.y;
     let ordinaryMotion=false;
-    if(crossingBusy||ordinarySettling||dungeonDiscovery?.holdsGravity())jumpQueued=false;
+    if(temporalSlot){
+      if(!temporalReset&&!storageReadOnly){
+        temporalElapsed=Math.min(.08,temporalElapsed+dt);
+        try{
+          while(temporalElapsed>=.01){
+            if(!temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch}))break;
+            temporalElapsed-=.01;jumpQueued=false;
+            copyTemporalPose();
+          }
+        }catch(error){storageReadOnly=true;message('Lifetime replay paused: '+String(error.message||error));}
+        if(player.feet<WORLD_MIN_Y-12)void resetDuplicativeLife('void');
+      }
+    }else if(crossingBusy||ordinarySettling||dungeonDiscovery?.holdsGravity())jumpQueued=false;
     else if(nativeDimension){
       const next={...player};
       stepPlayer(nativeDimension.world,next,{strafe,forward,jump:jumpQueued},dt);
@@ -5676,7 +5789,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const d=stickLookDelta(lookStick,dt);
       look(d.x,d.y);
     }
-    if(player.feet<WORLD_MIN_Y-12)respawnPrototype();
+    if(!temporalSlot&&player.feet<WORLD_MIN_Y-12)respawnPrototype();
   }
   function updateCompass(){
     const deg=compassDegrees(player.yaw);
@@ -5692,7 +5805,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const dt=Math.min(.035,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
     if(privateFishing)presentPrivateFishing(privateFishing.advance(Math.floor(performance.now())));
     redwashCommerceView?.update(help.hidden&&!exploration.isOpen()&&!document.hidden&&!graphicsLost);
-    syncRelicRuntime();
+    if(!temporalSlot)syncRelicRuntime();
     relicRuntime?.refresh(dt);
     if(nativeDimension){
       stockTemple?.update();
@@ -5745,16 +5858,20 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
            forage.recordActivity(Math.round(dt*1000),Math.hypot(player.x-x,player.z-z)>.0001))
           void forage.flushActivity().catch(()=>{});
       }
-      updateButtonForaging();
+      if(!temporalSlot)updateButtonForaging();
       updateFrontierHarvest();
-      updateFrontierTrees(now);
-      updateFirstDescent(now);
-      if(mountForgottenDepths)updateDungeonDiscovery(now);
-      updateNeedlewalkTrap();
-      updateNeedlewalkRegister();
+      if(!temporalSlot){
+        updateFrontierTrees(now);
+        updateFirstDescent(now);
+        if(mountForgottenDepths)updateDungeonDiscovery(now);
+        updateNeedlewalkTrap();
+        updateNeedlewalkRegister();
+      }
       // Map owns its independent bounded paint, survey and save clocks.
-      exploration.tick(now);
-      if(frame%12===0){
+      if(temporalMinimap){
+        if(frame%12===0)temporalMinimap.paint(temporalSlot.session);
+      }else exploration.tick(now);
+      if(!temporalSlot&&frame%12===0){
         if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine||world.base?.celestialFrontierArchipelago)
           exploration.observeFrontier();
         if(!nativeDimension&&world.base?.celestialFrontierBotany)exploration.observeFrontierBotany(eye(),facing());
@@ -5762,7 +5879,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         updateFrontierInscription();
       }
       // Low-frequency real-cave check: no synthetic map markers or geometry.
-      if(help.hidden&&!exploration.isOpen()&&frame%24===0){
+      if(!temporalSlot&&help.hidden&&!exploration.isOpen()&&frame%24===0){
         if(!g2CreativeEnabled)exploration.observeUnderworldLanding();
         caveDiscovery=updateCaveDiscovery(caveDiscovery,naturalCaveCorridor(world,player),now);
         caveObservationWorld=world;
@@ -5779,7 +5896,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       let renderPitch=player.pitch;
       if(cameraMotion)renderPitch+=cameraEffects?.step(cameraMotion).pitch??0;
       else if(cameraControl?.checked)cameraEffects?.reset();
-      const atmosphere=sampleSkyAtmosphere(sampleSkyClock(skyClock,now));
+      const atmosphere=sampleSkyAtmosphere(skyPhase(now));
       const s6V6=hasValidatedV6SkyProfile(world);
       const s6Biome=s6V6?resolveV6SkyBiome(world,player.x,player.z):
         resolveS6Biome(world,player.x,player.z,s6Source);
@@ -6055,7 +6172,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.veilreachGroundCulled=String(groundCulled);
       canvas.dataset.veilreachGroundCulledVertices=String(groundCulledVertices);
       canvas.dataset.upperDrawnVertices=String(upperDrawnVertices);
-      canvas.dataset.c6FarDrawn=String(caveFarGpu?.draw({atPos,atColor,atUv,atMat})??0);
+      canvas.dataset.c6FarDrawn=String(temporalSlot?0:(caveFarGpu?.draw({atPos,atColor,atUv,atMat})??0));
       // Pack 5 uses the EXISTING game terrain program and fog, exactly one
       // optional shaped-triangle draw, with bounded GPU memory and streaming.
       if(pack5Gpu){
@@ -6131,7 +6248,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.veilreachWaterCulledVertices=String(waterCulledVertices);
       const effects=nonblockStage?.effects??worldEffects;
       const wet=combinedWorld()&&!nonblockStage?.effects?waterChunks:null;
-      const drawFrostfire=!nonblockStage&&world.base?.hasFrostfireShrines;
+      const drawFrostfire=!temporalSlot&&!nonblockStage&&world.base?.hasFrostfireShrines;
       if(effects||wet?.length||drawFrostfire)drawStagedEffects(now,effects,wet,drawFrostfire);
       else if(effectVertexCount){
         effectVertexCount=0;lastEffectUpload=-Infinity;
@@ -7067,6 +7184,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.focus({preventScroll:true});
   };
   document.getElementById('save').onclick=()=>{
+    if(temporalSlot){
+      void temporalSlot.save().then(()=>message('Lifetime and discoveries verified and saved'))
+        .catch(error=>message('Lifetime save refused: '+String(error.message||error)));
+      return;
+    }
     if(nativeDimension){void relicRuntime?.savePosition();return;}
     if(save()){
       const citizenSaved=mobSession?.saveCitizen?.();
@@ -7535,6 +7657,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function enterPreparedM2World(candidate,statusText){
     requireWorldTransfer();
+    const nextMode=readWorldGameMode(localStorage,candidate.seed);
+    if(nextMode===DUPLICATIVE_RPG_MODE)throw Error('This world requires the Duplicative RPG runtime');
     // This commits only a PREVIOUSLY verified and persisted candidate.
     for(const c of chunks.values())deleteChunkBuffers(c);
     chunks.clear();pending.clear();lastStreamingCenter='';wanted.clear();
@@ -7544,6 +7668,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // so existing restore paths retain their original exact contracts.
     disposeLiveMobSession();g2NewWorld();
     caveFarGpu.invalidate();caveSession=null;world=candidate;world.nextPack2State=pack2Selection;
+    stockGameMode=nextMode;canvas.dataset.gameMode=nextMode;g2CreativeEnabled=nextMode==='freeplay';g2Sync();
     pack3=createPack3LiveBridge(world,localStorage);
     reactivateSkyClock(); // S1/S3/S6 must rebind after an explicit profiled M5 world is committed.
     // Register *after* the explicit unused-seed v5 creation is safely saved.
@@ -7669,21 +7794,39 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     };
     }
   }
-  if(isolatedMountain){
+  if(isolatedMountain||temporalSlot){
     for(const button of [createFourBiomeButton,createV5MountainWorldButton,createBalancedV6Button,createEnchantedButton,
       document.getElementById('caveCreateWorld'),document.getElementById('caveLoadWorld')].filter(Boolean)){
       button.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();
         seedMessage.textContent='Return to the ordinary world before using this generator.';},true);
     }
   }
-  async function createLatestMenuWorld(next,admission){
+  const newWorldMode=document.getElementById('newWorldMode');
+  for(const {id,label} of GAME_MODES){
+    const choice=document.createElement('option');
+    choice.value=id;choice.textContent=label;
+    choice.disabled=id===DUPLICATIVE_RPG_MODE&&!alphaPreview;
+    newWorldMode.append(choice);
+  }
+  newWorldMode.value='rpg';
+  async function createLatestMenuWorld(next,admission,mode='rpg'){
     requireWorldTransfer();
+    const selectedMode=resolveGameMode(mode);
+    if(selectedMode===DUPLICATIVE_RPG_MODE&&!alphaPreview)throw Error('Duplicative RPG is available in the Alpha preview');
     if(next===world.seed)throw Error('Choose a different unused seed for a new world');
     if(!mountainEnabled)throw Error('Latest world creation not available in staging');
-    if(!window.confirm(newWorldLabel+' for unused seed '+next+'? Existing worlds stay intact.'))return false;
-    if(storageReadOnly||!save())throw Error('Save current world before creating a new seed');
+    const gameName=GAME_MODES.find(choice=>choice.id===selectedMode).label;
+    if(!window.confirm(newWorldLabel+' for unused seed '+next+' in '+gameName+'? Existing worlds stay intact.'))return false;
+    if(storageReadOnly||!(temporalSlot?await temporalSlot.save():save()))throw Error('Save current world before creating a new seed');
     const former=world;
     const generator=newWorldGeneratorFor(next);
+    if(selectedMode===DUPLICATIVE_RPG_MODE){
+      await createStockDuplicativeSlot({rawStorage,indexedDB:rawDatabase,seed:next,generator,admission,admissionOptions:ordinaryAlphaAdmission});
+      if(world!==former||changed)throw Error('Current world changed; new world retained separately');
+      selectDuplicativeSeed(rawStorage,next);
+      location.reload();
+      return true;
+    }
     const [{createMountainV8IsolatedWorld},city]=await Promise.all([
       import('./manual-biomes/mountain-v8-new-world-admission.mjs'),
       alphaPreview?import('./civilization/reviewed-settlement-startup.mjs'):null
@@ -7694,11 +7837,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     const scoped=mountainV8Storage(rawStorage);
     const stored=saveM2World(scoped,loaded.world,{select:false});
     if(!stored.ok)throw Error('New world save not verified: '+stored.reason);
+    persistWorldGameMode(scoped,next,selectedMode);
     enableOrdinarySettlementSlot(scoped,next,loaded.base.generationProfile.generator);
     city?.reserveNewReviewedSettlement(scoped,next,loaded.base.generationProfile.generator,undefined,requestedSettlementReview(next));
     scoped.setItem(SELECTED_SEED_KEY,String(next));
     if(scoped.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('New world selection could not be verified');
     setMountainV8Active(rawStorage,true);
+    if(temporalSlot)selectDuplicativeSeed(rawStorage,null);
     location.reload();
     return true;
   }
@@ -7708,19 +7853,36 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   };
   document.getElementById('newWorld').onclick=async()=>{
     const button=document.getElementById('newWorld');if(button.disabled)return;button.disabled=true;
+    const mode=newWorldMode.value;
+    newWorldMode.disabled=true;
     try{
       requireWorldTransfer();
       if(alphaPreview)seedMessage.textContent='Checking the new world site…';
       const choice=await unusedCombinedSeed(rawStorage,world.seed);
       if(!choice)throw Error('Could not find a safe unused seed. Try again.');
-      if(!await createLatestMenuWorld(choice.seed,choice.admission)&&alphaPreview)seedMessage.textContent='';
+      if(!await createLatestMenuWorld(choice.seed,choice.admission,mode)&&alphaPreview)seedMessage.textContent='';
     }catch(error){seedMessage.textContent='New world refused; original world retained: '+String(error.message||error);}
-    finally{button.disabled=false;}
+    finally{button.disabled=false;newWorldMode.disabled=false;}
   };
   document.getElementById('switchWorld').onclick=async()=>{
     try{
       if(nativeDimension||crossingBusy)throw Error('Use the Aetherwilds return rod before switching worlds.');
       const next=worldSeedFromText(seedInput.value);
+      if(alphaPreview&&next!==world.seed&&readWorldGameMode(rawStorage,next)===DUPLICATIVE_RPG_MODE){
+        if(storageReadOnly||!(temporalSlot?await temporalSlot.save():save()))throw Error('Save current world before changing seeds');
+        selectDuplicativeSeed(rawStorage,next);location.reload();return;
+      }
+      if(temporalSlot&&next!==world.seed){
+        const scoped=mountainV8Storage(rawStorage);
+        const profile=readFourRegionProfile(scoped,next)?.profile;
+        const destination=profile?scoped:rawStorage;
+        if(isUnclaimedWorldSeed(destination,next)){await createLatestMenuWorld(next);return;}
+        await temporalSlot.save();
+        destination.setItem(SELECTED_SEED_KEY,String(next));
+        if(destination.getItem(SELECTED_SEED_KEY)!==String(next))throw Error('World selection could not be verified');
+        setMountainV8Active(rawStorage,Boolean(profile));
+        selectDuplicativeSeed(rawStorage,null);location.reload();return;
+      }
       if(caveSession&&next===world.seed)
         throw Error('This seed belongs to a cave profile. LOAD CAVE PROFILE or enter a different ordinary world seed.');
       if(next===world.seed&&!storageReadOnly){seedMessage.textContent='Already exploring this seed.';return;}
@@ -8001,13 +8163,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     // Actual edits already save synchronously; only retry if still dirty.
     if(changed&&!storageReadOnly)save();
     villagePlayLease?.close();
+    temporal?.release();
     // Best effort only: Safari may terminate pending IndexedDB transactions.
     // Already-verified localStorage remains authoritative on force quit.
     if(mirrorEnabled&&pendingMirrors.size)flushMirror();
   });
   window.addEventListener('pageshow',event=>{
     // iOS Safari BFCache restoration can resume without rerunning this module.
-    if(event.persisted&&villagePlayLease){location.reload();return;}
+    if(event.persisted&&(villagePlayLease||temporalSlot)){location.reload();return;}
     if(event.persisted&&usesMobWriterLease())resetLiveMobSession();
     if(!document.hidden&&!graphicsLost){
       lastFrame=performance.now();
@@ -8060,6 +8223,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const owners=site===undefined?ordinaryStock:ordinaryStock.filter(owner=>owner.site===site);
         const citizen=owners.flatMap(owner=>owner.citizens).find(owner=>owner.id.endsWith(':'+occupation));
         return citizen?mobSession?.citizenStatus?.(citizen.id)??null:null;
+      },
+      duplicativeStatus(){
+        if(!temporalSlot)return null;
+        const {session}=temporalSlot;
+        return {revision:temporalSlot.revision,original:session.original,player:session.player,
+          statistics:session.statistics(),paused:temporalSlot.paused,inventory:frontierHarvest?.inventory()?.stock??{}};
+      },
+      duplicativeActor(id){
+        const actor=temporalSlot?.session.actorState(id);
+        return actor?{...actor,inventory:Object.fromEntries(actor.inventory),equipment:Object.fromEntries(actor.equipment)}:null;
       },
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},
@@ -8530,7 +8703,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     },
     onOpen:()=>{
       if(!g2CreativeEnabled||!help.hidden||exploration.isOpen()||document.hidden||graphicsLost)return false;
-      gameplayRecorder?.interrupt('Creative inventory opened');cancelAllPointers();
+      gameplayRecorder?.interrupt('Freeplay inventory opened');cancelAllPointers();
       help.hidden=false;help.classList.add('mw-inventory-paused');return true;
     },
     onClose:()=>{
@@ -8567,7 +8740,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       return item.name+' · variants are separate catalog entries';
     },
     onSelect:async item=>{
-      if(!g2CreativeEnabled||storageReadOnly)throw Error('Creative editing unavailable');
+      if(!g2CreativeEnabled||storageReadOnly)throw Error('Freeplay editing unavailable');
       if(item.kind==='spawn'){
         if(!getSpecies(item.id)||!mobSession||typeof mobSession.spawnCreative!=='function'||
            mobSession.status()?.readonly!==false||!mobRenderer||mobRuntimeError)
@@ -8575,7 +8748,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         pack5ToggleEpoch++;pack5Mode=false;pack5Enabled.checked=false;creativePack5Owned=false;
         creativeSpawnSpecies=item.id;return;
       }
-      if(item.kind!=='block')throw Error('Unknown Creative item');
+      if(item.kind!=='block')throw Error('Unknown Freeplay item');
       if(caveSession&&!['core','biome130'].includes(item.owner))throw Error('Shaped materials require a normal world');
       if(item.owner==='pack5'){
         const requestedWorld=world,epoch=creativeActivationEpoch;
