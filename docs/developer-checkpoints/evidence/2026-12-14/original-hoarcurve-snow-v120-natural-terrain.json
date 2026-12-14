@@ -1,0 +1,239 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1518278573,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1518278573:-1:3",
+    "classification": "village",
+    "biome": "snow",
+    "center": [
+      -423,
+      10,
+      2690
+    ],
+    "radius": 16,
+    "minY": 8,
+    "maxY": 12,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      272,
+      276
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "requestedTurn": 0,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r1:stable:snow:small:002",
+      "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+      "role": "auxiliary",
+      "state": "native-placement",
+      "centers": 6,
+      "attempts": 352,
+      "indexedRefusals": 204,
+      "screenedPoseRefusals": 139,
+      "refusals": {
+        "pack3-section-budget": 133,
+        "foundation-depth": 6,
+        "plot-surface": 202,
+        "manual14-section-budget": 6,
+        "retained-public-approach-refusal": 1,
+        "unconnected-plot": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          -528,
+          10,
+          2793
+        ],
+        "turns": 0,
+        "foundations": 2743,
+        "stageSha256": "70e177f5dda189c845ec978a1b0e5a3d269ff2f5a767e2b45a578d94965cdf61",
+        "mountedEntrances": [
+          {
+            "at": [
+              -509,
+              11,
+              2795
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "shelter": "cow",
+          "exactColdShelter": true
+        },
+        "pavedStageSha256": "2db60f16cad733484fa960ec6fbf034218d61909a5e78e57387ad8131c575c0a"
+      }
+    }
+  ],
+  "priorApproachEvidenceSha256": "08dbe364a8fbcf27ed8a4ab053cb3d77e79bc862afc1cb51c7c979bfe68fadd2",
+  "worldMilliseconds": 35228,
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 75153,
+  "scope": "Hoarcurve individual north-facing original on natural Frostfold and Pinewick terrain",
+  "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+  "nativeShelter": {
+    "file": "original-hoarcurve-v1234-pen-shelter-native.json.gz",
+    "sha256": "2785d24667d6e75e2ac4199ab6baadfeeffd846426bf4a9af007e91ccd3b3a2f",
+    "decodedSha256": "4a1d62e27b183a079b51a0104039dbf26946087fccf8709a7c4e85a693e7c2b1"
+  },
+  "acceptStages": {
+    "file": "original-hoarcurve-frostfold-v120-stages.json.gz",
+    "sha256": "336b69096c05941096da38984af5d7f2f7ea27dd18054e516f80ea5e13f06292",
+    "placement": "70e177f5dda189c845ec978a1b0e5a3d269ff2f5a767e2b45a578d94965cdf61",
+    "paving": "2db60f16cad733484fa960ec6fbf034218d61909a5e78e57387ad8131c575c0a",
+    "coldNativeShelter": true,
+    "pavingCells": 11
+  },
+  "initialFrostfold": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": {
+      "id": "civ:surface-v1:1518278573:-1:3",
+      "classification": "village",
+      "biome": "snow",
+      "center": [
+        -423,
+        10,
+        2690
+      ],
+      "radius": 16,
+      "minY": 8,
+      "maxY": 12,
+      "bearingSamples": 23,
+      "surfaceMaterials": [
+        272,
+        276
+      ],
+      "waterSamples": 0
+    },
+    "geometryReads": 1,
+    "requestedTurn": 0,
+    "archiveReads": 0,
+    "transferReads": 1,
+    "rejectedBeforeRead": 0,
+    "results": [
+      {
+        "canonicalId": "r1:stable:snow:small:002",
+        "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+        "role": "auxiliary",
+        "state": "exception",
+        "centers": 6,
+        "attempts": 328,
+        "indexedRefusals": 200,
+        "screenedPoseRefusals": 117,
+        "refusals": {
+          "pack3-section-budget": 117,
+          "foundation-depth": 9,
+          "plot-surface": 198,
+          "unconnected-plot": 3
+        },
+        "mountedRefusals": [
+          {
+            "origin": [
+              -517,
+              10,
+              2795
+            ],
+            "turns": 0,
+            "type": "Error",
+            "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: -31,175,1"
+          },
+          {
+            "origin": [
+              -527,
+              10,
+              2794
+            ],
+            "turns": 0,
+            "type": "Error",
+            "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: -31,175,1"
+          },
+          {
+            "origin": [
+              -527,
+              10,
+              2793
+            ],
+            "turns": 0,
+            "type": "Error",
+            "reason": "Manual 1/4 pre-save GPU chunk vertex budget exceeded: -31,175,1"
+          },
+          {
+            "origin": [
+              -528,
+              10,
+              2794
+            ],
+            "turns": 0,
+            "type": "AssertionError",
+            "reason": "Original public approach is unusable"
+          }
+        ]
+      }
+    ],
+    "worldMilliseconds": 36008,
+    "saveUnchanged": true,
+    "productionQualified": false,
+    "milliseconds": 78249
+  },
+  "initialPinewick": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": {
+      "id": "civ:surface-v1:1775983142:-3:3",
+      "classification": "village",
+      "biome": "snow",
+      "center": [
+        -1890,
+        7,
+        2783
+      ],
+      "radius": 16,
+      "minY": 4,
+      "maxY": 9,
+      "bearingSamples": 23,
+      "surfaceMaterials": [
+        272
+      ],
+      "waterSamples": 0
+    },
+    "geometryReads": 1,
+    "requestedTurn": 0,
+    "archiveReads": 0,
+    "transferReads": 1,
+    "rejectedBeforeRead": 0,
+    "results": [
+      {
+        "canonicalId": "r1:stable:snow:small:002",
+        "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+        "role": "auxiliary",
+        "state": "exception",
+        "centers": 0,
+        "attempts": 0,
+        "indexedRefusals": 0,
+        "screenedPoseRefusals": 0,
+        "refusals": {},
+        "mountedRefusals": []
+      }
+    ],
+    "worldMilliseconds": 7748,
+    "saveUnchanged": true,
+    "productionQualified": false,
+    "milliseconds": 26312
+  },
+  "replay": "Decompress the pinned native shelter report. Run node tools/civilization/audit-original-city-service-terrain.mjs PINNED_BUILDER OUTPUT 1518278573 mythwrought-world-ascension-v120 -1,3 --regional-shelters=REPORT --turn=0 r1:stable:snow:small:002"
+}

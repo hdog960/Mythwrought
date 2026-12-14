@@ -285,7 +285,8 @@ for (const canonicalId of ids) {
   }
   const promising = [], seenPlots = new Set(), refusals = {};
   const hearth = buildingOverlay?.(blueprint);
-  const roof = hearth || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
+  const construction = hearth ?? institution?.overlay;
+  const roof = construction ? construction.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
     blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
       .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ??
     blueprint.voxels?.filter(({ material }) => material.startsWith('pack3:')).map(({ x, y, z, material, orientation = 0 }) => ({
@@ -347,7 +348,9 @@ for (const canonicalId of ids) {
     retained.origin[2] + Math.floor(extentZ / 2)]] :
     rankExactVillageFoundationCenters(site, contract, terrain, wideSurvey ? outsideRegion : () => false,
       [], wideSurvey ? 320 : 240, Boolean(hearthEntry));
-  const materialHeights = [...new Set([...roof, ...(moduleCells ?? [])].map(({ at }) => at[1]))], materialAlignments = new Map();
+  // Match the draft owner before reserving one of the bounded mounted candidates.
+  const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? [];
+  const materialHeights = [...new Set([...roof, ...manualCells].map(({ at }) => at[1]))], materialAlignments = new Map();
   function screenMaterialBudget(plan) {
     const [x, y, z] = plan.origin;
     if (!materialHeights.length) return;
@@ -360,7 +363,7 @@ for (const canonicalId of ids) {
       let refusal;
       try {
         if (roof.length) validateHearthRoofBudget(roofProfile, plan, at);
-        if (moduleCells?.length) validateHearthManual14Budget(moduleCells, plan, at, true);
+        if (manualCells.length) validateHearthManual14Budget(manualCells, plan, at, true);
       } catch (error) {
         if (error instanceof Pack3ChunkBudgetExceeded) refusal = 'pack3-section-budget';
         else if (error instanceof Pack3UncertifiedRotation) refusal = 'pack3-uncertified-rotation';
