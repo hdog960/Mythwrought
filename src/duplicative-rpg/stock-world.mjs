@@ -1,5 +1,6 @@
 import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
+import { BLOCK } from '../voxel.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
@@ -64,7 +65,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     openSource: source,
     openProjection({ terrain }) {
       return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns,
-        owners: { craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
+        owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
+          craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection', ...owners } });
     },
   };
@@ -116,7 +118,11 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
           throw Error('Owner receipt and current state differ');
         return { ...result, ownerState: confirmed.state };
       }
-      const binding = bindCanonicalOwner({ session, ledger, map,
+      let accepted;
+      const binding = bindCanonicalOwner({ session, ledger, map(...values) {
+        accepted = map(...values);
+        return accepted;
+      },
         owner: { commit: async input => withState(await (recovery ? owner.recover(input) : owner.commit(input))),
           recover: async input => withState(await owner.recover(input)) },
         intent: { async stage(value) {
@@ -125,7 +131,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       });
       const { result, recorded } = await binding.commit(pending.at, request);
       if (recovery && !result.ok && result.reason !== 'not-committed') throw Error('Canonical owner recovery was refused');
-      if (recorded) project(map(JSON.parse(result.receipt.outcome), result.receipt, result.ownerState));
+      if (recorded) project(accepted);
       const durable = pending;
       pending = null;
       try { await persist(); }
@@ -190,6 +196,22 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         session.action(session.clock, { domain: 'equip', operation: 'frontier-tool-selection',
           equipment: [['frontier-tool', itemId ? { itemId } : null]] });
         await persist();
+      } catch (error) {
+        this.close();
+        throw error;
+      } finally { busy = false; }
+    },
+    async renewFrontierPlants(changes) {
+      if (this.inputBlocked || !changes.length) return false;
+      busy = true;
+      try {
+        const at = session.clock;
+        for (const [x, y, z, block] of changes) {
+          session.action(at, { domain: 'farm', operation: 'base-voxel',
+            outcome: { cell: [x, y, z], before: BLOCK.AIR, after: block } });
+        }
+        await persist();
+        return true;
       } catch (error) {
         this.close();
         throw error;

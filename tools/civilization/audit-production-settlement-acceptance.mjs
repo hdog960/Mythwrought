@@ -3,6 +3,9 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
+import { originalRegionalGrainBarns } from '../../src/civilization/original-grain-barns.mjs';
+import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
@@ -98,10 +101,64 @@ async function verifySnowVillage(row, installed) {
   return ['groundStops', 'barnStops', 'bathStops', 'stableStops'];
 }
 
+async function verifyRegionalLodgingVillage(row, installed, entry) {
+  assert.ok(['temperate', 'mountain', 'enchanted-forest'].includes(row.site.biome));
+  assert.equal(row.site.classification, 'village');
+  assert.ok(row.plots.length >= 6 && row.plots.length <= 8);
+  const categories = row.plots.map(plot => plot.canonicalId.split(':')[1]);
+  assert.deepEqual(representedSettlementFunctions('village', categories), ['housing', 'agriculture', 'rural-production', 'local-service']);
+  const businesses = categories.filter(category => category !== 'house');
+  assert.equal(new Set(businesses).size, businesses.length);
+  assert.ok(row.verifiedHomes.length >= 8 && row.verifiedHomes.length <= 16);
+  assert.ok(row.verifiedHomes.every(home => home.positions > 1));
+
+  const matchingContract = contracts => contracts.find(contract => row.plots.some(plot =>
+    plot.canonicalId === contract.canonicalId && plot.sourceVersion === contract.sourceVersion && plot.turns === contract.turns));
+  const barn = matchingContract([...originalRegionalGrainBarns, ...originalFiberBarns]);
+  assert.ok(barn);
+  const fiber = originalFiberBarns.includes(barn);
+  const item = fiber ? 'artifice:material:plant-fiber' : 'artifice:material:threshed-grain';
+  const { worker, delivery, account, inventory } = installed.barn;
+  assert.ok(worker.actor.grounded && worker.completedCycles >= delivery.cycle);
+  assert.equal(worker.intent, fiber ? 'attend-fiber-reception' : 'attend-grain-reception');
+  assert.equal(delivery.merchantId, barn.canonicalId);
+  assert.equal(delivery.itemId, item);
+  assert.ok(delivery.cycle > 0 && delivery.quantity > 0);
+  assert.equal(account.wallet, 880);
+  assert.equal(inventory.stock[item], 1);
+
+  const inn = matchingContract(originalRegionalInns), { lodging } = installed;
+  assert.ok(inn);
+  assert.deepEqual([lodging.canonicalId, lodging.sourceVersion], [inn.canonicalId, inn.sourceVersion]);
+  assert.ok(lodging.innkeeper.actor.grounded && lodging.repeatRefused);
+  assert.equal(lodging.innkeeper.intent, 'staff-guest-reception');
+  assert.equal(lodging.offeredRooms, inn.rooms.length);
+  assert.ok(inn.rooms.some(room => room.id === lodging.room));
+  assert.equal(lodging.spent, 120);
+  assert.equal(lodging.wallet, account.wallet - lodging.spent);
+  assert.equal(lodging.checkIn.request.source, 'civ:lodging:check-in');
+  assert.equal(lodging.rest.request.source, 'civ:lodging:rest');
+  assert.equal(lodging.rest.revision, lodging.checkIn.revision + 1);
+
+  const stable = row.plots.find(plot => plot.canonicalId.split(':')[1] === 'stable');
+  const structure = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
+  assert.ok(stable && installed.shelter.intact);
+  assert.deepEqual(structure(stable), structure(installed.shelter));
+  const shelter = await evidence(entry.shelter);
+  assert.equal(shelter.stage, 'original regional stable sheltered the same owned animal offline');
+  assert.deepEqual(shelter.identity, { seed: row.seed, generator: row.generator, site: row.site.id });
+  assert.deepEqual(shelter.receipts, [row.placementSha256, row.pavingSha256]);
+  assert.deepEqual(structure(shelter.stable), structure(stable));
+  assert.deepEqual(shelter.errors, []);
+  assert.ok(shelter.exactOfflineOwnership && shelter.untamedRefused && shelter.cow.entityId === shelter.recoveredId);
+  return ['groundStops', 'barnStops', 'lodgingStops', 'guestStops', 'stableStops'];
+}
+
 const verifiers = {
   'desert-village-commerce-agriculture-bathhouse': verifyDesertVillage,
   'desert-village-commerce-agriculture-paid-lodging': verifyDesertLodgingVillage,
   'snow-village-commerce-agriculture-bathhouse-animal-shelter': verifySnowVillage,
+  'regional-village-commerce-agriculture-paid-lodging-animal-shelter': verifyRegionalLodgingVillage,
 };
 
 const knownSites = new Set(), qualified = [];
@@ -145,7 +202,7 @@ for (const entry of index.sites) {
   assert.deepEqual(installed.cold, { exactReceipts: true, exactLedger: true, restoredCitizens: citizens.size });
   assert.deepEqual(installed.mapDiscovery, { site: entry.site, mapId: settlementLandmarkId(entry.site), label: installed.liveVillage.name });
   assert.ok(Object.hasOwn(verifiers, entry.contract));
-  const journeys = (await verifiers[entry.contract](row, installed)).map(field => installed[field]);
+  const journeys = (await verifiers[entry.contract](row, installed, entry)).map(field => installed[field]);
   assert.ok(journeys.every(stops => stops.length > 0));
   const steps = journeys.flat();
   assert.ok(steps.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === row.seed));

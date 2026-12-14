@@ -71,6 +71,7 @@ const combined = [], replay = [], projection = [];
 const budget = 1024;
 let slices = 0, totalDraws = 0, checksum = 0;
 const maxActive = session.statistics().activeHistoricalLives, replayStarted = performance.now();
+const replayCpuStarted = process.cpuUsage();
 for (let frame=0;frame<=84;frame++) {
   const tick = frame*16667;
   let slice;
@@ -90,6 +91,7 @@ for (let frame=0;frame<=84;frame++) {
   } while (!slice.reached);
 }
 const replayWallMs = performance.now() - replayStarted;
+const replayCpu = process.cpuUsage(replayCpuStarted);
 assert.equal(actions,expectedActions);
 assert.equal(session.statistics().activeHistoricalLives,0);
 assert.ok(checksum>=0);
@@ -103,7 +105,8 @@ const incrementalSnapshotMs = performance.now()-saveStarted;
 assert.equal(delta.recordings.length,0);
 console.log(JSON.stringify({scenario,n,events,actions,encodedBytes:bytes,hydrateMs:+hydrateMs.toFixed(2),
   heapAfterHydrateMiB:+heapAfterHydrateMiB.toFixed(2),peakRssMiB:+(process.resourceUsage().maxRSS/1024).toFixed(2),
-  activeAtStart:maxActive, slices, replayWallMs:+replayWallMs.toFixed(2), totalDrawBatches:totalDraws, replayMs:toPercentiles(replay),
+  activeAtStart:maxActive, slices, replayWallMs:+replayWallMs.toFixed(2), replayCpuMs:(replayCpu.user+replayCpu.system)/1000,
+  totalDrawBatches:totalDraws, replayMs:toPercentiles(replay),
   collectMs:toPercentiles(projection), combinedSliceMs:toPercentiles(combined),
   incrementalSnapshotMs:+incrementalSnapshotMs.toFixed(2), terrainCacheBytes:session.cacheBytes,
   materializedColumns:session.statistics().materializedColumns, result:'PASS'}));

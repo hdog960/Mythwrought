@@ -7,6 +7,7 @@ import {PHYSICAL_LAYER_COUNT, PHYSICAL_MAX_Y, PHYSICAL_MIN_Y, runtimeSectionForY
 import {ColumnIndex, TemporalTerrain, crossedColumns} from '../src/duplicative-rpg/columns.mjs';
 import {createMotionDriver, planCanonicalSpawn} from '../src/duplicative-rpg/driver.mjs';
 import {EchoInstances, INSTANCES_PER_BATCH} from '../src/duplicative-rpg/echo-instances.mjs';
+import {TemporalMinimap} from '../src/duplicative-rpg/minimap.mjs';
 import {integrity, LifetimeRecording, LifetimeWriter} from '../src/duplicative-rpg/recording.mjs';
 import {projectBaseVoxel, projectReceipts} from '../src/duplicative-rpg/projection.mjs';
 import {DuplicativeSession} from '../src/duplicative-rpg/session.mjs';
@@ -92,6 +93,36 @@ test('negative columns, exact corner crossings and independent dimension discove
   assert.throws(() => ColumnIndex.restore([...rows, rows[0]]), /Duplicate/);
 });
 
+test('minimap reuses stationary terrain and draws overlapping historical actors once per pixel', () => {
+  let lookups = 0;
+  const markers = [], backgrounds = [];
+  const context = {
+    createImageData: (width, height) => ({ width, height, data: new Uint8ClampedArray(width * height * 4) }),
+    putImageData: ({ data }) => backgrounds.push([...data]),
+    fillRect: (...args) => markers.push(args),
+  };
+  const map = new TemporalMinimap({ width: 5, height: 5, getContext: () => context });
+  const session = new DuplicativeSession(identity, fixed());
+  session.die(10, 'health');
+  session.die(10, 'health');
+  const coverage = session.mapCoverage.bind(session);
+  session.mapCoverage = (...args) => { lookups++; return coverage(...args); };
+  map.paint(session);
+  map.paint(session);
+  assert.equal(lookups, 25);
+  assert.deepEqual(backgrounds[0], backgrounds[1]);
+  assert.deepEqual(markers, [[2, 2, 1, 1], [1, 1, 3, 3], [2, 2, 1, 1], [1, 1, 3, 3]]);
+
+  session.move(1, p(1.5, .5));
+  map.paint(session, { centerX: .5, centerZ: .5 });
+  assert.equal(lookups, 50);
+  assert.notDeepEqual(backgrounds[2], backgrounds[1]);
+  session.die(2, 'health');
+  map.paint(session);
+  assert.equal(lookups, 75);
+  assert.notDeepEqual(backgrounds[3], backgrounds[2]);
+});
+
 test('real canonical source span is identical before and after death, reads and meshes preserve void', () => {
   const original = {seed: 179, generator: LEGACY_GENERATOR, startTime: 5000, dimension: 'overworld'};
   original.spawn = planCanonicalSpawn(openCanonicalOverworld(original));
@@ -165,6 +196,25 @@ test('same tick events are ordered by older lifetime then capture sequence, incl
   assert.equal(s.actorState(2).inventory.get('bag:0').item, 'current-quartz');
   s.advanceTo(50);
   assert.equal(s.statistics().activeHistoricalLives, 0);
+});
+
+test('recorded regrowth returns the original resource on time and preserves a current replacement', () => {
+  const session = new DuplicativeSession(identity, fixed());
+  const cell = [0, 2, 0];
+  session.action(10, gather());
+  session.action(30, { domain: 'farm', operation: 'base-voxel', outcome: { cell, before: BLOCK.AIR, after: BLOCK.STONE } });
+  session.die(40, 'health');
+  const pristine = DuplicativeSession.restore(session.checkpoint(), fixed());
+  pristine.advanceTo(29);
+  assert.equal(pristine.view().get(...cell), BLOCK.AIR);
+  pristine.advanceTo(30);
+  assert.equal(pristine.view().get(...cell), BLOCK.STONE);
+
+  session.action(15, { domain: 'construct', operation: 'base-voxel', outcome: { cell, before: BLOCK.AIR, after: BLOCK.WOOD } });
+  const restored = DuplicativeSession.restore(session.checkpoint(), fixed());
+  restored.advanceTo(30);
+  assert.equal(restored.view().get(...cell), BLOCK.WOOD);
+  assert.equal(restored.actorState(1).inventory.get('bag:0').count, 1);
 });
 
 test('budget slicing preserves exact ordered receipts, storage, boss, magic and dimensional transitions', () => {

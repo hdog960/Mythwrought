@@ -35,6 +35,7 @@ const expandHousing = populationFlag === '--housing-expansion';
 const snowCandidate = populationFlag === '--snow-candidate';
 const usesProductionCatalog = useProduction || regionalCandidate || snowCandidate;
 const countFlag = flags.find(flag => flag.startsWith('--count='));
+const classFlag = flags.find(flag => flag.startsWith('--class='));
 const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
 const builderFlag = flags.find(flag => flag.startsWith('--builder='));
@@ -43,19 +44,21 @@ const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
 const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
-const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=([678])$/)?.[1] ?? 0);
+const classification = classFlag ? classFlag.slice('--class='.length) : 'village';
+const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=(\d+)$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
 const packageOnly = populationFlag === '--package-qualification';
 const biomes = regionalCandidate ? ['temperate', 'mountain', 'enchanted-forest'] : useProduction ? civilizationBiomes : ['desert', 'snow'];
 assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
   (populationFlag === undefined || useProduction || regionalCandidate || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
+  (!classFlag || useProduction && ['village', 'town', 'city'].includes(classification)) &&
   (countFlag === undefined || usesProductionCatalog && targetCount > 0) &&
   (seedFlag === undefined || usesProductionCatalog && selectedSeed === (selectedSeed | 0)) &&
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
   [builderFlag, innFlag, stableFlag].every(flag => Boolean(flag) === regionalCandidate) &&
   Boolean(barnFlag) === (regionalCandidate && biome === 'enchanted-forest') &&
-  flags.length === Number(Boolean(countFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
+  flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     (regionalCandidate ? 3 : 0) + Number(Boolean(barnFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
@@ -83,10 +86,12 @@ const production = usesProductionCatalog ? await openOrdinaryDesertProduction({
     return new Response(await readFile(new URL(asset, assets)));
   },
 }) : null;
-if (useProduction && !production.villageBiomes.includes(biome)) {
-  const capacity = inspectSettlementCatalogCapacity({ ...production, biome, classification: 'village' });
-  const report = { biome, state: 'catalog-capabilities-pending', geometryReads, offered: capacity.qualifiedVersions,
-    requiredRolesStillMissing: capacity.missingRoles, rows: [], refusedSeeds: [] };
+const capacity = usesProductionCatalog && inspectSettlementCatalogCapacity({ ...production, biome, classification });
+if (countFlag) assert.ok(capacity.byCount.some(row => row.count === targetCount), 'Building count is outside the original class range');
+if (useProduction && (classification === 'village' ? !production.villageBiomes.includes(biome) :
+    !capacity.byCount.some(row => row.state === 'ready-for-terrain-survey'))) {
+  const report = { biome, ...(classFlag ? { classification, capacity } : {}), state: 'catalog-capabilities-pending',
+    geometryReads, offered: capacity.qualifiedVersions, requiredRolesStillMissing: capacity.missingRoles, rows: [], refusedSeeds: [] };
   await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify(report));
   process.exit(0);
@@ -227,11 +232,11 @@ for (const seed of seeds) {
   const priorPack2 = JSON.stringify(world.pack2Snapshot());
   for (const [regionX, regionZ] of offsets) {
     if (rows.length >= limit) break;
-    if (settlementClassAtRegion(seed, regionX, regionZ) !== 'village' ||
+    if (settlementClassAtRegion(seed, regionX, regionZ) !== classification ||
         !mayHaveSettlementBiome(seed, regionX, regionZ, biome, false)) continue;
     siteSurvey.classAndBiome++;
     if (targetCount) {
-      const site = { id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, biome, classification: 'village' };
+      const site = { id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, biome, classification };
       const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible: () => true,
         requireFunctionalComposition: true, preserveBuildingCount: true, residentCapacity: production?.residentCapacity ?? candidateCapacity });
       if (offer.count !== targetCount) continue;
@@ -285,8 +290,9 @@ for (const seed of seeds) {
             allowCompactPack1 });
           homes = production ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, biome) :
             inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, homeTemplates);
-          if (homes.length < 8) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents: 8 });
-          if (useProduction || regionalCandidate) {
+          const minimumResidents = capacity?.minimumResidents ?? 8;
+          if (homes.length < minimumResidents) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents });
+          if (classification === 'village' && (useProduction || regionalCandidate)) {
             const services = production.verifyServices(reopened.world, site, stage.plots);
             if (!services.ok) return refused({ ...services, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
@@ -301,7 +307,8 @@ for (const seed of seeds) {
           ...(error.sectionKey ? { sectionKey: error.sectionKey } : {}) });
       }
     } });
-    const row = { seed, generator, site, state: survey.ok ? 'native-draft' : survey.state, nativeMilliseconds: Math.round(performance.now() - since),
+    const state = survey.ok ? classification === 'village' ? 'native-draft' : 'native-layout-service-bindings-pending' : survey.state;
+    const row = { seed, generator, site, state, nativeMilliseconds: Math.round(performance.now() - since),
       checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(selectedRegion ? { roads } : {}), ...(survey.ok ? {
         plots: survey.plots.map(({ candidate }) => candidate.plan), roadLengths: survey.links.map(link => link.length),
         travel: {
@@ -328,7 +335,7 @@ await writeFile(output, JSON.stringify({
   scope: useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
   ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
-  biome, builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
+  biome, ...(classFlag ? { classification } : {}), builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
   ...(regional ? { diagnosticServiceCandidates: [...regional.versions] } : {}),
   qualifiedVersions: production?.qualifiedVersions ?? 0,
   offered: witnesses, geometryReads, milliseconds: Math.round(performance.now() - started), siteSurvey, rows, refusedSeeds }, null, 2) + '\n', { flag: 'wx' });

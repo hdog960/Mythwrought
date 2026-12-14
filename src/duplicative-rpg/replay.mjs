@@ -82,25 +82,39 @@ export class ActorSpatialIndex {
     this.insert(actor);
   }
 
-  *within(dimension, minX, minZ, maxX, maxZ) {
+  *#bucketsWithin(dimension, minX, minZ, maxX, maxZ) {
     if (![minX, minZ, maxX, maxZ].every(Number.isFinite) || minX >= maxX || minZ >= maxZ)
       throw new Error('Invalid actor viewport');
     const buckets = this.#dimensions.get(dimension);
     if (!buckets) return;
     const left = Math.floor(minX / SIDE), top = Math.floor(minZ / SIDE);
     const right = Math.ceil(maxX / SIDE), bottom = Math.ceil(maxZ / SIDE);
-    function* occupants(bucket) {
-      if (!bucket) return;
+    if ((right - left) * (bottom - top) > buckets.size) {
+      yield* buckets.values();
+      return;
+    }
+    for (let x = left; x < right; x++) {
+      for (let z = top; z < bottom; z++) {
+        const bucket = buckets.get(key(x, z));
+        if (bucket) yield bucket;
+      }
+    }
+  }
+
+  *within(dimension, minX, minZ, maxX, maxZ) {
+    for (const bucket of this.#bucketsWithin(dimension, minX, minZ, maxX, maxZ)) {
       for (const actor of bucket.values()) {
         const {x, z} = actor.pose;
         if (x >= minX && x < maxX && z >= minZ && z < maxZ) yield actor;
       }
     }
-    if ((right - left) * (bottom - top) <= buckets.size) {
-      for (let x = left; x < right; x++)
-        for (let z = top; z < bottom; z++) yield* occupants(buckets.get(key(x, z)));
-    } else {
-      for (const bucket of buckets.values()) yield* occupants(bucket);
+  }
+
+  visit(dimension, minX, minZ, maxX, maxZ, visit) {
+    for (const bucket of this.#bucketsWithin(dimension, minX, minZ, maxX, maxZ)) {
+      for (const {pose, id} of bucket.values()) {
+        if (pose.x >= minX && pose.x < maxX && pose.z >= minZ && pose.z < maxZ) visit(pose, id);
+      }
     }
   }
 }

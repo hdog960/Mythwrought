@@ -37,6 +37,7 @@ import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-ba
 import {DUPLICATIVE_RPG_MODE,GAME_MODES,persistWorldGameMode,readWorldGameMode,resolveGameMode} from './duplicative-rpg/game-mode.mjs';
 import {activeDuplicativeSeed,createStockDuplicativeSlot,duplicativeLifePorts,openSelectedDuplicativeSlot,selectDuplicativeSeed} from './duplicative-rpg/stock-world-slots.mjs';
 import {TemporalMinimap} from './duplicative-rpg/minimap.mjs';
+import {LIVE_CREATURE_DRAW_DISTANCE,LIVE_CREATURE_DRAW_LIMIT} from './mobs/live-projectile-budget.mjs';
 import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
 import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
 import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,sectionChunkRadius,verticalEditSections,depthMeshKey} from './depth.mjs';
@@ -1073,12 +1074,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   if(temporalSlot)copyTemporalPose();
   let mobSession=null,mobRenderer=null,mobEnvironment=null,mobLastSave=0;
   const temporalEchoSpecies={id:'duplicative-rpg:echo'};
-  function* visibleWorldActors(){
+  function* visibleWorldActors([eyeX,eyeY,eyeZ]){
     yield* mobSession.drawEntities();
     yield* dungeonDiscovery?.mimicCofferDraw()??[];
     if(!temporalSlot)return;
     const {session}=temporalSlot;
-    for(const {id,pose} of session.echoes(session.player.dimension,player.x-32,player.z-32,player.x+32,player.z+32)){
+    const range=LIVE_CREATURE_DRAW_DISTANCE,nearest=[];
+    session.visitEchoes(session.player.dimension,player.x-range,player.z-range,player.x+range,player.z+range,(pose,id)=>{
+      const dx=pose.x-eyeX,dy=pose.y-eyeY,dz=pose.z-eyeZ,distance=dx*dx+dy*dy+dz*dz;
+      if(distance>range**2)return;
+      const farther=nearest.findIndex(item=>item.distance>distance);
+      const index=farther<0?nearest.length:farther;
+      if(index>=LIVE_CREATURE_DRAW_LIMIT)return;
+      nearest.splice(index,0,{id,pose,distance});
+      if(nearest.length>LIVE_CREATURE_DRAW_LIMIT)nearest.pop();
+    });
+    for(const {id,pose} of nearest){
       yield {id,species:temporalEchoSpecies,position:[pose.x,pose.y,pose.z],yaw:pose.yaw,
         velocity:[0,0,0],state:'active'};
     }
@@ -2301,9 +2312,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }
     const now=performance.now();
-    if(owner&&!temporalSlot&&now>=frontierRenewalCheck){
+    if(owner&&now>=frontierRenewalCheck){
       frontierRenewalCheck=now+1000;
-      try{owner.renew();}catch{if(frontierHarvest===owner)message(label+' regrowth needs a verified save');}
+      const protectRegrowth=()=>{
+        if(frontierHarvest!==owner)return;
+        if(temporalSlot)storageReadOnly=true;
+        message(label+' regrowth needs a verified save');
+      };
+      try{
+        const renewed=owner.renew();
+        if(temporalSlot&&renewed)void Promise.resolve(renewed).catch(protectRegrowth);
+      }catch{protectRegrowth();}
     }
     if(!owner?.working())return;
     void owner.advance(Math.floor(now)).then(result=>{
@@ -6261,7 +6280,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       // Real depth-tested 40-model instancing, inside the existing WebGL pass.
       if(mobRenderer&&mobSession&&!mobRuntimeError){
         try{
-        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:visibleWorldActors(),{
+        const mobDraw=mobRenderer.render(mobAcceptanceHidden?[]:visibleWorldActors(veilreachCamera.eye),{
           eye:veilreachCamera.eye,forward:veilreachCamera.forward,
           right:veilreachCamera.right,up:veilreachCamera.up,
           aspect:w/h,light:skyLight,fog:s6Mood.fog,time:now/1000,restoreProgram:program

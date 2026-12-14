@@ -45,20 +45,26 @@ function sectionPeak(roof, [x, y, z], stopAt = Infinity, heights) {
   return peak;
 }
 
-export function chooseNorthRoofOrigin(placements, preferred) {
+export function chooseNorthRoofOrigin(placements, preferred, acceptOrigin = () => true) {
   const roof = roofCosts(placements);
   if (roof.length > PACK3_RUNTIME_LIMIT) return { roofCells: roof.length, count: 0, failure: 'Pack 3 overlay placement limit' };
   const limit = PACK3_RUNTIME_CHUNK_VERTEX_LIMIT;
+  let rejectedByReceiver = false;
+  const accepted = origin => {
+    const fits = acceptOrigin(origin);
+    if (!fits) rejectedByReceiver = true;
+    return fits;
+  };
   let count = 1;
   const preferredPeak = sectionPeak(roof, preferred, limit);
-  if (preferredPeak <= limit) return { roofCells: roof.length, count, origin: preferred, peak: preferredPeak };
+  if (preferredPeak <= limit && accepted(preferred)) return { roofCells: roof.length, count, origin: preferred, peak: preferredPeak };
   const heights = northSectionHeights(roof);
   for (let y = minFoundationY; y <= maxFoundationY; y++) {
     for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
       if (x === preferred[0] && y === preferred[1] && z === preferred[2]) continue;
       count++;
       const origin = [x, y, z], peak = sectionPeak(roof, origin, limit, heights[y - minFoundationY]);
-      if (peak <= limit) return { roofCells: roof.length, count, origin, peak };
+      if (peak <= limit && accepted(origin)) return { roofCells: roof.length, count, origin, peak };
     }
   }
   const indexed = placements.filter(cell => cell.asset.startsWith('pack3:')).map(({ at, asset, orientation }) => ({
@@ -73,10 +79,11 @@ export function chooseNorthRoofOrigin(placements, preferred) {
       const peak = sectionPeak(indexed, origin, limit, sections);
       if (peak > limit) continue;
       const indexedBytes = sectionPeak(byteCosts, origin, byteLimit, sections);
-      if (indexedBytes <= byteLimit) return { roofCells: roof.length, count, origin, peak, indexedBytes };
+      if (indexedBytes <= byteLimit && accepted(origin)) return { roofCells: roof.length, count, origin, peak, indexedBytes };
     }
   }
-  return { roofCells: roof.length, count, failure: 'Pack 3 section limit across bounded roof alignments' };
+  return { roofCells: roof.length, count, failure: rejectedByReceiver ? 'No joint Pack 3 and receiving section alignment' :
+    'Pack 3 section limit across bounded roof alignments' };
 }
 
 // Every horizontal alignment repeats after one chunk. Keep the runtime's own

@@ -6,7 +6,7 @@ export function projectReceipts({voxel, owners = {}, columns, transition, death,
     columns, transition, death, dispose,
     apply(envelope) {
       const {domain, operation} = envelope.receipt;
-      if (operation === 'base-voxel' && ['gather', 'construct', 'destroy'].includes(domain))
+      if (operation === 'base-voxel' && ['gather', 'construct', 'destroy', 'farm'].includes(domain))
         return voxel?.(envelope) ?? false;
       return owners[domain]?.(envelope) ?? false;
     }
@@ -24,7 +24,8 @@ export function projectBaseVoxel(terrain, {changed = () => {}} = {}) {
     const current = terrain.get(dimension, x, y, z);
     // Historical extraction removes the witnessed block if still present.
     // Resource attribution is independent of the physical comparison.
-    if (origin === 'historical' && receipt.domain === 'gather' && current !== row.before) return true;
+    if (origin === 'historical' && (receipt.domain === 'gather' || receipt.domain === 'farm') && current !== row.before)
+      return true;
     if (origin !== 'historical' && current !== row.before)
       throw new Error('Live voxel receipt precondition differs from the canonical writer');
     if (!terrain.set(dimension, x, y, z, row.after, row.rotation ?? 0)) return false;

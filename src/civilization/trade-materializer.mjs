@@ -1,6 +1,6 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { readOriginalButcherFixtures } from './original-trade-shop-fixtures.mjs';
+import { readOriginalButcherFixtures, readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
@@ -30,7 +30,8 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
   }
   const overrides = new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
   const artisans = [], roofs = [], furnishings = [];
-  const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) : null;
+  const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
+    blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) : null;
   const fixtures = new Map(choices?.map(choice => [choice.at.join(','), choice]));
   for (const voxel of blueprint.voxels) {
     const { x, y, z, material, orientation = 0, physicalVariant } = voxel;

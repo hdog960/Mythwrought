@@ -3,11 +3,14 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { Manual14ChunkBudgetExceeded, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
+import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -16,11 +19,44 @@ const [builder, output, startText = '0', limitText = '20', roleFlag, ...flags] =
 const start = Number(startText), limit = Number(limitText);
 const role = roleFlag?.match(/^--workday=([a-z-]+)$/)?.[1];
 const derived = flags.includes('--derived');
-const exceptionPaths = flags.filter(flag => flag !== '--derived').map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
+const sourceList = flags.find(flag => flag.startsWith('--sources='))?.slice('--sources='.length);
+const selectedSources = new Set(sourceList?.split(','));
+const exceptionPaths = flags.filter(flag => flag !== '--derived' && !flag.startsWith('--sources='))
+  .map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
 assert.ok(builder && output && Number.isSafeInteger(start) && start >= 0 && Number.isSafeInteger(limit) && limit > 0 &&
   limit <= 24 && (!roleFlag || authoredServiceWorkdayCategories.includes(role)) && exceptionPaths.every(Boolean) &&
-  (exceptionPaths.length === flags.length - Number(derived)) && (!(derived || exceptionPaths.length) || role) && !(derived && exceptionPaths.length));
+  (exceptionPaths.length === flags.length - Number(derived) - Number(Boolean(sourceList))) &&
+  (!(derived || exceptionPaths.length) || role) && !(derived && exceptionPaths.length));
 const sha = value => createHash('sha256').update(value).digest('hex');
+
+function manual14OriginScreen(blueprint) {
+  let placements, localHeights;
+  const alignments = new Map();
+  return ([x, y, z]) => {
+    if (!placements) {
+      const overrides = new Set((blueprint.nativeMaterialOverrides ?? []).map(row => row.at.join(',')));
+      placements = blueprint.voxels.flatMap(({ x, y, z, material, orientation = 0, physicalVariant }) => {
+        const at = [x, y, z];
+        if (!/^pack[14]:/.test(material) || overrides.has(at.join(','))) return [];
+        const shape = resolveManualFivePackAsset(material, { orientation, variant: physicalVariant });
+        return [{ at, asset: material, numericId: shape.numericId, sourcePack: shape.sourcePack,
+          orientation: shape.orientation, variant: shape.variant, shape }];
+      });
+      localHeights = [...new Set(placements.map(row => row.at[1]))];
+    }
+    const key = [x, z, ...localHeights.map(height => runtimeSectionForY(y + height))].join(',');
+    if (alignments.has(key)) return alignments.get(key);
+    const positioned = placements.map(row => ({ ...row, at: [row.at[0] + x, row.at[1] + y, row.at[2] + z] }));
+    try {
+      validateManual14ChunkBudgets(positioned, { allowCompactPack1: true });
+      alignments.set(key, true);
+    } catch (error) {
+      if (!(error instanceof Manual14ChunkBudgetExceeded)) throw error;
+      alignments.set(key, false);
+    }
+    return alignments.get(key);
+  };
+}
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const originalIndex = await readFile(resolve(builder, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
 const retries = new Set();
@@ -32,9 +68,13 @@ for (const path of exceptionPaths) {
 }
 const fixtures = JSON.parse(originalIndex).rows;
 const fixtureIds = new Set(fixtures.map(row => row.canonicalId));
-const trade = derived ? inherited.query().filter(row => row.canonicalId.startsWith('r2:') && row.category === role && !fixtureIds.has(row.canonicalId)) :
+let trade = derived ? inherited.query().filter(row => row.canonicalId.startsWith('r2:') && row.category === role && !fixtureIds.has(row.canonicalId)) :
   fixtures.filter(row => row.canonicalId.startsWith('r2:') &&
     (!role || inherited.get(row.canonicalId).category === role) && (!exceptionPaths.length || retries.has(row.canonicalId)));
+if (sourceList) {
+  trade = trade.filter(row => selectedSources.has(row.canonicalId));
+  assert.equal(trade.length, selectedSources.size, 'Requested sources must match the chosen qualification scope');
+}
 const batch = trade.slice(start, start + limit);
 assert.ok(batch.length > 0);
 const load = path => import(pathToFileURL(resolve(builder, path)));
@@ -83,8 +123,9 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     if (testedSite) origin = [phase(testedSite.origin[0]), testedSite.origin[1], phase(testedSite.origin[2])];
     else {
       check = 'native-roof-alignment';
-      row.roofAlignment = chooseNorthRoofOrigin(authoredRoof.map(({ x, y, z, material, orientation = 0 }) =>
-        ({ at: [x, y, z], asset: material, orientation: ['north', 'east', 'south', 'west'][orientation] })), [0, 17, 0]);
+      const roof = authoredRoof.map(({ x, y, z, material, orientation = 0 }) =>
+        ({ at: [x, y, z], asset: material, orientation: ['north', 'east', 'south', 'west'][orientation] }));
+      row.roofAlignment = chooseNorthRoofOrigin(roof, [0, 17, 0], manual14OriginScreen(blueprint));
       assert.ok(row.roofAlignment.origin, row.roofAlignment.failure);
       origin = row.roofAlignment.origin;
     }

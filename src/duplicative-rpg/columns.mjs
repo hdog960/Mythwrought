@@ -5,6 +5,7 @@ export const MAX_COLUMN = 2147483647;
 const TILE = 16;
 const MAX_SCALE = 2 ** 32;
 const tileKey = (x, z) => x + ',' + z;
+const columnKey = (dimension, x, z) => dimension + ':' + tileKey(x, z);
 export const columnCoordinate = n => Number.isInteger(n) && n >= MIN_COLUMN && n <= MAX_COLUMN;
 
 export class ColumnIndex {
@@ -172,7 +173,7 @@ export class TemporalTerrain {
     for (const [bx, bz, cells] of fresh) {
       this.#physical.add(dimension, bx, bz);
       this.#discovered.add(dimension, bx, bz);
-      this.#cacheColumn(JSON.stringify([dimension, bx, bz]), cells);
+      this.#cacheColumn(columnKey(dimension, bx, bz), cells);
     }
     covered.add(center);
     // Optimization only. Rechecking a forgotten center cannot generate it again.
@@ -186,7 +187,7 @@ export class TemporalTerrain {
   }
 
   #readNatural(dimension,x,y,z) {
-    const key = JSON.stringify([dimension, x, z]);
+    const key = columnKey(dimension, x, z);
     const cells = this.#cache.get(key);
     // A mesh or map read outside the stencil never reaches the provider. A
     // resident-column cache miss reads only the requested canonical voxel.

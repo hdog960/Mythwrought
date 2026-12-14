@@ -40,3 +40,8 @@ export function readOriginalButcherFixtures(blueprint) {
   return readTradeShopFixtures(blueprint, ({ material }) => material === counter ? 'ledger-service' : 'stepped-market-tray',
     cell => cell.physicalVariant === undefined);
 }
+
+export function readOriginalMarketFixtures(blueprint, accepts) {
+  return readTradeShopFixtures(blueprint, ({ material, role, purpose }) => material === counter ? 'ledger-service' :
+    /(?:ore-display|mined-crystals)/.test(role ?? purpose) ? 'curio-arcade' : 'stepped-market-tray', accepts);
+}

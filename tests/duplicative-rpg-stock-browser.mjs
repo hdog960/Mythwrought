@@ -11,16 +11,17 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_MODE: mode = 'duplicative-rpg', DUPLICATIVE_STOCK_SEED: seedText = '1775983142',
   DUPLICATIVE_STOCK_DAMAGE_FIXTURE: damageFixture, DUPLICATIVE_STOCK_GROUND: groundFile,
   DUPLICATIVE_STOCK_UPPER: upperFile, DUPLICATIVE_STOCK_RESUME: resumeFile,
-  DUPLICATIVE_STOCK_BUILD: verifyBuild } = process.env;
+  DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
 assert.equal(Boolean(groundFile), Boolean(upperFile));
 assert.ok(!verifyBuild || verifyBuild === '1' && mode === 'duplicative-rpg' && !groundFile && !damageFixture);
+assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 if (resume) {
-  assert.ok(journey && resume.seed === seed && resume.mode === mode && resume.firstGather && resume.healthBeforeReset);
+  assert.ok(journey && resume.seed === seed && resume.mode === mode && resume.firstGather);
   assert.deepEqual(resume.errors, []);
 }
 if (journey) {
@@ -172,6 +173,33 @@ async function saveActiveLifetime() {
   return page.evaluate(() => window.__mythwroughtTest.duplicativeStatus());
 }
 
+async function verifyPhysicalColumns() {
+  return page.evaluate(async seed => {
+    const [{ prefixedStorage }, { openM2World, planM2WorldChoice }, { PHYSICAL_MIN_Y, PHYSICAL_MAX_Y }] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/manual-biomes/m2-runtime-bridge.mjs'),
+      import('/src/world-height.mjs'),
+    ]);
+    const game = window.__mythwroughtTest, temporal = game.duplicativeStatus();
+    const template = prefixedStorage(localStorage, `mythwrought-duplicative-rpg-source-v1:${seed}:`);
+    const native = openM2World(template, planM2WorldChoice(String(seed)));
+    if (native.source !== 'primary' || temporal.statistics.materializedColumns !== 9 ||
+        native.base.generationProfile.generator !== temporal.original.generator) throw Error('Pinned stock spawn is unavailable');
+    const centerX = Math.floor(temporal.original.spawn.x), centerZ = Math.floor(temporal.original.spawn.z);
+    let admitted = 0, outside = 0;
+    for (let dx = -2; dx <= 2; dx++) for (let dz = -2; dz <= 2; dz++) {
+      const x = centerX + dx, z = centerZ + dz, contains = Math.abs(dx) <= 1 && Math.abs(dz) <= 1;
+      for (let y = PHYSICAL_MIN_Y; y <= PHYSICAL_MAX_Y; y++) {
+        const expected = contains ? native.world.get(x, y, z) : 0;
+        if (game.block(x, y, z) !== expected) throw Error(`Physical column differs at ${x},${y},${z}`);
+        if (contains) admitted++;
+        else outside++;
+      }
+    }
+    if (game.duplicativeStatus().statistics.materializedColumns !== 9) throw Error('Block reads admitted terrain');
+    return { minY: PHYSICAL_MIN_Y, maxY: PHYSICAL_MAX_Y, admitted, outside };
+  }, seed);
+}
+
 async function verifyConstruction() {
   report.stage = 'place and remove a block with stock controls and cold reopens';
   await save();
@@ -207,6 +235,41 @@ async function verifyConstruction() {
   report.construction = { cell, support, placed, removed, offline: !await page.evaluate(() => navigator.onLine) };
   assert.equal(report.construction.offline, true);
   assert.equal(await historicalBytes(), historical);
+  if (!abortAction) return;
+
+  report.stage = 'recover from an interrupted stock construction checkpoint';
+  await save();
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (value, key) {
+      const request = put.call(this, value, key);
+      if (this.name === 'heads' && this.transaction.db.name === 'mythwrought-duplicative-rpg-checkpoints-v1') {
+        IDBObjectStore.prototype.put = put;
+        request.addEventListener('success', () => this.transaction.abort(), { once: true });
+      }
+      return request;
+    };
+  });
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await aimAtBlock(support, .95);
+  await page.locator('#place').tap();
+  await page.getByText(/^Lifetime edit recovery needed:/).waitFor();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+  const recovered = await modeReady();
+  assert.equal(recovered.temporal.revision, removed);
+  assert.equal(await block(), 0);
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await aimAtBlock(support, .95);
+  await page.locator('#place').tap();
+  const retried = await waitForSavedBlock(3, removed);
+  assert.equal(retried, removed + 1);
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+  await modeReady();
+  assert.equal(await block(), 3);
+  assert.equal(await historicalBytes(), historical);
+  report.interruptedConstruction = { previousRevision: removed, recoveredRevision: recovered.temporal.revision,
+    retriedRevision: retried, offline: !await page.evaluate(() => navigator.onLine) };
+  assert.equal(report.interruptedConstruction.offline, true);
 }
 
 try {
@@ -217,10 +280,28 @@ try {
     Object.assign(report, { release: resume.release, created: resume.created, firstWalk: resume.firstWalk,
       firstGather: resume.firstGather, hostile: resume.hostile, healthBeforeReset: resume.healthBeforeReset,
       confirmations: resume.confirmations });
-    report.afterDeath = await modeReady();
-    assert.equal(report.afterDeath.temporal.statistics.lifetime, 2);
-    assert.equal(report.afterDeath.temporal.statistics.historicalLives, 1);
-    assert.ok(await page.evaluate(() => Boolean(window.__mythwroughtTest.duplicativeActor(1))));
+    const resumed = await modeReady();
+    assert.deepEqual(resumed.temporal.original, report.created.temporal.original);
+    if (resumed.temporal.statistics.lifetime === 1) {
+      const recovered = await wait(item => {
+        const state = window.__mythwroughtTest.duplicativeStatus();
+        return state.inventory[item] === 1 && state;
+      }, plantFiber);
+      assert.equal(recovered.revision, report.firstGather.revision);
+      assert.deepEqual(recovered.inventory, report.firstGather.inventory);
+      const { x, y, z } = report.firstGather.player.pose;
+      assert.ok(Math.hypot(resumed.pose.x - x, resumed.pose.feet - y, resumed.pose.z - z) < .15);
+      const receipt = await acceptedRush(1);
+      if (resume.acceptedReceipts) assert.deepEqual(receipt, resume.acceptedReceipts[0]);
+      report.firstGatherCold = { recovered, receipt };
+      await combatDeath();
+    } else {
+      assert.equal(resumed.temporal.statistics.lifetime, 2);
+      assert.equal(resumed.temporal.statistics.historicalLives, 1);
+      assert.ok(report.healthBeforeReset);
+      assert.ok(await page.evaluate(() => Boolean(window.__mythwroughtTest.duplicativeActor(1))));
+      report.afterDeath = resumed;
+    }
   } else {
     await page.addInitScript(({ selection, oldSlot, historical, occupied, seed }) => {
       if (localStorage.getItem(selection) !== null) return;
@@ -261,6 +342,7 @@ try {
     assert.equal(await historicalBytes(), historical);
     assert.equal(report.created.flight.creativeEnabled, mode === 'freeplay');
     assert.equal(report.created.flight.active, false);
+    if (mode === 'duplicative-rpg') report.physicalColumns = await verifyPhysicalColumns();
   }
 
   if (journey) {
@@ -331,7 +413,9 @@ try {
   }
   assert.deepEqual(report.errors, []);
   report.stage = journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
-    verifyBuild ? 'stock construction and removal recovered offline' : 'stock mode creation, installed cold reload and original save preservation verified';
+    abortAction ? 'interrupted construction checkpoint recovered and retried offline' :
+      verifyBuild ? 'stock construction and removal recovered offline' :
+        'stock mode creation, installed cold reload and original save preservation verified';
 } catch (error) {
   report.failure = error.message;
   report.status = await page.locator('#status').textContent({ timeout: 1000 }).catch(() => null);

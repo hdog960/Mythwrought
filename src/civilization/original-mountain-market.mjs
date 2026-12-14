@@ -1,4 +1,4 @@
-import { readTradeShopFixtures } from './original-trade-shop-fixtures.mjs';
+import { readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 
@@ -18,7 +18,6 @@ const versions = new Map([
   ['r2:market-square:mountain:small:04', '8c6dbfe4dfccb79c5905f8ca4203aa7c69ce92dd3ce039458764e20e6a1e548a'],
 ]);
 
-const counter = 'pack5:086';
 const facing = ['north', 'east', 'south', 'west'];
 const cellKey = (x, y, z) => [x, y, z].join(',');
 
@@ -28,8 +27,7 @@ export function isOriginalMountainMarket(canonicalId) {
 
 export function readMountainMarketFixtures(blueprint, sourceVersion) {
   if (!sourceVersion || versions.get(blueprint?.id) !== sourceVersion) return null;
-  return readTradeShopFixtures(blueprint, ({ material, role, purpose }) => material === counter ? 'ledger-service' :
-    /(?:ore-display|mined-crystals)/.test(role ?? purpose) ? 'curio-arcade' : 'stepped-market-tray');
+  return readOriginalMarketFixtures(blueprint);
 }
 
 export function prepareOriginalMountainMarket(blueprint, plan) {

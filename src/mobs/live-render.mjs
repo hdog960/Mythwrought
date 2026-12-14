@@ -3,9 +3,9 @@
 // The old preview renderer is deliberately not used as a second game canvas.
 import {meshes} from '../../mob-preview/models.mjs';
 import {JUVENILE_RENDER_SCALE,speciesRegistry} from './species.mjs';
-import {LIVE_CREATURE_DRAW_LIMIT,LIVE_PROJECTILE_IDS,selectLiveDrawEntries} from './live-projectile-budget.mjs';
+import {LIVE_CREATURE_DRAW_DISTANCE,LIVE_CREATURE_DRAW_LIMIT,LIVE_PROJECTILE_IDS,selectLiveDrawEntries} from './live-projectile-budget.mjs';
 
-const MAX_VISIBLE=LIVE_CREATURE_DRAW_LIMIT, MAX_GPU_MODELS=12, MAX_DISTANCE=32;
+const MAX_VISIBLE=LIVE_CREATURE_DRAW_LIMIT, MAX_GPU_MODELS=12;
 const modelIds=new Set(speciesRegistry.map(s=>s.id));
 const projectileIds=new Set(LIVE_PROJECTILE_IDS);
 const renderIds=new Set([...modelIds,...projectileIds]);
@@ -144,7 +144,7 @@ export function createLiveMobRenderer(gl, scopedModels = new Map()){
     for(const e of entities){
       if(!renderIds.has(e?.species?.id)&&!scoped.has(e?.species?.id)||e.state==='dormant'||e.state==='removed')continue;
       const dx=e.position[0]-eye[0],dy=e.position[1]-eye[1],dz=e.position[2]-eye[2];
-      if(dx*dx+dy*dy+dz*dz>MAX_DISTANCE*MAX_DISTANCE)continue;
+      if(dx*dx+dy*dy+dz*dz>LIVE_CREATURE_DRAW_DISTANCE**2)continue;
       selected.push({e,d:dx*dx+dy*dy+dz*dz});
     }
     selected.sort((a,b)=>a.d-b.d);

@@ -346,10 +346,10 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     if (request.attemptId!==exact.attempt || request.evidence!==JSON.stringify(modern?{activity:exact,time:parsed.time}:exact)) return null;
     return {binding,cell,cycle,readyAt,takenAt:modern?parsed.time:null};
   }
-  function project() {
-    if (!available()) return false;
+  function projectableChanges(renewOnly = false) {
+    if (!available()) return null;
     const time=readTime();
-    if (!validTime(time)) return false;
+    if (!validTime(time)) return null;
     const changes=[];
     for (const {binding,cell,readyAt} of harvested.values()) {
       if(binding.preserve)continue;
@@ -359,11 +359,11 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
           world.get(...cell)===BLOCK.AIR && world.edits?.get(worldKey(...cell))===BLOCK.AIR &&
           !hasConstruction(world,cell) && originalCell(world,support(cell)) && canRenewBotany(cell);
         if (admitted) changes.push([...cell,binding.block]);
-      } else if (world.get(...cell)===binding.block && (binding === rush || originalCell(world,cell))) {
+      } else if (!renewOnly && world.get(...cell)===binding.block && (binding === rush || originalCell(world,cell))) {
         changes.push([...cell,BLOCK.AIR]);
       }
     }
-    return changes.length===0 || projectHarvest(changes)===true;
+    return changes;
   }
   const owner = await openGameplayTransactions({indexedDB,scope,
     readContext:()=>({...scope,actorId,mode:'survival',active:available(),writable:available()}),
@@ -421,22 +421,33 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
           inventory:items.map(id=>[id,savedInventory.stock[id]?{count:savedInventory.stock[id]}:null]),
           equipment:equipped&&!savedInventory.stock[equipped.itemId]?[['frontier-tool',null]]:[]};
       }
-      const binding = bindingAt(world, accepted.cell);
       const quantity = savedInventory?.stock[accepted.itemId];
-      if (accepted.kind !== 'harvest-collected' || !binding || binding.preserve || binding.source !== row.request.source ||
-          binding.item.id !== accepted.itemId || !Number.isSafeInteger(quantity) || quantity < accepted.quantity)
+      if (accepted.kind !== 'harvest-collected' || accepted.quantity !== 1 || !Number.isSafeInteger(quantity) || quantity < 1)
         throw Error('Original gathering receipt could not be projected');
-      return { domain:'gather',operation:'base-voxel',inventory:[[accepted.itemId,{count:quantity}]],
+      const item = atmosphereBySource.get(row.request.source)?.item ??
+        (row.request.source === padScaleSource ? frontierWallrunnerPadScale : row.request.source === molt?.source ? molt.item : null);
+      const inventory = [[accepted.itemId, { count: quantity }]];
+      const binding = item ? null : bindingAt(world, accepted.cell);
+      if ((item ?? binding?.item)?.id !== accepted.itemId || (binding && binding.source !== row.request.source))
+        throw Error('Original gathering receipt no longer matches its source');
+      if (item || binding.preserve)
+        return { domain: 'gather', operation: 'frontier-yield', inventory, outcome: accepted };
+      return { domain:'gather',operation:'base-voxel',inventory,
         outcome:{cell:accepted.cell,before:binding.block,after:BLOCK.AIR} };
     },
     project({ operation, outcome }) {
-      if(operation==='frontier-handcraft')return;
+      if(operation!=='base-voxel')return;
       const { cell, before, after } = outcome;
       const block = world.get(...cell);
       if (block !== after && (block !== before || !projectHarvest([[...cell, after]])))
         throw Error('Original gathered cell no longer fits its accepted outcome');
     },
   };
+  async function commitAttempt(request) {
+    if (temporalCapture) return temporalCapture.commitOwner(temporalGathering, request);
+    const committed = await owner.commit(request).catch(() => null);
+    return committed?.ok ? committed : owner.recover(request);
+  }
   let activity = createActivity();
   async function refresh() {
     const snapshot = await owner.snapshot();
@@ -506,7 +517,8 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       replayed = grant(replayed,record);
       if (!replayed) return false;
     }
-    if (replayed !== saved.state || !available()) return false;
+    if (replayed !== saved.state || !available() || (temporalCapture &&
+        temporalCapture.session.canonicalRevision(temporalGathering.ledger) !== saved.revision)) return false;
     harvested = known;
     quills=knownQuills;
     settledEncounters=knownEncounters;
@@ -516,7 +528,9 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     adventureEvents=Object.freeze(activities);
     sourceEvents=Object.freeze([...sources.values()]);
     gatheringWitnesses=witnesses;
-    return project();
+    if (temporalCapture) return true;
+    const changes = projectableChanges();
+    return Boolean(changes && (!changes.length || projectHarvest(changes) === true));
   }
   try {
     const snapshot = await owner.read();
@@ -541,9 +555,9 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     supportsBoundWedge:recipes.has('artifice:recipe:bound-wedge'),
     supportsLightDustMarker:recipes.has(lightDustMarkerRecipe.id),
     hasWindReader:()=>Boolean(inventory.stock[frontierWindReader.id]),
-    moltAvailable:()=>!temporalCapture&&!inFlight&&!crafting&&!activity.snapshot()&&currentMolt()!==null,
+    moltAvailable:()=>!temporalCapture?.inputBlocked&&!inFlight&&!crafting&&!activity.snapshot()&&currentMolt()!==null,
     async collectMolt(){
-      if(temporalCapture||inFlight||crafting||activity.snapshot())return {ok:false};
+      if(temporalCapture?.inputBlocked||inFlight||crafting||activity.snapshot())return {ok:false};
       const proof=currentMolt();
       if(!proof)return {ok:false};
       const request={actorId,source:molt.source,attemptId:proof.attemptId,sourceRevision:String(readRevision()),
@@ -551,17 +565,16 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       inFlight=true;
       pendingMolt=request;
       try{
-        const committed=await owner.commit(request).catch(()=>null);
-        const result=committed?.ok?committed:await owner.recover(request);
+        const result=await commitAttempt(request);
         return {ok:await refresh()&&result.ok,item:molt.item.name};
       }finally{
         pendingMolt=null;
         inFlight=false;
       }
     },
-    encounterYieldAvailable:()=>!temporalCapture&&!inFlight&&!crafting&&!activity.snapshot()&&readPadScale()!==null,
+    encounterYieldAvailable:()=>!temporalCapture?.inputBlocked&&!inFlight&&!crafting&&!activity.snapshot()&&readPadScale()!==null,
     async collectEncounterYield(){
-      if(temporalCapture||inFlight||crafting||activity.snapshot())return {ok:false};
+      if(temporalCapture?.inputBlocked||inFlight||crafting||activity.snapshot())return {ok:false};
       const proof=readPadScale();
       if(!proof)return {ok:false};
       const request={actorId,source:padScaleSource,attemptId:proof.actorId,sourceRevision:String(readRevision()),
@@ -569,17 +582,16 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       inFlight=true;
       pendingEncounter=request;
       try{
-        const committed=await owner.commit(request).catch(()=>null);
-        const result=committed?.ok?committed:await owner.recover(request);
+        const result=await commitAttempt(request);
         return {ok:await refresh()&&result.ok,item:frontierWallrunnerPadScale.name};
       }finally{
         pendingEncounter=null;
         inFlight=false;
       }
     },
-    availableAtmosphere:()=>!temporalCapture&&!inFlight&&!crafting&&!activity.snapshot()?currentAtmosphere()?.binding??null:null,
+    availableAtmosphere:()=>!temporalCapture?.inputBlocked&&!inFlight&&!crafting&&!activity.snapshot()?currentAtmosphere()?.binding??null:null,
     async collectAtmosphere(){
-      if(temporalCapture||inFlight||crafting||activity.snapshot())return null;
+      if(temporalCapture?.inputBlocked||inFlight||crafting||activity.snapshot())return null;
       const observed=currentAtmosphere();
       if(!observed)return null;
       const {binding,evidence}=observed;
@@ -588,8 +600,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       inFlight=true;
       pendingAtmosphere=request;
       try{
-        const committed=await owner.commit(request).catch(()=>null);
-        const result=committed?.ok?committed:await owner.recover(request);
+        const result=await commitAttempt(request);
         return await refresh()&&result.ok?binding.item:null;
       }finally{
         pendingAtmosphere=null;
@@ -597,17 +608,23 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       }
     },
     dispose() { disposed = true; owner.close(); },
-    renew() { if (!inFlight&&!crafting) return project(); },
+    renew() {
+      if (inFlight || crafting || temporalCapture?.inputBlocked) return false;
+      const changes = projectableChanges(Boolean(temporalCapture));
+      if (!changes) return false;
+      if (!changes.length) return true;
+      return temporalCapture ? temporalCapture.renewFrontierPlants(changes) : projectHarvest(changes);
+    },
     start(now) {
       const observed = available() && readTarget();
-      if (crafting || inFlight || !observed) return false;
+      if (crafting || inFlight || temporalCapture?.inputBlocked || !observed) return false;
       const binding=bindingAt(world,observed.cell);
       const cycle=nextCycle(harvested.get(worldKey(...observed.cell)),readTime());
-      return binding && (!temporalCapture||!binding.preserve) && cycle!==null && activity.start(identify(binding,observed.cell,cycle),now).ok;
+      return binding && cycle!==null && activity.start(identify(binding,observed.cell,cycle),now).ok;
     },
     working:() => !inFlight && activity.snapshot() !== null,
     async advance(now) {
-      if (inFlight || !activity.snapshot()) return null;
+      if (inFlight || temporalCapture?.inputBlocked || !activity.snapshot()) return null;
       const progress = activity.advance(now);
       if (!progress.ok || progress.stage !== 'ready') return progress.ok ? null : progress;
       if (!activity.finish(now).ok || !pending) return {ok:false};
@@ -618,12 +635,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         if(!binding)return {ok:false};
         const request = {actorId,source:binding.source,attemptId:pending.attempt,sourceRevision:String(pending.expectedRevision),
           expectedRevision:revision,evidence:JSON.stringify({activity:pending,time:pendingTime})};
-        let result;
-        if (temporalCapture) result = await temporalCapture.commitOwner(temporalGathering, request);
-        else {
-          const committed = await owner.commit(request).catch(() => null);
-          result = committed?.ok ? committed : await owner.recover(request);
-        }
+        const result=await commitAttempt(request);
         const ok=await refresh() && result.ok;
         return binding===rush ? {ok} : {ok,item:binding.item.name};
       } finally {
@@ -646,12 +658,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         const request = {actorId,source:recipe.id,attemptId:crypto.randomUUID(),expectedRevision:revision,
           sourceRevision:String(inventory.revision),evidence:craftEvidence(recipe,pose,worldRevision)};
         crafting.request = request;
-        let result;
-        if (temporalCapture) result = await temporalCapture.commitOwner(temporalGathering, request);
-        else {
-          const committed = await owner.commit(request).catch(() => null);
-          result = committed?.ok ? committed : await owner.recover(request);
-        }
+        const result=await commitAttempt(request);
         return await refresh() && result.ok;
       } finally { crafting = null; }
     },

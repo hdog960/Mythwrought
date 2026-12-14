@@ -83,7 +83,7 @@ export class DuplicativeSession {
   }
 
   visitEchoes(dimension, minX, minZ, maxX, maxZ, visit) {
-    for (const actor of this.#index.within(dimension, minX, minZ, maxX, maxZ)) visit(actor.pose, actor.id);
+    this.#index.visit(dimension, minX, minZ, maxX, maxZ, visit);
   }
 
   actorState(id) {
