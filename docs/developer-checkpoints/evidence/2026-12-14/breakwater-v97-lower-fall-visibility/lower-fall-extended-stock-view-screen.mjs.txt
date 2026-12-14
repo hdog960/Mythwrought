@@ -1,0 +1,54 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR as generator} from './src/environment-ground.mjs';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {waterImmersion} from './src/physics.mjs';
+import {BLOCK,chunkCoord,collides,raycast} from './src/voxel.mjs';
+import {runtimeSectionForY} from './src/world-height.mjs';
+const start=performance.now(), [output]=process.argv.slice(2),seed=27206;
+const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator)), world=new Pack2LiveWorld(base);
+const save=world.save(),pack2=world.pack2Snapshot(),bottom=base.celestialFrontierSpillway.drop.at(-1);
+assert.deepEqual(bottom,[615,155,505]);
+const viewChunk=[chunkCoord(bottom[0]),chunkCoord(bottom[2]),runtimeSectionForY(bottom[1])];
+const [min,max]=[63.97,79.97], possible=[], perChunk={};
+const offsets=[[.50,.50,.50],[.76,.26,.24],[.29,.72,.24],[.66,.61,.71]];
+const fit=(x,y,z)=>!collides(world,x,y,z)&&collides(world,x,y-.002,z)&&waterImmersion(world,{x,feet:y,z})===0;
+let columns=0, checked=0, supported=0, rays=0;
+for(let x=535;x<=695;x++)for(let z=425;z<=585;z++){
+  const cx=chunkCoord(x),cz=chunkCoord(z);
+  if(Math.max(Math.abs(cx-viewChunk[0]),Math.abs(cz-viewChunk[1]))>4||
+    Math.hypot(x-bottom[0],z-bottom[2])>max)continue;
+  const mask=base.skyIslandSectionMask(cx,cz);
+  if(!mask)continue;
+  columns++;
+  for(let feet=80;feet<=177;feet++){
+    const section=runtimeSectionForY(feet), beneath=runtimeSectionForY(feet-1);
+    if(Math.abs(section-viewChunk[2])>4||!(mask&1<<(beneath-1)))continue;
+    const eye=[x+.5,feet+1.55,z+.5], central=Math.hypot(x-bottom[0],eye[1]-155.5,z-bottom[2]);
+    if(central<min||central>max)continue;
+    checked++;
+    const ground=world.get(x,feet-1,z);
+    if(ground===BLOCK.AIR||ground===76||!fit(x+.5,feet,z+.5))continue;
+    supported++;
+    const key=[cx,cz,section].join(',');
+    perChunk[key]=(perChunk[key]??0)+1;
+    for(const offset of offsets){
+      const aim=bottom.map((value,i)=>value+offset[i]), direction=aim.map((value,i)=>value-eye[i]);
+      const distance=Math.hypot(...direction);
+      if(distance<min||distance>max) continue;
+      rays++;
+      const hit=raycast(world,eye,direction,distance+.025,{includeNaturalPack2Water:true});
+      if(hit?.hit.every((value,i)=>value===bottom[i])){
+        possible.push({stance:[x+.5,feet,z+.5],aim,hit});
+        break;
+      }
+    }
+  }
+}
+assert.deepEqual(world.save(),save);assert.deepEqual(world.pack2Snapshot(),pack2);
+const result={seed,generator,sourceVersion:base.upperSourceProfile.sourceVersion,bottom,viewChunk,
+  scope:{horizontalAndVerticalPhysicalSectionRadius:4,centerDistanceMetres:[min,max],x:[535,695],feet:[80,177],z:[425,585]},
+  columns,checked,supported,rays,perChunk,possible,terrainAndPack2Exact:true,milliseconds:Math.round(performance.now()-start)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({...result,possible:possible.slice(0,8)}));

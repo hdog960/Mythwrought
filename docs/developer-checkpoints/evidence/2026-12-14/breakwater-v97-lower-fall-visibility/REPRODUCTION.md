@@ -17,3 +17,13 @@ Get-Content -LiteralPath "$evidence/lower-fall-exposed-cone.mjs.txt" -Raw | node
 ```
 
 The archived expanded angle script retains the failed branch parameters to reproduce the first failure. Run the corrected branch script for an accepted native query.
+
+## Additional valid view range
+
+The verified native long-view correction `306e06200bef8677b98d70323c28db395aeaca66` makes the 80m visual survey operate through the original bounded fluid selector. A separate screen examined only the new 63.97–79.97m interval within the renderer's existing four-section range of the original bottom. It found 791 supported centered stances and no bottom sightline in 3,136 valid rays. It completed in 7.500s and preserved exact terrain and Pack 2 state. The longer-range scope does not include a lower-fall capture. [Raw added range result](extended-stock-view.json.gz)
+
+```powershell
+Get-Content -LiteralPath "$evidence/lower-fall-extended-stock-view-screen.mjs.txt" -Raw | node --input-type=module - FRESH_EXTENDED_RANGE_REPORT.json
+```
+
+Raw extended range SHA-256 `481b345533258a77695890c2f1eebef269104615c1b09e8635c3008c7dc69acb`.
