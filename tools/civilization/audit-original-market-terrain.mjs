@@ -15,9 +15,9 @@ import { discoverProceduralSettlementSite, mayHaveSettlementBiome, readSettlemen
   from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
-import { WORLD_MAX_Y } from '../../src/depth.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { collides } from '../../src/voxel.mjs';
+import { PHYSICAL_MAX_Y } from '../../src/world-height.mjs';
 import { verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
@@ -82,7 +82,7 @@ for (const row of sites.length ? selected : []) {
 }
 
 function placementFilter(blueprint, plan) {
-  if (blueprint.voxels.some(cell => cell.material.startsWith('pack5:') && plan.origin[1] + cell.y > WORLD_MAX_Y))
+  if (blueprint.voxels.some(cell => cell.material.startsWith('pack5:') && plan.origin[1] + cell.y > PHYSICAL_MAX_Y))
     return 'original-fixture-height';
   const at = tradePlacementTransform(blueprint, plan);
   const roof = blueprint.voxels.filter(cell => cell.material.startsWith('pack3:'))
@@ -92,7 +92,7 @@ function placementFilter(blueprint, plan) {
   const artisans = blueprint.voxels.flatMap(({ x, y, z, material, orientation = 0, physicalVariant }) => {
     if (!/^pack[14]:/.test(material) || overrides.has([x, y, z].join())) return [];
     const shape = resolveManualFivePackAsset(material, { orientation: (orientation + plan.turns) % 4, variant: physicalVariant });
-    return [{ at: at([x, y, z]), shape, numericId: shape.numericId, sourcePack: shape.sourcePack,
+    return [{ at: at([x, y, z]), asset: material, shape, numericId: shape.numericId, sourcePack: shape.sourcePack,
       orientation: shape.orientation, variant: shape.variant }];
   });
   try {

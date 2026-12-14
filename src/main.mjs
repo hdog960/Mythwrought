@@ -103,7 +103,7 @@ import {createLiveMobRenderer} from './mobs/live-render.mjs';
 import {getSpecies} from './mobs/species.mjs';
 import {ForegroundFrameDriver,MeshFrameCadence} from './foreground.mjs';
 import {GpuUploadRetry,uploadChunkBuffer,uploadChunkIndexBuffer} from './gpu-recovery.mjs';
-import {indexTerrainTriangles} from './indexed-terrain-geometry.mjs';
+import {combineTerrainVertices,composeTerrainMesh} from './terrain-mesh-composition.mjs';
 import {buildGpuPipeline} from './gpu-pipeline.mjs';
 import {refineLunarShader} from './polish/sky/lunar-shader.mjs';
 import {composeTwilightStars} from './polish/sky/twilight-stars.mjs';
@@ -131,7 +131,7 @@ import {createManual14SavedBridge} from './builder-assets/manual14-layer.mjs';
 import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
 import {createManualFivePackLiveBuilder} from './builder-assets/manual-five-pack-live.mjs';
-import {createPack3LiveBridge,combinePack3ChunkMesh,isPack3BlockId} from './builder-assets/pack3-live.mjs';
+import {createPack3LiveBridge,isPack3BlockId} from './builder-assets/pack3-live.mjs';
 import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
 import {exportPack3Portable,inspectPack3Portable,restorePack3Portable} from './builder-assets/pack3-portable.mjs';
 import {createCaveFarWallGpu} from './manual-caves/c6-far-wall-gpu.mjs';
@@ -5005,27 +5005,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     return meshes;
   }
-  function combineVertices(base,extra){
-    if(!extra.length)return base;
-    const combined=new Float32Array(base.length+extra.length);
-    combined.set(base);combined.set(extra,base.length);
-    return combined;
-  }
   function finishPlayableMesh(original,cx,cz,section,upperPack5Override){
     const key=runtimeMeshKey(cx,cz,section);
     const fittings=manual14AtChunk(cx,cz,section).opaque;
     const upper=section>0?(upperPack5Override??world.pack5Layer?.upperMesh?.(key)):null;
-    if(pack3.runtime.chunkNeedsIndex(cx,cz,section)){
-      const roof=pack3.runtime.chunkMesh(cx,cz,section,{maxVertices:24000});
-      const parts=[original,roof,fittings];
-      if(upper)parts.push(upper);
-      const rawBytes=parts.reduce((total,part)=>total+part.byteLength,0);
-      if(section>0&&2*rawBytes+rawBytes/18>UPPER_STAGE_BYTES)throw Error('Indexed upper terrain exceeds the staging budget');
-      return indexTerrainTriangles(parts);
-    }
-    const pack3Mesh=combinePack3ChunkMesh(original,pack3.runtime,cx,cz,section);
-    const combined=combineVertices(pack3Mesh,fittings);
-    return {vertices:upper?combineVertices(combined,upper):combined};
+    return composeTerrainMesh(original,pack3.runtime,fittings,upper,cx,cz,section);
   }
   function meshPlayableChunk(cx,cz,section,upperPack5Override=null,readBlock){
     const key=runtimeMeshKey(cx,cz,section);
@@ -5039,7 +5023,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     return {...finishPlayableMesh(original,cx,cz,section),water:meshPlayableWater(cx,cz,section)};
   }
   function meshPlayableWater(cx,cz,section){
-    return combineVertices(pack2WaterSectionVertices(world,cx,cz,section),
+    return combineTerrainVertices(pack2WaterSectionVertices(world,cx,cz,section),
       manual14AtChunk(cx,cz,section).transparent);
   }
   // Synchronous real renderer owner: retain all old loaded entries until

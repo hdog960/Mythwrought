@@ -1,7 +1,12 @@
 import { createManual14SavedBridge } from '../builder-assets/manual14-layer.mjs';
+import { meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
+import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
+import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
+import { meshChunk } from '../voxel.mjs';
+import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
 import { originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
@@ -102,10 +107,33 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   if (manual14.blocked) throw Error('Stored Manual 1–4 construction is damaged');
   world.manual14Layer = manual14.layer;
   world.manual14Collision = manual14.collision;
-  const pack5 = createPack5LiveAdapter(world, { storage });
+  const upperFurnitureOwners = new Set();
+  const pack5 = createPack5LiveAdapter(world, { storage, upperRebuild: (_next, affected) => {
+    for (const key of affected) upperFurnitureOwners.add(key);
+  } });
   world.pack5Layer = pack5.layer;
   world.pack5Collision = pack5.collision;
-  return pack3 ? { manual14, pack5, pack3 } : { manual14, pack5 };
+  function validateUpperFurnishings() {
+    const measured = [];
+    for (const key of upperFurnitureOwners) {
+      const [cx, cz, index] = key.slice(4).split(',').map(Number), section = index + 1;
+      try {
+        const original = meshChunk(world, cx, cz, section);
+        const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
+        const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
+          pack5.layer.upperMesh(key), cx, cz, section);
+        const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices) });
+      } catch (error) {
+        if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError && error.message.includes('budget')))
+          throw error;
+        throw new SettlementLayoutRefusal(error.message, key);
+      }
+    }
+    upperFurnitureOwners.clear();
+    return measured;
+  }
+  return { manual14, pack5, ...(pack3 && { pack3 }), validateUpperFurnishings };
 }
 
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
@@ -150,12 +178,14 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
-    return positioned.map(plot => {
+    const mounted = positioned.map(plot => {
       if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };
       if (!mixedOwners) placeHouse(candidateWorld, layers, plot.overlay, plot.plan, plot.at, plot.approachFill,
         { writePack5: plot.writePack5 });
       return plot;
     });
+    layers.validateUpperFurnishings();
+    return mounted;
   }
 
   function openSource(storage) {

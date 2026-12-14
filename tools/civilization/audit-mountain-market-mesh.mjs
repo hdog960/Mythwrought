@@ -15,8 +15,8 @@ import { measureNorthRoofBudget } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode] = process.argv.slice(2);
-assert.ok(builder && output && (mode === undefined || mode === '--fixture-mounts'),
-  'Pass the pinned Builder checkout and a fresh report path. Use --fixture-mounts for the receiving fixtures.');
+assert.ok(builder && output && (mode === undefined || ['--fixture-mounts', '--upper-fixture-mounts'].includes(mode)),
+  'Pass the pinned Builder checkout and a fresh report path. Use --fixture-mounts or --upper-fixture-mounts for receiving fixtures.');
 const prior = JSON.parse(await readFile(new URL(
   '../../docs/developer-checkpoints/evidence/2026-12-12/v710-original-mountain-market-budget.json', import.meta.url), 'utf8'));
 const { builderHead, builderTree, inherited, sources, git } = await openPinnedBuilderSources(builder);
@@ -39,7 +39,7 @@ for (const { canonicalId, sourceVersion } of prior.marketCandidates) {
 }
 assert.equal(fixtureSources.length, 12);
 
-if (mode === '--fixture-mounts') {
+if (mode === '--fixture-mounts' || mode === '--upper-fixture-mounts') {
   const records = fixtureSources.map(source => {
     const blueprint = blueprints.get(source.canonicalId);
     const original = JSON.stringify(blueprint);
@@ -51,18 +51,33 @@ if (mode === '--fixture-mounts') {
   });
   assert.equal(records.reduce((count, row) => count + row.fixtures.length, 0), 83);
   const mounted = [];
+  const upper = [];
   for (const [canonicalId, origin] of [
     ['r2:market-square:mountain:small:02', [9, 17, 15]],
     ['r2:market-square:mountain:medium:01', [6, 17, 5]],
   ]) {
     const original = records.find(row => row.canonicalId === canonicalId);
     mounted.push(verifyMountedMarket(blueprints.get(canonicalId), original, origin));
+    if (mode === '--upper-fixture-mounts') {
+      for (const height of [19, 20, 22, 24]) {
+        const raised = [origin[0], height, origin[2]];
+        try {
+          upper.push(verifyMountedMarket(blueprints.get(canonicalId), original, raised));
+          break;
+        } catch (error) { upper.push({ canonicalId, origin: raised, refusal: error.message }); }
+      }
+    }
   }
   const cairnwalk = records.find(row => row.canonicalId === 'r2:market-square:mountain:large:02');
   const levy = cairnwalk.fixtures.find(({ authoredUse }) => authoredUse === 'caravan-levy');
   assert.ok(levy);
   mounted.push(verifyMountedMarket(blueprints.get(cairnwalk.canonicalId), cairnwalk, [12, 17, 9], levy));
-  await writeFile(output, JSON.stringify({ builderHead, builderTree, geometryOnly: true, records, mounted }, null, 2) + '\n', { flag: 'wx' });
+  if (mode === '--upper-fixture-mounts') {
+    upper.push(verifyMountedMarket(blueprints.get(cairnwalk.canonicalId), cairnwalk, [12, 20, 9], levy));
+    assert.ok(upper.at(-1).upperSections.length > 0);
+  }
+  await writeFile(output, JSON.stringify({ builderHead, builderTree, geometryOnly: true, records, mounted,
+    ...(mode === '--upper-fixture-mounts' && { upper }) }, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify({ originals: records.length, fixtures: 83, coldMounts: mounted.length }));
   process.exit(0);
 }
@@ -98,6 +113,7 @@ function verifyMountedMarket(blueprint, original, origin, isolatedFixture) {
     market.overlay = { staticPlacements, doors: [] };
   }
   placeHouses(world, layers, [{ ...market, plan }]);
+  const upperSections = layers.validateUpperFurnishings().sort((a, b) => a.key.localeCompare(b.key));
   if (backing) {
     assert.deepEqual(world.manual14Layer.get(backing.at).shape.collisionBoxes, [[0, 0, 0, 1, 1, 1]]);
     assert.ok(world.pack5Layer.supportsLegacyCell(backing.at));
@@ -120,11 +136,13 @@ function verifyMountedMarket(blueprint, original, origin, isolatedFixture) {
   const coldBase = base();
   for (const [x, y, z, id] of world.save().edits) assert.ok(coldBase.set(x, y, z, id));
   const reopened = new Pack2LiveWorld(coldBase, world.pack2Snapshot().cells);
-  mountSettlementConstruction(reopened, storage, options);
+  const cold = mountSettlementConstruction(reopened, storage, options);
+  assert.deepEqual(cold.validateUpperFurnishings().sort((a, b) => a.key.localeCompare(b.key)), upperSections);
   assert.deepEqual(reopened.pack5Layer.snapshot(), world.pack5Layer.snapshot());
   assert.deepEqual(reopened.manual14Layer.snapshot(), world.manual14Layer.snapshot());
   assert.equal(reopened.pack3Runtime.serialize(), world.pack3Runtime.serialize());
   return { canonicalId, sourceVersion, origin, fixtures: fixtures.length, aisles, coldExact: true,
+    ...(upperSections.length && { upperSections }),
     ...(backing ? { scope: 'original levy counter and its authored Pack 1 backing', backing } : {}) };
 }
 

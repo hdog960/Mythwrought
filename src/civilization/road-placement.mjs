@@ -4,6 +4,7 @@ import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
+import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { prepareVillageBridge } from './village-bridge.mjs';
 import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
@@ -14,9 +15,14 @@ const writeRoad = (storage, scope, cells, verifyRoutes, constructionOwners) => {
   if (source !== 'primary' || base.generationProfile?.generator !== scope.generator || !paveVillageRoad(world, cells))
     return { ok: false };
   if (verifyRoutes) {
-    mountSettlementConstruction(world, storage, constructionOwners);
+    const construction = mountSettlementConstruction(world, storage, constructionOwners);
     const navigation = verifyPavedVillageConnections(world, verifyRoutes);
     if (!navigation.ok) return { ok: false, navigation };
+    try { construction.validateUpperFurnishings(); }
+    catch (error) {
+      if (!(error instanceof SettlementLayoutRefusal)) throw error;
+      return { ok: false, sectionKey: error.sectionKey, reason: error.message };
+    }
   }
   return saveM2World(storage, world);
 };
@@ -87,7 +93,8 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const staging = draftVillagePlacementStorage(seed, before);
   const result = writeRoad(staging, scope, plan.cells, verifyNavigation ? routes ?? [route] : undefined, saveOwners);
   if (result.navigation) return { ok: false, state: 'road-navigation', ...result.navigation };
-  if (!result.ok) return { ok: false, state: 'road-staging' };
+  if (!result.ok) return { ok: false, state: 'road-staging',
+    ...(result.sectionKey && { sectionKey: result.sectionKey, reason: result.reason }) };
   const staged = readVillagePlacementSave(staging, seed, saveOwners);
   const extension = extendExistingStreet ? 'street-' + route.at(-1).join('-') : undefined;
   const detail = extension ? { extension } : { road: plan.cells };

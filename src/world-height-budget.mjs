@@ -5,6 +5,7 @@ export const UPPER_SECTION_BYTES=SKY_MESH_MAX_VERTICES*SKY_MESH_VERTEX_BYTES;
 export const UPPER_STAGE_BYTES=SKY_MESH_MAX_STAGED_BYTES;
 export const UPPER_GPU_OWNERS=8;
 export const UPPER_RESIDENT_BYTES=UPPER_GPU_OWNERS*UPPER_SECTION_BYTES;
+export class UpperTerrainBudgetExceeded extends RangeError {}
 export const terrainGpuChunkBytes=c=>(c.count+c.waterCount)*SKY_MESH_VERTEX_BYTES+(c.indexCount??0)*Uint16Array.BYTES_PER_ELEMENT;
 export function upperGpuStats(chunks){
  let bytes=0,owners=0;
@@ -19,7 +20,7 @@ export function validateUpperSectionGeometry(vertices,water,indices){
  if(!(vertices instanceof Float32Array)||!(water instanceof Float32Array)||vertices.length%9||water.length%9)throw Error('Invalid upper packed vertices');
  if(indices&&(!(indices instanceof Uint16Array)||indices.length%3))throw Error('Invalid upper terrain indices');
  const n=vertices.byteLength+water.byteLength+(indices?.byteLength??0);
- if(n>UPPER_SECTION_BYTES)throw Error('Upper section exceeds inherited 864 KiB budget');
+ if(n>UPPER_SECTION_BYTES)throw new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');
  return n;
 }
 // Validate BEFORE any GPU allocation. Replacement peak retains all old
