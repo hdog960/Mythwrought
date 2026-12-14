@@ -156,12 +156,31 @@ function deriveDesertHearthRoles(blueprint) {
   return undefined;
 }
 
+function deriveSnowHearthRoles(blueprint) {
+  if (blueprint.biome !== 'snow') return undefined;
+  const arrival = blueprint.portals.find(portal => portal.from === 'outside' && portal.passable)?.to;
+  const hasRoom = pattern => blueprint.rooms.find(({ id }) => pattern.test(id))?.id;
+  if (blueprint.category === 'farm-barn' && /(?:unloading|hay-loading|hay-forecourt|loading-hall)$/.test(arrival ?? '')) {
+    const grain = hasRoom(/(?:winter-grain-store|logistics-and-grain|grain-crossing)$/);
+    const feed = hasRoom(/(?:frosted-feed-store|feed-and-hay-archive|feed-vault)$/);
+    if (grain || feed) return { visitor: arrival, staff: grain ?? feed, occupation: 'barn-worker',
+      activity: grain ? 'grain handling' : 'hay and feed handling' };
+  }
+  if (blueprint.category === 'bathhouse' && /(?:reception|registration)$/.test(arrival ?? '')) {
+    const visitor = hasRoom(/(?:insulated-warming|short-glass-bath)$/);
+    if (visitor) return { visitor, staff: arrival, occupation: 'bath-attendant' };
+  }
+  return undefined;
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
-  const derived = !barn && !baths && deriveDesertHearthRoles(blueprint);
+  const snow = blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
+  const originalSnow = snow && [snow.visitor, snow.staff].every(id => blueprint.rooms.some(room => room.id === id)) ? snow : null;
+  const derived = !barn && !baths && !originalSnow && (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
-    blueprint.biome === 'snow' ? snowHearthRoles[blueprint.category] : derived;
+    originalSnow ?? derived;
   if (!roles) return undefined;
   const visitorRoom = blueprint.rooms.find(room => room.id === roles.visitor);
   const staffRoom = blueprint.rooms.find(room => room.id === roles.staff);

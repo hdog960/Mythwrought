@@ -39,6 +39,8 @@ const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 const derivedWorkdayIntents = {
   'barn-worker': { travel: ['walk-to-grain-reception', 'return-to-grain-store'],
     rest: ['attend-grain-reception', 'work-in-grain-store'] },
+  'hay and feed handling': { travel: ['walk-to-feed-reception', 'return-to-feed-store'],
+    rest: ['attend-feed-reception', 'work-in-feed-store'] },
   'bath-attendant': { travel: ['walk-to-bathing-court', 'return-to-changing-room'],
     rest: ['attend-bathing-court', 'attend-changing-room'] },
 };
@@ -278,13 +280,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
             row.liveCoverage = true;
           }
           if (result.workday?.derivedFromOriginalRooms) {
-            const { appearance, occupation, visitor, route } = result.workday;
+            const { activity, appearance, occupation, visitor, route } = result.workday;
             const [x, , z] = original.dimensions;
             const binding = { key: canonicalId.replaceAll(':', '-'), canonicalId, sourceVersion, turns,
               extents: { x, z }, building: blueprint.title,
               displayName: blueprint.title + (occupation === 'barn-worker' ? ' Barn Worker' : ' Bath Attendant'),
               occupation, appearance, routeOffset: route, publicCell: visitor.cell, floor: visitor.floor,
-              publicShift: 0, intents: derivedWorkdayIntents[occupation] };
+              publicShift: 0, intents: derivedWorkdayIntents[activity] ?? derivedWorkdayIntents[occupation] };
             assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [binding]).length, 1,
               'The derived room binding failed the existing physical workplace owner');
             result.workday.nativeBinding = binding;
