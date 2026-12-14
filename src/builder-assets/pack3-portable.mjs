@@ -1,7 +1,7 @@
 // Standalone, user-directed Pack 3 backup/restore contract for the coordinated
 // five-pack integrator. Never bundle new voxel IDs into schema-1 JSON.
 import {createPack3RuntimeStage} from './pack3-runtime.mjs';
-import {pack3OverlayKey} from './pack3-live.mjs';
+import {commitPack3Overlay,pack3OverlayKey} from './pack3-live.mjs';
 
 export const PACK3_PORTABLE_FORMAT='mythwrought.pack3-portable.v1';
 export const PACK3_PORTABLE_MAX_BYTES=450000;
@@ -67,36 +67,8 @@ export function restorePack3Portable(raw,bridge,world,storage,{approved=false}={
   if(previous===examined.overlay)
     return Object.freeze({seed:world.seed,count:examined.count,requiresReload:false});
   const key=bridge.key,backupKey=key+PACK3_PRE_IMPORT_SUFFIX;
-  let startedWrite=false;
-  try{
-    // Preserve the current exact bytes (even if corrupt) before replacing them.
-    // This never destroys the existing :previous-good record.
-    if(previous!==null){
-      storage.setItem(backupKey,previous);
-      if(storage.getItem(backupKey)!==previous)
-        throw Error('Pre-import backup verification failed');
-    }
-    if(storage.getItem(key)!==previous)
-      throw Error('Another tab modified the Pack 3 save during import');
-    startedWrite=true;
-    storage.setItem(key,examined.overlay);
-    if(storage.getItem(key)!==examined.overlay)
-      throw Error('Pack 3 restored save failed readback');
-    // Caller must reload the game immediately; an old in-memory overlay
-    // must never be represented as the newly restored physical construction.
-    return Object.freeze({seed:world.seed,count:examined.count,requiresReload:true});
-  }catch(error){
-    if(startedWrite){
-      try{
-        if(previous===null)storage.removeItem(key);
-        else storage.setItem(key,previous);
-        if(storage.getItem(key)!==previous)
-          throw Error('Pack 3 import rollback could not be verified');
-      }catch(rollback){
-        throw Error('Pack 3 restore storage uncertain: '+String(rollback)+
-          '; leave this world untouched and export the saved record');
-      }
-    }
-    throw error;
-  }
+  // Explicit import keeps the original previous-good slot separate.
+  commitPack3Overlay(storage,{key,backupKey,previous,next:examined.overlay,
+    backupMismatch:'Pre-import backup verification failed',primaryMismatch:'Pack 3 restored save failed readback'});
+  return Object.freeze({seed:world.seed,count:examined.count,requiresReload:true});
 }

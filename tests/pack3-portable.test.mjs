@@ -103,6 +103,9 @@ test('storage quota or readback failure during import restores previous physical
  const world=air(19),disk=store(),bridge=createPack3LiveBridge(world,disk);
  assert.equal(put(bridge,116,[0,10,0],1).ok,true);
  const before=disk.getItem(pack3OverlayKey(19));
+ const preImport=bridge.key+PACK3_PRE_IMPORT_SUFFIX;
+ disk.setItem(preImport,JSON.stringify({...JSON.parse(before),entries:[]}));
+ const beforeImport=new Map(disk.map);
  const otherDisk=store(),other=createPack3LiveBridge(air(19),otherDisk);
  assert.equal(put(other,117,[1,10,0],3).ok,true);
  const archive=exportPack3Portable(other,air(19),otherDisk);
@@ -113,7 +116,7 @@ test('storage quota or readback failure during import restores previous physical
   return originalSet(k,v);
  };
  assert.throws(()=>restorePack3Portable(archive,bridge,world,disk,{approved:true}),/quota/);
- assert.equal(disk.getItem(pack3OverlayKey(19)),before);
+ assert.deepEqual(disk.map,beforeImport);
  assert.equal(createPack3LiveBridge(air(19),disk).getAt(0,10,0).yaw,1);
 });
 test('physical backup import fails on a player-edited cell without changing stored world',()=>{
@@ -149,4 +152,28 @@ test('portable restore and live Mine preserve Pack 3 backing for an original Pac
  assert.ok(manual.remove(chimney).ok);
  assert.ok(restorePack3Portable(archive,bridge,world,storage,{approved:true}).requiresReload);
  assert.equal(createPack3LiveBridge(air(seed),storage).runtime.size(),0);
+});
+
+test('portable restore does not replace a newer primary published before readback',()=>{
+ const seed=27,world=air(seed),disk=store(),live=createPack3LiveBridge(world,disk);
+ assert.ok(put(live,116,[0,10,0]).ok);
+ const primary=disk.getItem(live.key);
+ const incomingWorld=air(seed),incomingStore=store(),incoming=createPack3LiveBridge(incomingWorld,incomingStore);
+ assert.ok(put(incoming,117,[1,10,0]).ok);
+ const archive=exportPack3Portable(incoming,incomingWorld,incomingStore);
+ const externalStore=store(),external=createPack3LiveBridge(air(seed),externalStore);
+ assert.ok(put(external,118,[2,10,0]).ok);
+ const newer=externalStore.getItem(live.key),set=disk.setItem;
+ let published=false;
+ disk.setItem=(key,raw)=>{
+  set(key,raw);
+  if(key===live.key&&!published){
+   published=true;
+   set(key,newer);
+  }
+ };
+ assert.throws(()=>restorePack3Portable(archive,live,world,disk,{approved:true}));
+ assert.equal(disk.getItem(live.key),newer);
+ assert.equal(live.runtime.serialize(),primary);
+ assert.equal(createPack3LiveBridge(air(seed),disk).getAt(2,10,0).id,118);
 });

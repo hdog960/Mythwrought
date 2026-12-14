@@ -213,3 +213,31 @@ test('authored institution roofs keep rotated source material, collision and sav
  assert.equal(s.getItem(live.key),raw);
  assert.equal(JSON.stringify(w.save()),start);
 });
+
+test('a newer primary and backup published during a live roof write survive rollback',()=>{
+ const s=storage(),live=createPack3LiveBridge(new VoxelWorld(179),s);
+ const initial=[80,17,80],firstExternal=[81,17,80],lastExternal=[82,17,80],attempt=[83,17,80];
+ assert.ok(placed(live,initial).ok);
+ const prior=s.getItem(live.key),externalStore=storage();
+ externalStore.setItem(live.key,prior);
+ const external=createPack3LiveBridge(new VoxelWorld(179),externalStore);
+ assert.ok(placed(external,firstExternal).ok);
+ assert.ok(placed(external,lastExternal).ok);
+ const replacement=new Map(externalStore.data),set=s.setItem;
+ let published=false;
+ s.setItem=(key,raw)=>{
+  set(key,raw);
+  if(key===live.key&&!published){
+   published=true;
+   for(const [name,value] of replacement)set(name,value);
+  }
+ };
+ const result=live.placeMany([{at:attempt,asset:'pack3:023',orientation:0}]);
+ assert.equal(result.ok,false);
+ assert.deepEqual(s.data,replacement);
+ assert.equal(live.runtime.serialize(),prior);
+ assert.match(live.blocked,/outside this session/);
+ const cold=createPack3LiveBridge(new VoxelWorld(179),s);
+ assert.equal(cold.getAt(...attempt),null);
+ assert.ok(cold.getAt(...lastExternal));
+});
