@@ -1,0 +1,33 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "d7394dacf2c485570f9625d26d610cd140253ff3",
+  "browser": "145.0.7632.6",
+  "graphicsMode": "forced-swiftshader",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": false,
+  "clips": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Active recorder stop button was unavailable in the manual capture window\n    at file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:134:16\n    at async Promise.all (index 0)\n    at async runManualCapture (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:131:5)\n    at async file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:272:3"
+  ],
+  "status": "INCOMPLETE",
+  "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumActiveMs": 2450,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 7012.600000000006,
+    "framesAtRequest": 72,
+    "deadlineAtMs": 10162.600000000006,
+    "latestStopAtMs": 11512.600000000006,
+    "activatedAtMs": 9310.899999999994,
+    "framesAtActivation": 77,
+    "movementStartedAtMs": 9649.300000000003,
+    "deadlineExpiredAtMs": 11512.899999999994
+  }
+}
