@@ -59,3 +59,15 @@ test('cold construction distinguishes an empty slot, a saved backup, and mounted
   assert.equal(savedPack5EditBlocker(unreadable,world),null);
   assert.equal(savedPack5EditBlocker(storage,world,{mounted:false})?.state,'pending');
 });
+
+test('cold furniture stages standalone and combined uploads before completing the mount',()=>{
+  const start=source.indexOf('  async function ensurePack5Loaded(){');
+  const end=source.indexOf('  async function restoreSavedPack5Scene(){',start);
+  const mount=source.slice(start,end);
+  assert.match(mount,/let mounting=true;[\s\S]*if\(mounting\)\{for\(const key of affected\)recoveredUpper\.add\(key\);\}/);
+  const phases=['try{renderer.refresh(eye());}','pack5Builder=candidate;pack5Gpu=renderer;',
+    'if(candidate.restoredManual14||recoveredUpper.size){','try{refreshManual14Cells(cells);}','mounting=false;'];
+  assert.ok(phases.every((phase,index)=>mount.indexOf(phase)>(index?mount.indexOf(phases[index-1]):-1)));
+  assert.match(mount,/catch\(error\)\{renderer\.dispose\(\);throw error;\}/);
+  assert.match(mount,/catch\(error\)\{abandonMount\(\);throw error;\}/);
+});

@@ -7066,7 +7066,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const manualOptions={rebuild:refreshManual14Cells,allowCompactPack1:alphaPreview};
       const mountManual14=prepareManual14MasonryRecovery(world,localStorage,manual14,manualOptions);
       const recoveredUpper=new Set();
-      let mounting=Boolean(mountManual14);
+      // Cold restore keeps every upper chunk private until both physical owners are ready.
+      let mounting=true;
       const candidate=createPack5LiveAdapter(world,{storage:localStorage,mountManual14,upperRebuild(next,affected){
         if(mounting){for(const key of affected)recoveredUpper.add(key);}
         else rebuildUpperPack5(next,affected);
@@ -7077,6 +7078,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         throw Object.assign(Error('Stored furnishing overlaps player. Move clear before loading.'),{pack5PlayerOverlap:true});
       const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20});
       if(world!==requestedWorld){renderer.dispose();return false;}
+      // Stage standalone furniture before publishing or rebuilding any combined terrain.
+      try{renderer.refresh(eye());}
+      catch(error){renderer.dispose();throw error;}
       const priorManual14=manual14;
       function abandonMount(){
         manual14=priorManual14;world.manual14Layer=priorManual14.layer;
@@ -7088,10 +7092,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       pack5Builder=candidate;pack5Gpu=renderer;
       world.pack5Collision=box=>candidate.collision(box);
       world.pack5Layer=candidate.layer;
+      const cells=[];
       if(candidate.restoredManual14){
         manual14=candidate.restoredManual14;
         world.manual14Layer=manual14.layer;
-        const cells=manual14.layer.entries().map(row=>row.at);
+        for(const row of manual14.layer.entries())cells.push(row.at);
+      }
+      if(candidate.restoredManual14||recoveredUpper.size){
         for(const key of recoveredUpper){
           const [cx,cz,index]=key.slice(4).split(',').map(Number);
           cells.push([cx*CHUNK_SIZE,runtimeSectionBounds(index+1).minY,cz*CHUNK_SIZE]);
@@ -7100,8 +7107,6 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         catch(error){abandonMount();throw error;}
       }
       mounting=false;
-      try{renderer.refresh(eye());}
-      catch(error){abandonMount();throw error;}
       if(candidate.restoredManual14){
         const status=document.getElementById('manual14Status');
         if(status)status.textContent='Ready · '+manual14.layer.size()+' saved shaped Pack 1/4 pieces for seed '+world.seed;
