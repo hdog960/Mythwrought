@@ -186,7 +186,9 @@ async function stockMineQuilt({ cell, stance: [x,y,z] }) {
   }, { x, y, z, cell });
   assert.deepEqual(pose, { x, feet: y + .01, z });
   await wait(() => window.__mythwroughtTest.m5ObservedPose().onGround);
-  await page.locator('#mine').tap();
+  const mine = page.getByRole('button', { name: 'Mine targeted block', exact: true });
+  assert.equal(await mine.count(), 1, 'The installed stock Mine control must exist');
+  await mine.tap();
   await wait(() => document.querySelector('#status')?.textContent?.includes('Pack 5 furnishing removed'));
   return pose;
 }
@@ -321,6 +323,16 @@ try {
   await persist();
 } catch (error) {
   report.failure = String(error?.stack || error);
+  report.failureState = await page.evaluate(() => {
+    const game = window.__mythwroughtTest;
+    return { online: navigator.onLine, release: document.querySelector('meta[name="mythwrought-release"]')?.content,
+      profile: game?.fourBiomeProfile(), ordinary: game?.ordinarySettlementStatus(),
+      pose: game?.m5ObservedPose(), status: document.querySelector('#status')?.textContent,
+      pack5Status: document.querySelector('#pack5Status')?.textContent,
+      notice: document.querySelector('#notice')?.textContent,
+      pack5Requests: performance.getEntriesByType('resource').map(entry => entry.name)
+        .filter(url => url.includes('/pack5-integration/')).slice(-12) };
+  }).catch(diagnosticError => ({ unavailable: String(diagnosticError) }));
   await persist();
   throw error;
 } finally {
