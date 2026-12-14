@@ -15,6 +15,7 @@ import { BLOCK, chunkCoord, collides, terrainHeight } from '../../src/voxel.mjs'
 const [output, source, siteId, bootstrap, ...extra] = process.argv.slice(2);
 assert.ok(output && source && siteId && !extra.length,
   'Pass OUTPUT NATIVE_DRAFT SITE_ID [PRIOR_ROUTE] or OUTPUT --generator=ID SITE_ID ALTERNATE_INDEX.');
+const arrivalOnly = process.env.CIV_ORDINARY_ARRIVAL_ONLY === '1';
 const read = async path => {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -22,7 +23,11 @@ const read = async path => {
 const digest = route => createHash('sha256').update(JSON.stringify(route)).digest('hex');
 const surveyOnly = source.startsWith('--generator=');
 const [native, earlier] = surveyOnly ? [] : await Promise.all([read(source), bootstrap && read(bootstrap)]);
-const production = native?.rows.find(row => row.site.id === siteId && row.state === 'native-draft');
+const clearanceDraftPath = process.env.CIV_ORDINARY_CLEARANCE_DRAFT;
+assert.ok(!clearanceDraftPath || surveyOnly);
+const clearanceDraft = clearanceDraftPath && await read(clearanceDraftPath);
+const findDraft = report => report?.rows.find(row => row.site.id === siteId && row.state === 'native-draft');
+const production = findDraft(native), clearance = findDraft(clearanceDraft) ?? production;
 const coordinates = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(siteId)?.slice(1).map(Number);
 assert.ok(coordinates?.every(Number.isSafeInteger));
 const [seed, regionX, regionZ] = coordinates;
@@ -41,6 +46,8 @@ const primary = discoverProceduralSettlementSite(world, regionX, regionZ);
 const site = surveyOnly ? discoverProceduralSettlementSite(world, regionX, regionZ, Number(bootstrap)) : production.site;
 assert.equal(primary?.id, siteId);
 assert.equal(site?.id, siteId);
+if (clearanceDraft) assert.ok(clearance?.verifiedServices?.ok);
+if (clearance) assert.deepEqual([clearance.seed, clearance.generator, clearance.site.center], [seed, generator, site.center]);
 const qualification = `ordinary-${site.biome}-${site.classification}-native-approach`;
 const spawn = newPlayer(world);
 const start = [Math.floor(spawn.x), spawn.feet, Math.floor(spawn.z)];
@@ -51,12 +58,17 @@ const regionId = (x, z) => {
   return `civ:surface-v1:${seed}:${regionX}:${regionZ}`;
 };
 const heading = Math.atan2(start[2] - centerZ, start[0] - centerX);
+const clearOfLots = (x, z) => !clearance || clearance.plots.every(({ bounds: { min, max } }) =>
+  x < min[0] - 1.14 || x > max[0] + 1.14 || z < min[2] - 1.14 || z > max[2] + 1.14);
+const clearOfConstruction = (x, z) => clearOfLots(x, z) && (!clearance ||
+  clearance.travel.streets.every(line => line.every(([a, , b]) => Math.hypot(x - a - .5, z - b - .5) >= 2.14)));
 let goal;
 for (const angle of [0, .15, -.15, .3, -.3, .45, -.45]) {
   for (const distance of [172, 164, 156]) {
     const x = Math.round(centerX + Math.cos(heading + angle) * distance);
     const z = Math.round(centerZ + Math.sin(heading + angle) * distance);
     if (regionId(x, z) !== siteId) continue;
+    if (site.classification === 'city' && !clearOfConstruction(x + .5, z + .5)) continue;
     const bearing = readSettlementPlotBearing(world, x, z, site.biome);
     if (!bearing || bearing.water) continue;
     const feet = bearing.topY + 1;
@@ -106,7 +118,8 @@ function dry(point) {
   const [cellX, feet, cellZ] = point;
   const x = cellX + .5, z = cellZ + .5;
   const endpoint = key === beginKey || key === endKey;
-  let usable = endpoint || feet >= terrainHeight(cellX, cellZ, seed) - 2 && !blockedByOtherSite(x, z);
+  let usable = endpoint || feet >= terrainHeight(cellX, cellZ, seed) - 2 && !blockedByOtherSite(x, z) &&
+    (site.classification !== 'city' || clearOfLots(x, z));
   if (usable) {
     selectScene(x, feet, z);
     usable = !collides(world, x, feet, z) && collides(world, x, feet - .002, z) && waterImmersion(world, { x, feet, z }) === 0;
@@ -142,11 +155,11 @@ function pop(heap) {
   heap[index] = last;
   return first;
 }
-function search() {
-  const first = { point: start, cost: 0, score: priority(start), prior: null };
-  const heap = [first], best = new Map([[beginKey, first]]);
-  const west = Math.min(start[0], goal[0]) - 280, east = Math.max(start[0], goal[0]) + 280;
-  const north = Math.min(start[2], goal[2]) - 280, south = Math.max(start[2], goal[2]) + 280;
+function search(from) {
+  const first = { point: from, cost: 0, score: priority(from), prior: null };
+  const heap = [first], best = new Map([[pointKey(from), first]]);
+  const west = Math.min(from[0], goal[0]) - 280, east = Math.max(from[0], goal[0]) + 280;
+  const north = Math.min(from[2], goal[2]) - 280, south = Math.max(from[2], goal[2]) + 280;
   while (heap.length && best.size < 400000) {
     const row = pop(heap), key = pointKey(row.point);
     if (best.get(key) !== row) continue;
@@ -183,24 +196,43 @@ function replay(route) {
 }
 
 assert.ok(dry(start) && dry(goal));
+if (arrivalOnly) {
+  assert.ok(surveyOnly);
+  assert.equal(JSON.stringify(live.save()), initial);
+  assert.equal(JSON.stringify(world.pack2Snapshot()), initialPack2);
+  await writeFile(output, JSON.stringify({ seed, generator, approach, spawn, arrivalOnly, point: goal,
+    surveyedCenter: site.center, activationCenter: primary.center, terrainAndPack2Exact: true }, null, 2) + '\n', { flag: 'wx' });
+  process.exit(0);
+}
 const began = performance.now(), cpu = process.cpuUsage();
-let route, forward, reverse, reused = false;
+let route, prefix, forward, reverse, reused = false;
 if (earlier) {
-  assert.deepEqual([earlier.seed, earlier.generator, earlier.approach, earlier.spawn], [seed, generator, approach, spawn]);
+  assert.deepEqual([earlier.seed, earlier.generator, earlier.approach.site, earlier.spawn], [seed, generator, siteId, spawn]);
+  assert.ok(earlier.forward.ok && earlier.reverse.ok && earlier.terrainAndPack2Exact);
   assert.equal(digest(earlier.route), earlier.routeSha256);
-  assert.deepEqual([earlier.route[0], earlier.route.at(-1)], [start, goal]);
-  // Reopen current terrain and verify the old path with current collision and
-  // real movement in both directions before skipping its expensive search.
-  forward = replay(earlier.route);
-  reverse = replay(earlier.route.toReversed());
-  if (forward.ok && reverse.ok) {
-    route = earlier.route;
-    reused = true;
+  assert.deepEqual(earlier.route[0], start);
+  if (pointKey(earlier.route.at(-1)) === endKey) {
+    // Reopen and replay the current physical terrain before skipping the search.
+    assert.deepEqual(earlier.approach, approach);
+    forward = replay(earlier.route);
+    reverse = replay(earlier.route.toReversed());
+    if (forward.ok && reverse.ok) {
+      route = earlier.route;
+      reused = true;
+    }
+  } else {
+    const firstNearby = earlier.route.findIndex(point => priority(point) < 96);
+    if (firstNearby > 0 && dry(earlier.route[firstNearby])) prefix = earlier.route.slice(0, firstNearby + 1);
   }
 }
 const rejected = [];
 for (let attempt = 0; !route && attempt < 24; attempt++) {
-  const candidate = search();
+  const suffix = search(prefix?.at(-1) ?? start);
+  if (!suffix && prefix) {
+    prefix = undefined;
+    continue;
+  }
+  const candidate = suffix && (prefix ? [...prefix, ...suffix.slice(1)] : suffix);
   assert.ok(candidate, JSON.stringify({ start, goal, checked: checked.size, rejected }));
   forward = replay(candidate);
   reverse = replay(candidate.toReversed());
@@ -214,6 +246,8 @@ for (let attempt = 0; !route && attempt < 24; attempt++) {
   const banned = edge(oriented[failed.reached - 1], oriented[failed.reached]);
   assert.ok(!excluded.has(banned));
   excluded.add(banned);
+  const forwardIndex = forward.ok ? oriented.length - 1 - failed.reached : failed.reached - 1;
+  if (prefix && forwardIndex < prefix.length - 1) prefix = undefined;
   rejected.push({ banned, forward, backward: reverse });
 }
 assert.ok(route, JSON.stringify({ start, goal, checked: checked.size, rejected }));
@@ -223,7 +257,8 @@ const used = process.cpuUsage(cpu);
 const report = { seed, generator, qualification, approach, spawn, route, routeSha256: digest(route), checked: checked.size,
   surveyedCenter: site.center, ...(surveyOnly && { terrainOnly: true }),
   activationCenter: primary.center,
-  rejected, forward, reverse, terrainAndPack2Exact: true, reused, milliseconds: Math.round(performance.now() - began),
+  rejected, forward, reverse, terrainAndPack2Exact: true, reused, reusedPrefixPositions: prefix?.length ?? 0,
+  milliseconds: Math.round(performance.now() - began),
   cpuMilliseconds: Math.round((used.user + used.system) / 1000) };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ siteId, positions: route.length, checked: checked.size, reused,
