@@ -10,7 +10,7 @@ import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../wor
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
 import { originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
-import { deriveOriginalWallGateContract } from './original-wall-gate-assemblies.mjs';
+import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -47,24 +47,7 @@ function originalWallPlot(blueprint, plan) {
       entrance.road !== true || !anchor.at.every((value, axis) => value === entrance.at[axis]);
   })) throw Error('Original wall entrances differ from the plan');
 
-  const assemblies = blueprint.gateAssemblies ?? deriveOriginalWallGateContract(blueprint)?.assemblies;
-  if (!Array.isArray(assemblies) || assemblies.length !== blueprint.openings.length)
-    throw new SettlementLayoutRefusal('Original wall requires a complete gate assembly for each opening');
-  const usedPanels = new Set();
-  const doors = blueprint.openings.map(opening => {
-    const gate = assemblies.find(({ openingId }) => openingId === opening.id);
-    if (!gate || gate.facing !== opening.facing || gate.asset !== 'pack2:020' ||
-        ![0, 1, 2, 3].includes(gate.orientation) || gate.defaultState?.open !== true ||
-        Object.keys(gate.defaultState).length !== 1 || !Array.isArray(gate.cells) ||
-        gate.cells.length === 0 || gate.cells.length !== opening.width * opening.height)
-      throw Error('Original wall gate assembly differs from its opening');
-    for (const cell of gate.cells) {
-      if (!Array.isArray(cell) || !inEnvelope(cell) || usedPanels.has(cell.join(',')))
-        throw Error('Original wall gate has a missing or duplicate panel');
-      usedPanels.add(cell.join(','));
-    }
-    return { asset: gate.asset, yaw: gate.orientation, cells: gate.cells };
-  });
+  const doors = readOriginalWallDoors(blueprint);
   const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
     const cell = [x, y, z];
     const material = blueprint.gateAssemblies ? wallMaterials.has(asset) :

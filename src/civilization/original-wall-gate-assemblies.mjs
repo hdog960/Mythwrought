@@ -1,4 +1,6 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { SettlementLayoutRefusal } from './settlement-fit.mjs';
+import { tradePlacementTransform } from './trade-materializer.mjs';
 
 function contains({ x, y, z, width, height, depth }, [cx, cy, cz]) {
   return cx >= x && cx < x + width && cy >= y && cy < y + height && cz >= z && cz < z + depth;
@@ -60,4 +62,41 @@ export function deriveOriginalWallGateContract(blueprint) {
       (_, layer) => [opening.x + lane, opening.y + layer, opening.z])).flat(),
   }));
   return { assemblies, supports, surfaceFeet: 1 + surface };
+}
+
+export function readOriginalWallDoors(blueprint) {
+  const { openings, envelope } = blueprint;
+  const assemblies = blueprint.gateAssemblies ?? deriveOriginalWallGateContract(blueprint)?.assemblies;
+  if (!Array.isArray(assemblies) || assemblies.length !== openings.length)
+    throw new SettlementLayoutRefusal('Original wall requires a complete gate assembly for each opening');
+  const usedPanels = new Set();
+  return openings.map(opening => {
+    const gate = assemblies.find(({ openingId }) => openingId === opening.id);
+    if (!gate || gate.facing !== opening.facing || gate.asset !== 'pack2:020' ||
+        ![0, 1, 2, 3].includes(gate.orientation) || gate.defaultState?.open !== true ||
+        Object.keys(gate.defaultState).length !== 1 || !Array.isArray(gate.cells) ||
+        gate.cells.length === 0 || gate.cells.length !== opening.width * opening.height)
+      throw Error('Original wall gate assembly differs from its opening');
+    for (const cell of gate.cells) {
+      if (!Array.isArray(cell) || cell.length !== 3 || !cell.every(Number.isSafeInteger) ||
+          !contains(envelope, cell) || usedPanels.has(cell.join(',')))
+        throw Error('Original wall gate has a missing or duplicate panel');
+      usedPanels.add(cell.join(','));
+    }
+    return { asset: gate.asset, yaw: gate.orientation, cells: gate.cells };
+  });
+}
+
+/** Resolve the same original gate groups from a verified, already placed wall. */
+export function originalPlacedWallGateGroups(blueprint, plot) {
+  const { canonicalId, origin, turns } = plot;
+  const { x, y, z, width, depth } = blueprint?.envelope ?? {};
+  if (blueprint?.type !== 'city-wall' || blueprint.id !== canonicalId || x !== 0 || y !== 0 || z !== 0 ||
+      ![width, depth].every(value => Number.isSafeInteger(value) && value > 0) ||
+      ![0, 1, 2, 3].includes(turns) || !Array.isArray(origin) || origin.length !== 3 || !origin.every(Number.isSafeInteger))
+    return null;
+  const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plot);
+  return readOriginalWallDoors(blueprint).map(({ yaw, cells }) => ({
+    rotation: (yaw + turns) % 4, cells: cells.map(cell => at(cell)),
+  }));
 }

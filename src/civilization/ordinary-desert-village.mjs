@@ -15,6 +15,22 @@ import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
+import { openPlacedWallGateActuator } from './wall-gate-actuator.mjs';
+
+export async function openOrdinaryCityWallGates(ports, location, catalog, storage) {
+  const { scope, placementSha256, pavedStageSha256 } = location;
+  const world = ports.getWorld();
+  const isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
+  if (settlementClassForSite(scope.site) !== 'city' || world?.seed !== scope.seed ||
+      world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
+  const placed = await inspectCombinedVillagePlacement({
+    indexedDB: ports.indexedDB, identity: scope, isCurrent, includePaving: true,
+  });
+  if (!placed.paving || placed.placementSha256 !== placementSha256 || placed.pavedStageSha256 !== pavedStageSha256 ||
+      !isCurrent()) return null;
+  const plots = readVillageCohortPlacements(placed.receipt.request.evidence, placed.receipt.outcome);
+  return plots && openPlacedWallGateActuator({ world, storage, catalog, plots, isCurrent });
+}
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */
 export async function openOrdinarySettlement(ports, scope) {

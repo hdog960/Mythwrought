@@ -1,5 +1,6 @@
 import { pack2BodyIntersects, pack2NormalizeState } from '../pack2-integration.mjs';
 import { loadPack2LiveWorld, savePack2LiveWorld } from '../pack2-world.mjs';
+import { originalPlacedWallGateGroups } from './original-wall-gate-assemblies.mjs';
 
 export const NATIVE_WALL_GATE_PANEL = 67;
 const panelState = (rotation, open) => pack2NormalizeState(NATIVE_WALL_GATE_PANEL, { rotation, open });
@@ -88,4 +89,22 @@ export function openWallGateActuator(assemblies, verifyAuthority) {
     }
   }
   return Object.freeze({ owns: cell => byCell.has(cell?.join(',')), toggle });
+}
+
+/** Reopen authenticated original wall groups with the current stock save authority. */
+export async function openPlacedWallGateActuator({ world, storage, catalog, plots, isCurrent }) {
+  const walls = plots.filter(({ canonicalId }) => canonicalId.startsWith('r3:city-wall:'));
+  if (!walls.length || !isCurrent()) return null;
+  const groups = [];
+  for (const plot of walls) {
+    const { canonicalId, sourceVersion, turns } = plot;
+    const entry = catalog.get(canonicalId);
+    if (entry?.sourceVersion !== sourceVersion || !entry.placement?.orientations.includes(turns)) return null;
+    const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
+    if (!isCurrent()) return null;
+    const placed = originalPlacedWallGateGroups(blueprint, plot);
+    if (!placed) return null;
+    groups.push(...placed);
+  }
+  return openWallGateActuator(groups, (live, save) => live === world && save === storage && isCurrent());
 }

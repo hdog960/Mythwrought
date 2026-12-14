@@ -44,7 +44,7 @@ import {WORLD_MIN_Y,WORLD_MAX_Y,sectionForY,sectionWindow,surfaceOpeningNearby,s
 import {createSharedMeshBlockReader,meshDepthSection} from './depth-mesh.mjs';
 import {GALLERY_CONSTRUCTION_LIMITS} from './living-underworld/entrance-mesh-costs.mjs';
 import {VILLAGE_ROAD_PAVING_ID} from './civilization/village-road.mjs';
-import {settlementLandmarkId} from './civilization/settlement-identity.mjs';
+import {settlementClassForSite,settlementLandmarkId} from './civilization/settlement-identity.mjs';
 import {enableOrdinarySettlementSlot, readOrdinarySettlementIndex, describeOrdinarySettlementLocation,
   storeOrdinarySettlementLocation, verifyOrdinarySettlementLocation, recoverOrdinarySettlementPlacement} from './civilization/ordinary-settlement-index.mjs';
 import {PHYSICAL_MAX_Y,runtimeSectionForY,runtimeMeshKey,runtimeEditSections,physicalBodyRegions,upperOccupancyRevision,upperOccupancy} from './world-height.mjs';
@@ -1108,8 +1108,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
-  let ordinaryStock=[],ordinarySurvey=null,ordinaryCatalog=null,ordinaryProbe=0;
+  let ordinaryStock=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryCatalog=null,ordinaryProbe=0;
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
+  function readOrdinaryProduction() {
+    ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
+      .then(module=>module.openOrdinaryDesertProduction()).catch(error=>{ordinaryCatalog=null;throw error;});
+    return ordinaryCatalog;
+  }
   let stockCommercePanel=null,stockCommerceDialog=null,stockCommerceControls=null,stockCityInventory=null,stockInventoryVenue=null;
   const redwashCitizen=civCitizens.find(citizen=>citizen.id.startsWith('citizen:redwash:'));
   const cinnabarWorker=civCitizens.find(citizen=>citizen.id.startsWith('citizen:cinnabar:'));
@@ -1238,7 +1243,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.dataset.mobWriter='pending';
     mobWriterPending=Promise.resolve(mobWriterPending).then(async()=>{
       if(epoch!==mobWriterEpoch)return;
-      let population=null,settlement=null,ordinary=[],enabled=false;
+      let population=null,settlement=null,ordinary=[],walls=[],enabled=false;
       const writer=await openLeasedLiveMobSession({...options,locks:navigator.locks,storage:rawStorage,isolated:true,
         async loadCanonicalRoster(storage,isHeld){
           const result=await readOrdinaryCreatureRoster({indexedDB:databaseFactory,world:ownerWorld,storage,
@@ -1260,12 +1265,19 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(index?.sites.length&&!ownerWorld.pack5Layer&&current())
             await ensurePack5Loaded().catch(()=>false);
           if(index?.sites.length&&ownerWorld.pack5Layer&&current()){
-            const {openOrdinarySettlement}=await import('./civilization/ordinary-desert-village.mjs');
-            ordinary=(await Promise.all(index.sites.map(async location=>{
-              if(!await verifyOrdinarySettlementLocation(rawDatabase,location,current))return null;
-              const owner=await openOrdinarySettlement(ports,location.scope);
-              return owner?{location,owner}:null;
+            const {openOrdinarySettlement,openOrdinaryCityWallGates}=await import('./civilization/ordinary-desert-village.mjs');
+            const opened=(await Promise.all(index.sites.map(async location=>{
+              let wallGates;
+              if(settlementClassForSite(location.scope.site)==='city'){
+                const {catalog}=await readOrdinaryProduction();
+                wallGates=await openOrdinaryCityWallGates(ports,location,catalog,localStorage);
+              }
+              const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current);
+              const owner=verified?await openOrdinarySettlement(ports,location.scope):null;
+              return owner||wallGates?{location,owner,wallGates}:null;
             }))).filter(Boolean);
+            ordinary=opened.filter(site=>site.owner);
+            walls=opened.flatMap(site=>site.wallGates?[site.wallGates]:[]);
           }
           const citizens=[...civCitizens,...ordinary.flatMap(({owner})=>owner.citizens)];
           if(!ownerWorld.pack5Layer)return citizens;
@@ -1322,6 +1334,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockDesertCity=population;
       stockSettlement=settlement;
       ordinaryStock=ordinary.map(row=>row.owner);
+      ordinaryWallGates=walls;
       ordinaryWorld=ownerWorld;
       ordinaryEnabled=enabled;
       ordinaryRefusals=new Set();
@@ -1343,6 +1356,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     stockDesertCity=null;
     stockSettlement=null;
     ordinaryStock=[];
+    ordinaryWallGates=[];
     ordinaryEnabled=false;
     if(mobWriter){
       mobWriterPending=mobWriter.close({save}).catch(error=>console.error('MYTHWROUGHT CREATURE WRITER CLOSE FAILED',error));
@@ -3573,9 +3587,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const site=sites.discoverProceduralSettlementSite(active,regionX,regionZ);
       if(!site){ordinaryRefusals.add(id);return;}
       if(Math.hypot(player.x-site.center[0],player.z-site.center[2])>185)return;
-      ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
-        .then(module=>module.openOrdinaryDesertProduction()).catch(error=>{ordinaryCatalog=null;throw error;});
-      const rules=await ordinaryCatalog;
+      const rules=await readOrdinaryProduction();
       if(!rules.acceptsSite(site)){if(current())ordinaryRefusals.add(id);return;}
       if(!current()||changed&&!save())return;
       const scope={seed:active.seed,site:id,generator};
@@ -5566,7 +5578,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const targeted=raycast(world,eye(),facing(),6)?.hit;
       const existing=targeted?world.getPack2State?.(...targeted):null;
       const lease=villagePlayLease;
-      if(lease?.wallGates?.owns(targeted)){
+      const wallGates=lease?.wallGates?.owns(targeted)?lease.wallGates:ordinaryWallGates.find(owner=>owner.owns(targeted));
+      if(wallGates){
         if(existing?.id!==selected||g2CreativeEnabled||nativeDimension){
           message('Aim at an original city gate with its matching panel selected in RPG');return;
         }
@@ -5577,8 +5590,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const [x,feet,z]=mob.position,{radius,height}=mob.species.body;
           occupants.push({x,feet,z,radius,height});
         }
-        const result=lease.wallGates.toggle(targeted,{world:active,storage:localStorage,occupants,
-          isCurrent:()=>world===active&&villagePlayLease===lease&&lease.isCurrent()&&!storageReadOnly,
+        const result=wallGates.toggle(targeted,{world:active,storage:localStorage,occupants,
+          isCurrent:()=>world===active&&villagePlayLease===lease&&lease?.isCurrent()===true&&!storageReadOnly,
           rebuild:cells=>refreshEditedMeshes(targeted[0],targeted[2],targeted[1],cells)});
         if(result.requiresRecovery)storageReadOnly=true;
         if(!result.ok){message('City gate update refused · '+result.reason);return;}
