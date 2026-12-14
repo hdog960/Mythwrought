@@ -7,7 +7,7 @@ import { compactPack3LiteralSurface, compactPack3Surface, COMPACT_PACK3_ROOF_MAT
   PACK3_LITERAL_ROOF_CODE_SCALE } from '../src/builder-assets/pack3-roof-compaction.mjs';
 import { removeHiddenRoofUnderlayFaces, touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
-import { indexedRoofFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
+import { indexedRoofFixtures, literalRoofMaterialFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
 
 const lowerRoofDigest = 'f91c8fe4dd97e4d924dc629fa7c8af01084df76de213ddb8adacf9e248d7737a';
 const originalSourceDigest = 'cc7993847b30b168ff5da59768dc57d0af19ffcbbbc867c67dc4715fad8d9943';
@@ -137,4 +137,16 @@ test('ordinary noncompact upper Pack 3 roofs keep original artwork vertices', ()
   const expected = meshPack3PhysicalAsset(roof.asset, 0).vertices.slice();
   for (let i = 1; i < expected.length; i += 9) expected[i] += 52;
   assert.deepEqual(stage.chunkMesh(0, 0, 3), expected);
+});
+
+test('72 exact Slate cells use the literal renderer in the bounded material regression', async () => {
+  const { geometry } = await readOriginalRoof(literalRoofMaterialFixtures['snow-large-literal']);
+  const cells = geometry.map(({ at: [x, y, z], ...row }) => ({ ...row, at: [x, y + 32, z] }));
+  const stage = createPack3RuntimeStage(world, { allowIndexed: true });
+  assert.equal(stage.placeMany(cells), cells.length);
+  const literal = stage.compactChunkMesh(0, 0, 3);
+  assert.deepEqual(budget(literal.vertices, literal.indices), { vertices: 7704, indices: 19872, bytes: 317088 });
+  for (let first = 0; first < literal.indices.length; first += 3) {
+    assert.ok(isLiteral(literal.vertices[literal.indices[first + 2] * 9 + 8]));
+  }
 });

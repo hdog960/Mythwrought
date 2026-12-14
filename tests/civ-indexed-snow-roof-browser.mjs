@@ -7,7 +7,7 @@ import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
 import { pack3AssetBudget, pack3CompactAssetBudget, pack3HasFullRoofUnderlay, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
   PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
-import { indexedRoofFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
+import { indexedRoofFixtures, literalRoofMaterialFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
 import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/compact-pack3-roof-parity-browser.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
@@ -17,7 +17,8 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_INDEXED_ROOF_ART_LITERAL: expectLiteral, CIV_INDEXED_ROOF_DEFAULT_GPU: defaultGpu,
   CIV_INDEXED_ROOF_CANDIDATE: candidate = 'snow-small' } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-assert.ok(batchPath || Object.hasOwn(indexedRoofFixtures, candidate));
+const fixture = indexedRoofFixtures[candidate] ?? literalRoofMaterialFixtures[candidate];
+assert.ok(batchPath || fixture);
 assert.ok(!profile || expectedRelease, 'A prepared profile requires its verified installed release');
 assert.ok(!defaultGpu || defaultGpu === '1');
 assert.ok(!probe || (probe === 'detail-residual' && parityManifestSha256), 'A roof art probe needs exact installed parity mode');
@@ -26,7 +27,8 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 let parityManifest;
 let probeBaseline;
 if (parityManifestSha256) {
-  assert.ok(expectedRelease && !batchPath && !profile && candidate === 'desert-contact-upper' &&
+  const parityFixture = candidate === 'desert-contact-upper' || expectLiteral && Object.hasOwn(literalRoofMaterialFixtures, candidate);
+  assert.ok(expectedRelease && !batchPath && !profile && parityFixture &&
     /^[a-f0-9]{64}$/.test(parityManifestSha256), 'Art parity needs the exact stock terrain shader in a fresh installation');
   const response = await fetch(new URL('nonblock-stage-assets.json', origin));
   assert.ok(response.ok, 'Exact installed asset manifest is missing');
@@ -46,7 +48,7 @@ if (parityManifestSha256) {
     probeBaseline = first.artParity;
   }
 }
-const selections = batchPath ? JSON.parse(await readFile(batchPath, 'utf8')).cases : [indexedRoofFixtures[candidate]];
+const selections = batchPath ? JSON.parse(await readFile(batchPath, 'utf8')).cases : [fixture];
 assert.ok(Array.isArray(selections) && selections.length > 0 && selections.length <= 16);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const options = { executablePath,

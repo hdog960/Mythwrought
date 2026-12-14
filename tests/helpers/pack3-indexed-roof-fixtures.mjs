@@ -26,6 +26,12 @@ export const indexedRoofFixtures = {
     sourceVersion: 'cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844', compact: true, legacySource: true },
 };
 
+export const literalRoofMaterialFixtures = {
+  'snow-large-literal': { canonicalId: 'r1:house:snow:large:002', alignment: [7, 14, 4], asset: 'pack3:025',
+    section: 1, count: 72, compact: true, legacySource: true,
+    sourceVersion: '0dfd04ab52434257ce104837c349692102b4d2070eee646ea3c71f8a23b236a0' },
+};
+
 export async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, section, count, elevationOffset = 0, chunkX = 0, chunkZ = 0, fixturePath }, input) {
   const payload = gunzipSync(await readFile(fixturePath ?? input ?? new URL('../../assets/civilization/ordinary-desert-production/housing/' +
     sourceVersion + '.json.gz', import.meta.url)));
