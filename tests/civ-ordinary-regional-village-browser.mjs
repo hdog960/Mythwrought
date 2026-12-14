@@ -8,6 +8,7 @@ import { originalRegionalGrainBarns } from '../src/civilization/original-grain-b
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { originalRegionalStableShelters } from '../src/civilization/original-stable-shelters.mjs';
 import { settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
+import { settlementRegionContains } from '../src/civilization/site-discovery.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
@@ -136,9 +137,22 @@ async function walk(route, field) {
   await save();
   const paved = route.pavingStops.map(index => ({ p: route.route[index] }));
   const points = overlandStops(route.route, paved);
+  let observingAt = -1;
+  if (route === approach && draft.travel?.streets?.length && draft.plots.every(plot => plot.bounds)) {
+    const [regionX, regionZ] = identity.site.split(':').slice(-2).map(Number);
+    const [cx, , cz] = draft.site.center, streets = draft.travel.streets.flat();
+    // Stock placement protects the player's body from new lots and streets.
+    // Observe it from an original grounded stop clear of both reservations.
+    observingAt = points.findIndex(([x, , z]) => settlementRegionContains(regionX, regionZ, x, z) &&
+      Math.hypot(x - cx, z - cz) < 175 &&
+      !draft.plots.some(({ bounds: { min, max } }) => x >= min[0] - 1.25 && x <= max[0] + 1.25 && z >= min[2] - 1.25 && z <= max[2] + 1.25) &&
+      !streets.some(([px, , pz]) => Math.hypot(x - px - .5, z - pz - .5) < 2.25));
+    assert.ok(observingAt >= 0, 'The grounded approach needs a natural observation stop clear of the proposed settlement');
+  }
   for (let offset = 0; offset < points.length;) {
     const before = await phase();
-    const result = await walkStockStopBatch(page, points.slice(offset, offset + 32), -1.15);
+    const end = observingAt >= offset ? Math.min(offset + 32, observingAt + 1) : offset + 32;
+    const result = await walkStockStopBatch(page, points.slice(offset, end), -1.15);
     report[field].push(...result.completed);
     offset += result.completed.length;
     if (result.blocked) {
@@ -147,6 +161,12 @@ async function walk(route, field) {
       const { point } = result.blocked;
       report[field].push({ point, reached: await walkStockStop(page, point, -1.15) });
       offset++;
+    }
+    if (offset === observingAt + 1 && observingAt >= 0) {
+      report.placementApproach = { point: points[observingAt], phase: await phase() };
+      await save();
+      await liveVillage();
+      report.placementApproach.placed = true;
     }
     await save();
   }

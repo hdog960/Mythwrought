@@ -47,7 +47,7 @@ for (const reportPath of reports) {
     }
   }
 }
-cases.push(...shared.values());
-assert.ok(cases.length > 0 && cases.length <= 16, 'The installed batch needs one to sixteen required sections.');
-await writeFile(output, JSON.stringify({ cases }, null, 2) + '\n', { flag: 'wx' });
-console.log(JSON.stringify({ sources: sources.size, sections: cases.length }));
+const queue = [...shared.values(), ...cases];
+assert.ok(queue.length > 0 && queue.length <= 16, 'The installed batch needs one to sixteen required sections.');
+await writeFile(output, JSON.stringify({ cases: queue }, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ sources: sources.size, sections: queue.length }));

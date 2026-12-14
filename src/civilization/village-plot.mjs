@@ -159,7 +159,9 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       }
     }
     const pose = { origin: [x, highest + 1, z], turns };
-    if (screenPose?.(pose) === false) return { ok: false, reason: 'plot-render-budget' };
+    const screened = screenPose?.(pose);
+    if (screened === false || typeof screened === 'string')
+      return { ok: false, reason: screened || 'plot-render-budget' };
     const plan = planBuildingPlacement(contract, pose, {
       isClear, surfaceAt,
       canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
@@ -249,7 +251,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
     isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt,
     screenPose: screenPose && (pose => {
       const resultAtPose = screenPose(pose);
-      if (resultAtPose === false) result.screenedPoseRefusals = (result.screenedPoseRefusals ?? 0) + 1;
+      if (resultAtPose === false || typeof resultAtPose === 'string') result.screenedPoseRefusals = (result.screenedPoseRefusals ?? 0) + 1;
       return resultAtPose;
     }),
   });

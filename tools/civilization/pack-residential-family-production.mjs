@@ -38,12 +38,17 @@ const evidenceReports = prefix => Promise.all(optionPaths(prefix).map(async path
 const [galleryTerrain, galleryInstalled, compactReports] = await Promise.all([
   evidenceReports(galleryTerrainPrefix), evidenceReports(galleryInstalledPrefix), evidenceReports(compactPrefix),
 ]);
+const observedGalleryTerrain = new Set();
 for (const { data } of galleryTerrain) {
   assert.deepEqual([data.builderHead, data.builderTree], [builderHead, builderTree]);
   assert.ok(data.saveUnchanged && data.site.biome === 'desert' && ['city', 'village'].includes(data.site.classification) &&
     settlementClassForSite(data.site.id) === data.site.classification);
+  for (const row of data.results.filter(row => row.state === 'native-placement')) {
+    const key = [data.site.id, row.canonicalId, row.sourceVersion].join('/');
+    assert.ok(!observedGalleryTerrain.has(key), 'Duplicate original gallery house evidence on one terrain site');
+    observedGalleryTerrain.add(key);
+  }
 }
-assert.equal(new Set(galleryTerrain.map(({ data }) => data.site.id)).size, galleryTerrain.length);
 assert.equal(new Set(galleryInstalled.map(({ data }) => data.canonicalId)).size, galleryInstalled.length);
 assert.equal(options.length, reports.length + evidencePaths.length + galleryTerrain.length + galleryInstalled.length + compactReports.length);
 const indexedByAsset = new Map();

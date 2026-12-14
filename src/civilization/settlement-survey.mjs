@@ -167,10 +167,9 @@ function openSettlementHostYield() {
 function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true, screenPlotPose,
-  onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
-  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
-  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
-  reserveHousingFirst = false }, checkLayout = false, loadPlotSource = false) {
+  onPlotSurvey, onRoadSurvey, onLayoutRefusal, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
+  residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
+  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -184,7 +183,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
   const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition,
-    preserveBuildingCount, residentCapacity, reserveHousingFirst });
+    preserveBuildingCount, residentCapacity, populationBeforeInfill });
   if (!offer.ok) return { ...offer, site };
   const minimum = preserveBuildingCount ? offer.count : offer.minimum;
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
@@ -399,6 +398,11 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       }
     }
 
+    onLayoutRefusal?.({ attempt, state: failure.state, selectedCount: offer.count, missingFunctions: missing,
+      residents: offer.placedHousing?.(selected), minimumResidents: offer.minimumResidents,
+      disconnected: connectedPlots ? plots.flatMap(({ entry }, index) => connectedPlots.has(index) ? [] : [entry.canonicalId]) : [],
+      plots: plots.map(({ entry, candidate }) => ({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
+        origin: [...candidate.plan.origin], turns: candidate.plan.turns, foundations: candidate.plan.foundationCells })) });
     if (!firstFailure || (exactVillage || rankedCity) && plots.length > mostPlaced) {
       firstFailure = failure;
       mostPlaced = plots.length;

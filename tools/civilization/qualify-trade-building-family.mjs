@@ -16,6 +16,7 @@ import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
 
 const [builder, output, startText = '0', limitText = '20', roleFlag, ...flags] = process.argv.slice(2);
 const start = Number(startText), limit = Number(limitText);
@@ -82,6 +83,7 @@ if (sourceList) {
 }
 const batch = trade.slice(start, start + limit);
 assert.ok(batch.length > 0);
+const producer = reuseFrozenBuilderCohorts({ builder, builderHead, git, inherited, sources, candidates: batch });
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const [{ createPlacementContract, planBuildingPlacement }, { traceTradeNavigation }, { createTradeFixtureContract }] = await Promise.all([
   load('src/building-pool/unified/placement.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
@@ -112,7 +114,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       assert.equal(prior.replay.snapshotDigest, testedSite.snapshotSha256);
       row.originalWitness = { file: testedSite.evidence, digest: witness.digest, snapshot: testedSite.snapshotSha256 };
     }
-    const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+    const blueprint = await producer.catalog.inspectBlueprint(canonicalId, sourceVersion);
     geometryReads++;
     assert.equal(original.version, sourceVersion);
     row.payloadSha256 = authenticatePinnedBlueprint(blueprint, original);
@@ -234,7 +236,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
 
 const report = { scope: derived ? 'Source-derived intrinsic R2 contracts on bounded footing fixtures' :
   'Native source and original circulation of R2 service buildings', builderHead, builderTree,
-  originalIndexSha256: sha(originalIndex), available: trade.length, checked: results.length, geometryReads,
+  originalIndexSha256: sha(originalIndex), available: trade.length, checked: results.length, geometryReads, producerReuse: producer.stats(),
   ...(role ? { workdayRole: role, workdays: results.filter(row => row.workday).length } : {}),
   nativeCompatible: results.filter(row => row.state === 'native-compatible').length,
   exceptions: Object.groupBy(results.filter(row => row.state === 'exception').map(row => row.canonicalId),

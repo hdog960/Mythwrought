@@ -1,0 +1,64 @@
+{
+  "schema": "mythwrought.indexed-roof-installed-cohort.v1",
+  "reports": [
+    {
+      "source": "r1:house:mountain:small:007",
+      "sourceVersion": "0e3e181061dc37f91c47e0a56305c84b262e5b5a545d76b4921c0fcd56fd9b2e",
+      "asset": "pack3:025",
+      "yaw": 0,
+      "roofVertices": 5628,
+      "roofBytes": 248976,
+      "compact": true,
+      "rawVertices": 23184,
+      "layout": [
+        0,
+        13,
+        6
+      ],
+      "section": [
+        1,
+        0,
+        1
+      ],
+      "stage": "indexed original roof rendered and recovered exactly offline",
+      "errors": [],
+      "release": "20261214-civilization-cohort-qualification-rc1",
+      "seed": 1775983142,
+      "exactOriginalCells": 84,
+      "indexedSections": 1,
+      "indexedDraws": 1,
+      "overlaySha256": "bfc3c6fa6e96817bd19106b21725347fceab11ecb6aee7b5e1c695c1d8a1b47e"
+    },
+    {
+      "source": "r1:house:mountain:large:003",
+      "sourceVersion": "801d604bd8e63f8a0130d4cce17588cf38c12ed03ae89e872950d17f3ab57023",
+      "yaw": 0,
+      "roofVertices": 7642,
+      "roofBytes": 322608,
+      "compact": true,
+      "rawVertices": 23748,
+      "layout": [
+        3,
+        12,
+        6
+      ],
+      "section": [
+        0,
+        1,
+        0
+      ],
+      "materials": {
+        "pack3:025": 70,
+        "pack3:077": 9
+      },
+      "stage": "indexed original roof rendered and recovered exactly offline",
+      "errors": [],
+      "release": "20261214-civilization-cohort-qualification-rc1",
+      "seed": 1775983142,
+      "exactOriginalCells": 79,
+      "indexedSections": 1,
+      "indexedDraws": 1,
+      "overlaySha256": "b81331566c3a927b9d5ac3578f0b4d5c38acfa6489605d7cba150d2b0b0676d7"
+    }
+  ]
+}

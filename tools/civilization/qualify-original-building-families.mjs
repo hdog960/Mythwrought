@@ -6,6 +6,7 @@ import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readReusableHearthEvidence } from './hearth-qualification-evidence.mjs';
+import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
 assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services',
@@ -115,10 +116,11 @@ if (mode === '--inventory') {
     const reusable = await readReusableHearthEvidence(options);
     const geometryDirectory = output + '.geometry';
     const partsDirectory = output + '.batches';
+    const producer = reuseFrozenBuilderCohorts({ builder, builderHead, git, inherited, sources, candidates: planned });
     if (cohort) await mkdir(partsDirectory);
     const parts = [], batchSize = cohort ? 24 : planned.length;
     for (let start = 0; start < planned.length; start += batchSize) {
-      const part = await qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch: planned.slice(start, start + batchSize),
+      const part = await qualifyHearthBatch({ builder, builderHead, inherited: producer.catalog, sources, git, batch: planned.slice(start, start + batchSize),
         geometryDirectory, transfers, previous: reusable.previous, allowCompactPack1 });
       dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
       parts.push(part);
@@ -140,7 +142,7 @@ if (mode === '--inventory') {
       Object.assign(report, { results, batches: parts.length, evidenceScope: parts[0].evidenceScope,
         failures, milliseconds: Math.round(performance.now() - began) });
     } else Object.assign(report, parts[0]);
-    Object.assign(report, { dependencies, scopeMode: mode, evidenceReuse: reusable.reuse,
+    Object.assign(report, { dependencies, scopeMode: mode, evidenceReuse: reusable.reuse, producerReuse: producer.stats(),
       ...(allowCompactPack1 && { allowCompactPack1: true }) });
   } finally { hook.deregister(); }
 }

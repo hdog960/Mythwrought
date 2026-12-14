@@ -1,0 +1,34 @@
+{
+  "coldControl": {
+    "versions": 50,
+    "geometryReads": 50,
+    "producerReuse": {
+      "producerCalls": 9,
+      "reusedPayloads": 12,
+      "peakRetainedCells": 27405
+    },
+    "identicalRows": true
+  },
+  "warmControl": {
+    "versions": 300,
+    "geometryReads": 0,
+    "reused": 300,
+    "cpuMilliseconds": 3,
+    "identicalRows": true
+  },
+  "classificationContractSha256": "d2b1f742806c2c1a162128657906c9cc79d2c6444aa7c18e27477bd44c1076ce",
+  "reports": [
+    {
+      "file": "architecture-0.json.gz",
+      "sha256": "ea7a8f4514cfa255b883e76a05caadb328d03a27939525ef032413f569d0c413"
+    },
+    {
+      "file": "mythwrought-v1178-architecture-grouped-first50.json.gz",
+      "sha256": "7769218611344c42c3154fba2675de4297b5e23bd18c99af297dba6c4e1dd3a7"
+    },
+    {
+      "file": "mythwrought-v1178-architecture-v1-reuse-first300.json.gz",
+      "sha256": "139349757cc97f5e52ef96fc45fa4be2f0627f18dbacbe6b929a8d5c39ef97a5"
+    }
+  ]
+}

@@ -24,11 +24,12 @@ import { hasWalkableSettlementEntrance } from '../../src/civilization/village-co
 import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
-import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { physicalCellY, runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
 import { verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
-import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
@@ -44,14 +45,17 @@ const siteOption = selection.find(value => value.startsWith(bathReport ? '--fore
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
-const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, villageHomeOption, bathOption, siteOption].includes(value));
+const wideCityOption = selection.find(value => value === '--wide-city-survey');
+const wideSurvey = Boolean(homeReport || wideCityOption);
+const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, villageHomeOption, bathOption, siteOption,
+  wideCityOption].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
   (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
-  Number(Boolean(bathOption)) + Number(Boolean(siteOption)) &&
+  Number(Boolean(bathOption)) + Number(Boolean(siteOption)) + Number(Boolean(wideCityOption)) && (!wideCityOption || classification === 'city') &&
   [homeOption, villageHomeOption, bathOption].filter(Boolean).length <= 1 && (!(homeOption || villageHomeOption) || homeReport),
 'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original designs. Use --forest-baths=REPORT or --village-homes=REPORT for Village scope.');
 const began = performance.now();
@@ -101,7 +105,7 @@ for (const canonicalId of ids) {
   if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
   const { sourceVersion } = entry;
-  const { blueprint: authoredBlueprint, archiveRead } = await readPinnedBlueprint(inherited, source, geometryDirectory);
+  const { blueprint: authoredBlueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, geometryDirectory);
   archiveReads += Number(archiveRead);
   transferReads += Number(!archiveRead);
   const producerId = authoredBlueprint.id;
@@ -205,48 +209,49 @@ for (const canonicalId of ids) {
   if (refusedTurns.length || requestedTurn !== undefined)
     contract = createPlacementContract({ ...contract, orientations: requestedTurn === undefined ? orientations : [requestedTurn] });
   if (!terrain) {
-    const scan = scanVillageBearingTerrain(world, site, bearing, () => true, homeReport ? 256 : 192);
+    const scan = scanVillageBearingTerrain(world, site, bearing, () => true, wideSurvey ? 256 : 192);
     let step = scan.next();
     while (!step.done) step = scan.next();
     terrain = step.value;
   }
-  const centers = rankExactVillageFoundationCenters(site, contract, terrain, homeReport ? outsideRegion : () => false,
-    [], homeReport ? 320 : 240, Boolean(hearthEntry));
+  const centers = rankExactVillageFoundationCenters(site, contract, terrain, wideSurvey ? outsideRegion : () => false,
+    [], wideSurvey ? 320 : 240, Boolean(hearthEntry));
   const materialHeights = [...new Set([...roof, ...(moduleCells ?? [])].map(({ at }) => at[1]))], materialAlignments = new Map();
-  let attempts = 0, indexedRefusals = 0;
+  function screenMaterialBudget(plan) {
+    const [x, y, z] = plan.origin;
+    if (!materialHeights.length) return;
+    if (materialHeights.some(height => !physicalCellY(y + height))) return 'original-fixture-height';
+    const alignment = [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
+      ...materialHeights.map(height => runtimeSectionForY(y + height))].join(',');
+    if (!materialAlignments.has(alignment)) {
+      const [width, , depth] = contract.dimensions;
+      const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
+      let refusal;
+      try {
+        if (roof.length) validateHearthRoofBudget(roofProfile, plan, at);
+        if (moduleCells?.length) validateHearthManual14Budget(moduleCells, plan, at, true);
+      } catch (error) {
+        if (error instanceof Pack3ChunkBudgetExceeded) refusal = 'pack3-section-budget';
+        else if (error instanceof Pack3UncertifiedRotation) refusal = 'pack3-uncertified-rotation';
+        else if (error instanceof Manual14ChunkBudgetExceeded) refusal = 'manual14-section-budget';
+        else throw error;
+      }
+      materialAlignments.set(alignment, refusal);
+    }
+    return materialAlignments.get(alignment);
+  }
+  let attempts = 0, indexedRefusals = 0, screenedPoseRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
       centers: centers.slice(offset, offset + 8), radius: homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
       supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
-      ...(homeReport && { isReserved: outsideRegion }),
+      ...(wideSurvey && { isReserved: outsideRegion }),
       screenFoundation: (x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns),
+      screenPose: screenMaterialBudget,
       acceptPlacement(candidate) {
         const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
         if (seenPlots.has(key)) return 'already-tested-pose';
         seenPlots.add(key);
-        if (materialHeights.length) {
-          const { plan } = candidate, [x, y, z] = plan.origin;
-          const alignment = [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
-            ...materialHeights.map(height => runtimeSectionForY(y + height))].join(',');
-          if (!materialAlignments.has(alignment)) {
-            const [width, , depth] = contract.dimensions;
-            const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
-            let refusal = null;
-            try {
-              if (roof.length) validateHearthRoofBudget(roofProfile, plan, at);
-              if (moduleCells?.length) validateHearthManual14Budget(moduleCells, plan, at, true);
-            }
-            catch (error) {
-              if (error instanceof Pack3ChunkBudgetExceeded) refusal = 'pack3-section-budget';
-              else if (error instanceof Pack3UncertifiedRotation) refusal = 'pack3-uncertified-rotation';
-              else if (error instanceof Manual14ChunkBudgetExceeded) refusal = 'manual14-section-budget';
-              else throw error;
-            }
-            materialAlignments.set(alignment, refusal);
-          }
-          const refusal = materialAlignments.get(alignment);
-          if (refusal) return refusal;
-        }
         promising.push(candidate);
         return promising.length === 4;
       },
@@ -255,6 +260,7 @@ for (const canonicalId of ids) {
     while (!step.done) step = search.next();
     attempts += step.value.attempts;
     indexedRefusals += step.value.indexedRefusals ?? 0;
+    screenedPoseRefusals += step.value.screenedPoseRefusals ?? 0;
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
   const mountedRefusals = [];
@@ -307,12 +313,12 @@ for (const canonicalId of ids) {
     }
   }
   const result = { canonicalId, sourceVersion, ...producer, role, state: accepted ? 'native-placement' : 'exception', centers: centers.length,
-    attempts, indexedRefusals, refusals, mountedRefusals, ...(refusedTurns.length && { refusedTurns }), accepted };
+    attempts, indexedRefusals, screenedPoseRefusals, refusals, mountedRefusals, ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);
   console.log(JSON.stringify(result));
 }
 assert.equal(snapshot(), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
-  ...(requestedTurn !== undefined && { requestedTurn }), archiveReads, transferReads, rejectedBeforeRead, results,
+  ...(requestedTurn !== undefined && { requestedTurn }), ...(wideSurvey && { wideSurvey: true }), archiveReads, transferReads, rejectedBeforeRead, results,
   saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });

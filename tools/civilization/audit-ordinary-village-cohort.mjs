@@ -48,7 +48,7 @@ const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
 const bathFlag = flags.find(flag => flag.startsWith('--bath-evidence='));
 const surveyForestDistricts = flags.includes('--forest-district-search');
 const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
-const reserveHousingFirst = flags.includes('--housing-before-services');
+const populationBeforeInfill = flags.includes('--population-before-infill');
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const alternateFlag = clearingFlag ?? townSiteFlag ?? citySiteFlag;
@@ -75,11 +75,11 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!(barnFlag || bathFlag) || regionalCandidate && biome === 'enchanted-forest') &&
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
   (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&
-  (!reserveHousingFirst || useProduction && classification === 'city') &&
+  (!populationBeforeInfill || useProduction && classification === 'city') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) + Number(surveyForestDistricts) +
-    Number(retryDisconnectedTownPlot) + Number(reserveHousingFirst));
+    Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -269,20 +269,25 @@ for (const seed of seeds) {
     let surveyedPoses = 0, indexedRejections = 0, bestPlotCount = 0, nextProgress = since + 60_000;
     const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification !== 'village');
     const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
-    let draft, homes, verifiedServices;
+    let draft, homes, verifiedServices, strongestRefusedLayout;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, siteCandidate, catalog,
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       rankCityFoundations: useProduction,
-      surveyForestDistricts, retryDisconnectedTownPlot, reserveHousingFirst,
+      surveyForestDistricts, retryDisconnectedTownPlot, populationBeforeInfill,
       ...(roof ? { verifyPlot: roof.verifyPlot, screenPlotPose: roof.verifyPose } : {}),
       ...(selectedRegion ? { onRoadSurvey(road) {
         roads.push(road);
         if (classification !== 'village') console.log(JSON.stringify({ stage: 'road progress', site: site.id,
           plots: road.endpoints.length, connected: road.connected.length, complete: road.complete, checkedPairs: road.checks.length }));
       } } : {}),
+      onLayoutRefusal(layout) {
+        if (!strongestRefusedLayout || layout.plots.length > strongestRefusedLayout.plots.length ||
+            layout.plots.length === strongestRefusedLayout.plots.length && layout.residents > strongestRefusedLayout.residents)
+          strongestRefusedLayout = layout;
+      },
       onPlotSurvey({ canonicalId, slot, selectedCount, placed, centers, attempts, refusals, indexedRefusals = 0, screenedPoseRefusals = 0 }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
@@ -350,7 +355,8 @@ for (const seed of seeds) {
     } });
     const state = survey.ok ? (classification === 'village' || verifiedServices?.ok ? 'native-draft' : 'native-layout-service-bindings-pending') : survey.state;
     const row = { seed, generator, site, state, originalBuildingCount, nativeMilliseconds: Math.round(performance.now() - since),
-      checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(selectedRegion ? { roads } : {}), ...(survey.ok ? {
+      checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(selectedRegion ? { roads } : {}),
+      ...(strongestRefusedLayout && { strongestRefusedLayout }), ...(survey.ok ? {
         plots: survey.plots.map(({ candidate }) => candidate.plan), roadLengths: survey.links.map(link => link.length),
         travel: {
           approaches: survey.plots.map(({ candidate }) => ({ canonicalId: candidate.plan.canonicalId,
@@ -374,13 +380,12 @@ for (const seed of seeds) {
   assert.deepEqual([...bytes], initial);
 }
 await writeFile(output, JSON.stringify({
-  scope: reserveHousingFirst ? 'Native housing-first layout diagnostic' :
+  scope: populationBeforeInfill ? 'Native population-before-infill layout diagnostic' :
     useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
   ...(clearingFlag ? { forestClearing: siteCandidate } : {}),
   ...(surveyForestDistricts ? { forestDistrictSearch: true } : {}),
   ...(retryDisconnectedTownPlot ? { targetedRoadRewind: true } : {}),
-  ...(reserveHousingFirst ? { housingBeforeServices: true } : {}),
   ...(townSiteFlag ? { townSiteCandidate: siteCandidate } : {}),
   ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
   biome, ...(classFlag ? { classification } : {}), builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,

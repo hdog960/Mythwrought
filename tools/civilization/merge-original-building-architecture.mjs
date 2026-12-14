@@ -4,6 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { architectureEvidenceContract, classificationContractSha256 } from './original-building-architecture.mjs';
 
 const [builder, approvalsPath, output, ...paths] = process.argv.slice(2);
 assert.ok(builder && approvalsPath && output && paths.length && new Set(paths).size === paths.length,
@@ -27,14 +28,15 @@ for (const { canonicalId, sourceVersion } of approvals.admissions) {
 }
 
 const rows = new Map(), families = new Map(), routes = new Map();
-const extractorSha256 = evidence[0].report.extractorSha256;
-assert.match(extractorSha256, /^[a-f0-9]{64}$/);
+const extractorSha256s = [...new Set(evidence.map(({ report }) => report.extractorSha256))].sort();
+assert.ok(extractorSha256s.every(value => /^[a-f0-9]{64}$/.test(value)));
 evidence.sort((a, b) => a.report.nextOffset - b.report.nextOffset);
 const cpuMilliseconds = evidence.reduce((total, { report }) => total + report.cpuMilliseconds, 0);
 for (const { report } of evidence) {
   const { nextOffset, inspected } = report;
   assert.ok(report.schema === 'mythwrought.original-building-architecture.v1' && report.builderHead === builderHead &&
-    report.builderTree === builderTree && report.extractorSha256 === extractorSha256 && report.originalVersions === original.length);
+    report.builderTree === builderTree && architectureEvidenceContract(report) === classificationContractSha256 &&
+    report.originalVersions === original.length);
   assert.ok(Number.isSafeInteger(nextOffset) && Number.isSafeInteger(inspected) && nextOffset >= inspected &&
     nextOffset <= original.length && inspected === report.rows.length && inspected > 0);
   for (const [index, row] of report.rows.entries()) {
@@ -63,13 +65,15 @@ for (const { report } of evidence) {
 
 const inspected = [...rows.keys()].sort((a, b) => a - b).map(slot => rows.get(slot));
 const result = {
-  schema: 'mythwrought.original-building-architecture-index.v1', builderHead, builderTree, extractorSha256, approvalsSha256,
+  schema: 'mythwrought.original-building-architecture-index.v1', builderHead, builderTree, classificationContractSha256,
+  extractorSha256s, approvalsSha256,
   originalVersions: original.length, admittedVersions: admitted.size, inspected: inspected.length,
   authoredCellRecords: inspected.reduce((total, row) => total + (row.authoredCellRecords ?? 0), 0), cpuMilliseconds,
   geometryReads: evidence.reduce((total, { report }) => total + report.geometryReads, 0),
   classifications: families.size, coveredCategories: new Set(inspected.map(row => row.category)).size,
   sourceExceptions: inspected.filter(row => row.state === 'exception').map(({ canonicalId, sourceVersion, reason }) => ({ canonicalId, sourceVersion, reason })),
-  reports: evidence.map(({ file, sha256, report }) => ({ file, sha256, nextOffset: report.nextOffset, inspected: report.inspected })),
+  reports: evidence.map(({ file, sha256, report }) => ({ file, sha256, extractorSha256: report.extractorSha256,
+    nextOffset: report.nextOffset, inspected: report.inspected })),
   familyQueue: [...families].sort(([a, first], [b, second]) => second.pending - first.pending || a.localeCompare(b, 'en')),
   routes: Object.fromEntries([...routes].sort(([a], [b]) => a.localeCompare(b, 'en'))), rows: inspected,
 };

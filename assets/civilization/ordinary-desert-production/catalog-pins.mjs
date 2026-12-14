@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1067402,
-  "expectedIndexSha256": "bce88fc3d93d0c826220d8df3356c2ff021097868ee20df1a2fd8babbde58fa0",
-  "expectedApprovalBytes": 1142532,
-  "expectedApprovalSha256": "eb8d12b2d407c8e4c306d975ec78c797ed98cb44ea786af5aa4d4c8b59d11dd2",
+  "expectedIndexBytes": 1082371,
+  "expectedIndexSha256": "c960a523e3276a10abea58695601f001b1be171b18504f67d9944ccff4b4268c",
+  "expectedApprovalBytes": 1210289,
+  "expectedApprovalSha256": "78d9781f688c10411206123d42a1235b6c554d40e6316b15db6d808387cac53b",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -152,6 +152,22 @@ export const pins = {
     "d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3": "ordinary-desert-production/housing",
     "72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40": "ordinary-desert-production/housing",
     "618ee549ac8452b09c496f9fb94d21b4f4791947be2045a367c57913175d7873": "ordinary-desert-production/housing",
-    "29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542": "ordinary-desert-production/housing"
+    "29b522fed7503c16f9c05ee64a3aec13c7372cdfaee849d475f8353965583542": "ordinary-desert-production/housing",
+    "22bdbfbc2fda1ab3dfe0ed42b2fc4235bf905f229c3569d2b577dcfabf5d48dd": "ordinary-desert-production/housing",
+    "97bafe3d3fdb742940e197039d82b7cbf6887a6731cbc84fd02ef7b06ec4b8b3": "ordinary-desert-production/housing",
+    "bb031e02706b844e74f62cd8204e7407d338186beede807c51f5ebac30df00cb": "ordinary-desert-production/housing",
+    "801d604bd8e63f8a0130d4cce17588cf38c12ed03ae89e872950d17f3ab57023": "ordinary-desert-production/housing",
+    "14a0ac09a1fe3af9956214d154fd7591cb61b837bc672ccfeacbde0d6b7d6c76": "ordinary-desert-production/housing",
+    "a30f95f4dd4024c7be1131b193cd43539c131cd51921946d9c00420f238f3fbd": "ordinary-desert-production/housing",
+    "ee2e112ff5a61befdaa3c78765f7363799ac164433e47642ff16d3ffb0b366c2": "ordinary-desert-production/housing",
+    "46a0f9d60a1428bf9aa3445c88b4b7969514cd8e08cad1c1bf886a434eb277d5": "ordinary-desert-production/housing",
+    "2ab7c758de605cba68745cef32122e3b5993c7ea7afed1d4ab01af5f38b2f3c4": "ordinary-desert-production/housing",
+    "1cdc244ace1ebbafabca0bf0b2ca02a45c7378c8c6b1903f9e7aef267b6238c4": "ordinary-desert-production/housing",
+    "0e3e181061dc37f91c47e0a56305c84b262e5b5a545d76b4921c0fcd56fd9b2e": "ordinary-desert-production/housing",
+    "81f5a13f371f16f7c0dd668cd320f924c0bfe0e23882849672b7a1060d9d3fa2": "ordinary-desert-production/housing",
+    "3934f2005f35c6c29bf2ee28218bd5f0c2340895619136284ce88298ebac851f": "ordinary-desert-production/housing",
+    "f4b5be104aeb521f681b3ca881580c90073d86ae0de3ccde9637110818114a3f": "ordinary-desert-production/housing",
+    "ea17cac971bff873cfd645deb1fe096b80b3815f87f0ec6f3f9bae5050555014": "ordinary-desert-production/housing",
+    "c3d673d5885a2baccd0c722ac652bf307a22dacab31a321e1adf0fe1b3a3ea6e": "ordinary-desert-production/housing"
   }
 };
