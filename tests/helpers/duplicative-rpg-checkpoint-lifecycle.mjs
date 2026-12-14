@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 
 export async function readCheckpointLifecycle(page, seed) {
   const observation = page.evaluate(async seed => {
-    const [{ openCheckpointStore }, { persistWorldGameMode }, { openSelectedDuplicativeSlot, selectDuplicativeSeed }] =
+    const [{ openCheckpointStore }, { persistWorldGameMode }, { openSelectedDuplicativeSlot, selectDuplicativeSeed }, { prefixedStorage }] =
       await Promise.all([import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/game-mode.mjs'),
-        import('/src/duplicative-rpg/stock-world-slots.mjs')]);
+        import('/src/duplicative-rpg/stock-world-slots.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
     const checkpointName = 'mythwrought-duplicative-rpg-checkpoints-v1';
     const fixtureName = 'mythwrought-qualification-temporal-blocked';
     const marker = 'original marker bytes';
@@ -38,8 +38,7 @@ export async function readCheckpointLifecycle(page, seed) {
 
     // Select an absent Duplicative save through the real slot owner without
     // changing the live RPG world's selection, mode sidecar or local storage.
-    const values = new Map();
-    const rawStorage = { getItem: key => values.get(key) ?? null, setItem: (key, data) => values.set(key, data) };
+    const rawStorage = prefixedStorage(sessionStorage, 'mythwrought-qualification-temporal-absent:');
     persistWorldGameMode(rawStorage, seed, 'duplicative-rpg');
     selectDuplicativeSeed(rawStorage, seed);
     const coldEvents = [];
