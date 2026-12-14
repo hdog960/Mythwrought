@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "30eafbc4be67b85aee26fa18bf7a2fff2be47a14",
+  "head": "435ba20b55399f2dab3dc5be5e1691a7b2543054",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,30 +48,29 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Recover original forge assemblies and verify natural Sunford placement",
+  "phase": "Verify both original Desert forges on independent City terrain",
   "session": "business-20261213-alpha-88692bd7-01",
   "operator": "business",
-  "done": "Receiving seq1212 eb0e7b7d8885ef3bc87f2b720cd638b73bd113e6; exact v1114 code 30eafbc4be67b85aee26fa18bf7a2fff2be47a14. Restored the frozen Builder open hearth for both exact Desert blacksmith versions with matching physical and mesh evidence. Reused the real Manual 1/4 renderer to find four legal alignments for each before the original anvil attachment refused. Sunford completed 462 stock Survival stops and reproduced its exact 14 plots, 13 roads, 22 resident assignments, and four service workers. Strict totals are 122/3030 buildings, 7/50 villages, 1/50 towns, 0/50 cities, 5/15 combinations, and 4/10 seeds.",
-  "blocker": "The two original anvils are one half-block above the authored lower stone support. The existing Pack 5 attachment properly refuses both. Independent Forest bearing still yielded only three of eight required plots and no accepted settlement. The original Duplicative RPG 10000-life integrated runtime still runs behind its canonical clock. The discarded grouped-timestamp prototype was slower and used more uncollected heap on dispersed histories. Target physical iPhone evidence remains open.",
-  "remaining": "Continue Sunford's live trade, grain, lumber, paid lodging and offline recovery. Ambergrove remains in natural exploration. Both original blacksmiths, remaining City Civic Hall and industry uses, the independent City catalog cohort and the first full Enchanted Forest Village remain open. Finish scoped Duplicative RPG owner integration and target iPhone release qualification.",
-  "next": "Run the installed open flue render and cold recovery, then verify a source-compatible paired stone slab under each original anvil and rerun both independent physical placements. Complete the in-flight original Sunford services and exact cold ledgers. Finish the independent compact Civic and Armorer batch alongside the stock sessions.",
+  "done": "Receiving seq1213 4c7c25d148e03b05eea1eb1b43035759fb83fdd6; exact v1116 code 435ba20b55399f2dab3dc5be5e1691a7b2543054. Both original blacksmiths now pass cold native placement, grounded public access, and every original work and stock room route on two independent City seeds. The hearth and anvil recovered offline with their exact physical construction in installed v1116. Sunford passed its original Redwash purchase and sale. Strict totals remain 122/3030 buildings, 7/50 villages, 1/50 towns, 0/50 cities, 5/15 combinations, and 4/10 seeds.",
+  "blocker": "The inspected Civic Hall roof sections still exceed the original limit. Exact complete-attribute vertex sharing found no additional matches. The compact Armorer with 2126 Manual 1/4 cells exceeds the inherited 2048 bound. The remaining Town services, Forest combinations, long-history Duplicative RPG realtime and target physical iPhone remain unqualified.",
+  "remaining": "Qualify a shared staffed forge service in the exact original workshop before production catalog admission. Continue City civic, remaining roles and additional exact versions. Finish Sunford's agriculture, lumber, lodging and cold recovery and Ambergrove's natural Village journey. Continue Forest cohort and integrated Duplicative RPG owner coverage.",
+  "next": "Replay the exact naturally fitted blacksmith stage in the installed game and run the original staff paths through the existing workday owner. Establish the authentic forge service contract before counsel on catalog use. Continue Sunford and Ambergrove installed progress and scope another civic alternative without weakening the roof, terrain or population rules.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Exact v1114 f65cb8b03dfc4e4ed5725840d393e3fab3c5b48cbdd7e349239a0b93d60023d8 verified all 1402 packaged assets. Seven targeted suites and the strict eight-settlement audit passed. Exact stock v1112 Freeplay verified mode selection, confirmation, history preservation, and offline cold boot. The v1114 installed forge retry is in progress.",
-    "Both frozen forge sources reproduced their receiving collision, selection and rendered vertices in 0.923 seconds with two authentic Builder reads. The City batch used three authenticated transfers and zero archive reads in 125.786 seconds. The existing Manual 1/4 section limit refused 964 medium and 343 large poses. All eight eligible mounted candidates hit the distinct anvil attachment. The Armorer's signed historical identity resolved without changing its original payload.",
-    "The new Forest native site reached 3/8 plots in 52.054 seconds with 11 geometry reads. The grouped replay prototype processed all 670000 events but increased median dispersed replay from 0.904 to 1.463 seconds and heap before collection from 57.5 to 114.0 MB; the existing algorithm remains canonical."
+    "Exact v1116 manifest 3f8a30e9e66ea30e6fce64c8bac44f92e22b4648cea30a51ebbe145c8751b92c verified all 1402 cached assets. Twenty targeted files passed. Installed v1114 recovered 9612 Pack1/4 vertices for nine open-flue parts. Installed v1116 recovered both construction sidecars and 10188 vertices. The original detached-course and lower-slab support refusals remained in force.",
+    "Both natural City batches used two authenticated geometry transfers each, zero Builder geometry reads, and took 99.578 and 87.478 seconds. All four original stages passed the original entrance and both embedded routes. The test walked the physical half-height deck without changing floor collision or waypoint tolerance.",
+    "Two Civic Halls matched 512 tested chunk alignments. Their smallest peak counts stayed 13524 and 23324 against 12000. An independent four-version civic and Armorer batch recorded the other terrain, roof and construction refusals in 160.217 seconds."
   ],
   "files": [
     "docs/civilization/PRODUCTION_CRITICAL_PATH.md",
-    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
-    "src/civilization/original-blacksmith-hearth.mjs",
-    "tools/civilization/audit-original-city-service-terrain.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-desert-industry-v1114-render-aligned-native.json",
-    "docs/developer-checkpoints/evidence/2026-12-14/ordinary-sunford-v1108-stock-walk.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-blacksmith-v1116-first-city-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-blacksmith-v1116-second-city-native.json",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-blacksmith-v1116-paired-stone-installed.json",
+    "src/civilization/village-connection.mjs",
     "nonblock-stage-assets.json"
   ],
   "recovery": [
-    "Exact v1114 local package /workspace/scratch/mythwrought-v1114-original-forge-assembly-exact-stage served at 4400. Forge check /workspace/scratch/mythwrought-v1114-stock-forge-webgl.mjs. Sunford exact v1108 keeps /workspace/scratch/mythwrought-v1108-second-town-stock-profile and /workspace/scratch/mythwrought-v1108-second-town-stock-services-and-cold.json. Ambergrove exact v1104 keeps /workspace/scratch/mythwrought-v1104-earthen-village-stock-profile and /workspace/scratch/mythwrought-v1104-east-desert-village-stock-journey.json.",
-    "The canonical strict index preserves the eight completed ordinary settlements. Production merge, public deployment and physical iPhone acceptance remain under the existing creator process."
+    "Exact v1116 /workspace/scratch/mythwrought-v1116-load-bearing-forge-exact-stage at 4402. Both native evidence files preserve their same-named per-version .stage.json companions under /workspace/scratch. The stock smoke test is /workspace/scratch/mythwrought-v1116-stock-forge-webgl.mjs. Sunford services stay in /workspace/scratch/mythwrought-v1108-second-town-stock-services-and-cold.json and its original stock profile. Ambergrove stays in /workspace/scratch/mythwrought-v1104-east-desert-village-stock-journey.json and its original stock profile.",
+    "The staged native forge evidence applies to original building compatibility. The strict ordinary settlement index and original creator production approval process retain their existing gates."
   ]
 }
