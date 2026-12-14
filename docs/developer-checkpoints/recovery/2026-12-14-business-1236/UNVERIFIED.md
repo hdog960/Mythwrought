@@ -1,6 +1,6 @@
 # Business recovery snapshot
 
-Qualified base `b74f427b30d1395c69548e402e98be6ce9be85ad`, sequence 1236. Exact v1190 game commit `d9182d163a69314233393bfe40a0ce3b0934c102`. This snapshot has no writer, settlement admission or release authority. Fetch this ref only as recovery evidence. Acquire the canonical writer lease before applying any reviewed changes.
+Qualified base `0a71d7b0829ca0f450c7a51d4e35a0bf1e100297`, sequence 1237. Exact v1190 game commit `d9182d163a69314233393bfe40a0ce3b0934c102`. This snapshot has no writer, settlement admission or release authority. Fetch this ref only as recovery evidence. Acquire the canonical writer lease before applying any reviewed changes.
 
 The changed City tooling derives public routes from the actual paved stage, reuses confirmed street links, and drives the stock controls for commerce, original civic and educational Journal actions, the original temple, the bathhouse, map discovery and cold recovery. Syntax checks passed. Native City visitation reached the road, market, bookshop and bathhouse. Its authored blacksmith has a half-height sill. The route tool now reuses the exact canonical entrance witness, including the half-height threshold. The replay reached all original City service approaches, the forge, council and library rooms, and temple using current native movement in both directions. `mythwrought-v1190-sunford-city-services-canonical-entrance-native.json` pins the native routes and the exact City stage. The installed full City journey remains open. The earlier arrival `[10179,9,-1103]` occupied an original residence. The authenticated clear replacement is `[10195,6,-1105]` within normal stock activation range. No whole City acceptance exists yet.
 
@@ -39,3 +39,23 @@ node tools/civilization/merge-original-building-architecture.mjs "$BUILDER_CHECK
 An earlier compatible overland proof for the same exact world and region can optionally be passed as the fourth positional argument to `audit-ordinary-surface-route`. The tool validates both directions on the current original terrain. If the target changed, it can retain an authenticated prefix and find the necessary suffix. Preserve any completed newer route, Snow installed report, or Town report on a later checkpoint or recovery reference.
 
 The focused City road and settlement composition tests passed after making the existing canonical entrance route reusable. The Installed Snow roof batch is checkpointed at the last saved report. `CIV_ORDINARY_ROUTE_JOURNAL` optionally resumes rejected terrain edges for an exact matching world, terrain, tool and runtime. Its results grant no installed credit.
+
+## Additional completed evidence and pending boundaries
+
+All six original Snow roof sections now pass installed rendering, unchanged cells and exact offline save recovery. The five-version next production packet reproduced byte for byte with decision SHA-256 `94ca8bce12bb53f45fd67873967a7c3eb4c242a6e31bd290e17ac206d0a025af`. Exact v1192 entered stock offline catalog verification with 1,461 assets and cache-manifest SHA-256 `5e4f57095435ad8c47bb4d3fc63487c35e01b98af0d0f667962af2a369b59c10`. Keep the production count at 168 until the separate stock check passes and the canonical decision is published.
+
+The canonical Forest cohort command `node tools/civilization/audit-ordinary-village-cohort.mjs REPORT enchanted-forest 4 58 --production --count=6` reached four natural six-plot sites and all refused. The attached report identifies the surface and clearance failures. A separate native near-spawn Desert City survey uses `node tools/civilization/audit-ordinary-village-cohort.mjs REPORT desert 1 0 --production --class=city --seed=-1763390187 --region=0,-1 --count=20`. Its ordinary v120 center is `[390,10,-305]`. This is a test seed under the standard world flow and does not change world generation.
+
+To reproduce the five-version Snow packet from the pinned Builder and the prior canonical v1190 catalog, use the two native housing reports and the three installed roof reports as follows.
+
+```bash
+node tools/civilization/pack-residential-family-production.mjs "$BUILDER_CHECKOUT" \
+  assets/civilization/ordinary-desert-production "$work/snow-packet" \
+  "$record/mythwrought-v1184-pending-snow-original-housing-native.json" \
+  "$record/mythwrought-v1190-final-uninspected-snow-housing-native.json" \
+  --indexed-roof-evidence=docs/developer-checkpoints/evidence/2026-12-13/ordinary-snow-medium-indexed-pack3-installed.json \
+  --indexed-roof-evidence=docs/developer-checkpoints/evidence/2026-12-14/original-mountain-v1178-indexed-roof-cohort-installed.json \
+  --indexed-roof-evidence="$record/mythwrought-v1190-snow-required-roof-installed.json"
+```
+
+Copy the verified catalog, approved version records, receiving declarations and five housing payloads into their existing production paths, generate the new cache manifest, and run the stock RPG catalog test. The v1192 test sets `CIV_ORDINARY_CATALOG_DECISION` to the packet decision and uses the stock New World test shown earlier. Optional overland checkpoint compaction remains a native experiment. It verifies candidate direct legs in both directions and publishes a compact stop list only if the whole compact path passes both directions. The installed runner will use it only if it reduces the stop count.
