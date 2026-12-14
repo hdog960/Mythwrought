@@ -20,7 +20,24 @@ const siltarch = Object.freeze({
   ]),
 });
 
-const innPolicies = new Map([[siltarch.canonicalId, siltarch], ...originalRegionalInns.map(inn =>
+const brassfan = Object.freeze({
+  ...ordinaryLodgingTerms,
+  canonicalId: 'r1:inn:desert:small:004',
+  sourceVersion: '862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d',
+  turns: 3,
+  label: 'Brassfan Caravan Court Inn',
+  extents: Object.freeze({ x: 36, z: 32 }),
+  rooms: Object.freeze([
+    Object.freeze({ id: 'west-guest', label: 'West guest room', bed: Object.freeze([10, 1, 26]),
+      stance: Object.freeze([9.5, 1, 26.5]), variant: 'wanderer-quilt', rotation: 0 }),
+    Object.freeze({ id: 'middle-guest', label: 'Middle guest room', bed: Object.freeze([19, 1, 26]),
+      stance: Object.freeze([18.5, 1, 26.5]), variant: 'wanderer-quilt', rotation: 0 }),
+    Object.freeze({ id: 'east-guest', label: 'East guest room', bed: Object.freeze([27, 1, 26]),
+      stance: Object.freeze([26.5, 1, 26.5]), variant: 'wanderer-quilt', rotation: 0 }),
+  ]),
+});
+
+const innPolicies = new Map([[siltarch.canonicalId, siltarch], [brassfan.canonicalId, brassfan], ...originalRegionalInns.map(inn =>
   [inn.canonicalId, Object.freeze({ ...ordinaryLodgingTerms, ...inn })])]);
 
 export function readLodgingPolicy({ canonicalId, sourceVersion, turns } = {}) {

@@ -9,6 +9,7 @@ import { lodgingCheckInSource, lodgingRestSource, planSharedLodging, readLodging
 import { villageCohortPlacementOutcome, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageScope }
   from '../src/civilization/placement-stage.mjs';
 import { combinedVillagePlacementScope } from '../src/civilization/service-placement.mjs';
+import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 
 const archive = new URL('../docs/developer-checkpoints/evidence/2026-12-13/ordinary-desert-six-building-inn-stages.json.gz', import.meta.url);
 const { placement, paving } = JSON.parse(gunzipSync(readFileSync(archive)));
@@ -55,4 +56,32 @@ test('lodging refuses missing paving, competing trades, short funds and changed 
   for (const patch of [{ room: 'unverified-room' }, { sourceVersion: 'a'.repeat(64) }]) {
     assert.equal(planSharedLodging({ ...frame, request: { ...checkIn, evidence: JSON.stringify({ ...binding, ...patch }) } }), null);
   }
+});
+
+test('the original west-facing Brassfan rooms use the shared purse and their mounted positions', () => {
+  const directory = new URL('../assets/civilization/seed30231-v55-brassfan/', import.meta.url);
+  const placed = gunzipSync(readFileSync(new URL('placement.json.gz', directory))).toString('utf8');
+  const paved = gunzipSync(readFileSync(new URL('paving.json.gz', directory))).toString('utf8');
+  const identity = villagePlacementStageScope(placed);
+  const scope = combinedVillagePlacementScope(identity);
+  const reference = villagePlacementReceiptReference(identity, digest(placed));
+  const road = villagePlacementReceiptReference(identity, digest(paved), 'road');
+  const receipts = [receipt(reference, villageCohortPlacementOutcome(reference, placed), 1), receipt(road, road, 2)];
+  const binding = { placementReference: reference, canonicalId: 'r1:inn:desert:small:004',
+    sourceVersion: '862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d', room: 'west-guest' };
+  const { policy, plot } = readLodgingBinding(receipts, identity.site, scope, binding);
+  const move = tradePlacementTransform(policy, plot);
+  const roomEvidence = JSON.parse(readFileSync(new URL(
+    '../docs/developer-checkpoints/evidence/2026-12-12/v855-brassfan-room-stances.json', import.meta.url)))
+    .find(row => row.seed === identity.seed).rooms;
+  assert.deepEqual(policy.rooms.map(room => ({ id: room.id, bed: move(room.bed), stance: move(room.stance, 0),
+    variant: room.variant, rotation: (room.rotation + plot.turns) % 4 })),
+  roomEvidence.map(room => ({ id: room.room, bed: room.anchor,
+    stance: room.standing.map((coordinate, axis) => coordinate + (axis === 1 ? 0 : .5)),
+    variant: room.variant, rotation: room.rotation })));
+  const request = { ...checkIn, evidence: JSON.stringify(binding), expectedRevision: 7, attemptId: 'lodging:book:8' };
+  const plan = planSharedLodging({ scope, receipts, settlement: identity.site, account: { ...account, wallet: 880 },
+    currencyRef: 'adventure:coin', request });
+  assert.equal(plan.account.wallet, 760);
+  assert.deepEqual(plan.lodging, { funds: 120, stay: { binding, revision: 8 } });
 });

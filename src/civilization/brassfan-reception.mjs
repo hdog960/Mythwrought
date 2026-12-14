@@ -47,7 +47,7 @@ export function readBrassfanReceptionPlan(review, receipts) {
   const { playerAt, at } = housePositions({ original: { footprint: { width: 36 } } },
     { ...plot, entrances: [{ facing: 'west' }] });
   return {
-    scope, reference, digest: placementSha256, id: 'citizen:brassfan:' + scope.seed + ':innkeeper',
+    scope, plot, reference, digest: placementSha256, id: 'citizen:brassfan:' + scope.seed + ':innkeeper',
     route: course.map(playerAt), table: at([17, 1, 6]), publicStance: at([16, 1, 6]),
     doors: [{ at: at([10, 1, 15]), rotation: 0 }, { at: at([15, 1, 10]), rotation: 3 }],
   };
@@ -100,5 +100,5 @@ export async function openBrassfanReception({ indexedDB, storage, getWorld, read
     return observeGroundedService({ getWorld, readPlayer, isCurrent: current, point: publicStance,
       floor: BLOCK.STONE, source: { id: 'brassfan-reception-' + scope.seed, label: title } })?.read() ?? null;
   }
-  return { citizens: [citizen], observe };
+  return { citizens: [citizen], observe, plot: plan.plot };
 }

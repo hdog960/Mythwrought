@@ -15,6 +15,7 @@ import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
 import { openPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
 import { openSunshaleAttendant, readSunshaleCourt } from './sunshale-citizen.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
+import { openVillageLodging } from './village-lodging.mjs';
 
 const westernDesertTownSite = 'civ:surface-v1:-1247:-4:4';
 const easternDesertTownSite = 'civ:surface-v1:-1247:2:3';
@@ -50,6 +51,8 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
   const trade = routeStockSettlementVenues(venues);
   return { ...existing, citizens: [...existing.citizens, ...reception.citizens],
     observe: () => existing.observe?.() ?? reception.observe(),
+    readLodgingOffer: () => existing.readLodgingOffer?.() ?? reception.readLodgingOffer?.(),
+    readGuestRest: () => existing.readGuestRest?.() ?? reception.readGuestRest?.(),
     get commerce() { return trade.commerce ?? existing.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     isTradeAvailable: trade.isTradeAvailable, openCommerce: trade.openCommerce,
   };
@@ -74,8 +77,14 @@ async function openReviewedBrassfanReception(ports, catalog) {
   const { openDesertLumberyard } = await import('./original-desert-lumberyard.mjs');
   const yard = await openDesertLumberyard(currentPorts, { scope, placement: result.receipt, placementSha256, extension });
   if (!yard) return reception;
+  const plot = reception.plot;
+  const lodging = await openVillageLodging(currentPorts, authority.receipts, [plot], {
+    canonicalId: plot.canonicalId, sourceVersion: plot.sourceVersion, observe: reception.observe,
+  }).catch(() => null);
+  if (!authority.current()) return null;
   const trade = routeStockSettlementVenues([yard.commerce]);
   return { citizens: [...reception.citizens, yard.citizen], observe: () => reception.observe() ?? yard.observe(),
+    readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest,
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     isTradeAvailable: trade.isTradeAvailable, openCommerce: trade.openCommerce };
 }

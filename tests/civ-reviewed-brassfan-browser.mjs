@@ -73,6 +73,8 @@ const receptionPath = process.env.BRASSFAN_RECEPTION_PLAN;
 const reception = receptionPath ? JSON.parse(await readFile(receptionPath,'utf8')).evidence
   .find(row => row.scope.seed===seed) : null;
 if(receptionPath)assert.ok(reception,'Native Brassfan reception witness is required for this seed');
+const paidLodging = process.env.BRASSFAN_LODGING === '1';
+if (paidLodging) assert.ok(compound && reception && yardWorkday, 'Paid lodging requires the authenticated reception and yard purse');
 assert.equal(source.pavingSha256, pavedStageSha256);
 const expectedPlacement = villagePlacementReceiptReference(scope, placementSha256);
 const expectedPaving = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
@@ -301,6 +303,68 @@ async function qualifyYardWorkday() {
   return { reached, neighborRefused: true, worker, delivery, merchantAccount, inventory, exactLedger: raw };
 }
 
+async function qualifyLodging(verifySave) {
+  const cold = async raw => {
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+    await active();
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+    await verifySave();
+    assert.equal(await readYardLedger(), raw);
+  };
+  report.stage = 'rent an original Brassfan room from the shared lumberyard purse';
+  const before = JSON.parse(await readYardLedger());
+  assert.equal(JSON.parse(before.state).merchantAccount.wallet, 880);
+  await enterReception();
+  await page.getByRole('button', { name: 'Rent a room', exact: true }).tap({ timeout: 240000 });
+  const dialog = page.getByRole('dialog', { name: 'Brassfan Caravan Court Inn', exact: true });
+  const choice = dialog.getByLabel('Guest room');
+  assert.deepEqual(await choice.locator('option').allTextContents(),
+    ['West guest room', 'Middle guest room', 'East guest room']);
+  await choice.selectOption('west-guest');
+  await dialog.getByRole('button', { name: 'Rent room for 120 coins', exact: true }).tap();
+  const status = label => wait(text => document.querySelector('#status').textContent === text, label);
+  await status('Room rented. Rest at your guest bed.');
+  const saved = await readYardLedger();
+  const paid = JSON.parse(saved);
+  const checkIn = paid.receipts.at(-1);
+  assert.deepEqual(paid.receipts, [...before.receipts, checkIn]);
+  assert.equal(checkIn.request.source, 'civ:lodging:check-in');
+  const [inn] = stage.plots;
+  assert.deepEqual(JSON.parse(checkIn.outcome), {
+    kind: 'lodging-check-in', canonicalId: inn.canonicalId, room: 'west-guest',
+    currencyRef: 'adventure:coin', units: 120, stayRevision: checkIn.revision,
+  });
+  const binding = { placementReference: expectedPlacement, canonicalId: inn.canonicalId,
+    sourceVersion: inn.sourceVersion, room: 'west-guest' };
+  const paidState = JSON.parse(paid.state);
+  assert.equal(paidState.merchantAccount.wallet, 760);
+  assert.deepEqual(paidState.lodging, { funds: 120, stay: { binding, revision: checkIn.revision } });
+  report.lodging = { checkIn, walletBefore: 880, walletAfter: 760 };
+  report.stage = 'verify the cold paid entitlement at its original guest bed';
+  await cold(saved);
+  const rest = page.getByRole('button', { name: 'Rest in rented room', exact: true });
+  const west = rooms.find(room => room.room === 'west-guest');
+  await observeRoom(rooms.find(room => room.room === 'middle-guest'));
+  assert.equal(await rest.isVisible(), false);
+  await observeRoom(west);
+  await rest.tap();
+  await status('You rest in the west guest room.');
+  const final = await readYardLedger();
+  const spent = JSON.parse(final);
+  const restReceipt = spent.receipts.at(-1);
+  assert.deepEqual(spent.receipts, [...paid.receipts, restReceipt]);
+  assert.equal(restReceipt.request.source, 'civ:lodging:rest');
+  assert.deepEqual(JSON.parse(restReceipt.outcome), { kind: 'lodging-rest', canonicalId: inn.canonicalId,
+    room: 'west-guest', stayRevision: checkIn.revision });
+  const settled = JSON.parse(spent.state);
+  assert.deepEqual(settled.lodging, { funds: 120, stay: null });
+  assert.equal(settled.merchantAccount.wallet, 760);
+  await cold(final);
+  await observeRoom(west);
+  assert.equal(await rest.isVisible(), false);
+  Object.assign(report.lodging, { restReceipt, wrongRoomRefused: true, repeatRefused: true, exactOfflineLedger: true });
+}
+
 async function qualifyCompound(setup, receipts) {
   report.stage = 'apply the verified extension to the isolated Brassfan-only predecessor';
   await page.close();
@@ -381,6 +445,7 @@ async function qualifyCompound(setup, receipts) {
     const { exactLedger, ...service } = yard;
     report.yard = { ...service, ledgerSha256: createHash('sha256').update(exactLedger).digest('hex'), exactColdCommerce: true };
   }
+  if (paidLodging) await qualifyLodging(verifySave);
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   return { ...expected, walkedNativePositions: route.length, visited, captures: [approach, courtyard],
     placementAndPavingExact: true, extensionReceipt: result.receipt, coldSaveExact: true, productionAdmitted: false };
@@ -438,7 +503,7 @@ try {
 
   report.stage = 'verify every original guest bed from grounded Survival';
   for (const room of rooms) report.rooms.push({ id: room.room, ...await observeRoom(room) });
-  const workday = reception ? await observeReception() : null;
+  const workday = reception && !paidLodging ? await observeReception() : null;
 
   if (setup) report.compound = await qualifyCompound(setup, receipts);
   else {
@@ -449,7 +514,7 @@ try {
     assert.deepEqual(await readTerrain(), finalStage.staged);
   }
   if (snow) assert.deepEqual(await readReceipts(snow.review.scope), snowReceipts);
-  if(reception){
+  if(workday){
     assert.equal(await readWorkday(),workday);
     await enterReception();
     const restored=await (await wait(()=>{
