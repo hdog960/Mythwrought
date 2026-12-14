@@ -1,6 +1,7 @@
 const ownerSizes = Object.freeze({ base: 3, profile: 2, pack2: 3, manual14: 2, pack5: 3, pack3: 2 });
 const ownersWithoutPack3 = Object.keys(ownerSizes).filter(owner => owner !== 'pack3');
 const allOwners = Object.keys(ownerSizes);
+const constructionOwners = ['pack2', 'manual14', 'pack5', 'pack3'];
 
 function validSnapshot(snapshot, owners) {
   return snapshot && typeof snapshot === 'object' &&
@@ -11,6 +12,15 @@ function validSnapshot(snapshot, owners) {
 }
 
 const sameBytes = (a, b) => a.every((bytes, index) => bytes === b[index]);
+
+function matchesInterruptedWrite(before, staged, observed) {
+  // The native writers commit from the last slot to the first, leaving the
+  // primary until after the previous-good copy and, where present, journal.
+  for (let pending = 1; pending < observed.length; pending++) {
+    if (observed.every((bytes, index) => bytes === (index < pending ? before : staged)[index])) return true;
+  }
+  return false;
+}
 
 // Classify only known byte layouts from an exact before and fully verified
 // staged snapshot. Callers retain the canonical save owners for any recovery.
@@ -32,6 +42,10 @@ export function classifyVillagePlacementRecovery(before, staged, observed) {
     // The base writer saves previous-good bytes, the journal, then the primary.
     if (observed.base[1] === staged.base[1]) ownerStates.base = 'staged-journal';
     else if (observed.base[1] === before.base[1]) ownerStates.base = 'staged-backup';
+  }
+  for (const owner of constructionOwners) {
+    if (ownerStates[owner] === 'unknown' && matchesInterruptedWrite(before[owner], staged[owner], observed[owner]))
+      ownerStates[owner] = 'staged-prefix';
   }
 
   let state;

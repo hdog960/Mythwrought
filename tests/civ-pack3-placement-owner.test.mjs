@@ -5,7 +5,7 @@ import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
-import { readVillagePlacementSave, villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
+import { readVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -95,6 +95,56 @@ test('multiple hearth roofs in one draft retain the previous committed roof imag
   const entries = JSON.parse(storage.getItem(layers.pack3.key)).entries;
   assert.deepEqual(entries.map(row => row.at[0]), [-1889, -1888, -1887]);
   assert.ok(entries.every(row => row.asset === asset && row.orientation === 0));
+});
+
+test('reviewed extension resumes an interrupted previous-good write without accepting a reversed or foreign slot', async () => {
+  const fixture = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json', import.meta.url);
+  const { site, plan } = JSON.parse(await readFile(fixture, 'utf8'));
+  const [, , seed] = site.id.split(':').map(Number);
+  const generator = 'mythwrought-world-ascension-v45';
+  const scope = { site: site.id, seed, generator };
+  const keyOptions = { includePack3: true };
+  const source = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged: draft, layers } = await openVillageDraft(source, undefined, keyOptions);
+  const [roofKey, backupKey] = villagePlacementSaveKeys(seed, keyOptions).pack3;
+  const original = { at: [-1889, 22, 364], asset: 'pack3:023', orientation: 0 };
+  const adjacent = { ...original, at: [-1888, 22, 364] };
+  assert.ok(layers.pack3.placeMany([original]).ok);
+  const before = readVillagePlacementSave(storage, seed, keyOptions);
+  assert.ok(layers.pack3.placeMany([adjacent]).ok);
+  const { x, fromY, z } = plan.foundation[0];
+  assert.ok(draft.set(x, fromY, z, BLOCK.STONE));
+  assert.ok(saveM2World(storage, draft).ok);
+  const staged = readVillagePlacementSave(storage, seed, keyOptions);
+  const record = encodeVillagePlacementStage({ ...scope, plans: [plan], extension: 'roof-fixture', before, staged });
+  const { stage } = openVillagePlacementStage(record, scope);
+  const target = storageForVillageImage(seed, before);
+
+  const verifyWriteAuthority = identity => identity.seed === seed && identity.site === scope.site && identity.generator === generator;
+  await withVillagePlacementOwner({ storage: target, isolated: false, scope, verifyWriteAuthority }, async owner => {
+    assert.equal((await owner.prepare(record)).state, 'prior');
+    const resume = () => owner.apply(port => {
+      assert.ok(writeReviewedVillageSave(port, stage));
+    }, { resumeReviewed: true });
+    target.setItem(roofKey, staged.pack3[0]);
+    assert.equal((await resume()).state, 'unknown-bytes');
+    assert.equal(target.getItem(backupKey), before.pack3[1]);
+    target.setItem(roofKey, before.pack3[0]);
+    target.setItem(backupKey, 'foreign-previous-good-bytes');
+    assert.equal((await resume()).state, 'unknown-bytes');
+    assert.equal(target.getItem(backupKey), 'foreign-previous-good-bytes');
+    target.removeItem(backupKey);
+
+    await assert.rejects(owner.apply(port => {
+      port.setItem(backupKey, staged.pack3[1]);
+      throw Error('Interrupted before primary');
+    }), /Interrupted before primary/);
+    assert.equal(owner.read().state, 'partial');
+    assert.equal((await resume()).state, 'staged');
+  });
+  assert.deepEqual(readVillagePlacementSave(target, seed, keyOptions), staged);
+  const { world: recovered } = openM2World(target, planM2WorldChoice(String(seed)));
+  assert.equal(createPack3LiveBridge(recovered, target).runtime.serialize(), staged.pack3[0]);
 });
 
 test('hearth Pack 1 construction preserves its resolved variant and transformed explicit support', async () => {
