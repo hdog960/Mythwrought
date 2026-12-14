@@ -74,10 +74,11 @@ const commonTurn = orientationOption === undefined ? undefined : Number(orientat
 const turnReportOption = selection.find(value => value.startsWith('--turns-from='));
 const paveWorkplaces = selection.find(value => value === '--pave-hearth-workplaces');
 const authoredTradeOption = selection.find(value => value === '--authored-trade-fixtures');
+const diagnoseApproaches = selection.find(value => value === '--diagnose-public-approaches');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
-  priorOption, siteOption, authoredTradeOption, wideCityOption, paveWorkplaces].includes(value));
+  priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -86,7 +87,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
-  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) +
+  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
   Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!paveWorkplaces || hearthReport && classification === 'village') &&
@@ -436,7 +437,7 @@ for (const canonicalId of ids) {
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
   const mountedRefusals = [];
-  let accepted;
+  let accepted, diagnosedApproach = false;
   for (const candidate of promising) {
     const { plan } = candidate;
     try {
@@ -450,7 +451,22 @@ for (const canonicalId of ids) {
       assert.ok(stage.ok && readback.reopened?.source === 'primary');
       const { world: cold } = readback.reopened;
       mountSettlementConstruction(cold, readback.storage, { allowCompactPack1: readback.allowCompactPack1 });
-      assert.ok(hasWalkableSettlementEntrance(cold, candidate), 'Original public approach is unusable');
+      const publicApproach = hasWalkableSettlementEntrance(cold, candidate);
+      if (!publicApproach && diagnoseApproaches && !diagnosedApproach) {
+        const inspect = at => {
+          const [x, y, z] = at;
+          return { at, blocks: [-1, 0, 1].map(dy => cold.get(x, y + dy, z)),
+            blocked: collides(cold, x + .5, y, z + .5), supported: collides(cold, x + .5, y - .002, z + .5) };
+        };
+        const diagnostic = { canonicalId, sourceVersion, scope: { site: site.id, seed, generator },
+          origin: plan.origin, turns: plan.turns, placement: stage.record,
+          entrances: plan.entrances.map(({ at, facing }) => ({ ...inspect(at), facing })),
+          approaches: candidate.approaches.map(route => route.map(inspect)) };
+        const artifact = output + '.' + canonicalId.replaceAll(':', '-') + '.first-refused-approach.json';
+        await writeFile(artifact, JSON.stringify(diagnostic) + '\n', { flag: 'wx' });
+        diagnosedApproach = true;
+      }
+      assert.ok(publicApproach, 'Original public approach is unusable');
       let interiors;
       if (hearthEntry) {
         const plots = [{ canonicalId, sourceVersion, origin: plan.origin, turns: plan.turns }];
