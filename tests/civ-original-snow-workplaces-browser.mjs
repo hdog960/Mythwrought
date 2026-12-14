@@ -4,6 +4,7 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
+import { originalDesertHearthWorkplaces } from '../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { review } from '../assets/civilization/seed38612-v55-snow/review.mjs';
 import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
 import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs';
@@ -21,12 +22,12 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_ALDERLAMPS_SCOPED_STAGES: alderlampsPath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture,
   CIV_FROSTGATE_VISUAL_DIR: frostgateVisual, CIV_FROSTGATE_PAID_PROOF: frostgatePaid,
   CIV_ALDERLAMPS_VISUAL_DIR: alderlampsVisual, CIV_ALDERLAMPS_PAID_PROOF: alderlampsPaid,
-  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan } = process.env;
+  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
-assert.ok((!option || preflight && alderlampsPath) && !extra.length);
+assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
 assert.ok(preflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-assert.ok([workplacePath, frostgatePath, alderlampsPath].filter(Boolean).length <= 1);
+assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Boolean).length <= 1);
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
 assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
   alderlampsPath && alderlampsVisual && alderlampsPaid && alderlampsVisualPlan && reuseScopedFixture && !preflight);
@@ -34,14 +35,15 @@ const visualDirectory = frostgateVisual ?? alderlampsVisual;
 const paidProof = frostgatePaid ?? alderlampsPaid;
 assert.equal(Boolean(paidProof), Boolean(visualDirectory && reuseScopedFixture),
   'A visual-only reopen requires the accepted paid-service report and its disposable profile');
-const pairPath = frostgatePath ?? alderlampsPath;
+const lodgingPath = frostgatePath ?? alderlampsPath;
+const pairPath = lodgingPath ?? desertPath;
 const scopedPath = workplacePath ?? pairPath;
 const bytes = scopedPath && await readFile(scopedPath);
 const scoped = bytes ? JSON.parse(scopedPath.endsWith('.gz') ? gunzipSync(bytes) : bytes) : null;
 const original = originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === originalId);
 assert.ok(!originalId || original && workplacePath && !pairPath);
 assert.ok(!reuseScopedFixture || (original || pairPath) && directory && reuseScopedFixture === '1');
-assert.ok(!alderlampsPath || preflight || directory, 'Use a disposable persistent profile for the exact Alderlamps pair');
+assert.ok(!(alderlampsPath || desertPath) || preflight || directory, 'Use a disposable persistent profile for the exact service pair');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   scope: villagePlacementStageScope(scoped.placement), placementSha256: sha(scoped.placement),
@@ -49,24 +51,35 @@ const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
 const isolated = Boolean(original || pairPath);
-const biome = alderlampsPath ? 'enchanted-forest' : 'snow';
-const regionLabel = alderlampsPath ? 'Forest' : 'Snow';
-const pairLabel = alderlampsPath ? 'Alderlamps' : 'Frostgate';
-const pairBarns = alderlampsPath ? originalFiberBarns.filter(({ key }) => key === 'fernhook') : originalSnowHearthWorkplaces;
+const biome = desertPath ? 'desert' : alderlampsPath ? 'enchanted-forest' : 'snow';
+const regionLabel = desertPath ? 'Desert' : alderlampsPath ? 'Forest' : 'Snow';
+const pairLabel = desertPath ? 'Sunbreak and Sunharp' : alderlampsPath ? 'Alderlamps' : 'Frostgate';
+const pairBarns = desertPath ? originalDesertHearthWorkplaces.filter(row => row.canonicalId === 'r1:farm-barn:desert:medium:002') :
+  alderlampsPath ? originalFiberBarns.filter(({ key }) => key === 'fernhook') : originalSnowHearthWorkplaces;
 const originalSettlement = isolated && describeProceduralSettlement({ id: scope.site, biome, classification: 'village' });
 if (isolated) assert.ok(originalSettlement);
-const pairBarn = pairPath && pairBarns.find(contract =>
-  contract.occupation === 'barn-worker' && selection.some(plot => plot.canonicalId === contract.canonicalId &&
-    plot.sourceVersion === contract.sourceVersion && plot.turns === contract.turns));
-const pairInn = pairPath && originalRegionalInns.find(({ key }) => key === pairLabel.toLowerCase());
+const exactPlot = contract => selection.some(plot => plot.canonicalId === contract.canonicalId &&
+  plot.sourceVersion === contract.sourceVersion && plot.turns === contract.turns);
+const pairBarn = pairPath && pairBarns.find(contract => contract.occupation === 'barn-worker' && exactPlot(contract));
+const pairInn = lodgingPath && originalRegionalInns.find(({ key }) => key === pairLabel.toLowerCase());
+const pairBath = desertPath && originalDesertHearthWorkplaces.find(row => row.canonicalId === 'r1:bathhouse:desert:small:002');
+const companion = pairInn || pairBath;
 if (pairPath) {
   const { qualification } = scoped;
-  assert.ok(pairBarn && selection.some(plot => plot.canonicalId === pairInn.canonicalId &&
-    plot.sourceVersion === pairInn.sourceVersion && plot.turns === pairInn.turns));
+  assert.ok(pairBarn && companion && exactPlot(companion));
   assert.ok(qualification?.originalSaveUnchanged && qualification.wholeSettlementQualified === false &&
     qualification.productionQualified === false && qualification.pavingCells > 0);
-  assert.deepEqual([qualification.identity, qualification.placementSha256, qualification.pavingSha256, qualification.plots],
+  assert.deepEqual([qualification.identity ?? qualification.scope, qualification.placementSha256, qualification.pavingSha256, qualification.plots],
     [scope, placementSha256, pavedStageSha256, selection]);
+}
+if (desertPath) {
+  const { qualification } = scoped, { stage: paving } = openVillagePlacementStage(scoped.paving, scope);
+  assert.deepEqual(scope, { site: 'civ:surface-v1:1417612859:1:5', seed: 1417612859, generator: 'mythwrought-world-ascension-v120' });
+  assert.deepEqual([selection.length, paving.road.length, qualification.installedWorkdaysVerified, qualification.status],
+    [2, 151, false, 'joint-native-workdays-verified']);
+  assert.deepEqual(paving.plots, selection);
+  assert.deepEqual(qualification.workdays.map(({ canonicalId, forward, reverse }) => [canonicalId, forward.ticks, reverse.ticks]),
+    [[pairBarn.canonicalId, 682, 680], [pairBath.canonicalId, 838, 838]]);
 }
 if (alderlampsPath) {
   assert.deepEqual(scope, { seed: -1928978366, generator: 'mythwrought-world-ascension-v120', site: 'civ:surface-v1:-1928978366:-2:-4' });
@@ -94,11 +107,14 @@ if (preflight) {
       return new Response(await readFile(new URL(path, assets)));
     },
   })).catalog;
-  const barn = await catalog.inspectPlacementSource(pairBarn.canonicalId, pairBarn.sourceVersion);
-  assert.equal(barn?.blueprint.id, pairBarn.canonicalId);
-  assert.ok(barn.entry.settlements.includes('village') && barn.entry.placement.orientations.includes(pairBarn.turns));
-  const admittedInn = catalog.get(pairInn.canonicalId).settlements.includes('village');
-  assert.equal(admittedInn, false, 'This pre-admission proof requires Alderlamps to remain outside the production offer');
+  const pendingCompanion = catalog.get(companion.canonicalId).settlements.includes('village');
+  assert.equal(pendingCompanion, false, 'The exact candidate service remains outside the production catalog');
+  if (desertPath) assert.equal(catalog.get(pairBarn.canonicalId).settlements.includes('village'), false);
+  else {
+    const barn = await catalog.inspectPlacementSource(pairBarn.canonicalId, pairBarn.sourceVersion);
+    assert.equal(barn?.blueprint.id, pairBarn.canonicalId);
+    assert.ok(barn.entry.settlements.includes('village') && barn.entry.placement.orientations.includes(pairBarn.turns));
+  }
   const { stage: paving } = openVillagePlacementStage(scoped.paving, scope);
   const values = new Map();
   const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
@@ -109,7 +125,8 @@ if (preflight) {
   assert.deepEqual(index.readOrdinarySettlementIndex(storage, scope.seed, scope.generator).sites, [location]);
   console.log(JSON.stringify({ stage: 'native preflight passed; installed payment still pending', scope,
     ledger: combinedVillagePlacementScope(scope), originalSettlement, placementSha256, pavedStageSha256,
-    admittedBarn: pairBarn.canonicalId, admittedInn, pavingCells: paving.road.length }));
+    ...(desertPath ? { barn: pairBarn.canonicalId, companion: companion.canonicalId } : { admittedBarn: pairBarn.canonicalId, admittedInn: false }),
+    pavingCells: paving.road.length }));
   process.exit(0);
 }
 const paidBytes = paidProof && await readFile(paidProof);
@@ -144,7 +161,7 @@ const old = context.pages();
 const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
 const report = { stage: 'install and commission original ' + regionLabel + ' services', scope, errors: [],
-  ...(alderlampsPath && { productionQualified: false, wholeSettlementQualified: false }),
+  ...((alderlampsPath || desertPath) && { productionQualified: false, wholeSettlementQualified: false }),
   ...(reuseScopedFixture && { reusedScopedFixture: true }) };
 if (original) {
   const plot = selection.find(({ canonicalId }) => canonicalId === original.canonicalId);
@@ -469,24 +486,26 @@ async function runQualification() {
     report.settlement = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), scope.site);
     assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
   }
-  if (alderlampsPath) {
+  if (alderlampsPath || desertPath) {
     if (!acceptedStay) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
     report.worldLease = await wait(({ seed, generator }) => {
       const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile(), status = game?.ordinarySettlementStatus();
       return profile?.seed === seed && profile.generator === generator && status?.enabled && status.saveLease &&
         !navigator.onLine && { seed, generator, saveLease: status.saveLease, offline: true };
     }, scope).then(value => value.jsonValue());
-    report.productionCatalog = await page.evaluate(async ({ barn, inn }) => {
+    const installedCatalog = await page.evaluate(async ({ barn, other }) => {
       const { openOrdinaryDesertProduction } = await import('/src/civilization/ordinary-desert-production.mjs');
       const { catalog, qualifiedVersions } = await openOrdinaryDesertProduction();
-      const barnEntry = catalog.get(barn), innEntry = catalog.get(inn);
+      const barnEntry = catalog.get(barn), companionEntry = catalog.get(other);
       return { originalVersions: catalog.query({}).length, qualifiedVersions, barnVersion: barnEntry.sourceVersion,
-        barnTurns: barnEntry.placement.orientations, barnEligible: barnEntry.settlements.includes('village'),
-        innEligible: innEntry.settlements.includes('village'), offline: !navigator.onLine };
-    }, { barn: pairBarn.canonicalId, inn: pairInn.canonicalId });
-    const { originalVersions, barnVersion, barnTurns, barnEligible, innEligible, offline } = report.productionCatalog;
-    assert.deepEqual([originalVersions, barnVersion, barnTurns, barnEligible, innEligible, offline],
-      [3030, pairBarn.sourceVersion, [pairBarn.turns], true, false, true]);
+        barnTurns: barnEntry.placement?.orientations ?? null, barnEligible: barnEntry.settlements.includes('village'),
+        companionEligible: companionEntry.settlements.includes('village'), offline: !navigator.onLine };
+    }, { barn: pairBarn.canonicalId, other: companion.canonicalId });
+    const { companionEligible, ...catalogFields } = installedCatalog;
+    report.productionCatalog = { ...catalogFields, ...(desertPath ? { bathEligible: companionEligible } : { innEligible: companionEligible }) };
+    const { originalVersions, barnVersion, barnTurns, barnEligible, offline } = catalogFields;
+    assert.deepEqual([originalVersions, barnEligible, companionEligible, offline], [3030, !desertPath, false, true]);
+    if (!desertPath) assert.deepEqual([barnVersion, barnTurns], [pairBarn.sourceVersion, [pairBarn.turns]]);
   }
   const advanced = page.locator('#advancedMenu');
   if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
@@ -534,10 +553,11 @@ async function runQualification() {
         { observed, observations: window.fircrestHealthObservations };
     }, { site: scoped && scope.site, staffIntent, hostileSpecies, stance: report.barnStance },
     240000).then(handle => handle.jsonValue());
-    if (service.observations) report[alderlampsPath ? 'fernhookHealthObservations' : 'fircrestHealthObservations'] = service.observations;
+    if (service.observations) report[desertPath ? 'sunbreakHealthObservations' :
+      alderlampsPath ? 'fernhookHealthObservations' : 'fircrestHealthObservations'] = service.observations;
     if (service.interrupted) {
       report.barnInterruption = service.interrupted;
-      throw Error('Survival left the original ' + (alderlampsPath ? 'Fernhook' : 'Fircrest') + ' counter before service');
+      throw Error('Survival left the original ' + (desertPath ? 'Sunbreak' : alderlampsPath ? 'Fernhook' : 'Fircrest') + ' counter before service');
     }
     report.barnWorkday = service.observed;
     await save();
@@ -576,6 +596,7 @@ async function runQualification() {
       JSON.parse(receipt.outcome).merchantId === merchantId);
     assert.ok(restock && JSON.parse(restock.outcome).cycle > 0);
     const tradeReport = { account: state.merchantAccount, inventory: state.inventory, restock: JSON.parse(restock.outcome) };
+    if (desertPath) assert.deepEqual([tradeReport.restock.cycle, tradeReport.restock.quantity], [1, 1]);
     report[alderlampsPath ? 'fiber' : 'grain'] = tradeReport;
     if (barn) {
       const purchase = gameplay.receipts.find(receipt => receipt.request.source === 'civ:commerce:action' &&
@@ -589,18 +610,19 @@ async function runQualification() {
     purchaseWallet = state.merchantAccount.wallet;
   }
 
-  if (!pairPath && (!original || original.occupation === 'bath-attendant')) {
-    const bathLabel = original?.building ?? 'Hearthfrost Winter Baths';
-    report.stage = 'staffed Snow bathhouse';
-    report.bathStance = await visit('bathhouse', original?.publicCell ?? [4, 1, 11]);
+  if (desertPath || !pairPath && (!original || original.occupation === 'bath-attendant')) {
+    const bath = pairBath || original;
+    const bathLabel = bath?.building ?? 'Hearthfrost Winter Baths';
+    report.stage = 'staffed ' + regionLabel + ' bathhouse';
+    report.bathStance = await visit('bathhouse', bath?.publicCell ?? [4, 1, 11]);
     report.bathWorkday = await workplace('bath-attendant');
     await save();
-    if (!original) assert.ok(report.bathWorkday, 'The original Hearthfrost attendant must be registered');
+    if (!bath) assert.ok(report.bathWorkday, 'The original Hearthfrost attendant must be registered');
     const warm = page.getByRole('button', { name: 'Use the warm room' });
     await warm.waitFor({ state: 'visible', timeout: 240000 });
-    if (original) {
+    if (bath) {
       report.bathWorkday = await workplace('bath-attendant');
-      assert.equal(report.bathWorkday?.intent, original.intents.rest[original.publicShift]);
+      assert.equal(report.bathWorkday?.intent, bath.intents.rest[bath.publicShift]);
       assert.ok(report.bathWorkday.actor.grounded);
     }
     await warm.tap();
@@ -608,8 +630,9 @@ async function runQualification() {
     await page.locator('#miniMapButton').tap();
     await page.locator('#navLandmarkList').getByRole('option', { name: bathLabel, exact: true }).waitFor({ state: 'attached' });
     await page.locator('#closeExploration').tap();
+    if (desertPath) report.bathService = { canonicalId: bath.canonicalId, sourceVersion: bath.sourceVersion, label: bathLabel, warmed: true };
   }
-  if (pairPath) {
+  if (lodgingPath) {
     report.wholeSettlementQualified = false;
     report.stage = 'staffed ' + pairLabel + ' table and paid guest room';
     await save();
@@ -640,7 +663,8 @@ async function runQualification() {
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
     report.stage = 'original Snow workplace staffed, served its visitor and recovered offline';
   } else if (pairPath) {
-    for (const [occupation, worker] of [['barn-worker', report.barnWorkday], ['innkeeper', report.lodging.innkeeper]]) {
+    for (const [occupation, worker] of [['barn-worker', report.barnWorkday],
+      desertPath ? ['bath-attendant', report.bathWorkday] : ['innkeeper', report.lodging.innkeeper]]) {
       await wait(({ site, occupation, id, registrationRevision }) => {
         const citizen = window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site);
         return citizen?.id === id && citizen.registrationRevision === registrationRevision;
@@ -648,10 +672,11 @@ async function runQualification() {
     }
     const gpu = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
     assert.deepEqual([gpu.glError, gpu.contextLost], [0, false]);
-    report.lodging.exactCold = true;
+    if (report.lodging) report.lodging.exactCold = true;
     report.cold = { exactLedger: true, exactReceipts: true, ledgerSha256: sha(coldLedger),
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
-    report.stage = 'original ' + pairLabel + ' paid check-in and rest recovered offline in scoped ' + regionLabel + ' service fixture';
+    report.stage = desertPath ? 'original Sunbreak grain trade and Sunharp bath recovered offline in scoped Desert service fixture' :
+      'original ' + pairLabel + ' paid check-in and rest recovered offline in scoped ' + regionLabel + ' service fixture';
     if (visualDirectory) {
       await save();
       await capturePairedInn(coldLedger);
