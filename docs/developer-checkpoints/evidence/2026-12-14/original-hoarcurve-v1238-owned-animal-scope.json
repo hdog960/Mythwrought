@@ -1,0 +1,68 @@
+{
+  "schema": "mythwrought.original-regional-stable-installed.v1",
+  "runtime": {
+    "build": "20261214-v1238",
+    "release": "20261214-hoarcurve-recorder-rc1",
+    "manifestSha256": "892426498026f57b6206e33c17f1f7a504182e08430580023d38df9ecdd36cb5"
+  },
+  "site": {
+    "site": "civ:surface-v1:1518278573:-1:3",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "original": {
+    "canonicalId": "r1:stable:snow:small:002",
+    "sourceVersion": "6e3ad71bfdbce5e24871a64866328bdfac0b7deb1f734e1a6b3d14e2baed645f",
+    "origin": [
+      -528,
+      10,
+      2793
+    ],
+    "turns": 0
+  },
+  "fixture": {
+    "path": "original-hoarcurve-frostfold-v120-stages.json.gz",
+    "sha256": "336b69096c05941096da38984af5d7f2f7ea27dd18054e516f80ea5e13f06292",
+    "placementSha256": "70e177f5dda189c845ec978a1b0e5a3d269ff2f5a767e2b45a578d94965cdf61",
+    "pavedStageSha256": "2db60f16cad733484fa960ec6fbf034218d61909a5e78e57387ad8131c575c0a"
+  },
+  "preflight": {
+    "runnerArgument": "--prepare",
+    "exactSummary": "original-hoarcurve-independent-native-and-installed-preparation.json",
+    "sha256": "446ecc12a6c2c4a20527f33d99961396f13dbd79f723f424d6f9e22543f5cab4",
+    "candidates": 536,
+    "planned": 16
+  },
+  "installed": {
+    "runner": "tests/civ-original-regional-stable-browser.mjs",
+    "sourceCommit": "0c1881fd",
+    "attempt": 1,
+    "exitCode": 0,
+    "rawReportSpanSeconds": 87,
+    "path": "original-hoarcurve-v1238-owned-animal-installed.json",
+    "sha256": "b43bca25efb7b582a5185e250b202fe97794755d09077c625b13ab01a71475cb",
+    "groundedPenApproach": {
+      "stance": [
+        -522.5,
+        11,
+        2803.5
+      ],
+      "position": [
+        -523.5,
+        11,
+        2803.5
+      ],
+      "yaw": -1.5707963267948966
+    },
+    "sameOwnedCowId": "mob-p3xz8t-1",
+    "untamedRefused": true,
+    "ownedStayRecoveredOffline": true,
+    "pageErrors": 0
+  },
+  "evidenceScope": "Exact hosted Chromium scoped recovery of the original Frostfold stable and a live grounded cow admitted by the owned-animal test fixture.",
+  "independentTerrainQualified": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalIPhoneVerified": false,
+  "pendingCanonicalReview": true
+}
