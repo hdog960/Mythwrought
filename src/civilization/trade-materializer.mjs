@@ -5,6 +5,8 @@ import { readOriginalButcherFixtures, readOriginalMarketFixtures } from './origi
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD };
+const templeAltarVariants = Object.freeze({ 'ceremonial-stone-altar': 'runesworn-stone-altar',
+  'sunwell-altar': 'sunspire-reliquary-plinth' });
 
 function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
@@ -74,13 +76,13 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
       requirePlacement(world.set(...at, block.blockId, yaw), 'Original regional voxel was refused');
       continue;
     }
-    const authoredStoneAltar = blueprint.category === 'temple' && material === 'pack5:093' &&
-      voxel.kind === 'fixture' && voxel.role === 'ceremonial-stone-altar';
-    const variant = fixture?.variant ?? physicalVariant ?? (authoredStoneAltar ? 'runesworn-stone-altar' : undefined);
+    const altarVariant = blueprint.category === 'temple' && material === 'pack5:093' && voxel.kind === 'fixture' &&
+      Object.hasOwn(templeAltarVariants, voxel.role) ? templeAltarVariants[voxel.role] : undefined;
+    const variant = fixture?.variant ?? physicalVariant ?? altarVariant;
     if (!variant && material.startsWith('pack5:'))
       requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));
     const shape = resolveManualFivePackAsset(material, { orientation: yaw, variant });
-    if (authoredStoneAltar && physicalVariant === undefined)
+    if (altarVariant && physicalVariant === undefined)
       fixtureChoices.push({ at: local, asset: material, variant, orientation, authoredUse: voxel.role });
     if (shape.sourcePack === 2) requirePlacement(world.placePack2(...at, shape.numericId, { rotation: shape.orientation }), 'Service Pack 2 placement was refused');
     else if (shape.sourcePack === 3) roofs.push({ at, asset: material, orientation: shape.orientation });

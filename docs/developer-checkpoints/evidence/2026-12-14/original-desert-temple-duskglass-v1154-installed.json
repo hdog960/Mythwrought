@@ -1,0 +1,37 @@
+{
+  "stage": "original temple discovery and covenant recovered byte for byte offline",
+  "canonicalId": "r2:temple:desert:medium:05",
+  "sourceVersion": "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513",
+  "identity": {
+    "site": "civ:surface-v1:1417612859:0:-4",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stageSha256": "dd484bad53aa08210a3e761615341b5c618584ccfe352c823edd0ba2d96f8bd9",
+  "errors": [],
+  "release": "20261214-original-desert-altar-covenants-rc1",
+  "temple": {
+    "visit": {
+      "id": "civ_0_-4_duskglass-altar",
+      "label": "Duskglass Double Court Sanctuary",
+      "sourceRevision": 0,
+      "point": [
+        391,
+        13,
+        -2720
+      ]
+    },
+    "covenant": "divinity:covenant:veiled-order",
+    "key": "duskglass",
+    "joined": {
+      "ok": true,
+      "revision": 4,
+      "state": "{\"divinity\":{\"version\":2,\"core\":{\"version\":1,\"scope\":\"world:1417612859:divinity-v1\",\"active\":\"divinity:covenant:veiled-order\",\"records\":[{\"id\":\"divinity:covenant:veiled-order\",\"devotion\":0,\"joins\":1}],\"cursors\":{\"discovery\":1,\"activity\":0}},\"lastTick\":0,\"prayerReadyAt\":0,\"recent\":[],\"claimed\":[]},\"duskglass\":{\"known\":true,\"revision\":1},\"divinityPending\":null}"
+    },
+    "worldExact": true
+  },
+  "cold": {
+    "offline": true,
+    "exactLedger": true
+  }
+}

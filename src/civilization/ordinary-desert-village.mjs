@@ -13,8 +13,8 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
-import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
-import { openPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
+import { openOriginalDesertTemple } from './settlement-temple.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
@@ -65,8 +65,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
   if (classification === 'city' && biome === 'desert') {
-    const landmark = { ...saffronvaultTemple.landmark, id: settlementLandmarkId(scope.site, saffronvaultTemple.landmark.id) };
-    const temple = openPlacedSettlementTemple(activePorts, receipts, { ...saffronvaultTemple, landmark });
+    const temple = openOriginalDesertTemple(activePorts, receipts, plots);
     const hasLibrary = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'library');
     const hasBlacksmith = plots.some(({ canonicalId, sourceVersion }) => hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
     const hasCivicHall = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'civic-hall');

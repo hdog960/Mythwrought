@@ -102,7 +102,8 @@ export function screenIndexedFoundation(terrain, contract, x, z, turns) {
   }
 }
 
-export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240) {
+export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240,
+  preferVerifiedContacts = false) {
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
   const { top, missing, size, stride, startX, startZ } = terrain;
@@ -143,9 +144,27 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
     if (absent.size < 64) absent.add(footprintKey);
     return [];
   }
+  const ranked = [...collect.values()].sort((a, b) => a.conflicts - b.conflicts || a.relief - b.relief || a.distant - b.distant);
   const centers = [];
-  for (const { wx, wz, y } of [...collect.values()].sort((a, b) => a.conflicts - b.conflicts || a.relief - b.relief || a.distant - b.distant)) {
+  const append = ({ wx, wz, y }) => {
     if (centers.every(([x, , z]) => Math.abs(x - wx) + Math.abs(z - wz) >= 12)) centers.push([wx, y, wz]);
+  };
+  if (preferVerifiedContacts) {
+    // Coarse corner relief can hide a gully inside a City-sized foundation.
+    // Give exact bearings a bounded first pass while preserving ordinary nearby alternatives.
+    for (const center of ranked.slice(0, 768)) {
+      if (contract.orientations.some(turn => {
+        const [w, d] = turn % 2 ? [depth, width] : [width, depth];
+        const left = center.wx - Math.floor(w / 2), front = center.wz - Math.floor(d / 2);
+        return ![[left, front], [left + w - 1, front], [left, front + d - 1],
+          [left + w - 1, front + d - 1]].some(([x, z]) => isReserved(x, z)) &&
+          !screenIndexedFoundation(terrain, contract, left, front, turn);
+      })) append(center);
+      if (centers.length === 12) break;
+    }
+  }
+  for (const center of ranked) {
+    append(center);
     if (centers.length === 16) break;
   }
   return centers;

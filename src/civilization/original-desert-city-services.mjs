@@ -7,7 +7,7 @@ import { originalDesertShopWorkplaces } from './original-desert-shop-workplaces.
 import { inspectPlacedDesertLibrary } from './original-library-service.mjs';
 import { inspectOrdinarySaffrongateSchool } from './saffrongate-teacher.mjs';
 import { representedSettlementFunctions } from './settlement-catalog-offer.mjs';
-import { inspectPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
+import { desertTempleServices, inspectPlacedSettlementTemple } from './settlement-temple.mjs';
 import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 
 const inspectAuthoredService = {
@@ -22,9 +22,10 @@ export async function inspectOriginalDesertCityServices(world, site, plots, home
   const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
   const workplaces = inspectDesertVillageWorkplaces(world, plots);
   const market = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, ...originalDesertShopWorkplaces]);
-  const temple = inspectPlacedSettlementTemple(world, plots, saffronvaultTemple);
   const services = new Set([...market, ...workplaces].map(({ contract }) => contract.canonicalId));
-  if (temple) services.add(saffronvaultTemple.canonicalId);
+  for (const contract of desertTempleServices) {
+    if (inspectPlacedSettlementTemple(world, plots, contract)) services.add(contract.canonicalId);
+  }
 
   const checked = await Promise.all(plots.map(async plot => {
     const { canonicalId, sourceVersion } = plot;

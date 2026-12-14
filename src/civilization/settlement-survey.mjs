@@ -225,7 +225,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
         catalog.query({ biome: site.biome, settlement: site.classification }), residentCapacity, maxDistrictDistance);
     }
     const conflicts = entry.category === 'house' ? undefined : residentialClearings;
-    const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts, maxDistrictDistance);
+    const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts, maxDistrictDistance,
+      rankedCity);
     const hearth = entry.canonicalId.startsWith('r1:');
     const centers = ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8);
     return { centers, radius: 4, stride: 1,

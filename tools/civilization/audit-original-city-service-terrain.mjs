@@ -125,7 +125,10 @@ for (const canonicalId of ids) {
   const hearth = hearthEntry && production.buildHearthsDoorSuccessor(blueprint);
   const roof = hearth || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
     blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
-      .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ?? [];
+      .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ??
+    blueprint.voxels?.filter(({ material }) => material.startsWith('pack3:')).map(({ x, y, z, material, orientation = 0 }) => ({
+      at: [x, y, z], asset: material, orientation,
+    })) ?? [];
   const authoredRoofOrientations = institution?.overlay.authoredRoofOrientations;
   const roofProfile = { staticPlacements: roof, authoredRoofOrientations };
   const forms = new Map(roof.map(({ asset, orientation = 'north' }) => [asset + ':' + orientation, { asset, orientation }]));

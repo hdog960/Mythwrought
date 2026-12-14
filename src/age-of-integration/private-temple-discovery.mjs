@@ -3,6 +3,7 @@ import { religionPendingPlans } from '../age-of-divinity/pending-plans.mjs';
 import { religionSettlement } from '../age-of-divinity/settlement.mjs';
 import { planSacredDiscovery } from '../age-of-divinity/trials-discovery.mjs';
 import { privateWillowchoirPlacement } from '../civilization/willowchoir-altar.mjs';
+import { desertTempleServices } from '../civilization/settlement-temple.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor } from './private-inventory-ports.mjs';
 import { createPrivateTempleAffiliation } from './private-temple-affiliation.mjs';
@@ -14,7 +15,7 @@ const willowchoir = Object.freeze({ actorId: privateCivilizationActor, claim: 'c
   religionScope: 'civ-fixture:2026:willowchoir', covenant: 'divinity:covenant:wandering-light',
   mappingRevision: 'fixture:willowchoir:1', discoveryKey: 'willowchoir', hasCourt: true });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
-export const stockTempleDiscoveryKeys = Object.freeze(['pearvesper', 'saffronvault']);
+export const stockTempleDiscoveryKeys = Object.freeze(['pearvesper', ...desertTempleServices.map(({ temple }) => temple.discoveryKey)]);
 const unknownDiscovery = Object.freeze({ known: false, revision: 0 });
 
 export async function openPrivateTempleDiscovery({ indexedDB, scope, placement = privateWillowchoirPlacement,
