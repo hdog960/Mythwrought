@@ -19,10 +19,9 @@ import { createLiveMobRenderer } from '../../src/mobs/live-render.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
 
 export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = false, qualifyDraw = false,
-  selectAmbush = false, selectBridge = false, selectCoffer = false } = {}) {
-  const storage = mountainV8Storage(localStorage);
-  const base = openM2World(storage, planM2WorldChoice(String(seed))).world;
-  const world = mountClosedV41Entrance(base, storage);
+  selectAmbush = false, selectBridge = false, selectCoffer = false, native = null, resume = null } = {}) {
+  const storage = native ? native.storage : mountainV8Storage(localStorage);
+  const world = native?.world ?? mountClosedV41Entrance(openM2World(storage, planM2WorldChoice(String(seed))).world, storage);
   const { graph, geometry, furnishing, binding, nativeApproach, ambushes, mimicBridges, mimicChests } = world.forgottenDepthsLayout;
   const ambush = selectAmbush && ambushes.find(spec => {
     const distance = Math.hypot(...spec.socket.center.map((value, axis) => value - spec.approach[axis] - (axis === 1 ? 0 : .5)));
@@ -44,11 +43,11 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
   if (!destination) throw Error('Unknown original expedition room ' + roomId);
   const keys = compileKeyProgression(graph, geometry, furnishing, binding);
   const [startX,startFeet,startZ] = nativeApproach[0];
-  const player = { x: startX + .5, feet: startFeet, z: startZ + .5, yaw: 0, vX: 0, vY: 0, vZ: 0,
-    onGround: true, coyote: 0, jumpBuffer: 0 };
+  const { x = startX + .5, feet = startFeet, z = startZ + .5, yaw = 0 } = resume?.pose ?? {};
+  const player = { x, feet, z, yaw, vX: 0, vY: 0, vZ: 0, onGround: true, coyote: 0, jumpBuffer: 0 };
   let active = true, from = null, frames = 0, nativeMs = 0, mobSession = null;
   const owner = await openForgottenDepthsDiscovery({
-    indexedDB: mountainV8DatabaseFactory(indexedDB), world, isCurrent: () => active,
+    indexedDB: native ? native.indexedDB : mountainV8DatabaseFactory(indexedDB), world, isCurrent: () => active,
     readPlayer: () => player, resident: () => true, canAccept: () => false, readGate: () => null,
     readEncounterEngine: () => mobSession?.engine,
     onProgress(doors, walkways, retractions, floods, platforms, ambushes) {
@@ -182,11 +181,21 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
   }
 
   try {
-    if (owner.read().revision !== 0) throw Error('Expedition requires a fresh browser test profile');
-    const entrance = rooms.get(graph.entrance);
-    for (const [x,y,z] of nativeApproach.slice(1)) walk(x + .5, z + .5, y);
-    walk(entrance.x + .5, entrance.z + .5, entrance.y + 1);
-    await enter(entrance.id);
+    const initial = owner.read();
+    if (resume) {
+      const room = rooms.get(resume.room);
+      if (!room || room.floor !== 0 || resume.pose?.seed !== seed || resume.pose?.onGround !== true ||
+          ![x, feet, z, yaw].every(Number.isFinite) || world.forgottenDepthsLayout.roomAt(player)?.id !== room.id ||
+          initial.revision !== resume.revision || !initial.dungeon.discovered.includes(room.id) || initial.dungeon.openDoors.length)
+        throw Error('Expedition resume requires the exact verified original first-floor journal and grounded stance');
+      await enter(room.id);
+    } else {
+      if (initial.revision !== 0) throw Error('Expedition requires a fresh browser test profile');
+      const entrance = rooms.get(graph.entrance);
+      for (const [x,y,z] of nativeApproach.slice(1)) walk(x + .5, z + .5, y);
+      walk(entrance.x + .5, entrance.z + .5, entrance.y + 1);
+      await enter(entrance.id);
+    }
     for (const row of keys.rows.slice(0, destination.floor)) {
       await travel(row.roomId);
       const key = owner.keyInteraction();
@@ -204,6 +213,7 @@ export async function prepareBrowserExpedition(seed, roomId, { qualifyDefeat = f
     const qualification = qualifyDefeat || qualifyDraw ? await qualifyControlledEncounter() : null;
     const snapshot = owner.read();
     return { frames, revision: snapshot.revision, rooms: snapshot.dungeon.discovered, openDoors: snapshot.dungeon.openDoors,
+      ...(native ? { groundedPose: { ...player } } : {}),
       ...(ambush ? { ambush: { id: ambush.id, roomId, approach: ambush.approach, door: ambush.door, socket: ambush.socket.center } } : {}),
       ...(bridge ? { bridge: { id: bridge.id, roomId, walkway: bridge.walkway, socket: bridge.socket.center } } : {}),
       ...(coffer ? { coffer: { id: coffer.id, roomId, approach: coffer.approach, socket: coffer.socket.center } } : {}),

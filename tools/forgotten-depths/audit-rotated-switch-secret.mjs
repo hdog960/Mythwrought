@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { openForgottenDepthsDiscovery } from '../../src/age-of-integration/forgotten-depths-discovery.mjs';
-import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../../src/age-of-integration/gameplay-transactions.mjs';
+import { createNativeDungeonDatabase } from './native-dungeon-database.mjs';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
 import { puzzleCatalog } from '../../src/forgotten-depths/puzzles.mjs';
 import { secretCatalog } from '../../src/forgotten-depths/secrets.mjs';
@@ -19,41 +19,6 @@ const { seed, generator, dungeon } = witness;
 assert.deepEqual([seed, generator], [181, 'mythwrought-world-ascension-v120']);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const profile = fourRegionProfile(seed, generator);
-
-// Supply the storage callbacks used by GI2. This native audit does not
-// certify a browser's IndexedDB implementation or offline installation.
-function memoryDatabase(rows) {
-  return { open(name, version) {
-    assert.deepEqual([name, version], [GAMEPLAY_DB, 1]);
-    const request = { result: { close() {}, transaction(store, mode, options) {
-      assert.equal(store, GAMEPLAY_STORE);
-      let work = 0, aborted = false;
-      const writes = new Map();
-      const transaction = { durability: options?.durability, abort() {
-        aborted = true;
-        queueMicrotask(() => transaction.onabort());
-      }, objectStore: () => ({
-        get(key) {
-          const row = {};
-          work++;
-          queueMicrotask(() => {
-            if (aborted) return;
-            row.result = rows.get(key);
-            row.onsuccess();
-            if (--work || aborted) return;
-            for (const [key, value] of writes) rows.set(key, value);
-            transaction.oncomplete();
-          });
-          return row;
-        },
-        put(value, key) { assert.equal(mode, 'readwrite'); writes.set(key, value); },
-      }) };
-      return transaction;
-    } } };
-    queueMicrotask(() => request.onsuccess());
-    return request;
-  } };
-}
 
 let terrain, world, layout, owner, rows, gateCell, resident = true;
 let time = 0, steps = 0;
@@ -82,7 +47,7 @@ const centre = id => {
 const [x, feet, z] = nativeApproach[0];
 const player = { x: x + .5, feet, z: z + .5, yaw: 0, vX: 0, vY: 0, vZ: 0, onGround: true, coyote: 0, jumpBuffer: 0 };
 const ledgerKey = JSON.stringify(['world:' + seed, generator, binding.identity.sourceVersion]);
-const connect = rows => openForgottenDepthsDiscovery({ indexedDB: memoryDatabase(rows), world,
+const connect = rows => openForgottenDepthsDiscovery({ indexedDB: createNativeDungeonDatabase(rows), world,
   readPlayer: () => player, resident: () => resident, isCurrent: () => true, canAccept: () => false,
   readGate: () => layout.gateAt(gateCell), onProgress: doors => layout.projectOpenDoors(doors), notify() {} });
 rows = new Map();

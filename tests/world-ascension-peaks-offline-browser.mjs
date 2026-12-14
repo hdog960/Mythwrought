@@ -43,6 +43,8 @@ const alphaBossRelic = process.argv.find(arg => arg.startsWith('--alpha-boss-rel
 const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
 const alphaGeneratedBridge = process.argv.find(arg => arg.startsWith('--alpha-generated-bridge='))?.split('=')[1];
 const alphaReviewedBridge = process.argv.includes('--alpha-reviewed-bridge');
+const alphaSurveyedBridge = process.argv.includes('--alpha-surveyed-original-bridge');
+assert.ok(!alphaSurveyedBridge || !alphaReviewedBridge && !alphaGeneratedBridge, 'Select one original Mimic bridge profile');
 const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coffer-combat');
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
 const alphaGeneratedExpedition = alphaOracleCombat || process.argv.includes('--alpha-generated-dungeon-expedition');
@@ -97,7 +99,7 @@ assert.ok(!(alphaExtendedVillageServices && alphaExtendedSnowServices), 'Run one
 assert.ok(!(alphaRandomDungeonQuest && alphaRandomDungeonStair), 'Run one generated dungeon scenario per world');
 assert.ok(!alphaBossRelic || ['oracle', 'monarch'].includes(alphaBossRelic), 'Choose the Oracle or Monarch relic');
 const alphaRandomDungeon = alphaRandomDungeonQuest || alphaRandomDungeonStair || alphaGeneratedExpedition || alphaGeneratedAmbush ||
-  alphaReviewedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch || Boolean(alphaBossRelic);
+  alphaReviewedBridge || alphaSurveyedBridge || Boolean(alphaGeneratedBridge) || alphaGeneratedCoffer || alphaDrownedMonarch || Boolean(alphaBossRelic);
 const alphaReviewedCreation = alphaRandomQuest || alphaRandomDungeonQuest || alphaGeneratedVillageServices ||
   process.argv.includes('--alpha-reviewed-creation') || process.argv.includes('--alpha-random-creation');
 const alphaPreview = alphaReviewedStonebridle || alphaReviewedV55Snow || alphaReviewedV55Village || alphaReviewedCreation || alphaExtendedCreation || alphaRandomDungeon || alphaGeneratedGateway ||
@@ -2844,8 +2846,9 @@ async function verifyGeneratedAmbush(appUrl) {
 }
 
 async function verifyGeneratedBridge(appUrl) {
-  const seed = alphaReviewedBridge ? -743 : Number(alphaGeneratedBridge);
-  const generator = alphaReviewedBridge ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
+  const seed = alphaReviewedBridge ? -743 : alphaSurveyedBridge ? 30248 : Number(alphaGeneratedBridge);
+  const generator = alphaReviewedBridge ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
+    alphaSurveyedBridge ? WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR : WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR;
   assert.equal(seed, seed | 0);
   const generation = alphaReviewedBridge ? 'fd-v41-relocated-candidate-r2' : 'fd-v48-generated-site-r1';
   const { context, fresh, prepared } = await prepareGeneratedSlot(appUrl, seed, generator, () => {
@@ -2859,6 +2862,11 @@ async function verifyGeneratedBridge(appUrl) {
   const dungeon = await page.evaluate(() => window.__mythwroughtTest.forgottenDepthsSource());
   const { bridge } = prepared;
   const { x, y, z, deck } = bridge.walkway;
+  if (alphaSurveyedBridge) {
+    assert.deepEqual([dungeon.graph, dungeon.hub, bridge.roomId, bridge.socket, deck.length],
+      ['fd1:3108ee8d7a856891', [813, -146, 129], 'r1.15', [818.5, -158, 123.5], 6]);
+    assert.ok(prepared.openDoors.includes('e54'));
+  }
   const readDeck = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), deck);
   const encounterId = 'encounter:' + bridge.id;
   const actorId = `${dungeon.id}/${dungeon.graph}/${encounterId}:member:0`;
@@ -3348,7 +3356,7 @@ try {
   else if (alphaExtendedCreation) await verifyAlphaExtendedCreation(appUrl);
   else if (alphaGeneratedGateway) await verifyGeneratedGateway(appUrl);
   else if (alphaGeneratedAmbush) await verifyGeneratedAmbush(appUrl);
-  else if (alphaReviewedBridge || alphaGeneratedBridge) await verifyGeneratedBridge(appUrl);
+  else if (alphaReviewedBridge || alphaSurveyedBridge || alphaGeneratedBridge) await verifyGeneratedBridge(appUrl);
   else if (alphaGeneratedCoffer) await verifyGeneratedCoffer(appUrl);
   else if (alphaBossRelic) await verifyGeneratedBossRelic(appUrl);
   else if (alphaGeneratedExpedition) await verifyGeneratedDungeonExpedition(appUrl);
