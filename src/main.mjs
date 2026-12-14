@@ -1095,8 +1095,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.mobWriter='pending';
       return;
     }
+    const creatureGenerator=(world.base?.generationProfile??world.generationProfile)?.generator;
     const physicalSections=nativeFauna.length>0||Boolean(frontierEncounter)||!nativeDimension&&
-      (world.base?.generationProfile??world.generationProfile)?.generator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
+      (isConnectedUnderworldGenerator(creatureGenerator)||creatureGenerator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR);
     const options={
       world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,

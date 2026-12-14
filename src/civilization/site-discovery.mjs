@@ -1,5 +1,5 @@
 import { WORLD_MAX_Y } from '../depth.mjs';
-import { isConnectedUnderworldGenerator, isWorldAscensionGenerator, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
+import { ENVIRONMENT_GROUND, isConnectedUnderworldGenerator, isWorldAscensionGenerator, WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR, WORLD_ASCENSION_UNDERWORLD_ENTRANCE_GENERATOR,
   WORLD_ASCENSION_MIDDLE_STAIR_GENERATOR, WORLD_ASCENSION_DEEP_STAIR_GENERATOR, WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_GATEWAY_GENERATOR, WORLD_ASCENSION_AETHERWILDS_RELIC_GENERATOR,
   WORLD_ASCENSION_LOWEST_GALLERY_GENERATOR } from '../environment-ground.mjs';
@@ -83,13 +83,17 @@ export function settlementCellProtected(world, x, y, z) {
       world.pack5Layer?.cell?.(at));
 }
 
-export function readSettlementBearingColumn(world, x, z) {
+export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false } = {}) {
   const base = world.base ?? world;
   const terrace = usesLatestTerraces(base.generationProfile?.generator)
     ? base.shatteredPeaksTerraceTopY(x, z) : undefined;
   for (let y = Math.max(WORLD_MAX_Y, terrace ?? WORLD_MAX_Y); y >= 2; y--) {
     const id = world.get(x, y, z);
     if (id === BLOCK.AIR) continue;
+    // Woodland canopy is overhead cover, not supporting ground. The exact
+    // player and structure collision checks still include all existing leaves.
+    if (beneathCanopy && (id === ENVIRONMENT_GROUND.aetherLeaves || id === ENVIRONMENT_GROUND.moonLeaves) &&
+        !settlementCellProtected(world, x, y, z)) continue;
     if (id === 76 && world.getPack2State?.(x, y, z)?.source)
       return { water: true };
     if (!bearingMaterial(id) || !bearingMaterial(world.get(x, y - 1, z))) return null;
@@ -101,6 +105,10 @@ export function readSettlementBearingColumn(world, x, z) {
     return { topY: y, id };
   }
   return null;
+}
+
+export function readSettlementPlotBearing(world, x, z, biome) {
+  return readSettlementBearingColumn(world, x, z, { beneathCanopy: biome === 'enchanted-forest' });
 }
 
 /** Read-only surface shortlist. Exact plot, road and ownership admission follow this survey. */

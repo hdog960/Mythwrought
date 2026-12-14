@@ -19,28 +19,49 @@ async function evidence({ file, sha256 }) {
   return JSON.parse(file.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 }
 
-function verifyDesertVillage(row, installed) {
+function verifyDesertVillageServices(row, installed, localService) {
   assert.equal(row.site.biome, 'desert');
   assert.equal(row.site.classification, 'village');
   assert.ok(row.plots.length >= 6 && row.plots.length <= 8);
   const categories = row.plots.map(plot => plot.canonicalId.split(':')[1]);
-  assert.ok(categories.includes('farm-barn') && categories.includes('butcher') && categories.includes('bathhouse'));
+  assert.ok(categories.includes('farm-barn') && categories.includes('butcher') && categories.includes(localService));
   assert.deepEqual(representedSettlementFunctions('village', categories), ['housing', 'agriculture', 'rural-production', 'local-service']);
   const businesses = categories.filter(category => category !== 'house');
   assert.equal(new Set(businesses).size, businesses.length);
   assert.ok(row.verifiedHomes.length >= 8 && row.verifiedHomes.length <= 16);
   assert.ok(row.verifiedHomes.every(home => home.positions > 1));
-  assert.ok(installed.workdayWaits.merchant.ready && installed.workdayWaits['barn-worker'].ready &&
-    installed.workdayWaits['bath-attendant'].ready);
+  assert.ok(installed.workdayWaits.merchant.ready && installed.workdayWaits['barn-worker'].ready);
   assert.ok(installed.merchant.bought.wallet < installed.merchant.sold.wallet);
   assert.equal(installed.barn.grain.merchantId, row.plots.find(plot => plot.canonicalId.split(':')[1] === 'farm-barn').canonicalId);
   assert.ok(installed.barn.grain.cycle > 0 && installed.barn.grain.quantity > 0);
   assert.equal(installed.barn.account.wallet, installed.merchant.sold.wallet - 120);
   assert.equal(installed.barn.inventory.stock['artifice:material:threshed-grain'], 1);
+  return ['groundStops', 'streetStops', 'merchantStops', 'barnStops'];
+}
+
+function verifyDesertVillage(row, installed) {
+  const journeys = verifyDesertVillageServices(row, installed, 'bathhouse');
+  assert.ok(installed.workdayWaits['bath-attendant'].ready);
   assert.equal(installed.bath.attendant.intent, 'attend-warm-room');
   assert.equal(installed.bath.attendant.actor.grounded, true);
   assert.ok(installed.bath.label && installed.bath.bathMapId);
-  return ['groundStops', 'streetStops', 'merchantStops', 'barnStops', 'bathStops'];
+  return [...journeys, 'bathStops'];
+}
+
+function verifyDesertLodgingVillage(row, installed) {
+  const journeys = verifyDesertVillageServices(row, installed, 'inn');
+  const original = row.plots.find(plot => plot.canonicalId.split(':')[1] === 'inn');
+  const { lodging } = installed;
+  assert.deepEqual([lodging.canonicalId, lodging.sourceVersion], [original.canonicalId, original.sourceVersion]);
+  assert.ok(lodging.innkeeper.actor.grounded && installed.workdayWaits.innkeeper.ready && lodging.repeatRefused);
+  assert.equal(lodging.innkeeper.intent, 'staff-guest-reception');
+  assert.equal(lodging.offeredRooms, 3);
+  assert.equal(lodging.spent, 120);
+  assert.equal(lodging.wallet, installed.barn.account.wallet - lodging.spent);
+  assert.equal(lodging.checkIn.request.source, 'civ:lodging:check-in');
+  assert.equal(lodging.rest.request.source, 'civ:lodging:rest');
+  assert.equal(lodging.rest.revision, lodging.checkIn.revision + 1);
+  return [...journeys, 'lodgingStops', 'guestStops'];
 }
 
 async function verifySnowVillage(row, installed) {
@@ -79,6 +100,7 @@ async function verifySnowVillage(row, installed) {
 
 const verifiers = {
   'desert-village-commerce-agriculture-bathhouse': verifyDesertVillage,
+  'desert-village-commerce-agriculture-paid-lodging': verifyDesertLodgingVillage,
   'snow-village-commerce-agriculture-bathhouse-animal-shelter': verifySnowVillage,
 };
 

@@ -2,7 +2,7 @@ import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import {
-  readSettlementBearingColumn, settlementBiomeAt, settlementCellProtected,
+  readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected,
 } from './site-discovery.mjs';
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
@@ -14,7 +14,7 @@ const builderSurfaceKind = (biome, contract) =>
 
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
-  bearingColumnAt = (x, z) => readSettlementBearingColumn(world, x, z),
+  bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome),
 } = {}) {
   const surfaces = new Map();
   const clearedColumns = new Map();

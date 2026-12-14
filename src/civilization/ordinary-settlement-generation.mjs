@@ -2,7 +2,7 @@ import { prepareProceduralSettlementRegion } from './combined-settlement-region.
 import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
-import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementRegionAt } from './site-discovery.mjs';
+import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
 
 /** Region admission starts with a resident, grounded Survival player. */
 export function observeOrdinarySettlementRegion(world, pose, isResident) {
@@ -11,7 +11,8 @@ export function observeOrdinarySettlementRegion(world, pose, isResident) {
   if (![x, feet, z].every(Number.isFinite) || !isResident(x, feet, z)) return null;
   const region = settlementRegionAt(x, z);
   if (!region) return null;
-  const bearing = readSettlementBearingColumn(world, Math.floor(x), Math.floor(z));
+  const columnX = Math.floor(x), columnZ = Math.floor(z);
+  const bearing = readSettlementPlotBearing(world, columnX, columnZ, settlementBiomeAt(columnX, columnZ, world.seed));
   if (!bearing || bearing.water || Math.abs(feet - bearing.topY - 1) >= .04) return null;
   return region;
 }

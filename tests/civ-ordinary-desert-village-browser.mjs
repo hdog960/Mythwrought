@@ -20,9 +20,18 @@ const doorway = doorwayPath ? JSON.parse(await readFile(doorwayPath, 'utf8')) : 
 assert.equal(Boolean(exterior), Boolean(doorway));
 const barnPath = process.env.CIV_ORDINARY_SALTWIND_APPROACH;
 const bathPath = process.env.CIV_ORDINARY_SAFFRON_APPROACH;
+const lodgingPath = process.env.CIV_ORDINARY_SILTARCH_APPROACH;
+const lodgingDoorPath = process.env.CIV_ORDINARY_SILTARCH_DOORWAY;
+const roomsPath = process.env.CIV_ORDINARY_SILTARCH_GUEST_ROOMS;
 const barn = barnPath ? JSON.parse(await readFile(barnPath, 'utf8')) : null;
 const bath = bathPath ? JSON.parse(await readFile(bathPath, 'utf8')) : null;
-assert.equal(Boolean(barn), Boolean(bath));
+const lodging = lodgingPath ? JSON.parse(await readFile(lodgingPath, 'utf8')) : null;
+const lodgingDoor = lodgingDoorPath ? JSON.parse(await readFile(lodgingDoorPath, 'utf8')) : null;
+const guestRooms = roomsPath ? JSON.parse(await readFile(roomsPath, 'utf8')) : null;
+assert.equal(Boolean(lodging), Boolean(guestRooms));
+assert.equal(Boolean(lodging), Boolean(lodgingDoor));
+assert.ok(!(bath && lodging));
+assert.equal(Boolean(barn), Boolean(bath || lodging));
 if (barn) assert.ok(street);
 const { seed, generator } = route;
 const resumePath = process.env.CIV_ORDINARY_RESUME_EXPLORATION;
@@ -54,6 +63,7 @@ const context = profileDirectory ? await chromium.launchPersistentContext(profil
   await browser.newContext(viewport);
 const restoredPages = context.pages();
 const page = await context.newPage();
+page.setDefaultTimeout(480000);
 await Promise.all(restoredPages.map(restored => restored.close()));
 const report = { seed, generator, approach: route.approach, routeSha256: route.routeSha256, walkPitch,
   viewport: { width, height }, stage: 'install', errors: [], groundStops: [] };
@@ -252,8 +262,8 @@ try {
   const identity = { site: expectedSite, seed, generator };
   const receipts = await placedReceipts(identity);
   const placements = JSON.parse(receipts.receipt.outcome).placements;
-  assert.equal(placements.length, 7);
-  assert.equal(placements.filter(plot => plot.canonicalId.includes(':house:')).length, 4);
+  assert.equal(placements.length, lodging ? 6 : 7);
+  assert.equal(placements.filter(plot => plot.canonicalId.includes(':house:')).length, lodging ? 3 : 4);
   assert.equal(receipts.paving.revision, 2);
   if (exploration) assert.deepEqual([receipts.placementSha256, receipts.pavedStageSha256],
     [exploration.placementSha256, exploration.pavingSha256]);
@@ -322,7 +332,7 @@ try {
     assert.equal(sold.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action').length, 2);
     report.merchant = { bought: boughtState.merchantAccount, sold: soldState.merchantAccount };
   }
-  if (barn && bath) {
+  if (barn) {
     async function walkWorkplace(leg, field) {
       assert.deepEqual(leg.scope, identity);
       assert.deepEqual(leg.stages, street.stages);
@@ -371,18 +381,70 @@ try {
     assert.equal(grain.quantity, grain.cycle);
     assert.equal(account.stock, grain.quantity - 1);
     report.barn = { worker: barnStatus, grain, inventory: state.inventory, account: { ...account, wallet } };
-    report.stage = 'ordinary walk to Saffron Court warm room';
-    await walkWorkplace(bath, 'bathStops');
-    const warmRoom = page.getByRole('button', { name: 'Use the warm room' });
-    const attendant = await waitForWorkplace('bath-attendant', 'attend-warm-room', 0, false);
-    await warmRoom.waitFor({ state: 'visible' });
-    assert.equal(attendant.intent, 'attend-warm-room');
-    assert.equal(attendant.actor.grounded, true);
-    await warmRoom.tap();
-    await wait(() => document.querySelector('#status').textContent === 'You use the staffed warm room at Saffron Court Bathhouse.');
-    const bathMapId = settlementLandmarkId(expectedSite, 'saffron-court-bathhouse');
-    await verifyMap(bathMapId, 'Saffron Court Bathhouse');
-    report.bath = { attendant, bathMapId, label: 'Saffron Court Bathhouse' };
+    if (bath) {
+      report.stage = 'ordinary walk to Saffron Court warm room';
+      await walkWorkplace(bath, 'bathStops');
+      const warmRoom = page.getByRole('button', { name: 'Use the warm room' });
+      const attendant = await waitForWorkplace('bath-attendant', 'attend-warm-room', 0, false);
+      await warmRoom.waitFor({ state: 'visible' });
+      assert.equal(attendant.intent, 'attend-warm-room');
+      assert.equal(attendant.actor.grounded, true);
+      await warmRoom.tap();
+      await wait(() => document.querySelector('#status').textContent === 'You use the staffed warm room at Saffron Court Bathhouse.');
+      const bathMapId = settlementLandmarkId(expectedSite, 'saffron-court-bathhouse');
+      await verifyMap(bathMapId, 'Saffron Court Bathhouse');
+      report.bath = { attendant, bathMapId, label: 'Saffron Court Bathhouse' };
+    } else {
+      assert.deepEqual(guestRooms.scope, identity);
+      assert.deepEqual([guestRooms.placementSha256, guestRooms.pavingSha256], [receipts.placementSha256, receipts.pavedStageSha256]);
+      const originalInn = placements.find(plot => plot.canonicalId === guestRooms.canonicalId);
+      assert.equal(originalInn.sourceVersion, guestRooms.sourceVersion);
+      assert.equal(guestRooms.unchanged, true);
+      const room = guestRooms.rooms.find(candidate => candidate.room === 'west-sleeping');
+      assert.ok(room.forward.ok && room.reverse.ok);
+      report.stage = 'ordinary walk to Siltarch paid lodging';
+      await walkWorkplace(lodging, 'lodgingStops');
+      assert.deepEqual(lodgingDoor.scope, identity);
+      assert.deepEqual(lodgingDoor.stages, street.stages);
+      assert.ok(lodgingDoor.forward.ok && lodgingDoor.reverse.ok && lodgingDoor.terrainAndPack2Exact);
+      assert.equal(createHash('sha256').update(JSON.stringify(lodgingDoor.route)).digest('hex'), lodgingDoor.routeSha256);
+      assert.deepEqual(lodgingDoor.route[0], report.lodgingStops.at(-1).point);
+      assert.deepEqual(room.path[0], lodgingDoor.route.at(-1));
+      for (const point of lodgingDoor.route.slice(1)) {
+        report.lodgingStops.push({ point, reached: await walkStockStop(page, point, walkPitch) });
+      }
+      const innkeeper = await waitForWorkplace('innkeeper', 'staff-guest-reception', 0, false);
+      await page.getByRole('button', { name: 'Rent a room' }).tap();
+      const offer = page.getByRole('dialog', { name: 'Siltarch Lantern Court Inn' });
+      assert.equal(await offer.getByLabel('Guest room').locator('option').count(), guestRooms.rooms.length);
+      await offer.getByLabel('Guest room').selectOption(room.room);
+      await offer.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
+      await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
+      const paidLedger = JSON.parse(await settlementLedger(identity));
+      const paidState = JSON.parse(paidLedger.state);
+      assert.equal(paidState.merchantAccount.wallet, wallet - 120);
+      assert.equal(paidState.lodging.stay.binding.room, room.room);
+      assert.equal(paidLedger.receipts.at(-1).request.source, 'civ:lodging:check-in');
+      report.stage = 'walk to the original paid West room';
+      report.guestStops = [];
+      const course = overlandStops(room.path.map(([x, y, z]) => [x - .5, y, z - .5]), []);
+      for (const point of course) {
+        report.guestStops.push({ point, reached: await walkStockStop(page, point, walkPitch) });
+        if (report.guestStops.length % 10 === 0) await save();
+      }
+      const rest = page.getByRole('button', { name: 'Rest in rented room' });
+      await rest.tap();
+      await wait(() => document.querySelector('#status').textContent === 'You rest in the west guest room.');
+      const restedLedger = JSON.parse(await settlementLedger(identity));
+      const restedState = JSON.parse(restedLedger.state);
+      assert.equal(restedLedger.receipts.at(-1).request.source, 'civ:lodging:rest');
+      assert.deepEqual(restedState.lodging, { funds: 120, stay: null });
+      assert.equal(restedState.merchantAccount.wallet, wallet - 120);
+      assert.equal(await rest.isVisible(), false);
+      report.lodging = { canonicalId: originalInn.canonicalId, sourceVersion: originalInn.sourceVersion, innkeeper,
+        offeredRooms: guestRooms.rooms.length, room: room.room, spent: 120, wallet: restedState.merchantAccount.wallet,
+        checkIn: paidLedger.receipts.at(-1), rest: restedLedger.receipts.at(-1), repeatRefused: true };
+    }
   }
   if (street) {
     report.stage = 'cold offline recovery of the generated village';

@@ -7,7 +7,7 @@ import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot,
   scarceVillageResidentialFootprints } from './settlement-foundation-centers.mjs';
-import { discoverProceduralSettlementSite, readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
+import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
@@ -166,7 +166,7 @@ function openSettlementHostYield() {
 
 function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
-  observeBearingColumn = readSettlementBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
+  observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
@@ -224,11 +224,12 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
   const bearingColumns = new Map();
+  const sampleBearing = observeBearingColumn ?? readSettlementPlotBearing;
   const bearingColumnAt = (x, z) => {
     const key = x + ',' + z;
     if (!bearingColumns.has(key)) {
       if (bearingColumns.size === maxSurveyBearingColumns) bearingColumns.clear();
-      bearingColumns.set(key, observeBearingColumn(world, x, z));
+      bearingColumns.set(key, sampleBearing(world, x, z, site.biome));
     }
     return bearingColumns.get(key);
   };

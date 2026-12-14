@@ -51,7 +51,7 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
       if (profile.decisions.has(key)) return profile.decisions.get(key);
       let fits = true;
       try {
-        validateHearthRoofBudget(profile, plan, housePositions(profile, plan).at);
+        validateHearthRoofBudget(profile, plan, houseTransform(profile.original.footprint, plan).at);
       } catch (error) {
         if (!(error instanceof Pack3ChunkBudgetExceeded || error instanceof Pack3UncertifiedRotation)) throw error;
         fits = false;
@@ -139,12 +139,14 @@ function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, ro
 }
 
 export function housePositions(overlay, plan) {
-  const [x, y, z] = plan.origin;
-  const { width, depth } = overlay.original.footprint;
   const facing = ['north', 'east', 'south', 'west'][plan.turns];
   requirePlacement(facing && plan.entrances[0].facing === facing, 'House entrance differs from its plan');
+  return houseTransform(overlay.original.footprint, plan);
+}
+
+function houseTransform({ width, depth }, { origin: [x, y, z], turns }) {
   function playerAt([dx, dy, dz]) {
-    switch (plan.turns) {
+    switch (turns) {
       case 1: return [x + depth - dz, y + dy, z + dx];
       case 2: return [x + width - dx, y + dy, z + depth - dz];
       case 3: return [x + dz, y + dy, z + width - dx];

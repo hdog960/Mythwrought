@@ -3,7 +3,7 @@ import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
-import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
+import { readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
 
 export const VILLAGE_ROAD_PAVING_ID = 71;
 const highestCobble = Math.max(...groundShape(VILLAGE_ROAD_PAVING_ID).boxes.map(box => box[4]));
@@ -126,7 +126,7 @@ function prepareSettlementRoad(world, site, route, reserved, classification, def
     for (let i = 1; i < path.length - 1; i++) {
       const [x, feet, z] = path[i], y = feet - 1;
       if (reserved(x, z) || settlementBiomeAt(x, z, base.seed) !== site.biome) return null;
-      const column = readSettlementBearingColumn(world, x, z);
+      const column = readSettlementPlotBearing(world, x, z, site.biome);
       if (column?.topY !== y || column.water) return null;
       const state = groundCell(VILLAGE_ROAD_PAVING_ID, path[i + 1][0] === x ? 0 : 1);
       cells.push(Object.freeze({ at: Object.freeze([x, y, z]), prior: column.id, state }));
