@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {worldGeneratorForArchipelagoForest} from './src/veilreach-expansion/frontier-forest-catalog.mjs';
+import {mountArchipelagoBotany} from './src/veilreach-expansion/mounted-groundcover.mjs';
+import {archipelagoWildlife,findArchipelagoWildlifeSite} from './src/veilreach-expansion/frontier-archipelago-wildlife.mjs';
+import {archipelagoEcosystemFor,archipelagoSiteDistance} from './src/veilreach-expansion/frontier-ecosystems.mjs';
+import {createM7MobCollisionReader} from './src/mobs/ecosystem-world-geometry.mjs';
+import {createMobHostView} from './src/mobs/host-view.mjs';
+import {MobEngine} from './src/mobs/engine.mjs';
+import {veilreachPlant} from './src/veilreach/flora.mjs';
+import {BLOCK,worldKey} from './src/voxel.mjs';
+import {runtimeSectionForY} from './src/world-height.mjs';
+const started=performance.now(),[output]=process.argv.slice(2),seed=27206;
+const generator=worldGeneratorForArchipelagoForest('lattice-sound');
+const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator)), world=new Pack2LiveWorld(base);
+const initial=world.save(),pack2=world.pack2Snapshot();
+assert.equal(base.upperSourceProfile.sourceVersion,'celestial-frontier-forest-lattice-sound-v1');
+const forest={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago,
+  gate:base.celestialFrontierGate,ravine:base.celestialFrontierRavine,
+  get:(...point)=>base.naturalAndLandmarkBlock(...point),sectionMask:(...columns)=>base.skyIslandSectionMask(...columns)};
+const botanical=mountArchipelagoBotany(forest,(...point)=>world.get(...point));
+assert.ok(botanical);
+const island=forest.archipelago.islands.find(({id})=>id==='lattice-entrance');
+const ecosystem=archipelagoEcosystemFor(island);
+const inside=([x,,z])=>archipelagoSiteDistance(island,x,z)<=1;
+const canopy=base.celestialFrontierTrees.filter(({root})=>inside(root));
+const flora=botanical.botany.filter(({cell})=>inside(cell));
+const groundcover=botanical.groundcover.filter(({cell})=>inside(cell));
+assert.ok(canopy.length&&flora.some(({plant})=>plant.rare)&&groundcover.length);
+for(const tree of canopy)for(const [x,y,z,id] of tree.cells)
+  assert.equal(botanical.get(x,y,z),id);
+const allPlants=[...flora,...groundcover];
+const reservations=new Set(allPlants.map(({cell})=>worldKey(...cell)));
+assert.equal(reservations.size,allPlants.length);
+for(const {plant,cell:[x,y,z]} of allPlants){
+  assert.equal(veilreachPlant(botanical.get(x,y,z)),plant);
+  assert.equal(forest.get(x,y,z),BLOCK.AIR);
+  assert.ok(ecosystem.rootMaterials.includes(forest.get(x,y-1,z)));
+}
+const {species,active}=archipelagoWildlife.find(({species})=>species.id==='frontier-verdant-driftstilt');
+const receiving={...forest,archipelago:{...forest.archipelago,islands:[island]}};
+const read=createM7MobCollisionReader({
+  base:{generationProfile:base.generationProfile,upperSourceProfile:botanical.profile},
+  get:botanical.get,getPack2State:(...point)=>world.getPack2State(...point),
+});
+function query(resident=(cx,cz,s)=>s>0&&Boolean(botanical.sectionMask(cx,cz)&1<<(s-1))){
+  return createMobHostView(read,{resident,revision:()=>0,sectionAt:runtimeSectionForY,
+    biomeAt:()=>({id:'forest',hazard:false}),skyAt:()=>({light:.65,dayPhase:'day'}),caveAt:()=>({ready:true})});
+}
+const original=(x,y,z)=>!reservations.has(worldKey(x,y+1,z))&&ecosystem.rootMaterials.includes(forest.get(x,y,z));
+const inhabitant=query(),perch=findArchipelagoWildlifeSite(receiving,species.id,inhabitant,'day',original);
+assert.ok(perch&&active.includes('day'));
+assert.equal(findArchipelagoWildlifeSite(receiving,species.id,inhabitant,'night',original),null);
+assert.equal(findArchipelagoWildlifeSite(receiving,species.id,query(()=>false),'day',original),null);
+assert.equal(findArchipelagoWildlifeSite(receiving,species.id,inhabitant,'day',()=>false),null);
+const actor=new MobEngine(inhabitant,seed,{resolveSpecies:id=>id===species.id?species:undefined});
+const id=actor.spawn(species.id,perch.point);
+assert.ok(id);
+actor.advance(1/30,()=>[0,0]);
+assert.equal(actor.get(id).grounded,true);
+actor.dispose();
+assert.deepEqual(world.save(),initial);assert.deepEqual(world.pack2Snapshot(),pack2);
+const result={seed,generator,forestSource:forest.profile.sourceVersion,projectedBotany:botanical.profile.sourceVersion,
+  island:island.id,ecosystem:ecosystem.id,canopy:canopy.map(({id,root,cells})=>({id,root,cells:cells.length})),
+  flora:flora.map(({plant,cell})=>({id:plant.id,rare:plant.rare,cell})),
+  groundcover:groundcover.map(({plant,cell})=>({id:plant.id,cell})),perch,
+  refusals:{wrongPhase:true,unloaded:true,obstructedOriginalSupport:true},
+  baselineTerrainAndPack2Exact:true,elapsedMs:Math.round(performance.now()-started)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({...result,flora:result.flora.length,groundcover:result.groundcover.length}));
