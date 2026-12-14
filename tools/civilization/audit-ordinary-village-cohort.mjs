@@ -14,7 +14,7 @@ import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-de
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
-import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { inspectSettlementCatalogCapacity, originalSettlementBuildingCount } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
 import { civilizationBiomes, discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
@@ -253,12 +253,8 @@ for (const seed of seeds) {
     if (settlementClassAtRegion(seed, regionX, regionZ) !== classification ||
         !mayHaveSettlementBiome(seed, regionX, regionZ, biome, false)) continue;
     siteSurvey.classAndBiome++;
-    if (targetCount) {
-      const site = { id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, biome, classification };
-      const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible: () => true,
-        requireFunctionalComposition: true, preserveBuildingCount: true, residentCapacity: production?.residentCapacity ?? candidateCapacity });
-      if (offer.count !== targetCount) continue;
-    }
+    const originalBuildingCount = originalSettlementBuildingCount({ id: `civ:surface-v1:${seed}:${regionX}:${regionZ}`, classification });
+    if (targetCount && originalBuildingCount !== targetCount) continue;
     const site = discoverProceduralSettlementSite(world, regionX, regionZ, siteCandidate);
     if (!site || site.biome !== biome) {
       siteSurvey.terrainRefusals++;
@@ -266,7 +262,7 @@ for (const seed of seeds) {
     }
     siteSurvey.suitable++;
     const since = performance.now();
-    console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
+    console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center, originalBuildingCount }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
     let surveyedPoses = 0, indexedRejections = 0, bestPlotCount = 0, nextProgress = since + 60_000;
     const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification !== 'village');
@@ -350,7 +346,7 @@ for (const seed of seeds) {
       }
     } });
     const state = survey.ok ? (classification === 'village' || verifiedServices?.ok ? 'native-draft' : 'native-layout-service-bindings-pending') : survey.state;
-    const row = { seed, generator, site, state, nativeMilliseconds: Math.round(performance.now() - since),
+    const row = { seed, generator, site, state, originalBuildingCount, nativeMilliseconds: Math.round(performance.now() - since),
       checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(selectedRegion ? { roads } : {}), ...(survey.ok ? {
         plots: survey.plots.map(({ candidate }) => candidate.plan), roadLengths: survey.links.map(link => link.length),
         travel: {
@@ -367,7 +363,7 @@ for (const seed of seeds) {
         ...(survey.missing === undefined ? {} : { missing: survey.missing }) }) };
     rows.push(row);
     console.log(JSON.stringify({ stage: 'finished', seed, site: site.id, state: row.state, milliseconds: row.nativeMilliseconds,
-      plots: row.plots?.length ?? row.plotsFound, reason: row.reason }));
+      plots: row.plots?.length ?? row.plotsFound, originalBuildingCount, reason: row.reason }));
     if (survey.ok) await writeFile(output + '.' + rows.length + '.stages.json', JSON.stringify(draft), { flag: 'wx' });
   }
   assert.equal(JSON.stringify(world.save()), before);

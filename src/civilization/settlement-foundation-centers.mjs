@@ -1,6 +1,7 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
 const absentBearingFootprints = new WeakMap();
+const maxRememberedFoundationPoses = 8192;
 
 // Screen every origin in the bounded window using the same complete clearance
 // rectangle that the plot owner reads. The owner still decides every placement.
@@ -102,8 +103,31 @@ export function screenIndexedFoundation(terrain, contract, x, z, turns) {
   }
 }
 
+/** Reuse static bearing decisions while reservations and roads change during a survey. */
+export function createIndexedFoundationScreen(terrain) {
+  let byContract = new WeakMap(), remembered = 0;
+  const { startX, startZ, size } = terrain;
+  return (contract, x, z, turns) => {
+    const dx = x - startX, dz = z - startZ;
+    if (dx < 0 || dx >= size || dz < 0 || dz >= size) return;
+    const key = (dz * size + dx) * 4 + turns;
+    let poses = byContract.get(contract);
+    if (poses?.has(key)) return poses.get(key);
+    const refusal = screenIndexedFoundation(terrain, contract, x, z, turns);
+    if (remembered === maxRememberedFoundationPoses) {
+      byContract = new WeakMap();
+      remembered = 0;
+      poses = undefined;
+    }
+    if (!poses) byContract.set(contract, poses = new Map());
+    poses.set(key, refusal);
+    remembered++;
+    return refusal;
+  };
+}
+
 export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240,
-  preferVerifiedContacts = false) {
+  preferVerifiedContacts = false, screenFoundation = (contract, x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns)) {
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
   const { top, missing, size, stride, startX, startZ } = terrain;
@@ -158,7 +182,7 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
         const left = center.wx - Math.floor(w / 2), front = center.wz - Math.floor(d / 2);
         return ![[left, front], [left + w - 1, front], [left, front + d - 1],
           [left + w - 1, front + d - 1]].some(([x, z]) => isReserved(x, z)) &&
-          !screenIndexedFoundation(terrain, contract, left, front, turn);
+          !screenFoundation(contract, left, front, turn);
       })) append(center);
       if (centers.length === 12) break;
     }

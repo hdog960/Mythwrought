@@ -5,8 +5,8 @@ import { STEP_HEIGHT } from '../physics.mjs';
 import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageCohort } from './cohort-placement.mjs';
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
-import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot,
-  scarceVillageResidentialFootprints, screenIndexedFoundation } from './settlement-foundation-centers.mjs';
+import { createIndexedFoundationScreen, rankExactVillageFoundationCenters, scanVillageBearingTerrain,
+  scanVillageFoundationPlot, scarceVillageResidentialFootprints } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -213,20 +213,21 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const screenIndexedPoses = rankedTown || rankedCity || exactVillage && site.biome === 'enchanted-forest';
   const bearingReach = rankedCity || forestDistricts ? 256 : 192;
   const maxDistrictDistance = rankedCity || forestDistricts ? 320 : 240;
-  let foundationTerrain, residentialClearings;
+  let foundationTerrain, screenFoundation, residentialClearings;
   function* foundationOptions(entry, fallback) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
     if (!exactVillage && !rankedTown && !rankedCity)
       return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
     foundationTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent, bearingReach);
     if (!foundationTerrain) return { centers: [], radius: 2, stride: 1 };
+    if (screenIndexedPoses) screenFoundation ??= createIndexedFoundationScreen(foundationTerrain);
     if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {
       residentialClearings = scarceVillageResidentialFootprints(site, foundationTerrain,
         catalog.query({ biome: site.biome, settlement: site.classification }), residentCapacity, maxDistrictDistance);
     }
     const conflicts = entry.category === 'house' ? undefined : residentialClearings;
     const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts, maxDistrictDistance,
-      rankedCity);
+      rankedCity, screenFoundation);
     const hearth = entry.canonicalId.startsWith('r1:');
     const centers = ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8);
     return { centers, radius: 4, stride: 1,
@@ -302,8 +303,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
-          ...(screenIndexedPoses && foundationTerrain ? {
-            screenFoundation: (x, z, turns) => screenIndexedFoundation(foundationTerrain, entry.placement, x, z, turns),
+          ...(screenFoundation ? {
+            screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
           } : {}),
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {

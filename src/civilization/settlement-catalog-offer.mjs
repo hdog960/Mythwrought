@@ -35,6 +35,17 @@ const sourceVersion = /^[a-f0-9]{64}$/;
 const siteId = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/;
 const roll = (site, slot, purpose, limit) => (worldSeedFromText(site + ':' + slot + ':' + purpose) >>> 0) % limit;
 
+export function originalSettlementBuildingCount(site) {
+  const policy = site && Object.hasOwn(policies, site.classification) ? policies[site.classification] : null;
+  const parts = siteId.exec(site?.id ?? '');
+  if (!policy || !parts) return;
+  const [seed, rx, rz] = parts.slice(1).map(Number);
+  if (seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
+      site.id !== 'civ:surface-v1:' + [seed, rx, rz].join(':') ||
+      settlementClassAtRegion(seed, rx, rz) !== site.classification) return;
+  return policy.min + roll(site.id, 0, 'count', policy.max - policy.min + 1);
+}
+
 function weightedSize(weights, value) {
   for (const size of sizes) {
     value -= weights.get(size) ?? 0;
@@ -92,20 +103,15 @@ export function inspectSettlementCatalogCapacity({ catalog, biome, classificatio
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
 export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false,
   preserveBuildingCount = false, residentCapacity } = {}) {
-  const policy = site && Object.hasOwn(policies, site.classification) ? policies[site.classification] : null;
-  const parts = siteId.exec(site?.id ?? '');
-  if (!policy || !parts || typeof site.biome !== 'string' ||
+  const selectedCount = originalSettlementBuildingCount(site);
+  if (selectedCount === undefined || typeof site.biome !== 'string' ||
       typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' ||
       typeof catalog.planPlacement !== 'function' || typeof isGeographicallyEligible !== 'function' ||
       residentCapacity !== undefined && typeof residentCapacity !== 'function') {
     return { ok: false, state: 'invalid-settlement-offer' };
   }
   const { id, biome, classification } = site;
-  const [seed, rx, rz] = parts.slice(1).map(Number);
-  if (seed !== (seed | 0) || Math.max(Math.abs(rx), Math.abs(rz)) > 1000000 ||
-      id !== 'civ:surface-v1:' + [seed, rx, rz].join(':') || settlementClassAtRegion(seed, rx, rz) !== classification) {
-    return { ok: false, state: 'invalid-settlement-offer' };
-  }
+  const policy = policies[classification];
   const weights = new Map(sizes.map((size, index) => [size, policy.weights[index]]));
   const isEligible = entry => isCatalogEntryEligible(entry, catalog, biome, classification, policy) &&
     isGeographicallyEligible(entry, site) === true;
@@ -114,7 +120,6 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   const groups = new Map(sizes.map(size => [size, entries.filter(entry => entry.size === size)
     .sort((a, b) => a.canonicalId.localeCompare(b.canonicalId, 'en'))]));
   const capacity = uniqueBuildingCapacity(entries);
-  const selectedCount = policy.min + roll(id, 0, 'count', policy.max - policy.min + 1);
   if (capacity < policy.min || preserveBuildingCount && capacity < selectedCount)
     return { ok: false, state: 'insufficient-eligible-buildings', eligible: capacity, minimum: policy.min,
       ...(preserveBuildingCount ? { selectedCount } : {}) };

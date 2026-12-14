@@ -5,6 +5,7 @@ import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-
 import { biome130Block } from '../biome130-registry.mjs';
 import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
+import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
@@ -64,11 +65,18 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
   const profiles = new Map();
   return Object.freeze({
     async preparePlot(entry, site) {
-      if (!entry.canonicalId.startsWith('r1:') || profiles.has(entry)) return;
+      const hearth = entry.canonicalId.startsWith('r1:');
+      if ((!hearth && !entry.canonicalId.startsWith('r4:')) || profiles.has(entry)) return;
       const blueprint = await catalog.loadBlueprint(entry.canonicalId, { settlement: site.classification, version: entry.sourceVersion });
       if (!blueprint) throw Error('Original roof source is unavailable: ' + entry.canonicalId);
-      const overlay = buildHearthsDoorSuccessor(blueprint);
-      profiles.set(entry, { original: { footprint: blueprint.footprint },
+      const overlay = isOriginalInstitutionBlueprint(blueprint) ? originalInstitutionPlacement(blueprint, entry.sourceVersion).overlay :
+        hearth ? buildHearthsDoorSuccessor(blueprint) : null;
+      if (!overlay) {
+        profiles.set(entry, null);
+        return;
+      }
+      profiles.set(entry, { original: { footprint: overlay.original.footprint },
+        authoredRoofOrientations: overlay.authoredRoofOrientations,
         staticPlacements: overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')), decisions: new Map() });
     },
     verifyPlot(entry, { plan }) {

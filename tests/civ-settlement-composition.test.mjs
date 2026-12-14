@@ -2,15 +2,63 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { Pack3ChunkBudgetExceeded } from '../src/builder-assets/pack3-runtime.mjs';
 import { commitExploredSettlement } from '../src/civilization/ordinary-settlement-generation.mjs';
+import { createHearthRoofScreen, housePositions, validateHearthRoofBudget } from '../src/civilization/hearth-materializer.mjs';
+import { originalInstitutionPlacement } from '../src/civilization/original-institution.mjs';
 import { describeOrdinarySettlementLocation, enableOrdinarySettlementSlot, readOrdinarySettlementIndex,
   storeOrdinarySettlementLocation } from '../src/civilization/ordinary-settlement-index.mjs';
 import { villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
-import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer } from '../src/civilization/settlement-catalog-offer.mjs';
-import { scanVillageBearingTerrain, screenIndexedFoundation } from '../src/civilization/settlement-foundation-centers.mjs';
+import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer,
+  originalSettlementBuildingCount } from '../src/civilization/settlement-catalog-offer.mjs';
+import { createIndexedFoundationScreen, scanVillageBearingTerrain,
+  screenIndexedFoundation } from '../src/civilization/settlement-foundation-centers.mjs';
 
 const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
 const sourceVersion = 'd'.repeat(64);
+
+test('the placement roof screen preserves the original institution footprint and roof facing', async () => {
+  const entry = { canonicalId: 'r4:civic-hall:desert:medium:01', sourceVersion };
+  const roof = { at: [3, 8, 2], facing: 'east', asset: 'pack3:023' };
+  const blueprint = { id: entry.canonicalId, schema: 'mythwrought.building-pool.roadmap-4.v1', type: 'civic-hall',
+    biome: 'desert', bounds: [12, 10, 8], openings: [{ at: [3, 1, 0], kind: 'entrance', facing: 'south' }],
+    dependencies: [], navigation: [], cells: [roof] };
+  const { overlay } = originalInstitutionPlacement(blueprint, sourceVersion);
+  const catalog = { async loadBlueprint(id, scope) {
+    assert.equal(id, entry.canonicalId);
+    assert.deepEqual(scope, { settlement: 'city', version: sourceVersion });
+    return blueprint;
+  } };
+  const screening = createHearthRoofScreen(catalog, () => assert.fail('Institution must use its original placement owner'));
+  await screening.preparePlot(entry, { classification: 'city' });
+  for (const [turns, facing] of ['north', 'east', 'south', 'west'].entries()) {
+    const plan = { origin: [4, 9, 17], turns, entrances: [{ facing }] };
+    assert.doesNotThrow(() => validateHearthRoofBudget(overlay, plan, housePositions(overlay, plan).at));
+    assert.equal(screening.verifyPlot(entry, { plan }), true);
+  }
+
+  const dense = { ...entry };
+  blueprint.cells = Array.from({ length: 100 }, (_, index) =>
+    ({ ...roof, at: [index % 10, 8, Math.floor(index / 10)] }));
+  await screening.preparePlot(dense, { classification: 'city' });
+  const plan = { origin: [0, 9, 16], turns: 0, entrances: [{ facing: 'north' }] };
+  assert.throws(() => {
+    const { overlay } = originalInstitutionPlacement(blueprint, sourceVersion);
+    validateHearthRoofBudget(overlay, plan, housePositions(overlay, plan).at);
+  }, Pack3ChunkBudgetExceeded);
+  assert.equal(screening.verifyPlot(dense, { plan }), false);
+});
+
+test('original building counts are available independently of catalog and terrain capacity', () => {
+  const forest = { id: 'civ:surface-v1:17666723:-1:-1', biome: 'enchanted-forest', classification: 'village' };
+  const catalog = { query: () => [], get: () => null, planPlacement: () => null };
+  assert.equal(originalSettlementBuildingCount(forest), 8);
+  assert.deepEqual(openSettlementCatalogOffer({ catalog, site: forest, isGeographicallyEligible: () => true,
+    preserveBuildingCount: true }), { ok: false, state: 'insufficient-eligible-buildings', eligible: 0, minimum: 6, selectedCount: 8 });
+  assert.equal(originalSettlementBuildingCount({ id: 'civ:surface-v1:1775983142:13:-2', classification: 'city' }), 20);
+  assert.equal(originalSettlementBuildingCount({ ...forest, classification: 'city' }), undefined);
+  assert.equal(originalSettlementBuildingCount({ ...forest, id: 'civ:surface-v1:017666723:-1:-1' }), undefined);
+});
 
 test('indexed bearing refuses impossible rotated Town plots and leaves exact owner checks for the rest', () => {
   const world = { seed: 1775983142 }, town = { biome: 'desert', center: [1179, 11, 1925] };
@@ -35,6 +83,15 @@ test('indexed bearing refuses impossible rotated Town plots and leaves exact own
   assert.equal(screenIndexedFoundation(relief, contract, x, z, 1), 'foundation-depth');
   assert.equal(screenIndexedFoundation(relief, contract, x, z, 0), undefined);
   assert.equal(screenIndexedFoundation(relief, { ...contract, maxFoundationDepth: 4 }, x, z, 1), 'surface-rise');
+  const screen = createIndexedFoundationScreen(relief);
+  const deeper = { ...contract, maxFoundationDepth: 4 };
+  for (let attempt = 0; attempt < 2; attempt++) {
+    assert.equal(screen(contract, x, z, 1), 'foundation-depth');
+    assert.equal(screen(deeper, x, z, 1), 'surface-rise');
+    assert.equal(screen(contract, x, z, 0), undefined);
+    assert.equal(screen(contract, x - 6, z + 1, 1), undefined);
+  }
+  assert.equal(createIndexedFoundationScreen(flat)(contract, x, z, 1), undefined);
 
   const stoneBudget = index((px, pz) => ({ topY: px === x + 1 && (pz === z || pz === z + 2) ? 7 : 10 }));
   assert.equal(screenIndexedFoundation(stoneBudget, contract, x, z, 1), 'foundation-budget');
