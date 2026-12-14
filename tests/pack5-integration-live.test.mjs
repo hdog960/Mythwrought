@@ -171,6 +171,37 @@ test('save failure rolls back Pack 5 placement without editing base world bytes'
   assert.equal(s.getItem(pack5SidecarKey(7)),'CORRUPT');
 });
 
+test('a stale live Pack 5 placement preserves another writer’s valid primary and journal',()=>{
+ const s=store(),w=plainWorld();
+ for(const x of [0,2,4])w.set(x,3,0,BLOCK.STONE);
+ const first=createPack5LiveAdapter(w,{storage:s});
+ const place=(adapter,x)=>adapter.placeFacing([x+.5,5.5,.5],[0,-1,0],'pack5:080',0,null,{x:20,feet:4,z:20});
+ assert.ok(place(first,0).ok);
+ const stale=createPack5LiveAdapter(w,{storage:s}),mounted=stale.snapshot();
+ assert.ok(place(first,2).ok);
+ const newest=new Map(s.m);
+
+ assert.equal(place(stale,4).ok,false);
+ assert.deepEqual(stale.snapshot(),mounted);
+ assert.deepEqual(s.m,newest);
+ assert.deepEqual(createPack5LiveAdapter(w,{storage:s}).snapshot(),first.snapshot());
+});
+
+test('a stale Pack 5 adapter rejects explicit save and import even when stored bytes are valid',()=>{
+ const s=store(),w=plainWorld();
+ w.set(0,3,0,BLOCK.STONE);
+ const first=createPack5LiveAdapter(w,{storage:s});
+ const stale=createPack5LiveAdapter(w,{storage:s}),mounted=stale.snapshot();
+ assert.ok(first.layer.place('pack5:080',[0,4,0]).ok);
+ assert.ok(first.save().ok);
+ const newest=new Map(s.m);
+
+ assert.throws(()=>stale.save(),/outside this session/);
+ assert.throws(()=>stale.importJson(JSON.stringify(mounted),{confirmReplace:true}),/outside this session/);
+ assert.deepEqual(stale.snapshot(),mounted);
+ assert.deepEqual(s.m,newest);
+});
+
 test('failed canonical write is compensated so next reload cannot resurrect rejected furniture',()=>{
   const s=store(),w=plainWorld(),layer=createPack5ConstructionLayer(w);
   s.removeItem=k=>s.m.delete(k);
@@ -189,6 +220,36 @@ test('failed canonical write is compensated so next reload cannot resurrect reje
   const restored=createPack5ConstructionLayer(w);
   assert.equal(loadPack5SidecarSafe(s,restored).count,1);
   assert.equal(JSON.stringify(restored.snapshot()),old);
+});
+test('a Pack 5 write interrupted during backup preserves a competing writer’s full save triple',()=>{
+ const s=store(),w=plainWorld(),layer=createPack5ConstructionLayer(w);
+ for(const x of [0,2,4])w.set(x,3,0,BLOCK.STONE);
+ assert.ok(layer.place('pack5:080',[0,4,0]).ok);
+ savePack5SidecarSafe(s,layer);
+ const competingStore=store();
+ for(const [key,value] of s.m)competingStore.setItem(key,value);
+ const competing=createPack5ConstructionLayer(w);
+ loadPack5SidecarSafe(competingStore,competing);
+ assert.ok(competing.place('pack5:080',[2,4,0]).ok);
+ savePack5SidecarSafe(competingStore,competing);
+ const latest=new Map(competingStore.m);
+
+ assert.ok(layer.place('pack5:080',[4,4,0]).ok);
+ const initialWrite=s.setItem;
+ const backupKey=pack5SidecarKey(w.seed)+'.backup';
+ let interrupted=false;
+ s.setItem=(key,value)=>{
+  initialWrite(key,value);
+  if(!interrupted&&key===backupKey){
+   interrupted=true;
+   for(const [key,value] of latest)initialWrite(key,value);
+  }
+ };
+ assert.throws(()=>savePack5SidecarSafe(s,layer),/journal recovery uncertain/);
+ assert.deepEqual(s.m,latest);
+ const recovered=createPack5ConstructionLayer(w);
+ loadPack5SidecarSafe(s,recovered);
+ assert.deepEqual(recovered.snapshot(),competing.snapshot());
 });
 test('explicit Pack 5 import rejects cross-seed and conflict without consent, preserves backup',()=>{
   const s=store(),w=plainWorld(),a=createPack5LiveAdapter(w,{storage:s});

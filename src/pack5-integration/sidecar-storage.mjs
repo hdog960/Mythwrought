@@ -26,12 +26,13 @@ function readJournal(raw,seed){
   parseRaw(journal.raw,seed);
   return journal.raw;
 }
-export function loadPack5SidecarSafe(storage,layer,{restore=doc=>layer.restore(doc)}={}){
+function readSavedSlots(storage,layer){
   if(!storage||typeof storage.getItem!=='function'||!layer||!Number.isSafeInteger(layer.seed))
     throw Error('Invalid Pack 5 sidecar loader');
   const key=pack5SidecarKey(layer.seed);
-  const primary=storage.getItem(key),journal=storage.getItem(key+'.journal'),
-    backup=storage.getItem(key+'.backup');
+  return [storage.getItem(key),storage.getItem(key+'.journal'),storage.getItem(key+'.backup')];
+}
+function loadSavedSlots([primary,journal,backup],layer,{restore=doc=>layer.restore(doc)}={}){
   if(primary===null&&journal===null&&backup===null)return {source:'new',recovered:false,count:layer.count()};
   const errors=[];
   const entries=[];
@@ -47,11 +48,14 @@ export function loadPack5SidecarSafe(storage,layer,{restore=doc=>layer.restore(d
   }
   throw Error('Stored Pack 5 construction is damaged or unsupported; no saved bytes changed: '+errors.join('; ').slice(0,200));
 }
+export function loadPack5SidecarSafe(storage,layer,options){
+  return loadSavedSlots(readSavedSlots(storage,layer),layer,options);
+}
 /**
  * Explicit sidecar import. Does not modify schema-1 saves or another pack.
  * Input is validated against the physical fixture before touching storage.
  */
-export function importPack5SidecarSafe(storage,layer,raw,{confirmReplace=false,playerBox=null}={}){
+function importLayer(layer,raw,save,{confirmReplace=false,playerBox=null}={}){
   if(confirmReplace!==true)throw Error('Explicit Pack 5 import confirmation required');
   if(!layer||!Number.isSafeInteger(layer.seed))throw Error('Invalid Pack 5 import layer');
   const incoming=parseRaw(raw,layer.seed);
@@ -60,30 +64,36 @@ export function importPack5SidecarSafe(storage,layer,raw,{confirmReplace=false,p
     layer.restore(incoming);
     if(playerBox!==null&&layer.collidesPack5(playerBox))
       throw Error('Imported Pack 5 layout overlaps the player');
-    const result=savePack5SidecarSafe(storage,layer);
+    const result=save();
     return {...result,imported:true};
   }catch(error){
     if(error.rollbackVerified!==false)layer.restore(previous);
     throw error;
   }
 }
-export function savePack5SidecarSafe(storage,layer){
+export function importPack5SidecarSafe(storage,layer,raw,options){
+  return importLayer(layer,raw,()=>savePack5SidecarSafe(storage,layer),options);
+}
+const replacedSidecar='Pack 5 furnishing save changed outside this session; reload before editing';
+function writeSavedSlots(storage,layer,expected){
   if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||
      !layer||!Number.isSafeInteger(layer.seed))throw Error('Invalid Pack 5 sidecar saver');
   const key=pack5SidecarKey(layer.seed),raw=JSON.stringify(layer.snapshot());
   parseRaw(raw,layer.seed);
+  const slots=readSavedSlots(storage,layer);
+  if(expected&&slots.some((bytes,index)=>bytes!==expected[index]))throw Error(replacedSidecar);
   const journalKey=key+'.journal',backupKey=key+'.backup',
-    old=storage.getItem(key),previousJournal=storage.getItem(journalKey),
-    previousBackup=storage.getItem(backupKey);
+    [old,previousJournal,previousBackup]=slots;
   if(old!==null)parseRaw(old,layer.seed);
   if(previousJournal!==null){
     const pending=readJournal(previousJournal,layer.seed);
     if(pending!==old&&pending!==raw)throw Error('Unreconciled Pack 5 sidecar journal: export before replacing');
   }
   const before=new Map([[key,old],[journalKey,previousJournal],[backupKey,previousBackup]]);
-  const touched=[];
+  const touched=new Map();
   function write(item,value){
-    touched.push(item);
+    if(storage.getItem(item)!==before.get(item))throw Error(replacedSidecar);
+    touched.set(item,value);
     storage.setItem(item,value);
     if(storage.getItem(item)!==value)throw Error('Pack 5 storage readback failed');
   }
@@ -92,21 +102,31 @@ export function savePack5SidecarSafe(storage,layer){
     const record=JSON.stringify({version:1,seed:layer.seed,checksum:saveFingerprint(raw),raw});
     write(journalKey,record);
     write(key,raw);
-    return {ok:true,seed:layer.seed,count:layer.count(),bytes:raw.length};
+    return {saved:[raw,record,old!==null&&old!==raw?old:previousBackup],
+      result:{ok:true,seed:layer.seed,count:layer.count(),bytes:raw.length}};
   }catch(cause){
     // Without compensation, a successful journal followed by a failed primary
     // silently reappears after reload despite the game reporting a rollback.
     let rollbackVerified=true;
-    for(const item of [...new Set(touched)].reverse()){
-      try{
-        const value=before.get(item);
+    if(touched.size)try{
+      // A later writer may have selected the same backup bytes. Check the
+      // entire slot group before compensating any one slot.
+      for(const [item,value] of before){
+        const current=storage.getItem(item);
+        if(current!==value&&(!touched.has(item)||current!==touched.get(item)))
+          throw Error('Unexpected external/uncertain sidecar during rollback');
+      }
+      for(const [item,attempted] of [...touched].reverse()){
+        const value=before.get(item),current=storage.getItem(item);
+        if(current===value)continue;
+        if(current!==attempted)throw Error('Unexpected external/uncertain sidecar during rollback');
         if(value===null){
           if(typeof storage.removeItem!=='function')throw Error('No removal support');
           storage.removeItem(item);
         }else storage.setItem(item,value);
         if(storage.getItem(item)!==value)throw Error('Rollback readback mismatch');
-      }catch(_){rollbackVerified=false;}
-    }
+      }
+    }catch{rollbackVerified=false;}
     const error=new Error(rollbackVerified?
       'Pack 5 save failed; previous sidecar and journal verified intact':
       'Pack 5 save interrupted; journal recovery uncertain. Export current session.');
@@ -114,4 +134,20 @@ export function savePack5SidecarSafe(storage,layer){
     error.cause=cause;
     throw error;
   }
+}
+export function savePack5SidecarSafe(storage,layer){
+  return writeSavedSlots(storage,layer).result;
+}
+
+// Bind the live layer to the exact three slots used during loading or published
+// by its own last verified write. Recoverable journals may differ from primary.
+export function mountPack5SidecarStorage(storage,layer,options){
+  let expected=readSavedSlots(storage,layer);
+  const load=loadSavedSlots(expected,layer,options);
+  const save=()=>{
+    const {saved,result}=writeSavedSlots(storage,layer,expected);
+    expected=saved;
+    return result;
+  };
+  return Object.freeze({load,save,importJson:(raw,options)=>importLayer(layer,raw,save,options)});
 }
