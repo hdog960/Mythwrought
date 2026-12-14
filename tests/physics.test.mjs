@@ -1,7 +1,17 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK,collides,BODY_RADIUS,BODY_HEIGHT} from '../src/voxel.mjs';
-import {newPlayer,findSafeSpawn,stepPlayer,sweptPlayerDisplacement} from '../src/physics.mjs';
+import {captureWindRide,newPlayer,findSafeSpawn,stepPlayer,sweptPlayerDisplacement,validWindRideSnapshot} from '../src/physics.mjs';
+
+test('wind checkpoint snapshots require an active ride and exact own source fields',()=>{
+  assert.equal(captureWindRide(undefined,{}),null);
+  const matching={direction:1,x:272.5,z:251.3,lower:6,upper:145.12};
+  assert.equal(validWindRideSnapshot(matching),true);
+  const inherited=Object.assign(Object.create({z:matching.z}),{
+    direction:matching.direction,x:matching.x,lower:matching.lower,upper:matching.upper,extra:0,
+  });
+  assert.equal(validWindRideSnapshot(inherited),false);
+});
 
 function fixture(){
   const cells=new Map();

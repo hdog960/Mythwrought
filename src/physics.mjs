@@ -198,13 +198,14 @@ const windBounds=['x','z','lower','upper'];
 
 export function validWindRideSnapshot(snapshot){
   return snapshot!==null&&typeof snapshot==='object'&&Object.keys(snapshot).length===windBounds.length+1&&
-    (snapshot.direction===1||snapshot.direction===-1)&&windBounds.every(key=>Number.isFinite(snapshot[key]))&&
+    Object.hasOwn(snapshot,'direction')&&(snapshot.direction===1||snapshot.direction===-1)&&
+    windBounds.every(key=>Object.hasOwn(snapshot,key)&&Number.isFinite(snapshot[key]))&&
     snapshot.lower<snapshot.upper;
 }
 
 export function captureWindRide(world,player){
   const ride=windRides.get(player);
-  if(ride?.world!==world)return null;
+  if(!ride||ride.world!==world)return null;
   const {x,z,lower,upper}=ride.entry;
   const snapshot={direction:ride.direction,x,z,lower,upper};
   return validWindRideSnapshot(snapshot)?snapshot:null;
