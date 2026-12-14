@@ -1,0 +1,35 @@
+{
+  "stage": "stock Survival world created offline after a controlled random draw",
+  "errors": [],
+  "release": "20261214-ordinary-city-catalog-cache-rc1",
+  "creationMilliseconds": 71730,
+  "replayedDraws": 1,
+  "created": {
+    "seed": 1775983142,
+    "generator": "mythwrought-world-ascension-v56",
+    "status": {
+      "enabled": true,
+      "pack5Ready": false,
+      "saveLease": true,
+      "surveying": false,
+      "deferred": null,
+      "surveyStarts": 0
+    },
+    "spawn": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 1775983142,
+      "creative": false,
+      "onGround": true
+    },
+    "village": {
+      "site": null,
+      "citizens": [],
+      "tradeAvailable": false
+    },
+    "offline": true
+  },
+  "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    {\n      canonicalId: 'r1:house:snow:medium:003',\n      classes: [\n+       'city',\n+       'town',\n        'village',\n-       'town',\n-       'city'\n      ],\n      sourceVersion: '7e54ae979037a9ecb556f011cc2ab05b136cd3d03a239b07874174b2bf381612',\n      turns: [\n        0\n      ]\n...\n      classes: [\n+       'city',\n+       'town',\n        'village',\n-       'town',\n-       'city'\n      ],\n      sourceVersion: '3f0ff99c7f1b4f22002f89f6d037ebf016d375018c0c91241fa89a603bd61ca7',\n      turns: [\n        0\n      ]\n...\n      classes: [\n+       'city',\n+       'town',\n        'village',\n-       'town',\n-       'city'\n      ],\n      sourceVersion: '6e67f2fe8657698efc4e77d5776b101bcae457d3082f2bf8fac62b761e4eacfd',\n      turns: [\n        0\n      ]\n...\n      classes: [\n+       'town',\n        'village',\n-       'town'\n      ],\n      sourceVersion: '05a7a3303d9773d1747c298fb944ec855e818f1f9d04b58e0eaab3c028e02bb8',\n      turns: [\n        0\n      ]\n"
+}
