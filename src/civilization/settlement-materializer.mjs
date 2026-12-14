@@ -1,4 +1,4 @@
-import { createManual14SavedBridge, prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
+import { createManual14SavedBridge, MANUAL14_MAX_CELLS, prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
@@ -113,12 +113,17 @@ function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false }
         return;
       }
       const cells = originalModuleStaticPlacements(blueprint, entry.sourceVersion).filter(({ asset }) => /^pack[14]:/.test(asset));
+      if (cells.length > MANUAL14_MAX_CELLS) {
+        profiles.set(entry, { overCapacity: true });
+        return;
+      }
       const { width, depth } = blueprint.envelope;
       const heights = [...new Set(cells.map(({ at }) => at[1]))];
       profiles.set(entry, { cells, heights, extents: { x: width, z: depth }, decisions: new Map() });
     },
     verifyPose(entry, plan) {
       const profile = profiles.get(entry);
+      if (profile?.overCapacity) return false;
       if (!profile?.cells.length) return true;
       const [x, y, z] = plan.origin;
       if (profile.heights.some(height => !physicalCellY(y + height))) return false;

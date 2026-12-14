@@ -1,6 +1,6 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mjs';
-import { Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
+import { PACK3_RUNTIME_LIMIT, Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
@@ -66,6 +66,7 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
   const profiles = new Map();
   function verifyPose(entry, plan) {
     const profile = profiles.get(entry);
+    if (profile?.overCapacity) return false;
     if (!profile?.staticPlacements.length) return true;
     const [x, y, z] = plan.origin;
     if (!physicalCellY(y + profile.bottom) || !physicalCellY(y + profile.top)) return false;
@@ -95,6 +96,10 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
         return;
       }
       const staticPlacements = overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:'));
+      if (staticPlacements.length > PACK3_RUNTIME_LIMIT) {
+        profiles.set(entry, { overCapacity: true });
+        return;
+      }
       let bottom = Infinity, top = -Infinity;
       for (const { at: [, height] } of staticPlacements) {
         bottom = Math.min(bottom, height);

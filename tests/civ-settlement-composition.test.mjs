@@ -2,10 +2,12 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
-import { Pack3ChunkBudgetExceeded } from '../src/builder-assets/pack3-runtime.mjs';
+import { MANUAL14_MAX_CELLS } from '../src/builder-assets/manual14-layer.mjs';
+import { PACK3_RUNTIME_LIMIT, Pack3ChunkBudgetExceeded } from '../src/builder-assets/pack3-runtime.mjs';
 import { commitExploredSettlement } from '../src/civilization/ordinary-settlement-generation.mjs';
 import { createHearthRoofScreen, housePositions, validateHearthRoofBudget } from '../src/civilization/hearth-materializer.mjs';
 import { originalInstitutionPlacement } from '../src/civilization/original-institution.mjs';
+import { createCityPlotBudgetScreen } from '../src/civilization/settlement-materializer.mjs';
 import { describeOrdinarySettlementLocation, enableOrdinarySettlementSlot, readOrdinarySettlementIndex,
   storeOrdinarySettlementLocation } from '../src/civilization/ordinary-settlement-index.mjs';
 import { villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
@@ -74,6 +76,46 @@ test('the placement roof screen preserves the original institution footprint and
     validateHearthRoofBudget(overlay, plan, housePositions(overlay, plan).at);
   }, Pack3ChunkBudgetExceeded);
   assert.equal(screening.verifyPlot(dense, { plan }), false);
+});
+
+test('a roof above the seed-wide Pack 3 cap refuses every pose without requiring a section check', async () => {
+  const entry = { canonicalId: 'r1:house:temperate:large:050', sourceVersion };
+  const blueprint = { id: entry.canonicalId, footprint: { width: 1280, depth: 1280 } };
+  let count = 5080;
+  const catalog = { async loadBlueprint() { return blueprint; } };
+  const screening = createHearthRoofScreen(catalog, original => ({ original,
+    staticPlacements: Array.from({ length: count }, (_, i) => ({
+      at: [16 * (i % 80), 0, 16 * Math.floor(i / 80)], asset: 'pack3:023', orientation: 0,
+    })),
+  }));
+  await screening.preparePlot(entry, site);
+  for (const [origin, turns] of [[[0, 18, 0], 0], [[-5, 45, -19], 3]])
+    assert.equal(screening.verifyPose(entry, { origin, turns }), false);
+
+  count = PACK3_RUNTIME_LIMIT;
+  const boundary = { ...entry };
+  await screening.preparePlot(boundary, site);
+  assert.equal(screening.verifyPose(boundary, { origin: [0, 18, 0], turns: 0 }), true);
+});
+
+test('the City module screen checks exact section fit only within the seed-wide Manual 1/4 cap', async () => {
+  const entry = { canonicalId: 'r3:blacksmith:desert:large:050', sourceVersion };
+  const city = { ...site, biome: 'desert', classification: 'city' };
+  let count = MANUAL14_MAX_CELLS + 1;
+  const catalog = { async loadBlueprint(id) {
+    return { id, type: 'blacksmith', envelope: { width: 1024, depth: 1024 }, modules: [{
+      cells: Array.from({ length: count }, (_, i) => [16 * (i % 64), 0, 16 * Math.floor(i / 64), 'pack1:001']),
+    }] };
+  } };
+  const screening = createCityPlotBudgetScreen(catalog, () => assert.fail('Module must use its original placement owner'));
+  const plan = { origin: [0, 18, 0], turns: 0 };
+  await screening.preparePlot(entry, city);
+  assert.equal(screening.verifyPlot(entry, { plan }), false);
+
+  count = MANUAL14_MAX_CELLS;
+  const boundary = { ...entry };
+  await screening.preparePlot(boundary, city);
+  assert.equal(screening.verifyPlot(boundary, { plan }), true);
 });
 
 test('original building counts are available independently of catalog and terrain capacity', () => {
