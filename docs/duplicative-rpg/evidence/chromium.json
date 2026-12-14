@@ -1,0 +1,172 @@
+{
+  "browser": "156.0.8078.79",
+  "viewport": [
+    844,
+    390
+  ],
+  "initial": {
+    "stats": {
+      "lifetime": 1,
+      "historicalLives": 0,
+      "currentTime": 0,
+      "totalTime": 0,
+      "activeHistoricalLives": 0,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 9,
+      "materializedColumns": 9
+    },
+    "dimension": "overworld",
+    "pose": {
+      "x": 0.5,
+      "y": 12,
+      "z": 0.5,
+      "yaw": 3.141592653589793,
+      "pitch": -0.12
+    },
+    "revision": 0,
+    "drawInfo": {
+      "vertices": 1134,
+      "instances": 0,
+      "draws": 0,
+      "generation": 1
+    },
+    "clock": 0
+  },
+  "explored": {
+    "stats": {
+      "lifetime": 1,
+      "historicalLives": 0,
+      "currentTime": 2500000,
+      "totalTime": 2500000,
+      "activeHistoricalLives": 0,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 30,
+      "materializedColumns": 30
+    },
+    "dimension": "overworld",
+    "pose": {
+      "x": 0.5,
+      "y": 12.000627109375,
+      "z": -6.227509845667233,
+      "yaw": 3.141592653589793,
+      "pitch": -0.12
+    },
+    "revision": 0,
+    "drawInfo": {
+      "vertices": 2532,
+      "instances": 0,
+      "draws": 0,
+      "generation": 1
+    },
+    "clock": 2500000
+  },
+  "reset": {
+    "stats": {
+      "lifetime": 2,
+      "historicalLives": 1,
+      "currentTime": 0,
+      "totalTime": 2500000,
+      "activeHistoricalLives": 1,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 30,
+      "materializedColumns": 9
+    },
+    "dimension": "overworld",
+    "pose": {
+      "x": 0.5,
+      "y": 12,
+      "z": 0.5,
+      "yaw": 3.141592653589793,
+      "pitch": -0.12
+    },
+    "revision": 0,
+    "drawInfo": {
+      "vertices": 1134,
+      "instances": 1,
+      "draws": 1,
+      "generation": 2
+    },
+    "clock": 0
+  },
+  "after": {
+    "stats": {
+      "lifetime": 2,
+      "historicalLives": 1,
+      "currentTime": 600000,
+      "totalTime": 3100000,
+      "activeHistoricalLives": 1,
+      "fastestSuccessful": null,
+      "bossTimes": {},
+      "discoveredColumns": 30,
+      "materializedColumns": 9
+    },
+    "dimension": "overworld",
+    "pose": {
+      "x": 0.5,
+      "y": 12,
+      "z": 0.5,
+      "yaw": 3.141592653589793,
+      "pitch": -0.12
+    },
+    "revision": 2,
+    "drawInfo": {
+      "vertices": 1158,
+      "instances": 1,
+      "draws": 1,
+      "generation": 1
+    },
+    "clock": 600000
+  },
+  "archiveRecovery": {
+    "incomplete": "Temporal archive is incomplete",
+    "fallbackLives": 0
+  },
+  "rendererBench": [
+    {
+      "n": 10,
+      "instances": 10,
+      "draws": 2,
+      "p50": 0.39999999990686774,
+      "p95": 4
+    },
+    {
+      "n": 100,
+      "instances": 100,
+      "draws": 2,
+      "p50": 0.4000000001396984,
+      "p95": 2.6000000000931323
+    },
+    {
+      "n": 500,
+      "instances": 500,
+      "draws": 2,
+      "p50": 0.39999999990686774,
+      "p95": 1
+    },
+    {
+      "n": 1000,
+      "instances": 1000,
+      "draws": 2,
+      "p50": 0.5,
+      "p95": 1.1000000000931323
+    },
+    {
+      "n": 5000,
+      "instances": 5000,
+      "draws": 10,
+      "p50": 0.7999999998137355,
+      "p95": 2.0999999998603016
+    },
+    {
+      "n": 10000,
+      "instances": 10000,
+      "draws": 20,
+      "p50": 2.1000000000931323,
+      "p95": 4.2999999998137355
+    }
+  ],
+  "result": "PASS"
+}

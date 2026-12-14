@@ -1,0 +1,700 @@
+TAP version 13
+# Subtest: G2A starts feature-off, deeply immutable and without hidden world side effects
+ok 1 - G2A starts feature-off, deeply immutable and without hidden world side effects
+  ---
+  duration_ms: 2.475751
+  type: 'test'
+  ...
+# Subtest: G2A requires explicit real readiness AND complete player-body clearance before arming
+ok 2 - G2A requires explicit real readiness AND complete player-body clearance before arming
+  ---
+  duration_ms: 0.745632
+  type: 'test'
+  ...
+# Subtest: G2A preserves exactly four distinct speed profiles
+ok 3 - G2A preserves exactly four distinct speed profiles
+  ---
+  duration_ms: 1.779761
+  type: 'test'
+  ...
+# Subtest: G2A frame time caps at 50 ms and rejects non-finite or over-range inputs
+ok 4 - G2A frame time caps at 50 ms and rejects non-finite or over-range inputs
+  ---
+  duration_ms: 0.436495
+  type: 'test'
+  ...
+# Subtest: G2A diagonals including vertical motion normalize to selected speed
+ok 5 - G2A diagonals including vertical motion normalize to selected speed
+  ---
+  duration_ms: 0.294526
+  type: 'test'
+  ...
+# Subtest: G2A yaw rotates flight but does not adjust vertical position
+ok 6 - G2A yaw rotates flight but does not adjust vertical position
+  ---
+  duration_ms: 3.39537
+  type: 'test'
+  ...
+# Subtest: G2A altitude bounds prevent unsafe overshoot, never clamp into a colliding surface
+ok 7 - G2A altitude bounds prevent unsafe overshoot, never clamp into a colliding surface
+  ---
+  duration_ms: 3.050811
+  type: 'test'
+  ...
+# Subtest: G2A segment-checks full body collisions and preserves prior position
+ok 8 - G2A segment-checks full body collisions and preserves prior position
+  ---
+  duration_ms: 0.306533
+  type: 'test'
+  ...
+# Subtest: G2A refuses unloaded regions and emits bounded plans, not actual chunk work
+ok 9 - G2A refuses unloaded regions and emits bounded plans, not actual chunk work
+  ---
+  duration_ms: 0.796448
+  type: 'test'
+  ...
+# Subtest: G2A cannot change worlds without blocking and keeping original position
+ok 10 - G2A cannot change worlds without blocking and keeping original position
+  ---
+  duration_ms: 0.589973
+  type: 'test'
+  ...
+# Subtest: G2A demands collision, readiness and vertical section authorities
+ok 11 - G2A demands collision, readiness and vertical section authorities
+  ---
+  duration_ms: 0.303699
+  type: 'test'
+  ...
+# Subtest: G2A explicit hold retains hover and clears pending prefetch without changing world
+ok 12 - G2A explicit hold retains hover and clears pending prefetch without changing world
+  ---
+  duration_ms: 0.77093
+  type: 'test'
+  ...
+# Subtest: G2A malformed starting coordinates/bounds/tokens fail closed
+ok 13 - G2A malformed starting coordinates/bounds/tokens fail closed
+  ---
+  duration_ms: 0.235398
+  type: 'test'
+  ...
+# Subtest: G2A owns no native DOM handlers and begins Explore-only with zero flight intent
+ok 14 - G2A owns no native DOM handlers and begins Explore-only with zero flight intent
+  ---
+  duration_ms: 0.286483
+  type: 'test'
+  ...
+# Subtest: G2A refuses flight-input capture without feature gate and verified arm
+ok 15 - G2A refuses flight-input capture without feature gate and verified arm
+  ---
+  duration_ms: 0.20279
+  type: 'test'
+  ...
+# Subtest: G2A two independent pointer owners cannot steal each other
+ok 16 - G2A two independent pointer owners cannot steal each other
+  ---
+  duration_ms: 0.657262
+  type: 'test'
+  ...
+# Subtest: G2A releases only the owning pad, preserving the other thumb
+ok 17 - G2A releases only the owning pad, preserving the other thumb
+  ---
+  duration_ms: 0.337449
+  type: 'test'
+  ...
+# Subtest: G2A held UP/DOWN separately affect vertical flight until finger release
+ok 18 - G2A held UP/DOWN separately affect vertical flight until finger release
+  ---
+  duration_ms: 0.425158
+  type: 'test'
+  ...
+# Subtest: G2A landing button is a request, never an unauthorized gravity transition
+ok 19 - G2A landing button is a request, never an unauthorized gravity transition
+  ---
+  duration_ms: 0.233406
+  type: 'test'
+  ...
+# Subtest: G2A keyboard mappings never override native focus and can be cancelled
+ok 20 - G2A keyboard mappings never override native focus and can be cancelled
+  ---
+  duration_ms: 0.169771
+  type: 'test'
+  ...
+# Subtest: G2A pointer IDs must be valid and move axes finite
+ok 21 - G2A pointer IDs must be valid and move axes finite
+  ---
+  duration_ms: 0.243931
+  type: 'test'
+  ...
+# Subtest: G2A blur, hidden, contextloss, orientation and overlay cancel every held input
+ok 22 - G2A blur, hidden, contextloss, orientation and overlay cancel every held input
+  ---
+  duration_ms: 0.245683
+  type: 'test'
+  ...
+# Subtest: G2A resume requires external flight safety and clears old inputs
+ok 23 - G2A resume requires external flight safety and clears old inputs
+  ---
+  duration_ms: 0.215088
+  type: 'test'
+  ...
+# Subtest: G2A only restores ordinary Explore ownership after verified landing
+ok 24 - G2A only restores ordinary Explore ownership after verified landing
+  ---
+  duration_ms: 0.109772
+  type: 'test'
+  ...
+# Subtest: G2A region key uses 16-cell XZ and source-provided vertical section
+ok 25 - G2A region key uses 16-cell XZ and source-provided vertical section
+  ---
+  duration_ms: 0.175329
+  type: 'test'
+  ...
+# Subtest: G2A prefetch plans at most two new unique requests per tick
+ok 26 - G2A prefetch plans at most two new unique requests per tick
+  ---
+  duration_ms: 0.278292
+  type: 'test'
+  ...
+# Subtest: G2A prefetch deduplicates repeated region positions
+ok 27 - G2A prefetch deduplicates repeated region positions
+  ---
+  duration_ms: 0.11527
+  type: 'test'
+  ...
+# Subtest: G2A prefetch never grows past six pending requests
+ok 28 - G2A prefetch never grows past six pending requests
+  ---
+  duration_ms: 0.204783
+  type: 'test'
+  ...
+# Subtest: G2A direction/world changes produce cancellation plans, not world commands
+ok 29 - G2A direction/world changes produce cancellation plans, not world commands
+  ---
+  duration_ms: 0.18202
+  type: 'test'
+  ...
+# Subtest: G2A settling/cancelling queued plans never mutate prior immutable state
+ok 30 - G2A settling/cancelling queued plans never mutate prior immutable state
+  ---
+  duration_ms: 0.551135
+  type: 'test'
+  ...
+# Subtest: G2A prefetch rejects unsafe coordinates and missing real readiness
+ok 31 - G2A prefetch rejects unsafe coordinates and missing real readiness
+  ---
+  duration_ms: 0.166466
+  type: 'test'
+  ...
+# Subtest: G2A finds a host-verified solid, clear, streamed landing
+ok 32 - G2A finds a host-verified solid, clear, streamed landing
+  ---
+  duration_ms: 0.328887
+  type: 'test'
+  ...
+# Subtest: G2A landing fails closed on unloaded, unsupported, colliding or unsafe descent
+ok 33 - G2A landing fails closed on unloaded, unsupported, colliding or unsafe descent
+  ---
+  duration_ms: 0.273354
+  type: 'test'
+  ...
+# Subtest: G2A landing refuses distant, rising, out-of-height and overlarge searches
+ok 34 - G2A landing refuses distant, rising, out-of-height and overlarge searches
+  ---
+  duration_ms: 0.3317
+  type: 'test'
+  ...
+# Subtest: G2A does not force gravity when landing is missing or changes after approval
+ok 35 - G2A does not force gravity when landing is missing or changes after approval
+  ---
+  duration_ms: 0.16218
+  type: 'test'
+  ...
+# Subtest: G2A successful landing describes safe grounded restore without applying world changes
+ok 36 - G2A successful landing describes safe grounded restore without applying world changes
+  ---
+  duration_ms: 0.159846
+  type: 'test'
+  ...
+# Subtest: G2A refuses stale world landing authority even if candidate coordinates match
+ok 37 - G2A refuses stale world landing authority even if candidate coordinates match
+  ---
+  duration_ms: 0.149812
+  type: 'test'
+  ...
+# Subtest: verified edit, undo and redo transfer only on owner readback
+ok 38 - verified edit, undo and redo transfer only on owner readback
+  ---
+  duration_ms: 1.709138
+  type: 'test'
+  ...
+# Subtest: undo preserves exact structured owner state and rotation
+ok 39 - undo preserves exact structured owner state and rotation
+  ---
+  duration_ms: 2.131001
+  type: 'test'
+  ...
+# Subtest: world mismatch cannot call owner or consume history
+ok 40 - world mismatch cannot call owner or consume history
+  ---
+  duration_ms: 0.238493
+  type: 'test'
+  ...
+# Subtest: unrelated edit conflict never overwrites owner and clears history
+ok 41 - unrelated edit conflict never overwrites owner and clears history
+  ---
+  duration_ms: 0.213205
+  type: 'test'
+  ...
+# Subtest: owner rejection with intact state preserves undo for later
+ok 42 - owner rejection with intact state preserves undo for later
+  ---
+  duration_ms: 0.351249
+  type: 'test'
+  ...
+# Subtest: truthy nonboolean and incorrect owner readback never count as success
+ok 43 - truthy nonboolean and incorrect owner readback never count as success
+  ---
+  duration_ms: 0.249058
+  type: 'test'
+  ...
+# Subtest: unverified partial owner mutation invalidates history rather than forging rollback
+ok 44 - unverified partial owner mutation invalidates history rather than forging rollback
+  ---
+  duration_ms: 0.22317
+  type: 'test'
+  ...
+# Subtest: new successful edit invalidates redo, bounded history evicts oldest
+ok 45 - new successful edit invalidates redo, bounded history evicts oldest
+  ---
+  duration_ms: 0.21627
+  type: 'test'
+  ...
+# Subtest: new world and explicit reset cannot replay previous seed
+ok 46 - new world and explicit reset cannot replay previous seed
+  ---
+  duration_ms: 0.312262
+  type: 'test'
+  ...
+# Subtest: no-op and malformed records do not enter history
+ok 47 - no-op and malformed records do not enter history
+  ---
+  duration_ms: 0.528572
+  type: 'test'
+  ...
+# Subtest: G2B feature is OFF on initial boot, requires explicit user gesture
+ok 48 - G2B feature is OFF on initial boot, requires explicit user gesture
+  ---
+  duration_ms: 2.395903
+  type: 'test'
+  ...
+# Subtest: G2B no G1 inventory activation or new flight save format
+ok 49 - G2B no G1 inventory activation or new flight save format
+  ---
+  duration_ms: 0.406742
+  type: 'test'
+  ...
+# Subtest: G2B basic compatibility with saved-world loader is unchanged
+ok 50 - G2B basic compatibility with saved-world loader is unchanged
+  ---
+  duration_ms: 0.192896
+  type: 'test'
+  ...
+# Subtest: G2B source never creates independent mesh upload on flight
+ok 51 - G2B source never creates independent mesh upload on flight
+  ---
+  duration_ms: 0.206696
+  type: 'test'
+  ...
+# Subtest: G2B disabled default retains ordinary movement and action bindings
+ok 52 - G2B disabled default retains ordinary movement and action bindings
+  ---
+  duration_ms: 0.415464
+  type: 'test'
+  ...
+# Subtest: G2B rejects unsafe landing instead of enabling walking gravity
+ok 53 - G2B rejects unsafe landing instead of enabling walking gravity
+  ---
+  duration_ms: 0.202439
+  type: 'test'
+  ...
+# Subtest: G2B preserves original two-thumb MOVE and LOOK pads and world minimap
+ok 54 - G2B preserves original two-thumb MOVE and LOOK pads and world minimap
+  ---
+  duration_ms: 2.371016
+  type: 'test'
+  ...
+# Subtest: G2B flight uses original physical button IDs with gated Explore actions
+ok 55 - G2B flight uses original physical button IDs with gated Explore actions
+  ---
+  duration_ms: 2.565564
+  type: 'test'
+  ...
+# Subtest: iPhone native Touch Events own independent MOVE/LOOK/UP/DOWN fingers
+ok 56 - iPhone native Touch Events own independent MOVE/LOOK/UP/DOWN fingers
+  ---
+  duration_ms: 0.472649
+  type: 'test'
+  ...
+# Subtest: G2B source uses separate independent pointer ownership and release
+ok 57 - G2B source uses separate independent pointer ownership and release
+  ---
+  duration_ms: 0.340223
+  type: 'test'
+  ...
+# Subtest: G2B pure two-thumb dispatch is released separately and does not steal
+ok 58 - G2B pure two-thumb dispatch is released separately and does not steal
+  ---
+  duration_ms: 0.842065
+  type: 'test'
+  ...
+# Subtest: G2B source clears flight input on blur, visibility, map, context loss
+ok 59 - G2B source clears flight input on blur, visibility, map, context loss
+  ---
+  duration_ms: 2.885958
+  type: 'test'
+  ...
+# Subtest: G2B first resumed W or thumb input is safety-checked before capture
+ok 60 - G2B first resumed W or thumb input is safety-checked before capture
+  ---
+  duration_ms: 0.232724
+  type: 'test'
+  ...
+# Subtest: G2B LAND tap cannot emit a delayed Explore JUMP or edit after mode flip
+ok 61 - G2B LAND tap cannot emit a delayed Explore JUMP or edit after mode flip
+  ---
+  duration_ms: 1.375715
+  type: 'test'
+  ...
+# Subtest: G2B no unsafe change to walking ownership during failed landing
+ok 62 - G2B no unsafe change to walking ownership during failed landing
+  ---
+  duration_ms: 0.535682
+  type: 'test'
+  ...
+# Subtest: G2B mode UI is optional, accessible, not persisted, and labels dynamically change
+ok 63 - G2B mode UI is optional, accessible, not persisted, and labels dynamically change
+  ---
+  duration_ms: 0.456956
+  type: 'test'
+  ...
+# Subtest: G2B world switches and all restore paths reset airborne state before new spawn
+ok 64 - G2B world switches and all restore paths reset airborne state before new spawn
+  ---
+  duration_ms: 2.724659
+  type: 'test'
+  ...
+# Subtest: canonical slot and schema remain byte-for-byte compatible with v0.08
+ok 65 - canonical slot and schema remain byte-for-byte compatible with v0.08
+  ---
+  duration_ms: 270.48239
+  type: 'test'
+  ...
+# Subtest: old v0.01 and v0.08 keys open without automatic migration
+ok 66 - old v0.01 and v0.08 keys open without automatic migration
+  ---
+  duration_ms: 104.662449
+  type: 'test'
+  ...
+# Subtest: different seed slots never read or overwrite each other
+ok 67 - different seed slots never read or overwrite each other
+  ---
+  duration_ms: 369.183094
+  type: 'test'
+  ...
+# Subtest: each successful change archives the previous validated primary
+ok 68 - each successful change archives the previous validated primary
+  ---
+  duration_ms: 137.29247
+  type: 'test'
+  ...
+# Subtest: corrupt canonical data recovers from checksum-verified journal, no deletion
+ok 69 - corrupt canonical data recovers from checksum-verified journal, no deletion
+  ---
+  duration_ms: 212.182535
+  type: 'test'
+  ...
+# Subtest: tampered journal cannot override a valid canonical save
+ok 70 - tampered journal cannot override a valid canonical save
+  ---
+  duration_ms: 79.721949
+  type: 'test'
+  ...
+# Subtest: backup recovers when both primary and journal are damaged
+ok 71 - backup recovers when both primary and journal are damaged
+  ---
+  duration_ms: 156.95057
+  type: 'test'
+  ...
+# Subtest: completely corrupt seed refuses silent reset or overwriting older bytes
+ok 72 - completely corrupt seed refuses silent reset or overwriting older bytes
+  ---
+  duration_ms: 49.263238
+  type: 'test'
+  ...
+# Subtest: write failure before backup leaves previous world intact
+ok 73 - write failure before backup leaves previous world intact
+  ---
+  duration_ms: 104.706484
+  type: 'test'
+  ...
+# Subtest: write failure after journal leaves old canonical, but does not report success
+ok 74 - write failure after journal leaves old canonical, but does not report success
+  ---
+  duration_ms: 212.209404
+  type: 'test'
+  ...
+# Subtest: journal write corruption is detected via read-after-write verification
+ok 75 - journal write corruption is detected via read-after-write verification
+  ---
+  duration_ms: 38.631727
+  type: 'test'
+  ...
+# Subtest: selected world preference failure never lies about saved edits
+ok 76 - selected world preference failure never lies about saved edits
+  ---
+  duration_ms: 50.25832
+  type: 'test'
+  ...
+# Subtest: bad export, seed mismatch, excessive edits, duplicates and wrong schema rejected
+ok 77 - bad export, seed mismatch, excessive edits, duplicates and wrong schema rejected
+  ---
+  duration_ms: 112.445809
+  type: 'test'
+  ...
+# Subtest: original save exports round-trip exactly without wrapper or migration
+ok 78 - original save exports round-trip exactly without wrapper or migration
+  ---
+  duration_ms: 51.309864
+  type: 'test'
+  ...
+# Subtest: corrupted legacy world never silently becomes empty new seed
+ok 79 - corrupted legacy world never silently becomes empty new seed
+  ---
+  duration_ms: 0.485999
+  type: 'test'
+  ...
+# Subtest: explicit import repair preserves exact damaged bytes while restoring valid data
+ok 80 - explicit import repair preserves exact damaged bytes while restoring valid data
+  ---
+  duration_ms: 114.689432
+  type: 'test'
+  ...
+# Subtest: verified stale journal takes precedence only when it differs from the primary
+ok 81 - verified stale journal takes precedence only when it differs from the primary
+  ---
+  duration_ms: 208.489368
+  type: 'test'
+  ...
+# Subtest: damaged evidence cannot be silently replaced with different damaged bytes
+ok 82 - damaged evidence cannot be silently replaced with different damaged bytes
+  ---
+  duration_ms: 98.891065
+  type: 'test'
+  ...
+# Subtest: unreconciled verified journal cannot be overwritten by unrelated later save
+ok 83 - unreconciled verified journal cannot be overwritten by unrelated later save
+  ---
+  duration_ms: 261.853064
+  type: 'test'
+  ...
+# Subtest: valid pending journal protects missing canonical key without resetting world
+ok 84 - valid pending journal protects missing canonical key without resetting world
+  ---
+  duration_ms: 114.984312
+  type: 'test'
+  ...
+# Subtest: all 467 cells uniquely partitioned; legacy keys unchanged
+ok 85 - all 467 cells uniquely partitioned; legacy keys unchanged
+  ---
+  duration_ms: 5.002678
+  type: 'test'
+  ...
+# Subtest: former ceiling, signed x/z and upper vertical seams invalidate both owners
+ok 86 - former ceiling, signed x/z and upper vertical seams invalidate both owners
+  ---
+  duration_ms: 10.798358
+  type: 'test'
+  ...
+# Subtest: actual original VoxelWorld physical upper edits, native ray/collision and cold schema-1 restore
+ok 87 - actual original VoxelWorld physical upper edits, native ray/collision and cold schema-1 restore
+  ---
+  duration_ms: 2.350566
+  type: 'test'
+  ...
+# Subtest: historical M7 and current M8 profile saves retain generator and admit sparse upper edits
+ok 88 - historical M7 and current M8 profile saves retain generator and admit sparse upper edits
+  ---
+  duration_ms: 1076.716832
+  type: 'test'
+  ...
+# Subtest: exact inherited source mesher reads real original sparse edits and culls vertical seam
+ok 89 - exact inherited source mesher reads real original sparse edits and culls vertical seam
+  ---
+  duration_ms: 8.7033
+  type: 'test'
+  ...
+# Subtest: deterministic positive and negative coordinates
+ok 90 - deterministic positive and negative coordinates
+  ---
+  duration_ms: 244.626095
+  type: 'test'
+  ...
+# Subtest: negative chunk boundaries use floor division
+ok 91 - negative chunk boundaries use floor division
+  ---
+  duration_ms: 0.173556
+  type: 'test'
+  ...
+# Subtest: edits survive restore and original values revert cleanly
+ok 92 - edits survive restore and original values revert cleanly
+  ---
+  duration_ms: 56.692003
+  type: 'test'
+  ...
+# Subtest: invalid saves and out of bounds edits are rejected
+ok 93 - invalid saves and out of bounds edits are rejected
+  ---
+  duration_ms: 0.977756
+  type: 'test'
+  ...
+# Subtest: chunk mesh has valid triangles and non-empty geometry
+ok 94 - chunk mesh has valid triangles and non-empty geometry
+  ---
+  duration_ms: 149.273914
+  type: 'test'
+  ...
+# Subtest: raycasts meet real block and report prior adjacent air
+ok 95 - raycasts meet real block and report prior adjacent air
+  ---
+  duration_ms: 17.025116
+  type: 'test'
+  ...
+# Subtest: collision detects solid voxels without treating air as solid
+ok 96 - collision detects solid voxels without treating air as solid
+  ---
+  duration_ms: 13.783983
+  type: 'test'
+  ...
+# Subtest: material vertex stride includes tile coordinates and valid material IDs
+ok 97 - material vertex stride includes tile coordinates and valid material IDs
+  ---
+  duration_ms: 47.461033
+  type: 'test'
+  ...
+# Subtest: chunk window has unique deterministic nearest-first coordinates at negative bounds
+ok 98 - chunk window has unique deterministic nearest-first coordinates at negative bounds
+  ---
+  duration_ms: 0.533509
+  type: 'test'
+  ...
+# Subtest: seeded voxel samples are stable at positive and negative chunk boundaries
+ok 99 - seeded voxel samples are stable at positive and negative chunk boundaries
+  ---
+  duration_ms: 508.026773
+  type: 'test'
+  ...
+# Subtest: shared chunk border does not emit interior cube faces or cracks
+ok 100 - shared chunk border does not emit interior cube faces or cracks
+  ---
+  duration_ms: 2.365898
+  type: 'test'
+  ...
+# Subtest: exact ray traverses 3D voxel cell boundaries without missing thin faces
+ok 101 - exact ray traverses 3D voxel cell boundaries without missing thin faces
+  ---
+  duration_ms: 39.847113
+  type: 'test'
+  ...
+# Subtest: exact ray targets diagonals, negative boundaries, and permits zero-distance hits
+ok 102 - exact ray targets diagonals, negative boundaries, and permits zero-distance hits
+  ---
+  duration_ms: 12.950751
+  type: 'test'
+  ...
+# Subtest: highlight wireframe has exactly twelve world-space cube edges
+ok 103 - highlight wireframe has exactly twelve world-space cube edges
+  ---
+  duration_ms: 0.491166
+  type: 'test'
+  ...
+# Subtest: sky S1 is exactly 24 real minutes per in-world day, with exact wrapping
+ok 104 - sky S1 is exactly 24 real minutes per in-world day, with exact wrapping
+  ---
+  duration_ms: 2.150129
+  type: 'test'
+  ...
+# Subtest: clock is a pure deterministic function of phase and monotonic elapsed time
+ok 105 - clock is a pure deterministic function of phase and monotonic elapsed time
+  ---
+  duration_ms: 0.528231
+  type: 'test'
+  ...
+# Subtest: SET DAY and SET NIGHT jump instantly but the cycle continues at same rate
+ok 106 - SET DAY and SET NIGHT jump instantly but the cycle continues at same rate
+  ---
+  duration_ms: 0.675288
+  type: 'test'
+  ...
+# Subtest: same-seed reload advances from its independent persisted wall anchor
+ok 107 - same-seed reload advances from its independent persisted wall anchor
+  ---
+  duration_ms: 0.268467
+  type: 'test'
+  ...
+# Subtest: background and open settings do not clamp or pause elapsed sky time
+ok 108 - background and open settings do not clamp or pause elapsed sky time
+  ---
+  duration_ms: 0.295327
+  type: 'test'
+  ...
+# Subtest: localStorage clock sidecar never writes canonical schema-1 or journal keys
+ok 109 - localStorage clock sidecar never writes canonical schema-1 or journal keys
+  ---
+  duration_ms: 0.980109
+  type: 'test'
+  ...
+# Subtest: independent seed sidecars cannot bleed into neighboring worlds
+ok 110 - independent seed sidecars cannot bleed into neighboring worlds
+  ---
+  duration_ms: 0.33784
+  type: 'test'
+  ...
+# Subtest: invalid sidecars are not destroyed or automatically replaced
+ok 111 - invalid sidecars are not destroyed or automatically replaced
+  ---
+  duration_ms: 0.312773
+  type: 'test'
+  ...
+# Subtest: readonly/corrupt world protection never writes even the sky sidecar
+ok 112 - readonly/corrupt world protection never writes even the sky sidecar
+  ---
+  duration_ms: 0.246375
+  type: 'test'
+  ...
+# Subtest: unavailable quota or permission keeps in-memory clock running
+ok 113 - unavailable quota or permission keeps in-memory clock running
+  ---
+  duration_ms: 0.334354
+  type: 'test'
+  ...
+# Subtest: wall clock adjustments do not speed up an active session
+ok 114 - wall clock adjustments do not speed up an active session
+  ---
+  duration_ms: 0.202149
+  type: 'test'
+  ...
+# Subtest: phase validation rejects NaN, infinity and unsafe identifiers
+ok 115 - phase validation rejects NaN, infinity and unsafe identifiers
+  ---
+  duration_ms: 0.249128
+  type: 'test'
+  ...
+1..115
+# tests 115
+# suites 0
+# pass 115
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2975.351592

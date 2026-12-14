@@ -1,0 +1,603 @@
+{
+  "node": "v24.22.3",
+  "platform": "linux",
+  "arch": "x64",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "availableCPUs": 4,
+  "results": [
+    {
+      "scenario": "shared",
+      "n": 10,
+      "events": 670,
+      "actions": 60,
+      "encodedBytes": 22827,
+      "hydrateMs": 4.52,
+      "heapAfterHydrateMiB": 7.65,
+      "peakRssMiB": 46.89,
+      "activeAtStart": 10,
+      "slices": 85,
+      "replayWallMs": 5.46,
+      "totalDrawBatches": 79,
+      "replayMs": {
+        "p50": 0.013,
+        "p95": 0.253,
+        "max": 0.441
+      },
+      "collectMs": {
+        "p50": 0.006,
+        "p95": 0.019,
+        "max": 0.257
+      },
+      "combinedSliceMs": {
+        "p50": 0.019,
+        "p95": 0.287,
+        "max": 0.456
+      },
+      "incrementalSnapshotMs": 0.14,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "shared",
+      "n": 100,
+      "events": 6700,
+      "actions": 600,
+      "encodedBytes": 227041,
+      "hydrateMs": 10.51,
+      "heapAfterHydrateMiB": 7.81,
+      "peakRssMiB": 50.18,
+      "activeAtStart": 100,
+      "slices": 85,
+      "replayWallMs": 13.38,
+      "totalDrawBatches": 79,
+      "replayMs": {
+        "p50": 0.06,
+        "p95": 0.478,
+        "max": 0.986
+      },
+      "collectMs": {
+        "p50": 0.017,
+        "p95": 0.083,
+        "max": 0.424
+      },
+      "combinedSliceMs": {
+        "p50": 0.085,
+        "p95": 0.513,
+        "max": 1.035
+      },
+      "incrementalSnapshotMs": 0.12,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "shared",
+      "n": 500,
+      "events": 33500,
+      "actions": 3000,
+      "encodedBytes": 1135941,
+      "hydrateMs": 30.24,
+      "heapAfterHydrateMiB": 8.3,
+      "peakRssMiB": 53.8,
+      "activeAtStart": 500,
+      "slices": 85,
+      "replayWallMs": 47.72,
+      "totalDrawBatches": 79,
+      "replayMs": {
+        "p50": 0.273,
+        "p95": 1.676,
+        "max": 3.3
+      },
+      "collectMs": {
+        "p50": 0.067,
+        "p95": 0.209,
+        "max": 0.624
+      },
+      "combinedSliceMs": {
+        "p50": 0.366,
+        "p95": 1.771,
+        "max": 3.369
+      },
+      "incrementalSnapshotMs": 0.2,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "shared",
+      "n": 1000,
+      "events": 67000,
+      "actions": 6000,
+      "encodedBytes": 2272250,
+      "hydrateMs": 55.24,
+      "heapAfterHydrateMiB": 8.93,
+      "peakRssMiB": 65.75,
+      "activeAtStart": 1000,
+      "slices": 91,
+      "replayWallMs": 174.48,
+      "totalDrawBatches": 170,
+      "replayMs": {
+        "p50": 0.549,
+        "p95": 4.735,
+        "max": 35.803
+      },
+      "collectMs": {
+        "p50": 0.139,
+        "p95": 0.953,
+        "max": 1.951
+      },
+      "combinedSliceMs": {
+        "p50": 0.68,
+        "p95": 6.686,
+        "max": 37.439
+      },
+      "incrementalSnapshotMs": 0.25,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "shared",
+      "n": 5000,
+      "events": 335000,
+      "actions": 30000,
+      "encodedBytes": 11361250,
+      "hydrateMs": 225.34,
+      "heapAfterHydrateMiB": 13.95,
+      "peakRssMiB": 108.8,
+      "activeAtStart": 5000,
+      "slices": 365,
+      "replayWallMs": 564.54,
+      "totalDrawBatches": 3570,
+      "replayMs": {
+        "p50": 0.876,
+        "p95": 2.263,
+        "max": 6.819
+      },
+      "collectMs": {
+        "p50": 0.437,
+        "p95": 1.158,
+        "max": 2.975
+      },
+      "combinedSliceMs": {
+        "p50": 1.373,
+        "p95": 3.272,
+        "max": 9.676
+      },
+      "incrementalSnapshotMs": 0.13,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "shared",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 411.09,
+      "heapAfterHydrateMiB": 20.12,
+      "peakRssMiB": 238.71,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1697.91,
+      "totalDrawBatches": 13790,
+      "replayMs": {
+        "p50": 1.02,
+        "p95": 2.189,
+        "max": 8.28
+      },
+      "collectMs": {
+        "p50": 1.012,
+        "p95": 2.582,
+        "max": 38.048
+      },
+      "combinedSliceMs": {
+        "p50": 2.066,
+        "p95": 4.428,
+        "max": 46.329
+      },
+      "incrementalSnapshotMs": 0.14,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "dispersed",
+      "n": 10,
+      "events": 670,
+      "actions": 60,
+      "encodedBytes": 22908,
+      "hydrateMs": 4.44,
+      "heapAfterHydrateMiB": 7.65,
+      "peakRssMiB": 48.2,
+      "activeAtStart": 10,
+      "slices": 85,
+      "replayWallMs": 9.88,
+      "totalDrawBatches": 82,
+      "replayMs": {
+        "p50": 0.07,
+        "p95": 0.295,
+        "max": 0.822
+      },
+      "collectMs": {
+        "p50": 0.009,
+        "p95": 0.043,
+        "max": 0.252
+      },
+      "combinedSliceMs": {
+        "p50": 0.086,
+        "p95": 0.314,
+        "max": 0.915
+      },
+      "incrementalSnapshotMs": 0.16,
+      "terrainCacheBytes": 268992,
+      "materializedColumns": 288,
+      "result": "PASS"
+    },
+    {
+      "scenario": "dispersed",
+      "n": 100,
+      "events": 6700,
+      "actions": 600,
+      "encodedBytes": 229965,
+      "hydrateMs": 11.75,
+      "heapAfterHydrateMiB": 7.82,
+      "peakRssMiB": 51.72,
+      "activeAtStart": 100,
+      "slices": 85,
+      "replayWallMs": 21.89,
+      "totalDrawBatches": 139,
+      "replayMs": {
+        "p50": 0.127,
+        "p95": 0.73,
+        "max": 1.437
+      },
+      "collectMs": {
+        "p50": 0.016,
+        "p95": 0.069,
+        "max": 0.434
+      },
+      "combinedSliceMs": {
+        "p50": 0.143,
+        "p95": 0.752,
+        "max": 1.528
+      },
+      "incrementalSnapshotMs": 0.14,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 932,
+      "result": "PASS"
+    },
+    {
+      "scenario": "dispersed",
+      "n": 500,
+      "events": 33500,
+      "actions": 3000,
+      "encodedBytes": 1149823,
+      "hydrateMs": 37.44,
+      "heapAfterHydrateMiB": 8.3,
+      "peakRssMiB": 55.83,
+      "activeAtStart": 500,
+      "slices": 85,
+      "replayWallMs": 75.09,
+      "totalDrawBatches": 139,
+      "replayMs": {
+        "p50": 0.603,
+        "p95": 1.955,
+        "max": 4.005
+      },
+      "collectMs": {
+        "p50": 0.081,
+        "p95": 0.279,
+        "max": 0.817
+      },
+      "combinedSliceMs": {
+        "p50": 0.702,
+        "p95": 2.044,
+        "max": 4.822
+      },
+      "incrementalSnapshotMs": 0.54,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "result": "PASS"
+    },
+    {
+      "scenario": "dispersed",
+      "n": 1000,
+      "events": 67000,
+      "actions": 6000,
+      "encodedBytes": 2299611,
+      "hydrateMs": 61.9,
+      "heapAfterHydrateMiB": 8.93,
+      "peakRssMiB": 68.41,
+      "activeAtStart": 1000,
+      "slices": 91,
+      "replayWallMs": 218.8,
+      "totalDrawBatches": 233,
+      "replayMs": {
+        "p50": 1.018,
+        "p95": 4.254,
+        "max": 49.868
+      },
+      "collectMs": {
+        "p50": 0.145,
+        "p95": 0.782,
+        "max": 7.291
+      },
+      "combinedSliceMs": {
+        "p50": 1.215,
+        "p95": 4.797,
+        "max": 57.159
+      },
+      "incrementalSnapshotMs": 0.28,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "result": "PASS"
+    },
+    {
+      "scenario": "dispersed",
+      "n": 5000,
+      "events": 335000,
+      "actions": 30000,
+      "encodedBytes": 11497328,
+      "hydrateMs": 211.65,
+      "heapAfterHydrateMiB": 13.95,
+      "peakRssMiB": 143.09,
+      "activeAtStart": 5000,
+      "slices": 365,
+      "replayWallMs": 830.56,
+      "totalDrawBatches": 3790,
+      "replayMs": {
+        "p50": 1.31,
+        "p95": 2.539,
+        "max": 8.964
+      },
+      "collectMs": {
+        "p50": 0.692,
+        "p95": 1.676,
+        "max": 7.441
+      },
+      "combinedSliceMs": {
+        "p50": 2.04,
+        "p95": 4.108,
+        "max": 16.405
+      },
+      "incrementalSnapshotMs": 0.19,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "result": "PASS"
+    },
+    {
+      "scenario": "dispersed",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22994994,
+      "hydrateMs": 441.78,
+      "heapAfterHydrateMiB": 20.13,
+      "peakRssMiB": 242.09,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 4100.79,
+      "totalDrawBatches": 14111,
+      "replayMs": {
+        "p50": 1.653,
+        "p95": 3.78,
+        "max": 76.22
+      },
+      "collectMs": {
+        "p50": 3.397,
+        "p95": 7.408,
+        "max": 67.154
+      },
+      "combinedSliceMs": {
+        "p50": 5.091,
+        "p95": 10.023,
+        "max": 81.577
+      },
+      "incrementalSnapshotMs": 0.25,
+      "terrainCacheBytes": 478208,
+      "materializedColumns": 1188,
+      "result": "PASS"
+    },
+    {
+      "scenario": "canonical",
+      "n": 10,
+      "events": 670,
+      "actions": 60,
+      "encodedBytes": 22827,
+      "hydrateMs": 943.09,
+      "heapAfterHydrateMiB": 26.18,
+      "peakRssMiB": 190.16,
+      "activeAtStart": 10,
+      "slices": 85,
+      "replayWallMs": 40.15,
+      "totalDrawBatches": 79,
+      "replayMs": {
+        "p50": 0.012,
+        "p95": 2.893,
+        "max": 4.661
+      },
+      "collectMs": {
+        "p50": 0.007,
+        "p95": 0.03,
+        "max": 0.294
+      },
+      "combinedSliceMs": {
+        "p50": 0.018,
+        "p95": 2.939,
+        "max": 4.687
+      },
+      "incrementalSnapshotMs": 0.23,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "canonical",
+      "n": 100,
+      "events": 6700,
+      "actions": 600,
+      "encodedBytes": 227041,
+      "hydrateMs": 727.56,
+      "heapAfterHydrateMiB": 26.27,
+      "peakRssMiB": 195.16,
+      "activeAtStart": 100,
+      "slices": 85,
+      "replayWallMs": 49.71,
+      "totalDrawBatches": 79,
+      "replayMs": {
+        "p50": 0.07,
+        "p95": 3.315,
+        "max": 4.111
+      },
+      "collectMs": {
+        "p50": 0.02,
+        "p95": 0.088,
+        "max": 0.909
+      },
+      "combinedSliceMs": {
+        "p50": 0.1,
+        "p95": 3.374,
+        "max": 4.147
+      },
+      "incrementalSnapshotMs": 0.14,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "canonical",
+      "n": 500,
+      "events": 33500,
+      "actions": 3000,
+      "encodedBytes": 1135941,
+      "hydrateMs": 979.69,
+      "heapAfterHydrateMiB": 26.75,
+      "peakRssMiB": 193.21,
+      "activeAtStart": 500,
+      "slices": 85,
+      "replayWallMs": 85,
+      "totalDrawBatches": 79,
+      "replayMs": {
+        "p50": 0.272,
+        "p95": 4.168,
+        "max": 6.418
+      },
+      "collectMs": {
+        "p50": 0.071,
+        "p95": 0.447,
+        "max": 1.026
+      },
+      "combinedSliceMs": {
+        "p50": 0.35,
+        "p95": 4.337,
+        "max": 6.579
+      },
+      "incrementalSnapshotMs": 0.13,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "canonical",
+      "n": 1000,
+      "events": 67000,
+      "actions": 6000,
+      "encodedBytes": 2272250,
+      "hydrateMs": 1144.94,
+      "heapAfterHydrateMiB": 27.39,
+      "peakRssMiB": 201.82,
+      "activeAtStart": 1000,
+      "slices": 91,
+      "replayWallMs": 134.28,
+      "totalDrawBatches": 170,
+      "replayMs": {
+        "p50": 0.62,
+        "p95": 4.819,
+        "max": 8.259
+      },
+      "collectMs": {
+        "p50": 0.142,
+        "p95": 0.409,
+        "max": 2.047
+      },
+      "combinedSliceMs": {
+        "p50": 0.798,
+        "p95": 4.98,
+        "max": 8.564
+      },
+      "incrementalSnapshotMs": 0.23,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "canonical",
+      "n": 5000,
+      "events": 335000,
+      "actions": 30000,
+      "encodedBytes": 11361250,
+      "hydrateMs": 1059.44,
+      "heapAfterHydrateMiB": 32.47,
+      "peakRssMiB": 250.98,
+      "activeAtStart": 5000,
+      "slices": 365,
+      "replayWallMs": 696.7,
+      "totalDrawBatches": 3570,
+      "replayMs": {
+        "p50": 1.027,
+        "p95": 2.928,
+        "max": 6.988
+      },
+      "collectMs": {
+        "p50": 0.556,
+        "p95": 1.321,
+        "max": 4.18
+      },
+      "combinedSliceMs": {
+        "p50": 1.594,
+        "p95": 3.75,
+        "max": 8.245
+      },
+      "incrementalSnapshotMs": 0.14,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    },
+    {
+      "scenario": "canonical",
+      "n": 10000,
+      "events": 670000,
+      "actions": 60000,
+      "encodedBytes": 22722500,
+      "hydrateMs": 1188.64,
+      "heapAfterHydrateMiB": 38.65,
+      "peakRssMiB": 283.55,
+      "activeAtStart": 10000,
+      "slices": 700,
+      "replayWallMs": 1892.75,
+      "totalDrawBatches": 13790,
+      "replayMs": {
+        "p50": 1.088,
+        "p95": 2.342,
+        "max": 12.354
+      },
+      "collectMs": {
+        "p50": 1.24,
+        "p95": 2.587,
+        "max": 9.126
+      },
+      "combinedSliceMs": {
+        "p50": 2.368,
+        "p95": 4.887,
+        "max": 15.26
+      },
+      "incrementalSnapshotMs": 0.15,
+      "terrainCacheBytes": 99004,
+      "materializedColumns": 106,
+      "result": "PASS"
+    }
+  ]
+}
