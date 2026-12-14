@@ -21,7 +21,7 @@ const bytes = scopedPath && await readFile(scopedPath);
 const scoped = bytes ? JSON.parse(scopedPath.endsWith('.gz') ? gunzipSync(bytes) : bytes) : null;
 const original = originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === originalId);
 assert.ok(!originalId || original && workplacePath && !frostgatePath);
-assert.ok(!reuseScopedFixture || original && directory && reuseScopedFixture === '1');
+assert.ok(!reuseScopedFixture || (original || frostgatePath) && directory && reuseScopedFixture === '1');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   scope: villagePlacementStageScope(scoped.placement), placementSha256: sha(scoped.placement),
@@ -48,7 +48,8 @@ const context = directory ? await chromium.launchPersistentContext(directory, { 
 const old = context.pages();
 const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
-const report = { stage: 'install and commission original Snow services', scope, errors: [] };
+const report = { stage: 'install and commission original Snow services', scope, errors: [],
+  ...(reuseScopedFixture && { reusedScopedFixture: true }) };
 if (original) {
   const plot = selection.find(({ canonicalId }) => canonicalId === original.canonicalId);
   assert.deepEqual([plot?.sourceVersion, plot?.turns], [original.sourceVersion, original.turns]);
@@ -84,6 +85,11 @@ const ledger = identity => page.evaluate(async identity => {
 async function reuseExactScopedFixture() {
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
+  if (frostgatePath) {
+    const saved = JSON.parse(await ledger(scope));
+    assert.deepEqual(saved.receipts.map(receipt => receipt.request.source), ['civ:placement', 'civ:road'],
+      'The disposable Frostgate resume must precede the first grain trade');
+  }
   return page.evaluate(async ({ scope, oldName, name, placementSha256, pavedStageSha256 }) => {
     const [{ mountainV8Storage }, { worldSlotKey }, { readOrdinarySettlementIndex }] = await Promise.all([
       import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/seeds.mjs'),
@@ -106,7 +112,7 @@ async function reuseExactScopedFixture() {
       throw Error('The Snow fixture name did not recover');
     }
     return true;
-  }, { scope, oldName: original.building, name: originalSettlement.name, placementSha256, pavedStageSha256 });
+  }, { scope, oldName: original?.building ?? originalSettlement.name, name: originalSettlement.name, placementSha256, pavedStageSha256 });
 }
 
 async function stand(point) {
@@ -259,14 +265,25 @@ try {
       report.firstVisit = await workplace('barn-worker');
       if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
     }
-    report.barnWorkday = await wait(({ site, staffIntent }) => {
+    const service = await wait(({ site, staffIntent, frostgate, stance }) => {
       const game = window.__mythwroughtTest;
       const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
       const worker = site ? observed : observed?.workday;
-      return worker?.actor?.grounded && worker.intent === staffIntent && worker.completedCycles > 0 && observed;
-    }, { site: scoped && scope.site, staffIntent }, 240000).then(handle => handle.jsonValue());
+      const pose = game?.m5ObservedPose();
+      if (frostgate && pose && Math.hypot(pose.x - stance.x, pose.z - stance.z) > 4) {
+        return { interrupted: { pose, health: game.mobStatus()?.health, worker,
+          status: document.querySelector('#status')?.textContent, roster: game.mobRoster() } };
+      }
+      return worker?.actor?.grounded && worker.intent === staffIntent && worker.completedCycles > 0 && { observed };
+    }, { site: scoped && scope.site, staffIntent, frostgate: Boolean(frostgatePath), stance: report.barnStance },
+    240000).then(handle => handle.jsonValue());
+    if (service.interrupted) {
+      report.barnInterruption = service.interrupted;
+      throw Error('Survival left the original Fircrest counter before service');
+    }
+    report.barnWorkday = service.observed;
     await save();
-    assert.ok(report.barnWorkday, 'The original Snowroot worker must be registered');
+    assert.ok(report.barnWorkday, 'The original Snow barn worker must be registered');
     const trade = page.getByRole('button', { name: 'Trade', exact: true });
     const panelName = 'Trade at ' + (barn?.building ?? 'Snowroot Provision Barn');
     const panel = page.getByRole('dialog', { name: panelName, exact: true });
