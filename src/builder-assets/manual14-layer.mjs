@@ -80,12 +80,14 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
    (externalBacking!==null&&typeof externalBacking!=='function')||typeof allowCompactPack1!=='boolean')
    throw TypeError('Invalid manual 1/4 layer host');
  let placed=new UpperIndexedMap(),sections=new Map(),upperRevision=0;
+ let backingCells=null;
  function commitPlaced(next,nextSections){
   // New map snapshots are atomic; monotonic revision survives replacement.
   if([...placed.values()].some(e=>e.at[1]>19)||[...next.values()].some(e=>e.at[1]>19))upperRevision++;
   markMobSourceMutation(world);
   placed=next;
   sections=nextSections;
+  backingCells=null;
  }
  const externalAt=at=>Boolean(externalCell?.([...at]))||
    Boolean(world.pack3Runtime?.get?.(at))||
@@ -175,7 +177,11 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
  function target(eye,dir,reach=6){return raycastShapes(eye,dir,(x,y,z)=>readShape(x,y,z),reach);}
  function supportsLegacyCell(at){
   if(!bounded(at))throw TypeError('Invalid backing query');
-  return [...placed.values()].some(e=>e.supports.some(cell=>key(cell)===key(at)));
+  if(!backingCells){
+   backingCells=new Set();
+   for(const entry of placed.values())for(const cell of entry.supports)backingCells.add(key(cell));
+  }
+  return backingCells.has(key(at));
  }
  function collision(body){
   if(!isBody(body))throw TypeError('Invalid manual 1/4 body bounds');

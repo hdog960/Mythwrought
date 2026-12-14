@@ -1,0 +1,12 @@
+{
+  "classification": "Fresh profile passed to the already-installed harness option",
+  "stage": "install exact Alpha package",
+  "mode": "rpg",
+  "seed": 1775983142,
+  "errors": [
+    "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+  ],
+  "confirmations": [],
+  "failure": "page.goto: net::ERR_INTERNET_DISCONNECTED at http://127.0.0.1:49186/?alpha-preview\nCall log:\n\u001b[2m  - navigating to \"http://127.0.0.1:49186/?alpha-preview\", waiting until \"domcontentloaded\"\u001b[22m\n",
+  "status": null
+}

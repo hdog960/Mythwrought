@@ -42,8 +42,11 @@ test('Pack 1 and 4 53 authored variant IDs expose a buildable independent physic
 test('mounted Pack4 requires true backing, and duplicate cells roll back whole batch',()=>{
  const {world,masonry,glass}=fixture();
  const layer=createManual14Layer(world);
+ const backing=[504,19,501];
+ assert.equal(layer.supportsLegacyCell(backing),false);
  assert.equal(layer.placeMany([{asset:glass.symbol,numericId:glass.numericId,
   at:[504,19,500],orientation:0}]),1);
+ assert.equal(layer.supportsLegacyCell(backing),true);
  assert.deepEqual(layer.get([504,19,500]).supports.map(p=>[...p]),[[504,19,501]]);
  assert.equal(layer.get([504,19,500]).numericId,163);
  assert.throws(()=>layer.placeMany([{asset:masonry.symbol,numericId:9,at:[510,19,500]},
@@ -52,6 +55,14 @@ test('mounted Pack4 requires true backing, and duplicate cells roll back whole b
  assert.throws(()=>layer.placeMany([{asset:glass.symbol,numericId:163,
   at:[515,19,500]}]),/Missing certified/);
  assert.equal(layer.size(),1);
+ assert.equal(layer.supportsLegacyCell(backing),true);
+ const saved=layer.snapshot();
+ assert.equal(layer.remove([504,19,500]),true);
+ assert.equal(layer.supportsLegacyCell(backing),false);
+ assert.throws(()=>layer.restore({...saved,entries:[...saved.entries,...saved.entries]}),/Duplicate/);
+ assert.equal(layer.supportsLegacyCell(backing),false);
+ layer.restore(saved);
+ assert.equal(layer.supportsLegacyCell(backing),true);
 });
 test('source-authored Pack1 wall mount cannot be invented from an absent wall',()=>{
  const {world}=fixture();
