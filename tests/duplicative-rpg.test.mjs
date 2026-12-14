@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {BLOCK, VoxelWorld, baseBlock, meshChunk, raycast, terrainHeight} from '../src/voxel.mjs';
+import {createSkylands} from '../src/veilreach/generation.mjs';
 import {voxelLandmarksForChunk} from '../src/voxel-landmarks.mjs';
-import {PHYSICAL_LAYER_COUNT, PHYSICAL_MAX_Y, PHYSICAL_MIN_Y} from '../src/world-height.mjs';
+import {PHYSICAL_LAYER_COUNT, PHYSICAL_MAX_Y, PHYSICAL_MIN_Y, runtimeSectionForY} from '../src/world-height.mjs';
 import {ColumnIndex, TemporalTerrain, crossedColumns} from '../src/duplicative-rpg/columns.mjs';
 import {createMotionDriver, planCanonicalSpawn} from '../src/duplicative-rpg/driver.mjs';
 import {EchoInstances, INSTANCES_PER_BATCH} from '../src/duplicative-rpg/echo-instances.mjs';
@@ -127,6 +128,20 @@ test('production profile samples a real upper source through physical Y=256 with
   const x = Math.floor(original.spawn.x), z = Math.floor(original.spawn.z), view = session.view();
   for (let y = PHYSICAL_MIN_Y; y <= PHYSICAL_MAX_Y; y++) assert.equal(view.get(x, y, z), source.natural(x, y, z));
   assert.equal(session.statistics().materializedColumns, 9);
+  const upper = createSkylands(original.seed);
+  const crown = upper.region(0,0)[0], top = upper.topAt(crown.x,crown.z);
+  const flank = [crown.x+2,upper.topAt(crown.x+2,crown.z),crown.z];
+  assert.ok(top>19 && flank[1]>19 && source.natural(...flank)>0);
+  assert.equal(view.get(crown.x,top,crown.z),0);
+  session.arrive(1,'overworld',p(crown.x+.5,crown.z+.5,top+1));
+  assert.equal(view.get(crown.x,top,crown.z),source.natural(crown.x,top,crown.z));
+  assert.equal(view.get(...flank),0);
+  const mesh = meshChunk(view,Math.floor(crown.x/16),Math.floor(crown.z/16),runtimeSectionForY(top));
+  assert.ok(mesh.length>0);
+  assert.equal(session.statistics().materializedColumns,18);
+  session.move(2,p(crown.x+1.5,crown.z+.5,top+1));
+  assert.equal(view.get(...flank),source.natural(...flank));
+  assert.equal(session.statistics().materializedColumns,21);
 });
 
 test('same tick events are ordered by older lifetime then capture sequence, including contested acquisition', () => {
@@ -211,6 +226,12 @@ test('binary pose codec preserves float bits and verifies checksums, grammar and
   damaged.hash = integrity(damaged.data);
   assert.throws(() => new LifetimeRecording(damaged,true), /Truncated/);
   assert.throws(() => writer.append({kind:'death',at:1,cause:'twice'}), /ended/);
+  const reference = new LifetimeWriter(1);
+  reference.append({at:7,kind:'move',pose:p(.5,-.5,12)});
+  reference.append({at:12,kind:'death',cause:'fall'});
+  const encoded = reference.snapshot();
+  assert.equal(Buffer.from(encoded.data).toString('hex'),'4d5744010700c0e03fc02840c0e0bf000005030466616c6c');
+  assert.equal(encoded.hash,3175447960);
 });
 
 test('accepted owner callbacks receive immutable results and cannot silently drop a replay', () => {
