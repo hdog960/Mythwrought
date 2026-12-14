@@ -1,0 +1,72 @@
+{
+  "scope": "Paired native renderer measurement and exact four-source section bounds. Installed visual qualification remains pending.",
+  "benchmark": {
+    "baseCommit": "01f892f7c930f9a5cdd70a4f019d712c4b122d78",
+    "candidateCommit": "28d4aa00657b06fe0c55b1f1e6dc37dc29c7af00",
+    "context": "Node v26.15.0 on the shared Windows development host. Authored asset descriptors were warmed once. The old and new physical mesh modules used fresh caches for each sample with alternating order and one discarded warmup pair. Each sample generated and hashed all 68 authored asset orientations in catalog order.",
+    "orientations": 68,
+    "meshFloat32Sha256": "b6777129300f3c6529ab40005174907184de726048c24fa2d6a2ea70e39e549f",
+    "beforeWallMs": [614, 585, 516, 502, 440, 417, 442, 479],
+    "afterWallMs": [160, 138, 135, 117, 122, 107, 104, 111],
+    "beforeProcessCpuMs": [812, 875, 766, 859, 672, 625, 719, 718],
+    "afterProcessCpuMs": [329, 250, 297, 203, 281, 203, 187, 235],
+    "medianBeforeWallMs": 490.5,
+    "medianAfterWallMs": 119.5,
+    "medianBeforeProcessCpuMs": 742.5,
+    "medianAfterProcessCpuMs": 242.5
+  },
+  "sectionBounds": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "reusedSourceTransfers": 4,
+    "builderArchiveReads": 0,
+    "horizontalAlignmentsPerElevation": 256,
+    "foundationsY": [4, 22],
+    "alignmentsPerSource": 4864,
+    "rawLimit": 24000,
+    "vertexLimit": 12000,
+    "indexedByteLimit": 432000,
+    "method": "Each transfer was SHA-256 matched to the frozen source. The existing contact-aware section measurement bounded the original raw input. Separately, every quad with all corners strictly inside its own physical cell was counted at six input vertices, and that lower bound was minimized across the same native section alignments. The remaining faces cannot be removed or merged by contact between physical cells.",
+    "originals": [
+      {
+        "id": "r1:house:desert:medium:017",
+        "sourceVersion": "7ae8065d46e1e02a5b7b3b40983100f422633eb134e582e47b4fd232a15bef31",
+        "asset": "pack3:023",
+        "roofCells": 1997,
+        "exposedQuadsPerCell": 59,
+        "strictInteriorQuadsPerCell": 44,
+        "contactAwareMinimumRaw": 51552,
+        "strictInteriorMinimumRaw": 40656
+      },
+      {
+        "id": "r1:house:enchanted-forest:large:020",
+        "sourceVersion": "29ed30a3872c118d5b8c0235b8e0ef979f1dc283145c7cf94fbd61133216cd30",
+        "asset": "pack3:024",
+        "roofCells": 4054,
+        "exposedQuadsPerCell": 49,
+        "strictInteriorQuadsPerCell": 30,
+        "contactAwareMinimumRaw": 54876,
+        "strictInteriorMinimumRaw": 36000
+      },
+      {
+        "id": "r1:house:snow:large:020",
+        "sourceVersion": "99c96e6885ce7d3404ac28fcbb68a06dc8e63f42c3e4351f900c505ec85e1706",
+        "asset": "pack3:025",
+        "roofCells": 3168,
+        "exposedQuadsPerCell": 46,
+        "strictInteriorQuadsPerCell": 33,
+        "contactAwareMinimumRaw": 43584,
+        "strictInteriorMinimumRaw": 33660
+      },
+      {
+        "id": "r1:house:snow:medium:016",
+        "sourceVersion": "63a9abf786806924f57d41d8cc676b07ca0b1023379539e4ceef49775099b862",
+        "asset": "pack3:025",
+        "roofCells": 1610,
+        "exposedQuadsPerCell": 46,
+        "strictInteriorQuadsPerCell": 33,
+        "contactAwareMinimumRaw": 39180,
+        "strictInteriorMinimumRaw": 30096
+      }
+    ]
+  }
+}

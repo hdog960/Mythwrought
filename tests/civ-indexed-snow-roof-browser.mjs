@@ -10,10 +10,12 @@ import { pack3AssetBudget, pack3CompactAssetBudget, pack3HasFullRoofUnderlay, PA
 import { touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
 import { chunkCoord } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
+import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/compact-pack3-roof-parity-browser.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_INDEXED_ROOF_FIXTURE: input, CIV_INDEXED_ROOF_REPORT: output, CIV_INDEXED_ROOF_BATCH: batchPath,
   CIV_INDEXED_ROOF_PROFILE: profile, CIV_INDEXED_ROOF_RELEASE: expectedRelease,
+  CIV_INDEXED_ROOF_ART_PARITY_SHA256: parityManifestSha256,
   CIV_INDEXED_ROOF_CANDIDATE: candidate = 'snow-small' } = process.env;
 const candidates = {
   'snow-small': { canonicalId: 'r1:house:snow:small:003', alignment: [5, 14, 6], asset: 'pack3:025', section: 1, count: 56,
@@ -38,10 +40,25 @@ const candidates = {
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(batchPath || Object.hasOwn(candidates, candidate));
 assert.ok(!profile || expectedRelease, 'A prepared profile requires its verified installed release');
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+let parityManifest;
+if (parityManifestSha256) {
+  assert.ok(expectedRelease && !batchPath && !profile && candidate === 'desert-contact-upper' &&
+    /^[a-f0-9]{64}$/.test(parityManifestSha256), 'Art parity needs the exact stock terrain shader in a fresh installation');
+  const response = await fetch(new URL('nonblock-stage-assets.json', origin));
+  assert.ok(response.ok, 'Exact installed asset manifest is missing');
+  const bytes = Buffer.from(await response.arrayBuffer());
+  assert.equal(sha256(bytes), parityManifestSha256);
+  const { version, assets } = JSON.parse(bytes);
+  const rendererAssets = ['./src/main.mjs', './src/builder-assets/pack3-runtime.mjs', './src/builder-assets/pack3-roof-compaction.mjs',
+    './src/builder-assets/pack3-roof-contact.mjs', './src/storybook-materials.mjs'];
+  for (const path of rendererAssets) assert.match(assets[path], /^[a-f0-9]{64}$/);
+  parityManifest = { version, sha256: parityManifestSha256, assets: Object.fromEntries(rendererAssets.map(path => [path, assets[path]])) };
+}
 async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, section, count, elevationOffset = 0, chunkX = 0, chunkZ = 0, fixturePath }) {
   const payload = gunzipSync(await readFile(fixturePath ?? input ?? new URL('../assets/civilization/ordinary-desert-production/housing/' +
     sourceVersion + '.json.gz', import.meta.url)));
-  assert.equal(createHash('sha256').update(payload).digest('hex'), sourceVersion);
+  assert.equal(sha256(payload), sourceVersion);
   const blueprint = JSON.parse(payload);
   assert.equal(blueprint.id, canonicalId);
   const geometry = blueprint.placements.filter(cell => asset ? cell.asset === asset : cell.asset.startsWith('pack3:'))
@@ -111,6 +128,7 @@ async function runSelection(selection) {
   let mounted = false;
 
   try {
+    if (parityManifest) await page.addInitScript(capturePack3TerrainSources);
     const route = profile || !(selection.contacts || selection.legacySource) ? '?alpha-preview' : '';
     const response = await page.goto(origin + route, { waitUntil: 'domcontentloaded' });
     if (installed) assert.ok(response.fromServiceWorker());
@@ -156,9 +174,20 @@ async function runSelection(selection) {
     assert.deepEqual(after.faults, []);
     assert.deepEqual(report.errors, []);
     assert.equal(await page.evaluate(() => navigator.onLine), false);
+    if (parityManifest) {
+      report.stage = 'compare exact installed upper roof shader with original attributes';
+      report.manifest = parityManifest;
+      report.artParity = await page.evaluate(compareCompactPack3Roof, { raw: after.raw, seed, count: selection.count,
+        observedCells: after.cells, assets: parityManifest.assets, indexLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+        vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
+      assert.equal(report.artParity.overlaySha256, sha256(after.raw));
+      assert.equal(report.artParity.glError, 0);
+      assert.ok(report.artParity.views.every(view => view.visible > 100 && view.artPixels > 100 &&
+        view.silhouette === 0 && view.maxRgbDelta <= 1), 'Installed upper roof pixels differ from the expanded source');
+    }
     Object.assign(report, { stage: 'indexed original roof rendered and recovered exactly offline', seed,
       exactOriginalCells: before.cells.length, indexedSections: after.indexedSections, indexedDraws: after.indexedDraws,
-      overlaySha256: createHash('sha256').update(after.raw).digest('hex') });
+      overlaySha256: sha256(after.raw) });
   } catch (error) {
     report.failure = error.message;
   } finally {
