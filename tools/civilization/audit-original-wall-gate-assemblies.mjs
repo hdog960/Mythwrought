@@ -30,31 +30,45 @@ const reused = bindingOnly ? await readFile(new URL('../../docs/developer-checkp
   import.meta.url)) : null;
 const prior = reused && JSON.parse(gunzipSync(reused));
 if (prior) assert.deepEqual([prior.builderHead, prior.builderTree, prior.originals], [builderHead, builderTree, entries.length]);
+const byOriginal = new Map(prior?.results.map(row => [row.canonicalId, row]));
+if (prior) assert.equal(byOriginal.size, entries.length);
 const results = [];
-for (const { canonicalId, sourceVersion } of entries) {
-  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+const producerBlobs = new Map();
+let geometryReads = 0;
+for (const { canonicalId, sourceVersion, dimensions } of entries) {
   const source = sources.get(canonicalId);
   assert.equal(source?.version, sourceVersion);
-  assert.equal(source.sourceBlob, git('rev-parse', builderHead + ':' + source.sourcePath));
+  if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
+  assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
+  const evidence = byOriginal.get(canonicalId);
+  if (prior) assert.equal(evidence?.sourceVersion, sourceVersion);
+  if (evidence?.state === 'native-gate-geometry') {
+    assert.equal(evidence.assemblies.length, 2);
+    assert.deepEqual(evidence.checks.map(({ turns }) => turns), [0, 1, 2, 3]);
+    for (const check of evidence.checks) {
+      assert.equal(check.actuatorChecks.length, 2);
+      assert.ok(check.actuatorChecks.every(operation => operation.panels === 9 && operation.occupantRefused &&
+        operation.reopenedFromOtherPanel && operation.coldExact));
+    }
+    // This receiving family already verified both 3 × 3 openings physically.
+    // Rebind its exact recorded groups with the pinned original dimensions.
+    const [width, height, depth] = dimensions;
+    const blueprint = { id: canonicalId, type: 'city-wall', envelope: { x: 0, y: 0, z: 0, width, height, depth },
+      gateAssemblies: evidence.assemblies, openings: evidence.assemblies.map(({ openingId, facing }) => ({
+        id: openingId, facing, width: 3, height: 3,
+      })) };
+    results.push({ canonicalId, sourceVersion, state: 'placement-binding-verified', reusedPhysicalChecks: evidence.checks.length,
+      placements: [0, 1, 2, 3].map(turns => verifyPlacedGroups(blueprint, { canonicalId, origin: [-40, 12, 80], turns })) });
+    continue;
+  }
+  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+  geometryReads++;
   const before = digest(JSON.stringify(blueprint));
   assert.equal(before, sourceVersion);
   if (prior) {
-    const evidence = prior.results.find(row => row.canonicalId === canonicalId);
-    assert.equal(evidence?.sourceVersion, sourceVersion);
-    if (!blueprint.gateAssemblies) {
-      assert.equal(evidence.state, 'native-gate-geometry');
-      assert.equal(evidence.checks.length, 4);
-      for (const check of evidence.checks) {
-        assert.equal(check.actuatorChecks.length, 2);
-        assert.ok(check.actuatorChecks.every(operation => operation.occupantRefused &&
-          operation.reopenedFromOtherPanel && operation.coldExact));
-      }
-      assert.deepEqual(deriveOriginalWallGateContract(blueprint).assemblies, evidence.assemblies);
-    } else {
-      assert.equal(evidence.state, 'existing-authored-assembly');
-      assert.equal(evidence.assemblies, blueprint.gateAssemblies.length);
-    }
-    results.push({ canonicalId, sourceVersion, state: 'placement-binding-verified', reusedPhysicalChecks: evidence.checks?.length ?? 0,
+    assert.equal(evidence.state, 'existing-authored-assembly');
+    assert.equal(evidence.assemblies, blueprint.gateAssemblies.length);
+    results.push({ canonicalId, sourceVersion, state: 'placement-binding-verified', reusedPhysicalChecks: 0,
       placements: [0, 1, 2, 3].map(turns => verifyPlacedGroups(blueprint, { canonicalId, origin: [-40, 12, 80], turns })) });
     continue;
   }
@@ -78,7 +92,7 @@ const native = results.filter(row => row.state === 'native-gate-geometry');
 const operationChecks = native.flatMap(row => row.checks).flatMap(check => check.actuatorChecks ?? []);
 const matched = bindingOnly ? results.filter(row => row.reusedPhysicalChecks).length : native.length;
 const authored = bindingOnly ? results.length - matched : results.filter(row => row.state === 'existing-authored-assembly').length;
-const measurements = { geometryReads: results.length, groupedTraversals: operationChecks.length,
+const measurements = { geometryReads, groupedTraversals: operationChecks.length,
   ...(bindingOnly && { verifiedBindings: results.reduce((count, row) => count + row.placements.length, 0) }),
   elapsedMs: Math.round(performance.now() - started) };
 await writeFile(output, JSON.stringify({ builderHead, builderTree, originals: results.length,

@@ -1,0 +1,133 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenIndexedFoundation } from '../../src/civilization/settlement-foundation-centers.mjs';
+import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
+import { discoverProceduralSettlementSite, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
+import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
+import { scanHearthPlot } from '../../src/civilization/village-plot.mjs';
+import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
+import { collides } from '../../src/voxel.mjs';
+import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
+import { originalModulePlacement } from './original-module-placement.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+
+const [builder, output, seedText, generator, regionText, ...ids] = process.argv.slice(2);
+const seed = Number(seedText), region = regionText?.split(',').map(Number);
+assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
+  region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length,
+'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original medium or large City service designs.');
+const began = performance.now();
+const load = file => import(pathToFileURL(resolve(builder, file)));
+const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
+  { hearthsDoorCrossing }, { createTradeFixtureContract }, { traceTradeNavigation }] = await Promise.all([
+  openPinnedBuilderSources(builder), load('src/building-pool/unified/placement.mjs'),
+  load('src/building-pool/builder-b-hearths/session08-door-successors.mjs'),
+  load('tools/building-pool/fixture-placement-contracts.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
+]);
+const values = new Map();
+const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
+  getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
+const { world } = await createMountainV8CandidateWorld(seedText, { confirmed: true, storage, generator,
+  factory: { databases: async () => [], open() { throw Error('Native City service assessment is read-only'); } },
+  locks: { request: (name, { mode }, run) => run({ name, mode }) },
+  allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
+const site = discoverProceduralSettlementSite(world, ...region);
+assert.ok(site?.classification === 'city');
+mountSettlementConstruction(world, storage, { allowCompactPack1: true });
+const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...values]]);
+const before = snapshot();
+const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
+const scan = scanVillageBearingTerrain(world, site, bearing, () => true);
+let step = scan.next();
+while (!step.done) step = scan.next();
+const terrain = step.value;
+const results = [], producerBlobs = new Map();
+for (const canonicalId of ids) {
+  const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
+  const [role] = representedSettlementFunctions('city', [entry?.category]);
+  assert.ok(entry?.biome === site.biome && ['medium', 'large'].includes(entry.size) && role && role !== 'housing');
+  if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
+  assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
+  const { sourceVersion } = entry;
+  const blueprint = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+  assert.equal(authenticatePinnedBlueprint(blueprint, source), sourceVersion);
+  let institution, contract;
+  try {
+    if (blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1') {
+      institution = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
+      contract = institution.contract;
+    } else if (canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
+      contract = createPlacementContract(originalModulePlacement(blueprint, sourceVersion, site.biome));
+    } else if (Array.isArray(blueprint.voxels)) {
+      contract = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
+    } else throw Error('Original source requires a different receiving construction owner');
+  } catch (error) {
+    results.push({ canonicalId, sourceVersion, role, state: 'source-contract-exception', reason: error.message });
+    console.log(JSON.stringify(results.at(-1)));
+    continue;
+  }
+  const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
+  const promising = [], seenPlots = new Set(), refusals = {};
+  let attempts = 0, indexedRefusals = 0;
+  for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
+    const search = scanHearthPlot(world, site, contract, planBuildingPlacement, 'city', {
+      centers: centers.slice(offset, offset + 8), radius: 8, stride: 1, tradeApproach: true,
+      screenFoundation: (x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns),
+      acceptPlacement(candidate) {
+        const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
+        if (seenPlots.has(key)) return 'already-tested-pose';
+        seenPlots.add(key);
+        promising.push(candidate);
+        return promising.length === 4;
+      },
+    });
+    step = search.next();
+    while (!step.done) step = search.next();
+    attempts += step.value.attempts;
+    indexedRefusals += step.value.indexedRefusals ?? 0;
+    for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
+  }
+  const mountedRefusals = [];
+  let accepted;
+  for (const candidate of promising) {
+    const { plan } = candidate;
+    try {
+      const survey = { site, plots: [{ candidate }], isCurrent: () => true };
+      const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
+        scope.settlement === 'city' ? blueprint : null };
+      const writer = await prepareSettlementMaterializer({ world, survey, catalog });
+      let readback;
+      const stage = writer.stage(storage, value => { readback = value; });
+      assert.ok(stage.ok && readback.reopened?.source === 'primary');
+      const { world: cold } = readback.reopened;
+      mountSettlementConstruction(cold, readback.storage, { allowCompactPack1: readback.allowCompactPack1 });
+      assert.ok(hasWalkableSettlementEntrance(cold, candidate), 'Original public approach is unusable');
+      let interiors;
+      if (institution) interiors = verifyOriginalInstitution(cold, blueprint, institution, plan, hearthsDoorCrossing);
+      else if (Array.isArray(blueprint.voxels)) {
+        const at = tradePlacementTransform(blueprint, plan);
+        const routeTargets = readOriginalTradeRouteTargets(blueprint);
+        interiors = traceTradeNavigation({ ...blueprint, routeTargets }, point => !collides(cold, ...at(point, 0)));
+        assert.ok(interiors.reachedPositions > 0);
+      }
+      await writeFile(output + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', stage.record, { flag: 'wx' });
+      accepted = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,
+        stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors };
+      break;
+    } catch (error) {
+      mountedRefusals.push({ origin: plan.origin, type: error.name, reason: error.message });
+    }
+  }
+  const result = { canonicalId, sourceVersion, role, state: accepted ? 'native-placement' : 'exception', centers: centers.length,
+    attempts, indexedRefusals, refusals, mountedRefusals, accepted };
+  results.push(result);
+  console.log(JSON.stringify(result));
+}
+assert.equal(snapshot(), before);
+await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: ids.length,
+  results, saveUnchanged: true, productionQualified: false, milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });

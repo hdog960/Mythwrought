@@ -9,9 +9,11 @@ assert.ok(bootPath && decisionPath && capacityPath && directory && output && /^h
 const [boot, decision, capacity] = await Promise.all([bootPath, decisionPath, capacityPath].map(path => readFile(path).then(JSON.parse)));
 assert.equal(boot.stage, 'stock mode creation, installed cold reload and original save preservation verified');
 assert.equal(boot.mode, 'rpg');
-const originals = decision.entries.map(({ canonicalId, sourceVersion, classes, turns, rooms }) =>
+const classification = decision.additionalCityUses ? 'city' : 'town';
+const label = classification === 'city' ? 'City' : 'Town';
+const originals = decision.entries.map(({ canonicalId, sourceVersion, classes, turns, rooms = 0 }) =>
   ({ canonicalId, sourceVersion, classes, turns, rooms }));
-assert.ok(originals.length && originals.every(row => row.classes.includes('town')));
+assert.ok(originals.length && originals.every(row => row.classes.includes(classification)));
 
 const { chromium } = createRequire(import.meta.url)('playwright');
 const context = await chromium.launchPersistentContext(directory, { executablePath,
@@ -22,10 +24,10 @@ try {
   await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.close()));
   page.on('pageerror', error => report.errors.push(error.message));
   await context.setOffline(true);
-  const response = await page.goto(origin + '?alpha-preview&offline-check=town-catalog', { waitUntil: 'domcontentloaded' });
+  const response = await page.goto(origin + '?alpha-preview&offline-check=' + classification + '-catalog', { waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker());
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), boot.release);
-  report.catalog = await page.evaluate(async originals => {
+  report.catalog = await page.evaluate(async ({ originals, classification }) => {
     const [{ openOrdinaryDesertProduction }, { inspectSettlementCatalogCapacity }] = await Promise.all([
       import('/src/civilization/ordinary-desert-production.mjs'), import('/src/civilization/settlement-catalog-offer.mjs'),
     ]);
@@ -34,30 +36,30 @@ try {
       fetched.push(new URL(url).pathname);
       return fetch(url, options);
     } });
-    const town = inspectSettlementCatalogCapacity({ ...production, biome: 'desert', classification: 'town' });
+    const capacity = inspectSettlementCatalogCapacity({ ...production, biome: 'desert', classification });
     const checked = [];
     for (const original of originals) {
       const { canonicalId, sourceVersion } = original;
       const entry = production.catalog.get(canonicalId);
       const source = await production.catalog.inspectPlacementSource(canonicalId, sourceVersion);
       if (source?.blueprint?.id !== canonicalId || source.entry.sourceVersion !== sourceVersion ||
-          !production.catalog.query({ biome: 'desert', settlement: 'town' }).some(row => row.canonicalId === canonicalId))
-        throw Error('Original Town version is unavailable in the offline production catalog');
+          !production.catalog.query({ biome: 'desert', settlement: classification }).some(row => row.canonicalId === canonicalId))
+        throw Error('Original version is unavailable for the requested settlement class in the offline production catalog');
       checked.push({ canonicalId, sourceVersion: entry.sourceVersion, classes: entry.settlements.slice().sort(),
         turns: entry.placement.orientations, rooms: production.residentCapacity(entry) });
     }
     return { checked, offline: !navigator.onLine, qualifiedVersions: production.qualifiedVersions,
-      originalVersions: production.catalog.query({}).length, town, fetched };
-  }, originals);
+      originalVersions: production.catalog.query({}).length, [classification]: capacity, fetched };
+  }, { originals, classification });
   const { catalog } = report;
   assert.ok(catalog.offline);
   assert.deepEqual(report.errors, []);
   assert.equal(catalog.qualifiedVersions, capacity.qualifiedVersions);
   assert.equal(catalog.originalVersions, capacity.originalVersions);
-  assert.deepEqual(catalog.town, capacity.matrix.find(row => row.biome === 'desert' && row.classification === 'town'));
+  assert.deepEqual(catalog[classification], capacity.matrix.find(row => row.biome === 'desert' && row.classification === classification));
   assert.deepEqual(catalog.checked, originals.map(row => ({ ...row, classes: row.classes.slice().sort(), turns: [row.turns] })));
   assert.equal(catalog.fetched.filter(path => /\/[a-f0-9]{64}\.json\.gz$/.test(path)).length, originals.length);
-  report.stage = 'exact original Town catalog and building payloads verified offline';
+  report.stage = `exact original ${label} catalog and building payloads verified offline`;
 } catch (error) {
   report.failure = error.message;
   throw error;

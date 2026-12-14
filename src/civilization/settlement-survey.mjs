@@ -207,6 +207,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const villageSamples = new Map();
   const exactVillage = rankedVillage && rankExactVillageFoundations;
   const rankedFoundations = rankedVillage || rankedTown;
+  const screenIndexedPoses = rankedTown || exactVillage && site.biome === 'enchanted-forest';
   let foundationTerrain, residentialClearings;
   function* foundationOptions(entry, fallback) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
@@ -294,7 +295,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
-          ...(rankedTown && foundationTerrain ? {
+          ...(screenIndexedPoses && foundationTerrain ? {
             screenFoundation: (x, z, turns) => screenIndexedFoundation(foundationTerrain, entry.placement, x, z, turns),
           } : {}),
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),

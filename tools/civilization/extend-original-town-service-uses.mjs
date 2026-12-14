@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { cinnabarProduceWorkday } from '../../src/civilization/original-cinnabar-produce.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
 import { review as westernTown } from '../../assets/civilization/negative1247-v55-western-desert-town/review.mjs';
@@ -13,8 +14,9 @@ import { openOriginalServiceProduction } from './write-original-service-producti
 const [production, output, ...extra] = process.argv.slice(2);
 const westernHousing = extra[0] === '--western-housing';
 const villageHousing = extra[0] === '--village-housing';
-assert.ok(production && output && extra.length === Number(westernHousing || villageHousing),
-  'Pass the pinned production catalog, a new output directory and optionally the housing evidence family');
+const cityMarket = extra[0] === '--city-cinnabar';
+assert.ok(production && output && extra.length === Number(westernHousing || villageHousing || cityMarket),
+  'Pass the pinned production catalog, a new output directory and optionally the housing or City market evidence family');
 const began = performance.now();
 const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const builderTree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
@@ -29,7 +31,7 @@ const scopes = new Map([
 const sources = new Map(catalog.sources.map(source => [source.canonicalId, source]));
 const admissions = new Map(packet.admissions.map(admission => [admission.canonicalId, admission]));
 const checked = [];
-for (const [file, role] of westernHousing || villageHousing ? [] : scopes) {
+for (const [file, role] of westernHousing || villageHousing || cityMarket ? [] : scopes) {
   const bytes = await readFile(new URL(file, evidence));
   const proof = JSON.parse(bytes);
   assert.deepEqual([proof.builderHead, proof.builderTree], [builderHead, builderTree]);
@@ -130,10 +132,57 @@ if (villageHousing) {
       sharedTownHousing: 'sha256:' + sha(representative) + '#' + witnessedTown.canonicalId });
   }
 }
+if (cityMarket) {
+  const read = file => readFile(new URL('../2026-12-14/' + file, evidence));
+  const [prior, installed, ...terrain] = await Promise.all([
+    read('original-cinnabar-production-v1060-decision.json'), read('original-cinnabar-produce-v1056-installed.json'),
+    read('original-cinnabar-city-v1070-native.json'), read('original-desert-city-markets-v1082-native.json'),
+  ]);
+  const { canonicalId, sourceVersion, stall, turns, route, fixtures } = cinnabarProduceWorkday;
+  const admission = admissions.get(canonicalId);
+  const qualification = JSON.parse(prior);
+  assert.deepEqual([qualification.builderHead, qualification.builderTree], [builderHead, builderTree]);
+  const originalMarket = qualification.entries.find(entry => entry.canonicalId === canonicalId);
+  const previousApproval = 'sha256:' + sha(prior) + '#' + canonicalId;
+  assert.deepEqual([sources.get(canonicalId).version, admission.sourceVersion, admission.receipts.approval],
+    [sourceVersion, sourceVersion, previousApproval]);
+  assert.deepEqual([admission.settlements, admission.placement.orientations], [['town'], [turns]]);
+  const runtime = JSON.parse(installed), { produce } = runtime;
+  assert.deepEqual([originalMarket.sourceVersion, originalMarket.turns, originalMarket.functional, originalMarket.installedStage],
+    [sourceVersion, turns, 'sha256:' + sha(installed) + '#' + canonicalId, runtime.placementSha256]);
+  assert.equal(originalMarket.placementContractSha256, sha(JSON.stringify(admission.placement)));
+  assert.ok(runtime.pass && runtime.browserAppliedNativeCohort && runtime.exactColdOrdinarySave &&
+    produce.exactColdCommerce && produce.neighborRefused && produce.vendor.actor.grounded && produce.vendor.completedCycles > 0);
+  assert.deepEqual(runtime.errors, []);
+  const delivery = JSON.parse(produce.delivery.outcome);
+  assert.deepEqual([produce.stall.binding.terms.placementVersion, produce.stall.binding.terms.originalStall.name,
+    delivery.merchantId, delivery.itemId], [sourceVersion, stall, produce.stall.binding.terms.merchantId, 'artifice:material:threshed-grain']);
+  assert.ok(delivery.cycle > 0 && delivery.quantity > 0 && produce.inventory[delivery.itemId] === 1);
+  const placements = terrain.flatMap(bytes => {
+    const proof = JSON.parse(bytes);
+    assert.deepEqual([proof.builderHead, proof.builderTree, proof.classification, proof.biome], [builderHead, builderTree, 'city', 'desert']);
+    return proof.rows.map(({ site, results }) => {
+      const original = results.find(result => result.canonicalId === canonicalId);
+      assert.equal(settlementClassForSite(site.id), 'city');
+      assert.equal(original.sourceVersion, sourceVersion);
+      const witness = original.tested.find(candidate => candidate.turns === turns);
+      assert.ok(witness?.circulation.reachedPositions > 0 && witness.approach.length > 1);
+      assert.deepEqual([witness.produce.visitor.name, witness.produce.localRoute, witness.produce.fixtures], [stall, route, fixtures]);
+      assert.ok(witness.produce.verifiedMovementTicks.length === 2 && witness.produce.verifiedMovementTicks.every(ticks => ticks > 0));
+      return { seed: proof.seed, site: site.id, generator: proof.generator, origin: witness.origin,
+        stageSha256: witness.stageSha256, evidence: 'sha256:' + sha(bytes) };
+    });
+  });
+  assert.ok(new Set(placements.map(({ seed }) => seed)).size >= 2);
+  checked.push({ canonicalId, sourceVersion, role: 'market', scope: 'original staffed produce stall on verified City terrain', turns,
+    previousApproval, placementContractSha256: sha(JSON.stringify(admission.placement)), classes: ['town', 'city'],
+    versionScopedPlacements: placements, installedMarket: 'sha256:' + sha(installed), retainedEvidence: { ...admission.receipts } });
+}
 assert.ok(checked.length > 0);
 assert.equal(new Set(checked.map(row => row.canonicalId)).size, checked.length);
+const additionalUses = cityMarket ? { additionalCityUses: checked.length } : { additionalTownUses: checked.length };
 const record = JSON.stringify({ schema: 'mythwrought.original-service-eligibility.v1', builderHead, builderTree,
-  previousProductionVersions: admissions.size, additionalTownUses: checked.length, settlementPlacementsApproved: 0,
+  previousProductionVersions: admissions.size, ...additionalUses, settlementPlacementsApproved: 0,
   entries: checked }, null, 2) + '\n';
 const decision = sha(record);
 const index = JSON.stringify(catalog);
@@ -160,9 +209,9 @@ assert.equal(opened.qualifiedVersions, admissions.size);
 assert.equal(opened.catalog.query({}).length, 3030);
 for (const use of checked) {
   const entry = opened.catalog.get(use.canonicalId);
-  assert.ok(['small', 'medium'].includes(entry.size));
-  assert.ok(representedSettlementFunctions('town', [entry.category]).includes(use.role));
-  assert.deepEqual(entry.settlements, ['town', 'village']);
+  assert.ok((cityMarket ? ['medium', 'large'] : ['small', 'medium']).includes(entry.size));
+  assert.ok(representedSettlementFunctions(cityMarket ? 'city' : 'town', [entry.category]).includes(use.role));
+  assert.deepEqual(entry.settlements, use.classes.toSorted());
   assert.equal(entry.biome, use.canonicalId.split(':')[2]);
   assert.deepEqual(entry.placement.surfaceKinds, admissions.get(use.canonicalId).placement.surfaceKinds);
   assert.equal(entry.sourceVersion, use.sourceVersion);
@@ -173,5 +222,5 @@ await Promise.all([
   writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n', { flag: 'wx' }),
   writeFile(resolve(output, 'decision.json'), record, { flag: 'wx' }),
 ]);
-console.log(JSON.stringify({ additionalTownUses: checked.length, qualifiedVersions: opened.qualifiedVersions,
+console.log(JSON.stringify({ ...additionalUses, qualifiedVersions: opened.qualifiedVersions,
   geometryReads, decisionSha256: decision, milliseconds: Math.round(performance.now() - began) }));

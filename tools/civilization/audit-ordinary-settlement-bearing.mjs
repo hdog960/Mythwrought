@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
-import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { openSettlementCatalogOffer, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain } from '../../src/civilization/settlement-foundation-centers.mjs';
 import { civilizationBiomes, discoverProceduralSettlementSite, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../../src/environment-ground.mjs';
@@ -55,9 +55,17 @@ for (const coordinate of new Set(regions)) {
       bedrooms: entry.category === 'house' ? residentCapacity(entry) : 0, centers };
   });
   const viable = versions.filter(row => row.centers.length);
+  const offer = openSettlementCatalogOffer({ catalog, site, residentCapacity, isGeographicallyEligible: ({ biome }) => biome === site.biome,
+    requireFunctionalComposition: true, preserveBuildingCount: true });
+  const roles = representedSettlementFunctions(classification, entries.map(entry => entry.category));
+  const functionalSlots = roles.filter(role => role !== 'housing').length;
+  const bedrooms = viable.map(version => version.bedrooms).filter(count => count > 0).sort((first, second) => second - first);
+  const bedroomUpperBound = offer.ok ? bedrooms.slice(0, Math.max(0, offer.count - functionalSlots))
+    .reduce((total, count) => total + count, 0) : undefined;
   const row = { region, site, state: 'bearing-preflight', versions,
     functionsWithBearing: representedSettlementFunctions(classification, viable.map(version => version.category)),
-    householdsWithBearing: viable.filter(version => version.bedrooms > 0).length,
+    householdsWithBearing: bedrooms.length,
+    ...(offer.ok ? { originalCount: offer.count, minimumResidents: offer.minimumResidents, bedroomUpperBound } : { catalogState: offer.state }),
     milliseconds: Math.round(performance.now() - began) };
   rows.push(row);
   console.log(JSON.stringify({ ...row, versions: undefined }));
