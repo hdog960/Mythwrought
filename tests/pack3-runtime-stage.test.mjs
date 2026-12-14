@@ -5,7 +5,7 @@ import {ENVIRONMENT_GROUND} from '../src/environment-ground.mjs';
 import {VEILREACH_GRASS_ID} from '../src/veilreach/flora.mjs';
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_FORMAT,PACK3_RUNTIME_LIVE} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_BUILDER_SYMBOLS} from '../src/builder-assets/pack3.mjs';
-import {COMPACT_PACK3_ROOF_MATERIAL, compactPack3Surface} from '../src/builder-assets/pack3-roof-compaction.mjs';
+import {COMPACT_PACK3_ROOF_MATERIAL, compactPack3Surface, withCompactPack3RoofSampling} from '../src/builder-assets/pack3-roof-compaction.mjs';
 import {composeTerrainMesh} from '../src/terrain-mesh-composition.mjs';
 const empty=(seed=179)=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
 
@@ -194,6 +194,16 @@ test('civic and standard roofs compact within the inherited vertex, triangle and
   const over=Array.from({length:16},(_,index)=>({at:[index,18,5],asset:'pack3:024',orientation:0,authoredRoof:true}));
   assert.throws(()=>recovered.placeMany(over,{allowAuthoredRoofs:true}),/Pack 3 physical chunk GPU budget exceeded/);
   assert.equal(recovered.serialize(),raw);
+});
+
+test('upper roof art filters reconstructed texture coordinates before clamping',()=>{
+  const fragment=withCompactPack3RoofSampling(`void main(){
+    vec2 vUv=vTextureUv;
+    float near=veilreachArtFilter(vTextureUv);
+  }`);
+  assert.match(fragment,/roofArtUv=vTextureUv;[\s\S]*if\(compactRoof\)\{/);
+  assert.match(fragment,/roofArtUv=vec2\(corner\)\+vec2\(relative\[uAxis\],relative\[vAxis\]\)\/vRoofFaceSize;/);
+  assert.match(fragment,/vUv=clamp\(roofArtUv,vec2\(0\),vec2\(1\)\);\s*}\s*float near=veilreachArtFilter\(roofArtUv\);/);
 });
 
 test('touching roof bases drop only concealed faces within a section and retain their collision on restore',()=>{
