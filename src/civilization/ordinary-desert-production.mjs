@@ -15,6 +15,7 @@ import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { inspectRedwashWorkday } from './redwash-citizen.mjs';
 import { inspectSettlementCatalogCapacity } from './settlement-catalog-offer.mjs';
 import { inspectSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
+import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
 
 const regionalBarns = [...originalRegionalGrainBarns, ...originalFiberBarns];
@@ -36,7 +37,7 @@ export function inspectProductionVillageServices(world, site, plots, homeTemplat
   return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
 }
 
-function inspectDesertTownServices(world, site, plots, homeTemplates, minimumResidents) {
+function inspectDesertTownServices(world, site, plots, homeTemplates, minimumResidents, surveyedPlots) {
   const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
   const workplaces = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
   const innkeepers = inspectDesertVillageWorkplaces(world, plots).filter(({ contract }) => contract.occupation === 'innkeeper');
@@ -46,6 +47,12 @@ function inspectDesertTownServices(world, site, plots, homeTemplates, minimumRes
   if (!innkeepers.some(({ contract }) => inspectVillageGuestRooms(world, plots.find(plot => plot.canonicalId === contract.canonicalId))))
     missing.push('lodging');
   if (!inspectRedwashWorkday(world, plots)) missing.push('specialized-trade');
+  if (surveyedPlots) {
+    for (const { entry, candidate } of surveyedPlots) {
+      if (['market-square', 'lumberyard', 'inn', 'butcher'].includes(entry.category) && !hasWalkableSettlementEntrance(world, candidate))
+        missing.push(entry.category + '-entrance');
+    }
+  }
   return { ok: beds >= minimumResidents && missing.length === 0, beds, minimumResidents, missing };
 }
 
@@ -91,8 +98,8 @@ export async function openOrdinaryDesertProduction({
       site.classification === 'town' && site.biome === 'desert' && townReady,
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
-    verifyServices: (world, site, plots) => site.classification === 'town' ?
-      inspectDesertTownServices(world, site, plots, residences.templates, desertTown.minimumResidents) :
+    verifyServices: (world, site, plots, surveyedPlots) => site.classification === 'town' ?
+      inspectDesertTownServices(world, site, plots, residences.templates, desertTown.minimumResidents, surveyedPlots) :
       inspectProductionVillageServices(world, site, plots, residences.templates),
   });
 }

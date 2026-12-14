@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { settlementBiomeAt } from '../src/civilization/site-discovery.mjs';
-import { findVillageConnection, scanVillageConnection, verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
+import { findVillageConnection, hasWalkableSettlementEntrance, scanVillageConnection,
+  verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
@@ -91,4 +92,15 @@ test('joins a natural branch to the physical height of existing cobble', () => {
     { bearingColumnAt: () => ({ topY: 4 }) });
   assert.deepEqual(connection.route, direct);
   assert.ok(connection.forward.ok && connection.reverse.ok);
+});
+
+test('the mounted public entrance refuses a road waypoint inside its raised doorstep', () => {
+  const terrain = world(() => false);
+  terrain.get = (x, y) => y <= (x >= 0 ? 5 : 4) ? BLOCK.STONE : BLOCK.AIR;
+  const plan = { entrances: [{ at: [1, 6, 0], facing: 'west' }] };
+  const outside = [[-1, 5, 0], [-2, 5, 0]];
+  assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches: [[[0, 5, 0], ...outside]] }), false);
+  assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches: [outside] }), true);
+  terrain.stagedNonblockCollision = ([x, y, , maxX, maxY]) => x < 1.05 && maxX > .95 && y < 8 && maxY > 6;
+  assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches: [outside] }), false);
 });

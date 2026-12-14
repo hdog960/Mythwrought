@@ -44,7 +44,7 @@ function defaultPlotOptions(entry, site) {
   const spacing = site.radius * (town ? 5 : 4);
   const districts = town ? townDistricts : villageDistricts;
   const hearthApproach = entry.category === 'house' ||
-    (entry.canonicalId.startsWith('r1:') && ['tavern', 'stable'].includes(entry.category));
+    (entry.canonicalId.startsWith('r1:') && (['tavern', 'stable'].includes(entry.category) || town && entry.category === 'inn'));
   const woodlandTheater = site.biome === 'enchanted-forest' && entry.category === 'theater';
   return {
     centers: districts.map(([dx, dz]) => [x + dx * spacing, y, z + dz * spacing]),

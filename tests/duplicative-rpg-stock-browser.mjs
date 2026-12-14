@@ -16,7 +16,7 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut,
   DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
   DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
-  DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile } = process.env;
+  DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -40,11 +40,13 @@ assert.ok(replayChapters.length <= 1);
 const [replayChapter] = replayChapters;
 const replayFile = replayChapter?.file;
 assert.ok(!replayFile || !groundFile && !resumeFile && !hollowFile && mode === 'duplicative-rpg' && damageFixture === 'goblin');
-assert.equal(Boolean(crewReplayFile), Boolean(crewGroundFile));
+assert.ok(!chapterResumeFile || replayFile);
+assert.equal(Boolean(crewReplayFile && !chapterResumeFile), Boolean(crewGroundFile));
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
 const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
+const chapterResume = chapterResumeFile && JSON.parse(await readFile(chapterResumeFile));
 const crewGround = crewGroundFile && JSON.parse(await readFile(crewGroundFile));
 const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '');
 if (resume) {
@@ -535,9 +537,8 @@ async function verifyFrontierChapterReplay() {
   assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(report.release, chapterReplay.release);
-  report.created = await modeReady();
-  assert.equal(report.created.temporal.revision, chapterReplay.reopened.temporal.revision);
-  assert.deepEqual(report.created.temporal.original, chapterReplay.reopened.temporal.original);
+  const opened = await modeReady();
+  assert.deepEqual(opened.temporal.original, chapterReplay.reopened.temporal.original);
   const accounts = (expected, timeout) => wait(({ questId, expected, itemId }) => {
     const game = window.__mythwroughtTest, life = game?.duplicativeStatus()?.player.id;
     const prior = game?.duplicativeActor(1), current = game?.duplicativeActor(2);
@@ -548,15 +549,33 @@ async function verifyFrontierChapterReplay() {
   }, { questId, expected, itemId }, timeout);
   const accountsAfterDeath = { historical: expectedQuest, current: null,
     ...(itemId && { historicalItem: { count: 1 }, currentItem: null }) };
-  assert.deepEqual(await accounts(1), accountsAfterDeath);
-  if (crewGround) await returnCrewToGround();
-  await combatDeath();
+  if (chapterResume) {
+    assert.equal(chapterResume.stage, `play the sealed original ${name} outcomes`);
+    assert.deepEqual([chapterResume.release, chapterResume.seed, chapterResume.mode], [report.release, seed, mode]);
+    assert.deepEqual(chapterResume.errors, []);
+    assert.equal(opened.temporal.revision, chapterResume.afterDeath.temporal.revision);
+    assert.equal(opened.temporal.player.id, 2);
+    assert.equal(opened.temporal.statistics.historicalLives, 1);
+    for (const field of ['created', 'hostile', 'healthBeforeReset', 'afterDeath', 'crewReturn', 'crewLanding']) {
+      if (Object.hasOwn(chapterResume, field)) report[field] = chapterResume[field];
+    }
+    report.resumedChapter = opened;
+  } else {
+    report.created = opened;
+    assert.equal(opened.temporal.revision, chapterReplay.reopened.temporal.revision);
+    assert.deepEqual(await accounts(1), accountsAfterDeath);
+    if (crewGround) await returnCrewToGround();
+    await combatDeath();
+  }
   report[archive] = await readRecordedQuestRows(page, seed, questId, true);
   assert.deepEqual(report[archive].map(row => row.receipt), expectedReceipts);
+  if (chapterResume) assert.deepEqual(report[archive], chapterResume[archive]);
   report.stage = `play the sealed original ${name} outcomes`;
   await save();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  assert.deepEqual(await accounts(2, 600000), accountsAfterDeath);
+  const replayStarted = performance.now();
+  assert.deepEqual(await accounts(2, 1200000), accountsAfterDeath);
+  report.playbackMilliseconds = Math.round(performance.now() - replayStarted);
   report.saved = await saveActiveLifetime();
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
   report.reopened = await modeReady();

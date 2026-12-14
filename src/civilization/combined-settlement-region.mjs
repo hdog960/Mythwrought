@@ -131,7 +131,7 @@ async function prepareSettlementRegion({
         return { ok: false, state: 'unsaved-source' };
       mountSettlementConstruction(reopened.world, snapshot, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
         allowCompactPack1: readback?.allowCompactPack1 });
-      const services = verifyServices(reopened.world, survey.site, stage.plots);
+      const services = verifyServices(reopened.world, survey.site, stage.plots, survey.plots);
       if (services?.ok !== true) return { ok: false, ...services, state: 'incomplete-settlement-services' };
     }
     return { ok: true, cohort, materializer, draft, road };

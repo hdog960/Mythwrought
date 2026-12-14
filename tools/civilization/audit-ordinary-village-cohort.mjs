@@ -323,7 +323,7 @@ for (const seed of seeds) {
           const minimumResidents = capacity?.minimumResidents ?? 8;
           if (homes.length < minimumResidents) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents });
           if ((useProduction && production.acceptsSite(site)) || (classification === 'village' && regionalCandidate)) {
-            verifiedServices = production.verifyServices(reopened.world, site, stage.plots);
+            verifiedServices = production.verifyServices(reopened.world, site, stage.plots, proposal.plots);
             if (!verifiedServices.ok) return refused({ ...verifiedServices, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
             return refused({ ok: false, state: 'incomplete-mounted-snow-workplaces' });

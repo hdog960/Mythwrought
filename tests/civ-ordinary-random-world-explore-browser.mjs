@@ -6,7 +6,8 @@ import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aeth
 
 const { VEILREACH_ORIGIN: origin, CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_ORDINARY_STOCK_APPROACH: input, CIV_ORDINARY_EXPLORATION_REPORT: output, CIV_ORDINARY_RANDOM_REPORT: creationReport,
-  CIV_ORDINARY_NATIVE_DRAFT: nativeDraft, CIV_ORDINARY_BATCH_WALK: batchWalk } = process.env;
+  CIV_ORDINARY_NATIVE_DRAFT: nativeDraft, CIV_ORDINARY_BATCH_WALK: batchWalk,
+  CIV_ORDINARY_TOWN_SERVICES: townServices } = process.env;
 assert.ok(directory && input && output && creationReport && nativeDraft && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
 const { seed, generator } = route;
@@ -113,6 +114,13 @@ try {
   Object.assign(report, { stage: 'stock exploration and exact production placement verified', live,
     placementSha256: receipt.placementSha256, pavingSha256: receipt.pavedStageSha256,
     milliseconds: Math.round(performance.now() - started) });
+  if (townServices) {
+    assert.ok(town);
+    await save();
+    const { verifyOrdinaryDesertTownServices } = await import('./helpers/civ-ordinary-desert-town-services.mjs');
+    await verifyOrdinaryDesertTownServices({ page, identity, report, save, residentIds,
+      fixture: JSON.parse(await readFile(townServices, 'utf8')) });
+  }
 } catch (error) {
   report.failure = error.message;
   throw error;
