@@ -5,7 +5,7 @@ import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../s
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { stepPlayer } from '../src/physics.mjs';
 import { worldGeneratorForArchipelago } from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
-import { windfoldReturnLine, windfoldShouldersCommission } from '../src/veilreach-expansion/frontier-commissions.mjs';
+import { cloudwellRimCircuit, windfoldReturnLine, windfoldShouldersCommission } from '../src/veilreach-expansion/frontier-commissions.mjs';
 
 function memoryDatabase() {
   let rows = new Map();
@@ -127,6 +127,75 @@ test('the original Windfold Return Line needs four ordered native spans and reco
   expedition = await open();
   assert.equal(returnLine().status(), 'completed');
   assert.equal(shoulders().status(), 'completed');
+  assert.equal(db.row(key), completed);
+  assert.deepEqual(world.save(), original);
+  expedition.dispose();
+});
+
+test('the original Cloudwell Rim Circuit requires the resident four-span ring and reopens its own Adventure ledger', async () => {
+  const seed = 27206, generator = worldGeneratorForArchipelago(cloudwellRimCircuit.scope);
+  const profile = fourRegionProfile(seed, generator);
+  let world = new Pack2LiveWorld(new FourRegionWorld(seed, profile));
+  const original = world.save();
+  const [shelf, terraces, crown, hook] = world.base.celestialFrontierArchipelago.islands;
+  const start = { x: shelf.x + .5, z: shelf.z + .5, feet: shelf.floor + 1,
+    onGround: true, vX: 0, vY: 0, vZ: 0, yaw: Math.PI / 2 };
+  const db = memoryDatabase();
+  const key = JSON.stringify(['world:' + seed, generator, 'adventure:frontier-challenge-cloudwell-complete-ring']);
+  let player = { ...start }, resident = true;
+  const open = () => openFrontierExpedition({ indexedDB: db.indexedDB, world,
+    readPlayer: () => player, resident: () => resident, isCurrent: () => true });
+  let expedition = await open();
+  const circuit = () => expedition.chapters.find(row => row.definition === cloudwellRimCircuit).owner;
+  const walk = island => {
+    const x = island.x + .5, z = island.z + .5, dt = 1 / 60;
+    const distance = () => Math.hypot(x - player.x, z - player.z);
+    for (let frame = 0; frame < 1800 && distance() > .13; frame++) {
+      player.yaw = Math.atan2(x - player.x, z - player.z);
+      const before = { ...player };
+      const result = stepPlayer(world, player, { forward: 1 }, dt);
+      assert.equal(result.ceiling, false);
+      expedition.sampleMovement(before, player, result, dt);
+    }
+    assert.ok(player.onGround && distance() < .2 && Math.abs(player.feet - island.floor - 1) < .04,
+      'Native Survival did not reach ' + island.id);
+  };
+
+  assert.equal(circuit().nextLandmark(), 'cloudwell-shelf');
+  assert.equal(await circuit().accept(), true);
+  const accepted = db.row(key);
+  resident = false;
+  walk(terraces);
+  assert.equal(await circuit().advance(), null);
+  assert.equal(db.row(key), accepted);
+  resident = true;
+  expedition.resetMovement();
+  player = { ...start };
+  walk(terraces);
+  assert.equal(await circuit().advance(), true);
+  walk(crown);
+  assert.equal(await circuit().advance(), true);
+  const halfway = db.row(key);
+  expedition.dispose();
+  world = restoreFourRegionWorld(original, profile);
+  expedition = await open();
+  assert.equal(circuit().nextLandmark(), 'cloudwell-crown');
+  assert.equal(await circuit().complete(), false);
+  assert.equal(db.row(key), halfway);
+  walk(hook);
+  assert.equal(await circuit().advance(), true);
+  walk(shelf);
+  assert.equal(await circuit().advance(), true);
+  assert.equal(await circuit().complete(), true);
+  const completed = db.row(key);
+  assert.deepEqual(JSON.parse(completed).receipts.slice(1, -1).map(row => JSON.parse(row.outcome).proof.source), [
+    'cloudwell-shelf:cloudwell-terraces', 'cloudwell-terraces:cloudwell-crown',
+    'cloudwell-crown:cloudwell-hook', 'cloudwell-hook:cloudwell-shelf',
+  ]);
+  expedition.dispose();
+  expedition = await open();
+  assert.equal(circuit().status(), 'completed');
+  assert.equal(await circuit().complete(), false);
   assert.equal(db.row(key), completed);
   assert.deepEqual(world.save(), original);
   expedition.dispose();

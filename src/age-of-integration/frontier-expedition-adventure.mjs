@@ -6,8 +6,8 @@ import {GLEAMSTEP_EXPEDITION_GENERATOR} from '../veilreach-expansion/frontier-bo
 import {createGleamstepCrossingWitness} from '../veilreach-expansion/gleamstep-crossing.mjs';
 import {observeGleamstepRavine} from '../veilreach-expansion/gleamstep-ravine.mjs';
 import {observeMountedGleamstepLens} from '../veilreach-expansion/needlewatch-source.mjs';
-import {bellfloatCommission,windfoldReturnLine,windfoldShouldersCommission,FRONTIER_DEFENSE_KIND,FRONTIER_SPAN_KIND,
-  hasHalflightCommission,hasWindfoldCommission} from '../veilreach-expansion/frontier-commissions.mjs';
+import {bellfloatCommission,cloudwellRimCircuit,windfoldReturnLine,windfoldShouldersCommission,FRONTIER_DEFENSE_KIND,FRONTIER_SPAN_KIND,
+  hasCloudwellRimCircuit,hasHalflightCommission,hasWindfoldCommission} from '../veilreach-expansion/frontier-commissions.mjs';
 import {createFrontierSpanWitness} from './frontier-route-owner.mjs';
 import {createHalflightDefenseWitness} from './halflight-defense-witness.mjs';
 import {worldKey} from '../voxel.mjs';
@@ -32,11 +32,13 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   const readings=profileId===GLEAMSTEP_EXPEDITION_GENERATOR;
   const halflight=hasHalflightCommission(base);
   const windfold=hasWindfoldCommission(base);
+  const cloudwell=hasCloudwellRimCircuit(base);
   const chain=halflight?{id:'frontier-commission-let-bellfloat-settle',quests:[bellfloatCommission]}:
     windfold?{id:'frontier-commission-windfold-shoulders',quests:[windfoldShouldersCommission,windfoldReturnLine]}:
+    cloudwell?{id:'frontier-challenge-cloudwell-complete-ring',quests:[cloudwellRimCircuit]}:
     frontierExpeditionChains.find(row=>readings?row.id==='gleamstep-two-readings':
     row.profile===sourceVersion&&row.dungeonId===plan?.id&&row.layout===archipelago?.id);
-  if(!chain||!profileId||!sourceVersion||(!halflight&&!windfold&&!base.celestialFrontierBotany)||!isCurrent())return null;
+  if(!chain||!profileId||!sourceVersion||(!halflight&&!windfold&&!cloudwell&&!base.celestialFrontierBotany)||!isCurrent())return null;
   const ravine=base.celestialFrontierRavine,lens=base.celestialFrontierLens;
   const naturalResident=(x,y,z)=>{
     const point=[x,y,z],key=worldKey(...point);
@@ -47,7 +49,7 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
   if(readings&&(!crossing||!ravine||!lens))return null;
   const defense=halflight?createHalflightDefenseWitness(world,naturalResident):null;
   if(halflight&&!defense)return null;
-  const spans=windfold?new Map(chain.quests.flatMap(definition=>definition.stages.flat())
+  const spans=windfold||cloudwell?new Map(chain.quests.flatMap(definition=>definition.stages.flat())
     .filter(({kind})=>kind===FRONTIER_SPAN_KIND)
     .map(({id,sourceRef})=>[id,createFrontierSpanWitness(world,sourceRef,naturalResident)])):null;
   if(spans&&[...spans.values()].some(witness=>!witness))return null;
@@ -241,9 +243,10 @@ export async function openFrontierExpedition({indexedDB,world,readPlayer,residen
         commit(quest,completeSource,quest+':complete',questCompletionPlan(definition,runs[quest])):false,
       nextLandmark:()=>{
         if(halflight)return 'lantern-basin';
-        if(windfold){
+        if(spans){
           const objective=outstanding()[0];
-          return objective?.kind===FRONTIER_SPAN_KIND?objective.sourceRef.split(':')[0]:'windfold-verge';
+          return objective?.kind===FRONTIER_SPAN_KIND?objective.sourceRef.split(':')[0]:
+            cloudwell?'cloudwell-shelf':'windfold-verge';
         }
         if(readings){
           const required=outstanding()[0]?.sourceRef;
