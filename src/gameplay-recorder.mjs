@@ -28,7 +28,8 @@ export function installGameplayRecorder({
 }){
   if(!canvas||!button||!panel||!video||!info||!saveLink||!shareButton||!closeButton)
     throw Error('Gameplay recorder controls missing');
-  let state='idle',recorder=null,stream=null,chunks=[],bytes=0,requestedAt=0,startedAt=0,recordedSeconds=0;
+  let state='idle',recorder=null,stream=null,chunks=[],bytes=0,requestedAt=0,startedAt=0;
+  let requestedSeconds=0,recordedSeconds=0;
   let tickTimer=null,finishTimer=null,watchdog=null,objectUrl=null,output=null;
   let outputName='',recordedMime='',initialWidth=0,initialHeight=0,generation=0;
   let shareReady=false,sharing=false;
@@ -91,7 +92,9 @@ export function installGameplayRecorder({
   }
   function finish(){
     if(state!=='recording')return;
-    recordedSeconds=Math.max(0,Math.min(requestedAt+MAX_CAPTURE_MS,performance.now())-startedAt)/1000;
+    const stoppedAt=Math.min(requestedAt+MAX_CAPTURE_MS,performance.now());
+    requestedSeconds=Math.max(0,stoppedAt-requestedAt)/1000;
+    recordedSeconds=Math.max(0,stoppedAt-startedAt)/1000;
     state='finalizing';buttonState();timers();
     try{
       if(recorder?.state!=='recording')throw Error('Encoder stopped unexpectedly');
@@ -133,9 +136,8 @@ export function installGameplayRecorder({
     video.onloadedmetadata=()=>{
       if(!current())return;
       const duration=video.duration;
-      // Apply the existing three-second capture's minimum only after at
-      // least three seconds of confirmed recording. Keep genuine short clips.
-      if(recordedSeconds>=3&&Number.isFinite(duration)&&duration<2.3){
+      // A late encoder can produce one frame after a three-second user request.
+      if(requestedSeconds>=3&&Number.isFinite(duration)&&duration<2.3){
         reportError('Video encoder returned an incomplete clip');return;
       }
       if(video.videoWidth<1||video.videoHeight<1){

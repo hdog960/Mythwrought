@@ -154,10 +154,10 @@ test('a delayed start after cancellation cannot publish a bogus clip or restart 
 test('confirmed recording rejects a one-frame preview and keeps a genuine quick stop',t=>{
   const advance=recorderClock(t);
   const {controls,recorder,encoder}=recorderFixture(t);
-  function stopAfter(milliseconds,duration){
+  function stopAfter(milliseconds,duration,startDelay=500){
     controls.button.dispatchEvent(new Event('click'));
     const started=encoder();
-    advance(500);
+    advance(startDelay);
     started.onstart();
     assert.equal(recorder.state(),'recording');
     advance(milliseconds);
@@ -170,6 +170,10 @@ test('confirmed recording rejects a one-frame preview and keeps a genuine quick 
     controls.video.onloadedmetadata();
   }
   stopAfter(3150,.0333);
+  assert.equal(recorder.state(),'idle');
+  assert.equal(controls.saveLink.hidden,true);
+  assert.match(controls.info.textContent,/incomplete clip/);
+  stopAfter(3,.0333,3650);
   assert.equal(recorder.state(),'idle');
   assert.equal(controls.saveLink.hidden,true);
   assert.match(controls.info.textContent,/incomplete clip/);

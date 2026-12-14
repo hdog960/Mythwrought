@@ -58,7 +58,7 @@ async function beginCapture(){
   await page.locator('#scene').focus();
 }
 async function runManualCapture(){
-  await page.evaluate(({durationMs,limitMs})=>{
+  await page.evaluate(({durationMs,limitMs,maxCaptureMs})=>{
     const button=document.querySelector('#captureToggle');
     const scene=document.querySelector('#scene');
     const active=()=>button.getAttribute('aria-pressed')==='true';
@@ -67,6 +67,15 @@ async function runManualCapture(){
     const options={capture:true,signal:listeners.signal};
     const stopTarget=new Promise(resolve=>{
       let deadlineTimer,watchdog;
+      function watchStopWindow(){
+        clearTimeout(watchdog);
+        watchdog=setTimeout(()=>{
+          timing.deadlineExpiredAtMs=performance.now();
+          observer.disconnect();
+          listeners.abort();
+          resolve(null);
+        },Math.max(0,timing.latestStopAtMs-performance.now()));
+      }
       function offerStop(){
         const now=performance.now();
         if(timing.requestedAtMs===undefined||timing.deadlineReadyAtMs!==undefined||now>timing.latestStopAtMs)return;
@@ -88,6 +97,14 @@ async function runManualCapture(){
         observer.disconnect();
         timing.activatedAtMs=performance.now();
         timing.framesAtActivation=Number(scene.dataset.renderedFrames);
+        // Give a late encoder its full manual recording window. A trusted stop
+        // at the old deadline would finalize without a second gameplay frame.
+        if(timing.activatedAtMs>=timing.requestDeadlineAtMs){
+          timing.deadlineBasis='late-activation';
+          timing.deadlineAtMs=timing.activatedAtMs+durationMs;
+          timing.latestStopAtMs=Math.min(timing.activatedAtMs+limitMs,timing.requestedAtMs+maxCaptureMs);
+          watchStopWindow();
+        }
         offerStop();
       });
       observer.observe(button,{attributes:true,attributeFilter:['aria-pressed']});
@@ -95,19 +112,13 @@ async function runManualCapture(){
         if(!event.isTrusted)return;
         const now=performance.now();
         if(!active()){
-          // The encoded MP4 timeline begins with the request, before the
-          // encoder reports that it started. Only click when the control is active.
           timing.requestedAtMs=now;
           timing.framesAtRequest=Number(scene.dataset.renderedFrames);
-          timing.deadlineAtMs=now+durationMs;
+          timing.deadlineBasis='request';
+          timing.requestDeadlineAtMs=timing.deadlineAtMs=now+durationMs;
           timing.latestStopAtMs=now+limitMs;
           deadlineTimer=setTimeout(offerStop,durationMs);
-          watchdog=setTimeout(()=>{
-            timing.deadlineExpiredAtMs=performance.now();
-            observer.disconnect();
-            listeners.abort();
-            resolve(null);
-          },limitMs);
+          watchStopWindow();
           return;
         }
         timing.stopClickedAtMs=now;
@@ -121,7 +132,7 @@ async function runManualCapture(){
       if(event.isTrusted&&event.code==='ArrowRight')timing.movementStartedAtMs=performance.now();
     },options);
     window.__recorderManualCaptureTest={timing,stopTarget};
-  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs});
+  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs,maxCaptureMs:MAX_CAPTURE_MS});
   try{
     await Promise.all([
       (async()=>{
