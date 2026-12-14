@@ -84,5 +84,27 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:farm-barn:desert:medium:002": {
+    "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+    "overrides": [
+      [
+        3131,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
+  },
+  "r1:bathhouse:desert:small:002": {
+    "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+    "overrides": [
+      [
+        2365,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
   }
 };
