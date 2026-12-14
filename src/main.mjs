@@ -5803,10 +5803,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const lift=world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine?
           point=>readFrontierLift(world,point):undefined;
         try{
+          // A busy replay tick may need several bounded batches. Use spare
+          // frame time for those batches before presenting the same pose again.
+          const replayDeadline=performance.now()+4;
           while(temporalElapsed>=.01){
-            if(!temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch},{readWind:lift}))break;
-            temporalElapsed-=.01;jumpQueued=false;
-            copyTemporalPose();
+            if(temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch},{readWind:lift})){
+              temporalElapsed-=.01;jumpQueued=false;
+              copyTemporalPose();
+            }else if(temporalSlot.paused)break;
+            if(performance.now()>=replayDeadline)break;
           }
         }catch(error){storageReadOnly=true;message('Lifetime replay paused: '+String(error.message||error));}
         if(player.feet<WORLD_MIN_Y-12){temporalPendingDeath='void';void resetDuplicativeLife();}
@@ -8318,7 +8323,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!temporalSlot)return null;
         const {session}=temporalSlot;
         return {revision:temporalSlot.revision,original:session.original,player:session.player,
-          statistics:session.statistics(),paused:temporalSlot.paused,health:temporalSlot.health,
+          statistics:session.statistics(),paused:temporalSlot.paused,
+          replayBacklog:temporalSlot.inputBlocked&&!temporalSlot.paused,health:temporalSlot.health,
           inventory:frontierHarvest?.inventory()?.stock??{}};
       },
       duplicativeActor(id){

@@ -83,6 +83,7 @@ for (const count of selected) {
         if (state) {
           const scene = document.querySelector('#scene');
           log.push({ now, time: state.statistics.currentTime, active: state.statistics.activeHistoricalLives,
+            backlog: state.replayBacklog ?? null,
             actors: Number(scene.dataset.mobActors ?? 0), heap: performance.memory?.usedJSHeapSize ?? null });
           if (state.statistics.currentTime >= 1400000 && !state.statistics.activeHistoricalLives) return;
         }
@@ -91,10 +92,12 @@ for (const count of selected) {
       requestAnimationFrame(frame);
     });
     await context.setOffline(true);
+    const bootStarted = performance.now();
     assert.ok((await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
     assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), witness.release);
     await page.waitForFunction(seed => window.__mythwroughtTest?.duplicativeStatus()?.original.seed === seed,
       witness.seed, { timeout: 240000, polling: 100 });
+    result.offlineBootMilliseconds = performance.now() - bootStarted;
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
     const ready = await page.waitForFunction(() => {
       const temporal = window.__mythwroughtTest?.duplicativeStatus();
@@ -107,9 +110,16 @@ for (const count of selected) {
     const frames = await page.evaluate(() => window.__stockReplayBenchmark);
     const durations = frames.slice(1).map((frame, index) => frame.now - frames[index].now).sort((a, b) => a - b);
     assert.ok(durations.length && frames[0].active === count);
+    const firstMotion = frames.findIndex(frame => frame.time > frames[0].time);
+    assert.ok(firstMotion > 0);
+    const playing = frames.slice(firstMotion - 1);
+    const playingDurations = playing.slice(1).map((frame, index) => frame.now - playing[index].now).sort((a, b) => a - b);
     result.replay = { frames: durations.length, wallMilliseconds: frames.at(-1).now - frames[0].now,
       canonicalMilliseconds: (frames.at(-1).time - frames[0].time) / 1000,
       p95FrameMilliseconds: durations[Math.ceil(durations.length * .95) - 1], maxFrameMilliseconds: durations.at(-1),
+      playingMilliseconds: playing.at(-1).now - playing[0].now,
+      playingP95FrameMilliseconds: playingDurations[Math.ceil(playingDurations.length * .95) - 1],
+      backlogFrames: playing[0].backlog === null ? null : playing.filter(frame => frame.backlog).length,
       peakVisibleActors: Math.max(...frames.map(frame => frame.actors)),
       peakSampledJsHeap: frames.some(frame => frame.heap !== null) ? Math.max(...frames.map(frame => frame.heap ?? 0)) : null,
       materializedColumns: ready.statistics.materializedColumns };
