@@ -60,9 +60,13 @@ export function representedSettlementFunctions(classification, categories) {
   return Object.keys(functions).filter(role => functions[role].some(category => present.has(category)));
 }
 
-function isCatalogEntryEligible(entry, catalog, biome, classification, policy) {
+export function isSettlementSizeEligible(classification, size) {
+  return Object.hasOwn(policies, classification) && policies[classification].weights[sizes.indexOf(size)] > 0;
+}
+
+function isCatalogEntryEligible(entry, catalog, biome, classification) {
   return catalog.get(entry.canonicalId) === entry && entry.biome === biome && entry.settlements?.includes(classification) &&
-    policy.weights[sizes.indexOf(entry.size)] > 0 && sourceVersion.test(entry.sourceVersion ?? '') &&
+    isSettlementSizeEligible(classification, entry.size) && sourceVersion.test(entry.sourceVersion ?? '') &&
     entry.placement?.canonicalId === entry.canonicalId && entry.placement.sourceVersion === entry.sourceVersion;
 }
 
@@ -77,7 +81,7 @@ export function inspectSettlementCatalogCapacity({ catalog, biome, classificatio
   if (!policy || typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' || typeof residentCapacity !== 'function')
     throw new TypeError('Expected a production catalog, biome and settlement class');
   const entries = catalog.query({ biome, settlement: classification }).filter(entry =>
-    isCatalogEntryEligible(entry, catalog, biome, classification, policy));
+    isCatalogEntryEligible(entry, catalog, biome, classification));
   const capacity = uniqueBuildingCapacity(entries);
   const present = new Set(representedSettlementFunctions(classification, entries.map(entry => entry.category)));
   const roles = Object.keys(requiredFunctions[classification]);
@@ -113,7 +117,7 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
   const { id, biome, classification } = site;
   const policy = policies[classification];
   const weights = new Map(sizes.map((size, index) => [size, policy.weights[index]]));
-  const isEligible = entry => isCatalogEntryEligible(entry, catalog, biome, classification, policy) &&
+  const isEligible = entry => isCatalogEntryEligible(entry, catalog, biome, classification) &&
     isGeographicallyEligible(entry, site) === true;
   const entries = catalog.query({ biome, settlement: classification }).filter(isEligible);
   const admitted = new Map(entries.map(entry => [entry.canonicalId, entry]));

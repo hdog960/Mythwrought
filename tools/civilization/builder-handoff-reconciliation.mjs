@@ -1,0 +1,177 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { basename, resolve } from 'node:path';
+import { gunzipSync } from 'node:zlib';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { classificationContractSha256 } from './original-building-architecture.mjs';
+
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const readJson = async path => {
+  const raw = await readFile(path);
+  return { raw, digest: sha(raw), data: JSON.parse(path.endsWith('.gz') ? gunzipSync(raw) : raw) };
+};
+const role = ({ category, biome }) => category + '/' + biome;
+const evidenceVersion = row => row.sourceVersion ?? row.version ?? row.replay?.version;
+const actionOrder = ['ready-for-admission', 'automated-verification', 'shared-correction', 'individual-remediation'];
+const gateProofs = new Set(['placement-binding-verified', 'existing-authored-assembly', 'native-gate-geometry']);
+const settlementClasses = ['village', 'town', 'city'];
+
+export async function reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members, approvals, architecturePath,
+  fixtures, runtimeReports }) {
+  const began = performance.now();
+  const [architecture, ...runtime] = await Promise.all([architecturePath, ...runtimeReports].map(readJson));
+  const census = architecture.data;
+  assert.deepEqual([census.builderHead, census.builderTree, census.classificationContractSha256, census.inspected],
+    [builderHead, builderTree, classificationContractSha256, members.length]);
+  const rows = new Map(census.rows.map(row => [row.canonicalId, row]));
+  assert.equal(rows.size, members.length);
+  const placement = new Map(fixtures.map(row => [row.canonicalId, row]));
+  const runtimeEvidence = new Map();
+  const staleRuntimeSources = [];
+  const runtimeInputs = [];
+  const dependencyDigests = new Map();
+  const inspectDependency = path => {
+    assert.match(path, /^[a-zA-Z0-9_-][a-zA-Z0-9_./-]*$/);
+    assert.ok(path.split('/').every(part => part && !part.startsWith('.')));
+    if (!dependencyDigests.has(path)) dependencyDigests.set(path, readFile(new URL('../../' + path, import.meta.url)).then(sha,
+      error => { if (error.code === 'ENOENT') return null; throw error; }));
+    return dependencyDigests.get(path);
+  };
+  for (const [index, { data, digest }] of runtime.entries()) {
+    assert.deepEqual([data.builderHead, data.builderTree], [builderHead, builderTree]);
+    const dependencies = data.dependencies?.files;
+    if (dependencies) assert.equal(sha(JSON.stringify(dependencies)), data.dependencies.digest);
+    const changed = dependencies && (await Promise.all(dependencies.map(async ([path, hash]) =>
+      await inspectDependency(path) === hash ? null : path))).filter(Boolean);
+    const currentDependencies = Boolean(dependencies?.length && !changed.length);
+    const file = basename(runtimeReports[index]);
+    runtimeInputs.push({ file, digest, ...(dependencies && { dependencyContract: data.dependencies.digest, changed }) });
+    for (const result of data.results) {
+      const { canonicalId, sourceVersion, state, failedCheck, reason } = result;
+      const original = sources.get(canonicalId);
+      if (!original || original.version !== sourceVersion) {
+        staleRuntimeSources.push({ file, canonicalId, sourceVersion, current: original?.version });
+        continue;
+      }
+      if (result.producer) assert.deepEqual([result.producer.path, result.producer.blob], [original.sourcePath, original.sourceBlob]);
+      if (state !== 'native-compatible' && state !== 'exception' && !gateProofs.has(state)) continue;
+      const verified = state === 'native-compatible' && Boolean(result.nativeSnapshot || data.scope === 'Native building evidence from authenticated batches');
+      if (state === 'native-compatible' && !verified) continue;
+      const receipt = { state, report: file, digest, currentDependencies,
+        ...(failedCheck && { failedCheck }), ...(reason && { reason }) };
+      if (!runtimeEvidence.has(canonicalId)) runtimeEvidence.set(canonicalId, []);
+      runtimeEvidence.get(canonicalId).push(receipt);
+    }
+  }
+  const documents = new Map();
+  const openEvidence = path => {
+    assert.match(path, /^qualification\/[a-zA-Z0-9_./-]+\.json$/);
+    assert.ok(!path.split('/').includes('..'));
+    if (!documents.has(path)) documents.set(path, readJson(resolve(builder, 'docs/building-pool/unified', path)).catch(error => {
+      if (error.code === 'ENOENT') return null;
+      throw error;
+    }));
+    return documents.get(path);
+  };
+  const admitted = new Map(approvals.map(row => [row.canonicalId, row]));
+  const sharedRoles = new Map();
+  for (const member of members) {
+    const prior = admitted.get(member.canonicalId);
+    if (!prior) continue;
+    const key = role(member), classes = sharedRoles.get(key) ?? new Set();
+    for (const classification of prior.settlements.filter(value => isSettlementSizeEligible(value, member.size))) classes.add(classification);
+    sharedRoles.set(key, classes);
+  }
+  const reusable = { geometry: 0, authoredPlacement: 0, originalNativeReplay: 0, originalNavigation: 0, originalVisual: 0,
+    pendingWithAdditionalBuilderEvidence: 0, sourceMatchedRuntimeResult: 0, currentRuntimeResult: 0 };
+  const totals = Object.fromEntries(actionOrder.map(action => [action, 0]));
+  const dependencies = new Map();
+  const output = [];
+  for (const member of members) {
+    const { canonicalId, sourceVersion, category, biome, size } = member;
+    const eligibleClasses = settlementClasses.filter(classification => isSettlementSizeEligible(classification, size));
+    const censusRow = rows.get(canonicalId), source = sources.get(canonicalId), fixture = placement.get(canonicalId);
+    assert.deepEqual([censusRow.sourceVersion, censusRow.category, censusRow.biome, censusRow.size], [sourceVersion, category, biome, size]);
+    const inherited = {};
+    if (censusRow.state === 'classified') { inherited.geometry = true; reusable.geometry++; }
+    if (fixture) {
+      const { testedSite: site } = fixture;
+      const record = await openEvidence(site.evidence);
+      const exact = record?.data.rows.find(row => row.canonicalId === canonicalId && evidenceVersion(row) === sourceVersion);
+      assert.deepEqual([fixture.sourceVersion, record?.digest, exact?.replay?.snapshotSha256 ?? exact?.replay?.snapshotDigest],
+        [sourceVersion, site.evidenceSha256, site.snapshotSha256]);
+      inherited.authoredPlacement = { report: site.evidence, sha256: record.digest, snapshot: site.snapshotSha256 };
+      reusable.authoredPlacement++;
+    }
+    if (source.nativeEvidence) {
+      const record = await openEvidence(source.nativeEvidence);
+      const candidates = Array.isArray(record?.data.rows) ? record.data.rows : [record?.data];
+      const exact = candidates.find(row => row && (row.canonicalId ?? row.id) === canonicalId && evidenceVersion(row) === sourceVersion);
+      const replay = exact?.replay;
+      if (replay?.snapshotSha256 || replay?.snapshotDigest) {
+        inherited.originalNativeReplay = { report: source.nativeEvidence, sha256: record.digest,
+          snapshot: replay.snapshotSha256 ?? replay.snapshotDigest };
+        reusable.originalNativeReplay++;
+        if ((replay.navigation?.reachedPositions ?? replay.reachableFromEntrance ?? 0) > 0 &&
+            (replay.blockedOpenPositions ?? 0) === 0) {
+          inherited.originalNavigation = true;
+          reusable.originalNavigation++;
+        }
+      }
+    }
+    if (source.visualEvidence) {
+      const record = await openEvidence(source.visualEvidence);
+      const { version, sourceBlob, captures } = record?.data ?? {};
+      if (version === sourceVersion && sourceBlob === source.sourceBlob && captures?.length && captures.every(capture =>
+        capture.gpuError === 0 && capture.foreground > 0 && /^[a-f0-9]{64}$/.test(capture.sha256))) {
+        inherited.originalVisual = { report: source.visualEvidence, sha256: record.digest, captures: captures.length };
+        reusable.originalVisual++;
+      }
+    }
+    const receipts = runtimeEvidence.get(canonicalId) ?? [];
+    if (receipts.length) reusable.sourceMatchedRuntimeResult++;
+    if (receipts.some(receipt => receipt.currentDependencies)) reusable.currentRuntimeResult++;
+    let action = 'production-admitted', dependency;
+    if (!admitted.has(canonicalId)) {
+      if (inherited.authoredPlacement || inherited.originalNativeReplay || inherited.originalVisual) reusable.pendingWithAdditionalBuilderEvidence++;
+      const native = receipts.some(receipt => receipt.state === 'native-compatible');
+      const failure = receipts.find(receipt => receipt.state === 'exception' && receipt.currentDependencies) ??
+        receipts.find(receipt => receipt.state === 'exception');
+      const message = `${failure?.failedCheck ?? ''} ${failure?.reason ?? ''}`;
+      const covered = sharedRoles.get(role(member));
+      if (!inherited.geometry || !native && /jamb|zero .*bedroom|authentic portal approach|authored room.*no .*portal/i.test(message)) {
+        action = 'individual-remediation';
+        dependency = 'original source or room geometry';
+      } else if (!native && /budget|vertex|mesh|overlay|section limit/i.test(message)) {
+        action = 'shared-correction';
+        dependency = 'renderer and construction section compatibility';
+      } else if (!native && /unreserved|blocked physical extra cell|variant|backing/i.test(message)) {
+        action = 'shared-correction';
+        dependency = 'original fixture mounting compatibility';
+      } else if (receipts.some(receipt => gateProofs.has(receipt.state))) {
+        action = 'shared-correction';
+        dependency = 'ordinary terrain and installed grouped wall gates';
+      } else if (covered && !eligibleClasses.some(classification => covered.has(classification))) {
+        action = 'shared-correction';
+        dependency = 'runtime scope for ' + role(member) + ' in ' + eligibleClasses.join(', ');
+      } else if (native || covered) {
+        action = 'automated-verification';
+        dependency = native ? 'remaining applicable runtime and installed evidence' : 'version-specific native and applicable installed evidence';
+      } else {
+        action = 'shared-correction';
+        dependency = 'runtime coverage for ' + role(member);
+      }
+      totals[action]++;
+      if (action === 'shared-correction') dependencies.set(dependency, (dependencies.get(dependency) ?? 0) + 1);
+    }
+    output.push({ canonicalId, sourceVersion, family: censusRow.family, category, biome, size, eligibleClasses, action,
+      ...(dependency && { dependency }), inherited, ...(receipts.length && { runtimeEvidence: receipts }) });
+  }
+  assert.equal(admitted.size + Object.values(totals).reduce((sum, value) => sum + value, 0), members.length);
+  return { evidenceScope: 'Frozen Builder evidence and source-matched runtime qualification queue',
+    architectureSha256: architecture.digest, geometryReads: 0, evidenceDocuments: documents.size, reconciled: output.length,
+    milliseconds: Math.round(performance.now() - began), inheritedEvidence: reusable, pendingActions: totals,
+    runtimeInputs, staleRuntimeSources,
+    sharedDependencies: [...dependencies].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en')), reconciliation: output };
+}

@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
+import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -53,6 +54,11 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   assert.equal(reopened.qualifiedVersions, before + entries.length);
   assert.equal(reopened.catalog.query({}).length, 3030);
   assert.equal(geometryReads, 0);
+  for (const { canonicalId, classes } of entries) {
+    const { size } = reopened.catalog.get(canonicalId);
+    assert.ok(classes.length && classes.every(classification => isSettlementSizeEligible(classification, size)),
+      'Original building size has no selection weight for a requested production class: ' + canonicalId);
+  }
   for (const entry of entries) assert.ok(await reopened.catalog.inspectPlacementSource(entry.canonicalId, entry.sourceVersion));
   assert.equal(geometryReads, entries.length);
   await mkdir(output);

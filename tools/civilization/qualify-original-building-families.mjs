@@ -10,7 +10,7 @@ import { reuseFrozenBuilderCohorts } from './frozen-builder-cohorts.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
 assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services',
-  '--selected-hearth-services', '--selected-houses'].includes(mode),
+  '--selected-hearth-services', '--selected-houses', '--reconcile'].includes(mode),
   'Pass the frozen Builder checkout, a new report path and a supported qualification mode.');
 const began = performance.now();
 const initialCpu = process.cpuUsage();
@@ -29,8 +29,11 @@ const originals = inherited.query();
 const originalFixtures = new Map(fixtures.map(row => [row.canonicalId, row]));
 assert.equal(originalFixtures.size, fixtures.length);
 assert.equal(originals.length, 3030);
-const approvalsPath = new URL('../../assets/civilization/ordinary-desert-production/production-approvals.json.gz', import.meta.url);
-const packet = JSON.parse(gunzipSync(await readFile(approvalsPath)));
+const alternateApprovals = mode === '--reconcile' && options.find(option => option.startsWith('--approvals='));
+const approvalsPath = alternateApprovals ? alternateApprovals.slice('--approvals='.length) :
+  new URL('../../assets/civilization/ordinary-desert-production/production-approvals.json.gz', import.meta.url);
+const approvalBytes = await readFile(approvalsPath);
+const packet = JSON.parse(gunzipSync(approvalBytes));
 assert.equal(packet.builderHead, builderHead);
 const admitted = new Map(packet.admissions.map(row => [row.canonicalId, row.sourceVersion]));
 const producerGroups = new Map();
@@ -60,7 +63,14 @@ const report = { builderHead, builderTree, originalFixtureBlob: git('rev-parse',
   originalFixtureSha256: sha(fixtureBytes), originalVersions: members.length,
   originalBuildingTypes: new Set(members.map(row => row.category)).size, producerGroups: producerGroups.size,
   compatibleMetadataGroups: familyGroups.size, originalPlacementEvidence: fixtures.length, admitted: admitted.size };
-if (mode === '--inventory') {
+if (mode === '--reconcile') {
+  const [architecturePath, ...runtimeReports] = options.filter(option => option !== alternateApprovals);
+  assert.ok(architecturePath);
+  const { reconcileBuilderHandoff } = await import('./builder-handoff-reconciliation.mjs');
+  Object.assign(report, await reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members,
+    approvals: packet.admissions,
+    architecturePath, fixtures, runtimeReports }), { approvalsSha256: sha(approvalBytes) });
+} else if (mode === '--inventory') {
   assert.equal(options.length, 0);
   Object.assign(report, { geometryReads: 0, milliseconds: Math.round(performance.now() - began),
     groups: [...familyGroups.values()], members });
@@ -151,4 +161,4 @@ report.cpuMilliseconds = Math.round((consumed.user + consumed.system) / 1000);
 await publishReport(output, report);
 console.log(JSON.stringify({ mode, originalVersions: report.originalVersions, originalBuildingTypes: report.originalBuildingTypes,
   geometryReads: report.geometryReads, reusedNative: report.reusedNative, transferReads: report.transferReads, passed: report.passed,
-  milliseconds: report.milliseconds }));
+  inheritedEvidence: report.inheritedEvidence, pendingActions: report.pendingActions, milliseconds: report.milliseconds }));

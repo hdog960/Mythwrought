@@ -173,7 +173,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   onPlotSurvey, onRoadSurvey, onLayoutRefusal, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
   rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
-  retryCityResidentialReservations = false }, checkLayout = false, loadPlotSource = false) {
+  retryCityResidentialReservations = false, surveyOuterCityHousing = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -302,7 +302,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     cityReservations = null;
   }
 
-  function* scanSlot(slot, searchOptions, retainedEntry) {
+  function* scanSlot(slot, searchOptions, retainedEntry, housingOnly = false) {
     const skipped = skippedPoses[slot];
     const candidates = retainedEntry ? [retainedEntry] : offer.candidates(slot, selected, candidatesPerPlot);
     if (plotPriority || skipped) candidates.sort((a, b) =>
@@ -311,6 +311,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     const retryPriority = secondary && searchOptions !== secondary &&
       plotPriority && candidates.length > 0 && plotPriority(candidates[0]) > 0;
     for (const entry of candidates) {
+      if (housingOnly && entry.category !== 'house') continue;
       // Exhaust the wider search for a priority plot before lower-priority
       // infill can reserve the remaining terrain.
       if (retryPriority && plotPriority(entry) <= 0) break;
@@ -448,7 +449,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   }
 
   let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0, mostPlaced = 0;
-  let reservationLayout, reservationAttempted = false, cityRelocations = 0;
+  let reservationLayout, reservationAttempted = false, cityRelocations = 0, outerHousingAttempts = 0;
   const rewinds = retryObstructedLayouts ? (exactVillage || rankedCity ? scarceVillageRewindDepths : layoutRewindDepths) : [];
   const targetedSections = new Set();
   const targetedRoadPlots = new Set();
@@ -463,6 +464,19 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
         continue;
       }
       if (!secondary || searchOptions === secondary) {
+        const nearCapacity = offer.count - plots.length <= 4;
+        if (surveyOuterCityHousing && rankedCity && nearCapacity && outerHousingAttempts < 4 &&
+            offer.placedHousing?.(selected) < offer.minimumResidents && offer.missingFunctions?.(selected).length === 0) {
+          // Try spare residential lots beyond the crowded early district after
+          // the required roles are placed. Normal region boundaries still apply.
+          outerHousingAttempts++;
+          const placed = yield* scanSlot(plots.length, outerCityDistrict, undefined, true);
+          if (!isCurrent()) return { ok: false, state: 'stale-world' };
+          if (placed) {
+            searchOptions = primary;
+            continue;
+          }
+        }
         if (reservationAttempted && plots.length === offer.count - 1 && searchOptions === secondary) {
           // The last exact residence may need a wider alignment search once
           // required services and the scarce housing lots have reserved land.

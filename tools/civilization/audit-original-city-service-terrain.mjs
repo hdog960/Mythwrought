@@ -11,6 +11,8 @@ import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
+import { inspectRegionalStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
+import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
@@ -38,16 +40,17 @@ const homeOption = selection.find(value => value.startsWith('--native-homes='));
 const villageHomeOption = selection.find(value => value.startsWith('--village-homes='));
 const homeReportPath = homeOption?.slice('--native-homes='.length) ?? villageHomeOption?.slice('--village-homes='.length);
 const homeReport = homeReportPath && JSON.parse(await readFile(homeReportPath));
-const bathOption = selection.find(value => value.startsWith('--forest-baths='));
-const bathReport = bathOption && JSON.parse(await readFile(bathOption.slice('--forest-baths='.length)));
-const classification = bathReport || villageHomeOption ? 'village' : 'city';
-const siteOption = selection.find(value => value.startsWith(bathReport ? '--forest-clearing=' : villageHomeOption ? '--village-site=' : '--city-site='));
+const forestBathsOnly = selection.some(value => value.startsWith('--forest-baths='));
+const forestOption = selection.find(value => /^--forest-(baths|services)=/.test(value));
+const forestReport = forestOption && JSON.parse(await readFile(forestOption.slice(forestOption.indexOf('=') + 1)));
+const classification = forestReport || villageHomeOption ? 'village' : 'city';
+const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' : villageHomeOption ? '--village-site=' : '--city-site='));
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const wideSurvey = Boolean(homeReport || wideCityOption);
-const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, villageHomeOption, bathOption, siteOption,
+const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, villageHomeOption, forestOption, siteOption,
   wideCityOption].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
@@ -55,9 +58,9 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
-  Number(Boolean(bathOption)) + Number(Boolean(siteOption)) + Number(Boolean(wideCityOption)) && (!wideCityOption || classification === 'city') &&
-  [homeOption, villageHomeOption, bathOption].filter(Boolean).length <= 1 && (!(homeOption || villageHomeOption) || homeReport),
-'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original designs. Use --forest-baths=REPORT or --village-homes=REPORT for Village scope.');
+  Number(Boolean(forestOption)) + Number(Boolean(siteOption)) + Number(Boolean(wideCityOption)) && (!wideCityOption || classification === 'city') &&
+  [homeOption, villageHomeOption, forestOption].filter(Boolean).length <= 1 && (!(homeOption || villageHomeOption) || homeReport),
+'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original designs. Use --forest-services=REPORT or --village-homes=REPORT for Village scope.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
 const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
@@ -67,7 +70,7 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
 ]);
 if (homeReport) assert.deepEqual([homeReport.builderHead, homeReport.builderTree], [builderHead, builderTree]);
-if (bathReport) assert.deepEqual([bathReport.builderHead, bathReport.builderTree], [builderHead, builderTree]);
+if (forestReport) assert.deepEqual([forestReport.builderHead, forestReport.builderTree], [builderHead, builderTree]);
 const values = new Map();
 const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
   getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
@@ -76,7 +79,7 @@ const { world } = await createMountainV8CandidateWorld(seedText, { confirmed: tr
   locks: { request: (name, { mode }, run) => run({ name, mode }) },
   allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
 const site = discoverProceduralSettlementSite(world, ...region, alternateSite);
-assert.ok(site?.classification === classification && (!bathReport || site.biome === 'enchanted-forest'));
+assert.ok(site?.classification === classification && (!forestReport || site.biome === 'enchanted-forest'));
 mountSettlementConstruction(world, storage, { allowCompactPack1: true });
 const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...values]]);
 const before = snapshot();
@@ -88,13 +91,16 @@ let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead
 const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
-  const forestBath = bathReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
-  const auxiliary = forestBath || !bathReport && site.biome === 'desert' && canonicalId.startsWith('r1:') &&
+  const forestService = forestReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
+  const stable = entry?.category === 'stable';
+  const eligibleForestService = forestService && (forestBathsOnly ? entry.category === 'bathhouse' :
+    ['bathhouse', 'farm-barn', 'stable'].includes(entry.category));
+  const auxiliary = forestService || !forestReport && site.biome === 'desert' && canonicalId.startsWith('r1:') &&
     ['bathhouse', 'farm-barn'].includes(entry?.category);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
   const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : representedSettlementFunctions(classification, [entry?.category])[0];
   const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
-  if (!source || entry?.biome !== site.biome || !(bathReport ? forestBath && entry.category === 'bathhouse' :
+  if (!source || entry?.biome !== site.biome || !(forestReport ? eligibleForestService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) : ['medium', 'large'].includes(entry.size) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
@@ -115,14 +121,14 @@ for (const canonicalId of ids) {
   const producer = producerId === canonicalId ? {} : { producerId };
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
   try {
-    if (forestBath) {
-      assert.ok(forestBath.state === 'native-compatible' && forestBath.nativeAccess.walkableCellsChecked > 0 &&
-        forestBath.workday?.occupation === 'bath-attendant' && forestBath.workday.liveCoverage);
-      assert.deepEqual(forestBath.producer, { path: source.sourcePath, blob: source.sourceBlob });
-      hearthEntry = forestBath;
-      contract = createPlacementContract(forestBath.placement);
+    if (forestService) {
+      const verified = stable ? forestService.shelter?.liveCoverage : forestService.workday?.liveCoverage;
+      assert.ok(forestService.state === 'native-compatible' && forestService.nativeAccess.walkableCellsChecked > 0 && verified);
+      assert.deepEqual(forestService.producer, { path: source.sourcePath, blob: source.sourceBlob });
+      hearthEntry = forestService;
+      contract = createPlacementContract(forestService.placement);
       buildingOverlay = candidate => buildReviewedHearthOverlay(candidate, sourceVersion, {
-        fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: forestBath.fixtureOverrides } },
+        fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: forestService.fixtureOverrides } },
       }, buildHearthsDoorSuccessor);
     } else if (reviewedHome) {
       assert.ok(reviewedHome.state === 'native-compatible' && reviewedHome.nativeAccess.walkableCellsChecked > 0 && reviewedHome.rooms.length > 0);
@@ -282,8 +288,11 @@ for (const canonicalId of ids) {
       let interiors;
       if (hearthEntry) {
         const plots = [{ canonicalId, sourceVersion, origin: plan.origin, turns: plan.turns }];
-        if (auxiliary) {
-          const [verified] = forestBath ? inspectVillageWorkplaces(cold, plots, originalForestBathhouses) :
+        if (forestService && stable) {
+          assert.ok(inspectRegionalStableShelter(cold, plots), 'The original shelter requires its intact pens and roof');
+          interiors = { shelter: 'cow', exactColdShelter: true };
+        } else if (auxiliary) {
+          const [verified] = forestService ? inspectVillageWorkplaces(cold, plots, [...originalForestBathhouses, ...originalFiberBarns]) :
             inspectDesertVillageWorkplaces(cold, plots);
           assert.ok(verified?.publicCell, 'The original staffed service requires its mounted workday and public stance');
           interiors = { occupation: verified.contract.occupation, route: verified.route, publicCell: verified.publicCell };

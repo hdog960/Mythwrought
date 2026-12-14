@@ -31,4 +31,16 @@ export const originalFiberBarns = [
     publicCell: [11, 1, 4], publicShift: 0,
     stockPolicyRevision: 'adventure:ad6:latticegrove-fiber-v1', intents: fiberWorkdayIntents,
   },
+  {
+    key: 'briarhall', canonicalId: 'r1:farm-barn:enchanted-forest:large:001',
+    sourceVersion: 'f832eecbb32a04eeaf92222c3199e81fb1a549216fb604740ec10385edd435a0', turns: 0, extents: { x: 31, z: 33 },
+    building: 'Briarhall Triple-Gallery Curing Barn', displayName: 'Briarhall Barn Worker', occupation: 'barn-worker',
+    publicCell: [15, 1, 5], publicShift: 0, routeOffset: [
+      [24.5, 1, 16.5], [24.5, 1, 15.5], [24.5, 1, 14.5], [24.5, 1, 13.5], [24.5, 1, 12.5],
+      [24.5, 1, 11.5], [24.5, 1, 10.5], [24.5, 1, 9.5], [24.5, 1, 8.5], [23.5, 1, 8.5],
+      [22.5, 1, 8.5], [21.5, 1, 8.5], [20.5, 1, 8.5], [19.5, 1, 8.5], [18.5, 1, 8.5],
+      [17.5, 1, 8.5], [16.5, 1, 8.5], [16.5, 1, 7.5], [16.5, 1, 6.5], [16.5, 1, 5.5],
+    ],
+    stockPolicyRevision: 'adventure:ad6:briarhall-fiber-v1', intents: fiberWorkdayIntents,
+  },
 ];

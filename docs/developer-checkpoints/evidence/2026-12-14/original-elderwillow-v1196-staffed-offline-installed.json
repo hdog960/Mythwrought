@@ -1,0 +1,69 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:-1928978366:-2:-4",
+    "seed": -1928978366,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+  "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+  "stageSha256": "86ca58f6508603efbf581cc950f83216f4e6dec17e1f279f6258d7afb33dbfd2",
+  "scope": "Representative installed Forest bathhouse on original generated terrain",
+  "stage": "original Forest bathhouse staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-mosswick-original-shelter-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:-1928978366:-2:-4:elderwillow-bath-sanctuary:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-bathing-court",
+      "restored": false,
+      "actor": {
+        "id": "mob-134ncqq-1",
+        "position": [
+          -965.5008577481053,
+          12,
+          -2774.5898585592195
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 440,
+    "visit": {
+      "id": "civ_-2_-4_elderwillow-bath-sanctuary",
+      "label": "Elderwillow Three-Crown Bath Sanctuary",
+      "canonicalId": "r1:bathhouse:enchanted-forest:large:001",
+      "sourceVersion": "c06a877f56990a126387edb4966e4cea759c10e2b5f04d76b2351726f364fedc",
+      "service": "bathhouse",
+      "sourceRevision": 0,
+      "point": [
+        -967,
+        12,
+        -2775
+      ]
+    },
+    "worldExact": true,
+    "ledgerKey": "[\"world:-1928978366:civ:surface-v1:-1928978366:-2:-4\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:-1928978366:-2:-4:elderwillow-bath-sanctuary-workday-v1:-1928978366"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  },
+  "visual": {
+    "position": [
+      -966.5,
+      12.000996249999998,
+      -2774.5
+    ],
+    "stockResident": true,
+    "offline": true,
+    "manual14PhysicalBlocks": 8,
+    "pack3PhysicalBlocks": 0,
+    "glError": 0,
+    "contextLost": false,
+    "exactConstruction": true
+  }
+}
