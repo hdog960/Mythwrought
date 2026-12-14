@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { GLEAMSTEP_RUSH_ID } from '../src/veilreach/flora.mjs';
 import { aimStockVoxel, overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { readCheckpointLifecycle, verifyCheckpointLifecycle } from './helpers/duplicative-rpg-checkpoint-lifecycle.mjs';
 import { readRecordedQuestRows, readRecordedVoxelRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
@@ -20,7 +21,7 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
   DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile,
   DUPLICATIVE_STOCK_WEDGE_GROUND: wedgeGroundFile, DUPLICATIVE_STOCK_WEDGE_UPPER: wedgeUpperFile,
-  DUPLICATIVE_STOCK_WEDGE_RESUME: wedgeResumeFile } = process.env;
+  DUPLICATIVE_STOCK_WEDGE_RESUME: wedgeResumeFile, DUPLICATIVE_STOCK_CHECKPOINT_LIFECYCLE: checkpointLifecycle } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -58,6 +59,8 @@ const chapterResume = chapterResumeFile && JSON.parse(await readFile(chapterResu
 const crewGround = crewGroundFile && JSON.parse(await readFile(crewGroundFile));
 const wedge = wedgeGroundFile && await Promise.all([wedgeGroundFile, wedgeUpperFile].map(async file => JSON.parse(await readFile(file))));
 const wedgeResume = wedgeResumeFile && JSON.parse(await readFile(wedgeResumeFile));
+assert.ok(!checkpointLifecycle || checkpointLifecycle === '1' && mode === 'duplicative-rpg' &&
+  !resume && !chapterReplay && !wedge && !journey && !damageFixture && !verifyBuild);
 const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '') +
   (wedge ? '&frontier-botany=windfold-chain' : '');
 if (resume) {
@@ -828,6 +831,13 @@ try {
     await wait(() => Boolean(navigator.serviceWorker.controller));
     await context.setOffline(true);
     assert.equal(await historicalBytes(), historical);
+    if (checkpointLifecycle) {
+      report.stage = 'verify real IndexedDB checkpoint refusal and late upgrade while offline';
+      await save();
+      report.checkpointLifecycle = await readCheckpointLifecycle(page, seed);
+      verifyCheckpointLifecycle(report.checkpointLifecycle);
+      assert.equal(await historicalBytes(), historical);
+    }
     report.stage = 'create through the stock New World menu while offline';
     await save();
     await page.locator('#menu').tap();
