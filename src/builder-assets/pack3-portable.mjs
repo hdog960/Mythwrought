@@ -26,13 +26,10 @@ function bridgeFor(bridge,world,storage){
 export function exportPack3Portable(bridge,world,storage){
   const existing=bridgeFor(bridge,world,storage);
   if(bridge.blocked)throw Error('Protected Pack 3 data: import a verified backup first');
-  const snapshot=bridge.runtime.serialize();
-  if((existing===null&&bridge.runtime.size()>0)||
-     (existing!==null&&existing!==snapshot))
-    throw Error('Physical construction is not identical to the verified storage record');
+  const snapshot=bridge.verifiedSnapshot();
   const result=JSON.stringify({
     format:PACK3_PORTABLE_FORMAT,schema:1,seed:world.seed,
-    overlay:JSON.parse(snapshot)
+    overlay:JSON.parse(existing??snapshot)
   });
   if(result.length>PACK3_PORTABLE_MAX_BYTES)throw RangeError('Pack 3 backup exceeds size limit');
   return result;

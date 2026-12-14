@@ -101,26 +101,35 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
   const runtime=createPack3RuntimeStage(world,{worldId,maxCells:PACK3_RUNTIME_LIMIT,allowIndexed:true});
   const key=pack3OverlayKey(world.seed);
   const backupKey=key+PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX;
-  let blocked=null,lastSeenRaw=null;
+  let blocked=null,lastSeenRaw=null,lastSeenSnapshot;
   try{
     const raw=storage.getItem(key);
     lastSeenRaw=raw;
     if(raw!==null && raw!=='')runtime.restore(raw);
     else if(raw==='')throw new TypeError('Empty, unverified Pack 3 overlay');
+    // The validated v1 file may encode the same shapes differently from a new save.
+    const snapshot=runtime.serialize();
+    lastSeenSnapshot=snapshot===raw?raw:snapshot;
   }catch(err){
     blocked='Pack 3 saved overlay protected: '+String(err?.message||err);
   }
   // Other engine APIs can locate actual partial shapes without changing
   // world.get(), world.set(), world.save() or world.restore().
   world.pack3Runtime=runtime;
+  function verifiedSnapshot(){
+    const snapshot=runtime.serialize();
+    if(snapshot!==lastSeenSnapshot)throw Error('Physical construction is not identical to the verified storage record');
+    return snapshot;
+  }
   function readPrimary(){
     const raw=storage.getItem(key);
-    if(raw!==lastSeenRaw||(raw===null?runtime.size()>0:raw!==runtime.serialize()))
-      throw Error(staleSave);
+    if(raw!==lastSeenRaw)throw Error(staleSave);
+    verifiedSnapshot();
     return raw;
   }
   function saveChange(previous,afterWrite){
-    return commitPack3Overlay(storage,{key,backupKey,previous,next:runtime.serialize(),afterWrite});
+    const next=runtime.serialize();
+    lastSeenRaw=lastSeenSnapshot=commitPack3Overlay(storage,{key,backupKey,previous,next,afterWrite});
   }
   // A verified settlement draft owns the same native overlay key and
   // previous-good copy as the normal single-block builder.
@@ -130,7 +139,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
     try{
       prior=readPrimary();
       added=runtime.placeMany(records,{allowAuthoredRoofs});
-      lastSeenRaw=saveChange(prior);
+      saveChange(prior);
       return {ok:true,added};
     }catch(error){
       if(error?.rollbackVerified===false)blocked=error.message;
@@ -170,7 +179,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
         runtime.remove(cell);
       }
       changed=true;
-      lastSeenRaw=saveChange(oldRaw,()=>rebuild(cell[0],cell[2],cell[1]));
+      saveChange(oldRaw,()=>rebuild(cell[0],cell[2],cell[1]));
       return {ok:true,mode,cell:[...cell],previous:prior?.id??0,
         next:mode==='place'?id:0,block:mode==='place'?id:prior.id};
     }catch(error){
@@ -189,7 +198,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
     }
   }
   return Object.freeze({
-    runtime,key,backupKey,mutate,placeMany,
+    runtime,key,backupKey,mutate,placeMany,verifiedSnapshot,
     get blocked(){return blocked;},
     get lastSeenRaw(){return lastSeenRaw;},
     getAt:(x,y,z)=>runtime.get([x,y,z]),

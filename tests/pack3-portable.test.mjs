@@ -177,3 +177,43 @@ test('portable restore does not replace a newer primary published before readbac
  assert.equal(live.runtime.serialize(),primary);
  assert.equal(createPack3LiveBridge(air(seed),disk).getAt(2,10,0).id,118);
 });
+
+test('a verified v1 portable import stays editable, exportable and exact in previous-good after cold load',()=>{
+ const seed=29,world=air(seed),sourceStorage=store(),source=createPack3LiveBridge(world,sourceStorage);
+ const roof=[0,10,0],second=[1,10,0];
+ assert.ok(put(source,116,roof,1).ok);
+ const decoded=JSON.parse(exportPack3Portable(source,world,sourceStorage));
+ const {format,worldId}=decoded.overlay;
+ decoded.overlay={entries:[{orientation:'east',asset:'pack3:069',at:roof}],worldId,seed,format};
+ const archive=JSON.stringify(decoded),stored=JSON.stringify(decoded.overlay);
+ const disk=store(),target=air(seed),owner=createPack3LiveBridge(target,disk);
+ assert.equal(restorePack3Portable(archive,owner,target,disk,{approved:true}).requiresReload,true);
+ assert.equal(disk.getItem(owner.key),stored);
+
+ const cold=air(seed),mounted=createPack3LiveBridge(cold,disk);
+ assert.equal(mounted.getAt(...roof)?.yaw,1);
+ assert.equal(exportPack3Portable(mounted,cold,disk),archive);
+ assert.equal(restorePack3Portable(archive,mounted,cold,disk,{approved:true}).requiresReload,false);
+ assert.equal(disk.getItem(owner.key),stored);
+ assert.ok(put(mounted,117,second,3).ok);
+ assert.equal(disk.getItem(mounted.backupKey),stored);
+ const reopened=createPack3LiveBridge(air(seed),disk);
+ assert.equal(reopened.getAt(...roof)?.yaw,1);
+ assert.equal(reopened.getAt(...second)?.yaw,3);
+});
+
+test('a verified v1 projection still rejects raw storage replacement and unsupported in-memory edits',()=>{
+ const seed=31,disk=store(),world=air(seed),bridge=createPack3LiveBridge(world,disk);
+ assert.ok(put(bridge,116,[0,10,0],1).ok);
+ const primary=disk.getItem(bridge.key);
+ disk.setItem(bridge.key,JSON.stringify(JSON.parse(primary),null,2));
+ assert.match(put(bridge,117,[1,10,0],3).reason,/changed outside this session/);
+ assert.throws(()=>exportPack3Portable(bridge,world,disk),/changed outside this tab/);
+
+ const before=new Map(disk.map);
+ const cold=air(seed),mounted=createPack3LiveBridge(cold,disk);
+ assert.ok(mounted.runtime.placeMany([{at:[1,10,0],asset:'pack3:070',orientation:3}]));
+ assert.match(put(mounted,117,[2,10,0]).reason,/not identical to the verified storage record/);
+ assert.throws(()=>exportPack3Portable(mounted,cold,disk),/not identical to the verified storage record/);
+ assert.deepEqual(disk.map,before);
+});
