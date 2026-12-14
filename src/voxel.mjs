@@ -5,6 +5,7 @@ import {createSnowS14EdgePigment} from './manual-biomes/snowy-s14-edge-pigment.m
 import {WORLD_MIN_Y as DEEP_WORLD_MIN_Y,WORLD_MAX_Y,LEGACY_WORLD_MIN_Y} from './depth.mjs';
 import {PHYSICAL_MAX_Y,UpperIndexedMap,runtimeSectionBounds} from './world-height.mjs';
 import {UpperMeshPages,UPPER_PAGE_BYTES} from './world-height-mesh-pages.mjs';
+import {WATER_RAY_REACH_LIMIT} from './block-packs/pack-2/water.mjs';
 import {isPack2LiveId,pack2WorldVertices,pack2ShapeOf,pack2RayHit,
   pack2BodyIntersects} from './pack2-integration.mjs';
 import {BIOME130_REGISTERED_IDS,biome130Block,biome130Color,isBiome130BlockId} from './biome130-registry.mjs';
@@ -632,20 +633,29 @@ export function raycast(world,eye,direction,maxDistance=7,{includeNaturalPack2Wa
       const tDelta=unit.map(v=>v===0?Infinity:Math.abs(1/v));
       const tMax=unit.map((v,i)=>v===0?Infinity:
         ((v>0?cell[i]+1:cell[i])-eye[i])/v);
+      const longView=maxDistance>WATER_RAY_REACH_LIMIT;
+      let entryDistance=0;
       for(let i=0;i<Math.ceil(maxDistance*3)+6;i++){
         if(world.get(...cell)===76){
-          const hit=pack2RayHit(76,world.getPack2State(...cell),eye,unit,cell,maxDistance);
-          if(hit&&(!nearestWater||hit.distance<nearestWater.distance)){
+          // The viewport can survey farther than the bounded fluid selector.
+          // Start a long water probe before this cell to retain its entry face.
+          const probeOffset=longView?Math.max(0,entryDistance-1):0;
+          const origin=probeOffset?eye.map((value,axis)=>value+probeOffset*unit[axis]):eye;
+          const reach=Math.min(maxDistance-probeOffset,WATER_RAY_REACH_LIMIT);
+          const hit=pack2RayHit(76,world.getPack2State(...cell),origin,unit,cell,reach);
+          const distance=hit?probeOffset+hit.distance:Infinity;
+          if(hit&&(!nearestWater||distance<nearestWater.distance)){
             const normal=hit.normal||[0,0,0],axis=normal.reduce(
               (best,v,j)=>Math.abs(v)>Math.abs(normal[best])?j:best,0);
             const offset=[0,0,0];
             if(Math.abs(normal[axis])>1e-7)offset[axis]=Math.sign(normal[axis]);
             nearestWater={hit:[...cell],adjacent:offset.some(Boolean)?
-              cell.map((v,j)=>v+offset[j]):null,distance:hit.distance};
+              cell.map((v,j)=>v+offset[j]):null,distance};
           }
         }
         const next=Math.min(...tMax);
         if(!Number.isFinite(next)||next>maxDistance+1e-9)break;
+        entryDistance=next;
         for(let axis=0;axis<3;axis++)if(tMax[axis]<=next+1e-9){
           cell[axis]+=step[axis];tMax[axis]+=tDelta[axis];
         }

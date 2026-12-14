@@ -4,6 +4,7 @@
 // Transparent volume geometry and per-state selection are backed by the same prism.
 // The current live engine rejects ID 76; centralized integration owns all activation.
 export const WATER_CANDIDATE_ID=76;
+export const WATER_RAY_REACH_LIMIT=64;
 export const WATER_FLOW_DIRECTIONS=Object.freeze(['still','north','east','south','west']);
 export const WATER_LEVELS=Object.freeze([0,1,2,3,4,5,6,7]);
 const direction=Object.freeze({
@@ -166,7 +167,7 @@ export function waterRaycast(state,origin,directionVector,cellOrigin=[0,0,0],rea
     !Array.isArray(directionVector)||directionVector.length!==3||
     !directionVector.every(finite)||!Array.isArray(cellOrigin)||
     cellOrigin.length!==3||!cellOrigin.every(Number.isSafeInteger)||
-    !finite(reach)||reach<0||reach>64)
+    !finite(reach)||reach<0||reach>WATER_RAY_REACH_LIMIT)
     throw new TypeError('Invalid fluid selection ray');
   const len=Math.hypot(...directionVector);
   if(len<1e-9)throw new RangeError('Cannot raycast a zero-length vector');

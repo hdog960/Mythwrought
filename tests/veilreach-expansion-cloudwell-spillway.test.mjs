@@ -12,9 +12,10 @@ import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { waterImmersion } from '../src/physics.mjs';
 import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
-import { BLOCK, chunkCoord } from '../src/voxel.mjs';
+import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
+import { BLOCK, chunkCoord, raycast } from '../src/voxel.mjs';
 import { runtimeMeshKey, runtimeSectionForY, upperOccupancy } from '../src/world-height.mjs';
-import { WATER_CANDIDATE_ID, waterSurfaceHeight } from '../src/block-packs/pack-2/water.mjs';
+import { WATER_CANDIDATE_ID, waterRaycast, waterSurfaceHeight } from '../src/block-packs/pack-2/water.mjs';
 
 async function verifySpillway(generator, expected, seed=27206) {
   const records=new Map();
@@ -79,7 +80,7 @@ async function verifySpillway(generator, expected, seed=27206) {
   for (let i=1;i<drop.length;i++) world.advanceNaturalWater(.075);
   assert.ok(drop.every(cell=>world.getPack2State(...cell)?.falling));
   assert.deepEqual(world.pack2Snapshot().cells,[]);
-  return {base,feed,bed,drop};
+  return {base,world,feed,bed,drop};
 }
 
 test('Cloudwell Rim Fall flows down original terrain, drains after a physical edit and keeps the Pack 2 sidecar empty', async () => {
@@ -101,7 +102,7 @@ test('the original Needlewalk and Cloudwell fall admit the next compatible surve
 });
 
 async function verifyOriginalProfile(generator, predecessor, expected) {
-  const {base,feed,bed,drop}=await verifySpillway(generator,expected);
+  const {base,world,feed,bed,drop}=await verifySpillway(generator,expected);
   const seed=base.seed;
   const originalBase=new FourRegionWorld(seed,fourRegionProfile(seed,predecessor));
   const original=new Pack2LiveWorld(originalBase);
@@ -112,13 +113,36 @@ async function verifyOriginalProfile(generator, predecessor, expected) {
     assert.equal(base.naturalAndLandmarkBlock(...cell),original.get(...cell));
     assert.equal(original.getPack2State(...cell),null);
   }
+  return world;
 }
 
 test('Breakwater Wash uses original Lattice terrain, the shared spillway and an isolated profile', async () => {
-  await verifyOriginalProfile(WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,{
+  const world=await verifyOriginalProfile(WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR,WORLD_ASCENSION_LATTICE_SOUND_GENERATOR,{
     id:'veilreach:watercourse:breakwater-wash',flow:'east',bed:[614,169,505],feed:[614,170,505],
     first:[615,170,505],last:[615,155,505],receiver:null,falling:16,
   });
+  // Original Pillars viewport samples on the first installed stock approach.
+  const eye=[548.8166935656385,153.55064529865263,516.5735202919082];
+  const distantFeed=[1,.2564267745901274,-.16430954223673763];
+  const feed=[614,170,505];
+  assert.equal(raycast(world,eye,distantFeed,80),null);
+  assert.equal(world.placePack2(0,50,0,71,groundCell(71,0)),true);
+  const terrain=world.save(),pack2=world.pack2Snapshot();
+  assert.throws(()=>waterRaycast(world.getPack2State(...feed),eye,distantFeed,feed,80),
+    /Invalid fluid selection ray/);
+  assert.equal(raycast(world,eye,distantFeed,64),null);
+  const hit=raycast(world,eye,distantFeed,80);
+  assert.deepEqual(hit.hit,feed);
+  assert.deepEqual(hit.adjacent,[613,170,505]);
+  assert.ok(Math.abs(hit.distance-68.1392351264486)<1e-8);
+  for(const [rise,nearer] of [[.17095118306008492,[608,163,506]],[.08547559153004246,[606,158,507]]]){
+    const direction=[1,rise,distantFeed[2]];
+    const solid=raycast(world,eye,direction,64);
+    assert.deepEqual(solid.hit,nearer);
+    assert.deepEqual(raycast(world,eye,direction,80),solid);
+  }
+  assert.deepEqual(world.save(),terrain);
+  assert.deepEqual(world.pack2Snapshot(),pack2);
 });
 
 test('Outwash Twin Bank flows west into its original receiver while preserving v85 Cradle', async () => {
