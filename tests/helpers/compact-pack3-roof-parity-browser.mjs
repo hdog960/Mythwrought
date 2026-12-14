@@ -10,7 +10,7 @@ export function capturePack3TerrainSources() {
 }
 
 export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit,
-  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32 }) {
+  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32, ordinaryIndexed = false }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -49,11 +49,17 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   if (cells.some(({ at: [x, y, z] }) => y < 35 || Math.floor(x / 16) !== owner[0] ||
       Math.floor(z / 16) !== owner[1] || runtimeSectionForY(y) !== owner[2])) throw Error('The optical fixture crosses an upper owner');
   const compact = lifted.compactChunkMesh(...owner);
-  if (!compact || compact.indices.length > indexLimit || compact.vertices.length / 9 > vertexLimit ||
-      compact.vertices.byteLength + compact.indices.byteLength > vertexLimit * 36) throw Error('No compact roof within the original GPU budgets');
-  if (compact.indices.length !== expectedVisibleVertices) throw Error('The compact roof differs from its pinned physical input count');
+  let packed = compact;
+  if (ordinaryIndexed) {
+    if (compact || !lifted.chunkNeedsIndex(...owner) || contactUnderlay) throw Error('The expected ordinary indexed roof path did not match');
+    const { indexTerrainTriangles } = await import('/src/indexed-terrain-geometry.mjs');
+    packed = indexTerrainTriangles([lifted.chunkMesh(...owner, { maxVertices: indexLimit })]);
+  }
+  if (!packed || packed.indices.length > indexLimit || packed.vertices.length / 9 > vertexLimit ||
+      packed.vertices.byteLength + packed.indices.byteLength > vertexLimit * 36) throw Error('No indexed roof within the original GPU budgets');
+  if (packed.indices.length !== expectedVisibleVertices) throw Error('The indexed roof differs from its pinned physical input count');
   const entries = lifted.entries(), masks = contactUnderlay ? touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay) : new Map();
-  const original = new Float32Array(compact.indices.length * 9);
+  const original = new Float32Array(packed.indices.length * 9);
   let written = 0;
   for (const entry of entries) {
     const mesh = meshPack3PhysicalAsset(entry.asset, entry.yaw, entry.authoredRoof).vertices;
@@ -69,20 +75,29 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   let maxUvError = 0;
   let literalTriangles = 0;
   const uvTolerance = 2 ** -15;
-  for (let first = 0; first < compact.indices.length; first += 3) {
-    const anchor = compact.indices[first + 2] * 9;
-    const tag = compact.vertices[anchor + 8] - COMPACT_PACK3_ROOF_MATERIAL;
+  const originalBits = ordinaryIndexed ? new Uint32Array(original.buffer) : null;
+  const packedBits = ordinaryIndexed ? new Uint32Array(packed.vertices.buffer, packed.vertices.byteOffset, packed.vertices.length) : null;
+  for (let first = 0; first < packed.indices.length; first += 3) {
+    if (ordinaryIndexed) {
+      for (let vertex = 0; vertex < 3; vertex++) for (let field = 0; field < 9; field++) {
+        if (originalBits[(first + vertex) * 9 + field] !== packedBits[packed.indices[first + vertex] * 9 + field])
+          throw Error('Ordinary terrain indexing changed an original ordered triangle attribute at ' + first);
+      }
+      continue;
+    }
+    const anchor = packed.indices[first + 2] * 9;
+    const tag = packed.vertices[anchor + 8] - COMPACT_PACK3_ROOF_MATERIAL;
     const literal = tag >= PACK3_LITERAL_ROOF_TAG;
     if (literal) literalTriangles++;
     const encoded = tag * 32;
     const u = encoded % 3, v = Math.floor(encoded / 3) % 3, diagonal = Math.floor(encoded / 9);
     if (!literal && (!Number.isInteger(encoded) || encoded < 0 || encoded >= 18 || u === v))
       throw Error('Invalid compact roof descriptor');
-    const vertices = [0, 1, 2].map(i => compact.indices[first + i] * 9);
+    const vertices = [0, 1, 2].map(i => packed.indices[first + i] * 9);
     const shift = (literal ? [0] : [0, 1, 2]).find(shift => vertices.every((point, i) => {
       const before = (first + (i + shift) % 3) * 9;
-      return [0, 1, 2].every(axis => compact.vertices[point + axis] === original[before + axis] &&
-        compact.vertices[anchor + axis + 3] === original[before + axis + 3]) && original[before + 8] === 3;
+      return [0, 1, 2].every(axis => packed.vertices[point + axis] === original[before + axis] &&
+        packed.vertices[anchor + axis + 3] === original[before + axis + 3]) && original[before + 8] === 3;
     }));
     if (shift === undefined) throw Error('Compact roof changed triangle winding, position, material or color at ' + first);
     for (const [i, point] of vertices.entries()) {
@@ -90,13 +105,13 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
       for (const [uv, axis] of [u, v].entries()) {
         let value;
         if (literal) {
-          const channel = compact.vertices[anchor + 6 + uv];
-          const bits = (compact.vertices[point + 8] - COMPACT_PACK3_ROOF_MATERIAL - PACK3_LITERAL_ROOF_TAG) * PACK3_LITERAL_ROOF_CODE_SCALE;
+          const channel = packed.vertices[anchor + 6 + uv];
+          const bits = (packed.vertices[point + 8] - COMPACT_PACK3_ROOF_MATERIAL - PACK3_LITERAL_ROOF_TAG) * PACK3_LITERAL_ROOF_CODE_SCALE;
           if (!Number.isInteger(channel) || channel < 0 || channel >= 12 || !Number.isInteger(bits) || bits < 0 || bits >= 64)
             throw Error('Invalid literal roof descriptor');
           value = ((bits >> (channel >> 1)) & 1) ^ (channel & 1);
         } else {
-          value = diagonal + (compact.vertices[point + axis] - compact.vertices[anchor + axis]) / compact.vertices[anchor + 6 + uv];
+          value = diagonal + (packed.vertices[point + axis] - packed.vertices[anchor + axis]) / packed.vertices[anchor + 6 + uv];
         }
         maxUvError = Math.max(maxUvError, Math.abs(value - original[before + 6 + uv]));
       }
@@ -133,7 +148,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     gl.vertexAttribPointer(index, fields, gl.FLOAT, false, 36, offset);
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
-  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, compact.indices, gl.STATIC_DRAW);
+  gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, packed.indices, gl.STATIC_DRAW);
   const scalar = (name, value, active = program) => gl.uniform1f(gl.getUniformLocation(active, name), value);
   const vector = (name, value, active = program) => gl.uniform3fv(gl.getUniformLocation(active, name), value);
   gl.viewport(0, 0, canvas.width, canvas.height);
@@ -157,7 +172,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   const draw = (vertices, indexed) => {
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    if (indexed) gl.drawElements(gl.TRIANGLES, compact.indices.length, gl.UNSIGNED_SHORT, 0);
+    if (indexed) gl.drawElements(gl.TRIANGLES, packed.indices.length, gl.UNSIGNED_SHORT, 0);
     else gl.drawArrays(gl.TRIANGLES, 0, original.length / 9);
   };
   const render = (vertices, indexed, art) => {
@@ -244,13 +259,13 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
           values.pigmentHashCells = [[14, 14], [11, 13], [4, 5]].map(([u, v]) =>
             [Math.floor(Math.fround(values.u * u)), Math.floor(Math.fround(values.v * v))]);
           values.triangles = useIndex ? [] : [Math.floor(values.lastVertex / 3)];
-          if (useIndex) for (let index = 2; index < compact.indices.length; index += 3)
-            if (compact.indices[index] === values.lastVertex) values.triangles.push(Math.floor(index / 3));
+          if (useIndex) for (let index = 2; index < packed.indices.length; index += 3)
+            if (packed.indices[index] === values.lastVertex) values.triangles.push(Math.floor(index / 3));
         }
         return samples;
       };
       return { scope: 'GPU diagnostic at two fixed above-detail pixels', controlMatchesStrict: true,
-        reference: measure(original, false, reference), indexed: measure(compact.vertices, true, indexed) };
+        reference: measure(original, false, reference), indexed: measure(packed.vertices, true, indexed) };
     } finally {
       gl.disable(gl.SCISSOR_TEST);
       gl.useProgram(program);
@@ -266,7 +281,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   try {
     for (const [title, offset, tanHalfFov] of [['above-detail', [.75, 2, -1.1], .3], ['beneath', [-7, -10, 12], .58]]) {
       setView(offset, tanHalfFov, program);
-      const reference = render(original, false, 1), indexed = render(compact.vertices, true, 1), economy = render(original, false, 0);
+      const reference = render(original, false, 1), indexed = render(packed.vertices, true, 1), economy = render(original, false, 0);
       let visible = 0, silhouette = 0, changed = 0, aboveTolerance = 0, maxRgbDelta = 0, artPixels = 0;
       const firstFailures = [];
       for (let i = 0; i < reference.length; i += 4) {
@@ -299,14 +314,14 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     }
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
     return { scope: 'installed upper roof shader replay', rise, owner, observedCells: observedCells.length,
-      contactUnderlay, visibleInputs: compact.indices.length,
+      contactUnderlay, visibleInputs: packed.indices.length,
       overlaySha256, installedAssets,
       shaders: { vertex: await digest(encoder.encode(vertex)), fragment: await digest(encoder.encode(fragment)) },
       renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER),
       varyingVectors: gl.getParameter(gl.MAX_VARYING_VECTORS), glError,
-      attributes: { triangles: compact.indices.length / 3, packedVertices: compact.vertices.length / 9, literalTriangles,
-        packedBytes: compact.vertices.byteLength + compact.indices.byteLength, uvTolerance, maxUvError,
-        sourceSha256: await digest(original), packedSha256: await digest(compact.vertices), indicesSha256: await digest(compact.indices) },
+      attributes: { triangles: packed.indices.length / 3, packedVertices: packed.vertices.length / 9, literalTriangles,
+        packedBytes: packed.vertices.byteLength + packed.indices.byteLength, uvTolerance, maxUvError,
+        sourceSha256: await digest(original), packedSha256: await digest(packed.vertices), indicesSha256: await digest(packed.indices) },
       framebuffer: [canvas.width, canvas.height], rgbTolerance: 1, silhouetteTolerance: 0, views, ...(diagnostic && { diagnostic }) };
   } finally {
     gl.deleteBuffer(ibo);

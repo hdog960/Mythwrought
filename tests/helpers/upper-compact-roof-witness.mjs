@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
+import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { VEILREACH_GENERATOR } from '../../src/environment-ground.mjs';
+import { indexTerrainTriangles } from '../../src/indexed-terrain-geometry.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { mountainV8Storage, setMountainV8Active } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
@@ -16,9 +18,9 @@ import { indexedRoofFixtures, readOriginalRoof } from './pack3-indexed-roof-fixt
 export const upperWitnessDigest = bytes => createHash('sha256').update(bytes).digest('hex');
 const digestView = values => upperWitnessDigest(Buffer.from(values.buffer, values.byteOffset, values.byteLength));
 
-function groundedRoofView(world, geometry, [cx, cz], top) {
+function groundedRoofView(world, geometry, [cx, cz], top, aimHeight = .18) {
   const roofCells = new Set(geometry.map(({ at }) => at.join(',')));
-  const targets = geometry.map(({ at: [x, y, z] }) => [x + .5, y + .18, z + .5]);
+  const targets = geometry.map(({ at: [x, y, z] }) => [x + .5, y + aimHeight, z + .5]);
   for (let y = top + 1; y >= top - 9; y--) for (let x = cx * 16; x < (cx + 1) * 16; x++)
     for (let z = cz * 16; z < (cz + 1) * 16; z++) {
     if (collides(world, x + .5, y + .01, z + .5) || !collides(world, x + .5, y - .02, z + .5)) continue;
@@ -44,9 +46,26 @@ export async function prepareUpperCompactRoofWitness({ dense = false } = {}) {
     ...proof.results[0], sourceVersion: proof.source.version, assembled: proof.results[0].candidate.assembled,
     uploadBytes: proof.results[0].candidate.finalUploadBytes,
   };
-  const [cx, cz, section] = expected.owner, seed = proof.world.seed;
   assert.deepEqual(expected.owner, dense ? [5, 4, 8] : [2, 2, 6]);
-  const source = await readOriginalRoof(indexedRoofFixtures['desert-contact-upper']);
+  return prepareUpperRoofWitness(expected, proof.world.seed, 'desert-contact-upper', proof.candidateSourceSha256);
+}
+
+export async function prepareUpperOrdinaryIndexedRoofWitness() {
+  const name = 'pack3-upper-ordinary-indexed-exact-composition-native.json';
+  const proof = JSON.parse(await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-14/' + name, import.meta.url)));
+  const row = proof.rows.find(({ fixture }) => fixture === 'snow-medium');
+  assert.equal(row.path, 'ordinary-indexed');
+  assert.equal(row.status, 'new-composition-compatible');
+  assert.deepEqual(proof.owner, [5, 4, 8]);
+  assert.equal(proof.generator, VEILREACH_GENERATOR);
+  const expected = { owner: proof.owner, top: row.top, stockSha256: proof.terrainSha256, uploadBytes: row.gpuBytes,
+    sourceVersion: row.sourceVersion, assembled: row, ordinaryInputs: row.originalRoofInputs };
+  return prepareUpperRoofWitness(expected, proof.seed, row.fixture, proof.candidateDigests);
+}
+
+async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAssets) {
+  const [cx, cz, section] = expected.owner;
+  const source = await readOriginalRoof(indexedRoofFixtures[fixtureName]);
   assert.equal(source.sourceVersion, expected.sourceVersion);
   const rise = expected.top - Math.max(...source.geometry.map(({ at }) => at[1]));
   const geometry = source.geometry.map(({ at: [x, y, z], ...row }) => ({ ...row, at: [cx * 16 + x, y + rise, cz * 16 + z] }));
@@ -64,7 +83,17 @@ export async function prepareUpperCompactRoofWitness({ dense = false } = {}) {
   const terrain = meshChunk(world, ...expected.owner);
   assert.equal(digestView(terrain), expected.stockSha256);
   const roof = createPack3LiveBridge(world, storage);
-  assert.deepEqual(roof.placeMany(geometry), { ok: true, added: 84 });
+  assert.deepEqual(roof.placeMany(geometry), { ok: true, added: geometry.length });
+  let opticalReference;
+  if (expected.ordinaryInputs) {
+    assert.equal(roof.runtime.chunkNeedsIndex(...expected.owner), true);
+    assert.equal(roof.runtime.compactChunkMesh(...expected.owner), null);
+    const original = roof.runtime.chunkMesh(...expected.owner, { maxVertices: PACK3_RUNTIME_INDEX_INPUT_LIMIT });
+    assert.equal(original.length / 9, expected.ordinaryInputs);
+    const packed = indexTerrainTriangles([original]);
+    opticalReference = { sourceSha256: digestView(original), packedSha256: digestView(packed.vertices),
+      indicesSha256: digestView(packed.indices), inputs: expected.ordinaryInputs };
+  }
   const mesh = composeTerrainMesh(terrain, roof.runtime, new Float32Array(), null, ...expected.owner);
   const water = pack2WaterSectionVertices(world, ...expected.owner);
   const upload = { vertices: digestView(mesh.vertices), indices: digestView(mesh.indices),
@@ -72,7 +101,7 @@ export async function prepareUpperCompactRoofWitness({ dense = false } = {}) {
   assert.equal(upload.vertices, expected.assembled.vertexSha256);
   assert.equal(upload.indices, expected.assembled.indexSha256);
   assert.equal(validateUpperSectionGeometry(mesh.vertices, water, mesh.indices), expected.uploadBytes);
-  const view = groundedRoofView(world, geometry, expected.owner, expected.top);
+  const view = groundedRoofView(world, geometry, expected.owner, expected.top, expected.ordinaryInputs ? .5 : .18);
   storage.setItem(SELECTED_SEED_KEY, String(seed));
   setMountainV8Active(raw, true);
   const legacyKey = worldSlotKey(179), legacy = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
@@ -81,7 +110,7 @@ export async function prepareUpperCompactRoofWitness({ dense = false } = {}) {
   assert.ok(overlay && roof.runtime.serialize() === overlay);
   return { source: source.canonicalId, sourceVersion: source.sourceVersion, seed, generator: VEILREACH_GENERATOR, geometry,
     owner: expected.owner, key: runtimeMeshKey(cx, cz, section), ...view, upload, entries: [...values],
-    overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets: proof.candidateSourceSha256 };
+    overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets, opticalReference };
 }
 
 // Observe the actual installed draw. The offscreen parity replay happens only after this receipt.
