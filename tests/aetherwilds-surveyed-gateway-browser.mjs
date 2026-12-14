@@ -57,6 +57,11 @@ if(miningCohort)assert.ok(plainPreview);
 const overlandPath=process.env.AETHERWILDS_OVERLAND_COHORT;
 const overlandCohort=overlandPath?JSON.parse(await readFile(overlandPath,'utf8')):null;
 if(overlandCohort)assert.ok(plainPreview&&!miningCohort);
+const harvestOverland=process.argv.includes('--overland-harvest');
+const overlandProofPath=process.env.AETHERWILDS_OVERLAND_NATIVE_PROOF;
+const overlandProof=overlandProofPath?JSON.parse(await readFile(overlandProofPath,'utf8')):null;
+if(overlandProof)assert.ok(overlandCohort&&!stockGateway);
+if(harvestOverland)assert.ok(overlandProof&&process.env.AETHERWILDS_OVERLAND_CASE);
 const linkedOverland=process.argv.includes('--linked-overland');
 if(linkedOverland){
   assert.ok(overlandCohort?.cases.length>1&&!process.env.AETHERWILDS_OVERLAND_CASE);
@@ -82,7 +87,7 @@ const withDreamwood=process.argv.includes('--dreamwood');
 const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
-const generator=stockGateway?.generator??(withPrismAndMire||floraCohort||miningCohort||overlandCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
+const generator=stockGateway?.generator??overlandProof?.generator??(withPrismAndMire||floraCohort||miningCohort||overlandCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
   withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR);
@@ -288,7 +293,9 @@ async function walkStockGateway(name){
 }
 
 async function sampleOverland({ready,entry,arrival}){
-  assert.deepEqual([overlandCohort.seed,overlandCohort.generator,overlandCohort.arrival],[seed,generator,entry]);
+  assert.deepEqual([overlandCohort.seed,overlandCohort.arrival],[seed,entry]);
+  if(overlandProof)assert.deepEqual([overlandProof.seed,overlandProof.generator,overlandProof.arrival],[seed,generator,entry]);
+  else assert.equal(overlandCohort.generator,generator);
   const cases=overlandCohort.cases.filter(row=>!process.env.AETHERWILDS_OVERLAND_CASE||
     row.id===process.env.AETHERWILDS_OVERLAND_CASE);
   assert.ok(cases.length);
@@ -311,6 +318,12 @@ async function sampleOverland({ready,entry,arrival}){
   let saved,previousPath;
   for(const {id,path,digest,resource,crossed} of cases){
     assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
+    if(overlandProof){
+      const witness=overlandProof.results.find(row=>row.id===id);
+      assert.ok(witness?.forward.ok&&witness.reverse.ok&&witness.unharvested);
+      assert.deepEqual([witness.digest,witness.positions,witness.forward.reached,witness.reverse.reached,
+        witness.transitions,witness.unchangedOriginalObservation],[digest,path.length,path.length,path.length,crossed,resource.observation]);
+    }
     const route=linkedOverland&&previousPath?path.slice(previousPath.length-1):path;
     const [x,feet,z]=route[0];
     const departure=route===path?entry:{x:x+.5,feet,z:z+.5};
@@ -320,16 +333,33 @@ async function sampleOverland({ready,entry,arrival}){
     results.push(result);
     if(linkedOverland)result.segmentPositions=route.length;
     report.stage=(linkedOverland?'walk the original overland course to ':'walk from the original rod to ')+itemName(resource.material);
-    await followWildlifeTrail(overlandStops(route,crossed),async()=>{result.outward.push(await readPose());},timeoutPerBlock);
+    await followWildlifeTrail(overlandStops(route,crossed),async()=>{
+      result.outward.push(await readPose());
+      if(harvestOverland&&result.outward.length%32===0)await saveReport();
+    },timeoutPerBlock);
     await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
       physicalRegionAt(...resource.cell).key);
     await source(...resource.point);
     await wait(label=>document.querySelector('#targetInfo').textContent.includes(label),
       itemName(resource.material)+' · Gather with Mine');
-    assert.deepEqual(JSON.parse(await readReceipt()).receipts, (saved?JSON.parse(saved):originalReceipt).receipts);
+    const before=JSON.parse(await readReceipt());
+    assert.deepEqual(before.receipts,(saved?JSON.parse(saved):originalReceipt).receipts);
     result.reached=await readPose();
     result.originalPlantLabel=await page.locator('#targetInfo').textContent();
     result.crossed=crossed;
+    if(harvestOverland){
+      report.stage='gather the original '+itemName(resource.material)+' from the grounded stance';
+      await saveReport();
+      const receipt=await gatherNaturalFlora(resource);
+      const current=JSON.parse(await readReceipt());
+      assert.deepEqual(current.receipts,[...before.receipts,receipt]);
+      assert.equal(receipt.claim,gatewayClaim+':flora:'+resource.cell.join(':'));
+      assert.deepEqual(JSON.parse(current.state).harvestedFlora,[
+        ...(JSON.parse(before.state).harvestedFlora??[]),{cell:resource.cell,plant:resource.material,item:resource.item}
+      ]);
+      result.harvest=receipt;
+      await saveReport();
+    }
     report.stage='save and cold reopen the original overland destination';
     await menu();
     const advanced=page.locator('#advancedMenu');
@@ -949,6 +979,26 @@ async function sampleFungalTrial({ready}) {
   console.log('Opened the original Fungal trial, walked both successor rooms and reopened Bloom Sanctum offline');
 }
 
+async function gatherNaturalFlora(site){
+  await page.locator('#dig').tap();
+  await status('Gathered '+aetherwildsItemName(site.item));
+  const current=JSON.parse(await readReceipt());
+  const receipt=current.receipts.at(-1);
+  const state=JSON.parse(current.state);
+  const renewal=aetherwildsFloraRenewal(seed,site.cell,site.material,generator);
+  const outcome={cell:site.cell,plant:site.material,item:site.item,quantity:1};
+  assert.equal(receipt.request.source,renewal?.source??'aetherwilds:natural-harvest');
+  if(renewal){
+    const readyAt=JSON.parse(receipt.request.evidence).time+SKY_DAY_MS;
+    assert.deepEqual(aetherwildsRenewalRecords(state[renewal.field]),
+      [{cell:site.cell,plant:site.material,item:site.item,count:1,readyAt}]);
+    outcome.readyAt=readyAt;
+  }
+  assert.deepEqual(JSON.parse(receipt.outcome),outcome);
+  assert.equal(state.inventory[site.item],1);
+  return receipt;
+}
+
 async function sampleNaturalFlora({ready,entry}){
   assert.equal(floraCohort.seed,seed);
   assert.equal(floraCohort.generator,generator);
@@ -967,23 +1017,7 @@ async function sampleNaturalFlora({ready,entry}){
     await aim(site.point);
     await page.waitForFunction(label=>document.querySelector('#targetInfo').textContent.includes(label),
       itemName(site.material)+' · Gather with Mine',{timeout:30000,polling:90});
-    await page.locator('#dig').tap();
-    await status('Gathered '+itemName(site.item));
-    const current=JSON.parse(await readReceipt());
-    const receipt=current.receipts.at(-1);
-    const state=JSON.parse(current.state);
-    const renewal=aetherwildsFloraRenewal(seed,site.cell,site.material,generator);
-    const outcome={cell:site.cell,plant:site.material,item:site.item,quantity:1};
-    assert.equal(receipt.request.source,renewal?.source??'aetherwilds:natural-harvest');
-    if(renewal){
-      const readyAt=JSON.parse(receipt.request.evidence).time+SKY_DAY_MS;
-      assert.deepEqual(aetherwildsRenewalRecords(state[renewal.field]),
-        [{cell:site.cell,plant:site.material,item:site.item,count:1,readyAt}]);
-      outcome.readyAt=readyAt;
-    }
-    assert.deepEqual(JSON.parse(receipt.outcome),outcome);
-    assert.equal(state.inventory[site.item],1);
-    receipts.push(receipt);
+    receipts.push(await gatherNaturalFlora(site));
     report.flora.gathered=receipts.length;
     console.log('Gathered',site.material,'in',site.biome);
   }
