@@ -1,6 +1,6 @@
 import { LEGACY_WORLD_MIN_Y } from '../depth.mjs';
 import { isExtendedDungeonGenerator, WORLD_ASCENSION_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR } from '../environment-ground.mjs';
-import { candidateAt } from '../forgotten-depths/foundation.mjs';
+import { candidateAt, REGION as DUNGEON_REGION_SIDE } from '../forgotten-depths/foundation.mjs';
 import { admitEntranceChamber } from '../living-underworld/entrance-chamber.mjs';
 import { actualGallerySectionCosts, GALLERY_CONSTRUCTION_LIMITS } from '../living-underworld/entrance-mesh-costs.mjs';
 import { planGeneratedMiddleStairs } from '../living-underworld/generated-middle-stair.mjs';
@@ -21,6 +21,7 @@ const middleRegions = [[1, 0], [-1, 1]];
 const extendedMiddleRegions = [...middleRegions, [0, 1], [1, 1], [2, 0], [0, 2], [1, -1], [-2, 0], [-2, 1], [0, -2]];
 const nearbyRegions = [[-1, 0], [0, -1]];
 const controller = { collides, stepPlayer };
+const stairRegionsPerDungeon = DUNGEON_REGION_SIDE / UNDERWORLD_REGION_SIDE;
 
 export function extendedDungeonRegions(seed) {
   return extendedMiddleRegions.filter(([rx, rz]) =>
@@ -112,6 +113,25 @@ function* middleStairSearch(seed, original, extended, expand) {
   }
   alternatives.sort((a, b) => Math.hypot(a.rx, a.rz) - Math.hypot(b.rx, b.rz) || a.rz - b.rz || a.rx - b.rx);
   for (const { rx, rz } of alternatives.slice(0, 6)) yield { rx, rz, start: 0, stop: 3 };
+
+  // A whole 4096-cell dungeon region can lack a source. Only when no nearby
+  // region could be tested, try the closest original sources across that boundary.
+  if (original.length || alternatives.length) return;
+  const adjacent = [];
+  for (let rx = -stairRegionsPerDungeon - 1; rx <= stairRegionsPerDungeon; rx++) {
+    for (let rz = -stairRegionsPerDungeon - 1; rz <= stairRegionsPerDungeon; rz++) {
+      const distance = Math.max(Math.abs(rx + .5), Math.abs(rz + .5));
+      if (distance < stairRegionsPerDungeon - .5) continue;
+      if (!candidateAt(seed, rx * UNDERWORLD_REGION_SIDE, rz * UNDERWORLD_REGION_SIDE)) continue;
+      adjacent.push({ rx, rz, distance: Math.hypot(rx + .5, rz + .5) });
+    }
+  }
+  adjacent.sort((a, b) => a.distance - b.distance || a.rz - b.rz || a.rx - b.rx);
+  for (const { rx, rz } of adjacent.slice(0, 6)) yield { rx, rz, start: 0, stop: 3 };
+}
+
+export function hasRotatedDungeonRegion(seed) {
+  return !middleStairSearch(seed, extendedDungeonRegions(seed), true, true).next().done;
 }
 
 // Use at most one new staircase per profile. Its depth owner windows must

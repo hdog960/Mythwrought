@@ -60,7 +60,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
 import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
-import {extendedDungeonRegions,initialAscensionEntrance,nearbyAscensionEntrance,middleAscensionEntrance}
+import {extendedDungeonRegions,hasRotatedDungeonRegion,initialAscensionEntrance,nearbyAscensionEntrance,middleAscensionEntrance}
   from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
 import {createAscensionPeaksDiscoveries} from '../world-ascension/peaks-cathedral-source.mjs';
@@ -134,6 +134,10 @@ class MissingSurveyedFrontierError extends Error {
 export function isGeneratedDungeonAdmissionRefusal(error){
   return error instanceof IncompleteUnderworldRouteError||error instanceof MissingNativeDungeonSiteError;
 }
+function mayUseRotatedDungeon(seedGenerator,{allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false}={}){
+  return allowRotatedStairFallback&&(seedGenerator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR||
+    allowSurveyedFrontierFallback&&seedGenerator===WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR);
+}
 export function openAdmittedFourRegionWorld(seed,generator,{
   allowRotatedStairFallback=false,allowSurveyedFrontierFallback=false,
 }={},admission){
@@ -153,14 +157,17 @@ export function openAdmittedFourRegionWorld(seed,generator,{
       return openAdmittedFourRegionWorld(seed,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR);
     if(surveyedFallback&&error instanceof MissingSurveyedFrontierError)
       return openAdmittedFourRegionWorld(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,{allowRotatedStairFallback});
-    if(!allowRotatedStairFallback||!(surveyedFallback||generator===WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR)||
+    if(!mayUseRotatedDungeon(generator,{allowRotatedStairFallback,allowSurveyedFrontierFallback})||
        !isGeneratedDungeonAdmissionRefusal(error))throw error;
     return new FourRegionWorld(seed,fourRegionProfile(seed,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR));
   }
 }
 function inspectCombinedRandomSeed(seed,generator,options){
   try{
-    if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length)return null;
+    if(isExtendedDungeonGenerator(generator)&&!extendedDungeonRegions(seed).length){
+      const canSearch=generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR||mayUseRotatedDungeon(generator,options);
+      if(!canSearch||!hasRotatedDungeonRegion(seed))return null;
+    }
     combinedEnvironmentCaves(seed);
     return {world:isFullUnderworldGenerator(generator)?openAdmittedFourRegionWorld(seed,generator,options):null};
   }
