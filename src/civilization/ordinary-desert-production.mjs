@@ -65,10 +65,11 @@ function inspectDesertTownServices(world, plots, beds, minimumResidents, surveye
 /** Use the same pinned asset transport in installed Survival and the native cohort. */
 export async function openOrdinaryDesertProduction({
   assets = new URL('../../assets/civilization/', import.meta.url), fetcher = globalThis.fetch,
+  verifiedTextBudget = 2 * 1024 * 1024,
 } = {}) {
   const directory = new URL('ordinary-desert-production/', assets);
   const [opened, residences] = await Promise.all([openProductionBoundedSettlementCatalog(directory, {
-    ...pins, createBuildingCatalog,
+    ...pins, createBuildingCatalog, verifiedTextBudget,
     async fetchGeometry(url, options) {
       const name = url.pathname.split('/').at(-1);
       const version = /^([a-f0-9]{64})\.json$/.exec(name)?.[1];

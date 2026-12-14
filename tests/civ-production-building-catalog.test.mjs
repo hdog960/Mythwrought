@@ -62,3 +62,18 @@ test('a reviewed single site or missing production evidence cannot issue portabl
   stale.admissions[0].sourceVersion = 'b'.repeat(64);
   await assert.rejects(connection(stale).open(), /Admission evidence is incomplete or stale/);
 });
+
+test('bounded verified source reuse preserves exact identity and makes fresh blueprints', async () => {
+  const scope = { settlement: 'village', version: geometry.sourceVersion };
+  const expected = JSON.parse(await read(geometry.sourceVersion + '.json'));
+  for (const [verifiedTextBudget, sourceReads] of [[0, 2], [1, 2], [2 * 1024 * 1024, 1]]) {
+    const { open, requests } = connection(accepted);
+    const { catalog } = await open({ verifiedTextBudget });
+    const first = await catalog.loadBlueprint(geometry.canonicalId, scope);
+    assert.deepEqual(first, expected);
+    first.title = 'changed by unrelated caller';
+    assert.deepEqual(await catalog.loadBlueprint(geometry.canonicalId, scope), expected);
+    assert.equal(await catalog.loadBlueprint(geometry.canonicalId, { ...scope, version: 'b'.repeat(64) }), null);
+    assert.equal(requests.filter(name => name === geometry.sourceVersion + '.json').length, sourceReads);
+  }
+});

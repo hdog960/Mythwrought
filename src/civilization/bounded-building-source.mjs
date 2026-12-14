@@ -47,17 +47,21 @@ async function readGeometryResponse(fetchGeometry, directory, name, expectedByte
 /** Read one verified producer output from a byte port or a streamed HTTP directory. */
 export function createBoundedBuildingSource(manifest, {
   expectedBuilderHead, readBytes, geometryDirectory, fetchGeometry = globalThis.fetch,
+  verifiedTextBudget = 0,
 } = {}) {
   const directory = geometryDirectory === undefined ? null : new URL(geometryDirectory);
   const validTransport = directory ? readBytes === undefined && typeof fetchGeometry === 'function' &&
     ['http:', 'https:'].includes(directory.protocol) : typeof readBytes === 'function';
   if (manifest?.schema !== 'mythwrought.bounded-builder-source.v1' ||
       !gitPattern.test(expectedBuilderHead ?? '') || manifest.builderHead !== expectedBuilderHead ||
-      !Array.isArray(manifest.records) || !validTransport) {
+      !Array.isArray(manifest.records) || !validTransport ||
+      !Number.isSafeInteger(verifiedTextBudget) || verifiedTextBudget < 0) {
     throw new TypeError('Invalid bounded building source manifest');
   }
   if (directory && !directory.pathname.endsWith('/')) directory.pathname += '/';
   const records = new Map();
+  const verifiedText = new Map();
+  let retainedBytes = 0;
   for (const record of manifest.records) {
     const { canonicalId, version, sourceBlob, sourcePath, sourceExport, producerId, bytes, payloadSha256 } = record;
     if (![canonicalId, sourcePath, sourceExport, producerId, version, sourceBlob].every(value => typeof value === 'string' && value.length > 0) ||
@@ -76,6 +80,12 @@ export function createBoundedBuildingSource(manifest, {
         (source.versionBasis === compiledVersion) !== (record.payloadSha256 !== undefined)) {
       throw new Error('Bounded building source identity mismatch');
     }
+    const cached = verifiedText.get(record);
+    if (cached && cached.signature === source.signature) {
+      verifiedText.delete(record);
+      verifiedText.set(record, cached);
+      return JSON.parse(cached.text);
+    }
     const name = record.version + '.json';
     const payload = directory ? await readGeometryResponse(fetchGeometry, directory, name, record.bytes) :
       await readBytes(name, record.bytes);
@@ -85,7 +95,8 @@ export function createBoundedBuildingSource(manifest, {
     const bytes = directory ? payload : Uint8Array.from(payload);
     if (await sha256(bytes) !== (record.payloadSha256 ?? record.version))
       throw new Error('Bounded building source content mismatch');
-    const blueprint = JSON.parse(decoder.decode(bytes));
+    const decoded = decoder.decode(bytes);
+    const blueprint = JSON.parse(decoded);
     if (blueprint?.id !== record.producerId) throw new Error('Bounded building blueprint identity mismatch');
     // Older catalog versions identify the producer blob and geometry together.
     // They still require an independent digest of the complete transferred JSON.
@@ -96,6 +107,17 @@ export function createBoundedBuildingSource(manifest, {
       if (signature !== source.signature || await sha256(encoder.encode(record.sourceBlob + '\n' + signature)) !== record.version)
         throw new Error('Bounded building compiled version mismatch');
     }
+    // Store verified text and return an independent object for each request.
+    const textBytes = decoded.length * 2;
+    if (textBytes <= verifiedTextBudget && !verifiedText.has(record)) {
+      while (retainedBytes + textBytes > verifiedTextBudget || verifiedText.size >= 24) {
+        const oldest = verifiedText.keys().next().value;
+        retainedBytes -= verifiedText.get(oldest).textBytes;
+        verifiedText.delete(oldest);
+      }
+      verifiedText.set(record, { text: decoded, textBytes, signature: source.signature });
+      retainedBytes += textBytes;
+    }
     return blueprint;
   };
 }
@@ -103,7 +125,7 @@ export function createBoundedBuildingSource(manifest, {
 /** Open a pinned package through the original catalog owner without loading geometry. */
 export async function openBoundedBuildingCatalog(geometryDirectory, {
   expectedBuilderHead, expectedIndexBytes, expectedIndexSha256, createBuildingCatalog,
-  admissions = [], payloadDirectory = geometryDirectory, fetchGeometry = globalThis.fetch,
+  admissions = [], payloadDirectory = geometryDirectory, fetchGeometry = globalThis.fetch, verifiedTextBudget,
 } = {}) {
   const directory = new URL(geometryDirectory);
   if (!['http:', 'https:'].includes(directory.protocol) || !gitPattern.test(expectedBuilderHead ?? '') ||
@@ -119,7 +141,9 @@ export async function openBoundedBuildingCatalog(geometryDirectory, {
       geometry?.records?.length !== sources.length || sources.some(source => source?.sourceSelection !== 'bounded')) {
     throw new TypeError('Invalid bounded building catalog index');
   }
-  const loadSource = createBoundedBuildingSource(geometry, { expectedBuilderHead, geometryDirectory: payloadDirectory, fetchGeometry });
+  const loadSource = createBoundedBuildingSource(geometry, {
+    expectedBuilderHead, geometryDirectory: payloadDirectory, fetchGeometry, verifiedTextBudget,
+  });
   return createBuildingCatalog(ledger, { sources, loadSource, admissions });
 }
 
