@@ -35,6 +35,7 @@ export function immutableJSON(value, depth = 0) {
 
 const DOMAINS = new Set(['gather', 'construct', 'destroy', 'farm', 'craft', 'storage',
   'combat', 'boss', 'magic', 'civilization', 'explore', 'quest', 'equip', 'survival']);
+const QUEST_STATES = new Set(['active', 'ready', 'completed']);
 
 function slotChanges(value) {
   if (!Array.isArray(value)) throw new Error('Invalid recorded slots');
@@ -52,6 +53,10 @@ export function receipt(value) {
       (value.boss !== undefined && (value.domain !== 'boss' || !textId(value.boss))) ||
       (value.success !== undefined && (value.boss === undefined || typeof value.success !== 'boolean')))
     throw new Error('Invalid canonical action receipt');
+  if (value.domain === 'quest' && value.operation === 'quest-progress' &&
+      (!textId(value.outcome?.questId) || !QUEST_STATES.has(value.outcome.progress?.status) ||
+       !tick(value.outcome.progress.stage) || !value.provenance))
+    throw new Error('Invalid canonical quest progress');
   if (value.provenance !== undefined && (!textId(value.provenance?.ledger) ||
       !tick(value.provenance.revision) || value.provenance.revision === 0 ||
       !['actor','source','sourceRevision','attempt','claim'].every(key => textId(value.provenance[key]))))

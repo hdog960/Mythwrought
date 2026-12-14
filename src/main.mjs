@@ -3041,6 +3041,46 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     windcutJournal?.dispose();windcutJournal=null;
     windcutAdventure?.dispose();windcutAdventure=null;windcutMount=null;
   }
+  function mountWindcutFirstAscent(ports,bindJournal){
+    const {world:currentWorld,isCurrent}=ports;
+    if(windcutMount||windcutAdventure||!isCurrent()||
+       !isSurveyedFrontierGenerator(currentWorld.base?.generationProfile?.generator)||
+       !Number.isSafeInteger(currentWorld.base?.celestialFrontierGate?.launch))return;
+    const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+      if(!isCurrent())return;
+      const owner=await adventure.openFirstAscent(ports);
+      if(!owner)return;
+      if(windcutMount!==mount||!isCurrent()){owner.dispose();return;}
+      windcutAdventure=owner;
+      windcutJournal=bindJournal(adventure,journal,owner);
+    }).catch(()=>{
+      if(isCurrent()){
+        message('Windcut survey records are unavailable');
+        return false;
+      }
+    }).then(result=>{
+      if(windcutMount===mount&&result!==false)windcutMount=null;
+    });
+    windcutMount=mount;
+  }
+  function updateTemporalWindcutAdventure(){
+    const currentWorld=world;
+    const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
+    const readPlayer=()=>isCurrent()&&help.hidden&&!exploration.isOpen()?player:null;
+    const resident=(x,y,z)=>temporalView.hasColumn(x,z)&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
+    mountWindcutFirstAscent({indexedDB:databaseFactory,world:currentWorld,isCurrent,readPlayer,resident,
+      temporalCapture:temporalSlot},(adventure,journal,owner)=>journal.mountCandidateAdventureJournal({
+      root:status.parentElement,owner,readLore:()=>adventure.readWindcutSurveyorLore(owner),
+      pauseWorld:()=>isCurrent()&&!temporalSlot.inputBlocked&&pauseAdventure(),resumeWorld:resumeAdventure,
+      questId:adventure.firstAscentQuest.id,questName:adventure.firstAscentQuest.name,
+      trackingHint:'Follow the survey crew from the lower Windcut launch.',
+    }));
+    const owner=windcutAdventure;
+    if(owner&&readPlayer())void Promise.resolve(owner.advance()).then(updated=>{
+      if(updated&&windcutAdventure===owner)windcutJournal?.refresh();
+    }).catch(()=>{if(isCurrent())message('The Windcut survey could not be saved');});
+  }
   function updateWindcutAdventure(){
     const currentWorld=world;
     if(windcutAdventureWorld!==currentWorld){
@@ -3214,28 +3254,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         break;
       }
     }
-    if(!windcutMount&&!windcutAdventure&&isCurrent()&&isSurveyedFrontierGenerator(profile?.generator)&&
-       Number.isSafeInteger(currentWorld.base?.celestialFrontierGate?.launch)){
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        if(!isCurrent())return;
-        const owner=await adventure.openFirstAscent(ports);
-        if(!owner)return;
-        if(windcutMount!==mount||!isCurrent()){owner.dispose();return;}
-        windcutAdventure=owner;
-        windcutJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.firstAscentQuest,
-          'Follow the survey crew from the lower Windcut launch.',()=>isCurrent()&&
-            adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure));
-      }).catch(()=>{
-        if(isCurrent()){
-          message('Windcut survey records are unavailable');
-          return false;
-        }
-      }).then(result=>{
-        if(windcutMount===mount&&result!==false)windcutMount=null;
-      });
-      windcutMount=mount;
-    }
+    mountWindcutFirstAscent(ports,(adventure,journal,owner)=>
+      journalFor(journal.mountCandidateAdventureJournal,owner,adventure.firstAscentQuest,
+        'Follow the survey crew from the lower Windcut launch.',()=>isCurrent()&&
+          adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure)));
     const ascent=windcutAdventure;
     if(!hollowMount&&!hollowAdventure&&isCurrent()&&ascent?.status()==='completed'&&
        currentWorld.base?.celestialFrontierLanterncaps?.length){
@@ -5964,7 +5986,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
       // Map owns its independent bounded paint, survey and save clocks.
       if(temporalMinimap){
-        if(frame%12===0)temporalMinimap.paint(temporalSlot.session);
+        if(frame%12===0){
+          temporalMinimap.paint(temporalSlot.session);
+          updateTemporalWindcutAdventure();
+        }
       }else exploration.tick(now);
       if(!temporalSlot&&frame%12===0){
         if(world.base?.celestialFrontierGate||world.base?.celestialFrontierRavine||world.base?.celestialFrontierArchipelago)
@@ -8329,7 +8354,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       duplicativeActor(id){
         const actor=temporalSlot?.session.actorState(id);
-        return actor?{...actor,inventory:Object.fromEntries(actor.inventory),equipment:Object.fromEntries(actor.equipment)}:null;
+        return actor?{...actor,inventory:Object.fromEntries(actor.inventory),equipment:Object.fromEntries(actor.equipment),
+          ...(actor.quests&&{quests:Object.fromEntries(actor.quests)})}:null;
       },
       m5ObservedPose(){return Object.freeze({x:player.x,z:player.z,feet:player.feet,
         yaw:player.yaw,seed:world.seed,creative:g2Active(),onGround:player.onGround});},

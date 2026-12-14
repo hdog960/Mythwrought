@@ -89,7 +89,7 @@ export class DuplicativeSession {
   actorState(id) {
     const actor = id === this.#current.id ? this.#current : this.#actors.get(id);
     return actor ? {dimension: actor.dimension, pose: actor.pose, inventory: new Map(actor.inventory),
-      equipment: new Map(actor.equipment)} : null;
+      equipment: new Map(actor.equipment), ...(actor.quests && {quests: new Map(actor.quests)})} : null;
   }
 
   statistics() {
@@ -172,6 +172,11 @@ export class DuplicativeSession {
       }
       applySlots(actor, 'inventory', receipt.inventory);
       applySlots(actor, 'equipment', receipt.equipment);
+      if (receipt.domain === 'quest' && receipt.operation === 'quest-progress') {
+        const {questId, progress} = receipt.outcome;
+        const quests = actor.quests ??= new Map();
+        quests.set(questId, progress);
+      }
       if (!historical && receipt.boss) {
         const previous = this.#bestBoss.get(receipt.boss) ?? Infinity;
         if (row.at < previous) this.#bestBoss.set(receipt.boss, row.at);

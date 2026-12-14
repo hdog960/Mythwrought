@@ -154,7 +154,7 @@ export function openNeedleSettles(ports,hasCompletedSealed,readRegister,readHarv
   return openWindcutChapter({...ports,isCurrent},levelDefinition,'adventure:needlewatch-level',proofs);
 }
 
-async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent }, definition,generation,proofs=null) {
+async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, resident, isCurrent, temporalCapture }, definition,generation,proofs=null) {
   const hollow=definition===hollowDefinition, crossing=definition===returnDefinition;
   const orderedSources=[accepted,...definition.stages.map(([objective])=>objective.kind),completed];
   const claims=[definition.id,...definition.stages.map(([objective])=>objective.sourceRef),definition.id+':complete'];
@@ -258,6 +258,16 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     canInitialize:isCurrent,initialState:initial,validateState,
     plan:(request,before,raw)=>settle(request.expectedRevision,request,JSON.parse(before).run,true,
       proofs?JSON.parse(raw).receipts:null)});
+  const temporalChapter=temporalCapture&&{
+    owner,ledger:'gi2:'+generation,
+    map(evidence,_receipt,ownerState){
+      const {run}=JSON.parse(ownerState);
+      if(!validateState(ownerState))throw Error('Windcut survey receipt has invalid quest progress');
+      const {status,stage,completionClaim}=run;
+      return {domain:'quest',operation:'quest-progress',outcome:{questId:definition.id,
+        progress:{status,stage,...(completionClaim&&{completionClaim})},evidence}};
+    },
+  };
   async function refresh(){
     const snapshot=await owner.snapshot();
     if(!snapshot.ok)return false;
@@ -269,7 +279,8 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       if(!resolution||receipt.revision!==step+1||receipt.claim!==resolution.claim||receipt.outcome!==resolution.outcome)return false;
       run=JSON.parse(resolution.state).run;
     }
-    if(state!==comparable({run}))return false;
+    if(state!==comparable({run})||temporalChapter&&
+        temporalCapture.session.canonicalRevision(temporalChapter.ledger)!==receipts.length)return false;
     projected=run;
     revision=receipts.length;
     receiptTrail=receipts;
@@ -278,11 +289,12 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
   try{
     const read=await owner.read();
     if(!read.ok&&read.reason==='missing-profile')await owner.initialize();
+    if(temporalChapter)await temporalCapture.recoverOwner(temporalChapter);
     if(!await refresh())throw Error('Windcut survey records could not be recovered');
   }catch(error){owner.close();throw error;}
 
   async function commit(step){
-    if(busy||step!==revision||!isCurrent())return false;
+    if(busy||step!==revision||!isCurrent()||temporalCapture?.inputBlocked)return false;
     busy=true;
     try{
       const evidence=evidenceFor(step,projected,true,null,receiptTrail);
@@ -290,7 +302,8 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       const request={actorId,source:orderedSources[step],sourceRevision:sourceRevision(step),
         attemptId:claims[step],expectedRevision:step,evidence:comparable(evidence)};
       let result;
-      try{result=await owner.commit(request);}catch{result=await owner.recover(request);}
+      if(temporalChapter)result=await temporalCapture.commitOwner(temporalChapter,request);
+      else try{result=await owner.commit(request);}catch{result=await owner.recover(request);}
       return await refresh()&&result.ok;
     }finally{busy=false;}
   }

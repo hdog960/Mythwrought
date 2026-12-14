@@ -13,7 +13,7 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_DAMAGE_FIXTURE: damageFixture, DUPLICATIVE_STOCK_GROUND: groundFile,
   DUPLICATIVE_STOCK_UPPER: upperFile, DUPLICATIVE_STOCK_RESUME: resumeFile,
   DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction,
-  DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth } = process.env;
+  DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -21,6 +21,7 @@ assert.equal(Boolean(groundFile), Boolean(upperFile));
 assert.ok(!verifyBuild || verifyBuild === '1' && mode === 'duplicative-rpg' && !groundFile && !damageFixture);
 assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
 assert.ok(!verifyHealth || verifyHealth === '1' && mode === 'duplicative-rpg' && !groundFile && !verifyBuild && damageFixture === 'goblin');
+assert.ok(!verifyWindcut || verifyWindcut === '1' && groundFile && !resumeFile && damageFixture === 'goblin');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 if (resume) {
@@ -303,6 +304,87 @@ async function verifyDurableHealth() {
   assert.equal(await historicalBytes(), historical);
 }
 
+async function verifyWindcutQuest() {
+  const [ground, upper] = journey;
+  const questId = 'discovery:quest:frontier-survey-first-ascent';
+  const title = 'The First Ascent';
+  const journal = page.getByRole('dialog', {name: title});
+  const openJournal = () => page.getByRole('button', {name: 'Adventure Journal', exact: true}).tap();
+  const closeJournal = () => journal.getByRole('button', {name: 'Close', exact: true}).tap();
+  const quest = (id, status, stage) => wait(({id, questId, status, stage}) => {
+    const actor = window.__mythwroughtTest?.duplicativeActor(id);
+    const progress = actor?.quests?.[questId];
+    return progress?.status === status && progress.stage === stage && progress;
+  }, {id, questId, status, stage});
+  report.stage = 'accept the original Windcut quest at the stock spawn';
+  await save();
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await openJournal();
+  await journal.getByRole('button', {name: 'Begin ' + title, exact: true}).tap();
+  await quest(1, 'active', 0);
+  await closeJournal();
+
+  report.stage = 'walk to the original Windcut launch and climb to the gate';
+  report.questWalk = [];
+  await save();
+  const walk = async point => {
+    report.questWalk.push({point, reached: await walkStockStop(page, point, -1.15)});
+    if (report.questWalk.length % 20 === 0) await save();
+  };
+  for (const point of overlandStops(ground.route, [])) await walk(point);
+  const {x, z, lower, upper: crown} = upper.lift;
+  await walk([x, lower, z]);
+  await quest(1, 'active', 1);
+  await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.22));
+  await page.keyboard.press('Space');
+  await wait(height => window.__mythwroughtTest.m5ObservedPose().feet >= height - .04, crown);
+  await walk(upper.exit);
+  for (const point of overlandStops(upper.route, [])) await walk(point);
+  await quest(1, 'ready', 1);
+  await openJournal();
+  await journal.getByRole('button', {name: 'Complete ' + title, exact: true}).tap();
+  report.completedQuest = await quest(1, 'completed', 1);
+  assert.equal(report.completedQuest.completionClaim, questId + ':complete');
+  await closeJournal();
+  report.questSaved = await saveActiveLifetime();
+  assert.ok((await page.reload({waitUntil: 'domcontentloaded'})).fromServiceWorker());
+  assert.deepEqual(await quest(1, 'completed', 1), report.completedQuest);
+  await combatDeath();
+  const archive = await page.evaluate(async seed => {
+    const [{openCheckpointStore}, {LifetimeRecording}] = await Promise.all([
+      import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
+    ]);
+    const store = await openCheckpointStore(indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
+    try {
+      const saved = await store.load(String(seed));
+      const cursor = new LifetimeRecording(saved.recordings[0], true).cursor();
+      const rows = [];
+      for (let row; (row = cursor.read());) if (row.receipt?.operation === 'quest-progress') rows.push(row);
+      return rows;
+    } finally { store.close(); }
+  }, seed);
+  assert.deepEqual(archive.map(row => row.receipt.provenance.source),
+    ['adventure:quest:accept', 'frontier-site-visited', 'frontier-site-visited', 'adventure:quest:complete']);
+  assert.deepEqual(archive.map(row => row.receipt.provenance.revision), [1, 2, 3, 4]);
+  assert.ok(archive.every(row => row.receipt.provenance.ledger === 'gi2:adventure:windcut-first-ascent'));
+  assert.deepEqual(archive[1].receipt.outcome.evidence.point, [Math.floor(x), lower, Math.floor(z)]);
+  assert.deepEqual(archive[2].receipt.outcome.evidence.point, [272, 145, 272]);
+  report.archivedQuest = archive;
+  report.stage = 'replay the first lifetime quest in the new stock life';
+  await save();
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  assert.deepEqual(await quest(1, 'completed', 1), report.completedQuest);
+  assert.equal(await page.evaluate(() => window.__mythwroughtTest.duplicativeActor(2).quests ?? null), null);
+  report.saved = await saveActiveLifetime();
+  assert.ok((await page.reload({waitUntil: 'domcontentloaded'})).fromServiceWorker());
+  report.reopened = await modeReady();
+  assert.equal(report.reopened.temporal.revision, report.saved.revision);
+  assert.deepEqual(await quest(1, 'completed', 1), report.completedQuest);
+  assert.equal(await page.evaluate(() => window.__mythwroughtTest.duplicativeActor(2).quests ?? null), null);
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  assert.equal(await historicalBytes(), historical);
+}
+
 try {
   if (resume) {
     await context.setOffline(true);
@@ -376,7 +458,9 @@ try {
     if (mode === 'duplicative-rpg') report.physicalColumns = await verifyPhysicalColumns();
   }
 
-  if (journey) {
+  if (verifyWindcut) {
+    await verifyWindcutQuest();
+  } else if (journey) {
     if (!resume) {
       report.firstGather = await walkToResource(1);
       await combatDeath();
@@ -445,7 +529,8 @@ try {
     assert.equal(await historicalBytes(), historical);
   }
   assert.deepEqual(report.errors, []);
-  report.stage = journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
+  report.stage = verifyWindcut ? 'stock Windcut quest, historical quest progression and offline recovery verified' :
+    journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
     abortAction ? 'interrupted construction checkpoint recovered and retried offline' :
       verifyBuild ? 'stock construction and removal recovered offline' :
         verifyHealth ? 'stock damage and death recovered through the lifetime checkpoint offline' :

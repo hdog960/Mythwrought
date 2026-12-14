@@ -1,0 +1,172 @@
+{
+  "stage": "representative installed Snow workday, service and cold recovery verified",
+  "scope": {
+    "seed": 38612,
+    "generator": "mythwrought-world-ascension-v55",
+    "site": "civ:surface-v1:38612:-4:2"
+  },
+  "errors": [],
+  "release": "20261214-civilization-barn-first-supply-rc1",
+  "initial": {
+    "kind": "mythwrought-generation-profile",
+    "version": 1,
+    "generator": "mythwrought-world-ascension-v55",
+    "seed": 38612
+  },
+  "receipts": {
+    "placementSha256": "2adbb824a755e913ed286f21f2d73e8da2be4742a4ff5e1228fde631aa782d74",
+    "pavedStageSha256": "3db31b473da8e28b3cb8cffbdf7f3e9bba2eef0d5af4fed8e4d69311806d0496"
+  },
+  "barnStance": {
+    "x": -2739.5,
+    "z": 1800.5,
+    "feet": 7.00099625,
+    "yaw": 0,
+    "seed": 38612,
+    "creative": false,
+    "onGround": true
+  },
+  "firstVisit": {
+    "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-sled-receiving",
+      "restored": false,
+      "completedCycles": 0,
+      "actor": {
+        "id": "mob-tsk-2",
+        "position": [
+          -2742.5,
+          7,
+          1806.2546666666667
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "tradeAvailable": false,
+    "warmRoom": null
+  },
+  "barnWorkday": {
+    "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-sled-receiving",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-tsk-2",
+        "position": [
+          -2738.500079679684,
+          7,
+          1800.6156794988433
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "tradeAvailable": true,
+    "warmRoom": null
+  },
+  "counterAttempts": [
+    {
+      "opened": true,
+      "openDialog": "Trade at Snowroot Provision Barn",
+      "current": {
+        "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+        "workday": {
+          "id": "civ:surface-v1:38612:-4:2:snowroot-provision-barn:barn-worker",
+          "registrationRevision": 1,
+          "placementRevision": 1,
+          "intent": "attend-sled-receiving",
+          "restored": false,
+          "completedCycles": 1,
+          "actor": {
+            "id": "mob-tsk-2",
+            "position": [
+              -2738.500079679684,
+              7,
+              1800.6156794988433
+            ],
+            "state": "idle",
+            "grounded": true
+          }
+        },
+        "tradeAvailable": true,
+        "warmRoom": null
+      }
+    }
+  ],
+  "grain": {
+    "account": {
+      "wallet": 880,
+      "funds": 1120,
+      "stock": 0,
+      "revision": 2,
+      "lastSupplyCycle": 1
+    },
+    "inventory": {
+      "revision": 1,
+      "stock": {
+        "artifice:material:threshed-grain": 1
+      },
+      "capacity": {
+        "artifice:equipment:flint-dirk": 100,
+        "artifice:equipment:flint-knife": 100,
+        "artifice:equipment:splitwood-sword": 100,
+        "artifice:equipment:stoneback-seax": 100,
+        "artifice:material:clay-lump": 100,
+        "artifice:material:dry-twig": 100,
+        "artifice:material:flint-shard": 100,
+        "artifice:material:plant-fiber": 100,
+        "artifice:tool:bound-wedge": 100,
+        "artifice:tool:clay-faced-mallet": 100,
+        "artifice:tool:flint-edge-chisel": 100,
+        "artifice:tool:flint-point-pick": 100,
+        "artifice:material:threshed-grain": 32
+      }
+    },
+    "restock": {
+      "kind": "adventure-merchant-restock",
+      "merchantId": "r1:farm-barn:snow:small:001",
+      "itemId": "artifice:material:threshed-grain",
+      "cycle": 1,
+      "quantity": 1
+    }
+  },
+  "bathStance": {
+    "x": -2618.5,
+    "z": 1803.5,
+    "feet": 9.000996249999998,
+    "yaw": 0,
+    "seed": 38612,
+    "creative": false,
+    "onGround": true
+  },
+  "bathWorkday": {
+    "id": "civ:surface-v1:38612:-4:2:hearthfrost-winter-baths:bath-attendant",
+    "workday": {
+      "id": "civ:surface-v1:38612:-4:2:hearthfrost-winter-baths:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "walk-to-warming-room",
+      "restored": false,
+      "actor": {
+        "id": "mob-tsk-9",
+        "position": [
+          -2614.5,
+          9,
+          1796.7453333333333
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "tradeAvailable": false,
+    "warmRoom": null
+  }
+}

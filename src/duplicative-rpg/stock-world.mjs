@@ -68,6 +68,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
           craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
+          quest: ({ receipt }) => receipt.operation === 'quest-progress' &&
+            receipt.provenance?.ledger === 'gi2:adventure:windcut-first-ascent',
           survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners } });
     },
   };
@@ -142,7 +144,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       });
       const { result, recorded } = await binding.commit(pending.at, request);
       if (recovery && !result.ok && result.reason !== 'not-committed') throw Error('Canonical owner recovery was refused');
-      if (recorded) project(accepted);
+      if (recorded) project?.(accepted);
       const durable = pending;
       pending = null;
       try { await persist(); }
@@ -258,8 +260,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     },
     commitOwner(binding, request) { return resolveOwner(binding, request, false); },
     recoverOwner(binding) {
-      if (!pending) return Promise.resolve(null);
-      if (pending.ledger !== binding.ledger) throw Error('The pending lifetime owner is unavailable');
+      if (pending?.ledger !== binding.ledger) return Promise.resolve(null);
       return resolveOwner(binding, pending.request, true);
     },
     async endLife(cause) {

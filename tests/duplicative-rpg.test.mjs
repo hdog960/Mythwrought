@@ -260,6 +260,25 @@ test('reset retains discovery but no physical edits, active save restores moveme
   assert.equal(restored.view().get(0,2,0),BLOCK.STONE);
 });
 
+test('recorded quest progress restores for the historical actor and keeps the new lifetime independent', () => {
+  const questId = 'discovery:quest:frontier-survey-first-ascent';
+  const ledger = 'gi2:adventure:windcut-first-ascent';
+  const session = new DuplicativeSession(identity, fixed());
+  const progress = {status: 'completed', stage: 1, completionClaim: questId + ':complete'};
+  const provenance = {ledger, revision: 1, actor: 'player:veilreach', source: 'adventure:quest:complete',
+    sourceRevision: '1', attempt: progress.completionClaim, claim: progress.completionClaim};
+  const outcome = {domain: 'quest', operation: 'quest-progress', provenance, outcome: {questId, progress}};
+  assert.throws(() => session.action(4, {...outcome, provenance: undefined}), /Invalid canonical quest progress/);
+  session.action(5, outcome, {committed: true});
+  assert.deepEqual(session.actorState(1).quests.get(questId), progress);
+  session.die(10, 'health');
+  session.advanceTo(5);
+  const restored = DuplicativeSession.restore(session.checkpoint(), fixed());
+  assert.deepEqual(restored.actorState(1).quests.get(questId), progress);
+  assert.equal(restored.actorState(2).quests, undefined);
+  assert.equal(restored.canonicalRevision(ledger), 0);
+});
+
 test('binary pose codec preserves float bits and verifies checksums, grammar and terminal death', () => {
   const writer = new LifetimeWriter(99);
   writer.append({kind:'move', at:1,pose:p(-0,-3.7499999999999996,1/3,-Math.PI)});
