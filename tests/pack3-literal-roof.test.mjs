@@ -60,6 +60,8 @@ function expandedRoof(entries, inputCount, masks) {
 
 test('256 original roof orientations and contact masks keep exact ordered triangles and literal UVs', () => {
   const lower = createHash('sha256');
+  const fields = ['raw', 'vertices', 'bytes'];
+  const removal = fields.map(() => Infinity), exposure = fields.map(() => 0);
   for (const asset of ['pack3:023', 'pack3:024', 'pack3:025', 'pack3:026']) {
     for (const yaw of [0, 1, 2, 3]) {
       for (let mask = 0; mask < 16; mask++) {
@@ -67,6 +69,14 @@ test('256 original roof orientations and contact masks keep exact ordered triang
         const literal = compactPack3LiteralSurface(source), current = compactPack3Surface(source);
         verifySourceVertices(source, literal);
         lower.update(asBytes(current.vertices)).update(asBytes(current.indices));
+        for (const useLiteral of [false, true]) {
+          const measured = pack3CompactAssetBudget(asset, yaw, true, mask, useLiteral);
+          for (const [index, field] of fields.entries()) removal[index] = Math.min(removal[index], measured[field]);
+          for (const side of [1, 2, 4, 8].filter(side => mask & side)) {
+            const exposed = pack3CompactAssetBudget(asset, yaw, true, mask & ~side, useLiteral);
+            for (const [index, field] of fields.entries()) exposure[index] = Math.max(exposure[index], exposed[field] - measured[field]);
+          }
+        }
         // Bound any roof-only section by the worst allowed per-input ratios.
         const cost = budget(literal.vertices, literal.indices);
         assert.ok(cost.vertices * PACK3_RUNTIME_INDEX_INPUT_LIMIT <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * cost.indices);
@@ -75,6 +85,8 @@ test('256 original roof orientations and contact masks keep exact ordered triang
     }
   }
   assert.equal(lower.digest('hex'), lowerRoofDigest);
+  // Removing one tile can expose one original side in each of four neighbors.
+  assert.ok(removal.every((removed, index) => removed > exposure[index] * 4));
 });
 
 test('nine exact fixture sections fit the original literal roof vertex, byte and input limits', async () => {
@@ -143,6 +155,40 @@ test('ordinary noncompact upper Pack 3 roofs keep original artwork vertices', ()
   const expected = meshPack3PhysicalAsset(roof.asset, 0).vertices.slice();
   for (let i = 1; i < expected.length; i += 9) expected[i] += 52;
   assert.deepEqual(stage.chunkMesh(0, 0, 3), expected);
+});
+
+test('exact Sunward battlements use literal packing only when the ordinary section would refuse', () => {
+  const asset = 'pack3:070';
+  for (let yaw = 0; yaw < 4; yaw++) {
+    const source = meshPack3PhysicalAsset(asset, yaw).vertices;
+    verifySourceVertices(source, compactPack3LiteralSurface(source));
+  }
+  for (const y of [10, 54]) {
+    const section = runtimeSectionForY(y);
+    const entries = Array.from({ length: 56 }, (_, i) => ({
+      at: [i % 8, y, Math.floor(i / 8)], asset, orientation: i % 4,
+    }));
+    const localWorld = { seed: world.seed, edits: new Map(), get: () => 0 };
+    const stage = createPack3RuntimeStage(localWorld, { allowIndexed: true });
+    const ordinary = entries.slice(0, 38), full = entries.slice(0, 55);
+    assert.equal(stage.placeMany(ordinary), ordinary.length);
+    assert.equal(stage.compactChunkMesh(0, 0, section), null);
+    assert.equal(stage.placeMany(full.slice(ordinary.length)), full.length - ordinary.length);
+    const mesh = stage.compactChunkMesh(0, 0, section);
+    assert.deepEqual(budget(mesh.vertices, mesh.indices), { vertices: 9043, indices: 23592, bytes: 372732 });
+    verifySourceVertices(stage.chunkMesh(0, 0, section), mesh);
+    const saved = stage.serialize();
+    assert.throws(() => stage.placeMany(entries.slice(full.length)), /GPU budget/);
+    assert.equal(stage.serialize(), saved);
+    assert.equal(stage.remove(full[0].at), true);
+    const edited = stage.compactChunkMesh(0, 0, section);
+    verifySourceVertices(stage.chunkMesh(0, 0, section), edited);
+    assert.equal(stage.placeMany(full.slice(0, 1)), 1);
+    assert.deepEqual(stage.compactChunkMesh(0, 0, section), mesh);
+    const cold = createPack3RuntimeStage(localWorld, { allowIndexed: true });
+    assert.equal(cold.restore(saved), full.length);
+    assert.deepEqual(cold.compactChunkMesh(0, 0, section), mesh);
+  }
 });
 
 test('72 exact Slate cells use the literal renderer in the bounded material regression', async () => {

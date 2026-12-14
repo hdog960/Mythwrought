@@ -144,8 +144,11 @@ export function pack3AssetBudget(asset,yaw,authoredRoof=false){
   return indexedAssetCost.get(mesh);
 }
 
-function compactRoofMesh(asset,yaw,authoredRoof,contacts=0,literal=false){
-  if(resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')return null;
+const sunwardBattlement='pack3:070';
+function compactRoofMesh(asset,yaw,authoredRoof,contacts=0,literal=false,battlements=false){
+  const packBattlement=battlements&&asset===sunwardBattlement;
+  if(!packBattlement&&resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')return null;
+  if(packBattlement){contacts=0;literal=true;}
   const mesh=meshPack3PhysicalAsset(asset,yaw,authoredRoof);
   if(!compactAssetMeshes.has(mesh))compactAssetMeshes.set(mesh,new Map());
   const variants=compactAssetMeshes.get(mesh);
@@ -157,13 +160,13 @@ function compactRoofMesh(asset,yaw,authoredRoof,contacts=0,literal=false){
   return variants.get(key);
 }
 
-export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false,contacts=0,literal=false){
-  const compact=compactRoofMesh(asset,yaw,authoredRoof,contacts,literal);
+export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false,contacts=0,literal=false,battlements=false){
+  const compact=compactRoofMesh(asset,yaw,authoredRoof,contacts,literal,battlements);
   return compact?{raw:compact.indices.length,vertices:compact.vertices.length/9,
     bytes:compact.vertices.byteLength+compact.indices.byteLength}:pack3AssetBudget(asset,yaw,authoredRoof);
 }
 
-function measureChunk(entries,allowIndexed,compact=false,contacts,literal=false){
+function measureChunk(entries,allowIndexed,{compact=false,contacts,literal=false,battlements=false}={}){
   const totals={raw:0,vertices:0,bytes:0};
   for(const entry of entries){
     if(!allowIndexed){
@@ -171,7 +174,7 @@ function measureChunk(entries,allowIndexed,compact=false,contacts,literal=false)
       continue;
     }
     const cost=(compact?pack3CompactAssetBudget:pack3AssetBudget)(entry.asset,entry.yaw,entry.authoredRoof,contacts?.get(entry),
-      literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y);
+      literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y,battlements);
     totals.raw+=cost.raw;
     totals.vertices+=cost.vertices;
     totals.bytes+=cost.bytes;
@@ -189,13 +192,24 @@ export const pack3HasFullRoofUnderlay=({asset,yaw,authoredRoof})=>{
 
 function compactSection(entries,raw){
   if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
-    const totals=measureChunk(entries,true,true);
+    const totals=measureChunk(entries,true,{compact:true});
     if(fitsCompact(totals))return {totals};
   }
   const contacts=touchingRoofUnderlays(entries,pack3HasFullRoofUnderlay);
+  if(contacts.size){
+    const totals=measureChunk(entries,true,{compact:true,contacts});
+    if(fitsCompact(totals))return {totals,contacts};
+  }
+  if(!entries.some(({asset})=>asset===sunwardBattlement))return null;
+  // The exact original battlement uses the existing literal material ABI.
+  // It changes only stored vertex records, with no face changes or neighbor inputs.
+  if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
+    const totals=measureChunk(entries,true,{compact:true,battlements:true});
+    if(fitsCompact(totals))return {totals,battlements:true};
+  }
   if(!contacts.size)return null;
-  const totals=measureChunk(entries,true,true,contacts);
-  return fitsCompact(totals)?{totals,contacts}:null;
+  const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
+  return fitsCompact(totals)?{totals,contacts,battlements:true}:null;
 }
 
 function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
@@ -412,14 +426,14 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     const compact=compactSection(entries,totals.raw);
     if(!compact)return null;
     const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
-      ?measureChunk(entries,true,true,compact.contacts,true):null;
+      ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;
     const literal=literalTotals&&fitsCompact(literalTotals);
     const packed=literal?literalTotals:compact.totals;
     const vertices=new Float32Array(packed.vertices*9), indices=new Uint16Array(packed.raw);
     let vertexOffset=0,indexOffset=0;
     for(const entry of entries){
       const part=compactRoofMesh(entry.asset,entry.yaw,entry.authoredRoof,compact.contacts?.get(entry),
-        literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)??
+        literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y,compact.battlements)??
         indexTerrainTriangles([meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertices]);
       vertices.set(part.vertices,vertexOffset*9);
       for(let field=vertexOffset*9,end=field+part.vertices.length;field<end;field+=9){
