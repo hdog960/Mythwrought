@@ -54,15 +54,14 @@ const rgb=hex=>{
 };
 // A material exists at a subvoxel point exactly when one of the approved
 // occupied physical parts contains the point. Newer trim parts shade above base.
-function sample(parts,p){
+function sample(parts,x,y,z){
   let tone=null;
   for(const part of parts){
     const b=part.box;
-    if(p.every((x,i)=>x>=b[i]&&x<b[i+3]))tone=part.color;
+    if(x>=b[0]&&x<b[3]&&y>=b[1]&&y<b[4]&&z>=b[2]&&z<b[5])tone=part.color;
   }
   return tone;
 }
-const axisPoint=(axis,p,u,v)=>axis===0?[p,u,v]:axis===1?[u,p,v]:[u,v,p];
 function corners(axis,p,u0,u1,v0,v1,dir){
   if(axis===0)return dir<0?[[p,u0,v0],[p,u0,v1],[p,u1,v1],[p,u1,v0]]:
     [[p,u0,v1],[p,u0,v0],[p,u1,v0],[p,u1,v1]];
@@ -82,6 +81,12 @@ export function meshPack3PhysicalAsset(symbol,orientation='north',authoredRoof=f
   if(meshCache.has(cacheKey))return meshCache.get(cacheKey);
   const parts=asset.parts;
   const bounds=[0,1,2].map(i=>[...new Set(parts.flatMap(q=>[q.box[i],q.box[i+3]]))].sort((a,b)=>a-b));
+  const mids=bounds.map(axis=>axis.slice(1).map((high,i)=>(axis[i]+high)/2));
+  const size=mids.map(axis=>axis.length),strides=[1,size[0],size[0]*size[1]];
+  // Every material boundary is already a partition edge. Classify each open
+  // cell once so both of its adjacent surface checks agree on occupancy.
+  const materials=[];
+  for(const z of mids[2])for(const y of mids[1])for(const x of mids[0])materials.push(sample(parts,x,y,z));
   const data=[];let exposedQuads=0;
   const emit=(axis,p,u0,u1,v0,v1,dir,hex)=>{
     const vertices=corners(axis,p,u0,u1,v0,v1,dir),shade=LIGHTS[axis][dir>0?1:0];
@@ -90,18 +95,18 @@ export function meshPack3PhysicalAsset(symbol,orientation='north',authoredRoof=f
     for(const i of [0,1,2,0,2,3])data.push(...vertices[i],...col,...uv[i],3);
     exposedQuads++;
   };
-  const EPS=1e-7;
   for(let axis=0;axis<3;axis++){
     const others=[0,1,2].filter(i=>i!==axis);
     const planes=bounds[axis],us=bounds[others[0]],vs=bounds[others[1]];
-    for(const p of planes)for(const dir of [-1,1]){
+    for(const [plane,p] of planes.entries())for(const dir of [-1,1]){
+      const interior=dir<0?plane:plane-1,exterior=dir<0?plane-1:plane;
+      if(interior<0||interior>=size[axis])continue;
+      const hasExterior=exterior>=0&&exterior<size[axis];
       const grid=Array.from({length:vs.length-1},(_,v)=>
         Array.from({length:us.length-1},(_,u)=>{
-          const midU=(us[u]+us[u+1])/2,midV=(vs[v]+vs[v+1])/2;
-          const a=axisPoint(axis,p-dir*EPS,midU,midV);
-          const b=axisPoint(axis,p+dir*EPS,midU,midV);
-          const inside=sample(parts,a);
-          return inside&&!sample(parts,b)?inside:null;
+          const offset=u*strides[others[0]]+v*strides[others[1]];
+          const inside=materials[interior*strides[axis]+offset];
+          return inside&&(!hasExterior||!materials[exterior*strides[axis]+offset])?inside:null;
         }));
       const used=grid.map(row=>row.map(()=>false));
       for(let v=0;v<grid.length;v++)for(let u=0;u<grid[v].length;u++){

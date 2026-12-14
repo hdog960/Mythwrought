@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {BLOCK,VoxelWorld,collides} from '../src/voxel.mjs';
 import {ENVIRONMENT_GROUND} from '../src/environment-ground.mjs';
 import {VEILREACH_GRASS_ID} from '../src/veilreach/flora.mjs';
@@ -29,6 +30,15 @@ test('all 56 approved physical orientations produce exposed, nondegenerate nine-
     }
   }
   assert.equal(total,56);
+});
+
+test('the authored mesh classifier preserves every original Pack 3 vertex byte',()=>{
+  const digest=createHash('sha256');
+  for(const asset of PACK3_BUILDER_SYMBOLS)for(const yaw of [0,1,2,3]){
+    const {vertices}=meshPack3PhysicalAsset(asset,yaw,true);
+    digest.update(Buffer.from(vertices.buffer,vertices.byteOffset,vertices.byteLength));
+  }
+  assert.equal(digest.digest('hex'),'b6777129300f3c6529ab40005174907184de726048c24fa2d6a2ea70e39e549f');
 });
 
 test('builder facade places rotated physical block, picks its surface and keeps an empty legacy save unchanged',()=>{
