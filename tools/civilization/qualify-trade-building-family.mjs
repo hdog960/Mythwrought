@@ -4,7 +4,9 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
+import { biome130Block } from '../../src/biome130-registry.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { placeVillageTrade, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
@@ -42,6 +44,7 @@ function manual14OriginScreen(blueprint) {
         return [{ at, asset: material, numericId: shape.numericId, sourcePack: shape.sourcePack,
           orientation: shape.orientation, variant: shape.variant, shape }];
       });
+      assert.ok(placements.length <= MANUAL14_MAX_CELLS, 'Pack 1/4 overlay placement limit');
       localHeights = [...new Set(placements.map(row => row.at[1]))];
     }
     const key = [x, z, ...localHeights.map(height => runtimeSectionForY(y + height))].join(',');
@@ -172,6 +175,21 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       originalSnapshot.push(layers.pack3.runtime.serialize());
     }
     assert.deepEqual(snapshot, originalSnapshot);
+    const regionalMaterials = {};
+    for (const { x, y, z, material, orientation = 0 } of blueprint.voxels) {
+      if (!material.startsWith('biome130:')) continue;
+      const at = orient([x, y, z]);
+      const { blockId } = biome130Block(material);
+      assert.equal(cold.get(...at), blockId);
+      assert.equal(cold.rotationAt(...at), (turns + orientation) % 4);
+      regionalMaterials[material] = (regionalMaterials[material] ?? 0) + 1;
+    }
+    if (Object.keys(regionalMaterials).length) row.regionalMaterials = regionalMaterials;
+    for (const choice of fixtureChoices) {
+      const fixture = cold.pack5Layer.cell(orient(choice.at));
+      assert.deepEqual([fixture?.symbolicId, fixture?.variant, fixture?.rotation],
+        [choice.asset, choice.variant, (choice.orientation + turns) % 4]);
+    }
     row.nativeSnapshot = sha(JSON.stringify(snapshot));
 
     check = 'original-physical-circulation';

@@ -1,4 +1,5 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { readOriginalButcherFixtures, readOriginalMarketFixtures } from './original-trade-shop-fixtures.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
@@ -57,6 +58,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
   const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) : null;
   const fixtures = new Map(choices?.map(choice => [choice.at.join(','), choice]));
+  const fixtureChoices = [...(choices ?? [])];
   for (const voxel of blueprint.voxels) {
     const { x, y, z, material, orientation = 0, physicalVariant } = voxel;
     const local = [x, y, z], key = local.join(','), at = orient(local), native = overrides.get(key);
@@ -65,11 +67,21 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
       requirePlacement(world.set(...at, native), 'Native service voxel was refused');
       continue;
     }
-    const fixture = fixtures.get(key), variant = fixture?.variant ?? physicalVariant;
+    const fixture = fixtures.get(key);
+    const yaw = material === 'pack2:013' ? 0 : (plan.turns + (fixture?.orientation ?? orientation)) % 4;
+    if (material.startsWith('biome130:')) {
+      const block = biome130Block(material);
+      requirePlacement(world.set(...at, block.blockId, yaw), 'Original regional voxel was refused');
+      continue;
+    }
+    const authoredStoneAltar = blueprint.category === 'temple' && material === 'pack5:093' &&
+      voxel.kind === 'fixture' && voxel.role === 'ceremonial-stone-altar';
+    const variant = fixture?.variant ?? physicalVariant ?? (authoredStoneAltar ? 'runesworn-stone-altar' : undefined);
     if (!variant && material.startsWith('pack5:'))
       requirePlacement(false, 'Missing original ' + material + ' variant and clear approach at ' + key + ' for ' + (voxel.role ?? voxel.kind));
-    const yaw = material === 'pack2:013' ? 0 : (plan.turns + (fixture?.orientation ?? orientation)) % 4;
     const shape = resolveManualFivePackAsset(material, { orientation: yaw, variant });
+    if (authoredStoneAltar && physicalVariant === undefined)
+      fixtureChoices.push({ at: local, asset: material, variant, orientation, authoredUse: voxel.role });
     if (shape.sourcePack === 2) requirePlacement(world.placePack2(...at, shape.numericId, { rotation: shape.orientation }), 'Service Pack 2 placement was refused');
     else if (shape.sourcePack === 3) roofs.push({ at, asset: material, orientation: shape.orientation });
     else if (shape.sourcePack === 1 || shape.sourcePack === 4) artisans.push({ at, asset: material, numericId: shape.numericId,
@@ -94,5 +106,5 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
   const doorCells = doors.flatMap(({ x, y, z }) => [[x, y, z], [x, y + 1, z]].map(at => orient(at)));
   for (const at of doorCells) requirePlacement(world.placePack2(...at, panel.numericId, state), 'Service door placement was refused');
   pack5.save();
-  return { doors, doorCells, fixtureChoices: choices ?? [] };
+  return { doors, doorCells, fixtureChoices };
 }

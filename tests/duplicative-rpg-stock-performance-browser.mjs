@@ -95,8 +95,14 @@ for (const count of selected) {
     const bootStarted = performance.now();
     assert.ok((await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
     assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), witness.release);
-    await page.waitForFunction(seed => window.__mythwroughtTest?.duplicativeStatus()?.original.seed === seed,
-      witness.seed, { timeout: 240000, polling: 100 });
+    const boot = await page.waitForFunction(seed => {
+      if (window.__mythwroughtTest?.duplicativeStatus()?.original.seed === seed) return { ready: true };
+      const notice = document.querySelector('#notice');
+      if (!notice?.hidden && notice?.textContent.startsWith('World creation refused:'))
+        return { ready: false, notice: notice.textContent };
+      return null;
+    }, witness.seed, { timeout: 240000, polling: 100 }).then(handle => handle.jsonValue());
+    assert.equal(boot.ready, true, boot.notice);
     result.offlineBootMilliseconds = performance.now() - bootStarted;
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
     const ready = await page.waitForFunction(() => {
@@ -129,6 +135,7 @@ for (const count of selected) {
     result.failure = error.message;
     if (page) result.diagnostic = await page.evaluate(() => ({
       status: document.querySelector('#status')?.textContent,
+      notice: document.querySelector('#notice')?.textContent,
       temporal: window.__mythwroughtTest?.duplicativeStatus(), lastFrame: window.__stockReplayBenchmark?.at(-1),
     })).catch(() => null);
   } finally {
