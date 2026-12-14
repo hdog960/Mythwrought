@@ -4,7 +4,7 @@ const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] 
 const facings = Object.keys(directions);
 const legacyInstitutionSchema = 'mythwrought.building-pool.roadmap-4.v1';
 const originalInstitutionSchema = 'mythwrought.building-pool.roadmap-4b.v1';
-const legacyInstitutionTypes = new Set(['civic-hall', 'embassy']);
+const legacyInstitutionTypes = new Set(['civic-hall', 'embassy', 'castle-palace']);
 const legacyBaseMaterials = { 'base:stone': 'live:stone', 'base:wood': 'live:wood', 'base:deepstone': 'live:deepstone' };
 
 export const isOriginalInstitutionBlueprint = blueprint => blueprint.schema === originalInstitutionSchema ||

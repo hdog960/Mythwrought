@@ -28,12 +28,15 @@ import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
 const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
-const ids = selection.filter(value => value !== directoryOption);
+const orientationOption = selection.find(value => value.startsWith('--turn='));
+const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
+const ids = selection.filter(value => value !== directoryOption && value !== orientationOption);
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
-  (!directoryOption || geometryDirectory && selection.length === ids.length + 1),
-'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original medium or large City building designs.');
+  (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
+  selection.length === ids.length + Number(Boolean(directoryOption)) + Number(Boolean(orientationOption)),
+'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original medium or large City designs, with optional --turn=0..3.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
 const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
@@ -138,7 +141,14 @@ for (const canonicalId of ids) {
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
-  if (refusedTurns.length) contract = createPlacementContract({ ...contract, orientations });
+  if (requestedTurn !== undefined && !orientations.includes(requestedTurn)) {
+    const result = { canonicalId, sourceVersion, ...producer, role, state: 'requested-orientation-refusal', requestedTurn, refusedTurns, attempts: 0 };
+    results.push(result);
+    console.log(JSON.stringify(result));
+    continue;
+  }
+  if (refusedTurns.length || requestedTurn !== undefined)
+    contract = createPlacementContract({ ...contract, orientations: requestedTurn === undefined ? orientations : [requestedTurn] });
   if (!terrain) {
     const scan = scanVillageBearingTerrain(world, site, bearing, () => true);
     let step = scan.next();
@@ -235,5 +245,6 @@ for (const canonicalId of ids) {
 }
 assert.equal(snapshot(), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
-  archiveReads, transferReads, rejectedBeforeRead, results, saveUnchanged: true, productionQualified: false,
+  ...(requestedTurn !== undefined && { requestedTurn }), archiveReads, transferReads, rejectedBeforeRead, results,
+  saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });

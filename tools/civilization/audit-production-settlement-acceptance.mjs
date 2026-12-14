@@ -210,13 +210,19 @@ async function verifyDesertTown(row, installed, entry) {
     assert.equal(walk.release, installed.release);
     assert.deepEqual(walk.spawn, spawn);
     assert.deepEqual(walk.live.citizens.toSorted(), live.citizens.toSorted());
-    assert.deepEqual(walk.mapDiscovery, installed.mapDiscovery);
     assert.deepEqual([walk.placementSha256, walk.pavingSha256], [row.placementSha256, row.pavingSha256]);
     assert.deepEqual(walk.groundStops, installed.groundStops);
     assert.ok(reached.onGround && !reached.creative && reached.seed === seed);
     const original = walk.groundStops.at(-1).reached;
     assert.ok(Math.hypot(...['x', 'feet', 'z'].map(axis => reached[axis] - original[axis])) < .125);
-    assert.equal(services.redwash.action.revision, priorPurchaseRevision);
+    if (priorPurchaseRevision !== undefined) {
+      assert.deepEqual(walk.mapDiscovery, installed.mapDiscovery);
+      assert.equal(services.redwash.action.revision, priorPurchaseRevision);
+    } else {
+      assert.equal(walk.stage, 'stock exploration and exact production placement verified');
+      assert.equal(walk.mapDiscovery, undefined);
+      assert.equal(services.redwash.action.request.sourceRevision, '0');
+    }
   }
 
   const stall = originalStallMerchantId(cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, cinnabarProduceStall.name);

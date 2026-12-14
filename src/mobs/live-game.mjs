@@ -98,7 +98,7 @@ export function createLiveMobSession({
   // null is the original world's not-yet-persisted roster. Do not
   // overwrite an independently created sidecar after this session loaded.
   const projection=canonicalRoster!==undefined;
-  if(!Array.isArray(protectedCitizens)||protectedCitizens.length>DEFAULT_MOB_ROSTER_SIZE||
+  if(!Array.isArray(protectedCitizens)||
       protectedCitizens.some(citizen=>typeof citizen?.id!=='string'||typeof citizen.createWorkday!=='function'||
         typeof citizen.isCurrent!=='function'))throw TypeError('Invalid projected citizens');
   const citizens=new Map(protectedCitizens.map(owner=>[owner.id,{owner,workday:owner.createWorkday(),actorId:null}]));
@@ -234,6 +234,25 @@ export function createLiveMobSession({
   // without a physical actor. Only points that cannot become resident around the player qualify, so terrain
   // that is still loading is never skipped.
   const surfaceWindow=sectionChunkRadius(0,0);
+  const indexedCitizens=citizens.size>DEFAULT_MOB_ROSTER_SIZE;
+  const pendingCitizens=new Map(), residentCitizens=new Set(), continuousCitizens=[];
+  const chunkKey=(x,z)=>x+','+z;
+  const chunkOffsets=[];
+  if(indexedCitizens){
+    for(let z=-surfaceWindow;z<=surfaceWindow;z++)for(let x=-surfaceWindow;x<=surfaceWindow;x++)chunkOffsets.push([x,z]);
+    chunkOffsets.sort(([ax,az],[bx,bz])=>ax*ax+az*az-bx*bx-bz*bz);
+    for(const citizen of citizens.values()){
+      if(citizen.owner.continueUnloaded||citizen.owner.firstWorkdayAtWorkplace||!validPoint(citizen.workday.start))
+        continuousCitizens.push(citizen);
+      else queueCitizen(citizen);
+    }
+  }
+  function queueCitizen(citizen){
+    const [x,,z]=citizen.workday.start,name=chunkKey(Math.floor(x/16),Math.floor(z/16));
+    const pending=pendingCitizens.get(name)??new Set();
+    pending.add(citizen);
+    pendingCitizens.set(name,pending);
+  }
   function beyondStreaming(point){
     const observer=playerAt();
     if(!Array.isArray(observer)||!observer.every(Number.isFinite))return false;
@@ -266,6 +285,10 @@ export function createLiveMobSession({
   function prepareCitizen(citizen){
     const {owner}=citizen;
     let workday=citizen.workday;
+    if(citizen.actorId&&!engine.get(citizen.actorId)){
+      citizenActors.delete(citizen.actorId);
+      citizen.actorId=null;
+    }
     if(citizen.distant){
       // Return to physical simulation only on a clear, grounded, resident route point whose next route point
       // is resident too. Otherwise a citizen walking out at the window edge would re-enter and leave every tick.
@@ -339,6 +362,57 @@ export function createLiveMobSession({
       enterUnloaded(citizen,position,'route-edge');
     }
     else if(actor.state==='dormant')engine.transition(actor.id,'idle');
+  }
+  function releaseUnloadedCitizen(citizen){
+    const actor=engine.get(citizen.actorId);
+    // Keep the physical slot if the existing owner cannot verify its durable workday save.
+    if(!actor?.grounded||queryResident(actor.position)||!beyondStreaming(actor.position)||
+       citizen.owner.saveWorkday?.(citizen.workday.snapshot(actor.position))!==true||
+       !engine.transition(actor.id,'removed'))return false;
+    citizenActors.delete(actor.id);
+    citizen.actorId=null;
+    citizen.alert=null;
+    citizen.workday=citizen.owner.createWorkday();
+    return true;
+  }
+  function updateCitizenProjections(dt){
+    if(!indexedCitizens){
+      for(const citizen of citizens.values())advanceUnloaded(citizen,dt);
+      for(const citizen of citizens.values())prepareCitizen(citizen);
+      return;
+    }
+    for(const citizen of continuousCitizens)advanceUnloaded(citizen,dt);
+    for(const citizen of continuousCitizens){
+      if(citizen.owner.continueUnloaded||!releaseUnloadedCitizen(citizen))prepareCitizen(citizen);
+    }
+    for(const citizen of residentCitizens){
+      if(!releaseUnloadedCitizen(citizen))prepareCitizen(citizen);
+      if(!citizen.actorId){
+        residentCitizens.delete(citizen);
+        queueCitizen(citizen);
+      }
+    }
+    const observer=playerAt();
+    if(!validPoint(observer))return;
+    const x=Math.floor(observer[0]/16),z=Math.floor(observer[2]/16);
+    for(const [dx,dz] of chunkOffsets){
+      const name=chunkKey(x+dx,z+dz),pending=pendingCitizens.get(name);
+      if(!pending)continue;
+      for(const citizen of pending){
+        prepareCitizen(citizen);
+        if(citizen.actorId){
+          pending.delete(citizen);
+          residentCitizens.add(citizen);
+        }else{
+          const [homeX,,homeZ]=citizen.workday.start;
+          if(chunkKey(Math.floor(homeX/16),Math.floor(homeZ/16))!==name){
+            pending.delete(citizen);
+            queueCitizen(citizen);
+          }
+        }
+      }
+      if(!pending.size)pendingCitizens.delete(name);
+    }
   }
   function citizenCommand(mob,dt){
     const citizen=citizenActors.get(mob.id);
@@ -533,8 +607,7 @@ export function createLiveMobSession({
     if(disposed||!Number.isFinite(seconds)||seconds<=0)return;
     const dt=Math.min(seconds,.1);
     residentHostiles=[];
-    for(const citizen of citizens.values())advanceUnloaded(citizen,dt);
-    for(const citizen of citizens.values())prepareCitizen(citizen);
+    updateCitizenProjections(dt);
     if(!canAct()){
       weapon?.cancel();
       if(citizenActors.size){

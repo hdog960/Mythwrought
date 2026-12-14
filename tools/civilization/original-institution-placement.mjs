@@ -26,7 +26,8 @@ export function verifyOriginalInstitution(world, blueprint, { entries, materials
       assert.equal(world.getPack2State(...fixture.at)?.rotation, fixture.rotation);
     }
   }
-  if (blueprint.type === 'civic-hall' && blueprint.schema === 'mythwrought.building-pool.roadmap-4.v1')
+  if (blueprint.schema === 'mythwrought.building-pool.roadmap-4.v1' &&
+      (blueprint.type === 'civic-hall' || blueprint.type === 'castle-palace'))
     return { rooms: verifyCivicGallery(world, blueprint, playerAt, entries[0].at), fixtures };
 
   const originalRoutes = new Set(blueprint.navigation.map(({ at }) => at.join(',')));

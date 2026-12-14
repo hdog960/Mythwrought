@@ -35,7 +35,7 @@ export async function openOrdinaryCityWallGates(ports, location, catalog, storag
 }
 
 /** Attach an actual generated settlement to the existing actor and trade owners. */
-export async function openOrdinarySettlement(ports, scope) {
+export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPopulation } = {}) {
   const world = ports.getWorld();
   const isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
@@ -53,10 +53,23 @@ export async function openOrdinarySettlement(ports, scope) {
   if (classification === 'city' && biome === 'desert') {
     const landmark = { ...saffronvaultTemple.landmark, id: settlementLandmarkId(scope.site, saffronvaultTemple.landmark.id) };
     const temple = openPlacedSettlementTemple(activePorts, receipts, { ...saffronvaultTemple, landmark });
-    const [residents, school] = await Promise.all([openOrdinaryVillageResidents(activePorts, receipts, biome),
-      import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts))]);
-    return isCurrent() ? Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? [])], temple,
-      schoolLesson: school?.lesson, observe: () => temple?.read() ?? school?.lesson.observe() ?? null, isCurrent }) : null;
+    const hasLibrary = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'library');
+    const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
+      reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
+    const [residents, school, produce, library] = await Promise.all([
+      sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
+      import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
+      openCinnabarProduceMarket(activePorts, receipts),
+      hasLibrary ? import('./original-library-service.mjs').then(({ openPlacedDesertLibrary }) =>
+        openPlacedDesertLibrary(activePorts, receipts, plots, catalog)) : null,
+    ]);
+    if (!isCurrent()) return null;
+    const trade = routeStockSettlementVenues(produce ? [produce.commerce] : []);
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...[produce?.citizen, library?.citizen].filter(Boolean)],
+      temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson,
+      observe: () => temple?.read() ?? school?.lesson.observe() ?? library?.lesson.observe() ?? null, isCurrent,
+      get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
+      openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (classification !== 'village' && !desertTown) return null;

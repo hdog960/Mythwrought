@@ -1264,16 +1264,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           enabled=Boolean(index);
           if(index?.sites.length&&!ownerWorld.pack5Layer&&current())
             await ensurePack5Loaded().catch(()=>false);
+          let reviewedPopulation;
+          function loadReviewedPopulation(){
+            return reviewedPopulation??=import('./civilization/desert-city-resident.mjs').then(({openCombinedDesertCityPopulation})=>
+              openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
+                ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current}))
+              .catch(()=>null);
+          }
+          if(generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR&&ownerWorld.seed===-88&&
+             index?.sites.some(location=>location.scope.site==='civ:surface-v1:-88:-3:-1'))
+            population=await loadReviewedPopulation();
           if(index?.sites.length&&ownerWorld.pack5Layer&&current()){
             const {openOrdinarySettlement,openOrdinaryCityWallGates}=await import('./civilization/ordinary-desert-village.mjs');
             const opened=(await Promise.all(index.sites.map(async location=>{
-              let wallGates;
+              let wallGates,catalog;
               if(settlementClassForSite(location.scope.site)==='city'){
-                const {catalog}=await readOrdinaryProduction();
+                ({catalog}=await readOrdinaryProduction());
                 wallGates=await openOrdinaryCityWallGates(ports,location,catalog,localStorage);
               }
               const verified=await verifyOrdinarySettlementLocation(rawDatabase,location,current);
-              const owner=verified?await openOrdinarySettlement(ports,location.scope):null;
+              const owner=verified?await openOrdinarySettlement(ports,location.scope,{catalog,reviewedPopulation:population}):null;
               return owner||wallGates?{location,owner,wallGates}:null;
             }))).filter(Boolean);
             ordinary=opened.filter(site=>site.owner);
@@ -1316,11 +1326,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 observe:()=>temperate?.observe()??market.observe()};
             }
           }
-          const {openCombinedDesertCityPopulation}=await import('./civilization/desert-city-resident.mjs');
-          population=await openCombinedDesertCityPopulation({indexedDB:rawDatabase,storage,locks:navigator.locks,
-            ...publicanObservation,observeCraft:()=>nativeDimension||g2CreativeEnabled?null:observePrivateCraft(),isCurrent:current})
-            .catch(()=>null);
-          return [...citizens,...(settlement?.citizens??[]),...(population?.citizens??[])];
+          population??=await loadReviewedPopulation();
+          const projected=new Set(citizens);
+          return [...citizens,...(settlement?.citizens??[]),...(population?.citizens.filter(citizen=>!projected.has(citizen))??[])];
         }
       });
       if(epoch!==mobWriterEpoch){await writer?.close();return;}
@@ -3710,17 +3718,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
     updateCinnabarQuest?.(visit);
-    const school=stockSettlement?.schoolLesson??ordinaryStock.find(owner=>owner.schoolLesson?.observe())?.schoolLesson??
-      ordinaryStock.find(owner=>owner.schoolLesson===studySource)?.schoolLesson??null;
+    let school=stockSettlement?.schoolLesson??null;
+    if(!school){
+      for(const owner of ordinaryStock){
+        if(owner.schoolLesson?.observe()){school=owner.schoolLesson;break;}
+        if(owner.libraryLesson?.observe()){school=owner.libraryLesson;break;}
+      }
+      if(!school&&studySource&&ordinaryStock.some(owner=>owner.schoolLesson===studySource||owner.libraryLesson===studySource))
+        school=studySource;
+    }
     if(school!==studySource){
       closeSchoolStudy?.();
       studySource=school;
       closeSchoolStudy=school?mountStockInstitutionQuest(school.connect,school.observe,
-        ()=>stockSettlement?.schoolLesson===school||ordinaryStock.some(owner=>owner.schoolLesson===school),{
+        ()=>stockSettlement?.schoolLesson===school||ordinaryStock.some(owner=>owner.schoolLesson===school||owner.libraryLesson===school),{
           setUpdate(update){updateSchoolStudy=update;},
-          trackingHint:'Visit the astronomy library in the south wing, then return to the classroom.',
-          recordedMessage:'Astronomy study recorded in the Adventure Journal',
-          title:'Saffrongate study',
+          trackingHint:school.trackingHint??'Visit the astronomy library in the south wing, then return to the classroom.',
+          recordedMessage:school.recordedMessage??'Astronomy study recorded in the Adventure Journal',
+          title:school.title??'Saffrongate study',
           trackDestination:false,
         }):null;
     }

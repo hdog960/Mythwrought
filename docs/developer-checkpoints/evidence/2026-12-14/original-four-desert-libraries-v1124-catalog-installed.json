@@ -1,0 +1,136 @@
+{
+  "release": "20261214-original-desert-library-catalog-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r4:library:desert:medium:01",
+        "sourceVersion": "04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r4:library:desert:medium:02",
+        "sourceVersion": "afe2c52baffdc985c685280966eca7dd1ba95edadc5d1c4146440f96408d0d7a",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r4:library:desert:medium:03",
+        "sourceVersion": "32b9044999cd082132dcfb29a1b27774094ac70f5b9fa69595dd4cbb5eee0365",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          1
+        ],
+        "rooms": 0
+      },
+      {
+        "canonicalId": "r4:library:desert:medium:04",
+        "sourceVersion": "b9335b98608840b38ba8324ca7152bca5aba92c59fc8e769e200c9742b3df520",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 126,
+    "originalVersions": 3030,
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 19,
+      "uniqueBuildingCapacity": 16,
+      "missingRoles": [
+        "industry",
+        "civic"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 32,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/afe2c52baffdc985c685280966eca7dd1ba95edadc5d1c4146440f96408d0d7a.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/32b9044999cd082132dcfb29a1b27774094ac70f5b9fa69595dd4cbb5eee0365.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/b9335b98608840b38ba8324ca7152bca5aba92c59fc8e769e200c9742b3df520.json.gz"
+    ]
+  },
+  "stage": "exact original City catalog and building payloads verified offline"
+}

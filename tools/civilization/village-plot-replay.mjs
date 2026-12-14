@@ -327,11 +327,11 @@ function inspectOasisShore(world, shore, arrival, waterCells) {
     occluder, unloadedAirborneTurnedWorldSwapAndRevertedEditRefused: true };
 }
 
-export async function inspectSavedVillageStage(record, inspect) {
+export async function inspectSavedVillageStage(record, inspect, { allowCompactPack1 = false } = {}) {
   const scope = villagePlacementStageScope(record);
   const { stage } = openVillagePlacementStage(record, scope);
   assert.ok(stage, 'Invalid settlement stage');
-  return inspectVillageImage(stage, inspect);
+  return inspectVillageImage(stage, inspect, { allowCompactPack1 });
 }
 
 export function inspectSavedVillage(extensionFixture, inspect) {
@@ -341,11 +341,11 @@ export function inspectSavedVillage(extensionFixture, inspect) {
   return inspectVillageImage(stage, inspect);
 }
 
-function inspectVillageImage(stage, inspect) {
+function inspectVillageImage(stage, inspect, constructionOptions = {}) {
   const { seed, staged } = stage;
   const storage = storageForVillageImage(seed, staged);
   const { world } = openM2World(storage, planM2WorldChoice(String(seed)));
-  mountConstruction(world, storage);
+  mountConstruction(world, storage, constructionOptions);
   const result = inspect(world, staged);
   function verify(value) {
     assert.deepEqual(readVillagePlacementSave(storage, seed, { includePack3: Object.hasOwn(staged, 'pack3') }), staged);

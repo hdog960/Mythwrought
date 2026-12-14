@@ -295,7 +295,8 @@ export async function openCombinedDesertCityPopulation({ indexedDB, storage, loc
       .catch(() => ({ ok: false, state: 'unavailable' }));
     return { receipt: crafted.receipt, payout };
   }
-  return current() ? { citizens, residents, publican, counter, marketWorker, guard,
+  return current() ? { site: scope.site, placementSha256: digest, pavedStageSha256: saffroncupCommute.pavedStageSha256,
+    citizens, residents, publican, counter, marketWorker, guard,
     get commerce() { return commerce; }, isTradeAvailable, openCommerce, production, craft,
     readBlockedRoute: () => readSaffroncupRouteBlocked(world), readRouteCheckCost: () => readSaffroncupRouteCheckCost(world),
     measureRouteCheck: repeats => measureSaffroncupRouteCheck(world, repeats) } : null;

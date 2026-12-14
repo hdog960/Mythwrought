@@ -1,0 +1,81 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v56",
+  "site": {
+    "id": "civ:surface-v1:1775983142:1:2",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      1179,
+      11,
+      1925
+    ],
+    "radius": 48,
+    "minY": 4,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      259,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 2,
+  "archiveReads": 0,
+  "transferReads": 2,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:castle-palace:desert:medium:01",
+      "sourceVersion": "cfccbd9fdcc89a7a6ab8b82ea08dd952a71c4c92eb869e80c2418e7e04a9db11",
+      "role": "civic",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4174,
+      "indexedRefusals": 2828,
+      "refusals": {
+        "pack3-section-budget": 899,
+        "plot-surface": 1076,
+        "surface-rise": 1063,
+        "foundation-depth": 904,
+        "road": 131,
+        "already-tested-pose": 101
+      },
+      "mountedRefusals": [],
+      "refusedTurns": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "canonicalId": "r4:castle-palace:desert:large:01",
+      "sourceVersion": "d64d5e994cbd43f02916d3404af095b8ce71fa3614cd391aefd28981aa94a5c1",
+      "role": "civic",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4228,
+      "indexedRefusals": 4116,
+      "refusals": {
+        "surface-rise": 1554,
+        "plot-surface": 1428,
+        "foundation-depth": 1152,
+        "pack3-section-budget": 94
+      },
+      "mountedRefusals": [],
+      "refusedTurns": [
+        1,
+        2,
+        3
+      ]
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 64143
+}
