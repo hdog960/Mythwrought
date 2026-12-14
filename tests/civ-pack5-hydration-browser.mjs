@@ -88,7 +88,7 @@ const persist = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const wait = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 120000, polling: 90 });
 const session = await context.newCDPSession(page);
 const releaseOrigin = new URL(origin).origin;
-const asset = url => url.origin === releaseOrigin && url.pathname === '/src/pack5-integration/terrain-buffer.mjs' &&
+const asset = url => url.origin === releaseOrigin && url.pathname === '/src/pack5-integration/live-adapter.mjs' &&
   url.searchParams.get('mw-release') === expectedRelease;
 let unblock, seen;
 const held = new Promise(resolve => { unblock = resolve; });
@@ -233,7 +233,7 @@ async function verifyJournalContinuation() {
 }
 
 async function verifyDeferredHydration() {
-  report.stage = 'defer only the original Pack 5 renderer module during stock startup';
+  report.stage = 'defer only the original Pack 5 live adapter during stock startup';
   await persist();
   await session.send('Network.enable');
   await session.send('Network.setBypassServiceWorker', { bypass: true });
@@ -244,7 +244,7 @@ async function verifyDeferredHydration() {
   });
   await page.reload({ waitUntil: 'domcontentloaded' });
   report.deferredRequest = await Promise.race([requested, new Promise((_, reject) => {
-    timer = setTimeout(() => reject(Error('Stock startup did not request the Pack 5 renderer')), 60000);
+    timer = setTimeout(() => reject(Error('Stock startup did not request the Pack 5 live adapter')), 60000);
   })]);
   clearTimeout(timer);
   await verifyWorld();
@@ -274,7 +274,7 @@ async function verifyDeferredHydration() {
   assert.equal(await page.evaluate(cell => window.__mythwroughtTest.pack3Block(...cell), quilt), null);
   await verifySaves('pending-after-stock-place');
 
-  report.stage = 'release the unmodified renderer request, then cold reopen through the installed worker';
+  report.stage = 'release the unmodified adapter request, then cold reopen through the installed worker';
   await persist();
   unblock();
   await verifyFurniture();
