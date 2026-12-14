@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-frostgate-catalog-rc1';
-const ASSET_RELEASE='20261214-frostgate-catalog-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-library-dungeon-rc1';
+const ASSET_RELEASE='20261214-library-dungeon-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -792,6 +792,10 @@ const SOURCE_ASSETS=[
   "./src/civilization/village-lodging.mjs",
   "./src/civilization/ordinary-desert-production.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/46024b484da28d1506bf8d2669780e7136f5f5bc41c37f8b5f361bcb06e2e44f.json.gz",
+  "./assets/civilization/ordinary-desert-production/services/50975f9e094bf9ae5c6618b5186b5e83d1217648ba6c8f291a473f94207b8f92.json.gz",
+  "./assets/civilization/ordinary-desert-production/services/998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa.json.gz",
+  "./assets/civilization/ordinary-desert-production/services/b8cb7bd727902c0eb9d0c9a87e3f6ba27ea01ef16ba45b43123e991727931f79.json.gz",
   "./assets/civilization/ordinary-desert-production/services/82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27.json.gz",
   "./assets/civilization/ordinary-desert-production/services/15fbeb615e6638d55c6abfd36296919b0bd53113942836b2ea383f04044b5493.json.gz",
   "./assets/civilization/ordinary-desert-production/services/3002d5d788310287caee644606e14bb334d82e89e46e3abb3ac8b704776e4972.json.gz",
