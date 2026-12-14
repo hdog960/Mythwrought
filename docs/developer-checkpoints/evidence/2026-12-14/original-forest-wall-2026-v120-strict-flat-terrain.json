@@ -1,0 +1,73 @@
+{
+  "scope": "Read-only natural placement of one exact grouped original wall under its frozen flat bearing rule",
+  "testedImplementation": "4771ba11577d86192bdd6da01ea520762ce8153a",
+  "replay": "node tools/civilization/audit-wall-perimeter.mjs PINNED_BUILDER --ordinary-site=civ:surface-v1:2026:2:0 --generator=mythwrought-world-ascension-v120 --all-center-positions",
+  "inheritedSourceAssembly": {
+    "file": "all-original-wall-grouped-operations-native.json.gz",
+    "sha256": "844cb37312c0b45d466dce2ca0686a6419fdc7379599eacab31a472fa270d6d9",
+    "assemblies": 2
+  },
+  "inheritedPlacementBinding": {
+    "file": "all-original-city-gate-bindings-v1084-native.json.gz",
+    "sha256": "c6958e31b4bc7cb1be123324521930c48b69fa2afc9f7246d86859a44881b4dc",
+    "rotations": 4,
+    "panelsPerRotation": 12
+  },
+  "terrain": {
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "generator": "mythwrought-world-ascension-v120",
+    "allCenterPositions": true,
+    "results": [
+      {
+        "canonicalId": "r3:city-wall:enchanted-forest:medium:3",
+        "sourceVersion": "e0d461e6f84021bc6be6f1798351b3f5a4f4e0a83a4ad2f98e87d32ae50b7e49",
+        "dimensions": [
+          306,
+          19,
+          232
+        ],
+        "contacts": 8841,
+        "criteria": {
+          "sourceVersion": "e0d461e6f84021bc6be6f1798351b3f5a4f4e0a83a4ad2f98e87d32ae50b7e49",
+          "orientations": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "surfaceKinds": [
+            "enchanted"
+          ],
+          "maxFoundationDepth": 1,
+          "maxFoundationCells": 8841,
+          "maxSurfaceRise": 0
+        },
+        "cases": [
+          {
+            "id": "civ:surface-v1:2026:2:0",
+            "seed": 2026,
+            "center": [
+              1968,
+              9,
+              367
+            ],
+            "attempted": 37636,
+            "flat": 0,
+            "centerWindowRadius": 48,
+            "distinctColumnReads": 43773,
+            "nativeColumnReads": 23758,
+            "reusedBearingReads": 0,
+            "refusals": {
+              "surface": 32904,
+              "surface-rise": 4732
+            },
+            "candidate": null
+          }
+        ]
+      }
+    ]
+  },
+  "originalSaveUnchanged": true,
+  "productionQualified": false
+}
