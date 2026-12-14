@@ -43,7 +43,7 @@ test('video filename is timestamped and extension matches encoding',()=>{
 });
 
 
-test('overflow discards the clip and releases tracks at the original capture settings',t=>{
+function recorderFixture(t){
   class Control extends EventTarget {
     attributes=new Map();
     classList={toggle(){}};
@@ -84,16 +84,118 @@ test('overflow discards the clip and releases tracks at the original capture set
     .map(key=>[key,new Control()]));
   const recorder=installGameplayRecorder({canvas,...controls});
   t.after(()=>recorder.interrupt());
+  return {controls,recorder,encoder:()=>encoder,tracksStopped:()=>tracksStopped};
+}
+
+test('overflow discards the clip and releases tracks at the original capture settings',t=>{
+  const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);
   controls.button.dispatchEvent(new Event('click'));
+  assert.equal(recorder.state(),'starting');
+  encoder().onstart();
   assert.equal(recorder.state(),'recording');
-  encoder.ondataavailable({data:{size:MAX_CAPTURE_BYTES}});
+  encoder().ondataavailable({data:{size:MAX_CAPTURE_BYTES}});
   assert.equal(recorder.state(),'recording');
-  encoder.ondataavailable({data:{size:1}});
-  encoder.onstop();
+  encoder().ondataavailable({data:{size:1}});
+  encoder().onstop();
   assert.equal(recorder.state(),'idle');
-  assert.equal(tracksStopped,1);
+  assert.equal(tracksStopped(),1);
   assert.equal(controls.panel.hidden,false);
   assert.equal(controls.saveLink.hidden,true);
   assert.equal(controls.shareButton.disabled,true);
   assert.match(controls.info.textContent,/24 MiB memory limit/);
+});
+
+function recorderClock(t){
+  t.mock.timers.enable({apis:['setInterval','setTimeout']});
+  const original=Object.getOwnPropertyDescriptor(globalThis,'performance');
+  let now=1000;
+  Object.defineProperty(globalThis,'performance',{configurable:true,value:{now:()=>now}});
+  t.after(()=>Object.defineProperty(globalThis,'performance',original));
+  return milliseconds=>{
+    now+=milliseconds;
+    t.mock.timers.tick(milliseconds);
+  };
+}
+
+test('a delayed start after cancellation cannot publish a bogus clip or restart a later recording',t=>{
+  const advance=recorderClock(t);
+  const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);
+  const click=()=>controls.button.dispatchEvent(new Event('click'));
+  click();
+  const delayed=encoder();
+  assert.equal(delayed.state,'recording');
+  assert.equal(recorder.state(),'starting');
+  assert.equal(controls.button.attributes.get('aria-pressed'),'false');
+  assert.match(controls.button.attributes.get('aria-label'),/^Cancel starting/);
+  advance(3150);
+  click();
+  assert.equal(tracksStopped(),1);
+  assert.equal(recorder.state(),'idle');
+
+  click();
+  assert.equal(recorder.state(),'starting');
+  delayed.onstart();
+  delayed.ondataavailable({data:new Blob([new Uint8Array(4096)])});
+  delayed.onstop();
+  assert.equal(recorder.state(),'starting');
+  assert.equal(controls.saveLink.hidden,true);
+
+  const timedOut=encoder();
+  advance(6000);
+  assert.equal(recorder.state(),'idle');
+  assert.equal(tracksStopped(),2);
+  assert.match(controls.info.textContent,/did not start/);
+  timedOut.onstart();
+  timedOut.onstop();
+  assert.equal(recorder.state(),'idle');
+  assert.equal(controls.saveLink.hidden,true);
+});
+
+test('confirmed recording rejects a one-frame preview and keeps a genuine quick stop',t=>{
+  const advance=recorderClock(t);
+  const {controls,recorder,encoder}=recorderFixture(t);
+  function stopAfter(milliseconds,duration){
+    controls.button.dispatchEvent(new Event('click'));
+    const started=encoder();
+    advance(500);
+    started.onstart();
+    assert.equal(recorder.state(),'recording');
+    advance(milliseconds);
+    controls.button.dispatchEvent(new Event('click'));
+    assert.equal(recorder.state(),'finalizing');
+    started.ondataavailable({data:new Blob([new Uint8Array(4096)])});
+    started.onstop();
+    assert.equal(controls.saveLink.hidden,true);
+    Object.assign(controls.video,{videoWidth:596,videoHeight:369,duration});
+    controls.video.onloadedmetadata();
+  }
+  stopAfter(3150,.0333);
+  assert.equal(recorder.state(),'idle');
+  assert.equal(controls.saveLink.hidden,true);
+  assert.match(controls.info.textContent,/incomplete clip/);
+  stopAfter(300,.29);
+  assert.equal(recorder.state(),'ready');
+  assert.equal(controls.saveLink.hidden,false);
+  assert.match(controls.info.textContent,/^Recorded 0.3 seconds/);
+});
+
+test('late encoder startup preserves the outer twenty-second cap and bounds finalization',t=>{
+  const advance=recorderClock(t);
+  const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);
+  controls.button.dispatchEvent(new Event('click'));
+  const late=encoder();
+  advance(500);
+  late.onstart();
+  advance(MAX_CAPTURE_MS-501);
+  assert.equal(recorder.state(),'recording');
+  advance(1);
+  assert.equal(recorder.state(),'finalizing');
+  assert.equal(late.state,'inactive');
+  advance(6000);
+  assert.equal(recorder.state(),'idle');
+  assert.equal(tracksStopped(),1);
+  assert.match(controls.info.textContent,/did not finish/);
+  late.ondataavailable({data:new Blob([new Uint8Array(4096)])});
+  late.onstop();
+  assert.equal(controls.saveLink.hidden,true);
 });
