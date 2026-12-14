@@ -7,13 +7,17 @@ import { resolveHearthCell } from '../../src/civilization/hearth-materializer.mj
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
 import { BLOCK, collides, raycast } from '../../src/voxel.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
-const [builder, output, transfer, ...extra] = process.argv.slice(2);
-assert.ok(builder && output && !extra.length, 'Pass BUILDER OUTPUT and optionally an authenticated geometry transfer directory');
+const [builder, output, ...options] = process.argv.slice(2);
+const supplement = options.includes('--supplement'), transfers = options.filter(value => value !== '--supplement');
+const [transfer] = transfers;
+assert.ok(builder && output && transfers.length <= 1 && options.length === transfers.length + Number(supplement),
+  'Pass BUILDER OUTPUT and optionally --supplement and an authenticated geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const fixturePath = new URL('original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
 const intrinsicPath = new URL('mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz', evidence);
@@ -54,6 +58,23 @@ const cameras = {
     ],
   },
 };
+const supplementalCameras = {
+  'r1:farm-barn:desert:medium:002': {
+    front: { stance: [1347.5, 9, 4208.5], aim: [1347.5, 20.5, 4248], width: .85, opening: true },
+    rear: { stance: [1368.5, 9, 4308.5], aim: [1348, 18.7, 4255], width: .82 },
+    interiors: [
+      ['inert-dune-scale', [1361.5, 13, 4243.5]],
+      ['shipping-arch-sign', [1348.5, 13, 4257.5]],
+    ],
+  },
+  'r1:bathhouse:desert:small:002': {
+    entrance: { pavement: [1217, 7, 4252], aim: [1213.5, 11.8, 4259.5] },
+    interiors: [
+      ['quartz-cloak-seal', [1221.5, 11, 4272.5]],
+      ['sunset-bath-route', [1217.5, 11, 4281.5]],
+    ],
+  },
+};
 const originals = await Promise.all(stage.plots.map(async plot => {
   const { canonicalId, sourceVersion, turns } = plot;
   const contract = originalDesertHearthWorkplaces.find(row => row.canonicalId === canonicalId);
@@ -64,11 +85,25 @@ const originals = await Promise.all(stage.plots.map(async plot => {
   const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, transfer);
   assert.deepEqual([blueprint.id, sha(JSON.stringify(blueprint)), blueprint.footprint.width, blueprint.footprint.depth],
     [canonicalId, sourceVersion, contract.extents.x, contract.extents.z]);
-  return { plot, contract, source, blueprint, archiveRead, camera: cameras[canonicalId], overrides: new Map(prior.fixtureOverrides) };
+  return { plot, contract, source, blueprint, archiveRead,
+    camera: (supplement ? supplementalCameras : cameras)[canonicalId], overrides: new Map(prior.fixtureOverrides) };
 }));
 
 const center = cell => cell.map(value => value + .5);
 const liveMaterials = { 'live:wood': BLOCK.WOOD, 'live:stone': BLOCK.STONE };
+function withinCameraFrame(stance, aim, points) {
+  const eye = [stance[0], stance[1] + 1.55, stance[2]], vector = aim.map((value, i) => value - eye[i]);
+  const length = Math.hypot(...vector), [fx, fy, fz] = vector.map(value => value / length), level = Math.hypot(fx, fz);
+  const right = [fz / level, 0, -fx / level], up = [-fx * fy / level, level, -fz * fy / level];
+  const tan = Math.tan(Math.PI / 5);
+  const horizontalTan = tan * 594 / 370;
+  const dot = ([x, y, z], [a, b, c]) => x * a + y * b + z * c;
+  return points.every(point => {
+    const offset = point.map((value, i) => value - eye[i]), depth = dot(offset, [fx, fy, fz]);
+    return depth > 0 && Math.abs(dot(offset, right)) <= depth * horizontalTan * .92 &&
+      Math.abs(dot(offset, up)) <= depth * tan * .92;
+  });
+}
 const selections = await inspectSavedVillageStage(paving, world => originals.map(({ plot, contract, source, blueprint, camera, overrides }) => {
   const at = tradePlacementTransform(contract, plot);
   const originalCells = new Map(blueprint.placements.map(cell => [at(cell.at).join(','), cell]));
@@ -115,8 +150,8 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       return center(at(target.at));
     }));
   }
-  const exterior = ['front', 'rear'].map(id => {
-    const { stance, aim, width } = camera[id];
+  const exterior = ['front', 'rear'].filter(id => camera[id]).map(id => {
+    const { stance, aim, width, opening } = camera[id];
     grounded(stance);
     const [x, y, z] = stance;
     const bearing = readSettlementPlotBearing(world, Math.floor(x), Math.floor(z), 'desert');
@@ -126,15 +161,43 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const xs = sightlines.map(({ firstHit }) => firstHit[0]);
     const span = (Math.max(...xs) - Math.min(...xs)) / (blueprint.footprint.width - 1);
     assert.ok(sightlines.length >= 3 && span >= width, plot.canonicalId + ' ' + id + ' original facade coverage was ' + span);
-    return { id, stance, aim, sightlines, span };
+    if (supplement) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
+      'The full authored structure needs margin inside the actual game frame');
+    let doorway;
+    if (opening) {
+      const portal = blueprint.portals.find(row => row.from === 'outside' && row.passable);
+      doorway = at([portal.at[0] + .5, portal.at[1] + .8, portal.at[2] + .5], 0);
+      assert.equal(hit(stance, doorway), null, 'The original front portal must be unobstructed');
+    }
+    return { id, stance, aim, sightlines, span, ...(doorway && { doorway }) };
   });
+  if (camera.entrance) {
+    const { pavement, aim } = camera.entrance, [x, y, z] = pavement;
+    const cell = stage.road.find(row => row.at.join(',') === pavement.join(','));
+    assert.equal(cell?.state.id, VILLAGE_ROAD_PAVING_ID);
+    assert.deepEqual(world.getPack2State(...pavement), cell.state);
+    const stance = [x + .5, y + 1, z + .5], { feet } = pavedRoadPosition(world, x, y + 1, z);
+    const pose = [x + .5, feet, z + .5];
+    grounded(pose);
+    const portal = blueprint.portals.find(row => row.from === 'outside' && row.passable);
+    assert.deepEqual(aim, at([portal.at[0] + .5, portal.at[1] + .8, portal.at[2] + .5], 0));
+    assert.equal(hit(pose, aim), null, 'The original front portal must be unobstructed');
+    exterior.push({ id: 'entrance', stance, aim, grounded: pose, pavement });
+  }
   const interiors = camera.interiors.map(([id, stance]) => {
     grounded(stance);
     const fixture = visibleSources.find(cell => cell.purpose === id);
     assert.equal(fixture?.asset, 'live:wood');
     const aim = center(fixture.at);
     assert.deepEqual(hit(stance, aim), fixture.at);
-    return { id, stance, aim, firstHit: fixture.at };
+    let clearCorners;
+    if (supplement) {
+      const [x, y, z] = fixture.at;
+      const points = [.2, .8].flatMap(a => [.15, .85].flatMap(b => [.2, .8].map(c => [x + a, y + b, z + c])));
+      for (const point of points) assert.deepEqual(hit(stance, point), fixture.at, id + ': original fixture is obscured');
+      clearCorners = points.length;
+    }
+    return { id, stance, aim, firstHit: fixture.at, ...(clearCorners && { clearCorners }) };
   });
   const publicCell = at(contract.publicCell);
   grounded([publicCell[0] + .5, publicCell[1], publicCell[2] + .5]);
@@ -143,6 +206,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
 
 const report = {
   status: 'native capture locations verified', pendingCanonicalReview: true, productionQualified: false, scope, builderHead, builderTree,
+  ...(supplement && { supplemental: true }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
   archiveReads: originals.filter(row => row.archiveRead).length, selections,
 };
