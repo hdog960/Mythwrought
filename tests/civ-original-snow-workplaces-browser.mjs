@@ -9,6 +9,7 @@ import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
+import { speciesRegistry } from '../src/mobs/species.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
@@ -265,18 +266,29 @@ try {
       report.firstVisit = await workplace('barn-worker');
       if (report.firstVisit?.workday?.completedCycles === 0) assert.equal(report.firstVisit.tradeAvailable, false);
     }
-    const service = await wait(({ site, staffIntent, frostgate, stance }) => {
+    const hostileSpecies = frostgatePath && speciesRegistry.filter(species => species.classification === 'hostile').map(({ id }) => id);
+    const service = await wait(({ site, staffIntent, hostileSpecies, stance }) => {
       const game = window.__mythwroughtTest;
       const observed = site ? game?.ordinaryVillageWorkday('barn-worker', site) : game?.stockSnowWorkplace?.('barn-worker');
       const worker = site ? observed : observed?.workday;
       const pose = game?.m5ObservedPose();
-      if (frostgate && pose && Math.hypot(pose.x - stance.x, pose.z - stance.z) > 4) {
-        return { interrupted: { pose, health: game.mobStatus()?.health, worker,
-          status: document.querySelector('#status')?.textContent, roster: game.mobRoster() } };
+      if (hostileSpecies && pose) {
+        const { health, elapsed } = game.mobStatus() ?? {};
+        const observations = window.fircrestHealthObservations ??= [];
+        if (Number.isFinite(health) && observations.at(-1)?.health !== health) {
+          const nearbyHostiles = game.mobRoster().filter(({ species, position: [x, y, z] }) =>
+            hostileSpecies.includes(species) && Math.hypot(x - pose.x, y - pose.feet, z - pose.z) <= 12);
+          observations.push({ health, elapsed, pose, nearbyHostiles });
+        }
+        if (Math.hypot(pose.x - stance.x, pose.z - stance.z) > 4) {
+          return { interrupted: { pose, health, worker, status: document.querySelector('#status')?.textContent }, observations };
+        }
       }
-      return worker?.actor?.grounded && worker.intent === staffIntent && worker.completedCycles > 0 && { observed };
-    }, { site: scoped && scope.site, staffIntent, frostgate: Boolean(frostgatePath), stance: report.barnStance },
+      return worker?.actor?.grounded && worker.intent === staffIntent && worker.completedCycles > 0 &&
+        { observed, observations: window.fircrestHealthObservations };
+    }, { site: scoped && scope.site, staffIntent, hostileSpecies, stance: report.barnStance },
     240000).then(handle => handle.jsonValue());
+    if (service.observations) report.fircrestHealthObservations = service.observations;
     if (service.interrupted) {
       report.barnInterruption = service.interrupted;
       throw Error('Survival left the original Fircrest counter before service');
