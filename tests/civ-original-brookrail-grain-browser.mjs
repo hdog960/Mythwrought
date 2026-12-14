@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs';
@@ -9,17 +10,22 @@ import { originalRegionalGrainBarns } from '../src/civilization/original-grain-b
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output,
-  CIV_FERNHOOK: fernhook, CIV_SWITCHBACK_SCOPED_STAGES: switchback } = process.env;
+  CIV_FERNHOOK: fernhook, CIV_SWITCHBACK_SCOPED_STAGES: switchback, CIV_SWITCHBACK_PROFILE: directory,
+  CIV_SWITCHBACK_VISUAL_PLAN: visualPath, CIV_SWITCHBACK_VISUAL_DIR: images, CIV_SWITCHBACK_PAID_VISUAL_RESUME: resume } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 const checkLodging = process.env.CIV_SPINNERBROOK === '1';
 assert.ok(!extra.length && (!option || preflight && switchback));
 assert.ok(preflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(!(fernhook && checkLodging) && !(switchback && (fernhook || checkLodging)));
+assert.ok(!(directory || visualPath || images || resume) || switchback);
+assert.ok(!(images || resume) || visualPath && images && directory);
+assert.ok(!visualPath || preflight || images);
 const archiveName = fernhook ? 'v395-woodland' : 'v392-negative88-temperate-city';
 const archive = switchback ?? new URL(`../docs/developer-checkpoints/evidence/2026-12-10/${archiveName}.stage.json.gz`, import.meta.url);
 const bytes = await readFile(archive);
@@ -41,6 +47,8 @@ assert.equal(plot.sourceVersion, contract.sourceVersion);
 assert.equal(plot.turns, contract.turns);
 assert.ok(paved.road.length);
 const toWorld = tradePlacementTransform(contract, plot);
+const visualBytes = visualPath && await readFile(visualPath);
+const visualPlan = visualBytes && JSON.parse(visualPath.endsWith('.gz') ? gunzipSync(visualBytes) : visualBytes);
 let settlementName = worker;
 if (switchback) {
   const proof = JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-switchback-quarry-granitestead-stock-preflight.json', import.meta.url)));
@@ -53,16 +61,37 @@ if (switchback) {
   const locality = describeProceduralSettlement({ id: identity.site, biome: 'mountain', classification: 'village' });
   assert.ok(locality);
   settlementName = locality.name;
+  if (visualPlan) {
+    assert.deepEqual([visualPlan.original, visualPlan.scope, visualPlan.stageSha256, visualPlan.pavingSha256, visualPlan.fixtureSha256],
+      [proof.candidate, identity, ...expected, digest(bytes)], 'Switchback visual plan differs from its exact original stage');
+    assert.deepEqual([visualPlan.roof.length, visualPlan.windows.length, visualPlan.furnishings.length], [483, 6, 7]);
+    assert.equal(visualPlan.pendingCanonicalReview, true);
+    assert.deepEqual(visualPlan.views.map(({ id }) => id), [
+      'exterior-road', 'exterior-front', 'west-cart-depot', 'east-cart-depot', 'grain-drying', 'repair-and-packing',
+    ]);
+  }
   if (preflight) {
     console.log(JSON.stringify({ stage: 'native scoped original grain preflight passed', identity, settlementName, original: proof.candidate,
-      receipts: { placementSha256: expected[0], pavingSha256: expected[1] }, stock: proof.stock }));
+      receipts: { placementSha256: expected[0], pavingSha256: expected[1] }, stock: proof.stock,
+      ...(visualPlan && { visualPlanSha256: digest(visualBytes), visualViews: visualPlan.views.length }) }));
     process.exit(0);
   }
 }
+const resumeBytes = resume && await readFile(resume);
+const earlier = resumeBytes && JSON.parse(resume.endsWith('.gz') ? gunzipSync(resumeBytes) : resumeBytes);
+if (earlier) {
+  assert.deepEqual([earlier.identity, earlier.sourceVersion, earlier.receipts, earlier.exactCold],
+    [identity, contract.sourceVersion, { placementSha256: expected[0], pavedStageSha256: expected[1] }, true]);
+  assert.deepEqual([earlier.paidGate?.passed, earlier.cold.offline, digest(earlier.paidGate.ledger)],
+    [true, true, earlier.cold.ledgerSha256]);
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch({ executablePath });
-const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
+const view = { viewport: visualPlan ? { width: 932, height: 430 } : { width: 668, height: 375 }, isMobile: true, hasTouch: true };
+const browser = directory ? null : await chromium.launch({ executablePath });
+const context = directory ? await chromium.launchPersistentContext(directory, { executablePath, ...view }) : await browser.newContext(view);
+const existing = context.pages();
 const page = await context.newPage();
+await Promise.all(existing.map(tab => tab.close()));
 const report = { stage: 'reviewed original ' + worker + ' barn installation', identity, sourceVersion: plot.sourceVersion, errors: [],
   ...(switchback && { pendingCanonicalReview: true, productionQualified: false, wholeSettlementQualified: false }) };
 const saveReport = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
@@ -100,7 +129,7 @@ const receipts = () => page.evaluate(async identity => {
   });
   return { placementSha256, pavedStageSha256 };
 }, identity);
-async function stand([x, y, z], centered = true) {
+async function stand([x, y, z], centered = true, grounded) {
   const px = x + (centered ? .5 : 0), pz = z + (centered ? .5 : 0);
   await page.evaluate(([x, y, z]) => {
     const game = window.__mythwroughtTest;
@@ -110,7 +139,7 @@ async function stand([x, y, z], centered = true) {
   await wait(([x, y, z]) => {
     const pose = window.__mythwroughtTest?.m5ObservedPose();
     return pose?.onGround && !pose.creative && Math.hypot(pose.x - x, pose.feet - y, pose.z - z) < .075;
-  }, [px, y, pz]);
+  }, grounded ?? [px, y, pz]);
 }
 
 async function checkSpinnerbrookLodging() {
@@ -148,8 +177,74 @@ async function checkSpinnerbrookLodging() {
     spent: 120, wallet: state.merchantAccount.wallet, exactCold: true, wrongRoomRefused: true, repeatRefused: true };
 }
 
-page.on('pageerror', error => report.errors.push(error.message));
-try {
+async function captureSwitchback(paidLedger) {
+  assert.equal(await ledger(), paidLedger);
+  assert.deepEqual(await receipts(), report.receipts);
+  await mkdir(images);
+  report.visual = { ...visualPlan.original, scope: identity, viewport: view.viewport, pendingCanonicalReview: true,
+    nativePlanSha256: digest(visualBytes), paidLedgerSha256: digest(paidLedger), captures: [] };
+  for (const { id, stance, aim, grounded, pavement } of visualPlan.views) {
+    report.stage = 'capture original Switchback ' + id;
+    report.visual.pending = { id, stance, aim, grounded };
+    await saveReport();
+    await stand(stance, false, grounded);
+    const start = await page.evaluate(point => {
+      window.__mythwroughtTest.aimAtStagedPoint(...point);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, aim);
+    await wait(start => {
+      const { renderedFrames, pendingChunks, renderedMeshVertices } = document.querySelector('#scene').dataset;
+      return Number(renderedFrames) > start + 4 && Number(pendingChunks) === 0 && Number(renderedMeshVertices) > 0;
+    }, start);
+    const observed = await page.evaluate(({ roof, windows, furnishings, pavement }) => {
+      const game = window.__mythwroughtTest;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { pose: game.m5ObservedPose(), offline: !navigator.onLine, glError, contextLost,
+        faults: game.gpuUploadFaults(), vertices: Number(document.querySelector('#scene').dataset.renderedMeshVertices),
+        roof: roof.map(({ at }) => game.block(...at)), furnishings: furnishings.map(({ at }) => game.block(...at)),
+        windows: windows.map(({ at }) => {
+          const cell = game.manual14Block(...at);
+          return cell && { at: cell.at, asset: cell.asset, numericId: cell.numericId, orientation: cell.orientation };
+        }),
+        pavement: pavement && game.block(...pavement) };
+    }, { roof: visualPlan.roof, windows: visualPlan.windows, furnishings: visualPlan.furnishings, pavement });
+    assert.ok(observed.pose.onGround && !observed.pose.creative && observed.vertices > 0);
+    assert.ok(Math.hypot(observed.pose.x - grounded[0], observed.pose.feet - grounded[1], observed.pose.z - grounded[2]) < .075);
+    assert.deepEqual([observed.offline, observed.glError, observed.contextLost, observed.faults], [true, 0, false, []]);
+    assert.deepEqual(observed.roof, visualPlan.roof.map(({ numericId }) => numericId));
+    assert.deepEqual(observed.furnishings, visualPlan.furnishings.map(({ numericId }) => numericId));
+    assert.deepEqual(observed.windows, visualPlan.windows);
+    if (pavement) assert.equal(observed.pavement, VILLAGE_ROAD_PAVING_ID);
+    const filename = id + '.png';
+    const png = await page.screenshot({ path: join(images, filename) });
+    report.visual.captures.push({ id, filename, sha256: digest(png), bytes: png.length, aim, pose: observed.pose, vertices: observed.vertices });
+    delete report.visual.pending;
+    await saveReport();
+  }
+  assert.equal(await ledger(), paidLedger);
+  assert.deepEqual(await receipts(), report.receipts);
+  assert.deepEqual(report.errors, []);
+  Object.assign(report.visual, { roofCells: visualPlan.roof.length, windows: visualPlan.windows.length,
+    furnishings: visualPlan.furnishings.length, offline: true, glError: 0, contextLost: false });
+  report.stage = 'original Switchback Quarry Granary stock visual evidence captured for review';
+}
+
+async function reopenPaidVisualPhase() {
+  report.stage = 'offline reopen of the preserved Switchback paid visual phase';
+  await saveReport();
+  await context.setOffline(true);
+  const cached = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  assert.ok(cached.fromServiceWorker());
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.equal(report.release, earlier.release);
+  await checkout();
+  assert.equal(await ledger(), earlier.paidGate.ledger);
+  Object.assign(report, { receipts: earlier.receipts, paidGate: earlier.paidGate, exactCold: true, cold: earlier.cold,
+    resumedPaidReportSha256: digest(resumeBytes) });
+  await captureSwitchback(earlier.paidGate.ledger);
+}
+
+async function installAndPurchase() {
   await page.addInitScript(({ selection, slot }) => {
     if (localStorage.getItem(selection) === null) {
       localStorage.setItem(selection, '179');
@@ -237,11 +332,25 @@ try {
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   Object.assign(report, { stage: `original ${worker} worker supplied ${product.kind}, traded and recovered offline`, actor,
     delivery, account: state.merchantAccount, exactCold: true });
+  if (visualPlan) {
+    report.paidGate = { passed: true, stage: report.stage, ledger: before };
+    await saveReport();
+    await captureSwitchback(before);
+  }
+}
+
+page.on('pageerror', error => report.errors.push(error.message));
+try {
+  if (earlier) await reopenPaidVisualPhase();
+  else await installAndPurchase();
 } catch (error) {
   report.failure = error.message;
   throw error;
 } finally {
-  await saveReport();
-  await context.close();
-  await browser.close();
+  try {
+    await saveReport();
+  } finally {
+    await context.close();
+    await browser?.close();
+  }
 }
