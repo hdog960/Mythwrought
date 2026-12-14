@@ -54,7 +54,10 @@ assert.deepEqual([review.row.scope, review.row.release, review.row.paidEvidenceS
   [scope, release, paid.sha256, 'original-visual-coverage-approved', true, false]);
 assert.equal(plan.row.fixtureSha256, pair.sha256);
 assert.deepEqual(plan.row.selections.map(({ plot }) => plot), plots);
-assert.deepEqual(review.row.entries.map(({ plot }) => plot), plots);
+const approved = review.row.entries;
+assert.ok(approved.length && new Set(approved.map(({ plot }) => plot.canonicalId)).size === approved.length,
+  'Visual review must cover distinct original versions');
+for (const { plot } of approved) assert.deepEqual(plot, plots.find(entry => entry.canonicalId === plot.canonicalId));
 const usedReports = new Map();
 const initialVisualPath = 'sunbreak-sunharp-v1242-visual/capture-report.json.gz';
 async function verifiedCapture(path) {
@@ -63,12 +66,14 @@ async function verifiedCapture(path) {
     const visual = await through(path), capture = visual.row.visual;
     assert.deepEqual([visual.row.scope, visual.row.release, visual.row.receipts, visual.row.errors],
       [scope, release, paid.row.receipts, []]);
-    assert.match(visual.row.stage, /^original Desert workplace (?:supplemental |rear )?visual evidence captured for review$/);
+    assert.match(visual.row.stage, /^original Desert workplace (?:supplemental |rear |entrance )?visual evidence captured for review$/);
     assert.deepEqual([capture.paidEvidenceSha256, capture.paidLedgerSha256, capture.pendingCanonicalReview,
       capture.exactPaidLedgerAndBathLandmarkRetained, capture.viewport],
     [paid.sha256, cold.ledgerSha256, true, true, { width: 932, height: 430 }]);
-    if (visual.row.stage.includes(' workplace rear ')) {
-      assert.deepEqual(capture.selections.map(({ plot, captures }) => [plot, captures.map(({ id }) => id)]), [[plots[0], ['rear']]]);
+    if (/ workplace (rear|entrance) /.test(visual.row.stage)) {
+      const rear = visual.row.stage.includes(' workplace rear ');
+      assert.deepEqual(capture.selections.map(({ plot, captures }) => [plot, captures.map(({ id }) => id)]),
+        [rear ? [plots[0], ['rear']] : [plots[1], ['entrance']]]);
       const supplement = await verifiedCapture('sunbreak-sunharp-v1242-visual-supplement/capture-report.json.gz');
       assert.equal(capture.priorSupplementSha256, supplement.sha256);
     } else assert.deepEqual(capture.selections.map(({ plot }) => plot), plots);
@@ -86,7 +91,8 @@ assert.deepEqual(terrains.map(({ row }) => [row.seed, row.site.biome, row.site.c
 const scopes = ['original-four-desert-hearth-copperfold-1417612859', 'original-two-desert-hearth-1518278573-independent'];
 const payloads = new Map(), entries = [];
 let archiveReads = 0;
-for (const [index, plot] of plots.entries()) {
+for (const originalVisual of approved) {
+  const { plot } = originalVisual, index = plots.findIndex(entry => entry.canonicalId === plot.canonicalId);
   const { canonicalId, sourceVersion, turns } = plot, label = canonicalId.replaceAll(':', '-');
   assert.ok(!packet.admissions.some(entry => entry.canonicalId === canonicalId), canonicalId + ' is already in production');
   const source = sources.get(canonicalId);
@@ -95,7 +101,7 @@ for (const [index, plot] of plots.entries()) {
   const { stockPolicyRevision, publicService, ...workday } = binding;
   assert.deepEqual([source.version, row.sourceVersion, row.turns, row.state, row.producer.path, row.producer.blob, row.workday.nativeBinding],
     [sourceVersion, sourceVersion, turns, 'native-compatible', source.sourcePath, source.sourceBlob, workday]);
-  const originalVisual = review.row.entries[index], geometryPlan = plan.row.selections[index];
+  const geometryPlan = plan.row.selections[index];
   const expectedViews = geometryPlan.views.map(view => view.id);
   if (binding.occupation === 'bath-attendant') expectedViews.push('entrance');
   assert.deepEqual(originalVisual.views.map(view => view.id).sort(), expectedViews.sort());
