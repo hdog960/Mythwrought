@@ -17,6 +17,7 @@ const evidenceVersion = row => row.sourceVersion ?? row.version ?? row.replay?.v
 const actionOrder = ['ready-for-admission', 'automated-verification', 'shared-correction', 'individual-remediation'];
 const gateProofs = new Set(['placement-binding-verified', 'existing-authored-assembly', 'native-gate-geometry']);
 const settlementClasses = ['village', 'town', 'city'];
+const isDigest = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 
 function originalModuleOverlayBound(row) {
   // The original module receiver retains every authored Pack 1 and Pack 4
@@ -55,7 +56,15 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       await inspectDependency(path) === hash ? null : path))).filter(Boolean);
     const currentDependencies = Boolean(dependencies?.length && !changed.length);
     const file = basename(runtimeReports[index]);
-    runtimeInputs.push({ file, digest, ...(dependencies && { dependencyContract: data.dependencies.digest, changed }) });
+    assert.ok(Array.isArray(data.results), 'Runtime evidence needs versioned results: ' + file);
+    const terrain = data.productionQualified === false && data.saveUnchanged === true &&
+      Number.isSafeInteger(data.seed) && typeof data.generator === 'string' &&
+      new RegExp('^civ:surface-v1:' + data.seed + ':-?\\d+:-?\\d+$').test(data.site?.id) &&
+      settlementClasses.includes(data.site.classification) && {
+        site: data.site.id, seed: data.seed, generator: data.generator, biome: data.site.biome, classification: data.site.classification,
+      };
+    runtimeInputs.push({ file, digest, ...(dependencies && { dependencyContract: data.dependencies.digest, changed }),
+      ...(terrain && { terrain }) });
     for (const result of data.results) {
       const { canonicalId, sourceVersion, state, failedCheck, reason } = result;
       const original = sources.get(canonicalId);
@@ -64,11 +73,20 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
         continue;
       }
       if (result.producer) assert.deepEqual([result.producer.path, result.producer.blob], [original.sourcePath, original.sourceBlob]);
-      if (state !== 'native-compatible' && state !== 'exception' && !gateProofs.has(state)) continue;
+      const placement = state === 'native-placement' && terrain && result.accepted;
+      const terrainRefusal = terrain && state === 'exception';
+      if (placement) {
+        assert.ok(isDigest(placement.stageSha256) && placement.origin?.length === 3 && placement.origin.every(Number.isSafeInteger) &&
+          [0, 1, 2, 3].includes(placement.turns) && placement.mountedEntrances?.length && placement.interiors &&
+          (placement.pavedStageSha256 === undefined || isDigest(placement.pavedStageSha256)));
+      } else if (state !== 'native-compatible' && state !== 'exception' && !gateProofs.has(state)) continue;
       const verified = state === 'native-compatible' && Boolean(result.nativeSnapshot || data.scope === 'Native building evidence from authenticated batches');
       if (state === 'native-compatible' && !verified) continue;
       const receipt = { state, report: file, digest, currentDependencies,
-        ...(failedCheck && { failedCheck }), ...(reason && { reason }) };
+        ...(failedCheck && { failedCheck }), ...(reason && { reason }), ...((placement || terrainRefusal) && { terrain }),
+        ...(terrainRefusal && Number.isSafeInteger(result.attempts) && { attempts: result.attempts }),
+        ...(placement && { placement: { origin: placement.origin, turns: placement.turns, sha256: placement.stageSha256,
+          ...(placement.pavedStageSha256 && { roadSha256: placement.pavedStageSha256 }) } }) };
       if (!runtimeEvidence.has(canonicalId)) runtimeEvidence.set(canonicalId, []);
       runtimeEvidence.get(canonicalId).push(receipt);
     }
@@ -93,7 +111,8 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
     sharedRoles.set(key, classes);
   }
   const reusable = { geometry: 0, authoredPlacement: 0, originalNativeReplay: 0, originalNavigation: 0, originalVisual: 0,
-    pendingWithAdditionalBuilderEvidence: 0, sourceMatchedRuntimeResult: 0, currentRuntimeResult: 0 };
+    pendingWithAdditionalBuilderEvidence: 0, sourceMatchedRuntimeResult: 0, currentRuntimeResult: 0,
+    sourceMatchedTerrainPlacement: 0, sourceMatchedTerrainRefusal: 0 };
   const totals = Object.fromEntries(actionOrder.map(action => [action, 0]));
   const dependencies = new Map();
   const output = [];
@@ -139,13 +158,17 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       }
     }
     const receipts = runtimeEvidence.get(canonicalId) ?? [];
+    const applicableTerrain = receipts.filter(({ terrain }) => terrain?.biome === biome && eligibleClasses.includes(terrain.classification));
+    const placedOnTerrain = applicableTerrain.filter(({ state }) => state === 'native-placement');
     if (receipts.length) reusable.sourceMatchedRuntimeResult++;
     if (receipts.some(receipt => receipt.currentDependencies)) reusable.currentRuntimeResult++;
+    if (placedOnTerrain.length) reusable.sourceMatchedTerrainPlacement++;
+    if (applicableTerrain.some(({ state }) => state === 'exception')) reusable.sourceMatchedTerrainRefusal++;
     let action = 'production-admitted', dependency;
     let constructionBound;
     if (!admitted.has(canonicalId)) {
       if (inherited.authoredPlacement || inherited.originalNativeReplay || inherited.originalVisual) reusable.pendingWithAdditionalBuilderEvidence++;
-      const evaluated = receipts.filter(receipt => receipt.state === 'native-compatible' || receipt.state === 'exception');
+      const evaluated = receipts.filter(receipt => receipt.state === 'native-compatible' || receipt.state === 'exception' && !receipt.terrain);
       const latest = evaluated.findLast(receipt => receipt.currentDependencies) ?? evaluated.at(-1);
       const native = latest?.state === 'native-compatible';
       const failure = latest?.state === 'exception' ? latest : null;
@@ -178,7 +201,9 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
         dependency = 'runtime scope for ' + role(member) + ' in ' + eligibleClasses.join(', ');
       } else if (native || covered) {
         action = 'automated-verification';
-        dependency = native ? 'remaining applicable runtime and installed evidence' : 'version-specific native and applicable installed evidence';
+        dependency = placedOnTerrain.some(({ terrain }) => covered?.has(terrain.classification)) ?
+          'applicable installed evidence after verified terrain replay' :
+          native ? 'remaining applicable runtime and installed evidence' : 'version-specific native and applicable installed evidence';
       } else {
         action = 'shared-correction';
         dependency = 'runtime coverage for ' + role(member);
