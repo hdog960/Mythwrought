@@ -55,14 +55,16 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
     const [x, y, z] = at;
     const room = blueprint.rooms.find(({ id }) => id === to);
     assert.ok(room, 'The original exterior portal must name an interior room');
-    assert.ok(passable && opening === 'two-high-physical-opening', 'Expected a passable original open exterior portal');
+    const walkway = opening === 'walkway';
+    assert.ok(passable && (opening === 'two-high-physical-opening' || walkway), 'Expected a passable original open exterior portal');
     const clearance = ([dx, dz]) => {
       let px = x + dx, pz = z + dz;
       const inward = [x - dx, y, z - dz];
       if (!inward.every((value, axis) => value >= room.min[axis] && value < room.max[axis]) ||
-          !walk.has(inward.join(',')) || walk.has([px, y, pz].join(','))) return false;
+          !walk.has(inward.join(',')) || !walkway && walk.has([px, y, pz].join(','))) return false;
       while (inside(px, pz)) {
-        if (occupied.has([px, y, pz].join(',')) || occupied.has([px, y + 1, pz].join(','))) return false;
+        const approach = [px, y, pz].join(',');
+        if (occupied.has(approach) || occupied.has([px, y + 1, pz].join(',')) || walkway && !walk.has(approach)) return false;
         px += dx;
         pz += dz;
       }

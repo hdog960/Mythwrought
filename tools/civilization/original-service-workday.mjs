@@ -176,6 +176,16 @@ function deriveSnowHearthRoles(blueprint) {
 function deriveMountainBarnRoles(blueprint) {
   if (blueprint.biome !== 'mountain' || blueprint.category !== 'farm-barn') return undefined;
   const entrances = blueprint.portals.filter(portal => portal.from === 'outside' && portal.passable);
+  if (entrances.length === 2 && entrances.every(({ to, opening }) => /^(?:east|west)-cart-depot$/.test(to) && opening === 'walkway') &&
+      new Set(entrances.map(({ to }) => to)).size === 2) {
+    const grainRoom = blueprint.rooms.find(({ id }) => id === 'grain-drying');
+    const cartDepots = new Set(entrances.map(({ to }) => to));
+    const passages = blueprint.portals.filter(({ from, to, passable, opening }) =>
+      grainRoom && cartDepots.has(from) && to === grainRoom.id && passable && opening === 'walkway');
+    if (passages.length === 1) {
+      return { visitor: passages[0].from, staff: grainRoom.id, occupation: 'barn-worker', activity: 'grain handling' };
+    }
+  }
   const feedRooms = blueprint.rooms.filter(({ id }) => /(?:^|-)feed-(?:gallery|store|vault)$/.test(id));
   if (entrances.length !== 1 || feedRooms.length !== 1) return undefined;
   const visitor = entrances[0].to;
