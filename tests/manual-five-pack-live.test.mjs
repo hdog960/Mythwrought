@@ -5,6 +5,7 @@ import {loadPack2LiveWorld,Pack2LiveWorld,pack2StorageKey,savePack2LiveWorld} fr
 import {createPack3LiveBridge} from '../src/builder-assets/pack3-live.mjs';
 import {createManual14SavedBridge} from '../src/builder-assets/manual14-layer.mjs';
 import {createPack5LiveAdapter} from '../src/pack5-integration/live-adapter.mjs';
+import {pack5SidecarKey} from '../src/pack5-integration/sidecar-storage.mjs';
 import {createManualFivePackLiveBuilder} from '../src/builder-assets/manual-five-pack-live.mjs';
 import {MANUAL_FIVE_PACK_CATALOG} from '../src/builder-assets/manual-five-pack.mjs';
 import {PACK5_BUILDER_CATALOG} from '../src/pack5-integration/catalog.mjs';
@@ -14,7 +15,7 @@ assert.equal(pack5_080?.numericId,210,'Pack 5 roster 079 maps to reserved numeri
 function memory(){const m=new Map();return {getItem:k=>m.get(k)??null,
  setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),
  keys:()=>[...m.keys()]};}
-function prepare({rebuildPack2=()=>{}}={}){
+function prepare({rebuildPack2=()=>{},rebuildPack5=()=>{}}={}){
  const world=new Pack2LiveWorld(new VoxelWorld(179)),storage=memory();
  const player={x:1000,feet:19,z:1000};
  for(const at of [[500,19,500],[510,19,500],[520,19,500],
@@ -30,7 +31,7 @@ function prepare({rebuildPack2=()=>{}}={}){
  const builder=createManualFivePackLiveBuilder({getWorld:()=>world,
   getManual14:()=>manual14,getPack3:()=>pack3,getPack5:()=>pack5,getPlayer:()=>player,
   storage,canEdit:()=>true,rebuildPack2:()=>{counts.p2++;rebuildPack2()},
-  rebuildPack3:()=>{counts.p3++},rebuildPack5:()=>{counts.p5++}});
+  rebuildPack3:()=>{counts.p3++},rebuildPack5:()=>{counts.p5++;rebuildPack5()}});
  return {world,storage,pack3,pack5,manual14,counts,builder};
 }
 test('one Builder AI interface places real source geometry from all five independent owners',async()=>{
@@ -169,4 +170,68 @@ test('a newer Pack 2 generation survives a failed mixed-builder rebuild',async()
  const cold=loadPack2LiveWorld(storage,world.base).world;
  assert.equal(cold.get(...external),59);
  assert.equal(cold.get(...rejected),BLOCK.AIR);
+});
+
+test('a failed mixed-builder Pack 5 redraw preserves exact furnishing save history',async()=>{
+ let failedRedraw=false;
+ const {world,storage,builder,pack5}=prepare({rebuildPack5(){
+  if(failedRedraw){failedRedraw=false;throw Error('Pack 5 redraw interrupted');}
+ }});
+ const variant=PACK5_BUILDER_CATALOG.find(row=>row.symbolicId==='pack5:080').variants[0];
+ const anchors=[[540,19,500],[540,19,510],[540,19,520]];
+ for(const [x,y,z] of anchors){
+  assert.equal(world.get(x,y,z),BLOCK.AIR);
+  assert.ok(world.set(x,y-1,z,BLOCK.STONE));
+ }
+ const place=at=>builder.place({asset:'pack5:080',at,variant});
+ assert.ok((await place(anchors[0])).ok);
+ assert.ok((await place(anchors[1])).ok);
+ assert.ok((await builder.place({asset:row(116).symbol,at:[530,19,500]})).ok);
+ const before=new Map(storage.keys().map(key=>[key,storage.getItem(key)]));
+ const key=pack5SidecarKey(world.seed);
+ assert.equal(JSON.parse(before.get(key+'.backup')).entries.length,1);
+
+ failedRedraw=true;
+ const result=await place(anchors[2]);
+ assert.equal(result.ok,false);
+ assert.equal(Boolean(result.storageUncertain),false);
+ assert.equal(pack5.layer.count(),2);
+ assert.equal(storage.getItem(key+'.backup'),before.get(key+'.backup'));
+ assert.deepEqual(new Map(storage.keys().map(key=>[key,storage.getItem(key)])),before);
+ storage.removeItem(key);
+ storage.removeItem(key+'.journal');
+ const cold=new Pack2LiveWorld(VoxelWorld.restore(world.save()));
+ const previous=createPack5LiveAdapter(cold,{storage});
+ assert.equal(previous.load.source,'backup');
+ assert.equal(previous.layer.count(),1);
+ assert.ok(previous.layer.cell(anchors[0]));
+ assert.equal(previous.layer.cell(anchors[2]),null);
+});
+
+test('a newer Pack 5 generation during mixed-builder redraw survives and is not accepted by the stale session',async()=>{
+ const newer=memory();
+ const [rejected,external]=[[540,19,500],[540,19,510]];
+ let redrew=false;
+ const {world,storage,builder}=prepare({rebuildPack5(){
+  assert.equal(redrew,false,'Do not redraw over uncertain external save state');
+  redrew=true;
+  for(const key of newer.keys())storage.setItem(key,newer.getItem(key));
+ }});
+ assert.ok(world.set(external[0],external[1]-1,external[2],BLOCK.STONE));
+ const variant=PACK5_BUILDER_CATALOG.find(row=>row.symbolicId==='pack5:080').variants[0];
+ const externalOwner=createPack5LiveAdapter(world,{storage:newer});
+ assert.ok(externalOwner.layer.place('pack5:080',external,0,variant).ok);
+ assert.ok(externalOwner.save().ok);
+
+ const result=await builder.place({asset:'pack5:080',at:rejected,variant});
+ assert.equal(result.ok,false);
+ assert.equal(result.storageUncertain,true);
+ assert.equal(result.requiresRecovery,true);
+ assert.ok(redrew);
+ assert.deepEqual(new Map(storage.keys().map(key=>[key,storage.getItem(key)])),
+  new Map(newer.keys().map(key=>[key,newer.getItem(key)])));
+ const cold=new Pack2LiveWorld(VoxelWorld.restore(world.save()));
+ const loaded=createPack5LiveAdapter(cold,{storage});
+ assert.ok(loaded.layer.cell(external));
+ assert.equal(loaded.layer.cell(rejected),null);
 });

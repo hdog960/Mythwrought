@@ -75,7 +75,7 @@ export function importPack5SidecarSafe(storage,layer,raw,options){
   return importLayer(layer,raw,()=>savePack5SidecarSafe(storage,layer),options);
 }
 const replacedSidecar='Pack 5 furnishing save changed outside this session; reload before editing';
-function writeSavedSlots(storage,layer,expected){
+function writeSavedSlots(storage,layer,expected,afterWrite){
   if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||
      !layer||!Number.isSafeInteger(layer.seed))throw Error('Invalid Pack 5 sidecar saver');
   const key=pack5SidecarKey(layer.seed),raw=JSON.stringify(layer.snapshot());
@@ -102,7 +102,12 @@ function writeSavedSlots(storage,layer,expected){
     const record=JSON.stringify({version:1,seed:layer.seed,checksum:saveFingerprint(raw),raw});
     write(journalKey,record);
     write(key,raw);
-    return {saved:[raw,record,old!==null&&old!==raw?old:previousBackup],
+    const saved=[raw,record,old!==null&&old!==raw?old:previousBackup];
+    if(afterWrite){
+      afterWrite();
+      if(readSavedSlots(storage,layer).some((bytes,index)=>bytes!==saved[index]))throw Error(replacedSidecar);
+    }
+    return {saved,
       result:{ok:true,seed:layer.seed,count:layer.count(),bytes:raw.length}};
   }catch(cause){
     // Without compensation, a successful journal followed by a failed primary
@@ -141,11 +146,12 @@ export function savePack5SidecarSafe(storage,layer){
 
 // Bind the live layer to the exact three slots used during loading or published
 // by its own last verified write. Recoverable journals may differ from primary.
+// A synchronous redraw can participate in the write before its generation is accepted.
 export function mountPack5SidecarStorage(storage,layer,options){
   let expected=readSavedSlots(storage,layer);
   const load=loadSavedSlots(expected,layer,options);
-  const save=()=>{
-    const {saved,result}=writeSavedSlots(storage,layer,expected);
+  const save=afterWrite=>{
+    const {saved,result}=writeSavedSlots(storage,layer,expected,afterWrite);
     expected=saved;
     return result;
   };

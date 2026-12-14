@@ -77,8 +77,8 @@ export function createPack5LiveAdapter(world,{storage=null,upperRebuild=null,mou
       const result=persist(()=>desired?layer.place(desired.symbolicId,anchor,desired.rotation,desired.variant,{playerBox:playerBounds(player)}):layer.remove(anchor));
       return typeof result==='object'?result:{ok:result===true};
     },
-    save(){if(!owner)throw Error('No Pack 5 sidecar storage supplied');
-      return owner.save();},
+    save(afterWrite){if(!owner)throw Error('No Pack 5 sidecar storage supplied');
+      return owner.save(afterWrite);},
     importJson(raw,{confirmReplace=false,playerBox=null}={}){
       if(!owner)throw Error('No Pack 5 sidecar storage supplied');
       return owner.importJson(raw,{confirmReplace,playerBox});

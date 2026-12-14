@@ -111,15 +111,16 @@ export function createManualFivePackLiveBuilder({
     const placed=bridge.layer.place(asset.symbol,at,asset.orientation,asset.variant,
      {playerBox:body});
     if(!placed.ok)return failure(placed.reason);
-    try{bridge.save();rebuild();}
+    try{bridge.save(rebuild);}
     catch(error){
+     if(error.rollbackVerified===false)return failure('Pack5 save recovery is uncertain',
+      {storageUncertain:true,requiresRecovery:true,detail:String(error)});
      let recovery=null;
      try{
       bridge.layer.restore(previous);
-      bridge.save();
       rebuild();
      }catch(err){recovery=String(err);}
-     return failure('Pack5 live placement rolled back: '+String(error),
+     return failure('Pack5 live placement rolled back: '+String(error.cause??error),
       recovery?{storageUncertain:true,requiresRecovery:true,detail:recovery}:{});
     }
     return success(asset,at);
