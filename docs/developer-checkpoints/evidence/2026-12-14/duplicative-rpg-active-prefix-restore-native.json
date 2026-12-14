@@ -1,0 +1,79 @@
+{
+  "scope": "Native restoration of one long active Duplicative RPG lifetime on a shared Windows development host",
+  "environment": {
+    "node": "26.15.0",
+    "platform": "win32",
+    "cpu": "11th Gen Intel Core i7-11800H @ 2.30 GHz"
+  },
+  "workload": {
+    "motionEvents": 120000,
+    "recordedOutcomes": 1200,
+    "completedLives": 0,
+    "archiveBytes": 3417817,
+    "generator": "deterministic test terrain",
+    "timedOperation": "DuplicativeSession.restore",
+    "sampling": "Six interleaved fresh processes per batch. Each process warms on 10000 motion events and requests garbage collection before the timed restore."
+  },
+  "exactOutput": {
+    "originalSha256": "fd338e0b52c2e7be2a153b2370637df40406f24db3c4cbb4fadb8a621a19928e",
+    "afterAppendSha256": "9aa4c6133dede5d7fe7f608319b46fda00a8e12510eb136b21552044ed667187",
+    "outcomesAfterAppend": 1201
+  },
+  "sources": {
+    "isolatedBaseline": "98815e351ed38e4ae73648df064de9235bf12d20",
+    "isolatedCandidate": "96cbe82d7cbf996b29ce0db4c9766bf8152361ea",
+    "canonicalBaseline": "788ac6e525b9872bd391ca6ef1b802dfe8516bf3",
+    "canonicalCandidate": "ebf75e147fd1fa4b126a189092c2901245eca1c3",
+    "baselineRecordingBlob": "83c067b8dd13f44663287dd1aa35c81eb2206bb7",
+    "baselineSessionBlob": "d7cd8c6b717b0ea48efb7adca1413c88214d3fc2",
+    "candidateRecordingBlob": "b722f29e8a010cb81ee59e2cf2a63ef04dd379df",
+    "candidateSessionBlob": "432bc84420cc216fdc2bf1b6a866262136f4b448"
+  },
+  "initialIsolatedSamples": {
+    "baseline": {
+      "cpuMs": [376, 329, 313],
+      "wallMs": [334.9193, 259.8800, 271.2106],
+      "medianCpuMs": 329,
+      "medianWallMs": 271.2106
+    },
+    "candidate": {
+      "cpuMs": [173, 188, 157],
+      "wallMs": [126.2883, 149.2461, 95.5200],
+      "medianCpuMs": 173,
+      "medianWallMs": 126.2883
+    }
+  },
+  "portableIsolatedReproduction": {
+    "baseline": {
+      "cpuMs": [422, 344, 343],
+      "wallMs": [338.4768, 325.6912, 324.3736],
+      "medianCpuMs": 344,
+      "medianWallMs": 325.6912
+    },
+    "candidate": {
+      "cpuMs": [203, 172, 219],
+      "wallMs": [152.9626, 161.4011, 159.9965],
+      "medianCpuMs": 203,
+      "medianWallMs": 159.9965
+    }
+  },
+  "canonicalReproduction": {
+    "baseline": {
+      "cpuMs": [250, 235, 360],
+      "wallMs": [213.1523, 209.6308, 291.6999],
+      "medianCpuMs": 250,
+      "medianWallMs": 213.1523
+    },
+    "candidate": {
+      "cpuMs": [235, 156, 187],
+      "wallMs": [105.8454, 123.0493, 121.0276],
+      "medianCpuMs": 187,
+      "medianWallMs": 121.0276
+    }
+  },
+  "reproduce": "node perf/duplicative-rpg-active-restore.mjs 788ac6e525b9872bd391ca6ef1b802dfe8516bf3 ebf75e147fd1fa4b126a189092c2901245eca1c3",
+  "qualificationRemaining": [
+    "Installed IndexedDB and service-worker recovery of an active long recording",
+    "Whole-game restore, playback and sustained memory on the physical target iPhone"
+  ]
+}
