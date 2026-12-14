@@ -25,6 +25,7 @@ if (await lstat(stage).then(() => true, error => { if (error.code !== 'ENOENT') 
 
 const temporary = await mkdtemp(resolve(dirname(stage), '.' + basename(stage) + '-'));
 let linked = 0, copied = 0, assetBytes = 0;
+let recoverySha256;
 try {
   for (let first = 0; first < entries.length; first += 32) {
     const batch = await Promise.allSettled(entries.slice(first, first + 32).map(async ([path, sha]) => {
@@ -52,10 +53,25 @@ try {
     const failed = batch.find(result => result.status === 'rejected');
     if (failed) throw failed.reason;
   }
+  // The worker's network recovery page is served outside the offline cache.
+  if (Object.hasOwn(assets, './sw-m5.js')) {
+    const worker = await readFile(resolve(temporary, 'sw-m5.js'), 'utf8');
+    if (worker.includes("new URL('recover.html',root)")) {
+      const release = /^const ASSET_RELEASE='([^']+)';$/m.exec(worker)?.[1];
+      const cached = Object.hasOwn(assets, './recover.html');
+      const target = resolve(temporary, 'recover.html');
+      const recovery = await readFile(cached ? target : 'recover.html');
+      if (!release || !recovery.toString().includes('data-mw-release="' + release + '"'))
+        throw Error('Stage recovery document does not match the verified worker release');
+      if (!cached) await writeFile(target, recovery, { flag: 'wx' });
+      recoverySha256 = digest(recovery);
+    }
+  }
   await writeFile(resolve(temporary, manifestName), manifest, { flag: 'wx' });
   await rename(temporary, stage);
 } catch (error) {
   await rm(temporary, { recursive: true, force: true });
   throw error;
 }
-console.log(JSON.stringify({ version, assets: inventory.length, files: entries.length, assetBytes, linked, copied, manifestSha256: digest(manifest) }));
+console.log(JSON.stringify({ version, assets: inventory.length, files: entries.length, assetBytes, linked, copied,
+  manifestSha256: digest(manifest), recoverySha256 }));
