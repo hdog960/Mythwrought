@@ -64,7 +64,7 @@ function hearthRoofRow(cell, overlay, plan, at) {
 /** Keep only the verified roof cells while comparing alternate poses in one survey. */
 export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
   const profiles = new Map();
-  function verifyPose(entry, plan) {
+  function screenPose(entry, plan) {
     const profile = profiles.get(entry);
     if (profile?.overCapacity) return false;
     if (!profile?.staticPlacements.length) return true;
@@ -73,16 +73,17 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
     // Horizontal alignment repeats every chunk. The exact height selects the inherited section boundaries.
     const key = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
     if (profile.decisions.has(key)) return profile.decisions.get(key);
-    let fits = true;
+    let decision = true;
     try {
       validateHearthRoofBudget(profile, plan, hearthPositionTransform(profile, plan).at);
     } catch (error) {
       if (!(error instanceof Pack3ChunkBudgetExceeded || error instanceof Pack3UncertifiedRotation)) throw error;
-      fits = false;
+      decision = error instanceof Pack3ChunkBudgetExceeded ? 'pack3-section-budget' : false;
     }
-    if (profile.decisions.size < 1024) profile.decisions.set(key, fits);
-    return fits;
+    if (profile.decisions.size < 1024) profile.decisions.set(key, decision);
+    return decision;
   }
+  const verifyPose = (entry, plan) => screenPose(entry, plan) === true;
   return Object.freeze({
     async preparePlot(entry, site) {
       const hearth = entry.canonicalId.startsWith('r1:');
@@ -108,6 +109,7 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
       profiles.set(entry, { original: { footprint: overlay.original.footprint }, authoredRoofOrientations: overlay.authoredRoofOrientations,
         staticPlacements, bottom, top, decisions: new Map() });
     },
+    screenPose,
     verifyPose,
     verifyPlot: (entry, { plan }) => verifyPose(entry, plan),
   });

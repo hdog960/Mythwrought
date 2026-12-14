@@ -1,0 +1,81 @@
+{
+  "sourceScope": {
+    "site": "civ:surface-v1:17666723:-1:-1",
+    "seed": 17666723,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "siteCenter": [
+    -292,
+    7,
+    -267
+  ],
+  "grade": "exact retained native draft on the production catalog",
+  "productionApprovedVersions": 191,
+  "noCatalogAdmissionChange": true,
+  "originalAllowedBuildings": 8,
+  "verifiedColdBuildings": 8,
+  "verifiedColdResidents": 8,
+  "verifiedServices": {
+    "ok": true,
+    "beds": 8,
+    "minimumResidents": 8,
+    "missing": []
+  },
+  "physicalRoad": {
+    "links": 7,
+    "pavedCells": 1038,
+    "lengths": [
+      295,
+      177,
+      23,
+      158,
+      37,
+      193,
+      233
+    ]
+  },
+  "receiptHashes": {
+    "placement": "6edfa0b037b3e905287c4f03326745d9443fd230ae7b470a9eb132ffd98b6cef",
+    "paving": "f80bde0e558cb3b6cbbdfe30ec978cdb660e88c63beeb5a89cbb60b230849d03"
+  },
+  "raisedOriginal": {
+    "canonicalId": "r1:house:enchanted-forest:medium:002",
+    "sourceVersion": "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08",
+    "origin": [
+      -441,
+      12,
+      -325
+    ],
+    "turns": 0,
+    "foundationCells": 878,
+    "allowedFoundationCells": 1088,
+    "allowedSupportDepth": 4
+  },
+  "exactWorldProvenance": {
+    "path": "docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1244-medium-012-supported-stage.json.gz",
+    "sha256": "102802699a2ffcb5d8f1b334b10a45bc009dcb597b81ac3604ba2bce64dc3f46"
+  },
+  "timing": {
+    "measuredNativePhaseMilliseconds": 87747,
+    "measuredTotalMilliseconds": 121389,
+    "geometryReads": 16
+  },
+  "command": "node tools/civilization/audit-ordinary-village-cohort.mjs NEW_JSON enchanted-forest 1 0 --production --count=8 --seed=17666723 --region=-1,-1 --forest-clearing=2 --generator=mythwrought-world-ascension-v120 --exact-layout=LAYOUT_INPUT",
+  "actualStockExplorationQualified": false,
+  "installedWholeSettlementQualified": false,
+  "physicalIPhoneVerified": false,
+  "evidence": [
+    {
+      "path": "layout-input.json",
+      "sha256": "121ef493ebef7024927e059f1657dd06e73a01628f05db1728e0f48dcaa272e3"
+    },
+    {
+      "path": "native-report.json.gz",
+      "sha256": "93937aacb16e280f49ab1ef872d78496ed4877fa35612a648fadad3fc84a802e"
+    },
+    {
+      "path": "native-stage-pair.json.gz",
+      "sha256": "a44d6062e98e76314748ee00160d30eae2915569087b871ed56a66d39aee0a40"
+    }
+  ]
+}

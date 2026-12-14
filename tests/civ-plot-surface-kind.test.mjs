@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { placeHouse } from '../src/civilization/hearth-materializer.mjs';
-import { prepareHearthTownPlacement, surveyHearthTownPlot, surveyHearthVillagePlot } from '../src/civilization/village-plot.mjs';
+import { prepareHearthTownPlacement, prepareHearthVillagePlacement, surveyHearthTownPlot, surveyHearthVillagePlot }
+  from '../src/civilization/village-plot.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
 import { BLOCK, chunkCoord } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
@@ -184,4 +185,44 @@ test('a supported Hearth descent joins a lower natural lane without exceeding th
   assert.equal(surveyHearthVillagePlot(world, site, contract, planBuilding, { ...options, supportApproach: false }).candidate, null);
   landingTop = 4;
   assert.equal(surveyHearthVillagePlot(world, site, contract, planBuilding, options).candidate, null);
+});
+
+test('a Hearth section refusal tries the smallest higher pose that also passes the original placement', () => {
+  const world = {
+    seed: -743,
+    edits: new Map(),
+    environmentCaves: new Map(),
+    naturalUnderworldCutAt: () => false,
+    get: (_x, y, _z) => y <= 5 ? BLOCK.STONE : BLOCK.AIR,
+  };
+  const site = { classification: 'village', biome: 'enchanted-forest', center: [1194, 6, 390], radius: 16 };
+  const contract = { canonicalId: 'r1:house:enchanted-forest:medium:002', dimensions: [3, 4, 3],
+    orientations: [0], setbacks: 1, surfaceKinds: ['enchanted'], maxFoundationDepth: 4 };
+  const screened = [], planned = [];
+  const options = { radius: 1, stride: 1, supportApproach: true, detourApproach: true,
+    screenFoundation: (x, z) => x === 1193 && z === 389 ? undefined : 'different-footprint',
+    screenPose({ origin: [, y] }) {
+      screened.push(y);
+      return y === 6 ? 'pack3-section-budget' : true;
+    },
+  };
+  function planBuilding(_contract, { origin, turns }, ground) {
+    const [x, y, z] = origin;
+    planned.push(y);
+    if (y === 7) return { ok: false, reason: 'clearance' };
+    const entrance = { at: [x + 1, y + 1, z], facing: 'north' };
+    if (!ground.canUseEntrance(entrance) || !ground.canConnectRoad(entrance)) return { ok: false, reason: 'road' };
+    return { ok: true, origin, turns, entrances: [entrance] };
+  }
+  const result = surveyHearthVillagePlot(world, site, contract, planBuilding, options);
+  assert.deepEqual(screened, [6, 7, 8]);
+  assert.deepEqual(planned, [7, 8]);
+  assert.equal(result.screenedPoseRefusals, 1);
+  assert.deepEqual(result.candidate?.plan.origin, [1193, 8, 389]);
+  const check = prepareHearthVillagePlacement(() => world, site, contract, planBuilding, result.candidate, options);
+  assert.deepEqual(check.recheck(), { ok: true, candidate: result.candidate });
+  const original = surveyHearthVillagePlot(world, site, contract, planBuilding, { ...options, screenPose: () => true });
+  assert.deepEqual(original.candidate?.plan.origin, [1193, 6, 389]);
+  const refused = surveyHearthVillagePlot(world, site, contract, planBuilding, { ...options, screenPose: () => false });
+  assert.equal(refused.candidate, null);
 });

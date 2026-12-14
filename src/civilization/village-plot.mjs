@@ -44,7 +44,7 @@ export function createPlotClearanceCache(world) {
 
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
-  bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose,
+  bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose, screenHigherPose = screenPose,
   clearance = createPlotClearanceCache(world),
 } = {}) {
   const surfaces = new Map();
@@ -182,15 +182,31 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         highest = Math.max(highest, surface.topY);
       }
     }
-    const pose = { origin: [x, highest + 1, z], turns };
-    const screened = screenPose?.(pose);
-    if (screened === false || typeof screened === 'string')
-      return { ok: false, reason: screened || 'plot-render-budget' };
-    const plan = planBuildingPlacement(contract, pose, {
+    const minimum = { origin: [x, highest + 1, z], turns };
+    const screened = screenPose?.(minimum);
+    const planAt = pose => planBuildingPlacement(contract, pose, {
       isClear, surfaceAt,
       canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
       canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
     });
+    let plan;
+    if (screened === 'pack3-section-budget' && supportApproach && !tradeApproach && contract.canonicalId?.startsWith('r1:')) {
+      // Keep the natural footprint and try only the source's existing range of support.
+      for (let rise = 1; rise <= contract.maxFoundationDepth; rise++) {
+        const pose = { origin: [x, minimum.origin[1] + rise, z], turns };
+        const higher = screenHigherPose?.(pose);
+        if (higher === false || typeof higher === 'string') continue;
+        const candidate = planAt(pose);
+        if (!candidate.ok) continue;
+        plan = candidate;
+        break;
+      }
+    }
+    if (!plan) {
+      if (screened === false || typeof screened === 'string')
+        return { ok: false, reason: screened || 'plot-render-budget' };
+      plan = planAt(minimum);
+    }
     if (!plan.ok) return plan;
     const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1]));
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
@@ -274,6 +290,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
     isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance,
+    screenHigherPose: screenPose,
     screenPose: screenPose && (pose => {
       const resultAtPose = screenPose(pose);
       if (resultAtPose === false || typeof resultAtPose === 'string') result.screenedPoseRefusals = (result.screenedPoseRefusals ?? 0) + 1;

@@ -11,13 +11,14 @@ import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-s
 import { expandedDesertVillageHouseIds, inspectOrdinaryDesertVillageHomes,
   inspectSettlementHomes, ordinaryDesertVillageHomeTemplates } from '../../src/civilization/desert-village-residents.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
-import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { createCityPlotBudgetScreen, mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectSettlementCatalogCapacity, originalSettlementBuildingCount } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
-import { civilizationBiomes, discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion } from '../../src/civilization/site-discovery.mjs';
+import { civilizationBiomes, discoverProceduralSettlementSite, mayHaveSettlementBiome, settlementClassAtRegion, settlementRegionContains }
+  from '../../src/civilization/site-discovery.mjs';
 import { inspectSnowVillageWorkplaces } from '../../src/civilization/snow-village-workplaces.mjs';
 import { createHearthRoofScreen } from '../../src/civilization/hearth-materializer.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
@@ -40,6 +41,7 @@ const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
 const generatorFlag = flags.find(flag => flag.startsWith('--generator='));
 const requestedGenerator = generatorFlag?.slice('--generator='.length) ?? WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
+const exactLayoutFlag = flags.find(flag => flag.startsWith('--exact-layout='));
 const clearingFlag = flags.find(flag => flag.startsWith('--forest-clearing='));
 const townSiteFlag = flags.find(flag => flag.startsWith('--town-site='));
 const citySiteFlag = flags.find(flag => flag.startsWith('--city-site='));
@@ -71,6 +73,7 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
   (!generatorFlag || seedFlag && regionFlag &&
     [WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR].includes(requestedGenerator)) &&
+  (!exactLayoutFlag || useProduction && classification === 'village' && generatorFlag && targetCount && limit === 1) &&
   (!clearingFlag || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   (!townSiteFlag || !clearingFlag && !citySiteFlag && useProduction && biome === 'desert' && classification === 'town' &&
@@ -88,12 +91,33 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) +
-    Number(Boolean(generatorFlag)) + Number(surveyForestDistricts) +
+    Number(Boolean(generatorFlag)) + Number(Boolean(exactLayoutFlag)) + Number(surveyForestDistricts) +
     Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill) + Number(retryCityResidentialReservations) + Number(surveyOuterCityHousing));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
 const sha = value => createHash('sha256').update(value).digest('hex');
+const exactLayoutBytes = exactLayoutFlag && await readFile(exactLayoutFlag.slice('--exact-layout='.length));
+const exactLayout = exactLayoutBytes && JSON.parse(exactLayoutBytes);
+const retainedPoses = exactLayout && new Map(exactLayout.plots.map(plot => [plot.canonicalId, plot]));
+let sourceImage;
+if (exactLayout) {
+  const expectedSite = 'civ:surface-v1:' + [selectedSeed, ...selectedRegion].join(':');
+  assert.deepEqual([exactLayout.site, exactLayout.plots.length, retainedPoses.size],
+    [expectedSite, targetCount, targetCount]);
+  for (const { origin, turns, sourceVersion } of retainedPoses.values())
+    assert.ok(origin.length === 3 && origin.every(Number.isSafeInteger) && [0, 1, 2, 3].includes(turns) &&
+      /^[a-f0-9]{64}$/.test(sourceVersion));
+  if (exactLayout.sourceStage) {
+    const { path, sha256 } = exactLayout.sourceStage;
+    const stageBytes = await readFile(path);
+    assert.equal(sha(stageBytes), sha256);
+    const record = (path.endsWith('.gz') ? gunzipSync(stageBytes) : stageBytes).toString();
+    const scope = villagePlacementStageScope(record);
+    assert.deepEqual(scope, { site: expectedSite, seed: selectedSeed, generator: requestedGenerator });
+    sourceImage = openVillagePlacementStage(record, scope).stage.before;
+  }
+}
 const mediumHouses = new Set(expandedDesertVillageHouseIds);
 const homeTemplates = expandHousing || useProduction ? ordinaryDesertVillageHomeTemplates : desertVillageHomes;
 const candidateCapacity = entry => homeTemplates.filter(home => home.house === entry.canonicalId &&
@@ -243,11 +267,21 @@ for (const seed of seeds) {
     removeItem: key => bytes.delete(key) };
   let opened;
   try {
-    opened = await createMountainV8CandidateWorld(String(seed), { confirmed: true,
-      generator: requestedGenerator, storage,
-      factory: { databases: async () => [], open() { throw Error('Native survey has no databases'); } },
-      locks: { request: (name, { mode }, run) => run({ name, mode }) },
-      allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
+    if (sourceImage) {
+      const original = storageForVillageImage(seed, sourceImage);
+      for (let index = 0; index < original.length; index++) {
+        const key = original.key(index);
+        storage.setItem(key, original.getItem(key));
+      }
+      opened = openM2World(storage, planM2WorldChoice(String(seed)));
+      assert.equal(opened.source, 'primary');
+    } else {
+      opened = await createMountainV8CandidateWorld(String(seed), { confirmed: true,
+        generator: requestedGenerator, storage,
+        factory: { databases: async () => [], open() { throw Error('Native survey has no databases'); } },
+        locks: { request: (name, { mode }, run) => run({ name, mode }) },
+        allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
+    }
   } catch (error) {
     if (!isCombinedSeedAdmissionRefusal(error)) throw error;
     assert.equal(bytes.size, 0);
@@ -281,16 +315,28 @@ for (const seed of seeds) {
     const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification !== 'village');
     const plotBudget = classification === 'city' ? createCityPlotBudgetScreen(catalog, buildingOverlay, { allowCompactPack1 }) :
       screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
+    const withinRegion = (x, z) => settlementRegionContains(regionX, regionZ, x, z);
+    function retainedPlotOptions(entry) {
+      const { origin, turns } = retainedPoses.get(entry.canonicalId);
+      const [width, , depth] = entry.placement.dimensions;
+      const [w, d] = turns % 2 ? [depth, width] : [width, depth];
+      const [x, y, z] = origin;
+      return { centers: [[x + Math.floor(w / 2), y, z + Math.floor(d / 2)]], radius: 1, stride: 1,
+        supportApproach: true, detourApproach: true,
+        acceptPlacement: ({ plan }) => plan.turns === turns && plan.origin.every((coordinate, axis) => coordinate === origin[axis]) };
+    }
     let draft, homes, verifiedServices, strongestRefusedLayout;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, siteCandidate, catalog,
-      requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
-      preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
+      requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: !retainedPoses,
+      preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome &&
+        (!retainedPoses || retainedPoses.get(entry.canonicalId)?.sourceVersion === entry.sourceVersion),
+      ...(retainedPoses && { plotOptions: retainedPlotOptions, isReserved: (x, z) => !withinRegion(x, z) }),
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       rankCityFoundations: useProduction,
       surveyForestDistricts, retryDisconnectedTownPlot, populationBeforeInfill, surveyOuterCityHousing,
       retryCityResidentialReservations: retryCityResidentialReservations || useProduction && classification === 'city' && !populationBeforeInfill,
-      ...(plotBudget ? { verifyPlot: plotBudget.verifyPlot, screenPlotPose: plotBudget.verifyPose } : {}),
+      ...(plotBudget ? { verifyPlot: plotBudget.verifyPlot, screenPlotPose: plotBudget.screenPose ?? plotBudget.verifyPose } : {}),
       ...(selectedRegion ? { onRoadSurvey(road) {
         roads.push(road);
         if (classification !== 'village') console.log(JSON.stringify({ stage: 'road progress', site: site.id,
@@ -337,7 +383,8 @@ for (const seed of seeds) {
           buildHearthsDoorSuccessor: buildingOverlay });
         const placement = materializer.stage(storage);
         if (!placement.ok) return refused(placement);
-        const road = prepareCombinedSettlementRoad({ ...placement, survey: proposal, verifyNavigation: true, allowCompactPack1 });
+        const road = prepareCombinedSettlementRoad({ ...placement, survey: proposal, verifyNavigation: true, allowCompactPack1,
+          ...(retainedPoses && { isReserved: (x, z) => !withinRegion(x, z) }) });
         if (!road.ok) return refused(road);
         if (classification === 'city' && selectedRegion) {
           const pavingSha256 = sha(road.record);
@@ -413,8 +460,10 @@ for (const seed of seeds) {
 await writeFile(output, JSON.stringify({
   scope: populationBeforeInfill ? 'Native population-before-infill layout diagnostic' :
     retryCityResidentialReservations ? 'Native city residential reservations layout diagnostic' :
-    useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
+    exactLayout ? 'Native exact original retained-pose Village rehearsal' :
+      useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
+  ...(exactLayout && { exactLayoutSha256: sha(exactLayoutBytes), ...(sourceImage && { sourceWorldStage: exactLayout.sourceStage }) }),
   ...(clearingFlag ? { forestClearing: siteCandidate } : {}),
   ...(surveyForestDistricts ? { forestDistrictSearch: true } : {}),
   ...(surveyOuterCityHousing ? { outerCityHousingSearch: true } : {}),
