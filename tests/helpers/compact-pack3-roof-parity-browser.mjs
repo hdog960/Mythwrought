@@ -126,7 +126,6 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   gl.disable(gl.CULL_FACE);
   gl.disable(gl.DITHER);
   scalar('uAspect', canvas.width / canvas.height);
-  scalar('uTan', .58);
   scalar('uVeilreachWorld', 1);
   scalar('uIslandView', 1);
   vector('uFog', [.13, .21, .34]);
@@ -147,8 +146,9 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   };
   const views = [];
   try {
-    for (const [title, offset] of [['above', [8, 13, -12]], ['beneath', [-7, -10, 12]]]) {
+    for (const [title, offset, tanHalfFov] of [['above-detail', [.75, 2, -1.1], .3], ['beneath', [-7, -10, 12], .58]]) {
       const forward = normalize(offset.map(v => -v)), right = normalize(cross([0, 1, 0], forward));
+      scalar('uTan', tanHalfFov);
       vector('uEye', target.map((v, axis) => v + offset[axis]));
       vector('uForward', forward);
       vector('uRight', right);
@@ -168,7 +168,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
         maxRgbDelta = Math.max(maxRgbDelta, delta);
         if (reference[i + 3] && [0, 1, 2].some(c => reference[i + c] !== economy[i + c])) artPixels++;
       }
-      views.push({ title, visible, artPixels, silhouette, changed, aboveTolerance, maxRgbDelta, firstFailures,
+      views.push({ title, offset, tanHalfFov, visible, artPixels, silhouette, changed, aboveTolerance, maxRgbDelta, firstFailures,
         referenceSha256: await digest(reference), indexedSha256: await digest(indexed) });
     }
     const debug = gl.getExtension('WEBGL_debug_renderer_info');

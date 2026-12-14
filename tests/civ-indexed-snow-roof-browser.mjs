@@ -182,8 +182,10 @@ async function runSelection(selection) {
         vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
       assert.equal(report.artParity.overlaySha256, sha256(after.raw));
       assert.equal(report.artParity.glError, 0);
-      assert.ok(report.artParity.views.every(view => view.visible > 100 && view.artPixels > 100 &&
-        view.silhouette === 0 && view.maxRgbDelta <= 1), 'Installed upper roof pixels differ from the expanded source');
+      assert.ok(report.artParity.views.every(view => view.visible > 100), 'The upper roof camera did not see enough of the source');
+      assert.ok(report.artParity.views.every(view => view.artPixels > 100), 'The upper roof camera did not exercise enough high-art samples');
+      assert.ok(report.artParity.views.every(view => view.silhouette === 0 && view.maxRgbDelta <= 1),
+        'Installed upper roof pixels differ from the expanded source');
     }
     Object.assign(report, { stage: 'indexed original roof rendered and recovered exactly offline', seed,
       exactOriginalCells: before.cells.length, indexedSections: after.indexedSections, indexedDraws: after.indexedDraws,
