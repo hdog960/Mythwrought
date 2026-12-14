@@ -47,7 +47,7 @@ const regional = draft.site.biome !== 'desert';
 assert.ok(draft.verifiedServices?.ok || regional && draft.verifiedServices === undefined);
 const town = draft.site.classification === 'town';
 assert.ok(!regional || !town);
-assert.ok(town ? guestReferencePath : draft.site.classification === 'village' && (regional || !guestReferencePath));
+assert.ok(town ? guestReferencePath : draft.site.classification === 'village');
 assert.deepEqual([digest(placement), digest(paving)], [draft.placementSha256, draft.pavingSha256]);
 const storage = storageForVillageImage(seed, stage.staged);
 const initialStorage = Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]);
@@ -400,6 +400,27 @@ if (regional) {
     const innLane = publicLane(inn.contract.canonicalId);
     report.lodging = evidence(verifyLeg('inn', barn.publicCell, innLane.from));
     report.lodgingDoor = evidence(verifyDoorway(innLane, verifyLeg('reception', innLane.to, inn.publicCell)));
+    if (guestReferencePath) {
+      const original = await read(guestReferencePath);
+      const plot = stage.plots.find(row => row.canonicalId === inn.contract.canonicalId);
+      assert.deepEqual([original.canonicalId, original.sourceVersion, plot.turns], [plot.canonicalId, plot.sourceVersion, 0]);
+      assert.equal(original.unchanged, true);
+      const mounted = inspectVillageGuestRooms(world, plot);
+      assert.equal(mounted.rooms.length, original.rooms.length);
+      const move = point => point.map((coordinate, axis) => coordinate - original.arrival[axis] + inn.publicCell[axis]);
+      const rooms = mounted.rooms.map(room => {
+        const prior = original.rooms.find(candidate => candidate.room === room.id);
+        assert.ok(prior.forward.ok && prior.reverse.ok);
+        assert.deepEqual([move(prior.bed), prior.variant, prior.rotation], [room.bed, room.variant, room.rotation]);
+        const path = prior.path.map(move);
+        assert.deepEqual(path[0], report.lodgingDoor.route.at(-1));
+        assert.deepEqual(path.at(-1), room.stance);
+        const traversal = verifyCourse(path.map(([x, feet, z]) => [x - .5, feet, z - .5]));
+        return { room: room.id, bed: room.bed, variant: room.variant, rotation: room.rotation, path, ...traversal };
+      });
+      report.guestRooms = { scope, canonicalId: plot.canonicalId, sourceVersion: plot.sourceVersion,
+        placementSha256: draft.placementSha256, pavingSha256: draft.pavingSha256, arrival: inn.publicCell, rooms, unchanged: true };
+    }
   }
 }
 assert.equal(JSON.stringify(live.save()), initial);
