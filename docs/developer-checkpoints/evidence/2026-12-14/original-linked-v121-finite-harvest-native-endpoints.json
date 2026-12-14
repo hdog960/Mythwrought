@@ -1,0 +1,115 @@
+{
+  "scope": "native observations, canonical finite plans and fresh terrain replay; installed qualification pending",
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v121",
+  "results": [
+    {
+      "id": "prismatic-facet-orchid",
+      "positions": 671,
+      "nativeWitness": "2a2de334bf7275a0717dc5df79562540d9ea584fb27d82610591804b8c2c59ea",
+      "observation": {
+        "cell": [
+          108,
+          43,
+          745
+        ],
+        "plant": "aw:facet-orchid",
+        "item": "facet-orchid-pollen",
+        "revision": 0
+      },
+      "request": {
+        "actorId": "original-stock-actor",
+        "source": "aetherwilds:natural-harvest",
+        "sourceRevision": "flora:0",
+        "expectedRevision": 0,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:flora:108:43:745",
+        "evidence": "{\"cell\":[108,43,745],\"plant\":\"aw:facet-orchid\",\"item\":\"facet-orchid-pollen\",\"revision\":0}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:flora:108:43:745",
+      "outcome": {
+        "cell": [
+          108,
+          43,
+          745
+        ],
+        "plant": "aw:facet-orchid",
+        "item": "facet-orchid-pollen",
+        "quantity": 1
+      }
+    },
+    {
+      "id": "dreadmire-night-pod",
+      "positions": 1173,
+      "nativeWitness": "979b5e8353fc343fc6822978b9749e68a8ea49a201f32d0aa717ac9d8b65af70",
+      "observation": {
+        "cell": [
+          -280,
+          11,
+          651
+        ],
+        "plant": "aw:night-pod",
+        "item": "night-pod-seed",
+        "revision": 1
+      },
+      "request": {
+        "actorId": "original-stock-actor",
+        "source": "aetherwilds:natural-harvest",
+        "sourceRevision": "flora:1",
+        "expectedRevision": 1,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:flora:-280:11:651",
+        "evidence": "{\"cell\":[-280,11,651],\"plant\":\"aw:night-pod\",\"item\":\"night-pod-seed\",\"revision\":1}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:flora:-280:11:651",
+      "outcome": {
+        "cell": [
+          -280,
+          11,
+          651
+        ],
+        "plant": "aw:night-pod",
+        "item": "night-pod-seed",
+        "quantity": 1
+      }
+    },
+    {
+      "id": "golden-savannah-dawn-cactus",
+      "positions": 1849,
+      "nativeWitness": "ed37b91326955412004b1547ba0e46127bb5b21d7d5ba9e2f8628e79849e0f2f",
+      "observation": {
+        "cell": [
+          -851,
+          30,
+          550
+        ],
+        "plant": "aw:dawn-cactus",
+        "item": "dawn-cactus-fruit",
+        "revision": 2
+      },
+      "request": {
+        "actorId": "original-stock-actor",
+        "source": "aetherwilds:natural-harvest",
+        "sourceRevision": "flora:2",
+        "expectedRevision": 2,
+        "attemptId": "aw:gateway:v2:-757:96:-28:155:flora:-851:30:550",
+        "evidence": "{\"cell\":[-851,30,550],\"plant\":\"aw:dawn-cactus\",\"item\":\"dawn-cactus-fruit\",\"revision\":2}"
+      },
+      "claim": "aw:gateway:v2:-757:96:-28:155:flora:-851:30:550",
+      "outcome": {
+        "cell": [
+          -851,
+          30,
+          550
+        ],
+        "plant": "aw:dawn-cactus",
+        "item": "dawn-cactus-fruit",
+        "quantity": 1
+      }
+    }
+  ],
+  "inventory": {
+    "facet-orchid-pollen": 1,
+    "night-pod-seed": 1,
+    "dawn-cactus-fruit": 1
+  },
+  "coldDepleted": true
+}
