@@ -99,6 +99,8 @@ The stock Bound Wedge qualification used exact v1082 (`c22b302dd8c48044f773cae07
 
 Freeplay on exact v1086 passed the stock mode selector, unused-seed confirmation and cold offline recovery with the existing RPG save preserved. [Installed Freeplay](evidence/2026-12-14/stock-freeplay-v1086-installed.json)
 
+RPG on exact v1090 passed the stock mode selector, unused-seed confirmation and cold offline recovery with the existing save preserved. [Installed RPG](evidence/2026-12-14/rpg-stock-v1090-installed.json)
+
 Stock v1048 Freeplay and RPG both passed New World creation, cold offline reopening and preservation of the historical RPG save. On the original Hollow profile, native physics verified the 285-position ground route, 19-position Windcut route and both Hollow legs in both directions, including a valid ray to the original rooted Lanterncap. The installed follow-up uses that exact route and authentic stock Journal. [Freeplay](evidence/2026-12-14/duplicative-rpg-stock-freeplay-v1048-installed.json) · [RPG](evidence/2026-12-14/duplicative-rpg-stock-rpg-v1048-installed.json) · [Original Hollow ground](evidence/2026-12-14/duplicative-rpg-original-hollow-ground-v1048-native.json) · [Original Windcut climb](evidence/2026-12-14/duplicative-rpg-original-hollow-windcut-v1048-native.json) · [Original Hollow room](evidence/2026-12-14/duplicative-rpg-original-hollow-room-v1048-native.json)
 
 The exact v1070 package passed Freeplay and RPG through stock New World, overwrite confirmation, historical save preservation and installed offline reopening. [Freeplay](evidence/2026-12-14/stock-freeplay-v1070-installed.json) · [RPG](evidence/2026-12-14/stock-rpg-v1070-installed.json)

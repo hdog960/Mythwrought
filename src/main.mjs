@@ -2837,11 +2837,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   useWarmRoom.onclick=()=>{
     const visit=readWarmRoom();
     if(!visit)return;
+    const facility=visit.service==='bathhouse'?'bathing court':'warm room';
     if(!exploration.observeInstitution(visit)){
-      message('The warm room visit could not be saved.');
+      message('The '+facility+' visit could not be saved.');
       return;
     }
-    message('You use the staffed warm room at '+visit.label+'.');
+    message('You use the staffed '+facility+' at '+visit.label+'.');
     canvas.focus({preventScroll:true});
   };
   const lodgingControls=document.createElement('div');
@@ -5965,7 +5966,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     delete canvas.dataset.aetherwildsWildlife;
     delete canvas.dataset.aetherwildsOwners;
     updateInstitutionDiscovery();
-    warmRoomControls.hidden=!readWarmRoom();
+    const publicBath=readWarmRoom();
+    warmRoomControls.hidden=!publicBath;
+    if(publicBath){
+      const action=publicBath.service==='bathhouse'?'Use the bathing court':'Use the warm room';
+      if(useWarmRoom.textContent!==action)useWarmRoom.textContent=action;
+    }
     if(isolatedMountain&&!developmentHost){
       bookRoom.hidden=lodgingDialog.open||!ordinaryService('readLodgingOffer');
       restInRoom.hidden=!ordinaryService('readGuestRest');

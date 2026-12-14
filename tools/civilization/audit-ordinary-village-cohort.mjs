@@ -44,6 +44,7 @@ const builderFlag = flags.find(flag => flag.startsWith('--builder='));
 const innFlag = flags.find(flag => flag.startsWith('--inn-evidence='));
 const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
 const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
+const bathFlag = flags.find(flag => flag.startsWith('--bath-evidence='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const siteCandidate = clearingFlag || townSiteFlag ? Number((clearingFlag ?? townSiteFlag).match(/=(\d+)$/)?.[1]) : 0;
@@ -59,15 +60,15 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (countFlag === undefined || usesProductionCatalog && targetCount > 0) &&
   (seedFlag === undefined || usesProductionCatalog && selectedSeed === (selectedSeed | 0)) &&
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
-  (!clearingFlag || useProduction && biome === 'enchanted-forest' && classification === 'village' &&
+  (!clearingFlag || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   (!townSiteFlag || !clearingFlag && useProduction && biome === 'desert' && classification === 'town' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
-  [builderFlag, innFlag].every(flag => Boolean(flag) === regionalCandidate) && (!stableFlag || regionalCandidate) &&
-  (!barnFlag || regionalCandidate && biome === 'enchanted-forest') &&
+  Boolean(builderFlag) === regionalCandidate && Boolean(innFlag || bathFlag) === regionalCandidate && (!stableFlag || regionalCandidate) &&
+  (!(barnFlag || bathFlag) || regionalCandidate && biome === 'enchanted-forest') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
-    Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + (regionalCandidate ? 2 : 0) +
-    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)));
+    Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
+    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -144,8 +145,8 @@ if (snowCandidate) assert.equal(admissions.size, 3);
 const scopedCatalog = useProduction || regionalCandidate ? null : createBuildingCatalog(ledger, { sources: [...sources.values()].map(({ source }) => source),
   admissions: [...admissions.values()], loadSource: source => sources.get(source.canonicalId).load(source) });
 const regional = regionalCandidate ? await loadRegionalVillageCandidates({ builder: builderFlag.slice('--builder='.length), biome,
-  innPath: innFlag.slice('--inn-evidence='.length), stablePath: stableFlag?.slice('--stable-evidence='.length),
-  barnPath: barnFlag?.slice('--barn-evidence='.length),
+  innPath: innFlag?.slice('--inn-evidence='.length), stablePath: stableFlag?.slice('--stable-evidence='.length),
+  barnPath: barnFlag?.slice('--barn-evidence='.length), bathPath: bathFlag?.slice('--bath-evidence='.length),
   onGeometryRead() { geometryReads++; } }) : null;
 const catalog = useProduction ? production.catalog : regional ? overlayCandidateCatalog(regional.catalog, production.catalog, regional.versions) :
   snowCandidate ? overlayCandidateCatalog(scopedCatalog, production.catalog, admissions) : scopedCatalog;

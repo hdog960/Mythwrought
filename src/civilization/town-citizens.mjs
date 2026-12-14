@@ -1,5 +1,4 @@
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR, isGeneratedDungeonGenerator } from '../environment-ground.mjs';
-import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { reviewedBrassfanCatalog } from './brassfan-sites.mjs';
@@ -24,7 +23,8 @@ const saffronvaultContract = {
   canonicalId: 'r2:temple:desert:medium:04',
   sourceVersion: 'ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637',
   extents: { x: 37, z: 43 }, altar: [24, 2, 37],
-  floor: resolveManualFivePackAsset('pack2:013', { orientation: 0 }).numericId,
+  // The reviewed asset pins this exact altar floor to its native wood receiving material.
+  floor: BLOCK.WOOD,
   landmark: { id: 'saffronvault-hall-of-quiet', label: 'Saffronvault Hall of Quiet' },
   // The original copying hall, sealed texts and quiet nave fit the existing archivist covenant.
   temple: { actorId: 'player:divinity', claim: 'civ:saffronvault-inscription',

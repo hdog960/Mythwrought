@@ -133,6 +133,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
     const readPublic = () => publicCell && observeGroundedService({
       getWorld, readPlayer, isCurrent, point: publicCell, floor: contract.floor ?? BLOCK.STONE,
       source: { id: settlementLandmarkId(scope.site, key), label: building, canonicalId, sourceVersion,
+        ...(contract.publicService && { service: contract.publicService }),
         ...(contract.stall && { stall: contract.stall }) },
     })?.read();
     const citizen = await openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),

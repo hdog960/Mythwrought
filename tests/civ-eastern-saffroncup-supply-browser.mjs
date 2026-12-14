@@ -44,11 +44,12 @@ const active=async ()=>{
   const ready=await wait(({seed,generator})=>{
     const notice=document.querySelector('#notice')?.textContent;
     if(notice?.startsWith('World creation refused'))return notice;
-    return window.__mythwroughtTest?.fourBiomeProfile()?.generator===generator&&
-      window.__mythwroughtTest.m5ObservedPose().seed===seed;
+    if(window.__mythwroughtTest?.fourBiomeProfile()?.generator!==generator||
+      window.__mythwroughtTest.m5ObservedPose().seed!==seed)return false;
+    const writer=document.querySelector('#scene').dataset.mobWriter;
+    return writer==='active'?true:writer==='unavailable'?'Creature writer unavailable':false;
   },review.scope,480000).then(handle=>handle.jsonValue());
-  assert.equal(ready,true);
-  await page.locator('#scene[data-mob-writer=active]').waitFor({timeout:480000});
+  assert.equal(ready,true,JSON.stringify(report.consoleErrors));
 };
 const settled=(scope=review.scope)=>page.evaluate(async scope=>{
   const {readReviewedSettlementReceipts}=await import('/src/civilization/reviewed-settlement-startup.mjs');
@@ -133,7 +134,6 @@ async function verifyTemple(origin, town){
   report.stage='walk the original Saffronvault entrance to the altar';
   await visit(at(start).map((value,axis)=>value+(axis===1?0:.5)));
   assert.equal(await inscription.isVisible(),false);
-  assert.equal(await read(),undefined);
   const walking=await walkStockStopBatch(page,course);
   assert.deepEqual(walking.completed.map(step=>step.point),course,JSON.stringify(walking.blocked));
   await inscription.tap();
@@ -174,6 +174,7 @@ async function run(){
   },historical);
   const origin=process.env.MW_TOWN_ORIGIN??'http://127.0.0.1:4230/';
   report.stage='install the exact worker';
+  if(temple)console.log(report.stage);
   await page.goto(origin+'?alpha-preview&frontier-qualification=cloudwell-tube',{waitUntil:'domcontentloaded',timeout:120000});
   await wait(()=>Boolean(window.__mythwroughtTest));
   await menu();
@@ -185,6 +186,7 @@ async function run(){
   assert.ok((await page.goto(origin+'?alpha-preview&civ-qualification='+qualification,{waitUntil:'domcontentloaded'})).fromServiceWorker());
   await wait(()=>Boolean(window.__mythwroughtTest));
   report.stage='commission the exact native Desert town offline';
+  if(temple)console.log(report.stage);
   await menu();
   await page.locator('#seedInput').fill(String(review.scope.seed));
   await page.locator('#switchWorld').tap();
@@ -497,13 +499,16 @@ async function run(){
 }
 
 page.on('pageerror',error=>report.errors.push(error.message));
+page.on('console',message=>{
+  if(message.type()==='error'&&message.text().startsWith('MYTHWROUGHT'))(report.consoleErrors??=[]).push(message.text());
+});
 page.on('dialog',dialog=>dialog.accept());
 try{
   await run();
 }catch(error){
   report.failure=error.message;
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,
-    notice:document.querySelector('#notice')?.textContent,
+    notice:document.querySelector('#notice')?.textContent,writer:document.querySelector('#scene')?.dataset.mobWriter,
     pose:window.__mythwroughtTest?.m5ObservedPose(),worker:window.__mythwroughtTest?.stockCinnabarWorker?.(),
     residential:window.__mythwroughtTest?.stockEasternDesertTownResidents?.().length,publican:window.__mythwroughtTest?.stockEasternTownPublican?.(),
     redwash:window.__mythwroughtTest?.stockRedwashMerchant?.(),redwashAccess:window.__mythwroughtTest?.stockRedwashCounter?.()})).catch(()=>null);

@@ -8,7 +8,7 @@ import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-comp
 import { meshChunk } from '../voxel.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
-import { originalInstitutionPlacement } from './original-institution.mjs';
+import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
 import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
@@ -20,6 +20,8 @@ export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(ce
 
 const bearings = ['north', 'east', 'south', 'west'];
 const wallMaterials = new Set(['builtin:stone', 'builtin:wood', 'pack2:017', 'pack4:035']);
+export const isOriginalModuleBlueprint = blueprint => /^r3[ab]?:/.test(blueprint.id) &&
+  blueprint.envelope && Array.isArray(blueprint.modules);
 
 function originalWallPlot(blueprint, plan) {
   const { x, y, z, width, height, depth } = blueprint.envelope;
@@ -72,15 +74,21 @@ function originalModulePlot(blueprint, plan) {
       facing === entrance.facing && at([x, y, z]).every((value, axis) => value === entrance.at[axis])))
       throw Error('Original module entrance differs from its plan');
   }
-  const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
+  const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
       feature.name === 'anvil' && feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
     const registeredMaterial = /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
+    const declaredAnvil = asset === 'pack5:088' && blueprint.type === 'armorer' && authored?.variant === 'blackiron-horn' &&
+      blueprint.features?.some(feature => feature.assetRef === asset && feature.position.every((value, axis) => value === cell[axis]));
+    if (authored && (!bearings.includes(authored.orientation) || Object.keys(authored.state ?? {}).length ||
+        Object.keys(authored).some(key => !['orientation', 'state', 'variant'].includes(key))))
+      throw Error('Original module contains a physical state that requires a receiving contract: ' + asset);
     if (extra.length || ![x, y, z].every(Number.isSafeInteger) ||
-        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil))
+        x < 0 || x >= width || y < 0 || y >= height || z < 0 || z >= depth || !(registeredMaterial || anvil || declaredAnvil))
       throw Error('Original module cell needs a verified material and orientation: ' + asset);
-    return { at: cell, asset, ...(anvil && { variant: 'blackiron-horn' }) };
+    const orientation = authored?.orientation, variant = authored?.variant ?? (anvil ? 'blackiron-horn' : undefined);
+    return { at: cell, asset, orientation, variant };
   }));
   return { overlay: { staticPlacements, doors: [] }, at };
 }
@@ -135,14 +143,14 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
-    const institution = blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1';
+    const institution = isOriginalInstitutionBlueprint(blueprint);
     if (blueprint.type === 'city-wall') {
       const plot = originalWallPlot(blueprint, plan);
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (isOriginalMountainMarket(plan.canonicalId)) {
       const plot = prepareOriginalMountainMarket(blueprint, plan);
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
-    } else if (plan.canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
+    } else if (isOriginalModuleBlueprint(blueprint)) {
       const plot = originalModulePlot(blueprint, plan);
       positioned.push({ plan, approach: approaches[0], approachFill, ...plot });
     } else if (institution || Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) {

@@ -7,9 +7,10 @@ import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs'
 import { Pack3UncertifiedRotation } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
 import { validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
+import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenIndexedFoundation } from '../../src/civilization/settlement-foundation-centers.mjs';
-import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
+import { isOriginalModuleBlueprint, mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
@@ -18,7 +19,7 @@ import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain
 import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
-import { originalModulePlacement } from './original-module-placement.mjs';
+import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, output, seedText, generator, regionText, ...ids] = process.argv.slice(2);
@@ -60,10 +61,10 @@ for (const canonicalId of ids) {
   assert.equal(authenticatePinnedBlueprint(blueprint, source), sourceVersion);
   let institution, contract;
   try {
-    if (blueprint.schema === 'mythwrought.building-pool.roadmap-4b.v1') {
+    if (isOriginalInstitutionBlueprint(blueprint)) {
       institution = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
       contract = institution.contract;
-    } else if (canonicalId.startsWith('r3:') && blueprint.envelope && Array.isArray(blueprint.modules)) {
+    } else if (isOriginalModuleBlueprint(blueprint)) {
       const manualCells = blueprint.modules.reduce((count, { cells }) =>
         count + cells.filter(([, , , asset]) => asset.startsWith('pack1:') || asset.startsWith('pack4:')).length, 0);
       if (manualCells > MANUAL14_MAX_CELLS) {
@@ -89,8 +90,9 @@ for (const canonicalId of ids) {
   }
   const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
   const promising = [], seenPlots = new Set(), refusals = {};
-  const roof = blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
-    .map(([x, y, z, asset]) => ({ at: [x, y, z], asset }))) ?? [];
+  const roof = institution ? institution.overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
+    blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
+      .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ?? [];
   const roofHeights = [...new Set(roof.map(({ at }) => at[1]))], roofAlignments = new Map();
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
@@ -106,7 +108,7 @@ for (const canonicalId of ids) {
           const alignment = [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
             ...roofHeights.map(height => runtimeSectionForY(y + height))].join(',');
           if (!roofAlignments.has(alignment)) {
-            const { width, depth } = blueprint.envelope;
+            const [width, , depth] = contract.dimensions;
             const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
             let refusal = null;
             try { validateHearthRoofBudget({ staticPlacements: roof }, plan, at); }
@@ -147,6 +149,7 @@ for (const canonicalId of ids) {
       assert.ok(hasWalkableSettlementEntrance(cold, candidate), 'Original public approach is unusable');
       let interiors;
       if (institution) interiors = verifyOriginalInstitution(cold, blueprint, institution, plan, hearthsDoorCrossing);
+      else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {
         const at = tradePlacementTransform(blueprint, plan);
         const routeTargets = readOriginalTradeRouteTargets(blueprint);

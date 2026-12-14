@@ -5,6 +5,7 @@ import { openPlacedIcetrailShelter, openRegionalAnimalShelter } from './icetrail
 import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
 import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
+import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
@@ -51,6 +52,7 @@ export async function openOrdinarySettlement(ports, scope) {
   const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
+  const originalBaths = biome === 'enchanted-forest' ? originalForestBathhouses : [];
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length) return null;
   const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
   const activePorts = { ...ports, isCurrent };
@@ -69,7 +71,7 @@ export async function openOrdinarySettlement(ports, scope) {
   }
   if (originalBarns.length || originalInns.length) {
     const [residents, workplaces] = await Promise.all([housing,
-      openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns] })]);
+      openVillageWorkplaces(activePorts, receipts, { biome, contracts: [...originalBarns, ...originalInns, ...originalBaths] })]);
     if (!isCurrent()) return null;
     const venues = await Promise.all(workplaces.filter(workplace => workplace.occupation === 'barn-worker').map(workplace => {
       const contract = originalBarns.find(barn => barn.canonicalId === workplace.canonicalId);
@@ -79,6 +81,7 @@ export async function openOrdinarySettlement(ports, scope) {
       });
     }));
     const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
+    const baths = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
     const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
     if (!isCurrent()) return null;
     const trade = routeStockSettlementVenues(venues.filter(Boolean));
@@ -86,6 +89,7 @@ export async function openOrdinarySettlement(ports, scope) {
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
+      readWarmRoom: () => ports.canTrade?.() === true ? baths?.observe() ?? null : null,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest });
   }
   const [residents, services, workplaces, produce, yard] = await Promise.all([

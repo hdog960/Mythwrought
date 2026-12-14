@@ -17,7 +17,8 @@ const replayedDraw = creation.stage === 'stock Survival world created offline af
 assert.ok(naturalDraw || replayedDraw);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
 assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
-const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft');
+const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft' &&
+  (!route.approach.site || row.site.id === route.approach.site));
 assert.ok(draft);
 const identity = { seed, generator, site: draft.site.id };
 const town = draft.site.classification === 'town';

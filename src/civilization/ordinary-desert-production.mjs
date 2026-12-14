@@ -8,6 +8,7 @@ import { inspectIcetrailShelter, inspectRegionalStableShelter } from './icetrail
 import { cinnabarProduceWorkday } from './original-cinnabar-produce.mjs';
 import { desertLumberyardWorkday } from './original-desert-lumberyard.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
+import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
@@ -19,7 +20,8 @@ import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
 
 const regionalBarns = [...originalRegionalGrainBarns, ...originalFiberBarns];
-const regionalWorkplaces = [...regionalBarns, ...originalRegionalInns];
+const regionalServices = [...originalRegionalInns, ...originalForestBathhouses];
+const regionalWorkplaces = [...regionalBarns, ...regionalServices];
 const regionalVillageBiomes = ['temperate', 'mountain', 'enchanted-forest'];
 
 export function inspectProductionVillageServices(world, site, plots, homeTemplates) {
@@ -79,7 +81,7 @@ export async function openOrdinaryDesertProduction({
     const capacity = inspectSettlementCatalogCapacity({ ...opened, biome, classification: 'village' });
     if (!capacity.byCount.some(row => row.state === 'ready-for-terrain-survey')) return false;
     const entries = opened.catalog.query({ biome, settlement: 'village' });
-    return [regionalBarns, originalRegionalInns, originalRegionalStableShelters].every(family =>
+    return [regionalBarns, regionalServices, originalRegionalStableShelters].every(family =>
       entries.some(entry => family.some(policy => policy.canonicalId === entry.canonicalId && policy.sourceVersion === entry.sourceVersion &&
         entry.placement.orientations.includes(policy.turns))));
   });

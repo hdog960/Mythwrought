@@ -6,12 +6,14 @@ import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 /** Build a native comparison catalog in memory. No production approval or storage writes. */
-export async function loadRegionalVillageCandidates({ builder, biome, innPath, stablePath, barnPath, onGeometryRead }) {
+export async function loadRegionalVillageCandidates({ builder, biome, innPath, stablePath, barnPath, bathPath, onGeometryRead }) {
   const { builderHead, builderTree, ledger, sources, createBuildingCatalog } = await openPinnedBuilderSources(builder);
   const admissions = [], candidates = new Map(), overlays = new Map(), loaded = new Map();
-  const archives = [[innPath, row => row.reception?.liveCoverage]];
+  const archives = [];
+  if (innPath) archives.push([innPath, row => row.reception?.liveCoverage]);
   if (stablePath) archives.push([stablePath, row => row.shelter?.liveCoverage]);
   if (barnPath) archives.push([barnPath, row => row.workday?.occupation === 'barn-worker']);
+  if (bathPath) archives.push([bathPath, row => row.workday?.occupation === 'bath-attendant' && row.workday.liveCoverage]);
   for (const [path, hasEvidence] of archives) {
     const archive = await readFile(path);
     const report = JSON.parse(path.endsWith('.gz') ? gunzipSync(archive) : archive);

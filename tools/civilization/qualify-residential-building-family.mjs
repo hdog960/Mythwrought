@@ -8,6 +8,7 @@ import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/cata
 import { manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
+import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
@@ -205,7 +206,17 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         try { result.shelter = verifyOriginalStableShelter(cold, blueprint, plan, overlay); }
         catch (error) { result.shelterRefusal = String(error.message).split('\n')[0]; }
       } else {
-        try { result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource); }
+        try {
+          result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource);
+          const bath = originalForestBathhouses.find(contract => contract.canonicalId === canonicalId && contract.sourceVersion === sourceVersion);
+          if (bath) {
+            const row = result.workday;
+            assert.deepEqual([bath.publicCell, bath.routeOffset], [row?.visitor.cell, row?.route]);
+            assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [bath]).length, 1,
+              'The original bathing court failed live workplace verification');
+            row.liveCoverage = true;
+          }
+        }
         catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }
       }
       result.placement = placement ?? contract;

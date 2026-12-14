@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { originalInstitutionPlacement } from '../../src/civilization/original-institution.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
+import { collides } from '../../src/voxel.mjs';
 
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
@@ -16,6 +17,8 @@ export function verifyOriginalInstitution(world, blueprint, { entries, materials
   const fixtures = overlay.staticPlacements.filter(({ asset }) => materialIds.has(asset))
     .map(({ at: position, asset }) => ({ at: at(position), id: materialIds.get(asset) }));
   for (const fixture of fixtures) assert.equal(world.manual14Layer.get(fixture.at)?.numericId, fixture.id);
+  if (blueprint.type === 'civic-hall' && blueprint.schema === 'mythwrought.building-pool.roadmap-4.v1')
+    return { rooms: verifyCivicGallery(world, blueprint, playerAt, entries[0].at), fixtures };
 
   const originalRoutes = new Set(blueprint.navigation.map(({ at }) => at.join(',')));
   const queue = [entries[0].at];
@@ -48,4 +51,41 @@ export function verifyOriginalInstitution(world, blueprint, { entries, materials
     return { kind, entranceToRoom: route.length, forward: forward.reached, reverse: reverse.reached };
   });
   return { rooms, fixtures };
+}
+
+function verifyCivicGallery(world, blueprint, playerAt, entrance) {
+  const navigation = new Map(blueprint.navigation.flatMap(({ at, mode }) => {
+    const [x, y, z] = playerAt([at[0] + .5, at[1], at[2] + .5]);
+    const heights = mode === 'walk' ? [y] : [y, y - .5, y - .25, y - .75];
+    const feet = heights.find(height => !collides(world, x, height, z) && collides(world, x, height - .002, z));
+    return feet === undefined ? [] : [[at.join(','), { at, mode, point: { x: x - .5, feet, z: z - .5 } }]];
+  }));
+  const entry = navigation.get(entrance.join(','));
+  assert.ok(entry, 'Original civic entrance has no mounted floor');
+  const queue = [entry], previous = new Map([[entrance.join(','), null]]);
+  const checkedEdges = new Set();
+  for (const current of queue) {
+    const [x, y, z] = current.at;
+    for (const [dx, dz] of Object.values(directions)) for (const dy of [0, 1, -1]) {
+      const key = [x + dx, y + dy, z + dz].join(','), next = navigation.get(key);
+      if (!next || previous.has(key) || dy && current.mode === 'walk' && next.mode === 'walk') continue;
+      const edge = [current.at.join(','), key].sort().join('|');
+      if (checkedEdges.has(edge)) continue;
+      checkedEdges.add(edge);
+      const leg = [current.point, next.point];
+      if (!traverseRetainedDescent(world, leg).ok || !traverseRetainedDescent(world, leg.toReversed()).ok) continue;
+      previous.set(key, current);
+      queue.push(next);
+    }
+  }
+  return blueprint.spaces.map(({ kind, access }) => {
+    assert.ok(previous.has(access.join(',')), kind + ' lacks a grounded civic route');
+    const route = [];
+    for (let node = navigation.get(access.join(',')); node; node = previous.get(node.at.join(','))) route.push(node);
+    const points = route.map(node => node.point);
+    const forward = traverseRetainedDescent(world, points.toReversed()), reverse = traverseRetainedDescent(world, points);
+    assert.ok(forward.ok && reverse.ok, JSON.stringify({ kind, forward, reverse }));
+    return { kind, entranceToRoom: route.length, steps: route.filter(node => node.mode !== 'walk').length,
+      forward: forward.frames, reverse: reverse.frames };
+  });
 }
