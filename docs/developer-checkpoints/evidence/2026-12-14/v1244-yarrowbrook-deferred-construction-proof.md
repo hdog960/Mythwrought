@@ -1,0 +1,18 @@
+# Yarrowbrook deferred construction proof
+
+Run the prepared proof against the private v1244 manifest and its exact release marker. Use an assigned installed Chromium lane. The fixture recovers the original Yarrowbrook placement and paving through the existing scoped settlement receipt owner. The runner requires both original receipt digests and all 14 stored Pack 5 rows. [Original native pair](ordinary-temperate-neg1777979795-v1226-production-stage.json.gz) ? [Scoped receipt loader](../../../../tests/helpers/civ-reviewed-offline-stage.mjs)
+
+~~~powershell
+$env:VEILREACH_ORIGIN = 'http://127.0.0.1:4173/'
+$env:CIV_PACK5_HYDRATION_RELEASE = 'EXACT_RELEASE_MARKER'
+$env:CIV_PACK5_HYDRATION_REPORT = 'FRESH_REPORT_PATH'
+node tests/civ-pack5-hydration-browser.mjs
+~~~
+
+Set the preview port and release marker to the verified stage values. The report captures the Chromium version and its fresh profile path. The optional `CIV_PACK5_HYDRATION_PROFILE_ROOT` selects a short writable directory for the disposable profile. The optional `CHROMIUM_EXECUTABLE_PATH` uses the existing pinned installation. Run the same command with `--prepare` and a fresh report path to authenticate the native inputs without starting a browser. [Runner](../../../../tests/civ-pack5-hydration-browser.mjs)
+
+The timing check pauses the existing Pack 5 terrain renderer request on one reload using a temporary DevTools service-worker bypass. The response continues unchanged. The browser uses the local fixture camera only to reach the independently checked bedside stance. It selects the authored roof from Settings, verifies the genuinely available target and presses the stock Place control while hydration is pending. The separate cold step restores normal worker routing, disconnects the origin and requires the shell response to come from the installed worker.
+
+Both the pending and mounted checks compare SHA-256 for each exact base, profile, Pack 2, Pack 3, Manual 1/4 and Pack 5 slot. Before and after mounting, the position is `[-1171.5, 10.01, 257.5]`, the targeted support is `[-1172, 9, 258]`, and the highlighted cell is the original Wanderer Quilt at `[-1172, 10, 258]`. The native ray accepts that empty-looking cell before Pack 5 hydrates and the attached owner rejects it as occupied afterward. The disconnected reopen must recover all 14 identities and both exact receipts. [Native cross-owner regression](../../../../tests/civ-pack3-placement-owner.test.mjs)
+
+Prepared status describes authenticated native inputs and a native ray. Installed results begin only when the browser runner records the exact release and completes the cold recovery.
