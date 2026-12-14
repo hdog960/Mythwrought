@@ -34,6 +34,7 @@ export function originalInstitutionPlacement(blueprint, sourceVersion) {
     maxFoundationDepth: 4, maxFoundationCells: foundations.length * 4, maxSurfaceRise: 4 };
   const [width, height, depth] = bounds;
   const overlay = {
+    authoredRoofOrientations: legacy,
     original: { id, footprint: { width, height, depth }, walkable: blueprint.navigation.map(({ at }) => at),
       portals: entries.map(({ at }) => ({ at, from: 'outside', passable: true })) },
     staticPlacements: blueprint.cells.map(cell => ({ ...cell, orientation: cell.facing,

@@ -1,7 +1,7 @@
 import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 // Pack 3 isolated physical runtime bridge candidate. Not activated in main.mjs.
 // The existing VoxelWorld, schema-1 saves and player control path are unchanged.
-import {resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS} from './pack3.mjs';
+import {resolveAuthoredPack3Asset,resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS} from './pack3.mjs';
 import {FULL_CUBE,raycastShapes} from '../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {CHUNK_SIZE,BLOCK} from '../voxel.mjs';
@@ -70,8 +70,11 @@ function corners(axis,p,u0,u1,v0,v1,dir){
 // Genuine source physical AABB union surface tessellation: internal faces
 // disappear; each exposed quad retains its own material/tone, not a cubic proxy.
 // Returns the existing renderer's nine-float interleaved vertex layout.
-export function meshPack3PhysicalAsset(symbol,orientation='north'){
-  const asset=resolvePack3BuilderAsset(symbol,orientation),cacheKey=asset.blockId+':'+asset.yaw;
+const resolveAsset=(symbol,orientation,authoredRoof)=>
+  (authoredRoof?resolveAuthoredPack3Asset:resolvePack3BuilderAsset)(symbol,orientation);
+
+export function meshPack3PhysicalAsset(symbol,orientation='north',authoredRoof=false){
+  const asset=resolveAsset(symbol,orientation,authoredRoof),cacheKey=asset.blockId+':'+asset.yaw;
   if(meshCache.has(cacheKey))return meshCache.get(cacheKey);
   const parts=asset.parts;
   const bounds=[0,1,2].map(i=>[...new Set(parts.flatMap(q=>[q.box[i],q.box[i+3]]))].sort((a,b)=>a-b));
@@ -123,8 +126,8 @@ const compare=(a,b)=>a.at[0]-b.at[0]||a.at[1]-b.at[1]||a.at[2]-b.at[2];
 const bucketKey=at=>Math.floor(at[0]/CHUNK_SIZE)+','+
   Math.floor(at[2]/CHUNK_SIZE)+','+sectionForY(at[1]);
 
-export function pack3AssetBudget(asset,yaw){
-  const mesh=meshPack3PhysicalAsset(asset,yaw);
+export function pack3AssetBudget(asset,yaw,authoredRoof=false){
+  const mesh=meshPack3PhysicalAsset(asset,yaw,authoredRoof);
   if(!indexedAssetCost.has(mesh)){
     const {vertices,indices}=indexTerrainTriangles([mesh.vertices]);
     indexedAssetCost.set(mesh,Object.freeze({raw:mesh.vertexCount,vertices:vertices.length/9,bytes:vertices.byteLength+indices.byteLength}));
@@ -136,9 +139,9 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
   const sums=new Map();
   function add(sums,bucket,entry){
     if(allowIndexed){
-      const cost=pack3AssetBudget(entry.asset,entry.yaw);
+      const cost=pack3AssetBudget(entry.asset,entry.yaw,entry.authoredRoof);
       sums.raw+=cost.raw;sums.vertices+=cost.vertices;sums.bytes+=cost.bytes;
-    }else sums.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
+    }else sums.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
     if(sums.raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&
         (!allowIndexed||sums.vertices>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||sums.bytes>chunkByteLimit))
       throw new Pack3ChunkBudgetExceeded(bucket);
@@ -158,7 +161,8 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
 export function validatePack3ChunkVertexBudget(records,{allowIndexed=false}={}){
   if(!Array.isArray(records)||records.length>PACK3_RUNTIME_LIMIT)
     throw new RangeError('Invalid construction placements');
-  requirePack3ChunkBudget(records.map(({at,asset,orientation})=>({at:coord(at),asset,yaw:orientation})),undefined,allowIndexed);
+  requirePack3ChunkBudget(records.map(({at,asset,orientation,authoredRoof})=>
+    ({at:coord(at),asset,yaw:orientation,authoredRoof:authoredRoof===true})),undefined,allowIndexed);
 }
 
 function validWorld(world){
@@ -194,12 +198,16 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     overlays.delete(k);
     return true;
   }
-  function normalize(record){
+  function normalize(record,allowAuthoredRoofs){
     if(!record||typeof record!=='object')throw new TypeError('Invalid physical placement');
     const at=[...coord(record.at)],symbol=record.asset;
     if(!PACK3_BUILDER_SYMBOLS.includes(symbol))throw new RangeError('Unregistered Pack 3 symbol');
-    const asset=resolvePack3BuilderAsset(symbol,record.orientation??'north');
-    return Object.freeze({at:Object.freeze(at),asset:symbol,id:asset.blockId,yaw:asset.yaw});
+    const authored=allowAuthoredRoofs===true&&record.authoredRoof===true;
+    const asset=resolveAsset(symbol,record.orientation??'north',authored);
+    if(record.authoredRoof!==undefined&&(!authored||asset.kind!=='roof-surface'||asset.yaw===0))
+      throw new RangeError('Invalid authored Pack 3 roof orientation record');
+    return Object.freeze({at:Object.freeze(at),asset:symbol,id:asset.blockId,yaw:asset.yaw,
+      ...(authored&&{authoredRoof:true})});
   }
   function available(entry,temporary){
     const k=key(entry.at);
@@ -209,13 +217,13 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
        world.get(...entry.at)!==BLOCK.AIR)
       throw new Error('Occupied or player-edited voxel cannot be replaced');
   }
-  function placeMany(records,{playerBody=null}={}){
+  function placeMany(records,{playerBody=null,allowAuthoredRoofs=false}={}){
     if(!Array.isArray(records)||!records.length||records.length>maxCells)
       throw new RangeError('Invalid construction placements');
     if(overlays.size+records.length>maxCells)throw new RangeError('Construction overlay full');
     const planned=new Map();
     for(const raw of records){
-      const e=normalize(raw),k=key(e.at);
+      const e=normalize(raw,allowAuthoredRoofs),k=key(e.at);
       if(planned.has(k))throw new Error('Duplicate construction cell');
       available(e,planned);
       planned.set(k,e);
@@ -229,7 +237,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(playerBody){
       const proposed=(x,y,z)=>{
         const k=[x,y,z].join(','),e=planned.get(k);
-        return e?resolvePack3BuilderAsset(e.asset,e.yaw).shape:readCollisionShape(x,y,z);
+        return e?resolveAsset(e.asset,e.yaw,e.authoredRoof).shape:readCollisionShape(x,y,z);
       };
       if(!inspectBodyFit(playerBody,proposed).fits)
         throw new Error('Physical construction intersects player');
@@ -244,7 +252,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(!Number.isSafeInteger(x)||!Number.isSafeInteger(y)||!Number.isSafeInteger(z))throw new TypeError('Invalid shape cell');
     if(y<WORLD_MIN_Y||y>WORLD_MAX_Y)return null;
     const e=overlays.get(x+','+y+','+z);
-    if(e)return resolvePack3BuilderAsset(e.asset,e.yaw).shape;
+    if(e)return resolveAsset(e.asset,e.yaw,e.authoredRoof).shape;
     const id=sampledId??world.get(x,y,z);
     if(id===BLOCK.AIR)return null;
     const mountain=mountainV8Material(id);
@@ -307,7 +315,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
       const [x,atY,z]=e.at;
       if(x<startX||x>=startX+CHUNK_SIZE||z<startZ||z>=startZ+CHUNK_SIZE||
           atY<y.minY||atY>y.maxY)continue;
-      const model=meshPack3PhysicalAsset(e.asset,e.yaw);
+      const model=meshPack3PhysicalAsset(e.asset,e.yaw,e.authoredRoof);
       count+=model.vertexCount;
       if(count>maxVertices)throw new RangeError('Pack 3 chunk triangle budget exceeded');
       selected.push({model,x,y:atY,z});
@@ -327,14 +335,14 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(!allowIndexed)return false;
     let raw=0;
     for(const entry of byChunk.get(`${cx},${cz},${section}`)?.values()??[]){
-      raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw).vertexCount;
+      raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
       if(raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)return true;
     }
     return false;
   }
   function serialize(){
     const doc={format:PACK3_RUNTIME_FORMAT,seed:world.seed,worldId,
-      entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw}))};
+      entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw,...(e.authoredRoof&&{authoredRoof:true})}))};
     const raw=JSON.stringify(doc);
     if(raw.length>400000)throw new RangeError('Pack 3 overlay exceeds storage limit');
     return raw; // This is NOT the game's schema-1 save.
@@ -347,7 +355,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
       throw new Error('Foreign or invalid physical overlay');
     if(overlays.size)throw new Error('Restore requires a fresh, empty overlay');
     if(doc.entries.length===0)return 0;
-    return placeMany(doc.entries);
+    return placeMany(doc.entries,{allowAuthoredRoofs:true});
   }
   return Object.freeze({
     format:PACK3_RUNTIME_FORMAT,liveGameRegistered:false,

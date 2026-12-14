@@ -1,7 +1,7 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
 import { validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mjs';
 import { Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
-import { Pack3UncertifiedRotation } from '../builder-assets/pack3.mjs';
+import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
@@ -41,10 +41,21 @@ export function validateHearthRoofBudget(overlay, plan, at) {
   const roofs = [];
   for (const cell of overlay.staticPlacements) {
     if (!cell.asset.startsWith('pack3:')) continue;
-    const { orientation } = resolveHearthCell(cell);
-    roofs.push({ at: at(cell.at), asset: cell.asset, orientation: (orientation + plan.turns) % 4 });
+    roofs.push(hearthRoofRow(cell, overlay, plan, at));
   }
   validatePack3ChunkVertexBudget(roofs, { allowIndexed: true });
+}
+
+function hearthRoofRow(cell, overlay, plan, at) {
+  if (overlay.authoredRoofOrientations) {
+    const source = resolveAuthoredPack3Asset(cell.asset, cell.orientation);
+    requirePlacement(cell.numericId === undefined || cell.numericId === source.blockId, 'Original roof material identity differs');
+    const orientation = (source.yaw + plan.turns) % 4;
+    return { at: at(cell.at), asset: cell.asset, orientation,
+      ...(source.kind === 'roof-surface' && orientation !== 0 && { authoredRoof: true }) };
+  }
+  const { orientation } = resolveHearthCell(cell);
+  return { at: at(cell.at), asset: cell.asset, orientation: (orientation + plan.turns) % 4 };
 }
 
 /** Keep only the verified roof cells while comparing alternate poses in one survey. */
@@ -89,7 +100,7 @@ export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
     placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows);
   if (roofRows.length) {
     requirePlacement(pack3, 'House requires its Pack 3 construction owner');
-    requireFittedConstruction(pack3.placeMany(roofRows));
+    requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
   }
   if (manualRows.length) {
     requireFittedConstruction(manual14.placeMany(manualRows));
@@ -133,14 +144,16 @@ function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, ro
     requirePlacement(world.set(...position, block), 'Native house voxel was refused');
   }
   for (const cell of overlay.staticPlacements.filter(cell => !isHearthLiveMaterial(cell.asset))) {
+    if (cell.asset.startsWith('pack3:')) {
+      roofRows.push(hearthRoofRow(cell, overlay, plan, at));
+      continue;
+    }
     const shape = resolveHearthCell(cell);
     const orientation = (shape.orientation + plan.turns) % 4;
     const position = at(cell.at);
     if (shape.sourcePack === 2) {
       const rotation = cell.asset === 'pack2:013' || cell.asset === 'pack2:022' ? 0 : orientation;
       requirePlacement(world.placePack2(...position, shape.numericId, { rotation }), 'House Pack 2 placement was refused');
-    } else if (shape.sourcePack === 3) {
-      roofRows.push({ at: position, asset: cell.asset, orientation });
     } else if (shape.sourcePack === 1 || shape.sourcePack === 4) {
       manualRows.push(manualHearthRow(cell, shape, orientation, at));
     } else {

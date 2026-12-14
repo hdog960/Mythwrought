@@ -65,7 +65,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
   }
   // A verified settlement draft owns the same native overlay key and
   // previous-good copy as the normal single-block builder.
-  function placeMany(records){
+  function placeMany(records,{allowAuthoredRoofs=false}={}){
     if(blocked)return {ok:false,reason:blocked};
     let prior,backup,added=0;
     try{
@@ -73,7 +73,7 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       backup=storage.getItem(backupKey);
       if(prior!==lastSeenRaw||(prior===null?runtime.size()>0:prior!==runtime.serialize()))
         throw Error('Pack 3 construction changed outside this session; reload before editing');
-      added=runtime.placeMany(records);
+      added=runtime.placeMany(records,{allowAuthoredRoofs});
       if(prior!==null)writeSlot(backupKey,prior,'Pack 3 previous-good backup readback mismatch');
       const raw=runtime.serialize();
       writeSlot(key,raw,'Physical block save readback mismatch');
@@ -139,7 +139,8 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
       if(changed){
         try{
           if(mode==='place')runtime.remove(cell);
-          else runtime.placeMany([{at:prior.at,asset:prior.asset,orientation:prior.yaw}]);
+          else runtime.placeMany([{at:prior.at,asset:prior.asset,orientation:prior.yaw,
+            ...(prior.authoredRoof&&{authoredRoof:true})}],{allowAuthoredRoofs:true});
           writeSlot(key,oldRaw,'Rollback readback mismatch');
           lastSeenRaw=oldRaw;
         }catch(rollbackError){

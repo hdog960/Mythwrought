@@ -5,6 +5,8 @@ import {createPack3LiveBridge,pack3OverlayKey,pack3SymbolForId,isPack3BlockId,
   combinePack3ChunkMesh,PACK3_MAX_ADDED_VERTICES_PER_CHUNK} from '../src/builder-assets/pack3-live.mjs';
 import {meshChunk} from '../src/voxel.mjs';
 import {inspectBlockTarget} from '../src/blocks.mjs';
+import {resolvePack3BuilderAsset} from '../src/builder-assets/pack3.mjs';
+import {rotateShape} from '../src/voxel-shape-interactions.mjs';
 const storage=()=>{
  const data=new Map();
  return {data,getItem:k=>data.get(k)??null,setItem:(k,v)=>{data.set(k,String(v));},
@@ -116,4 +118,37 @@ test('an uncertified roof rotation reports a layout refusal before touching stor
  });
  assert.equal(live.runtime.size(),0);
  assert.equal(s.data.size,0);
+});
+
+test('authored institution roofs keep rotated source material, collision and save bytes',()=>{
+ const w=new VoxelWorld(179),s=storage(),start=JSON.stringify(w.save());
+ const live=createPack3LiveBridge(w,s);
+ const rows=[109,110,111,112].flatMap((id,index)=>[1,2,3].map(orientation=>({
+  at:[80+index,17,80+orientation],asset:pack3SymbolForId(id),orientation,authoredRoof:true
+ })));
+ assert.equal(placed(live,rows[0].at,109,1).ok,false);
+ assert.equal(live.placeMany(rows).ok,false);
+ assert.deepEqual(live.placeMany(rows,{allowAuthoredRoofs:true}),{ok:true,added:12});
+ const raw=s.getItem(live.key);
+ for(const {at,asset,orientation} of rows){
+  const native=rotateShape(resolvePack3BuilderAsset(asset).shape,orientation);
+  assert.deepEqual(live.physicalShape(...at),native);
+  const highest=native.boxes.reduce((top,box)=>box[4]>top[4]?box:top);
+  const [x,y,z]=at,eye=[x+(highest[0]+highest[3])/2,y+1,z+(highest[2]+highest[5])/2];
+  const hit=live.raycast(eye,[0,-1,0],1);
+  assert.deepEqual(hit.cell,at);
+  assert.ok(Math.abs(hit.distance-(1-highest[4]))<1e-7);
+ }
+ const mesh=live.runtime.chunkMesh(5,5);
+ assert.ok(mesh.length>0 && mesh.length/9<=PACK3_MAX_ADDED_VERTICES_PER_CHUNK);
+ const recovered=createPack3LiveBridge(new VoxelWorld(179),s);
+ assert.equal(recovered.blocked,null);
+ assert.equal(recovered.runtime.serialize(),raw);
+ assert.deepEqual(recovered.runtime.chunkMesh(5,5),mesh);
+ const rolledBack=recovered.mutate({mode:'mine',cell:rows[0].at,rebuild(){throw Error('Interrupted rebuild');}});
+ assert.equal(rolledBack.ok,false);
+ assert.equal(recovered.blocked,null);
+ assert.equal(recovered.runtime.serialize(),raw);
+ assert.equal(s.getItem(live.key),raw);
+ assert.equal(JSON.stringify(w.save()),start);
 });

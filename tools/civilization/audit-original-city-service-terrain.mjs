@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
-import { Pack3UncertifiedRotation, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
+import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
@@ -121,13 +121,16 @@ for (const canonicalId of ids) {
   const roof = home || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
     blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
       .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ?? [];
+  const authoredRoofOrientations = institution?.overlay.authoredRoofOrientations;
+  const roofProfile = { staticPlacements: roof, authoredRoofOrientations };
   const forms = new Map(roof.map(({ asset, orientation = 'north' }) => [asset + ':' + orientation, { asset, orientation }]));
   const originalTurns = contract.orientations;
+  const resolveRoof = authoredRoofOrientations ? resolveAuthoredPack3Asset : resolvePack3BuilderAsset;
   const orientations = originalTurns.filter(turn => {
     try {
       for (const { asset, orientation } of forms.values()) {
-        const { yaw } = resolvePack3BuilderAsset(asset, orientation);
-        resolvePack3BuilderAsset(asset, (yaw + turn) % 4);
+        const { yaw } = resolveRoof(asset, orientation);
+        resolveRoof(asset, (yaw + turn) % 4);
       }
       return true;
     } catch (error) {
@@ -175,7 +178,7 @@ for (const canonicalId of ids) {
             const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
             let refusal = null;
             try {
-              if (roof.length) validateHearthRoofBudget({ staticPlacements: roof }, plan, at);
+              if (roof.length) validateHearthRoofBudget(roofProfile, plan, at);
               if (moduleCells?.length) validateHearthManual14Budget(moduleCells, plan, at, true);
             }
             catch (error) {
