@@ -136,7 +136,10 @@ export class DuplicativeSession {
       if (row.kind === 'move') {
         if (Math.abs(row.pose.x - actor.pose.x) > 64 || Math.abs(row.pose.z - actor.pose.z) > 64)
           throw new Error('Movement receipt must contain accepted motion substeps; use arrival for a discontinuity');
-        for (const [x, z] of crossedColumns(actor.pose, row.pose)) this.#occupy(dimension, x, z);
+        // Most physics samples remain in the same column. No stencil work or
+        // traversal allocation is needed until an accepted boundary crossing.
+        if (Math.floor(actor.pose.x) !== Math.floor(row.pose.x) || Math.floor(actor.pose.z) !== Math.floor(row.pose.z))
+          for (const [x, z] of crossedColumns(actor.pose, row.pose)) this.#occupy(dimension, x, z);
       } else this.#occupy(dimension, Math.floor(row.pose.x), Math.floor(row.pose.z));
       if (historical) this.#index.move(actor, dimension, row.pose);
       else {
@@ -195,10 +198,10 @@ export class DuplicativeSession {
       throw new Error('Temporal clock exceeded its exact range');
     let processed = 0;
     while (this.#queue.next <= at && processed < eventBudget) {
-      const entry = this.#queue.take(), row = entry.cursor.read();
+      const entry = this.#queue.first, row = entry.cursor.read();
       this.#clock = row.at;
       this.#apply(entry.actor, row, entry.sequence, 'historical');
-      this.#queue.add(entry.actor, entry.cursor, entry.sequence + 1);
+      this.#queue.step();
       processed++;
     }
     const reached = this.#queue.next > at;
