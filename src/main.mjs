@@ -3064,22 +3064,85 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     });
     windcutMount=mount;
   }
+  function mountWindcutFollowups(ports,journalFor){
+    const {world:currentWorld,isCurrent}=ports;
+    const ascent=windcutAdventure;
+    if(!hollowMount&&!hollowAdventure&&isCurrent()&&ascent?.status()==='completed'&&
+       currentWorld.base?.celestialFrontierLanterncaps?.length){
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openUnderCrown(ports,()=>windcutAdventure===ascent&&ascent.status()==='completed');
+        if(!owner)return;
+        if(hollowMount!==mount||!isCurrent()){owner.dispose();return;}
+        hollowAdventure=owner;
+        hollowJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.underCrownQuest,
+          'Follow either side passage into Windcut Hollow.');
+        const action=document.createElement('button');
+        action.type='button';action.className='adventure-fixture-entry';action.hidden=true;
+        action.textContent='Examine Hollow Lanterncap';
+        action.onclick=async()=>{
+          action.disabled=true;
+          try{if(await owner.inspect())message('Hollow Lanterncap recorded in the Adventure Journal.');}
+          catch{if(isCurrent())message('The Lanterncap record could not be saved. Try again.');}
+          finally{action.disabled=false;}
+        };
+        status.parentElement.append(action);lanterncapAction=action;
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Windcut Hollow records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(hollowMount===mount&&result!==false)hollowMount=null;});
+      hollowMount=mount;
+    }
+    const hollow=hollowAdventure;
+    if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
+      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
+        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+        const owner=await adventure.openReturnRoute(ports,()=>hollowAdventure===hollow&&hollow.status()==='completed');
+        if(!owner)return;
+        if(returnMount!==mount||!isCurrent()){owner.dispose();return;}
+        returnAdventure=owner;
+        returnJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.returnRouteQuest,
+          'Start at the original north Gleamstep landing.');
+      }).catch(()=>{
+        if(isCurrent()){
+          message('Gleamstep survey records are unavailable');
+          return false;
+        }
+      }).then(result=>{if(returnMount===mount&&result!==false)returnMount=null;});
+      returnMount=mount;
+    }
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
     const readPlayer=()=>isCurrent()&&help.hidden&&!exploration.isOpen()?player:null;
     const resident=(x,y,z)=>temporalView.hasColumn(x,z)&&chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)));
-    mountWindcutFirstAscent({indexedDB:databaseFactory,world:currentWorld,isCurrent,readPlayer,resident,
-      temporalCapture:temporalSlot},(adventure,journal,owner)=>journal.mountCandidateAdventureJournal({
-      root:status.parentElement,owner,readLore:()=>adventure.readWindcutSurveyorLore(owner),
+    const ports={indexedDB:databaseFactory,world:currentWorld,isCurrent,readPlayer,resident,
+      readSight:()=>({eye:eye(),direction:facing()}),temporalCapture:temporalSlot};
+    const journalFor=(mount,owner,{id,name},trackingHint,readLore)=>mount({
+      root:status.parentElement,owner,readLore,
       pauseWorld:()=>isCurrent()&&!temporalSlot.inputBlocked&&pauseAdventure(),resumeWorld:resumeAdventure,
-      questId:adventure.firstAscentQuest.id,questName:adventure.firstAscentQuest.name,
-      trackingHint:'Follow the survey crew from the lower Windcut launch.',
-    }));
-    const owner=windcutAdventure;
-    if(owner&&readPlayer())void Promise.resolve(owner.advance()).then(updated=>{
-      if(updated&&windcutAdventure===owner)windcutJournal?.refresh();
-    }).catch(()=>{if(isCurrent())message('The Windcut survey could not be saved');});
+      questId:id,questName:name,trackingHint,
+    });
+    mountWindcutFirstAscent(ports,(adventure,journal,owner)=>
+      journalFor(journal.mountCandidateAdventureJournal,owner,adventure.firstAscentQuest,
+        'Follow the survey crew from the lower Windcut launch.',
+        ()=>adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure)));
+    mountWindcutFollowups(ports,journalFor);
+    if(!readPlayer()){
+      returnAdventure?.resetMovement();
+      if(lanterncapAction)lanterncapAction.hidden=true;
+      return;
+    }
+    if(lanterncapAction)lanterncapAction.hidden=!hollowAdventure?.canInspect();
+    for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],[returnAdventure,returnJournal]]){
+      const advanced=owner?.advance();
+      if(!advanced)continue;
+      void advanced.then(updated=>{if(updated&&isCurrent())journal?.refresh();})
+        .catch(()=>{if(isCurrent())message('The Windcut survey could not be saved');});
+    }
   }
   function updateWindcutAdventure(){
     const currentWorld=world;
@@ -3258,58 +3321,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       journalFor(journal.mountCandidateAdventureJournal,owner,adventure.firstAscentQuest,
         'Follow the survey crew from the lower Windcut launch.',()=>isCurrent()&&
           adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure)));
+    mountWindcutFollowups(ports,journalFor);
     const ascent=windcutAdventure;
-    if(!hollowMount&&!hollowAdventure&&isCurrent()&&ascent?.status()==='completed'&&
-       currentWorld.base?.celestialFrontierLanterncaps?.length){
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        const owner=await adventure.openUnderCrown(ports,()=>windcutAdventure===ascent&&ascent.status()==='completed');
-        if(!owner)return;
-        if(hollowMount!==mount||!isCurrent()){owner.dispose();return;}
-        hollowAdventure=owner;
-        hollowJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.underCrownQuest,
-          'Follow either side passage into Windcut Hollow.');
-        const action=document.createElement('button');
-        action.type='button';action.className='adventure-fixture-entry';action.hidden=true;
-        action.textContent='Examine Hollow Lanterncap';
-        action.onclick=async()=>{
-          action.disabled=true;
-          try{if(await owner.inspect())message('Hollow Lanterncap recorded in the Adventure Journal.');}
-          catch{if(isCurrent())message('The Lanterncap record could not be saved. Try again.');}
-          finally{action.disabled=false;}
-        };
-        status.parentElement.append(action);lanterncapAction=action;
-      }).catch(()=>{
-        if(isCurrent()){
-          message('Windcut Hollow records are unavailable');
-          return false;
-        }
-      }).then(result=>{if(hollowMount===mount&&result!==false)hollowMount=null;});
-      hollowMount=mount;
-    }
     if(!isCurrent()){
       returnAdventure?.resetMovement();
       frontierExpedition?.resetMovement();
       frontierRouteOwner?.resetMovement();
       frontierScenarioOwner?.resetMovement();
-    }
-    const hollow=hollowAdventure;
-    if(!returnMount&&!returnAdventure&&isCurrent()&&hollow?.status()==='completed'){
-      const mount=Promise.all([import('./age-of-integration/windcut-survey-adventure.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        const owner=await adventure.openReturnRoute(ports,()=>hollowAdventure===hollow&&hollow.status()==='completed');
-        if(!owner)return;
-        if(returnMount!==mount||!isCurrent()){owner.dispose();return;}
-        returnAdventure=owner;
-        returnJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.returnRouteQuest,
-          'Start at the original north Gleamstep landing.');
-      }).catch(()=>{
-        if(isCurrent()){
-          message('Gleamstep survey records are unavailable');
-          return false;
-        }
-      }).then(result=>{if(returnMount===mount&&result!==false)returnMount=null;});
-      returnMount=mount;
     }
     const route=returnAdventure;
     const readHarvest=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null;
@@ -5828,8 +5846,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           // A busy replay tick may need several bounded batches. Use spare
           // frame time for those batches before presenting the same pose again.
           const replayDeadline=performance.now()+4;
+          const crossing=returnAdventure;
+          const motionOptions={readWind:lift,sampleMovement:crossing?.sampleMovement};
           while(temporalElapsed>=.01){
-            if(temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch},{readWind:lift})){
+            if(temporalSlot.step({strafe,forward,jump:jumpQueued,yaw:player.yaw,pitch:player.pitch},motionOptions)){
               temporalElapsed-=.01;jumpQueued=false;
               copyTemporalPose();
             }else if(temporalSlot.paused)break;

@@ -325,7 +325,17 @@ test('accepted owner callbacks receive immutable results and cannot silently dro
 
 test('current player uses native physics and only accepted motion reveals columns', () => {
   const s = new DuplicativeSession(identity,fixed()), driver = createMotionDriver(s);
-  for (let i = 0; i < 90; i++) driver.step({forward:1});
+  let samples = 0, previous;
+  const movement = { sampleMovement(before, after, result) {
+    if (previous) assert.deepEqual(before, previous);
+    assert.deepEqual([after.x, after.feet, after.z], [s.player.pose.x, s.player.pose.y, s.player.pose.z]);
+    assert.equal(typeof result.landed, 'boolean');
+    previous = { ...after };
+    after.x = 99;
+    samples++;
+  } };
+  for (let i = 0; i < 90; i++) assert.equal(driver.step({forward:1}, movement), true);
+  assert.equal(samples, 90);
   assert.ok(s.player.pose.z > 3);
   assert.equal(s.player.pose.y,3);
   assert.equal(s.statistics().materializedColumns, (Math.floor(s.player.pose.z) + 3) * 3);

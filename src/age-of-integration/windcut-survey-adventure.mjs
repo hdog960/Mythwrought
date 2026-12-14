@@ -175,7 +175,8 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       !world.pack3Runtime?.get?.(cell)&&!world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
   };
 
-  const survey=crossing?createGleamstepCrossingWitness(world,nativeResident):null;
+  const survey=crossing?createGleamstepCrossingWitness(world,nativeResident,
+    temporalCapture&&{materializedColumn:temporalCapture.session.view().hasColumn}):null;
   if(crossing&&!survey)return null;
   let crossingProof=null;
 

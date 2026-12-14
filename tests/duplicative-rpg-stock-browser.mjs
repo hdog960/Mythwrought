@@ -21,11 +21,15 @@ assert.equal(Boolean(groundFile), Boolean(upperFile));
 assert.ok(!verifyBuild || verifyBuild === '1' && mode === 'duplicative-rpg' && !groundFile && !damageFixture);
 assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
 assert.ok(!verifyHealth || verifyHealth === '1' && mode === 'duplicative-rpg' && !groundFile && !verifyBuild && damageFixture === 'goblin');
-assert.ok(!verifyWindcut || verifyWindcut === '1' && groundFile && !resumeFile && damageFixture === 'goblin');
+assert.ok(!verifyWindcut || verifyWindcut === '1' && groundFile && damageFixture === 'goblin');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 if (resume) {
-  assert.ok(journey && resume.seed === seed && resume.mode === mode && resume.firstGather);
+  assert.ok(journey && resume.seed === seed && resume.mode === mode);
+  if (verifyWindcut) {
+    assert.equal(resume.stage, 'replay the first lifetime quest in the new stock life');
+    assert.ok(resume.archivedQuest?.length === 4 && resume.afterDeath.temporal.player.id === 2);
+  } else assert.ok(resume.firstGather);
   assert.deepEqual(resume.errors, []);
 }
 if (journey) {
@@ -49,7 +53,7 @@ const historical = JSON.stringify({ schema: 1, seed: 179, edits: [] });
 const occupied = [180, -743, 19, -88, 27051, 27193].filter(value => value !== seed).map(value =>
   [worldSlotKey(value), JSON.stringify({ schema: 1, seed: value, edits: [] })]);
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
-const wait = (test, arg) => page.waitForFunction(test, arg, { timeout: 240000, polling: 90 }).then(handle => handle.jsonValue());
+const wait = (test, arg, timeout = 240000) => page.waitForFunction(test, arg, { timeout, polling: 90 }).then(handle => handle.jsonValue());
 const modeReady = () => wait(mode => {
   const game = window.__mythwroughtTest;
   const pose = game?.m5ObservedPose();
@@ -311,45 +315,51 @@ async function verifyWindcutQuest() {
   const journal = page.getByRole('dialog', {name: title});
   const openJournal = () => page.getByRole('button', {name: 'Adventure Journal', exact: true}).tap();
   const closeJournal = () => journal.getByRole('button', {name: 'Close', exact: true}).tap();
-  const quest = (id, status, stage) => wait(({id, questId, status, stage}) => {
+  const quest = (id, status, stage, timeout) => wait(({id, questId, status, stage}) => {
     const actor = window.__mythwroughtTest?.duplicativeActor(id);
     const progress = actor?.quests?.[questId];
     return progress?.status === status && progress.stage === stage && progress;
-  }, {id, questId, status, stage});
-  report.stage = 'accept the original Windcut quest at the stock spawn';
-  await save();
-  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  await openJournal();
-  await journal.getByRole('button', {name: 'Begin ' + title, exact: true}).tap();
-  await quest(1, 'active', 0);
-  await closeJournal();
-
-  report.stage = 'walk to the original Windcut launch and climb to the gate';
-  report.questWalk = [];
-  await save();
-  const walk = async point => {
-    report.questWalk.push({point, reached: await walkStockStop(page, point, -1.15)});
-    if (report.questWalk.length % 20 === 0) await save();
-  };
-  for (const point of overlandStops(ground.route, [])) await walk(point);
+  }, {id, questId, status, stage}, timeout);
   const {x, z, lower, upper: crown} = upper.lift;
-  await walk([x, lower, z]);
-  await quest(1, 'active', 1);
-  await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.22));
-  await page.keyboard.press('Space');
-  await wait(height => window.__mythwroughtTest.m5ObservedPose().feet >= height - .04, crown);
-  await walk(upper.exit);
-  for (const point of overlandStops(upper.route, [])) await walk(point);
-  await quest(1, 'ready', 1);
-  await openJournal();
-  await journal.getByRole('button', {name: 'Complete ' + title, exact: true}).tap();
-  report.completedQuest = await quest(1, 'completed', 1);
-  assert.equal(report.completedQuest.completionClaim, questId + ':complete');
-  await closeJournal();
-  report.questSaved = await saveActiveLifetime();
-  assert.ok((await page.reload({waitUntil: 'domcontentloaded'})).fromServiceWorker());
-  assert.deepEqual(await quest(1, 'completed', 1), report.completedQuest);
-  await combatDeath();
+  if (!resume) {
+    report.stage = 'accept the original Windcut quest at the stock spawn';
+    await save();
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+    await openJournal();
+    await journal.getByRole('button', {name: 'Begin ' + title, exact: true}).tap();
+    await quest(1, 'active', 0);
+    await closeJournal();
+
+    report.stage = 'walk to the original Windcut launch and climb to the gate';
+    report.questWalk = [];
+    await save();
+    const walk = async point => {
+      report.questWalk.push({point, reached: await walkStockStop(page, point, -1.15)});
+      if (report.questWalk.length % 20 === 0) await save();
+    };
+    for (const point of overlandStops(ground.route, [])) await walk(point);
+    await walk([x, lower, z]);
+    await quest(1, 'active', 1);
+    await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.22));
+    await page.keyboard.press('Space');
+    await wait(height => window.__mythwroughtTest.m5ObservedPose().feet >= height - .04, crown);
+    await walk(upper.exit);
+    for (const point of overlandStops(upper.route, [])) await walk(point);
+    await quest(1, 'ready', 1);
+    await openJournal();
+    await journal.getByRole('button', {name: 'Complete ' + title, exact: true}).tap();
+    report.completedQuest = await quest(1, 'completed', 1);
+    assert.equal(report.completedQuest.completionClaim, questId + ':complete');
+    await closeJournal();
+    report.questSaved = await saveActiveLifetime();
+    assert.ok((await page.reload({waitUntil: 'domcontentloaded'})).fromServiceWorker());
+    assert.deepEqual(await quest(1, 'completed', 1), report.completedQuest);
+    await combatDeath();
+  }
+  await verifyWindcutReplay(quest, x, z, lower);
+}
+
+async function verifyWindcutReplay(quest, x, z, lower) {
   const archive = await page.evaluate(async seed => {
     const [{openCheckpointStore}, {LifetimeRecording}] = await Promise.all([
       import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
@@ -369,11 +379,12 @@ async function verifyWindcutQuest() {
   assert.ok(archive.every(row => row.receipt.provenance.ledger === 'gi2:adventure:windcut-first-ascent'));
   assert.deepEqual(archive[1].receipt.outcome.evidence.point, [Math.floor(x), lower, Math.floor(z)]);
   assert.deepEqual(archive[2].receipt.outcome.evidence.point, [272, 145, 272]);
+  if (resume) assert.deepEqual(archive, resume.archivedQuest);
   report.archivedQuest = archive;
   report.stage = 'replay the first lifetime quest in the new stock life';
   await save();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  assert.deepEqual(await quest(1, 'completed', 1), report.completedQuest);
+  assert.deepEqual(await quest(1, 'completed', 1, 600000), report.completedQuest);
   assert.equal(await page.evaluate(() => window.__mythwroughtTest.duplicativeActor(2).quests ?? null), null);
   report.saved = await saveActiveLifetime();
   assert.ok((await page.reload({waitUntil: 'domcontentloaded'})).fromServiceWorker());
@@ -386,7 +397,18 @@ async function verifyWindcutQuest() {
 }
 
 try {
-  if (resume) {
+  if (resume && verifyWindcut) {
+    await context.setOffline(true);
+    assert.ok((await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+    assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), resume.release);
+    const { errors, failure, status, ...recorded } = resume;
+    Object.assign(report, recorded);
+    report.resumedQuest = await modeReady();
+    assert.deepEqual(report.resumedQuest.temporal.original, resume.created.temporal.original);
+    assert.equal(report.resumedQuest.temporal.player.id, 2);
+    assert.equal(report.resumedQuest.temporal.revision, resume.afterDeath.temporal.revision);
+    assert.equal(report.resumedQuest.temporal.statistics.historicalLives, 1);
+  } else if (resume) {
     await context.setOffline(true);
     assert.ok((await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
     assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), resume.release);
@@ -538,6 +560,10 @@ try {
 } catch (error) {
   report.failure = error.message;
   report.status = await page.locator('#status').textContent({ timeout: 1000 }).catch(() => null);
+  if (verifyWindcut) report.replayDiagnostic = await page.evaluate(() => ({
+    temporal: window.__mythwroughtTest?.duplicativeStatus(), historical: window.__mythwroughtTest?.duplicativeActor(1),
+    menuOpen: Boolean(document.querySelector('#closeHelp')?.getClientRects().length),
+  })).catch(() => null);
   throw error;
 } finally {
   await save();

@@ -4,10 +4,25 @@ import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../s
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { discoverSettlementSite, surveyMountainSettlementAlternate } from '../src/civilization/site-discovery.mjs';
+import { rankExactVillageFoundationCenters } from '../src/civilization/settlement-foundation-centers.mjs';
 import { openSettlementSiteSurvey } from '../src/civilization/site-survey.mjs';
 import { surveySettlement, surveySettlementBatched } from '../src/civilization/settlement-survey.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
 import { BLOCK, chunkCoord } from '../src/voxel.mjs';
+
+test('a reservation refusal leaves the same natural bearing available to a later layout', () => {
+  const size = 9, stride = size + 1;
+  const terrain = { size, stride, startX: 0, startZ: 0,
+    top: new Int16Array(size * size).fill(5), missing: new Uint32Array(stride * stride) };
+  const site = { center: [4, 6, 4] };
+  const contract = { dimensions: [3, 4, 3], orientations: [0], setbacks: 1 };
+  assert.deepEqual(rankExactVillageFoundationCenters(site, contract, terrain, () => true), []);
+  assert.deepEqual(rankExactVillageFoundationCenters(site, contract, terrain, () => false), [[4, 6, 4]]);
+  const tooWide = { ...contract, dimensions: [9, 4, 3] };
+  assert.deepEqual(rankExactVillageFoundationCenters(site, tooWide, terrain, () => false), []);
+  assert.deepEqual(rankExactVillageFoundationCenters(site, tooWide, terrain, () => false), []);
+  assert.deepEqual(rankExactVillageFoundationCenters(site, contract, terrain, () => false), [[4, 6, 4]]);
+});
 
 test('procedural discovery reports the same native mountain site that placement uses', () => {
   for (const [seed, rx, rz, kind] of [[-2026, 0, 10, 'town'], [9502, -4, -10, 'city']]) {

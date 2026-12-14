@@ -1,6 +1,7 @@
 import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
 import { BLOCK } from '../voxel.mjs';
+import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
@@ -12,6 +13,16 @@ import { adaptVoxelWorld } from './voxel-adapter.mjs';
 
 const storeName = 'mythwrought-duplicative-rpg-checkpoints-v1';
 const dimension = 'overworld';
+const windcutQuestLedgers = new Map([
+  [frontierSurveyQuests[0].id, 'gi2:adventure:windcut-first-ascent'],
+  [frontierSurveyQuests[1].id, 'gi2:adventure:windcut-under-crown'],
+  [frontierSurveyQuests[2].id, 'gi2:adventure:gleamstep-return-route'],
+]);
+
+function acceptsWindcutQuest({ receipt }) {
+  const ledger = windcutQuestLedgers.get(receipt.outcome?.questId);
+  return receipt.operation === 'quest-progress' && Boolean(ledger) && receipt.provenance?.ledger === ledger;
+}
 
 /** Install the physical column gate at the original world read/write boundary. */
 export function mountStockColumnGate(world, view) {
@@ -68,8 +79,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
           craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
-          quest: ({ receipt }) => receipt.operation === 'quest-progress' &&
-            receipt.provenance?.ledger === 'gi2:adventure:windcut-first-ascent',
+          quest: acceptsWindcutQuest,
           survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners } });
     },
   };

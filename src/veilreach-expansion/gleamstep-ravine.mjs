@@ -40,16 +40,24 @@ export function gleamstepBlock(site,x,y,z,rushSeed){
   return (y+Math.floor(side*.4))%7<3?material.slate:material.gneiss;
 }
 
-export function observeGleamstepRavine(world,player,isResident){
-  const site=(world.base??world).celestialFrontierRavine;
+export function observeGleamstepRavine(world,player,isResident,{materializedColumn}={}){
+  const base=world.base??world,site=base.celestialFrontierRavine;
   if(!site||!player.onGround||Math.abs(player.feet-site.floor-1)>.025||
      Math.abs(player.x-site.x-.5)>1.5||Math.abs(player.z-site.z-.5)>5)return null;
   const x=Math.floor(player.x),z=Math.floor(player.z),{floor}=site;
   const features=[[x,floor,z],[site.x-7,floor+1,z],[site.x+7,floor+1,z]];
-  for(const cell of features){
+  for(const [index,cell] of features.entries()){
     const key=worldKey(...cell),source=gleamstepBlock(site,...cell);
-    if(!isResident(...cell)||!source||world.get(...cell)!==source||
-       world.edits?.has(key)||world.pack2Cells?.has(key))return null;
+    if(!source||world.edits?.has(key)||world.pack2Cells?.has(key))return null;
+    if(isResident(...cell)){
+      if(world.get(...cell)!==source)return null;
+      continue;
+    }
+    // The original bank witnesses certify undisturbed source geometry. A
+    // temporal crossing leaves those remote columns outside its physical world.
+    if(index===0||materializedColumn?.(cell[0],cell[2])!==false||
+       world.pack3Runtime?.get?.(cell)||world.manual14Layer?.get?.(cell)||world.pack5Layer?.cell?.(cell)||
+       base.naturalAndLandmarkBlock(...cell)!==source)return null;
   }
   return [site.x,floor+1,site.z];
 }

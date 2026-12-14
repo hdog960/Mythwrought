@@ -29,20 +29,22 @@ export function createMotionDriver(session, begin = {}) {
   return Object.freeze({
     sync,
     get backlog() { return target !== null; },
-    step(input, {eventBudget = 1024, readWind} = {}) {
+    step(input, {eventBudget = 1024, readWind, sampleMovement} = {}) {
       const player = session.player;
       if (player.id !== lifetime || player.dimension !== dimension ||
           player.pose.x !== actor.x || player.pose.z !== actor.z || player.pose.y !== actor.feet) sync();
       target ??= session.clock + PLAYER_STEP;
       if (!session.advanceTo(target, {eventBudget}).reached) return false;
       const before = player.pose;
+      const previous = sampleMovement && { x: actor.x, feet: actor.feet, z: actor.z, onGround: actor.onGround };
       actor.yaw = input.yaw ?? actor.yaw;
       actor.pitch = input.pitch ?? actor.pitch;
-      stepPlayer(view, actor, input, PLAYER_STEP / TICKS_PER_SECOND, readWind);
+      const result = stepPlayer(view, actor, input, PLAYER_STEP / TICKS_PER_SECOND, readWind);
       if (actor.x !== before.x || actor.feet !== before.y || actor.z !== before.z ||
           actor.yaw !== before.yaw || actor.pitch !== before.pitch)
         session.move(target, {x: actor.x, y: actor.feet, z: actor.z, yaw: actor.yaw, pitch: actor.pitch});
       target = null;
+      if (previous) sampleMovement(previous, { x: actor.x, feet: actor.feet, z: actor.z, onGround: actor.onGround }, result);
       return true;
     },
     movementState() {

@@ -1,5 +1,7 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
+const absentBearingFootprints = new WeakMap();
+
 // Screen every origin in the bounded window using the same complete clearance
 // rectangle that the plot owner reads. The owner still decides every placement.
 export function scanFoundationBearingWindow(world, site, contract, [minX, minZ, maxX, maxZ], {
@@ -73,8 +75,13 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
   const { top, missing, size, stride, startX, startZ } = terrain;
+  const parities = new Set(contract.orientations.map(turns => turns % 2));
+  const footprintKey = [cx, cz, width, depth, setback, ...parities].join(',');
+  let absent = absentBearingFootprints.get(terrain);
+  if (absent?.has(footprintKey)) return [];
+  let hasBearing = false;
   const collect = new Map();
-  for (const parity of new Set(contract.orientations.map(turns => turns % 2))) {
+  for (const parity of parities) {
     const [w, d] = parity ? [depth, width] : [width, depth];
     const spanX = w + 2 * setback, spanZ = d + 2 * setback;
     const middleX = Math.floor(w / 2) + setback, middleZ = Math.floor(d / 2) + setback;
@@ -83,7 +90,9 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
       if (missing[bottom + spanX] - missing[bottom] - missing[right] + missing[at] !== 0) continue;
       const wx = startX + x + middleX, wz = startZ + z + middleZ;
       const distant = Math.abs(wx - cx) + Math.abs(wz - cz);
-      if (distant > 240 || isReserved(wx, wz)) continue;
+      if (distant > 240) continue;
+      hasBearing = true;
+      if (isReserved(wx, wz)) continue;
       const h = [top[z * size + x], top[z * size + x + spanX - 1], top[(z + spanZ - 1) * size + x],
         top[(z + spanZ - 1) * size + x + spanX - 1], top[(z + middleZ) * size + x + middleX]];
       const relief = Math.max(...h) - Math.min(...h);
@@ -95,6 +104,13 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
       if (!prior || conflicts < prior.conflicts || conflicts === prior.conflicts && relief < prior.relief)
         collect.set(key, { wx, wz, y: h[4] + 1, distant, relief, conflicts });
     }
+  }
+  // Only remember terrain that cannot fit the footprint. Reservations can
+  // change when the same layout search backtracks past an otherwise legal plot.
+  if (!hasBearing) {
+    if (!absent) absentBearingFootprints.set(terrain, absent = new Set());
+    if (absent.size < 64) absent.add(footprintKey);
+    return [];
   }
   const centers = [];
   for (const { wx, wz, y } of [...collect.values()].sort((a, b) => a.conflicts - b.conflicts || a.relief - b.relief || a.distant - b.distant)) {
