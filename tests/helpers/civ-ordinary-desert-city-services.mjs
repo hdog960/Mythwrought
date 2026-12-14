@@ -12,12 +12,12 @@ import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './civ-
 
 const studies = {
   civic: ['File the council record', 'clerk', ['staff-municipal-records', 'attend-council'], 'municipal-records', 'adventure:civic:register', 'Council record filed in the Adventure Journal'],
-  library: ['Study the library collection', 'librarian', ['tend-catalogue', 'tend-reading-room'], 'library-catalogue', 'adventure:library:study', 'Library study recorded in the Adventure Journal'],
+  library: ['Study the library collection', 'librarian', ['tend-catalogue', 'tend-reading-room'], 'library-catalogue', 'adventure:school:study', 'Library study recorded in the Adventure Journal'],
   school: ['Study caravan astronomy', 'teacher', ['teach-in-classroom'], 'saffrongate-school', 'adventure:school:study', 'Astronomy study recorded in the Adventure Journal'],
 };
 const journal = 'Adventure Journal';
 
-export async function verifyOrdinaryDesertCityServices({ page, identity, draft, arrival, report, save, fixture }) {
+export async function verifyOrdinaryDesertCityServices({ page, identity, draft, arrival, report, save, fixture, prior }) {
   assert.deepEqual(fixture.scope, identity);
   assert.deepEqual(fixture.originalStart, arrival);
   assert.deepEqual(fixture.stages, { placement: report.placementSha256, paving: report.pavingSha256 });
@@ -32,18 +32,43 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
   const wait = (callback, value, timeout = 480000) => page.waitForFunction(callback, value, { timeout, polling: 90 }).then(result => result.jsonValue());
   const notice = message => wait(text => document.querySelector('#status').textContent === text, message);
   const births = new Set(report.live.citizens);
-  report.services = {};
-  report.serviceStops = [];
+  const carried = prior?.serviceStops ?? [];
+  const carriedServices = prior?.services ?? {};
+  let matched = 0;
+  assert.ok(carried.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === identity.seed));
+  report.services = { ...carriedServices };
+  report.serviceStops = [...carried];
   async function walk(leg, reverse = false) {
     assert.ok(leg.forward.ok && leg.reverse.ok);
     assert.equal(createHash('sha256').update(JSON.stringify(leg.route)).digest('hex'), leg.routeSha256);
     const points = overlandStops(reverse ? leg.route.toReversed() : leg.route, []);
-    for (let offset = 0; offset < points.length; offset += 32) {
+    const retained = Math.min(points.length, carried.length - matched);
+    assert.deepEqual(carried.slice(matched, matched + retained).map(stop => stop.point), points.slice(0, retained));
+    matched += retained;
+    for (let offset = retained; offset < points.length; offset += 32) {
       const result = await walkStockStopBatch(page, points.slice(offset, offset + 32), -1.15);
       report.serviceStops.push(...result.completed);
       assert.equal(result.blocked, undefined, JSON.stringify(result.blocked));
       await save();
     }
+  }
+  async function verifyStudy(service, employee, resume) {
+    const [, , , classroom, source] = studies[service];
+    const generation = 'civ-study:' + settlementLandmarkId(identity.site, classroom);
+    const raw = await read(generation);
+    const saved = raw && JSON.parse(raw);
+    if (resume && JSON.parse(saved?.state ?? '{}').run?.status !== 'completed') return null;
+    assert.deepEqual(saved.receipts.map(row => row.request.source), ['adventure:quest:accept', source, 'adventure:quest:complete']);
+    const state = JSON.parse(saved.state);
+    assert.equal(state.run.status, 'completed');
+    assert.equal(state.placement, report.placementSha256);
+    if (service === 'library') {
+      const catalogue = settlementLandmarkId(identity.site, classroom);
+      const readingRoom = settlementLandmarkId(identity.site, 'library-reading-room');
+      assert.equal(saved.receipts[1].request.attemptId, readingRoom);
+      assert.deepEqual(saved.receipts.map(row => JSON.parse(row.request.evidence).id), [catalogue, readingRoom, catalogue]);
+    }
+    return { worker: employee, generation, receipts: saved.receipts };
   }
   async function worker(occupation, intent, cycles = 0) {
     const row = await wait(({ occupation, intent, cycles, site }) => {
@@ -89,8 +114,9 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   const [entry, ...visits] = fixture.visits;
   assert.equal(entry.service, 'map-discovery');
+  if (prior?.mapDiscovery) assert.deepEqual(prior.mapDiscovery, { id: mapId, label: report.live.name });
   await walk(entry);
-  await wait(id => document.querySelector('#scene').dataset.ordinaryVillageDiscovered === id, mapId);
+  if (!prior?.mapDiscovery) await wait(id => document.querySelector('#scene').dataset.ordinaryVillageDiscovered === id, mapId);
   await verifyMap();
   report.mapDiscovery = { id: mapId, label: report.live.name };
   const generations = new Set();
@@ -100,8 +126,29 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
     assert.equal(original?.sourceVersion, sourceVersion);
     report.stage = 'stock walk and service at ' + canonicalId;
     const path = [road, lane, inside];
+    const enteredAt = matched;
     for (const leg of path) await walk(leg);
-    if (service === 'cinnabar-produce-counter') {
+    const previous = carriedServices[service];
+    if (previous) {
+      assert.equal(matched - enteredAt, path.reduce((n, leg) => n + overlandStops(leg.route, []).length, 0));
+      if (followup) {
+        const followupSize = overlandStops(followup.route, []).length + overlandStops(followup.route.toReversed(), []).length;
+        assert.ok(carried.length - matched >= followupSize);
+        await walk(followup);
+        await walk(followup, true);
+      }
+      if (previous.generation) {
+        const stored = JSON.parse(await read(previous.generation));
+        assert.deepEqual(stored.receipts, previous.receipts);
+        generations.add(previous.generation);
+      } else if (previous.action) {
+        const stored = await check();
+        for (const receipt of [previous.action, previous.supply])
+          assert.deepEqual(stored.receipts.find(row => row.revision === receipt.revision), receipt);
+      } else {
+        assert.equal(service, 'saffron-court-bathhouse');
+      }
+    } else if (service === 'cinnabar-produce-counter') {
       const id = originalStallMerchantId(canonicalId, sourceVersion, 'produce');
       report.services[service] = await buy(id, 'Cinnabar Produce Counter', 'artifice:material:threshed-grain', 'Threshed Grain',
         await worker('market-vendor', 'staff-produce-counter', 1));
@@ -113,7 +160,21 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
       report.services[service] = await buy(canonicalId, label, 'artifice:material:flint-flake', 'Flint Flake',
         await worker('blacksmith', 'work-at-anvil', 1));
     } else if (studies[service]) {
-      const [name, occupation, intents, classroom, source, recorded] = studies[service];
+      const [name, occupation, intents, , , recorded] = studies[service];
+      const forwardStops = overlandStops(followup.route, []).length;
+      const returnStops = overlandStops(followup.route.toReversed(), []).length;
+      const recovered = service === 'library' && carried.length === matched + forwardStops + returnStops ?
+        await verifyStudy(service, null, true) : null;
+      if (recovered) {
+        await walk(followup);
+        await walk(followup, true);
+        const employee = await worker(occupation, intents[0]);
+        report.services[service] = { ...recovered, worker: employee };
+        report.serviceResume.recoveredLibrary = true;
+        generations.add(recovered.generation);
+        for (const leg of path.toReversed()) await walk(leg, true);
+        continue;
+      }
       const begin = named(name);
       const employee = await worker(occupation, intents[0]);
       await begin.tap({ timeout: 480000 });
@@ -134,13 +195,9 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
       }, name, 30000);
       assert.equal(completion, 'completed');
       await named('Close').tap();
-      const generation = 'civ-study:' + settlementLandmarkId(identity.site, classroom);
-      const saved = JSON.parse(await read(generation));
-      assert.deepEqual(saved.receipts.map(row => row.request.source), ['adventure:quest:accept', source, 'adventure:quest:complete']);
-      assert.equal(JSON.parse(saved.state).run.status, 'completed');
-      assert.equal(JSON.parse(saved.state).placement, report.placementSha256);
-      report.services[service] = { worker: employee, generation, receipts: saved.receipts };
-      generations.add(generation);
+      const study = await verifyStudy(service, employee);
+      report.services[service] = study;
+      generations.add(study.generation);
     } else if (service === 'temple') {
       const { temple, landmark } = desertTempleServices.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
       const name = divinity.religions.find(row => row.id === temple.covenant).name;
@@ -170,6 +227,7 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
     }
     for (const leg of path.toReversed()) await walk(leg, true);
   }
+  assert.equal(matched, carried.length);
 
   report.stage = 'cold offline recovery of the original City';
   await save();

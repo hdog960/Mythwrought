@@ -117,7 +117,7 @@ export async function verifyDesertCity(row, installed, entry, evidence) {
     } else {
       const study = {
         civic: ['staff-municipal-records', 'municipal-records', 'adventure:civic:register'],
-        library: ['tend-catalogue', 'library-catalogue', 'adventure:library:study'],
+        library: ['tend-catalogue', 'library-catalogue', 'adventure:school:study'],
         school: ['teach-in-classroom', 'saffrongate-school', 'adventure:school:study'],
       }[service];
       assert.ok(study && followup);
@@ -126,6 +126,13 @@ export async function verifyDesertCity(row, installed, entry, evidence) {
       assert.equal(session.generation, 'civ-study:' + settlementLandmarkId(site.id, classroom));
       assert.deepEqual(session.receipts.map(receipt => receipt.request.source), ['adventure:quest:accept', source, 'adventure:quest:complete']);
       assert.ok(session.receipts.every((receipt, index) => receipt.revision === index + 1));
+      if (service === 'library') {
+        const publicCatalogue = settlementLandmarkId(site.id, classroom);
+        const readingRoom = settlementLandmarkId(site.id, 'library-reading-room');
+        assert.equal(session.receipts[1].request.attemptId, readingRoom);
+        assert.deepEqual(session.receipts.map(receipt => JSON.parse(receipt.request.evidence).id),
+          [publicCatalogue, readingRoom, publicCatalogue]);
+      }
       expectedStops.push(...stops(followup), ...stops(followup, true));
     }
     for (const leg of [inside, lane, road]) expectedStops.push(...stops(leg, true));
