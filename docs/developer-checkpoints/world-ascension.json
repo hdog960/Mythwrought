@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "81b5d472d6a3c8d7c4dfd6b985f5aba80f14b1e2",
+  "head": "333f0223cc9e078d737f96aa20a3f937d150c351",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,29 +48,27 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Reconcile the full Builder handoff and qualify the original Mosswick shelter",
+  "phase": "Civilization original catalog reconciliation and shared lodging production v1198",
   "session": "business-20261213-alpha-88692bd7-01",
   "operator": "business",
-  "done": "Receiving head 581a855cc35a7b6a3655e7788fd6f6ff5653e93f. Exact v1196 game and evidence 81b5d472d6a3c8d7c4dfd6b985f5aba80f14b1e2. Reused the 3030-original census. Matched 200 original placement receipts, 201 native construction and navigation records, and 208 source-specific visual manifests. The pending queue contains 237 automated checks, 2609 shared dependencies and 10 original exceptions. Stock offline catalog verified Mosswick as version 174. Elderwillow passed scoped staffing, service and cold recovery. Its authored size requires Town or City receiving scope.",
-  "blocker": "The strongest shared confirmed backlog remains Pack 3 renderer and section compatibility, with 207 recorded original refusals before the new inn batches. Forty-five original wall versions already have native actuator bindings, with generated terrain and installed validation open. Briarhall is an original large barn and cannot enter the inherited Village selection. The shared stock writer now validates class sizes using the generator policy. City and Town installed journeys remain separate from native progress.",
-  "remaining": "174/3030 buildings, 11/50 villages, 2/50 towns, 0/50 cities, 5/15 combinations and 7/10 seeds. Complete working whole ordinary City discovery and service journey, independent Town and further settlements, all original catalogue scope and inherited Alpha requirements. Retain physical iPhone and creator release authorization.",
-  "next": "Preserve and reconcile both completed 29-design original inn batches. Use the existing shared lodging owner for the four native-compatible versions and diagnose the two source-provenance failures. Continue the exact Sunford overland route journal and independent Town, then take the highest-impact source-preserving roof correction and wall terrain cohort.",
+  "done": "Frozen Builder evidence reconciled for all 3,030 originals with zero geometry reads in 838 ms after source setup. Checked 58 original inns and corrected compiled-source authentication; four passed original native room and reception checks, 54 share the Pack 3 roof-section budget failure. Ridgekettle uses original rooms and exact shared installed lodging. v1198 opens the original source offline and qualifies 175/3,030. Strict settlement index remains 11/50 villages, 2/50 towns, 0/50 cities, 5/15 combinations, 7/10 independent seeds.",
+  "blocker": "261 originals have known renderer and construction section incompatibilities; 45 grouped wall versions need ordinary terrain and installed operation. Three compact inns need installed coverage for their specific materials and role/class scope. The physical iPhone and creator approval gates remain open.",
+  "remaining": "114 pending originals can inherit further authenticated Builder proof; 182 pending call for automated individual tests, 2,663 for shared coverage or correction, and 10 for individual source remediation. Continue candidate cohorts, the first stock City and the independent Desert Town, and all other Alpha release scopes.",
+  "next": "Continue existing native cohorts for 22 Desert barns and bathhouses and 17 Snow and Temperate shelters, then bind qualifying sources to the existing matched owners. Continue the verified independent Town grounded route and save checks, and native Sunford safe surface journal. Reuse the complete census; prioritize a renderer correction with measurable exact section benefit.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "The evidence reconciliation read 250 distinct historical documents with zero geometry reads. The 3030 source identities, 42095286 authored cells, 973 architecture groups and 45 building types remain intact.",
-    "Two authenticated Mosswick packets matched byte for byte. Exact v1196 stock verified 174 original versions and 1462 cached assets at SHA-256 982c481db94be5d83bd7c39ec5cbb60a67278f8f4c89e2113e91fb26333465a8.",
-    "The real large Briarhall Village packet failed the class-size constraint before writing. The two natural Forest terrain reports retained their exact accepted poses or refusals. Elderwillow passed its original workday in 440 ticks and recovered the exact ledger, original construction and all eight mounted fittings offline.",
-    "Exact v1194 Freeplay and Duplicative RPG stock creation, original save preservation and cold recovery passed. Duplicative RPG checked 4203 original admitted cells and 7472 exterior cells. Civilization native suites and exclusive Git continuity tests passed."
+    "Exact v1198 installed stock RPG New World and cold catalog; 1,463 source-verified manifest entries; one exact original geometry fetch; 175 production versions; zero browser errors.",
+    "Finished two original inn batches (58 reads, 67.115 CPU seconds), two compiled source repeats (two reads), exact Ridgekettle portable native follow-up (zero archive reads), and two identical decision packets.",
+    "node --test tests/civ-lodging.test.mjs tests/civ-settlement-composition.test.mjs tests/civ-pack3-placement-owner.test.mjs passed 3/3."
   ],
   "files": [
-    "tools/civilization/builder-handoff-reconciliation.mjs",
     "docs/civilization/PRODUCTION_CRITICAL_PATH.md",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-builder-handoff-v1196-reconciliation.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-building-architecture-3030-v1196-native.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-mosswick-v1196-stock-catalog-installed.json",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-elderwillow-v1196-staffed-offline-installed.json"
+    "docs/developer-checkpoints/ALPHA_REMAINING_WORK.md",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-builder-handoff-v1198-reconciliation.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-ridgekettle-v1198-stock-catalog-installed.json",
+    "tools/civilization/builder-handoff-reconciliation.mjs"
   ],
   "recovery": [
-    "Verified refs/heads/recovery/mythwrought-alpha/business-20261213-alpha-88692bd7-01/1240 at 8570ebbca5d33e07de97e9a31a11d0cd7541aef7. Its detached runner, exact City service routes and market witness, complete architecture source reports, portable Forest transfers and independent Town inputs are available at https://github.com/hdog960/Mythwrought/blob/8570ebbca5d33e07de97e9a31a11d0cd7541aef7/docs/developer-checkpoints/recovery/2026-12-14-business-1236/UNVERIFIED.md."
+    "Verified private refs/heads/recovery/mythwrought-alpha/business-20261213-alpha-88692bd7-01/1241 at 820d46f785cd90ab81055c67f1d7c05f634403bf, based on canonical 1d61d5800e746c2b7a1fbc092c72f5bc044cb9f3. Includes portable original inn transfers, exact resumable City terrain and Town inputs, and compact repro at https://github.com/hdog960/Mythwrought/blob/820d46f785cd90ab81055c67f1d7c05f634403bf/docs/developer-checkpoints/recovery/2026-12-14-business-1236/UNVERIFIED.md."
   ]
 }
