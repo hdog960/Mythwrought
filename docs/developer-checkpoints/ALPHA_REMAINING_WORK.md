@@ -97,7 +97,7 @@ Stock v1048 Freeplay and RPG both passed New World creation, cold offline reopen
 
 The exact v1070 package passed Freeplay and RPG through stock New World, overwrite confirmation, historical save preservation and installed offline reopening. [Freeplay](evidence/2026-12-14/stock-freeplay-v1070-installed.json) · [RPG](evidence/2026-12-14/stock-rpg-v1070-installed.json)
 
-The exact v1072 package repeated stock RPG and Duplicative RPG creation and installed offline recovery. The update control now navigates to the verified target release URL. This addresses the earlier same-tab navigation that reopened the previous shell during the worker upgrade. The updated handoff still needs an installed upgrade and rollback check. [Stock RPG](evidence/2026-12-14/stock-rpg-v1072-installed.json) · [Stock Duplicative RPG](evidence/2026-12-14/stock-duplicative-v1072-installed.json) · [Refresh URL regression](../../tests/app-update.test.mjs)
+The exact v1072 package repeated stock RPG and Duplicative RPG creation and installed offline recovery. The update control now navigates to the verified target release URL. Installed qualification upgraded v1072 to v1074, then used the new target URL to roll back to the original v1072 shell in the same tab. All 1,395 worker-cached assets matched in each release. Both packages recovered the same offline lifetime revision, player state, discovery count and prior RPG save. [Stock RPG](evidence/2026-12-14/stock-rpg-v1072-installed.json) · [Stock Duplicative RPG](evidence/2026-12-14/stock-duplicative-v1072-installed.json) · [Exact upgrade and rollback](evidence/2026-12-14/duplicative-rpg-v1074-upgrade-and-rollback-installed.json)
 
 ## Verified receiving work at reconsolidation
 

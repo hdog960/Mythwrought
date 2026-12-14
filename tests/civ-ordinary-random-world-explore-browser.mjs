@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
 const { VEILREACH_ORIGIN: origin, CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_ORDINARY_STOCK_APPROACH: input, CIV_ORDINARY_EXPLORATION_REPORT: output, CIV_ORDINARY_RANDOM_REPORT: creationReport,
-  CIV_ORDINARY_NATIVE_DRAFT: nativeDraft } = process.env;
+  CIV_ORDINARY_NATIVE_DRAFT: nativeDraft, CIV_ORDINARY_BATCH_WALK: batchWalk } = process.env;
 assert.ok(directory && input && output && creationReport && nativeDraft && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
 const { seed, generator } = route;
@@ -19,6 +19,10 @@ assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
 const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft');
 assert.ok(draft);
 const identity = { seed, generator, site: draft.site.id };
+const town = draft.site.classification === 'town';
+const residentIds = town ? draft.verifiedHomes.map(home => home.id) : [];
+const minimumResidents = town ? draft.verifiedServices.minimumResidents : 8;
+if (town) assert.ok(draft.verifiedServices.ok && new Set(residentIds).size === residentIds.length && residentIds.length >= minimumResidents);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const context = await chromium.launchPersistentContext(directory, { executablePath,
   viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
@@ -37,6 +41,15 @@ const started = performance.now();
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('crash', () => report.errors.push('Browser renderer crashed'));
 page.on('dialog', dialog => dialog.accept());
+
+async function followStop(point) {
+  try { return await walkStockStop(page, point, -1.15); }
+  catch (error) {
+    if (!['building', 'placed'].includes(await phase())) throw error;
+    await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
+    return walkStockStop(page, point, -1.15);
+  }
+}
 
 try {
   await context.setOffline(true);
@@ -59,24 +72,33 @@ try {
   await wait(() => document.querySelector('#scene').dataset.renderPreset === 'battery');
   report.stage = 'stock Survival walk to generated region';
   await save();
-  for (const point of overlandStops(route.route, [])) {
-    let reached;
-    try { reached = await walkStockStop(page, point, -1.15); }
-    catch (error) {
-      if (!['building', 'placed'].includes(await phase())) throw error;
-      await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
-      reached = await walkStockStop(page, point, -1.15);
+  const points = overlandStops(route.route, []);
+  if (batchWalk === '1') {
+    for (let offset = 0; offset < points.length;) {
+      const result = await walkStockStopBatch(page, points.slice(offset, offset + 32), -1.15);
+      report.groundStops.push(...result.completed);
+      offset += result.completed.length;
+      if (result.blocked) {
+        const point = points[offset++];
+        assert.deepEqual(result.blocked.point, point);
+        report.groundStops.push({ point, reached: await followStop(point) });
+      }
+      await save();
     }
-    report.groundStops.push({ point, reached });
-    if (report.groundStops.length % 20 === 0) await save();
+  } else {
+    for (const point of points) {
+      report.groundStops.push({ point, reached: await followStop(point) });
+      if (report.groundStops.length % 20 === 0) await save();
+    }
   }
+  assert.deepEqual(report.groundStops.map(stop => stop.point), points);
 
   report.stage = 'read original generated settlement and save';
   await save();
-  await wait(site => {
+  await wait(({ site, minimumResidents, residentIds }) => {
     const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
-    return live?.site?.site === site && live.citizens.length >= 8;
-  }, identity.site);
+    return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
+  }, { site: identity.site, minimumResidents, residentIds }, town ? 480000 : undefined);
   const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
   const receipt = await page.evaluate(async identity => {
     const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
