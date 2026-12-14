@@ -63,15 +63,24 @@ export function createAetherwildsCrossingOwner({ pair, actorId, readPose, observ
       return outcome({ ...state, crossing: { player: result.command.destination, pending: null, lastCrossingId: pending.id } },
         'aw:crossed:' + pending.id, result.command);
     }
-    if (request.source !== cancel || recoverCrossing(current).action !== 'abort-uncommitted-intent') return null;
+    const reservedRevision = pending.revision + 1;
+    // Cancel at the current ledger revision after verifying the original
+    // reservation boundary. A later health receipt cannot finish a crossing.
+    if (request.source !== cancel || revision < reservedRevision ||
+        recoverCrossing({ ...current, revision: reservedRevision }).action !== 'abort-uncommitted-intent') return null;
     return outcome({ ...state, crossing: { ...crossing, pending: null } },
       'aw:cancelled:' + pending.id, { action: 'retained-source', source: pending.source });
   }
   function verifiesPrior(raw, request) {
     if (request.source !== finish && request.source !== cancel) return true;
-    const prior = JSON.parse(raw).receipts.at(-1);
-    return prior?.revision === request.expectedRevision && prior.request.source === reserve &&
-      prior.request.attemptId === request.attemptId && prior.outcome === request.evidence;
+    const aggregate = JSON.parse(raw);
+    const revision = request.source === finish ? request.expectedRevision :
+      JSON.parse(aggregate.state).crossing?.pending?.revision + 1;
+    const prior = aggregate.receipts[revision - 1];
+    return revision <= request.expectedRevision && prior?.revision === revision &&
+      prior.request.source === reserve && prior.request.actorId === request.actorId &&
+      prior.request.sourceRevision === request.sourceRevision && prior.request.attemptId === request.attemptId &&
+      prior.claim === 'aw:reserve:' + request.attemptId && prior.outcome === request.evidence;
   }
   async function use(owner) {
     const player = readPose();
