@@ -149,8 +149,13 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       }
       async function withState(result) {
         if (!result.ok) return result;
+        const receiptRevision = result.receipt?.revision;
+        // The bridge still checks the exact request. A captured replay never
+        // projects inventory from the owner's newer snapshot.
+        if (result.replayed === true && Number.isSafeInteger(receiptRevision) && receiptRevision > 0 &&
+            receiptRevision <= session.canonicalRevision(ledger)) return result;
         const confirmed = await owner.read();
-        if (!confirmed.ok || confirmed.revision !== result.receipt.revision)
+        if (!confirmed.ok || confirmed.revision !== receiptRevision)
           throw Error('Owner receipt and current state differ');
         return { ...result, ownerState: confirmed.state };
       }

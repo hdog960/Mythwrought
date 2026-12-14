@@ -20,6 +20,7 @@ import {worldSlotKey} from '../src/seeds.mjs';
 import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR} from '../src/environment-ground.mjs';
 import {WATER_CANDIDATE_ID} from '../src/block-packs/pack-2/water.mjs';
 import {waterImmersion} from '../src/physics.mjs';
+import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
 
 const p = (x, z, y = 3, yaw = 0) => ({x, y, z, yaw, pitch: 0});
 const identity = {seed: 179, generator: 'qualification-source-v1', startTime: 42000000,
@@ -436,7 +437,7 @@ test('current player uses native physics and only accepted motion reveals column
   assert.deepEqual(s.actorState(1).pose,end);
 });
 
-test('stock lifetime saves resume native momentum and accept older checkpoints that omit it', async () => {
+function nativeStockFixture() {
   // Model the IndexedDB request boundary and cloning of checkpoint metadata.
   // This case keeps one active life and does not read the completed-life store.
   let head;
@@ -469,7 +470,12 @@ test('stock lifetime saves resume native momentum and accept older checkpoints t
   };
   const seed = 179;
   const openNative = () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, CURRENT_GENERATOR)));
-  const settings = {indexedDB, seed, openNative};
+  return {indexedDB, seed, openNative};
+}
+
+test('stock lifetime saves resume native momentum and accept older checkpoints that omit it', async () => {
+  const settings = nativeStockFixture();
+  const {indexedDB, seed} = settings;
   const live = await openStockDuplicativeWorld({...settings, create: true});
   assert.ok(live.step({forward: 1, jump: true}));
   for (let frame = 0; frame < 8; frame++) assert.ok(live.step({forward: 1}));
@@ -510,6 +516,96 @@ test('stock lifetime saves resume native momentum and accept older checkpoints t
     assert.equal(previous.revision, priorRevision);
     assert.deepEqual(previous.runtime, priorRuntime);
   } finally {
+    checkpoint.close();
+    live.close();
+  }
+});
+
+test('stock retries earlier accepted GI2 outcomes without changing current inventory or poisoning recovery', async () => {
+  const settings = nativeStockFixture();
+  const live = await openStockDuplicativeWorld({...settings, create: true});
+  const checkpoint = await openCheckpointStore(settings.indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
+  const scope = {worldId: 'stock', profileId: 'player', generation: 'lifetime-one'};
+  const host = {
+    scope,
+    readContext: () => ({...scope, actorId: 'player', mode: 'survival', active: true, writable: true}),
+    canInitialize: () => true,
+    initialState: '{"cordage":0}',
+    validateState: raw => Number.isSafeInteger(JSON.parse(raw).cordage),
+    plan(request, raw) {
+      const next = JSON.stringify({cordage: JSON.parse(raw).cordage + 1});
+      return {claim: request.attemptId, state: next, outcome: next};
+    },
+  };
+  let ownerBytes = gameplayTransition(undefined, {kind: 'initialize'}, host).next;
+  let attestations = 0, projections = 0, wrongAttestation = false;
+  function transition(kind, request) {
+    const change = gameplayTransition(ownerBytes, {kind, request}, host);
+    if (Object.hasOwn(change, 'next')) ownerBytes = change.next;
+    return change.result;
+  }
+  const binding = {
+    ledger: 'gi2:frontier-gathering',
+    owner: {
+      commit: request => transition('commit', request),
+      recover: request => transition('recover', request),
+      read() {
+        attestations++;
+        const state = transition('read');
+        return wrongAttestation ? {...state, revision: state.revision + 1} : state;
+      },
+    },
+    map({cordage}, _receipt, ownerState) {
+      assert.equal(JSON.parse(ownerState).cordage, cordage);
+      return {domain: 'craft', operation: 'frontier-handcraft', inventory: [['cordage', {count: cordage}]]};
+    },
+    project() { projections++; },
+  };
+  const request = revision => ({actorId: 'player', source: 'stock:cordage', sourceRevision: 'woven-fibre',
+    attemptId: 'craft-' + revision, expectedRevision: revision, evidence: '{}'});
+  let recovered;
+  try {
+    const first = request(0);
+    assert.equal((await live.commitOwner(binding, first)).receipt.revision, 1);
+    assert.equal((await live.commitOwner(binding, request(1))).receipt.revision, 2);
+    const accepted = live.session.checkpoint();
+    const replay = await live.commitOwner(binding, first);
+    assert.equal(replay.replayed, true);
+    assert.equal(replay.receipt.revision, 1);
+    assert.deepEqual(live.session.checkpoint(), accepted);
+    assert.equal(live.session.actorState(1).inventory.get('cordage').count, 2);
+    assert.equal(live.paused, false);
+    assert.equal(attestations, 2);
+    assert.equal(projections, 2);
+
+    await checkpoint.commit(String(settings.seed), live.session, live.revision, {runtime: {
+      health: 100, pending: {ledger: binding.ledger, request: first, at: live.session.clock, lifetime: 1},
+    }});
+    live.close();
+    recovered = await openStockDuplicativeWorld(settings);
+    assert.equal(recovered.paused, true);
+    assert.equal((await recovered.recoverOwner(binding)).replayed, true);
+    assert.equal(recovered.paused, false);
+    assert.deepEqual(recovered.session.checkpoint(), accepted);
+    assert.equal(recovered.session.actorState(1).inventory.get('cordage').count, 2);
+    assert.equal(attestations, 2);
+    assert.equal(projections, 2);
+    assert.equal(transition('read').revision, 2);
+
+    wrongAttestation = true;
+    await assert.rejects(recovered.commitOwner(binding, request(2)), /Owner receipt and current state differ/);
+    assert.equal(recovered.session.canonicalRevision(binding.ledger), 2);
+    assert.equal(projections, 2);
+    recovered.close();
+
+    wrongAttestation = false;
+    recovered = await openStockDuplicativeWorld(settings);
+    assert.equal((await recovered.recoverOwner(binding)).receipt.revision, 3);
+    assert.equal(recovered.session.canonicalRevision(binding.ledger), 3);
+    assert.equal(recovered.session.actorState(1).inventory.get('cordage').count, 3);
+    assert.equal(projections, 3);
+  } finally {
+    recovered?.close();
     checkpoint.close();
     live.close();
   }
