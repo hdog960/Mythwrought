@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, rename, writeFile } from 'node:fs/promises';
+import { readFile, realpath, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
@@ -8,7 +8,7 @@ const { VEILREACH_ORIGIN: origin, CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHRO
   CIV_ORDINARY_STOCK_APPROACH: input, CIV_ORDINARY_EXPLORATION_REPORT: output, CIV_ORDINARY_RANDOM_REPORT: creationReport,
   CIV_ORDINARY_NATIVE_DRAFT: nativeDraft, CIV_ORDINARY_BATCH_WALK: batchWalk,
   CIV_ORDINARY_TOWN_SERVICES: townServices, CIV_ORDINARY_CITY_SERVICES: cityServices,
-  CIV_ORDINARY_VERIFIED_TOWN_WALK: verifiedTownWalk } = process.env;
+  CIV_ORDINARY_VERIFIED_TOWN_WALK: verifiedTownWalk, CIV_ORDINARY_VERIFIED_CITY_WALK: verifiedCityWalk } = process.env;
 assert.ok(directory && input && output && creationReport && nativeDraft && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
 const { seed, generator } = route;
@@ -34,6 +34,41 @@ const city = draft.site.classification === 'city';
 assert.ok(!townServices || town);
 assert.ok(!cityServices || city);
 assert.ok(!verifiedTownWalk || (town && townServices && verifiedTownWalk !== output));
+assert.ok(!verifiedCityWalk || (city && cityServices && !verifiedTownWalk));
+const standardStops = overlandStops(route.route, []);
+const points = route.stockWalk && route.stockWalk.stops.length - 1 < standardStops.length ?
+  route.stockWalk.stops.slice(1).map(([x, feet, z]) => [x + .5, feet, z + .5]) : standardStops;
+const cityFixture = cityServices ? JSON.parse(await readFile(cityServices, 'utf8')) : null;
+let cityResume;
+if (verifiedCityWalk) {
+  const outputPath = await realpath(output).catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  assert.notEqual(outputPath, await realpath(verifiedCityWalk), 'City resume must preserve the origin report');
+  const raw = await readFile(verifiedCityWalk);
+  const prior = JSON.parse(raw);
+  assert.deepEqual(prior.scope, identity);
+  assert.equal(prior.release, creation.release);
+  assert.equal(prior.naturalDraw, naturalDraw);
+  assert.deepEqual(prior.errors, []);
+  assert.deepEqual(prior.live.site, identity);
+  assert.deepEqual([prior.placementSha256, prior.pavingSha256], [draft.placementSha256, draft.pavingSha256]);
+  assert.equal(prior.groundStops.length, points.length, 'Prior City approach is incomplete');
+  const verifiedStop = ({ point: [x, feet, z], reached }) => reached.seed === seed &&
+    reached.onGround === true && reached.creative === false && Number.isFinite(reached.yaw) && Math.abs(reached.feet - feet) < .045 &&
+    Math.hypot(reached.x - x, reached.z - z) < .14;
+  prior.groundStops.forEach((stop, index) => {
+    assert.deepEqual(stop.point, points[index], `Prior City approach diverged at stock stop ${index + 1}`);
+    assert.ok(verifiedStop(stop), `Prior City approach contains an unverified stock stop at ${index + 1}`);
+  });
+  const last = prior.serviceStops?.at(-1);
+  assert.ok(last && verifiedStop(last), 'Prior City report lacks a grounded service position');
+  assert.deepEqual(cityFixture.scope, identity);
+  assert.deepEqual(cityFixture.stages, { placement: draft.placementSha256, paving: draft.pavingSha256 });
+  assert.deepEqual(cityFixture.originalStart, route.route.at(-1));
+  cityResume = { prior, priorExplorationSha256: createHash('sha256').update(raw).digest('hex'), last };
+}
 const verifyPopulation = town || city;
 const residentIds = verifyPopulation ? draft.verifiedHomes.map(home => home.id) : [];
 const minimumResidents = verifyPopulation ? draft.verifiedServices.minimumResidents : 8;
@@ -67,6 +102,30 @@ async function followStop(point) {
   }
 }
 
+async function readPlacementReceipt() {
+  const receipt = await page.evaluate(async identity => {
+    const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
+    return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
+  }, identity);
+  if (receipt.placementSha256 !== draft.placementSha256 || receipt.pavedStageSha256 !== draft.pavingSha256) {
+    report.observedPlacement = { placement: receipt.placementSha256, paving: receipt.pavedStageSha256,
+      live: await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site) };
+  }
+  assert.deepEqual([receipt.placementSha256, receipt.pavedStageSha256], [draft.placementSha256, draft.pavingSha256]);
+  return receipt;
+}
+
+async function readPlacedSettlement({ reopened = false } = {}) {
+  const storedReceipt = reopened ? await readPlacementReceipt() : null;
+  await wait(({ site, minimumResidents, residentIds }) => {
+    const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
+    return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
+  }, { site: identity.site, minimumResidents, residentIds }, city ? 900000 : town ? 480000 : undefined);
+  const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
+  if (reopened) assert.equal(live.phase, 'reopened', 'City resume requires the already verified profile');
+  return { live, receipt: storedReceipt ?? await readPlacementReceipt() };
+}
+
 try {
   await context.setOffline(true);
   const navigation = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
@@ -86,12 +145,37 @@ try {
   await page.locator('#renderPreset').selectOption('battery');
   await page.locator('#closeHelp').tap();
   await wait(() => document.querySelector('#scene').dataset.renderPreset === 'battery');
-  report.stage = 'stock Survival walk to generated region';
+  report.stage = cityResume ? 'verify the reopened City before resuming its stock service journey' : 'stock Survival walk to generated region';
   await save();
-  const standardStops = overlandStops(route.route, []);
-  const points = route.stockWalk && route.stockWalk.stops.length - 1 < standardStops.length ?
-    route.stockWalk.stops.slice(1).map(([x, feet, z]) => [x + .5, feet, z + .5]) : standardStops;
-  if (verifiedTownWalk) {
+  let reopened;
+  if (cityResume) {
+    const { prior, priorExplorationSha256, last } = cityResume;
+    assert.deepEqual(prior.spawn, spawn);
+    reopened = await readPlacedSettlement({ reopened: true });
+    assert.deepEqual(reopened.live.site, identity);
+    assert.equal(reopened.live.name, prior.live.name);
+    assert.deepEqual(reopened.live.citizens.toSorted(), prior.live.citizens.toSorted());
+
+    const { x, feet, z, yaw } = last.reached;
+    const [, height] = last.point;
+    const y = Math.abs(height - Math.round(height)) < .025 ? Math.round(height) : Math.ceil(height);
+    await page.locator('#menu').tap();
+    await page.evaluate(({ x, y, z, yaw }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(Math.floor(x), y, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+      game.setOrientation(yaw, -1.15);
+    }, { x, y, z, yaw });
+    await page.locator('#closeHelp').tap();
+    const frames = Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
+    const reached = await wait(({ x, feet, z, seed, frames }) => {
+      const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+      return Number(document.querySelector('#scene').dataset.renderedFrames) >= frames + 2 &&
+        game.flightInfo().resident && pose.seed === seed && pose.onGround && !pose.creative &&
+        Math.abs(pose.feet - feet) < .045 && Math.hypot(pose.x - x, pose.z - z) < .125 && pose;
+    }, { x, feet, z, seed, frames }).then(handle => handle.jsonValue());
+    report.groundStops = prior.groundStops;
+    report.serviceResume = { priorExplorationSha256, reached };
+  } else if (verifiedTownWalk) {
     const raw = await readFile(verifiedTownWalk);
     const prior = JSON.parse(raw);
     assert.deepEqual(prior.scope, identity);
@@ -136,20 +220,8 @@ try {
 
   report.stage = 'read original generated settlement and save';
   await save();
-  await wait(({ site, minimumResidents, residentIds }) => {
-    const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
-    return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
-  }, { site: identity.site, minimumResidents, residentIds }, city ? 900000 : town ? 480000 : undefined);
-  const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
+  const { live, receipt } = reopened ?? await readPlacedSettlement();
   if (verifiedTownWalk) assert.equal(live.phase, 'reopened');
-  const receipt = await page.evaluate(async identity => {
-    const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
-    return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
-  }, identity);
-  if (receipt.placementSha256 !== draft.placementSha256 || receipt.pavedStageSha256 !== draft.pavingSha256) {
-    report.observedPlacement = { placement: receipt.placementSha256, paving: receipt.pavedStageSha256, live };
-  }
-  assert.deepEqual([receipt.placementSha256, receipt.pavedStageSha256], [draft.placementSha256, draft.pavingSha256]);
   await page.locator('#menu').tap();
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await page.locator('#save').tap();
@@ -168,7 +240,7 @@ try {
     await save();
     const { verifyOrdinaryDesertCityServices } = await import('./helpers/civ-ordinary-desert-city-services.mjs');
     await verifyOrdinaryDesertCityServices({ page, identity, draft, arrival: route.route.at(-1), report, save,
-      fixture: JSON.parse(await readFile(cityServices, 'utf8')) });
+      fixture: cityFixture, prior: cityResume?.prior });
   }
 } catch (error) {
   report.failure = error.message;
