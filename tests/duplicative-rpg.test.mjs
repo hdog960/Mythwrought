@@ -265,6 +265,36 @@ test('reset retains discovery but no physical edits, active save restores moveme
   assert.equal(restored.view().get(0,2,0),BLOCK.STONE);
 });
 
+test('resuming a verified active stream appends byte-identical poses, owner outcomes and death', () => {
+  const live = new DuplicativeSession(identity, fixed());
+  live.die(7, 'fall');
+  live.arrive(8, 'underworld', p(-0, -.5));
+  for (let frame = 1; frame <= 3000; frame++) {
+    live.move(8 + frame, p(Math.sin(frame) / 4, -.5, 3, Math.cos(frame)));
+  }
+  const ledger = 'inventory:verified';
+  const action = revision => ({domain: 'craft', operation: 'stock-craft',
+    inventory: [['pack:0', {item: 'cordage', count: revision}]],
+    provenance: {ledger, revision, actor: 'player', source: 'stock', sourceRevision: String(revision),
+      attempt: 'craft-' + revision, claim: 'receipt-' + revision}});
+  live.action(3008, action(1), {committed: true});
+  const before = live.checkpoint(), observed = [];
+  assert.ok(before.state.active.data.length > 16384);
+  const restored = DuplicativeSession.restore(structuredClone(before), fixed(observed));
+  assert.deepEqual(restored.checkpoint(), before);
+  assert.deepEqual(observed.filter(row => row.origin === 'restore').map(row => row.eventId), ['2/0', '2/3001']);
+  assert.equal(restored.canonicalRevision(ledger), 1);
+
+  for (const session of [live, restored]) {
+    session.move(3021, p(-0, -.25, 4, -Math.PI));
+    session.action(3021, action(2), {committed: true});
+  }
+  assert.deepEqual(restored.checkpoint(), live.checkpoint());
+  restored.die(3022, 'fall');
+  live.die(3022, 'fall');
+  assert.deepEqual(restored.checkpoint(), live.checkpoint());
+});
+
 test('recorded quest progress restores for the historical actor and keeps the new lifetime independent', () => {
   const questId = 'discovery:quest:frontier-survey-first-ascent';
   const ledger = 'gi2:adventure:windcut-first-ascent';
@@ -289,6 +319,7 @@ test('binary pose codec preserves float bits and verifies checksums, grammar and
   writer.append({kind:'move', at:1,pose:p(-0,-3.7499999999999996,1/3,-Math.PI)});
   writer.append({kind:'death',at:Number.MAX_SAFE_INTEGER,cause:'fall'});
   const snapshot = writer.snapshot(), record = new LifetimeRecording(snapshot,true);
+  assert.throws(() => record.resumeWriter(), /immutable/);
   const cursor = record.cursor();
   assert.deepEqual(cursor.read().pose,p(-0,-3.7499999999999996,1/3,-Math.PI));
   assert.equal(cursor.nextTick(),Number.MAX_SAFE_INTEGER);

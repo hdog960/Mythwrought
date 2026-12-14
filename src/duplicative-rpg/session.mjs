@@ -330,8 +330,15 @@ export class DuplicativeSession {
     const original = identity(state.identity);
     const discovery = ColumnIndex.restore(state.discovery);
     const session = new DuplicativeSession(original, ports, {cacheColumns, [RESTORE]: {archive,discovery}});
-    const cursor = active.cursor();
-    for (let row; (row = cursor.read());) session.#accept(row, 'restore');
+    session.#perform(() => {
+      const cursor = active.cursor();
+      let sequence = 0;
+      for (let row; (row = cursor.read());) {
+        session.#drain(row.at, Infinity);
+        session.#apply(session.#current, row, sequence++, 'restore');
+      }
+      session.#writer = active.resumeWriter();
+    });
     session.advanceTo(state.clock);
     return session;
   }

@@ -5,6 +5,7 @@ const KIND = ['move', 'arrive', 'action', 'death'];
 const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', {fatal: true});
 const POSE_FIELDS = ['x', 'y', 'z', 'yaw', 'pitch'];
 const receiptCache = new Map();
+const VERIFIED_PREFIX = Symbol();
 
 function decodeReceipt(text) {
   let value = receiptCache.get(text);
@@ -62,9 +63,16 @@ export class LifetimeWriter {
   #length = MAGIC.length;
   #count = 0;
 
-  constructor(id) {
+  constructor(id, {[VERIFIED_PREFIX]: prefix} = {}) {
     if (!tick(id) || id === 0) throw new Error('Invalid lifetime id');
     this.#id = id;
+    if (prefix) {
+      this.#pieces.push(prefix.data.subarray(MAGIC.length));
+      this.#pose.set(prefix.pose);
+      this.#at = prefix.last;
+      this.#length = prefix.data.length;
+      this.#count = prefix.count;
+    }
   }
 
   get count() { return this.#count; }
@@ -124,6 +132,7 @@ class LifetimeCursor {
   }
 
   get done() { return this.#offset === this.#data.length && this.#pending === undefined; }
+  poseBytes() { return this.#pose.slice(); }
 
   #byte() {
     if (this.#offset >= this.#data.length) throw new Error('Truncated lifetime recording');
@@ -205,6 +214,7 @@ class LifetimeCursor {
 
 export class LifetimeRecording {
   #data;
+  #appendPose;
 
   constructor(snapshot, complete) {
     if (!tick(snapshot?.id) || snapshot.id === 0 || !tick(snapshot.count) || !tick(snapshot.last) ||
@@ -229,12 +239,21 @@ export class LifetimeRecording {
     }
     if (count !== snapshot.count || last !== snapshot.last || dead !== complete)
       throw new Error('Incomplete lifetime recording');
+    if (!complete) this.#appendPose = cursor.poseBytes();
     Object.assign(this, {id: snapshot.id, count, last, complete, hash: snapshot.hash, fastest,
       bossTimes: Object.freeze([...best].map(pair => Object.freeze(pair)))});
     Object.freeze(this);
   }
 
   cursor() { return new LifetimeCursor(this.#data); }
+  resumeWriter() {
+    if (this.complete) throw new Error('Completed lifetime is immutable');
+    // The reader owns these verified bytes. The writer only adds new pieces and
+    // copies the rolling pose state, so replay and subsequent saves cannot alter the prefix.
+    return new LifetimeWriter(this.id, {[VERIFIED_PREFIX]: {
+      data: this.#data, pose: this.#appendPose, last: this.last, count: this.count
+    }});
+  }
   bytes() { return {id: this.id, count: this.count, last: this.last, complete: this.complete,
     hash: this.hash, data: new Uint8Array(this.#data)}; }
   get byteLength() { return this.#data.byteLength; }
