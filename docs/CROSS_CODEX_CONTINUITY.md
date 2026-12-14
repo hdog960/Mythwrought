@@ -66,6 +66,8 @@ If the creator reassigns an unclaimed release to the other operator, use the sam
 
 From the canonical checkout, run `node tools/devkit/continuity.mjs status`, `node scripts/ci/build-stage-cache-manifest.mjs --check`, and `node --test tests/cross-codex-continuity.test.mjs` for a lightweight takeover rehearsal. Native tests and the offline manifest use Git and Node 24 or later. For installed browser tests, install the pinned dependencies used by the existing CI jobs.
 
+Give each Windows Chromium run a short, unique disposable profile path under the system temp directory. Long nested profile paths failed to open CacheStorage during the exact v1226 installation. A short profile passed the same stage and origin through stock New World and disconnected recovery. The stock Civilization runner records the original failure and worker/cache state if installation times out. [Worker diagnostic and cold recovery](civilization/PRODUCTION_CRITICAL_PATH.md#exact-forgotten-depths-obstruction-screening)
+
 ```sh
 alpha_tools=$(mktemp -d)
 npm install --prefix "$alpha_tools" --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2 pngjs@7.0.0

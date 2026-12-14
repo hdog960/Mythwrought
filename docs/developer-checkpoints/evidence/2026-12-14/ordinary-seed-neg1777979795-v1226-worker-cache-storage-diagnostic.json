@@ -1,0 +1,62 @@
+{
+  "scope": "long-path fresh browser diagnosis on exact v1226, no gameplay",
+  "stock": {
+    "stage": "install",
+    "errors": [],
+    "release": "20261214-dungeon-obstruction-prescreen-rc1",
+    "failure": "page.waitForFunction: Timeout 120000ms exceeded.",
+    "workerInstall": {
+      "step": "await control from the M5 service worker",
+      "traffic": {
+        "started": 1,
+        "responses": 1,
+        "lastResponses": [
+          {
+            "path": "/sw-m5.js",
+            "status": 200,
+            "contentType": "text/javascript"
+          }
+        ],
+        "failures": [],
+        "workerErrors": []
+      },
+      "browser": {
+        "online": true,
+        "release": "20261214-dungeon-obstruction-prescreen-rc1",
+        "controller": null,
+        "registrations": [],
+        "cacheNames": [],
+        "registrationStates": [
+          {
+            "script": "/sw-m5.js",
+            "state": "installing",
+            "milliseconds": 2694
+          },
+          {
+            "script": "/sw-m5.js",
+            "state": "redundant",
+            "milliseconds": 2694
+          }
+        ]
+      }
+    }
+  },
+  "errors": [
+    {
+      "errorMessage": "Failed to register a ServiceWorker for scope ('http://127.0.0.1:49189/') with script ('http://127.0.0.1:49189/sw-m5.js'): ServiceWorker failed to install: ServiceWorker failed to handle event (event.waitUntil Promise rejected)",
+      "registrationId": "0",
+      "versionId": "0",
+      "sourceURL": "",
+      "lineNumber": -1,
+      "columnNumber": -1
+    },
+    {
+      "errorMessage": "Uncaught (in promise) UnknownError: Failed to execute 'open' on 'CacheStorage': Unexpected internal error.",
+      "registrationId": "0",
+      "versionId": "0",
+      "sourceURL": "http://127.0.0.1:49189/sw-m5.js",
+      "lineNumber": 0,
+      "columnNumber": -1
+    }
+  ]
+}
