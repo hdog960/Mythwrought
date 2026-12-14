@@ -1,4 +1,4 @@
-import { pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
+import { matchesPack3OverlayGeneration, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
@@ -90,7 +90,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   if (before.base[0] !== JSON.stringify(world.save()) ||
       (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
     return { ok: false, state: 'unsaved-source' };
-  if (includePack3 && (!world.pack3Runtime || before.pack3[0] !== world.pack3Runtime.serialize()))
+  if (includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, before.pack3[0]))
     return { ok: false, state: 'unsaved-source' };
   const staging = draftVillagePlacementStorage(seed, before);
   const result = writeRoad(staging, scope, plan.cells, verifyNavigation ? routes ?? [route] : undefined, saveOwners);

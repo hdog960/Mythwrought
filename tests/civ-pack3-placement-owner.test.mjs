@@ -8,10 +8,10 @@ import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
-import { readVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
+import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, openVillagePlacementStage,
   villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
-import { writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
+import { prepareVillageRoadPlacement, writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
@@ -263,4 +263,51 @@ test('hearth Pack 1 construction preserves its resolved variant and transformed 
   const savedFoliage = layer.get(at(foliage.at));
   assert.equal(savedFoliage.numericId, foliage.numericId);
   assert.deepEqual(savedFoliage.supportAt, at(supportAt));
+});
+
+test('native paving and its cold repair keep the exact mounted Pack 3 v1 generation', async () => {
+  const fixture = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json', import.meta.url);
+  const { site, plan } = JSON.parse(await readFile(fixture, 'utf8'));
+  const seed = 180, generator = 'mythwrought-world-ascension-v45', chooser = planM2WorldChoice(String(seed));
+  const scope = { site: site.id, seed, generator };
+  const keyOptions = { includePack3: true };
+  const source = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, layers } = await openVillageDraft(source, undefined, keyOptions);
+  const roof = { at: [-1889, 22, 364], asset: 'pack3:023', orientation: 'north' };
+  assert.ok(layers.pack3.placeMany([roof]).ok);
+  const [roofKey] = villagePlacementSaveKeys(seed, keyOptions).pack3;
+  const { worldId, format } = JSON.parse(storage.getItem(roofKey));
+  const mountedRaw = JSON.stringify({ entries: [roof], worldId, seed, format }, null, 2);
+  storage.setItem(roofKey, mountedRaw);
+
+  const { world } = openM2World(storage, chooser);
+  const mounted = createPack3LiveBridge(world, storage);
+  assert.equal(mounted.getAt(...roof.at)?.asset, roof.asset);
+  const route = [[-1985, 13, 345], [-1984, 14, 345], [-1983, 14, 345]];
+  const prepare = () => prepareVillageRoadPlacement({ getWorld: () => world, storage, site, route,
+    plots: [plan], reserved: () => false, verifyNavigation: true });
+  const paved = prepare();
+  assert.ok(paved.ok, JSON.stringify(paved));
+  const { stage } = openVillagePlacementStage(paved.record, scope);
+  assert.deepEqual(stage.before.pack3, [mountedRaw, null]);
+  assert.deepEqual(stage.staged.pack3, stage.before.pack3);
+  assert.deepEqual(stage.road.map(cell => cell.at), [[-1984, 13, 345]]);
+
+  const target = storageForVillageImage(seed, stage.staged);
+  const [basePrimary] = villagePlacementSaveKeys(seed, keyOptions).base;
+  target.setItem(basePrimary, stage.before.base[0]);
+  assert.deepEqual(repairVillagePlacementSave(target, { seed, before: stage.before, staged: stage.staged,
+    hasWriteAuthority: value => value === seed }), { ok: true, state: 'staged', repaired: true });
+  assert.deepEqual(readVillagePlacementSave(target, seed, keyOptions), stage.staged);
+  const { world: cold } = openM2World(target, chooser);
+  assert.deepEqual(cold.getPack2State(...stage.road[0].at), stage.road[0].state);
+  assert.equal(createPack3LiveBridge(cold, target).getAt(...roof.at)?.asset, roof.asset);
+
+  // A different byte image is stale even when it explains exactly the same cells.
+  storage.setItem(roofKey, JSON.stringify(JSON.parse(mountedRaw)));
+  assert.deepEqual(prepare(), { ok: false, state: 'unsaved-source' });
+  storage.setItem(roofKey, mountedRaw);
+  assert.ok(mounted.runtime.placeMany([{ ...roof, at: [-1888, 22, 364] }]));
+  assert.deepEqual(prepare(), { ok: false, state: 'unsaved-source' });
+  assert.equal(storage.getItem(roofKey), mountedRaw);
 });

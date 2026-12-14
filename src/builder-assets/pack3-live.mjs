@@ -38,6 +38,13 @@ export function combinePack3ChunkMesh(legacy,runtime,cx,cz,section=0){
   return combined;
 }
 const staleSave='Pack 3 construction changed outside this session; reload before editing';
+const mountedSources=new WeakMap();
+
+export function matchesPack3OverlayGeneration(runtime,raw){
+  if(!runtime)return false;
+  const matches=mountedSources.get(runtime);
+  return matches?matches(raw):runtime.serialize()===raw;
+}
 
 // The normal save and explicit restore secure separate backups for this seed.
 export function commitPack3Overlay(storage,{backupMismatch='Pack 3 previous-good backup readback mismatch',
@@ -77,6 +84,10 @@ export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed
     if(snapshot!==lastSeenSnapshot)throw Error('Physical construction is not identical to the verified storage record');
     return snapshot;
   }
+  mountedSources.set(runtime,raw=>{
+    if(blocked||raw!==lastSeenRaw)return false;
+    try{verifiedSnapshot();return true;}catch{return false;}
+  });
   function readPrimary(){
     const raw=storage.getItem(key);
     if(raw!==lastSeenRaw)throw Error(staleSave);

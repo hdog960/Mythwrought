@@ -1,5 +1,6 @@
 import { MANUAL14_STORAGE_PREFIX } from '../builder-assets/manual14-layer.mjs';
-import { createPack3LiveBridge, pack3OverlayKey, PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX } from '../builder-assets/pack3-live.mjs';
+import { createPack3LiveBridge, matchesPack3OverlayGeneration, pack3OverlayKey,
+  PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
 import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
@@ -94,7 +95,7 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
       const roof = createPack3LiveBridge(result.world, {
         getItem: key => savedStorage.getItem(key), setItem: readOnly, removeItem: readOnly,
       });
-      if (roof.blocked || (staged.pack3[0] === null ? roof.runtime.size() > 0 : roof.runtime.serialize() !== staged.pack3[0]))
+      if (!matchesPack3OverlayGeneration(roof.runtime, staged.pack3[0]))
         throw Error('Village Pack 3 readback does not match staging');
     }
     return result.world;
