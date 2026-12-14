@@ -1,0 +1,207 @@
+{
+  "scope": "Controlled native composition of an exact original Clay roof section with original natural Veilreach terrain. Each physical owner was tested independently, before an installed rendering or settlement decision.",
+  "publishedBase": "4553d037ca96a2a424df5c5ac51ae2843c88175c",
+  "publishedBuild": "20261214-v1238",
+  "world": {
+    "seed": 180,
+    "generator": "mythwrought-upper-veilreach-v2",
+    "unchangedSave": true
+  },
+  "source": {
+    "canonicalId": "r1:house:desert:medium:005",
+    "version": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+    "asset": "pack3:024",
+    "northOriginalCells": 84
+  },
+  "budgets": {
+    "upperStagingBytes": 2097152,
+    "upperUploadBytes": 884736,
+    "upperGpuOwners": 8,
+    "roofVertices": 12000,
+    "roofUploadBytes": 432000,
+    "roofInputVertices": 24000
+  },
+  "provenance": "The exact same natural world, authored roof, transforms and owners were composed on the published base and after the renderer change. The old estimate charged a hypothetical expanded roof twice. The candidate bound counts the retained source buffers, the actual indexer backing buffers and the final copy, including complete backing bytes for subarray views. No terrain or roof content was altered.",
+  "regression": {
+    "checksPassed": 36,
+    "command": "node --test tests/upper-compact-roof-staging.test.mjs tests/shared-world-height-h3-budget.test.mjs tests/shared-world-height-h7-pages.test.mjs tests/pack3-literal-roof.test.mjs tests/pack3-runtime-stage.test.mjs",
+    "negativeControl": "An exact 2 MiB backing bound passes. Four excess backing bytes fail before the final copy, and a separately padded input fails before indexing.",
+    "firstProbe": "The first exploratory v120 seed 179 world refused incomplete Underworld admission. The paired renderer tests use the existing seed 180 stock historical Veilreach source."
+  },
+  "results": [
+    {
+      "owner": [
+        2,
+        2,
+        6
+      ],
+      "top": 114,
+      "stockBytes": 451656,
+      "stockSha256": "f9ca3c0488d9cad48c404d5322a2ac403e90ea56b9b8e56066c6fc6236438d44",
+      "roofVertices": 9054,
+      "roofIndices": 23052,
+      "roofBytes": 372048,
+      "overlaySha256": "25f53424d67f94a8fbfbf2065491782aa91e4743d119f71be6bdc0f8774849a9",
+      "oldResult": {
+        "estimatedStagingBytes": 2634252,
+        "refusal": "Indexed upper terrain exceeds the staging budget"
+      },
+      "candidate": {
+        "retainedSourceBytes": 823704,
+        "indexingAllocationBytes": 476748,
+        "finalUploadBytes": 698244,
+        "stagingBackingUpperBound": 1998696,
+        "assembled": {
+          "vertexSha256": "34783deb608791f27cf4c4296f1c627fcfbce71be7b9efa861e821cfcb63d799",
+          "indexSha256": "40e6bfc23c8fb126e1294f8e87572d8c378bd600db66fd2bcfaf83be49d23234",
+          "vertices": 17418,
+          "indices": 35598
+        }
+      }
+    },
+    {
+      "owner": [
+        2,
+        1,
+        6
+      ],
+      "top": 110,
+      "stockBytes": 368280,
+      "stockSha256": "408aa633a58574c91681fb1077acd501401b98bc63ccf2b6bc5a4c4446b46691",
+      "roofVertices": 9054,
+      "roofIndices": 23052,
+      "roofBytes": 372048,
+      "overlaySha256": "8b652e34d8f93eb762b42cb27d5a06c9434251eb01d6b8ffc6b52c4ae6fcef94",
+      "oldResult": {
+        "estimatedStagingBytes": 2462868,
+        "refusal": "Indexed upper terrain exceeds the staging budget"
+      },
+      "candidate": {
+        "retainedSourceBytes": 740328,
+        "indexingAllocationBytes": 388740,
+        "finalUploadBytes": 638028,
+        "stagingBackingUpperBound": 1767096,
+        "assembled": {
+          "vertexSha256": "28a35070eea8798543502d2b78f60e2917a205ea49c63a1a43fa5ba07d765da6",
+          "indexSha256": "8542aa1bb8b6b861fa24af08263a8a760d4a1ee1b48d0e56bd315cfd5fb33080",
+          "vertices": 15874,
+          "indices": 33282
+        }
+      }
+    },
+    {
+      "owner": [
+        3,
+        3,
+        7
+      ],
+      "reason": "Exact roof overlaps original terrain at every eligible controlled lift"
+    },
+    {
+      "owner": [
+        3,
+        1,
+        6
+      ],
+      "top": 115,
+      "stockBytes": 353808,
+      "stockSha256": "593b0127c487fc7a0ab0a6be95eb764377beb8183208405aff7837bf118719d1",
+      "roofVertices": 9054,
+      "roofIndices": 23052,
+      "roofBytes": 372048,
+      "overlaySha256": "1d0401ffc61e57ebe1f01aa4eeeb5070c8bedfa209d0a803cb3d45e2c263e223",
+      "oldResult": {
+        "estimatedStagingBytes": 2433120,
+        "refusal": "Indexed upper terrain exceeds the staging budget"
+      },
+      "candidate": {
+        "retainedSourceBytes": 725856,
+        "indexingAllocationBytes": 373464,
+        "finalUploadBytes": 627576,
+        "stagingBackingUpperBound": 1726896,
+        "assembled": {
+          "vertexSha256": "679c01ac27bee8e28008b1ce6d38eb2593d392adda1843fa2e5a72bc09a91e11",
+          "indexSha256": "9f8afd302c4f9c2823ac9f6ef558379365e5a6b573272f69e6dc8c67a99350d1",
+          "vertices": 15606,
+          "indices": 32880
+        }
+      }
+    },
+    {
+      "owner": [
+        4,
+        3,
+        8
+      ],
+      "top": 147,
+      "stockBytes": 347544,
+      "stockSha256": "481a348937bb48ba459162fbff0b41f8b09d579207a04ca8c4bbf1879bf6548e",
+      "roofVertices": 9054,
+      "roofIndices": 23052,
+      "roofBytes": 372048,
+      "overlaySha256": "e3be1307df8285ccf3839507794bbad7f47df411968d018bcb2a2d11c6cea2b4",
+      "oldResult": {
+        "estimatedStagingBytes": 2420244,
+        "refusal": "Indexed upper terrain exceeds the staging budget"
+      },
+      "candidate": {
+        "retainedSourceBytes": 719592,
+        "indexingAllocationBytes": 366852,
+        "finalUploadBytes": 623052,
+        "stagingBackingUpperBound": 1709496,
+        "assembled": {
+          "vertexSha256": "15cbeeebadac7003eb76abb365b2e89e56b7364bd4198150dc3bb7ac7995cf30",
+          "indexSha256": "0bc9701701b17b902ae43cb3b891315396752a73a1bf8d53f3bfe5dd53677ce0",
+          "vertices": 15490,
+          "indices": 32706
+        }
+      }
+    },
+    {
+      "owner": [
+        2,
+        3,
+        7
+      ],
+      "top": 131,
+      "stockBytes": 311688,
+      "stockSha256": "602f2f9bcd6f679d7e9e81a43b7fd7eace214605797ba8e0bfe701047272df20",
+      "roofVertices": 9054,
+      "roofIndices": 23052,
+      "roofBytes": 372048,
+      "overlaySha256": "31845ff9de2da2ac0f34cb3fc3a67d1295da50677ae9b9d1718f370a8113c8f1",
+      "oldResult": {
+        "estimatedStagingBytes": 2346540,
+        "refusal": "Indexed upper terrain exceeds the staging budget"
+      },
+      "candidate": {
+        "retainedSourceBytes": 683736,
+        "indexingAllocationBytes": 329004,
+        "finalUploadBytes": 597156,
+        "stagingBackingUpperBound": 1609896,
+        "assembled": {
+          "vertexSha256": "e14bac0eaea44dac861ca1930f800effa1e1978bafe5a4d026a1b999e07cf16a",
+          "indexSha256": "40d982b11d5aab0ba2efe0b09dd9ede88975cd72bbe10e0a5f4ece132bfd0dd8",
+          "vertices": 14826,
+          "indices": 31710
+        }
+      }
+    },
+    {
+      "owner": [
+        4,
+        1,
+        7
+      ],
+      "reason": "Exact roof overlaps original terrain at every eligible controlled lift"
+    },
+    {
+      "owner": [
+        3,
+        2,
+        6
+      ],
+      "reason": "Exact roof overlaps original terrain at every eligible controlled lift"
+    }
+  ]
+}
