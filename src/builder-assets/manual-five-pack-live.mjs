@@ -5,7 +5,7 @@
 // Never changes biome130 generation, IDs, source files or schema-1 save format.
 import {BLOCK} from '../voxel.mjs';
 import {PACK2_LIVE_IDS,pack2NormalizeState} from '../pack2-integration.mjs';
-import {Pack2LiveWorld,savePack2LiveWorld} from '../pack2-world.mjs';
+import {Pack2LiveWorld,savePack2LiveWorldWithRebuild} from '../pack2-world.mjs';
 import {resolveManualFivePackAsset,planManualFivePackBlueprint,
   MANUAL_FIVE_PACK_FAMILY_SYMBOLS,MANUAL_FIVE_PACK_COUNTS} from './manual-five-pack.mjs';
 const integerCell=at=>Array.isArray(at)&&at.length===3&&at.every(Number.isSafeInteger);
@@ -74,18 +74,15 @@ export function createManualFivePackLiveBuilder({
     const normalized=pack2NormalizeState(asset.numericId,record.state??{});
     if(!world.placePack2(...at,asset.numericId,normalized))
      return failure('Rejected Pack2 authored placement');
-    let result;
-    try{
-     result=savePack2LiveWorld(storage,world);
-     if(!result.ok)throw Error(result.reason||'Pack2 separate save rejected');
-     rebuild(at[0],at[2],at[1]);
-    }catch(error){
-     // This exact cell was empty before this call. No generic data edits.
+    const redraw=()=>rebuild(at[0],at[2],at[1]);
+    const result=savePack2LiveWorldWithRebuild(storage,world,redraw);
+    if(!result.ok){
+     // The newly placed cell was empty. The owner already reconciled its save slots.
      const reversed=world.set(...at,BLOCK.AIR);
-     const restored=reversed&&savePack2LiveWorld(storage,world);
-     try{if(reversed)rebuild(at[0],at[2],at[1]);}catch{}
-     return failure('Pack2 live placement failed: '+String(error),{
-       storageUncertain:!restored?.ok,requiresRecovery:!restored?.ok});
+     let requiresRecovery=!reversed||!result.rollbackVerified;
+     if(reversed)try{redraw();}catch{requiresRecovery=true;}
+     return failure('Pack2 live placement failed: '+result.reason,{
+       storageUncertain:!result.rollbackVerified,requiresRecovery});
     }
     return success(asset,at);
    }

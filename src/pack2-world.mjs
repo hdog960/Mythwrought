@@ -240,6 +240,51 @@ export function savePack2LiveWorld(storage,world){
     return {ok:true,unchanged:prior===raw};
   }catch(error){return {ok:false,reason:String(error)};}
 }
+// Live construction also depends on the rebuilt geometry. Restore the exact
+// three owner slots if that combined action fails without a competing save.
+export function savePack2LiveWorldWithRebuild(storage,world,rebuild){
+  const key=pack2StorageKey(world.seed),keys=[key,key+JOURNAL,key+BACKUP];
+  const observe=()=>new Map(keys.map(slot=>[slot,storage.getItem(slot)]));
+  const matches=image=>keys.every(slot=>storage.getItem(slot)===image.get(slot));
+  const attempted=new Map();
+  let before;
+  try{
+    before=observe();
+    const expected=new Map(before);
+    const port={
+      getItem:slot=>storage.getItem(slot),
+      setItem(slot,bytes){
+        if(!expected.has(slot)||!matches(expected))throw Error('Pack 2 save changed during placement');
+        attempted.set(slot,bytes);
+        storage.setItem(slot,bytes);
+        expected.set(slot,bytes);
+      },
+    };
+    const result=savePack2LiveWorld(port,world);
+    if(!result.ok)throw Error(result.reason);
+    rebuild();
+    if(!matches(expected))throw Error('Pack 2 save changed during placement');
+    return result;
+  }catch(error){
+    if(!before)return {ok:false,reason:String(error),rollbackVerified:false};
+    let rollbackVerified=false;
+    try{
+      const observed=observe();
+      if(keys.every(slot=>observed.get(slot)===before.get(slot)||observed.get(slot)===attempted.get(slot))){
+        for(const slot of [...attempted.keys()].reverse()){
+          const previous=before.get(slot);
+          if(observed.get(slot)===previous)continue;
+          if(!matches(observed))throw Error('Pack 2 save changed during rollback');
+          if(previous===null)storage.removeItem(slot);
+          else storage.setItem(slot,previous);
+          observed.set(slot,previous);
+        }
+        rollbackVerified=matches(before);
+      }
+    }catch{ /* An unverified recovery requires a reload. */ }
+    return {ok:false,reason:String(error),rollbackVerified};
+  }
+}
 export function pack2ExportBundle(world){
   if(!(world instanceof Pack2LiveWorld))throw TypeError('Expected Pack 2 world');
   return {...world.save(),pack2:world.pack2Snapshot()};
