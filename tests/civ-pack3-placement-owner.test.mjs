@@ -1,12 +1,15 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
+import { gunzipSync } from 'node:zlib';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
-import { encodeVillagePlacementStage, openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, encodeVillagePlacementStage, openVillagePlacementStage,
+  villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
@@ -145,6 +148,59 @@ test('reviewed extension resumes an interrupted previous-good write without acce
   assert.deepEqual(readVillagePlacementSave(target, seed, keyOptions), staged);
   const { world: recovered } = openM2World(target, planM2WorldChoice(String(seed)));
   assert.equal(createPack3LiveBridge(recovered, target).runtime.serialize(), staged.pack3[0]);
+});
+
+test('reviewed Yarrowbrook paving recovers when a native Pack 2 write stopped before its primary', async t => {
+  const file = new URL('../docs/developer-checkpoints/evidence/2026-12-14/ordinary-temperate-neg1777979795-v1226-production-stage.json.gz', import.meta.url);
+  const { placement, paving } = JSON.parse(gunzipSync(await readFile(file)));
+  const scope = villagePlacementStageScope(paving);
+  assert.deepEqual(scope, {
+    site: 'civ:surface-v1:-1777979795:-2:0', seed: -1777979795, generator: 'mythwrought-world-ascension-v120',
+  });
+  assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
+  const { stage } = openVillagePlacementStage(paving, scope);
+  assert.equal(stage.road.length, 678);
+  const { before, staged } = stage;
+  const keyOptions = { includePack3: Object.hasOwn(before, 'pack3') };
+  const groups = villagePlacementSaveKeys(scope.seed, keyOptions);
+  const [primary, journal] = groups.pack2;
+  const verifyWriteAuthority = ({ seed, generator, site }) => seed === scope.seed && generator === scope.generator && site === scope.site;
+
+  for (const [phase, stopAt, writtenSlots] of [['backup', journal, 1], ['journal', primary, 2]]) {
+    await t.test(`after the Pack 2 ${phase} write`, async () => {
+      const storage = storageForVillageImage(scope.seed, before);
+      await withVillagePlacementOwner({ storage, isolated: false, scope, verifyWriteAuthority }, async owner => {
+        assert.equal((await owner.prepare(paving)).state, 'prior');
+        const writes = [];
+        await assert.rejects(owner.apply(port => writeStagedVillagePaving({
+          ...port,
+          setItem(key, bytes) {
+            if (key === stopAt) throw Error('Interrupted original paving');
+            port.setItem(key, bytes);
+            writes.push(key);
+          },
+        }, scope, paving)), /exact village paving could not be applied/);
+        assert.equal(writes.length, writtenSlots);
+        const interrupted = owner.read();
+        assert.equal(interrupted.state, 'partial');
+        assert.equal(interrupted.ownerStates.pack2, 'staged-prefix');
+        assert.equal(interrupted.ownerStates.base, 'prior');
+        const repairedKeys = [], write = storage.setItem;
+        storage.setItem = (key, bytes) => {
+          write(key, bytes);
+          repairedKeys.push(key);
+        };
+        assert.deepEqual(owner.repair(), { ok: true, state: 'staged', repaired: true });
+        assert.ok(repairedKeys.includes(primary));
+        assert.ok(repairedKeys.includes(groups.base[0]));
+        assert.ok(repairedKeys.indexOf(primary) < repairedKeys.indexOf(groups.base[0]));
+      });
+      assert.deepEqual(readVillagePlacementSave(storage, scope.seed, keyOptions), staged);
+      const { source, world } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
+      assert.equal(source, 'primary');
+      for (const { at, state } of stage.road) assert.deepEqual(world.getPack2State(...at), state);
+    });
+  }
 });
 
 test('hearth Pack 1 construction preserves its resolved variant and transformed explicit support', async () => {

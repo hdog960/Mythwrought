@@ -120,7 +120,9 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
     if (hasWriteAuthority(seed) !== true || JSON.stringify(snapshot()) !== JSON.stringify(observed))
       return { ok: false, state: 'stale-repair' };
     const keys = new Set(keyGroups.base);
-    const resumePack2 = earlyInterrupt && ownerStates.pack2 === 'prior' &&
+    // The normal combined writer saves Pack 2 before base terrain. A known
+    // backup or journal prefix must finish through that same Pack 2 writer.
+    const resumePack2 = earlyInterrupt && ['prior', 'staged-prefix'].includes(ownerStates.pack2) &&
       observed.pack2.some((bytes, i) => bytes !== staged.pack2[i]);
     if (resumePack2) keyGroups.pack2.forEach(key => keys.add(key));
     const writer = {
