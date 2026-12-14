@@ -19,6 +19,21 @@ export const originalRegionalGrainBarns = [
     intents: grainWorkdayIntents,
   },
   {
+    key: 'switchback-quarry-granary', canonicalId: 'r1:farm-barn:mountain:medium:001',
+    sourceVersion: '2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f',
+    turns: 0, extents: { x: 25, z: 23 }, building: 'Switchback Quarry Granary',
+    displayName: 'Switchback Quarry Granary Barn Worker', occupation: 'barn-worker',
+    routeOffset: [
+      [6.5, 1, 14.5], [7.5, 1, 14.5], [8.5, 1, 14.5], [9.5, 1, 14.5],
+      [9.5, 1, 13.5], [9.5, 1, 12.5], [9.5, 1, 11.5], [9.5, 1, 10.5],
+      [9.5, 1, 9.5], [9.5, 1, 8.5], [9.5, 1, 7.5], [8.5, 1, 7.5],
+      [7.5, 1, 7.5], [7.5, 1, 6.5], [7.5, 1, 5.5], [7.5, 1, 4.5],
+    ],
+    publicCell: [6, 1, 4], publicShift: 0,
+    stockPolicyRevision: 'adventure:ad6:switchback-quarry-granary-grain-v1',
+    intents: grainWorkdayIntents,
+  },
+  {
     key: 'brookrail', canonicalId: 'r1:farm-barn:temperate:medium:001',
     sourceVersion: 'b43037dae2763b40c5931f073777d7a09085e14020e2a96474a9f1c7359ced0e',
     turns: 0, extents: { x: 23, z: 27 }, building: 'Brookrail Riverside Granary',

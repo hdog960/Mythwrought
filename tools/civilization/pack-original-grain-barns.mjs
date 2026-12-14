@@ -22,7 +22,8 @@ const [{ catalog, packet, geometry }, nativeBytes, installedBytes] = await Promi
 const native = JSON.parse(nativePath.endsWith('.gz') ? gunzipSync(nativeBytes) : nativeBytes);
 const installed = JSON.parse(installedBytes);
 assert.deepEqual([native.builderHead, native.builderTree], [builderHead, builderTree]);
-const contracts = fiber ? originalFiberBarns : originalRegionalGrainBarns;
+const representativeGrainFamily = ['brookrail', 'wheatfield', 'talus-storehouse'];
+const contracts = fiber ? originalFiberBarns : originalRegionalGrainBarns.filter(({ key }) => representativeGrainFamily.includes(key));
 const representative = contracts.find(contract => contract.key === (fiber ? 'fernhook' : 'brookrail'));
 const outputItem = barnProductionForStockPolicy(representative.stockPolicyRevision).itemId;
 assert.equal(installed.stage, fiber ? 'original Fernhook worker supplied fiber, traded and recovered offline' :
