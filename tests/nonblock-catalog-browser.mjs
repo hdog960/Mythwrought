@@ -124,21 +124,22 @@ try{
   const setView=aim=>page.evaluate(({x,z,point})=>{
     const at=window.__mythwroughtTest.teleport(x,z);
     window.__mythwroughtTest.aimAtStagedPoint(...point);
-    return at;
+    return {...at,frame:Number(document.querySelector('#scene').dataset.renderedFrames??0)};
   },aim);
-  async function waitForTerrain({x,z}){
+  async function waitForTerrain({x,z,frame}){
     const center=chunkCoord(x)+','+chunkCoord(z);
     try{
-      await page.waitForFunction(expected=>{
+      await page.waitForFunction(({expected,frame})=>{
         const data=document.querySelector('#scene').dataset;
-        return data.chunkCenter===expected&&Number(data.loadedChunks)===25&&Number(data.pendingChunks)===0;
-      },center,{timeout:45000});
+        const centerMatches=data.chunkCenter===expected||data.chunkCenter?.startsWith(expected+'|height:');
+        return centerMatches&&Number(data.renderedFrames)>frame&&Number(data.loadedChunks)===25&&Number(data.pendingChunks)===0;
+      },{expected:center,frame},{timeout:45000});
     }catch(error){
       const observed=await canvas.evaluate(({dataset})=>({
         chunkCenter:dataset.chunkCenter,loaded:dataset.loadedChunks,pending:dataset.pendingChunks,
         renderedFrames:dataset.renderedFrames,x:dataset.playerX,z:dataset.playerZ,feet:dataset.playerFeet,
       }));
-      throw Error('Original scenery terrain did not settle: '+JSON.stringify({center,x,z,observed,errors}),{cause:error});
+      throw Error('Original scenery terrain did not settle: '+JSON.stringify({center,x,z,frame,observed,errors}),{cause:error});
     }
   }
   await waitForTerrain(await setView(benchmark));

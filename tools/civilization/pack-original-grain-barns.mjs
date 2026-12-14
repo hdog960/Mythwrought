@@ -100,5 +100,6 @@ for (const contract of contracts) {
     source: row.producer, placement: row.placement, ...reviewed });
 }
 assert.ok(entries.length, 'The native batch contains no new original barns with compatible evidence');
-const outcome = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads });
+const outcome = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads,
+  candidateOnly: switchback });
 console.log(JSON.stringify({ ...outcome, milliseconds: Math.round(performance.now() - started) }));
