@@ -8,7 +8,7 @@ import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { PACK5_BUILDER_MAX_INSTANCES } from '../pack5-integration/construction-layer.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
 import { CHUNK_SIZE, chunkCoord, meshChunk } from '../voxel.mjs';
-import { physicalCellY } from '../world-height.mjs';
+import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
 import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
@@ -162,7 +162,13 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
     createPack3LiveBridge(world, storage) : null;
   if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
-  const manualOptions = { allowCompactPack1 };
+  const upperFittingOwners = new Set();
+  const manualOptions = { allowCompactPack1, rebuild(cells) {
+    for (const [x, y, z] of cells) {
+      const section = runtimeSectionForY(y);
+      if (section > 0) upperFittingOwners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
+    }
+  } };
   const initialManual14 = createManual14SavedBridge(world, storage, manualOptions);
   const mountManual14 = prepareManual14MasonryRecovery(world, storage, initialManual14, manualOptions);
   if (initialManual14.blocked && !mountManual14) throw Error('Stored Manual 1–4 construction is damaged');
@@ -178,15 +184,16 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   world.pack5Collision = pack5.collision;
   function validateUpperFurnishings() {
     const measured = [];
-    for (const key of upperFurnitureOwners) {
+    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners])) {
       const [cx, cz, index] = key.slice(4).split(',').map(Number), section = index + 1;
       try {
-        const original = meshChunk(world, cx, cz, section);
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
+        if (!fittings.packedOpaque && !upperFurnitureOwners.has(key)) continue;
+        const original = meshChunk(world, cx, cz, section);
         const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          pack5.layer.upperMesh(key), cx, cz, section);
+          pack5.layer.upperMesh(key), cx, cz, section, fittings.packedOpaque);
         const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
-        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices) });
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError && error.message.includes('budget')))
           throw error;
@@ -194,6 +201,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
       }
     }
     upperFurnitureOwners.clear();
+    upperFittingOwners.clear();
     return measured;
   }
   return { manual14, pack5, ...(pack3 && { pack3 }), validateUpperFurnishings };

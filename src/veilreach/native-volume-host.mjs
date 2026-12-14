@@ -13,7 +13,7 @@ export function veilreachHostPhysicalOwners(world,chunks){
   if(!world||typeof world.upperNaturalOccupied!=='function'||!chunks||typeof chunks[Symbol.iterator]!=='function')
     throw Error('invalid physical owner snapshot');
   const owners=new Set();
-  for(const [key,c] of chunks)if(c.section>0&&(c.buffer&&c.count||world.upperNaturalOccupied(key)))owners.add(key);
+  for(const [key,c] of chunks)if(c.section>0&&(c.buffer&&c.count||c.packedOpaque||world.upperNaturalOccupied(key)))owners.add(key);
   return owners;
 }
 

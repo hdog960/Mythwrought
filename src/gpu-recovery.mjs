@@ -57,6 +57,37 @@ export function uploadChunkIndexBuffer(gl,indices,measure=null){
   return uploadChunkData(gl,indices,gl?.ELEMENT_ARRAY_BUFFER,measure);
 }
 
+// An exact opaque draw whose material attribute is uniformly zero.
+export function uploadPackedOpaqueTerrain(gl,mesh,measure=null){
+  const {vertices,indices}=mesh;
+  if(!(vertices instanceof Float32Array)||!vertices.length||vertices.length%8||
+    vertices.byteLength>MAX_CHUNK_UPLOAD_BYTES)throw Error('Invalid packed opaque terrain vertices');
+  const buffer=uploadChunkData(gl,vertices,gl?.ARRAY_BUFFER,measure);
+  try{
+    const index=uploadChunkIndexBuffer(gl,indices,measure);
+    return {buffer,index,count:indices.length,vertexCount:vertices.length/8,bytes:vertices.byteLength+indices.byteLength};
+  }catch(error){
+    gl.deleteBuffer(buffer);
+    throw error;
+  }
+}
+
+export function drawPackedOpaqueTerrain(gl,part,{atPos,atColor,atUv,atMat}){
+  gl.bindBuffer(gl.ARRAY_BUFFER,part.buffer);
+  gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,part.index);
+  gl.vertexAttribPointer(atPos,3,gl.FLOAT,false,32,0);
+  gl.vertexAttribPointer(atColor,3,gl.FLOAT,false,32,12);
+  gl.vertexAttribPointer(atUv,2,gl.FLOAT,false,32,24);
+  gl.disableVertexAttribArray(atMat);
+  try{
+    gl.vertexAttrib1f(atMat,0);
+    gl.drawElements(gl.TRIANGLES,part.count,gl.UNSIGNED_SHORT,0);
+  }finally{
+    gl.enableVertexAttribArray(atMat);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,null);
+  }
+}
+
 function uploadChunkData(gl,vertices,target,measure){
   const timed=(name,fn)=>measure?measure(name,fn):fn();
   if(!gl||typeof gl.createBuffer!=='function'||typeof gl.getError!=='function')

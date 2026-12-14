@@ -8,8 +8,12 @@ import {candidateSurface,candidateFaceTexture} from '../block-packs/pack-1/webgl
 import {COMPACT_PACK1_MATERIAL,PACK1_FACE_LIGHT as FACE_LIGHT,compactPack1FaceRows,
  pack1Texel as texel,samplePack1Triangle} from './manual-pack1-compact.mjs';
 import {pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
+import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
 
 export const MANUAL14_VERTICES_PER_CHUNK=12000;
+const packedOpaqueStride=8;
+const packedOpaqueInputs=24000;
+const indexedOpaqueCache=new WeakMap();
 export class Manual14ChunkBudgetExceeded extends RangeError {
  constructor(sectionKey){
   super('Manual 1/4 pre-save GPU chunk vertex budget exceeded: '+sectionKey);
@@ -112,7 +116,25 @@ function geometry(asset,compact=false){
 }
 
 const meshVertices=parts=>(parts.opaque.length+parts.transparent.length)/9;
-function sectionGeometry(entries,maxVertices,allowCompactPack1){
+function indexedPack4Section(entries,parts,inputs,maxVertices,section){
+ if(section<=0||inputs>packedOpaqueInputs||
+    entries.some(entry=>entry.sourcePack!==4)||parts.some(part=>part.transparent.length))return null;
+ const indexed=parts.map(({opaque})=>{
+  let part=indexedOpaqueCache.get(opaque);
+  if(!part){
+   part=indexTerrainTriangles([opaque]);
+   for(let i=8;i<part.vertices.length;i+=9)if(!Object.is(part.vertices[i],MATERIAL_COLOR))
+    throw Error('Invalid opaque Pack 4 material');
+   indexedOpaqueCache.set(opaque,part);
+  }
+  return part;
+ });
+ const vertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
+ const bytes=vertices*packedOpaqueStride*Float32Array.BYTES_PER_ELEMENT+inputs*Uint16Array.BYTES_PER_ELEMENT;
+ if(vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
+ return {vertices,inputs,indexed};
+}
+function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  let parts=entries.map(asset=>geometry(asset));
  let vertices=parts.reduce((sum,part)=>sum+meshVertices(part),0);
  let compact=false;
@@ -121,7 +143,8 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1){
   vertices=parts.reduce((sum,part)=>sum+meshVertices(part),0);
   compact=true;
  }
- return {vertices,parts,compact};
+ const packed=vertices>maxVertices?indexedPack4Section(entries,parts,vertices,maxVertices,section):null;
+ return {vertices:packed?.vertices??vertices,parts,compact,packed};
 }
 
 export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VERTICES_PER_CHUNK}={}){
@@ -132,8 +155,27 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  const opaque=[],transparent=[];
  const entries=(layer.entriesInSection?.(cx,cz,section)??layer.entries()).filter(({at:[x,y,z]})=>
   x>=worldX&&x<worldX+CHUNK_SIZE&&z>=worldZ&&z<worldZ+CHUNK_SIZE&&y>=minY&&y<=maxY);
- const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true);
+ const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');
+ if(compiled.packed){
+  const {indexed,inputs,vertices:count}=compiled.packed;
+  const vertices=new Float32Array(count*packedOpaqueStride),indices=new Uint16Array(inputs);
+  let vertexOffset=0,indexOffset=0;
+  for(const [index,{at:[x,y,z]}] of entries.entries()){
+   const part=indexed[index];
+   for(let i=0;i<part.vertices.length;i+=9){
+    const offset=(vertexOffset+i/9)*packedOpaqueStride;
+    vertices[offset]=part.vertices[i]+x;
+    vertices[offset+1]=part.vertices[i+1]+y;
+    vertices[offset+2]=part.vertices[i+2]+z;
+    vertices.set(part.vertices.subarray(i+3,i+8),offset+3);
+   }
+   for(const value of part.indices)indices[indexOffset++]=vertexOffset+value;
+   vertexOffset+=part.vertices.length/9;
+  }
+  return Object.freeze({opaque:new Float32Array(),transparent:new Float32Array(),packedOpaque:{vertices,indices},
+   instances:entries.length,vertices:count,compactPack1:false,authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
+ }
  for(const [index,asset] of entries.entries()){
   const [x,y,z]=asset.at,parts=compiled.parts[index];
   const add=(dest,arr)=>{for(let i=0;i<arr.length;i+=9){
@@ -168,7 +210,7 @@ export function validateManual14ChunkBudgets(entries,{
   rows.push(entry);
  }
  for(const [name,rows] of buckets){
-  const {vertices:current}=sectionGeometry(rows,maxVertices,allowCompactPack1===true);
+  const {vertices:current}=sectionGeometry(rows,maxVertices,allowCompactPack1===true,Number(name.split(',').at(-1)));
   if(current>maxVertices)
    throw new Manual14ChunkBudgetExceeded(name);
   busiest=Math.max(busiest,current);

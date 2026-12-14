@@ -2121,7 +2121,7 @@ export function createVeilreachDistanceRenderer(gl){
     if(!terrain||caveShade>.35||gl.isContextLost())return 0;
     const detailed=new Set();
     for(const [key,c] of chunks){
-      if(c.section>0&&(c.buffer&&c.count||world.upperNaturalOccupied(key)))detailed.add(key);
+      if(c.section>0&&(c.buffer&&c.count||c.packedOpaque||world.upperNaturalOccupied(key)))detailed.add(key);
     }
     latestPhysicalOwners=detailed;
     const ranges=veilreachDrawRanges(owners,detailed);

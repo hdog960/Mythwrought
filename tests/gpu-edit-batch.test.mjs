@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {stageEditedChunkBuffers,MAX_EDIT_UPLOAD_BUFFERS,uploadChunkBuffer,uploadChunkIndexBuffer} from '../src/gpu-recovery.mjs';
+import {stageEditedChunkBuffers,MAX_EDIT_UPLOAD_BUFFERS,uploadChunkBuffer,uploadChunkIndexBuffer,uploadPackedOpaqueTerrain} from '../src/gpu-recovery.mjs';
 import {veilreachUploadedBounds} from '../src/veilreach/native-volume-frustum.mjs';
 import {createVeilreachNearbyTerrain} from '../src/veilreach/nearby-terrain.mjs';
-import {admitUpperGpuBatch} from '../src/world-height-budget.mjs';
+import {admitUpperGpuBatch,terrainGpuChunkBytes} from '../src/world-height-budget.mjs';
 const v=()=>new Float32Array(9),empty=()=>new Float32Array();
 const batch=()=>[{key:'a',cx:0,cz:0,section:-1,vertices:v(),water:v()},
  {key:'b',cx:1,cz:0,section:1,vertices:v(),water:empty()}];
@@ -75,7 +75,7 @@ const uploadStart=source.indexOf('  function uploadPack2Chunk(');
 const uploadEnd=source.indexOf('  let editMeshBatches=',uploadStart);
 assert.ok(uploadStart>=0&&uploadEnd>uploadStart);
 const publisher=Function('gl','chunks','world','admitUpperGpuBatch','uploadChunkBuffer','uploadChunkIndexBuffer','deleteChunkBuffers',
- 'traceMeasure','veilreachUploadedBounds','nearbyIslandTerrain','rendererFlightCapture',
+ 'traceMeasure','veilreachUploadedBounds','nearbyIslandTerrain','rendererFlightCapture','uploadPackedOpaqueTerrain','terrainGpuChunkBytes',
  source.slice(uploadStart,uploadEnd)+source.slice(start,end)+'\nreturn publishEditedChunkBatch;');
 const ids=items=>items.map(b=>b.id).sort((a,b)=>a-b);
 function ownerFixture(m,{beforeRetire=()=>{},measure=null}={}){
@@ -87,7 +87,7 @@ function ownerFixture(m,{beforeRetire=()=>{},measure=null}={}){
   beforeRetire(item,chunks,old);
   retired.push(item);if(item.buffer)m.gl.deleteBuffer(item.buffer);
   if(item.waterBuffer)m.gl.deleteBuffer(item.waterBuffer);
- },measure,veilreachUploadedBounds,createVeilreachNearbyTerrain(m.gl),null);
+ },measure,veilreachUploadedBounds,createVeilreachNearbyTerrain(m.gl),null,uploadPackedOpaqueTerrain,terrainGpuChunkBytes);
  return {old,chunks,retired,publish};
 }
 test('actual publisher retains both old owners on silent second upload fault',()=>{
@@ -108,6 +108,22 @@ test('indexed upload failure retires each staged handle and keeps both original 
  assert.throws(()=>f.publish(replacement),/buffer upload error 1285/);
  assert.equal(f.chunks.get('a'),f.old[0]);assert.equal(f.chunks.get('b'),f.old[1]);
  assert.ok(f.retired.every(chunk=>!f.old.includes(chunk)));assert.deepEqual(ids(m.deleted),ids(m.created));
+});
+test('packed opaque edit publication retains its old owners until both auxiliary buffers succeed',()=>{
+ const replacement=batch();
+ replacement[1].packedOpaque={vertices:new Float32Array(8*3),indices:new Uint16Array([0,1,2])};
+ const refused=mock({failUpload:5}),before=ownerFixture(refused);
+ assert.throws(()=>before.publish(replacement),/buffer upload error 1285/);
+ assert.equal(before.chunks.get('a'),before.old[0]);
+ assert.equal(before.chunks.get('b'),before.old[1]);
+ assert.deepEqual(ids(refused.deleted),ids(refused.created));
+ const passed=mock(),after=ownerFixture(passed);
+ after.publish(replacement);
+ const published=after.chunks.get('b');
+ assert.equal(published.packedOpaque.count,3);
+ assert.equal(published.packedOpaque.bytes,102);
+ assert.equal(terrainGpuChunkBytes(published),138);
+ assert.deepEqual(after.retired,after.old);
 });
 test('actual publisher retires old handles only after both replacements are visible',()=>{
  const m=mock(),f=ownerFixture(m,{beforeRetire:(item,chunks,old)=>{

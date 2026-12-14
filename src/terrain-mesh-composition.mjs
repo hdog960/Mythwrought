@@ -1,4 +1,4 @@
-import { combinePack3ChunkMesh } from './builder-assets/pack3-live.mjs';
+import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
 import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers } from './indexed-terrain-geometry.mjs';
 import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
@@ -20,7 +20,8 @@ export function combineTerrainVertices(base, extra) {
 }
 
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
-export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section) {
+export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque) {
+  const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
   if (roof?.chunkNeedsIndex(cx, cz, section)) {
     const compact = roof.compactChunkMesh?.(cx, cz, section);
     const parts = compact ? [original, fittings] :
@@ -28,7 +29,7 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     if (furniture) parts.push(furniture);
     if (section > 0) {
       const inputBytes = parts.reduce((total, part) => total + part.byteLength, 0);
-      const sources = new Set(parts.map(part => part.buffer));
+      const sources = new Set([...parts.map(part => part.buffer), ...packedSources]);
       let suffixBytes = 0;
       if (compact) {
         sources.add(compact.vertices.buffer).add(compact.indices.buffer);
@@ -53,6 +54,22 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     indices.set(indexed.indices);
     for (const [index, value] of compact.indices.entries()) indices[indexed.indices.length + index] = vertexOffset + value;
     return { vertices, indices };
+  }
+  if (packedOpaque) {
+    const roofVertices = roof?.chunkMesh(cx, cz, section, { maxVertices: PACK3_MAX_ADDED_VERTICES_PER_CHUNK });
+    const parts = [original, roofVertices, fittings, furniture].filter(part => part?.length);
+    const retained = new Set([original.buffer, ...parts.map(part => part.buffer), ...packedSources]);
+    const retainedBytes = [...retained].reduce((total, part) => total + part.byteLength, 0);
+    const outputBytes = parts.length > 1 ? parts.reduce((total, part) => total + part.byteLength, 0) : 0;
+    requireUpperStaging(retainedBytes + outputBytes);
+    if (!outputBytes) return { vertices: parts[0] ?? original };
+    const vertices = new Float32Array(outputBytes / Float32Array.BYTES_PER_ELEMENT);
+    let offset = 0;
+    for (const part of parts) {
+      vertices.set(part, offset);
+      offset += part.length;
+    }
+    return { vertices };
   }
   const roofAndTerrain = roof ? combinePack3ChunkMesh(original, roof, cx, cz, section) : original;
   const combined = combineTerrainVertices(roofAndTerrain, fittings);

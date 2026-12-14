@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from '../src/builder-assets/manual-five-pack.mjs';
 import {createManual14Layer} from '../src/builder-assets/manual14-layer.mjs';
-import {meshManual14Chunk,MANUAL14_VERTICES_PER_CHUNK} from '../src/builder-assets/manual14-mesh.mjs';
+import {meshManual14Chunk,MANUAL14_VERTICES_PER_CHUNK,validateManual14ChunkBudgets} from '../src/builder-assets/manual14-mesh.mjs';
 import {COMPACT_PACK1_MATERIAL,uploadCompactPack1Atlas} from '../src/builder-assets/manual-pack1-compact.mjs';
 import {runtimeSectionForY} from '../src/world-height.mjs';
 import {candidateSurface,candidateFaceTexture} from '../src/block-packs/pack-1/webgl2-candidates.mjs';
 import {pack4BuilderAsset} from '../src/block-packs/pack-4/builder-handoff.mjs';
+import {admitUpperGpuBatch,upperGpuStats,UPPER_SECTION_BYTES,UpperTerrainBudgetExceeded} from '../src/world-height-budget.mjs';
+import {drawPackedOpaqueTerrain,uploadPackedOpaqueTerrain} from '../src/gpu-recovery.mjs';
 
 const byId=new Map(MANUAL_FIVE_PACK_CATALOG.map(e=>[e.numericId,e]));
 function placed(id,at,orientation=0,variant='lower'){
@@ -15,6 +17,62 @@ function placed(id,at,orientation=0,variant='lower'){
  return {asset:meta.symbol,numericId:id,at,orientation,
   ...(meta.pack===1?{variant}:{})};
 }
+test('dense upper authored canopies preserve ordered position, color and both UVs within the original section caps',()=>{
+ const world=new VoxelWorld(179);
+ for(let x=-30;x<-25;x++)assert.equal(world.set(x,24,8,BLOCK.STONE),true);
+ const rows=Array.from({length:25},(_,i)=>placed(175,[-30+i%5,24,3+Math.floor(i/5)]));
+ const layer=createManual14Layer(world),cold=createManual14Layer(world);
+ assert.equal(layer.placeMany(rows),25);
+ assert.equal(cold.restore(layer.snapshot()),25);
+ const section=runtimeSectionForY(24),entries=cold.entries();
+ const mesh=meshManual14Chunk(cold,-2,0,section),{packedOpaque}=mesh;
+ assert.equal(mesh.vertices,11400);
+ assert.equal(mesh.opaque.length+mesh.transparent.length,0);
+ assert.equal(packedOpaque.indices.length,17100);
+ assert.equal(packedOpaque.vertices.byteLength+packedOpaque.indices.byteLength,399000);
+ for(const [entryIndex,entry] of entries.entries()){
+  const original=meshManual14Chunk({entries:()=>[entry]},-2,0,section).opaque;
+  const restored=new Float32Array(original.length);
+  for(let vertex=0;vertex<original.length/9;vertex++){
+   const offset=packedOpaque.indices[entryIndex*(original.length/9)+vertex]*8;
+   restored.set(packedOpaque.vertices.subarray(offset,offset+8),vertex*9);
+  }
+  assert.deepEqual(new Uint32Array(restored.buffer),new Uint32Array(original.buffer));
+ }
+ assert.deepEqual(meshManual14Chunk(layer,-2,0,section),mesh);
+ const lower=entries.map(entry=>({...entry,at:[entry.at[0],13,entry.at[2]]}));
+ assert.throws(()=>validateManual14ChunkBudgets(lower),/pre-save GPU chunk vertex budget/);
+ const oversized=[...entries,...[0,1].map(i=>({...entries[i],at:[-30+i,24,9]}))];
+ assert.throws(()=>validateManual14ChunkBudgets(oversized),/pre-save GPU chunk vertex budget/);
+ const glass=placed(159,[-30,24,9]);
+ const mixed=[...entries,{...resolveManualFivePackAsset(glass.asset,{orientation:0}),...glass}];
+ assert.throws(()=>validateManual14ChunkBudgets(mixed),/pre-save GPU chunk vertex budget/);
+
+ const empty=new Float32Array(),key='sky:-2,0,0';
+ const ready=admitUpperGpuBatch(new Map(),[{key,section,vertices:empty,water:empty,packedOpaque}]);
+ assert.equal(ready.bytes,399000);
+ assert.equal(ready.owners,1);
+ const vertices=new Float32Array(Math.ceil((UPPER_SECTION_BYTES-ready.bytes)/36)*9);
+ assert.throws(()=>admitUpperGpuBatch(new Map(),[{key,section,vertices,water:empty,packedOpaque}]),UpperTerrainBudgetExceeded);
+ assert.deepEqual(upperGpuStats(new Map([[key,{section,count:0,waterCount:0,packedOpaque:{bytes:399000}}]])),
+  {bytes:399000,owners:1});
+
+ const ops=[];
+ let next=1;
+ const gl={ARRAY_BUFFER:1,ELEMENT_ARRAY_BUFFER:2,STATIC_DRAW:3,NO_ERROR:0,FLOAT:4,TRIANGLES:5,UNSIGNED_SHORT:6,
+  createBuffer:()=>next++,getError:()=>0,
+  bindBuffer:(...args)=>ops.push(['bind',...args]),bufferData:(target,data)=>ops.push(['upload',target,data]),
+  deleteBuffer:(...args)=>ops.push(['delete',...args]),vertexAttribPointer:(...args)=>ops.push(['pointer',...args]),
+  disableVertexAttribArray:attr=>ops.push(['disable',attr]),vertexAttrib1f:(...args)=>ops.push(['attribute',...args]),
+  enableVertexAttribArray:attr=>ops.push(['enable',attr]),drawElements:(...args)=>ops.push(['draw',...args])};
+ const draw=uploadPackedOpaqueTerrain(gl,packedOpaque);
+ drawPackedOpaqueTerrain(gl,draw,{atPos:0,atColor:1,atUv:2,atMat:3});
+ assert.deepEqual(ops.filter(op=>op[0]==='upload'),[['upload',1,packedOpaque.vertices],['upload',2,packedOpaque.indices]]);
+ assert.deepEqual(ops.slice(-8),[
+  ['pointer',0,3,4,false,32,0],['pointer',1,3,4,false,32,12],['pointer',2,2,4,false,32,24],
+  ['disable',3],['attribute',3,0],['draw',5,17100,6,0],['enable',3],['bind',2,null],
+ ]);
+});
 const sample=()=>{
  const world=new VoxelWorld(179);
  for(const at of [[500,19,500],[501,19,500],[503,19,500]])

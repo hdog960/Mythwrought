@@ -27,10 +27,10 @@ export function veilreachOutsideSideFrustum(planes,bounds,offset=0){
 
 // Scan the actual uploaded interleaved Float32 positions, including shaped
 // geometry extending past owner coordinates. Unknown input fails open.
-export function veilreachUploadedBounds(vertices){
-  if(!vertices||!vertices.length||vertices.length%9)return null;
+export function veilreachUploadedBounds(vertices,fields=9){
+  if(!vertices||!vertices.length||![8,9].includes(fields)||vertices.length%fields)return null;
   const bounds=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];
-  for(let i=0;i<vertices.length;i+=9)for(let a=0;a<3;a++){
+  for(let i=0;i<vertices.length;i+=fields)for(let a=0;a<3;a++){
     const v=Math.fround(vertices[i+a]);if(!Number.isFinite(v))return null;
     bounds[a]=Math.min(bounds[a],v);bounds[a+3]=Math.max(bounds[a+3],v);
   }
