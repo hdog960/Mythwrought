@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,rename,writeFile} from 'node:fs/promises';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
@@ -18,7 +19,12 @@ const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePat
 const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
 const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
-assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath].filter(Boolean).length<=1,'Choose one original route scope');
+const rotatedSwitch=process.argv.includes('--rotated-switch-secret');
+assert.ok([approachPath,landingCoursePath,deeperPath,puzzlePath,rotatedSwitch].filter(Boolean).length<=1,'Choose one original route scope');
+if(rotatedSwitch)assert.ok(!['--cold-at-original-secret','--defend-original-e7','--dial-first','--read-stations-in-action-order']
+  .some(flag=>process.argv.includes(flag)),'Use the exact rotated switch scope without older station options');
+const rotatedPuzzle=rotatedSwitch?await (await import('./helpers/rotated-dungeon-puzzle.mjs')).prepareRotatedSwitchCourse():null;
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const landingOnly=process.argv.includes('--landing-to-hub-only');
 const rotatedSurface=process.argv.includes('--rotated-surface-to-hub');
 const mineOriginalScenery=process.argv.includes('--mine-original-scenery');
@@ -34,7 +40,7 @@ if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCour
 if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
 if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.length===2&&
   fullDescent.removals?.length&&fullDescent.removals.every(row=>row.direction==='forward'&&row.hit?.instanceKey));
-const {seed,generator}=landingOnly||rotatedSurface?landingCourse:ordinary;
+const {seed,generator}=rotatedPuzzle??(landingOnly||rotatedSurface?landingCourse:ordinary);
 const randomRotated=process.argv.includes('--random-rotated-world');
 if(randomRotated)assert.ok(landingOnly&&generator==='mythwrought-world-ascension-v120');
 const occupiedWorlds=randomRotated?[180,-743,19,-88,27051,GENERATED_AETHERWILDS_GATEWAY_SEED].map(seed=>
@@ -532,7 +538,7 @@ async function walkOriginalFirstHatch(){
 
 async function enterOriginalPuzzleDungeon(plan){
   assert.deepEqual([plan.seed,plan.generator],[seed,generator]);
-  const approach=JSON.parse(await readFile(new URL(
+  const approach=rotatedSwitch?plan.approach:JSON.parse(await readFile(new URL(
     '../docs/developer-checkpoints/evidence/2026-12-12/v898-native-lowest-to-dungeon-hub.json',import.meta.url),'utf8'));
   assert.deepEqual(approach.dungeon,plan.dungeon);
   const socketIndex=approach.route.findIndex(cell=>cell.join(',')===plan.dungeon.socket.join(','));
@@ -540,7 +546,7 @@ async function enterOriginalPuzzleDungeon(plan){
   const incoming=approach.route.slice(socketIndex-1);
   const terrainKey=V8_STORAGE_PREFIX+worldSlotKey(seed);
   const original=await page.evaluate(key=>localStorage.getItem(key),terrainKey);
-  report.stage='enter the original v48 dungeon through its connector';
+  report.stage='enter the original dungeon through its connector';
   await place(incoming[0]);
   const hub=await walkLandingCourse({...approach,route:incoming});
   const current=async predicate=>{
@@ -569,6 +575,10 @@ async function solveOriginalStations(plan){
   const {hub,terrainKey,original,current}=await enterOriginalPuzzleDungeon(plan);
   const cases=report.stations={hub,puzzles:[],...(dialFirst?{dialFirst:true}:{}),
     ...(readDuringActions?{readDuringActions:true}:{})};
+  if(rotatedSwitch){
+    assert.equal(sha(original),plan.terrainSha256);
+    cases.originalNativeProof=plan.proofSha256;
+  }
   const use=page.getByRole('button',{name:'Use dungeon station',exact:true});
   const openDoor=page.getByRole('button',{name:'Open concealed stone door',exact:true});
   const gateBlocks=cells=>page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),cells);
@@ -692,6 +702,24 @@ async function solveOriginalStations(plan){
       assert.deepEqual(outcome,expected);
       result.receipts.push(receipt);
       latest=next;
+      if(rotatedSwitch&&step===0){
+        report.stage='cold recover the first original switch before solving';
+        await saveReport();
+        assert.equal(sha(latest.bytes),plan.partialDigest);
+        assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+        await active();
+        await wait(revision=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision===revision,latest.record.revision);
+        assert.equal(await read(dungeonGeneration),latest.bytes);
+        assert.deepEqual(await gateBlocks(concealed.cells),concealed.closed);
+        assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),original);
+        assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
+        assert.equal(await page.evaluate(()=>navigator.onLine),false);
+        // Restore only the previously walked stance for this scoped replay.
+        // Ordinary cold player-position recovery is a separate acceptance case.
+        await place(station.cell);
+        result.partialCold={revision:latest.record.revision,digest:plan.partialDigest,resumedAt:station.cell};
+        await saveReport();
+      }
     }
     assert.equal(result.clues.length,visits.length);
     await use.waitFor({state:'hidden'});
@@ -731,12 +759,14 @@ async function solveOriginalStations(plan){
     }
     assert.equal(await read(dungeonGeneration),latest.bytes);
   }
-  report.stage='cold recover both original v48 station puzzles';
+  report.stage='cold recover the original station receipts';
   const expectedRevision=2+Number(defendReturn)+plan.stations.reduce((count,{course,sequence,concealed})=>
     count+course.length+sequence.length+(concealed?2:0),0);
   assert.equal(latest.record.revision,expectedRevision);
+  if(rotatedSwitch)assert.equal(sha(latest.bytes),plan.finalDigest);
   assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
   await active();
+  if(rotatedSwitch)await wait(revision=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision===revision,expectedRevision);
   assert.equal(await read(dungeonGeneration),latest.bytes);
   for(const {concealed} of plan.stations)if(concealed)assert.deepEqual(await gateBlocks(concealed.cells),concealed.opened);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),original);
@@ -744,6 +774,7 @@ async function solveOriginalStations(plan){
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   assert.deepEqual(report.errors,[]);
   Object.assign(cases,{revision:latest.record.revision,exactOfflineReceipts:true,exactTerrainAndPriorSave:true,
+    ...(rotatedSwitch?{finalColdDigest:plan.finalDigest}:{}),
     ...(coldAtSecret?{coldInterruptedAtOriginalSecret:true}:{})});
   report.stage='complete';
 }
@@ -1012,6 +1043,7 @@ try {
   if(landingOnly)await walkAdditionalOriginalHub();
   else if(approachPath)await walkOriginalSurfaceApproach();
   else if(deeperPath)await walkOriginalFirstHatch();
+  else if(rotatedPuzzle)await solveOriginalStations(rotatedPuzzle);
   else if(puzzlePath){
     const plan=JSON.parse(await readFile(puzzlePath,'utf8'));
     if(plan.stations)await solveOriginalStations(plan);
