@@ -140,6 +140,17 @@ The Business recovery preserved the actual 4,326-stop approach and first staffed
 
 For the shared Manual 1/4 support diagnostic, materialize the baseline and current exact packages with `node tools/devkit/materialize-stage.mjs OUTPUT`. Then run `node tools/civilization/audit-manual14-support-lookups.mjs BASELINE_STAGE CANDIDATE_STAGE VERIFIED_STAGE NATIVE_DRAFT`. Pass the canonical `ordinary-sunford-city-v1188-native-construction-and-paving.json.gz` and `ordinary-sunford-city-v1190-third-stock-district-native.json.gz` as the last two inputs. The standard Node setup is sufficient. Output is JSON on stdout and no cache is required. Give the A/B run a dedicated processor or otherwise keep competing work off its CPU.
 
+### Original regional inn terrain and lodging
+
+Run the existing terrain audit with the pinned Builder checkout and the compressed, original fixture report. The first command reproduces Frostgate and the second Alderlamps. Output includes a report, placement stage and, where linked paving succeeds, an adjacent `.inn.json` stage pair. Use a new output path for each run.
+
+```sh
+node tools/civilization/audit-original-city-service-terrain.mjs BUILDER snow-inn.json 1518278573 mythwrought-world-ascension-v120 -1,3 --hearth-workplaces=docs/developer-checkpoints/evidence/2026-12-14/original-forest-snow-inn-runtime-witnesses-v1040-native.json.gz --turn=0 r1:inn:snow:small:001
+node tools/civilization/audit-original-city-service-terrain.mjs BUILDER forest-inn.json -1928978366 mythwrought-world-ascension-v120 -2,-4 --hearth-workplaces=docs/developer-checkpoints/evidence/2026-12-14/original-forest-snow-inn-runtime-witnesses-v1040-native.json.gz --turn=3 r1:inn:enchanted-forest:small:004
+```
+
+Reuse the published terrain and stage-pair evidence when those dependencies match. To test paid lodging, use a combined stage containing the exact inn and a staffed merchant bound to the same settlement purse. Use `audit-ordinary-village-cohort.mjs` with `--regional-candidate`, the pinned `--builder` and an `--inn-evidence` report. Its adjacent `.geometry` directory holds gzip payloads named by original source version. A full native draft still needs installed stock service and exact cold recovery. [Native receipts and applicable scopes](civilization/PRODUCTION_CRITICAL_PATH.md#original-snow-and-forest-inn-placements)
+
 ## Business Codex continuation prompt
 
 > Fetch `hdog960/Mythwrought` branch `dev/business/mythwrought-alpha-civilization-20261203` and run `node tools/devkit/continuity.mjs status`. Read the reported checkpoint, ALPHA_REMAINING_WORK and the shared tool setup here. Inspect any recorded UNVERIFIED recovery ref separately. Confirm Personal ceased canonical writes, then claim its recorded release or use creator-authorized exact-HEAD recovery after an interruption. Restore the tools needed for the checkpoint's `next` command, execute it, and publish the next verified milestone through the same lease. Keep the final physical iPhone and production gates.

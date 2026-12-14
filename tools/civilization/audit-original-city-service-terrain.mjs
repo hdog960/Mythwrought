@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
@@ -17,6 +18,7 @@ import { openVillagePlacementStage } from '../../src/civilization/placement-stag
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
+import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { isSettlementSizeEligible, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
@@ -25,14 +27,16 @@ import { isOriginalModuleBlueprint, mountSettlementConstruction, originalModuleS
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { findVillageConnection, hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
+import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { hearthPlotReservation, scanHearthPlot } from '../../src/civilization/village-plot.mjs';
+import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
 import { physicalCellY, runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
-import { verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
+import { verifyAuthoredInnReception, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
@@ -48,7 +52,9 @@ const forestBathsOnly = selection.some(value => value.startsWith('--forest-baths
 const forestOption = selection.find(value => /^--forest-(baths|services)=/.test(value));
 const forestReport = forestOption && JSON.parse(await readFile(forestOption.slice(forestOption.indexOf('=') + 1)));
 const hearthOption = selection.find(value => /^--(?:desert-services|hearth-workplaces)=/.test(value));
-const hearthReport = hearthOption && JSON.parse(await readFile(hearthOption.slice(hearthOption.indexOf('=') + 1)));
+const hearthReportPath = hearthOption?.slice(hearthOption.indexOf('=') + 1);
+const hearthBytes = hearthReportPath && await readFile(hearthReportPath);
+const hearthReport = hearthBytes && JSON.parse(hearthReportPath.endsWith('.gz') ? gunzipSync(hearthBytes) : hearthBytes);
 const shelterOption = selection.find(value => value.startsWith('--regional-shelters='));
 const shelterReport = shelterOption && JSON.parse(await readFile(shelterOption.slice('--regional-shelters='.length)));
 const retainedOption = selection.find(value => /^--retained-(?:shelter|workplace)-placement=/.test(value));
@@ -167,8 +173,10 @@ for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
   const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   const stable = entry?.category === 'stable';
+  const inn = hearthReport && entry?.category === 'inn' && originalRegionalInns.find(row =>
+    row.canonicalId === canonicalId && row.sourceVersion === source?.version && row.turns === scopedService?.turns);
   const eligibleScopedService = scopedService && (forestBathsOnly ? entry.category === 'bathhouse' : hearthReport ?
-    ['bathhouse', 'farm-barn'].includes(entry.category) && isSettlementSizeEligible(classification, entry.size) :
+    (inn || ['bathhouse', 'farm-barn'].includes(entry.category)) && isSettlementSizeEligible(classification, entry.size) :
     shelterReport ? stable && isSettlementSizeEligible(classification, entry.size) : ['bathhouse', 'farm-barn', 'stable'].includes(entry.category));
   const auxiliary = scopedService || !serviceReport && site.biome === 'desert' && canonicalId.startsWith('r1:') &&
     ['bathhouse', 'farm-barn'].includes(entry?.category);
@@ -197,11 +205,17 @@ for (const canonicalId of ids) {
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
   try {
     if (scopedService) {
-      const binding = scopedService.workday?.nativeBinding;
-      const verified = hearthReport ? binding : stable ? scopedService.shelter?.liveCoverage : scopedService.workday?.liveCoverage;
+      const binding = inn || scopedService.workday?.nativeBinding;
+      const verified = inn ? scopedService.reception?.liveCoverage :
+        hearthReport ? binding : stable ? scopedService.shelter?.liveCoverage : scopedService.workday?.liveCoverage;
       assert.ok(scopedService.state === 'native-compatible' && scopedService.nativeAccess.walkableCellsChecked > 0 && verified);
       if (hearthReport) assert.deepEqual([binding.canonicalId, binding.sourceVersion, binding.turns],
         [canonicalId, sourceVersion, scopedService.turns]);
+      if (inn) {
+        const { fixture, route, publicCell } = scopedService.reception;
+        assert.deepEqual([fixture, route, publicCell], [inn.fixture, inn.route, inn.publicCell]);
+        assert.deepEqual(scopedService.rooms.map(room => room.room).sort(), inn.rooms.map(room => room.id).sort());
+      }
       assert.deepEqual(scopedService.producer, { path: source.sourcePath, blob: source.sourceBlob });
       hearthEntry = scopedService;
       contract = createPlacementContract(scopedService.placement);
@@ -390,6 +404,28 @@ for (const canonicalId of ids) {
         if (scopedService && stable) {
           assert.ok(inspectRegionalStableShelter(cold, plots), 'The original shelter requires its intact pens and roof');
           interiors = { shelter: 'cow', exactColdShelter: true };
+        } else if (inn) {
+          const [desk] = inspectVillageWorkplaces(cold, plots, [inn]);
+          const guestRooms = inspectVillageGuestRooms(cold, plots[0]);
+          assert.ok(desk?.publicCell && guestRooms, 'The original inn requires a staffed desk and every intact guest bed');
+          const reception = verifyAuthoredInnReception(cold, blueprint, plan, hearth);
+          assert.ok(reception?.verifiedMovementTicks.every(ticks => ticks > 0), 'The original innkeeper route must stay grounded both ways');
+          const { floor, fixture, route, publicCell } = scopedService.reception;
+          assert.deepEqual([reception.floor, reception.fixture, reception.route, reception.publicCell],
+            [floor, fixture, route, publicCell]);
+          const move = point => point.map((value, axis) => value + plan.origin[axis] - scopedService.nativeOrigin[axis]);
+          const rooms = scopedService.rooms.map(({ room, bed, route, bedRotation, bedVariant }) => {
+            const mounted = guestRooms.rooms.find(({ id }) => id === room);
+            assert.deepEqual([mounted.bed, mounted.rotation, mounted.variant], [move(bed), bedRotation, bedVariant]);
+            const path = route.map(point => {
+              const [x, feet, z] = move(point);
+              return { x: x - .5, feet, z: z - .5 };
+            });
+            assert.ok(traverseRetainedDescent(cold, path).ok && traverseRetainedDescent(cold, path.toReversed()).ok,
+              'The original guest course must stay grounded both ways: ' + room);
+            return { room, bed: mounted.bed, stance: mounted.stance, routePositions: path.length };
+          });
+          interiors = { occupation: desk.contract.occupation, route: desk.route, publicCell: desk.publicCell, reception, rooms };
         } else if (auxiliary) {
           const [verified] = hearthReport ? inspectVillageWorkplaces(cold, plots, [scopedService.workday.nativeBinding]) :
             scopedService ? inspectVillageWorkplaces(cold, plots, [...originalForestBathhouses, ...originalFiberBarns]) :
@@ -417,10 +453,10 @@ for (const canonicalId of ids) {
       const placementEvidence = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
-      if (shelterReport || retainedWorkplace) {
+      if (shelterReport || retainedWorkplace || inn) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate);
         if (scopedRoad.ok) {
-          await writeFile(artifact + (shelterReport ? '.shelter.json' : '.workplace.json'),
+          await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : '.workplace.json'),
             JSON.stringify({ placement: stage.record, paving: scopedRoad.record }) + '\n', { flag: 'wx' });
           placementEvidence.pavedStageSha256 = createHash('sha256').update(scopedRoad.record).digest('hex');
         } else placementEvidence.pavingRefusal = scopedRoad.state;
@@ -440,6 +476,7 @@ for (const canonicalId of ids) {
 assert.equal(snapshot(), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
   ...(requestedTurn !== undefined && { requestedTurn }), ...(wideSurvey && { wideSurvey: true }), archiveReads, transferReads, rejectedBeforeRead, results,
+  ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { priorApproachEvidenceSha256: createHash('sha256').update(priorBytes).digest('hex') }),
   worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }), saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
