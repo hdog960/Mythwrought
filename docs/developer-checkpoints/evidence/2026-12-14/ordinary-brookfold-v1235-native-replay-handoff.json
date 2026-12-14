@@ -1,0 +1,98 @@
+{
+  "place": "Brookfold",
+  "scope": {
+    "site": "civ:surface-v1:-2130162699:-1:-1",
+    "seed": -2130162699,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "classification": "temperate village",
+  "strictBaseline": "42f80f88",
+  "independentSeedAlreadyCounted": false,
+  "implementation": "288f9b284ce2078051a2db4aa13c95fe9bcc4cdc",
+  "catalog": "6999b124",
+  "approvalFileSha256": "2a276c61293481471b6b5aa9b9b2d96ee7a4964a31f1081b6cf2f0e2509c2efe",
+  "native": {
+    "file": "ordinary-brookfold-v1235-production-native.json.gz",
+    "sha256": "cf0a5bf9e3323ad39364df21804ae37eea34d4b4419a524575c58df5b72f3256",
+    "plots": 8,
+    "roads": 7,
+    "bedrooms": 9,
+    "mountedServices": true,
+    "geometryReads": 18,
+    "elapsedMilliseconds": 40957
+  },
+  "placement": {
+    "file": "ordinary-brookfold-v1235-production-stage.json.gz",
+    "sha256": "6ba57d2698b851f5f79aced351952f5b0adf7df7debcb19ca78e7b7cd5c7b9db",
+    "placementSha256": "05eaf3fe19ea32bd517657b2418dde52b680b735fad420bc58cfac43f76e7d13",
+    "pavingSha256": "9231377d0f4ecb15e4335c76bec969bbfa08af4177fcace0dd61a7c9abb168ce",
+    "pavingCells": 550
+  },
+  "approach": {
+    "file": "ordinary-brookfold-v1235-approach-native.json.gz",
+    "sha256": "ea80bc471998de79c862df2f0273da2d1a6b458ef11874d8560011d1ccb17a07",
+    "points": 286,
+    "routeSha256": "354cd74d49637a74440909f2dd07fcf7e3909ad2b24f6bdcb4d1e08c82786244",
+    "elapsedMilliseconds": 5778
+  },
+  "serviceJourney": {
+    "file": "ordinary-brookfold-v1235-verified-service-routes.json.gz",
+    "sha256": "49c0967df212ebac737dd018426178a37cf81eb53404eb4fb08cfccbc76edf27",
+    "legs": [
+      "original spawn to paved street",
+      "Wheatfield counter",
+      "Spinnerbrook reception",
+      "original rented bed",
+      "Ashgrove pen"
+    ],
+    "positions": [
+      420,
+      44,
+      140,
+      16,
+      271
+    ],
+    "allLegsBidirectional": true,
+    "reference": "docs/developer-checkpoints/evidence/2026-12-14/original-spinnerbrook-meadowacre-stock-route-reference.json",
+    "referenceSha256": "23e356599d93817c76102b87a44afc45c2b940e650e8abfa079ae57dc9dcb282",
+    "initialFailure": {
+      "stage": "native guest route grid",
+      "from": [
+        -420,
+        10,
+        -526
+      ],
+      "to": [
+        -431,
+        10,
+        -505
+      ],
+      "nearest": [
+        -425,
+        10,
+        -521
+      ],
+      "reason": "no grounded route"
+    },
+    "resolution": "Reopen the exact same original Spinnerbrook source and turn, translate its original stock guest course, and verify every position both directions on Brookfold?s own placement and paving."
+  },
+  "earlierStockCreation": {
+    "file": "ordinary-brookfold-v1235-historical-v1218-stock-creation.json",
+    "sha256": "0c7bdd3d6edfafa09eef2256d1a0ac939e74eda03e80ed2b1878d9d95ed804b3",
+    "release": "20261214-desert-temple-courts-production-rc1",
+    "scope": "Historical v1218 controlled stock draw only. Later settlement receipts must come from the exact installed release."
+  },
+  "nativeCommands": [
+    "node tools/civilization/audit-ordinary-village-cohort.mjs <NATIVE_JSON> temperate 1 0 --production --count=8 --seed=-2130162699 --region=-1,-1",
+    "node tools/civilization/audit-ordinary-surface-route.mjs <APPROACH_JSON> <NATIVE_JSON> civ:surface-v1:-2130162699:-1:-1",
+    "node tools/civilization/audit-ordinary-desert-village-journey.mjs <JOURNEY_JSON> <STAGE_JSON> <NATIVE_JSON> <APPROACH_JSON> docs/developer-checkpoints/evidence/2026-12-14/original-spinnerbrook-meadowacre-stock-route-reference.json"
+  ],
+  "installedSteps": [
+    "Serve the verified immutable development release. Use one short fresh Chromium profile for stock creation and its village journey.",
+    "Set CIV_ORDINARY_REPLAY_RANDOM_DRAW=-2130162699, CIV_ORDINARY_RANDOM_REPORT, CIV_ORDINARY_CHROMIUM_PROFILE and VEILREACH_ORIGIN. Run node tests/civ-ordinary-random-world-browser.mjs.",
+    "Decode the exact native draft and service routes to JSON. In the same profile set CIV_ORDINARY_REGIONAL_REPORT and run node tests/civ-ordinary-regional-village-browser.mjs <CREATION> <NATIVE_DRAFT> <SERVICE_ROUTES>.",
+    "Decode the exact placement and paving stage. In a separate disposable browser context set CIV_STABLE_STAGE and CIV_STABLE_REPORT, then run node tests/civ-original-regional-stable-browser.mjs on the same preview. Verify the same owned animal and exact receipt pair after disconnected reopen.",
+    "After both installed gates pass, use the current strict index and regional-village-commerce-agriculture-paid-lodging-animal-shelter candidate in tools/civilization/qualify-ordinary-settlement-cohort.mjs."
+  ],
+  "installedQualified": false
+}
