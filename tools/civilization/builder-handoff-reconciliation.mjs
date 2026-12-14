@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { classificationContractSha256 } from './original-building-architecture.mjs';
 
@@ -16,6 +17,14 @@ const evidenceVersion = row => row.sourceVersion ?? row.version ?? row.replay?.v
 const actionOrder = ['ready-for-admission', 'automated-verification', 'shared-correction', 'individual-remediation'];
 const gateProofs = new Set(['placement-binding-verified', 'existing-authored-assembly', 'native-gate-geometry']);
 const settlementClasses = ['village', 'town', 'city'];
+
+function originalModuleOverlayBound(row) {
+  // The original module receiver retains every authored Pack 1 and Pack 4
+  // cell. The separately mounted wall and gate assemblies have their own proof.
+  if (row.schema !== 'original-modules' || !/^r3[ab]?:/.test(row.canonicalId) || row.category === 'city-wall') return null;
+  const cells = row.owners.reduce((total, [owner, count]) => owner === 'pack1' || owner === 'pack4' ? total + count : total, 0);
+  return cells > MANUAL14_MAX_CELLS ? { owner: 'manual14', minimumCells: cells, limit: MANUAL14_MAX_CELLS } : null;
+}
 
 export async function reconcileBuilderHandoff({ builder, builderHead, builderTree, sources, members, approvals, architecturePath,
   fixtures, runtimeReports }) {
@@ -133,6 +142,7 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
     if (receipts.length) reusable.sourceMatchedRuntimeResult++;
     if (receipts.some(receipt => receipt.currentDependencies)) reusable.currentRuntimeResult++;
     let action = 'production-admitted', dependency;
+    let constructionBound;
     if (!admitted.has(canonicalId)) {
       if (inherited.authoredPlacement || inherited.originalNativeReplay || inherited.originalVisual) reusable.pendingWithAdditionalBuilderEvidence++;
       const evaluated = receipts.filter(receipt => receipt.state === 'native-compatible' || receipt.state === 'exception');
@@ -141,13 +151,14 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       const failure = latest?.state === 'exception' ? latest : null;
       const message = `${failure?.failedCheck ?? ''} ${failure?.reason ?? ''}`;
       const covered = sharedRoles.get(role(member));
+      constructionBound = !native && originalModuleOverlayBound(censusRow);
       if (!inherited.geometry || !native && /zero .*bedroom|authored room.*no .*portal/i.test(message)) {
         action = 'individual-remediation';
         dependency = 'original source or room geometry';
       } else if (!native && /historical jamb|authentic portal approach/i.test(message)) {
         action = 'shared-correction';
         dependency = 'authored doorway compatibility';
-      } else if (!native && /overlay placement limit/i.test(message)) {
+      } else if (constructionBound || !native && /overlay placement limit/i.test(message)) {
         action = 'shared-correction';
         dependency = 'canonical construction overlay residency';
       } else if (!native && /budget|vertex|mesh|overlay|section limit/i.test(message)) {
@@ -176,7 +187,8 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       if (action === 'shared-correction') dependencies.set(dependency, (dependencies.get(dependency) ?? 0) + 1);
     }
     output.push({ canonicalId, sourceVersion, family: censusRow.family, category, biome, size, eligibleClasses, action,
-      ...(dependency && { dependency }), inherited, ...(receipts.length && { runtimeEvidence: receipts }) });
+      ...(dependency && { dependency }), ...(constructionBound && { constructionBound }), inherited,
+      ...(receipts.length && { runtimeEvidence: receipts }) });
   }
   assert.equal(admitted.size + Object.values(totals).reduce((sum, value) => sum + value, 0), members.length);
   return { evidenceScope: 'Frozen Builder evidence and source-matched runtime qualification queue',
