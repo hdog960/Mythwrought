@@ -1,0 +1,29 @@
+{
+  "proofSha256": "4f275745ea2f13b25372a4ed1d490f96444ad1b50a3c5eef153eec46eebf2247",
+  "provenanceSha256": "d74fe240c419a46f5ed12826977937100ea74048befbe56dad5f62c701094016",
+  "screenshotSha256": "622aca3e622c443fe6c9cea55b9cd2b541c817d9068e599b0a752043f5ad7095",
+  "clips": [
+    {
+      "file": "real-original-game-three-second.mp4",
+      "sha256": "15b3a0dfb4e2d090ad078706119dc0d675fb2c13ba39f2b0f5e6e0aabb0ad7b1",
+      "bytes": 231444,
+      "duration": 3.128733,
+      "frames": 44,
+      "videoOnly": true
+    },
+    {
+      "file": "real-original-game-20-second.mp4",
+      "sha256": "3b9f385bf2a7deca597285ecb944cd938aca9ab1bc786e513de301dfc7305f43",
+      "bytes": 2506821,
+      "duration": 19.984933,
+      "frames": 480,
+      "videoOnly": true
+    }
+  ],
+  "requestToStopMs": 3153.7999999821186,
+  "activationToStopMs": 1390.7999999821186,
+  "requestToActivationMs": 1763,
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "159.0.8154.58",
+  "notes": "Independent byte hashes, ffprobe decode counts and existing duration gates. Application runner also checked actual preview, movement in each third, exact save bytes and zero browser/WebGL errors."
+}
