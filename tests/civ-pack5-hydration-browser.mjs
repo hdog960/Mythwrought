@@ -87,7 +87,9 @@ report.errors = [];
 const persist = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const wait = (fn, arg) => page.waitForFunction(fn, arg, { timeout: 120000, polling: 90 });
 const session = await context.newCDPSession(page);
-const asset = '**/src/pack5-integration/terrain-buffer.mjs';
+const releaseOrigin = new URL(origin).origin;
+const asset = url => url.origin === releaseOrigin && url.pathname === '/src/pack5-integration/terrain-buffer.mjs' &&
+  url.searchParams.get('mw-release') === expectedRelease;
 let unblock, seen;
 const held = new Promise(resolve => { unblock = resolve; });
 const requested = new Promise(resolve => { seen = resolve; });
