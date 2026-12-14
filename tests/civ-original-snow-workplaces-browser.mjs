@@ -24,7 +24,9 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_FROSTGATE_VISUAL_DIR: frostgateVisual, CIV_FROSTGATE_PAID_PROOF: frostgatePaid,
   CIV_ALDERLAMPS_VISUAL_DIR: alderlampsVisual, CIV_ALDERLAMPS_PAID_PROOF: alderlampsPaid,
   CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath,
-  CIV_DESERT_HEARTH_PAID_INTERRUPTION: desertResumePath, CIV_DESERT_HEARTH_UPDATED_RELEASE: desertUpdatedRelease } = process.env;
+  CIV_DESERT_HEARTH_PAID_INTERRUPTION: desertResumePath, CIV_DESERT_HEARTH_UPDATED_RELEASE: desertUpdatedRelease,
+  CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
+  CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -33,9 +35,12 @@ assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Bool
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
 assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
   alderlampsPath && alderlampsVisual && alderlampsPaid && alderlampsVisualPlan && reuseScopedFixture && !preflight);
-const visualDirectory = frostgateVisual ?? alderlampsVisual;
+assert.ok(!(desertPictures || desertPlanPath || desertVisualProof) ||
+  desertPath && desertPictures && desertPlanPath && desertVisualProof && reuseScopedFixture && !desertResumePath && !preflight);
+const innVisualDirectory = frostgateVisual ?? alderlampsVisual;
+const visualDirectory = innVisualDirectory ?? desertPictures;
 const paidProof = frostgatePaid ?? alderlampsPaid;
-assert.equal(Boolean(paidProof), Boolean(visualDirectory && reuseScopedFixture),
+assert.equal(Boolean(paidProof), Boolean(innVisualDirectory && reuseScopedFixture),
   'A visual-only reopen requires the accepted paid-service report and its disposable profile');
 const lodgingPath = frostgatePath ?? alderlampsPath;
 const pairPath = lodgingPath ?? desertPath;
@@ -138,6 +143,23 @@ const acceptedStay = paidBytes ? JSON.parse(paidProof.endsWith('.gz') ? gunzipSy
 const desertResumeBytes = desertResumePath && await readFile(desertResumePath);
 const priorDesertReport = desertResumeBytes && (desertResumePath.endsWith('.gz') ? gunzipSync(desertResumeBytes) : desertResumeBytes);
 const desertResume = priorDesertReport && JSON.parse(priorDesertReport);
+const desertPlanBytes = desertPlanPath && await readFile(desertPlanPath);
+const desertVisualBytes = desertVisualProof && await readFile(desertVisualProof);
+const desertPlan = desertPlanBytes && JSON.parse(desertPlanPath.endsWith('.gz') ? gunzipSync(desertPlanBytes) : desertPlanBytes);
+const desertPaid = desertVisualBytes && JSON.parse(desertVisualProof.endsWith('.gz') ? gunzipSync(desertVisualBytes) : desertVisualBytes);
+if (desertPlan) {
+  assert.deepEqual([desertPlan.scope, desertPlan.fixtureSha256, desertPlan.placementSha256, desertPlan.pavingSha256],
+    [scope, sha(bytes), placementSha256, pavedStageSha256]);
+  assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), selection);
+  assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]), [[913, 8], [570, 7]]);
+  assert.equal(desertPlan.status, 'native capture locations verified');
+  assert.equal(desertPlan.pendingCanonicalReview, true);
+  assert.equal(desertPlan.productionQualified, false);
+  assert.deepEqual([desertPaid.scope, desertPaid.receipts, desertPaid.errors, desertPaid.stage],
+    [scope, { placementSha256, pavedStageSha256 }, [], 'original Sunbreak grain trade and Sunharp bath recovered offline in scoped Desert service fixture']);
+  assert.ok(desertPaid.cold.exactLedger && desertPaid.cold.exactReceipts && desertPaid.cold.offline &&
+    desertPaid.bathService.exactColdLandmark && desertPaid.cold.glError === 0 && !desertPaid.cold.contextLost);
+}
 if (desertResume) {
   assert.deepEqual([desertResume.scope, desertResume.receipts, desertResume.release],
     [scope, { placementSha256, pavedStageSha256 }, '20261214-construction-recovery-desert-workplaces-rc1']);
@@ -242,6 +264,7 @@ async function reuseExactScopedFixture() {
     const saved = await ledger(scope);
     if (acceptedStay) assert.ok(saved === acceptedStay.lodging.ledgerAfterRest, pairLabel + ' paid ledger differs on reopen');
     else if (desertResume) expectRecoveredDesertGrain(saved);
+    else if (desertPaid) assert.equal(sha(saved), desertPaid.cold.ledgerSha256);
     else expectUnpaidPair(saved);
   }
   return page.evaluate(async ({ scope, oldName, name, placementSha256, pavedStageSha256 }) => {
@@ -421,6 +444,69 @@ function frostfoldViews(stage, at, inn, guests) {
   ];
 }
 
+async function captureDesertWorkplaces(receiptBytes) {
+  assert.equal(report.release, desertPaid.release);
+  const { landmark } = desertPaid.bathService;
+  assert.deepEqual(await readBathLandmark(landmark.id), landmark);
+  assert.equal(sha(receiptBytes), desertPaid.cold.ledgerSha256);
+  report.visual = { pendingCanonicalReview: true, planSha256: sha(desertPlanBytes), paidEvidenceSha256: sha(desertVisualBytes),
+    paidLedgerSha256: sha(receiptBytes), viewport: viewport.viewport, selections: [] };
+  await mkdir(desertPictures);
+  for (const { plot, visibleSources, views } of desertPlan.selections) {
+    const { canonicalId } = plot;
+    const step = { plot, mountedOriginals: visibleSources.length, captures: [] };
+    report.visual.selections.push(step);
+    for (const { id, stance, aim } of views) {
+      report.stage = 'capture ' + canonicalId + ' ' + id;
+      report.visual.pending = { canonicalId, id, stance, aim };
+      await save();
+      await stand(stance);
+      const frame = await page.evaluate(point => {
+        window.__mythwroughtTest.aimAtStagedPoint(...point);
+        return Number(document.querySelector('#scene').dataset.renderedFrames);
+      }, aim);
+      await wait(frame => {
+        const canvas = document.querySelector('#scene');
+        return Number(canvas.dataset.renderedFrames) > frame + 4 && Number(canvas.dataset.pendingChunks) === 0;
+      }, frame);
+      if (id === 'front') {
+        const mismatches = await page.evaluate(rows => {
+          const game = window.__mythwroughtTest;
+          return rows.filter(({ at, asset, owner, numericId, orientation, variant }) => {
+            if (owner === 'live') return game.block(...at) !== numericId;
+            const fixture = owner === 'pack3' ? game.pack3Block(...at) :
+              owner === 'manual14' ? game.manual14Block(...at) : game.pack5Block(...at);
+            if (owner === 'pack3') return fixture?.asset !== asset || fixture.yaw !== orientation;
+            if (owner === 'manual14') return fixture?.asset !== asset || fixture.numericId !== numericId || fixture.orientation !== orientation;
+            return fixture?.symbolicId !== asset || fixture.variant !== variant || fixture.rotation !== orientation ||
+              fixture.anchor?.join(',') !== at.join(',');
+          }).slice(0, 10);
+        }, visibleSources);
+        assert.deepEqual(mismatches, [], 'Mounted original geometry differs from the native capture plan');
+      }
+      const observation = await page.evaluate(() => {
+        const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
+        const { glError, contextLost } = game.mobAcceptanceSnapshot();
+        return { pose: game.m5ObservedPose(), terrainVertices: Number(scene.renderedMeshVertices),
+          indexedDraws: Number(scene.pack3IndexedDraws), indexedSections: Number(scene.pack3IndexedSections),
+          faults: game.gpuUploadFaults(), glError, contextLost, offline: !navigator.onLine, health: game.mobStatus()?.health };
+      });
+      assert.ok(observation.pose.onGround && !observation.pose.creative && observation.offline && observation.terrainVertices > 0);
+      assert.ok(Math.hypot(observation.pose.x - stance[0], observation.pose.feet - stance[1], observation.pose.z - stance[2]) < .06);
+      assert.deepEqual([observation.faults, observation.glError, observation.contextLost], [[], 0, false]);
+      const name = canonicalId.replaceAll(':', '-') + '-' + id + '.png';
+      const png = await page.screenshot({ path: join(desertPictures, name) });
+      step.captures.push({ id, name, sha256: sha(png), observation });
+      delete report.visual.pending;
+      await save();
+    }
+  }
+  assert.equal(await ledger(scope), receiptBytes);
+  assert.deepEqual(await readBathLandmark(landmark.id), landmark);
+  report.visual.exactPaidLedgerAndBathLandmarkRetained = true;
+  report.stage = 'original Desert workplace visual evidence captured for review';
+}
+
 async function capturePairedInn(receiptBytes) {
   const inn = pairInn;
   const plot = selection.find(entry => entry.canonicalId === inn.canonicalId);
@@ -581,7 +667,7 @@ async function runQualification() {
     assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
   }
   if (alderlampsPath || desertPath) {
-    if (!acceptedStay && !desertResume) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
+    if (!acceptedStay && !desertResume && !desertPaid) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
     report.worldLease = await wait(({ seed, generator }) => {
       const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile(), status = game?.ordinarySettlementStatus();
       return profile?.seed === seed && profile.generator === generator && status?.enabled && status.saveLease &&
@@ -609,6 +695,10 @@ async function runQualification() {
   if (acceptedStay) {
     assert.equal(report.release, acceptedStay.release);
     await capturePairedInn(acceptedStay.lodging.ledgerAfterRest);
+    return;
+  }
+  if (desertPaid) {
+    await captureDesertWorkplaces(await ledger(scope));
     return;
   }
 
