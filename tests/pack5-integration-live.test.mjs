@@ -119,6 +119,7 @@ test('Fired Brick and mounted Pack 1/4 fixtures restore together with both attac
   const fallback=createPack5LiveAdapter(fresh,{storage,mountManual14:prepareManual14MasonryRecovery(fresh,storage,old,{})});
   assert.equal(fallback.load.source,'primary');
   assert.deepEqual(fallback.restoredManual14.snapshot(),manual.snapshot());
+  assert.throws(()=>fallback.save(),/Unreconciled Pack 5 sidecar journal/);
   assert.equal(JSON.stringify([...storage.m]),journalBytes);
   storage.removeItem(key);
   assert.throws(()=>createPack5LiveAdapter(fresh,{storage,mountManual14:prepareManual14MasonryRecovery(fresh,storage,old,{})}),

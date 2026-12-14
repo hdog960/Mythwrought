@@ -72,7 +72,7 @@ export function importPack5SidecarSafe(storage,layer,raw,options){
   return importLayer(layer,raw,()=>savePack5SidecarSafe(storage,layer),options);
 }
 const replacedSidecar='Pack 5 furnishing save changed outside this session; reload before editing';
-function writeSavedSlots(storage,layer,expected,afterWrite){
+function writeSavedSlots(storage,layer,expected,afterWrite,{recoveredJournal=false}={}){
   if(!storage||typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||
      !layer||!Number.isSafeInteger(layer.seed))throw Error('Invalid Pack 5 sidecar saver');
   const key=pack5SidecarKey(layer.seed),raw=JSON.stringify(layer.snapshot());
@@ -82,9 +82,15 @@ function writeSavedSlots(storage,layer,expected,afterWrite){
   const journalKey=key+'.journal',backupKey=key+'.backup',
     [old,previousJournal,previousBackup]=slots;
   if(old!==null)parseRaw(old,layer.seed);
+  let previousGood=old;
   if(previousJournal!==null){
     const pending=readJournal(previousJournal,layer.seed);
-    if(pending!==old&&pending!==raw)throw Error('Unreconciled Pack 5 sidecar journal: export before replacing');
+    if(pending!==old&&pending!==raw){
+      if(!recoveredJournal)throw Error('Unreconciled Pack 5 sidecar journal: export before replacing');
+      // The current mount physically restored this exact journal. Keep that
+      // accepted image available if the next edit's primary is interrupted.
+      previousGood=pending;
+    }
   }
   const before=new Map([[key,old],[journalKey,previousJournal],[backupKey,previousBackup]]);
   const touched=new Map();
@@ -95,11 +101,11 @@ function writeSavedSlots(storage,layer,expected,afterWrite){
     if(storage.getItem(item)!==value)throw Error('Pack 5 storage readback failed');
   }
   try{
-    if(old!==null&&old!==raw)write(backupKey,old);
+    if(previousGood!==null&&previousGood!==raw)write(backupKey,previousGood);
     const record=JSON.stringify({version:1,seed:layer.seed,checksum:saveFingerprint(raw),raw});
     write(journalKey,record);
     write(key,raw);
-    const saved=[raw,record,old!==null&&old!==raw?old:previousBackup];
+    const saved=[raw,record,previousGood!==null&&previousGood!==raw?previousGood:previousBackup];
     if(afterWrite){
       afterWrite();
       if(readSavedSlots(storage,layer).some((bytes,index)=>bytes!==saved[index]))throw Error(replacedSidecar);
@@ -147,9 +153,11 @@ export function savePack5SidecarSafe(storage,layer){
 export function mountPack5SidecarStorage(storage,layer,options){
   let expected=readSavedSlots(storage,layer);
   const load=loadSavedSlots(expected,layer,options);
+  let recoveredJournal=load.source==='journal'&&load.recovered;
   const save=afterWrite=>{
-    const {saved,result}=writeSavedSlots(storage,layer,expected,afterWrite);
+    const {saved,result}=writeSavedSlots(storage,layer,expected,afterWrite,{recoveredJournal});
     expected=saved;
+    recoveredJournal=false;
     return result;
   };
   return Object.freeze({load,save,importJson:(raw,options)=>importLayer(layer,raw,save,options)});

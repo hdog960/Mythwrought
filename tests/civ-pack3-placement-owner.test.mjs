@@ -548,3 +548,71 @@ test('ordinary same-seed City and Town refuse aggregate Manual 1/4 capacity befo
   assert.equal(digest(readVillagePlacementSave(storage, town.seed, keyOptions)), before);
   assert.equal(digest(layers.manual14.snapshot()), digest(mounted));
 });
+
+test('a cold original Yarrowbrook journal can receive the next stock furnishing edit', async () => {
+  const file = new URL('../docs/developer-checkpoints/evidence/2026-12-14/ordinary-temperate-neg1777979795-v1226-production-stage.json.gz', import.meta.url);
+  const { paving } = JSON.parse(gunzipSync(await readFile(file)));
+  assert.equal(createHash('sha256').update(paving).digest('hex'), '28467aec7f12c180be77dbb805040f097ccc3364061e4b3a8bd9b404bf8e104e');
+  const scope = villagePlacementStageScope(paving);
+  const { stage } = openVillagePlacementStage(paving, scope);
+  const { seed } = scope, choice = planM2WorldChoice(String(seed));
+  const owners = { includePack3: true };
+  const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const [primary, journal, backup] = villagePlacementSaveKeys(seed, owners).pack5;
+  const source = storageForVillageImage(seed, stage.staged);
+  const image = storage => readVillagePlacementSave(storage, seed, owners);
+  const mount = storage => mountSettlementConstruction(openM2World(storage, choice).world, storage, owners).pack5;
+  let interrupted;
+  const capture = { ...source, setItem(key, bytes) {
+    source.setItem(key, bytes);
+    if (key === journal) interrupted = image(source);
+  } };
+  const first = mount(capture);
+  const firstQuilt = [-1172, 10, 258], secondQuilt = [-1157, 10, 264], aim = [0, -1, 0];
+  const firstStance = [-1171.5, 11.6, 258.5], secondStance = [-1156.5, 11.6, 264.5];
+  assert.equal(first.layer.count(), 14);
+  assert.deepEqual(first.inspect(firstStance, aim).shape.cell, firstQuilt);
+  assert.ok(first.removeFacing(firstStance, aim).ok);
+  assert.equal(first.layer.count(), 13);
+  assert.equal(interrupted.pack5[0], stage.staged.pack5[0]);
+  const acceptedRaw = JSON.parse(interrupted.pack5[1]).raw;
+  assert.equal(acceptedRaw, JSON.stringify(first.snapshot()));
+
+  const retained = storageForVillageImage(seed, interrupted);
+  let refuse;
+  const writable = { ...retained, setItem(key, bytes) {
+    retained.setItem(key, bytes);
+    if (key === refuse) {
+      refuse = null;
+      throw Error('Interrupted continuation write');
+    }
+  } };
+  const resumed = mount(writable);
+  assert.deepEqual(resumed.load, { source: 'journal', recovered: true, count: 13 });
+  assert.equal(JSON.stringify(resumed.snapshot()), acceptedRaw);
+  assert.equal(resumed.layer.cell(firstQuilt), null);
+  assert.deepEqual(resumed.inspect(secondStance, aim).shape.cell, secondQuilt);
+
+  for (const key of [backup, journal, primary]) {
+    refuse = key;
+    const rejected = resumed.removeFacing(secondStance, aim);
+    assert.equal(refuse, null);
+    assert.equal(rejected.ok, false);
+    assert.match(rejected.reason, /placement rolled back/);
+    assert.equal(digest(image(retained)), digest(interrupted));
+    assert.equal(JSON.stringify(resumed.snapshot()), acceptedRaw);
+  }
+
+  assert.ok(resumed.removeFacing(secondStance, aim).ok);
+  const saved = image(retained);
+  assert.equal(saved.pack5[2], acceptedRaw);
+  assert.equal(JSON.parse(saved.pack5[1]).raw, saved.pack5[0]);
+  for (const owner of Object.keys(saved)) {
+    if (owner !== 'pack5') assert.equal(digest(saved[owner]), digest(interrupted[owner]));
+  }
+  const cold = mount(retained);
+  const expected = JSON.parse(acceptedRaw);
+  expected.entries = expected.entries.filter(row => row.slice(0, 3).join(',') !== secondQuilt.join(','));
+  assert.equal(expected.entries.length, 12);
+  assert.deepEqual(cold.snapshot(), expected);
+});
