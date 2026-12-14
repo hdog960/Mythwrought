@@ -1260,10 +1260,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(index?.sites.length&&!ownerWorld.pack5Layer&&current())
             await ensurePack5Loaded().catch(()=>false);
           if(index?.sites.length&&ownerWorld.pack5Layer&&current()){
-            const {openOrdinaryVillage}=await import('./civilization/ordinary-desert-village.mjs');
+            const {openOrdinarySettlement}=await import('./civilization/ordinary-desert-village.mjs');
             ordinary=(await Promise.all(index.sites.map(async location=>{
               if(!await verifyOrdinarySettlementLocation(rawDatabase,location,current))return null;
-              const owner=await openOrdinaryVillage(ports,location.scope);
+              const owner=await openOrdinarySettlement(ports,location.scope);
               return owner?{location,owner}:null;
             }))).filter(Boolean);
           }
@@ -3564,8 +3564,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {regionX,regionZ}=region;
       const id='civ:surface-v1:'+[active.seed,regionX,regionZ].join(':');
       if(ordinaryLocations.has(id)||ordinaryRefusals.has(id))return;
-      if(sites.settlementClassAtRegion(active.seed,regionX,regionZ)!=='village'||
-         !sites.civilizationBiomes.some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
+      const classification=sites.settlementClassAtRegion(active.seed,regionX,regionZ);
+      const biomes=classification==='village'?sites.civilizationBiomes:classification==='town'?['desert']:[];
+      if(!biomes.some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
         ordinaryRefusals.add(id);
         return;
       }

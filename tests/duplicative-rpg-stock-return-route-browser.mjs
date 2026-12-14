@@ -58,7 +58,7 @@ async function walk(route) {
     if (report.groundStops.length % 20 === 0) await saveReport();
   }
 }
-async function rideToLower({ x, z, lower, upper }) {
+async function rideToLower({ x, z, lower, upper }, descendAtRim = false) {
   // The upper wind column is approached over open air. Release forward at the actual column.
   await page.evaluate(({ x, z }) => {
     document.activeElement?.blur();
@@ -67,29 +67,37 @@ async function rideToLower({ x, z, lower, upper }) {
   }, { x, z });
   await page.keyboard.down('w');
   try {
-    const present = await page.evaluate(({ x, z }) => new Promise(resolve => {
+    const present = await page.evaluate(({ x, z, upper, descendAtRim }) => new Promise(resolve => {
       const until = performance.now() + 180000;
       function watch() {
         const p = window.__mythwroughtTest.m5ObservedPose(), arrived = Math.hypot(p.x - x, p.z - z) < .16;
         if (arrived || performance.now() > until) {
           document.dispatchEvent(new KeyboardEvent('keyup', { key: 'w', code: 'KeyW', bubbles: true }));
-          resolve(arrived);
+          // The stock descent input belongs to the frame in which the player
+          // reaches the open lip. Later browser round trips can let gravity
+          // carry the player below the original witnessed crossing first.
+          const atRim = arrived && Math.abs(p.feet - upper) < .4;
+          if (descendAtRim && atRim) {
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true }));
+            document.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', code: 'Space', bubbles: true }));
+          }
+          resolve({ arrived, atRim, pose: p });
           return;
         }
         requestAnimationFrame(watch);
       }
       requestAnimationFrame(watch);
-    }), { x, z });
-    assert.ok(present, JSON.stringify({ x, z, at: await pose() }));
+    }), { x, z, upper, descendAtRim });
+    assert.ok(present.arrived && (!descendAtRim || present.atRim), JSON.stringify({ x, z, at: present.pose }));
   } finally { await page.keyboard.up('w'); }
   const before = await pose();
-  if (before.feet < upper - .4) {
+  if (!descendAtRim && before.feet < upper - .4) {
     await page.keyboard.press('Space');
     await wait(upper => window.__mythwroughtTest.m5ObservedPose().feet > upper - .04, upper);
   }
   // Confirm an accepted downward step before waiting for the complete descent.
   // With software rendering the first press can be sampled before the ride reaches its upper stop.
-  let descending = false;
+  let descending = descendAtRim;
   for (let attempt = 0; attempt < 3 && !descending; attempt++) {
     await page.evaluate(() => document.activeElement?.blur());
     await page.keyboard.press('Space');
@@ -173,7 +181,7 @@ try {
     await wait(upper => window.__mythwroughtTest.m5ObservedPose().feet >= upper - .002, from.upper);
     report.stage = 'descend at the opposite original vent';
     await saveReport();
-    report.landings.push(await rideToLower(to));
+    report.landings.push(await rideToLower(to, true));
     report.stage = 'verify the original crossing receipt';
     await saveReport();
     await liveQuest(index === 0 ? 'active' : 'ready', 1);

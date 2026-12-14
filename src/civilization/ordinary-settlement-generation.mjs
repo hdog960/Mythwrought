@@ -31,7 +31,7 @@ export async function prepareExploredSettlement({
   const candidates = proceduralSettlementSites(world, regionX, regionZ);
   const site = candidates.next().value;
   if (!site || !acceptsSite(site)) return { ok: false, state: 'unsuitable-site' };
-  const screenPoses = site.biome !== 'desert';
+  const screenPoses = site.biome !== 'desert' || site.classification === 'town';
   const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,

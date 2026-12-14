@@ -5,11 +5,14 @@ import { openProductionBoundedSettlementCatalog } from './bounded-building-sourc
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { inspectIcetrailShelter, inspectRegionalStableShelter } from './icetrail-animal-shelter.mjs';
+import { cinnabarProduceWorkday } from './original-cinnabar-produce.mjs';
+import { desertLumberyardWorkday } from './original-desert-lumberyard.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
+import { inspectRedwashWorkday } from './redwash-citizen.mjs';
 import { inspectSettlementCatalogCapacity } from './settlement-catalog-offer.mjs';
 import { inspectSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
@@ -31,6 +34,19 @@ export function inspectProductionVillageServices(world, site, plots, homeTemplat
   if (!staffed('bath-attendant') && !lodging) missing.push(snow ? 'bath-attendant' : 'bathhouse-or-paid-lodging');
   if (snow && !inspectIcetrailShelter(world, plots) || regional && !inspectRegionalStableShelter(world, plots)) missing.push('animal-shelter');
   return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
+}
+
+function inspectDesertTownServices(world, site, plots, homeTemplates, minimumResidents) {
+  const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
+  const workplaces = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
+  const innkeepers = inspectDesertVillageWorkplaces(world, plots).filter(({ contract }) => contract.occupation === 'innkeeper');
+  const missing = [];
+  if (!workplaces.some(({ contract }) => contract === cinnabarProduceWorkday)) missing.push('market');
+  if (!workplaces.some(({ contract }) => contract === desertLumberyardWorkday)) missing.push('craft');
+  if (!innkeepers.some(({ contract }) => inspectVillageGuestRooms(world, plots.find(plot => plot.canonicalId === contract.canonicalId))))
+    missing.push('lodging');
+  if (!inspectRedwashWorkday(world, plots)) missing.push('specialized-trade');
+  return { ok: beds >= minimumResidents && missing.length === 0, beds, minimumResidents, missing };
 }
 
 /** Use the same pinned asset transport in installed Survival and the native cohort. */
@@ -61,6 +77,8 @@ export async function openOrdinaryDesertProduction({
         entry.placement.orientations.includes(policy.turns))));
   });
   const villageBiomes = Object.freeze(['desert', 'snow', ...regionalBiomes]);
+  const desertTown = inspectSettlementCatalogCapacity({ ...opened, biome: 'desert', classification: 'town' });
+  const townReady = desertTown.byCount.some(row => row.state === 'ready-for-terrain-survey');
   const overlays = {
     doorOverlays: residences.doorOverlays,
     fixtureOverlays: { ...residences.fixtureOverlays, ...serviceFixtures },
@@ -69,9 +87,12 @@ export async function openOrdinaryDesertProduction({
     ...opened,
     homeTemplates: residences.templates,
     villageBiomes,
-    acceptsSite: site => villageBiomes.includes(site.biome) && site.classification === 'village',
+    acceptsSite: site => site.classification === 'village' ? villageBiomes.includes(site.biome) :
+      site.classification === 'town' && site.biome === 'desert' && townReady,
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
-    verifyServices: (world, site, plots) => inspectProductionVillageServices(world, site, plots, residences.templates),
+    verifyServices: (world, site, plots) => site.classification === 'town' ?
+      inspectDesertTownServices(world, site, plots, residences.templates, desertTown.minimumResidents) :
+      inspectProductionVillageServices(world, site, plots, residences.templates),
   });
 }

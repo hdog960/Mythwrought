@@ -9,6 +9,11 @@ const redwashVersion = 'dcd051ff6f13170ca43d229caecd41381a3ee0523fc66f7c98000eed
 const redwashExtents = Object.freeze({ x: 31, z: 28 });
 const redwashCounterCell = Object.freeze([10, 2, 7]);
 
+export function redwashCounterAt(pose) {
+  if (pose?.canonicalId !== redwashId || pose.sourceVersion !== redwashVersion || pose.turns !== 1) return null;
+  return tradePlacementTransform({ extents: redwashExtents }, pose)(redwashCounterCell);
+}
+
 // The closed fixture can reopen after the large placement witness is finalized.
 // Its exact strict service receipt identifies this reviewed Builder source.
 export const privateRedwashPlacement = Object.freeze({
@@ -74,8 +79,8 @@ export function readRedwashPlacement(receipt, { worldId, profileId }) {
     const pose = primary ? readVillageCohortPlacements(evidence, receipt.outcome)?.find(plot => plot.canonicalId === redwashId) :
       readVillageServicePlacement(evidence, receipt.outcome);
     // The existing merchant shift was qualified in this orientation.
-    if (!pose || pose.sourceVersion !== redwashVersion || pose.turns !== 1) return null;
-    const point = tradePlacementTransform({ extents: redwashExtents }, pose)(redwashCounterCell);
+    const point = redwashCounterAt(pose);
+    if (!point) return null;
     return Object.freeze({ scope: Object.freeze({ site, seed, generator }), service: redwashId, sourceVersion: pose.sourceVersion,
       digest, point: Object.freeze(point) });
   } catch { return null; }

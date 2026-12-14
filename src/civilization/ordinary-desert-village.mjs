@@ -2,19 +2,22 @@ import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { openPlacedIcetrailShelter, openRegionalAnimalShelter } from './icetrail-animal-shelter.mjs';
+import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
+import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
+import { settlementClassForSite } from './settlement-identity.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
 
-/** Attach one actual generated village to the existing actor and trade owners. */
-export async function openOrdinaryVillage(ports, scope) {
+/** Attach an actual generated settlement to the existing actor and trade owners. */
+export async function openOrdinarySettlement(ports, scope) {
   const world = ports.getWorld();
   const isCurrent = () => ports.isCurrent() && ports.getWorld() === world;
   if (world?.seed !== scope.seed || world.base?.generationProfile?.generator !== scope.generator || !isCurrent()) return null;
@@ -26,6 +29,9 @@ export async function openOrdinaryVillage(ports, scope) {
   if (!plots) return null;
   const biome = plots[0].canonicalId.split(':')[2];
   if (plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
+  const classification = settlementClassForSite(scope.site);
+  const desertTown = classification === 'town' && biome === 'desert';
+  if (classification !== 'village' && !desertTown) return null;
   const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
@@ -66,10 +72,12 @@ export async function openOrdinaryVillage(ports, scope) {
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest });
   }
-  const [residents, services, workplaces] = await Promise.all([
+  const [residents, services, workplaces, produce, yard] = await Promise.all([
     housing,
     openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts),
     openDesertVillageWorkplaces(activePorts, receipts),
+    desertTown ? openCinnabarProduceMarket(activePorts, receipts) : null,
+    desertTown ? openDesertLumberyard(activePorts, receipts) : null,
   ]);
   if (!isCurrent()) return null;
   const redwash = services?.readStaffedCounter ? await openRedwashStockCommerce({
@@ -83,12 +91,13 @@ export async function openOrdinaryVillage(ports, scope) {
   const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
   const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
   if (!isCurrent()) return null;
-  const trade = routeStockSettlementVenues([redwash, grain].filter(Boolean));
+  const trade = routeStockSettlementVenues([redwash, grain, produce?.commerce, yard?.commerce].filter(Boolean));
   const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
   function observe() {
-    return barn?.observe() ?? services?.observe() ?? null;
+    return barn?.observe() ?? yard?.observe() ?? services?.observe() ?? null;
   }
-  return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen)],
+  const producers = [produce?.citizen, yard?.citizen].filter(Boolean);
+  return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
     readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null,

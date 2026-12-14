@@ -168,7 +168,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
-  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false }, checkLayout = false, loadPlotSource = false) {
+  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -201,25 +201,29 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const reservedPlot = (x, z) => reservedRoad(x, z) || roadExits.some(exit => exit?.has(x + ',' + z));
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
+  const rankedTown = rankTownFoundations && site.classification === 'town' && !plotOptions;
   const villageSamples = new Map();
   const exactVillage = rankedVillage && rankExactVillageFoundations;
-  let villageTerrain, residentialClearings;
-  function* villageOptions(entry, fallback) {
-    if (!exactVillage) return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
-    villageTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent);
-    if (!villageTerrain) return { centers: [], radius: 2, stride: 1 };
+  const rankedFoundations = rankedVillage || rankedTown;
+  let foundationTerrain, residentialClearings;
+  function* foundationOptions(entry, fallback) {
+    if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
+    if (!exactVillage && !rankedTown) return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
+    foundationTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent);
+    if (!foundationTerrain) return { centers: [], radius: 2, stride: 1 };
     if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {
-      residentialClearings = scarceVillageResidentialFootprints(site, villageTerrain,
+      residentialClearings = scarceVillageResidentialFootprints(site, foundationTerrain,
         catalog.query({ biome: site.biome, settlement: site.classification }), residentCapacity);
     }
     const conflicts = entry.category === 'house' ? undefined : residentialClearings;
-    const ranked = rankExactVillageFoundationCenters(site, entry.placement, villageTerrain, reservedPlot, conflicts);
+    const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts);
     const hearth = entry.canonicalId.startsWith('r1:');
-    return { centers: ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8), radius: 4, stride: 1,
+    const centers = ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8);
+    return { centers, radius: 4, stride: 1,
       supportApproach: hearth, tradeApproach: !hearth, detourApproach: true };
   }
-  const primary = rankedVillage ? entry => villageOptions(entry, false) : plotOptions;
-  const secondary = rankedVillage ? entry => villageOptions(entry, true) : fallbackPlotOptions;
+  const primary = rankedFoundations ? entry => foundationOptions(entry, false) : plotOptions;
+  const secondary = rankedFoundations ? entry => foundationOptions(entry, true) : fallbackPlotOptions;
   const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
@@ -275,7 +279,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       // Exhaust the wider search for a priority plot before lower-priority
       // infill can reserve the remaining terrain.
       if (retryPriority && plotPriority(entry) <= 0) break;
-      const options = rankedVillage ? yield* searchOptions(entry) : searchOptions ? searchOptions(entry, site, surveyGround) : site.classification === 'city'
+      const options = rankedFoundations ? yield* searchOptions(entry) : searchOptions ? searchOptions(entry, site, surveyGround) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
       if (!isCurrent()) return null;

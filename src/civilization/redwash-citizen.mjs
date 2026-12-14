@@ -1,4 +1,12 @@
-import { privateRedwashPlacement, readRedwashPlacement } from './redwash-counter.mjs';
+import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
+import { findRoute } from '../mobs/navigation.mjs';
+import { createWorldQuery } from '../mobs/world-query.mjs';
+import { waterImmersion } from '../physics.mjs';
+import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
+import { BLOCK } from '../voxel.mjs';
+import { runtimeSectionForY } from '../world-height.mjs';
+import { matchesServiceFloor } from './grounded-service-visit.mjs';
+import { privateRedwashPlacement, readRedwashPlacement, redwashCounterAt } from './redwash-counter.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const packingBay = Object.freeze([-2620.5, 13, -1891.5]);
@@ -21,15 +29,37 @@ const paths = [
   ],
 ].map(path => Object.freeze(path.map(point => Object.freeze(point))));
 
+function redwashCourse(point) {
+  // The reviewed placements share rotation and native room geometry.
+  const offset = point.map((value, axis) => value - privateRedwashPlacement.point[axis]);
+  const translate = point => Object.freeze(point.map((value, axis) => value + offset[axis]));
+  return { home: translate(packingBay), shifts: paths.map(path => path.map(translate)) };
+}
+
+export function inspectRedwashWorkday(world, plots) {
+  const point = plots.map(redwashCounterAt).find(Boolean);
+  if (!point || !matchesServiceFloor(world, point, BLOCK.WOOD)) return false;
+  const { home, shifts } = redwashCourse(point);
+  const species = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader').species;
+  const worker = { ...species, movement: { ...species.movement, stepHeight: 0 } };
+  const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
+    observe: ([x, feet, z]) => ({ hazard: waterImmersion(world, { x, feet, z }) > 0 }) });
+  const [x, y, z] = point;
+  if (!query.grounded([x + .5, y, z + .5], worker.body)) return false;
+  return shifts.every((path, index) => {
+    const course = [index === 0 ? home : shifts[0].at(-1), ...path];
+    return path.every((target, step) => {
+      const leg = findRoute(query, worker, course[step], target, { quota: 8, radius: 5 });
+      return leg.status === 'complete' && leg.nodes.length === 1;
+    });
+  });
+}
+
 export function readRedwashWorkday(placementReceipt, scope) {
   const placement = readRedwashPlacement(placementReceipt, scope);
   if (!placement) return null;
   const { evidence: reference, source } = placementReceipt.request;
-  // The reviewed placements share rotation and native room geometry.
-  const offset = placement.point.map((value, axis) => value - privateRedwashPlacement.point[axis]);
-  const translate = point => Object.freeze(point.map((value, axis) => value + offset[axis]));
-  const home = translate(packingBay);
-  const shifts = paths.map(path => path.map(translate));
+  const { home, shifts } = redwashCourse(placement.point);
   const surveyed = source === 'civ:placement';
   const location = surveyed ? placement.scope.site.slice('civ:surface-v1:'.length) : String(placement.scope.seed);
   const id = 'citizen:redwash:' + location + ':merchant';
