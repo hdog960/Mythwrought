@@ -18,6 +18,12 @@ const replayedDraw = creation.stage === 'stock Survival world created offline af
 assert.ok(naturalDraw || replayedDraw);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
 assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
+if (route.stockWalk) {
+  const { stops, sha256, forward, reverse } = route.stockWalk;
+  assert.ok(forward.ok && reverse.ok && stops.length > 1);
+  assert.equal(createHash('sha256').update(JSON.stringify(stops)).digest('hex'), sha256);
+  assert.deepEqual([stops[0], stops.at(-1)], [route.route[0], route.route.at(-1)]);
+}
 const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft' &&
   (!route.approach.site || row.site.id === route.approach.site));
 assert.ok(draft);
@@ -82,7 +88,9 @@ try {
   await wait(() => document.querySelector('#scene').dataset.renderPreset === 'battery');
   report.stage = 'stock Survival walk to generated region';
   await save();
-  const points = overlandStops(route.route, []);
+  const standardStops = overlandStops(route.route, []);
+  const points = route.stockWalk && route.stockWalk.stops.length - 1 < standardStops.length ?
+    route.stockWalk.stops.slice(1).map(([x, feet, z]) => [x + .5, feet, z + .5]) : standardStops;
   if (verifiedTownWalk) {
     const raw = await readFile(verifiedTownWalk);
     const prior = JSON.parse(raw);

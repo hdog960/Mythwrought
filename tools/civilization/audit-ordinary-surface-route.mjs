@@ -155,9 +155,10 @@ function pop(heap) {
   heap[index] = last;
   return first;
 }
-function search(from) {
+function search(from, retained = []) {
   const first = { point: from, cost: 0, score: priority(from), prior: null };
   const heap = [first], best = new Map([[pointKey(from), first]]);
+  const earlier = new Set(retained.slice(0, -1).map(pointKey));
   const west = Math.min(from[0], goal[0]) - 280, east = Math.max(from[0], goal[0]) + 280;
   const north = Math.min(from[2], goal[2]) - 280, south = Math.max(from[2], goal[2]) + 280;
   while (heap.length && best.size < 400000) {
@@ -175,7 +176,7 @@ function search(from) {
       for (const dy of [0, 1, -1]) {
         const point = [nextX, feet + dy, nextZ], nextKey = pointKey(point);
         const cost = row.cost + Math.hypot(dx, dz) + .11 * Math.abs(dy);
-        if ((best.get(nextKey)?.cost ?? Infinity) <= cost || excluded.has(edge(point, row.point)) || !dry(point)) continue;
+        if ((best.get(nextKey)?.cost ?? Infinity) <= cost || earlier.has(nextKey) || excluded.has(edge(point, row.point)) || !dry(point)) continue;
         const next = { point, cost, score: cost + 1.65 * priority(point), prior: row };
         best.set(nextKey, next);
         push(heap, next);
@@ -193,6 +194,25 @@ function replay(route) {
   const [x, feet, z] = route[0];
   selectScene(x + .5, feet, z + .5);
   return traverseRetainedDescent(world, route.map(([x, feet, z]) => ({ x, feet, z })), controller);
+}
+
+function compactStockWalk(route) {
+  const stops = [route[0]];
+  let tested = 0;
+  for (let from = 0; from < route.length - 1;) {
+    const start = route[from];
+    let to = Math.min(route.length - 1, from + 10);
+    for (; to > from + 1; to--) {
+      const goal = route[to];
+      if (Math.hypot(goal[0] - start[0], goal[2] - start[2]) > 7.5) continue;
+      tested++;
+      if (replay([start, goal]).ok && replay([goal, start]).ok) break;
+    }
+    stops.push(route[to]);
+    from = to;
+  }
+  const forward = replay(stops), reverse = replay(stops.toReversed());
+  return forward.ok && reverse.ok ? { stops, sha256: digest(stops), forward, reverse, tested } : undefined;
 }
 
 assert.ok(dry(start) && dry(goal));
@@ -215,6 +235,7 @@ const journalBasis = journalPath && {
   nativeState: digest([initial, initialPack2]),
 };
 const rejected = [];
+let prefix;
 if (journalPath) {
   const persisted = await readFile(journalPath, 'utf8').catch(error => {
     if (error.code !== 'ENOENT') throw error;
@@ -228,9 +249,15 @@ if (journalPath) {
       excluded.add(rejection.banned);
       rejected.push(rejection);
     }
+    if (saved.prefix) {
+      assert.equal(digest(saved.prefix.route), saved.prefix.sha256);
+      assert.deepEqual(saved.prefix.route[0], start);
+      assert.ok(saved.prefix.route.length > 16 && dry(saved.prefix.route.at(-1)));
+      prefix = saved.prefix.route;
+    }
   }
 }
-let route, prefix, forward, reverse, reused = false;
+let route, forward, reverse, reused = false;
 if (earlier) {
   assert.deepEqual([earlier.seed, earlier.generator, earlier.approach.site, earlier.spawn], [seed, generator, siteId, spawn]);
   assert.ok(earlier.forward.ok && earlier.reverse.ok && earlier.terrainAndPack2Exact);
@@ -247,11 +274,11 @@ if (earlier) {
     }
   } else {
     const firstNearby = earlier.route.findIndex(point => priority(point) < 96);
-    if (firstNearby > 0 && dry(earlier.route[firstNearby])) prefix = earlier.route.slice(0, firstNearby + 1);
+    if (!prefix && firstNearby > 0 && dry(earlier.route[firstNearby])) prefix = earlier.route.slice(0, firstNearby + 1);
   }
 }
 for (let attempt = rejected.length; !route && attempt < 24; attempt++) {
-  const suffix = search(prefix?.at(-1) ?? start);
+  const suffix = search(prefix?.at(-1) ?? start, prefix);
   if (!suffix && prefix) {
     prefix = undefined;
     continue;
@@ -259,8 +286,8 @@ for (let attempt = rejected.length; !route && attempt < 24; attempt++) {
   const candidate = suffix && (prefix ? [...prefix, ...suffix.slice(1)] : suffix);
   assert.ok(candidate, JSON.stringify({ start, goal, checked: checked.size, rejected }));
   forward = replay(candidate);
-  reverse = replay(candidate.toReversed());
-  if (forward.ok && reverse.ok) {
+  reverse = forward.ok ? replay(candidate.toReversed()) : null;
+  if (reverse?.ok) {
     route = candidate;
     break;
   }
@@ -271,21 +298,24 @@ for (let attempt = rejected.length; !route && attempt < 24; attempt++) {
   assert.ok(!excluded.has(banned));
   excluded.add(banned);
   const forwardIndex = forward.ok ? oriented.length - 1 - failed.reached : failed.reached - 1;
-  if (prefix && forwardIndex < prefix.length - 1) prefix = undefined;
+  prefix = forwardIndex > 16 && dry(candidate[forwardIndex]) ? candidate.slice(0, forwardIndex + 1) : undefined;
   rejected.push({ banned, forward, backward: reverse });
   if (journalPath) {
     const temporary = journalPath + '.' + process.pid + '.writing';
-    await writeFile(temporary, JSON.stringify({ basis: journalBasis, rejected }) + '\n', { flag: 'wx' });
+    await writeFile(temporary, JSON.stringify({ basis: journalBasis, rejected,
+      ...(prefix && { prefix: { route: prefix, sha256: digest(prefix) } }) }) + '\n', { flag: 'wx' });
     await rename(temporary, journalPath);
   }
 }
 assert.ok(route, JSON.stringify({ start, goal, checked: checked.size, rejected }));
+const stockWalk = process.env.CIV_ORDINARY_COMPACT_WALK_CHECKPOINTS === '1' ? compactStockWalk(route) : undefined;
 assert.equal(JSON.stringify(live.save()), initial);
 assert.equal(JSON.stringify(world.pack2Snapshot()), initialPack2);
 const used = process.cpuUsage(cpu);
 const report = { seed, generator, qualification, approach, spawn, route, routeSha256: digest(route), checked: checked.size,
   surveyedCenter: site.center, ...(surveyOnly && { terrainOnly: true }),
   activationCenter: primary.center,
+  ...(stockWalk && { stockWalk }),
   rejected, forward, reverse, terrainAndPack2Exact: true, reused, reusedPrefixPositions: prefix?.length ?? 0,
   milliseconds: Math.round(performance.now() - began),
   cpuMilliseconds: Math.round((used.user + used.system) / 1000) };
