@@ -148,12 +148,14 @@ export async function openButtonMushroomForaging({ indexedDB, world, readHit, re
     if (!snapshot.ok) return false;
     const saved = JSON.parse(snapshot.raw);
     const previousHits = new Set();
-    let replayedState = initialState;
+    let replayedState = initialState, settledMetabolism = null;
     for (const row of saved.receipts) {
       const q = row.request;
       if (q.source === fieldMetabolismSource || q.source === ration.id) {
         const plan = q.source === ration.id ? endurance.consume(q, replayedState) : endurance.metabolism(q, replayedState);
         if (!plan || row.claim !== plan.claim || row.outcome !== plan.outcome) return false;
+        if (metabolismIntent && q.attemptId === metabolismIntent.attemptId && same(q, metabolismIntent))
+          settledMetabolism = JSON.parse(q.evidence);
         replayedState = plan.state;
         continue;
       }
@@ -176,6 +178,11 @@ export async function openButtonMushroomForaging({ indexedDB, world, readHit, re
     revision = saved.revision;
     savedState = JSON.parse(saved.state);
     inventory = savedState.inventory;
+    if (settledMetabolism) {
+      idleMs -= settledMetabolism.idleMs;
+      walkMs -= settledMetabolism.walkMs;
+      metabolismIntent = null;
+    }
     endurancePreview = null;
     return true;
   }
@@ -200,19 +207,24 @@ export async function openButtonMushroomForaging({ indexedDB, world, readHit, re
     return await refresh() && result.ok;
   }
   async function saveMetabolism() {
-    if (!idleMs && !walkMs) return true;
-    const survival = endurance.read(savedState);
-    const request = { actorId, source: fieldMetabolismSource, attemptId: endurance.metabolismAttempt(survival.revision),
-      expectedRevision: revision, sourceRevision: String(survival.revision),
-      evidence: endurance.metabolismEvidence(idleMs, walkMs) };
-    metabolismIntent = request;
-    try {
-      if (!await commitAndRecover(request)) return false;
-      idleMs = 0;
-      walkMs = 0;
-      endurancePreview = null;
-      return true;
-    } finally { metabolismIntent = null; }
+    while (idleMs || walkMs) {
+      if (!metabolismIntent) {
+        const survival = endurance.read(savedState);
+        metabolismIntent = { actorId, source: fieldMetabolismSource, attemptId: endurance.metabolismAttempt(survival.revision),
+          expectedRevision: revision, sourceRevision: String(survival.revision),
+          evidence: endurance.metabolismEvidence(idleMs, walkMs) };
+      }
+      try { await owner.commit(metabolismIntent); }
+      catch { /* The exact attempt may already be durable. */ }
+      // Only a verified snapshot may retire an interval from the active tally.
+      // A failed read keeps the original request even if more time accrues.
+      if (!await refresh().catch(() => false)) return false;
+      if (metabolismIntent) {
+        metabolismIntent = null;
+        return false;
+      }
+    }
+    return true;
   }
 
   return {
