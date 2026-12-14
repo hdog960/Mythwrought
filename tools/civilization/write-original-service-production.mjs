@@ -24,17 +24,20 @@ export async function openOriginalServiceProduction(directory, { builderHead, bu
 }
 
 /** Authenticate the assembled catalog through the live reader and write a reproducible service packet. */
-export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads }) {
+export async function writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads, candidateReceiving }) {
   const before = packet.admissions.length;
+  if (candidateReceiving) assert.ok(entries.every(entry => entry.originalVisual), 'A receiving candidate requires its own visual receipt');
   const decisions = entries.map(({ placement, ...entry }) => ({ ...entry, placementContractSha256: sha(JSON.stringify(placement)) }));
   const decision = JSON.stringify({ schema: 'mythwrought.original-service-production.v1', builderHead, builderTree,
-    priorProductionVersions: before, newlyAdmitted: decisions.length, entries: decisions }, null, 2) + '\n';
+    priorProductionVersions: before, ...(candidateReceiving ? { status: 'pending-canonical-review', candidateVersions: decisions.length } :
+      { newlyAdmitted: decisions.length }), entries: decisions }, null, 2) + '\n';
   const index = JSON.stringify(catalog);
   packet.indexSha256 = sha(index);
   for (const entry of entries) {
     packet.admissions.push({ canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion,
       settlements: entry.classes, placement: entry.placement, receipts: {
-        structural: entry.native, functional: entry.functional, visual: entry.originalVisual ?? entry.functional, placement: entry.native,
+        structural: entry.native, functional: entry.functional, visual: entry.originalVisual ?? entry.functional,
+        placement: entry.placementReceipt ?? entry.native,
         approval: 'sha256:' + sha(decision) + '#' + entry.canonicalId,
       } });
   }
@@ -72,6 +75,10 @@ export async function writeOriginalServiceProduction({ output, builderHead, buil
   await Promise.all([writeFile(resolve(output, 'catalog.json.gz'), gzipSync(index)),
     writeFile(resolve(output, 'production-approvals.json.gz'), gzipSync(approvals)),
     writeFile(resolve(output, 'catalog-pins.mjs'), 'export const pins = ' + JSON.stringify(pins, null, 2) + ';\n'),
-    writeFile(resolve(output, 'decision.json'), decision)]);
-  return { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions, geometryReads, decisionSha256: sha(decision) };
+    writeFile(resolve(output, 'decision.json'), decision),
+    ...(candidateReceiving ? [writeFile(resolve(output, 'service-receiving.mjs'),
+      'export const fixtureOverlays = ' + JSON.stringify(candidateReceiving, null, 2) + ';\n')] : [])]);
+  const counts = candidateReceiving ? { candidateVersions: entries.length } :
+    { newlyAdmitted: entries.length, qualifiedVersions: reopened.qualifiedVersions };
+  return { ...counts, geometryReads, decisionSha256: sha(decision) };
 }
