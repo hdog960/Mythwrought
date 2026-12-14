@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1055776,
-  "expectedIndexSha256": "17a1ad778a0e43342c92691ee1f33c5a6c6c88ca369f6e31d66fba7f53002d29",
-  "expectedApprovalBytes": 1100062,
-  "expectedApprovalSha256": "817a777af1eb7e042159efca4450a32775b1ff4b67856cbe919c08f37db8edd0",
+  "expectedIndexBytes": 1061587,
+  "expectedIndexSha256": "5c9f12fa46a9ae3afa63397e5d4d44b0e98446896e542bfacfe140ab9d2d79c6",
+  "expectedApprovalBytes": 1122296,
+  "expectedApprovalSha256": "f4d51296e5e9e3e0fdacfb0d6f2c72fd9dabb90d5a3900231afe35818fc71fc2",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -140,6 +140,12 @@ export const pins = {
     "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98": "ordinary-desert-production/services",
     "3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513": "ordinary-desert-production/services",
     "97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8": "ordinary-desert-production/housing",
-    "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f": "ordinary-desert-production/housing"
+    "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f": "ordinary-desert-production/housing",
+    "1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08": "ordinary-desert-production/housing",
+    "cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844": "ordinary-desert-production/housing",
+    "1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da": "ordinary-desert-production/housing",
+    "92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755": "ordinary-desert-production/housing",
+    "3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993": "ordinary-desert-production/housing",
+    "10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91": "ordinary-desert-production/housing"
   }
 };

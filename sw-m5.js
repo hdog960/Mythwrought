@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-generated-dungeon-obstruction-rc1';
-const ASSET_RELEASE='20261214-generated-dungeon-obstruction-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-original-forest-housing-family-rc1';
+const ASSET_RELEASE='20261214-original-forest-housing-family-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -903,6 +903,12 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/housing/44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/1475d21cc2e43ef1c169991b07e88efe11c76b28382629aac46174ac88aa92da.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/1c575dbba7cdeb2b28677d75ff7afbe9e3fc7b0381d0b6c27612fc94f29e1e08.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/92762ef3efba20ccd5e3431818c03901fe7e425eb375cd8a717e281c71c7d755.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818.json.gz",
   "./assets/civilization/ordinary-desert-production/services/8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d.json.gz",
