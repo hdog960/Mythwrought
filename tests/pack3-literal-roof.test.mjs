@@ -41,6 +41,23 @@ function verifySourceVertices(source, mesh) {
   }
 }
 
+function expandedRoof(entries, inputCount, masks) {
+  const source = new Float32Array(inputCount * 9);
+  let offset = 0;
+  for (const entry of entries) {
+    const { asset, yaw, at, authoredRoof } = entry;
+    const mesh = meshPack3PhysicalAsset(asset, yaw, authoredRoof);
+    const visible = masks?.has(entry) ? removeHiddenRoofUnderlayFaces(mesh.vertices, masks.get(entry)) : mesh.vertices;
+    source.set(visible, offset);
+    for (let index = 0; index < visible.length; index += 9) {
+      for (let axis = 0; axis < 3; axis++) source[offset + index + axis] += at[axis];
+    }
+    offset += visible.length;
+  }
+  assert.equal(offset, source.length);
+  return source;
+}
+
 test('256 original roof orientations and contact masks keep exact ordered triangles and literal UVs', () => {
   const lower = createHash('sha256');
   for (const asset of ['pack3:023', 'pack3:024', 'pack3:025', 'pack3:026']) {
@@ -95,18 +112,7 @@ test('upper exact roof triggers original-order literal packing and restores the 
   const literal = stage.compactChunkMesh(0, 0, section);
   assert.deepEqual(budget(literal.vertices, literal.indices), { vertices: 9054, indices: 23052, bytes: 372048 });
   const entries = stage.entries(), masks = touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay);
-  const source = new Float32Array(literal.indices.length * 9);
-  let offset = 0;
-  for (const entry of entries) {
-    const { asset, yaw, at, authoredRoof } = entry;
-    const mesh = meshPack3PhysicalAsset(asset, yaw, authoredRoof);
-    const native = removeHiddenRoofUnderlayFaces(mesh.vertices, masks.get(entry) ?? 0);
-    source.set(native, offset);
-    for (let index = 0; index < native.length; index += 9) {
-      for (let axis = 0; axis < 3; axis++) source[offset + index + axis] += at[axis];
-    }
-    offset += native.length;
-  }
+  const source = expandedRoof(entries, 23052, masks);
   assert.equal(createHash('sha256').update(asBytes(source)).digest('hex'), originalSourceDigest);
   verifySourceVertices(source, literal);
   const saved = stage.serialize(), reopened = createPack3RuntimeStage(world, { allowIndexed: true });
@@ -146,7 +152,9 @@ test('72 exact Slate cells use the literal renderer in the bounded material regr
   assert.equal(stage.placeMany(cells), cells.length);
   const literal = stage.compactChunkMesh(0, 0, 3);
   assert.deepEqual(budget(literal.vertices, literal.indices), { vertices: 7704, indices: 19872, bytes: 317088 });
-  for (let first = 0; first < literal.indices.length; first += 3) {
-    assert.ok(isLiteral(literal.vertices[literal.indices[first + 2] * 9 + 8]));
-  }
+  const entries = stage.entries();
+  // The original Slate neighbors qualify for contact tests, but this section
+  // already fits with its whole visible stream and keeps those faces.
+  assert.ok(touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay).size > 0);
+  verifySourceVertices(expandedRoof(entries, 19872), literal);
 });

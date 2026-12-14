@@ -9,7 +9,8 @@ export function capturePack3TerrainSources() {
   };
 }
 
-export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit, probeBaseline }) {
+export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit,
+  expectedVisibleVertices, contactUnderlay, probeBaseline }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -50,7 +51,8 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   const compact = lifted.compactChunkMesh(...owner);
   if (!compact || compact.indices.length > indexLimit || compact.vertices.length / 9 > vertexLimit ||
       compact.vertices.byteLength + compact.indices.byteLength > vertexLimit * 36) throw Error('No compact roof within the original GPU budgets');
-  const entries = lifted.entries(), masks = touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay);
+  if (compact.indices.length !== expectedVisibleVertices) throw Error('The compact roof differs from its pinned physical input count');
+  const entries = lifted.entries(), masks = contactUnderlay ? touchingRoofUnderlays(entries, pack3HasFullRoofUnderlay) : new Map();
   const original = new Float32Array(compact.indices.length * 9);
   let written = 0;
   for (const entry of entries) {
@@ -62,7 +64,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     }
     written += source.length;
   }
-  if (written !== original.length || !masks.size) throw Error('The original visible triangle stream differs');
+  if (written !== original.length || contactUnderlay && !masks.size) throw Error('The original visible triangle stream differs');
 
   let maxUvError = 0;
   let literalTriangles = 0;
@@ -297,6 +299,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
     }
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
     return { scope: 'installed upper roof shader replay', rise, owner, observedCells: observedCells.length,
+      contactUnderlay, visibleInputs: compact.indices.length,
       overlaySha256, installedAssets,
       shaders: { vertex: await digest(encoder.encode(vertex)), fragment: await digest(encoder.encode(fragment)) },
       renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER),

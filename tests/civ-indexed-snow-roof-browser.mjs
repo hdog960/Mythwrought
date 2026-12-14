@@ -156,7 +156,8 @@ async function runSelection(selection) {
       report.manifest = parityManifest;
       report.artParity = await page.evaluate(compareCompactPack3Roof, { raw: after.raw, seed, count: selection.count,
         observedCells: after.cells, assets: parityManifest.assets, indexLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
-        vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, probeBaseline });
+        vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, expectedVisibleVertices: visibleVertices,
+        contactUnderlay: Boolean(selection.contacts), probeBaseline });
       assert.equal(report.artParity.overlaySha256, sha256(after.raw));
       assert.equal(report.artParity.glError, 0);
       if (expectLiteral) {
