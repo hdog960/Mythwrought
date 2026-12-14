@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,rename,writeFile} from 'node:fs/promises';
+import {gunzipSync} from 'node:zlib';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
@@ -15,7 +16,12 @@ const [ordinary]=JSON.parse(await readFile(plan,'utf8'));
 const {ingress,caves}=ordinary;
 assert.equal(caves.length,3);
 const landingCoursePath=process.env.ALPHA_WA_DUNGEON_ROUTE;
-const landingCourse=landingCoursePath?JSON.parse(await readFile(landingCoursePath,'utf8')):null;
+async function readCourse(path){
+  if(!path)return null;
+  const bytes=await readFile(path);
+  return JSON.parse(path.endsWith('.gz')?gunzipSync(bytes):bytes);
+}
+const landingCourse=await readCourse(landingCoursePath);
 const approachPath=process.env.ALPHA_WA_SURFACE_APPROACH;
 const deeperPath=process.env.ALPHA_WA_DUNGEON_FIRST_HATCH;
 const puzzlePath=process.env.ALPHA_WA_DUNGEON_PUZZLE;
@@ -30,14 +36,17 @@ const rotatedSurface=process.argv.includes('--rotated-surface-to-hub');
 const mineOriginalScenery=process.argv.includes('--mine-original-scenery');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
-const spawnCourse=spawnPath?JSON.parse(await readFile(spawnPath,'utf8')):null;
+const spawnCourse=await readCourse(spawnPath);
 if(spawnCourse){
   assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
   assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
 }
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
-if(rotatedSurface)assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
+if(rotatedSurface){
+  assert.ok(fullDescent?.saveUnchanged&&fullDescent.mountedScenery?.forward.ok&&fullDescent.mountedScenery?.reverse.ok);
+  assert.equal(sha(JSON.stringify(fullDescent.route)),fullDescent.routeSha256,'Original mounted descent route digest changed');
+}
 if(mineOriginalScenery)assert.ok(rotatedSurface&&fullDescent.scenerySidecar?.length===2&&
   fullDescent.removals?.length&&fullDescent.removals.every(row=>row.direction==='forward'&&row.hit?.instanceKey));
 const {seed,generator}=rotatedPuzzle??(landingOnly||rotatedSurface?landingCourse:ordinary);
