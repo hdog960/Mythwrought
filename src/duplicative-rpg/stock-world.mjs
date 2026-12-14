@@ -165,8 +165,18 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     async save() {
       if (this.paused) throw new Error('Lifetime save is busy or requires recovery');
       busy = true;
-      try { return await persist(); }
-      finally { busy = false; }
+      try {
+        if (driver.backlog) {
+          // Settings pauses movement. Finish only the already reached timestamp
+          // so the checkpoint never contains half of a historical replay tick.
+          const at = session.clock;
+          while (!session.advanceTo(at, { eventBudget: 1024 }).reached) {
+            await new Promise(resolve => setTimeout(resolve, 0));
+            if (closed) throw new Error('Lifetime world was closed while saving');
+          }
+        }
+        return await persist();
+      } finally { busy = false; }
     },
     async editVoxel({ eye, direction, mode, selected, player, rotation }) {
       if (this.inputBlocked) throw new Error('Lifetime edits are busy or require recovery');
