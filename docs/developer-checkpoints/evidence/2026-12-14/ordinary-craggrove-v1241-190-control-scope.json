@@ -1,0 +1,108 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:167826651:9:8",
+    "seed": 167826651,
+    "generator": "mythwrought-world-ascension-v120",
+    "biome": "mountain",
+    "classification": "village"
+  },
+  "testedBase": "d641dec311daec614288184c1e783fb33b262318",
+  "catalog": {
+    "qualifiedVersions": 190,
+    "approvalsSha256": "2a276c61293481471b6b5aa9b9b2d96ee7a4964a31f1081b6cf2f0e2509c2efe",
+    "catalogSha256": "9cc6c90ef0dec91660a2dc4a4d56f48585f27608e2fef70fdc1ee9a622c7ea80"
+  },
+  "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> mountain 1 0 --production --count=8 --seed=167826651 --region=9,8 --generator=mythwrought-world-ascension-v120",
+  "raw": {
+    "path": "ordinary-craggrove-v1241-190-control-native.json.gz",
+    "sha256": "82c35347489458d4ebf89a44fb97a1ba54a6fba54d613f0651d008fd3476f8c1",
+    "uncompressedSha256": "fdaf0ce56fc28ffaa38f297286807a983626b03823a1c1e957b09a0b77cc3a77"
+  },
+  "measured": {
+    "endToEndMilliseconds": 148086,
+    "nativeMilliseconds": 136426,
+    "geometryReads": 16,
+    "completedPlots": 3,
+    "requiredPlots": 8,
+    "plannedResidents": 2,
+    "minimumResidents": 8
+  },
+  "missingFunctions": [
+    "local-service"
+  ],
+  "testedLocalService": [
+    {
+      "canonicalId": "r1:inn:mountain:medium:003",
+      "searches": 16,
+      "centers": 128,
+      "attempts": 10259,
+      "refusals": {
+        "foundation-depth": 3047,
+        "plot-surface": 4752,
+        "plot-reserved": 2460
+      }
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:004",
+      "searches": 16,
+      "centers": 128,
+      "attempts": 10286,
+      "refusals": {
+        "plot-reserved": 1981,
+        "foundation-depth": 3409,
+        "plot-surface": 4896
+      }
+    },
+    {
+      "canonicalId": "r1:inn:mountain:medium:002",
+      "searches": 16,
+      "centers": 128,
+      "attempts": 10336,
+      "refusals": {
+        "foundation-depth": 3261,
+        "plot-surface": 4301,
+        "plot-reserved": 2774
+      }
+    }
+  ],
+  "passedPlanningRoles": [
+    {
+      "canonicalId": "r1:house:mountain:small:013",
+      "sourceVersion": "198bfea2f9ed967a6ca5aae2333def7f1038257688db859838e7bf99222961da",
+      "origin": [
+        7356,
+        18,
+        6439
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:farm-barn:mountain:small:001",
+      "sourceVersion": "e4d7aab2923569f90578af8d22525f094daba364e3f8ce0d54da85c0452b494f",
+      "origin": [
+        7357,
+        18,
+        6477
+      ],
+      "turns": 0
+    },
+    {
+      "canonicalId": "r1:stable:mountain:small:001",
+      "sourceVersion": "272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b",
+      "origin": [
+        7356,
+        18,
+        6583
+      ],
+      "turns": 0
+    }
+  ],
+  "nearbyExactScope": {
+    "file": "original-switchback-quarry-craggrove-independent-native-terrain.json.gz",
+    "purpose": "One original agriculture plot and its local road. It has a separate placement scope."
+  },
+  "decision": "Target an original Mountain local service with compatible terrain and enough housing before repeating the whole Village planner. The exact original agriculture plot already fitted this survey.",
+  "nativeDraftPassed": false,
+  "strictOrdinaryVillageQualified": false,
+  "productionQualified": false
+}

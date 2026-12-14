@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { desertVillageHomes } from '../../assets/civilization/seed27206-v55-desert-village/residents.mjs';
-import { WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../../src/environment-ground.mjs';
+import { WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR, WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR } from '../../src/environment-ground.mjs';
 import { createBoundedBuildingSource } from '../../src/civilization/bounded-building-source.mjs';
 import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-settlement-region.mjs';
 import { expandedDesertVillageHouseIds, inspectOrdinaryDesertVillageHomes,
@@ -38,6 +38,8 @@ const countFlag = flags.find(flag => flag.startsWith('--count='));
 const classFlag = flags.find(flag => flag.startsWith('--class='));
 const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
+const generatorFlag = flags.find(flag => flag.startsWith('--generator='));
+const requestedGenerator = generatorFlag?.slice('--generator='.length) ?? WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
 const clearingFlag = flags.find(flag => flag.startsWith('--forest-clearing='));
 const townSiteFlag = flags.find(flag => flag.startsWith('--town-site='));
 const citySiteFlag = flags.find(flag => flag.startsWith('--city-site='));
@@ -67,6 +69,8 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (countFlag === undefined || usesProductionCatalog && targetCount > 0) &&
   (seedFlag === undefined || usesProductionCatalog && selectedSeed === (selectedSeed | 0)) &&
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
+  (!generatorFlag || seedFlag && regionFlag &&
+    [WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR, WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR].includes(requestedGenerator)) &&
   (!clearingFlag || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   (!townSiteFlag || !clearingFlag && !citySiteFlag && useProduction && biome === 'desert' && classification === 'town' &&
@@ -82,7 +86,8 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!surveyOuterCityHousing || useProduction && classification === 'city') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
-    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) + Number(surveyForestDistricts) +
+    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) +
+    Number(Boolean(generatorFlag)) + Number(surveyForestDistricts) +
     Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill) + Number(retryCityResidentialReservations) + Number(surveyOuterCityHousing));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
@@ -238,7 +243,7 @@ for (const seed of seeds) {
   let opened;
   try {
     opened = await createMountainV8CandidateWorld(String(seed), { confirmed: true,
-      generator: WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR, storage,
+      generator: requestedGenerator, storage,
       factory: { databases: async () => [], open() { throw Error('Native survey has no databases'); } },
       locks: { request: (name, { mode }, run) => run({ name, mode }) },
       allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
@@ -249,6 +254,7 @@ for (const seed of seeds) {
     continue;
   }
   const { world } = opened, generator = world.base.generationProfile.generator;
+  if (generatorFlag) assert.equal(generator, requestedGenerator, 'Explicit native settlement replay requires the exact generator');
   const allowCompactPack1 = useProduction || regionalCandidate;
   mountSettlementConstruction(world, storage, { allowCompactPack1 });
   const initial = [...bytes];
