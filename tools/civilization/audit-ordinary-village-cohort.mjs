@@ -85,7 +85,7 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!bathFlag || regionalCandidate && ['enchanted-forest', 'mountain'].includes(biome)) &&
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
   (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&
-  (!populationBeforeInfill || useProduction && classification === 'city') &&
+  (!populationBeforeInfill || useProduction && (classification === 'city' || surveyForestDistricts)) &&
   (!retryCityResidentialReservations || useProduction && classification === 'city' && !populationBeforeInfill) &&
   (!surveyOuterCityHousing || useProduction && classification === 'city') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
