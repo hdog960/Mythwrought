@@ -4,6 +4,7 @@ import { divinity } from '../../src/age-of-divinity/covenants.mjs';
 import { originalStallMerchantId } from '../../src/civilization/market-stall-identity.mjs';
 import { originalDesertShopWorkplaces } from '../../src/civilization/original-desert-shop-workplaces.mjs';
 import { originalShopWares } from '../../src/civilization/original-shop-wares.mjs';
+import { redwashTerms } from '../../src/civilization/redwash-stock-commerce.mjs';
 import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
 import { desertTempleServices } from '../../src/civilization/settlement-temple.mjs';
 import { overlandStops, walkStockStopBatch } from './aetherwilds-stock-walk.mjs';
@@ -79,7 +80,8 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
     const supply = current.receipts.findLast(row => row.request.source === 'civ:commerce:restock' && JSON.parse(row.outcome).merchantId === merchantId);
     const delivery = JSON.parse(supply.outcome);
     assert.ok(delivery.itemId === itemId && delivery.quantity > 0 && delivery.cycle <= employee.completedCycles);
-    assert.equal(current.state.merchantAccount.wallet, prior.state.merchantAccount.wallet - 120);
+    const priorWallet = prior.state.merchantAccount?.wallet ?? redwashTerms.playerFunds;
+    assert.equal(current.state.merchantAccount.wallet, priorWallet - totalUnits);
     return { worker: employee, action, supply, wallet: current.state.merchantAccount.wallet };
   }
 
