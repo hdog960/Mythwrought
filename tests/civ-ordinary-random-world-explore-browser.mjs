@@ -69,7 +69,7 @@ if (verifiedCityWalk) {
   assert.deepEqual(cityFixture.originalStart, route.route.at(-1));
   cityResume = { prior, priorExplorationSha256: createHash('sha256').update(raw).digest('hex'), last };
 }
-const verifyPopulation = town || city;
+const verifyPopulation = town || city || native.requirePopulation === true;
 const residentIds = verifyPopulation ? draft.verifiedHomes.map(home => home.id) : [];
 const minimumResidents = verifyPopulation ? draft.verifiedServices.minimumResidents : 8;
 if (verifyPopulation)
@@ -121,7 +121,7 @@ async function readPlacedSettlement({ reopened = false } = {}) {
     return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
   }, { site: identity.site, minimumResidents, residentIds }, city ? 900000 : town ? 480000 : undefined);
   const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
-  if (reopened) assert.equal(live.phase, 'reopened', 'City resume requires the already verified profile');
+  if (reopened) assert.equal(live.phase, 'reopened', 'The cold check requires the already verified settlement');
   return { live, receipt: await readPlacementReceipt() };
 }
 
@@ -230,6 +230,23 @@ try {
   Object.assign(report, { stage: 'stock exploration and exact production placement verified', live,
     placementSha256: receipt.placementSha256, pavingSha256: receipt.pavedStageSha256,
     milliseconds: Math.round(performance.now() - started) });
+  if (!town && !city && verifyPopulation) {
+    report.stage = 'cold readback of the exact ordinary Village and its residents';
+    await save();
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), creation.release);
+    assert.equal(await page.evaluate(() => navigator.onLine), false);
+    const restored = await readPlacedSettlement({ reopened: true });
+    assert.deepEqual(restored.live.site, identity);
+    assert.equal(restored.live.name, live.name);
+    assert.deepEqual(restored.live.citizens.toSorted(), live.citizens.toSorted());
+    assert.deepEqual([restored.receipt.placementSha256, restored.receipt.pavedStageSha256],
+      [receipt.placementSha256, receipt.pavedStageSha256]);
+    assert.deepEqual(report.errors, []);
+    report.cold = { live: restored.live, offline: true, placement: restored.receipt.placementSha256,
+      paving: restored.receipt.pavedStageSha256 };
+    report.stage = 'stock exploration and exact production placement verified';
+  }
   if (townServices) {
     await save();
     const { verifyOrdinaryDesertTownServices } = await import('./helpers/civ-ordinary-desert-town-services.mjs');
