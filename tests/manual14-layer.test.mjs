@@ -88,6 +88,68 @@ test('seed-specific previous-good save persists and safely restores Pack 1/4 wit
  assert.equal(reloaded.layer.get([502,19,500]).numericId,169);
  assert.equal(world.save().schema,1);
 });
+test('a refused Manual 1/4 GPU stage restores both save generations and the prior mesh',()=>{
+ const {world,storage,masonry}=fixture();
+ let failRebuild=false,rebuilds=0;
+ const bridge=createManual14SavedBridge(world,storage,{rebuild(){
+  rebuilds++;
+  if(failRebuild){failRebuild=false;throw Error('Manual 1/4 staging fault');}
+ }});
+ const row=x=>({asset:masonry.symbol,numericId:9,at:[x,19,500]});
+ assert.ok(bridge.placeMany([row(500)]).ok);
+ const oldest=bridge.lastRaw;
+ assert.ok(bridge.placeMany([row(501)]).ok);
+ const prior=bridge.lastRaw;
+ assert.equal(storage.getItem(bridge.key+':previous-good'),oldest);
+
+ failRebuild=true;
+ assert.match(bridge.placeMany([row(502)]).reason,/staging fault/);
+ assert.equal(bridge.layer.get(row(502).at),null);
+ assert.equal(storage.getItem(bridge.key),prior);
+ assert.equal(storage.getItem(bridge.key+':previous-good'),oldest);
+ assert.equal(rebuilds,4);
+ assert.equal(bridge.blocked,null);
+});
+
+test('a competing Manual 1/4 primary observed during backup survives the refused edit',()=>{
+ const {world,storage,masonry}=fixture();
+ const bridge=createManual14SavedBridge(world,storage);
+ const row=x=>({asset:masonry.symbol,numericId:9,at:[x,19,500]});
+ assert.ok(bridge.placeMany([row(500)]).ok);
+ const prior=bridge.lastRaw;
+ const independentStore=store();
+ independentStore.setItem(bridge.key,prior);
+ const independent=createManual14SavedBridge(world,independentStore);
+ assert.ok(independent.placeMany([row(501)]).ok);
+ const latest=independent.lastRaw;
+ const originalWrite=storage.setItem;
+ storage.setItem=(key,raw)=>{
+  originalWrite(key,raw);
+  if(key===bridge.key+':previous-good')originalWrite(bridge.key,latest);
+ };
+
+ assert.match(bridge.placeMany([row(502)]).reason,/External/);
+ assert.equal(bridge.layer.size(),1);
+ assert.equal(bridge.layer.get(row(502).at),null);
+ assert.equal(storage.getItem(bridge.key),latest);
+ assert.equal(storage.getItem(bridge.key+':previous-good'),prior);
+});
+
+test('a preflight refusal keeps untouched Manual 1/4 resident sections intact',()=>{
+ const {world,storage,masonry}=fixture();
+ const bridge=createManual14SavedBridge(world,storage);
+ const row={asset:masonry.symbol,numericId:9,at:[500,19,500]};
+ assert.ok(bridge.placeMany([row]).ok);
+ const resident=bridge.layer.entriesInSection(31,31,0);
+ assert.equal(resident.length,1);
+ const saved=bridge.lastRaw;
+
+ assert.match(bridge.placeMany([row]).reason,/Overlapping manually authored construction/);
+ assert.strictEqual(bridge.layer.entriesInSection(31,31,0),resident);
+ assert.equal(storage.getItem(bridge.key),saved);
+ assert.equal(storage.getItem(bridge.key+':previous-good'),null);
+});
+
 test('the original hollow hearth retains load-bearing joints and an open shaft after cold recovery',()=>{
  const {world,storage}=fixture();
  const [x,y,z]=[510,19,500];

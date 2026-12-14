@@ -226,6 +226,7 @@ export function createManual14SavedBridge(world,storage,opts={}){
  if(!storage||!['getItem','setItem','removeItem'].every(k=>typeof storage[k]==='function'))
   throw TypeError('A readback-capable storage device is required');
  const layer=createManual14Layer(world,opts),id=MANUAL14_STORAGE_PREFIX+world.seed;
+ const backupKey=id+':previous-good';
  let readOnly=null,lastRaw=null;
  try{
   lastRaw=storage.getItem(id);
@@ -248,10 +249,11 @@ export function createManual14SavedBridge(world,storage,opts={}){
    readOnly='Manual 1/4 storage cannot be read safely: '+String(err);
    return {ok:false,reason:readOnly};
   }
-  let primaryWriteAttempted=false,next=null;
+  let changed=false,backupAttempted=false,primaryWriteAttempted=false,previousBackup=null,next=null;
   try{
    const outcome=action();
    if(!outcome)return {ok:false,reason:'No physical change'};
+   changed=true;
    next=JSON.stringify(layer.snapshot());
    if(next.length>500000)throw Error('Manual 1/4 save budget exceeded');
    // Recheck after preflight: a concurrent tab might have written while the
@@ -259,9 +261,15 @@ export function createManual14SavedBridge(world,storage,opts={}){
    if(storage.getItem(id)!==oldRaw)
     throw Error('External manual 1/4 save changed during preflight');
    if(oldRaw!==null){
-    storage.setItem(id+':previous-good',oldRaw);
-    if(storage.getItem(id+':previous-good')!==oldRaw)
-     throw Error('Previous-good manual 1/4 save verification failed');
+    previousBackup=storage.getItem(backupKey);
+    if(previousBackup!==oldRaw){
+     backupAttempted=true;
+     storage.setItem(backupKey,oldRaw);
+     if(storage.getItem(backupKey)!==oldRaw)
+      throw Error('Previous-good manual 1/4 save verification failed');
+    }
+    if(storage.getItem(id)!==oldRaw)
+     throw Error('External manual 1/4 save changed during previous-good backup');
    }
    primaryWriteAttempted=true;
    storage.setItem(id,next);
@@ -274,7 +282,8 @@ export function createManual14SavedBridge(world,storage,opts={}){
    return {ok:true,count:layer.size(),seed:world.seed};
   }catch(err){
    try{
-    layer.restore(before);
+    // Placement and removal commit to the layer only after their own checks.
+    if(changed)layer.restore(before);
     if(primaryWriteAttempted){
      const current=storage.getItem(id);
      // Only undo bytes this call actually wrote. An unexpected primary is
@@ -284,10 +293,14 @@ export function createManual14SavedBridge(world,storage,opts={}){
      }else if(current!==oldRaw)
       throw Error('Unexpected external/uncertain primary during rollback');
      if(storage.getItem(id)!==oldRaw)throw Error('Rollback readback mismatch');
-     // Restore the prior GPU mesh after reversing a staged placement.
-     if(typeof opts.rebuild==='function')opts.rebuild(cells);
     }else if(storage.getItem(id)!==oldRaw)
      throw Error('External primary changed during failed preflight');
+    if(backupAttempted&&storage.getItem(backupKey)!==previousBackup){
+     if(previousBackup===null)storage.removeItem(backupKey);else storage.setItem(backupKey,previousBackup);
+     if(storage.getItem(backupKey)!==previousBackup)throw Error('Previous-good rollback readback mismatch');
+    }
+    // Restore the prior GPU mesh after reversing a staged placement.
+    if(primaryWriteAttempted&&typeof opts.rebuild==='function')opts.rebuild(cells);
    }catch(rollback){
     readOnly='Manual 1/4 rollback cannot be verified; editing disabled: '+String(rollback);
    }
