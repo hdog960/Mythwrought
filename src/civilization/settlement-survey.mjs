@@ -164,7 +164,7 @@ function openSettlementHostYield() {
   };
 }
 
-function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographicallyEligible,
+function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
@@ -178,7 +178,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, catalog, isGeographically
     revoked ||= getWorld() !== world || sourceRevision() !== revision;
     return !revoked;
   };
-  const site = discoverProceduralSettlementSite(world, regionX, regionZ);
+  const site = discoverProceduralSettlementSite(world, regionX, regionZ, siteCandidate);
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
   const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition,

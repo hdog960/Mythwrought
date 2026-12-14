@@ -38,12 +38,14 @@ const countFlag = flags.find(flag => flag.startsWith('--count='));
 const classFlag = flags.find(flag => flag.startsWith('--class='));
 const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
+const clearingFlag = flags.find(flag => flag.startsWith('--forest-clearing='));
 const builderFlag = flags.find(flag => flag.startsWith('--builder='));
 const innFlag = flags.find(flag => flag.startsWith('--inn-evidence='));
 const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
 const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
+const siteCandidate = clearingFlag ? Number(clearingFlag.match(/^--forest-clearing=(\d+)$/)?.[1]) : 0;
 const classification = classFlag ? classFlag.slice('--class='.length) : 'village';
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=(\d+)$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
@@ -56,10 +58,12 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (countFlag === undefined || usesProductionCatalog && targetCount > 0) &&
   (seedFlag === undefined || usesProductionCatalog && selectedSeed === (selectedSeed | 0)) &&
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
+  (!clearingFlag || useProduction && biome === 'enchanted-forest' && classification === 'village' &&
+    selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   [builderFlag, innFlag, stableFlag].every(flag => Boolean(flag) === regionalCandidate) &&
   Boolean(barnFlag) === (regionalCandidate && biome === 'enchanted-forest') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
-    (regionalCandidate ? 3 : 0) + Number(Boolean(barnFlag)));
+    Number(Boolean(clearingFlag)) + (regionalCandidate ? 3 : 0) + Number(Boolean(barnFlag)));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -241,7 +245,7 @@ for (const seed of seeds) {
         requireFunctionalComposition: true, preserveBuildingCount: true, residentCapacity: production?.residentCapacity ?? candidateCapacity });
       if (offer.count !== targetCount) continue;
     }
-    const site = discoverProceduralSettlementSite(world, regionX, regionZ);
+    const site = discoverProceduralSettlementSite(world, regionX, regionZ, siteCandidate);
     if (!site || site.biome !== biome) {
       siteSurvey.terrainRefusals++;
       continue;
@@ -253,7 +257,7 @@ for (const seed of seeds) {
     const screenPoses = regionalCandidate || useProduction && biome !== 'desert';
     const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes;
-    const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, catalog,
+    const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, siteCandidate, catalog,
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
@@ -334,6 +338,7 @@ for (const seed of seeds) {
 await writeFile(output, JSON.stringify({
   scope: useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
+  ...(clearingFlag ? { forestClearing: siteCandidate } : {}),
   ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
   biome, ...(classFlag ? { classification } : {}), builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,
   ...(regional ? { diagnosticServiceCandidates: [...regional.versions] } : {}),

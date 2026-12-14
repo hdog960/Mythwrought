@@ -61,8 +61,10 @@ const ports = {
 };
 global.gc?.();
 const start = performance.now();
+const hydrateCpuStarted = process.cpuUsage();
 const session = DuplicativeSession.restore(fixture,ports);
 const hydrateMs = performance.now()-start;
+const hydrateCpu = process.cpuUsage(hydrateCpuStarted);
 global.gc?.();
 const heapAfterHydrateMiB = process.memoryUsage().heapUsed/1048576;
 const expectedActions = n*6;
@@ -104,6 +106,7 @@ const delta = session.checkpoint({afterLifetime:n});
 const incrementalSnapshotMs = performance.now()-saveStarted;
 assert.equal(delta.recordings.length,0);
 console.log(JSON.stringify({scenario,n,events,actions,encodedBytes:bytes,hydrateMs:+hydrateMs.toFixed(2),
+  hydrateCpuMs:(hydrateCpu.user+hydrateCpu.system)/1000,
   heapAfterHydrateMiB:+heapAfterHydrateMiB.toFixed(2),peakRssMiB:+(process.resourceUsage().maxRSS/1024).toFixed(2),
   activeAtStart:maxActive, slices, replayWallMs:+replayWallMs.toFixed(2), replayCpuMs:(replayCpu.user+replayCpu.system)/1000,
   totalDrawBatches:totalDraws, replayMs:toPercentiles(replay),

@@ -124,25 +124,37 @@ export function discoverSettlementSite(world, regionX, regionZ) {
 }
 
 /** Keep the primary center when it meets the terrain contract. */
-export function discoverProceduralSettlementSite(world, regionX, regionZ) {
-  return discoverSettlementSite(world, regionX, regionZ) ?? readForestVillageAlternate(world, regionX, regionZ) ??
-    readMountainAlternate(world, regionX, regionZ);
+export function discoverProceduralSettlementSite(world, regionX, regionZ, candidate = 0) {
+  if (!Number.isSafeInteger(candidate) || candidate < 0) return null;
+  for (const site of proceduralSettlementSites(world, regionX, regionZ)) {
+    if (candidate-- === 0) return site;
+  }
+  return null;
 }
 
-function readForestVillageAlternate(world, regionX, regionZ) {
+export function* proceduralSettlementSites(world, regionX, regionZ) {
+  const primary = discoverSettlementSite(world, regionX, regionZ);
+  if (primary) yield primary;
+  yield* forestVillageAlternates(world, regionX, regionZ);
+  if (!primary) {
+    const mountain = readMountainAlternate(world, regionX, regionZ);
+    if (mountain) yield mountain;
+  }
+}
+
+function* forestVillageAlternates(world, regionX, regionZ) {
   const base = world.base ?? world, { seed } = base;
   if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
       Math.abs(regionX) > 1000000 || Math.abs(regionZ) > 1000000 ||
-      settlementClassAtRegion(seed, regionX, regionZ) !== 'village') return null;
+      settlementClassAtRegion(seed, regionX, regionZ) !== 'village') return;
   const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
-  if (settlementBiomeAt(x, z, seed) !== 'enchanted-forest') return null;
+  if (settlementBiomeAt(x, z, seed) !== 'enchanted-forest') return;
   for (const [dx, dz] of forestClearingOffsets) {
     if (settlementBiomeAt(x + dx, z + dz, seed) !== 'enchanted-forest') continue;
     const candidate = readSettlementSite(world, seed, regionX, regionZ, 'village', x + dx, z + dz);
-    if (candidate) return candidate;
+    if (candidate) yield candidate;
   }
-  return null;
 }
 
 /** Check nearby mountain terrain when the original regional center was refused. */

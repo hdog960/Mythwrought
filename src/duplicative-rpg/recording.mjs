@@ -1,4 +1,4 @@
-import {event, tick} from './receipts.mjs';
+import {assertPoseCoordinates, event, textId, tick} from './receipts.mjs';
 
 const MAGIC = [77, 87, 68, 1];
 const KIND = ['move', 'arrive', 'action', 'death'];
@@ -158,8 +158,14 @@ class LifetimeCursor {
         this.#pose[offset + byteIndex] = this.#byte();
       }
     }
-    return Object.freeze({ x: this.#view.getFloat64(0, true), y: this.#view.getFloat64(8, true),
-      z: this.#view.getFloat64(16, true), yaw: this.#view.getFloat64(24, true), pitch: this.#view.getFloat64(32, true) });
+    const x = this.#view.getFloat64(0, true), y = this.#view.getFloat64(8, true), z = this.#view.getFloat64(16, true);
+    const yaw = this.#view.getFloat64(24, true), pitch = this.#view.getFloat64(32, true);
+    if (this.#verify) {
+      // Archive validation needs the coordinates and rolling bytes, not a retained pose.
+      assertPoseCoordinates(x, y, z, yaw, pitch);
+      return undefined;
+    }
+    return Object.freeze({ x, y, z, yaw, pitch });
   }
 
   nextTick() {
@@ -175,13 +181,11 @@ class LifetimeCursor {
     this.#pending = undefined;
     const kind = KIND[this.#byte()], at = this.#at;
     switch (kind) {
-      case 'move': {
-        const row = {at, kind, pose: this.#readPose()};
-        return this.#verify ? event(row) : row;
-      }
+      case 'move': return {at, kind, pose: this.#readPose()};
       case 'arrive': {
-        const row = {at, kind, dimension: this.#text(), pose: this.#readPose()};
-        return this.#verify ? event(row) : row;
+        const dimension = this.#text();
+        if (this.#verify && !textId(dimension)) throw new Error('Invalid dimension');
+        return {at, kind, dimension, pose: this.#readPose()};
       }
       case 'action':
         if (!tick(at)) throw new Error('Invalid action clock');

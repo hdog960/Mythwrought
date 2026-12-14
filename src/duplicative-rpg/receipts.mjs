@@ -4,11 +4,17 @@ export const textId = value => typeof value === 'string' && value.length > 0 &&
   value.length <= 256 && !/[\u0000-\u001f]/u.test(value);
 export const tick = value => Number.isSafeInteger(value) && value >= 0;
 
+export function assertPoseCoordinates(x, y, z, yaw, pitch) {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || !Number.isFinite(z) ||
+      !Number.isFinite(yaw) || !Number.isFinite(pitch)) throw new Error('Invalid recorded pose');
+  const columnX = Math.floor(x), columnZ = Math.floor(z);
+  if (!columnCoordinate(columnX - 1) || !columnCoordinate(columnX + 1) ||
+      !columnCoordinate(columnZ - 1) || !columnCoordinate(columnZ + 1)) throw new Error('Invalid recorded pose');
+}
+
 export function pose(value) {
-  if (!value || ![value.x, value.y, value.z, value.yaw, value.pitch].every(Number.isFinite) ||
-      ![value.x, value.z].every(n => columnCoordinate(Math.floor(n) - 1) &&
-        columnCoordinate(Math.floor(n) + 1))) throw new Error('Invalid recorded pose');
-  const {x, y, z, yaw, pitch} = value;
+  const {x, y, z, yaw, pitch} = value ?? {};
+  assertPoseCoordinates(x, y, z, yaw, pitch);
   return Object.freeze({x, y, z, yaw, pitch});
 }
 

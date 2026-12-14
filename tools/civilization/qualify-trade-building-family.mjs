@@ -21,13 +21,15 @@ const [builder, output, startText = '0', limitText = '20', roleFlag, ...flags] =
 const start = Number(startText), limit = Number(limitText);
 const role = roleFlag?.match(/^--workday=([a-z-]+)$/)?.[1];
 const derived = flags.includes('--derived');
+const marketStalls = flags.includes('--all-market-stalls');
 const sourceList = flags.find(flag => flag.startsWith('--sources='))?.slice('--sources='.length);
 const selectedSources = new Set(sourceList?.split(','));
-const exceptionPaths = flags.filter(flag => flag !== '--derived' && !flag.startsWith('--sources='))
+const exceptionPaths = flags.filter(flag => flag !== '--derived' && flag !== '--all-market-stalls' && !flag.startsWith('--sources='))
   .map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
 assert.ok(builder && output && Number.isSafeInteger(start) && start >= 0 && Number.isSafeInteger(limit) && limit > 0 &&
   limit <= 24 && (!roleFlag || authoredServiceWorkdayCategories.includes(role)) && exceptionPaths.every(Boolean) &&
-  (exceptionPaths.length === flags.length - Number(derived) - Number(Boolean(sourceList))) &&
+  (exceptionPaths.length === flags.length - Number(derived) - Number(marketStalls) - Number(Boolean(sourceList))) &&
+  (!marketStalls || role === 'market-square') &&
   (!(derived || exceptionPaths.length) || role) && !(derived && exceptionPaths.length));
 const sha = value => createHash('sha256').update(value).digest('hex');
 
@@ -220,6 +222,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       try { row.workday = verifyAuthoredServiceWorkday(cold, blueprint, plan); }
       catch (error) { row.workdayRefusal = String(error.message).split('\n')[0]; }
     }
+    if (marketStalls) row.marketStalls = verifyAuthoredServiceWorkday(cold, blueprint, plan, { marketStalls: true });
     row.state = 'native-compatible';
   } catch (error) {
     row.state = 'exception';

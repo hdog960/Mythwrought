@@ -168,9 +168,10 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
   throw Error('The original reception lacks a bidirectional innkeeper route');
 }
 
-export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
+export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketStalls = false } = {}) {
   const policy = roles[blueprint.category];
   assert.ok(policy, 'No established workday contract for original role');
+  assert.ok(!marketStalls || blueprint.category === 'market-square', 'Vendor-level checks require an original market');
   const targets = readOriginalTradeRouteTargets(blueprint);
   const visitor = targets.filter(target => policy.visitor.test(target.name)).at(-1);
   const findStaff = pattern => targets.find(target => target !== visitor && pattern?.test(target.name));
@@ -188,15 +189,18 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
     if (!supported.has(key)) supported.set(key, floor.has(key) && query.grounded(center(local), movement.body));
     return supported.get(key);
   };
-  const workstations = visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
+  const workstations = !marketStalls && visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
     blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded) : [];
-  assert.ok(workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
+  assert.ok(marketStalls || workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
   const certified = (a, b) => {
     const result = findRoute(query, movement, a, b, { quota: 6, radius: 2 });
     return result.status === 'complete' && result.nodes.length === 1;
   };
   const knownLegs = { steering: new Map(), navigation: new Map() };
+  const verifiedStalls = new Map();
+  workstation:
   for (const workday of workstations) {
+    if (verifiedStalls.has(workday.visitor.name)) continue;
     const visitorAt = point(workday.visitor), staffAt = point(workday.staff);
     assert.ok(grounded(visitorAt) && grounded(staffAt), 'Original public or staff stance lacks grounding');
     assert.ok(workday.serving.length > 0, 'Original service area lacks a separate grounded staff stance');
@@ -213,11 +217,14 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
         const reverse = walkResidentRoute(query, route.toReversed(), world.seed, movement);
         if (forward.ok && reverse.ok) {
           const mounted = orient(visitorAt);
-          return { appearance: policy.appearance, visitor: { name: workday.visitor.name, cell: visitorAt,
+          const witness = { appearance: policy.appearance, visitor: { name: workday.visitor.name, cell: visitorAt,
             floor: world.get(mounted[0], mounted[1] - 1, mounted[2]) }, staff: { name: workday.staff.name, cell: staffAt },
             station: current.local, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
             verifiedMovementTicks: [forward.ticks, reverse.ticks],
             ...(workday.sourceAnchors && { sourceAnchors: workday.sourceAnchors }) };
+          if (!marketStalls) return witness;
+          verifiedStalls.set(workday.visitor.name, witness);
+          continue workstation;
         }
       }
       const from = center(current.local);
@@ -237,6 +244,13 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
         queue.push({ local, previous: current });
       }
     }
+  }
+  if (marketStalls) {
+    const names = new Set(blueprint.voxels.flatMap(({ role, material }) =>
+      material === 'pack5:086' && role?.endsWith('-trade-counter') ? [role.slice(0, -'-trade-counter'.length)] : []));
+    const groundedStalls = new Set(workstations.map(({ visitor }) => visitor.name));
+    return [...names].map(name => verifiedStalls.get(name) ?? { name,
+      refusal: groundedStalls.has(name) ? 'unreachable-station' : 'unverified-source-anchors' });
   }
   throw Error('Original staff area lacks a bidirectional engine route to the service stance');
 }

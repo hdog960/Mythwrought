@@ -275,6 +275,12 @@ test('binary pose codec preserves float bits and verifies checksums, grammar and
   damaged.data = damaged.data.slice(0,-1);
   damaged.hash = integrity(damaged.data);
   assert.throws(() => new LifetimeRecording(damaged,true), /Truncated/);
+  const infiniteX = new Uint8Array([77, 87, 68, 1, 1, 0, 0xc0, 0xf0, 0x7f, 0, 0, 0, 0]);
+  assert.throws(() => new LifetimeRecording({ id: 99, count: 1, last: 1, complete: false,
+    data: infiniteX, hash: integrity(infiniteX) }, false), /Invalid recorded pose/);
+  const invalidDimension = new Uint8Array([77, 87, 68, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]);
+  assert.throws(() => new LifetimeRecording({ id: 99, count: 1, last: 1, complete: false,
+    data: invalidDimension, hash: integrity(invalidDimension) }, false), /Invalid dimension/);
   assert.throws(() => writer.append({kind:'death',at:1,cause:'twice'}), /ended/);
   const reference = new LifetimeWriter(1);
   reference.append({at:7,kind:'move',pose:p(.5,-.5,12)});
