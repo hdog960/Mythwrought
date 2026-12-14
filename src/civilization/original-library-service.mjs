@@ -1,7 +1,7 @@
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { housePositions } from './hearth-materializer.mjs';
+import { housePositions, resolveHearthCell } from './hearth-materializer.mjs';
 import { observeGroundedService } from './grounded-service-visit.mjs';
 import { originalInstitutionPlacement } from './original-institution.mjs';
 import { inspectOriginalLibraryCourse } from './original-library-course.mjs';
@@ -13,42 +13,49 @@ const intents = Object.freeze({ travel: ['walk-to-reading-room', 'walk-to-catalo
 const facings = ['north', 'east', 'south', 'west'];
 const originalFloor = { 'live:wood': BLOCK.WOOD, 'live:stone': BLOCK.STONE };
 
+export function inspectPlacedDesertLibrary(world, blueprint, plot) {
+  if (blueprint.id !== plot.canonicalId || blueprint.biome !== 'desert') return null;
+  const course = inspectOriginalLibraryCourse(world, blueprint, plot);
+  if (!course) return null;
+  const { route } = course;
+  const { overlay, materials } = originalInstitutionPlacement(blueprint, plot.sourceVersion);
+  const { at } = housePositions(overlay, { ...plot, entrances: [{ facing: facings[plot.turns] }] });
+  const physical = new Map(materials.map(({ ref, numericId }) => [ref, numericId]));
+  const fixtures = overlay.staticPlacements.filter(cell => physical.has(cell.asset)).map(cell => ({
+    at: at(cell.at), id: physical.get(cell.asset), yaw: (resolveHearthCell(cell).orientation + plot.turns) % 4,
+  }));
+  if (!fixtures.length || !fixtures.every(({ at, id, yaw }) => {
+    const entry = world.manual14Layer?.get(at);
+    return entry?.numericId === id && entry.orientation === yaw;
+  })) return null;
+  const floors = [course.catalogue, course.reader].map(([x, y, z]) =>
+    originalFloor[blueprint.cells.find(({ at }) => at[0] === x && at[1] === y - 1 && at[2] === z)?.asset]);
+  if (!floors.every(Number.isInteger)) return null;
+  const catalogue = route[0].map(Math.floor), reading = route.at(-1).map(Math.floor);
+  if (![catalogue, reading].every(([x, y, z], index) => world.get(x, y - 1, z) === floors[index])) return null;
+  return { route, catalogue, reading, floors, fixtures };
+}
+
 /** Attach the original library's staffed study to the existing citizen and Journal owners. */
 export async function openPlacedDesertLibrary(ports, { scope, placement, placementSha256 }, plots, catalog) {
   const plot = plots.find(candidate => catalog?.get(candidate.canonicalId)?.category === 'library');
   if (!plot || !ports.isCurrent()) return null;
   const { canonicalId, sourceVersion } = plot;
   const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
-  if (!blueprint || blueprint.id !== canonicalId || blueprint.biome !== 'desert' || !ports.isCurrent()) return null;
+  if (!blueprint || !ports.isCurrent()) return null;
   const { getWorld, readPlayer, readSchoolPlayer = readPlayer, readCitizen, storage } = ports;
   const world = getWorld(), current = () => getWorld() === world && ports.isCurrent();
-  const course = inspectOriginalLibraryCourse(world, blueprint, plot);
+  const course = inspectPlacedDesertLibrary(world, blueprint, plot);
   if (!course) return null;
-  const { route } = course;
-  const { overlay, materials } = originalInstitutionPlacement(blueprint, sourceVersion);
-  const { at } = housePositions(overlay, { ...plot, entrances: [{ facing: facings[plot.turns] }] });
-  const physical = new Map(materials.map(({ ref, numericId }) => [ref, numericId]));
-  const fixtures = overlay.staticPlacements.filter(cell => physical.has(cell.asset)).map(cell => ({
-    at: at(cell.at), id: physical.get(cell.asset), yaw: facings.indexOf(cell.orientation === 'none' ? 'north' : cell.orientation),
-  }));
-  if (!fixtures.length || fixtures.some(fixture => fixture.yaw < 0)) return null;
-  const floors = [course.catalogue, course.reader].map(([x, y, z]) =>
-    originalFloor[blueprint.cells.find(({ at }) => at[0] === x && at[1] === y - 1 && at[2] === z)?.asset]);
-  if (!floors.every(Number.isInteger)) return null;
-  const catalogue = route[0].map(Math.floor), reading = route.at(-1).map(Math.floor);
+  const { route, catalogue, reading, floors } = course;
   const revision = createMobSourceRevision(world);
-  const sameRoute = JSON.stringify(route);
-  let lastRevision, routeClear = false;
+  const exactCourse = JSON.stringify(course);
+  let lastRevision = revision(), routeClear = true;
   function participates() {
     if (!current()) return false;
     const observedRevision = revision();
     if (lastRevision !== observedRevision) {
-      const mounted = lastRevision === undefined ? course : inspectOriginalLibraryCourse(world, blueprint, plot);
-      routeClear = [catalogue, reading].every(([x, y, z], index) => world.get(x, y - 1, z) === floors[index]) &&
-        fixtures.every(({ at, id, yaw }) => {
-        const entry = world.manual14Layer?.get(at);
-        return entry?.numericId === id && entry.orientation === (yaw + plot.turns) % 4;
-      }) && Boolean(mounted && JSON.stringify(mounted.route) === sameRoute);
+      routeClear = JSON.stringify(inspectPlacedDesertLibrary(world, blueprint, plot)) === exactCourse;
       lastRevision = observedRevision;
     }
     return routeClear;

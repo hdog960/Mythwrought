@@ -31,7 +31,7 @@ export async function prepareExploredSettlement({
   const candidates = proceduralSettlementSites(world, regionX, regionZ);
   const site = candidates.next().value;
   if (!site || !acceptsSite(site)) return { ok: false, state: 'unsuitable-site' };
-  const screenPoses = site.biome !== 'desert' || site.classification === 'town';
+  const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
@@ -40,7 +40,7 @@ export async function prepareExploredSettlement({
   }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
   let result = await prepareAt(0);
   const hasRegionalAlternates = site.biome === 'enchanted-forest' && site.classification === 'village' ||
-    site.biome === 'desert' && site.classification === 'town';
+    site.biome === 'desert' && site.classification !== 'village';
   if (!hasRegionalAlternates) return result;
   // The regional identity and class remain fixed while a refused placement checks another natural site.
   for (let index = 1; index < regionalSiteAttempts && retryableLayouts.has(result.state); index++) {

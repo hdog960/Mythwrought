@@ -40,6 +40,7 @@ const seedFlag = flags.find(flag => flag.startsWith('--seed='));
 const regionFlag = flags.find(flag => flag.startsWith('--region='));
 const clearingFlag = flags.find(flag => flag.startsWith('--forest-clearing='));
 const townSiteFlag = flags.find(flag => flag.startsWith('--town-site='));
+const citySiteFlag = flags.find(flag => flag.startsWith('--city-site='));
 const builderFlag = flags.find(flag => flag.startsWith('--builder='));
 const innFlag = flags.find(flag => flag.startsWith('--inn-evidence='));
 const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
@@ -49,7 +50,8 @@ const surveyForestDistricts = flags.includes('--forest-district-search');
 const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
-const siteCandidate = clearingFlag || townSiteFlag ? Number((clearingFlag ?? townSiteFlag).match(/=(\d+)$/)?.[1]) : 0;
+const alternateFlag = clearingFlag ?? townSiteFlag ?? citySiteFlag;
+const siteCandidate = alternateFlag ? Number(alternateFlag.match(/=(\d+)$/)?.[1]) : 0;
 const classification = classFlag ? classFlag.slice('--class='.length) : 'village';
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=(\d+)$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
@@ -64,14 +66,16 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!regionFlag || seedFlag && selectedRegion?.every(value => Number.isSafeInteger(value) && Math.abs(value) <= 1000000)) &&
   (!clearingFlag || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
-  (!townSiteFlag || !clearingFlag && useProduction && biome === 'desert' && classification === 'town' &&
+  (!townSiteFlag || !clearingFlag && !citySiteFlag && useProduction && biome === 'desert' && classification === 'town' &&
+    selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
+  (!citySiteFlag || !clearingFlag && !townSiteFlag && useProduction && biome === 'desert' && classification === 'city' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   Boolean(builderFlag) === regionalCandidate && Boolean(innFlag || bathFlag) === regionalCandidate && (!stableFlag || regionalCandidate) &&
   (!(barnFlag || bathFlag) || regionalCandidate && biome === 'enchanted-forest') &&
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
   (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
-    Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
+    Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) + Number(surveyForestDistricts) +
     Number(retryDisconnectedTownPlot));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
@@ -265,7 +269,7 @@ for (const seed of seeds) {
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
     let surveyedPoses = 0, indexedRejections = 0, bestPlotCount = 0, nextProgress = since + 60_000;
-    const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification === 'town');
+    const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification !== 'village');
     const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes, verifiedServices;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, siteCandidate, catalog,
@@ -273,6 +277,7 @@ for (const seed of seeds) {
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
+      rankCityFoundations: useProduction,
       surveyForestDistricts, retryDisconnectedTownPlot,
       ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
       ...(selectedRegion ? { onRoadSurvey(road) {
@@ -330,7 +335,7 @@ for (const seed of seeds) {
           const minimumResidents = capacity?.minimumResidents ?? 8;
           if (homes.length < minimumResidents) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents });
           if ((useProduction && production.acceptsSite(site)) || (classification === 'village' && regionalCandidate)) {
-            verifiedServices = production.verifyServices(reopened.world, site, stage.plots, proposal.plots);
+            verifiedServices = await production.verifyServices(reopened.world, site, stage.plots, proposal.plots);
             if (!verifiedServices.ok) return refused({ ...verifiedServices, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
             return refused({ ok: false, state: 'incomplete-mounted-snow-workplaces' });

@@ -1,0 +1,152 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile, writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
+
+const [terrainPath, canonicalId, output] = process.argv.slice(2);
+const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+assert.ok(terrainPath && canonicalId && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+const terrain = JSON.parse(await readFile(terrainPath));
+const row = terrain.results.find(entry => entry.canonicalId === canonicalId && entry.state === 'native-placement');
+assert.ok(row?.accepted.interiors.publicCell);
+const proof = row.accepted.interiors;
+const record = await readFile(terrainPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
+assert.equal(sha(record), row.accepted.stageSha256);
+const identity = villagePlacementStageScope(record);
+const { stage } = openVillagePlacementStage(record, identity);
+const saved = storageForVillageImage(identity.seed, stage.before);
+const entries = Array.from({ length: saved.length }, (_, index) => {
+  const key = saved.key(index);
+  return [key, saved.getItem(key)];
+});
+const report = { identity, canonicalId, sourceVersion: row.sourceVersion, stageSha256: row.accepted.stageSha256,
+  scope: 'Representative installed City workplace on original generated terrain', stage: 'install the exact City candidate', errors: [] };
+const { chromium } = createRequire(import.meta.url)('playwright');
+const browser = await chromium.launch({ executablePath });
+const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+const page = await context.newPage();
+const write = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
+page.on('pageerror', error => report.errors.push(error.message));
+async function coldRead({ ledgerKey, scheduleKey }) {
+  return page.evaluate(async ({ ledgerKey, scheduleKey }) => {
+    const [{ V8_STORAGE_PREFIX, mountainV8Storage }, { GAMEPLAY_DB, GAMEPLAY_STORE }] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
+    ]);
+    const ledger = await new Promise((resolve, reject) => {
+      const request = indexedDB.open(V8_STORAGE_PREFIX + GAMEPLAY_DB);
+      request.onsuccess = () => {
+        const db = request.result, transaction = db.transaction(GAMEPLAY_STORE);
+        const row = transaction.objectStore(GAMEPLAY_STORE).get(ledgerKey);
+        transaction.oncomplete = () => { db.close(); resolve(row.result); };
+        transaction.onabort = () => { db.close(); reject(transaction.error); };
+      };
+      request.onerror = () => reject(request.error);
+    });
+    return { ledger, schedule: mountainV8Storage(localStorage).getItem(scheduleKey), offline: !navigator.onLine };
+  }, { ledgerKey, scheduleKey });
+}
+try {
+  await write();
+  await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  report.release = await page.locator('meta[data-mw-release]').getAttribute('content');
+  assert.equal(await page.evaluate(async () => {
+    const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
+    return (await ensureM5OfflineCache()).supported;
+  }), true);
+  await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+  report.stage = 'mount the original City workplace and finish a staffed visit';
+  await write();
+  report.workday = await page.evaluate(async ({ entries, record, identity, stageSha256, proof, canonicalId }) => {
+    const [owner, repair, stageOps, service, mountain, runtime, materializer, civilization, live] = await Promise.all([
+      'civilization/placement-owner', 'civilization/placement-save-repair', 'civilization/placement-stage',
+      'civilization/service-placement', 'manual-biomes/mountain-v8-isolated-storage', 'manual-biomes/m2-runtime-bridge',
+      'civilization/settlement-materializer', 'civilization/ordinary-desert-village', 'mobs/live-game',
+    ].map(path => import('/src/' + path + '.mjs')));
+    const require = (condition, error) => { if (!condition) throw Error(error); };
+    const storage = mountain.mountainV8Storage(localStorage);
+    for (const [key, value] of entries) storage.setItem(key, value);
+    const scope = { ...identity, isolated: true };
+    const options = { storage: localStorage, scope, isolated: true, verifyWriteAuthority: () => true };
+    const native = stageOps.openVillagePlacementStage(record, scope).stage;
+    const staged = await owner.withVillagePlacementOwner(options, async lease => {
+      const pending = await lease.prepare(record);
+      if (pending.state !== 'prior') return pending;
+      return lease.apply(port => repair.writeReviewedVillageSave(port, native), { resumeReviewed: true });
+    });
+    require(staged.state === 'staged', 'The original City workplace failed to stage: ' + staged.state);
+    const transactionScope = service.combinedVillagePlacementScope(scope);
+    const indexed = mountain.mountainV8DatabaseFactory(indexedDB);
+    const committed = await service.resumeGeneratedVillageCohort({ ...options, record, indexedDB: indexed, transactionScope });
+    require(committed.ok, 'The original City workplace receipt failed: ' + committed.reason);
+    const { world } = runtime.openM2World(storage, runtime.planM2WorldChoice(String(scope.seed)));
+    materializer.mountSettlementConstruction(world, storage, { allowCompactPack1: true });
+    const poseAt = ([x, feet, z]) => ({ x, feet, z, onGround: true });
+    let pose = poseAt(proof.route[0]), mobs;
+    const ports = { indexedDB, storage, getWorld: () => world, readPlayer: () => pose,
+      readCitizen: id => mobs?.citizenStatus(id), isCurrent: () => true, canTrade: () => true };
+    const receipts = { scope: identity, placement: committed.receipt, placementSha256: stageSha256 };
+    const auxiliary = await civilization.openDesertSettlementWorkplaces(ports, receipts);
+    const workplace = auxiliary.workplaces.find(row => row.canonicalId === canonicalId && row.occupation === proof.occupation);
+    require(workplace?.citizen, 'The original City workplace could not register');
+    const barn = proof.occupation === 'barn-worker';
+    mobs = live.createLiveMobSession({ world, seed: scope.seed, storage, physicalSections: true, resident: () => true,
+      biomeAt: () => 'desert', skyAt: () => ({ light: 1, dayPhase: 'day' }), caveAt: () => ({ underground: false }),
+      playerAt: () => [pose.x, pose.feet, pose.z], playerGrounded: () => pose.onGround, protectedCitizens: [workplace.citizen] });
+    try {
+      const available = barn ? auxiliary.grain.isTradeAvailable : auxiliary.readWarmRoom;
+      require(!available(), 'The unstaffed service opened');
+      const [x, feet, z] = proof.publicCell;
+      pose = poseAt([x + .5, feet, z + .5]);
+      let ticks = 0;
+      while (!available() && ticks < 3600) { mobs.advance(.05); ticks++; }
+      const citizen = mobs.citizenStatus(workplace.citizen.id);
+      const expected = barn ? 'attend-cart-receiving' : 'attend-warm-room';
+      require(citizen.actor.grounded && citizen.intent === expected, 'The original workday did not finish: ' + JSON.stringify(citizen));
+      const visit = workplace.observe();
+      require(visit?.point.join(',') === proof.publicCell.join(','), 'The original visitor stance differs');
+      require(mobs.saveCitizen() === true, 'The canonical workplace did not save');
+      let trade;
+      if (barn) {
+        const merchant = await auxiliary.grain.openCommerce();
+        const quote = await merchant?.requestQuote('buy');
+        require(quote?.ok && quote.totalUnits === 120, 'The original grain quote did not verify');
+        require((await merchant.submitTrade({ quoteId: quote.quoteId, offerId: 'buy' })).committed, 'The original grain purchase failed');
+        trade = { wallet: merchant.readWallet(), stock: merchant.readInventory().stock };
+      }
+      pose = poseAt(proof.route[0]);
+      require(!available(), 'The service remained available away from its original visitor stance');
+      const worldExact = JSON.stringify(repair.readVillagePlacementSave(storage, scope.seed,
+        { includePack3: Object.hasOwn(native.staged, 'pack3') })) === JSON.stringify(native.staged);
+      const workplaceId = workplace.citizen.id.slice(0, -workplace.occupation.length - 1);
+      return { citizen, ticks, visit, worldExact, trade,
+        ledgerKey: JSON.stringify([transactionScope.worldId, transactionScope.profileId, transactionScope.generation]),
+        scheduleKey: 'mythwrought-civ-' + workplaceId + '-workday-v1:' + identity.seed };
+    } finally { mobs.dispose(); }
+  }, { entries, record, identity, proof, stageSha256: row.accepted.stageSha256, canonicalId });
+  assert.ok(report.workday.worldExact);
+  const before = await coldRead(report.workday);
+  const receipts = JSON.parse(before.ledger).receipts;
+  if (proof.occupation === 'barn-worker') {
+    assert.deepEqual([report.workday.trade.wallet, report.workday.trade.stock['artifice:material:threshed-grain']], [880, 1]);
+    report.output = receipts.find(row => row.request.source === 'civ:commerce:restock');
+    report.purchase = receipts.find(row => row.request.source === 'civ:commerce:action');
+    assert.equal(JSON.parse(report.output.outcome).merchantId, canonicalId);
+    assert.equal(JSON.parse(report.purchase.outcome).quantity, 1);
+  }
+  assert.equal((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker(), true);
+  assert.deepEqual(await coldRead(report.workday), before);
+  assert.ok(before.schedule && before.offline);
+  report.cold = { exactLedger: true, exactWorkday: true, offline: before.offline };
+  assert.deepEqual(report.errors, []);
+  report.stage = 'original City workplace staffed, served its visitor and recovered offline';
+} catch (error) {
+  report.failure = error.message;
+  throw error;
+} finally {
+  await write();
+  await browser.close();
+}

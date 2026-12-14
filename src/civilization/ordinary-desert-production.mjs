@@ -88,6 +88,8 @@ export async function openOrdinaryDesertProduction({
   const villageBiomes = Object.freeze(['desert', 'snow', ...regionalBiomes]);
   const desertTown = inspectSettlementCatalogCapacity({ ...opened, biome: 'desert', classification: 'town' });
   const townReady = desertTown.byCount.some(row => row.state === 'ready-for-terrain-survey');
+  const desertCity = inspectSettlementCatalogCapacity({ ...opened, biome: 'desert', classification: 'city' });
+  const cityReady = desertCity.byCount.some(row => row.state === 'ready-for-terrain-survey');
   const overlays = {
     doorOverlays: residences.doorOverlays,
     fixtureOverlays: { ...residences.fixtureOverlays, ...serviceFixtures },
@@ -97,11 +99,14 @@ export async function openOrdinaryDesertProduction({
     homeTemplates: residences.templates,
     villageBiomes,
     acceptsSite: site => site.classification === 'village' ? villageBiomes.includes(site.biome) :
-      site.classification === 'town' && site.biome === 'desert' && townReady,
+      site.biome === 'desert' && (site.classification === 'town' && townReady || site.classification === 'city' && cityReady),
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
-    verifyServices: (world, site, plots, surveyedPlots) => site.classification === 'town' ?
-      inspectDesertTownServices(world, site, plots, residences.templates, desertTown.minimumResidents, surveyedPlots) :
-      inspectProductionVillageServices(world, site, plots, residences.templates),
+    verifyServices(world, site, plots, surveyedPlots) {
+      if (site.classification === 'city') return import('./original-desert-city-services.mjs').then(({ inspectOriginalDesertCityServices }) =>
+        inspectOriginalDesertCityServices(world, site, plots, residences.templates, desertCity.minimumResidents, opened.catalog, surveyedPlots));
+      if (site.classification === 'town') return inspectDesertTownServices(world, site, plots, residences.templates, desertTown.minimumResidents, surveyedPlots);
+      return inspectProductionVillageServices(world, site, plots, residences.templates);
+    },
   });
 }

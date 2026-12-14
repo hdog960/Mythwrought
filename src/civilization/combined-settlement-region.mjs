@@ -84,7 +84,8 @@ export function prepareCombinedSettlementRegion(host, scheduling) {
 /** Prepare a new procedural region through the same staged placement and paving owners. */
 export function prepareProceduralSettlementRegion(host, scheduling) {
   return prepareSettlementRegion({ ...host, requireFunctionalComposition: true, preserveBuildingCount: true, preserveOasisAccess: true,
-    rankVillageFoundations: true, rankTownFoundations: true, retryObstructedLayouts: true, retryDisconnectedTownPlot: true,
+    rankVillageFoundations: true, rankTownFoundations: true, rankCityFoundations: true,
+    retryObstructedLayouts: true, retryDisconnectedTownPlot: true,
     verifyPavedNavigation: true }, scheduling, false);
 }
 
@@ -132,7 +133,7 @@ async function prepareSettlementRegion({
         return { ok: false, state: 'unsaved-source' };
       mountSettlementConstruction(reopened.world, snapshot, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
         allowCompactPack1: readback?.allowCompactPack1 });
-      const services = verifyServices(reopened.world, survey.site, stage.plots, survey.plots);
+      const services = await verifyServices(reopened.world, survey.site, stage.plots, survey.plots);
       if (services?.ok !== true) return { ok: false, ...services, state: 'incomplete-settlement-services' };
     }
     return { ok: true, cohort, materializer, draft, road };

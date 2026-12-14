@@ -20,6 +20,18 @@ import { openReviewedTownServices } from './town-citizens.mjs';
 import { openVillageLodging } from './village-lodging.mjs';
 import { openPlacedWallGateActuator } from './wall-gate-actuator.mjs';
 
+export async function openDesertSettlementWorkplaces(ports, receipts) {
+  const workplaces = await openDesertVillageWorkplaces(ports, receipts);
+  const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
+  const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
+  const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
+  const grain = barn && await openBarnStockCommerce(ports, receipts, barn, {
+    label: 'Saltwind Threshing Store', catalogRevision: 'civ:saltwind:wares-v1', valuationRevision: 'adventure:ad5:saltwind-v1',
+  });
+  return { workplaces, barn, reception, grain,
+    readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null };
+}
+
 export async function openOrdinaryCityWallGates(ports, location, catalog, storage) {
   const { scope, placementSha256, pavedStageSha256 } = location;
   const world = ports.getWorld();
@@ -59,7 +71,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     const hasCivicHall = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'civic-hall');
     const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
       reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
-    const [residents, school, produce, library, blacksmith, civic] = await Promise.all([
+    const [residents, school, produce, library, blacksmith, civic, auxiliary] = await Promise.all([
       sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
       import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
       openCinnabarProduceMarket(activePorts, receipts),
@@ -69,14 +81,17 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
         openPlacedDesertBlacksmith(activePorts, receipts, plots, catalog)) : null,
       hasCivicHall ? import('./original-civic-hall.mjs').then(({ openPlacedDesertCivicHall }) =>
         openPlacedDesertCivicHall(activePorts, receipts, plots, catalog)) : null,
+      openDesertSettlementWorkplaces(activePorts, receipts),
     ]);
     if (!isCurrent()) return null;
-    const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce].filter(Boolean));
+    const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce, auxiliary.grain].filter(Boolean));
     const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...workers],
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...workers,
+      ...auxiliary.workplaces.map(({ citizen }) => citizen)],
       temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson, civicLesson: civic?.lesson, blacksmith,
       observe: () => temple?.read() ?? school?.lesson.observe() ?? library?.lesson.observe() ??
-        civic?.lesson.observe() ?? blacksmith?.observe() ?? null, isCurrent,
+        civic?.lesson.observe() ?? blacksmith?.observe() ?? auxiliary.barn?.observe() ?? null, isCurrent,
+      readWarmRoom: auxiliary.readWarmRoom,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
@@ -123,10 +138,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
       readWarmRoom: () => ports.canTrade?.() === true ? baths?.observe() ?? null : null,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest });
   }
-  const [residents, services, workplaces, produce, yard] = await Promise.all([
+  const [residents, services, auxiliary, produce, yard] = await Promise.all([
     housing,
     openReviewedTownServices({ ...activePorts, scopeToSite: true }, receipts),
-    openDesertVillageWorkplaces(activePorts, receipts),
+    openDesertSettlementWorkplaces(activePorts, receipts),
     desertTown ? openCinnabarProduceMarket(activePorts, receipts) : null,
     desertTown ? openDesertLumberyard(activePorts, receipts) : null,
   ]);
@@ -135,15 +150,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     indexedDB: ports.indexedDB, isCurrent, readSupplyCycle: services.readSupplyCycle,
     readCounter: () => ports.canTrade?.() === true ? services.readStaffedCounter(ports.readCitizen) : null,
   }, receipts) : null;
-  const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
-  const grain = barn ? await openBarnStockCommerce(activePorts, receipts, barn, {
-    label: 'Saltwind Threshing Store', catalogRevision: 'civ:saltwind:wares-v1', valuationRevision: 'adventure:ad5:saltwind-v1',
-  }) : null;
-  const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
+  const { workplaces, barn, grain, reception } = auxiliary;
   const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
   if (!isCurrent()) return null;
   const trade = routeStockSettlementVenues([redwash, grain, produce?.commerce, yard?.commerce].filter(Boolean));
-  const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
   function observe() {
     return barn?.observe() ?? yard?.observe() ?? services?.observe() ?? null;
   }
@@ -151,6 +161,6 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
   return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? []), ...workplaces.map(site => site.citizen), ...producers],
     get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
     openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
-    readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null,
+    readWarmRoom: auxiliary.readWarmRoom,
     readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest, observe, isCurrent });
 }

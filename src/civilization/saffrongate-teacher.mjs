@@ -1,7 +1,8 @@
 import { review } from '../../assets/civilization/seed32231-v55-desert-city/review.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
-import { observeGroundedService } from './grounded-service-visit.mjs';
+import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
+import { inspectOriginalGroundedInstitutionCourse } from './original-library-course.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { desertSchoolReference } from './reviewed-desert-school.mjs';
 import { readCombinedVillagePlacementReceipt } from './service-placement.mjs';
@@ -24,6 +25,15 @@ const route = [
   [13.5, 2, 25.5], [12.5, 2, 25.5], [11.5, 2, 25.5], [10.5, 2, 25.5],
   [9.5, 2, 25.5],
 ];
+
+export function inspectOrdinarySaffrongateSchool(world, blueprint, plot) {
+  if (plot.canonicalId !== school || plot.sourceVersion !== sourceVersion || plot.turns !== 0) return null;
+  const at = local => local.map((value, axis) => value + plot.origin[axis]);
+  const workday = inspectOriginalGroundedInstitutionCourse(world, blueprint, plot, 'teacher-area', 'classroom');
+  const study = inspectOriginalGroundedInstitutionCourse(world, blueprint, plot, 'classroom', 'astronomy-library');
+  return workday && study && world.manual14Layer?.get(at([19, 3, 2]))?.numericId === 159 &&
+    matchesServiceFloor(world, at([25, 2, 42]), BLOCK.WOOD) ? { workday, study } : null;
+}
 
 export async function openSaffrongateTeacher(ports) {
   const world = ports.getWorld();

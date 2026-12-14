@@ -169,7 +169,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
-  surveyForestDistricts = false, retryDisconnectedTownPlot = false }, checkLayout = false, loadPlotSource = false) {
+  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -197,7 +197,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   }
   const oasisApproach = new Set(oasisAccess?.route.map(([x, , z]) => x + ',' + z));
   const forestDistricts = surveyForestDistricts && rankExactVillageFoundations && site.biome === 'enchanted-forest' && site.classification === 'village';
-  const preserveRegion = forestDistricts || rankTownFoundations && site.classification === 'town';
+  const rankedCity = rankCityFoundations && site.classification === 'city' && !plotOptions;
+  const preserveRegion = forestDistricts || rankedCity || rankTownFoundations && site.classification === 'town';
   const reservedGround = (x, z) => preserveRegion && !settlementRegionContains(regionX, regionZ, x, z) ||
     isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
@@ -208,14 +209,15 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const rankedTown = rankTownFoundations && site.classification === 'town' && !plotOptions;
   const villageSamples = new Map();
   const exactVillage = rankedVillage && rankExactVillageFoundations;
-  const rankedFoundations = rankedVillage || rankedTown;
-  const screenIndexedPoses = rankedTown || exactVillage && site.biome === 'enchanted-forest';
-  const bearingReach = forestDistricts ? 256 : 192;
-  const maxDistrictDistance = forestDistricts ? 320 : 240;
+  const rankedFoundations = rankedVillage || rankedTown || rankedCity;
+  const screenIndexedPoses = rankedTown || rankedCity || exactVillage && site.biome === 'enchanted-forest';
+  const bearingReach = rankedCity || forestDistricts ? 256 : 192;
+  const maxDistrictDistance = rankedCity || forestDistricts ? 320 : 240;
   let foundationTerrain, residentialClearings;
   function* foundationOptions(entry, fallback) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
-    if (!exactVillage && !rankedTown) return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
+    if (!exactVillage && !rankedTown && !rankedCity)
+      return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
     foundationTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent, bearingReach);
     if (!foundationTerrain) return { centers: [], radius: 2, stride: 1 };
     if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {
@@ -307,8 +309,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
             if (skippedForEntry?.has(poseKey(candidate))) return 'already-refused-pose';
             if (!candidate.approaches[0]?.length || !(options.acceptPlacement?.(candidate) ?? true)) return false;
             if (verifyPlot(entry, candidate) !== true) return 'plot-render-budget';
-            exit = exactVillage ? roadExit(candidate) : null;
-            return !exactVillage || exit !== null;
+            exit = exactVillage || rankedCity ? roadExit(candidate) : null;
+            return !exactVillage && !rankedCity || exit !== null;
           },
         });
       let step = search.next();
@@ -347,7 +349,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   }
 
   let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0, mostPlaced = 0;
-  const rewinds = retryObstructedLayouts ? (exactVillage ? scarceVillageRewindDepths : layoutRewindDepths) : [];
+  const rewinds = retryObstructedLayouts ? (exactVillage || rankedCity ? scarceVillageRewindDepths : layoutRewindDepths) : [];
   const targetedSections = new Set();
   const targetedRoadPlots = new Set();
   for (let attempt = 0; ; attempt++) {
@@ -355,9 +357,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       const placed = yield* scanSlot(plots.length, searchOptions);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
       if (placed) {
-        // A wide search for one Town building does not imply the next
+        // A wide search for one building does not imply the next
         // original footprint needs the wider districts as well.
-        if (rankedTown && searchOptions === secondary) searchOptions = primary;
+        if ((rankedTown || rankedCity) && searchOptions === secondary) searchOptions = primary;
         continue;
       }
       if (!secondary || searchOptions === secondary) break;
@@ -393,7 +395,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       }
     }
 
-    if (!firstFailure || exactVillage && plots.length > mostPlaced) {
+    if (!firstFailure || (exactVillage || rankedCity) && plots.length > mostPlaced) {
       firstFailure = failure;
       mostPlaced = plots.length;
     }
@@ -405,7 +407,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     // held by any of the withdrawn plots. Drop their reservations together.
     const sectionKey = failure.state === 'construction-layout-refused' ? failure.sectionKey : undefined;
     const conflictingPlot = sectionKey && !targetedSections.has(sectionKey) ? lastPlotInSection(plots, sectionKey) : -1;
-    const isolatedPlot = retryDisconnectedTownPlot && site.classification === 'town' && connectedPlots
+    const isolatedPlot = (retryDisconnectedTownPlot && site.classification === 'town' || rankedCity) && connectedPlots
       ? plots.findIndex(({ entry }, index) => !connectedPlots.has(index) && !targetedRoadPlots.has(entry.canonicalId)) : -1;
     // Try replacing a contributor to the exact overfull render section
     // before moving unrelated lots. Later refusals can visit earlier plots.

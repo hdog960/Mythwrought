@@ -1,6 +1,6 @@
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
-import { BLOCK } from '../voxel.mjs';
-import { observeGroundedService } from './grounded-service-visit.mjs';
+import { BLOCK, collides } from '../voxel.mjs';
+import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 
@@ -13,6 +13,15 @@ export const saffronvaultTemple = Object.freeze({
   temple: { actorId: 'player:divinity', claim: 'civ:saffronvault-inscription', covenant: 'divinity:covenant:veiled-order',
     mappingRevision: 'civ:saffronvault:1', discoveryKey: 'saffronvault', hasCourt: false },
 });
+
+export function inspectPlacedSettlementTemple(world, plots, { canonicalId, sourceVersion, extents, altar, floor }) {
+  const plot = plots.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
+  if (!plot) return null;
+  const point = tradePlacementTransform({ extents }, plot)(altar);
+  const [x, feet, z] = point;
+  return matchesServiceFloor(world, point, floor) && !collides(world, x + .5, feet, z + .5) &&
+    collides(world, x + .5, feet - .002, z + .5) ? point : null;
+}
 
 export function openPlacedSettlementTemple({ indexedDB, getWorld, readPlayer, isCurrent }, { scope, placement }, contract) {
   const { canonicalId, sourceVersion, extents, altar, floor, landmark, temple } = contract;

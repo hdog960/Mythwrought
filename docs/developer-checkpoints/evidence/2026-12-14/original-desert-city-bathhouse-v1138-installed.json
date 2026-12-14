@@ -1,0 +1,54 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r1:bathhouse:desert:medium:001",
+  "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+  "stageSha256": "71248ee6057f3ba2fd9d10ec8f0009dee62d764a7d119a8232455c44f40d5747",
+  "scope": "Representative installed City workplace on original generated terrain",
+  "stage": "original City workplace staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-ordinary-desert-city-receiving-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:1467945716:3:-1:saffron-court-bathhouse:bath-attendant",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "attend-warm-room",
+      "restored": false,
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2724.5,
+          11,
+          -328.60613115259315
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 76,
+    "visit": {
+      "id": "civ_3_-1_saffron-court-bathhouse",
+      "label": "Saffron Court Bathhouse",
+      "canonicalId": "r1:bathhouse:desert:medium:001",
+      "sourceVersion": "819f017cbe1057b9b16bc9d2eabd2072f72cdbd9a126a8294f90ef02550319f0",
+      "sourceRevision": 0,
+      "point": [
+        2726,
+        11,
+        -331
+      ]
+    },
+    "worldExact": true,
+    "ledgerKey": "[\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:1467945716:3:-1:saffron-court-bathhouse-workday-v1:1467945716"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

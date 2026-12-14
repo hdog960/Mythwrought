@@ -3596,7 +3596,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const id='civ:surface-v1:'+[active.seed,regionX,regionZ].join(':');
       if(ordinaryLocations.has(id)||ordinaryRefusals.has(id))return;
       const classification=sites.settlementClassAtRegion(active.seed,regionX,regionZ);
-      const biomes=classification==='village'?sites.civilizationBiomes:classification==='town'?['desert']:[];
+      const biomes=classification==='village'?sites.civilizationBiomes:['desert'];
       if(!biomes.some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
         ordinaryRefusals.add(id);
         return;
