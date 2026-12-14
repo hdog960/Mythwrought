@@ -13,3 +13,17 @@ From the verified v1239 source checkout, decompress the first installed report w
 ```powershell
 Get-Content -LiteralPath ABSOLUTE_REPLAY_MJS_TXT -Raw | node --input-type=module - ABSOLUTE_ORIGINAL_REPORT.json FRESH_NATIVE_REPORT.json
 ```
+
+## Candidate native correction
+
+Commit `306e06200bef8677b98d70323c28db395aeaca66` keeps the stock 80m viewport survey and the existing 64m cell-local water selector. The terrain ray places its long fluid probe just before the candidate cell, invokes the original physical selector within its limit, then compares the resulting absolute distance against the original solid hit. The exact failure pose now completes 459 viewport samples and 120 nearby terrain sampler steps. The two closer solid hits retain their exact results. The 80m query returns the original feed at 68.13923512644854m and the 64m query does not reach it. The original native terrain and scratch sidecar remain exact. [Native comparison](native-long-view-candidate.json.gz)
+
+The regression for the original generated Breakwater case failed before the change. The original spillway and player movement suites passed 15/15 with the change, and direct water and water-index suites passed 23/23. The corrected installed continuation remains open. [Before](native-long-view-before.log.gz) · [Spillway and movement](native-long-view-after.log.gz) · [Water and index](native-water-owner-regressions.log.gz)
+
+```powershell
+node --test tests/veilreach-expansion-cloudwell-spillway.test.mjs tests/movement12-p2-water-world.test.mjs tests/movement12-p2-transitions.test.mjs
+node --test tests/block-packs/pack-2/water.test.mjs tests/pack2-water-index.test.mjs
+Get-Content -LiteralPath ABSOLUTE_CANDIDATE_REPLAY_MJS_TXT -Raw | node --input-type=module - ABSOLUTE_ORIGINAL_REPORT.json FRESH_NATIVE_CANDIDATE.json
+```
+
+The raw native candidate report SHA-256 is `23d5cf0abfa5c080d08fa803f38347e6cc5768ce9a2bec95ac5bb66275a619aa`. The native corroboration does not measure GPU performance.

@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import {readFile,writeFile} from 'node:fs/promises';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {createVeilreachNearbyTerrain} from './src/veilreach/nearby-terrain.mjs';
+import {groundCell} from './src/block-packs/pack-2/ground.mjs';
+import {raycast} from './src/voxel.mjs';
+const [rawReport,output]=process.argv.slice(2), started=performance.now();
+const report=JSON.parse(await readFile(rawReport,'utf8'));
+const pose=JSON.parse(report.failure).ending;
+const base=new FourRegionWorld(report.seed,fourRegionProfile(report.seed,report.generator)),world=new Pack2LiveWorld(base);
+const eye=[pose.x,pose.feet+1.55,pose.z], d=pose.yaw, camera={eye,forward:[Math.sin(d),0,Math.cos(d)],
+  right:[-Math.cos(d),0,Math.sin(d)],up:[0,1,0],aspect:374/245,tan:Math.tan(72*Math.PI/360)};
+const scratchPaving=[0,50,0,71,groundCell(71,0)];
+const { drop }=base.celestialFrontierSpillway;
+function surfacePicker(j) {
+  const cols=27,rows=17,samples=cols*rows,s=(Math.floor(samples/2)+j*97)%samples;
+  const u=(2*(s%cols)+1)/cols-1, v=(2*Math.floor(s/cols)+1)/rows-1;
+  return camera.forward.map((value,i)=>value+camera.tan*(u*camera.aspect*camera.right[i]+v*camera.up[i]));
+}
+function stopOnError(operation) {
+  try {return {value:operation()};}
+  catch(error) {return {error:error.message, stack:error.stack};}
+}
+const baseline=[];
+for(let j=0;j<459;j++){
+  const aim=surfacePicker(j);
+  const prior=stopOnError(()=>raycast(world,eye,aim,80));
+  assert.equal(prior.error,undefined);
+  baseline.push(prior.value);
+}
+assert.equal(world.placePack2(...scratchPaving),true);
+assert.equal(world.pack2Snapshot().cells.length,1);
+const fresh=world.save(), overlay=world.pack2Snapshot();
+const incidents=[];
+for(let j=0;j<459;j++){
+  const direction=surfacePicker(j);
+  const now=stopOnError(()=>raycast(world,eye,direction,80));
+  if(!now.error)continue;
+  const length=Math.hypot(...direction), unit=direction.map(value=>value/length);
+  const shifted=eye.map((value,i)=>value+unit[i]*60);
+  const local=raycast(world,shifted,unit,20,{includeNaturalPack2Water:true});
+  const capped=raycast(world,eye,unit,64);
+  incidents.push({sample:j,direction,error:now.error,baseline:baseline[j],capped,local,
+    originalFallCell:drop.find(cell=>cell.every((value,i)=>value===local?.hit[i])),
+    globalDistance:local?60+local.distance:null});
+}
+assert.deepEqual(incidents,[]);
+const originalSamples=[10,199,280].map(sample=>{
+  const direction=surfacePicker(sample);
+  return {sample,near:raycast(world,eye,direction,64),far:raycast(world,eye,direction,80)};
+});
+assert.deepEqual(originalSamples.slice(0,2).map(({far,near})=>[far.hit,near.hit]),
+  [[[608,163,506],[608,163,506]],[[606,158,507],[606,158,507]]]);
+assert.equal(originalSamples[2].near,null);
+assert.deepEqual(originalSamples[2].far.hit,[614,170,505]);
+assert.ok(Math.abs(originalSamples[2].far.distance-68.1392351264486)<1e-8);
+const layer=createVeilreachNearbyTerrain({isContextLost:()=>false});
+function* noMesh(){return {vertices:new Float32Array(),indices:null,water:new Float32Array()};}
+let actual;
+for(let step=0;step<120&&!actual;step++){
+  const tested=stopOnError(()=>layer.step(world,pose,camera,new Map(),noMesh,performance.now()));
+  if(tested.error)actual={...tested,step};
+}
+assert.equal(actual,undefined);
+
+assert.deepEqual(world.save(),fresh);assert.deepEqual(world.pack2Snapshot(),overlay);
+const result={seed:report.seed,generator:report.generator,sourceVersion:base.upperSourceProfile.sourceVersion,
+  pose,camera,screen:'374x245 canvas from the 640x300 mobile viewport and verified grip/bezel sizes, turn pitch zero',scratchSidecarWitness:scratchPaving,baselineRays:baseline.length,
+  samples:originalSamples,incidents,actualViewportSampler:{passed:true,steps:120},nativeTerrainAndScratchOverlayExact:true,milliseconds:Math.round(performance.now()-started)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({...result,incidents:incidents.length}));
