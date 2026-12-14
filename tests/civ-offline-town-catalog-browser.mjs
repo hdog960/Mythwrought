@@ -9,9 +9,10 @@ assert.ok(bootPath && decisionPath && capacityPath && directory && output && /^h
 const [boot, decision, capacity] = await Promise.all([bootPath, decisionPath, capacityPath].map(path => readFile(path).then(JSON.parse)));
 assert.equal(boot.stage, 'stock mode creation, installed cold reload and original save preservation verified');
 assert.equal(boot.mode, 'rpg');
-const classification = decision.additionalCityUses || decision.entries.every(row => row.classes.length === 1 && row.classes[0] === 'city') ?
-  'city' : 'town';
-const label = classification === 'city' ? 'City' : 'Town';
+const classification = decision.additionalCityUses ? 'city' :
+  ['town', 'city', 'village'].find(name => decision.entries.every(row => row.classes.includes(name)));
+assert.ok(classification);
+const label = classification[0].toUpperCase() + classification.slice(1);
 const originals = decision.entries.map(({ canonicalId, sourceVersion, classes, turns, orientation, rooms = 0 }) =>
   ({ canonicalId, sourceVersion, classes, turns: [turns ?? orientation].flat(), rooms }));
 assert.ok(originals.length && originals.every(row => row.classes.includes(classification)));

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-civilization-foundation-roof-screen-rc1';
-const ASSET_RELEASE='20261214-civilization-foundation-roof-screen-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-original-forest-bathhouses-rc1';
+const ASSET_RELEASE='20261214-original-forest-bathhouses-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -918,6 +918,7 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/services/b9335b98608840b38ba8324ca7152bca5aba92c59fc8e769e200c9742b3df520.json.gz",
   "./assets/civilization/ordinary-desert-production/services/02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98.json.gz",
   "./assets/civilization/ordinary-desert-production/services/3dc5c88696c9a730225ab9363068de75a5e4f8dd500741b9db9677a214f6b513.json.gz",
+  "./assets/civilization/ordinary-desert-production/services/3db690a28990c3504e35be788cdb4decf688c8a3cf72c899eb2a5654e8aed54b.json.gz",
   "./src/civilization/desert-village-workplaces.mjs",
   "./src/civilization/snow-village-workplaces.mjs",
   "./src/civilization/barn-stock-commerce.mjs",

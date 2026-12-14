@@ -12,6 +12,8 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = JSON.parse(await readFile(terrainPath));
 const row = terrain.results.find(entry => entry.canonicalId === canonicalId && entry.state === 'native-placement');
 assert.ok(row?.accepted.interiors.publicCell || row?.accepted.interiors.workday?.visitor.cell);
+const forestBath = terrain.site?.biome === 'enchanted-forest';
+if (forestBath) assert.equal(row.accepted.interiors.occupation, 'bath-attendant');
 const shop = Boolean(row.accepted.interiors.workday);
 const at = local => local.map((coordinate, axis) => coordinate + row.accepted.origin[axis]);
 const proof = shop ? { route: row.accepted.interiors.workday.route.map(at), publicCell: at(row.accepted.interiors.workday.visitor.cell) } :
@@ -26,7 +28,8 @@ const entries = Array.from({ length: saved.length }, (_, index) => {
   return [key, saved.getItem(key)];
 });
 const report = { identity, canonicalId, sourceVersion: row.sourceVersion, stageSha256: row.accepted.stageSha256,
-  scope: 'Representative installed City workplace on original generated terrain', stage: 'install the exact City candidate', errors: [] };
+  scope: forestBath ? 'Representative installed Forest bathhouse on original generated terrain' :
+    'Representative installed City workplace on original generated terrain', stage: 'install the exact workplace candidate', errors: [] };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
@@ -61,9 +64,9 @@ try {
   }), true);
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  report.stage = 'mount the original City workplace and finish a staffed visit';
+  report.stage = 'mount the original workplace and finish a staffed visit';
   await write();
-  report.workday = await page.evaluate(async ({ entries, record, identity, stageSha256, proof, canonicalId, shop }) => {
+  report.workday = await page.evaluate(async ({ entries, record, identity, stageSha256, proof, canonicalId, shop, forestBath }) => {
     const [owner, repair, stageOps, service, mountain, runtime, materializer, civilization, live] = await Promise.all([
       'civilization/placement-owner', 'civilization/placement-save-repair', 'civilization/placement-stage',
       'civilization/service-placement', 'manual-biomes/mountain-v8-isolated-storage', 'manual-biomes/m2-runtime-bridge',
@@ -80,11 +83,11 @@ try {
       if (pending.state !== 'prior') return pending;
       return lease.apply(port => repair.writeReviewedVillageSave(port, native), { resumeReviewed: true });
     });
-    require(staged.state === 'staged', 'The original City workplace failed to stage: ' + staged.state);
+    require(staged.state === 'staged', 'The original workplace failed to stage: ' + staged.state);
     const transactionScope = service.combinedVillagePlacementScope(scope);
     const indexed = mountain.mountainV8DatabaseFactory(indexedDB);
     const committed = await service.resumeGeneratedVillageCohort({ ...options, record, indexedDB: indexed, transactionScope });
-    require(committed.ok, 'The original City workplace receipt failed: ' + committed.reason);
+    require(committed.ok, 'The original workplace receipt failed: ' + committed.reason);
     const { world } = runtime.openM2World(storage, runtime.planM2WorldChoice(String(scope.seed)));
     materializer.mountSettlementConstruction(world, storage, { allowCompactPack1: true });
     const poseAt = ([x, feet, z]) => ({ x, feet, z, onGround: true });
@@ -92,18 +95,26 @@ try {
     const ports = { indexedDB, storage, getWorld: () => world, readPlayer: () => pose,
       readCitizen: id => mobs?.citizenStatus(id), isCurrent: () => true, canTrade: () => true };
     const receipts = { scope: identity, placement: committed.receipt, placementSha256: stageSha256 };
-    const auxiliary = shop ? null : await civilization.openDesertSettlementWorkplaces(ports, receipts);
+    const biome = forestBath ? 'enchanted-forest' : 'desert';
+    const auxiliary = shop || forestBath ? null : await civilization.openDesertSettlementWorkplaces(ports, receipts);
+    let regional;
+    if (forestBath) {
+      const [{ openVillageWorkplaces }, { originalForestBathhouses }] = await Promise.all([
+        import('/src/civilization/desert-village-workplaces.mjs'), import('/src/civilization/original-forest-bathhouses.mjs'),
+      ]);
+      regional = await openVillageWorkplaces(ports, receipts, { biome, contracts: originalForestBathhouses });
+    }
     const workplace = shop ? (await (await import('/src/civilization/original-desert-shop-workplaces.mjs'))
       .openOriginalDesertShops(ports, receipts)).find(row => row.canonicalId === canonicalId) :
-      auxiliary.workplaces.find(row => row.canonicalId === canonicalId && row.occupation === proof.occupation);
+      (regional ?? auxiliary.workplaces).find(row => row.canonicalId === canonicalId && row.occupation === proof.occupation);
     require(workplace?.citizen, 'The original City workplace could not register');
     const barn = proof.occupation === 'barn-worker';
     const venue = shop ? workplace.commerce : barn ? auxiliary.grain : null;
     mobs = live.createLiveMobSession({ world, seed: scope.seed, storage, physicalSections: true, resident: () => true,
-      biomeAt: () => 'desert', skyAt: () => ({ light: 1, dayPhase: 'day' }), caveAt: () => ({ underground: false }),
+      biomeAt: () => biome, skyAt: () => ({ light: 1, dayPhase: 'day' }), caveAt: () => ({ underground: false }),
       playerAt: () => [pose.x, pose.feet, pose.z], playerGrounded: () => pose.onGround, protectedCitizens: [workplace.citizen] });
     try {
-      const available = venue ? venue.isTradeAvailable : auxiliary.readWarmRoom;
+      const available = venue ? venue.isTradeAvailable : forestBath ? workplace.observe : auxiliary.readWarmRoom;
       require(!available(), 'The unstaffed service opened');
       const [x, feet, z] = proof.publicCell;
       pose = poseAt([x + .5, feet, z + .5]);
@@ -111,7 +122,7 @@ try {
       while (!available() && ticks < 3600) { mobs.advance(.05); ticks++; }
       const citizen = mobs.citizenStatus(workplace.citizen.id);
       const expected = shop ? workplace.occupation === 'bookseller' ? 'staff-bookshop-counter' : 'staff-jewelry-counter' :
-        barn ? 'attend-cart-receiving' : 'attend-warm-room';
+        barn ? 'attend-cart-receiving' : forestBath ? 'attend-bathing-court' : 'attend-warm-room';
       require(citizen.actor.grounded && citizen.intent === expected, 'The original workday did not finish: ' + JSON.stringify(citizen));
       const visit = workplace.observe();
       require(visit?.point.join(',') === proof.publicCell.join(','), 'The original visitor stance differs');
@@ -133,7 +144,7 @@ try {
         ledgerKey: JSON.stringify([transactionScope.worldId, transactionScope.profileId, transactionScope.generation]),
         scheduleKey: 'mythwrought-civ-' + workplaceId + '-workday-v1:' + identity.seed };
     } finally { mobs.dispose(); }
-  }, { entries, record, identity, proof, stageSha256: row.accepted.stageSha256, canonicalId, shop });
+  }, { entries, record, identity, proof, stageSha256: row.accepted.stageSha256, canonicalId, shop, forestBath });
   assert.ok(report.workday.worldExact);
   const before = await coldRead(report.workday);
   const receipts = JSON.parse(before.ledger).receipts;
@@ -150,8 +161,39 @@ try {
   assert.deepEqual(await coldRead(report.workday), before);
   assert.ok(before.schedule && before.offline);
   report.cold = { exactLedger: true, exactWorkday: true, offline: before.offline };
+  if (forestBath) {
+    await page.evaluate(async () => {
+      const { V8_ACTIVE_KEY } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+      localStorage.setItem(V8_ACTIVE_KEY, '1');
+    });
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+    await page.waitForFunction(({ seed, generator }) => {
+      const profile = window.__mythwroughtTest?.fourBiomeProfile();
+      return profile?.seed === seed && profile.generator === generator;
+    }, identity, { timeout: 120000 });
+    await page.evaluate(point => window.__mythwroughtTest.teleportCave(...point), proof.publicCell);
+    report.visual = await page.waitForFunction(([x, y, z]) => {
+      const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+      if (navigator.onLine || !pose.onGround || pose.creative || !game.flightInfo().resident ||
+          Math.hypot(pose.x - x - .5, pose.feet - y, pose.z - z - .5) >= .10) return null;
+      const gpu = game.mobAcceptanceSnapshot(), { manual14PhysicalBlocks, pack3PhysicalBlocks } = game.snapshot();
+      return { position: [pose.x, pose.feet, pose.z], stockResident: true, offline: !navigator.onLine,
+        manual14PhysicalBlocks, pack3PhysicalBlocks, glError: gpu.glError, contextLost: gpu.contextLost };
+    }, proof.publicCell, { timeout: 120000 }).then(handle => handle.jsonValue());
+    assert.ok(report.visual.manual14PhysicalBlocks >= 6);
+    assert.deepEqual([report.visual.glError, report.visual.contextLost], [0, false]);
+    const image = await page.evaluate(async ({ seed, includePack3 }) => {
+      const [{ readVillagePlacementSave }, { mountainV8Storage }] = await Promise.all([
+        import('/src/civilization/placement-save-repair.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+      ]);
+      return readVillagePlacementSave(mountainV8Storage(localStorage), seed, { includePack3 });
+    }, { seed: identity.seed, includePack3: Object.hasOwn(stage.staged, 'pack3') });
+    assert.deepEqual(image, stage.staged);
+    report.visual.exactConstruction = true;
+  }
   assert.deepEqual(report.errors, []);
-  report.stage = 'original City workplace staffed, served its visitor and recovered offline';
+  report.stage = forestBath ? 'original Forest bathhouse staffed, served its visitor and recovered offline' :
+    'original City workplace staffed, served its visitor and recovered offline';
 } catch (error) {
   report.failure = error.message;
   throw error;

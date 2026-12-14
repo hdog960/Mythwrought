@@ -9,9 +9,10 @@ import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-m
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
-import { inspectDesertVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
+import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
+import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
@@ -34,18 +35,22 @@ const directoryOption = selection.find(value => value.startsWith('--geometry-dir
 const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
 const homeOption = selection.find(value => value.startsWith('--native-homes='));
 const homeReport = homeOption && JSON.parse(await readFile(homeOption.slice('--native-homes='.length)));
-const siteOption = selection.find(value => value.startsWith('--city-site='));
-const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/^--city-site=(\d+)$/)?.[1]);
+const bathOption = selection.find(value => value.startsWith('--forest-baths='));
+const bathReport = bathOption && JSON.parse(await readFile(bathOption.slice('--forest-baths='.length)));
+const classification = bathReport ? 'village' : 'city';
+const siteOption = selection.find(value => value.startsWith(bathReport ? '--forest-clearing=' : '--city-site='));
+const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
-const ids = selection.filter(value => value !== directoryOption && value !== orientationOption && value !== homeOption && value !== siteOption);
+const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, bathOption, siteOption].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
   (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
-    Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(siteOption)),
-'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original medium or large City designs, with optional --turn=0..3.');
+  Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(bathOption)) + Number(Boolean(siteOption)) &&
+  (!bathReport || !homeReport),
+'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight City designs, or --forest-baths=REPORT and original Forest bathhouses.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
 const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
@@ -55,6 +60,7 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
   load('tools/building-pool/fixture-placement-contracts.mjs'), load('tools/building-pool/trace-trade-navigation.mjs'),
 ]);
 if (homeReport) assert.deepEqual([homeReport.builderHead, homeReport.builderTree], [builderHead, builderTree]);
+if (bathReport) assert.deepEqual([bathReport.builderHead, bathReport.builderTree], [builderHead, builderTree]);
 const values = new Map();
 const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
   getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
@@ -63,7 +69,7 @@ const { world } = await createMountainV8CandidateWorld(seedText, { confirmed: tr
   locks: { request: (name, { mode }, run) => run({ name, mode }) },
   allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
 const site = discoverProceduralSettlementSite(world, ...region, alternateSite);
-assert.ok(site?.classification === 'city');
+assert.ok(site?.classification === classification && (!bathReport || site.biome === 'enchanted-forest'));
 mountSettlementConstruction(world, storage, { allowCompactPack1: true });
 const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...values]]);
 const before = snapshot();
@@ -75,10 +81,13 @@ let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead
 const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
-  const auxiliary = site.biome === 'desert' && canonicalId.startsWith('r1:') && ['bathhouse', 'farm-barn'].includes(entry?.category);
+  const forestBath = bathReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
+  const auxiliary = forestBath || !bathReport && site.biome === 'desert' && canonicalId.startsWith('r1:') &&
+    ['bathhouse', 'farm-barn'].includes(entry?.category);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
-  const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : representedSettlementFunctions('city', [entry?.category])[0];
-  if (!source || entry?.biome !== site.biome || !['medium', 'large'].includes(entry.size) || !role) {
+  const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : representedSettlementFunctions(classification, [entry?.category])[0];
+  if (!source || entry?.biome !== site.biome || !(bathReport ? forestBath && entry.category === 'bathhouse' :
+    ['medium', 'large'].includes(entry.size) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
     rejectedBeforeRead++;
@@ -99,7 +108,16 @@ for (const canonicalId of ids) {
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
   try {
     const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
-    if (reviewedHome) {
+    if (forestBath) {
+      assert.ok(forestBath.state === 'native-compatible' && forestBath.nativeAccess.walkableCellsChecked > 0 &&
+        forestBath.workday?.occupation === 'bath-attendant' && forestBath.workday.liveCoverage);
+      assert.deepEqual(forestBath.producer, { path: source.sourcePath, blob: source.sourceBlob });
+      hearthEntry = forestBath;
+      contract = createPlacementContract(forestBath.placement);
+      buildingOverlay = candidate => buildReviewedHearthOverlay(candidate, sourceVersion, {
+        fixtureOverlays: { [canonicalId]: { sourceVersion, overrides: forestBath.fixtureOverrides } },
+      }, buildHearthsDoorSuccessor);
+    } else if (reviewedHome) {
       assert.ok(reviewedHome.state === 'native-compatible' && reviewedHome.nativeAccess.walkableCellsChecked > 0 && reviewedHome.rooms.length > 0);
       assert.deepEqual(reviewedHome.producer, { path: source.sourcePath, blob: source.sourceBlob });
       hearthEntry = reviewedHome;
@@ -194,7 +212,7 @@ for (const canonicalId of ids) {
   const materialHeights = [...new Set([...roof, ...(moduleCells ?? [])].map(({ at }) => at[1]))], materialAlignments = new Map();
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
-    const search = scanHearthPlot(world, site, contract, planBuildingPlacement, 'city', {
+    const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
       centers: centers.slice(offset, offset + 8), radius: homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
       supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
       ...(homeReport && { isReserved: outsideRegion }),
@@ -243,7 +261,7 @@ for (const canonicalId of ids) {
     try {
       const survey = { site, plots: [{ candidate }], isCurrent: () => true };
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
-        scope.settlement === 'city' ? blueprint : null };
+        scope.settlement === classification ? blueprint : null };
       const writer = await prepareSettlementMaterializer({ world, survey, catalog,
         buildHearthsDoorSuccessor: buildingOverlay });
       let readback;
@@ -256,7 +274,8 @@ for (const canonicalId of ids) {
       if (hearthEntry) {
         const plots = [{ canonicalId, sourceVersion, origin: plan.origin, turns: plan.turns }];
         if (auxiliary) {
-          const [verified] = inspectDesertVillageWorkplaces(cold, plots);
+          const [verified] = forestBath ? inspectVillageWorkplaces(cold, plots, originalForestBathhouses) :
+            inspectDesertVillageWorkplaces(cold, plots);
           assert.ok(verified?.publicCell, 'The original staffed service requires its mounted workday and public stance');
           interiors = { occupation: verified.contract.occupation, route: verified.route, publicCell: verified.publicCell };
         } else {
