@@ -1,0 +1,150 @@
+{
+  "scope": "Installed exact original Clay roof and natural upper terrain composition",
+  "source": "r1:house:desert:medium:005",
+  "sourceVersion": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+  "seed": 180,
+  "generator": "mythwrought-upper-veilreach-v2",
+  "owner": [
+    5,
+    4,
+    8
+  ],
+  "key": "sky:5,4,7",
+  "stance": [
+    80,
+    147,
+    67
+  ],
+  "aim": [
+    82,
+    147,
+    71
+  ],
+  "stage": "exact composed owner drawn and recovered offline with strict literal parity",
+  "expectedUpload": {
+    "vertices": "40162da83b1ddcad559d54f7946aece9d9cdf69449c5f8a7ebf66bfc33e1281c",
+    "indices": "aac403612c20707e692034a81e2a9d8c622a6c1066126665d84660f882efb076",
+    "vertexBytes": 692424,
+    "indexBytes": 76644,
+    "indexCount": 38322
+  },
+  "manifest": {
+    "version": "20261214-v1241",
+    "sha256": "ad0ccb6b5ba1c8df3dc91ba8e0c190761505e17f54013722cbc1e2ed9370844a",
+    "assets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/terrain-mesh-composition.mjs": "375911b48aac100cf343be580e68e4ade805bf83f07843ccb97d469cbeab3bd3",
+      "./src/indexed-terrain-geometry.mjs": "5d72dab6e44aaff19b3670d5451e0c63fbd8b9ee83119c94ad0713a1557b7b4a",
+      "./src/builder-assets/pack3-runtime.mjs": "ce26fc76947b898ffdd5a7f10259ac4072e7e410a9f7a3f1b62c471525bfdaae",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    }
+  },
+  "errors": [],
+  "release": "20261214-dense-roof-grounded-aprons-rc1",
+  "beforeResidency": {
+    "upperBytes": 769068,
+    "upperOwners": 1
+  },
+  "beforeDraw": {
+    "vertexSha256": "40162da83b1ddcad559d54f7946aece9d9cdf69449c5f8a7ebf66bfc33e1281c",
+    "indexSha256": "aac403612c20707e692034a81e2a9d8c622a6c1066126665d84660f882efb076",
+    "indexCount": 38322
+  },
+  "afterResidency": {
+    "upperBytes": 769068,
+    "upperOwners": 1
+  },
+  "afterDraw": {
+    "vertexSha256": "40162da83b1ddcad559d54f7946aece9d9cdf69449c5f8a7ebf66bfc33e1281c",
+    "indexSha256": "aac403612c20707e692034a81e2a9d8c622a6c1066126665d84660f882efb076",
+    "indexCount": 38322
+  },
+  "exactOriginalCells": 84,
+  "overlaySha256": "8727f7d58fc6ab714e1c8ad08254fae772a5ccfebef4a7b7f4a2e7fca881975c",
+  "artParity": {
+    "scope": "installed upper roof shader replay",
+    "rise": 0,
+    "owner": [
+      5,
+      4,
+      8
+    ],
+    "observedCells": 84,
+    "contactUnderlay": true,
+    "visibleInputs": 23052,
+    "overlaySha256": "8727f7d58fc6ab714e1c8ad08254fae772a5ccfebef4a7b7f4a2e7fca881975c",
+    "installedAssets": {
+      "./src/main.mjs": "84698a73c565e71e1cfd7e0a3b15555fa633b876fa026db55bfcc19113704241",
+      "./src/terrain-mesh-composition.mjs": "375911b48aac100cf343be580e68e4ade805bf83f07843ccb97d469cbeab3bd3",
+      "./src/indexed-terrain-geometry.mjs": "5d72dab6e44aaff19b3670d5451e0c63fbd8b9ee83119c94ad0713a1557b7b4a",
+      "./src/builder-assets/pack3-runtime.mjs": "ce26fc76947b898ffdd5a7f10259ac4072e7e410a9f7a3f1b62c471525bfdaae",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    },
+    "shaders": {
+      "vertex": "346ddd68198e5dc9e75833baeaa95ca33987d9a3956822486f53a94b4f12c715",
+      "fragment": "a4025e1b1cfb17ddb1c4c01c1e109158e53cd3c4dbf94274110aaeb38487dacf"
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "varyingVectors": 31,
+    "glError": 0,
+    "attributes": {
+      "triangles": 7684,
+      "packedVertices": 9054,
+      "literalTriangles": 7684,
+      "packedBytes": 372048,
+      "uvTolerance": 0.000030517578125,
+      "maxUvError": 0,
+      "sourceSha256": "b01a132182cb321ed9f6a3eb67ded1449171280aa9ab808adba774a3ea7d6654",
+      "packedSha256": "e9879928db2f27e6971dbed25f5b9807840ea5a953d48d65f26cb13fe11db7b4",
+      "indicesSha256": "ad1e59599495dfbe121e49faaa4bebc7e744d30a278ecc22b704b05b6c437a4a"
+    },
+    "framebuffer": [
+      620,
+      460
+    ],
+    "rgbTolerance": 1,
+    "silhouetteTolerance": 0,
+    "views": [
+      {
+        "title": "above-detail",
+        "offset": [
+          0.75,
+          2,
+          -1.1
+        ],
+        "tanHalfFov": 0.3,
+        "visible": 225056,
+        "artPixels": 190337,
+        "silhouette": 0,
+        "changed": 3,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 1,
+        "firstFailures": [],
+        "referenceSha256": "a8184930e7feb29e2e5f6599aa921a7e09f6a4ba1cb66242f2d95d626c2801a6",
+        "indexedSha256": "a7d809bf1604b9052a6e4144e27343c30bf1707b85530eaaa7bac95906ccb3c6"
+      },
+      {
+        "title": "beneath",
+        "offset": [
+          -7,
+          -10,
+          12
+        ],
+        "tanHalfFov": 0.58,
+        "visible": 32104,
+        "artPixels": 23065,
+        "silhouette": 0,
+        "changed": 0,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 0,
+        "firstFailures": [],
+        "referenceSha256": "c678a217eaab39995338580fbc8318a4e9f319605567ee99690f023bef9ef16f",
+        "indexedSha256": "c678a217eaab39995338580fbc8318a4e9f319605567ee99690f023bef9ef16f"
+      }
+    ]
+  }
+}
