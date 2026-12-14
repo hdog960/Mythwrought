@@ -1,0 +1,45 @@
+{
+  "stage": "verify real IndexedDB checkpoint refusal and late upgrade while offline",
+  "mode": "duplicative-rpg",
+  "seed": 1775983142,
+  "errors": [],
+  "confirmations": [],
+  "release": "20261214-durable-recovery-rc1",
+  "checkpointLifecycle": {
+    "offline": true,
+    "cold": {
+      "error": "Verified local storage required",
+      "databasePresent": false,
+      "events": []
+    },
+    "blocked": {
+      "error": "Temporal database open blocked",
+      "events": [
+        [
+          "blocked",
+          1,
+          2
+        ],
+        [
+          "upgradeneeded",
+          1,
+          2
+        ],
+        [
+          "transaction-abort"
+        ],
+        [
+          "error",
+          "AbortError"
+        ]
+      ],
+      "version": 1,
+      "stores": [
+        "original"
+      ],
+      "markerPreserved": true
+    }
+  },
+  "failure": "Expected values to be strictly deep-equal:\n+ actual - expected\n\n  {\n    databasePresent: false,\n+   error: 'Verified local storage required',\n+   events: []\n-   error: 'Saved lifetime checkpoint is unavailable',\n-   events: [\n-     [\n-       'upgradeneeded',\n-       0,\n-       1\n-     ],\n-     [\n-       'transaction-abort'\n-     ],\n-     [\n-       'error',\n-       'AbortError'\n-     ]\n-   ]\n  }\n",
+  "status": "Move, look, mine and place · ☰ for help"
+}
