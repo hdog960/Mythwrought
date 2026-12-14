@@ -61,7 +61,7 @@ export function createManualFivePackLiveBuilder({
      throw Error('Source-backed Pack1/4 seed layer is not mounted in this world');
     const row={asset:asset.symbol,numericId:asset.numericId,at,
      orientation:asset.orientation,
-     ...(asset.sourcePack===1?{variant:asset.variant}:{})};
+     ...(asset.variant!==null?{variant:asset.variant}:{})};
     if(record.supportAt!==undefined)row.supportAt=record.supportAt;
     const r=bridge.placeMany([row],{playerBody:body});
     if(!r.ok)return failure(r.reason);
@@ -143,7 +143,7 @@ export function createManualFivePackLiveBuilder({
     if(a.sourcePack!==1&&a.sourcePack!==4)
      throw Error('Mixed five-pack batch requires future multi-owner transaction approval');
     return {asset:a.symbol,numericId:a.numericId,at:[...record.at],
-      orientation:a.orientation,...(a.sourcePack===1?{variant:a.variant}:{}),
+      orientation:a.orientation,...(a.variant!==null?{variant:a.variant}:{}),
       ...(record.supportAt!==undefined?{supportAt:record.supportAt}:{})};
    });
    const result=bridge.placeMany(rows,{playerBody:playerBox(player??getPlayer())});

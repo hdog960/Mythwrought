@@ -1,4 +1,5 @@
 import { resolveManualFivePackAsset } from '../builder-assets/manual-five-pack.mjs';
+import { validateManual14ChunkBudgets } from '../builder-assets/manual14-mesh.mjs';
 import { Pack3ChunkBudgetExceeded, validatePack3ChunkVertexBudget } from '../builder-assets/pack3-runtime.mjs';
 import { Pack3UncertifiedRotation } from '../builder-assets/pack3.mjs';
 import { biome130Block } from '../biome130-registry.mjs';
@@ -19,6 +20,22 @@ function requirePlacement(ok, reason) {
 
 const resolveHearthCell = cell => resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
   orientation: cell.orientation === 'none' ? 'north' : cell.orientation, variant: cell.variant });
+
+function manualHearthRow(cell, shape, orientation, at) {
+  return { at: at(cell.at), asset: cell.asset, numericId: shape.numericId, sourcePack: shape.sourcePack, orientation,
+    ...(shape.variant !== null && { variant: shape.variant }),
+    ...(shape.sourcePack === 1 && cell.supportAt && { supportAt: at(cell.supportAt) }) };
+}
+
+export function validateHearthManual14Budget(cells, plan, at, allowCompactPack1) {
+  const records = cells.map(cell => {
+    const original = resolveHearthCell(cell);
+    const orientation = (original.orientation + plan.turns) % 4;
+    const shape = plan.turns === 0 ? original : resolveHearthCell({ ...cell, orientation });
+    return { ...manualHearthRow(cell, shape, orientation, at), shape };
+  });
+  return validateManual14ChunkBudgets(records, { allowCompactPack1 });
+}
 
 export function validateHearthRoofBudget(overlay, plan, at) {
   const roofs = [];
@@ -125,12 +142,7 @@ function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, ro
     } else if (shape.sourcePack === 3) {
       roofRows.push({ at: position, asset: cell.asset, orientation });
     } else if (shape.sourcePack === 1 || shape.sourcePack === 4) {
-      const row = { at: position, asset: cell.asset, numericId: shape.numericId, orientation };
-      if (shape.sourcePack === 1) {
-        row.variant = shape.variant;
-        if (cell.supportAt) row.supportAt = at(cell.supportAt);
-      }
-      manualRows.push(row);
+      manualRows.push(manualHearthRow(cell, shape, orientation, at));
     } else {
       requirePlacement(shape.sourcePack === 5, 'Unknown house material owner');
       furnishingRows.push({ asset: cell.asset, position, orientation, variant: shape.variant });

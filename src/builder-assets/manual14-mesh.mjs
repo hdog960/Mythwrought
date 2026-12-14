@@ -62,7 +62,7 @@ function trianglesForPack1(asset,compact){
  return {opaque:new Float32Array(out),transparent:new Float32Array(transparent)};
 }
 function trianglesForPack4(asset){
- const rendered=pack4BuilderAsset(asset.asset,{candidateId:asset.numericId,rotation:asset.orientation});
+ const rendered=pack4BuilderAsset(asset.asset,{candidateId:asset.numericId,rotation:asset.orientation,assembly:asset.variant});
  const opaque=[],transparent=[];
  for(const [source,out] of [[rendered.previewMesh.opaque,opaque],
                             [rendered.previewMesh.translucent,transparent]]){

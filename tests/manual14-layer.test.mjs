@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
 import {MANUAL_FIVE_PACK_CATALOG} from '../src/builder-assets/manual-five-pack.mjs';
 import {PACK1_BUILDER_CATALOG} from '../src/block-packs/pack-1/builder-handoff.mjs';
+import {OPEN_FLUE_MASONRY} from '../src/block-packs/pack-4/hearth-civic.mjs';
 import {createManual14Layer,createManual14SavedBridge,MANUAL14_FORMAT} from '../src/builder-assets/manual14-layer.mjs';
 
 const selected=(pack,id)=>MANUAL_FIVE_PACK_CATALOG.find(x=>x.pack===pack&&x.numericId===id);
@@ -73,6 +74,27 @@ test('seed-specific previous-good save persists and safely restores Pack 1/4 wit
  assert.equal(reloaded.layer.get([500,19,500]).numericId,9);
  assert.equal(reloaded.layer.get([502,19,500]).numericId,169);
  assert.equal(world.save().schema,1);
+});
+test('the original hollow hearth retains load-bearing joints and an open shaft after cold recovery',()=>{
+ const {world,storage}=fixture();
+ const [x,y,z]=[510,19,500];
+ assert.equal(world.set(x,y,z+1,BLOCK.STONE),true);
+ const hearth={asset:'pack4:064',numericId:177,variant:OPEN_FLUE_MASONRY,at:[x,y,z]};
+ const joint={asset:'pack4:063',numericId:176,variant:OPEN_FLUE_MASONRY,at:[x,y+1,z]};
+ const cap={asset:'pack4:063',numericId:176,at:[x,y+2,z]};
+ const before=JSON.stringify(world.save());
+ const bridge=createManual14SavedBridge(world,storage);
+ assert.throws(()=>bridge.layer.placeMany([hearth,{...joint,variant:null},{...cap,variant:OPEN_FLUE_MASONRY}]),/load-bearing masonry joint/);
+ assert.equal(bridge.layer.size(),0);
+ assert.equal(bridge.placeMany([hearth,joint,cap]).ok,true);
+ const saved=bridge.lastRaw;
+ const cold=createManual14SavedBridge(world,storage);
+ assert.equal(cold.lastRaw,saved);
+ assert.deepEqual(cold.layer.snapshot(),bridge.layer.snapshot());
+ assert.equal(cold.layer.collision([x+.46,y+.76,z+.46,x+.54,y+3,z+.54]),false);
+ assert.equal(cold.layer.collision([x+.19,y+.97,z+.21,x+.21,y+2,z+.25]),true);
+ assert.throws(()=>cold.layer.remove(hearth.at),/mounted dependent objects/);
+ assert.equal(JSON.stringify(world.save()),before);
 });
 test('external-tab and damaged manual14 sidecars fail closed without overwriting bytes',()=>{
  const {world,storage,masonry}=fixture();

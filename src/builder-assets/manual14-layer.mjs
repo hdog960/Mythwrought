@@ -12,6 +12,7 @@ import {inspectBodyFit} from '../voxel-shape-fit.mjs';
 import {saveFingerprint} from '../persistence.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './manual-five-pack.mjs';
 import {manual14ChunkKey,validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
+import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-civic.mjs';
 
 export const MANUAL14_FORMAT='mythwrought.manual-block-packs-1-and-4.v1';
 export const MANUAL14_MAX_CELLS=2048;
@@ -34,8 +35,9 @@ function decodeRecord(row){
  if(!source||row.asset!==source.symbol)throw RangeError('Unknown or mismatched manual 1/4 family ID');
  const turn=row.orientation??0;
  if(!Number.isInteger(turn)||turn<0||turn>3)throw RangeError('Invalid manual 1/4 orientation');
- const variant=source.pack===1?(row.variant??'lower'):null;
- if(source.pack===4&&row.variant!=null)throw Error('Pack4 alternate artwork uses an explicit numeric ID');
+ const variant=row.variant??(source.pack===1?'lower':null);
+ if(source.pack===4&&variant!==null&&variant!==OPEN_FLUE_MASONRY)
+  throw Error('Pack4 alternate artwork uses an explicit numeric ID');
  const shape=resolveManualFivePackAsset(source.symbol,{numericId:id,orientation:turn,variant});
  const supportAt=row.supportAt??null;
  if(supportAt!==null&&!bounded(supportAt))throw TypeError('Invalid explicit supporting cell');
@@ -54,8 +56,13 @@ function decodeRecord(row){
    supports:Object.freeze(anchors.map(x=>Object.freeze(x))),shape});
 }
 function asRecord(e){return {asset:e.asset,numericId:e.numericId,at:[...e.at],
- orientation:e.orientation,...(e.sourcePack===1?{variant:e.variant}:{}),
+ orientation:e.orientation,...(e.variant!==null?{variant:e.variant}:{}),
  ...(e.supportAt?{supportAt:[...e.supportAt]}:{})};}
+function chimneyCoursesTouch(lower,upper){
+ return lower.shape.collisionBoxes.some(base=>base[4]===1&&upper.shape.collisionBoxes.some(course=>course[1]===0&&
+  Math.min(base[3],course[3])-Math.max(base[0],course[0])>1e-6&&
+  Math.min(base[5],course[5])-Math.max(base[2],course[2])>1e-6));
+}
 function groupSections(entries){
  const groups=new Map();
  for(const entry of entries){
@@ -108,6 +115,12 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
     throw Error('Blocked by an existing saved/foreign physical cell');
    for(const support of entry.supports)if(world.ownsForgottenDepthsConstructionCell?.(...support)||!solidAt(support,entries))
     throw Error('Missing certified structural mount at '+key(support));
+   if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
+    const [x,y,z]=entry.at, below=entries.get(key([x,y-1,z]));
+    if((entry.variant===OPEN_FLUE_MASONRY||below?.variant===OPEN_FLUE_MASONRY)&&
+       !(below?.variant===OPEN_FLUE_MASONRY&&chimneyCoursesTouch(below,entry)))
+      throw Error('Original open chimney lacks a load-bearing masonry joint at '+key(entry.at));
+   }
    if(playerBody&&entry.shape.collisionBoxes.some(b=>pointIn(playerBody,worldBox(b,entry.at))))
     throw Error('Physical placement intersects player');
   }

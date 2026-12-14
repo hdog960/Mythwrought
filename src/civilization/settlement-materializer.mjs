@@ -8,6 +8,7 @@ import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-comp
 import { meshChunk } from '../voxel.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
+import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
 import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
@@ -74,6 +75,11 @@ function originalModulePlot(blueprint, plan) {
       facing === entrance.facing && at([x, y, z]).every((value, axis) => value === entrance.at[axis])))
       throw Error('Original module entrance differs from its plan');
   }
+  return { overlay: { staticPlacements: originalModuleStaticPlacements(blueprint, plan.sourceVersion), doors: [] }, at };
+}
+
+export function originalModuleStaticPlacements(blueprint, sourceVersion) {
+  const { width, height, depth } = blueprint.envelope;
   const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, authored, ...extra]) => {
     const cell = [x, y, z];
     const anvil = blueprint.type === 'blacksmith' && asset === 'pack5:088' && blueprint.features?.some(feature =>
@@ -90,7 +96,7 @@ function originalModulePlot(blueprint, plan) {
     const orientation = authored?.orientation, variant = authored?.variant ?? (anvil ? 'blackiron-horn' : undefined);
     return { at: cell, asset, orientation, variant };
   }));
-  return { overlay: { staticPlacements, doors: [] }, at };
+  return originalBlacksmithHearthPlacements(blueprint, sourceVersion, staticPlacements);
 }
 
 export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false } = {}) {

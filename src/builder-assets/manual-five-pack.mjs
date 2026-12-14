@@ -7,6 +7,7 @@ import {PACK2_BUILDER_SYMBOLS,PACK2_BUILDER_IDS,resolvePack2BuilderAsset} from '
 import {pack2ShapeOf} from '../pack2-integration.mjs';
 import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS,resolvePack3BuilderAsset} from './pack3.mjs';
 import {PACK4_BUILDER_CATALOG,pack4BuilderAsset} from '../block-packs/pack-4/builder-handoff.mjs';
+import {OPEN_FLUE_MASONRY} from '../block-packs/pack-4/hearth-civic.mjs';
 import {PACK5_BUILDER_CATALOG} from '../pack5-integration/catalog.mjs';
 import {resolvePack5BlueprintPhysical} from '../pack5-integration/blueprint-handoff.mjs';
 
@@ -103,9 +104,9 @@ export function resolveManualFivePackAsset(symbol,{
     const a=resolvePack3BuilderAsset(symbol,yaw);
     visible=a.shape.boxes;selection=a.shape.boxes;collision=a.shape.boxes;
   }else if(meta.pack===4){
-    if(variant!==null||Object.keys(state).length)
+    if((variant!==null&&variant!==OPEN_FLUE_MASONRY)||Object.keys(state).length)
       throw Error('Pack 4 numeric variant must use numericId, not state');
-    const a=pack4BuilderAsset(symbol,{candidateId:meta.numericId,rotation:yaw});
+    const a=pack4BuilderAsset(symbol,{candidateId:meta.numericId,rotation:yaw,assembly:variant});
     visible=a.visible.map(x=>x.bounds);selection=a.selection;collision=a.collision;
     if(a.mountOffset){supports=[a.mountOffset];supportPolicy=a.mount;}
   }else{

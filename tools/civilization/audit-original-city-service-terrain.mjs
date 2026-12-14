@@ -4,15 +4,16 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
+import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
 import { Pack3UncertifiedRotation, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
-import { validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
+import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, screenIndexedFoundation } from '../../src/civilization/settlement-foundation-centers.mjs';
-import { isOriginalModuleBlueprint, mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
+import { isOriginalModuleBlueprint, mountSettlementConstruction, originalModuleStaticPlacements, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { hasWalkableSettlementEntrance } from '../../src/civilization/village-connection.mjs';
@@ -56,18 +57,30 @@ const before = snapshot();
 const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
-let terrain, production, archiveReads = 0;
+let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
 const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
   const [role] = representedSettlementFunctions('city', [entry?.category]);
-  assert.ok(entry?.biome === site.biome && ['medium', 'large'].includes(entry.size) && role);
+  if (!source || entry?.biome !== site.biome || !['medium', 'large'].includes(entry.size) || !role) {
+    const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
+    results.push(result);
+    rejectedBeforeRead++;
+    console.log(JSON.stringify(result));
+    continue;
+  }
   if (!producerBlobs.has(source.sourcePath)) producerBlobs.set(source.sourcePath, git('rev-parse', builderHead + ':' + source.sourcePath));
   assert.equal(source.sourceBlob, producerBlobs.get(source.sourcePath));
   const { sourceVersion } = entry;
-  const { blueprint, archiveRead } = await readPinnedBlueprint(inherited, source, geometryDirectory);
+  const { blueprint: authoredBlueprint, archiveRead } = await readPinnedBlueprint(inherited, source, geometryDirectory);
   archiveReads += Number(archiveRead);
-  let institution, contract, home;
+  transferReads += Number(!archiveRead);
+  const producerId = authoredBlueprint.id;
+  // The native placement contract addresses the canonical slot. The original
+  // producer payload and its verified archive identity stay intact.
+  const blueprint = producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
+  const producer = producerId === canonicalId ? {} : { producerId };
+  let institution, contract, home, moduleCells;
   try {
     if (role === 'housing') {
       production ??= await openOrdinaryDesertProduction({ assets: catalogRoot, async fetcher(url) {
@@ -83,11 +96,11 @@ for (const canonicalId of ids) {
       institution = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
       contract = institution.contract;
     } else if (isOriginalModuleBlueprint(blueprint)) {
-      const manualCells = blueprint.modules.reduce((count, { cells }) =>
-        count + cells.filter(([, , , asset]) => asset.startsWith('pack1:') || asset.startsWith('pack4:')).length, 0);
-      if (manualCells > MANUAL14_MAX_CELLS) {
-        results.push({ canonicalId, sourceVersion, role, state: 'intrinsic-construction-limit',
-          owner: 'manual14', cells: manualCells, limit: MANUAL14_MAX_CELLS, attempts: 0 });
+      const staticPlacements = originalModuleStaticPlacements(blueprint, sourceVersion);
+      moduleCells = staticPlacements.filter(({ asset }) => asset.startsWith('pack1:') || asset.startsWith('pack4:'));
+      if (moduleCells.length > MANUAL14_MAX_CELLS) {
+        results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
+          owner: 'manual14', cells: moduleCells.length, limit: MANUAL14_MAX_CELLS, attempts: 0 });
         console.log(JSON.stringify(results.at(-1)));
         continue;
       }
@@ -96,7 +109,7 @@ for (const canonicalId of ids) {
       contract = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
     } else throw Error('Original source requires a different receiving construction owner');
   } catch (error) {
-    results.push({ canonicalId, sourceVersion, role, state: 'source-contract-exception', reason: error.message });
+    results.push({ canonicalId, sourceVersion, ...producer, role, state: 'source-contract-exception', reason: error.message });
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
@@ -121,7 +134,7 @@ for (const canonicalId of ids) {
   });
   const refusedTurns = originalTurns.filter(turn => !orientations.includes(turn));
   if (!orientations.length) {
-    results.push({ canonicalId, sourceVersion, role, state: 'intrinsic-orientation-refusal', refusedTurns, attempts: 0 });
+    results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-orientation-refusal', refusedTurns, attempts: 0 });
     console.log(JSON.stringify(results.at(-1)));
     continue;
   }
@@ -133,7 +146,7 @@ for (const canonicalId of ids) {
     terrain = step.value;
   }
   const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
-  const roofHeights = [...new Set(roof.map(({ at }) => at[1]))], roofAlignments = new Map();
+  const materialHeights = [...new Set([...roof, ...(moduleCells ?? [])].map(({ at }) => at[1]))], materialAlignments = new Map();
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, 'city', {
@@ -143,23 +156,27 @@ for (const canonicalId of ids) {
         const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
         if (seenPlots.has(key)) return 'already-tested-pose';
         seenPlots.add(key);
-        if (roof.length) {
+        if (materialHeights.length) {
           const { plan } = candidate, [x, y, z] = plan.origin;
           const alignment = [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
-            ...roofHeights.map(height => runtimeSectionForY(y + height))].join(',');
-          if (!roofAlignments.has(alignment)) {
+            ...materialHeights.map(height => runtimeSectionForY(y + height))].join(',');
+          if (!materialAlignments.has(alignment)) {
             const [width, , depth] = contract.dimensions;
             const at = tradePlacementTransform({ extents: { x: width, z: depth } }, plan);
             let refusal = null;
-            try { validateHearthRoofBudget({ staticPlacements: roof }, plan, at); }
+            try {
+              if (roof.length) validateHearthRoofBudget({ staticPlacements: roof }, plan, at);
+              if (moduleCells?.length) validateHearthManual14Budget(moduleCells, plan, at, true);
+            }
             catch (error) {
               if (error instanceof Pack3ChunkBudgetExceeded) refusal = 'pack3-section-budget';
               else if (error instanceof Pack3UncertifiedRotation) refusal = 'pack3-uncertified-rotation';
+              else if (error instanceof Manual14ChunkBudgetExceeded) refusal = 'manual14-section-budget';
               else throw error;
             }
-            roofAlignments.set(alignment, refusal);
+            materialAlignments.set(alignment, refusal);
           }
-          const refusal = roofAlignments.get(alignment);
+          const refusal = materialAlignments.get(alignment);
           if (refusal) return refusal;
         }
         promising.push(candidate);
@@ -211,12 +228,12 @@ for (const canonicalId of ids) {
       mountedRefusals.push({ origin: plan.origin, type: error.name, reason: error.message });
     }
   }
-  const result = { canonicalId, sourceVersion, role, state: accepted ? 'native-placement' : 'exception', centers: centers.length,
+  const result = { canonicalId, sourceVersion, ...producer, role, state: accepted ? 'native-placement' : 'exception', centers: centers.length,
     attempts, indexedRefusals, refusals, mountedRefusals, ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);
   console.log(JSON.stringify(result));
 }
 assert.equal(snapshot(), before);
-await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: ids.length,
-  archiveReads, transferReads: ids.length - archiveReads, results, saveUnchanged: true, productionQualified: false,
+await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
+  archiveReads, transferReads, rejectedBeforeRead, results, saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });

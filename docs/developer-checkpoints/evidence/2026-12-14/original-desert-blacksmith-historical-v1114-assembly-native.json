@@ -1,0 +1,402 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "authoredContracts": [
+    {
+      "path": "src/building-pool/roadmap-3/m1-pack4-physical.mjs",
+      "blob": "cdb82b92f3281ac52d8792b02abaf39d0686d5e6",
+      "sha256": "be3e33e652d7f6bc99ab09b27693276a03f7b1aa97ecda7c84843c32a2f30a2b"
+    },
+    {
+      "path": "src/building-pool/roadmap-3/pack4-hearth-junction.mjs",
+      "blob": "528b3b7e57ddf132877270d057c7ab6f8fa80180",
+      "sha256": "1715405c50d3ad2a8ec196be68fe367c1d3e31214f11fde3078830bb21f080dd"
+    }
+  ],
+  "geometryReads": 2,
+  "materials": "Original Pack 4 assets and inherited Builder hearth assembly geometry",
+  "results": [
+    {
+      "canonicalId": "r3:blacksmith:desert:medium:1",
+      "sourceVersion": "b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d",
+      "state": "source-authored-physical-assembly",
+      "additions": [
+        {
+          "at": [
+            2,
+            2,
+            14
+          ],
+          "asset": "builtin:stone",
+          "role": "hearth-backwall"
+        },
+        {
+          "at": [
+            2,
+            3,
+            13
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            4,
+            13
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            5,
+            13
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            6,
+            13
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            7,
+            13
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            8,
+            13
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        }
+      ],
+      "exactReceivingCollisionSelectionAndMesh": true,
+      "components": [
+        {
+          "at": [
+            2,
+            9,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            10,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            11,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": null,
+          "collisionParts": 20,
+          "renderedVertices": 936
+        },
+        {
+          "at": [
+            2,
+            2,
+            13
+          ],
+          "candidateId": 177,
+          "rotation": 0,
+          "detail": "open-hearth-contact-v1",
+          "collisionParts": 23,
+          "renderedVertices": 1116
+        },
+        {
+          "at": [
+            2,
+            3,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            4,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            5,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            6,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            7,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            8,
+            13
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        }
+      ],
+      "hearthSeams": 1,
+      "chimneySeams": 8
+    },
+    {
+      "canonicalId": "r3:blacksmith:desert:large:1",
+      "sourceVersion": "8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c",
+      "state": "source-authored-physical-assembly",
+      "additions": [
+        {
+          "at": [
+            2,
+            3,
+            17
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            4,
+            17
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            5,
+            17
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            6,
+            17
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            7,
+            17
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        },
+        {
+          "at": [
+            2,
+            8,
+            17
+          ],
+          "asset": "pack4:063",
+          "role": "hollow-interior-flue"
+        }
+      ],
+      "exactReceivingCollisionSelectionAndMesh": true,
+      "components": [
+        {
+          "at": [
+            2,
+            9,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            10,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            11,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": null,
+          "collisionParts": 20,
+          "renderedVertices": 936
+        },
+        {
+          "at": [
+            2,
+            2,
+            17
+          ],
+          "candidateId": 177,
+          "rotation": 1,
+          "detail": "open-hearth-contact-v1",
+          "collisionParts": 23,
+          "renderedVertices": 1116
+        },
+        {
+          "at": [
+            2,
+            3,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            4,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            5,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            6,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            7,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        },
+        {
+          "at": [
+            2,
+            8,
+            17
+          ],
+          "candidateId": 176,
+          "rotation": 0,
+          "detail": "hollow-course-joint-v1",
+          "collisionParts": 24,
+          "renderedVertices": 1080
+        }
+      ],
+      "hearthSeams": 1,
+      "chimneySeams": 8
+    }
+  ],
+  "milliseconds": 923
+}

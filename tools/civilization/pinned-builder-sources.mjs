@@ -6,9 +6,9 @@ import { basename, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 /** Authenticate a loaded blueprint under its frozen catalog's recorded version basis. */
-export function authenticatePinnedBlueprint(blueprint, { canonicalId, version, signature, sourceBlob, versionBasis }) {
+export function authenticatePinnedBlueprint(blueprint, { canonicalId, producerId, version, signature, sourceBlob, versionBasis }) {
   const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-  assert.equal(blueprint.id, canonicalId);
+  assert.equal(blueprint.id, producerId ?? canonicalId, 'Original blueprint identity differs from the frozen source record');
   const payloadSha256 = digest(JSON.stringify(blueprint));
   if (versionBasis === 'compiled-cells-and-source') {
     assert.equal(digest(JSON.stringify(blueprint.cells ?? blueprint.voxels ?? blueprint.placements)), signature,

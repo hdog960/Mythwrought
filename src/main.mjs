@@ -5214,7 +5214,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
        (owner==='pack3'&&manual)||(owner==='manual14'&&roof))return {foreign:true};
     if(owner==='pack3')return roof?{id:roof.id,orientation:roof.yaw}:null;
     if(owner==='manual14')return manual?{asset:manual.asset,numericId:manual.numericId,at:[...manual.at],
-      orientation:manual.orientation,...(manual.sourcePack===1?{variant:manual.variant}:{}),
+      orientation:manual.orientation,...(manual.variant!==null?{variant:manual.variant}:{}),
       ...(manual.supportAt?{supportAt:[...manual.supportAt]}:{})}:null;
     throw Error('Unknown Creative history owner');
   }
