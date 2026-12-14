@@ -25,6 +25,7 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_ALDERLAMPS_VISUAL_DIR: alderlampsVisual, CIV_ALDERLAMPS_PAID_PROOF: alderlampsPaid,
   CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath,
   CIV_DESERT_HEARTH_PAID_INTERRUPTION: desertResumePath, CIV_DESERT_HEARTH_UPDATED_RELEASE: desertUpdatedRelease,
+  CIV_DESERT_HEARTH_COMPLETED_COURT: desertCourtPath,
   CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
   CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof } = process.env;
 const [option, ...extra] = process.argv.slice(2);
@@ -52,6 +53,7 @@ assert.ok(!originalId || original && workplacePath && !pairPath);
 assert.ok(!reuseScopedFixture || (original || pairPath) && directory && reuseScopedFixture === '1');
 assert.ok(!desertResumePath || desertPath && reuseScopedFixture && !preflight && desertResumePath !== output);
 assert.ok(Boolean(desertResumePath) === Boolean(desertUpdatedRelease));
+assert.ok(!desertCourtPath || desertResumePath && desertCourtPath !== output);
 assert.ok(!(alderlampsPath || desertPath) || preflight || directory, 'Use a disposable persistent profile for the exact service pair');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
@@ -143,6 +145,8 @@ const acceptedStay = paidBytes ? JSON.parse(paidProof.endsWith('.gz') ? gunzipSy
 const desertResumeBytes = desertResumePath && await readFile(desertResumePath);
 const priorDesertReport = desertResumeBytes && (desertResumePath.endsWith('.gz') ? gunzipSync(desertResumeBytes) : desertResumeBytes);
 const desertResume = priorDesertReport && JSON.parse(priorDesertReport);
+const desertCourtBytes = desertCourtPath && await readFile(desertCourtPath);
+const desertCourt = desertCourtBytes && JSON.parse(desertCourtPath.endsWith('.gz') ? gunzipSync(desertCourtBytes) : desertCourtBytes);
 const desertPlanBytes = desertPlanPath && await readFile(desertPlanPath);
 const desertVisualBytes = desertVisualProof && await readFile(desertVisualProof);
 const desertPlan = desertPlanBytes && JSON.parse(desertPlanPath.endsWith('.gz') ? gunzipSync(desertPlanBytes) : desertPlanBytes);
@@ -170,6 +174,15 @@ if (desertResume) {
   assert.match(desertUpdatedRelease, /^\d{8}-[a-z0-9-]+$/);
   assert.notEqual(desertUpdatedRelease, desertResume.release);
   assert.ok(desertResume.worldLease.offline && desertResume.failedLedger && desertResume.grain.purchase && !desertResume.bathService);
+}
+if (desertCourt) {
+  assert.deepEqual([desertCourt.scope, desertCourt.receipts, desertCourt.release, desertCourt.stage, desertCourt.errors],
+    [scope, { placementSha256, pavedStageSha256 }, desertUpdatedRelease, 'staffed Desert bathhouse', []]);
+  assert.deepEqual([desertCourt.resumedFrom.sha256, desertCourt.resumedFrom.rawSha256, desertCourt.resumedFrom.purchaseReplayed],
+    [sha(desertResumeBytes), sha(priorDesertReport), false]);
+  assert.equal(desertCourt.observed.status, 'You use the staffed bathing court at ' + pairBath.building + '.');
+  assert.equal(desertCourt.bathWorkday.intent, pairBath.intents.rest[pairBath.publicShift]);
+  assert.ok(desertCourt.bathWorkday.actor.grounded && desertCourt.workerUpgrade.offline);
 }
 if (acceptedStay) {
   assert.deepEqual([acceptedStay.scope, acceptedStay.receipts], [scope, { placementSha256, pavedStageSha256 }]);
@@ -293,10 +306,21 @@ async function reuseExactScopedFixture() {
 }
 
 function readBathLandmark(id) {
-  return page.evaluate(({ key, id }) => {
-    const raw = localStorage.getItem(key);
+  return page.evaluate(async ({ key, id }) => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const raw = mountainV8Storage(localStorage).getItem(key);
     return raw && JSON.parse(raw).marks.find(row => row.id === id);
   }, { key: NAVIGATION_LANDMARK_STORAGE_PREFIX + scope.seed, id });
+}
+
+async function readDesertCourtService() {
+  const { canonicalId, sourceVersion, building: label } = pairBath;
+  const id = settlementLandmarkId(scope.site, pairBath.key);
+  const plot = selection.find(row => row.canonicalId === canonicalId);
+  const [x, y, z] = tradePlacementTransform(pairBath, plot)(pairBath.publicCell);
+  const landmark = await readBathLandmark(id);
+  assert.deepEqual(landmark, { id, kind: 'institution', x: x + .5, y, z: z + .5, label });
+  return { canonicalId, sourceVersion, label, landmark };
 }
 
 async function upgradeDesertServiceProfile(launch) {
@@ -801,7 +825,15 @@ async function runQualification() {
     purchaseWallet = state.merchantAccount.wallet;
   }
 
-  if (desertPath || !pairPath && (!original || original.occupation === 'bath-attendant')) {
+  if (desertCourt) {
+    report.stage = 'recover the recorded Desert bathing court visit';
+    assert.equal(sha(expectedLedger), desertCourt.resumedFrom.exactPurchasedLedgerSha256);
+    report.bathStance = desertCourt.bathStance;
+    report.bathWorkday = desertCourt.bathWorkday;
+    report.bathService = await readDesertCourtService();
+    report.bathService.resumedFrom = { sha256: sha(desertCourtBytes), useReplayed: false };
+    await save();
+  } else if (desertPath || !pairPath && (!original || original.occupation === 'bath-attendant')) {
     const bath = pairBath || original;
     const bathLabel = bath?.building ?? 'Hearthfrost Winter Baths';
     report.stage = 'staffed ' + regionLabel + ' bathhouse';
@@ -824,12 +856,7 @@ async function runQualification() {
     await page.locator('#navLandmarkList').getByRole('option', { name: bathLabel, exact: true }).waitFor({ state: 'attached' });
     await page.locator('#closeExploration').tap();
     if (desertPath) {
-      const id = settlementLandmarkId(scope.site, bath.key);
-      const plot = selection.find(({ canonicalId }) => canonicalId === bath.canonicalId);
-      const [x, y, z] = tradePlacementTransform(bath, plot)(bath.publicCell);
-      const landmark = await readBathLandmark(id);
-      assert.deepEqual(landmark, { id, kind: 'institution', x: x + .5, y, z: z + .5, label: bathLabel });
-      report.bathService = { canonicalId: bath.canonicalId, sourceVersion: bath.sourceVersion, label: bathLabel, landmark };
+      report.bathService = await readDesertCourtService();
       await save();
     }
   }
