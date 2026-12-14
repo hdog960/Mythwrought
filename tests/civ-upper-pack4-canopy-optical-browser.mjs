@@ -7,14 +7,15 @@ import { resolveManualFivePackAsset } from '../src/builder-assets/manual-five-pa
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from '../tools/civilization/pinned-builder-sources.mjs';
 import { capturePack3TerrainSources } from './helpers/compact-pack3-roof-parity-browser.mjs';
 
-// node tests/civ-upper-pack4-canopy-optical-browser.mjs <pinned-builder-root> <new-report.json> [--native-only]
+// node tests/civ-upper-pack4-canopy-optical-browser.mjs <pinned-builder-root> <new-report.json> [--native-only] [--sky-art]
 // The installed control uses the repository's Playwright installation and a fresh context.
 // Set VEILREACH_ORIGIN, CIV_PACK4_CANOPY_RELEASE, and CIV_PACK4_CANOPY_MANIFEST_SHA256 for the immutable stage.
 const proofPath = '../docs/developer-checkpoints/evidence/2026-12-14/switchback-small-v1244-pack4-opaque-native.json';
 const proofBytes = await readFile(new URL(proofPath, import.meta.url));
 const proof = JSON.parse(proofBytes);
-const [builderRoot, output, mode] = process.argv.slice(2);
-assert.ok(builderRoot && output && (mode === undefined || mode === '--native-only'));
+const [builderRoot, output, ...flags] = process.argv.slice(2);
+assert.ok(builderRoot && output && flags.every(flag => ['--native-only', '--sky-art'].includes(flag)));
+const rise = flags.includes('--sky-art') ? 32 : 0;
 const sha = data => createHash('sha256').update(data).digest('hex');
 const hashArray = array => sha(Buffer.from(array.buffer, array.byteOffset, array.byteLength));
 const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builderRoot);
@@ -33,7 +34,7 @@ const cells = blueprint.voxels.filter(({ x, y, z, material }) =>
 assert.equal(cells.length, section.originalCells);
 assert.ok(cells.every(cell => cell.asset === 'pack4:062'));
 
-function compileFixture(cells, coords, resolve, mesh) {
+function compileFixture(cells, coords, resolve, mesh, rise = 0) {
   const entries = cells.map(({ at, asset, orientation, variant }) => {
     const shape = resolve(asset, { orientation, variant });
     return { at, asset, shape, numericId: shape.numericId, sourcePack: shape.sourcePack,
@@ -57,6 +58,12 @@ function compileFixture(cells, coords, resolve, mesh) {
       if (!Object.is(actual, original[i * 9 + field])) throw Error('Original ordered attribute changed at vertex ' + i);
     }
   }
+  // Replay both exact streams above the sky-art threshold without changing source qualification.
+  if (rise) {
+    for (let i = 1; i < original.length; i += 9) original[i] += rise;
+    for (let i = 1; i < vertices.length; i += 8) vertices[i] += rise;
+    if (vertices.some((value, index) => index % 8 === 1 && value < 35)) throw Error('Sky art replay crossed the shader height threshold');
+  }
   return { original, vertices, indices };
 }
 
@@ -70,9 +77,13 @@ const report = { scope: 'Exact original Small Mountain Stone Market Pack 4 canop
   qualificationBoundary: 'Whole market placement, installed natural residency, and physical iPhone performance remain separate.',
   source: { id: proof.id, version: proof.version, payload: proof.payload, builderHead, builderTree, nativeProof: sha(proofBytes) },
   phase, section, nativeHashes, stage: 'authenticated exact native reference', errors: [] };
+if (rise) {
+  const lifted = compileFixture(cells, section.coords, resolveManualFivePackAsset, meshManual14Chunk, rise);
+  report.translatedSkyArt = { rise, hashes: Object.fromEntries(Object.entries(lifted).map(([key, data]) => [key, hashArray(data)])) };
+}
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 
-if (mode !== '--native-only') {
+if (!flags.includes('--native-only')) {
   const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
     CIV_PACK4_CANOPY_RELEASE: release, CIV_PACK4_CANOPY_MANIFEST_SHA256: manifestSha256 } = process.env;
   let browser;
@@ -112,7 +123,7 @@ if (mode !== '--native-only') {
     });
     report.stage = 'installed offline stock shader control';
     report.optics = await page.evaluate(replayCanopy, {
-      cells, coords: section.coords, stagedAssets, nativeHashes,
+      cells, coords: section.coords, stagedAssets, nativeHashes, translatedSkyArt: report.translatedSkyArt,
     });
     assert.equal(report.optics.glError, 0);
     assert.equal(report.optics.views.length, 2);
@@ -129,7 +140,7 @@ if (mode !== '--native-only') {
   }
 }
 
-async function replayCanopy({ cells, coords, stagedAssets, nativeHashes }) {
+async function replayCanopy({ cells, coords, stagedAssets, nativeHashes, translatedSkyArt }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   if (navigator.onLine || !navigator.serviceWorker.controller) throw Error('The installed canopy is not offline');
@@ -143,6 +154,14 @@ async function replayCanopy({ cells, coords, stagedAssets, nativeHashes }) {
   const mesh = window.__exactCanopyFixture(cells, coords, resolveManualFivePackAsset, meshManual14Chunk);
   for (const [key, data] of Object.entries(mesh)) {
     if (await digest(data) !== nativeHashes[key]) throw Error('Offline exact canopy stream differs ' + key);
+  }
+  const rise = translatedSkyArt?.rise ?? 0;
+  if (rise) {
+    const translated = window.__exactCanopyFixture(cells, coords, resolveManualFivePackAsset, meshManual14Chunk, rise);
+    for (const [key, data] of Object.entries(translated)) {
+      if (await digest(data) !== translatedSkyArt.hashes[key]) throw Error('Offline translated sky art stream differs ' + key);
+    }
+    Object.assign(mesh, translated);
   }
 
   const { vertex, fragment } = window.__pack3RoofParitySources;
@@ -203,7 +222,7 @@ async function replayCanopy({ cells, coords, stagedAssets, nativeHashes }) {
   };
   const normalize = vector => vector.map(value => value / Math.hypot(...vector));
   const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d];
-  const target = cells.reduce((sum, { at }) => sum.map((value, axis) => value + at[axis] / cells.length), [.5, .5, .5]);
+  const target = cells.reduce((sum, { at }) => sum.map((value, axis) => value + at[axis] / cells.length), [.5, .5 + rise, .5]);
   const views = [];
   try {
     for (const [title, offset, tanHalfFov] of [['above-detail', [4, 8, -6], .54], ['beneath', [-7, -10, 12], .58]]) {
