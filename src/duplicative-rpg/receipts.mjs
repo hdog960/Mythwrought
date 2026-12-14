@@ -46,12 +46,17 @@ export function receipt(value) {
       (value.boss !== undefined && (value.domain !== 'boss' || !textId(value.boss))) ||
       (value.success !== undefined && (value.boss === undefined || typeof value.success !== 'boolean')))
     throw new Error('Invalid canonical action receipt');
+  if (value.provenance !== undefined && (!textId(value.provenance?.ledger) ||
+      !tick(value.provenance.revision) || value.provenance.revision === 0 ||
+      !['actor','source','sourceRevision','attempt','claim'].every(key => textId(value.provenance[key]))))
+    throw new Error('Invalid canonical receipt provenance');
   return Object.freeze({
     domain: value.domain,
     operation: value.operation,
     inventory: slotChanges(value.inventory ?? []),
     equipment: slotChanges(value.equipment ?? []),
     outcome: immutableJSON(value.outcome ?? null),
+    ...(value.provenance === undefined ? {} : {provenance: immutableJSON(value.provenance)}),
     ...(value.boss === undefined ? {} : {boss: value.boss, success: value.success ?? false})
   });
 }

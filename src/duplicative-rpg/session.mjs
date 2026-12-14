@@ -6,6 +6,7 @@ import {event, immutableJSON, pose, textId, tick} from './receipts.mjs';
 export const MODE = 'duplicative-rpg';
 export const SAVE_SCHEMA = 1;
 export const TICKS_PER_SECOND = 1000000;
+const RESTORE = Symbol();
 
 function identity(input) {
   if (!input || input.seed !== (input.seed | 0) || !textId(input.generator) ||
@@ -43,18 +44,26 @@ export class DuplicativeSession {
   #elapsed = 0;
   #bestBoss = new Map();
   #fastest = null;
+  #canonicalRevisions = new Map();
   #fault = null;
   #busy = false;
 
-  constructor(original, ports, {cacheColumns = 512} = {}) {
+  constructor(original, ports, {cacheColumns = 512, [RESTORE]: recovered} = {}) {
     const initial = identity(original);
     if (typeof ports?.openSource !== 'function' || typeof ports?.openProjection !== 'function')
       throw new Error('Canonical terrain and outcome ports are required');
     this.#identity = initial;
     this.#ports = ports;
-    this.#recordings = [];
+    this.#recordings = recovered?.archive ?? [];
+    for (const recording of this.#recordings) {
+      this.#elapsed += recording.last;
+      if (!tick(this.#elapsed)) throw new Error('Invalid total recorded time');
+      for (const [boss, at] of recording.bossTimes)
+        this.#bestBoss.set(boss, Math.min(this.#bestBoss.get(boss) ?? Infinity, at));
+      if (recording.fastest !== null) this.#fastest = Math.min(this.#fastest ?? Infinity, recording.fastest);
+    }
     this.#begin(new TemporalTerrain(dimension => ports.openSource(initial, dimension),
-      new ColumnIndex(), {cacheColumns}));
+      recovered?.discovery ?? new ColumnIndex(), {cacheColumns}));
   }
 
   get original() { return this.#identity; }
@@ -70,6 +79,10 @@ export class DuplicativeSession {
   *echoes(dimension, minX, minZ, maxX, maxZ) {
     for (const actor of this.#index.within(dimension, minX, minZ, maxX, maxZ))
       yield {id: actor.id, dimension: actor.dimension, pose: actor.pose};
+  }
+
+  visitEchoes(dimension, minX, minZ, maxX, maxZ, visit) {
+    for (const actor of this.#index.within(dimension, minX, minZ, maxX, maxZ)) visit(actor.pose, actor.id);
   }
 
   actorState(id) {
@@ -100,6 +113,7 @@ export class DuplicativeSession {
     this.#projection = projection;
     this.#current = makeActor(id, this.#identity);
     this.#writer = new LifetimeWriter(id);
+    this.#canonicalRevisions.clear();
     const {dimension, pose: spawn} = this.#current;
     this.#occupy(dimension, Math.floor(spawn.x), Math.floor(spawn.z));
     for (const record of this.#recordings) {
@@ -141,6 +155,12 @@ export class DuplicativeSession {
       }
     } else {
       const {receipt} = row;
+      if (!historical && receipt.provenance) {
+        const {ledger, revision} = receipt.provenance;
+        const old = this.#canonicalRevisions.get(ledger) ?? 0;
+        if (revision !== old+1) throw new Error('Canonical outcome sequence has a gap or duplicate');
+        this.#canonicalRevisions.set(ledger, revision);
+      }
       if (origin !== 'committed') {
         const result = this.#projection.apply(Object.freeze({eventId: actor.id + '/' + sequence, actor: actor.id,
           origin, at: row.at, dimension: actor.dimension, pose: actor.pose, receipt}));
@@ -232,6 +252,29 @@ export class DuplicativeSession {
     });
   }
 
+  canonicalRevision(ledger) { return this.#canonicalRevisions.get(ledger) ?? 0; }
+
+  // GI2 owner writes are asynchronous. Freeze simulation until the owner
+  // settles the exact transaction or its same-attempt recovery. The host
+  // persists the journal and mode checkpoint together at activation.
+  async transactOwner(at, commit) {
+    this.#assertHealthy();
+    if (!tick(at) || at < this.#clock || typeof commit !== 'function') throw new Error('Invalid owner transaction');
+    this.#busy = true;
+    try {
+      this.#drain(at, Infinity);
+      const accepted = await commit();
+      if (accepted === null) return false;
+      const row = event({at, kind: 'action', receipt: accepted});
+      this.#apply(this.#current, row, this.#writer.count, 'committed');
+      this.#writer.append(row);
+      return true;
+    } catch (error) {
+      this.#fault = error;
+      throw error;
+    } finally { this.#busy = false; }
+  }
+
   die(at, cause) {
     this.#assertHealthy();
     const row = event({at, kind: 'death', cause});
@@ -274,21 +317,7 @@ export class DuplicativeSession {
     });
     const original = identity(state.identity);
     const discovery = ColumnIndex.restore(state.discovery);
-    const session = new DuplicativeSession(original, ports, {cacheColumns});
-    session.#projection.dispose?.();
-    session.#recordings = archive;
-    for (const recording of archive) {
-      session.#elapsed += recording.last;
-      if (!tick(session.#elapsed)) throw new Error('Invalid total recorded time');
-      const cursor = recording.cursor();
-      for (let row; (row = cursor.read());) {
-        if (row.kind !== 'action' || !row.receipt.boss) continue;
-        const {boss, success} = row.receipt;
-        session.#bestBoss.set(boss, Math.min(session.#bestBoss.get(boss) ?? Infinity, row.at));
-        if (success) session.#fastest = Math.min(session.#fastest ?? Infinity, row.at);
-      }
-    }
-    session.#begin(new TemporalTerrain(dimension => ports.openSource(original, dimension), discovery, {cacheColumns}));
+    const session = new DuplicativeSession(original, ports, {cacheColumns, [RESTORE]: {archive,discovery}});
     const cursor = active.cursor();
     for (let row; (row = cursor.read());) session.#accept(row, 'restore');
     session.advanceTo(state.clock);

@@ -279,3 +279,50 @@ test('a genuine seeded legacy landmark is exposed column by column through the s
   s.move(100,p(tx+.5,tz+.5,20));
   assert.equal(view.get(tx,ty,tz),id);
 });
+
+test('construction and destruction have a deterministic shared projection while each life keeps its own outcomes', () => {
+  const s = new DuplicativeSession(identity, fixed());
+  const occupied = [0,3,0];
+  const construct = (before,after,item) => ({domain:'construct',operation:'base-voxel',
+    outcome:{cell:occupied,before,after},inventory:[['bag:0',{item}]]});
+  s.action(10,construct(BLOCK.AIR,BLOCK.WOOD,'first builder'));
+  s.action(15,{domain:'destroy',operation:'base-voxel',
+    outcome:{cell:occupied,before:BLOCK.WOOD,after:BLOCK.AIR}});
+  s.die(20,'fall');
+  s.action(5,construct(BLOCK.AIR,BLOCK.STONE,'second builder'));
+  s.advanceTo(10);
+  assert.equal(s.view().get(...occupied),BLOCK.WOOD);
+  assert.equal(s.actorState(1).inventory.get('bag:0').item,'first builder');
+  assert.equal(s.actorState(2).inventory.get('bag:0').item,'second builder');
+  s.advanceTo(15);
+  assert.equal(s.view().get(...occupied),BLOCK.AIR);
+});
+
+test('asynchronous canonical commits are fenced and their accepted receipts survive reload', async () => {
+  const {canonicalOutcome} = await import('../src/duplicative-rpg/canonical-receipts.mjs');
+  const s = new DuplicativeSession(identity,fixed());
+  let finish;
+  const pending = s.transactOwner(4,() => new Promise(resolve => {finish=resolve;}));
+  assert.throws(() => s.advanceTo(5), /Reentrant/);
+  assert.throws(() => s.checkpoint(), /Reentrant/);
+  const row = {revision:1,claim:'validated-claim',request:{actorId:'player',source:'owner:craft',
+    sourceRevision:'recipe-v1',attemptId:'a1',expectedRevision:0},outcome:'{"count":4}'};
+  const convert = outcome => ({domain:'craft',operation:'canonical-craft',outcome,inventory:[['pouch',{count:4}]]});
+  finish(canonicalOutcome(row,convert,{ledger:'GI2'}));
+  assert.equal(await pending,true);
+  assert.equal(s.canonicalRevision('GI2'),1);
+  const restored = DuplicativeSession.restore(s.checkpoint(),fixed());
+  assert.equal(restored.canonicalRevision('GI2'),1);
+  assert.deepEqual(restored.actorState(1).inventory.get('pouch'),{count:4});
+  await assert.rejects(restored.transactOwner(5,async()=>canonicalOutcome(row,convert,{ledger:'GI2'})), /gap or duplicate/);
+});
+
+test('one creation selector exposes three official modes and recognizes existing Creative and RPG labels', async () => {
+  const {GAME_MODES,resolveGameMode} = await import('../src/duplicative-rpg/game-mode.mjs');
+  assert.deepEqual(GAME_MODES.map(m=>m.label),['Freeplay','RPG','Duplicative RPG']);
+  assert.equal(resolveGameMode('creative',{historical:true}),'freeplay');
+  assert.equal(resolveGameMode('survival',{historical:true}),'rpg');
+  assert.equal(resolveGameMode(undefined,{historical:true}),'rpg');
+  assert.equal(resolveGameMode('duplicative-rpg'),'duplicative-rpg');
+  assert.throws(()=>resolveGameMode(undefined),/Unknown/);
+});

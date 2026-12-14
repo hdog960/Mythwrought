@@ -52,8 +52,8 @@ export class TemporalMinimap {
     }
     this.#context.putImageData(this.#image, 0, 0);
     this.#context.fillStyle = 'rgb(' + COLORS.historicalActor.join(',') + ')';
-    for (const actor of session.echoes(dimension, this.#left, this.#top,
-      this.#left + width * scale, this.#top + height * scale)) this.#marker(actor.pose, 1);
+    session.visitEchoes(dimension, this.#left, this.#top, this.#left + width * scale,
+      this.#top + height * scale, pose => this.#marker(pose, 1));
     if (dimension === player.dimension) {
       this.#context.fillStyle = 'rgb(' + COLORS.player.join(',') + ')';
       this.#marker(player.pose, 3);

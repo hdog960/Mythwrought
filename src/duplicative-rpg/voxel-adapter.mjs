@@ -26,7 +26,8 @@ export function adaptVoxelWorld(world) {
   };
 }
 
-export function openCanonicalOverworld({seed, generator}) {
+export function openCanonicalOverworld({seed, generator, dimension: home = 'overworld'}, dimension = home) {
+  if (dimension !== home) throw new Error('A pinned canonical source is required for dimension ' + dimension);
   const base = generator === LEGACY_GENERATOR ? new VoxelWorld(seed) :
     new FourRegionWorld(seed, fourRegionProfile(seed, generator));
   return adaptVoxelWorld(new Pack2LiveWorld(base));

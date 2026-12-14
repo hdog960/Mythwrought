@@ -43,14 +43,10 @@ export class ActorSpatialIndex {
   #size = 0;
   get size() { return this.#size; }
 
-  #bucket(actor) {
-    return key(Math.floor(actor.pose.x / SIDE), Math.floor(actor.pose.z / SIDE));
-  }
-
   insert(actor) {
     let buckets = this.#dimensions.get(actor.dimension);
     if (!buckets) this.#dimensions.set(actor.dimension, buckets = new Map());
-    const k = this.#bucket(actor);
+    const k = actor.spatialBucket = key(Math.floor(actor.pose.x / SIDE),Math.floor(actor.pose.z / SIDE));
     let bucket = buckets.get(k);
     if (!bucket) buckets.set(k, bucket = new Map());
     bucket.set(actor.id, actor);
@@ -58,7 +54,7 @@ export class ActorSpatialIndex {
   }
 
   remove(actor) {
-    const buckets = this.#dimensions.get(actor.dimension), k = this.#bucket(actor);
+    const buckets = this.#dimensions.get(actor.dimension), k = actor.spatialBucket;
     const bucket = buckets?.get(k);
     if (!bucket?.delete(actor.id)) return;
     this.#size--;
@@ -67,7 +63,8 @@ export class ActorSpatialIndex {
   }
 
   move(actor, dimension, pose) {
-    if (actor.dimension === dimension && this.#bucket(actor) === this.#bucket({pose})) {
+    if (actor.dimension === dimension && Math.floor(actor.pose.x / SIDE) === Math.floor(pose.x / SIDE) &&
+        Math.floor(actor.pose.z / SIDE) === Math.floor(pose.z / SIDE)) {
       actor.pose = pose;
       return;
     }
