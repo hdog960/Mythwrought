@@ -26,12 +26,15 @@ export function bindCanonicalOwner({session, owner, ledger, map, intent}) {
     throw new Error('Canonical temporal transaction ports are incomplete');
 
   return Object.freeze({
-    async commit(at, request) {
+    async commit(at, input) {
+      const request = Object.freeze({...input});
+      if (!tick(request.expectedRevision) || !['actorId','source','sourceRevision','attemptId'].every(key => textId(request[key])) ||
+          typeof request.evidence !== 'string') throw new Error('Invalid canonical transaction request');
       let result;
       const recorded = await session.transactOwner(at, async () => {
         if (request.expectedRevision > session.canonicalRevision(ledger))
           throw new Error('Recover missing accepted receipts before attempting a new transaction');
-        const durable = Object.freeze({ledger, at, lifetime:session.player.id, request:Object.freeze({...request})});
+        const durable = Object.freeze({ledger, at, lifetime:session.player.id, request});
         await intent.stage(durable);
         try { result = await owner.commit(durable.request); }
         catch (failure) {
