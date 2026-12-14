@@ -9,7 +9,6 @@ import { furnishDungeon } from './interior.mjs';
 const originalLengths = [44];
 const extendedLengths = [44, 64, 84, 104, 124];
 const maxVolumeSurveys = 12;
-const maxRepeatedObstructionRefusals = 96;
 const cellOrder = (a,b) => a[1] - b[1] || a[0] - b[0] || a[2] - b[2];
 const standing = (world,x,y,z) => !collides(world,x+.5,y,z+.5) && collides(world,x+.5,y-.025,z+.5);
 const originalDeepstone = (world,x,y,z) => world.get(x,y,z) === BLOCK.DEEPSTONE &&
@@ -70,7 +69,7 @@ export function planGeneratedDungeonSite(world,{extended=false,reuseObstructions
   const layouts=new Map();
   const lengths=extended?extendedLengths:originalLengths;
   const obstructions=[];
-  let volumeSurveys=0,repeatedRefusals=0;
+  let volumeSurveys=0;
   for (const connection of connections) {
     const [x,y,z]=connection;
     if (y>=LEGACY_WORLD_MIN_Y||!standing(world,x,y,z)||!standing(world,x-1,y,z)) continue;
@@ -87,14 +86,11 @@ export function planGeneratedDungeonSite(world,{extended=false,reuseObstructions
     const dy=y-layout.socket[1], dz=z-layout.socket[2];
     if(minY+dy<DEEP_WORLD_MIN_Y||maxY+dy>=LEGACY_WORLD_MIN_Y)continue;
     for(const passageLength of lengths){
-      if(!passageFits(world,connection,passageLength))continue;
       const socket=[x+passageLength,y,z], dx=socket[0]-layout.socket[0];
-      // A previously measured obstruction is still in the same unedited world.
-      // The original occupied shape proves whether the proposed translation intersects it.
-      if(reuseObstructions&&obstructions.some(([x,y,z])=>layout.geometry.cell(x-dx,y-dy,z-dz)!==CELLS.outside)){
-        if(++repeatedRefusals===maxRepeatedObstructionRefusals)return null;
-        continue;
-      }
+      // Rule out exact overlaps in unedited terrain before reading an entire passage.
+      // These lookups use only obstructions from the bounded full-volume surveys.
+      if(reuseObstructions&&obstructions.some(([x,y,z])=>layout.geometry.cell(x-dx,y-dy,z-dz)!==CELLS.outside))continue;
+      if(!passageFits(world,connection,passageLength))continue;
       if(volumeSurveys===maxVolumeSurveys)return null;
       volumeSurveys++;
       const bounds={minX:minX+dx,minY:minY+dy,minZ:minZ+dz,maxX:maxX+dx,maxY:maxY+dy,maxZ:maxZ+dz};
