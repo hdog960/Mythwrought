@@ -393,5 +393,62 @@ export const originalDesertHearthWorkplaces = [
         "attend-changing-room"
       ]
     }
-  }
+  },
+  {
+    key: 'r1-farm-barn-desert-small-002',
+    canonicalId: 'r1:farm-barn:desert:small:002',
+    sourceVersion: '5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd',
+    turns: 0,
+    extents: { x: 28, z: 33 },
+    building: 'Duneshift Crooked Grain Silo',
+    displayName: 'Duneshift Crooked Grain Silo Barn Worker',
+    occupation: 'barn-worker',
+    appearance: 'aw:seed-trader',
+    routeOffset: [
+      [21.5, 1, 17.5], [20.5, 1, 17.5], [20.5, 1, 16.5], [20.5, 1, 15.5],
+      [20.5, 1, 14.5], [20.5, 1, 13.5], [20.5, 1, 12.5], [20.5, 1, 11.5],
+      [20.5, 1, 10.5], [20.5, 1, 9.5], [20.5, 1, 8.5], [19.5, 1, 8.5],
+      [19.5, 1, 7.5], [18.5, 1, 7.5], [17.5, 1, 7.5], [16.5, 1, 7.5],
+      [15.5, 1, 7.5], [14.5, 1, 7.5], [13.5, 1, 7.5], [13.5, 1, 6.5],
+      [13.5, 1, 5.5], [13.5, 1, 4.5],
+    ],
+    publicCell: [12, 1, 4],
+    floor: 3,
+    publicShift: 0,
+    intents: {
+      travel: ['walk-to-grain-reception', 'return-to-grain-store'],
+      rest: ['attend-grain-reception', 'work-in-grain-store'],
+    },
+    stockPolicyRevision: 'adventure:ad6:r1-farm-barn-desert-small-002-grain-v1',
+  },
+  {
+    key: 'r1-bathhouse-desert-small-003',
+    canonicalId: 'r1:bathhouse:desert:small:003',
+    sourceVersion: '4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473',
+    turns: 0,
+    extents: { x: 39, z: 39 },
+    building: 'Dunewave Cleft Arcade Baths',
+    displayName: 'Dunewave Cleft Arcade Baths Bath Attendant',
+    occupation: 'bath-attendant',
+    publicService: 'bathhouse',
+    appearance: 'aw:seed-trader',
+    routeOffset: [
+      [21.5, 1, 31.5], [22.5, 1, 31.5], [23.5, 1, 31.5], [24.5, 1, 31.5],
+      [25.5, 1, 31.5], [26.5, 1, 31.5], [26.5, 1, 30.5], [26.5, 1, 29.5],
+      [26.5, 1, 28.5], [26.5, 1, 27.5], [26.5, 1, 26.5], [26.5, 1, 25.5],
+      [26.5, 1, 24.5], [26.5, 1, 23.5], [26.5, 1, 22.5], [26.5, 1, 21.5],
+      [26.5, 1, 20.5], [26.5, 1, 19.5], [26.5, 1, 18.5], [26.5, 1, 17.5],
+      [26.5, 1, 16.5], [25.5, 1, 16.5], [25.5, 1, 15.5], [24.5, 1, 15.5],
+      [24.5, 1, 14.5], [24.5, 1, 13.5], [24.5, 1, 12.5], [24.5, 1, 11.5],
+      [25.5, 1, 11.5], [25.5, 1, 10.5], [25.5, 1, 9.5], [25.5, 1, 8.5],
+      [25.5, 1, 7.5], [25.5, 1, 6.5],
+    ],
+    publicCell: [26, 1, 6],
+    floor: 3,
+    publicShift: 0,
+    intents: {
+      travel: ['walk-to-bathing-court', 'return-to-changing-room'],
+      rest: ['attend-bathing-court', 'attend-changing-room'],
+    },
+  },
 ];
