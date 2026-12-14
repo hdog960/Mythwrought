@@ -1,0 +1,429 @@
+{
+  "seed": 181,
+  "generator": "mythwrought-world-ascension-v120",
+  "sourceRevision": "fd1:82607a89532faf29",
+  "fixtureSha256": "c61751ce39e3b50f811860cf5abf806cb46c90d1c6af12b81ee5886abd00134e",
+  "dungeon": {
+    "id": "fd:v1:181:0:0",
+    "graph": "fd1:82607a89532faf29",
+    "entrance": [
+      468,
+      -173,
+      380
+    ],
+    "hub": [
+      498,
+      -173,
+      380
+    ],
+    "socket": [
+      457,
+      -173,
+      380
+    ],
+    "theme": "forgotten-prison",
+    "architecture": 6,
+    "closedGates": 17
+  },
+  "puzzle": {
+    "id": "puzzle:r0.13",
+    "roomId": "r0.13",
+    "kind": "paired-switches",
+    "stations": [
+      {
+        "id": "s0",
+        "cell": [
+          555,
+          -173,
+          380
+        ]
+      },
+      {
+        "id": "s1",
+        "cell": [
+          558,
+          -173,
+          377
+        ]
+      },
+      {
+        "id": "s2",
+        "cell": [
+          561,
+          -173,
+          380
+        ]
+      },
+      {
+        "id": "s3",
+        "cell": [
+          558,
+          -173,
+          383
+        ]
+      }
+    ],
+    "target": [
+      0,
+      1,
+      0,
+      1
+    ]
+  },
+  "secret": {
+    "id": "e26",
+    "from": "r0.13",
+    "to": "r0.21",
+    "anchor": [
+      558,
+      -173,
+      393
+    ],
+    "approach": [
+      [
+        558,
+        -173,
+        394
+      ],
+      [
+        558,
+        -172,
+        394
+      ],
+      [
+        558,
+        -173,
+        393
+      ],
+      [
+        558,
+        -172,
+        393
+      ],
+      [
+        558,
+        -173,
+        392
+      ],
+      [
+        558,
+        -172,
+        392
+      ]
+    ],
+    "gate": {
+      "id": "e26",
+      "kind": "concealed-door",
+      "keyId": null,
+      "cells": [
+        [
+          557,
+          -173,
+          395
+        ],
+        [
+          558,
+          -173,
+          395
+        ],
+        [
+          559,
+          -173,
+          395
+        ],
+        [
+          557,
+          -172,
+          395
+        ],
+        [
+          558,
+          -172,
+          395
+        ],
+        [
+          559,
+          -172,
+          395
+        ],
+        [
+          557,
+          -171,
+          395
+        ],
+        [
+          558,
+          -171,
+          395
+        ],
+        [
+          559,
+          -171,
+          395
+        ],
+        [
+          557,
+          -170,
+          395
+        ],
+        [
+          558,
+          -170,
+          395
+        ],
+        [
+          559,
+          -170,
+          395
+        ]
+      ]
+    },
+    "requiredPuzzle": "puzzle:r0.13"
+  },
+  "edges": [
+    "e0",
+    "e10",
+    "e13",
+    "e26",
+    "e26"
+  ],
+  "physicsSteps": 4135,
+  "partialDigest": "b4e48f50b6f82da94e9dae38278123463cd285ef1b21207543f10697cc9a98ee",
+  "finalDigest": "c3ec7fa64d2a94c54f1565b5c2f5a2320f76945c341a54236601395337df5d33",
+  "terrainSha256": "d96564f2b2d73e1e489d48c2165a59d1f00c99bb783be7b68c87ff62467022af",
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "r0.0",
+        "evidence": "r0.0",
+        "expectedRevision": 0
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/r0.0",
+      "outcome": "{\"scope\":{\"worldId\":\"world:181\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:82607a89532faf29\",\"semanticId\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.0\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":null,\"edgeId\":null}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "r0.1",
+        "evidence": "r0.1",
+        "expectedRevision": 1
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/r0.1",
+      "outcome": "{\"scope\":{\"worldId\":\"world:181\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:82607a89532faf29\",\"semanticId\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.1\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.0\",\"edgeId\":\"e0\"}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "r0.10",
+        "evidence": "r0.10",
+        "expectedRevision": 2
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/r0.10",
+      "outcome": "{\"scope\":{\"worldId\":\"world:181\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:82607a89532faf29\",\"semanticId\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.10\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.1\",\"edgeId\":\"e10\"}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "r0.13",
+        "evidence": "r0.13",
+        "expectedRevision": 3
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/r0.13",
+      "outcome": "{\"scope\":{\"worldId\":\"world:181\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:82607a89532faf29\",\"semanticId\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.13\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.10\",\"edgeId\":\"e13\"}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "puzzle:r0.13/1",
+        "evidence": "puzzle:r0.13/1",
+        "expectedRevision": 4
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/puzzle:r0.13/1",
+      "outcome": "{\"kind\":\"dungeon-puzzle-progress\",\"station\":\"s0\",\"progress\":{\"id\":\"puzzle:r0.13\",\"step\":0,\"dials\":[1,1,0,0],\"solved\":false,\"revision\":1},\"receipt\":null}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:puzzle:interact",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "puzzle:r0.13/2",
+        "evidence": "puzzle:r0.13/2",
+        "expectedRevision": 5
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/puzzle:r0.13/2",
+      "outcome": "{\"kind\":\"dungeon-puzzle-solved\",\"station\":\"s3\",\"progress\":{\"id\":\"puzzle:r0.13\",\"step\":0,\"dials\":[0,1,0,1],\"solved\":true,\"revision\":2},\"receipt\":{\"puzzleId\":\"puzzle:r0.13\",\"receiptId\":\"gi2:6\",\"status\":\"committed\",\"identity\":{\"seed\":181,\"profile\":\"mythwrought-world-ascension-v120\",\"sourceVersion\":\"fd-v48-generated-site-r1\",\"dungeonId\":\"fd:v1:181:0:0\",\"layoutVersion\":1,\"layoutDigest\":\"fd1:82607a89532faf29\"},\"progress\":{\"id\":\"puzzle:r0.13\",\"step\":0,\"dials\":[0,1,0,1],\"solved\":true,\"revision\":2}}}"
+    },
+    {
+      "revision": 7,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "dungeon:concealed-door:reveal",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "e26",
+        "evidence": "e26",
+        "expectedRevision": 6
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/gate/e26",
+      "outcome": "{\"kind\":\"dungeon-concealed-door-revealed\",\"receipt\":{\"operationId\":\"[181,\\\"mythwrought-world-ascension-v120\\\",\\\"fd-v48-generated-site-r1\\\",\\\"fd:v1:181:0:0\\\",1,\\\"fd1:82607a89532faf29\\\",\\\"secret\\\",\\\"e26\\\"]\",\"scope\":[181,\"mythwrought-world-ascension-v120\",\"fd-v48-generated-site-r1\",\"fd:v1:181:0:0\",1,\"fd1:82607a89532faf29\"],\"edgeId\":\"e26\",\"sourceRevision\":\"fd1:82607a89532faf29\",\"remove\":[[557,-173,395],[558,-173,395],[559,-173,395],[557,-172,395],[558,-172,395],[559,-172,395],[557,-171,395],[558,-171,395],[559,-171,395],[557,-170,395],[558,-170,395],[559,-170,395]],\"receiptId\":\"gi2:7\",\"status\":\"committed\",\"settledRevision\":\"fd1:82607a89532faf29\"}}"
+    },
+    {
+      "revision": 8,
+      "request": {
+        "actorId": "player:forgotten-depths",
+        "source": "adventure:dungeon-room:observe",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "attemptId": "r0.21",
+        "evidence": "r0.21",
+        "expectedRevision": 7
+      },
+      "claim": "fd:v1:181:0:0/fd1:82607a89532faf29/r0.21",
+      "outcome": "{\"scope\":{\"worldId\":\"world:181\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"fd-v48-generated-site-r1\",\"actorId\":\"player:forgotten-depths\"},\"sourceRevision\":\"fd1:82607a89532faf29\",\"semanticId\":\"fd:v1:181:0:0/fd1:82607a89532faf29/r0.21\",\"kind\":\"dungeon-room-observed\",\"sourceType\":\"dungeon-room\",\"fromRoom\":\"r0.13\",\"edgeId\":\"e26\"}"
+    }
+  ],
+  "progression": {
+    "dungeon": {
+      "schema": 1,
+      "seed": 181,
+      "profile": "mythwrought-world-ascension-v120",
+      "sourceVersion": "fd-v48-generated-site-r1",
+      "dungeonId": "fd:v1:181:0:0",
+      "layoutVersion": 1,
+      "layoutDigest": "fd1:82607a89532faf29",
+      "discovered": [
+        "r0.0",
+        "r0.1",
+        "r0.10",
+        "r0.13",
+        "r0.21"
+      ],
+      "openDoors": [
+        "e26"
+      ],
+      "disarmedTraps": [],
+      "solvedPuzzles": [
+        "puzzle:r0.13"
+      ],
+      "defeatedBosses": [],
+      "claimedRewards": []
+    },
+    "puzzleProgress": [
+      {
+        "id": "puzzle:r0.13",
+        "step": 0,
+        "dials": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "solved": true,
+        "revision": 2
+      }
+    ],
+    "secretReceipts": [
+      {
+        "operationId": "[181,\"mythwrought-world-ascension-v120\",\"fd-v48-generated-site-r1\",\"fd:v1:181:0:0\",1,\"fd1:82607a89532faf29\",\"secret\",\"e26\"]",
+        "scope": [
+          181,
+          "mythwrought-world-ascension-v120",
+          "fd-v48-generated-site-r1",
+          "fd:v1:181:0:0",
+          1,
+          "fd1:82607a89532faf29"
+        ],
+        "edgeId": "e26",
+        "sourceRevision": "fd1:82607a89532faf29",
+        "remove": [
+          [
+            557,
+            -173,
+            395
+          ],
+          [
+            558,
+            -173,
+            395
+          ],
+          [
+            559,
+            -173,
+            395
+          ],
+          [
+            557,
+            -172,
+            395
+          ],
+          [
+            558,
+            -172,
+            395
+          ],
+          [
+            559,
+            -172,
+            395
+          ],
+          [
+            557,
+            -171,
+            395
+          ],
+          [
+            558,
+            -171,
+            395
+          ],
+          [
+            559,
+            -171,
+            395
+          ],
+          [
+            557,
+            -170,
+            395
+          ],
+          [
+            558,
+            -170,
+            395
+          ],
+          [
+            559,
+            -170,
+            395
+          ]
+        ],
+        "receiptId": "gi2:7",
+        "status": "committed",
+        "settledRevision": "fd1:82607a89532faf29"
+      }
+    ]
+  },
+  "refused": [
+    "locked secret",
+    "unloaded station",
+    "replayed switch",
+    "replayed reveal",
+    "foreign-layout solution receipt"
+  ],
+  "scope": "Native continuous mounted movement and cold owner snapshots through simulated storage callbacks"
+}
