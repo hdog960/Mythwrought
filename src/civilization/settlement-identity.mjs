@@ -1,3 +1,4 @@
+import { isNavigationLandmarkId } from '../navigation00/navigation-observed-landmarks.mjs';
 import { worldSeedFromText } from '../seeds.mjs';
 import { representedSettlementFunctions } from './settlement-catalog-offer.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
@@ -32,10 +33,11 @@ export function settlementClassForSite(site) {
 /** Map records already live within a world seed. Encode the region in its landmark identifier grammar. */
 export function settlementLandmarkId(site, service = '') {
   const coordinates = settlementCoordinates(site);
-  if (!coordinates || typeof service !== 'string' || !/^[a-z0-9-]{0,28}$/.test(service)) return null;
+  if (!coordinates || typeof service !== 'string' || /[^a-z0-9-]/.test(service)) return null;
   const [, x, z] = coordinates;
   const marker = 'civ_' + x.toString(36) + '_' + z.toString(36);
-  return service ? marker + '_' + service : marker;
+  const id = service ? marker + '_' + service : marker;
+  return isNavigationLandmarkId(id) ? id : null;
 }
 
 function namePart(id, purpose, parts) {

@@ -3,7 +3,7 @@
 export const NAV00_LANDMARK_VERSION = 1;
 const safeCoord = n => typeof n === 'number' && Number.isFinite(n) && Math.abs(n) <= 40000000;
 const safeSeed = s => (typeof s === 'string' && s.length > 0 && s.length <= 128) || (typeof s === 'number' && Number.isSafeInteger(s));
-const safeId = s => typeof s === 'string' && /^[A-Za-z0-9_-]{1,48}$/.test(s);
+export const isNavigationLandmarkId = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,48}$/.test(id);
 const safeLabel = s => typeof s === 'string' && s.length >= 1 && s.length <= 48 && !/[<>\x00-\x1f]/.test(s);
 const safeKind = s => ['ridge','cave-entrance','lake','forest','cliff','other'].includes(s);
 export function createObservedLandmarks({worldSeed, discovery, limit=128}={}) {
@@ -16,7 +16,7 @@ export function createObservedLandmarks({worldSeed, discovery, limit=128}={}) {
     version:NAV00_LANDMARK_VERSION,
     observe(record,{seed=worldSeed,observed=false}={}) {
       assertSeed(seed);
-      if (observed !== true || !record || !safeId(record.id) || !safeCoord(record.x) || !safeCoord(record.z) || !safeKind(record.kind) || !safeLabel(record.label)) throw Error('Landmark requires valid observed terrain');
+      if (observed !== true || !record || !isNavigationLandmarkId(record.id) || !safeCoord(record.x) || !safeCoord(record.z) || !safeKind(record.kind) || !safeLabel(record.label)) throw Error('Landmark requires valid observed terrain');
       if (!discovered(record)) throw Error('Landmark coordinate is undiscovered');
       if (!items.has(record.id) && items.size >= limit) throw Error('Landmark capacity exceeded');
       items.set(record.id,clone(record));

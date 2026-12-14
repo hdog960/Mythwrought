@@ -237,6 +237,7 @@ export const originalDesertHearthWorkplaces = [
     "building": "Sunharp Fan-Court Baths",
     "displayName": "Sunharp Fan-Court Baths Bath Attendant",
     "occupation": "bath-attendant",
+    "publicService": "bathhouse",
     "appearance": "aw:seed-trader",
     "routeOffset": [
       [

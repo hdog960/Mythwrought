@@ -27,6 +27,30 @@ test('ordinary sites and their services reopen as distinct stock map landmarks',
  assert.ok(catalog.flush());
  assert.deepEqual(open().visible(),[village,baths]);
 });
+test('original Desert bath landmarks preserve the complete source key within the stock map limit',()=>{
+ const seed=1417612859,site='civ:surface-v1:1417612859:1:5',storage=store(),d=discovery();
+ const open=()=>createObservationCatalog({seed,storage,discovery:d}),catalog=open();
+ const legacy=settlementLandmarkId(site,'saffron-court-bathhouse');
+ const sunharp=settlementLandmarkId(site,'r1-bathhouse-desert-small-002');
+ const legacyMarker={id:legacy,kind:'institution',label:'Saffron Court Bathhouse',x:1,y:10,z:1};
+ const sunharpMarker={...legacyMarker,id:sunharp,label:'Sunharp Fan-Court Baths'};
+ assert.equal(legacy,'civ_1_5_saffron-court-bathhouse');
+ assert.equal(sunharp,'civ_1_5_r1-bathhouse-desert-small-002');
+ assert.ok(catalog.observeLandmark(legacyMarker,{witnessed:true}));
+ assert.ok(catalog.observeLandmark(sunharpMarker,{witnessed:true}));
+ const outer='civ:surface-v1:1417612859:-1000000:1000000',outerMarker=settlementLandmarkId(outer);
+ const stem='a'.repeat(46-outerMarker.length);
+ const exact=settlementLandmarkId(outer,stem+'b');
+ assert.equal(exact.length,48);
+ assert.equal(exact,outerMarker+'_'+stem+'b');
+ assert.notEqual(exact,settlementLandmarkId(outer,stem+'c'));
+ assert.equal(settlementLandmarkId(outer,stem+'bc'),null);
+ assert.equal(settlementLandmarkId(site,'r1:bathhouse:desert:small:002'),null);
+ assert.ok(catalog.observeLandmark({...sunharpMarker,id:exact},{witnessed:true}));
+ assert.equal(catalog.observeLandmark({...sunharpMarker,id:exact+'c'},{witnessed:true}),false);
+ assert.ok(catalog.flush());
+ assert.deepEqual(open().visible(),[legacyMarker,sunharpMarker,{...sunharpMarker,id:exact}]);
+});
 test('sampling is resident-only and bounded; paint is source free',()=>{
  const d=discovery(),c=createObservationCatalog({seed:4,discovery:d});let reads=0;
  const n=sampleNearbyObservations({catalog:c,discovery:d,player:{x:0,z:0},residentAt:(x,z)=>x>=0,sample:(x,z)=>{assert.ok(x>=0);reads++;return {ink:'#abcdef',y:4};}});

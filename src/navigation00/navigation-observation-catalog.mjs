@@ -4,6 +4,7 @@ import {frontierMajorLandmarkMapName} from '../veilreach-expansion/frontier-majo
 
 import {frontierDungeonMapName} from '../veilreach-expansion/frontier-dungeon-catalog.mjs';
 import {frontierCavernName} from '../veilreach-expansion/frontier-cavern-catalog.mjs';
+import {isNavigationLandmarkId} from './navigation-observed-landmarks.mjs';
 
 // Persistent, bounded observations; painting never invokes world generation.
 export const OBSERVATION_LIMIT=32768, LANDMARK_LIMIT=128, SAMPLE_LIMIT=6;
@@ -21,7 +22,7 @@ const namedNaturalLandmarks=new Map([
  ['lee-root-gallery','Lee-root Gallery'],['cloudwell-tube','Cloudwell Tube'],['steps-fault','Obsidian Steps Fault'],['harbors-underquay','Harbors Underquay'],['gleamstep-north-updraft','Gleamstep Updraft North'],['gleamstep-south-updraft','Gleamstep Updraft South'],['frontier-archipelago-updraft','Archipelago Updraft']
 ]);
 const institutionLabel=label=>typeof label==='string'&&label.length>0&&label.length<=64&&label.trim()===label&&!/[\x00-\x1f\x7f]/.test(label);
-const mark=p=>p&&typeof p.id==='string'&&/^[a-zA-Z0-9_-]{1,48}$/.test(p.id)&&
+const mark=p=>p&&isNavigationLandmarkId(p.id)&&
  (p.kind==='botany'?frontierRarePlantName(p.id)!==undefined:
    Object.hasOwn(landmarkTitles,p.kind)||p.kind==='institution'&&institutionLabel(p.label))&&
  [p.x,p.y,p.z].every(Number.isFinite)&&Math.abs(p.x)<=40000000&&Math.abs(p.z)<=40000000&&p.y>=-210&&p.y<=257;
