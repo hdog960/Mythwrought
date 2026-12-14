@@ -12,22 +12,28 @@ import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
-import { pavedRoadPosition } from '../src/civilization/village-road.mjs';
+import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { speciesRegistry } from '../src/mobs/species.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_SNOW_WORKPLACE_PROFILE: directory, CIV_SNOW_SCOPED_STAGES: workplacePath, CIV_SNOW_ORIGINAL_WORKPLACE: originalId,
   CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_ALDERLAMPS_SCOPED_STAGES: alderlampsPath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture,
-  CIV_FROSTGATE_VISUAL_DIR: visualDirectory, CIV_FROSTGATE_PAID_PROOF: paidProof } = process.env;
+  CIV_FROSTGATE_VISUAL_DIR: frostgateVisual, CIV_FROSTGATE_PAID_PROOF: frostgatePaid,
+  CIV_ALDERLAMPS_VISUAL_DIR: alderlampsVisual, CIV_ALDERLAMPS_PAID_PROOF: alderlampsPaid,
+  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && alderlampsPath) && !extra.length);
 assert.ok(preflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok([workplacePath, frostgatePath, alderlampsPath].filter(Boolean).length <= 1);
-assert.ok(!visualDirectory || frostgatePath);
+assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
+assert.ok(!(alderlampsVisual || alderlampsPaid || alderlampsVisualPlan) ||
+  alderlampsPath && alderlampsVisual && alderlampsPaid && alderlampsVisualPlan && reuseScopedFixture && !preflight);
+const visualDirectory = frostgateVisual ?? alderlampsVisual;
+const paidProof = frostgatePaid ?? alderlampsPaid;
 assert.equal(Boolean(paidProof), Boolean(visualDirectory && reuseScopedFixture),
-  'A visual-only Frostgate reopen requires the accepted paid-service report and its disposable profile');
+  'A visual-only reopen requires the accepted paid-service report and its disposable profile');
 const pairPath = frostgatePath ?? alderlampsPath;
 const scopedPath = workplacePath ?? pairPath;
 const bytes = scopedPath && await readFile(scopedPath);
@@ -115,6 +121,20 @@ if (acceptedStay) {
   assert.deepEqual(acceptedStay.errors, []);
   assert.equal(sha(acceptedStay.lodging.ledgerAfterRest), acceptedStay.cold.ledgerSha256);
 }
+const visualBytes = alderlampsVisualPlan && await readFile(alderlampsVisualPlan);
+const forestVisual = visualBytes && JSON.parse(alderlampsVisualPlan.endsWith('.gz') ? gunzipSync(visualBytes) : visualBytes);
+if (forestVisual) {
+  assert.equal(acceptedStay.release, '20261214-civ-overlay-rc1');
+  assert.equal(acceptedStay.stage, 'original Alderlamps paid check-in and rest recovered offline in scoped Forest service fixture');
+  assert.deepEqual([forestVisual.canonicalId, forestVisual.sourceVersion, forestVisual.turns, forestVisual.scope],
+    [pairInn.canonicalId, pairInn.sourceVersion, pairInn.turns, scope]);
+  assert.deepEqual([forestVisual.fixtureSha256, forestVisual.placementSha256, forestVisual.pavedStageSha256],
+    [sha(bytes), placementSha256, pavedStageSha256]);
+  assert.equal(forestVisual.status, 'native capture locations verified');
+  assert.deepEqual([forestVisual.roof.asset, forestVisual.roof.cells.length, forestVisual.manual.length], ['live:wood', 753, 23]);
+  assert.deepEqual(forestVisual.views.map(({ id }) => id),
+    ['exterior-roof', 'exterior-wings', 'reception', 'lantern-gallery', ...pairInn.rooms.map(({ id }) => id)]);
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = directory ? null : await chromium.launch({ executablePath });
 const viewport = { viewport: visualDirectory ? { width: 932, height: 430 } : { width: 668, height: 375 },
@@ -170,7 +190,7 @@ async function reuseExactScopedFixture() {
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
   if (pairPath) {
     const saved = await ledger(scope);
-    if (acceptedStay) assert.ok(saved === acceptedStay.lodging.ledgerAfterRest, 'Frostgate paid ledger differs on reopen');
+    if (acceptedStay) assert.ok(saved === acceptedStay.lodging.ledgerAfterRest, pairLabel + ' paid ledger differs on reopen');
     else expectUnpaidPair(saved);
   }
   return page.evaluate(async ({ scope, oldName, name, placementSha256, pavedStageSha256 }) => {
@@ -271,19 +291,7 @@ async function verifyPairedLodging(wallet) {
   return final;
 }
 
-async function captureFrostgate(receiptBytes) {
-  const inn = originalRegionalInns.find(entry => entry.key === 'frostgate');
-  const plot = selection.find(entry => entry.canonicalId === inn.canonicalId);
-  assert.deepEqual([plot.sourceVersion, plot.turns], [inn.sourceVersion, inn.turns]);
-  const at = tradePlacementTransform(inn, plot);
-  const { stage } = openVillagePlacementStage(scoped.paving, scope);
-  const roofBytes = stage.staged.pack3[0];
-  const roof = JSON.parse(roofBytes).entries;
-  assert.equal(roof.length, 306);
-  const table = at(inn.fixture.at);
-  const sconce = at([7, 3, 2]);
-  const guests = scoped.qualification.guests;
-  assert.equal(guests.length, inn.rooms.length);
+function frostfoldViews(stage, at, inn, guests) {
   // Use the last paved cell on the original approach. The earlier rise at Z 2813
   // exposed the capture stance to the cold profile's surviving creature encounter.
   const exterior = scoped.qualification.linkedRoad.find(point => point.join(',') === '-433,10,2817');
@@ -297,19 +305,36 @@ async function captureFrostgate(receiptBytes) {
   }, ...exterior);
   const center = ([x, y, z]) => [x + .5, y, z + .5];
   const reception = center(at(inn.publicCell));
-  const views = [
+  return [
     ['exterior-roof', center(exterior), at([9, 6, 8.5], 0), center([exteriorGrounded.x, exteriorGrounded.feet, exteriorGrounded.z])],
     ['reception', reception, at([10.5, 1.4, 4.5], 0)],
     ['commons-sconce', reception, at([7.5, 3.5, 2.5], 0)],
     ...guests.map(({ id, bed, stance }) => [id, stance, [bed[0] + .5, bed[1] + .35, bed[2] + .5]]),
   ];
+}
+
+async function capturePairedInn(receiptBytes) {
+  const inn = pairInn;
+  const plot = selection.find(entry => entry.canonicalId === inn.canonicalId);
+  assert.deepEqual([plot.sourceVersion, plot.turns], [inn.sourceVersion, inn.turns]);
+  const at = tradePlacementTransform(inn, plot);
+  const { stage } = openVillagePlacementStage(scoped.paving, scope);
+  const roofBytes = forestVisual ? null : stage.staged.pack3[0];
+  const roof = forestVisual ? forestVisual.roof.cells.map(at => ({ at })) : JSON.parse(roofBytes).entries;
+  assert.equal(roof.length, forestVisual ? 753 : 306);
+  const table = at(inn.fixture.at);
+  const sconce = forestVisual ? null : at([7, 3, 2]);
+  const guests = scoped.qualification.guests;
+  assert.equal(guests.length, inn.rooms.length);
+  const views = forestVisual ? forestVisual.views.map(({ id, stance, aim, grounded, pavement }) =>
+    [id, stance, aim, grounded, pavement]) : frostfoldViews(stage, at, inn, guests);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   await mkdir(visualDirectory);
   report.visual = { canonicalId: inn.canonicalId, sourceVersion: inn.sourceVersion, turns: plot.turns, scope,
     viewport: viewport.viewport, paidLedgerSha256: sha(receiptBytes), ...(paidBytes && { paidEvidenceSha256: sha(paidBytes) }),
     captures: [] };
-  for (const [id, stance, aim, groundedStance = stance] of views) {
-    report.stage = 'capture Frostgate ' + id;
+  for (const [id, stance, aim, groundedStance = stance, pavement] of views) {
+    report.stage = 'capture ' + pairLabel + ' ' + id;
     report.visual.pending = { id, stance, groundedStance, aim, phase: 'grounded-stance' };
     await save();
     await stand(stance, groundedStance);
@@ -323,40 +348,55 @@ async function captureFrostgate(receiptBytes) {
       const canvas = document.querySelector('#scene');
       return Number(canvas.dataset.renderedFrames) > frame + 4 && Number(canvas.dataset.pendingChunks) === 0 &&
         (!exterior || Number(canvas.dataset.pack3IndexedDraws) > 0);
-    }, { frame, exterior: id === 'exterior-roof' });
-    const observed = await page.evaluate(async ({ roof, table, sconce, guests, key }) => {
+    }, { frame, exterior: !forestVisual && id === 'exterior-roof' });
+    const observed = await page.evaluate(async ({ roof, table, sconce, guests, key, liveWood, manual, pavement }) => {
       const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
       const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
-      const roofOverlay = mountainV8Storage(localStorage).getItem(key) ?? localStorage.getItem(key);
+      const roofOverlay = liveWood ? null : mountainV8Storage(localStorage).getItem(key) ?? localStorage.getItem(key);
       const { glError, contextLost } = game.mobAcceptanceSnapshot();
       return { pose: game.m5ObservedPose(), draws: Number(scene.pack3IndexedDraws),
         indexedSections: Number(scene.pack3IndexedSections), roofOverlay,
-        roof: roof.map(({ at }) => game.pack3Block(...at)), table: game.manual14Block(...table),
-        sconce: game.manual14Block(...sconce), beds: guests.map(({ bed }) => game.pack5Block(...bed)),
+        roof: roof.map(({ at }) => liveWood ? game.block(...at) : game.pack3Block(...at)),
+        table: game.manual14Block(...table), sconce: sconce && game.manual14Block(...sconce),
+        manual: manual.map(({ at }) => game.manual14Block(...at)),
+        pavement: pavement && game.block(...pavement), terrainVertices: Number(scene.renderedMeshVertices),
+        beds: guests.map(({ bed }) => game.pack5Block(...bed)),
         faults: game.gpuUploadFaults(), glError, contextLost, offline: !navigator.onLine };
-    }, { roof, table, sconce, guests, key: pack3OverlayKey(scope.seed) });
+    }, { roof, table, sconce, guests, key: pack3OverlayKey(scope.seed),
+      liveWood: Boolean(forestVisual), manual: forestVisual?.manual ?? [], pavement });
     assert.ok(observed.pose.onGround && !observed.pose.creative && observed.offline && observed.glError === 0 && !observed.contextLost);
     assert.ok(Math.hypot(observed.pose.x - groundedStance[0], observed.pose.feet - groundedStance[1],
       observed.pose.z - groundedStance[2]) < .06);
     assert.deepEqual(observed.faults, []);
-    assert.ok(observed.roofOverlay === roofBytes, 'The mounted Pack 3 save differs from the paired stage');
-    assert.deepEqual(observed.roof.map(({ at, asset, yaw }) => [at, asset, yaw]),
-      roof.map(({ at, asset, orientation }) => [at, asset, orientation]));
-    assert.deepEqual([observed.table?.asset, observed.table?.orientation, observed.sconce?.asset, observed.sconce?.orientation],
-      ['pack4:059', 0, 'pack4:064', 2]);
+    if (forestVisual) {
+      assert.ok(observed.terrainVertices > 0 && observed.roof.every(id => id === forestVisual.roof.numericId));
+      assert.deepEqual(observed.manual.map(({ at, asset, numericId, orientation }) => ({ at, asset, numericId, orientation })),
+        forestVisual.manual);
+      assert.deepEqual([observed.table.asset, observed.table.orientation], [inn.fixture.asset, plot.turns]);
+      if (pavement) assert.equal(observed.pavement, VILLAGE_ROAD_PAVING_ID);
+    } else {
+      assert.ok(observed.roofOverlay === roofBytes, 'The mounted Pack 3 save differs from the paired stage');
+      assert.deepEqual(observed.roof.map(({ at, asset, yaw }) => [at, asset, yaw]),
+        roof.map(({ at, asset, orientation }) => [at, asset, orientation]));
+      assert.deepEqual([observed.table?.asset, observed.table?.orientation, observed.sconce?.asset, observed.sconce?.orientation],
+        ['pack4:059', 0, 'pack4:064', 2]);
+    }
     assert.deepEqual(observed.beds.map(({ anchor, symbolicId, variant, rotation }) => [anchor, symbolicId, variant, rotation]),
       guests.map(({ bed, variant, rotation }) => [bed, 'pack5:082', variant, rotation]));
     const filename = id + '.png';
     const screenshot = await page.screenshot({ path: join(visualDirectory, filename) });
     report.visual.captures.push({ id, filename, sha256: sha(screenshot), bytes: screenshot.length,
-      pose: observed.pose, aim, draws: observed.draws, indexedSections: observed.indexedSections });
+      pose: observed.pose, aim, draws: observed.draws, indexedSections: observed.indexedSections,
+      ...(forestVisual && { terrainVertices: observed.terrainVertices, pavement }) });
   }
   delete report.visual.pending;
   assert.deepEqual(report.errors, []);
   assert.ok(await ledger(scope) === receiptBytes, 'The original paid ledger changed during visual verification');
-  Object.assign(report.visual, { roofCells: roof.length, roofOverlaySha256: sha(roofBytes), table, sconce,
+  Object.assign(report.visual, { roofCells: roof.length, table,
+    ...(forestVisual ? { roofMaterial: forestVisual.roof.asset, nativePlanSha256: sha(visualBytes), lantern: forestVisual.lantern,
+      originalManualCells: forestVisual.manual.length, pendingCanonicalReview: true } : { roofOverlaySha256: sha(roofBytes), sconce }),
     beds: guests.map(({ id, bed }) => ({ id, bed })), offline: true, glError: 0, contextLost: false });
-  report.stage = 'original Frostgate stock visual evidence captured for review';
+  report.stage = 'original ' + pairLabel + ' stock visual evidence captured for review';
 }
 page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
@@ -430,7 +470,7 @@ async function runQualification() {
     assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
   }
   if (alderlampsPath) {
-    report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
+    if (!acceptedStay) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
     report.worldLease = await wait(({ seed, generator }) => {
       const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile(), status = game?.ordinarySettlementStatus();
       return profile?.seed === seed && profile.generator === generator && status?.enabled && status.saveLease &&
@@ -455,7 +495,7 @@ async function runQualification() {
   await page.locator('#closeHelp').tap();
   if (acceptedStay) {
     assert.equal(report.release, acceptedStay.release);
-    await captureFrostgate(acceptedStay.lodging.ledgerAfterRest);
+    await capturePairedInn(acceptedStay.lodging.ledgerAfterRest);
     return;
   }
 
@@ -614,7 +654,7 @@ async function runQualification() {
     report.stage = 'original ' + pairLabel + ' paid check-in and rest recovered offline in scoped ' + regionLabel + ' service fixture';
     if (visualDirectory) {
       await save();
-      await captureFrostgate(coldLedger);
+      await capturePairedInn(coldLedger);
     }
   }
 }
