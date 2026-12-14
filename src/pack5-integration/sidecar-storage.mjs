@@ -5,12 +5,9 @@
  */
 import {PACK5_BUILDER_SIDECAR,PACK5_BUILDER_MAX_INSTANCES} from './construction-layer.mjs';
 import {saveFingerprint} from '../persistence.mjs';
+import {pack5SidecarKey} from '../seeds.mjs';
+export {pack5SidecarKey};
 export const PACK5_MAX_SIDECAR_BYTES=2*1024*1024;
-const baseKey=seed=>'mythwrought.pack5.builder.seed.'+seed;
-export function pack5SidecarKey(seed){
-  if(!Number.isSafeInteger(seed))throw Error('Invalid Pack 5 seed');
-  return baseKey(seed);
-}
 function parseRaw(raw,seed){
   if(typeof raw!=='string'||raw.length>PACK5_MAX_SIDECAR_BYTES)throw Error('Damaged or oversized Pack 5 sidecar');
   const data=JSON.parse(raw);

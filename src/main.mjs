@@ -130,7 +130,7 @@ import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './builder-ass
 import {createManual14SavedBridge,prepareManual14MasonryRecovery} from './builder-assets/manual14-layer.mjs';
 import {meshManual14Chunk} from './builder-assets/manual14-mesh.mjs';
 import {uploadCompactPack1Atlas,withCompactPack1Sampling} from './builder-assets/manual-pack1-compact.mjs';
-import {createManualFivePackLiveBuilder} from './builder-assets/manual-five-pack-live.mjs';
+import {createManualFivePackLiveBuilder,savedPack5EditBlocker} from './builder-assets/manual-five-pack-live.mjs';
 import {createPack3LiveBridge,isPack3BlockId} from './builder-assets/pack3-live.mjs';
 import {withCompactPack3RoofSampling,withCompactPack3RoofVertex} from './builder-assets/pack3-roof-compaction.mjs';
 import {installPack3Palette} from './builder-assets/pack3-palette.mjs';
@@ -1520,7 +1520,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   resetManual14ForWorld();
   // Real Pack 5 geometry is opt-in; the production cube palette is unchanged.
-  let pack5Builder=null,pack5Gpu=null,pack5Mode=false;
+  let pack5Builder=null,pack5Gpu=null,pack5Mode=false,pack5LoadFailure=null;
   let pack5ToggleEpoch=0;
   // The future settlement-builder source imports exactly this contract.
   // All five owner-specific save sidecars remain authoritative and isolated.
@@ -1528,7 +1528,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     getWorld:()=>world,getManual14:()=>manual14,getPack3:()=>pack3,
     getPack5:()=>pack5Builder,loadPack5:ensurePack5Loaded,
     getPlayer:()=>player,storage:localStorage,
-    canEdit:()=>!storageReadOnly&&!graphicsLost&&!document.hidden,
+    canEdit:()=>!storageReadOnly&&!graphicsLost&&!document.hidden,getEditBlocker:pendingConstructionEdit,
     rebuildPack2:refreshEditedMeshes,rebuildPack3:refreshPhysicalChunk,
     rebuildPack5:()=>{if(!pack5Gpu)throw Error('Pack 5 GPU layer not loaded');
       pack5Gpu.refresh(eye());}
@@ -1536,7 +1536,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function resetPack5ForWorld(){
     pack5ToggleEpoch++;
     if(pack5Gpu){pack5Gpu.dispose();pack5Gpu=null;}
-    pack5Builder=null;pack5Mode=false;creativePack5Owned=false;
+    pack5Builder=null;pack5Mode=false;pack5LoadFailure=null;creativePack5Owned=false;
     const toggle=document.getElementById('pack5Enabled');
     if(toggle)toggle.checked=false;
     queueMicrotask(()=>{void restoreSavedPack5Scene();});
@@ -5282,6 +5282,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function replayCreativeOwner(direction){
     if(!g2CreativeEnabled||g2Active()||!help.hidden||exploration.isOpen()||
        document.hidden||graphicsLost||storageReadOnly||caveSession&&!safeCaveHistoryWorld())return;
+    const editBlocker=pendingConstructionEdit();
+    if(editBlocker){message(editBlocker);return;}
     const adapter={worldToken:g2Token(),read:entry=>entry.owner==='voxel-batch'?
         entry.target.map(c=>creativeOwnerState('voxel',c)):creativeOwnerState(entry.owner,entry.target),
       apply:(entry,desired,expected)=>{
@@ -5485,6 +5487,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       message('CAVE WORLD: basic voxel blocks only. Shaped Pack 1–5 construction is disabled to protect separate saves.');
       return;
     }
+    const editBlocker=pendingConstructionEdit();
+    if(editBlocker){message(editBlocker);return;}
     if(pack5Mode&&pack5Builder){
       if(storageReadOnly){message('Protected world read-only; Pack 5 edit blocked');return;}
       const focus=g2CreativeEnabled?pack5Builder.inspect(eye(),facing()):null;
@@ -7038,10 +7042,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   pack5Family.addEventListener('change',refreshPack5Variants);
   let pack5LoadPromise=null,pack5LoadWorld=null;
+  function pendingConstructionEdit(){
+    if(caveSession||temporalSlot)return null;
+    const blocker=savedPack5EditBlocker(localStorage,world,{mounted:Boolean(pack5Builder),
+      loading:pack5LoadWorld===world&&Boolean(pack5LoadPromise),failure:pack5LoadFailure?.kind});
+    const blockedAt=pack5LoadFailure?.position;
+    const clearAttempt=blocker?.state==='retry'&&
+      (blockedAt[0]!==player.x||blockedAt[1]!==player.feet||blockedAt[2]!==player.z);
+    if(blocker?.state==='pending'||clearAttempt)void restoreSavedPack5Scene();
+    return blocker?.reason??null;
+  }
   async function ensurePack5Loaded(){
     if(pack5Builder)return true;
     if(pack5LoadPromise&&pack5LoadWorld===world)return pack5LoadPromise;
     const requestedWorld=world;
+    pack5LoadFailure=null;
     const current=(async()=>{
       const [{createPack5LiveAdapter},{createPack5GpuStream}]=await Promise.all([
         import('./pack5-integration/live-adapter.mjs'),
@@ -7059,10 +7074,17 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const box=[player.x-.28,player.feet,player.z-.28,
         player.x+.28,player.feet+1.78,player.z+.28];
       if(candidate.layer.collidesPack5(box)||candidate.restoredManual14?.collision(box))
-        throw Error('Stored furnishing overlaps player. Move clear before loading.');
+        throw Object.assign(Error('Stored furnishing overlaps player. Move clear before loading.'),{pack5PlayerOverlap:true});
       const renderer=createPack5GpuStream(gl,candidate.layer,{includeRecord:row=>row.anchor[1]<20});
       if(world!==requestedWorld){renderer.dispose();return false;}
       const priorManual14=manual14;
+      function abandonMount(){
+        manual14=priorManual14;world.manual14Layer=priorManual14.layer;
+        manual14MeshCache.clear();
+        world.pack5Layer=null;world.pack5Collision=null;
+        pack5Builder=null;pack5Gpu=null;
+        renderer.dispose();
+      }
       pack5Builder=candidate;pack5Gpu=renderer;
       world.pack5Collision=box=>candidate.collision(box);
       world.pack5Layer=candidate.layer;
@@ -7075,15 +7097,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           cells.push([cx*CHUNK_SIZE,runtimeSectionBounds(index+1).minY,cz*CHUNK_SIZE]);
         }
         try{refreshManual14Cells(cells);}
-        catch(error){
-          manual14=priorManual14;world.manual14Layer=priorManual14.layer;
-          world.pack5Layer=null;world.pack5Collision=null;
-          pack5Builder=null;pack5Gpu=null;renderer.dispose();throw error;
-        }
+        catch(error){abandonMount();throw error;}
+      }
+      mounting=false;
+      try{renderer.refresh(eye());}
+      catch(error){abandonMount();throw error;}
+      if(candidate.restoredManual14){
         const status=document.getElementById('manual14Status');
         if(status)status.textContent='Ready · '+manual14.layer.size()+' saved shaped Pack 1/4 pieces for seed '+world.seed;
       }
-      mounting=false;
       if(developmentHost?.connectDesertCityResidents&&!desertCityResidents.length){
         void developmentHost.connectDesertCityResidents(requestedWorld).then(residents=>{
           if(world!==requestedWorld||!residents.length||desertCityResidents.length)return;
@@ -7105,27 +7127,33 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         pack5Family.append(option);
       }
       refreshPack5Variants();
-      renderer.refresh(eye());
       return true;
     })();
     pack5LoadWorld=requestedWorld;pack5LoadPromise=current;
     try{return await current;}
-    finally{
+    catch(error){
+      if(world===requestedWorld&&pack5LoadPromise===current)
+        pack5LoadFailure=error?.pack5PlayerOverlap
+          ? {kind:'player-overlap',position:[player.x,player.feet,player.z]} : {kind:'unavailable'};
+      throw error;
+    }finally{
       if(pack5LoadPromise===current){pack5LoadPromise=null;pack5LoadWorld=null;}
     }
   }
   async function restoreSavedPack5Scene(){
-    if(caveSession||storageReadOnly||pack5Builder)return;
-    const key='mythwrought.pack5.builder.seed.'+world.seed;
+    if(caveSession||temporalSlot||storageReadOnly||pack5Builder)return;
+    const requestedWorld=world;
+    const blocker=savedPack5EditBlocker(localStorage,requestedWorld,{mounted:false});
+    if(!blocker)return;
+    if(blocker.state==='protected'){pack5Status.textContent=blocker.reason;return;}
     try{
-      if([key,key+'.journal',key+'.backup'].every(k=>localStorage.getItem(k)===null))
-        return;
-      if(await ensurePack5Loaded()&&!pack5Mode)
+      if(await ensurePack5Loaded()&&world===requestedWorld&&!pack5Mode)
         pack5Status.textContent='Saved Pack 5 furniture restored and physically solid · editing OFF.';
     }catch(error){
-      // Corrupt/unsupported independent sidecars remain untouched for export.
-      pack5Status.textContent='Pack 5 stored data protected and not loaded: '+
-        String(error.message||error);
+      if(world!==requestedWorld)return;
+      pack5Status.textContent=error?.pack5PlayerOverlap
+        ? 'Move clear of the saved furniture, then retry the edit.'
+        : 'Pack 5 stored data protected and not loaded: '+String(error.message||error);
     }
   }
   pack5Enabled.addEventListener('change',async()=>{
@@ -7368,6 +7396,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(caveSession)throw Error('Pack3 import unavailable in separately saved Cave World; existing construction is protected');
       if(storageReadOnly||changed)throw Error('Save current world safely before importing physical construction');
       if(help.hidden||document.hidden||graphicsLost)throw Error('Pack 3 import requires active settings');
+      const editBlocker=pendingConstructionEdit();
+      if(editBlocker)throw Error(editBlocker);
       const examined=inspectPack3Portable(raw,world);
       if(!window.confirm('Restore '+examined.count+' Pack 3 blocks for seed '+examined.seed+'? Existing construction is backed up first.'))
         return {message:'Pack 3 restore cancelled; existing construction unchanged'};
@@ -8526,6 +8556,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const {planOwnedFitting,placeOwnedDoorPair}=await import('./nonblock/physical-fittings.mjs');
         if(originalWorld!==world||storageReadOnly||graphicsLost||document.hidden)
           throw Error('World changed before owned fitting placement');
+        const editBlocker=pendingConstructionEdit();
+        if(editBlocker)throw Error(editBlocker);
         if(sceneId==='scene36:double-door-pair'){
           const result=placeOwnedDoorPair(options,{world,storage:localStorage,
             rebuild:refreshEditedMeshes,player});

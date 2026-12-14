@@ -4,11 +4,15 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { createManualFivePackLiveBuilder, savedPack5EditBlocker } from '../src/builder-assets/manual-five-pack-live.mjs';
+import { MANUAL_FIVE_PACK_CATALOG } from '../src/builder-assets/manual-five-pack.mjs';
+import { applyBlockAction } from '../src/blocks.mjs';
 import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
 import { PACK3_RUNTIME_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
+import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
@@ -447,4 +451,60 @@ test('native paving refuses an unrecorded Pack 3 obstruction during live use and
   assert.deepEqual(readVillagePlacementSave(clean, seed), stage.staged);
   const { world: reopened } = openM2World(clean, chooser);
   assert.deepEqual(verifyPavedVillageConnections(reopened, [route]), { ok: true });
+});
+
+test('deferred Pack 5 hydration protects the exact Yarrowbrook quilt from every construction writer', async () => {
+  const file = new URL('../docs/developer-checkpoints/evidence/2026-12-14/ordinary-temperate-neg1777979795-v1226-production-stage.json.gz', import.meta.url);
+  const { paving } = JSON.parse(gunzipSync(await readFile(file)));
+  const scope = villagePlacementStageScope(paving);
+  assert.deepEqual(scope, { site: 'civ:surface-v1:-1777979795:-2:0', seed: -1777979795, generator: 'mythwrought-world-ascension-v120' });
+  const { stage } = openVillagePlacementStage(paving, scope);
+  const { seed } = scope, chooser = planM2WorldChoice(String(seed)), keyOptions = { includePack3: true };
+  const storage = storageForVillageImage(seed, stage.staged);
+  const { world } = openM2World(storage, chooser);
+  let pack3 = createPack3LiveBridge(world, storage), manual14 = createManual14SavedBridge(world, storage), pack5;
+  world.manual14Layer = manual14.layer;
+  assert.equal(pack3.runtime.size(), 240);
+  assert.equal(manual14.layer.size(), 89);
+  const furniture = JSON.parse(stage.staged.pack5[0]);
+  const quilt = [-1172, 10, 258], [x, , z] = quilt;
+  assert.equal(furniture.entries.length, 14);
+  assert.ok(furniture.entries.some(row => JSON.stringify(row) === JSON.stringify([...quilt, 'pack5:082', 0, 'wanderer-quilt'])));
+  assert.equal(world.get(...quilt), BLOCK.AIR);
+
+  const player = { x: 100, feet: 20, z: 100 };
+  const blocker = options => savedPack5EditBlocker(storage, world, options);
+  const builder = createManualFivePackLiveBuilder({ getWorld: () => world, getManual14: () => manual14,
+    getPack3: () => pack3, getPack5: () => pack5, getPlayer: () => player, storage, canEdit: () => true,
+    getEditBlocker: () => blocker()?.reason, rebuildPack2() {}, rebuildPack3() {} });
+  const roof = { asset: 'pack3:069', at: quilt, orientation: 1 };
+  const trim = { asset: 'pack1:001', at: [x, 48, z], variant: 'lower' };
+  const post = { asset: MANUAL_FIVE_PACK_CATALOG.find(row => row.numericId === 59).symbol, at: [x + 2, 48, z] };
+  assert.equal(blocker()?.state, 'pending');
+  assert.equal(blocker({ loading: true })?.state, 'loading');
+  assert.equal(blocker({ failure: 'player-overlap' })?.state, 'retry');
+  assert.equal(blocker({ failure: 'unavailable' })?.state, 'protected');
+  for (const entry of [roof, trim, post]) assert.deepEqual(await builder.place(entry), { ok: false, reason: blocker().reason });
+  assert.deepEqual(builder.placeManual14Batch([trim]), { ok: false, reason: blocker().reason });
+  assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions), stage.staged);
+  assert.equal(JSON.stringify(world.save()), stage.staged.base[0]);
+
+  ({ pack3, manual14, pack5 } = mountSettlementConstruction(world, storage, keyOptions));
+  assert.equal(blocker(), null);
+  assert.equal(pack5.layer.cell(quilt)?.variant, 'wanderer-quilt');
+  assert.deepEqual(pack5.snapshot(), furniture);
+  assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions), stage.staged);
+  assert.match((await builder.place(roof)).reason, /overlaps live terrain or another physical pack/);
+  assert.equal(world.set(...quilt, BLOCK.STONE), false);
+  assert.ok(builder.placeManual14Batch([trim]).ok);
+  assert.ok((await builder.place(post)).ok);
+  const terrain = [x + 4, 48, z];
+  assert.ok(world.set(...terrain, BLOCK.STONE));
+  const ordinary = applyBlockAction(world, [terrain[0] + .5, 51, z + .5], [0, -1, 0],
+    'place', BLOCK.WOOD, player, () => {});
+  assert.ok(ordinary.ok, JSON.stringify(ordinary));
+  assert.deepEqual(ordinary.cell, [terrain[0], terrain[1] + 1, terrain[2]]);
+  assert.equal(world.get(...ordinary.cell), BLOCK.WOOD);
+  assert.deepEqual(pack5.snapshot(), furniture);
+  assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions).pack5, stage.staged.pack5);
 });
