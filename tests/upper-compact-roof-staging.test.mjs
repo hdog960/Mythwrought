@@ -42,6 +42,20 @@ const cases = [
     directPeak: 1691700, roof: [80, 9040, 23520, 372480], output: ['9c3cfd3d1eb1af6c24bcf28215674daceba045d5031723a7e68105d94acfb451',
       '4ab1b92bd67fdc78f9be4953969094afb8b7bc8f042e62e36dde826b74846eaf'] },
 ];
+const ordinaryCases = [
+  { fixture: 'snow-small', inputs: 15456, bytes: 798876, peak: 1905012, legacyAllocation: 1167588,
+    output: ['b6fde53a8afbe122ca4309e9331fb453be45f1da604271c6aa58d7df8c33d647',
+      '5f7b3583e4f66c0a91c64e9b571331354c07037045521461a9b3545ce814e9eb'] },
+  { fixture: 'snow-medium', inputs: 16560, bytes: 827580, peak: 1973460, legacyAllocation: 1209540,
+    output: ['2ddc1201de31b791adb4378c439673c03b8852b488a7c1e9f9577582503b8418',
+      'd6f58576252b53febb72a962c1c536a5fdf844ec6be06b12219db37a4f7b4322'] },
+  { fixture: 'snow-large-mixed', inputs: 16200, bytes: 818220, peak: 1951140, legacyAllocation: 1195860,
+    output: ['a3e63daa1e28e44b9c4184f089ac7439961e8b9e6d1783b2872499b19678f89d',
+      'c3487eeca35666eca3118fd67efced5ccd9ab4e997a1c9943393ea2096ee59dd'] },
+  { fixture: 'temperate-small', inputs: 15930, bytes: 811200, peak: 1934400, legacyAllocation: 1185600,
+    output: ['1d56a207d87ef323f2b07f3c852e9b57e50d151babb6142084f7c034df30ba01',
+      '44fcff1cff474fa568c6e43def145ac54eb47b0cfb334a5fdcbd7d698f64120a'] },
+];
 const empty = new Float32Array();
 const hash = values => createHash('sha256').update(Buffer.from(values.buffer, values.byteOffset, values.byteLength)).digest('hex');
 
@@ -139,4 +153,45 @@ test('natural upper owners compose three authenticated compact roof materials wi
     assert.deepEqual(joined.indices.subarray(0, prefix.indices.length), prefix.indices);
     assert.deepEqual(joined.indices.subarray(prefix.indices.length), suffix.indices.map(index => prefix.vertices.length / 9 + index));
   });
+});
+
+test('ordinary indexed originals use exact final terrain buffers within the same upper budgets', async t => {
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR)));
+  const before = world.save(), owner = [5, 4, 8], [cx, cz, section] = owner;
+  const terrain = meshChunk(world, ...owner), water = pack2WaterSectionVertices(world, ...owner);
+  assert.equal(terrain.byteLength, 549720);
+  assert.equal(water.byteLength, 0);
+  for (const { fixture, inputs, bytes, peak, legacyAllocation, output } of ordinaryCases) {
+    await t.test(fixture, async () => {
+      const { geometry } = await readOriginalRoof(indexedRoofFixtures[fixture]);
+      const cells = positionRoof(geometry, cx, cz, 147);
+      assert.ok(cells.every(({ at }) => !world.get(...at)));
+      const runtime = createPack3RuntimeStage(world, { worldId: 'ordinary-indexed-upper-staging', allowIndexed: true });
+      assert.equal(runtime.placeMany(cells), cells.length);
+      assert.equal(runtime.chunkNeedsIndex(...owner), true);
+      assert.equal(runtime.compactChunkMesh(...owner), null);
+      const raw = runtime.chunkMesh(...owner, { maxVertices: 24000 });
+      assert.equal(raw.length / 9, inputs);
+      const retained = terrain.buffer.byteLength + raw.buffer.byteLength;
+      const reference = indexTerrainTriangles([terrain, raw]);
+      assert.equal(reference.vertices.buffer.byteLength + reference.indices.buffer.byteLength, legacyAllocation);
+      assert.ok(retained + legacyAllocation > UPPER_STAGE_BYTES);
+      const compose = original => composeTerrainMesh(original, runtime, empty, null, ...owner);
+      const mesh = compose(terrain);
+      assert.deepEqual(mesh, reference);
+      assert.deepEqual([hash(mesh.vertices), hash(mesh.indices)], output);
+      assert.equal(retained + mesh.vertices.buffer.byteLength + mesh.indices.buffer.byteLength, peak);
+      assert.ok(peak <= UPPER_STAGE_BYTES);
+      assert.equal(admitUpperGpuBatch(new Map(), [{ key: runtimeMeshKey(...owner), section, ...mesh, water }]).staged, bytes);
+      if (fixture === 'snow-medium') {
+        const padding = UPPER_STAGE_BYTES - peak;
+        const backing = new Float32Array(terrain.length + padding / Float32Array.BYTES_PER_ELEMENT + 1);
+        backing.set(terrain);
+        assert.throws(() => compose(backing.subarray(0, terrain.length)), UpperTerrainBudgetExceeded);
+        const atLimit = backing.slice(0, backing.length - 1).subarray(0, terrain.length);
+        assert.deepEqual(compose(atLimit), reference);
+      }
+    });
+  }
+  assert.deepEqual(world.save(), before);
 });

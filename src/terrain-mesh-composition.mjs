@@ -1,6 +1,6 @@
 import { combinePack3ChunkMesh } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
-import { indexTerrainTriangles, indexTerrainTrianglesWithSuffix } from './indexed-terrain-geometry.mjs';
+import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers } from './indexed-terrain-geometry.mjs';
 import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
 
 const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
@@ -26,35 +26,28 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
     const parts = compact ? [original, fittings] :
       [original, roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_RUNTIME_INDEX_INPUT_LIMIT }), fittings];
     if (furniture) parts.push(furniture);
-    let retainedBytes = 0;
     if (section > 0) {
       const inputBytes = parts.reduce((total, part) => total + part.byteLength, 0);
+      const sources = new Set(parts.map(part => part.buffer));
+      let suffixBytes = 0;
       if (compact) {
-        // A compact roof keeps its packed buffers throughout assembly. Its
-        // indices never expand into a second source vertex stream.
-        const sources = new Set([...parts, compact.vertices, compact.indices].map(part => part.buffer));
-        for (const source of sources) retainedBytes += source.byteLength;
-        const indexerBytes = inputBytes + inputBytes / vertexBytes * indexBytes;
-        const suffixBytes = compact.vertices.byteLength + compact.indices.byteLength;
-        if (retainedBytes + 2 * indexerBytes + suffixBytes > UPPER_STAGE_BYTES)
-          return indexTerrainTrianglesWithSuffix(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
-      } else {
-        retainedBytes = inputBytes;
+        sources.add(compact.vertices.buffer).add(compact.indices.buffer);
+        suffixBytes = compact.vertices.byteLength + compact.indices.byteLength;
       }
-      requireUpperStaging(retainedBytes + inputBytes + inputBytes / vertexBytes * indexBytes);
+      let retainedBytes = 0;
+      for (const source of sources) retainedBytes += source.byteLength;
+      const indexerBytes = inputBytes + inputBytes / vertexBytes * indexBytes;
+      // Appending a packed roof normally retains the indexer's allocation
+      // alongside the joined output, which is bounded by its full capacity.
+      const allocationUpperBound = compact ? 2 * indexerBytes + suffixBytes : indexerBytes;
+      if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES)
+        return indexTerrainTrianglesInFinalBuffers(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
     }
     const indexed = indexTerrainTriangles(parts);
     if (!compact) return indexed;
     const vertexOffset = indexed.vertices.length / 9;
     if (vertexOffset + compact.vertices.length / 9 > 65536) throw new RangeError('Indexed terrain section exceeds addressable vertices');
     const indexCount = indexed.indices.length + compact.indices.length;
-    if (section > 0) {
-      // The indexer returns a view of its full allocation. Keep that backing
-      // in the estimate until the combined mesh has finished copying.
-      const indexedBytes = indexed.vertices.buffer.byteLength + indexed.indices.buffer.byteLength;
-      const outputBytes = indexed.vertices.byteLength + compact.vertices.byteLength + indexCount * indexBytes;
-      requireUpperStaging(retainedBytes + indexedBytes + outputBytes);
-    }
     const vertices = combineTerrainVertices(indexed.vertices, compact.vertices);
     const indices = new Uint16Array(indexCount);
     indices.set(indexed.indices);

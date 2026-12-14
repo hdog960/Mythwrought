@@ -41,14 +41,14 @@ export function indexTerrainTriangles(parts) {
 }
 
 /** Allocate only the exact joined draw buffers when the normal staging copy is too costly. */
-export function indexTerrainTrianglesWithSuffix(parts, suffix, requireOutputBudget) {
+export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutputBudget) {
   const count = terrainInputCount(parts);
-  const indexCount = count + suffix.indices.length;
-  const minimumBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT + suffix.vertices.byteLength;
+  const indexCount = count + (suffix?.indices.length ?? 0);
+  const minimumBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT + (suffix?.vertices.byteLength ?? 0);
   requireOutputBudget(minimumBytes);
   const indices = new Uint16Array(indexCount);
   const prefixVertices = writeTerrainIndices(parts, indices);
-  const vertexCount = prefixVertices + suffix.vertices.length / components;
+  const vertexCount = prefixVertices + (suffix?.vertices.length ?? 0) / components;
   if (vertexCount > maximumUint16Vertices) throw new RangeError('Indexed terrain section exceeds addressable vertices');
   requireOutputBudget(minimumBytes + prefixVertices * components * Float32Array.BYTES_PER_ELEMENT);
   const vertices = new Float32Array(vertexCount * components);
@@ -62,8 +62,10 @@ export function indexTerrainTrianglesWithSuffix(parts, suffix, requireOutputBudg
       }
     }
   }
-  vertices.set(suffix.vertices, prefixVertices * components);
-  for (const [index, value] of suffix.indices.entries()) indices[count + index] = prefixVertices + value;
+  if (suffix) {
+    vertices.set(suffix.vertices, prefixVertices * components);
+    for (const [index, value] of suffix.indices.entries()) indices[count + index] = prefixVertices + value;
+  }
   return { vertices, indices };
 }
 
