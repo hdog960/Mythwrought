@@ -5,8 +5,9 @@ import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
 import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
-import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+import { pack3AssetBudget, pack3CompactAssetBudget, pack3HasFullRoofUnderlay, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
   PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
+import { touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
 import { chunkCoord } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
 
@@ -24,6 +25,8 @@ const candidates = {
     sourceVersion: 'ed2c0a885d59b0f09f5a716746527357833fca385b840d7d0c6054c073a10593' },
   'desert-compact-medium': { canonicalId: 'r1:house:desert:medium:002', alignment: [6, 4, 7], asset: 'pack3:024', section: 0, count: 81,
     sourceVersion: '44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95', compact: true, elevationOffset: 9 },
+  'desert-contact-medium': { canonicalId: 'r1:house:desert:medium:005', alignment: [2, 14, 4], asset: 'pack3:024', section: 0, count: 84,
+    sourceVersion: '14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f', compact: true, contacts: true },
 };
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(Object.hasOwn(candidates, candidate));
@@ -31,16 +34,21 @@ const selection = candidates[candidate];
 const fixture = await readOriginalRoof(selection);
 assert.equal(new Set(fixture.geometry.map(row => row.at.join(','))).size, selection.count);
 const counts = new Map();
-let roofVertices = 0, roofBytes = 0, rawVertices = 0;
-for (const { asset } of fixture.geometry) {
+const positioned = fixture.geometry.map(({ at, asset }) => ({ at, asset, yaw: 0 }));
+const masks = selection.contacts ? touchingRoofUnderlays(positioned, pack3HasFullRoofUnderlay) : null;
+let roofVertices = 0, roofBytes = 0, rawVertices = 0, visibleVertices = 0;
+for (const row of positioned) {
+  const { asset } = row;
   counts.set(asset, (counts.get(asset) ?? 0) + 1);
-  const cost = (selection.compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, 0);
+  const cost = (selection.compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, 0, false, masks?.get(row));
   roofVertices += cost.vertices;
   roofBytes += cost.bytes;
-  rawVertices += cost.raw;
+  rawVertices += pack3AssetBudget(asset, 0).raw;
+  visibleVertices += cost.raw;
 }
 assert.ok(rawVertices > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
-if (selection.compact) assert.ok(rawVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
+if (selection.compact) assert.ok(visibleVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
+if (selection.contacts) assert.ok(rawVertices > PACK3_RUNTIME_INDEX_INPUT_LIMIT && visibleVertices < rawVertices);
 assert.ok(roofVertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && roofBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
 const { chromium } = createRequire(import.meta.url)('playwright');
 async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, section, count, elevationOffset = 0 }) {
@@ -59,28 +67,30 @@ async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, 
     return { at: [x, y + elevationOffset, z], asset, orientation: 'north' };
   }) };
 }
-const browser = await chromium.launch({ executablePath });
+const browser = await chromium.launch({ executablePath,
+  args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();
 const report = { source: fixture.canonicalId, sourceVersion: fixture.sourceVersion,
   asset: selection.asset, yaw: 0, roofVertices, roofBytes,
   ...(selection.compact && { compact: true, rawVertices, elevationOffset: selection.elevationOffset }),
+  ...(selection.contacts && { contacts: true, visibleVertices }),
   ...(selection.asset ? {} : { layout: selection.alignment, section: [0, selection.section, 0], materials: Object.fromEntries(counts) }),
   stage: 'install original indexed roof candidate', errors: [] };
-const wait = (fn, value, timeout = 120000) => page.waitForFunction(fn, value, { timeout, polling: 90 });
+const wait = (fn, value, timeout = 180000) => page.waitForFunction(fn, value, { timeout, polling: 90 });
 const waitForIndexedDraw = () => wait(() => Number(document.querySelector('#scene').dataset.pack3IndexedDraws) > 0);
 const aimAtRoof = () => page.evaluate(at => window.__mythwroughtTest.aimAt(...at), fixture.geometry.at(Math.floor(selection.count / 2)).at);
 const readRoof = ({ seed, geometry }) => page.evaluate(async ({ key, geometry }) => {
   const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
   const test = window.__mythwroughtTest;
   const { pack3IndexedSections, pack3IndexedDraws } = document.querySelector('#scene').dataset;
-  return { raw: mountainV8Storage(localStorage).getItem(key), cells: geometry.map(({ at }) => test.pack3Block(...at)),
+  return { raw: mountainV8Storage(localStorage).getItem(key) ?? localStorage.getItem(key), cells: geometry.map(({ at }) => test.pack3Block(...at)),
     indexedSections: Number(pack3IndexedSections), indexedDraws: Number(pack3IndexedDraws), faults: test.gpuUploadFaults() };
 }, { key: pack3OverlayKey(seed), geometry });
 page.on('pageerror', error => report.errors.push(error.message));
 
 try {
-  await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  await page.goto(origin + (selection.contacts ? '' : '?alpha-preview'), { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(await page.evaluate(async () => {

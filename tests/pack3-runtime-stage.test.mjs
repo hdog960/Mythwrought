@@ -191,3 +191,19 @@ test('civic and standard roofs compact within the inherited vertex, triangle and
   assert.throws(()=>recovered.placeMany(over,{allowAuthoredRoofs:true}),/Pack 3 physical chunk GPU budget exceeded/);
   assert.equal(recovered.serialize(),raw);
 });
+
+test('touching roof bases drop only concealed faces within a section and retain their collision on restore',()=>{
+  const cells=Array.from({length:84},(_,index)=>({at:[index%16,18,Math.floor(index/16)],asset:'pack3:024',orientation:0}));
+  const stage=createPack3RuntimeStage(empty(),{allowIndexed:true});
+  const original=84*meshPack3PhysicalAsset('pack3:024').vertexCount;
+  assert.ok(original>24000);
+  assert.equal(stage.placeMany(cells),84);
+  const compact=stage.compactChunkMesh(0,0,0);
+  assert.ok(compact.indices.length<original&&compact.indices.length<=24000);
+  assert.ok(compact.vertices.length/9<=12000&&compact.vertices.byteLength+compact.indices.byteLength<=12000*36);
+  const reopened=createPack3RuntimeStage(empty(),{allowIndexed:true});
+  assert.equal(reopened.restore(stage.serialize()),84);
+  assert.deepEqual(reopened.compactChunkMesh(0,0,0),compact);
+  assert.deepEqual(reopened.readShape(...cells[0].at),stage.readShape(...cells[0].at));
+  assert.ok(reopened.target([.5,19,.5],[0,-1,0]).cell.every((coordinate,axis)=>coordinate===cells[0].at[axis]));
+});

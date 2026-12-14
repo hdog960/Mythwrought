@@ -1,5 +1,6 @@
-import { meshPack3PhysicalAsset, pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+import { meshPack3PhysicalAsset, pack3AssetBudget, pack3CompactAssetBudget, pack3HasFullRoofUnderlay, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
   PACK3_RUNTIME_INDEX_INPUT_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { touchingRoofUnderlays } from '../../src/builder-assets/pack3-roof-contact.mjs';
 import { CHUNK_SIZE } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 
@@ -14,18 +15,29 @@ function northSectionHeights(roof) {
     new Map(localHeights.map(height => [height, runtimeSectionForY(height + minFoundationY + index)])));
 }
 
-export function measureNorthRoofSections(placements, [x, y, z], { compact = false } = {}) {
+export function measureNorthRoofSections(placements, [x, y, z], { compact = false, contacts = false } = {}) {
   const sections = new Map();
+  const groups = new Map();
   const costs = new Map();
-  for (const { at: [dx, dy, dz], asset } of placements) {
+  for (const { at: [dx, dy, dz], asset, orientation } of placements) {
     const key = [Math.floor((x + dx) / CHUNK_SIZE), runtimeSectionForY(y + dy), Math.floor((z + dz) / CHUNK_SIZE)].join(',');
-    if (!sections.has(key)) sections.set(key, { counts: new Map(), raw: 0, vertices: 0, bytes: 0 });
-    if (!costs.has(asset)) costs.set(asset, (compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, 0));
-    const section = sections.get(key), cost = costs.get(asset);
-    section.counts.set(asset, (section.counts.get(asset) ?? 0) + 1);
-    section.raw += cost.raw;
-    section.vertices += cost.vertices;
-    section.bytes += cost.bytes;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push({ at: [dx, dy, dz], asset, yaw: orientation === 'none' ? 'north' : orientation });
+  }
+  for (const [key, group] of groups) {
+    const section = { counts: new Map(), raw: 0, vertices: 0, bytes: 0 };
+    const masks = contacts ? touchingRoofUnderlays(group, pack3HasFullRoofUnderlay) : null;
+    for (const entry of group) {
+      const { asset, yaw } = entry, mask = masks?.get(entry) ?? 0;
+      const costKey = [asset, yaw, mask].join(',');
+      if (!costs.has(costKey)) costs.set(costKey, (compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, yaw, false, mask));
+      const cost = costs.get(costKey);
+      section.counts.set(asset, (section.counts.get(asset) ?? 0) + 1);
+      section.raw += cost.raw;
+      section.vertices += cost.vertices;
+      section.bytes += cost.bytes;
+    }
+    sections.set(key, section);
   }
   return sections;
 }
@@ -96,6 +108,26 @@ export function chooseNorthRoofOrigin(placements, preferred, acceptOrigin = () =
       if (peak > limit) continue;
       const indexedBytes = sectionPeak(compactBytes, origin, byteLimit, sections);
       if (indexedBytes <= byteLimit && accepted(origin)) return { roofCells: roof.length, count, origin, peak, indexedBytes, raw, compact: true };
+    }
+  }
+  // A section can omit the invisible sides between full underlays in that same section.
+  const surfaces = placements.filter(cell => cell.asset.startsWith('pack3:'));
+  const candidates = new Map();
+  const localHeights = [...new Set(surfaces.map(({ at }) => at[1]))];
+  for (let y = minFoundationY; y <= maxFoundationY; y++) {
+    const signature = localHeights.map(height => heights[y - minFoundationY].get(height)).join(',');
+    if (!candidates.has(signature)) candidates.set(signature, []);
+    candidates.get(signature).push(y);
+  }
+  for (const levels of candidates.values()) {
+    for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
+      const origin = [x, levels[0], z];
+      const sections = [...measureNorthRoofSections(surfaces, origin, { compact: true, contacts: true }).values()];
+      if (sections.some(({ raw, vertices, bytes }) => raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT || vertices > limit || bytes > byteLimit)) continue;
+      const y = levels.find(level => accepted([x, level, z]));
+      if (y !== undefined) return { roofCells: roof.length, count, origin: [x, y, z],
+        peak: Math.max(...sections.map(row => row.vertices)), indexedBytes: Math.max(...sections.map(row => row.bytes)),
+        raw: Math.max(...sections.map(row => row.raw)), compact: true, contacts: true };
     }
   }
   return { roofCells: roof.length, count, failure: rejectedByReceiver ? 'No joint Pack 3 and receiving section alignment' :

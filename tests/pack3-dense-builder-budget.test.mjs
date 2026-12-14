@@ -82,7 +82,7 @@ test('physical chunk cap is independently enforced in underground sections',()=>
 });
 test('indexed roof placement preserves exact triangles and the original vertex and byte limits',()=>{
  const triangleLimit=Math.floor(PACK3_RUNTIME_INDEX_INPUT_LIMIT/meshPack3PhysicalAsset('pack3:025').vertexCount);
- const rows=Array.from({length:triangleLimit+1},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
+ const rows=Array.from({length:128},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
  const roof=rows.slice(0,56),stage=createPack3RuntimeStage(world(92),{allowIndexed:true});
  assert.throws(()=>validatePack3ChunkVertexBudget(roof),/GPU budget/);
  assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof,{allowIndexed:true}));

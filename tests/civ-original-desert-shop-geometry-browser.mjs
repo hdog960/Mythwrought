@@ -6,7 +6,7 @@ import {openVillagePlacementStage} from '../src/civilization/placement-stage.mjs
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {storageForVillageImage} from '../tools/civilization/village-plot-replay.mjs';
-import {walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
+import {overlandStops, walkStockStopBatch} from './helpers/aetherwilds-stock-walk.mjs';
 
 const [reportPath, canonicalId, output] = process.argv.slice(2);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -75,8 +75,13 @@ try{
   }).then(handle=>handle.jsonValue());
   report.stage='walk the original shop workroom and service counter course';
   await write();
-  for(const leg of [route.slice(1),route.toReversed().slice(1)])
-    for(const point of leg) report.groundStops.push({point,reached:await walkStockStop(page,point,-.18)});
+  const cells=route.map(point=>point.map(Math.floor));
+  for(const leg of [cells,cells.toReversed()]){
+    const {completed,blocked}=await walkStockStopBatch(page,overlandStops(leg,[]),-.18);
+    report.groundStops.push(...completed);
+    await write();
+    assert.equal(blocked,undefined,JSON.stringify(blocked));
+  }
   const response=await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(response?.fromServiceWorker(),true);
   await ready();
