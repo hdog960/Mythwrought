@@ -1,0 +1,187 @@
+{
+  "schema": "mythwrought.private-library-offline-readback.v1",
+  "pendingCanonicalReview": true,
+  "authorisedProductionWrites": false,
+  "branchProductionVersions": 185,
+  "pendingVersions": 189,
+  "baseImplementation": "eb7fadd73c63ee3499ecc44456d392c7f0bab831",
+  "release": "20261214-large-library-private-rc1",
+  "build": "20261214-v123145",
+  "decisionSha256": "01a6bfe653fd78000b9487dfcf4d69e62cb2785beac8651832941aee04844ea5",
+  "verifiedRetainedApprovals": 185,
+  "originalVersions": 3030,
+  "frostgateVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+  "manifestSha256": "311b47c705be4fc6845ff3b143fe4215b2df076fcff0998210cf790f0e72ae97",
+  "newAssets": [
+    "./assets/civilization/ordinary-desert-production/services/46024b484da28d1506bf8d2669780e7136f5f5bc41c37f8b5f361bcb06e2e44f.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/50975f9e094bf9ae5c6618b5186b5e83d1217648ba6c8f291a473f94207b8f92.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa.json.gz",
+    "./assets/civilization/ordinary-desert-production/services/b8cb7bd727902c0eb9d0c9a87e3f6ba27ea01ef16ba45b43123e991727931f79.json.gz"
+  ],
+  "changed": [
+    "./",
+    "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+    "./assets/civilization/ordinary-desert-production/catalog.json.gz",
+    "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+    "./index.html",
+    "./src/app-update.mjs",
+    "./sw-m5.js",
+    "./sw-nonblock-stage.js"
+  ],
+  "city": {
+    "biome": "desert",
+    "classification": "city",
+    "originalSizes": [
+      20,
+      30
+    ],
+    "minimumResidents": 32,
+    "qualifiedVersions": 37,
+    "uniqueBuildingCapacity": 25,
+    "missingRoles": [],
+    "byCount": [
+      {
+        "count": 20,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 21,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 22,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 23,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 24,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 25,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 26,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 27,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 28,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 29,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 30,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      }
+    ]
+  },
+  "baseManifestSha256": "ecaad70a7b14ac1b13d22b9ac147e29b67adf8ccb464712af96daea79831775b",
+  "baseProductionApprovalsSha256": "f7c7368ef4999ae9ff9b38d1f29e1935b5b597557c2417885a713a97ecfd2a6c",
+  "checked": [
+    {
+      "canonicalId": "r4:library:desert:large:01",
+      "sourceVersion": "b8cb7bd727902c0eb9d0c9a87e3f6ba27ea01ef16ba45b43123e991727931f79",
+      "classes": [
+        "city"
+      ],
+      "turns": 0,
+      "rooms": 0
+    },
+    {
+      "canonicalId": "r4:library:desert:large:02",
+      "sourceVersion": "46024b484da28d1506bf8d2669780e7136f5f5bc41c37f8b5f361bcb06e2e44f",
+      "classes": [
+        "city"
+      ],
+      "turns": 1,
+      "rooms": 0
+    },
+    {
+      "canonicalId": "r4:library:desert:large:03",
+      "sourceVersion": "998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa",
+      "classes": [
+        "city"
+      ],
+      "turns": 1,
+      "rooms": 0
+    },
+    {
+      "canonicalId": "r4:library:desert:large:04",
+      "sourceVersion": "50975f9e094bf9ae5c6618b5186b5e83d1217648ba6c8f291a473f94207b8f92",
+      "classes": [
+        "city"
+      ],
+      "turns": 3,
+      "rooms": 0
+    },
+    {
+      "canonicalId": "r1:inn:snow:small:001",
+      "sourceVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+      "classes": [
+        "village"
+      ],
+      "turns": [
+        0
+      ],
+      "rooms": 0
+    }
+  ],
+  "artifactHashes": {
+    "catalog-pins.mjs": "27a57b5620e9bf92be1388a53e56ec980f12eb002c84eb67ddaa5bd059b4620c",
+    "catalog.json.gz": "e0ec4f0296057899e7dc1731ba2b5349f5127a7343440987f9b2dd359ee4f860",
+    "production-approvals.json.gz": "c296f3224c260418d6981170d10ce8df0bc785197e6486c5df2c580e2f393067",
+    "decision.json": "01a6bfe653fd78000b9487dfcf4d69e62cb2785beac8651832941aee04844ea5",
+    "services/46024b484da28d1506bf8d2669780e7136f5f5bc41c37f8b5f361bcb06e2e44f.json.gz": "c4c848c120cef26071ba22d571e543b3a67960840db6f11384846493f9ff92c8",
+    "services/50975f9e094bf9ae5c6618b5186b5e83d1217648ba6c8f291a473f94207b8f92.json.gz": "de144b1b7a17805b5bdfb6ab428ae6b0ee437c7b33ff8756db250ea9997cf9f7",
+    "services/998e6e7519cf1d6e6e3457ee1c44935330fdbcc502dc3fa4fc605f01851186fa.json.gz": "5cfbd1ff3410695edecd61523498188a0b1a06ddbad5f3c61a0aff88653881b4",
+    "services/b8cb7bd727902c0eb9d0c9a87e3f6ba27ea01ef16ba45b43123e991727931f79.json.gz": "a062b2bf28976b239fda66723e7958eddf910c15ab805b9cd380186642086bd1"
+  },
+  "nativePacker": {
+    "runs": 2,
+    "wallMilliseconds": [
+      921,
+      740
+    ],
+    "geometryReadsPerRun": 4,
+    "archiveReadsPerRun": 0,
+    "transferReadsPerRun": 4,
+    "byteIdentical": true
+  },
+  "chromium": {
+    "stockAttempts": 1,
+    "coldAttempts": 1,
+    "controlledStockSeed": -1777979795,
+    "stockCreationMilliseconds": 24673,
+    "records": {
+      "private-v123145-stock-libraries-attempt-01.json": "d385d2ee61c7f1006491fc899f84722272c936b504234a2353381687c48781bd",
+      "private-v123145-cold-libraries-frostgate-attempt-01.json": "bcf64ae4493eeb878d1e9e7d3c80c97f09ab35ad0671e51094f9f77eaeea8471"
+    }
+  },
+  "outstanding": [
+    "Canonical admission review and publication",
+    "Independent natural use of a library in a generated admitted City",
+    "Physical iPhone release qualification"
+  ]
+}
