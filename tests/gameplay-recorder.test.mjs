@@ -179,6 +179,73 @@ test('confirmed recording rejects a one-frame preview and keeps a genuine quick 
   assert.match(controls.info.textContent,/^Recorded 0.3 seconds/);
 });
 
+test('a pending Share keeps Save available and settles only on its original clip',async t=>{
+  const advance=recorderClock(t);
+  const {controls,encoder}=recorderFixture(t);
+  const {button,video,saveLink,shareButton,closeButton,info}=controls;
+  const shares=[];
+  let allowShare=true;
+  for(const [key,value] of Object.entries({
+    canShare:()=>allowShare,
+    share(data){
+      const request=Promise.withResolvers();
+      shares.push({data,...request});
+      return request.promise;
+    }
+  })){
+    const original=Object.getOwnPropertyDescriptor(navigator,key);
+    Object.defineProperty(navigator,key,{configurable:true,value});
+    t.after(()=>original?Object.defineProperty(navigator,key,original):delete navigator[key]);
+  }
+
+  const click=control=>control.dispatchEvent(new Event('click'));
+  function recordClip(fill,duration){
+    click(button);
+    const active=encoder();
+    active.onstart();
+    advance(500);
+    click(button);
+    active.ondataavailable({data:new Blob([new Uint8Array(4096).fill(fill)])});
+    active.onstop();
+    Object.assign(video,{videoWidth:596,videoHeight:369,duration});
+    video.onloadedmetadata();
+  }
+
+  recordClip(17,.29);
+  click(shareButton);
+  video.onloadedmetadata();
+  click(shareButton);
+  assert.equal(shares.length,1);
+  assert.equal(shareButton.disabled,true);
+  assert.equal(saveLink.hidden,false);
+  const [file]=shares[0].data.files;
+  assert.equal(file.name,saveLink.download);
+  assert.equal(file.type,MIME_PREFERENCES[0].split(';')[0]);
+  assert.deepEqual(new Uint8Array(await file.arrayBuffer()),new Uint8Array(4096).fill(17));
+
+  click(closeButton);
+  recordClip(23,.42);
+  click(shareButton);
+  assert.equal(shares.length,2);
+  const secondMessage=info.textContent;
+  shares[0].resolve();
+  await shares[0].promise;
+  assert.equal(info.textContent,secondMessage);
+  assert.equal(shareButton.disabled,true);
+
+  shares[1].reject(new DOMException('Picker closed','AbortError'));
+  await assert.rejects(shares[1].promise,{name:'AbortError'});
+  assert.equal(info.textContent,secondMessage);
+  assert.equal(shareButton.disabled,false);
+  allowShare=false;
+  click(shareButton);
+  assert.match(info.textContent,/File sharing is unavailable/);
+  assert.equal(shares.length,2);
+  assert.equal(shareButton.disabled,false);
+  assert.equal(saveLink.hidden,false);
+  click(closeButton);
+});
+
 test('late encoder startup preserves the outer twenty-second cap and bounds finalization',t=>{
   const advance=recorderClock(t);
   const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);

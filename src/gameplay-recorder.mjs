@@ -31,6 +31,7 @@ export function installGameplayRecorder({
   let state='idle',recorder=null,stream=null,chunks=[],bytes=0,requestedAt=0,startedAt=0,recordedSeconds=0;
   let tickTimer=null,finishTimer=null,watchdog=null,objectUrl=null,output=null;
   let outputName='',recordedMime='',initialWidth=0,initialHeight=0,generation=0;
+  let shareReady=false,sharing=false;
 
   function timers(){
     if(tickTimer!==null)clearInterval(tickTimer);
@@ -49,6 +50,7 @@ export function installGameplayRecorder({
     video.load();
     if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
     output=null;outputName='';recordedMime='';
+    shareReady=sharing=false;
     saveLink.removeAttribute('href');
     saveLink.hidden=true;
     shareButton.disabled=true;
@@ -124,7 +126,8 @@ export function installGameplayRecorder({
         saveLink.hidden=false;
         panel.hidden=false;state='ready';buttonState();
       }
-      shareButton.disabled=!(shareable&&typeof navigator.share==='function'&&typeof File==='function');
+      shareReady=shareable&&typeof navigator.share==='function'&&typeof File==='function';
+      shareButton.disabled=!shareReady||sharing;
       info.textContent=message;
     }
     video.onloadedmetadata=()=>{
@@ -218,16 +221,26 @@ export function installGameplayRecorder({
   closeButton.addEventListener('click',dismiss);
   saveLink.addEventListener('click',()=>{if(!output)saveLink.removeAttribute('href');});
   shareButton.addEventListener('click',async()=>{
-    if(!output||typeof navigator.share!=='function'||typeof File!=='function')return;
-    const file=new File([output],outputName,{type:recordedMime});
+    if(state!=='ready'||!output||!shareReady||sharing)return;
+    const clip=output;
+    sharing=true;
+    shareButton.disabled=true;
     try{
+      const file=new File([clip],outputName,{type:recordedMime});
       if(typeof navigator.canShare==='function'&&!navigator.canShare({files:[file]})){
         info.textContent='File sharing is unavailable. Use Save Video instead.';return;
       }
       await navigator.share({files:[file],title:'Mythwrought gameplay clip'});
-      info.textContent='Sharing completed. The clip remains available until you close this preview.';
+      if(output===clip&&shareReady)
+        info.textContent='Sharing completed. The clip remains available until you close this preview.';
     }catch(error){
-      if(error?.name!=='AbortError')info.textContent='Share failed. Use Save Video instead.';
+      if(output===clip&&shareReady&&error?.name!=='AbortError')
+        info.textContent='Share failed. Use Save Video instead.';
+    }finally{
+      if(output===clip){
+        sharing=false;
+        shareButton.disabled=!shareReady;
+      }
     }
   });
   document.addEventListener('visibilitychange',()=>{

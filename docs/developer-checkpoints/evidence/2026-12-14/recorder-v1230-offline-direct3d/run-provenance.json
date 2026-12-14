@@ -1,0 +1,32 @@
+{
+  "runnerHead": "027bf129272527e97cdedfd195a5203385b17758",
+  "runnerSha256": "8510c0c75c633889ed74eb81bc160f46d81ef5c2bd5cdaa3dccec3128446fe06",
+  "implementation": "027bf129272527e97cdedfd195a5203385b17758",
+  "implementationSha256": "12d96d3479bdfb1855fd0409ee4341f3882ea7f882d59cdf258c8e57cb7b0701",
+  "stage": "C:\\Users\\Hunter\\Documents\\Codex\\2026-12-11\\wait-until-i-send-you-a-2\\work\\qa\\personal-copperhall-exact-KSzqcz\\expanded-v1230-exact-stage",
+  "manifestSha256": "3f4035ea9a0cb32e6ff0f6ab78c960ea27c86471e68edcf0c4a59ba0a7ca13b9",
+  "release": "20261214-alpha-expanded-rc3",
+  "origin": "http://127.0.0.1:4227/",
+  "mode": "offline/default GPU",
+  "rendererLane": 2,
+  "overlap": "An independent renderer qualification uses lane 1. No other browser was launched by this lane.",
+  "tools": {
+    "node": "v26.15.0",
+    "chromePath": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "playwright": "1.58.2",
+    "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.0.2-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "startedLocal": "2026-12-14, 2:37:28 p.m. CST",
+  "startedUtc": "2026-12-14T20:37:28.178Z",
+  "command": [
+    "node",
+    "tests/gameplay-recorder-browser.mjs",
+    "--offline",
+    "--default-gpu"
+  ],
+  "browserCommandExit": 0,
+  "browserCommandSignal": null,
+  "finishedLocal": "2026-12-14, 2:38:02 p.m. CST",
+  "finishedUtc": "2026-12-14T20:38:02.672Z"
+}
