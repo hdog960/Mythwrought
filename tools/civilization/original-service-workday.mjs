@@ -30,18 +30,32 @@ export const authoredServiceWorkdayCategories = Object.freeze(Object.keys(roles)
 const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const point = ({ x, y, z }) => [x, y, z];
 const horizontalNeighbors = ([x, y, z]) => directions.map(([dx, dz]) => [x + dx, y, z + dz]);
+const diagonalNeighbors = ([x, y, z]) => [[x + 1, y, z + 1], [x - 1, y, z + 1], [x + 1, y, z - 1], [x - 1, y, z - 1]];
 
 function authoredMarketStalls(blueprint, targets, grounded) {
   const sections = blueprint.rooms.filter(room => room.uses?.includes('vendor-stalls')).map(room => room.bounds);
   const within = ([x, , z], { x0, x1, z0, z1 }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+  for (const bounds of sections) {
+    if (bounds !== undefined && (!['x0', 'x1', 'z0', 'z1'].every(key => Number.isSafeInteger(bounds?.[key])) ||
+        bounds.x0 > bounds.x1 || bounds.z0 > bounds.z1)) throw Error('Invalid authored vendor stall bounds');
+  }
   return targets.flatMap(visitor => {
     const visitorAt = point(visitor);
-    const section = sections.find(bounds => within(visitorAt, bounds));
-    if (!section || !grounded(visitorAt)) return [];
+    if (!grounded(visitorAt)) return [];
     const counters = blueprint.voxels.filter(cell => cell.material === 'pack5:086' && cell.role === visitor.name + '-trade-counter');
     const supplies = blueprint.voxels.filter(cell => cell.role === visitor.name + '-stock' || cell.role === visitor.name + '-supply');
-    if (!counters.length || supplies.length !== 1 || !within(point(supplies[0]), section)) return [];
+    if (!counters.length || supplies.length !== 1) return [];
     const stock = supplies[0];
+    let section = sections.find(bounds => bounds && within(visitorAt, bounds));
+    if (!section && sections.length === 1 && sections[0] === undefined) {
+      // Older stall groups name the counter, stock and visitor but omit room bounds.
+      const anchors = [visitor, stock, ...counters];
+      const xs = anchors.map(anchor => anchor.x), zs = anchors.map(anchor => anchor.z);
+      const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+      if (x1 - x0 <= 4 && z1 - z0 <= 4 && anchors.every(anchor => anchor.y === visitor.y))
+        section = { x0: x0 - 1, x1: x1 + 1, z0: z0 - 1, z1: z1 + 1 };
+    }
+    if (!section || !within(point(stock), section)) return [];
     return horizontalNeighbors(visitorAt).flatMap(station => {
       if (!within(station, section) || !grounded(station)) return [];
       const counter = counters.find(cell => horizontalNeighbors(point(cell)).some(at => at.join(',') === station.join(',')));
@@ -168,7 +182,12 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
   const orient = tradePlacementTransform(blueprint, plan);
   const center = ([x, y, z]) => orient([x + .5, y, z + .5], 0);
   const floor = new Set(blueprint.voxels.filter(cell => cell.kind === 'floor').map(({ x, y, z }) => `${x},${y + 1},${z}`));
-  const grounded = local => floor.has(local.join(',')) && query.grounded(center(local), movement.body);
+  const supported = new Map();
+  const grounded = local => {
+    const key = local.join(',');
+    if (!supported.has(key)) supported.set(key, floor.has(key) && query.grounded(center(local), movement.body));
+    return supported.get(key);
+  };
   const workstations = visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
     blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded) : [];
   assert.ok(workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
@@ -176,12 +195,14 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
     const result = findRoute(query, movement, a, b, { quota: 6, radius: 2 });
     return result.status === 'complete' && result.nodes.length === 1;
   };
+  const knownLegs = { steering: new Map(), navigation: new Map() };
   for (const workday of workstations) {
     const visitorAt = point(workday.visitor), staffAt = point(workday.staff);
     assert.ok(grounded(visitorAt) && grounded(staffAt), 'Original public or staff stance lacks grounding');
     assert.ok(workday.serving.length > 0, 'Original service area lacks a separate grounded staff stance');
     const stations = new Set(workday.serving.map(local => local.join(',')));
     const walk = workday.sourceAnchors ? (a, b) => walkResidentRoute(query, [a, b], world.seed, movement).ok : certified;
+    const known = workday.sourceAnchors ? knownLegs.steering : knownLegs.navigation;
     const queue = [{ local: staffAt, previous: null }], reached = new Set([staffAt.join(',')]);
     for (let index = 0; index < queue.length; index++) {
       const current = queue[index];
@@ -200,11 +221,18 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
         }
       }
       const from = center(current.local);
-      for (const local of horizontalNeighbors(current.local)) {
+      const neighbors = horizontalNeighbors(current.local);
+      // Some original stalls use an open corner between their display and stock.
+      // The resident engine must physically traverse each diagonal in both directions.
+      if (workday.sourceAnchors) neighbors.push(...diagonalNeighbors(current.local));
+      for (const local of neighbors) {
         const key = local.join(',');
         if (reached.has(key) || key === visitorAt.join(',') || !grounded(local)) continue;
         const to = center(local);
-        if (!walk(from, to) || !walk(to, from)) continue;
+        // Each alternative reuses the same read-only mounted floor and resident body.
+        const leg = [current.local.join(','), key].sort().join('/');
+        if (!known.has(leg)) known.set(leg, walk(from, to) && walk(to, from));
+        if (!known.get(leg)) continue;
         reached.add(key);
         queue.push({ local, previous: current });
       }
