@@ -7,45 +7,73 @@ import { openVillagePlacementStage, villagePlacementStageScope } from '../src/ci
 import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs';
 import { originalRegionalGrainBarns } from '../src/civilization/original-grain-barns.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
+import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output,
-  CIV_FERNHOOK: fernhook } = process.env;
+  CIV_FERNHOOK: fernhook, CIV_SWITCHBACK_SCOPED_STAGES: switchback } = process.env;
+const [option, ...extra] = process.argv.slice(2);
+const preflight = option === '--native-preflight';
 const checkLodging = process.env.CIV_SPINNERBROOK === '1';
-assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) && !(fernhook && checkLodging));
+assert.ok(!extra.length && (!option || preflight && switchback));
+assert.ok(preflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+assert.ok(!(fernhook && checkLodging) && !(switchback && (fernhook || checkLodging)));
 const archiveName = fernhook ? 'v395-woodland' : 'v392-negative88-temperate-city';
-const archive = new URL(`../docs/developer-checkpoints/evidence/2026-12-10/${archiveName}.stage.json.gz`, import.meta.url);
-const { placement, paved: paving } = JSON.parse(gunzipSync(await readFile(archive)));
+const archive = switchback ?? new URL(`../docs/developer-checkpoints/evidence/2026-12-10/${archiveName}.stage.json.gz`, import.meta.url);
+const bytes = await readFile(archive);
+const fixture = JSON.parse(switchback && !switchback.endsWith('.gz') ? bytes : gunzipSync(bytes));
+const { placement, paving = fixture.paved } = fixture;
 const identity = villagePlacementStageScope(placement);
 const { stage } = openVillagePlacementStage(placement, identity);
 const { stage: paved } = openVillagePlacementStage(paving, identity);
 const digest = value => createHash('sha256').update(value).digest('hex');
 const expected = [digest(placement), digest(paving)];
 const contract = fernhook ? originalFiberBarns.find(row => row.key === 'fernhook') :
-  originalRegionalGrainBarns.find(row => row.key === 'brookrail');
+  originalRegionalGrainBarns.find(row => row.key === (switchback ? 'switchback-quarry-granary' : 'brookrail'));
 const product = fernhook ? { id: 'artifice:material:plant-fiber', label: 'Plant Fiber', kind: 'fiber' } :
   { id: 'artifice:material:threshed-grain', label: 'Threshed Grain', kind: 'grain' };
-const worker = fernhook ? 'Fernhook' : 'Brookrail';
+const worker = switchback ? 'Switchback Quarry Granary' : fernhook ? 'Fernhook' : 'Brookrail';
 const plot = stage.plots.find(row => row.canonicalId === contract.canonicalId);
+assert.ok(plot, 'The scoped fixture is missing original ' + contract.canonicalId);
 assert.equal(plot.sourceVersion, contract.sourceVersion);
 assert.equal(plot.turns, contract.turns);
 assert.ok(paved.road.length);
 const toWorld = tradePlacementTransform(contract, plot);
+let settlementName = worker;
+if (switchback) {
+  const proof = JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-switchback-quarry-granitestead-stock-preflight.json', import.meta.url)));
+  assert.deepEqual([identity, ...expected], [proof.scope, proof.placementSha256, proof.pavingSha256]);
+  assert.deepEqual(proof.candidate, { canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, turns: contract.turns });
+  assert.deepEqual([stage.plots.length, paved.plots, paved.road.length], [1, stage.plots, proof.pavingCells]);
+  assert.deepEqual([toWorld(contract.publicCell), contract.routeOffset.map(point => toWorld(point, 0))], [proof.worker.publicCell, proof.worker.route]);
+  assert.equal(proof.stock.policy, contract.stockPolicyRevision);
+  assert.equal(proof.stock.itemId, product.id);
+  const locality = describeProceduralSettlement({ id: identity.site, biome: 'mountain', classification: 'village' });
+  assert.ok(locality);
+  settlementName = locality.name;
+  if (preflight) {
+    console.log(JSON.stringify({ stage: 'native scoped original grain preflight passed', identity, settlementName, original: proof.candidate,
+      receipts: { placementSha256: expected[0], pavingSha256: expected[1] }, stock: proof.stock }));
+    process.exit(0);
+  }
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();
-const report = { stage: 'reviewed original ' + worker + ' barn installation', identity, sourceVersion: plot.sourceVersion, errors: [] };
+const report = { stage: 'reviewed original ' + worker + ' barn installation', identity, sourceVersion: plot.sourceVersion, errors: [],
+  ...(switchback && { pendingCanonicalReview: true, productionQualified: false, wholeSettlementQualified: false }) };
 const saveReport = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const wait = (fn, arg, timeout = 240000) => page.waitForFunction(fn, arg, { timeout, polling: 90 });
 const checkout = async () => {
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-  await wait(({ seed, generator }) => {
+  await wait(({ seed, generator, site, verifyLease }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
-    return profile?.seed === seed && profile.generator === generator && game.ordinaryVillageWorkday('barn-worker');
-  }, identity);
+    return profile?.seed === seed && profile.generator === generator && game.ordinaryVillageWorkday('barn-worker', site) &&
+      (!verifyLease || game.ordinarySettlementStatus().saveLease && !navigator.onLine);
+  }, { ...identity, site: switchback ? identity.site : undefined, verifyLease: Boolean(switchback) });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
 };
 const ledger = () => page.evaluate(async scope => {
@@ -64,6 +92,13 @@ const ledger = () => page.evaluate(async scope => {
       transaction.onabort = () => { database.close(); reject(transaction.error); };
     };
   });
+}, identity);
+const receipts = () => page.evaluate(async identity => {
+  const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
+  const { placementSha256, pavedStageSha256 } = await inspectCombinedVillagePlacement({
+    indexedDB, identity, includePaving: true, isCurrent: () => true,
+  });
+  return { placementSha256, pavedStageSha256 };
 }, identity);
 async function stand([x, y, z], centered = true) {
   const px = x + (centered ? .5 : 0), pz = z + (centered ? .5 : 0);
@@ -131,9 +166,18 @@ try {
   }), true);
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
-  const prepared = await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: worker });
+  const prepared = await recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name: settlementName });
   assert.equal(prepared, true);
   await checkout();
+  if (switchback) {
+    report.receipts = await receipts();
+    assert.deepEqual([report.receipts.placementSha256, report.receipts.pavedStageSha256], expected);
+    const unpaid = await ledger();
+    assert.deepEqual(JSON.parse(unpaid).receipts.map(row => row.request.source), ['civ:placement', 'civ:road']);
+    report.unpaidLedgerSha256 = digest(unpaid);
+    report.worldLease = true;
+    await saveReport();
+  }
   report.stage = 'stream the original ' + worker + ' worker entrance';
   await stand(toWorld(contract.routeOffset[0], 0), false);
   await wait(() => window.__mythwroughtTest?.ordinaryVillageWorkday('barn-worker')?.actor?.grounded, undefined, 180000);
@@ -161,11 +205,28 @@ try {
   assert.equal(delivery.merchantId, contract.canonicalId);
   assert.ok(delivery.cycle >= 1 && delivery.cycle <= actor.completedCycles);
   assert.equal(delivery.itemId, product.id);
+  if (switchback) {
+    assert.deepEqual([delivery.cycle, delivery.quantity], [1, 1]);
+    const receipt = saved.receipts.find(row => row.request.source === 'civ:commerce:action' &&
+      JSON.parse(row.outcome).merchantId === contract.canonicalId);
+    assert.ok(receipt?.revision > supply.revision);
+    const { itemId, side, quantity, totalUnits } = JSON.parse(receipt.outcome);
+    assert.deepEqual([itemId, side, quantity, totalUnits], [product.id, 'buy', 1, 120]);
+    report.purchase = receipt;
+  }
   assert.equal(state.inventory.stock[delivery.itemId], 1);
   assert.equal(state.merchantAccount.wallet, 880);
   assert.equal(state.merchantAccount.funds, 1120);
   await checkout();
   assert.equal(await ledger(), before);
+  if (switchback) {
+    assert.deepEqual(await receipts(), report.receipts);
+    const recovered = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageWorkday('barn-worker', site), identity.site);
+    assert.deepEqual([recovered?.id, recovered?.registrationRevision], [actor.id, actor.registrationRevision]);
+    const { glError, contextLost } = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.deepEqual([glError, contextLost], [0, false]);
+    report.cold = { ledgerSha256: digest(before), exactReceipts: true, worker: recovered.id, glError, contextLost, offline: true };
+  }
   if (checkLodging) {
     Object.assign(report, { stage: 'check paid lodging at the original Spinnerbrook reception', actor,
       delivery, account: state.merchantAccount, exactCold: true });
