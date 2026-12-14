@@ -55,16 +55,33 @@ const miningPath=process.env.AETHERWILDS_MINING_COHORT;
 const miningCohort=miningPath?JSON.parse(await readFile(miningPath,'utf8')):null;
 if(miningCohort)assert.ok(plainPreview);
 const overlandPath=process.env.AETHERWILDS_OVERLAND_COHORT;
-const overlandCohort=overlandPath?JSON.parse(await readFile(overlandPath,'utf8')):null;
+async function readOverlandFixture(path){
+  const bytes=await readFile(path);
+  return JSON.parse(path.endsWith('.gz')?gunzipSync(bytes):bytes);
+}
+const overlandCohort=overlandPath?await readOverlandFixture(overlandPath):null;
 if(overlandCohort)assert.ok(plainPreview&&!miningCohort);
 const harvestOverland=process.argv.includes('--overland-harvest');
-const overlandProofPath=process.env.AETHERWILDS_OVERLAND_NATIVE_PROOF;
-const overlandProof=overlandProofPath?JSON.parse(await readFile(overlandProofPath,'utf8')):null;
-if(overlandProof)assert.ok(overlandCohort&&!stockGateway);
-if(harvestOverland)assert.ok(overlandProof&&process.env.AETHERWILDS_OVERLAND_CASE);
+const overlandCase=process.env.AETHERWILDS_OVERLAND_CASE;
 const linkedOverland=process.argv.includes('--linked-overland');
+const nativeProofFlag='--overland-native-proof=';
+const overlandProofPaths=[process.env.AETHERWILDS_OVERLAND_NATIVE_PROOF,...process.argv
+  .filter(arg=>arg.startsWith(nativeProofFlag)).map(arg=>arg.slice(nativeProofFlag.length))].filter(path=>path!==undefined);
+const overlandProofs=await Promise.all(overlandProofPaths.map(readOverlandFixture));
+const overlandProof=overlandProofs[0];
+if(overlandProof)assert.ok(overlandCohort&&!stockGateway);
+if(harvestOverland)assert.ok(overlandProof&&(overlandCase||linkedOverland));
+const overlandCases=overlandCohort?.cases.filter(row=>!overlandCase||row.id===overlandCase)??[];
+const overlandWitnesses=new Map();
+for(const proof of overlandProofs){
+  assert.deepEqual([proof.seed,proof.generator,proof.arrival],[seed,overlandProof.generator,overlandCohort.arrival]);
+  for(const witness of proof.results){
+    assert.ok(!overlandWitnesses.has(witness.id),'Duplicate native overland witness: '+witness.id);
+    overlandWitnesses.set(witness.id,witness);
+  }
+}
 if(linkedOverland){
-  assert.ok(overlandCohort?.cases.length>1&&!process.env.AETHERWILDS_OVERLAND_CASE);
+  assert.ok(overlandCases.length>1&&!overlandCase);
   for(const [index,row] of overlandCohort.cases.entries()){
     if(!index)continue;
     const previous=overlandCohort.cases[index-1];
@@ -91,6 +108,18 @@ const generator=stockGateway?.generator??overlandProof?.generator??(withPrismAnd
   withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR);
+if(overlandCohort)assert.ok(overlandCases.length,'No original overland case matches the selection');
+for(const {id,path,digest,resource,crossed} of overlandCases){
+  assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
+  if(overlandProof){
+    const witness=overlandWitnesses.get(id);
+    assert.ok(witness?.forward.ok&&witness.reverse.ok&&witness.unharvested,'Missing exact native witness: '+id);
+    assert.deepEqual([witness.digest,witness.positions,witness.forward.reached,witness.reverse.reached,
+      witness.transitions,witness.unchangedOriginalObservation],[digest,path.length,path.length,path.length,crossed,resource.observation]);
+  }
+  if(harvestOverland)assert.equal(aetherwildsFloraRenewal(seed,resource.cell,resource.material,generator),undefined,
+    'The finite overland fixture requires its original one-time flora policy: '+id);
+}
 const gliderHome=[315.5,31,1224.5];
 const habitats=withVerdantWildlife?(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v564-verdant-wildlife-native.json',import.meta.url),'utf8').then(JSON.parse)).actors:[];
@@ -294,11 +323,7 @@ async function walkStockGateway(name){
 
 async function sampleOverland({ready,entry,arrival}){
   assert.deepEqual([overlandCohort.seed,overlandCohort.arrival],[seed,entry]);
-  if(overlandProof)assert.deepEqual([overlandProof.seed,overlandProof.generator,overlandProof.arrival],[seed,generator,entry]);
-  else assert.equal(overlandCohort.generator,generator);
-  const cases=overlandCohort.cases.filter(row=>!process.env.AETHERWILDS_OVERLAND_CASE||
-    row.id===process.env.AETHERWILDS_OVERLAND_CASE);
-  assert.ok(cases.length);
+  assert.equal(overlandProof?.generator??overlandCohort.generator,generator);
   const results=[];
   report.overland={actualArrival:arrival,cases:results,groundedDestinationStaging:false};
   const slot=V8_STORAGE_PREFIX+worldSlotKey(seed);
@@ -311,19 +336,15 @@ async function sampleOverland({ready,entry,arrival}){
   const timeoutPerBlock=linkedOverland?5500:0;
   async function walkBack({route,crossed,start,result}){
     report.stage=linkedOverland?'walk back from '+result.id+' after the cold reopen':'walk back to the paired rod after the cold reopen';
-    await followWildlifeTrail(overlandStops(route.toReversed(),crossed),async()=>{result.inward.push(await readPose());},timeoutPerBlock);
+    await followWildlifeTrail(overlandStops(route.toReversed(),crossed),async()=>{
+      result.inward.push(await readPose());
+      if(harvestOverland&&result.inward.length%32===0)await saveReport();
+    },timeoutPerBlock);
     result.returned=await readPose();
     assert.ok(Math.hypot(result.returned.x-start.x,result.returned.feet-start.feet,result.returned.z-start.z)<.34);
   }
   let saved,previousPath;
-  for(const {id,path,digest,resource,crossed} of cases){
-    assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
-    if(overlandProof){
-      const witness=overlandProof.results.find(row=>row.id===id);
-      assert.ok(witness?.forward.ok&&witness.reverse.ok&&witness.unharvested);
-      assert.deepEqual([witness.digest,witness.positions,witness.forward.reached,witness.reverse.reached,
-        witness.transitions,witness.unchangedOriginalObservation],[digest,path.length,path.length,path.length,crossed,resource.observation]);
-    }
+  for(const {id,path,digest,resource,crossed} of overlandCases){
     const route=linkedOverland&&previousPath?path.slice(previousPath.length-1):path;
     const [x,feet,z]=route[0];
     const departure=route===path?entry:{x:x+.5,feet,z:z+.5};
@@ -340,8 +361,8 @@ async function sampleOverland({ready,entry,arrival}){
     await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
       physicalRegionAt(...resource.cell).key);
     await source(...resource.point);
-    await wait(label=>document.querySelector('#targetInfo').textContent.includes(label),
-      itemName(resource.material)+' · Gather with Mine');
+    const plantLabel=itemName(resource.material)+' · Gather with Mine';
+    await wait(label=>document.querySelector('#targetInfo').textContent.includes(label),plantLabel);
     const before=JSON.parse(await readReceipt());
     assert.deepEqual(before.receipts,(saved?JSON.parse(saved):originalReceipt).receipts);
     result.reached=await readPose();
@@ -352,11 +373,17 @@ async function sampleOverland({ready,entry,arrival}){
       await saveReport();
       const receipt=await gatherNaturalFlora(resource);
       const current=JSON.parse(await readReceipt());
+      const beforeState=JSON.parse(before.state),state=JSON.parse(current.state);
+      const record={cell:resource.cell,plant:resource.material,item:resource.item};
+      const evidence=JSON.parse(receipt.request.evidence);
       assert.deepEqual(current.receipts,[...before.receipts,receipt]);
+      assert.equal(current.revision,before.revision+1);
       assert.equal(receipt.claim,gatewayClaim+':flora:'+resource.cell.join(':'));
-      assert.deepEqual(JSON.parse(current.state).harvestedFlora,[
-        ...(JSON.parse(before.state).harvestedFlora??[]),{cell:resource.cell,plant:resource.material,item:resource.item}
-      ]);
+      assert.ok(Number.isSafeInteger(evidence.revision)&&evidence.revision>=0);
+      assert.deepEqual(evidence,{...record,revision:evidence.revision});
+      assert.equal(receipt.request.sourceRevision,'flora:'+evidence.revision);
+      assert.deepEqual(state.harvestedFlora,[...(beforeState.harvestedFlora??[]),record]);
+      assert.deepEqual(state.inventory,{...beforeState.inventory,[resource.item]:(beforeState.inventory[resource.item]??0)+1});
       result.harvest=receipt;
       await saveReport();
     }
@@ -375,6 +402,13 @@ async function sampleOverland({ready,entry,arrival}){
     result.cold=await readPose();
     assert.ok(Math.hypot(result.cold.x-position.x,result.cold.feet-position.feet,result.cold.z-position.z)<.04);
     result.exactOfflineReadback=true;
+    if(harvestOverland){
+      await wait(key=>JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}').keys?.includes(key),
+        physicalRegionAt(...resource.cell).key);
+      await source(...resource.point);
+      await wait(label=>!document.querySelector('#targetInfo').textContent.includes(label),plantLabel);
+      result.depletedAfterReopen=true;
+    }
     const leg={route,crossed,result,start:departure};
     if(linkedOverland){
       linkedLegs.push(leg);
