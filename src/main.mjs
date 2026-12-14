@@ -6332,7 +6332,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       canvas.dataset.lastEditedChunks=lastEditMeshKeys.join(';');
       canvas.dataset.renderedMeshVertices=String([...chunks.values()].reduce((sum,c)=>sum+c.count+(c.packedOpaque?.vertexCount??0),0));
       canvas.dataset.upperReadySections=String([...chunks.values()].filter(c=>c.section>0).length);
-      canvas.dataset.upperMeshVertices=String([...chunks.values()].filter(c=>c.section>0).reduce((n,c)=>n+c.count,0));
+      canvas.dataset.upperMeshVertices=String([...chunks.values()].filter(c=>c.section>0)
+        .reduce((n,c)=>n+c.count+(c.packedOpaque?.vertexCount??0),0));
       const upperStats=upperGpuStats(chunks);
       canvas.dataset.upperGpuBytes=String(upperStats.bytes);
       canvas.dataset.upperGpuOwners=String(upperStats.owners);

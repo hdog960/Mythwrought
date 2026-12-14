@@ -18,6 +18,7 @@ function bounds(cx,cz,section,last=section){
 }
 
 function viewRank(camera,planes,padded,box){
+  if(!box)return Infinity;
   const distance=Math.hypot(...camera.eye.map((value,i)=>axisDistance(value,box[i],box[i+3])));
   if(distance>radius)return Infinity;
   if(!veilreachOutsideSideFrustum(planes,box))return distance;
@@ -145,7 +146,8 @@ export function createVeilreachNearbyTerrain(gl){
     for(const [key,entry] of entries){
       if(Math.max(Math.abs(entry.x-cx),Math.abs(entry.z-cz),Math.abs(entry.section-section))>range)remove(key);
       else if(entry.opaque?.bounds||entry.packedOpaque?.bounds){
-        const rank=viewRank(camera,planes,padded,entry.opaque?.bounds??entry.packedOpaque.bounds);
+        const rank=Math.min(viewRank(camera,planes,padded,entry.opaque?.bounds),
+          viewRank(camera,planes,padded,entry.packedOpaque?.bounds));
         if(ranks.has(key)&&!witnessed.has(key))ranks.set(key,Number.isFinite(rank)?rank:radius*2);
       }
     }

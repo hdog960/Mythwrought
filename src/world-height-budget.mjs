@@ -27,6 +27,8 @@ export function validateUpperSectionGeometry(vertices,water,indices,packedOpaque
     !(elements instanceof Uint16Array)||!elements.length||elements.length%3||
     elements.some(index=>index>=packed.length/8))throw Error('Invalid packed opaque upper terrain');
   packedBytes=packed.byteLength+elements.byteLength;
+  if(packed.length/8>12000||elements.length>24000||packedBytes>432000)
+   throw new UpperTerrainBudgetExceeded('Packed opaque terrain exceeds the inherited Manual 1/4 section budget');
  }
  const n=vertices.byteLength+water.byteLength+(indices?.byteLength??0)+packedBytes;
  if(n>UPPER_SECTION_BYTES)throw new UpperTerrainBudgetExceeded('Upper section exceeds inherited 864 KiB budget');
