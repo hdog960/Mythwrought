@@ -5,6 +5,7 @@ import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-
 import { biome130Block } from '../biome130-registry.mjs';
 import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
+import { physicalCellY } from '../world-height.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { requireFittedConstruction } from './settlement-fit.mjs';
 
@@ -63,6 +64,24 @@ function hearthRoofRow(cell, overlay, plan, at) {
 /** Keep only the verified roof cells while comparing alternate poses in one survey. */
 export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
   const profiles = new Map();
+  function verifyPose(entry, plan) {
+    const profile = profiles.get(entry);
+    if (!profile?.staticPlacements.length) return true;
+    const [x, y, z] = plan.origin;
+    if (!physicalCellY(y + profile.bottom) || !physicalCellY(y + profile.top)) return false;
+    // Horizontal alignment repeats every chunk. The exact height selects the inherited section boundaries.
+    const key = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
+    if (profile.decisions.has(key)) return profile.decisions.get(key);
+    let fits = true;
+    try {
+      validateHearthRoofBudget(profile, plan, hearthPositionTransform(profile, plan).at);
+    } catch (error) {
+      if (!(error instanceof Pack3ChunkBudgetExceeded || error instanceof Pack3UncertifiedRotation)) throw error;
+      fits = false;
+    }
+    if (profile.decisions.size < 1024) profile.decisions.set(key, fits);
+    return fits;
+  }
   return Object.freeze({
     async preparePlot(entry, site) {
       const hearth = entry.canonicalId.startsWith('r1:');
@@ -75,27 +94,17 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
         profiles.set(entry, null);
         return;
       }
-      profiles.set(entry, { original: { footprint: overlay.original.footprint },
-        authoredRoofOrientations: overlay.authoredRoofOrientations,
-        staticPlacements: overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')), decisions: new Map() });
-    },
-    verifyPlot(entry, { plan }) {
-      const profile = profiles.get(entry);
-      if (!profile?.staticPlacements.length) return true;
-      const [x, y, z] = plan.origin;
-      // Horizontal alignment repeats every chunk. The exact height selects the inherited section boundaries.
-      const key = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
-      if (profile.decisions.has(key)) return profile.decisions.get(key);
-      let fits = true;
-      try {
-        validateHearthRoofBudget(profile, plan, housePositions(profile, plan).at);
-      } catch (error) {
-        if (!(error instanceof Pack3ChunkBudgetExceeded || error instanceof Pack3UncertifiedRotation)) throw error;
-        fits = false;
+      const staticPlacements = overlay.staticPlacements.filter(cell => cell.asset.startsWith('pack3:'));
+      let bottom = Infinity, top = -Infinity;
+      for (const { at: [, height] } of staticPlacements) {
+        bottom = Math.min(bottom, height);
+        top = Math.max(top, height);
       }
-      if (profile.decisions.size < 1024) profile.decisions.set(key, fits);
-      return fits;
+      profiles.set(entry, { original: { footprint: overlay.original.footprint }, authoredRoofOrientations: overlay.authoredRoofOrientations,
+        staticPlacements, bottom, top, decisions: new Map() });
     },
+    verifyPose,
+    verifyPlot: (entry, { plan }) => verifyPose(entry, plan),
   });
 }
 
@@ -175,10 +184,14 @@ function placeHearthShell(world, overlay, plan, at, approachFill, manualRows, ro
 }
 
 export function housePositions(overlay, plan) {
-  const [x, y, z] = plan.origin;
-  const { width, depth } = overlay.original.footprint;
   const facing = ['north', 'east', 'south', 'west'][plan.turns];
   requirePlacement(facing && plan.entrances[0].facing === facing, 'House entrance differs from its plan');
+  return hearthPositionTransform(overlay, plan);
+}
+
+function hearthPositionTransform(overlay, plan) {
+  const [x, y, z] = plan.origin;
+  const { width, depth } = overlay.original.footprint;
   function playerAt([dx, dy, dz]) {
     switch (plan.turns) {
       case 1: return [x + depth - dz, y + dy, z + dx];

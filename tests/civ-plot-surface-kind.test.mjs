@@ -57,6 +57,18 @@ test('Enchanted Forest plots use the original Builder surface kind', () => {
   const acceptPlacement = ({ plan }) => plan.origin[0] === 1194 && plan.origin[2] === 390;
   const alternate = surveyHearthTownPlot(world, site, contract, planBuilding, { radius: 2, stride: 1, acceptPlacement });
   assert.deepEqual(alternate.candidate?.plan.origin, [1194, 6, 390]);
+  let exactPlans = 0;
+  const screened = surveyHearthTownPlot(world, site, contract, (...args) => {
+    exactPlans++;
+    return planBuilding(...args);
+  }, { radius: 2, stride: 1, acceptPlacement, screenPose(plan) {
+    assert.equal(plan.origin[1], 6);
+    return acceptPlacement({ plan });
+  } });
+  assert.deepEqual(screened.candidate, alternate.candidate);
+  assert.equal(screened.attempts, alternate.attempts);
+  assert.equal(screened.screenedPoseRefusals, alternate.attempts - 1);
+  assert.equal(exactPlans, 1);
   assert.equal(surveyHearthTownPlot(world, site, contract, planBuilding, { radius: 2, stride: 2, acceptPlacement }).candidate, null);
   const fineOptions = { radius: 2, stride: 2, includeFineAlignments: true };
   assert.equal(surveyHearthTownPlot(world, site, contract, planBuilding, fineOptions).attempts, 1);

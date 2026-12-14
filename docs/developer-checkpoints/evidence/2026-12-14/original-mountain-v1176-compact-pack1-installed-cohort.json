@@ -1,0 +1,85 @@
+{
+  "schema": "mythwrought.compact-pack1-installed-cohort.v1",
+  "reports": [
+    {
+      "source": "r1:house:mountain:large:003",
+      "sourceVersion": "801d604bd8e63f8a0130d4cce17588cf38c12ed03ae89e872950d17f3ab57023",
+      "section": {
+        "key": "0,0,0",
+        "compactInstances": 134,
+        "materialIds": [
+          14,
+          18
+        ],
+        "instances": 138,
+        "vertices": 8352,
+        "opaqueBytes": 287712
+      },
+      "release": "20261214-civilization-cohort-qualification-rc1",
+      "exactColdSidecar": true,
+      "placed": {
+        "rows": 138,
+        "originalShapeIds": [
+          14,
+          18
+        ],
+        "result": {
+          "ok": true,
+          "kind": "pack1-pack4-atomic-batch",
+          "count": 138,
+          "sourceExact": true,
+          "verifiedSave": true,
+          "worldSchema": 1
+        }
+      },
+      "rendered": {
+        "instances": 138,
+        "vertices": 8352,
+        "opaqueBytes": 287712
+      },
+      "overlaySha256": "ea9d540902fac703e869898c0d68828d2b0b877e3ad98c4e5b0414f992178d18",
+      "errors": [],
+      "renderErrors": [],
+      "stage": "original compact Pack 1 section rendered and recovered exactly offline"
+    },
+    {
+      "source": "r1:house:mountain:medium:008",
+      "sourceVersion": "46a0f9d60a1428bf9aa3445c88b4b7969514cd8e08cad1c1bf886a434eb277d5",
+      "section": {
+        "key": "1,1,0",
+        "compactInstances": 157,
+        "materialIds": [
+          14
+        ],
+        "instances": 158,
+        "vertices": 6876,
+        "opaqueBytes": 247536
+      },
+      "release": "20261214-civilization-cohort-qualification-rc1",
+      "exactColdSidecar": true,
+      "placed": {
+        "rows": 158,
+        "originalShapeIds": [
+          14
+        ],
+        "result": {
+          "ok": true,
+          "kind": "pack1-pack4-atomic-batch",
+          "count": 158,
+          "sourceExact": true,
+          "verifiedSave": true,
+          "worldSchema": 1
+        }
+      },
+      "rendered": {
+        "instances": 158,
+        "vertices": 6876,
+        "opaqueBytes": 247536
+      },
+      "overlaySha256": "1db7a90582ecaf35535ac6e9ef47c29b86fbd35877711de73f882adb8ac89bf2",
+      "errors": [],
+      "renderErrors": [],
+      "stage": "original compact Pack 1 section rendered and recovered exactly offline"
+    }
+  ]
+}

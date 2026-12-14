@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
@@ -12,12 +13,7 @@ import { settlementLandmarkId } from '../../src/civilization/settlement-identity
 import { originalSettlementBuildingCount, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
 
-const [input, ...extra] = process.argv.slice(2);
-assert.ok(input && !extra.length, 'Pass the ordinary settlement acceptance evidence index.');
-const index = JSON.parse(await readFile(input));
-assert.equal(index.schema, 'mythwrought.ordinary-settlement-acceptance.v1');
-
-async function evidenceBytes({ file, sha256, date }) {
+async function readEvidenceBytes(input, { file, sha256, date }) {
   assert.equal(file, basename(file));
   assert.ok(date === undefined || /^\d{4}-\d{2}-\d{2}$/.test(date));
   const folder = date ? resolve(dirname(input), '..', date) : dirname(input);
@@ -25,8 +21,6 @@ async function evidenceBytes({ file, sha256, date }) {
   assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, file);
   return file.endsWith('.gz') ? gunzipSync(bytes) : bytes;
 }
-
-const evidence = async source => JSON.parse(await evidenceBytes(source));
 
 function verifyDesertVillageServices(row, installed, localService) {
   assert.equal(row.site.biome, 'desert');
@@ -107,7 +101,7 @@ async function verifySnowVillage(row, installed) {
   return ['groundStops', 'barnStops', 'bathStops', 'stableStops'];
 }
 
-async function verifyRegionalVillage(row, installed, entry) {
+async function verifyRegionalVillage(row, installed, entry, evidence) {
   assert.ok(['temperate', 'mountain', 'enchanted-forest'].includes(row.site.biome));
   assert.equal(row.site.classification, 'village');
   assert.ok(row.plots.length >= 6 && row.plots.length <= 8);
@@ -178,7 +172,7 @@ const verifiers = {
   'forest-village-commerce-agriculture-bathhouse-animal-shelter': verifyRegionalVillage,
 };
 
-async function verifyDesertTown(row, installed, entry) {
+async function verifyDesertTown(row, installed, entry, evidence, evidenceBytes) {
   const { site, seed, generator, plots, verifiedHomes, verifiedServices } = row;
   assert.equal(site.biome + '/' + site.classification, 'desert/town');
   assert.ok(plots.length >= 12 && plots.length <= 16);
@@ -275,77 +269,89 @@ async function verifyDesertTown(row, installed, entry) {
   return { name: live.name, citizens: citizens.size, journeys: [installed.groundStops, installed.serviceStops] };
 }
 
-const knownSites = new Set(), qualified = [];
-for (const entry of index.sites) {
-  assert.ok(!knownSites.has(entry.site), `Repeated ordinary settlement ${entry.site}`);
-  knownSites.add(entry.site);
-  const [native, installed] = await Promise.all([evidence(entry.native), evidence(entry.installed)]);
-  const row = native.rows.find(candidate => candidate.site.id === entry.site);
-  assert.equal(native.scope, 'Native production catalog cohort');
-  assert.ok(native.requirePopulation && native.qualifiedVersions > 0);
-  assert.equal(row?.state, 'native-draft');
-  assert.equal(row.plots.length, originalSettlementBuildingCount(row.site));
-  assert.equal(new Set(row.plots.map(plot => plot.canonicalId)).size, row.plots.length);
-  assert.ok(row.roadLengths.length === row.plots.length - 1 && row.roadLengths.every(length => length > 1));
-  assert.equal(installed.release, entry.release);
-  assert.deepEqual(installed.errors, []);
-  if (entry.contract === 'desert-town-three-merchants-and-paid-lodging') {
-    const { name, citizens, journeys } = await verifyDesertTown(row, installed, entry);
-    qualify(row, name, citizens, journeys);
-    continue;
-  }
-  assert.deepEqual([row.seed, row.generator], [installed.seed, installed.generator]);
-  assert.equal(installed.liveVillage.site.site, entry.site);
-  assert.equal(installed.stage, 'ordinary placement, resident registration and offline evidence verified');
-  assert.equal(installed.offline, true);
-  if (installed.stockResume || entry.creation && !installed.newWorldSettlementStatus) {
-    const creation = await evidence(entry.creation);
-    assert.ok(creation.stage === 'stock random Survival world created offline' ||
-      creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1);
-    assert.equal(creation.release, installed.release);
-    assert.deepEqual(creation.errors, []);
-    assert.deepEqual([creation.created.seed, creation.created.generator], [row.seed, row.generator]);
-    assert.ok(creation.created.status.enabled && creation.created.status.saveLease && creation.created.offline);
-    assert.deepEqual(creation.created.village, { site: null, citizens: [], tradeAvailable: false });
-    assert.deepEqual(installed.stockSpawn, creation.created.spawn);
-    if (installed.stockResume)
-      assert.ok(installed.stockResume.pose.onGround && !installed.stockResume.pose.creative && installed.stockResume.pose.seed === row.seed);
-    if (entry.originalRandomWorld) {
-      const original = await evidence(entry.originalRandomWorld);
-      assert.equal(original.stage, 'stock random Survival world created offline');
-      assert.deepEqual(original.errors, []);
-      assert.deepEqual([original.created.seed, original.created.generator], [row.seed, row.generator]);
-      assert.deepEqual(original.created.spawn, creation.created.spawn);
+export async function auditOrdinarySettlementAcceptance(index, input) {
+  assert.equal(index.schema, 'mythwrought.ordinary-settlement-acceptance.v1');
+  const evidenceBytes = source => readEvidenceBytes(input, source);
+  const evidence = async source => JSON.parse(await evidenceBytes(source));
+  const knownSites = new Set(), qualified = [];
+  for (const entry of index.sites) {
+    assert.ok(!knownSites.has(entry.site), `Repeated ordinary settlement ${entry.site}`);
+    knownSites.add(entry.site);
+    const [native, installed] = await Promise.all([evidence(entry.native), evidence(entry.installed)]);
+    const row = native.rows.find(candidate => candidate.site.id === entry.site);
+    assert.equal(native.scope, 'Native production catalog cohort');
+    assert.ok(native.requirePopulation && native.qualifiedVersions > 0);
+    assert.equal(row?.state, 'native-draft');
+    assert.equal(row.plots.length, originalSettlementBuildingCount(row.site));
+    assert.equal(new Set(row.plots.map(plot => plot.canonicalId)).size, row.plots.length);
+    assert.ok(row.roadLengths.length === row.plots.length - 1 && row.roadLengths.every(length => length > 1));
+    assert.equal(installed.release, entry.release);
+    assert.deepEqual(installed.errors, []);
+    if (entry.contract === 'desert-town-three-merchants-and-paid-lodging') {
+      const { name, citizens, journeys } = await verifyDesertTown(row, installed, entry, evidence, evidenceBytes);
+      qualify(row, name, citizens, journeys);
+      continue;
     }
-  } else {
-    assert.ok(installed.newWorldSettlementStatus.enabled && installed.newWorldSettlementStatus.saveLease);
+    assert.deepEqual([row.seed, row.generator], [installed.seed, installed.generator]);
+    assert.equal(installed.liveVillage.site.site, entry.site);
+    assert.equal(installed.stage, 'ordinary placement, resident registration and offline evidence verified');
+    assert.equal(installed.offline, true);
+    if (installed.stockResume || entry.creation && !installed.newWorldSettlementStatus) {
+      const creation = await evidence(entry.creation);
+      assert.ok(creation.stage === 'stock random Survival world created offline' ||
+        creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1);
+      assert.equal(creation.release, installed.release);
+      assert.deepEqual(creation.errors, []);
+      assert.deepEqual([creation.created.seed, creation.created.generator], [row.seed, row.generator]);
+      assert.ok(creation.created.status.enabled && creation.created.status.saveLease && creation.created.offline);
+      assert.deepEqual(creation.created.village, { site: null, citizens: [], tradeAvailable: false });
+      assert.deepEqual(installed.stockSpawn, creation.created.spawn);
+      if (installed.stockResume)
+        assert.ok(installed.stockResume.pose.onGround && !installed.stockResume.pose.creative && installed.stockResume.pose.seed === row.seed);
+      if (entry.originalRandomWorld) {
+        const original = await evidence(entry.originalRandomWorld);
+        assert.equal(original.stage, 'stock random Survival world created offline');
+        assert.deepEqual(original.errors, []);
+        assert.deepEqual([original.created.seed, original.created.generator], [row.seed, row.generator]);
+        assert.deepEqual(original.created.spawn, creation.created.spawn);
+      }
+    } else {
+      assert.ok(installed.newWorldSettlementStatus.enabled && installed.newWorldSettlementStatus.saveLease);
+    }
+    assert.ok(installed.stockSpawn.onGround && !installed.stockSpawn.creative);
+    assert.deepEqual([row.placementSha256, row.pavingSha256], [installed.receipts.placement, installed.receipts.paving]);
+    const pose = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
+    assert.deepEqual(row.plots.map(pose), installed.receipts.plots.map(pose));
+    const citizens = new Set(installed.liveVillage.citizens);
+    assert.equal(citizens.size, installed.liveVillage.citizens.length);
+    assert.ok(citizens.size >= row.verifiedHomes.length);
+    assert.deepEqual(installed.cold, { exactReceipts: true, exactLedger: true, restoredCitizens: citizens.size });
+    assert.deepEqual(installed.mapDiscovery, { site: entry.site, mapId: settlementLandmarkId(entry.site), label: installed.liveVillage.name });
+    assert.ok(Object.hasOwn(verifiers, entry.contract));
+    const journeys = (await verifiers[entry.contract](row, installed, entry, evidence)).map(field => installed[field]);
+    qualify(row, installed.liveVillage.name, citizens.size, journeys);
   }
-  assert.ok(installed.stockSpawn.onGround && !installed.stockSpawn.creative);
-  assert.deepEqual([row.placementSha256, row.pavingSha256], [installed.receipts.placement, installed.receipts.paving]);
-  const pose = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
-  assert.deepEqual(row.plots.map(pose), installed.receipts.plots.map(pose));
-  const citizens = new Set(installed.liveVillage.citizens);
-  assert.equal(citizens.size, installed.liveVillage.citizens.length);
-  assert.ok(citizens.size >= row.verifiedHomes.length);
-  assert.deepEqual(installed.cold, { exactReceipts: true, exactLedger: true, restoredCitizens: citizens.size });
-  assert.deepEqual(installed.mapDiscovery, { site: entry.site, mapId: settlementLandmarkId(entry.site), label: installed.liveVillage.name });
-  assert.ok(Object.hasOwn(verifiers, entry.contract));
-  const journeys = (await verifiers[entry.contract](row, installed, entry)).map(field => installed[field]);
-  qualify(row, installed.liveVillage.name, citizens.size, journeys);
+
+  function qualify(row, name, citizens, journeys) {
+    assert.ok(journeys.every(stops => stops.length > 0));
+    const steps = journeys.flat();
+    assert.ok(steps.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === row.seed));
+    const chunks = new Set(steps.map(({ reached: { x, z } }) => `${chunkCoord(x)},${chunkCoord(z)}`));
+    assert.ok(chunks.size > 1);
+    qualified.push({ site: row.site.id, seed: row.seed, biome: row.site.biome, classification: row.site.classification,
+      name, buildings: row.plots.length, roads: row.roadLengths.length, citizens,
+      groundedStops: steps.length, visitedChunks: chunks.size });
+  }
+
+  return { qualified, settlementsByClass: Object.fromEntries(['village', 'town', 'city'].map(classification =>
+    [classification, qualified.filter(site => site.classification === classification).length])),
+    biomeClassPairs: new Set(qualified.map(site => `${site.biome}/${site.classification}`)).size,
+    independentSeeds: new Set(qualified.map(site => site.seed)).size };
 }
 
-function qualify(row, name, citizens, journeys) {
-  assert.ok(journeys.every(stops => stops.length > 0));
-  const steps = journeys.flat();
-  assert.ok(steps.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === row.seed));
-  const chunks = new Set(steps.map(({ reached: { x, z } }) => `${chunkCoord(x)},${chunkCoord(z)}`));
-  assert.ok(chunks.size > 1);
-  qualified.push({ site: row.site.id, seed: row.seed, biome: row.site.biome, classification: row.site.classification,
-    name, buildings: row.plots.length, roads: row.roadLengths.length, citizens,
-    groundedStops: steps.length, visitedChunks: chunks.size });
+if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
+  const [input, ...extra] = process.argv.slice(2);
+  assert.ok(input && !extra.length, 'Pass the ordinary settlement acceptance evidence index.');
+  const index = JSON.parse(await readFile(input));
+  console.log(JSON.stringify(await auditOrdinarySettlementAcceptance(index, input), null, 2));
 }
-
-console.log(JSON.stringify({ qualified, settlementsByClass: Object.fromEntries(['village', 'town', 'city'].map(classification =>
-  [classification, qualified.filter(site => site.classification === classification).length])),
-  biomeClassPairs: new Set(qualified.map(site => `${site.biome}/${site.classification}`)).size,
-  independentSeeds: new Set(qualified.map(site => site.seed)).size }, null, 2));

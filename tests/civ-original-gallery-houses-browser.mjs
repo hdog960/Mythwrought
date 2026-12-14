@@ -10,8 +10,10 @@ import { storageForVillageImage } from '../tools/civilization/village-plot-repla
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
 const [intrinsicPath, terrainPath, canonicalId, output] = process.argv.slice(2);
-const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_GALLERY_PROFILE: profile,
+  CIV_GALLERY_RELEASE: expectedRelease } = process.env;
 assert.ok(intrinsicPath && terrainPath && canonicalId && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+assert.ok(!profile || expectedRelease);
 const [intrinsic, terrain] = await Promise.all([intrinsicPath, terrainPath].map(path => readFile(path).then(JSON.parse)));
 const source = intrinsic.results.find(row => row.canonicalId === canonicalId);
 const placement = terrain.results.find(row => row.canonicalId === canonicalId);
@@ -42,10 +44,13 @@ const rows = Array.from({ length: save.length }, (_, index) => {
 rows.push([V8_ACTIVE_KEY, '1'], [SELECTED_SEED_KEY, '179'], legacy);
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const browser = await chromium.launch({ executablePath, args: ['--enable-webgl', '--use-gl=angle',
-  '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
+const options = { executablePath, args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
+const viewport = { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true };
+const browser = profile ? null : await chromium.launch(options);
+const context = profile ? await chromium.launchPersistentContext(profile, { ...options, ...viewport }) : await browser.newContext(viewport);
 const page = await context.newPage();
+page.setDefaultNavigationTimeout(180000);
+if (profile) await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.close()));
 const report = { canonicalId, sourceVersion: source.sourceVersion, scope, stageSha256, stage: 'open the exact original house in stock RPG',
   groundStops: [], errors: [] };
 page.on('pageerror', error => report.errors.push(error.message));
@@ -75,13 +80,21 @@ async function readHouse() {
 
 try {
   await write();
-  await page.addInitScript(({ active, rows }) => {
-    if (localStorage.getItem(active) === null) for (const [key, value] of rows) localStorage.setItem(key, value);
-  }, { active: V8_ACTIVE_KEY, rows });
-  await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  await page.addInitScript(({ active, rows, reuse }) => {
+    const key = 'mythwrought-gallery-fixture-loaded';
+    if (reuse && sessionStorage.getItem(key) === null || localStorage.getItem(active) === null) {
+      for (const [key, value] of rows) localStorage.setItem(key, value);
+      sessionStorage.setItem(key, 'true');
+    }
+  }, { active: V8_ACTIVE_KEY, rows, reuse: Boolean(profile) });
+  if (profile) await context.setOffline(true);
+  const response = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  if (profile) assert.ok(response.fromServiceWorker());
   await ready();
   report.release = await page.locator('meta[data-mw-release]').getAttribute('content');
-  assert.ok(await page.evaluate(async () => (await (await import('/src/manual-biomes/m5-offline-registration.mjs')).ensureM5OfflineCache()).supported));
+  if (expectedRelease) assert.equal(report.release, expectedRelease);
+  if (!profile) assert.ok(await page.evaluate(async () =>
+    (await (await import('/src/manual-biomes/m5-offline-registration.mjs')).ensureM5OfflineCache()).supported));
   await page.waitForFunction(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   const before = await readHouse();
@@ -129,5 +142,6 @@ try {
   throw error;
 } finally {
   await write();
-  await browser.close();
+  await context.close();
+  await browser?.close();
 }

@@ -40,7 +40,7 @@ export async function prepareExploredSettlement({
   const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
-    rankExactVillageFoundations: screenPoses, ...(roof ? { verifyPlot: roof.verifyPlot } : {}), verifyServices,
+    rankExactVillageFoundations: screenPoses, ...(roof ? { verifyPlot: roof.verifyPlot, screenPlotPose: roof.verifyPose } : {}), verifyServices,
     ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
   }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
   let result = await prepareAt(0);

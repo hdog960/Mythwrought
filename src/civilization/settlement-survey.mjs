@@ -166,7 +166,7 @@ function openSettlementHostYield() {
 
 function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
-  observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
+  observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true, screenPlotPose,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
   rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
@@ -304,6 +304,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
+          ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
           } : {}),
@@ -323,10 +324,10 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
         step = search.next();
       }
       if (!isCurrent()) return null;
-      const { candidate, attempts, refusals, indexedRefusals } = step.value;
+      const { candidate, attempts, refusals, indexedRefusals, screenedPoseRefusals } = step.value;
       onPlotSurvey?.({ canonicalId: entry.canonicalId, slot, selectedCount: offer.count, placed: Boolean(candidate),
         centers: options.centers?.length, attempts, refusals,
-        ...(indexedRefusals ? { indexedRefusals } : {}) });
+        ...(indexedRefusals ? { indexedRefusals } : {}), ...(screenedPoseRefusals ? { screenedPoseRefusals } : {}) });
       if (!candidate) continue;
       yield;
       if (!isCurrent()) return null;

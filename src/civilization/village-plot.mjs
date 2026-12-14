@@ -14,7 +14,7 @@ const builderSurfaceKind = (biome, contract) =>
 
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
-  bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome),
+  bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose,
 } = {}) {
   const surfaces = new Map();
   const clearedColumns = new Map();
@@ -158,7 +158,9 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         highest = Math.max(highest, surface.topY);
       }
     }
-    const plan = planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
+    const pose = { origin: [x, highest + 1, z], turns };
+    if (screenPose?.(pose) === false) return { ok: false, reason: 'plot-render-budget' };
+    const plan = planBuildingPlacement(contract, pose, {
       isClear, surfaceAt,
       canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
       canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
@@ -233,7 +235,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
-  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, screenFoundation, includeFineAlignments = false,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, screenFoundation, screenPose, includeFineAlignments = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -243,8 +245,14 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (site.classification !== classification || !contract.surfaceKinds.includes(builderSurfaceKind(site.biome, contract))) return result;
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
-  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification,
-    { isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt });
+  const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
+    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt,
+    screenPose: screenPose && (pose => {
+      const resultAtPose = screenPose(pose);
+      if (resultAtPose === false) result.screenedPoseRefusals = (result.screenedPoseRefusals ?? 0) + 1;
+      return resultAtPose;
+    }),
+  });
   const tried = new Set();
   // Keep the normal sparse sweep first. A fine pass uses the same centers,
   // footprint, natural foundation limits and approved turns.

@@ -3,16 +3,19 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { measureNorthRoofSections } from './north-roof-budget.mjs';
 
-const [output, ...reports] = process.argv.slice(2);
+const [output, ...args] = process.argv.slice(2);
+const includeAllIndexed = args.includes('--all-indexed');
+const reports = args.filter(arg => arg !== '--all-indexed');
 assert.ok(output && reports.length, 'Pass OUTPUT and native qualification reports with their original geometry payloads.');
-const cases = [], sources = new Set();
+const cases = [], sources = new Set(), shared = new Map();
 for (const reportPath of reports) {
   const contents = await readFile(reportPath);
   const report = JSON.parse(reportPath.endsWith('.gz') ? gunzipSync(contents) : contents);
-  for (const row of report.results.filter(result => result.state === 'native-compatible' && result.roofAlignment?.contacts)) {
+  for (const row of report.results.filter(result => result.state === 'native-compatible' &&
+    (result.roofAlignment?.contacts || includeAllIndexed && result.roofAlignment?.indexedBytes))) {
     const { canonicalId, sourceVersion, roofAlignment, turns } = row;
     assert.equal(turns, 0);
     assert.ok(!sources.has(sourceVersion));
@@ -24,18 +27,27 @@ for (const reportPath of reports) {
     assert.equal(blueprint.id, canonicalId);
     const alignment = roofAlignment.origin;
     const roof = blueprint.placements.filter(cell => cell.asset.startsWith('pack3:'));
-    const ordinary = measureNorthRoofSections(roof, alignment, { compact: true });
-    const compact = measureNorthRoofSections(roof, alignment, { compact: true, contacts: true });
+    const compact = roofAlignment.compact === true;
+    const ordinary = measureNorthRoofSections(roof, alignment, { compact });
+    const touching = roofAlignment.contacts && measureNorthRoofSections(roof, alignment, { compact, contacts: true });
     for (const [key, group] of ordinary) {
-      if (group.raw <= PACK3_RUNTIME_INDEX_INPUT_LIMIT) continue;
-      const [chunkX, section, chunkZ] = key.split(',').map(Number), cost = compact.get(key);
-      assert.ok(cost.raw <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
+      const contacts = Boolean(touching && group.raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT);
+      if (!contacts && (!includeAllIndexed || group.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT)) continue;
+      const [chunkX, section, chunkZ] = key.split(',').map(Number);
+      if (contacts) assert.ok(touching.get(key).raw <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
       const count = [...group.counts.values()].reduce((total, next) => total + next, 0);
-      cases.push({ canonicalId, sourceVersion, fixturePath, alignment, chunkX, section, chunkZ, count,
-        ...(group.counts.size === 1 && { asset: group.counts.keys().next().value }), compact: true, contacts: true });
+      const asset = group.counts.size === 1 ? group.counts.keys().next().value : undefined;
+      const selection = { canonicalId, sourceVersion, fixturePath, alignment, chunkX, section, chunkZ, count,
+        ...(asset && { asset }), compact, ...(contacts && { contacts }) };
+      if (contacts || !asset) cases.push(selection);
+      else {
+        const family = asset + ':' + compact;
+        if (!shared.has(family) || count > shared.get(family).count) shared.set(family, selection);
+      }
     }
   }
 }
-assert.ok(cases.length > 0 && cases.length <= 16, 'The installed batch needs one to sixteen required contact sections.');
+cases.push(...shared.values());
+assert.ok(cases.length > 0 && cases.length <= 16, 'The installed batch needs one to sixteen required sections.');
 await writeFile(output, JSON.stringify({ cases }, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ sources: sources.size, sections: cases.length }));

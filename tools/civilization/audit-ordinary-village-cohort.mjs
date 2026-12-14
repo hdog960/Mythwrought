@@ -277,13 +277,13 @@ for (const seed of seeds) {
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       rankCityFoundations: useProduction,
       surveyForestDistricts, retryDisconnectedTownPlot, reserveHousingFirst,
-      ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
+      ...(roof ? { verifyPlot: roof.verifyPlot, screenPlotPose: roof.verifyPose } : {}),
       ...(selectedRegion ? { onRoadSurvey(road) {
         roads.push(road);
         if (classification !== 'village') console.log(JSON.stringify({ stage: 'road progress', site: site.id,
           plots: road.endpoints.length, connected: road.connected.length, complete: road.complete, checkedPairs: road.checks.length }));
       } } : {}),
-      onPlotSurvey({ canonicalId, slot, selectedCount, placed, centers, attempts, refusals, indexedRefusals = 0 }) {
+      onPlotSurvey({ canonicalId, slot, selectedCount, placed, centers, attempts, refusals, indexedRefusals = 0, screenedPoseRefusals = 0 }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
         total.attempts += attempts;
@@ -294,6 +294,7 @@ for (const seed of seeds) {
           bestPlotCount = Math.max(bestPlotCount, slot + 1);
         }
         if (indexedRefusals) total.indexedRefusals = (total.indexedRefusals ?? 0) + indexedRefusals;
+        if (screenedPoseRefusals) total.screenedPoseRefusals = (total.screenedPoseRefusals ?? 0) + screenedPoseRefusals;
         total.centers += centers;
         for (const [reason, count] of Object.entries(refusals)) total.refusals[reason] = (total.refusals[reason] ?? 0) + count;
         checks.set(canonicalId, total);

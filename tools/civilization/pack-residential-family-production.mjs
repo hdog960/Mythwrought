@@ -18,6 +18,7 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, priorDirectory, output, ...options] = process.argv.slice(2);
 const evidencePrefix = '--indexed-roof-evidence=';
+const compactPrefix = '--compact-pack1-evidence=';
 const galleryTerrainPrefix = '--gallery-terrain=';
 const galleryInstalledPrefix = '--gallery-installed=';
 const optionPaths = prefix => options.filter(option => option.startsWith(prefix)).map(option => option.slice(prefix.length));
@@ -34,8 +35,8 @@ const evidenceReports = prefix => Promise.all(optionPaths(prefix).map(async path
   const bytes = await readFile(path);
   return { bytes, data: JSON.parse(bytes) };
 }));
-const [galleryTerrain, galleryInstalled] = await Promise.all([
-  evidenceReports(galleryTerrainPrefix), evidenceReports(galleryInstalledPrefix),
+const [galleryTerrain, galleryInstalled, compactReports] = await Promise.all([
+  evidenceReports(galleryTerrainPrefix), evidenceReports(galleryInstalledPrefix), evidenceReports(compactPrefix),
 ]);
 for (const { data } of galleryTerrain) {
   assert.deepEqual([data.builderHead, data.builderTree], [builderHead, builderTree]);
@@ -44,7 +45,7 @@ for (const { data } of galleryTerrain) {
 }
 assert.equal(new Set(galleryTerrain.map(({ data }) => data.site.id)).size, galleryTerrain.length);
 assert.equal(new Set(galleryInstalled.map(({ data }) => data.canonicalId)).size, galleryInstalled.length);
-assert.equal(options.length, reports.length + evidencePaths.length + galleryTerrain.length + galleryInstalled.length);
+assert.equal(options.length, reports.length + evidencePaths.length + galleryTerrain.length + galleryInstalled.length + compactReports.length);
 const indexedByAsset = new Map();
 const indexedMixedBySource = new Map();
 const indexedContactsBySource = new Map();
@@ -104,8 +105,9 @@ for (const { indexed, bytes } of indexedReports) {
     indexedMixedBySource.set(indexed.sourceVersion, mixed);
   } else {
     const key = [indexed.asset, evidence.compact].join(':');
-    assert.ok(!indexedByAsset.has(key));
-    indexedByAsset.set(key, evidence);
+    const shared = indexedByAsset.get(key) ?? [];
+    shared.push(evidence);
+    indexedByAsset.set(key, shared);
   }
 }
 
@@ -137,13 +139,15 @@ function indexedRoofReceipts(blueprint, result) {
     if (section.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) continue;
     if (contacts && section.raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT) {
       const visible = contacts.get(key);
-      const witness = coveredContacts.find(row => visible.raw <= row.visibleVertices && visible.vertices <= row.roofVertices &&
+      const witness = coveredContacts.find(row => row.section.join(',') === key &&
+        visible.raw <= row.visibleVertices && visible.vertices <= row.roofVertices &&
         visible.bytes <= row.roofBytes && [...visible.counts].every(([asset, count]) => count <= row.materials.get(asset)));
       assert.ok(witness, 'Missing installed same-source roof contact evidence at the original material and density');
       receipts.add(witness.receipt);
       continue;
     }
-    const candidates = section.counts.size === 1 ? [indexedByAsset.get([section.counts.keys().next().value, compact].join(':'))] : coveredMixed;
+    const candidates = section.counts.size === 1 ? indexedByAsset.get([section.counts.keys().next().value, compact].join(':')) ?? [] :
+      coveredMixed.filter(witness => witness.section === key);
     const witness = candidates.find(evidence => evidence && section.vertices <= evidence.vertices &&
       evidence.compact === compact && section.bytes <= evidence.meshBytes &&
       [...section.counts].every(([asset, count]) => count <= evidence.materials.get(asset)));
@@ -225,6 +229,26 @@ assert.deepEqual(compact.errors, []);
 assert.deepEqual(compact.renderErrors, []);
 assert.deepEqual(compact.rendered, compact.restored);
 assert.equal(compact.placed.rows, compact.rendered.instances);
+const compactWitnesses = [{ instances: compact.rendered.instances, vertices: compact.rendered.vertices,
+  opaqueBytes: compact.rendered.vertices * 36, materialIds: compact.placed.originalShapeIds, receipt: ref(installedCompactPack1) }];
+for (const { bytes, data } of compactReports) {
+  assert.equal(data.schema, 'mythwrought.compact-pack1-installed-cohort.v1');
+  for (const proof of data.reports.filter(row => row.exactColdSidecar)) {
+    assert.equal(proof.stage, 'original compact Pack 1 section rendered and recovered exactly offline');
+    assert.equal(sources.get(proof.source)?.version, proof.sourceVersion);
+    assert.match(proof.overlaySha256, /^[a-f0-9]{64}$/);
+    assert.deepEqual(proof.errors, []);
+    assert.deepEqual(proof.renderErrors, []);
+    const { section, placed, rendered } = proof;
+    assert.deepEqual([placed.rows, placed.result.count, rendered.instances, rendered.vertices, rendered.opaqueBytes],
+      [section.instances, section.instances, section.instances, section.vertices, section.opaqueBytes]);
+    assert.deepEqual(placed.originalShapeIds, section.materialIds);
+    assert.ok(placed.result.ok && placed.result.sourceExact && placed.result.verifiedSave &&
+      section.compactInstances > 0 && section.compactInstances <= section.instances && section.vertices > 0 &&
+      section.opaqueBytes > 0 && section.opaqueBytes <= section.vertices * 36);
+    compactWitnesses.push({ ...rendered, materialIds: section.materialIds, receipt: ref(bytes, proof.source) });
+  }
+}
 
 const existing = new Set(approval.admissions.map(row => row.canonicalId));
 const geometry = { ...prior.geometry };
@@ -275,13 +299,16 @@ for (const filename of reports) {
 
       check = 'compact-pack1-runtime-evidence';
       const compactSections = result.compactPack1Sections ?? [];
+      const compactReceipts = new Set();
       if (report.allowCompactPack1) {
         assert.ok(Array.isArray(result.compactPack1Sections), 'Compact Pack 1 native evidence is missing its section measurements');
         for (const section of compactSections) {
-          assert.ok(section.compactInstances > 0 && section.compactInstances <= section.instances && section.instances <= compact.rendered.instances &&
-            section.vertices > 0 && section.vertices <= compact.rendered.vertices && section.opaqueBytes <= section.vertices * 36 &&
-            section.materialIds.length && section.materialIds.every(id => compact.placed.originalShapeIds.includes(id)),
-          'Compact Pack 1 section is outside the installed material and density evidence');
+          const witness = compactWitnesses.find(row => section.compactInstances > 0 && section.compactInstances <= section.instances &&
+            section.instances <= row.instances && section.vertices > 0 && section.vertices <= row.vertices &&
+            section.opaqueBytes <= Math.min(row.opaqueBytes, section.vertices * 36) && section.materialIds.length &&
+            section.materialIds.every(id => row.materialIds.includes(id)));
+          assert.ok(witness, 'Compact Pack 1 section is outside the installed material and density evidence');
+          compactReceipts.add(witness.receipt);
         }
       }
 
@@ -319,7 +346,8 @@ for (const filename of reports) {
         native, nativeSnapshot: result.nativeSnapshot, ...(result.originalWitness ? { originalWitness: result.originalWitness } :
           { structuralBasis: result.structuralBasis }), familyInstalledEvidence: representation,
         ...(blueprint.size === 'large' ? { familyDensityEvidence: ref(installedCity) } : {}),
-        ...(compactSections.length ? { compactPack1: { sections: compactSections, installed: ref(installedCompactPack1) } } : {}),
+        ...(compactSections.length ? { compactPack1: { sections: compactSections, installed: compactReceipts.size === 1 ?
+          [...compactReceipts][0] : [...compactReceipts].sort() } } : {}),
         ...(indexedRoof ? { indexedRoof: { ...indexedRoof, installed: indexedReceipts } } : {}),
         ...(galleryMount && { galleryMount }),
         visual: visual ? { receipt: ref(visual), path: visualPath } : { receipt: representation, scope: 'shared installed rendering' },

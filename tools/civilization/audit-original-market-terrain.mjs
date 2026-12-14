@@ -35,7 +35,8 @@ assert.ok(builder && ledgerFile && output && seedText && seed === (seed | 0) && 
 const began = performance.now(), sha = value => createHash('sha256').update(value).digest('hex');
 const ledgerBytes = await readFile(ledgerFile), ledger = JSON.parse(ledgerBytes);
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
-assert.deepEqual([ledger.builderHead, ledger.builderTree, ledger.category], [builderHead, builderTree, 'market-square']);
+assert.deepEqual([ledger.builderHead, ledger.builderTree, ledger.category ?? ledger.workdayRole],
+  [builderHead, builderTree, 'market-square']);
 const indexBytes = await readFile(resolve(builder, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
 assert.equal(sha(indexBytes), ledger.originalIndexSha256);
 const fixtures = new Map(JSON.parse(indexBytes).rows.map(row => [row.canonicalId, row]));
