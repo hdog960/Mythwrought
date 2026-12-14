@@ -1,0 +1,64 @@
+{
+  "schema": "mythwrought.original-alderlamps-paid-readback.v1",
+  "runtime": {
+    "build": "20261214-v1233",
+    "release": "20261214-civ-overlay-rc1",
+    "stageManifestSha256": "20e39d83899bb41edd9bb731f0d70b94bfbb72ce0f86575d4700d78bbe27ff0d",
+    "verifiedAssets": 1479,
+    "verifiedServed": [
+      "/",
+      "/sw-m5.js",
+      "/sw-nonblock-stage.js",
+      "/src/main.mjs",
+      "/assets/civilization/ordinary-desert-production/catalog-pins.mjs"
+    ]
+  },
+  "runner": {
+    "implementation": "6e99272fe21423ec7e2faa81fefedc7bb706c836",
+    "path": "tests/civ-original-snow-workplaces-browser.mjs",
+    "chromiumAttempts": 1,
+    "elapsedMilliseconds": 96439,
+    "mode": "scoped installed offline Chromium with a fresh disposable profile"
+  },
+  "fixture": {
+    "path": "original-alderlamps-fernhook-paid-service-native-stage.json.gz",
+    "sha256": "78315b948efbdac97d512411ccc4225766381a5a82173ba2dea9c1fe7dd34e48",
+    "site": "civ:surface-v1:-1928978366:-2:-4",
+    "seed": -1928978366,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "bf79d5b179a8729536fc9c0f0eeda386bddddc92b798cb956accb8bb8d3c0542",
+    "pavedStageSha256": "e9533170b975103972ba6aee555a848ca8c5eacba7cbfe7086de3608577a6568"
+  },
+  "report": {
+    "path": "original-alderlamps-fernhook-v1233-paid-attempt-01.json.gz",
+    "sha256": "ff705f91dacac91bd4fcc4e4eb86d1b762463498b66166014d42e1d9c011a145",
+    "uncompressedSha256": "5ea7215950767c1ccaa71b86e88adc2efe7e6257c49409ff51ebc742bb847b8f"
+  },
+  "proof": {
+    "saveLease": true,
+    "offline": true,
+    "unpaidLedgerSha256": "2431e6d802ccc49df5d32b5f991a2b57afa8e0d18c630fabbcf7d131856f6c8d",
+    "coldLedgerSha256": "d7cfd6d119e7047f75793653d6b2ece18891678b602928fd9fc0bcee0f8ef880",
+    "originals": 3030,
+    "eligible": 189,
+    "fernhookAdmitted": true,
+    "alderlampsAdmitted": false,
+    "merchant": "r1:farm-barn:enchanted-forest:small:001",
+    "product": "artifice:material:plant-fiber",
+    "stockedQuantity": 1,
+    "walletAfterTrade": 880,
+    "walletAfterLodging": 760,
+    "guestRooms": 2,
+    "wrongRoomRefused": true,
+    "repeatRestRefused": true,
+    "workers": [
+      "civ:surface-v1:-1928978366:-2:-4:fernhook:barn-worker",
+      "civ:surface-v1:-1928978366:-2:-4:alderlamps:innkeeper"
+    ]
+  },
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "visualReviewVerified": false,
+  "physicalIPhoneVerified": false
+}
