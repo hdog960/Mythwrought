@@ -11,6 +11,7 @@ import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
+import { pavedRoadPosition } from '../src/civilization/village-road.mjs';
 import { speciesRegistry } from '../src/mobs/species.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
@@ -133,7 +134,7 @@ async function reuseExactScopedFixture() {
   }, { scope, oldName: original?.building ?? originalSettlement.name, name: originalSettlement.name, placementSha256, pavedStageSha256 });
 }
 
-async function stand(point) {
+async function stand(point, groundedPoint = point) {
   await page.evaluate(point => {
     const game = window.__mythwroughtTest;
     const [x, y, z] = point;
@@ -143,7 +144,7 @@ async function stand(point) {
   return wait(point => {
     const pose = window.__mythwroughtTest?.m5ObservedPose();
     return pose?.onGround && !pose.creative && Math.hypot(pose.x - point[0], pose.feet - point[1], pose.z - point[2]) < .03 && pose;
-  }, point).then(value => value.jsonValue());
+  }, groundedPoint).then(value => value.jsonValue());
 }
 
 function visit(category, anchor) {
@@ -222,13 +223,18 @@ async function captureFrostgate(receiptBytes) {
   // Use the last paved cell on the original approach. The earlier rise at Z 2813
   // exposed the capture stance to the cold profile's surviving creature encounter.
   const exterior = scoped.qualification.linkedRoad.find(point => point.join(',') === '-433,10,2817');
-  assert.ok(exterior && stage.road.some(({ at: [x, y, z] }) =>
-    x === exterior[0] && y + 1 === exterior[1] && z === exterior[2]),
-  'The exact paved Frostfold exterior capture stance is missing');
+  assert.ok(exterior, 'The original Frostfold road has no exterior capture stance');
+  const pavement = stage.road.find(({ at: [x, y, z] }) => x === exterior[0] && y + 1 === exterior[1] && z === exterior[2]);
+  assert.ok(pavement, 'The exact paved Frostfold exterior capture stance is missing');
+  const atPavement = (x, y, z) => x === pavement.at[0] && y === pavement.at[1] && z === pavement.at[2];
+  const exteriorGrounded = pavedRoadPosition({
+    get: (x, y, z) => atPavement(x, y, z) ? pavement.state.id : 0,
+    getPack2State: (x, y, z) => atPavement(x, y, z) ? pavement.state : null,
+  }, ...exterior);
   const center = ([x, y, z]) => [x + .5, y, z + .5];
   const reception = center(at(inn.publicCell));
   const views = [
-    ['exterior-roof', center(exterior), at([9, 6, 8.5], 0)],
+    ['exterior-roof', center(exterior), at([9, 6, 8.5], 0), center([exteriorGrounded.x, exteriorGrounded.feet, exteriorGrounded.z])],
     ['reception', reception, at([10.5, 1.4, 4.5], 0)],
     ['commons-sconce', reception, at([7.5, 3.5, 2.5], 0)],
     ...guests.map(({ id, bed, stance }) => [id, stance, [bed[0] + .5, bed[1] + .35, bed[2] + .5]]),
@@ -238,11 +244,11 @@ async function captureFrostgate(receiptBytes) {
   report.visual = { canonicalId: inn.canonicalId, sourceVersion: inn.sourceVersion, turns: plot.turns, scope,
     viewport: viewport.viewport, paidLedgerSha256: sha(receiptBytes), ...(paidBytes && { paidEvidenceSha256: sha(paidBytes) }),
     captures: [] };
-  for (const [id, stance, aim] of views) {
+  for (const [id, stance, aim, groundedStance = stance] of views) {
     report.stage = 'capture Frostgate ' + id;
-    report.visual.pending = { id, stance, aim, phase: 'grounded-stance' };
+    report.visual.pending = { id, stance, groundedStance, aim, phase: 'grounded-stance' };
     await save();
-    await stand(stance);
+    await stand(stance, groundedStance);
     const frame = await page.evaluate(point => {
       window.__mythwroughtTest.aimAtStagedPoint(...point);
       return Number(document.querySelector('#scene').dataset.renderedFrames);
@@ -266,7 +272,8 @@ async function captureFrostgate(receiptBytes) {
         faults: game.gpuUploadFaults(), glError, contextLost, offline: !navigator.onLine };
     }, { roof, table, sconce, guests, key: pack3OverlayKey(scope.seed) });
     assert.ok(observed.pose.onGround && !observed.pose.creative && observed.offline && observed.glError === 0 && !observed.contextLost);
-    assert.ok(Math.hypot(observed.pose.x - stance[0], observed.pose.feet - stance[1], observed.pose.z - stance[2]) < .06);
+    assert.ok(Math.hypot(observed.pose.x - groundedStance[0], observed.pose.feet - groundedStance[1],
+      observed.pose.z - groundedStance[2]) < .06);
     assert.deepEqual(observed.faults, []);
     assert.ok(observed.roofOverlay === roofBytes, 'The mounted Pack 3 save differs from the paired stage');
     assert.deepEqual(observed.roof.map(({ at, asset, yaw }) => [at, asset, yaw]),
