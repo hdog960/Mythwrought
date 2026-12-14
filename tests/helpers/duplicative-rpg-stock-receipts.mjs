@@ -1,5 +1,5 @@
-export function readStockFrontierReceipts(page, seed, lifetime) {
-  return page.evaluate(async ({ seed, lifetime }) => {
+export function readStockFrontierReceipts(page, seed, lifetime, generation = 'frontier-survival-v1') {
+  return page.evaluate(async ({ seed, lifetime, generation }) => {
     const [{ duplicativeLifePorts }, { GAMEPLAY_DB, GAMEPLAY_STORE }] = await Promise.all([
       import('/src/duplicative-rpg/stock-world-slots.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
     ]);
@@ -13,7 +13,7 @@ export function readStockFrontierReceipts(page, seed, lifetime) {
     });
     try {
       const transaction = database.transaction(GAMEPLAY_STORE, 'readonly');
-      const key = JSON.stringify(['world:' + seed, profile.generator, 'frontier-survival-v1']);
+      const key = JSON.stringify(['world:' + seed, profile.generator, generation]);
       const query = transaction.objectStore(GAMEPLAY_STORE).get(key);
       const stored = await new Promise((resolve, reject) => {
         transaction.onabort = () => reject(transaction.error);
@@ -23,5 +23,5 @@ export function readStockFrontierReceipts(page, seed, lifetime) {
         source: request.source, claim, revision, outcome: JSON.parse(outcome),
       }));
     } finally { database.close(); }
-  }, { seed, lifetime });
+  }, { seed, lifetime, generation });
 }

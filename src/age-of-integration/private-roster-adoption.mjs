@@ -1,7 +1,7 @@
 import { createAdventureCommitGuard } from '../age-of-discovery/adventure-commit-guard.mjs';
 import { planPendingClear, planPendingReservation, tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { planReservedTrade } from '../age-of-discovery/reserved-commerce.mjs';
-import { isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement,
+import { allowsRegisteredMerchantWare, isWorkdayStockPolicy, merchantRestockQuantity, planCommerceSettlement,
   deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { priceQuote } from '../age-of-discovery/commerce-quote.mjs';
 import { planEconomicTransfer } from '../age-of-discovery/economic-transfer.mjs';
@@ -47,7 +47,7 @@ function validSharedMerchantOffer(binding) {
   if (!binding || typeof binding.placementReference !== 'string' || !binding.terms) return false;
   const { terms } = binding;
   const { stockCapacity, stock, items, itemId, playerFunds, merchantFunds, productionFunding, originalStall } = terms;
-  const itemCapacity = privateCommerceInventoryCapacity(readPrivateInventory('{}', actorId), itemId, Boolean(originalStall));
+  const itemCapacity = privateCommerceInventoryCapacity(readPrivateInventory('{}', actorId), itemId, allowsRegisteredMerchantWare(terms));
   if (itemCapacity === undefined || ![stockCapacity, stock, items, playerFunds, merchantFunds].every(natural) ||
       stockCapacity < 1 || stockCapacity > 999 || stock > stockCapacity || items > itemCapacity ||
       !/^[a-f0-9]{64}$/.test(terms.placementVersion ?? '') ||
@@ -232,7 +232,7 @@ function sharedCommerceFrame(scope, terms, account, inventory, request, accessib
     mode: 'survival', active: true, authorized: accessible, inReach: accessible, aggregateRevision: request.expectedRevision,
     stockCapacity: terms.stockCapacity, balance: account.wallet, merchantFunds: account.funds,
     inventoryQuantity: inventory.stock[terms.itemId] ?? 0,
-    inventoryCapacity: privateCommerceInventoryCapacity(inventory, terms.itemId, Boolean(terms.originalStall)),
+    inventoryCapacity: privateCommerceInventoryCapacity(inventory, terms.itemId, allowsRegisteredMerchantWare(terms)),
     quoteInput: merchantQuoteInput(terms, account, side, quantity) };
 }
 
@@ -362,7 +362,7 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
   function applyCommerce(raw, plan) {
     const state = JSON.parse(raw);
     const slot = merchantSlot(state, terms.merchantId);
-    const inventory = applyPrivateCommerceInventory(readPrivateInventory(raw, actorId), plan, Boolean(terms.originalStall));
+    const inventory = applyPrivateCommerceInventory(readPrivateInventory(raw, actorId), plan, allowsRegisteredMerchantWare(terms));
     return inventory && slot?.account && replacePrivateInventory(
       JSON.stringify(withMerchantAccount(state, slot, applySharedMerchantEconomy(slot.account, plan))), actorId, inventory);
   }

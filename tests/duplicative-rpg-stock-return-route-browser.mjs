@@ -4,12 +4,13 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { worldSlotKey } from '../src/seeds.mjs';
 import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_RETURN_PROFILE: directory, DUPLICATIVE_RETURN_REPORT: output } = process.env;
 const files = process.argv.slice(2);
-assert.ok(directory && output && files.length === 4 && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-const [installed, hollow, upper, approach] = await Promise.all(files.map(async file => JSON.parse(await readFile(file))));
+assert.ok(directory && output && [4, 5].includes(files.length) && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+const [installed, hollow, upper, approach, resume] = await Promise.all(files.map(async file => JSON.parse(await readFile(file))));
 assert.equal(installed.stage, 'stock Under the Crown progression and offline recovery verified');
 const seed = installed.seed, generator = installed.reopened.profile.generator;
 for (const stage of [...hollow.tracks, upper, approach]) {
@@ -26,6 +27,7 @@ await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.clo
 page.setDefaultTimeout(420000);
 const report = { seed, generator, release: installed.release, stage: 'restore the completed stock Hollow quest', errors: [] };
 const questId = 'discovery:quest:frontier-survey-return-route';
+const readReceipts = lifetime => readStockFrontierReceipts(page, seed, lifetime, 'adventure:gleamstep-return-route');
 const saveReport = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 const wait = (test, arg, timeout = 420000) => page.waitForFunction(test, arg, { timeout, polling: 120 }).then(value => value.jsonValue());
 const liveQuest = (status, stage) => wait(({ questId, status, stage }) => {
@@ -38,6 +40,11 @@ const state = () => page.evaluate(() => window.__mythwroughtTest?.duplicativeSta
 const journal = page.getByRole('dialog', { name: 'Adventure Journal' });
 const openJournal = () => page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
 const closeJournal = () => journal.getByRole('button', { name: 'Close', exact: true }).tap();
+async function verifyLiveJournal() {
+  await openJournal();
+  await journal.getByText('The Return Route', { exact: true }).waitFor();
+  await closeJournal();
+}
 const openHelp = async () => {
   if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
 };
@@ -107,7 +114,7 @@ try {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile(), current = game?.duplicativeStatus();
     return profile?.seed === seed && profile.generator === generator && current?.revision === revision &&
       game.m5ObservedPose()?.onGround && current;
-  }, { seed, generator, revision: installed.reopened.temporal.revision });
+  }, { seed, generator, revision: resume?.revision ?? installed.reopened.temporal.revision });
   assert.deepEqual(original.original, installed.reopened.temporal.original);
   const oldSlot = worldSlotKey(179), historical = await page.evaluate(key => localStorage.getItem(key), oldSlot);
   assert.ok(historical);
@@ -122,32 +129,52 @@ try {
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await page.locator('#renderPreset').selectOption('battery');
   await closeHelp();
-  await openJournal();
-  await journal.getByRole('button', { name: 'Begin The Return Route', exact: true }).tap();
-  await liveQuest('active', 0);
-  await closeJournal();
   report.groundStops = [];
-  report.stage = 'return through the original Hollow passage and Windcut lift';
-  await saveReport();
-  for (const track of hollow.tracks.toReversed()) await walk(track.route.toReversed());
-  await walk(upper.route.toReversed());
-  report.stage = 'descend the original Windcut lift';
-  await saveReport();
-  report.windcutLanding = await rideToLower(upper.lift);
-  await walkStockStop(page, approach.route[0].map((value, axis) => value + (axis === 1 ? 0 : .5)), -1.15);
-  report.stage = 'walk the original surface to the north Gleamstep vent';
-  await saveReport();
-  await walk(approach.route);
-  await walkStockStop(page, [vents[0].x, vents[0].lower, vents[0].z], -.22);
+  if (resume) {
+    assert.deepEqual([resume.seed, resume.release, resume.quests[questId]], [seed, installed.release, await liveQuest('active', 1)]);
+    const south = await pose();
+    assert.ok(south.onGround && Math.abs(south.feet - vents[1].lower) < .025 &&
+      Math.hypot(south.x - vents[1].x, south.z - vents[1].z) < .32);
+    const receipts = await readReceipts(original.player.id);
+    assert.equal(receipts.length, 2);
+    assert.equal(receipts[1].claim, 'gleamstep-north-to-south');
+    report.resume = { revision: original.revision, south, receipts };
+  } else {
+    await openJournal();
+    await journal.getByRole('button', { name: 'Begin The Return Route', exact: true }).tap();
+    await liveQuest('active', 0);
+    await closeJournal();
+    report.stage = 'return through the original Hollow passage and Windcut lift';
+    await saveReport();
+    for (const track of hollow.tracks.toReversed()) await walk(track.route.toReversed());
+    await walk(upper.route.toReversed());
+    report.stage = 'descend the original Windcut lift';
+    await saveReport();
+    report.windcutLanding = await rideToLower(upper.lift);
+    await walkStockStop(page, approach.route[0].map((value, axis) => value + (axis === 1 ? 0 : .5)), -1.15);
+    report.stage = 'walk the original surface to the north Gleamstep vent';
+    await saveReport();
+    await walk(approach.route);
+    await walkStockStop(page, [vents[0].x, vents[0].lower, vents[0].z], -.22);
+  }
   report.landings = [];
   for (const [index, from] of vents.entries()) {
+    if (resume && index === 0) continue;
     report.stage = index === 0 ? 'cross from the original north vent' : 'cross from the original south vent';
+    await verifyLiveJournal();
     await saveReport();
     const to = vents[1 - index];
-    await page.evaluate(yaw => window.__mythwroughtTest.setOrientation(yaw, -.22), index === 0 ? 0 : Math.PI);
+    await page.evaluate(yaw => {
+      document.activeElement?.blur();
+      window.__mythwroughtTest.setOrientation(yaw, -.22);
+    }, index === 0 ? 0 : Math.PI);
     await page.keyboard.press('Space');
-    await wait(upper => window.__mythwroughtTest.m5ObservedPose().feet > upper - .04, from.upper);
+    await wait(upper => window.__mythwroughtTest.m5ObservedPose().feet >= upper - .002, from.upper);
+    report.stage = 'descend at the opposite original vent';
+    await saveReport();
     report.landings.push(await rideToLower(to));
+    report.stage = 'verify the original crossing receipt';
+    await saveReport();
     await liveQuest(index === 0 ? 'active' : 'ready', 1);
   }
   await openJournal();
@@ -159,13 +186,18 @@ try {
   await page.locator('#save').tap();
   await page.getByText('Lifetime and discoveries verified and saved', { exact: true }).waitFor();
   report.saved = await state();
+  report.receipts = await readReceipts(original.player.id);
+  assert.deepEqual(report.receipts.map(row => row.claim),
+    [questId, 'gleamstep-north-to-south', 'gleamstep-south-to-north', questId + ':complete']);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   assert.deepEqual(await liveQuest('completed', 1), report.completed);
   assert.equal((await state()).revision, report.saved.revision);
+  assert.deepEqual(await readReceipts(original.player.id), report.receipts);
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), oldSlot), historical);
   assert.deepEqual(report.errors, []);
-  report.stage = 'stock Return Route completed on both original crossings and recovered offline';
+  report.stage = resume ? 'stock Return Route resumed at the original south landing and recovered offline' :
+    'stock Return Route completed on both original crossings and recovered offline';
 } catch (error) {
   report.failure = error.message;
   report.pose = await pose().catch(() => null);

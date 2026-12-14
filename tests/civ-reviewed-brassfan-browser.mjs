@@ -9,6 +9,7 @@ const seed = Number(process.env.BRASSFAN_SEED);
 const output = process.env.BRASSFAN_STOCK_REPORT;
 assert.ok(Number.isSafeInteger(seed) && output, 'Set BRASSFAN_SEED and BRASSFAN_STOCK_REPORT');
 const compoundPath = process.env.BRASSFAN_COMPOUND;
+const yardWorkdayPath = process.env.BRASSFAN_YARD_WORKDAY;
 const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4331/';
 const appUrl = new URL('?alpha-preview', origin).href;
 const draftUrl = new URL('brassfan-disposable-preparation', origin).href;
@@ -29,6 +30,7 @@ const record = gunzipSync(await readFile(new URL('paving.json.gz', directory))).
 assert.equal(createHash('sha256').update(record).digest('hex'), pavedStageSha256);
 const { stage } = openVillagePlacementStage(record, scope);
 let compound = null;
+let yardWorkday = null;
 if (compoundPath) {
   assert.equal(seed, 30231);
   const bytes = await readFile(compoundPath);
@@ -46,7 +48,15 @@ if (compoundPath) {
   assert.equal(draft.originalGeometry.length, 1806);
   assert.equal(draft.cobbles.length, 28);
   compound = { ...draft, extension, reference: villagePlacementReceiptReference(scope, draft.extensionSha256, 'extension', extension.extension) };
+  if (yardWorkdayPath) {
+    yardWorkday = JSON.parse(await readFile(yardWorkdayPath, 'utf8'));
+    const plot = extension.plots.at(-1);
+    assert.deepEqual([yardWorkday.scope, yardWorkday.stage, yardWorkday.canonicalId, yardWorkday.sourceVersion, yardWorkday.origin],
+      [scope, draft.extensionSha256, plot.canonicalId, plot.sourceVersion, plot.origin]);
+    assert.ok(yardWorkday.traversal.every(run => run.ok));
+  }
 }
+assert.ok(!yardWorkdayPath || yardWorkday, 'The original workday requires the authenticated compound placement');
 let snow = null;
 if (seed === 30231 && !compound) {
   const [{ review: snowReview }, witness, views] = await Promise.all([
@@ -237,6 +247,60 @@ async function walkCompoundPoint(point) {
   } finally { await page.keyboard.up('w'); }
 }
 
+async function readYardLedger() {
+  return page.evaluate(async scope => {
+    const [{ openGameplayTransactions }, { mountainV8DatabaseFactory }, { combinedVillagePlacementScope }] = await Promise.all([
+      import('/src/age-of-integration/gameplay-transactions.mjs'), import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+      import('/src/civilization/service-placement.mjs'),
+    ]);
+    const ownerScope = combinedVillagePlacementScope(scope);
+    const owner = await openGameplayTransactions({ indexedDB: mountainV8DatabaseFactory(indexedDB), scope: ownerScope,
+      readContext: () => ({ ...ownerScope, actorId: 'civ-builder', mode: 'survival', active: true, writable: true }),
+      existingOnly: true, canInitialize: () => false, initialState: '{}', validateState: () => true, plan: () => null });
+    if (!owner) throw Error('Missing original lumberyard ledger');
+    try {
+      const state = await owner.snapshot();
+      if (!state.ok) throw Error('Original lumberyard ledger could not be reopened');
+      return state.raw;
+    } finally { owner.close(); }
+  }, scope);
+}
+
+async function qualifyYardWorkday() {
+  report.stage = 'verify stocked lumber from the original shaded workday';
+  const { origin, route, observer, canonicalId, sourceVersion } = yardWorkday;
+  const center = at => at.map((value, axis) => origin[axis] + value + (axis === 1 ? 0 : .5));
+  for (const stop of route.slice(1, -2)) await walkCompoundPoint(center(stop));
+  const trade = page.getByRole('button', { name: 'Trade', exact: true });
+  await trade.waitFor({ state: 'hidden' });
+  const reached = await walkCompoundPoint(center(observer));
+  const worker = await (await wait(() => {
+    const row = window.__mythwroughtTest.stockDesertLumberyardWorker();
+    return row?.actor?.grounded && row.intent === 'sort-sawn-stock' && row.completedCycles > 0 && row;
+  }, null, 150000)).jsonValue();
+  assert.deepEqual([worker.registrationRevision, worker.placementRevision], [1, 3]);
+  await trade.tap();
+  const dialog = page.getByRole('dialog', { name: 'Trade at Desert Lumberyard' });
+  const offer = dialog.getByRole('article').filter({ hasText: 'Buy Splitwood Slat' });
+  await offer.getByRole('button', { name: 'Review offer' }).tap();
+  await dialog.getByText('120 coins — confirm to trade.', { exact: true }).waitFor();
+  await dialog.getByRole('button', { name: 'Confirm trade' }).tap();
+  await dialog.getByText('Trade confirmed.', { exact: true }).waitFor();
+  await dialog.getByRole('button', { name: 'Close', exact: true }).tap();
+  const raw = await readYardLedger();
+  const ledger = JSON.parse(raw), { merchantOffer, merchantAccount, inventory } = JSON.parse(ledger.state);
+  const itemId = 'artifice:material:splitwood-slat';
+  const delivery = ledger.receipts.find(row => row.request.source === 'civ:commerce:restock');
+  const supply = JSON.parse(delivery.outcome);
+  assert.deepEqual([merchantOffer.placementReference, merchantOffer.terms.merchantId, merchantOffer.terms.placementVersion,
+    inventory.stock[itemId], merchantAccount.wallet, merchantAccount.funds],
+    [compound.reference, canonicalId, sourceVersion, 1, 880, 1120]);
+  assert.deepEqual([supply.itemId, supply.merchantId, supply.quantity, merchantAccount.stock],
+    [itemId, canonicalId, supply.cycle, supply.cycle - 1]);
+  assert.ok(supply.cycle > 0 && supply.cycle <= worker.completedCycles);
+  return { reached, neighborRefused: true, worker, delivery, merchantAccount, inventory, exactLedger: raw };
+}
+
 async function qualifyCompound(setup, receipts) {
   report.stage = 'apply the verified extension to the isolated Brassfan-only predecessor';
   await page.close();
@@ -306,11 +370,17 @@ async function qualifyCompound(setup, receipts) {
   }, { originalGeometry: compound.originalGeometry, priorRoad: stage.road, newRoad: compound.cobbles });
   const expected = { originalCells: 1806, priorCobbles: 44, newCobbles: 28, glError: 0, contextLost: false };
   assert.deepEqual(await verifyBuilt(), expected);
+  const yard = yardWorkday && await qualifyYardWorkday();
   report.stage = 'cold reopen the extension and historical rooms with the origin disconnected';
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await active();
   await verifySave();
   assert.deepEqual(await verifyBuilt(), expected);
+  if (yard) {
+    assert.equal(await readYardLedger(), yard.exactLedger);
+    const { exactLedger, ...service } = yard;
+    report.yard = { ...service, ledgerSha256: createHash('sha256').update(exactLedger).digest('hex'), exactColdCommerce: true };
+  }
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   return { ...expected, walkedNativePositions: route.length, visited, captures: [approach, courtyard],
     placementAndPavingExact: true, extensionReceipt: result.receipt, coldSaveExact: true, productionAdmitted: false };

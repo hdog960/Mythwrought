@@ -30,7 +30,10 @@ export function routeStockSettlementVenues(venues) {
   let lastVenue;
   return {
     get commerce() { return (available() ?? lastVenue ?? venues.find(venue => venue.commerce))?.commerce; },
-    get commerceLabel() { return (lastVenue ?? available())?.label; },
+    get commerceLabel() {
+      const venue = lastVenue ?? available();
+      return venue?.label ?? venue?.commerceLabel;
+    },
     isTradeAvailable: () => Boolean(available()),
     openCommerce: venues.length ? () => {
       const venue = available();

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-original-cinnabar-forest-clearing-rc1';
-const ASSET_RELEASE='20261214-original-cinnabar-forest-clearing-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-original-desert-yard-rc1';
+const ASSET_RELEASE='20261214-original-desert-yard-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -890,6 +890,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/barn-stock-commerce.mjs",
   "./src/civilization/market-stall-identity.mjs",
   "./src/civilization/original-cinnabar-produce.mjs",
+  "./src/civilization/original-desert-lumberyard.mjs",
   "./src/civilization/original-mountain-market.mjs",
   "./src/civilization/original-trade-shop-fixtures.mjs",
   "./src/civilization/original-wall-gate-assemblies.mjs",

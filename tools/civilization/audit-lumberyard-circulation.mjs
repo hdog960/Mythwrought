@@ -12,9 +12,13 @@ import {ELDERWOOD_WORKERS} from '../../src/world-ascension/aetherwilds-workplace
 import {walkResidentRoute} from './resident-route-traversal.mjs';
 import {createM7MobCollisionReader} from '../../src/mobs/ecosystem-world-geometry.mjs';
 import {createWorldQuery} from '../../src/mobs/world-query.mjs';
+import {inspectVillageWorkplaces} from '../../src/civilization/desert-village-workplaces.mjs';
+import {desertLumberyardWorkday} from '../../src/civilization/original-desert-lumberyard.mjs';
+import {observeGroundedService} from '../../src/civilization/grounded-service-visit.mjs';
 const tick=performance.now();
-const [fixture,output]=process.argv.slice(2);
-assert.ok(fixture&&output,'Pass the original lumberyard draft and a fresh circulation report path');
+const [fixture,output,...flags]=process.argv.slice(2);
+const workday = flags[0] === '--workday';
+assert.ok(fixture && output && flags.length === Number(workday), 'Pass the original lumberyard draft and a fresh circulation report path');
 const bytes=readFileSync(fixture);
 const report=JSON.parse(fixture.endsWith('.gz')?gunzipSync(bytes):bytes);
 const {scope,origin}=report.found;
@@ -68,8 +72,28 @@ for(const job of runs){
   assert.ok(job.fullPlayer?.every(result=>result.ok)&&job.segmentCitizen?.every(result=>result.ok));
   assert.ok(job.fullCitizen.every(result=>!result.ok)&&job.fullRoadCitizen.every(result=>result.ok));
 }
-const evidence={source,scope,origin,extensionSha256:actualSha,
+const circulation = { source, scope, origin, extensionSha256: actualSha,
   actorProfile:{id:species.id,body:species.body,stepHeight:species.movement.stepHeight,streetCheckStepHeight:roadWalker.movement.stepHeight},
   runs,elapsedMs:Math.round(performance.now()-tick)};
+let evidence = circulation;
+if (workday) {
+  const contract = desertLumberyardWorkday;
+  const [validated] = inspectVillageWorkplaces(world, stage.plots, [contract]);
+  const shade = runs.find(run => run.name === 'shade');
+  assert.deepEqual(validated?.route, shade.segment);
+  const { publicCell, route } = validated;
+  const [x, feet, z] = publicCell;
+  let pose = { x: x + .5, feet, z: z + .5, onGround: true };
+  const visit = observeGroundedService({ getWorld: () => world, readPlayer: () => pose, isCurrent: () => true,
+    point: publicCell, floor: contract.floor, source: { canonicalId: contract.canonicalId } });
+  assert.equal(visit.read().canonicalId, contract.canonicalId);
+  pose = { ...pose, z: pose.z - 1 };
+  assert.equal(visit.read(), null);
+  evidence = { canonicalId: contract.canonicalId, sourceVersion: contract.sourceVersion, scope, origin,
+    stage: actualSha, route: contract.route, observer: contract.publicCell, floor: contract.floor, fixtures: contract.fixtures,
+    verifiedLegs: (route.length - 1) * 2, traversal: shade.segmentCitizen, neighborRefused: true,
+    elapsedMs: Math.round(performance.now() - tick) };
+}
 writeFileSync(output,JSON.stringify(evidence,null,2)+'\n',{flag:'wx'});
-console.log(JSON.stringify({source,scope,runs:runs.map(({name,waypoints})=>({name,waypoints})),elapsedMs:evidence.elapsedMs}));
+console.log(JSON.stringify({ source, scope, runs: runs.map(({ name, waypoints }) => ({ name, waypoints })),
+  ...(workday && { verifiedLegs: evidence.verifiedLegs }), elapsedMs: evidence.elapsedMs }));

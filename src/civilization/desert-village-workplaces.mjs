@@ -7,8 +7,8 @@ import { waterImmersion } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { runtimeSectionForY } from '../world-height.mjs';
-import { observeGroundedService } from './grounded-service-visit.mjs';
-import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
+import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
+import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { settlementLandmarkId } from './settlement-identity.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -51,8 +51,9 @@ const workplaces = [
   },
 ];
 
-function supportedFloor(world, [x, feet, z], floor) {
-  return world.get(Math.floor(x), Math.floor(feet) - 1, Math.floor(z)) === floor && !collides(world, x, feet, z) &&
+function supportedFloor(world, point, floor) {
+  const [x, feet, z] = point;
+  return matchesServiceFloor(world, point, floor) && !collides(world, x, feet, z) &&
     collides(world, x, feet - .002, z) && waterImmersion(world, { x, feet, z }) === 0;
 }
 
@@ -68,15 +69,21 @@ export function inspectVillageWorkplaces(world, plots, contracts) {
     if (plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
     for (const fixture of contract.fixtures ?? (contract.fixture ? [contract.fixture] : [])) {
-      const { asset, variant, numericId, orientation } = fixture;
+      const { asset, block, pack2, variant, numericId, orientation } = fixture;
       const point = at(fixture.at), facing = (orientation + plot.turns) % 4;
-      if (asset?.startsWith('pack5:')) {
+      if (Number.isInteger(block)) {
+        if (world.get(...point) !== block) return [];
+      } else if (pack2) {
+        const state = world.getPack2State(...point);
+        if (state?.id !== numericId || state.rotation !== facing) return [];
+      } else if (asset?.startsWith('pack5:')) {
         const original = world.pack5Layer?.cell(point);
         if (original?.symbolicId !== asset || original.variant !== variant || original.rotation !== facing ||
           !original.anchor?.every((coordinate, axis) => coordinate === point[axis])) return [];
       } else {
         const original = world.manual14Layer?.get(point);
-        if (original?.numericId !== numericId || original.orientation !== facing) return [];
+        if (original?.numericId !== numericId || original.orientation !== facing ||
+            variant !== undefined && original.variant !== variant) return [];
       }
     }
     const center = ([x, feet, z]) => [x + .5, feet, z + .5];
@@ -96,19 +103,21 @@ export function inspectVillageWorkplaces(world, plots, contracts) {
 
 export const openDesertVillageWorkplaces = (ports, receipts) => openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: workplaces });
 
-export async function openVillageWorkplaces(ports, { scope, placement, placementSha256 }, { biome, contracts }) {
+export async function openVillageWorkplaces(ports, { scope, placement, placementSha256, extension }, { biome, contracts }) {
   const { getWorld, isCurrent, readPlayer, readCitizen } = ports;
   const world = getWorld();
   const reference = placement.request.evidence;
-  if (!/^[a-f0-9]{64}$/.test(placementSha256 ?? '') || reference !== villagePlacementReceiptReference(scope, placementSha256)) return [];
-  const plots = readVillageCohortPlacements(reference, placement.outcome);
+  if (!/^[a-f0-9]{64}$/.test(placementSha256 ?? '') || reference !== villagePlacementReceiptReference(scope, placementSha256,
+    extension ? 'extension' : 'placement', extension)) return [];
+  const readPlots = extension ? readVillageExtensionPlacements : readVillageCohortPlacements;
+  const plots = readPlots(reference, placement.outcome);
   if (!plots || !isCurrent()) return [];
   const ownerScope = { worldId: 'world:' + scope.seed, profileId: scope.generator };
   const revision = createMobSourceRevision(world);
   const active = await Promise.all(inspectVillageWorkplaces(world, plots, contracts).map(async ({ contract, route, publicCell }) => {
     const { key, displayName, occupation, intents, building, publicShift, canonicalId, sourceVersion } = contract;
     const id = scope.site + ':' + key + ':' + occupation;
-    const tracksDelivery = occupation === 'barn-worker' || contract.stall !== undefined;
+    const tracksDelivery = occupation === 'barn-worker' || contract.stall !== undefined || contract.stockPolicyRevision !== undefined;
     const station = route.at(-1);
     const publicStation = publicShift === 0 ? station : route[0];
     let checkedRevision = revision(), clear = true;

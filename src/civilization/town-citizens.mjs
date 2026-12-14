@@ -43,9 +43,12 @@ export async function openCombinedGeneratedVillageCitizens(ports) {
     existingServices, openReviewedBrassfanReception(ports, brassfan).catch(() => null),
   ]);
   if (!existing || !reception) return existing ?? reception;
+  const venues = [existing, reception].filter(venue => typeof venue.isTradeAvailable === 'function');
+  const trade = routeStockSettlementVenues(venues);
   return { ...existing, citizens: [...existing.citizens, ...reception.citizens],
     observe: () => existing.observe?.() ?? reception.observe(),
-    get commerce() { return existing.commerce; },
+    get commerce() { return trade.commerce ?? existing.commerce; }, get commerceLabel() { return trade.commerceLabel; },
+    isTradeAvailable: trade.isTradeAvailable, openCommerce: trade.openCommerce,
   };
 }
 
@@ -54,7 +57,24 @@ async function openReviewedBrassfanReception(ports, catalog) {
     catalog.read(), import('./brassfan-reception.mjs'),
   ]);
   const authority = await readReviewedServiceAuthority(ports, review.scope);
-  return authority ? openBrassfanReception({ ...ports, isCurrent: authority.current }, review, authority.receipts) : null;
+  if (!authority) return null;
+  const currentPorts = { ...ports, isCurrent: authority.current };
+  const reception = await openBrassfanReception(currentPorts, review, authority.receipts);
+  if (!reception || review.scope.seed !== 30231) return reception;
+  // The original installed compound extends the verified Brassfan placement and paving.
+  const extension = 'lumberyard-01';
+  const placementSha256 = '748bc8f8b7ba6e1be5ca3e5a9f4a2bdda88d0c59959b7245b8dc54499b00e441';
+  const scope = review.scope;
+  const result = await readCombinedVillagePlacementReceipt({ indexedDB: ports.indexedDB,
+    reference: villagePlacementReceiptReference(scope, placementSha256, 'extension', extension), isCurrent: authority.current });
+  if (!result?.ok || !result.replayed || !authority.current()) return reception;
+  const { openDesertLumberyard } = await import('./original-desert-lumberyard.mjs');
+  const yard = await openDesertLumberyard(currentPorts, { scope, placement: result.receipt, placementSha256, extension });
+  if (!yard) return reception;
+  const trade = routeStockSettlementVenues([yard.commerce]);
+  return { citizens: [...reception.citizens, yard.citizen], observe: () => reception.observe() ?? yard.observe(),
+    get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
+    isTradeAvailable: trade.isTradeAvailable, openCommerce: trade.openCommerce };
 }
 
 async function openGeneratedTownServices(ports, world, generator) {

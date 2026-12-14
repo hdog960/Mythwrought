@@ -9,6 +9,7 @@ export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
 export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
 export const snowrootGrainStockPolicy = 'adventure:ad6:snowroot-grain-v1';
 export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workday-v1';
+export const desertLumberyardStockPolicy = 'adventure:ad6:desert-lumberyard-workday-v1';
 export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
@@ -26,12 +27,19 @@ const cinnabarDelivery = Object.freeze({
   merchantId: originalStallMerchantId(cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, cinnabarProduceStall.name),
   itemId: 'artifice:material:threshed-grain', capacity: saltwindDeliveryLots,
 });
-export const deliveryStockForPolicy = policy => policy === cinnabarProduceStockPolicy ? cinnabarDelivery : barnProduction.get(policy);
+const staffedDeliveries = new Map([
+  [cinnabarProduceStockPolicy, cinnabarDelivery],
+  [desertLumberyardStockPolicy, Object.freeze({ canonicalId: 'r3:lumberyard:desert:small:1',
+    itemId: 'artifice:material:splitwood-slat', capacity: 8 })],
+]);
+export const deliveryStockForPolicy = policy => staffedDeliveries.get(policy) ?? barnProduction.get(policy);
+export const allowsRegisteredMerchantWare = terms => Boolean(terms.originalStall) ||
+  deliveryStockForPolicy(terms.stockPolicyRevision)?.itemId === terms.itemId;
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
   Boolean(deliveryStockForPolicy(policy));
 
 export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
-  // A founding cart supplies finite inputs, and each complete barn workday processes one lot.
+  // Each completed workday delivers one lot from a finite founding delivery.
   const production = deliveryStockForPolicy(offer.stockPolicyRevision);
   if (production) {
     const quantity = Math.min(completedCycle, production.capacity) - priorCycle;

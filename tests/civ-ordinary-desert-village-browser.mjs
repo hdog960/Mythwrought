@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
 
@@ -36,6 +36,7 @@ if (barn) assert.ok(street);
 const { seed, generator } = route;
 const resumePath = process.env.CIV_ORDINARY_RESUME_EXPLORATION;
 const exploration = resumePath ? JSON.parse(await readFile(resumePath, 'utf8')) : null;
+const batchWalk = process.env.CIV_ORDINARY_BATCH_WALK === '1';
 const walkPitch = Number(process.env.CIV_ORDINARY_WALK_PITCH ?? '0');
 assert.ok(Number.isFinite(walkPitch) && walkPitch >= -1.25 && walkPitch <= 0);
 assert.equal(createHash('sha256').update(JSON.stringify(route.route)).digest('hex'), route.routeSha256);
@@ -102,6 +103,36 @@ async function followGroundPoint(point) {
     await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
     report.placementMovementPauses = (report.placementMovementPauses ?? 0) + 1;
     return walkStockStop(page, point, walkPitch);
+  }
+}
+async function followGroundRoute(points) {
+  if (!batchWalk) {
+    for (const point of points) {
+      report.groundStops.push({ point, reached: await followGroundPoint(point) });
+      if (report.groundStops.length % 20 === 0) await save();
+    }
+    return;
+  }
+  const start = performance.now();
+  report.groundWalkBatches = 0;
+  for (let offset = 0; offset < points.length;) {
+    const initial = await phase();
+    const result = await walkStockStopBatch(page, points.slice(offset, offset + 32), walkPitch);
+    report.groundWalkBatches++;
+    report.groundStops.push(...result.completed);
+    offset += result.completed.length;
+    if (result.blocked) {
+      const interrupted = await phase();
+      if (initial !== 'placed' && ['building', 'placed'].includes(interrupted)) {
+        await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
+        report.placementMovementPauses = (report.placementMovementPauses ?? 0) + 1;
+      }
+      report.groundWalkBatchRetries = (report.groundWalkBatchRetries ?? 0) + 1;
+      report.groundStops.push({ point: result.blocked.point, reached: await walkStockStop(page, result.blocked.point, walkPitch) });
+      offset++;
+    }
+    report.groundWalkMilliseconds = Math.round(performance.now() - start);
+    await save();
   }
 }
 async function verifyMap(site, label) {
@@ -203,11 +234,7 @@ async function installReplayWorld() {
   await save();
   await selectRenderingPreset();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  for (const point of overlandStops(route.route, [])) {
-    const reached = await followGroundPoint(point);
-    report.groundStops.push({ point, reached });
-    if (report.groundStops.length % 20 === 0) await save();
-  }
+  await followGroundRoute(overlandStops(route.route, []));
 }
 
 async function reopenStockExploration() {
@@ -236,10 +263,7 @@ async function reopenStockExploration() {
     assert.ok(distance(exploration.spawn) < .15, JSON.stringify({ resumed, previous, spawn: exploration.spawn }));
     report.stage = 'stock return walk after offline reopen';
     await save();
-    for (const { point } of exploration.groundStops) {
-      report.groundStops.push({ point, reached: await followGroundPoint(point) });
-      if (report.groundStops.length % 20 === 0) await save();
-    }
+    await followGroundRoute(exploration.groundStops.map(({ point }) => point));
   }
 }
 

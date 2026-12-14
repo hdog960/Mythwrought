@@ -1,4 +1,5 @@
 import { tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
+import { allowsRegisteredMerchantWare } from '../age-of-discovery/commerce-settlement.mjs';
 import { craftPreview, known as craftItems, recipes } from '../age-of-artifice/cp/craft.mjs';
 import { known, lootTables, mobIds, resolvePreview } from '../age-of-artifice/lr/loot.mjs';
 import { forgottenDepthsRelics } from '../age-of-artifice/lr/forgotten-depths-relics.mjs';
@@ -254,7 +255,7 @@ export function replayPrivateCommerceInventory(inventory, receipt, offer, scope,
         !['itemId', 'merchantId', 'quantity', 'side'].every(field => quote[field] === outcome[field])) return null;
     const { itemId, quantity, side } = outcome;
     return applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta: side === 'buy' ? quantity : -quantity },
-      Boolean(offer.originalStall));
+      allowsRegisteredMerchantWare(offer));
   } catch {
     return null;
   }

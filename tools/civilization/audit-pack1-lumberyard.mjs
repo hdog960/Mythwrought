@@ -3,6 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
 import {gunzipSync} from 'node:zlib';
+import {originalModulePlacement} from './original-module-placement.mjs';
 const [repo,builder,output]=process.argv.slice(2);
 const load=path=>import(new URL(path,pathToFileURL(repo+'/')));
 const source=path=>import(new URL(path,pathToFileURL(builder+'/')));
@@ -34,12 +35,8 @@ const newWorld=()=>new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile
 const original=newWorld(),site=discoverProceduralSettlementSite(original,-4,1);
 assert.equal(site.biome,'desert');
 assert.equal(site.classification,'town');
-const {width,height,depth}=bp.envelope;
-const foundations=bp.modules.find(m=>m.role==='foundation').cells.map(([x,y,z])=>[x,z]);
-const portals=bp.openings.map(({x,y,z,facing})=>({at:[x,y,z],facing,road:true}));
-const contract=createPlacementContract({canonicalId:id,sourceVersion:version,dimensions:[width,height,depth],
-  foundations,entrances:portals,orientations:[0],surfaceKinds:['desert'],setbacks:1,maxFoundationDepth:4,
-  maxSurfaceRise:4,maxFoundationCells:foundations.length*4});
+const {width,depth}=bp.envelope;
+const contract=createPlacementContract(originalModulePlacement(bp,version,site.biome));
 const symbols=Object.fromEntries([...new Set(cells.map(c=>c[3]))].map(asset=>[asset,cells.filter(c=>c[3]===asset).length]));
 assert.equal(symbols['pack1:002']+symbols['pack1:007']+symbols['pack1:010'],760);
 const reference = JSON.parse(gunzipSync(await readFile(new URL(
