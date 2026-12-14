@@ -26,6 +26,15 @@ const cases = [
   { owner: [2, 1, 6], top: 115, fixture: 'snow-large-literal', opaqueBytes: 368280, uploadBytes: 583068, backingPeak: 1657176,
     roof: [72, 7704, 19872, 317088], output: ['307f229c70206b2640b552ab980d3ba8e91b80b24d952cbea29e1a5c46fd4250',
       'a59c5cae6f4a47326e5575d431df1f3f5d33cc1fbdf7298c22d8f228f7d9c112'] },
+  { owner: [5, 4, 8], top: 147, opaqueBytes: 549720, uploadBytes: 769068, backingPeak: 2271096, directPeak: 1690836,
+    output: ['40162da83b1ddcad559d54f7946aece9d9cdf69449c5f8a7ebf66bfc33e1281c',
+      'aac403612c20707e692034a81e2a9d8c622a6c1066126665d84660f882efb076'] },
+  { owner: [5, 4, 8], top: 147, fixture: 'forest-compact-cottage', opaqueBytes: 549720, uploadBytes: 769260, backingPeak: 2271480,
+    directPeak: 1691220, roof: [66, 9042, 23364, 372240], output: ['afe0f7b60986e103c291674658b062a20d82fc4e76347bf7cae3c934d2915264',
+      'bcddcdbca01b35a41eb7aab3214e32709ab45682f6a7213e2ca0da6073804e6c'] },
+  { owner: [5, 4, 8], top: 147, fixture: 'snow-large-literal', opaqueBytes: 549720, uploadBytes: 714108, backingPeak: 2161176,
+    directPeak: 1580916, roof: [72, 7704, 19872, 317088], output: ['df48074fa88ce40606d1cc50db3eb3e8a2db9fe7f052e5d8bfcaeb2b12bec448',
+      'ecee9a650e0491e8df2de9c02028ba53299a15846437e1ecc73fbe638c0e6759'] },
 ];
 const empty = new Float32Array();
 const hash = values => createHash('sha256').update(Buffer.from(values.buffer, values.byteOffset, values.byteLength)).digest('hex');
@@ -43,7 +52,7 @@ test('natural upper owners compose three authenticated compact roof materials wi
     [name, await readOriginalRoof(indexedRoofFixtures[name] ?? literalRoofMaterialFixtures[name])])));
   let tightCase;
   for (const detail of cases) {
-    const { owner: [cx, cz, section], top, fixture = 'desert-contact-upper', opaqueBytes, uploadBytes, backingPeak,
+    const { owner: [cx, cz, section], top, fixture = 'desert-contact-upper', opaqueBytes, uploadBytes, backingPeak, directPeak,
       roof: [cellCount, roofVertices, roofInputs, roofUploadBytes] = [84, 9054, 23052, 372048], output } = detail;
     await t.test(`${fixture} at natural physical owner ${cx},${cz},${section}`, () => {
       const terrain = meshChunk(world, cx, cz, section), water = pack2WaterSectionVertices(world, cx, cz, section);
@@ -76,9 +85,16 @@ test('natural upper owners compose three authenticated compact roof materials wi
       const indexing = plain.vertices.buffer.byteLength + plain.indices.buffer.byteLength;
       assert.equal(outputBytes, uploadBytes);
       assert.equal(retained + indexing + outputBytes, backingPeak);
-      assert.ok(backingPeak <= UPPER_STAGE_BYTES && uploadBytes <= UPPER_SECTION_BYTES);
+      if (directPeak) {
+        assert.ok(backingPeak > UPPER_STAGE_BYTES);
+        assert.equal(retained + mesh.vertices.buffer.byteLength + mesh.indices.buffer.byteLength, directPeak);
+        assert.ok(directPeak <= UPPER_STAGE_BYTES);
+      } else {
+        assert.ok(backingPeak <= UPPER_STAGE_BYTES);
+      }
+      assert.ok(uploadBytes <= UPPER_SECTION_BYTES);
       assert.equal(admitUpperGpuBatch(new Map(), [{ key: runtimeMeshKey(cx, cz, section), section, ...mesh, water }]).staged, uploadBytes);
-      if (!tightCase) tightCase = { detail, terrain, runtime, beforeCopy: retained + indexing };
+      if (directPeak && !tightCase) tightCase = { detail, terrain, runtime, beforeVertices: retained + roof.vertices.byteLength + mesh.indices.byteLength };
     });
   }
   await t.test('exact Wood and Slate sources still overlap the separate natural owner at every checked lift', () => {
@@ -91,19 +107,30 @@ test('natural upper owners compose three authenticated compact roof materials wi
   });
   assert.deepEqual(world.save(), previous);
 
-  await t.test('retained backing bytes count before indexing and before the final copy', () => {
-    const { detail, terrain, runtime, beforeCopy } = tightCase;
+  await t.test('direct composition bounds the exact final backing bytes before both allocations', () => {
+    const { detail, terrain, runtime, beforeVertices } = tightCase;
     const padded = extra => {
       const backing = new Float32Array(terrain.length + extra / Float32Array.BYTES_PER_ELEMENT);
       backing.set(terrain);
       return backing.subarray(0, terrain.length);
     };
-    const { backingPeak } = detail, [cx, cz, section] = detail.owner;
-    const padding = UPPER_STAGE_BYTES - backingPeak;
+    const { directPeak } = detail, [cx, cz, section] = detail.owner;
+    const padding = UPPER_STAGE_BYTES - directPeak;
     const compose = input => composeTerrainMesh(input, runtime, empty, null, cx, cz, section);
     const atLimit = compose(padded(padding));
     assert.equal(atLimit.vertices.byteLength + atLimit.indices.byteLength, detail.uploadBytes);
     assert.throws(() => compose(padded(padding + 4)), UpperTerrainBudgetExceeded);
-    assert.throws(() => compose(padded(UPPER_STAGE_BYTES - beforeCopy + 4)), UpperTerrainBudgetExceeded);
+    assert.throws(() => compose(padded(UPPER_STAGE_BYTES - beforeVertices + 4)), UpperTerrainBudgetExceeded);
+  });
+  await t.test('direct composition preserves the separate opaque fitting and furniture triangle streams', () => {
+    const { detail, terrain, runtime } = tightCase;
+    const fittings = terrain.subarray(0, 6 * 9), furniture = terrain.subarray(6 * 9, 9 * 9);
+    const prefix = indexTerrainTriangles([terrain, fittings, furniture]);
+    const suffix = runtime.compactChunkMesh(...detail.owner);
+    const joined = composeTerrainMesh(terrain, runtime, fittings, furniture, ...detail.owner);
+    assert.deepEqual(joined.vertices.subarray(0, prefix.vertices.length), prefix.vertices);
+    assert.deepEqual(joined.vertices.subarray(prefix.vertices.length), suffix.vertices);
+    assert.deepEqual(joined.indices.subarray(0, prefix.indices.length), prefix.indices);
+    assert.deepEqual(joined.indices.subarray(prefix.indices.length), suffix.indices.map(index => prefix.vertices.length / 9 + index));
   });
 });

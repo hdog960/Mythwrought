@@ -1,6 +1,6 @@
 import { combinePack3ChunkMesh } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
-import { indexTerrainTriangles } from './indexed-terrain-geometry.mjs';
+import { indexTerrainTriangles, indexTerrainTrianglesWithSuffix } from './indexed-terrain-geometry.mjs';
 import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from './world-height-budget.mjs';
 
 const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
@@ -34,6 +34,10 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
         // indices never expand into a second source vertex stream.
         const sources = new Set([...parts, compact.vertices, compact.indices].map(part => part.buffer));
         for (const source of sources) retainedBytes += source.byteLength;
+        const indexerBytes = inputBytes + inputBytes / vertexBytes * indexBytes;
+        const suffixBytes = compact.vertices.byteLength + compact.indices.byteLength;
+        if (retainedBytes + 2 * indexerBytes + suffixBytes > UPPER_STAGE_BYTES)
+          return indexTerrainTrianglesWithSuffix(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
       } else {
         retainedBytes = inputBytes;
       }
