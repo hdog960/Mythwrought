@@ -67,7 +67,7 @@ test('signed dungeon traps accept one native health effect per original cycle', 
   }
 });
 
-test('the reviewed Temperate Town trap settles once through the attached canonical health owner', async () => {
+async function verifyCanonicalTrapHealth({loseInitializationReply = false, loseRecoveryReply = false} = {}) {
   const { seed, generator } = temperateTown.scope;
   const base = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
   const world = mountClosedV41Entrance(base, { getItem: () => null });
@@ -97,9 +97,28 @@ test('the reviewed Temperate Town trap settles once through the attached canonic
     if (Object.hasOwn(transition, 'next')) raw = transition.next;
     return transition.result;
   };
+  const initializationRequests = [], recoveryRequests = [];
+  const initializationSource = 'clinic-trap-test:initialize-health';
   const transactions = {
     read: async () => run('read'), snapshot: async () => run('snapshot'),
-    commit: async request => run('commit', request), recover: async request => run('recover', request),
+    async commit(request) {
+      const result = run('commit', request);
+      if (request.source === initializationSource) {
+        initializationRequests.push(request);
+        if (loseInitializationReply && initializationRequests.length === 1) {
+          assert.ok(result.ok);
+          throw Error('Lost initialization reply after commit');
+        }
+      }
+      return result;
+    },
+    async recover(request) {
+      if (request.source === initializationSource) {
+        recoveryRequests.push(request);
+        if (loseRecoveryReply && recoveryRequests.length === 1) throw Error('Recovery temporarily unavailable');
+      }
+      return run('recover', request);
+    },
   };
   assert.ok(run('initialize').ok);
   const authority = await bind(transactions);
@@ -110,9 +129,17 @@ test('the reviewed Temperate Town trap settles once through the attached canonic
   const copiedHit = { type: 'damage', target: 'player', source: 'dungeon-trap:trap:r2.11:1', amount: 6 };
   assert.equal(await session.settleDamage(copiedHit), null);
   assert.equal(run('read').revision, 0);
+  if (loseRecoveryReply) {
+    assert.equal(await traps.settleDamage(session.settleDamage), false);
+    assert.equal(run('read').revision, 1);
+    assert.equal(session.status().health, 100);
+    assert.deepEqual(effects, []);
+  }
   const first = traps.settleDamage(session.settleDamage);
   assert.equal(await traps.settleDamage(session.settleDamage), false);
   assert.equal(await first, true);
+  assert.equal(initializationRequests.length, 1);
+  assert.deepEqual(recoveryRequests, loseInitializationReply ? initializationRequests : []);
   assert.equal(await traps.settleDamage(session.settleDamage), false);
   assert.deepEqual(effects, [{ health: 94, amount: 6, down: false }]);
   assert.equal(session.status().health, 94);
@@ -133,4 +160,13 @@ test('the reviewed Temperate Town trap settles once through the attached canonic
   assert.equal(await session.settleDamage(copiedHit), null);
   reopened.retire();
   session.dispose();
-});
+}
+
+test('the reviewed Temperate Town trap settles once through the attached canonical health owner',
+  () => verifyCanonicalTrapHealth());
+
+test('the same canonical trap hit survives a lost health initialization reply',
+  () => verifyCanonicalTrapHealth({loseInitializationReply: true}));
+
+test('the next eligible trap hit binds durable health after initialization and recovery replies are lost',
+  () => verifyCanonicalTrapHealth({loseInitializationReply: true, loseRecoveryReply: true}));

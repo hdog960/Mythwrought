@@ -89,13 +89,20 @@ export function createWorldHealthHost(base, { namespace, actorId, legacyHealth, 
         if (!controller) {
           const state = await transactions.read();
           if (!state.ok || !isCurrent()) return null;
-          const request = { actorId, source: initializeSource, sourceRevision: 'legacy-player-health',
-            attemptId: initializeSource, expectedRevision: state.revision, evidence: JSON.stringify(baseline) };
-          initialization = { request, health: baseline };
-          try {
-            const committed = await transactions.commit(request);
-            if (!committed.ok && !(await transactions.recover(request)).ok) return null;
-          } finally { initialization = null; }
+          // A prior call may have initialized this exact owner even if both
+          // replies were unavailable. Bind the verified aggregate when it exists.
+          if (!Object.hasOwn(JSON.parse(state.state), 'health')) {
+            const request = { actorId, source: initializeSource, sourceRevision: 'legacy-player-health',
+              attemptId: initializeSource, expectedRevision: state.revision, evidence: JSON.stringify(baseline) };
+            initialization = { request, health: baseline };
+            try {
+              let committed;
+              try { committed = await transactions.commit(request); }
+              catch { /* The original attempt may already be durable. */ }
+              if (!committed?.ok && !(await transactions.recover(request))?.ok) return null;
+            } catch { return null; }
+            finally { initialization = null; }
+          }
           await open();
         }
         action = kind === 'damage' ? { kind, amount: event.amount, source: event.source } : { kind, respawnApproved: true };
