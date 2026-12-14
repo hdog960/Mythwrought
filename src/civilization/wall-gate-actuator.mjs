@@ -1,5 +1,5 @@
 import { pack2BodyIntersects, pack2NormalizeState } from '../pack2-integration.mjs';
-import { loadPack2LiveWorld, savePack2LiveWorld } from '../pack2-world.mjs';
+import { loadPack2LiveWorld, readPack2SaveGeneration, savePack2LiveWorldWithRebuild } from '../pack2-world.mjs';
 import { originalPlacedWallGateGroups } from './original-wall-gate-assemblies.mjs';
 
 export const NATIVE_WALL_GATE_PANEL = 67;
@@ -45,43 +45,28 @@ export function openWallGateActuator(assemblies, verifyAuthority) {
       return refuse('Cannot close the city gate through an occupant');
 
     // Write only the actual gate group to the verified saved Pack 2 overlay.
-    let saved;
-    try { saved = loadPack2LiveWorld(storage, world.base).world; }
-    catch { return refuse('The saved city gate could not be verified'); }
+    let saved, expectedGeneration;
+    try {
+      expectedGeneration = readPack2SaveGeneration(storage, world.seed);
+      saved = loadPack2LiveWorld({ getItem: key => expectedGeneration.get(key) ?? null }, world.base).world;
+    } catch { return refuse('The saved city gate could not be verified'); }
     if (readGroupOpen(saved, group) !== open) return refuse('The saved city gate differs from the live gate');
     if (cells.some(at => !saved.updatePack2State(...at, next))) return refuse('The original city gate could not be staged');
 
-    const changed = [], writes = new Map();
-    const writePort = {
-      getItem: name => storage.getItem(name),
-      setItem(name, value) {
-        if (!canWrite()) throw Error('City gate save authority expired');
-        const prior = writes.has(name) ? writes.get(name).prior : storage.getItem(name);
-        writes.set(name, { prior, value });
-        storage.setItem(name, value);
-      },
-    };
+    const changed = [];
+    let requiresRecovery = false;
     try {
       for (const at of cells) {
         if (!world.updatePack2State(...at, next)) throw Error('City gate panel refused');
         changed.push(at);
       }
-      rebuild(cells);
-      const result = savePack2LiveWorld(writePort, saved);
-      if (!result.ok) throw Error(result.reason);
+      const result = savePack2LiveWorldWithRebuild(storage, saved, () => rebuild(cells), { expectedGeneration, canWrite });
+      if (!result.ok) {
+        requiresRecovery = !result.rollbackVerified;
+        throw Error(result.reason);
+      }
       return { ok: true, open: next.open };
     } catch (error) {
-      let requiresRecovery = false;
-      for (const [name, { prior, value }] of [...writes].reverse()) {
-        try {
-          const current = storage.getItem(name);
-          if (current !== prior && current === value && isCurrent()) {
-            if (prior === null) storage.removeItem(name);
-            else storage.setItem(name, prior);
-          }
-          if (storage.getItem(name) !== prior) requiresRecovery = true;
-        } catch { requiresRecovery = true; }
-      }
       const previous = panelState(group.rotation, open);
       for (const at of changed) if (!world.updatePack2State(...at, previous)) requiresRecovery = true;
       if (changed.length) try { rebuild(cells); } catch { requiresRecovery = true; }

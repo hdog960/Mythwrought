@@ -170,6 +170,13 @@ export function validatePack2Snapshot(value,base){
   return new Pack2LiveWorld(base,value.cells);
 }
 export function pack2StorageKey(seed){return worldSlotKey(seed)+PACK2_SIDECAR_SUFFIX;}
+const pack2SaveKeys=seed=>{
+  const key=pack2StorageKey(seed);
+  return [key,key+JOURNAL,key+BACKUP];
+};
+export function readPack2SaveGeneration(storage,seed){
+  return new Map(pack2SaveKeys(seed).map(key=>[key,storage.getItem(key)]));
+}
 function readSnapshot(raw,base){
   if(raw===null)return null;
   try{const snapshot=JSON.parse(raw);return {raw,world:validatePack2Snapshot(snapshot,base)}}
@@ -242,18 +249,25 @@ export function savePack2LiveWorld(storage,world){
 }
 // Live construction also depends on the rebuilt geometry. Restore the exact
 // three owner slots if that combined action fails without a competing save.
-export function savePack2LiveWorldWithRebuild(storage,world,rebuild){
-  const key=pack2StorageKey(world.seed),keys=[key,key+JOURNAL,key+BACKUP];
-  const observe=()=>new Map(keys.map(slot=>[slot,storage.getItem(slot)]));
+export function savePack2LiveWorldWithRebuild(storage,world,rebuild,{expectedGeneration,canWrite=()=>true}={}){
+  const keys=pack2SaveKeys(world.seed);
+  const observe=()=>readPack2SaveGeneration(storage,world.seed);
   const matches=image=>keys.every(slot=>storage.getItem(slot)===image.get(slot));
+  const requireAuthority=()=>{
+    if(canWrite()!==true)throw Error('Pack 2 save authority expired');
+  };
   const attempted=new Map();
   let before;
   try{
     before=observe();
+    if(expectedGeneration&&keys.some(slot=>before.get(slot)!==expectedGeneration.get(slot)))
+      return {ok:false,reason:'Pack 2 save changed before placement',rollbackVerified:false};
+    requireAuthority();
     const expected=new Map(before);
     const port={
       getItem:slot=>storage.getItem(slot),
       setItem(slot,bytes){
+        requireAuthority();
         if(!expected.has(slot)||!matches(expected))throw Error('Pack 2 save changed during placement');
         attempted.set(slot,bytes);
         storage.setItem(slot,bytes);
@@ -262,7 +276,9 @@ export function savePack2LiveWorldWithRebuild(storage,world,rebuild){
     };
     const result=savePack2LiveWorld(port,world);
     if(!result.ok)throw Error(result.reason);
+    requireAuthority();
     rebuild();
+    requireAuthority();
     if(!matches(expected))throw Error('Pack 2 save changed during placement');
     return result;
   }catch(error){
@@ -274,6 +290,7 @@ export function savePack2LiveWorldWithRebuild(storage,world,rebuild){
         for(const slot of [...attempted.keys()].reverse()){
           const previous=before.get(slot);
           if(observed.get(slot)===previous)continue;
+          requireAuthority();
           if(!matches(observed))throw Error('Pack 2 save changed during rollback');
           if(previous===null)storage.removeItem(slot);
           else storage.setItem(slot,previous);

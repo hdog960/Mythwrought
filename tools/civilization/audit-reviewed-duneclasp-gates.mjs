@@ -7,7 +7,7 @@ import { openReviewedAuthoredReadback, reviewedAuthoredReceiptPins } from '../..
 import { DUNECLASP_GATE_PANEL, openReviewedWallGates } from '../../src/civilization/reviewed-wall-gates.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/profile-world.mjs';
 import { pack2IsHinged } from '../../src/pack2-integration.mjs';
-import { loadPack2LiveWorld, pack2StorageKey } from '../../src/pack2-world.mjs';
+import { loadPack2LiveWorld, pack2StorageKey, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { authoredTerrainSlotKey, authoredTerrainSlotRecord } from '../../src/persistence.mjs';
 import { BIOME_PROFILE_SUFFIX } from '../../src/manual-biomes/profile-storage.mjs';
 import { worldSlotKey } from '../../src/seeds.mjs';
@@ -165,6 +165,44 @@ assert.deepEqual(interruptedRows, JSON.parse(savedPack2[0]).cells.map(row =>
   closedKeys.has(row.slice(0, 3).join(',')) ? [...row.slice(0, 4), { ...row[4], open: false }] : row));
 assert.equal(JSON.stringify(interrupted.port.world.pack2Snapshot()), savedPack2[0]);
 failures.push({ failure: 'primary and restoring journal', result: uncertain, exactWholeGateRecovered: true });
+const competingRefusals = [];
+const slots = [overlay, overlay + '-journal', overlay + '-backup'];
+for (const phase of ['capture', 'backup', 'redraw']) {
+  const live = fixture(), competing = fixture();
+  const previous = competing.port.world.getPack2State(...unrelatedCell);
+  const newer = { ...previous, open: !previous.open };
+  assert.ok(competing.port.world.updatePack2State(...unrelatedCell, newer));
+  assert.ok(savePack2LiveWorld(competing.port.storage, competing.port.world).ok);
+  const published = slots.map(key => competing.port.storage.getItem(key));
+  let fired = false;
+  const { getItem: read, setItem: write } = live.port.storage;
+  const publish = () => {
+    if (fired) return;
+    fired = true;
+    slots.forEach((key, index) => write(key, published[index]));
+  };
+  if (phase === 'capture') live.port.storage.getItem = key => {
+    const raw = read(key);
+    if (key === overlay + '-backup') publish();
+    return raw;
+  };
+  if (phase === 'backup') live.port.storage.setItem = (key, raw) => {
+    write(key, raw);
+    if (key === overlay + '-backup') publish();
+  };
+  const result = owner.toggle(gate0[0], { ...live.port,
+    rebuild: phase === 'redraw' ? publish : live.port.rebuild });
+  assert.ok(fired);
+  assert.equal(result.ok, false, 'The gate accepted a stale ' + phase + ' generation');
+  assert.equal(result.requiresRecovery, true);
+  assert.deepEqual(slots.map(key => live.port.storage.getItem(key)), published);
+  assert.ok(gate0.every(at => live.port.world.getPack2State(...at).open));
+  assert.deepEqual(live.port.world.getPack2State(...unrelatedCell), previous);
+  const cold = loadPack2LiveWorld(live.port.storage, native).world;
+  assert.ok([...gate0, ...gate1].every(at => cold.getPack2State(...at).open));
+  assert.deepEqual(cold.getPack2State(...unrelatedCell), newer);
+  competingRefusals.push({ phase, result, originalIndependentDoor: unrelatedCell, exactPublishedTriple: true });
+}
 assert.equal(JSON.stringify(native.save()), pristine);
 console.log(JSON.stringify({ seed, generator, site, wallPlan, references, original, checkedStages: decoded.length,
-  exactRecovery: true, keepsUnrelatedLiveEditUnsaved: true, occupantStaleAndMixedRefused: true, routes, failures }, null, 2));
+  exactRecovery: true, keepsUnrelatedLiveEditUnsaved: true, occupantStaleAndMixedRefused: true, routes, failures, competingRefusals }, null, 2));
