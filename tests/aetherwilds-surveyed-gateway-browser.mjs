@@ -29,6 +29,9 @@ const ordinaryShadowOverland=process.argv.includes('--ordinary-shadow-overland')
 const ordinaryShadow=ordinaryShadowOverland||process.argv.includes('--ordinary-shadow');
 const ordinaryCounterweight=process.argv.includes('--ordinary-counterweight');
 const ordinaryTrial=ordinaryShadow||ordinaryCounterweight;
+const shadowUploadFault=process.argv.includes('--shadow-upload-fault');
+if(shadowUploadFault)assert.ok(ordinaryShadow&&!ordinaryShadowOverland&&!ordinaryCounterweight,
+  'Use --ordinary-shadow with --shadow-upload-fault for the staged original gallery check');
 const withDreadmireShadow=ordinaryShadow||process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
@@ -186,12 +189,16 @@ const waitForGlider=()=>wait(home=>{
 
 const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
 let shadowEnvironment;
-if(ordinaryShadowOverland){
+if(ordinaryShadowOverland||shadowUploadFault){
   const response=await fetch(new URL('nonblock-stage-assets.json',origin),{signal:AbortSignal.timeout(15000)});
   assert.ok(response.ok,'The exact installation manifest is unavailable');
   const bytes=Buffer.from(await response.arrayBuffer());
   const manifestSha256=createHash('sha256').update(bytes).digest('hex');
   const expected=process.env.AETHERWILDS_EXPECTED_MANIFEST_SHA256;
+  if(shadowUploadFault){
+    assert.match(expected??'',/^[a-f0-9]{64}$/,'Pin the exact staged manifest for an upload-fault check');
+    assert.ok(process.env.AETHERWILDS_EXPECTED_RELEASE,'Pin the exact staged release for an upload-fault check');
+  }
   if(expected)assert.equal(manifestSha256,expected);
   shadowEnvironment={origin,node:process.version,manifestVersion:JSON.parse(bytes).version,manifestSha256};
 }
@@ -794,6 +801,67 @@ async function walkOrdinaryShadowOverland(route,direction,boundary) {
   return current;
 }
 
+async function openGalleryWithUploadFault(native, tapLabel, statusLabel) {
+  const {installShadowUploadObserver,originalShadowUploadPlan}=await import('./helpers/aetherwilds-shadow-upload-fault.mjs');
+  const plan = originalShadowUploadPlan(native, generator);
+  const check = { faultedOwner: plan.faulted, healthyOwner: plan.healthy, originalWarmPose: plan.warmPose,
+    exactMeshes: plan.targets.map(({key,length,sha256})=>({key,length,sha256})) };
+  report.shadowUploadRecovery = check;
+  const priorBytes = await readReceipt(), prior = JSON.parse(priorBytes);
+  const gatePose = native.galleryStation.map((value,axis)=>value+(axis===1?0:.5));
+  await stageNativePosition(plan.warmPose);
+  await stageNativePosition(gatePose);
+  assert.equal(await readReceipt(),priorBytes,'Original warm stance must leave the journal unchanged');
+  check.warmed = await page.waitForFunction(owners=>{
+    const state = JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}');
+    return owners.every(key=>state.keys?.includes(key)) ? state : null;
+  },[plan.faulted,plan.healthy],{timeout:15000,polling:60}).then(handle=>handle.jsonValue());
+  await page.evaluate(point=>window.__mythwroughtTest.aimAtStagedPoint(...point),native.galleryAim);
+  await page.evaluate(installShadowUploadObserver,{faulted:plan.faulted,targets:plan.targets});
+  try {
+    await tap(tapLabel);
+    await status(statusLabel);
+    check.whileFaulted = await page.waitForFunction(({faulted,healthy,refreshed})=>{
+      const events = globalThis.__mythwroughtShadowUpload.snapshot();
+      const stats = JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}');
+      const fault = events.find(row=>row.key===faulted&&row.event==='result'&&row.injected&&row.code===1285&&row.actual===0);
+      const deletion = fault && events.find(row=>row.event==='deleted'&&row.buffer===fault.buffer);
+      const neighbor = fault && events.find(row=>row.key===healthy&&row.event==='result'&&row.code===0&&row.time>=fault.time);
+      const repaired = events.some(row=>row.key===faulted&&row.event==='result'&&row.code===0);
+      return deletion&&neighbor&&!repaired&&stats.refreshed>refreshed&&
+        [faulted,healthy].every(key=>stats.keys?.includes(key)) ? {fault,deletion,neighbor,stats} : null;
+    },{faulted:plan.faulted,healthy:plan.healthy,refreshed:check.warmed.refreshed},
+    {timeout:30000,polling:50}).then(handle=>handle.jsonValue());
+    const opened = JSON.parse(await readReceipt());
+    assert.deepEqual(opened.receipts.slice(0,prior.revision),prior.receipts);
+    assert.equal(opened.revision,prior.revision+1);
+    check.triggerReceipt = opened.receipts.at(-1);
+    assert.equal(check.triggerReceipt.request.source,'aetherwilds:regional-trial');
+    const outcome = JSON.parse(check.triggerReceipt.outcome);
+    assert.deepEqual([outcome.action,outcome.region,outcome.site],['regional-gallery','shadow',native.site]);
+
+    await page.evaluate(()=>globalThis.__mythwroughtShadowUpload.release());
+    check.recovered = await page.waitForFunction(({faulted,refreshed})=>{
+      const events = globalThis.__mythwroughtShadowUpload.snapshot();
+      const stats = JSON.parse(document.querySelector('#scene').dataset.aetherwildsOwners??'{}');
+      const upload = events.find(row=>row.key===faulted&&row.event==='result'&&row.code===0);
+      return upload&&stats.refreshed>refreshed&&stats.keys?.includes(faulted) ? {upload,stats} : null;
+    },{faulted:plan.faulted,refreshed:check.whileFaulted.stats.refreshed},
+    {timeout:30000,polling:50}).then(handle=>handle.jsonValue());
+    assert.ok(check.recovered.upload.time>check.whileFaulted.neighbor.time);
+  } finally {
+    check.events = await page.evaluate(()=>{
+      const probe = globalThis.__mythwroughtShadowUpload;
+      const trace = probe?.snapshot();
+      probe?.restore();
+      return trace;
+    }).catch(()=>null);
+    await saveReport();
+  }
+  assert.ok(check.events?.length&&check.events.every(row=>row.event!=='result'||row.actual===0),
+    'The matched WebGL buffers must have no native errors beyond the controlled injection');
+}
+
 async function sampleSurveyedRegionalTrial({ready,entry}) {
   const trial=withDreadmireShadow?{
     region:'shadow', name:'Shadow trial', status:'Shadow timing', action:ordinal=>'Pulse '+ordinal+' shadow rune',
@@ -868,9 +936,12 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
   assert.ok(ticks.slice(1).every((tick,index)=>tick>ticks[index]&&tick-ticks[index]<=4));
   report.stage='open '+trial.gallery+' and traverse the original passage into '+trial.sanctum;
   await walk(native.walkTrial.slice(from));
-  await aim(native.galleryAim);
-  await tap('Open '+trial.gallery);
-  await status(trial.gallery+' opened');
+  if(shadowUploadFault)await openGalleryWithUploadFault(native,'Open '+trial.gallery,trial.gallery+' opened');
+  else{
+    await aim(native.galleryAim);
+    await tap('Open '+trial.gallery);
+    await status(trial.gallery+' opened');
+  }
   await walk(gallery);
   await tap('Inspect '+trial.gallery);
   await status(trial.sanctum+' opened');
@@ -1605,7 +1676,7 @@ async function runQualification(){
   if(plainPreview)assert.equal(new URL(page.url()).search,entry);
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   const expectedRelease=process.env.AETHERWILDS_EXPECTED_RELEASE;
-  if(ordinaryShadowOverland&&expectedRelease)assert.equal(report.build,expectedRelease);
+  if((ordinaryShadowOverland||shadowUploadFault)&&expectedRelease)assert.equal(report.build,expectedRelease);
   console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
 
   const terrain=stockGateway?await exactTerrain():null;
