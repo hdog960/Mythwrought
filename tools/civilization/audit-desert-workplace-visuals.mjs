@@ -8,20 +8,24 @@ import { openVillagePlacementStage } from '../../src/civilization/placement-stag
 import { readSettlementPlotBearing } from '../../src/civilization/site-discovery.mjs';
 import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../../src/civilization/village-road.mjs';
-import { BLOCK, collides, raycast } from '../../src/voxel.mjs';
+import { planHeightStream } from '../../src/world-height-stream.mjs';
+import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
+import { BLOCK, chunkCoord, chunkWindow, collides, raycast } from '../../src/voxel.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, output, ...options] = process.argv.slice(2);
 const supplement = options.includes('--supplement'), rearOnly = options.includes('--rear'), entranceOnly = options.includes('--entrance');
-const scopes = Number(supplement) + Number(rearOnly) + Number(entranceOnly);
-const transfers = options.filter(value => !['--supplement', '--rear', '--entrance'].includes(value));
+const nextPair = options.includes('--duneshift-dunewave');
+const scopes = Number(supplement) + Number(rearOnly) + Number(entranceOnly) + Number(nextPair);
+const transfers = options.filter(value => !['--supplement', '--rear', '--entrance', '--duneshift-dunewave'].includes(value));
 const [transfer] = transfers;
 assert.ok(builder && output && scopes <= 1 && transfers.length <= 1 && options.length === transfers.length + scopes,
-  'Pass BUILDER OUTPUT and optionally one of --supplement, --rear or --entrance plus an authenticated geometry transfer directory');
+  'Pass BUILDER OUTPUT and optionally one of --supplement, --rear, --entrance or --duneshift-dunewave plus a verified geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
-const fixturePath = new URL('original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
+const fixturePath = new URL(nextPair ? 'original-duneshift-dunewave-copperfold-joint-native-stage.json.gz' :
+  'original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
 const intrinsicPath = new URL('mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz', evidence);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const [fixture, intrinsic, { builderHead, builderTree, inherited, sources }] = await Promise.all([
@@ -83,6 +87,33 @@ const rearCamera = {
     interiors: [],
   },
 };
+const nextPairCameras = {
+  'r1:farm-barn:desert:small:002': {
+    front: { stance: [1344.5, 8, 4217.5], aim: [1347, 20.7, 4247], width: .8 },
+    rear: { stance: [1348.5, 12, 4288.5], aim: [1347, 20.7, 4257.45], width: .8 },
+    interiors: [
+      ['dry-sand-feed-ledger', [1338.5, 13, 4238.5]],
+      ['empty-desert-grain-counter', [1349.5, 13, 4238.5]],
+      ['unpowered-trailer-scale', [1335.5, 13, 4249.5]],
+      ['cactus-hay-label', [1351.5, 13, 4256.5]],
+      ['silent-transport-sign', [1349.5, 13, 4260.5]],
+      ['storage-route-map', [1353.5, 13, 4259.5]],
+      ['old-silo-ticket', [1341.5, 13, 4264.5]],
+    ],
+  },
+  'r1:bathhouse:desert:small:003': {
+    front: { stance: [1219.5, 8, 4246.5], aim: [1218.5, 18.7, 4278], width: .8 },
+    rear: { stance: [1219.5, 6, 4323.5], aim: [1218.5, 18.7, 4290.35], width: .8 },
+    interiors: [
+      ['dry-courtyard-inventory', [1203.5, 11, 4268.5]],
+      ['silent-pool-bath', [1225.5, 11, 4268.5]],
+      ['sunshade-wayfinding', [1214.5, 11, 4276.5]],
+      ['towel-loom-station', [1203.5, 11, 4289.5]],
+      ['unlit-solar-well', [1225.5, 11, 4288.5]],
+      ['cloak-ledger', [1217.5, 11, 4294.5]],
+    ],
+  },
+};
 const entrancePath = new URL('sunharp-v1242-native-entrance-visibility.json', evidence);
 const entranceBytes = entranceOnly && await readFile(entrancePath);
 const entranceProof = entranceBytes && JSON.parse(entranceBytes);
@@ -94,7 +125,7 @@ if (entranceProof) {
 const entranceCamera = entranceProof && {
   [entranceProof.source.canonicalId]: { entrance: entranceProof.candidate, interiors: [] },
 };
-const selectedCameras = entranceCamera || (rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
+const selectedCameras = entranceCamera || (nextPair ? nextPairCameras : rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
 const originals = await Promise.all(stage.plots.filter(plot => selectedCameras[plot.canonicalId]).map(async plot => {
   const { canonicalId, sourceVersion, turns } = plot;
   const contract = originalDesertHearthWorkplaces.find(row => row.canonicalId === canonicalId);
@@ -169,18 +200,28 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       return center(at(target.at));
     }));
   }
+  const owner = ([x, y, z]) => runtimeMeshKey(chunkCoord(x), chunkCoord(z), runtimeSectionForY(y));
   const exterior = ['front', 'rear'].filter(id => camera[id]).map(id => {
     const { stance, aim, width, opening } = camera[id];
     grounded(stance);
     const [x, y, z] = stance;
     const bearing = readSettlementPlotBearing(world, Math.floor(x), Math.floor(z), 'desert');
     assert.ok(bearing && !bearing.water && y === bearing.topY + 1);
-    const sightlines = facadeTargets(id === 'front').map(target => ({ aim: target, firstHit: hit(stance, target) }))
+    let sightlines = facadeTargets(id === 'front').map(target => ({ aim: target, firstHit: hit(stance, target) }))
       .filter(({ firstHit }) => firstHit && originalCells.has(firstHit.join(',')));
+    let residentOwners;
+    if (nextPair) {
+      const stock = new Set(planHeightStream(world, { x, feet: y, z }, chunkWindow(x, z).map(row => ({ ...row, section: 0 })))
+        .map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
+      sightlines = sightlines.filter(({ firstHit }) => stock.has(owner(firstHit)));
+      assert.ok(sightlines.some(({ firstHit }) => originalCells.get(firstHit.join(',')).role === 'roof'),
+        'The stock owner window must include original visible roof geometry');
+      residentOwners = [...new Set(sightlines.map(({ firstHit }) => owner(firstHit)))].sort();
+    }
     const xs = sightlines.map(({ firstHit }) => firstHit[0]);
     const span = (Math.max(...xs) - Math.min(...xs)) / (blueprint.footprint.width - 1);
     assert.ok(sightlines.length >= 3 && span >= width, plot.canonicalId + ' ' + id + ' original facade coverage was ' + span);
-    if (supplement || rearOnly) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
+    if (supplement || rearOnly || nextPair) assert.ok(withinCameraFrame(stance, aim, blueprint.placements.map(cell => center(at(cell.at)))),
       'The full authored structure needs margin inside the actual game frame');
     let doorway;
     if (opening) {
@@ -188,7 +229,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
       doorway = at([portal.at[0] + .5, portal.at[1] + .8, portal.at[2] + .5], 0);
       assert.equal(hit(stance, doorway), null, 'The original front portal must be unobstructed');
     }
-    return { id, stance, aim, sightlines, span, ...(doorway && { doorway }) };
+    return { id, stance, aim, sightlines, span, ...(doorway && { doorway }), ...(residentOwners && { residentOwners }) };
   });
   if (entranceOnly) {
     const { stance, aim, road, lower, clear, thresholdEdge, readablePaving } = camera.entrance;
@@ -226,7 +267,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     const aim = center(fixture.at);
     assert.deepEqual(hit(stance, aim), fixture.at);
     let clearCorners;
-    if (supplement) {
+    if (supplement || nextPair) {
       const [x, y, z] = fixture.at;
       const points = [.2, .8].flatMap(a => [.15, .85].flatMap(b => [.2, .8].map(c => [x + a, y + b, z + c])));
       for (const point of points) assert.deepEqual(hit(stance, point), fixture.at, id + ': original fixture is obscured');

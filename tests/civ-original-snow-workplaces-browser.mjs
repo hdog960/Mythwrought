@@ -64,14 +64,15 @@ const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
 } : review;
 const desertPairs = [
   { barn: 'r1:farm-barn:desert:medium:002', bath: 'r1:bathhouse:desert:small:002', grainName: 'Sunbreak', bathName: 'Sunharp',
-    pavingCells: 151, ticks: [[682, 680], [838, 838]] },
+    pavingCells: 151, ticks: [[682, 680], [838, 838]], firstVisualCounts: [[913, 8], [570, 7]] },
   { barn: 'r1:farm-barn:desert:small:002', bath: 'r1:bathhouse:desert:small:003', grainName: 'Duneshift', bathName: 'Dunewave',
-    pavingCells: 166, ticks: [[680, 680], [1076, 1076]] },
+    pavingCells: 166, ticks: [[680, 680], [1076, 1076]], firstVisualCounts: [[656, 9], [936, 8]] },
 ];
 const desertPair = desertPath && desertPairs.find(({ barn, bath }) =>
   selection.length === 2 && selection.some(plot => plot.canonicalId === barn) && selection.some(plot => plot.canonicalId === bath));
 assert.ok(!desertPath || desertPair, 'The exact Desert workplace pair is required');
-assert.ok(!(desertPlanPath || desertResumePath) || desertPair === desertPairs[0], 'Earlier evidence belongs to Sunbreak and Sunharp');
+assert.ok(!(desertResumePath || desertInitialProof || desertPreviousSupplementPath) || desertPair === desertPairs[0],
+  'Earlier interrupted or supplemental evidence belongs to Sunbreak and Sunharp');
 const desertServiceStage = desertPair &&
   'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture';
 const isolated = Boolean(original || pairPath);
@@ -178,7 +179,8 @@ if (desertPlan) {
   assert.equal(Boolean(desertPlan.supplemental || finalView), Boolean(desertInitial));
   assert.equal(Boolean(finalView), Boolean(desertPriorSupplement));
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
-    finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] : desertInitial ? [[913, 4], [570, 3]] : [[913, 8], [570, 7]]);
+    finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] :
+      desertInitial ? [[913, 4], [570, 3]] : desertPair.firstVisualCounts);
   assert.equal(desertPlan.status, 'native capture locations verified');
   assert.equal(desertPlan.pendingCanonicalReview, true);
   assert.equal(desertPlan.productionQualified, false);
