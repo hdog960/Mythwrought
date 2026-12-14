@@ -27,3 +27,9 @@ Get-Content -LiteralPath ABSOLUTE_CANDIDATE_REPLAY_MJS_TXT -Raw | node --input-t
 ```
 
 The raw native candidate report SHA-256 is `23d5cf0abfa5c080d08fa803f38347e6cc5768ce9a2bec95ac5bb66275a619aa`. The native corroboration does not measure GPU performance.
+
+The follow-up starts from the exact stopped Pillars pose and holds the original forward input through stock physics while stepping the native viewport sampler. It reaches the dry original Breakwater island in 731 physics frames at `[600.3812768990384,146.99999049230365,516.5735202919082]`. The sampler reports zero failures and the original native terrain and scratch sidecar remain exact. The installed replay can retain the original upper bridge controls. [Native remaining bridge](native-remaining-bridge.json)
+
+```powershell
+Get-Content -LiteralPath ABSOLUTE_BRIDGE_REPLAY_MJS_TXT -Raw | node --input-type=module - ABSOLUTE_ORIGINAL_REPORT.json FRESH_NATIVE_BRIDGE_REPORT.json
+```
