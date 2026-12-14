@@ -521,7 +521,8 @@ export class FourRegionWorld extends VoxelWorld{
         const entrance=this.#ascensionMiddleEntrance;
         const reusable=authoredTerrain===undefined&&new.target===FourRegionWorld;
         this.#generatedDungeonSite=(reusable?generatedDungeonSites.get(entrance):null)??
-          planGeneratedDungeonSite(new Pack2LiveWorld(this),{extended:isExtendedDungeonGenerator(identity.generator)});
+          planGeneratedDungeonSite(new Pack2LiveWorld(this),{extended:isExtendedDungeonGenerator(identity.generator),
+            reuseObstructions:identity.generator===WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR});
         if(!this.#generatedDungeonSite)throw new MissingNativeDungeonSiteError();
         if(reusable)generatedDungeonSites.set(entrance,this.#generatedDungeonSite);
       }

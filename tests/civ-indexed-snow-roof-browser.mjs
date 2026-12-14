@@ -31,6 +31,8 @@ const candidates = {
     sourceVersion: '14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f', compact: true, contacts: true },
   'desert-windcatcher': { canonicalId: 'r1:house:desert:medium:003', alignment: [5, 13, 6], asset: 'pack3:024', section: 0, count: 80,
     sourceVersion: '97cb15f6c6689bb2677a1756cf707cae1dc9eb9657f52e0801e6c55d578824b8', compact: true },
+  'forest-compact-cottage': { canonicalId: 'r1:house:enchanted-forest:small:002', alignment: [4, 14, 5], asset: 'pack3:023', section: 1, count: 66,
+    sourceVersion: 'cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844', compact: true, legacySource: true },
 };
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(Object.hasOwn(candidates, candidate));
@@ -95,7 +97,7 @@ const readRoof = ({ seed, geometry }) => page.evaluate(async ({ key, geometry })
 page.on('pageerror', error => report.errors.push(error.message));
 
 try {
-  await page.goto(origin + (selection.contacts ? '' : '?alpha-preview'), { waitUntil: 'domcontentloaded' });
+  await page.goto(origin + (selection.contacts || selection.legacySource ? '' : '?alpha-preview'), { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(await page.evaluate(async () => {

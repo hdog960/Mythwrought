@@ -104,6 +104,23 @@ test('random admission shares rotated stairs with the first Alpha world',async()
   assert.deepEqual(JSON.parse(scope.getItem(worldSlotKey(seed))),{schema:1,seed,edits:[]});
 });
 
+test('rotated dungeon admission reuses exact terrain obstructions within its survey budget',async()=>{
+  const seed=-1828312652,storage=new LocalStorage();
+  const factory={databases:async()=>[],open:()=>assert.fail('Unexpected database open')};
+  const {base}=await createMountainV8IsolatedWorld(String(seed),{confirmed:true,storage,factory,
+    generator:WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,allowSurveyedFrontierFallback:true,allowRotatedStairFallback:true});
+  const profile=readFourRegionProfile(mountainV8Storage(storage),seed).profile;
+  assert.equal(profile.generator,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
+  const site=base.generatedDungeonSite;
+  assert.deepEqual([site.connection,site.socket,site.graphDigest],[[378,-140,131],[502,-140,131],'fd1:da7f1924fead837e']);
+  assert.equal(base.get(...site.socket),BLOCK.DEEPSTONE);
+  assert.equal(base.edits.size,0);
+  const recovered=restoreFourRegionWorld(base.save(),profile);
+  assert.deepEqual(recovered.generatedDungeonSite,site);
+  assert.deepEqual([...recovered.generatedUnderworldCutKeys()],[...base.generatedUnderworldCutKeys()]);
+  assert.deepEqual(recovered.save(),base.save());
+});
+
 test('ordinary surveyed Frontier admission preserves the original lower world',async()=>{
   const seed=27206,generator=WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR;
   const storage=new LocalStorage();

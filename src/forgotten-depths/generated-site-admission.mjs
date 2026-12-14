@@ -3,12 +3,13 @@ import { WORLD_MIN_Y as DEEP_WORLD_MIN_Y, LEGACY_WORLD_MIN_Y } from '../depth.mj
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { candidateAt } from './foundation.mjs';
 import { buildGraph } from './graph.mjs';
-import { buildDungeonGeometry } from './geometry.mjs';
+import { buildDungeonGeometry, CELLS } from './geometry.mjs';
 import { furnishDungeon } from './interior.mjs';
 
 const originalLengths = [44];
 const extendedLengths = [44, 64, 84, 104, 124];
 const maxVolumeSurveys = 12;
+const maxRepeatedObstructionRefusals = 96;
 const cellOrder = (a,b) => a[1] - b[1] || a[0] - b[0] || a[2] - b[2];
 const standing = (world,x,y,z) => !collides(world,x+.5,y,z+.5) && collides(world,x+.5,y-.025,z+.5);
 const originalDeepstone = (world,x,y,z) => world.get(x,y,z) === BLOCK.DEEPSTONE &&
@@ -31,11 +32,11 @@ function passageFits(world,[cx,y,z],passageLength) {
   return true;
 }
 
-function fitsOriginalVolume(world,geometry) {
+function firstVolumeObstruction(world,geometry) {
   for (const [low,high,y,z] of geometry.occupiedRuns()) {
-    for (let x=low;x<=high;x++) if (!originalDeepstone(world,x,y,z)) return false;
+    for (let x=low;x<=high;x++) if (!originalDeepstone(world,x,y,z)) return [x,y,z];
   }
-  return true;
+  return null;
 }
 
 function walksToHub(world,geometry,graph,connection,passageLength) {
@@ -63,12 +64,13 @@ function walksToHub(world,geometry,graph,connection,passageLength) {
   return traverseRetainedDescent(overlay,route).ok && traverseRetainedDescent(overlay,route.toReversed()).ok;
 }
 
-export function planGeneratedDungeonSite(world,{extended=false}={}) {
+export function planGeneratedDungeonSite(world,{extended=false,reuseObstructions=false}={}) {
   if (!world.base.lowestUnderworldLanding || world.edits.size || world.pack2Cells.size) return null;
   const connections=Array.from(world.base.generatedUnderworldCutKeys(),key=>key.split(',').map(Number)).sort(cellOrder);
   const layouts=new Map();
   const lengths=extended?extendedLengths:originalLengths;
-  let volumeSurveys=0;
+  const obstructions=[];
+  let volumeSurveys=0,repeatedRefusals=0;
   for (const connection of connections) {
     const [x,y,z]=connection;
     if (y>=LEGACY_WORLD_MIN_Y||!standing(world,x,y,z)||!standing(world,x-1,y,z)) continue;
@@ -77,7 +79,8 @@ export function planGeneratedDungeonSite(world,{extended=false}={}) {
     let layout=layouts.get(candidate.id);
     if (!layout) {
       const graph=buildGraph(candidate);
-      layout={graph,socket:buildDungeonGeometry(candidate,graph).entrySocket.cell};
+      const geometry=buildDungeonGeometry(candidate,graph);
+      layout={graph,socket:geometry.entrySocket.cell,...(reuseObstructions&&{geometry})};
       layouts.set(candidate.id,layout);
     }
     const {minX,minY,minZ,maxX,maxY,maxZ}=candidate.bounds;
@@ -85,12 +88,23 @@ export function planGeneratedDungeonSite(world,{extended=false}={}) {
     if(minY+dy<DEEP_WORLD_MIN_Y||maxY+dy>=LEGACY_WORLD_MIN_Y)continue;
     for(const passageLength of lengths){
       if(!passageFits(world,connection,passageLength))continue;
+      const socket=[x+passageLength,y,z], dx=socket[0]-layout.socket[0];
+      // A previously measured obstruction is still in the same unedited world.
+      // The original occupied shape proves whether the proposed translation intersects it.
+      if(reuseObstructions&&obstructions.some(([x,y,z])=>layout.geometry.cell(x-dx,y-dy,z-dz)!==CELLS.outside)){
+        if(++repeatedRefusals===maxRepeatedObstructionRefusals)return null;
+        continue;
+      }
       if(volumeSurveys===maxVolumeSurveys)return null;
       volumeSurveys++;
-      const socket=[x+passageLength,y,z], dx=socket[0]-layout.socket[0];
       const bounds={minX:minX+dx,minY:minY+dy,minZ:minZ+dz,maxX:maxX+dx,maxY:maxY+dy,maxZ:maxZ+dz};
       const geometry=buildDungeonGeometry({...candidate,x:candidate.x+dx,z:candidate.z+dz,bounds},layout.graph);
-      if(!fitsOriginalVolume(world,geometry)||!walksToHub(world,geometry,layout.graph,connection,passageLength))continue;
+      const obstruction=firstVolumeObstruction(world,geometry);
+      if(obstruction){
+        if(reuseObstructions)obstructions.push(obstruction);
+        continue;
+      }
+      if(!walksToHub(world,geometry,layout.graph,connection,passageLength))continue;
       return Object.freeze({region:Object.freeze([candidate.rx,candidate.rz]),graphDigest:layout.graph.digest,
         connection:Object.freeze(connection),approach:Object.freeze([Object.freeze([x-1,y,z])]),
         socket:Object.freeze(socket),offset:Object.freeze([dx,dy,dz])});

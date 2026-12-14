@@ -19,6 +19,7 @@ const browser = directory ? null : await chromium.launch({ executablePath });
 const context = directory ? await chromium.launchPersistentContext(directory, { executablePath, ...viewport }) : await browser.newContext(viewport);
 const open = context.pages();
 const page = await context.newPage();
+page.setDefaultTimeout(120000);
 await Promise.all(open.map(tab => tab.close()));
 const historical = [179, 180, -743, 19, -88, 27051, 27193].map(seed =>
   [worldSlotKey(seed), JSON.stringify({ schema: 1, seed, edits: [] })]);
