@@ -22,9 +22,12 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { inspectSavedVillageStage, storageForVillageImage } from './village-plot-replay.mjs';
 
-const [builder, intrinsicPath, terrainPath, barnPath, bathPath, output, transfer, ...extra] = process.argv.slice(2);
-assert.ok(builder && intrinsicPath && terrainPath && barnPath && bathPath && output && !extra.length,
-  'Pass BUILDER INTRINSIC_REPORT TERRAIN_REPORT BARN_STAGE_PAIR BATH_STAGE_PAIR OUTPUT and optionally a geometry transfer directory');
+const [builder, intrinsicPath, terrainPath, barnPath, bathPath, output, ...options] = process.argv.slice(2);
+const city = options.includes('--city'), transfers = options.filter(value => value !== '--city');
+const [transfer] = transfers;
+assert.ok(builder && intrinsicPath && terrainPath && barnPath && bathPath && output && transfers.length <= 1 &&
+  options.length === transfers.length + Number(city),
+  'Pass BUILDER INTRINSIC_REPORT TERRAIN_REPORT BARN_STAGE_PAIR BATH_STAGE_PAIR OUTPUT, optionally --city and a geometry transfer directory');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function read(path) {
   const bytes = await readFile(path);
@@ -36,7 +39,7 @@ const { builderHead, builderTree, inherited, sources } = await openPinnedBuilder
 const { createPlacementContract, planBuildingPlacement } = await import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs')));
 for (const { record } of [intrinsic, terrain]) assert.deepEqual([record.builderHead, record.builderTree], [builderHead, builderTree]);
 const { seed, generator, site: { id, biome, classification }, saveUnchanged, hearthEvidenceSha256 } = terrain.record;
-assert.deepEqual([biome, classification, saveUnchanged, hearthEvidenceSha256], ['desert', 'village', true, intrinsic.hash]);
+assert.deepEqual([biome, classification, saveUnchanged, hearthEvidenceSha256], ['desert', city ? 'city' : 'village', true, intrinsic.hash]);
 const scope = { seed, generator, site: id };
 const [regionX, regionZ] = id.split(':').slice(-2).map(Number);
 const placed = pairs.map(({ record }) => {
@@ -59,7 +62,7 @@ const opened = openM2World(storage, planM2WorldChoice(String(seed))), { world } 
 assert.equal(opened.source, 'primary');
 mountSettlementConstruction(world, storage, { allowCompactPack1: true });
 const site = discoverProceduralSettlementSite(world, regionX, regionZ);
-assert.equal(site.id, scope.site);
+assert.deepEqual([site.id, site.classification], [scope.site, classification]);
 const originalSave = JSON.stringify([world.save(), world.pack2Snapshot(), [...Array(storage.length).keys()].map(i => storage.getItem(storage.key(i)))]);
 const buildings = await Promise.all(placed.map(async ({ plot, native, scoped }) => {
   const { canonicalId, sourceVersion, origin, turns } = plot;
@@ -103,6 +106,7 @@ const road = link?.forward.ok && link.reverse.ok && prepareSurveyedRoadPlacement
   survey: { ...survey, links: [link.route] }, world: built, storage: readback.storage, retainNaturalApproaches: true, verifyNavigation: true,
 }).plan;
 const qualification = { scope, builderHead, builderTree, productionQualified: false, wholeSettlementQualified: false,
+  ...(city && { classification }),
   installedWorkdaysVerified: false, status: 'joint-paving-refused', plots: buildings.map(({ plot }) => plot),
   intrinsicSha256: intrinsic.hash, terrainSha256: terrain.hash, retainedPairSha256s: pairs.map(({ hash }) => hash),
   archiveReads: buildings.filter(row => row.archiveRead).length, startRoad, endRoad,
