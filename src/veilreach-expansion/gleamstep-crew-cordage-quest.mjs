@@ -6,6 +6,7 @@ import { frontierSurveyQuests } from './frontier-quests.mjs';
 
 const definition=frontierSurveyQuests[3];
 const actorId='player:veilreach';
+const generation='adventure:gleamstep-crew-cordage';
 const start='adventure:quest:accept';
 const finish='adventure:quest:complete';
 const completed=definition.id+':complete';
@@ -15,10 +16,9 @@ const same=(actual,expected)=>JSON.stringify(actual)===JSON.stringify(expected);
 const naturalRevision=value=>Number.isSafeInteger(value)&&value>=0;
 export const crewCordageQuest=Object.freeze({id:definition.id,name:definition.name});
 
-export async function openCrewCordageQuest({indexedDB,world,readHarvest,isCurrent}){
+export async function openCrewCordageQuest({indexedDB,world,readHarvest,isCurrent,temporalCapture}){
   const base=world.base??world;
-  const scope={worldId:'world:'+base.seed,profileId:base.generationProfile.generator,
-    generation:'adventure:gleamstep-crew-cordage'};
+  const scope={worldId:'world:'+base.seed,profileId:base.generationProfile.generator,generation};
   const actorScope={...scope,actorId};
   const context=()=>({...actorScope,mode:'survival',active:isCurrent(),writable:isCurrent()});
   let projected=JSON.parse(empty),revision=0,busy=false;
@@ -70,6 +70,15 @@ export async function openCrewCordageQuest({indexedDB,world,readHarvest,isCurren
   const owner=await openGameplayTransactions({indexedDB,scope,readContext:context,canInitialize:isCurrent,
     initialState:empty,validateState:validate,plan:(request,raw)=>
       settle(request,JSON.parse(raw),request.expectedRevision,true)});
+  const temporalChapter=temporalCapture&&{
+    owner,ledger:'gi2:'+generation,
+    map(evidence,_receipt,ownerState){
+      if(!validate(ownerState)||ownerState===empty)throw Error('Gleamstep crew receipt has invalid quest progress');
+      const {run:{status,stage,completionClaim}}=JSON.parse(ownerState);
+      return {domain:'quest',operation:'quest-progress',outcome:{questId:definition.id,
+        progress:{status,stage,...(completionClaim&&{completionClaim})},evidence}};
+    },
+  };
   async function refresh(){
     const snapshot=await owner.snapshot();
     if(!snapshot.ok)return false;
@@ -78,10 +87,11 @@ export async function openCrewCordageQuest({indexedDB,world,readHarvest,isCurren
     let replayed=JSON.parse(empty);
     for(const [index,receipt] of receipts.entries()){
       const result=settle(receipt.request,replayed,index,false);
-      if(!result||receipt.claim!==result.claim||receipt.outcome!==result.outcome)return false;
+      if(!result||receipt.revision!==index+1||receipt.claim!==result.claim||receipt.outcome!==result.outcome)return false;
       replayed=JSON.parse(result.state);
     }
-    if(!same(replayed,JSON.parse(state)))return false;
+    if(!same(replayed,JSON.parse(state))||temporalChapter&&
+        temporalCapture.session.canonicalRevision(temporalChapter.ledger)!==receipts.length)return false;
     projected=replayed;
     revision=receipts.length;
     return true;
@@ -89,16 +99,18 @@ export async function openCrewCordageQuest({indexedDB,world,readHarvest,isCurren
   try{
     const prior=await owner.read();
     if(!prior.ok&&prior.reason==='missing-profile')await owner.initialize();
+    if(temporalChapter)await temporalCapture.recoverOwner(temporalChapter);
     if(!await refresh())throw Error('Gleamstep crew records could not be recovered');
   }catch(error){owner.close();throw error;}
 
   async function commit(source,claim,sourceRevision,evidence){
-    if(busy||!isCurrent())return false;
+    if(busy||!isCurrent()||temporalCapture?.inputBlocked)return false;
     busy=true;
     try{
       const request={actorId,source,attemptId:claim,sourceRevision:String(sourceRevision),expectedRevision:revision,
         evidence:JSON.stringify(evidence)};
-      const result=await owner.commit(request).catch(()=>owner.recover(request));
+      const result=temporalChapter?await temporalCapture.commitOwner(temporalChapter,request):
+        await owner.commit(request).catch(()=>owner.recover(request));
       return await refresh()&&result.ok;
     }finally{busy=false;}
   }

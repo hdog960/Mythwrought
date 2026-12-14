@@ -3114,6 +3114,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       returnMount=mount;
     }
   }
+  function mountCrewCordage(ports,journalFor,readHarvest){
+    const route=returnAdventure;
+    const current=()=>ports.isCurrent()&&returnAdventure===route&&route?.status()==='completed'&&Boolean(readHarvest());
+    if(crewMount||crewAdventure||!current())return;
+    const mount=Promise.all([import('./veilreach-expansion/gleamstep-crew-cordage-quest.mjs'),
+      import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
+      if(!current())return;
+      const owner=await adventure.openCrewCordageQuest({...ports,isCurrent:current,readHarvest});
+      if(crewMount!==mount||!current()){owner.dispose();return;}
+      crewAdventure=owner;
+      crewJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.crewCordageQuest,
+        'Gather Plant Fiber from the rooted rush on the Gleamstep terraces.');
+    }).catch(()=>{
+      if(current()){
+        message('Gleamstep crew records are unavailable');
+        return false;
+      }
+    }).then(result=>{if(crewMount===mount&&result!==false)crewMount=null;});
+    crewMount=mount;
+  }
   function updateTemporalWindcutAdventure(){
     const currentWorld=world;
     const isCurrent=()=>world===currentWorld&&!document.hidden&&!graphicsLost&&!storageReadOnly&&!temporalReset;
@@ -3131,13 +3151,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         'Follow the survey crew from the lower Windcut launch.',
         ()=>adventure.readWindcutSurveyorLore(windcutAdventure,hollowAdventure,returnAdventure)));
     mountWindcutFollowups(ports,journalFor);
+    mountCrewCordage(ports,journalFor,()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null);
     if(!readPlayer()){
       returnAdventure?.resetMovement();
       if(lanterncapAction)lanterncapAction.hidden=true;
       return;
     }
     if(lanterncapAction)lanterncapAction.hidden=!hollowAdventure?.canInspect();
-    for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],[returnAdventure,returnJournal]]){
+    for(const [owner,journal] of [[windcutAdventure,windcutJournal],[hollowAdventure,hollowJournal],
+      [returnAdventure,returnJournal],[crewAdventure,crewJournal]]){
       const advanced=owner?.advance();
       if(!advanced)continue;
       void advanced.then(updated=>{if(updated&&isCurrent())journal?.refresh();})
@@ -3329,27 +3351,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       frontierRouteOwner?.resetMovement();
       frontierScenarioOwner?.resetMovement();
     }
-    const route=returnAdventure;
     const readHarvest=()=>frontierHarvestWorld===currentWorld?frontierHarvest?.adventureEvidence():null;
-    if(!crewMount&&!crewAdventure&&isCurrent()&&route?.status()==='completed'&&readHarvest()){
-      const mount=Promise.all([import('./veilreach-expansion/gleamstep-crew-cordage-quest.mjs'),
-        import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([adventure,journal])=>{
-        const current=()=>isCurrent()&&returnAdventure===route&&route.status()==='completed'&&Boolean(readHarvest());
-        if(!current())return;
-        const owner=await adventure.openCrewCordageQuest({indexedDB:databaseFactory,world:currentWorld,
-          isCurrent:current,readHarvest});
-        if(crewMount!==mount||!current()){owner.dispose();return;}
-        crewAdventure=owner;
-        crewJournal=journalFor(journal.mountCandidateAdventureJournal,owner,adventure.crewCordageQuest,
-          'Gather Plant Fiber from the rooted rush on the Gleamstep terraces.');
-      }).catch(()=>{
-        if(isCurrent()){
-          message('Gleamstep crew records are unavailable');
-          return false;
-        }
-      }).then(result=>{if(crewMount===mount&&result!==false)crewMount=null;});
-      crewMount=mount;
-    }
+    mountCrewCordage(ports,journalFor,readHarvest);
     const crew=crewAdventure;
     if(crew&&isCurrent()){
       const advance=crew.advance();

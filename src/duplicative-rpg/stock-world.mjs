@@ -17,6 +17,7 @@ const windcutQuestLedgers = new Map([
   [frontierSurveyQuests[0].id, 'gi2:adventure:windcut-first-ascent'],
   [frontierSurveyQuests[1].id, 'gi2:adventure:windcut-under-crown'],
   [frontierSurveyQuests[2].id, 'gi2:adventure:gleamstep-return-route'],
+  [frontierSurveyQuests[3].id, 'gi2:adventure:gleamstep-crew-cordage'],
 ]);
 
 function acceptsWindcutQuest({ receipt }) {
