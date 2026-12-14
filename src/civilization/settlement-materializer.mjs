@@ -1,13 +1,14 @@
 import { createManual14SavedBridge, prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
-import { meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
+import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
-import { meshChunk } from '../voxel.mjs';
+import { CHUNK_SIZE, chunkCoord, meshChunk } from '../voxel.mjs';
+import { physicalCellY } from '../world-height.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
-import { housePositions, placeHouse, placeHouses } from './hearth-materializer.mjs';
+import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
 import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { isOriginalMountainMarket, prepareOriginalMountainMarket } from './original-mountain-market.mjs';
@@ -97,6 +98,57 @@ export function originalModuleStaticPlacements(blueprint, sourceVersion) {
     return { at: cell, asset, orientation, variant };
   }));
   return originalBlacksmithHearthPlacements(blueprint, sourceVersion, staticPlacements);
+}
+
+/** Screen exact craft-module geometry with its existing per-section mesh limits. */
+function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false } = {}) {
+  const profiles = new Map();
+  return Object.freeze({
+    async preparePlot(entry, site) {
+      if (!/^r3[ab]?:/.test(entry.canonicalId) || profiles.has(entry)) return;
+      const blueprint = await catalog.loadBlueprint(entry.canonicalId, { settlement: site.classification, version: entry.sourceVersion });
+      if (!blueprint) throw Error('Original module source is unavailable: ' + entry.canonicalId);
+      if (!isOriginalModuleBlueprint(blueprint)) {
+        profiles.set(entry, null);
+        return;
+      }
+      const cells = originalModuleStaticPlacements(blueprint, entry.sourceVersion).filter(({ asset }) => /^pack[14]:/.test(asset));
+      const { width, depth } = blueprint.envelope;
+      const heights = [...new Set(cells.map(({ at }) => at[1]))];
+      profiles.set(entry, { cells, heights, extents: { x: width, z: depth }, decisions: new Map() });
+    },
+    verifyPose(entry, plan) {
+      const profile = profiles.get(entry);
+      if (!profile?.cells.length) return true;
+      const [x, y, z] = plan.origin;
+      if (profile.heights.some(height => !physicalCellY(y + height))) return false;
+      const alignment = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
+      if (profile.decisions.has(alignment)) return profile.decisions.get(alignment);
+      let fits = true;
+      try {
+        const at = tradePlacementTransform(profile, plan);
+        validateHearthManual14Budget(profile.cells, plan, at, allowCompactPack1);
+      } catch (error) {
+        if (!(error instanceof Manual14ChunkBudgetExceeded)) throw error;
+        fits = false;
+      }
+      if (profile.decisions.size < 1024) profile.decisions.set(alignment, fits);
+      return fits;
+    },
+  });
+}
+
+export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, options) {
+  const roof = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor);
+  const modules = createOriginalModuleBudgetScreen(catalog, options);
+  const verifyPose = (entry, pose) => roof.verifyPose(entry, pose) && modules.verifyPose(entry, pose);
+  return Object.freeze({
+    async preparePlot(entry, site) {
+      await Promise.all([roof.preparePlot(entry, site), modules.preparePlot(entry, site)]);
+    },
+    verifyPose,
+    verifyPlot: (entry, { plan }) => verifyPose(entry, plan),
+  });
 }
 
 export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false } = {}) {

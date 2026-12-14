@@ -82,9 +82,9 @@ try {
   Object.assign(report, { stage: expectedSeed === null ? 'stock random Survival world created offline' :
     'stock Survival world created offline after a controlled random draw', created });
   if (decision) {
-    const expected = decision.entries.map(({ canonicalId, sourceVersion, classes, originalPlacement, turns }) => {
-      const orientation = originalPlacement?.turns ?? turns;
-      return { canonicalId, sourceVersion, classes, ...(orientation === undefined ? {} : { turns: [orientation] }) };
+    const expected = decision.entries.map(({ canonicalId, sourceVersion, classes, originalPlacement, turns, orientation }) => {
+      const facing = originalPlacement?.turns ?? turns ?? orientation;
+      return { canonicalId, sourceVersion, classes: classes.toSorted(), ...(facing === undefined ? {} : { turns: [facing].flat() }) };
     });
     const catalog = await page.evaluate(async expected => {
       const [{ openOrdinaryDesertProduction }, { inspectSettlementCatalogCapacity }] = await Promise.all([
@@ -98,11 +98,11 @@ try {
       const checked = [];
       for (const { canonicalId, sourceVersion, classes, turns } of expected) {
         const entry = production.catalog.get(canonicalId);
-        for (const settlement of classes) {
-          const blueprint = await production.catalog.loadBlueprint(canonicalId, { settlement, version: sourceVersion });
-          if (blueprint?.id !== canonicalId) throw Error('Original catalog payload is unavailable offline');
-        }
-        checked.push({ canonicalId, sourceVersion: entry.sourceVersion, classes: entry.settlements,
+        const loaded = await production.catalog.inspectPlacementSource(canonicalId, sourceVersion);
+        if (loaded?.blueprint.id !== canonicalId || loaded.entry.sourceVersion !== sourceVersion ||
+            !classes.every(settlement => production.catalog.query({ biome: entry.biome, settlement }).includes(entry)))
+          throw Error('Original catalog payload or settlement eligibility is unavailable offline');
+        checked.push({ canonicalId, sourceVersion: entry.sourceVersion, classes: entry.settlements.toSorted(),
           ...(turns && { turns: entry.placement.orientations }) });
       }
       const city = inspectSettlementCatalogCapacity({ ...production, biome: 'desert', classification: 'city' });
@@ -110,6 +110,7 @@ try {
         originalVersions: production.catalog.query({}).length };
     }, expected);
     assert.deepEqual(catalog.checked, expected);
+    assert.equal(catalog.fetched.filter(path => /\/[a-f0-9]{64}\.json\.gz$/.test(path)).length, expected.length);
     assert.equal(catalog.qualifiedVersions, decision.priorProductionVersions + decision.newlyAdmitted);
     assert.ok(catalog.offline && catalog.originalVersions === 3030);
     assert.deepEqual(report.errors, []);

@@ -1,11 +1,9 @@
 import { cinnabarProduceStockPolicy, deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
-import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { cinnabarProduceStall } from './market-stall-identity.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
-import { combinedVillagePlacementScope } from './service-placement.mjs';
-import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
+import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
 // Both the reviewed town and an independent native placement verified these two original fixtures and the connecting course.
 export const cinnabarProduceWorkday = Object.freeze({
@@ -23,16 +21,10 @@ export const cinnabarProduceWorkday = Object.freeze({
 });
 
 export async function openCinnabarProduceMarket(ports, receipts) {
-  const { scope, placement } = receipts;
   const [workplace] = await openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: [cinnabarProduceWorkday] });
   if (!workplace || !ports.isCurrent()) return null;
   const delivery = deliveryStockForPolicy(cinnabarProduceStockPolicy);
-  const readSupplyCycle = () => Math.min(workplace.citizen.readCompletedCycles() ?? 0, delivery.capacity);
-  const commerce = await openStockSettlementCommerce({
-    indexedDB: mountainV8DatabaseFactory(ports.indexedDB), scope: combinedVillagePlacementScope(scope), seed: scope.seed,
-    isCurrent: ports.isCurrent, readSupplyCycle,
-    readCounter: () => ports.canTrade?.() === true && readSupplyCycle() > 0 ? workplace.observe() : null,
-  }, { label: 'Cinnabar Produce Counter', placementReference: placement.request.evidence,
+  const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace, { label: 'Cinnabar Produce Counter',
     terms: { ...redwashTerms, itemId: delivery.itemId, merchantId: delivery.merchantId,
       placementVersion: workplace.sourceVersion, catalogRevision: 'civ:cinnabar-produce:wares-v1',
       valuationRevision: 'adventure:ad5:cinnabar-produce-v1', stockPolicyRevision: cinnabarProduceStockPolicy,

@@ -7,8 +7,11 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
 const [bootPath, decisionPath, capacityPath] = process.argv.slice(2);
 assert.ok(bootPath && decisionPath && capacityPath && directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const [boot, decision, capacity] = await Promise.all([bootPath, decisionPath, capacityPath].map(path => readFile(path).then(JSON.parse)));
-assert.equal(boot.stage, 'stock mode creation, installed cold reload and original save preservation verified');
-assert.equal(boot.mode, 'rpg');
+const modeCheck = boot.stage === 'stock mode creation, installed cold reload and original save preservation verified' && boot.mode === 'rpg';
+const ordinaryWorld = boot.stage === 'stock random Survival world created offline' ||
+  boot.stage === 'stock Survival world created offline after a controlled random draw' && boot.replayedDraws === 1;
+assert.ok(modeCheck || ordinaryWorld && boot.created.offline && boot.created.status.saveLease);
+assert.deepEqual(boot.errors, []);
 const originals = decision.entries.map(({ canonicalId, sourceVersion, classes, turns, orientation, rooms = 0 }) =>
   ({ canonicalId, sourceVersion, classes, turns: [turns ?? orientation].flat(), rooms }));
 const preferred = ['town', 'city', 'village'];
@@ -37,6 +40,15 @@ try {
   const response = await page.goto(origin + '?alpha-preview&offline-check=' + (single?.classification ?? 'regional') + '-catalog', { waitUntil: 'domcontentloaded' });
   assert.ok(response.fromServiceWorker());
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), boot.release);
+  if (ordinaryWorld) {
+    const { seed, generator } = boot.created;
+    await page.waitForFunction(({ seed, generator }) => {
+      const game = window.__mythwroughtTest;
+      const profile = game?.fourBiomeProfile();
+      return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease;
+    }, { seed, generator }, { timeout: 180000 });
+    report.stockWorld = { seed, generator };
+  }
   report.catalog = await page.evaluate(async ({ groups, originals, single }) => {
     const [{ openOrdinaryDesertProduction }, { inspectSettlementCatalogCapacity }] = await Promise.all([
       import('/src/civilization/ordinary-desert-production.mjs'), import('/src/civilization/settlement-catalog-offer.mjs'),

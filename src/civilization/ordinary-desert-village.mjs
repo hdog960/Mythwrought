@@ -72,20 +72,26 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
       reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
     const hasShops = plots.some(plot => originalDesertShopWorkplaces.some(({ canonicalId }) => canonicalId === plot.canonicalId));
-    const [residents, school, produce, library, blacksmith, civic, auxiliary, shops] = await Promise.all([
+    async function openCityWorkplaces() {
+      // These three bindings use the same bounded geometry reader.
+      const library = hasLibrary ? await import('./original-library-service.mjs').then(({ openPlacedDesertLibrary }) =>
+        openPlacedDesertLibrary(activePorts, receipts, plots, catalog)) : null;
+      const blacksmith = hasBlacksmith ? await import('./original-blacksmith-workplace.mjs').then(({ openPlacedDesertBlacksmith }) =>
+        openPlacedDesertBlacksmith(activePorts, receipts, plots, catalog)) : null;
+      const civic = hasCivicHall ? await import('./original-civic-hall.mjs').then(({ openPlacedDesertCivicHall }) =>
+        openPlacedDesertCivicHall(activePorts, receipts, plots, catalog)) : null;
+      return { library, blacksmith, civic };
+    }
+    const [residents, school, produce, workplaces, auxiliary, shops] = await Promise.all([
       sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
       import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
       openCinnabarProduceMarket(activePorts, receipts),
-      hasLibrary ? import('./original-library-service.mjs').then(({ openPlacedDesertLibrary }) =>
-        openPlacedDesertLibrary(activePorts, receipts, plots, catalog)) : null,
-      hasBlacksmith ? import('./original-blacksmith-workplace.mjs').then(({ openPlacedDesertBlacksmith }) =>
-        openPlacedDesertBlacksmith(activePorts, receipts, plots, catalog)) : null,
-      hasCivicHall ? import('./original-civic-hall.mjs').then(({ openPlacedDesertCivicHall }) =>
-        openPlacedDesertCivicHall(activePorts, receipts, plots, catalog)) : null,
+      openCityWorkplaces(),
       openDesertSettlementWorkplaces(activePorts, receipts),
       hasShops ? openOriginalDesertShops(activePorts, receipts) : [],
     ]);
     if (!isCurrent()) return null;
+    const { library, blacksmith, civic } = workplaces;
     const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce, auxiliary.grain,
       ...shops.map(({ commerce }) => commerce)].filter(Boolean));
     const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);

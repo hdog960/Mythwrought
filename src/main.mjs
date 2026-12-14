@@ -1110,7 +1110,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   let committedMobRoster=developmentHost?.canonicalRoster;
   const civCitizens=[...(developmentHost?.citizens??[])];
   let desertCityResidents=[],stockDesertCity=null,stockSettlement=null,nativeFauna=[];
-  let ordinaryStock=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryCatalog=null,ordinaryProbe=0;
+  let ordinaryStock=[],ordinaryWallGates=[],ordinarySurvey=null,ordinaryDeferred=null,ordinaryCatalog=null,ordinaryProbe=0,ordinarySurveyStarts=0;
   let ordinaryWorld=null,ordinaryEnabled=false,ordinaryLocations=new Map(),ordinaryRefusals=new Set(),ordinaryLastPlacement=null;
   function readOrdinaryProduction() {
     ordinaryCatalog??=import('./civilization/ordinary-desert-production.mjs')
@@ -1346,6 +1346,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinaryStock=ordinary.map(row=>row.owner);
       ordinaryWallGates=walls;
       ordinaryWorld=ownerWorld;
+      ordinaryDeferred=null;
       ordinaryEnabled=enabled;
       ordinaryRefusals=new Set();
       ordinaryLocations=new Map(ordinary.map(({location})=>[
@@ -3595,13 +3596,16 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const {regionX,regionZ}=region;
       const id='civ:surface-v1:'+[active.seed,regionX,regionZ].join(':');
       if(ordinaryLocations.has(id)||ordinaryRefusals.has(id))return;
+      if(ordinaryDeferred&&(ordinaryDeferred.world!==active||ordinaryDeferred.lease!==lease||!ordinaryDeferred.ready.survey.isCurrent()))
+        ordinaryDeferred=null;
+      const deferred=ordinaryDeferred?.id===id?ordinaryDeferred:null;
       const classification=sites.settlementClassAtRegion(active.seed,regionX,regionZ);
       const biomes=classification==='village'?sites.civilizationBiomes:['desert'];
       if(!biomes.some(biome=>sites.mayHaveSettlementBiome(active.seed,regionX,regionZ,biome,false))){
         ordinaryRefusals.add(id);
         return;
       }
-      const site=sites.discoverProceduralSettlementSite(active,regionX,regionZ);
+      const site=deferred?.site??sites.discoverProceduralSettlementSite(active,regionX,regionZ);
       if(!site){ordinaryRefusals.add(id);return;}
       if(Math.hypot(player.x-site.center[0],player.z-site.center[2])>185)return;
       const rules=await readOrdinaryProduction();
@@ -3609,8 +3613,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!current()||changed&&!save())return;
       const scope={seed:active.seed,site:id,generator};
       const matches=identity=>current()&&identity.seed===scope.seed&&identity.site===id&&identity.generator===generator;
-      if(loopback)canvas.dataset.ordinaryVillagePhase='surveying';
-      const ready=await generation.prepareExploredSettlement({...rules,...region,getWorld:()=>world,storage:rawStorage,
+      if(loopback&&!deferred){
+        ordinarySurveyStarts++;
+        canvas.dataset.ordinaryVillagePhase='surveying';
+      }
+      const ready=deferred?.ready??await generation.prepareExploredSettlement({...rules,...region,getWorld:()=>world,storage:rawStorage,
         indexedDB:rawDatabase,locks:navigator.locks,verifyWriteAuthority:matches});
       if(!current())return;
       if(ready.state!=='ready'){
@@ -3618,12 +3625,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!['stale-world','stale-survey','placement-status-unavailable'].includes(ready.state))ordinaryRefusals.add(id);
         return;
       }
-      const location=await describeOrdinarySettlementLocation(ready,scope);
+      const location=deferred?.location??await describeOrdinarySettlementLocation(ready,scope);
       if(!location||!current()||!ready.survey.isCurrent()||nativeDimension||g2CreativeEnabled||!player.onGround)return;
       if(ready.survey.plots.some(({candidate:{plan:{bounds:{min,max}}}})=>
           player.x>=min[0]-1&&player.x<=max[0]+1&&player.z>=min[2]-1&&player.z<=max[2]+1)||
-        ready.survey.links.some(link=>link.some(([x,,z])=>Math.hypot(player.x-x-.5,player.z-z-.5)<2)))return;
+        ready.survey.links.some(link=>link.some(([x,,z])=>Math.hypot(player.x-x-.5,player.z-z-.5)<2))){
+        // Keep this immutable draft while the player steps clear of its original lots and roads.
+        ordinaryDeferred={id,world:active,lease,site,ready,location};
+        if(loopback)canvas.dataset.ordinaryVillagePhase='awaiting-clearance';
+        return;
+      }
       if(!save()||!current()||!ready.survey.isCurrent())return;
+      if(ordinaryDeferred?.id===id)ordinaryDeferred=null;
       const pose={...player};
       ordinarySettling=true;
       storageReadOnly=true;
@@ -8437,6 +8450,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       ordinarySettlementStatus(){
         return Object.freeze({enabled:ordinaryEnabled&&ordinaryWorld===world,pack5Ready:Boolean(world.pack5Layer),
           saveLease:villagePlayLease?.isCurrent()===true,surveying:Boolean(ordinarySurvey),
+          deferred:ordinaryDeferred?.id??null,surveyStarts:ordinarySurveyStarts,
           phase:canvas.dataset.ordinaryVillagePhase});
       },
       ordinaryVillageWorkday(occupation,site){

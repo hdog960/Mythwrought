@@ -20,12 +20,16 @@ assert.ok(route.forward.ok && route.reverse.ok && route.terrainAndPack2Exact);
 const draft = native.rows.find(row => row.seed === seed && row.generator === generator && row.state === 'native-draft' &&
   (!route.approach.site || row.site.id === route.approach.site));
 assert.ok(draft);
+if (route.surveyedCenter) assert.deepEqual(route.surveyedCenter, draft.site.center);
 const identity = { seed, generator, site: draft.site.id };
 const town = draft.site.classification === 'town';
+const city = draft.site.classification === 'city';
 assert.ok(!verifiedTownWalk || (town && townServices && verifiedTownWalk !== output));
-const residentIds = town ? draft.verifiedHomes.map(home => home.id) : [];
-const minimumResidents = town ? draft.verifiedServices.minimumResidents : 8;
-if (town) assert.ok(draft.verifiedServices.ok && new Set(residentIds).size === residentIds.length && residentIds.length >= minimumResidents);
+const verifyPopulation = town || city;
+const residentIds = verifyPopulation ? draft.verifiedHomes.map(home => home.id) : [];
+const minimumResidents = verifyPopulation ? draft.verifiedServices.minimumResidents : 8;
+if (verifyPopulation)
+  assert.ok(draft.verifiedServices.ok && new Set(residentIds).size === residentIds.length && residentIds.length >= minimumResidents);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const context = await chromium.launchPersistentContext(directory, { executablePath,
   viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
@@ -124,13 +128,16 @@ try {
   await wait(({ site, minimumResidents, residentIds }) => {
     const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
     return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
-  }, { site: identity.site, minimumResidents, residentIds }, town ? 480000 : undefined);
+  }, { site: identity.site, minimumResidents, residentIds }, city ? 900000 : town ? 480000 : undefined);
   const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
   if (verifiedTownWalk) assert.equal(live.phase, 'reopened');
   const receipt = await page.evaluate(async identity => {
     const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
     return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
   }, identity);
+  if (receipt.placementSha256 !== draft.placementSha256 || receipt.pavedStageSha256 !== draft.pavingSha256) {
+    report.observedPlacement = { placement: receipt.placementSha256, paving: receipt.pavedStageSha256, live };
+  }
   assert.deepEqual([receipt.placementSha256, receipt.pavedStageSha256], [draft.placementSha256, draft.pavingSha256]);
   await page.locator('#menu').tap();
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();

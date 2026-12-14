@@ -2,6 +2,7 @@ import { prepareProceduralSettlementRegion } from './combined-settlement-region.
 import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
+import { createCityPlotBudgetScreen } from './settlement-materializer.mjs';
 import { createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
   settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
 
@@ -36,13 +37,15 @@ export async function prepareExploredSettlement({
     site.biome === 'desert' && site.classification !== 'village';
   const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
-  const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
+  const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
+    { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true }) :
+    screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
-    rankExactVillageFoundations: screenPoses, ...(roof ? { verifyPlot: roof.verifyPlot, screenPlotPose: roof.verifyPose } : {}), verifyServices,
+    rankExactVillageFoundations: screenPoses, ...(plotBudget ? { verifyPlot: plotBudget.verifyPlot, screenPlotPose: plotBudget.verifyPose } : {}), verifyServices,
     ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
-  }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
+  }, plotBudget ? { ...scheduling, preparePlot: plotBudget.preparePlot } : scheduling);
   let result = await prepareAt(0);
   if (!hasRegionalAlternates) return result;
   // The regional identity and class remain fixed while a refused placement checks another natural site.

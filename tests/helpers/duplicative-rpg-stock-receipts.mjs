@@ -27,7 +27,15 @@ export function readStockFrontierReceipts(page, seed, lifetime, generation = 'fr
 }
 
 export function readRecordedQuestRows(page, seed, questId, sealed = false) {
-  return page.evaluate(async ({ seed, questId, sealed }) => {
+  return readRecordedLifetimeRows(page, { seed, sealed, questId });
+}
+
+export function readRecordedVoxelRows(page, seed, cell, sealed = false) {
+  return readRecordedLifetimeRows(page, { seed, sealed, cell });
+}
+
+function readRecordedLifetimeRows(page, config) {
+  return page.evaluate(async ({ seed, sealed, questId, cell }) => {
     const [{ openCheckpointStore }, { LifetimeRecording }] = await Promise.all([
       import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
     ]);
@@ -36,8 +44,13 @@ export function readRecordedQuestRows(page, seed, questId, sealed = false) {
       const checkpoint = await store.load(String(seed));
       const recording = sealed ? checkpoint.recordings[0] : checkpoint.state.active;
       const cursor = new LifetimeRecording(recording, sealed).cursor(), rows = [];
-      for (let row; (row = cursor.read());) if (row.receipt?.outcome?.questId === questId) rows.push(row);
+      for (let row; (row = cursor.read());) {
+        const receipt = row.receipt;
+        const recordedCell = receipt?.outcome?.cell;
+        if (questId && receipt?.outcome?.questId === questId || cell && receipt?.operation === 'base-voxel' &&
+            recordedCell?.length === cell.length && recordedCell.every((value, axis) => value === cell[axis])) rows.push(row);
+      }
       return rows;
     } finally { store.close(); }
-  }, { seed, questId, sealed });
+  }, config);
 }

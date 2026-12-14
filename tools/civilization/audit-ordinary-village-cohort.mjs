@@ -13,7 +13,7 @@ import { expandedDesertVillageHouseIds, inspectOrdinaryDesertVillageHomes,
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
-import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
+import { createCityPlotBudgetScreen, mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectSettlementCatalogCapacity, originalSettlementBuildingCount } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
 import { surveySettlementBatched } from '../../src/civilization/settlement-survey.mjs';
@@ -49,6 +49,7 @@ const bathFlag = flags.find(flag => flag.startsWith('--bath-evidence='));
 const surveyForestDistricts = flags.includes('--forest-district-search');
 const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
 const populationBeforeInfill = flags.includes('--population-before-infill');
+const retryCityResidentialReservations = flags.includes('--city-residential-reservations');
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const alternateFlag = clearingFlag ?? townSiteFlag ?? citySiteFlag;
@@ -76,10 +77,11 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
   (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&
   (!populationBeforeInfill || useProduction && classification === 'city') &&
+  (!retryCityResidentialReservations || useProduction && classification === 'city' && !populationBeforeInfill) &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(citySiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
     Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) + Number(surveyForestDistricts) +
-    Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill));
+    Number(retryDisconnectedTownPlot) + Number(populationBeforeInfill) + Number(retryCityResidentialReservations));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -268,7 +270,8 @@ for (const seed of seeds) {
     const checks = new Map(), refusedLayouts = {}, roads = [];
     let surveyedPoses = 0, indexedRejections = 0, bestPlotCount = 0, nextProgress = since + 60_000;
     const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification !== 'village');
-    const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
+    const plotBudget = classification === 'city' ? createCityPlotBudgetScreen(catalog, buildingOverlay, { allowCompactPack1 }) :
+      screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes, verifiedServices, strongestRefusedLayout;
     const survey = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, siteCandidate, catalog,
       requireFunctionalComposition: true, preserveBuildingCount: true, retryObstructedLayouts: true,
@@ -277,7 +280,8 @@ for (const seed of seeds) {
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       rankCityFoundations: useProduction,
       surveyForestDistricts, retryDisconnectedTownPlot, populationBeforeInfill,
-      ...(roof ? { verifyPlot: roof.verifyPlot, screenPlotPose: roof.verifyPose } : {}),
+      retryCityResidentialReservations: retryCityResidentialReservations || useProduction && classification === 'city' && !populationBeforeInfill,
+      ...(plotBudget ? { verifyPlot: plotBudget.verifyPlot, screenPlotPose: plotBudget.verifyPose } : {}),
       ...(selectedRegion ? { onRoadSurvey(road) {
         roads.push(road);
         if (classification !== 'village') console.log(JSON.stringify({ stage: 'road progress', site: site.id,
@@ -312,7 +316,7 @@ for (const seed of seeds) {
         }
       },
     }, { ...(classification === 'town' ? { posesPerBatch: 32 } : {}),
-      ...(roof ? { preparePlot: roof.preparePlot } : {}), async verifyLayout(proposal) {
+      ...(plotBudget ? { preparePlot: plotBudget.preparePlot } : {}), async verifyLayout(proposal) {
       function refused(result) {
         refusedLayouts[result.state] = (refusedLayouts[result.state] ?? 0) + 1;
         if (selectedRegion && classification !== 'village') console.log(JSON.stringify({ stage: 'native draft refused', site: site.id,
@@ -326,6 +330,15 @@ for (const seed of seeds) {
         if (!placement.ok) return refused(placement);
         const road = prepareCombinedSettlementRoad({ ...placement, survey: proposal, verifyNavigation: true, allowCompactPack1 });
         if (!road.ok) return refused(road);
+        if (classification === 'city' && selectedRegion) {
+          const pavingSha256 = sha(road.record);
+          const evidence = { placement: placement.record, paving: road.record,
+            approaches: proposal.plots.map(({ candidate }) => candidate.approaches[0]), streets: proposal.links };
+          await writeFile(output + '.paved-' + pavingSha256 + '.json.gz', gzipSync(JSON.stringify(evidence)), { flag: 'wx' }).catch(error => {
+            if (error.code !== 'EEXIST') throw error;
+          });
+          console.log(JSON.stringify({ stage: 'native City construction and roads verified', site: site.id, pavingSha256 }));
+        }
         if (requirePopulation) {
           const { stage } = openVillagePlacementStage(road.record, placement.scope);
           assert.ok(stage?.road.length);
@@ -334,12 +347,21 @@ for (const seed of seeds) {
           assert.equal(reopened.source, 'primary');
           mountSettlementConstruction(reopened.world, reopenedStorage, { includePack3: Object.hasOwn(stage.staged, 'pack3'),
             allowCompactPack1 });
-          homes = production ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, biome) :
-            inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, homeTemplates);
+          const useProductionServices = (useProduction && production.acceptsSite(site)) || (classification === 'village' && regionalCandidate);
+          let mountedServices;
+          if (useProductionServices) {
+            const { homes: verifiedHomes, ...services } = await production.verifyServices(reopened.world, site, stage.plots,
+              proposal.plots, { includeHomes: true });
+            homes = verifiedHomes;
+            mountedServices = services;
+          } else {
+            homes = production ? inspectSettlementHomes(reopened.world, site.id, stage.plots, production.homeTemplates, biome) :
+              inspectOrdinaryDesertVillageHomes(reopened.world, site.id, stage.plots, homeTemplates);
+          }
           const minimumResidents = capacity?.minimumResidents ?? 8;
           if (homes.length < minimumResidents) return refused({ ok: false, state: 'incomplete-mounted-residence', beds: homes.length, minimumResidents });
-          if ((useProduction && production.acceptsSite(site)) || (classification === 'village' && regionalCandidate)) {
-            verifiedServices = await production.verifyServices(reopened.world, site, stage.plots, proposal.plots);
+          if (mountedServices) {
+            verifiedServices = mountedServices;
             if (!verifiedServices.ok) return refused({ ...verifiedServices, state: 'incomplete-mounted-services' });
           } else if (snowCandidate && inspectSnowVillageWorkplaces(reopened.world, stage.plots).length !== 2) {
             return refused({ ok: false, state: 'incomplete-mounted-snow-workplaces' });
@@ -381,6 +403,7 @@ for (const seed of seeds) {
 }
 await writeFile(output, JSON.stringify({
   scope: populationBeforeInfill ? 'Native population-before-infill layout diagnostic' :
+    retryCityResidentialReservations ? 'Native city residential reservations layout diagnostic' :
     useProduction ? 'Native production catalog cohort' : 'Source-bound native feasibility diagnostic without production admissions',
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
   ...(clearingFlag ? { forestClearing: siteCandidate } : {}),

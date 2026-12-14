@@ -1,10 +1,8 @@
 import { deliveryStockForPolicy, desertLumberyardStockPolicy } from '../age-of-discovery/commerce-settlement.mjs';
-import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
-import { combinedVillagePlacementScope } from './service-placement.mjs';
-import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
+import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
 const delivery = deliveryStockForPolicy(desertLumberyardStockPolicy);
 
@@ -24,15 +22,9 @@ export const desertLumberyardWorkday = Object.freeze({
 });
 
 export async function openDesertLumberyard(ports, receipts) {
-  const { scope, placement } = receipts;
   const [workplace] = await openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: [desertLumberyardWorkday] });
   if (!workplace || !ports.isCurrent()) return null;
-  const readSupplyCycle = () => Math.min(workplace.citizen.readCompletedCycles() ?? 0, delivery.capacity);
-  const commerce = await openStockSettlementCommerce({
-    indexedDB: mountainV8DatabaseFactory(ports.indexedDB), scope: combinedVillagePlacementScope(scope), seed: scope.seed,
-    isCurrent: ports.isCurrent, readSupplyCycle,
-    readCounter: () => ports.canTrade?.() === true && readSupplyCycle() > 0 ? workplace.observe() : null,
-  }, { label: desertLumberyardWorkday.building, placementReference: placement.request.evidence,
+  const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace, { label: desertLumberyardWorkday.building,
     terms: { ...redwashTerms, itemId: delivery.itemId, merchantId: delivery.canonicalId,
       placementVersion: workplace.sourceVersion, catalogRevision: 'civ:desert-lumberyard:wares-v1',
       valuationRevision: 'adventure:ad5:desert-lumberyard-v1', stockPolicyRevision: desertLumberyardStockPolicy,

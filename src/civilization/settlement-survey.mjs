@@ -53,15 +53,17 @@ function defaultPlotOptions(entry, site) {
   };
 }
 
-function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, isCurrent) {
+function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, isCurrent, outerDistrict = false) {
   const { dimensions: [width, , depth], orientations, setbacks } = entry.placement;
   const shapes = [...new Set(orientations.map(turn => turn % 2))]
     .map(quarterTurn => quarterTurn ? [depth, width] : [width, depth]);
   const [siteX, , siteZ] = site.center;
-  const spacing = Math.ceil(site.radius / 2), reach = site.radius * 5;
+  const spacing = Math.ceil(site.radius / 2);
+  const reach = site.radius * (outerDistrict ? 8 : 5);
   const ranked = [];
   for (let dz = -reach; dz <= reach; dz += spacing) {
     for (let dx = -reach; dx <= reach; dx += spacing) {
+      if (outerDistrict && Math.max(Math.abs(dx), Math.abs(dz)) <= site.radius * 5) continue;
       const x = siteX + dx, z = siteZ + dz;
       if (isReserved(x, z) || settlementBiomeAt(x, z, seed) !== site.biome) continue;
       const center = bearingColumnAt(x, z);
@@ -93,7 +95,8 @@ function* scanCityPlotOptions(entry, site, seed, isReserved, bearingColumnAt, is
   // Settlement placement still checks the full rotated footprint and original
   // approaches. The sparse district survey only places promising areas first.
   const hearth = entry.canonicalId.startsWith('r1:');
-  return { centers, radius: 8, stride: 2, supportApproach: hearth, tradeApproach: !hearth };
+  return { centers, radius: outerDistrict ? 16 : 8, stride: 2, supportApproach: hearth, tradeApproach: !hearth,
+    ...(outerDistrict && { outsideBearingIndex: true, includeFineAlignments: true, detourApproach: true }) };
 }
 
 /** Find plots and walkable connections without changing the save.
@@ -169,7 +172,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true, screenPlotPose,
   onPlotSurvey, onRoadSurvey, onLayoutRefusal, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
-  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false }, checkLayout = false, loadPlotSource = false) {
+  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
+  retryCityResidentialReservations = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -202,8 +206,12 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const reservedGround = (x, z) => preserveRegion && !settlementRegionContains(regionX, regionZ, x, z) ||
     isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
-  const reservedRoad = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
-  const reservedPlot = (x, z) => reservedRoad(x, z) || roadExits.some(exit => exit?.has(x + ',' + z));
+  let cityReservations;
+  const openCityReservations = () => cityReservations ??= indexSettlementReservations(plots, reservations, roadExits);
+  const reservedRoad = (x, z) => reservedGround(x, z) || (rankedCity ? openCityReservations().road(x, z) :
+    reservations.some(reserves => reserves(x, z)));
+  const reservedPlot = (x, z) => reservedRoad(x, z) || (rankedCity ? openCityReservations().exit(x, z) :
+    roadExits.some(exit => exit?.has(x + ',' + z)));
   const surveyGround = Object.freeze({ isReserved: reservedPlot });
   const rankedVillage = rankVillageFoundations && site.classification === 'village' && !plotOptions;
   const rankedTown = rankTownFoundations && site.classification === 'town' && !plotOptions;
@@ -214,7 +222,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const bearingReach = rankedCity || forestDistricts ? 256 : 192;
   const maxDistrictDistance = rankedCity || forestDistricts ? 320 : 240;
   let foundationTerrain, screenFoundation, residentialClearings;
-  function* foundationOptions(entry, fallback) {
+  function* foundationOptions(entry, fallback, denseInfillOffset) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
     if (!exactVillage && !rankedTown && !rankedCity)
       return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
@@ -227,14 +235,16 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     }
     const conflicts = entry.category === 'house' ? undefined : residentialClearings;
     const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts, maxDistrictDistance,
-      rankedCity, screenFoundation);
+      rankedCity, screenFoundation, denseInfillOffset === undefined ? 16 : 32);
     const hearth = entry.canonicalId.startsWith('r1:');
-    const centers = ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8);
-    return { centers, radius: 4, stride: 1,
+    const start = denseInfillOffset ?? (fallback ? 8 : 0);
+    const centers = ranked.slice(start, start + 8);
+    return { centers, radius: denseInfillOffset === undefined ? 4 : 16, stride: 1,
       supportApproach: hearth, tradeApproach: !hearth, detourApproach: true };
   }
   const primary = rankedFoundations ? entry => foundationOptions(entry, false) : plotOptions;
   const secondary = rankedFoundations ? entry => foundationOptions(entry, true) : fallbackPlotOptions;
+  const outerCityDistrict = entry => scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent, true);
   const planFor = (entry, pose, terrain) => offer.plan(entry, pose, terrain) ?? { ok: false, reason: 'catalog-ineligible' };
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
@@ -249,7 +259,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     return bearingColumns.get(key);
   };
 
-  function roadExit(candidate) {
+  function roadExit(candidate, roadReserved = reservedRoad) {
     const approach = candidate.approaches[0], start = approach.at(-1);
     const distance = Math.min(4, approach.length - 1);
     const structure = hearthPlotReservation(candidate);
@@ -267,7 +277,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       }
       for (const [dx, dz] of roadDirections) {
         const nx = x + dx, nz = z + dz, id = key(nx, nz);
-        if (seen.has(id) || structure(nx, nz) || reservedRoad(nx, nz) || settlementBiomeAt(nx, nz, world.seed) !== site.biome) continue;
+        if (seen.has(id) || structure(nx, nz) || roadReserved(nx, nz) || settlementBiomeAt(nx, nz, world.seed) !== site.biome) continue;
         const surface = bearingColumnAt(nx, nz);
         if (!surface || surface.water || Math.abs(surface.topY + 1 - feet) > STEP_HEIGHT) continue;
         seen.add(id);
@@ -278,9 +288,20 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   }
 
   const usedSearchOptions = [], skippedPoses = [];
-  function* scanSlot(slot, searchOptions) {
+  function rememberPlot(entry, candidate, options, exit, searchOptions) {
+    const { tradeApproach, supportApproach, detourApproach } = options;
+    plots.push({ entry, candidate });
+    selected.push(entry.canonicalId);
+    reservations.push(hearthPlotReservation(candidate));
+    placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach });
+    roadExits.push(exit);
+    usedSearchOptions.push(searchOptions);
+    cityReservations = null;
+  }
+
+  function* scanSlot(slot, searchOptions, retainedEntry) {
     const skipped = skippedPoses[slot];
-    const candidates = offer.candidates(slot, selected, candidatesPerPlot);
+    const candidates = retainedEntry ? [retainedEntry] : offer.candidates(slot, selected, candidatesPerPlot);
     if (plotPriority || skipped) candidates.sort((a, b) =>
       (plotPriority?.(b) ?? 0) - (plotPriority?.(a) ?? 0) ||
       Number(skipped?.has(a.canonicalId) ?? false) - Number(skipped?.has(b.canonicalId) ?? false));
@@ -304,7 +325,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
-          ...(screenFoundation ? {
+          ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
           } : {}),
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
@@ -330,16 +351,88 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       if (!candidate) continue;
       yield;
       if (!isCurrent()) return null;
-      plots.push({ entry, candidate });
-      const { tradeApproach, supportApproach, detourApproach } = options;
-      placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach });
-      selected.push(entry.canonicalId);
-      reservations.push(hearthPlotReservation(candidate));
-      roadExits.push(exit);
-      usedSearchOptions.push(searchOptions);
+      rememberPlot(entry, candidate, options, exit, searchOptions);
       return true;
     }
     return false;
+  }
+
+  function* reserveCityHousing(layout) {
+    const keys = layout.map(({ entry }) => entry.canonicalId);
+    const vacancies = offer.count - keys.length;
+    const bedDeficit = offer.minimumResidents - offer.placedHousing(keys);
+    const homes = offer.candidates(keys.length, keys, candidatesPerPlot).filter(entry => entry.category === 'house' && residentCapacity(entry) > 0)
+      .sort((a, b) => residentCapacity(b) - residentCapacity(a)).slice(0, vacancies);
+    if (homes.reduce((beds, entry) => beds + residentCapacity(entry), 0) < bedDeficit) return false;
+
+    const reservedHomes = [], displaced = new Set();
+    const newRoad = (x, z) => reservedGround(x, z) || reservedHomes.some(home => home.reservation(x, z));
+    const newPlot = (x, z) => newRoad(x, z) || reservedHomes.some(home => home.exit.has(x + ',' + z));
+    for (const entry of homes) {
+      const centers = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, newPlot, [], maxDistrictDistance,
+        true, screenFoundation);
+      if (loadPlotSource && centers.length) yield { entry, site, isCurrent };
+      if (!isCurrent()) return false;
+      let home;
+      for (let start = 0; start < centers.length && !home; start += 8) {
+        const options = { centers: centers.slice(start, start + 8), radius: 16, stride: 1,
+          supportApproach: true, tradeApproach: false, detourApproach: true };
+        const search = scanHearthPlot(world, site, entry.placement,
+          (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
+            ...options, isReserved: newPlot, bearingColumnAt,
+            ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
+            screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
+            acceptPlacement(candidate) {
+              if (!candidate.approaches[0]?.length || verifyPlot(entry, candidate) !== true) return false;
+              const exit = roadExit(candidate, newRoad);
+              if (!exit) return false;
+              const reservation = hearthPlotReservation(candidate);
+              const conflicts = layout.filter(lot => !displaced.has(lot) && (
+                cityPlotsOverlap(candidate, reservation, lot.candidate, lot.reservation) ||
+                pathTouchesReservation(exit, lot.reservation) || pathTouchesReservation(lot.exit, reservation)));
+              if (displaced.size + conflicts.length > 2) return 'housing-reservation-displacement';
+              for (const lot of conflicts) displaced.add(lot);
+              home = { entry, candidate, options, exit, reservation };
+              return true;
+            },
+          });
+        let step = search.next();
+        while (!step.done) {
+          yield;
+          if (!isCurrent()) return false;
+          step = search.next();
+        }
+        const { attempts, refusals, indexedRefusals, screenedPoseRefusals } = step.value;
+        onPlotSurvey?.({ canonicalId: entry.canonicalId, slot: keys.length + reservedHomes.length, selectedCount: offer.count,
+          placed: Boolean(home), centers: options.centers.length, attempts, refusals, indexedRefusals, screenedPoseRefusals });
+      }
+      if (!home) return false;
+      reservedHomes.push(home);
+    }
+    // Reuse exact surveyed positions. The displaced roles and beds must pass
+    // the normal weighted offer, terrain, road and complete draft checks.
+    plots.length = selected.length = reservations.length = placementOptions.length = usedSearchOptions.length = roadExits.length = skippedPoses.length = 0;
+    cityReservations = null;
+    for (const { entry, candidate, options, exit } of [...layout.filter(lot => !displaced.has(lot)), ...reservedHomes])
+      rememberPlot(entry, candidate, options, exit, primary);
+    return true;
+  }
+
+  const refusedCityPoses = new Map();
+  function* relocateCityPlot(sectionKey) {
+    const index = lastPlotInSection(plots, sectionKey);
+    if (index < 0) return false;
+    const { entry, candidate } = plots[index];
+    const refused = refusedCityPoses.get(entry.canonicalId) ?? new Set();
+    refused.add(poseKey(candidate));
+    refusedCityPoses.set(entry.canonicalId, refused);
+    const slots = [plots, selected, reservations, placementOptions, roadExits, usedSearchOptions];
+    for (const list of slots) list.splice(index, 1);
+    cityReservations = null;
+    skippedPoses[plots.length] = new Map([[entry.canonicalId, refused]]);
+    const moved = (yield* scanSlot(plots.length, primary, entry)) || (yield* scanSlot(plots.length, secondary, entry));
+    if (moved) for (const list of slots) list.splice(index, 0, list.pop());
+    return moved;
   }
 
   function proposal(links) {
@@ -352,6 +445,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   }
 
   let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0, mostPlaced = 0;
+  let reservationLayout, reservationAttempted = false, cityRelocations = 0;
   const rewinds = retryObstructedLayouts ? (exactVillage || rankedCity ? scarceVillageRewindDepths : layoutRewindDepths) : [];
   const targetedSections = new Set();
   const targetedRoadPlots = new Set();
@@ -365,7 +459,23 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
         if ((rankedTown || rankedCity) && searchOptions === secondary) searchOptions = primary;
         continue;
       }
-      if (!secondary || searchOptions === secondary) break;
+      if (!secondary || searchOptions === secondary) {
+        if (reservationAttempted && plots.length === offer.count - 1 && searchOptions === secondary) {
+          // The last exact residence may need a wider alignment search once
+          // required services and the scarce housing lots have reserved land.
+          let fitted;
+          for (const offset of [0, 8, 16, 24]) {
+            fitted = yield* scanSlot(plots.length, entry => foundationOptions(entry, false, offset));
+            if (!isCurrent()) return { ok: false, state: 'stale-world' };
+            if (fitted) break;
+          }
+          if (!fitted) {
+            yield* scanSlot(plots.length, outerCityDistrict);
+            if (!isCurrent()) return { ok: false, state: 'stale-world' };
+          }
+        }
+        break;
+      }
       searchOptions = secondary;
       yield 'fallback-district';
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
@@ -407,7 +517,30 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       firstFailure = failure;
       mostPlaced = plots.length;
     }
-    if (!plots.length || attempt === rewinds.length) {
+    if (retryCityResidentialReservations && rankedCity && !reservationAttempted && offer.placedHousing &&
+        failure.state === 'incomplete-settlement' && !missing?.length && plots.length >= offer.count - 2 &&
+        offer.placedHousing(selected) < offer.minimumResidents &&
+        (!reservationLayout || plots.length > reservationLayout.length || plots.length === reservationLayout.length &&
+          offer.placedHousing(selected) > offer.placedHousing(reservationLayout.map(({ entry }) => entry.canonicalId)))) {
+      reservationLayout = plots.map((plot, index) => ({ ...plot, options: placementOptions[index],
+        reservation: reservations[index], exit: roadExits[index] }));
+    }
+    if (attempt >= rewinds.length && reservationLayout && !reservationAttempted) {
+      reservationAttempted = true;
+      yield 'residential-reservations';
+      if (yield* reserveCityHousing(reservationLayout)) {
+        searchOptions = primary;
+        continue;
+      }
+      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+    }
+    if (reservationAttempted && failure.state === 'construction-layout-refused' && cityRelocations < 3) {
+      cityRelocations++;
+      yield 'city-render-relocation';
+      if (yield* relocateCityPlot(failure.sectionKey)) continue;
+      if (!isCurrent()) return { ok: false, state: 'stale-world' };
+    }
+    if (!plots.length || attempt >= rewinds.length) {
       const { retry, ...refusal } = nativeRefusal ?? firstFailure;
       return { ok: false, ...refusal, site };
     }
@@ -438,9 +571,62 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     skippedPoses[rewind] = refused;
     searchOptions = usedSearchOptions[rewind];
     plots.length = selected.length = reservations.length = placementOptions.length = usedSearchOptions.length = roadExits.length = rewind;
+    cityReservations = null;
     yield 'alternate-layout';
     if (!isCurrent()) return { ok: false, state: 'stale-world' };
   }
+}
+
+/** Index only which exact placement predicates can cover a chunk. */
+export function indexSettlementReservations(plots, reservations, roadExits) {
+  const chunks = new Map(), exits = new Map();
+  function add(reserves, cx, cz) {
+    if (!chunks.has(cx)) chunks.set(cx, new Map());
+    const column = chunks.get(cx);
+    if (!column.has(cz)) column.set(cz, new Set());
+    column.get(cz).add(reserves);
+  }
+  for (const [index, { candidate }] of plots.entries()) {
+    const reserves = reservations[index];
+    const { min, max } = candidate.plan.bounds;
+    for (let cx = chunkCoord(min[0]); cx <= chunkCoord(max[0] - 1); cx++) {
+      for (let cz = chunkCoord(min[2]); cz <= chunkCoord(max[2] - 1); cz++) add(reserves, cx, cz);
+    }
+    for (const lane of candidate.approaches) {
+      for (const [x, , z] of lane) add(reserves, chunkCoord(x), chunkCoord(z));
+    }
+  }
+  for (const keys of roadExits) {
+    for (const key of keys ?? []) {
+      const [x, z] = key.split(',').map(Number);
+      if (!exits.has(x)) exits.set(x, new Set());
+      exits.get(x).add(z);
+    }
+  }
+  return {
+    road(x, z) {
+      if (!Number.isInteger(x) || !Number.isInteger(z)) return reservations.some(reserves => reserves(x, z));
+      const candidates = chunks.get(chunkCoord(x))?.get(chunkCoord(z));
+      if (candidates) for (const reserves of candidates) if (reserves(x, z)) return true;
+      return false;
+    },
+    exit: (x, z) => exits.get(x)?.has(z) === true,
+  };
+}
+
+function pathTouchesReservation(path, reservation) {
+  for (const key of path ?? []) {
+    const separator = key.indexOf(',');
+    if (reservation(Number(key.slice(0, separator)), Number(key.slice(separator + 1)))) return true;
+  }
+  return false;
+}
+
+function cityPlotsOverlap(first, firstReserves, second, secondReserves) {
+  const a = first.plan.bounds, b = second.plan.bounds;
+  return a.min[0] < b.max[0] && b.min[0] < a.max[0] && a.min[2] < b.max[2] && b.min[2] < a.max[2] ||
+    first.approaches.some(lane => lane.some(([x, , z]) => secondReserves(x, z))) ||
+    second.approaches.some(lane => lane.some(([x, , z]) => firstReserves(x, z)));
 }
 
 function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearingColumnAt, onRoadSurvey) {

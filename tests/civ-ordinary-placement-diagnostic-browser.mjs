@@ -3,16 +3,27 @@ import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { worldSlotKey } from '../src/seeds.mjs';
+import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 
 const origin = process.env.VEILREACH_ORIGIN;
 const [nativePath, siteId, output, ...coordinates] = process.argv.slice(2);
+const clearancePoint = process.env.CIV_ORDINARY_CLEARANCE_POINT?.split(',');
 assert.ok(/^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) && nativePath && siteId && output &&
   coordinates.length === 3 && coordinates.every(value => /^-?\d+$/.test(value)),
 'Pass a loopback origin, native production report, exact site ID, output path and prepared x, feet, z.');
+assert.ok(!clearancePoint || clearancePoint.length === 3 && clearancePoint.every(value => /^-?\d+$/.test(value)));
 const bytes = await readFile(nativePath);
 const native = JSON.parse(nativePath.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 const row = native.rows.find(candidate => candidate.site.id === siteId);
 assert.ok(native.qualifiedVersions > 0 && row?.state === 'native-draft' && row.verifiedHomes.length >= 8);
+if (clearancePoint) {
+  const [x, , z] = clearancePoint.map(value => Number(value) + .5);
+  // The stock walker stops within .14 blocks of its target. Keep that
+  // whole tolerance outside the protection used by ordinary placement.
+  assert.ok(row.plots.every(({ bounds: { min, max } }) =>
+    x < min[0] - 1.14 || x > max[0] + 1.14 || z < min[2] - 1.14 || z > max[2] + 1.14));
+  assert.ok(row.travel.streets.every(line => line.every(([px, , pz]) => Math.hypot(x - px - .5, z - pz - .5) >= 2.14)));
+}
 const scope = { site: siteId, seed: row.seed, generator: row.generator };
 const expected = { placement: row.placementSha256, paving: row.pavingSha256 };
 const roomIds = row.verifiedHomes.map(home => home.id);
@@ -67,12 +78,32 @@ try {
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  report.preparedApproach = await page.evaluate(point => {
+  const approach = point => page.evaluate(position => {
     const game = window.__mythwroughtTest;
-    const result = game.teleportCave(...point);
+    const result = game.teleportCave(...position);
     game.setOrientation(0, -1.12);
     return result;
-  }, coordinates.map(Number));
+  }, point.map(Number));
+  report.preparedApproach = await approach(coordinates);
+  if (clearancePoint) {
+    await save();
+    await wait(() => ['awaiting-clearance', 'placed', 'refused'].includes(document.querySelector('#scene').dataset.ordinaryVillagePhase), undefined, 480000);
+    const held = await announce();
+    report.beforeClearance = held;
+    assert.equal(held.status.phase, 'awaiting-clearance');
+    assert.equal(held.status.deferred, siteId);
+    assert.equal(held.status.surveyStarts, 1);
+    assert.equal(held.live.site, null);
+    await new Promise(resolve => setTimeout(resolve, 2900));
+    const retained = await announce();
+    assert.equal(retained.status.phase, 'awaiting-clearance');
+    assert.equal(retained.status.deferred, siteId);
+    assert.equal(retained.status.surveyStarts, 1);
+    assert.equal(retained.live.site, null);
+    const [x, y, z] = clearancePoint.map(Number);
+    const clearApproach = await walkStockStop(page, [x + .5, y, z + .5], -1.12);
+    report.clearance = { held, retained, clearApproach };
+  }
   await save();
   const started = performance.now();
   let observed;
@@ -83,11 +114,15 @@ try {
       report.phases.push({ phase, wallMilliseconds: Math.round(performance.now() - started) });
     report.observed = observed;
     await save();
-    assert.ok(!phase || ['surveying', 'building', 'placed'].includes(phase), JSON.stringify(observed));
+    assert.ok(!phase || ['surveying', 'awaiting-clearance', 'building', 'placed'].includes(phase), JSON.stringify(observed));
     if (observed.live.site?.site === siteId && roomIds.every(id => observed.live.citizens.includes(id))) break;
     await new Promise(resolve => setTimeout(resolve, 1000));
   } while (performance.now() - started < 240000);
   assert.equal(observed.live.site?.site, siteId);
+  if (clearancePoint) {
+    assert.equal(observed.status.surveyStarts, 1);
+    assert.equal(observed.status.deferred, null);
+  }
   assert.ok(roomIds.every(id => observed.live.citizens.includes(id)));
   report.receipts = await readReceipts();
   assert.deepEqual(report.receipts, expected);
@@ -107,6 +142,7 @@ try {
   await save();
 } catch (error) {
   report.failure = String(error);
+  report.finalStatus = await announce().catch(() => null);
   await save();
   throw error;
 } finally {

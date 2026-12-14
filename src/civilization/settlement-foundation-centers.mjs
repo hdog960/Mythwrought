@@ -215,7 +215,8 @@ function orderBearingCenters(site, contract, terrain, competingFootprints, maxDi
 }
 
 export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240,
-  preferVerifiedContacts = false, screenFoundation = (contract, x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns)) {
+  preferVerifiedContacts = false, screenFoundation = (contract, x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns),
+  centerLimit = 16) {
   const [width, , depth] = contract.dimensions;
   const { top, size, startX, startZ } = terrain;
   const ranked = orderBearingCenters(site, contract, terrain, competingFootprints, maxDistance);
@@ -244,7 +245,7 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
     const wx = startX + offset % size, wz = startZ + Math.floor(offset / size);
     if (isReserved(wx, wz)) continue;
     append(wx, wz, offset);
-    if (centers.length === 16) break;
+    if (centers.length === centerLimit) break;
   }
   return centers;
 }

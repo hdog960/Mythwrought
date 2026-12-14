@@ -25,7 +25,10 @@ const regionalWorkplaces = [...regionalBarns, ...regionalServices];
 const regionalVillageBiomes = ['temperate', 'mountain', 'enchanted-forest'];
 
 export function inspectProductionVillageServices(world, site, plots, homeTemplates) {
-  const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
+  return inspectVillageServices(world, site, plots, inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length);
+}
+
+function inspectVillageServices(world, site, plots, beds) {
   const snow = site.biome === 'snow';
   const regional = regionalVillageBiomes.includes(site.biome);
   const workplaces = snow ? inspectSnowVillageWorkplaces(world, plots) : regional ?
@@ -39,8 +42,7 @@ export function inspectProductionVillageServices(world, site, plots, homeTemplat
   return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
 }
 
-function inspectDesertTownServices(world, site, plots, homeTemplates, minimumResidents, surveyedPlots) {
-  const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
+function inspectDesertTownServices(world, plots, beds, minimumResidents, surveyedPlots) {
   const workplaces = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
   const innkeepers = inspectDesertVillageWorkplaces(world, plots).filter(({ contract }) => contract.occupation === 'innkeeper');
   const missing = [];
@@ -102,11 +104,19 @@ export async function openOrdinaryDesertProduction({
       site.biome === 'desert' && (site.classification === 'town' && townReady || site.classification === 'city' && cityReady),
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
       opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
-    verifyServices(world, site, plots, surveyedPlots) {
-      if (site.classification === 'city') return import('./original-desert-city-services.mjs').then(({ inspectOriginalDesertCityServices }) =>
-        inspectOriginalDesertCityServices(world, site, plots, residences.templates, desertCity.minimumResidents, opened.catalog, surveyedPlots));
-      if (site.classification === 'town') return inspectDesertTownServices(world, site, plots, residences.templates, desertTown.minimumResidents, surveyedPlots);
-      return inspectProductionVillageServices(world, site, plots, residences.templates);
+    async verifyServices(world, site, plots, surveyedPlots, { includeHomes = false } = {}) {
+      const homes = inspectSettlementHomes(world, site.id, plots, residences.templates, site.biome);
+      let services;
+      if (site.classification === 'city') {
+        const { inspectOriginalDesertCityServices } = await import('./original-desert-city-services.mjs');
+        services = await inspectOriginalDesertCityServices(world, site, plots, residences.templates, desertCity.minimumResidents,
+          opened.catalog, surveyedPlots, homes.length);
+      } else if (site.classification === 'town') {
+        services = inspectDesertTownServices(world, plots, homes.length, desertTown.minimumResidents, surveyedPlots);
+      } else {
+        services = inspectVillageServices(world, site, plots, homes.length);
+      }
+      return includeHomes ? { ...services, homes } : services;
     },
   });
 }

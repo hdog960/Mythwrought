@@ -18,8 +18,8 @@ const inspectAuthoredService = {
 };
 
 /** Verify the selected services against the cold, paved City draft before committing the delivery. */
-export async function inspectOriginalDesertCityServices(world, site, plots, homeTemplates, minimumResidents, catalog, surveyedPlots) {
-  const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
+export async function inspectOriginalDesertCityServices(world, site, plots, homeTemplates, minimumResidents, catalog, surveyedPlots,
+  beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length) {
   const workplaces = inspectDesertVillageWorkplaces(world, plots);
   const market = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, ...originalDesertShopWorkplaces]);
   const services = new Set([...market, ...workplaces].map(({ contract }) => contract.canonicalId));
@@ -27,14 +27,19 @@ export async function inspectOriginalDesertCityServices(world, site, plots, home
     if (inspectPlacedSettlementTemple(world, plots, contract)) services.add(contract.canonicalId);
   }
 
-  const checked = await Promise.all(plots.map(async plot => {
+  const checked = [];
+  for (const plot of plots) {
     const { canonicalId, sourceVersion } = plot;
     const category = catalog.get(canonicalId)?.category;
-    if (category === 'house' || services.has(canonicalId)) return { category, canonicalId, ok: true };
+    if (category === 'house' || services.has(canonicalId)) {
+      checked.push({ category, canonicalId, ok: true });
+      continue;
+    }
+    // Leave capacity for the live settlement owner while checking this draft.
     const inspect = inspectAuthoredService[category];
     const blueprint = inspect && await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
-    return { category, canonicalId, ok: Boolean(blueprint && inspect(world, blueprint, plot)) };
-  }));
+    checked.push({ category, canonicalId, ok: Boolean(blueprint && inspect(world, blueprint, plot)) });
+  }
   const missing = checked.filter(({ ok }) => !ok).map(({ canonicalId }) => canonicalId);
   const present = representedSettlementFunctions('city', checked.filter(({ ok }) => ok).map(({ category }) => category));
   for (const role of ['housing', 'market', 'industry', 'civic', 'education', 'religion']) {

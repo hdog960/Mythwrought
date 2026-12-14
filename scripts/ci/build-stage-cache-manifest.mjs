@@ -9,6 +9,32 @@ const stagedPaths=[
 ];
 
 const importMapMarker=/<script type="importmap" id="releaseModulePins">[\s\S]*?<\/script>/;
+const productionDirectory='./assets/civilization/ordinary-desert-production/';
+const productionPins=productionDirectory+'catalog-pins.mjs';
+
+async function includeProductionGeometry(root,worker,paths,updatePins){
+  if(!paths.includes(productionPins))return paths;
+  const source=await readFile(resolve(root,productionPins),'utf8');
+  const declaration=/^export const pins = (\{[\s\S]*\});\s*$/.exec(source);
+  if(!declaration)throw new Error('Invalid ordinary production catalog pins');
+  const {geometry}=JSON.parse(declaration[1]);
+  const required=Object.entries(geometry).map(([version,producer])=>{
+    if(!/^[a-f0-9]{64}$/.test(version)||!/^[a-z0-9-]+(?:\/[a-z0-9-]+)*$/.test(producer))
+      throw new Error('Invalid ordinary production geometry path');
+    return './assets/civilization/'+producer+'/'+version+'.json.gz';
+  });
+  const absent=required.filter(path=>!paths.includes(path)).sort();
+  if(!absent.length)return paths;
+  if(!updatePins)throw new Error('Missing ordinary production geometry from the offline shell: '+absent.join(', '));
+  const anchor='  '+JSON.stringify(productionPins)+',';
+  if(!worker.includes(anchor))throw new Error('Missing ordinary production asset insertion point');
+  const patched=worker.replace(anchor,()=>[anchor,...absent.map(path=>'  '+JSON.stringify(path)+',')].join('\n'));
+  const index=paths.indexOf(productionPins)+1;
+  await Promise.all(absent.map(path=>readFile(resolve(root,path))));
+  await writeFile(resolve(root,'sw-m5.js'),patched);
+  return [...paths.slice(0,index),...absent,...paths.slice(index)];
+}
+
 export async function buildStageCacheManifest(root,{updatePins=false}={}) {
   const worker=await readFile(resolve(root,'sw-m5.js'),'utf8');
   const stage=await readFile(resolve(root,'sw-nonblock-stage.js'),'utf8');
@@ -17,7 +43,8 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
   const release=worker.match(/const ASSET_RELEASE='([^']+)'/)?.[1];
   if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'"))
     throw new Error('Stage shell declarations missing or mismatched');
-  const publicPaths=[...common.matchAll(/^\s*"([.]\/[^"]*)",?$/gm)].map(m=>m[1]);
+  const listed=[...common.matchAll(/^\s*"([.]\/[^"]*)",?$/gm)].map(m=>m[1]);
+  const publicPaths=await includeProductionGeometry(root,worker,listed,updatePins);
   const paths=[...publicPaths,...stagedPaths];
   if(!paths.length||new Set(paths).size!==paths.length||paths.some(path=>
       path.includes('..')||/[?#]/.test(path)))throw new Error('Stage shell paths invalid');

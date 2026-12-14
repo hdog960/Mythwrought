@@ -12,18 +12,24 @@ import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { newPlayer, stepPlayer, waterImmersion } from '../../src/physics.mjs';
 import { BLOCK, chunkCoord, collides, terrainHeight } from '../../src/voxel.mjs';
 
-const [output, nativePath, siteId, reusePath, ...extra] = process.argv.slice(2);
-assert.ok(output && nativePath && siteId && !extra.length, 'Pass OUTPUT NATIVE_DRAFT SITE_ID and optionally a previous surface route.');
+const [output, source, siteId, bootstrap, ...extra] = process.argv.slice(2);
+assert.ok(output && source && siteId && !extra.length,
+  'Pass OUTPUT NATIVE_DRAFT SITE_ID [PRIOR_ROUTE] or OUTPUT --generator=ID SITE_ID ALTERNATE_INDEX.');
 const read = async path => {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 };
 const digest = route => createHash('sha256').update(JSON.stringify(route)).digest('hex');
-const [native, earlier] = await Promise.all([read(nativePath), reusePath && read(reusePath)]);
-const production = native.rows.find(row => row.site.id === siteId && row.state === 'native-draft');
-assert.ok(native.qualifiedVersions > 0 && production?.verifiedServices?.ok);
-const { seed, generator, site } = production;
-const qualification = `ordinary-${site.biome}-${site.classification}-native-approach`;
+const surveyOnly = source.startsWith('--generator=');
+const [native, earlier] = surveyOnly ? [] : await Promise.all([read(source), bootstrap && read(bootstrap)]);
+const production = native?.rows.find(row => row.site.id === siteId && row.state === 'native-draft');
+const coordinates = /^civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/.exec(siteId)?.slice(1).map(Number);
+assert.ok(coordinates?.every(Number.isSafeInteger));
+const [seed, regionX, regionZ] = coordinates;
+assert.equal(seed, seed | 0);
+const generator = surveyOnly ? source.slice('--generator='.length) : production?.generator;
+assert.ok(surveyOnly ? /^\d+$/.test(bootstrap ?? '') && Number.isSafeInteger(Number(bootstrap)) :
+  native.qualifiedVersions > 0 && production?.verifiedServices?.ok && production.seed === seed);
 const base = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
 const live = new Pack2LiveWorld(base);
 const initial = JSON.stringify(live.save());
@@ -31,9 +37,15 @@ const initialPack2 = JSON.stringify(live.pack2Snapshot());
 const deny = () => { throw Error('Read-only original surface survey'); };
 const storage = { getItem: () => null, setItem: deny, removeItem: deny };
 const world = mountClosedV41Entrance(live, storage);
+const primary = discoverProceduralSettlementSite(world, regionX, regionZ);
+const site = surveyOnly ? discoverProceduralSettlementSite(world, regionX, regionZ, Number(bootstrap)) : production.site;
+assert.equal(primary?.id, siteId);
+assert.equal(site?.id, siteId);
+const qualification = `ordinary-${site.biome}-${site.classification}-native-approach`;
 const spawn = newPlayer(world);
 const start = [Math.floor(spawn.x), spawn.feet, Math.floor(spawn.z)];
-const [centerX, , centerZ] = site.center;
+// Stock exploration starts the survey near the first available regional center.
+const [centerX, , centerZ] = primary.center;
 const regionId = (x, z) => {
   const { regionX, regionZ } = settlementRegionAt(x, z);
   return `civ:surface-v1:${seed}:${regionX}:${regionZ}`;
@@ -209,6 +221,8 @@ assert.equal(JSON.stringify(live.save()), initial);
 assert.equal(JSON.stringify(world.pack2Snapshot()), initialPack2);
 const used = process.cpuUsage(cpu);
 const report = { seed, generator, qualification, approach, spawn, route, routeSha256: digest(route), checked: checked.size,
+  surveyedCenter: site.center, ...(surveyOnly && { terrainOnly: true }),
+  activationCenter: primary.center,
   rejected, forward, reverse, terrainAndPack2Exact: true, reused, milliseconds: Math.round(performance.now() - began),
   cpuMilliseconds: Math.round((used.user + used.system) / 1000) };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

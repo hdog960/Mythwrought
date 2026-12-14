@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { GLEAMSTEP_RUSH_ID } from '../src/veilreach/flora.mjs';
 import { aimStockVoxel, overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
-import { readRecordedQuestRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
+import { readRecordedQuestRows, readRecordedVoxelRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_REPORT: output, DUPLICATIVE_STOCK_PROFILE: directory,
@@ -14,6 +14,7 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_DAMAGE_FIXTURE: damageFixture, DUPLICATIVE_STOCK_GROUND: groundFile,
   DUPLICATIVE_STOCK_UPPER: upperFile, DUPLICATIVE_STOCK_RESUME: resumeFile,
   DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction,
+  DUPLICATIVE_STOCK_BUILD_REPLAY: buildReplay,
   DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut,
   DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
   DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
@@ -24,8 +25,9 @@ const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
 assert.equal(Boolean(groundFile), Boolean(upperFile));
-assert.ok(!verifyBuild || verifyBuild === '1' && mode === 'duplicative-rpg' && !groundFile && !damageFixture);
+assert.ok(!verifyBuild || verifyBuild === '1' && mode === 'duplicative-rpg' && !groundFile && (!damageFixture || buildReplay));
 assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
+assert.ok(!buildReplay || buildReplay === '1' && verifyBuild === '1' && damageFixture === 'goblin' && !abortAction);
 assert.ok(!verifyHealth || verifyHealth === '1' && mode === 'duplicative-rpg' && !groundFile && !verifyBuild && damageFixture === 'goblin');
 assert.ok(!verifyWindcut || verifyWindcut === '1' && groundFile && (hollowFile || damageFixture === 'goblin'));
 assert.ok(!hollowFile || verifyWindcut && !resumeFile && !damageFixture);
@@ -286,6 +288,7 @@ async function verifyConstruction() {
     return state?.revision > previous && !state.paused && game.block(...cell) === block && state.revision;
   }, { cell, block, previous });
   const block = () => page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell);
+  if (buildReplay) await wait(() => window.__mythwroughtTest.duplicativeStatus().statistics.currentTime >= 25000000);
   await aimStockVoxel(page, support, .95);
   await page.locator('#place').tap();
   const placed = await waitForSavedBlock(3, report.created.temporal.revision);
@@ -293,6 +296,7 @@ async function verifyConstruction() {
   await modeReady();
   assert.equal(await block(), 3);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  if (buildReplay) await wait(() => window.__mythwroughtTest.duplicativeStatus().statistics.currentTime >= 35000000);
   await aimStockVoxel(page, cell);
   await page.locator('#dig').tap();
   const removed = await waitForSavedBlock(0, placed);
@@ -302,6 +306,46 @@ async function verifyConstruction() {
   report.construction = { cell, support, placed, removed, offline: !await page.evaluate(() => navigator.onLine) };
   assert.equal(report.construction.offline, true);
   assert.equal(await historicalBytes(), historical);
+  if (buildReplay) {
+    const first = await readRecordedVoxelRows(page, seed, cell);
+    assert.deepEqual(first.map(({ receipt }) => [receipt.domain, receipt.outcome.before, receipt.outcome.after]),
+      [['construct', 0, 3], ['destroy', 3, 0]]);
+    assert.ok(first[0].at >= 25000000 && first[1].at > first[0].at);
+    await combatDeath();
+    assert.equal(await block(), 0);
+    assert.deepEqual(await readRecordedVoxelRows(page, seed, cell, true), first);
+    report.stage = 'record two current edits before the original construction replays';
+    await save();
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+    await aimStockVoxel(page, support, .95);
+    await page.locator('#place').tap();
+    const currentPlacement = await waitForSavedBlock(3, report.afterDeath.temporal.revision);
+    await aimStockVoxel(page, cell);
+    await page.locator('#dig').tap();
+    await waitForSavedBlock(0, currentPlacement);
+    const current = await readRecordedVoxelRows(page, seed, cell);
+    assert.deepEqual(current.map(({ receipt }) => receipt.outcome), first.map(({ receipt }) => receipt.outcome));
+    assert.ok(current[1].at < first[0].at);
+    const observeHistoricalBlock = (value, at) => wait(({ cell, value, at }) => {
+      const game = window.__mythwroughtTest;
+      const state = game.duplicativeStatus();
+      return state.statistics.currentTime >= at && game.block(...cell) === value &&
+        { clock: state.statistics.currentTime, value: game.block(...cell) };
+    }, { cell, value, at });
+    const historicalPlacement = await observeHistoricalBlock(3, first[0].at);
+    assert.ok(historicalPlacement.clock < first[1].at);
+    const historicalRemoval = await observeHistoricalBlock(0, first[1].at);
+    const saved = await saveActiveLifetime();
+    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+    const cold = await modeReady();
+    assert.equal(cold.temporal.revision, saved.revision);
+    assert.equal(await block(), 0);
+    assert.deepEqual(await readRecordedVoxelRows(page, seed, cell, true), first);
+    assert.deepEqual(await readRecordedVoxelRows(page, seed, cell), current);
+    assert.equal(await historicalBytes(), historical);
+    report.constructionReplay = { first, current, historicalPlacement, historicalRemoval, cold: cold.temporal, offline: !await page.evaluate(() => navigator.onLine) };
+    assert.equal(report.constructionReplay.offline, true);
+  }
   if (!abortAction) return;
 
   report.stage = 'recover from an interrupted stock construction checkpoint';
@@ -883,7 +927,8 @@ try {
     verifyWindcut ? 'stock Windcut quest, historical quest progression and offline recovery verified' :
     journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
     abortAction ? 'interrupted construction checkpoint recovered and retried offline' :
-      verifyBuild ? 'stock construction and removal recovered offline' :
+      buildReplay ? 'stock current and historical construction and removal recovered offline' :
+        verifyBuild ? 'stock construction and removal recovered offline' :
         verifyHealth ? 'stock damage and death recovered through the lifetime checkpoint offline' :
           'stock mode creation, installed cold reload and original save preservation verified';
 } catch (error) {

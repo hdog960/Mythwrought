@@ -85,7 +85,7 @@ export function prepareCombinedSettlementRegion(host, scheduling) {
 export function prepareProceduralSettlementRegion(host, scheduling) {
   return prepareSettlementRegion({ ...host, requireFunctionalComposition: true, preserveBuildingCount: true, preserveOasisAccess: true,
     rankVillageFoundations: true, rankTownFoundations: true, rankCityFoundations: true,
-    retryObstructedLayouts: true, retryDisconnectedTownPlot: true,
+    retryObstructedLayouts: true, retryDisconnectedTownPlot: true, retryCityResidentialReservations: true,
     verifyPavedNavigation: true }, scheduling, false);
 }
 

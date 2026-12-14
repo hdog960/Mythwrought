@@ -1,11 +1,9 @@
 import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
-import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { originalShopWares } from './original-shop-wares.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
-import { combinedVillagePlacementScope } from './service-placement.mjs';
-import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
+import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
 const wares = new Map(originalShopWares.map(ware => [ware.canonicalId, ware]));
 
@@ -73,17 +71,11 @@ export const originalDesertShopWorkplaces = [
 
 export async function openOriginalDesertShops(ports, receipts) {
   const workplaces = await openVillageWorkplaces(ports, receipts, { biome: 'desert', contracts: originalDesertShopWorkplaces });
-  const { scope, placement } = receipts;
   const shops = await Promise.all(workplaces.map(async workplace => {
     const ware = wares.get(workplace.canonicalId);
     const delivery = deliveryStockForPolicy(ware.policy);
-    const readSupplyCycle = () => Math.min(workplace.citizen.readCompletedCycles() ?? 0, delivery.capacity);
     const contract = originalDesertShopWorkplaces.find(row => row.canonicalId === workplace.canonicalId);
-    const commerce = await openStockSettlementCommerce({
-      indexedDB: mountainV8DatabaseFactory(ports.indexedDB), scope: combinedVillagePlacementScope(scope), seed: scope.seed,
-      isCurrent: ports.isCurrent, readSupplyCycle,
-      readCounter: () => ports.canTrade?.() === true && readSupplyCycle() > 0 ? workplace.observe() : null,
-    }, { label: contract.building, placementReference: placement.request.evidence, terms: {
+    const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace, { label: contract.building, terms: {
       ...redwashTerms, itemId: delivery.itemId, merchantId: workplace.canonicalId, placementVersion: workplace.sourceVersion,
       catalogRevision: 'civ:' + contract.key + ':wares-v1', valuationRevision: 'adventure:ad5:' + contract.key + '-v1',
       stockPolicyRevision: ware.policy, stockCapacity: delivery.capacity, stock: 0,
