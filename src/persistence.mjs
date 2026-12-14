@@ -41,6 +41,57 @@ export function saveFingerprint(raw){
   for(let i=0;i<raw.length;i++)h=Math.imul(h^raw.charCodeAt(i),16777619);
   return (h>>>0).toString(16).padStart(8,'0');
 }
+// Keep one exact primary and one previous-good copy for physical construction.
+export function saveConstructionPair(storage,{key,backupKey,previous,next,afterWrite,
+  allowWritePrefix=false,staleSave,backupMismatch,primaryMismatch,rollbackUnverified}){
+  const previousBackup=storage.getItem(backupKey);
+  const primary={key,before:previous,after:next,expected:previous};
+  const backup={key:backupKey,before:previousBackup,after:previous??previousBackup,expected:previousBackup};
+  const slots=[primary,backup];
+  const slotsMatch=()=>slots.every(slot=>storage.getItem(slot.key)===slot.expected);
+  function write(slot,message){
+    if(!slotsMatch())throw Error(staleSave);
+    if(slot.expected===slot.after)return;
+    slot.attempted=true;
+    storage.setItem(slot.key,slot.after);
+    if(storage.getItem(slot.key)!==slot.after)throw Error(message);
+    slot.confirmed=true;
+    slot.expected=slot.after;
+  }
+  try{
+    write(backup,backupMismatch);
+    write(primary,primaryMismatch);
+    afterWrite?.();
+    if(!slotsMatch())throw Error(staleSave);
+    return next;
+  }catch(cause){
+    try{
+      for(const slot of slots){
+        const current=storage.getItem(slot.key);
+        // A torn, unconfirmed write can still be the exact prefix of our
+        // submitted bytes. An unrelated generation has no rollback authority.
+        const torn=allowWritePrefix&&slot.attempted&&!slot.confirmed&&typeof current==='string'&&current.length>0&&
+          current.length<slot.after.length&&slot.after.startsWith(current);
+        if(current!==slot.before&&!(slot.attempted&&current===slot.after)&&!torn)throw Error(staleSave);
+        slot.expected=current;
+      }
+      for(const slot of slots){
+        if(slot.expected===slot.before)continue;
+        if(!slotsMatch())throw Error(staleSave);
+        if(slot.before===null)storage.removeItem(slot.key);
+        else storage.setItem(slot.key,slot.before);
+        slot.expected=slot.before;
+        if(!slotsMatch())throw Error('Construction rollback readback mismatch');
+      }
+    }catch(rollback){
+      const failure=new Error(rollbackUnverified+': '+rollback.message,{cause});
+      failure.rollbackVerified=false;
+      throw failure;
+    }
+    throw cause;
+  }
+}
+
 export function parseWorldData(raw,seed){
   if(typeof raw!=='string'||raw.length>MAX_IMPORT_BYTES)throw Error('Invalid or oversized world data');
   const parsed=JSON.parse(raw);

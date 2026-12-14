@@ -4,6 +4,8 @@
 import {createPack3RuntimeStage,PACK3_RUNTIME_LIMIT,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,Pack3ChunkBudgetExceeded} from './pack3-runtime.mjs';
 import {resolvePack3BuilderAsset,PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS,Pack3UncertifiedRotation} from './pack3.mjs';
 
+import {saveConstructionPair} from '../persistence.mjs';
+
 export const PACK3_OVERLAY_STORAGE_PREFIX='mythwrought-pack3-construction-v1:';
 export const PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX=':previous-good';
 export const PACK3_MAX_ADDED_VERTICES_PER_CHUNK=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT;
@@ -37,57 +39,11 @@ export function combinePack3ChunkMesh(legacy,runtime,cx,cz,section=0){
 }
 const staleSave='Pack 3 construction changed outside this session; reload before editing';
 
-// The live save and explicit import both secure their own backup before
-// replacing the same seed primary. Compensate only bytes this action owns.
-export function commitPack3Overlay(storage,{key,backupKey,previous,next,afterWrite,
-  backupMismatch='Pack 3 previous-good backup readback mismatch',
-  primaryMismatch='Physical block save readback mismatch'}){
-  const previousBackup=storage.getItem(backupKey);
-  const primary={key,before:previous,after:next,expected:previous};
-  const backup={key:backupKey,before:previousBackup,after:previous??previousBackup,expected:previousBackup};
-  const slots=[primary,backup];
-  const slotsMatch=()=>slots.every(slot=>storage.getItem(slot.key)===slot.expected);
-  function write(slot,message){
-    if(!slotsMatch())throw Error(staleSave);
-    if(slot.expected===slot.after)return;
-    slot.attempted=true;
-    storage.setItem(slot.key,slot.after);
-    if(storage.getItem(slot.key)!==slot.after)throw Error(message);
-    slot.confirmed=true;
-    slot.expected=slot.after;
-  }
-  try{
-    write(backup,backupMismatch);
-    write(primary,primaryMismatch);
-    afterWrite?.();
-    if(!slotsMatch())throw Error(staleSave);
-    return next;
-  }catch(cause){
-    try{
-      for(const slot of slots){
-        const current=storage.getItem(slot.key);
-        // A torn, unconfirmed write can still be the exact prefix of our
-        // submitted bytes. An unrelated generation has no rollback authority.
-        const torn=slot.attempted&&!slot.confirmed&&typeof current==='string'&&current.length>0&&
-          current.length<slot.after.length&&slot.after.startsWith(current);
-        if(current!==slot.before&&!(slot.attempted&&current===slot.after)&&!torn)throw Error(staleSave);
-        slot.expected=current;
-      }
-      for(const slot of slots){
-        if(slot.expected===slot.before)continue;
-        if(!slotsMatch())throw Error(staleSave);
-        if(slot.before===null)storage.removeItem(slot.key);
-        else storage.setItem(slot.key,slot.before);
-        slot.expected=slot.before;
-        if(!slotsMatch())throw Error('Pack 3 rollback readback mismatch');
-      }
-    }catch(rollback){
-      const failure=new Error('Pack 3 storage rollback not verified; editing disabled: '+rollback.message,{cause});
-      failure.rollbackVerified=false;
-      throw failure;
-    }
-    throw cause;
-  }
+// The normal save and explicit restore secure separate backups for this seed.
+export function commitPack3Overlay(storage,{backupMismatch='Pack 3 previous-good backup readback mismatch',
+  primaryMismatch='Physical block save readback mismatch',...update}){
+  return saveConstructionPair(storage,{...update,allowWritePrefix:true,staleSave,backupMismatch,primaryMismatch,
+    rollbackUnverified:'Pack 3 storage rollback not verified; editing disabled'});
 }
 
 // Only this live bridge performs storage writes, with readback verification,

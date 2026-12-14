@@ -268,3 +268,32 @@ test('512 properly distributed Pack1/4 objects pass source-owned chunk budget, s
  assert.equal(JSON.stringify(restored.snapshot()),JSON.stringify(bridge.snapshot()));
  assert.equal(JSON.stringify(world.save()),before);
 });
+
+test('a verified competing Manual 1/4 history survives an equal-primary redraw interruption',()=>{
+ const {world,storage,masonry}=fixture(),published=store();
+ let replaceDuringRedraw=false;
+ const external=createManual14SavedBridge(VoxelWorld.restore(world.save()),published);
+ const row=x=>({asset:masonry.symbol,numericId:9,at:[x,19,500]});
+ for(const x of [500,502,501])assert.ok(external.placeMany([row(x)]).ok);
+ const bridge=createManual14SavedBridge(world,storage,{rebuild(){
+  if(!replaceDuringRedraw)return;
+  replaceDuringRedraw=false;
+  // Two builders can produce identical current rows via different histories.
+  assert.equal(storage.getItem(bridge.key),external.lastRaw);
+  const history=bridge.key+':previous-good';
+  assert.notEqual(storage.getItem(history),published.getItem(history));
+  storage.setItem(history,published.getItem(history));
+  throw Error('Manual 1/4 staging interrupted');
+ }});
+ assert.ok(bridge.placeMany([row(500)]).ok);
+ assert.ok(bridge.placeMany([row(501)]).ok);
+
+ replaceDuringRedraw=true;
+ assert.equal(bridge.placeMany([row(502)]).ok,false);
+ assert.equal(bridge.layer.get(row(502).at),null);
+ assert.equal(storage.getItem(bridge.key),published.getItem(bridge.key));
+ assert.equal(storage.getItem(bridge.key+':previous-good'),published.getItem(bridge.key+':previous-good'));
+ assert.match(bridge.blocked,/editing disabled/);
+ const cold=createManual14SavedBridge(VoxelWorld.restore(world.save()),storage);
+ assert.equal(cold.layer.get(row(502).at)?.numericId,9);
+});

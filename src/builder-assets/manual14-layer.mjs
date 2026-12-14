@@ -9,7 +9,7 @@ import {isBiome130BlockId,biome130Block} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
 import {raycastShapes} from '../voxel-shape-interactions.mjs';
 import {inspectBodyFit} from '../voxel-shape-fit.mjs';
-import {saveFingerprint} from '../persistence.mjs';
+import {saveConstructionPair,saveFingerprint} from '../persistence.mjs';
 import {MANUAL_FIVE_PACK_CATALOG,resolveManualFivePackAsset} from './manual-five-pack.mjs';
 import {manual14ChunkKey,validateManual14ChunkBudgets,Manual14ChunkBudgetExceeded} from './manual14-mesh.mjs';
 import {OPEN_FLUE_MASONRY,PACK4_CIVIC_IDS} from '../block-packs/pack-4/hearth-civic.mjs';
@@ -249,62 +249,34 @@ export function createManual14SavedBridge(world,storage,opts={}){
    readOnly='Manual 1/4 storage cannot be read safely: '+String(err);
    return {ok:false,reason:readOnly};
   }
-  let changed=false,backupAttempted=false,primaryWriteAttempted=false,previousBackup=null,next=null;
+  let changed=false,redrawAttempted=false;
   try{
    const outcome=action();
    if(!outcome)return {ok:false,reason:'No physical change'};
    changed=true;
-   next=JSON.stringify(layer.snapshot());
+   const next=JSON.stringify(layer.snapshot());
    if(next.length>500000)throw Error('Manual 1/4 save budget exceeded');
-   // Recheck after preflight: a concurrent tab might have written while the
-   // costly physical batch was being validated. Protect its exact bytes.
-   if(storage.getItem(id)!==oldRaw)
-    throw Error('External manual 1/4 save changed during preflight');
-   if(oldRaw!==null){
-    previousBackup=storage.getItem(backupKey);
-    if(previousBackup!==oldRaw){
-     backupAttempted=true;
-     storage.setItem(backupKey,oldRaw);
-     if(storage.getItem(backupKey)!==oldRaw)
-      throw Error('Previous-good manual 1/4 save verification failed');
-    }
-    if(storage.getItem(id)!==oldRaw)
-     throw Error('External manual 1/4 save changed during previous-good backup');
-   }
-   primaryWriteAttempted=true;
-   storage.setItem(id,next);
-   if(storage.getItem(id)!==next)throw Error('Manual 1/4 sidecar readback failed');
-   // The live renderer must accept the exact new vertex budgets before this
-   // edit can be reported as committed. Roll back both world view and bytes
-   // if GPU staging or source geometry validation rejects the placement.
-   if(typeof opts.rebuild==='function')opts.rebuild(cells);
+   saveConstructionPair(storage,{key:id,backupKey,previous:oldRaw,next,
+    staleSave:'External manual 1/4 save changed during construction',
+    backupMismatch:'Previous-good manual 1/4 save verification failed',
+    primaryMismatch:'Manual 1/4 sidecar readback failed',
+    rollbackUnverified:'Manual 1/4 rollback cannot be verified; editing disabled',
+    afterWrite:typeof opts.rebuild==='function'?()=>{
+     redrawAttempted=true;
+     opts.rebuild(cells);
+    }:undefined});
    lastRaw=next;
    return {ok:true,count:layer.size(),seed:world.seed};
   }catch(err){
    try{
-    // Placement and removal commit to the layer only after their own checks.
+    // Restore the resident view only after a physical mutation reached the layer.
     if(changed)layer.restore(before);
-    if(primaryWriteAttempted){
-     const current=storage.getItem(id);
-     // Only undo bytes this call actually wrote. An unexpected primary is
-     // an external update or uncertain disk write, not ours to delete.
-     if(current===next){
-      if(oldRaw===null)storage.removeItem(id);else storage.setItem(id,oldRaw);
-     }else if(current!==oldRaw)
-      throw Error('Unexpected external/uncertain primary during rollback');
-     if(storage.getItem(id)!==oldRaw)throw Error('Rollback readback mismatch');
-    }else if(storage.getItem(id)!==oldRaw)
-     throw Error('External primary changed during failed preflight');
-    if(backupAttempted&&storage.getItem(backupKey)!==previousBackup){
-     if(previousBackup===null)storage.removeItem(backupKey);else storage.setItem(backupKey,previousBackup);
-     if(storage.getItem(backupKey)!==previousBackup)throw Error('Previous-good rollback readback mismatch');
-    }
-    // Restore the prior GPU mesh after reversing a staged placement.
-    if(primaryWriteAttempted&&typeof opts.rebuild==='function')opts.rebuild(cells);
+    if(err.rollbackVerified===false)readOnly=err.message;
+    else if(redrawAttempted)opts.rebuild(cells);
    }catch(rollback){
     readOnly='Manual 1/4 rollback cannot be verified; editing disabled: '+String(rollback);
    }
-   const layoutConstraint=!readOnly&&!primaryWriteAttempted&&err instanceof Manual14ChunkBudgetExceeded;
+   const layoutConstraint=!readOnly&&!changed&&err instanceof Manual14ChunkBudgetExceeded;
    return {ok:false,reason:readOnly??String(err?.message||err),
     ...(layoutConstraint?{layoutConstraint,sectionKey:err.sectionKey}:{})};
   }
