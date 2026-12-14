@@ -77,24 +77,37 @@ export function createAetherwildsPositionOwner(actorId, seed, readGroundedPose, 
     const observedBytes = JSON.stringify(observed);
     pendingSave = { observedBytes, request: null };
     try {
-      const snapshot = await owner.read();
-      if (!snapshot.ok) return snapshot;
-      const state = JSON.parse(snapshot.state);
-      const crossing = crossingId(state);
-      if (!crossing) return { ok: false, reason: 'crossing-unavailable' };
-      const position = { crossingId: crossing, ...JSON.parse(observedBytes) };
-      if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify(position) &&
-          JSON.stringify(observe()) === observedBytes) return { ok: true, unchanged: true };
+      let position, evidence;
+      const attempts = 8;
+      for (let attempt = 0; attempt < attempts; attempt++) {
+        const snapshot = await owner.read();
+        if (!snapshot.ok) return snapshot;
+        const state = JSON.parse(snapshot.state);
+        const crossing = crossingId(state);
+        if (!crossing || position && crossing !== position.crossingId) return { ok: false, reason: 'crossing-unavailable' };
+        if (JSON.stringify(observe()) !== observedBytes) return { ok: false, reason: 'position-unavailable' };
+        position ??= { crossingId: crossing, ...JSON.parse(observedBytes) };
+        if (JSON.stringify(state.aetherwildsPosition) === JSON.stringify(position)) return { ok: true, unchanged: true };
 
-      // Bind the receipt to the complete observation. The synchronous owner
-      // rechecks the exact live bytes during planning and the commit guard.
-      const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(observedBytes));
-      const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
-      const request = { actorId, source, sourceRevision: crossing, expectedRevision: snapshot.revision,
-        attemptId: String(snapshot.revision + 1), evidence: 'sha256:' + digest };
-      pendingSave.request = request;
-      const result = await owner.commit(request);
-      return result.ok && !result.replayed ? { ...result, position } : result;
+        // Let health complete its consecutive receipts. Retry only the same
+        // grounded observation in the same committed crossing.
+        if (state.healthPending) {
+          if (attempt + 1 < attempts) await new Promise(resolve => setTimeout(resolve, 25));
+          continue;
+        }
+        if (!evidence) {
+          const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(observedBytes));
+          const digest = [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+          evidence = 'sha256:' + digest;
+        }
+        const request = { actorId, source, sourceRevision: crossing, expectedRevision: snapshot.revision,
+          attemptId: String(snapshot.revision + 1), evidence };
+        pendingSave.request = request;
+        const result = await owner.commit(request);
+        if (result.reason === 'stale-revision') continue;
+        return result.ok && !result.replayed ? { ...result, position } : result;
+      }
+      return { ok: false, reason: 'position-save-busy' };
     } finally {
       pendingSave = null;
     }
