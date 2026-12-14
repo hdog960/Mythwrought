@@ -70,19 +70,21 @@ const siteOption = selection.find(value => value.startsWith(forestReport ? '--fo
   classification === 'village' ? '--village-site=' : '--city-site='));
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
-const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
+const commonTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
+const turnReportOption = selection.find(value => value.startsWith('--turns-from='));
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const wideSurvey = Boolean(homeReport || wideCityOption);
-const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
+const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, wideCityOption].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
   (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
+  (!turnReportOption || turnReportOption.length > '--turns-from='.length && !orientationOption && !retainedOption) &&
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
-  Number(Boolean(priorOption)) + Number(Boolean(wideCityOption)) && (!wideCityOption || classification === 'city') &&
+  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(wideCityOption)) && (!wideCityOption || classification === 'city') &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!(homeOption || villageHomeOption) || homeReport),
@@ -97,6 +99,19 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
 ]);
 if (homeReport) assert.deepEqual([homeReport.builderHead, homeReport.builderTree], [builderHead, builderTree]);
 if (serviceReport) assert.deepEqual([serviceReport.builderHead, serviceReport.builderTree], [builderHead, builderTree]);
+const turnBytes = turnReportOption && await readFile(turnReportOption.slice('--turns-from='.length));
+const turns = new Map();
+if (turnBytes) {
+  const report = JSON.parse(turnBytes);
+  assert.deepEqual([report.builderHead, report.builderTree, report.generator, report.saveUnchanged], [builderHead, builderTree, generator, true]);
+  for (const canonicalId of ids) {
+    const matching = report.results.filter(row => row.canonicalId === canonicalId && row.sourceVersion === sources.get(canonicalId)?.version);
+    const turn = matching[0]?.accepted?.turns;
+    assert.ok(matching.length === 1 && matching[0].state === 'native-placement' && [0, 1, 2, 3].includes(turn),
+      `Missing verified turn for ${canonicalId}`);
+    turns.set(canonicalId, turn);
+  }
+}
 const values = new Map();
 const storage = { get length() { return values.size; }, key: index => [...values.keys()][index] ?? null,
   getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
@@ -171,6 +186,7 @@ function prepareScopedAccess(world, storage, survey, candidate) {
 
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
+  const requestedTurn = turns.get(canonicalId) ?? commonTurn;
   const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   const stable = entry?.category === 'stable';
   const inn = hearthReport && entry?.category === 'inn' && originalRegionalInns.find(row =>
@@ -475,7 +491,8 @@ for (const canonicalId of ids) {
 }
 assert.equal(snapshot(), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
-  ...(requestedTurn !== undefined && { requestedTurn }), ...(wideSurvey && { wideSurvey: true }), archiveReads, transferReads, rejectedBeforeRead, results,
+  ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }), archiveReads, transferReads, rejectedBeforeRead, results,
+  ...(turnBytes && { requestedTurns: Object.fromEntries(turns), requestedTurnsEvidenceSha256: createHash('sha256').update(turnBytes).digest('hex') }),
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { priorApproachEvidenceSha256: createHash('sha256').update(priorBytes).digest('hex') }),
   worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }), saveUnchanged: true, productionQualified: false,
