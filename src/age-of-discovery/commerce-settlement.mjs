@@ -1,4 +1,5 @@
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
+import {originalDesertHearthWorkplaces} from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import {priceQuote} from './commerce-quote.mjs';
 import {recipes as artificeRecipes} from '../age-of-artifice/cp/craft.mjs';
 import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
@@ -19,6 +20,8 @@ export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
   [snowrootGrainStockPolicy, 'r1:farm-barn:snow:small:001'],
+  ...originalDesertHearthWorkplaces.filter(({ stockPolicyRevision }) => stockPolicyRevision)
+    .map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
   ...originalRegionalGrainBarns.map(({ stockPolicyRevision, canonicalId }) => [stockPolicyRevision, canonicalId]),
 ]);
 export const grainBarnForStockPolicy = policy => grainBarns.get(policy);

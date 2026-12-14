@@ -1,3 +1,4 @@
+import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { openBarnStockCommerce } from './barn-stock-commerce.mjs';
 import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
@@ -23,14 +24,20 @@ import { openPlacedWallGateActuator } from './wall-gate-actuator.mjs';
 
 export async function openDesertSettlementWorkplaces(ports, receipts) {
   const workplaces = await openDesertVillageWorkplaces(ports, receipts);
-  const barn = workplaces.find(workplace => workplace.occupation === 'barn-worker');
-  const bath = workplaces.find(workplace => workplace.occupation === 'bath-attendant');
+  const barns = workplaces.filter(workplace => workplace.occupation === 'barn-worker');
+  const baths = workplaces.filter(workplace => workplace.occupation === 'bath-attendant');
   const reception = workplaces.find(workplace => workplace.occupation === 'innkeeper');
-  const grain = barn && await openBarnStockCommerce(ports, receipts, barn, {
-    label: 'Saltwind Threshing Store', catalogRevision: 'civ:saltwind:wares-v1', valuationRevision: 'adventure:ad5:saltwind-v1',
-  });
-  return { workplaces, barn, reception, grain,
-    readWarmRoom: () => ports.canTrade?.() === true ? bath?.observe() ?? null : null };
+  const grains = await Promise.all(barns.map(barn => {
+    const contract = originalDesertHearthWorkplaces.find(({ canonicalId }) => canonicalId === barn.canonicalId);
+    return openBarnStockCommerce(ports, receipts, barn, contract ? {
+      label: contract.building, catalogRevision: 'civ:' + contract.key + ':wares-v1',
+      valuationRevision: 'adventure:ad5:' + contract.key + '-v1', stockPolicyRevision: contract.stockPolicyRevision,
+    } : {
+      label: 'Saltwind Threshing Store', catalogRevision: 'civ:saltwind:wares-v1', valuationRevision: 'adventure:ad5:saltwind-v1',
+    });
+  }));
+  return { workplaces, barn: barns[0], reception, grains,
+    readWarmRoom: () => ports.canTrade?.() === true ? baths.reduce((visit, bath) => visit ?? bath.observe(), null) ?? null : null };
 }
 
 export async function openOrdinaryCityWallGates(ports, location, catalog, storage) {
@@ -92,7 +99,7 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     ]);
     if (!isCurrent()) return null;
     const { library, blacksmith, civic } = workplaces;
-    const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce, auxiliary.grain,
+    const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce, ...auxiliary.grains,
       ...shops.map(({ commerce }) => commerce)].filter(Boolean));
     const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);
     return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...workers,
@@ -160,10 +167,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     indexedDB: ports.indexedDB, isCurrent, readSupplyCycle: services.readSupplyCycle,
     readCounter: () => ports.canTrade?.() === true ? services.readStaffedCounter(ports.readCitizen) : null,
   }, receipts) : null;
-  const { workplaces, barn, grain, reception } = auxiliary;
+  const { workplaces, barn, grains, reception } = auxiliary;
   const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
   if (!isCurrent()) return null;
-  const trade = routeStockSettlementVenues([redwash, grain, produce?.commerce, yard?.commerce].filter(Boolean));
+  const trade = routeStockSettlementVenues([redwash, ...grains, produce?.commerce, yard?.commerce].filter(Boolean));
   function observe() {
     return barn?.observe() ?? yard?.observe() ?? services?.observe() ?? null;
   }

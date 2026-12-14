@@ -1,0 +1,136 @@
+{
+  "stage": "stock Survival world created offline after a controlled random draw",
+  "errors": [],
+  "release": "20261214-original-desert-hearth-workplaces-rc1",
+  "creationMilliseconds": 100907,
+  "replayedDraws": 1,
+  "created": {
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "status": {
+      "enabled": true,
+      "pack5Ready": false,
+      "saveLease": true,
+      "surveying": false,
+      "deferred": null,
+      "surveyStarts": 0
+    },
+    "spawn": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 8,
+      "yaw": 3.141592653589793,
+      "seed": 1518278573,
+      "creative": false,
+      "onGround": true
+    },
+    "village": {
+      "site": null,
+      "citizens": [],
+      "tradeAvailable": false
+    },
+    "offline": true
+  },
+  "catalogVerification": {
+    "checked": [
+      {
+        "canonicalId": "r1:bathhouse:desert:small:001",
+        "sourceVersion": "15ecf43369f0180222786b52b35b5e0bfbfc7981975f0c5f56c541ebe340fc31",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ]
+      },
+      {
+        "canonicalId": "r1:farm-barn:desert:small:001",
+        "sourceVersion": "d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d",
+        "classes": [
+          "village"
+        ],
+        "turns": [
+          0
+        ]
+      }
+    ],
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 31,
+      "uniqueBuildingCapacity": 25,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/15ecf43369f0180222786b52b35b5e0bfbfc7981975f0c5f56c541ebe340fc31.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/d307d756c5cded505303775e899dd4816cf05a40d9b9a02cf1ab53b1104a949d.json.gz"
+    ],
+    "offline": true,
+    "qualifiedVersions": 177,
+    "originalVersions": 3030
+  }
+}

@@ -1,3 +1,4 @@
+import { originalDesertHearthWorkplaces } from '../../assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { createM7MobCollisionReader } from '../mobs/ecosystem-world-geometry.mjs';
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
@@ -49,6 +50,7 @@ const workplaces = [
     intents: { travel: ['walk-to-guest-reception', 'walk-to-arrival-hall'],
       rest: ['staff-guest-reception', 'attend-arrival-hall'] },
   },
+  ...originalDesertHearthWorkplaces,
 ];
 
 function supportedFloor(world, point, floor) {
