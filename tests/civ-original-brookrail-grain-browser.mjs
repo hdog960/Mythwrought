@@ -66,9 +66,16 @@ if (switchback) {
       [proof.candidate, identity, ...expected, digest(bytes)], 'Switchback visual plan differs from its exact original stage');
     assert.deepEqual([visualPlan.roof.length, visualPlan.windows.length, visualPlan.furnishings.length], [483, 6, 7]);
     assert.equal(visualPlan.pendingCanonicalReview, true);
-    assert.deepEqual(visualPlan.views.map(({ id }) => id), [
+    const baselineViews = [
       'exterior-road', 'exterior-front', 'west-cart-depot', 'east-cart-depot', 'grain-drying', 'repair-and-packing',
-    ]);
+    ];
+    const supplementalViews = ['front-complete', 'opposite-facade-roof', 'drying-corner'];
+    assert.deepEqual(visualPlan.views.map(({ id }) => id), visualPlan.supplemental ? supplementalViews : baselineViews);
+    if (visualPlan.supplemental) {
+      assert.equal(visualPlan.supplemental, true);
+      assert.ok(preflight || resume, 'Supplemental optics must reopen the earlier exact paid profile');
+      for (const view of visualPlan.views) assert.ok(view.visibleCells.length >= 2);
+    }
   }
   if (preflight) {
     console.log(JSON.stringify({ stage: 'native scoped original grain preflight passed', identity, settlementName, original: proof.candidate,
@@ -182,8 +189,9 @@ async function captureSwitchback(paidLedger) {
   assert.deepEqual(await receipts(), report.receipts);
   await mkdir(images);
   report.visual = { ...visualPlan.original, scope: identity, viewport: view.viewport, pendingCanonicalReview: true,
-    nativePlanSha256: digest(visualBytes), paidLedgerSha256: digest(paidLedger), captures: [] };
-  for (const { id, stance, aim, grounded, pavement } of visualPlan.views) {
+    nativePlanSha256: digest(visualBytes), paidLedgerSha256: digest(paidLedger), captures: [],
+    ...(visualPlan.supplemental && { supplemental: true }) };
+  for (const { id, stance, aim, grounded, pavement, visibleCells } of visualPlan.views) {
     report.stage = 'capture original Switchback ' + id;
     report.visual.pending = { id, stance, aim, grounded };
     await saveReport();
@@ -196,7 +204,14 @@ async function captureSwitchback(paidLedger) {
       const { renderedFrames, pendingChunks, renderedMeshVertices } = document.querySelector('#scene').dataset;
       return Number(renderedFrames) > start + 4 && Number(pendingChunks) === 0 && Number(renderedMeshVertices) > 0;
     }, start);
-    const observed = await page.evaluate(({ roof, windows, furnishings, pavement }) => {
+    const landmarks = visibleCells?.map(({ cell }) => cell);
+    if (landmarks) {
+      report.visual.pending.residency = await page.evaluate(
+        cells => window.__mythwroughtTest.frontierFormationResidency(cells), landmarks);
+      await saveReport();
+      await wait(cells => window.__mythwroughtTest.frontierFormationResidency(cells).every(row => row.resident), landmarks, 90000);
+    }
+    const observed = await page.evaluate(({ roof, windows, furnishings, pavement, landmarks }) => {
       const game = window.__mythwroughtTest;
       const { glError, contextLost } = game.mobAcceptanceSnapshot();
       return { pose: game.m5ObservedPose(), offline: !navigator.onLine, glError, contextLost,
@@ -206,8 +221,9 @@ async function captureSwitchback(paidLedger) {
           const cell = game.manual14Block(...at);
           return cell && { at: cell.at, asset: cell.asset, numericId: cell.numericId, orientation: cell.orientation };
         }),
-        pavement: pavement && game.block(...pavement) };
-    }, { roof: visualPlan.roof, windows: visualPlan.windows, furnishings: visualPlan.furnishings, pavement });
+        pavement: pavement && game.block(...pavement),
+        residency: landmarks && game.frontierFormationResidency(landmarks) };
+    }, { roof: visualPlan.roof, windows: visualPlan.windows, furnishings: visualPlan.furnishings, pavement, landmarks });
     assert.ok(observed.pose.onGround && !observed.pose.creative && observed.vertices > 0);
     assert.ok(Math.hypot(observed.pose.x - grounded[0], observed.pose.feet - grounded[1], observed.pose.z - grounded[2]) < .075);
     assert.deepEqual([observed.offline, observed.glError, observed.contextLost, observed.faults], [true, 0, false, []]);
@@ -215,9 +231,14 @@ async function captureSwitchback(paidLedger) {
     assert.deepEqual(observed.furnishings, visualPlan.furnishings.map(({ numericId }) => numericId));
     assert.deepEqual(observed.windows, visualPlan.windows);
     if (pavement) assert.equal(observed.pavement, VILLAGE_ROAD_PAVING_ID);
+    if (landmarks) {
+      assert.deepEqual(observed.residency.map(({ cell }) => cell), landmarks);
+      assert.ok(observed.residency.every(row => row.resident));
+    }
     const filename = id + '.png';
     const png = await page.screenshot({ path: join(images, filename) });
-    report.visual.captures.push({ id, filename, sha256: digest(png), bytes: png.length, aim, pose: observed.pose, vertices: observed.vertices });
+    report.visual.captures.push({ id, filename, sha256: digest(png), bytes: png.length, aim, pose: observed.pose,
+      vertices: observed.vertices, ...(landmarks && { residency: observed.residency }) });
     delete report.visual.pending;
     await saveReport();
   }

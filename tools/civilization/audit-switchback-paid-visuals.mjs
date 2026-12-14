@@ -14,7 +14,9 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, output, transfer, ...extra] = process.argv.slice(2);
-assert.ok(builder && output && !extra.length, 'Pass BUILDER OUTPUT and optionally an authenticated geometry transfer directory');
+const supplemental = extra[0] === '--supplemental';
+assert.ok(builder && output && (!extra.length || supplemental && extra.length === 1),
+  'Pass BUILDER OUTPUT [authenticated geometry transfer directory] [--supplemental]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
 const barn = originalRegionalGrainBarns.find(({ key }) => key === 'switchback-quarry-granary');
@@ -71,6 +73,32 @@ const views = await inspectSavedVillageStage(paving, world => {
     assert.deepEqual(trace(grounded, aim), target, id + ': foreground intersects the intended original piece');
     return { id, stance, grounded, aim, firstHit: target };
   }
+  function supplement(id, stance, target, witnesses, outdoors) {
+    if (outdoors) {
+      const bearing = readSettlementPlotBearing(world, Math.floor(stance[0]), Math.floor(stance[2]), 'mountain');
+      assert.ok(bearing && !bearing.water && stance[1] === bearing.topY + 1, id + ': natural Mountain ground');
+    }
+    const result = frame(id, stance, at(target));
+    const visibleCells = witnesses.map(local => {
+      const original = blueprint.placements.find(cell => cell.at.every((value, axis) => value === local[axis]));
+      assert.ok(original, id + ': landmark is part of the original');
+      const cell = at(local);
+      assert.deepEqual(trace(stance, center(cell)), cell, id + ': landmark is clear in the mounted world');
+      return { cell, role: original.role };
+    });
+    return { ...result, visibleCells };
+  }
+  if (supplemental) return [
+    supplement('front-complete', [-285.5, 18, 370.5], [12, 4, 1], [
+      [2, 2, 1], [23, 2, 1], [5, 8, 1], [16, 8, 1],
+    ], true),
+    supplement('opposite-facade-roof', [-295.5, 14, 425.5], [9, 4, 21], [
+      [2, 2, 21], [23, 2, 21], [1, 7, 21], [12, 9, 21], [23, 7, 21],
+    ], true),
+    supplement('drying-corner', [-295.5, 18, 398.5], [5, 1, 12], [
+      [4, 1, 12], [5, 1, 12],
+    ], false),
+  ];
   const pavement = stage.road.find(({ at }) => at.join(',') === '-290,16,374');
   assert.equal(pavement?.state.id, VILLAGE_ROAD_PAVING_ID);
   assert.deepEqual(world.getPack2State(...pavement.at), pavement.state);
@@ -96,6 +124,7 @@ const plan = {
   original: { canonicalId, sourceVersion, turns }, scope, builderHead, builderTree, producerBlob: source.sourceBlob,
   fixtureSha256: sha(fixtureBytes), stageSha256: sha(placement), pavingSha256: sha(paving), stockPreflightSha256: sha(preflightBytes),
   roof, windows, furnishings, views,
+  ...(supplemental && { supplemental: true }),
 };
 const bytes = Buffer.from(JSON.stringify(plan) + '\n');
 const outputBytes = output.endsWith('.gz') ? gzipSync(bytes) : bytes;
