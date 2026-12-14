@@ -63,9 +63,10 @@ for (const stable of originalRegionalStableShelters) {
   if (admitted.has(canonicalId)) continue;
   const row = native.results.find(entry => entry.canonicalId === canonicalId);
   if (!row) continue;
-  const indexedRoof = stable.roofAsset.startsWith('pack3:');
-  const witness = witnesses.get(canonicalId) ?? (!stable.penNames && [...witnesses.values()].find(({ representative }) =>
-    indexedRoof ? representative.roofAsset.startsWith('pack3:') : representative.roofAsset === stable.roofAsset));
+  const mixedRoof = stable.roofAsset === undefined;
+  const indexedRoof = stable.roofAsset?.startsWith('pack3:');
+  const witness = witnesses.get(canonicalId) ?? (!mixedRoof && !stable.penNames && [...witnesses.values()].find(({ representative }) =>
+    indexedRoof ? representative.roofAsset?.startsWith('pack3:') : representative.roofAsset === stable.roofAsset));
   if (!witness) continue;
   const source = sources.get(canonicalId);
   assert.deepEqual([row.state, row.sourceVersion, row.turns, row.producer.path, row.producer.blob],
@@ -78,10 +79,27 @@ for (const stable of originalRegionalStableShelters) {
   assert.equal(row.shelter.pens.length, stable.penNames?.length ?? 4);
   if (stable.penNames) assert.deepEqual(row.shelter.pens.map(({ room }) => room), stable.penNames);
   assert.ok(row.shelter.pens.every(pen => pen.certified.length > 0 && pen.certified.every(cell =>
-    cell.floor === stable.floor && cell.roofAsset === stable.roofAsset)));
+    cell.floor === stable.floor && (mixedRoof || cell.roofAsset === stable.roofAsset))));
   const payload = gunzipSync(await readFile(resolve(nativePath + '.geometry', sourceVersion + '.json.gz')));
   const blueprint = JSON.parse(payload);
   assert.deepEqual([sha(payload), blueprint.id, blueprint.category], [sourceVersion, canonicalId, 'stable']);
+  if (mixedRoof) {
+    const order = (a, b) => a[0] - b[0] || a[1] - b[1];
+    const verifiedColumns = row.shelter.pens.flatMap(({ certified }) => certified.map(cell =>
+      [cell.at[0], cell.at[2], cell.roof[1], cell.roofAsset, cell.roofYaw]));
+    assert.deepEqual(verifiedColumns.sort(order), stable.columns.toSorted(order));
+    const roofs = new Map(blueprint.placements.filter(cell => cell.role === 'roof').map(cell => [cell.at.join(','), cell]));
+    for (const [x, z, y, asset, yaw] of stable.columns) {
+      const roof = roofs.get([x, y, z].join(','));
+      assert.equal(roof?.asset, asset);
+      if (asset.startsWith('pack3:')) {
+        const orientation = roof.orientation === 'none' ? 'north' : roof.orientation;
+        const authoredYaw = ['north', 'east', 'south', 'west'].indexOf(orientation);
+        assert.ok(authoredYaw >= 0);
+        assert.equal((authoredYaw + turns) % 4, yaw);
+      }
+    }
+  }
   for (const [index, fixture] of row.fixtureOverrides) {
     const original = blueprint.placements[index];
     assert.equal(original.role, 'furnishing');

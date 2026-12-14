@@ -82,13 +82,14 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
       const roof = roofColumns.get([x, z].join(','));
       if (floorId === undefined || world.get(...at(floor)) !== floorId || !roof || roof.at[1] < y + 2) continue;
       const roofId = stableFloor.get(roof.asset);
+      let roofYaw = 0;
       if (roofId === undefined) {
         if (!roof.asset.startsWith('pack3:')) continue;
-        const yaw = (facings.indexOf(roof.orientation === 'none' ? 'north' : roof.orientation) + plan.turns) % 4;
+        roofYaw = (facings.indexOf(roof.orientation === 'none' ? 'north' : roof.orientation) + plan.turns) % 4;
         const mounted = world.pack3Runtime?.get(at(roof.at));
-        if (mounted?.id !== resolvePack3BuilderAsset(roof.asset, yaw).blockId || mounted.yaw !== yaw) continue;
+        if (mounted?.id !== resolvePack3BuilderAsset(roof.asset, roofYaw).blockId || mounted.yaw !== roofYaw) continue;
       } else if (world.get(...at(roof.at)) !== roofId) continue;
-      certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset });
+      certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset, ...(brambleclasp && { roofYaw }) });
     }
     // The split wings enter each rear pen through its already verified front pen.
     const linked = brambleclasp && blueprint.portals.find(({ from, to, passable }) =>

@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
+import { inspectRegionalStableShelter, openRegionalAnimalShelter } from '../src/civilization/icetrail-animal-shelter.mjs';
+import { originalRegionalStableShelters } from '../src/civilization/original-stable-shelters.mjs';
+import { getSpecies } from '../src/mobs/species.mjs';
+import { BLOCK } from '../src/voxel.mjs';
+
+const policy = originalRegionalStableShelters.find(entry => entry.canonicalId === 'r1:stable:enchanted-forest:medium:005');
+const plot = { canonicalId: policy.canonicalId, sourceVersion: policy.sourceVersion, turns: policy.turns, origin: [46, 21, -30] };
+const [baseX, floorY, baseZ] = plot.origin;
+const cow = getSpecies('cow');
+const query = { grounded: () => true };
+const at = ([x, z, height]) => [baseX + x, floorY + height, baseZ + z].join(',');
+const occupant = ([x, z]) => ({ species: cow, position: [baseX + x + .5, floorY + 1, baseZ + z + .5] });
+
+function stableWorld() {
+  const blocks = new Map(), roofs = new Map();
+  for (const [x, z, height, asset, yaw] of policy.columns) {
+    blocks.set(at([x, z, 0]), BLOCK.STONE);
+    if (asset === 'live:wood') blocks.set(at([x, z, height]), BLOCK.WOOD);
+    else roofs.set(at([x, z, height]), { id: resolvePack3BuilderAsset(asset, yaw).blockId, yaw });
+  }
+  const world = { get: (...position) => blocks.get(position.join(',')) ?? BLOCK.AIR,
+    pack3Runtime: { get: position => roofs.get(position.join(',')) } };
+  return { world, blocks, roofs };
+}
+
+test('the original mixed stable recognizes wood and both exact supported shingles', () => {
+  const { world } = stableWorld();
+  const shelter = openRegionalAnimalShelter(world, [plot], () => true);
+  assert.equal(inspectRegionalStableShelter(world, [plot]), true);
+  for (const asset of ['live:wood', 'pack3:023', 'pack3:024']) {
+    const column = policy.columns.find(row => row[3] === asset);
+    assert.deepEqual(shelter(occupant(column), query), { id: policy.canonicalId, label: policy.label });
+  }
+  assert.equal(openRegionalAnimalShelter(world, [{ ...plot, turns: 1 }], () => true), null);
+  assert.equal(openRegionalAnimalShelter(world, [{ ...plot, sourceVersion: 'wrong-original' }], () => true), null);
+});
+
+test('mixed shelter columns refuse wrong support, roof material, roof orientation and stale worlds', () => {
+  const { world, blocks, roofs } = stableWorld();
+  let current = true;
+  const shelter = openRegionalAnimalShelter(world, [plot], () => current);
+  const wood = policy.columns.find(row => row[3] === 'live:wood');
+  const shingle = policy.columns.find(row => row[3] === 'pack3:023');
+  const [x, z] = shingle, original = roofs.get(at(shingle));
+  roofs.set(at(shingle), { ...original, yaw: (original.yaw + 1) % 4 });
+  assert.equal(inspectRegionalStableShelter(world, [plot]), false);
+  assert.equal(shelter(occupant(shingle), query), null);
+  roofs.set(at(shingle), { ...original, id: resolvePack3BuilderAsset('pack3:024', original.yaw).blockId });
+  assert.equal(shelter(occupant(shingle), query), null);
+  roofs.set(at(shingle), original);
+  blocks.delete(at([x, z, 0]));
+  assert.equal(shelter(occupant(shingle), query), null);
+  blocks.set(at([x, z, 0]), BLOCK.STONE);
+  blocks.set(at(wood), BLOCK.STONE);
+  assert.equal(shelter(occupant(wood), query), null);
+  blocks.set(at(wood), BLOCK.WOOD);
+  assert.equal(inspectRegionalStableShelter(world, [plot]), true);
+  current = false;
+  assert.equal(shelter(occupant(wood), query), null);
+});

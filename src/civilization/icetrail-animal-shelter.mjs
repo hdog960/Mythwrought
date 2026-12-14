@@ -68,17 +68,34 @@ export function observeIcetrailRoof(world, [originX, floorY, originZ], mob, quer
 function regionalShelters(world, plots) {
   return originalRegionalStableShelters.flatMap(policy => {
     const stable = plots.find(plot => plot.canonicalId === policy.canonicalId && plot.sourceVersion === policy.sourceVersion && plot.turns === policy.turns);
-    if (!stable) return [];
+    if (!stable || !policy.columns.length) return [];
     const [originX, floorY, originZ] = stable.origin;
-    const columns = new Map(policy.columns.map(([x, z, height]) => [[x + originX, z + originZ].join(','), floorY + height]));
-    const nativeRoof = nativeCanopies[policy.roofAsset];
-    const roofId = nativeRoof ?? resolvePack3BuilderAsset(policy.roofAsset, policy.turns).blockId;
+    const columns = new Map();
+    const materials = new Map();
+    for (const [x, z, height, asset = policy.roofAsset, yaw = policy.turns] of policy.columns) {
+      if (![x, z, height, yaw].every(Number.isSafeInteger) || height < 3 || yaw < 0 || yaw > 3) return [];
+      const column = [x + originX, z + originZ].join(',');
+      if (columns.has(column)) return [];
+      const materialKey = [asset, yaw].join(',');
+      if (!materials.has(materialKey)) {
+        const block = Object.hasOwn(nativeCanopies, asset) ? nativeCanopies[asset] : undefined;
+        if (block === undefined && !/^pack3:\d{3}$/.test(asset)) return [];
+        let pack3Id;
+        if (block === undefined) {
+          try { pack3Id = resolvePack3BuilderAsset(asset, yaw).blockId; }
+          catch { return []; }
+        }
+        materials.set(materialKey, { block, pack3Id, yaw });
+      }
+      columns.set(column, { roofY: floorY + height, ...materials.get(materialKey) });
+    }
     const covered = (x, z) => {
-      const roofY = columns.get([x, z].join(','));
-      if (roofY === undefined || world.get(x, floorY, z) !== policy.floor) return false;
-      if (nativeRoof !== undefined) return world.get(x, roofY, z) === roofId;
+      const column = columns.get([x, z].join(','));
+      if (!column || world.get(x, floorY, z) !== policy.floor) return false;
+      const { roofY, block, pack3Id, yaw } = column;
+      if (block !== undefined) return world.get(x, roofY, z) === block;
       const roof = world.pack3Runtime?.get([x, roofY, z]);
-      return roof?.id === roofId && roof.yaw === policy.turns;
+      return roof?.id === pack3Id && roof.yaw === yaw;
     };
     const intact = () => policy.columns.every(([x, z]) => covered(x + originX, z + originZ));
     return [{ covered, floorY, id: policy.canonicalId, label: policy.label, intact }];
