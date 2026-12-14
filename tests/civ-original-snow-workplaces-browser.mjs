@@ -160,11 +160,13 @@ const desertPriorSupplement = desertPriorSupplementBytes && JSON.parse(desertPre
 if (desertPlan) {
   assert.deepEqual([desertPlan.scope, desertPlan.fixtureSha256, desertPlan.placementSha256, desertPlan.pavingSha256],
     [scope, sha(bytes), placementSha256, pavedStageSha256]);
-  assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), desertPlan.rearOnly ? [selection[0]] : selection);
-  assert.equal(Boolean(desertPlan.supplemental || desertPlan.rearOnly), Boolean(desertInitial));
-  assert.equal(Boolean(desertPlan.rearOnly), Boolean(desertPriorSupplement));
+  const finalView = desertPlan.rearOnly ? 'rear' : desertPlan.entranceOnly ? 'entrance' : null;
+  const chosenPlots = finalView === 'rear' ? [selection[0]] : finalView === 'entrance' ? [selection[1]] : selection;
+  assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), chosenPlots);
+  assert.equal(Boolean(desertPlan.supplemental || finalView), Boolean(desertInitial));
+  assert.equal(Boolean(finalView), Boolean(desertPriorSupplement));
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
-    desertPlan.rearOnly ? [[913, 1]] : desertInitial ? [[913, 4], [570, 3]] : [[913, 8], [570, 7]]);
+    finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] : desertInitial ? [[913, 4], [570, 3]] : [[913, 8], [570, 7]]);
   assert.equal(desertPlan.status, 'native capture locations verified');
   assert.equal(desertPlan.pendingCanonicalReview, true);
   assert.equal(desertPlan.productionQualified, false);
@@ -179,7 +181,7 @@ if (desertPlan) {
       [sha(desertVisualBytes), desertPaid.cold.ledgerSha256]);
     assert.deepEqual(desertInitial.visual.selections.map(({ plot }) => plot), selection);
     assert.deepEqual(desertPlan.selections.map(({ views }) => views.map(({ id }) => id)),
-      desertPlan.rearOnly ? [['rear']] : [['front', 'rear', 'inert-dune-scale', 'shipping-arch-sign'], ['entrance', 'quartz-cloak-seal', 'sunset-bath-route']]);
+      finalView ? [[finalView]] : [['front', 'rear', 'inert-dune-scale', 'shipping-arch-sign'], ['entrance', 'quartz-cloak-seal', 'sunset-bath-route']]);
   }
   if (desertPriorSupplement) {
     assert.deepEqual([desertPriorSupplement.scope, desertPriorSupplement.receipts, desertPriorSupplement.release, desertPriorSupplement.errors],
@@ -507,7 +509,7 @@ async function captureDesertWorkplaces(receiptBytes) {
     const { canonicalId } = plot;
     const step = { plot, captures: [] };
     report.visual.selections.push(step);
-    for (const { id, stance, aim, grounded: groundedStance = stance, pavement } of views) {
+    for (const { id, stance, aim, grounded: groundedStance = stance, pavement, visiblePaving } of views) {
       report.stage = 'capture ' + canonicalId + ' ' + id;
       report.visual.pending = { canonicalId, id, stance, aim };
       await save();
@@ -537,6 +539,11 @@ async function captureDesertWorkplaces(receiptBytes) {
         step.mountedOriginals = visibleSources.length;
       }
       if (pavement) assert.equal(await page.evaluate(at => window.__mythwroughtTest.block(...at), pavement), VILLAGE_ROAD_PAVING_ID);
+      if (visiblePaving) {
+        assert.equal(visiblePaving.length, 8);
+        const mounted = await page.evaluate(rows => rows.map(at => window.__mythwroughtTest.block(...at)), visiblePaving);
+        assert.ok(mounted.every(block => block === VILLAGE_ROAD_PAVING_ID));
+      }
       const observation = await page.evaluate(() => {
         const game = window.__mythwroughtTest, scene = document.querySelector('#scene').dataset;
         const { glError, contextLost } = game.mobAcceptanceSnapshot();
@@ -558,7 +565,7 @@ async function captureDesertWorkplaces(receiptBytes) {
   assert.equal(await ledger(scope), receiptBytes);
   assert.deepEqual(await readBathLandmark(landmark.id), landmark);
   report.visual.exactPaidLedgerAndBathLandmarkRetained = true;
-  const phase = desertPlan.rearOnly ? 'rear ' : desertInitial ? 'supplemental ' : '';
+  const phase = desertPlan.rearOnly ? 'rear ' : desertPlan.entranceOnly ? 'entrance ' : desertInitial ? 'supplemental ' : '';
   report.stage = 'original Desert workplace ' + phase + 'visual evidence captured for review';
 }
 

@@ -14,12 +14,12 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, output, ...options] = process.argv.slice(2);
-const supplement = options.includes('--supplement'), rearOnly = options.includes('--rear');
-const transfers = options.filter(value => value !== '--supplement' && value !== '--rear');
+const supplement = options.includes('--supplement'), rearOnly = options.includes('--rear'), entranceOnly = options.includes('--entrance');
+const scopes = Number(supplement) + Number(rearOnly) + Number(entranceOnly);
+const transfers = options.filter(value => !['--supplement', '--rear', '--entrance'].includes(value));
 const [transfer] = transfers;
-assert.ok(builder && output && transfers.length <= 1 && !(supplement && rearOnly) &&
-  options.length === transfers.length + Number(supplement) + Number(rearOnly),
-  'Pass BUILDER OUTPUT and optionally --supplement or --rear plus an authenticated geometry transfer directory');
+assert.ok(builder && output && scopes <= 1 && transfers.length <= 1 && options.length === transfers.length + scopes,
+  'Pass BUILDER OUTPUT and optionally one of --supplement, --rear or --entrance plus an authenticated geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const fixturePath = new URL('original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz', evidence);
 const intrinsicPath = new URL('mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz', evidence);
@@ -83,7 +83,18 @@ const rearCamera = {
     interiors: [],
   },
 };
-const selectedCameras = rearOnly ? rearCamera : supplement ? supplementalCameras : cameras;
+const entrancePath = new URL('sunharp-v1242-native-entrance-visibility.json', evidence);
+const entranceBytes = entranceOnly && await readFile(entrancePath);
+const entranceProof = entranceBytes && JSON.parse(entranceBytes);
+if (entranceProof) {
+  assert.equal(sha(entranceBytes), '8c9ebeb0b9d4d80ad41698b14211585f698d2cec719dfca4cdecc2e979ed34ed');
+  assert.equal(entranceProof.pavedStageSha256, sha(paving));
+  assert.deepEqual(entranceProof.source, stage.plots.find(row => row.canonicalId === entranceProof.source.canonicalId));
+}
+const entranceCamera = entranceProof && {
+  [entranceProof.source.canonicalId]: { entrance: entranceProof.candidate, interiors: [] },
+};
+const selectedCameras = entranceCamera || (rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
 const originals = await Promise.all(stage.plots.filter(plot => selectedCameras[plot.canonicalId]).map(async plot => {
   const { canonicalId, sourceVersion, turns } = plot;
   const contract = originalDesertHearthWorkplaces.find(row => row.canonicalId === canonicalId);
@@ -179,7 +190,23 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     }
     return { id, stance, aim, sightlines, span, ...(doorway && { doorway }) };
   });
-  if (camera.entrance) {
+  if (entranceOnly) {
+    const { stance, aim, road, lower, clear, thresholdEdge, readablePaving } = camera.entrance;
+    const [x, y, z] = stance;
+    const bearing = readSettlementPlotBearing(world, Math.floor(x), Math.floor(z), 'desert');
+    assert.ok(bearing && !bearing.water && y === bearing.topY + 1);
+    grounded(stance);
+    for (const pavement of road) {
+      const cell = stage.road.find(row => row.at.join(',') === pavement.join(','));
+      assert.equal(cell?.state.id, VILLAGE_ROAD_PAVING_ID);
+      assert.deepEqual(world.getPack2State(...pavement), cell.state);
+    }
+    assert.deepEqual([lower, clear, thresholdEdge, readablePaving, road.length], [3, 15, true, 8, 8]);
+    const { opening, solidSourceSupport } = entranceProof.threshold;
+    assert.equal(world.get(...opening), BLOCK.AIR);
+    assert.equal(world.get(...solidSourceSupport), BLOCK.STONE);
+    exterior.push({ id: 'entrance', stance, aim, visiblePaving: road, threshold: opening });
+  } else if (camera.entrance) {
     const { pavement, aim } = camera.entrance, [x, y, z] = pavement;
     const cell = stage.road.find(row => row.at.join(',') === pavement.join(','));
     assert.equal(cell?.state.id, VILLAGE_ROAD_PAVING_ID);
@@ -215,6 +242,7 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
 const report = {
   status: 'native capture locations verified', pendingCanonicalReview: true, productionQualified: false, scope, builderHead, builderTree,
   ...(supplement && { supplemental: true }), ...(rearOnly && { rearOnly: true }),
+  ...(entranceOnly && { entranceOnly: true, entranceEvidenceSha256: sha(entranceBytes) }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
   archiveReads: originals.filter(row => row.archiveRead).length, selections,
 };
