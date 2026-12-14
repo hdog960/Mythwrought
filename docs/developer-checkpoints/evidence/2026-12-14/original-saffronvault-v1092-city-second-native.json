@@ -1,0 +1,87 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:1:2",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      1179,
+      11,
+      1925
+    ],
+    "radius": 48,
+    "minY": 4,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      259,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "results": [
+    {
+      "canonicalId": "r2:temple:desert:medium:04",
+      "sourceVersion": "ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637",
+      "role": "religion",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 170,
+      "indexedRefusals": 157,
+      "refusals": {
+        "surface-rise": 93,
+        "foundation-depth": 61,
+        "road": 9,
+        "unconnected-plot": 3,
+        "plot-surface": 3
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          1131,
+          12,
+          1914
+        ],
+        "turns": 0,
+        "foundations": 1883,
+        "stageSha256": "7bd0d4820f50715c7d4d08c9037d8c7e10287671a21703784d5f9592f21b37e8",
+        "mountedEntrances": [
+          {
+            "at": [
+              1153,
+              14,
+              1915
+            ],
+            "facing": "north",
+            "road": true
+          },
+          {
+            "at": [
+              1154,
+              14,
+              1915
+            ],
+            "facing": "north",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "verifiedStairs": 0,
+          "reachedPositions": 645,
+          "routeEdgesTested": 645,
+          "clearRouteEdges": 644
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 20565
+}

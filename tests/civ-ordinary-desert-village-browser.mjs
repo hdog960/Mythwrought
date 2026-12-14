@@ -11,20 +11,24 @@ const output = process.env.CIV_ORDINARY_VILLAGE_REPORT;
 const origin = process.env.VEILREACH_ORIGIN;
 assert.ok(input && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const route = JSON.parse(await readFile(input, 'utf8'));
+const loadEvidence = async path => path ? JSON.parse(await readFile(path, 'utf8')) : null;
+const [journey, creation, native] = await Promise.all([
+  process.env.CIV_ORDINARY_NATIVE_JOURNEY, process.env.CIV_ORDINARY_RANDOM_REPORT, process.env.CIV_ORDINARY_NATIVE_DRAFT,
+].map(loadEvidence));
 const streetPath = process.env.CIV_ORDINARY_STREET_APPROACH;
-const street = streetPath ? JSON.parse(await readFile(streetPath, 'utf8')) : null;
+const street = journey?.street ?? await loadEvidence(streetPath);
 const exteriorPath = process.env.CIV_ORDINARY_MERCHANT_EXTERIOR;
 const doorwayPath = process.env.CIV_ORDINARY_MERCHANT_DOORWAY;
-const exterior = exteriorPath ? JSON.parse(await readFile(exteriorPath, 'utf8')) : null;
-const doorway = doorwayPath ? JSON.parse(await readFile(doorwayPath, 'utf8')) : null;
+const exterior = journey?.exterior ?? await loadEvidence(exteriorPath);
+const doorway = journey?.doorway ?? await loadEvidence(doorwayPath);
 assert.equal(Boolean(exterior), Boolean(doorway));
 const barnPath = process.env.CIV_ORDINARY_SALTWIND_APPROACH;
 const bathPath = process.env.CIV_ORDINARY_SAFFRON_APPROACH;
 const lodgingPath = process.env.CIV_ORDINARY_SILTARCH_APPROACH;
 const lodgingDoorPath = process.env.CIV_ORDINARY_SILTARCH_DOORWAY;
 const roomsPath = process.env.CIV_ORDINARY_SILTARCH_GUEST_ROOMS;
-const barn = barnPath ? JSON.parse(await readFile(barnPath, 'utf8')) : null;
-const bath = bathPath ? JSON.parse(await readFile(bathPath, 'utf8')) : null;
+const barn = journey?.barn ?? await loadEvidence(barnPath);
+const bath = journey?.bath ?? await loadEvidence(bathPath);
 const lodging = lodgingPath ? JSON.parse(await readFile(lodgingPath, 'utf8')) : null;
 const lodgingDoor = lodgingDoorPath ? JSON.parse(await readFile(lodgingDoorPath, 'utf8')) : null;
 const guestRooms = roomsPath ? JSON.parse(await readFile(roomsPath, 'utf8')) : null;
@@ -34,8 +38,20 @@ assert.ok(!(bath && lodging));
 assert.equal(Boolean(barn), Boolean(bath || lodging));
 if (barn) assert.ok(street);
 const { seed, generator } = route;
+const expectedSite = street?.scope.site ?? route.approach.site ?? ('civ:surface-v1:' + seed + ':-1:-1');
+const draft = native?.rows.find(row => row.seed === seed && row.generator === generator && row.site.id === expectedSite &&
+  row.state === 'native-draft' && row.verifiedServices.ok);
+if(native)assert.ok(draft);
+const residents = draft?.verifiedHomes.map(home => home.id) ?? [];
+const minimumCitizens = residents.length ? residents.length + 3 : 11;
 const resumePath = process.env.CIV_ORDINARY_RESUME_EXPLORATION;
 const exploration = resumePath ? JSON.parse(await readFile(resumePath, 'utf8')) : null;
+if(creation){
+  assert.ok(!exploration && process.env.CIV_ORDINARY_CHROMIUM_PROFILE && draft);
+  assert.ok(creation.stage === 'stock random Survival world created offline' ||
+    creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1);
+  assert.deepEqual([creation.created.seed, creation.created.generator, creation.created.offline], [seed, generator, true]);
+}
 const batchWalk = process.env.CIV_ORDINARY_BATCH_WALK === '1';
 const walkPitch = Number(process.env.CIV_ORDINARY_WALK_PITCH ?? '0');
 assert.ok(Number.isFinite(walkPitch) && walkPitch >= -1.25 && walkPitch <= 0);
@@ -267,12 +283,34 @@ async function reopenStockExploration() {
   }
 }
 
+async function openStockCreatedWorld() {
+  await context.setOffline(true);
+  const navigation = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  assert.ok(navigation?.fromServiceWorker());
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.equal(report.release, creation.release);
+  await wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
+    return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease;
+  }, { seed, generator }, 240000);
+  const start = await pose();
+  assert.ok(start.onGround && !start.creative && !await page.evaluate(() => navigator.onLine));
+  assert.ok(Math.hypot(start.x-route.spawn.x, start.feet-route.spawn.feet, start.z-route.spawn.z) < .07);
+  assert.deepEqual([...(await village()).citizens], []);
+  report.stockSpawn = start;
+  report.stage = 'ordinary Survival exploration';
+  await save();
+  await selectRenderingPreset();
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  await followGroundRoute(overlandStops(route.route, []));
+}
+
 try {
   if (exploration) await reopenStockExploration();
+  else if (creation) await openStockCreatedWorld();
   else await installReplayWorld();
   report.stage = 'verify generated placement and residents';
   await save();
-  const expectedSite = street?.scope.site ?? ('civ:surface-v1:' + seed + ':-1:-1');
   const finalState = await wait(({ expectedSite, reopened }) => {
     const live = window.__mythwroughtTest?.ordinaryVillageAcceptance();
     if (reopened) return live?.site?.site === expectedSite && ['placed', 'reopened'].includes(live.phase) && { phase: live.phase };
@@ -286,13 +324,24 @@ try {
   const identity = { site: expectedSite, seed, generator };
   const receipts = await placedReceipts(identity);
   const placements = JSON.parse(receipts.receipt.outcome).placements;
-  assert.equal(placements.length, lodging ? 6 : 7);
-  assert.equal(placements.filter(plot => plot.canonicalId.includes(':house:')).length, lodging ? 3 : 4);
+  if(draft){
+    const identity = ({ canonicalId, sourceVersion, origin, turns }) => ({ canonicalId, sourceVersion, origin, turns });
+    assert.deepEqual(placements.map(identity), draft.plots.map(identity));
+    assert.deepEqual([receipts.placementSha256, receipts.pavedStageSha256], [draft.placementSha256, draft.pavingSha256]);
+  }else{
+    assert.equal(placements.length, lodging ? 6 : 7);
+    assert.equal(placements.filter(plot => plot.canonicalId.includes(':house:')).length, lodging ? 3 : 4);
+  }
   assert.equal(receipts.paving.revision, 2);
   if (exploration) assert.deepEqual([receipts.placementSha256, receipts.pavedStageSha256],
     [exploration.placementSha256, exploration.pavingSha256]);
   report.receipts = { placement: receipts.placementSha256, paving: receipts.pavedStageSha256, plots: placements };
-  await wait(() => window.__mythwroughtTest?.ordinaryVillageAcceptance().citizens.length >= 11, undefined, 180000);
+  const completeResidence = ({ minimumCitizens, residents, cold }) => {
+    const acceptance = window.__mythwroughtTest?.ordinaryVillageAcceptance();
+    return (!cold || acceptance?.phase === 'reopened') && acceptance?.citizens.length >= minimumCitizens &&
+      residents.every(id => acceptance.citizens.includes(id));
+  };
+  await wait(completeResidence, { minimumCitizens, residents, cold: false }, 180000);
   report.liveVillage = await village();
   assert.equal(report.liveVillage.site.site, expectedSite);
   assert.ok(report.liveVillage.citizens.some(id => id.includes('redwash')));
@@ -482,10 +531,7 @@ try {
     const markers = await village();
     const cold = await page.reload({ waitUntil: 'domcontentloaded' });
     assert.ok(cold.fromServiceWorker());
-    await wait(() => {
-      const acceptance = window.__mythwroughtTest?.ordinaryVillageAcceptance();
-      return acceptance?.phase === 'reopened' && acceptance.citizens.length >= 11;
-    }, undefined, 180000);
+    await wait(completeResidence, { minimumCitizens, residents, cold: true }, 180000);
     assert.equal(await page.evaluate(() => navigator.onLine), false);
     assert.deepEqual((await village()).citizens.toSorted(), markers.citizens.toSorted());
     assert.equal(await settlementLedger(identity), ledger);
@@ -498,7 +544,7 @@ try {
     if (report.bath) await verifyMap(report.bath.bathMapId, report.bath.label);
     report.cold = { exactReceipts: true, exactLedger: true, restoredCitizens: (await village()).citizens.length };
   }
-  if (!exploration) {
+  if (!exploration && !creation) {
     assert.equal(await page.evaluate(key => localStorage.getItem(key), prior.key), prior.bytes);
     assert.deepEqual(await page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]),
       occupiedWorlds.map(([key]) => key)), occupiedWorlds);

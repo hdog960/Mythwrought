@@ -3008,7 +3008,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   const observedInstitutions=new Set();
   let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null,closeStockCinnabar=null;
-  let stockTemple=null;
+  let stockTemple=null,stockTempleSource=null,reviewedStockTemple=null;
   let windcutAdventureWorld=null,windcutAdventure=null,windcutJournal=null,windcutMount=null;
   let hollowAdventure=null,hollowJournal=null,hollowMount=null,lanterncapAction=null;
   let returnAdventure=null,returnJournal=null,returnMount=null;
@@ -3662,7 +3662,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       stockInstitutionWorld=active;
       readStockInstitution=null;
       closeStockCinnabar?.();closeStockCinnabar=null;
-      stockTemple?.close();stockTemple=null;
+      stockTemple?.close();stockTemple=null;stockTempleSource=null;reviewedStockTemple=null;
       institutionPresent=null;
       observedInstitutions.clear();
       const generator=active.base?.generationProfile?.generator;
@@ -3680,15 +3680,22 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             if(!stock||!current())return;
             readStockInstitution=stock.observe;
             if(stock.connectCinnabarQuest)closeStockCinnabar=mountCinnabarQuest(stock.connectCinnabarQuest,stock.observe,current);
-            if(stock.temple){
-              const available=()=>current()&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
-              let ownerPromise;
-              const open=()=>ownerPromise??=stock.temple.connect(available).catch(error=>{ownerPromise=null;throw error;});
-              stockTemple=mountTempleControls({open,readVisit:()=>available()?stock.temple.read():null,
-                closeOwner:()=>void ownerPromise?.then(owner=>owner.close(),()=>{})});
-            }
+            reviewedStockTemple=stock.temple??null;
           }).catch(()=>{});
       }
+    }
+    const temple=reviewedStockTemple?.read()?reviewedStockTemple:
+      ordinaryStock.find(owner=>owner.temple?.read())?.temple;
+    if(temple&&temple!==stockTempleSource){
+      stockTemple?.close();
+      stockTempleSource=temple;
+      const templeWorld=world,lease=villagePlayLease;
+      const available=()=>world===templeWorld&&lease===villagePlayLease&&lease?.isCurrent()===true&&
+        stockTempleSource===temple&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
+      let ownerPromise;
+      const open=()=>ownerPromise??=temple.connect(available).catch(error=>{ownerPromise=null;throw error;});
+      stockTemple=mountTempleControls({open,readVisit:()=>available()?temple.read():null,
+        closeOwner:()=>void ownerPromise?.then(owner=>owner.close(),()=>{})});
     }
     const visit=developmentHost?.readInstitutionVisit?.(()=>world,shrinePlayer)??
       desertCityPublicanCounter?.readLandmark()??stockDesertCity?.counter?.readLandmark()??stockSettlement?.observe?.()??
@@ -3862,10 +3869,12 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const saved=await owner.read();
       if(!saved.ok)return;
       const state=JSON.parse(saved.state);
-      const kind=state.divinity.core.active?'leave':'join';
+      const active=state.divinity.core.active;
+      const kind=active===owner.covenant?'leave':'join';
       affiliationButton.dataset.action=kind;
       affiliationButton.textContent=(kind==='join'?'Join ':'Leave ')+owner.covenantName;
-      affiliationButton.hidden=!state[owner.discoveryKey].known||Boolean(state.divinityPending);
+      affiliationButton.hidden=!state[owner.discoveryKey]?.known||Boolean(state.divinityPending)||
+        Boolean(active&&active!==owner.covenant);
     };
     inscriptionButton.onclick=async event=>{
       const visit=readVisit(), templeWorld=world;

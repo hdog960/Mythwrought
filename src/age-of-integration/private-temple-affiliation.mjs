@@ -35,7 +35,7 @@ export function createPrivateTempleAffiliation({ scope, current, visit, covenant
   }
   function maySwitch(raw, kind) {
     const { divinity, [discoveryKey]: discovery } = JSON.parse(raw);
-    return discovery.known && divinity.core.records.some(row => row.id === covenant) &&
+    return discovery?.known && divinity.core.records.some(row => row.id === covenant) &&
       (kind === 'join' ? divinity.core.active === null : divinity.core.active === covenant);
   }
   function pendingFor(reservation) {
@@ -136,9 +136,13 @@ export function createPrivateTempleAffiliation({ scope, current, visit, covenant
         const snapshot = await ports.readSnapshot();
         if (!snapshot.ok || !exactDiscovery(snapshot)) return { ok: false, reason: 'discovery-required' };
         const raw = JSON.parse(snapshot.raw).state;
-        if (JSON.parse(raw).divinityPending) return controller.recover();
+        const state = JSON.parse(raw);
+        if (state.divinityPending) {
+          return state.divinityPending.request.attemptId.startsWith(discoveryKey + ':')
+            ? controller.recover() : { ok: false, reason: 'affiliation-pending' };
+        }
         if (!maySwitch(raw, kind)) return { ok: false, reason: 'allegiance-current' };
-        if (!Object.hasOwn(JSON.parse(raw), 'divinityPending')) {
+        if (!Object.hasOwn(state, 'divinityPending')) {
           const upgraded = await owner.commit(request(upgradeSource, upgradeSource, snapshot.revision,
             'terrain:' + at.sourceRevision, JSON.stringify({ kind, visit: at })));
           if (!upgraded.ok) return upgraded;

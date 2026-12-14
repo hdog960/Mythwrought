@@ -24,7 +24,7 @@ async function readLedger(page, identity) {
   }, identity);
 }
 
-export async function verifyOrdinaryDesertTownServices({ page, identity, report, save, residentIds, fixture }) {
+export async function verifyOrdinaryDesertTownServices({ page, identity, report, save, residentIds, fixture, resume = false }) {
   const { visits, guestRooms, guest, stages } = fixture;
   assert.deepEqual(fixture.scope, identity);
   assert.deepEqual(stages, { placement: report.placementSha256, paving: report.pavingSha256 });
@@ -66,6 +66,7 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
     }, { site: identity.site, occupation, intent, minimumCycles }, 720000).then(result => result.jsonValue());
   }
   async function trade(label, action, product, coins) {
+    const before = await ledger();
     await page.getByRole('button', { name: 'Trade', exact: true }).tap();
     const panel = page.getByRole('dialog', { name: 'Trade at ' + label });
     await panel.locator('article').filter({ hasText: action + ' ' + product })
@@ -74,7 +75,13 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
     await panel.getByRole('button', { name: 'Confirm trade', exact: true }).tap();
     await panel.getByText('Trade confirmed.', { exact: true }).waitFor();
     await panel.getByRole('button', { name: 'Close', exact: true }).tap();
-    return ledger();
+    const after = await ledger();
+    const actions = after.receipts.filter(receipt => receipt.revision > before.revision &&
+      receipt.request.source === 'civ:commerce:action');
+    assert.equal(actions.length, 1);
+    const result = JSON.parse(actions[0].outcome);
+    assert.deepEqual([result.side, result.quantity, result.totalUnits], [action.toLowerCase(), 1, coins]);
+    return { ...after, action: actions[0] };
   }
 
   report.serviceStops = [];
@@ -97,13 +104,22 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
     const path = legs(byService.get(service));
     for (const leg of path) await walk(leg);
     const worker = await workplace(occupation, intent, cycles);
-    const bought = await trade(label, 'Buy', product, 120);
-    wallet -= 120;
     const itemId = 'artifice:material:' + item;
+    let bought;
+    if (resume && service === 'redwash') {
+      const committed = await ledger();
+      const actions = committed.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action');
+      assert.equal(actions.length, 1);
+      const purchase = JSON.parse(actions[0].outcome);
+      assert.deepEqual([purchase.merchantId, purchase.itemId, purchase.side, purchase.quantity, purchase.totalUnits],
+        ['r2:butcher:desert:small:01', itemId, 'buy', 1, 120]);
+      bought = { ...committed, action: actions[0] };
+      report.serviceResume.priorPurchaseRevision = actions[0].revision;
+    } else bought = await trade(label, 'Buy', product, 120);
+    wallet -= 120;
     assert.equal(bought.state.inventory.stock[itemId], 1);
     assert.equal(bought.state.merchantAccount.wallet, wallet);
-    const action = bought.receipts.at(-1);
-    assert.equal(action.request.source, 'civ:commerce:action');
+    const { action } = bought;
     const outcome = JSON.parse(action.outcome);
     const supply = bought.receipts.find(receipt => receipt.request.source === 'civ:commerce:restock' &&
       JSON.parse(receipt.outcome).merchantId === outcome.merchantId);
@@ -114,7 +130,7 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
       wallet += 80;
       assert.equal(sold.state.inventory.stock[itemId], undefined);
       assert.equal(sold.state.merchantAccount.wallet, wallet);
-      report.services[service].sale = sold.receipts.at(-1);
+      report.services[service].sale = sold.action;
     }
     for (const leg of path.toReversed()) await walk(leg, true);
   }

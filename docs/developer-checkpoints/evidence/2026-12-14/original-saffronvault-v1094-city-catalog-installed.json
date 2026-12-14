@@ -1,0 +1,101 @@
+{
+  "release": "20261214-saffronvault-city-catalog-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r2:temple:desert:medium:04",
+        "sourceVersion": "ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          0
+        ],
+        "rooms": 0
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 121,
+    "originalVersions": 3030,
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 12,
+      "uniqueBuildingCapacity": 12,
+      "missingRoles": [
+        "industry",
+        "civic",
+        "education"
+      ],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 26,
+          "state": "insufficient-settlement-functions"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/negative1247-v55-eastern-desert-town/ffd45cc0a978f879c9009ff5a78a1ccf072fe60b7b1f2e101142c9b5fe62a637.json.gz"
+    ]
+  },
+  "stage": "exact original City catalog and building payloads verified offline"
+}

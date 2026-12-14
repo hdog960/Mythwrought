@@ -106,10 +106,11 @@ export async function openCombinedSeed180VillageVisits({ indexedDB, getWorld, re
   return { observe, temple: {
     read,
     async connect(verifyLease) {
-      const { openPrivateTempleDiscovery } = await import('../age-of-integration/private-temple-discovery.mjs');
+      const { openPrivateTempleDiscovery, stockTempleDiscoveryKeys } = await import('../age-of-integration/private-temple-discovery.mjs');
       return openPrivateTempleDiscovery({ indexedDB: mountainV8DatabaseFactory(indexedDB),
         scope: { worldId: 'world:180', profileId: generator, generation: 'divinity-v1' },
-        placement, temple: pearvesperTemple, verifyLease: () => current() && verifyLease(),
+        placement, temple: pearvesperTemple, discoveryKeys: stockTempleDiscoveryKeys,
+        verifyLease: () => current() && verifyLease(),
         readVisit: () => {
           const visit = read();
           return visit ? { ...visit, canonicalId, sourceVersion, placementDigest: digest } : null;

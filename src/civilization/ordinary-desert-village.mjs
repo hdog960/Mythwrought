@@ -11,7 +11,8 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
-import { settlementClassForSite } from './settlement-identity.mjs';
+import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
+import { openPlacedSettlementTemple, saffronvaultTemple } from './settlement-temple.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
 import { openReviewedTownServices } from './town-citizens.mjs';
@@ -47,6 +48,13 @@ export async function openOrdinarySettlement(ports, scope) {
   const biome = plots[0].canonicalId.split(':')[2];
   if (plots.some(plot => plot.canonicalId.split(':')[2] !== biome)) return null;
   const classification = settlementClassForSite(scope.site);
+  const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
+  const activePorts = { ...ports, isCurrent };
+  if (classification === 'city' && biome === 'desert') {
+    const landmark = { ...saffronvaultTemple.landmark, id: settlementLandmarkId(scope.site, saffronvaultTemple.landmark.id) };
+    const temple = openPlacedSettlementTemple(activePorts, receipts, { ...saffronvaultTemple, landmark });
+    return temple ? Object.freeze({ site: scope.site, citizens: [], temple, observe: temple.read, isCurrent }) : null;
+  }
   const desertTown = classification === 'town' && biome === 'desert';
   if (classification !== 'village' && !desertTown) return null;
   const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
@@ -54,8 +62,6 @@ export async function openOrdinarySettlement(ports, scope) {
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalBaths = biome === 'enchanted-forest' ? originalForestBathhouses : [];
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length) return null;
-  const receipts = { scope, placement, paving, placementSha256, pavedStageSha256 };
-  const activePorts = { ...ports, isCurrent };
   const housing = openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
     const [residents, services] = await Promise.all([housing, openSnowVillageWorkplaces(activePorts, receipts)]);

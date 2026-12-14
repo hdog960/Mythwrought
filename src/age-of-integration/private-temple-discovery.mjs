@@ -14,9 +14,11 @@ const willowchoir = Object.freeze({ actorId: privateCivilizationActor, claim: 'c
   religionScope: 'civ-fixture:2026:willowchoir', covenant: 'divinity:covenant:wandering-light',
   mappingRevision: 'fixture:willowchoir:1', discoveryKey: 'willowchoir', hasCourt: true });
 const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
+export const stockTempleDiscoveryKeys = Object.freeze(['pearvesper', 'saffronvault']);
+const unknownDiscovery = Object.freeze({ known: false, revision: 0 });
 
 export async function openPrivateTempleDiscovery({ indexedDB, scope, placement = privateWillowchoirPlacement,
-  readVisit, readCourtVisit = () => null, verifyLease, temple = willowchoir }) {
+  readVisit, readCourtVisit = () => null, verifyLease, temple = willowchoir, discoveryKeys = [temple.discoveryKey] }) {
   const { actorId, claim, religionScope, covenant, mappingRevision, discoveryKey, hasCourt } = temple;
   const covenantName = divinity.religions.find(religion => religion.id === covenant).name;
   const identity = Object.freeze({ ...scope, actorId });
@@ -33,11 +35,11 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, placement =
       request.sourceRevision === 'terrain:' + value.sourceRevision && request.evidence === JSON.stringify(value);
   };
   function validateState(raw) {
-    const state = JSON.parse(raw), mark = state[discoveryKey];
+    const state = JSON.parse(raw), discovered = Object.keys(state).filter(key => discoveryKeys.includes(key));
     const hasPending = Object.hasOwn(state, 'divinityPending');
     const hasCourtProgress = Object.hasOwn(state, 'willowchoirCourt');
-    return Object.keys(state).length === 2 + Number(hasPending) + Number(hasCourtProgress) && typeof mark?.known === 'boolean' &&
-      same(mark, { known: mark.known, revision: Number(mark.known) }) &&
+    return discovered.length > 0 && Object.keys(state).length === 1 + discovered.length + Number(hasPending) + Number(hasCourtProgress) &&
+      discovered.every(key => typeof state[key]?.known === 'boolean' && same(state[key], { known: state[key].known, revision: Number(state[key].known) })) &&
       same(state.divinity, religionSettlement.validate(state.divinity)) && state.divinity.core.scope === religionScope &&
       (!hasCourtProgress || hasCourt && validPrivateCourtProgress(state.willowchoirCourt, covenant)) &&
       (!hasPending || state.divinityPending === null || religionPendingPlans.validPending(state.divinityPending, { scope: identity }));
@@ -52,16 +54,16 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, placement =
         tick: JSON.parse(raw).divinity.lastTick, request };
     },
     verifyObservation: observation => matchesVisit(observation.request),
-    readDiscovery: (_observation, raw) => JSON.parse(raw)[discoveryKey],
-    verifyDiscovery: (_observation, mark, raw) => same(mark, JSON.parse(raw)[discoveryKey]) && current(),
+    readDiscovery: (_observation, raw) => JSON.parse(raw)[discoveryKey] ?? unknownDiscovery,
+    verifyDiscovery: (_observation, mark, raw) => same(mark, JSON.parse(raw)[discoveryKey] ?? unknownDiscovery) && current(),
     markDiscovery(observation, raw) {
       if (!matchesVisit(observation.request)) return null;
       const state = JSON.parse(raw);
-      return state[discoveryKey].known ? null : JSON.stringify({ ...state, [discoveryKey]: { known: true, revision: 1 } });
+      return state[discoveryKey]?.known ? null : JSON.stringify({ ...state, [discoveryKey]: { known: true, revision: 1 } });
     },
   };
   const initialState = JSON.stringify({ divinity: religionSettlement.initial(religionScope),
-    [discoveryKey]: { known: false, revision: 0 }, divinityPending: null });
+    [discoveryKey]: unknownDiscovery, divinityPending: null });
   const affiliation = createPrivateTempleAffiliation({ scope: identity, current, visit, covenant, religionScope,
     validateState, discoveryClaim: claim, discoveryKey });
   const court = hasCourt ? createPrivateTempleLandmark({ actorId, current, readCourtVisit, covenant, religionScope, temple: placement }) : null;
@@ -84,14 +86,15 @@ export async function openPrivateTempleDiscovery({ indexedDB, scope, placement =
     if (!stored.ok && (stored.reason !== 'missing-profile' || !(await owner.initialize()).ok))
       throw Error('Temple discovery aggregate is unavailable');
     affiliation.connect(owner, host);
-    if (stored.ok && JSON.parse(stored.state).divinityPending) await affiliation.recover();
+    const pending = stored.ok ? JSON.parse(stored.state).divinityPending : null;
+    if (pending?.request.attemptId.startsWith(discoveryKey + ':')) await affiliation.recover();
     await court?.connect(owner);
   } catch (error) {
     owner.close();
     throw error;
   }
   return Object.freeze({
-    covenantName,
+    covenantName, covenant,
     discoveryKey,
     changeAffiliation: affiliation.change,
     ...(court ? { discoverCourt: court.discover } : {}),

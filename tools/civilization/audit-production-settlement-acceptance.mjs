@@ -16,14 +16,16 @@ assert.ok(input && !extra.length, 'Pass the ordinary settlement acceptance evide
 const index = JSON.parse(await readFile(input));
 assert.equal(index.schema, 'mythwrought.ordinary-settlement-acceptance.v1');
 
-async function evidence({ file, sha256, date }) {
+async function evidenceBytes({ file, sha256, date }) {
   assert.equal(file, basename(file));
   assert.ok(date === undefined || /^\d{4}-\d{2}-\d{2}$/.test(date));
   const folder = date ? resolve(dirname(input), '..', date) : dirname(input);
   const bytes = await readFile(resolve(folder, file));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, file);
-  return JSON.parse(file.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+  return file.endsWith('.gz') ? gunzipSync(bytes) : bytes;
 }
+
+const evidence = async source => JSON.parse(await evidenceBytes(source));
 
 function verifyDesertVillageServices(row, installed, localService) {
   assert.equal(row.site.biome, 'desert');
@@ -198,6 +200,24 @@ async function verifyDesertTown(row, installed, entry) {
   assert.ok(verifiedHomes.every(home => citizens.has(home.id)));
   assert.deepEqual(cold.residents.toSorted(), live.citizens.toSorted());
   assert.deepEqual(installed.mapDiscovery, { id: settlementLandmarkId(site.id), label: live.name });
+  if (installed.serviceResume) {
+    const bytes = await evidenceBytes(entry.exploration);
+    const walk = JSON.parse(bytes);
+    const { priorExplorationSha256, priorPurchaseRevision, reached } = installed.serviceResume;
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), priorExplorationSha256);
+    assert.deepEqual(walk.errors, []);
+    assert.deepEqual(walk.scope, installed.scope);
+    assert.equal(walk.release, installed.release);
+    assert.deepEqual(walk.spawn, spawn);
+    assert.deepEqual(walk.live.citizens.toSorted(), live.citizens.toSorted());
+    assert.deepEqual(walk.mapDiscovery, installed.mapDiscovery);
+    assert.deepEqual([walk.placementSha256, walk.pavingSha256], [row.placementSha256, row.pavingSha256]);
+    assert.deepEqual(walk.groundStops, installed.groundStops);
+    assert.ok(reached.onGround && !reached.creative && reached.seed === seed);
+    const original = walk.groundStops.at(-1).reached;
+    assert.ok(Math.hypot(...['x', 'feet', 'z'].map(axis => reached[axis] - original[axis])) < .125);
+    assert.equal(services.redwash.action.revision, priorPurchaseRevision);
+  }
 
   const stall = originalStallMerchantId(cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, cinnabarProduceStall.name);
   const merchants = [

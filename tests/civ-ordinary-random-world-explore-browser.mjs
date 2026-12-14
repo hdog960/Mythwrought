@@ -7,7 +7,7 @@ import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aeth
 const { VEILREACH_ORIGIN: origin, CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_ORDINARY_STOCK_APPROACH: input, CIV_ORDINARY_EXPLORATION_REPORT: output, CIV_ORDINARY_RANDOM_REPORT: creationReport,
   CIV_ORDINARY_NATIVE_DRAFT: nativeDraft, CIV_ORDINARY_BATCH_WALK: batchWalk,
-  CIV_ORDINARY_TOWN_SERVICES: townServices } = process.env;
+  CIV_ORDINARY_TOWN_SERVICES: townServices, CIV_ORDINARY_VERIFIED_TOWN_WALK: verifiedTownWalk } = process.env;
 assert.ok(directory && input && output && creationReport && nativeDraft && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const [route, creation, native] = await Promise.all([input, creationReport, nativeDraft].map(async filename => JSON.parse(await readFile(filename))));
 const { seed, generator } = route;
@@ -22,6 +22,7 @@ const draft = native.rows.find(row => row.seed === seed && row.generator === gen
 assert.ok(draft);
 const identity = { seed, generator, site: draft.site.id };
 const town = draft.site.classification === 'town';
+assert.ok(!verifiedTownWalk || (town && townServices && verifiedTownWalk !== output));
 const residentIds = town ? draft.verifiedHomes.map(home => home.id) : [];
 const minimumResidents = town ? draft.verifiedServices.minimumResidents : 8;
 if (town) assert.ok(draft.verifiedServices.ok && new Set(residentIds).size === residentIds.length && residentIds.length >= minimumResidents);
@@ -75,7 +76,30 @@ try {
   report.stage = 'stock Survival walk to generated region';
   await save();
   const points = overlandStops(route.route, []);
-  if (batchWalk === '1') {
+  if (verifiedTownWalk) {
+    const raw = await readFile(verifiedTownWalk);
+    const prior = JSON.parse(raw);
+    assert.deepEqual(prior.scope, identity);
+    assert.equal(prior.release, creation.release);
+    assert.deepEqual(prior.errors, []);
+    assert.deepEqual(prior.spawn, spawn);
+    assert.deepEqual(prior.groundStops.map(stop => stop.point), points);
+    assert.ok(prior.groundStops.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === seed));
+    assert.deepEqual([prior.placementSha256, prior.pavingSha256], [draft.placementSha256, draft.pavingSha256]);
+    report.groundStops = prior.groundStops;
+    const { x, feet, z } = prior.groundStops.at(-1).reached;
+    const y = Math.round(feet);
+    assert.ok(Math.abs(feet - y) < .025);
+    await page.locator('#menu').tap();
+    await page.evaluate(({ x, y, z }) => window.__mythwroughtTest.teleportCave(Math.floor(x), y, Math.floor(z),
+      { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) }), { x, y, z });
+    await page.locator('#closeHelp').tap();
+    const reached = await wait(({ x, feet, z }) => {
+      const pose = window.__mythwroughtTest.m5ObservedPose();
+      return pose.onGround && !pose.creative && Math.hypot(pose.x - x, pose.feet - feet, pose.z - z) < .125 && pose;
+    }, { x, feet, z }).then(handle => handle.jsonValue());
+    report.serviceResume = { priorExplorationSha256: createHash('sha256').update(raw).digest('hex'), reached };
+  } else if (batchWalk === '1') {
     for (let offset = 0; offset < points.length;) {
       const result = await walkStockStopBatch(page, points.slice(offset, offset + 32), -1.15);
       report.groundStops.push(...result.completed);
@@ -102,6 +126,7 @@ try {
     return live?.site?.site === site && live.citizens.length >= minimumResidents && residentIds.every(id => live.citizens.includes(id));
   }, { site: identity.site, minimumResidents, residentIds }, town ? 480000 : undefined);
   const live = await page.evaluate(site => window.__mythwroughtTest.ordinaryVillageAcceptance(site), identity.site);
+  if (verifiedTownWalk) assert.equal(live.phase, 'reopened');
   const receipt = await page.evaluate(async identity => {
     const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
     return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
@@ -120,7 +145,7 @@ try {
     await save();
     const { verifyOrdinaryDesertTownServices } = await import('./helpers/civ-ordinary-desert-town-services.mjs');
     await verifyOrdinaryDesertTownServices({ page, identity, report, save, residentIds,
-      fixture: JSON.parse(await readFile(townServices, 'utf8')) });
+      fixture: JSON.parse(await readFile(townServices, 'utf8')), resume: Boolean(verifiedTownWalk) });
   }
 } catch (error) {
   report.failure = error.message;
