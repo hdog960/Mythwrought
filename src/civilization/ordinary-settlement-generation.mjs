@@ -2,7 +2,11 @@ import { prepareProceduralSettlementRegion } from './combined-settlement-region.
 import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
-import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
+import { proceduralSettlementSites, readSettlementPlotBearing, settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
+
+const retryableForestLayouts = new Set(['incomplete-settlement', 'incomplete-settlement-functions', 'incomplete-settlement-housing',
+  'disconnected-settlement', 'incomplete-settlement-services', 'construction-layout-refused', 'road-preflight', 'road-navigation']);
+const forestClearingAttempts = 3;
 
 /** Region admission starts with a resident, grounded Survival player. */
 export function observeOrdinarySettlementRegion(world, pose, isResident) {
@@ -18,22 +22,32 @@ export function observeOrdinarySettlementRegion(world, pose, isResident) {
 }
 
 /** Draft on the active terrain. A later exclusive owner commits the original pair. */
-export function prepareExploredSettlement({
+export async function prepareExploredSettlement({
   getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
   storage, indexedDB, locks, verifyWriteAuthority, acceptsSite, verifyServices,
 }, scheduling) {
   const world = getWorld();
-  const site = world && discoverProceduralSettlementSite(world, regionX, regionZ);
-  if (!site || !acceptsSite(site)) return Promise.resolve({ ok: false, state: 'unsuitable-site' });
+  if (!world) return { ok: false, state: 'unsuitable-site' };
+  const candidates = proceduralSettlementSites(world, regionX, regionZ);
+  const site = candidates.next().value;
+  if (!site || !acceptsSite(site)) return { ok: false, state: 'unsuitable-site' };
   const screenPoses = site.biome !== 'desert';
   const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
-  return prepareProceduralSettlementRegion({ getWorld, regionX, regionZ, catalog, residentCapacity, buildHearthsDoorSuccessor,
-    storage, indexedDB, locks, verifyWriteAuthority,
-    isGeographicallyEligible: entry => entry.biome === site.biome,
-    rankExactVillageFoundations: screenPoses,
-    ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
-    verifyServices,
+  const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
+    getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
+    storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
+    rankExactVillageFoundations: screenPoses, ...(roof ? { verifyPlot: roof.verifyPlot } : {}), verifyServices,
   }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
+  let result = await prepareAt(0);
+  if (site.biome !== 'enchanted-forest' || site.classification !== 'village') return result;
+  // The regional identity and class remain fixed while a refused placement checks another original clearing.
+  for (let index = 1; index < forestClearingAttempts && retryableForestLayouts.has(result.state); index++) {
+    if (getWorld() !== world) return { ok: false, state: 'stale-world' };
+    const alternate = candidates.next().value;
+    if (!alternate || !acceptsSite(alternate)) break;
+    result = await prepareAt(index);
+  }
+  return result;
 }
 
 export async function commitExploredSettlement(ready, { locks, verifyWriteAuthority, beforePlacement = () => true }) {
