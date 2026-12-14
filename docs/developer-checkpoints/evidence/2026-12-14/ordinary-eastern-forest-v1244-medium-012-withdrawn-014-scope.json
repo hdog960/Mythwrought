@@ -1,0 +1,79 @@
+{
+  "site": "civ:surface-v1:17666723:-1:-1",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "clearing": 2,
+  "precedingRetainedComparison": "ordinary-eastern-forest-v1244-held-medium-scope.json",
+  "rankedFootingPressure": {
+    "rotations": [
+      {
+        "id": "r1:house:enchanted-forest:medium:012",
+        "turns": [
+          1
+        ],
+        "beds": 3,
+        "contacts": 497,
+        "exclusivelyConflictingLot": "r1:house:enchanted-forest:small:014"
+      },
+      {
+        "id": "r1:house:enchanted-forest:medium:016",
+        "turns": [
+          1
+        ],
+        "beds": 2,
+        "contacts": 0
+      },
+      {
+        "id": "r1:house:enchanted-forest:small:017",
+        "turns": [
+          2
+        ],
+        "beds": 2,
+        "contacts": 410,
+        "conflictingLotCounts": {
+          "r1:house:enchanted-forest:small:020": 47,
+          "r1:house:enchanted-forest:small:014": 363
+        }
+      }
+    ],
+    "placementOrRoadQualification": false,
+    "sourceGeometryReads": 0,
+    "milliseconds": 107574
+  },
+  "exactWithdrawal": {
+    "retainedLots": 6,
+    "withdrawn": "r1:house:enchanted-forest:small:014",
+    "orientation": 1,
+    "candidateCenters": 1,
+    "attempts": 1089,
+    "refusals": {
+      "road": 4,
+      "foundation-depth": 22,
+      "plot-surface": 1061,
+      "clearance": 2
+    },
+    "materializationAttempts": 0,
+    "endToEndMilliseconds": 123656,
+    "worldMilliseconds": 40553,
+    "geometryTransfers": 1,
+    "archiveReads": 0,
+    "saveUnchanged": true
+  },
+  "evidence": [
+    {
+      "path": "ordinary-eastern-forest-v1244-footprint-reservation-causes.json.gz",
+      "sha256": "f8f0a419c38308a00b4409f3ffc557b6916c51345b1fc3a736bf5e97c294e43d"
+    },
+    {
+      "path": "ordinary-eastern-forest-v1244-held-six-withdrawn-014.json",
+      "sha256": "afce3ffa3cd097292d2cc81c04d1c49b1195ce637f2e0cad32a0be4abbcde2bf"
+    },
+    {
+      "path": "ordinary-eastern-forest-v1244-medium-012-withdrawn-014-native.json",
+      "sha256": "de721d840e14de74a8638360f8939c678b762310e44765d06ff38fb1ecd5821c"
+    }
+  ],
+  "reproduction": "Decode ordinary-residential-family-native-02.json.gz in scratch, then run node tools/civilization/audit-original-city-service-terrain.mjs BUILDER NEW_JSON 17666723 mythwrought-world-ascension-v120 -1,-1 --village-site=2 --village-homes=DECODED_ROOM_PROOF --geometry-directory=assets/civilization/ordinary-desert-production/housing --reserved-village-lots=HELD_SIX_JSON --turn=1 r1:house:enchanted-forest:medium:012",
+  "decision": "With the six unrelated plots reserved, the unoccupied natural shelf still failed all approved native placement checks. The four road refusals identify the remaining approachable candidates for a measured route diagnostic. This scope does not qualify or change the held Village.",
+  "strictSettlementQualified": false
+}

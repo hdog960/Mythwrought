@@ -48,6 +48,12 @@ const homeOption = selection.find(value => value.startsWith('--native-homes='));
 const villageHomeOption = selection.find(value => value.startsWith('--village-homes='));
 const homeReportPath = homeOption?.slice('--native-homes='.length) ?? villageHomeOption?.slice('--village-homes='.length);
 const homeReport = homeReportPath && JSON.parse(await readFile(homeReportPath));
+const reservedLotsOption = selection.find(value => value.startsWith('--reserved-village-lots='));
+const reservedLotsBytes = reservedLotsOption && await readFile(reservedLotsOption.slice('--reserved-village-lots='.length));
+const reservedLots = reservedLotsBytes ? JSON.parse(reservedLotsBytes).held : [];
+assert.ok(!reservedLotsOption || villageHomeOption && Array.isArray(reservedLots) && reservedLots.length > 0 &&
+  reservedLots.every(({ bounds }) => Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isSafeInteger) &&
+    bounds[0] < bounds[2] && bounds[1] < bounds[3]), 'Retained village lots require original housing evidence and valid boundaries');
 const forestBathsOnly = selection.some(value => value.startsWith('--forest-baths='));
 const forestOption = selection.find(value => /^--forest-(baths|services)=/.test(value));
 const forestReport = forestOption && JSON.parse(await readFile(forestOption.slice(forestOption.indexOf('=') + 1)));
@@ -78,7 +84,7 @@ const diagnoseApproaches = selection.find(value => value === '--diagnose-public-
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
-  priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces].includes(value));
+  priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -88,7 +94,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
-  Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) &&
+  Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!paveWorkplaces || hearthReport && classification === 'village') &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
@@ -189,6 +195,9 @@ const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), [...
 const before = snapshot();
 const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
 const outsideRegion = (x, z) => !settlementRegionContains(...region, x, z);
+const occupiedLot = (x, z) => reservedLots.some(({ bounds: [minX, minZ, maxX, maxZ] }) =>
+  x >= minX && x < maxX && z >= minZ && z < maxZ);
+const outsideSearch = (x, z) => outsideRegion(x, z) || occupiedLot(x, z);
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
 let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
@@ -196,7 +205,8 @@ const results = [], producerBlobs = new Map();
 
 function prepareScopedAccess(world, storage, survey, candidate) {
   const { site } = survey;
-  const reserved = hearthPlotReservation(candidate);
+  const ownReservation = hearthPlotReservation(candidate);
+  const reserved = (x, z) => ownReservation(x, z) || occupiedLot(x, z);
   const start = candidate.approaches[0].at(-1);
   const [x, , z] = start;
   let refusal = { ok: false, state: 'no-walkable-exterior-road' };
@@ -381,7 +391,7 @@ for (const canonicalId of ids) {
   const [extentX, extentZ] = retained?.turns % 2 ? [depth, width] : [width, depth];
   const centers = retained ? [[retained.origin[0] + Math.floor(extentX / 2), retained.origin[1],
     retained.origin[2] + Math.floor(extentZ / 2)]] :
-    rankExactVillageFoundationCenters(site, contract, terrain, wideSurvey ? outsideRegion : () => false,
+    rankExactVillageFoundationCenters(site, contract, terrain, wideSurvey ? outsideSearch : () => false,
       [], wideSurvey ? 320 : 240, Boolean(hearthEntry));
   // Match the draft owner before reserving one of the bounded mounted candidates.
   const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? [];
@@ -414,7 +424,7 @@ for (const canonicalId of ids) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
       centers: centers.slice(offset, offset + 8), radius: retained ? 1 : homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
       supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
-      ...(wideSurvey && { isReserved: outsideRegion }),
+      ...(wideSurvey && { isReserved: outsideSearch }),
       screenFoundation: (x, z, turns) => retained ?
         x === retained.origin[0] && z === retained.origin[2] ? undefined : 'different-retained-pose' :
         screenIndexedFoundation(terrain, contract, x, z, turns),
@@ -549,5 +559,6 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(turnBytes && { requestedTurns: Object.fromEntries(turns), requestedTurnsEvidenceSha256: createHash('sha256').update(turnBytes).digest('hex') }),
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { priorApproachEvidenceSha256: createHash('sha256').update(priorBytes).digest('hex') }),
+  ...(reservedLotsBytes && { reservedLotsEvidenceSha256: createHash('sha256').update(reservedLotsBytes).digest('hex') }),
   worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }), saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
