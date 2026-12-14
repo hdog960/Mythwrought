@@ -33,6 +33,26 @@ export const windfoldShouldersCommission = Object.freeze({
   ]),
 });
 
+// The four directed crossings are the frozen CF-32 Windfold Return Line.
+// Source bd89a261478e4cba4106f0cbce967bd8e53ef03f, frontier-traversal.mjs.
+export const windfoldReturnLine = Object.freeze({
+  id: 'discovery:quest:frontier-challenge-windfold-out-and-back',
+  version: 1,
+  repeatable: false,
+  category: 'discovery',
+  scope: 'windfold-chain',
+  name: 'Windfold Return Line',
+  description: 'Walk the Windfold line to the headland and return by the same spans.',
+  prerequisites: Object.freeze([]),
+  stages: Object.freeze([
+    ['windfold-verge:paired-spurs', 'Walk from Windfold Verge to Paired Spurs.'],
+    ['paired-spurs:windfold-headland', 'Walk from Paired Spurs to Windfold Headland.'],
+    ['windfold-headland:paired-spurs', 'Return from Windfold Headland to Paired Spurs.'],
+    ['paired-spurs:windfold-verge', 'Return from Paired Spurs to Windfold Verge.'],
+  ].map(([source, description], index) =>
+    Object.freeze([objective('windfold-out-and-back', index + 1, FRONTIER_SPAN_KIND, source, description)]))),
+});
+
 export const bellfloatCommission = Object.freeze({
   id: BELLFLOAT_COMMISSION_ID,
   version: 1,
