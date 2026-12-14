@@ -34,6 +34,7 @@ import {frontierFormationMapName,observeMountedFrontierFormation} from '../src/v
 import {worldGeneratorForArchipelagoForest} from '../src/veilreach-expansion/frontier-forest-catalog.mjs';
 import {WINDCUT_KITE_MOLT_FLIGHT_HEIGHT} from '../src/veilreach-expansion/mounted-windcut-kite.mjs';
 import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
+import {observeCloudwellSettlementInput as observeWillowfieldSettlementInput} from './helpers/cloudwell-settlement-input.mjs';
 
 const catalogLayout=process.argv.find(argument=>argument.startsWith('--archipelago-layout='))?.split('=')[1]??null;
 const forest=process.argv.find(arg=>arg.startsWith('--frontier-forest='))?.split('=')[1]??null;
@@ -1040,11 +1041,25 @@ try{
       (report.stockApproaches??=[]).push(stock);
       report.stage='walk from ordinary spawn to the original updraft '+phase;
       await saveProgress();
-      for(const point of overlandStops(stockSpillway.route,[],true)){
-        stock.stops.push({point,pose:await walkStockStop(page,point)});
-        if(stock.stops.length%16===0)await saveProgress();
+      const settlementInput=breakwater&&seed===27206?await page.evaluateHandle(observeWillowfieldSettlementInput,{
+        seed,site:'civ:surface-v1:27206:0:0',name:'Willowfield',
+      }):null;
+      try{
+        for(const point of overlandStops(stockSpillway.route,[],true)){
+          stock.stops.push({point,pose:await walkStockStop(page,point)});
+          if(stock.stops.length%16===0)await saveProgress();
+        }
+        // This original updraft is offset from the last verified ground cell center.
+        stock.updraft=breakwater?await walkStockStop(page,[approach.x,approach.lower,approach.z]):await pose();
+      }finally{
+        if(settlementInput){
+          stock.settlementTransitions=await settlementInput.evaluate(observer=>observer.transitions).catch(()=>[]);
+          await settlementInput.evaluate(observer=>observer.close()).catch(()=>{});
+          await settlementInput.dispose().catch(()=>{});
+        }
       }
-      stock.updraft=await pose();
+      assert.ok(stock.settlementTransitions?.every(transition=>transition.posePreserved)??true,
+        JSON.stringify(stock.settlementTransitions));
       assert.ok(Math.hypot(stock.updraft.x-approach.x,stock.updraft.feet-approach.lower,stock.updraft.z-approach.z)<.18);
       await saveProgress();
     }
