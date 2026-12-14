@@ -12,11 +12,11 @@ When either account exhausts its usage allocation, I must be able to open the ot
 
 Neither account's private conversation history or isolated workspace may be required for successful continuation.
 
-### Duplicative RPG parallel assignment
+### Duplicative RPG consolidation
 
 Duplicative RPG is an approved Alpha 1.0 feature. The independent Duplicative RPG DEV, The Age of Infinite Lifetimes, owns its isolated implementation and qualification until the formal consolidation handoff. The consolidated developer continues existing Alpha work and retains authority over canonical shared systems under the existing workspace fences. Implementation ownership transfers at handoff. The receiving developer then integrates, optimizes, qualifies and releases the consolidated Alpha under the existing acceptance and release directives.
 
-The eventual modes are Freeplay (formerly Creative), RPG (the existing Survival equivalent), and Duplicative RPG. This scope update applies at consolidation and preserves the current development priorities and checkpoints.
+The creator issued the formal handoff on December 14, 2026. ALPHA 1.0 DEV now owns Duplicative RPG through canonical integration and release qualification. The approved modes are Freeplay (formerly Creative), RPG (the existing Survival equivalent), and Duplicative RPG. The source branch remains a pinned record of the isolated qualification. The receiving work continues under the active Alpha lease, shared ownership rules, and creator release approval. [Canonical integration roadmap](developer-checkpoints/ALPHA_REMAINING_WORK.md#duplicative-rpg-integration) · [Published handoff](https://github.com/hdog960/Mythwrought/blob/1b7161e6cf866037d9c851a4e177c0567c772e3c/docs/duplicative-rpg/HANDOFF.md)
 
 ## 2. Authoritative shared workspace
 
