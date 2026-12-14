@@ -1,0 +1,151 @@
+{
+  "source": "r1:house:desert:medium:005",
+  "sourceVersion": "14a3ebea74e6b547f83734000a1bc113b29dcd366aaedf658bc020f4c9ea555f",
+  "asset": "pack3:024",
+  "yaw": 0,
+  "roofVertices": 5880,
+  "roofBytes": 257784,
+  "compact": true,
+  "rawVertices": 24696,
+  "contacts": true,
+  "visibleVertices": 23052,
+  "layout": [
+    2,
+    14,
+    4
+  ],
+  "section": [
+    0,
+    1,
+    0
+  ],
+  "stage": "compare exact installed upper roof shader with original attributes",
+  "errors": [],
+  "release": "20261214-roofuv-unverified-rc2",
+  "manifest": {
+    "version": "20261214-v123102",
+    "sha256": "83402f3bad2abf4cc234e29d0f24ba220f37ad8e7f700296e469cbed5f7041d2",
+    "assets": {
+      "./src/main.mjs": "cc30267c08550ad9a70f20f28dcb0c591cd27b64ef806d6d55230162315618a8",
+      "./src/builder-assets/pack3-runtime.mjs": "d9ea55e5339ff8d6dfe4e5d20154735d021bc1ca4636cb4c6d89f0a6403b0c60",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "4f4ca6f7ca92ad4cc6768b2bd71751c4649b35b3e2492ab378a031afd7958a36",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    }
+  },
+  "artParity": {
+    "scope": "installed upper roof shader replay",
+    "rise": 32,
+    "owner": [
+      0,
+      0,
+      3
+    ],
+    "observedCells": 84,
+    "overlaySha256": "ecc111dc97ab16ead4a3871397194607f595d3620de15f799107fa80b695f79c",
+    "installedAssets": {
+      "./src/main.mjs": "cc30267c08550ad9a70f20f28dcb0c591cd27b64ef806d6d55230162315618a8",
+      "./src/builder-assets/pack3-runtime.mjs": "d9ea55e5339ff8d6dfe4e5d20154735d021bc1ca4636cb4c6d89f0a6403b0c60",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "4f4ca6f7ca92ad4cc6768b2bd71751c4649b35b3e2492ab378a031afd7958a36",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    },
+    "shaders": {
+      "vertex": "9b28cbc4edfc6cac5eb38a577013e726725ae57a64e7c8ee9b1786d6d6458496",
+      "fragment": "c8fe36a2e5e56b1e955e0cdc091c411d0782125834855faca1fcbafe76b73fa5"
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "glError": 0,
+    "attributes": {
+      "triangles": 7684,
+      "packedVertices": 5880,
+      "uvTolerance": 0.000030517578125,
+      "maxUvError": 0.000015735618717371835,
+      "sourceSha256": "cc7993847b30b168ff5da59768dc57d0af19ffcbbbc867c67dc4715fad8d9943",
+      "packedSha256": "71591505de432fb38fff2096656bea88462a3789edc7bf2837b7760d9264ed97",
+      "indicesSha256": "f5ae1e366baf79611f5e7b730544dcfde526dce46383e4732f27de6987ac7346"
+    },
+    "framebuffer": [
+      620,
+      460
+    ],
+    "rgbTolerance": 1,
+    "silhouetteTolerance": 0,
+    "views": [
+      {
+        "title": "above-detail",
+        "offset": [
+          0.75,
+          2,
+          -1.1
+        ],
+        "tanHalfFov": 0.3,
+        "visible": 225056,
+        "artPixels": 190337,
+        "silhouette": 0,
+        "changed": 122,
+        "aboveTolerance": 2,
+        "maxRgbDelta": 7,
+        "firstFailures": [
+          {
+            "pixel": [
+              394,
+              228
+            ],
+            "reference": [
+              126,
+              71,
+              57,
+              255
+            ],
+            "indexed": [
+              119,
+              67,
+              54,
+              255
+            ]
+          },
+          {
+            "pixel": [
+              354,
+              404
+            ],
+            "reference": [
+              123,
+              74,
+              51,
+              255
+            ],
+            "indexed": [
+              119,
+              67,
+              44,
+              255
+            ]
+          }
+        ],
+        "referenceSha256": "a8898ec2ba5f9d54c3b1a159a84c5e7fb15d4930f24efe6cd9e51f7298b836a5",
+        "indexedSha256": "66ba6cb65ccab73ff6b363cc222c379e79eb32bb11a21429fca4137ed0a4eedb"
+      },
+      {
+        "title": "beneath",
+        "offset": [
+          -7,
+          -10,
+          12
+        ],
+        "tanHalfFov": 0.58,
+        "visible": 32104,
+        "artPixels": 23065,
+        "silhouette": 0,
+        "changed": 24,
+        "aboveTolerance": 0,
+        "maxRgbDelta": 1,
+        "firstFailures": [],
+        "referenceSha256": "c678a217eaab39995338580fbc8318a4e9f319605567ee99690f023bef9ef16f",
+        "indexedSha256": "816d244d7136c19b8d4a1561986d99629ef8f9532e18a8b9fabe0c31e7e31d4b"
+      }
+    ]
+  },
+  "failure": "Installed upper roof pixels differ from the expanded source"
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "UNVERIFIED private staged candidate",
+  "baselineHead": "7347e17d26839334b665162dcc6d259ec0709cfb",
+  "baselineVersion": "20261214-v1231",
+  "baselineManifestSHA256": "ecaad70a7b14ac1b13d22b9ac147e29b67adf8ccb464712af96daea79831775b",
+  "candidatePatch": "fd8688a0a0e267dbabcf4493631ed40c1309a53e",
+  "manifest": "20261214-v123102",
+  "manifestSha256": "83402f3bad2abf4cc234e29d0f24ba220f37ad8e7f700296e469cbed5f7041d2",
+  "release": "20261214-roofuv-unverified-rc2",
+  "products": {
+    "src/main.mjs": "cc30267c08550ad9a70f20f28dcb0c591cd27b64ef806d6d55230162315618a8",
+    "src/builder-assets/pack3-roof-compaction.mjs": "4f4ca6f7ca92ad4cc6768b2bd71751c4649b35b3e2492ab378a031afd7958a36"
+  },
+  "additionalPatch": "0c63b4664ecf4945f340d62a4e9735b46980793d",
+  "shellAssetCount": 1475,
+  "browser": "Chrome 159.0.8154.58 with Playwright 1.58.2",
+  "harnessRevision": "0c63b4664ecf4945f340d62a4e9735b46980793d",
+  "previousReportSha256": "02e2a2fd38801bed6f55d11401168fe8a7903d84712e15d1f23bfd6ed585a816",
+  "firstReportSha256": "9b9e009c1bf88d614578f32c47b72d1dfc204cbf9656e4999bd1db90392d2739",
+  "firstResult": "Refused. Two above-detail pixels exceeded existing RGB tolerance. The equivalent previous stage failed at four pixels including the two remaining pixels. The lower view remains within tolerance."
+}
