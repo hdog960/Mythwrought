@@ -73,10 +73,11 @@ const orientationOption = selection.find(value => value.startsWith('--turn='));
 const commonTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
 const turnReportOption = selection.find(value => value.startsWith('--turns-from='));
 const paveWorkplaces = selection.find(value => value === '--pave-hearth-workplaces');
+const authoredTradeOption = selection.find(value => value === '--authored-trade-fixtures');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
-  priorOption, siteOption, wideCityOption, paveWorkplaces].includes(value));
+  priorOption, siteOption, authoredTradeOption, wideCityOption, paveWorkplaces].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -85,8 +86,10 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
-  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) &&
-  (!wideCityOption || classification === 'city') && (!paveWorkplaces || hearthReport && classification === 'village') &&
+  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) +
+  Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) &&
+  (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
+  (!paveWorkplaces || hearthReport && classification === 'village') &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!(homeOption || villageHomeOption) || homeReport),
@@ -101,6 +104,32 @@ const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementC
 ]);
 if (homeReport) assert.deepEqual([homeReport.builderHead, homeReport.builderTree], [builderHead, builderTree]);
 if (serviceReport) assert.deepEqual([serviceReport.builderHead, serviceReport.builderTree], [builderHead, builderTree]);
+const authoredTradeFixtures = new Map();
+if (authoredTradeOption) {
+  const qualification = resolve(builder, 'docs/building-pool/unified');
+  const index = await readFile(resolve(qualification, 'qualification/fixture-placement-candidates.json'));
+  const byId = new Map(JSON.parse(index).rows.map(row => [row.canonicalId, row]));
+  const indexSha256 = createHash('sha256').update(index).digest('hex');
+  const witnessBytes = new Map();
+  for (const canonicalId of ids) {
+    const source = sources.get(canonicalId), entry = inherited.get(canonicalId), fixture = byId.get(canonicalId);
+    assert.ok(canonicalId.startsWith('r2:') && ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category) &&
+      fixture && source?.version === fixture.sourceVersion, 'Expected an exact frozen trade fixture for ' + canonicalId);
+    const { testedSite, placement } = fixture;
+    assert.match(testedSite.evidence, /^qualification\/[a-zA-Z0-9_.-]+\.json$/);
+    if (!witnessBytes.has(testedSite.evidence)) witnessBytes.set(testedSite.evidence, await readFile(resolve(qualification, testedSite.evidence)));
+    const bytes = witnessBytes.get(testedSite.evidence);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), testedSite.evidenceSha256);
+    const witness = JSON.parse(bytes).rows.find(row => row.canonicalId === canonicalId && row.version === source.version);
+    assert.equal(witness?.replay?.snapshotDigest, testedSite.snapshotSha256);
+    const contract = createPlacementContract(placement);
+    assert.deepEqual(contract.dimensions, entry.dimensions);
+    assert.ok(contract.orientations.includes(testedSite.turns), 'Original trade witness turn differs from its placement contract');
+    authoredTradeFixtures.set(canonicalId, { contract, evidence: { indexSha256, witness: testedSite.evidence,
+      witnessSha256: testedSite.evidenceSha256, snapshotSha256: testedSite.snapshotSha256,
+      turns: contract.orientations } });
+  }
+}
 const turnBytes = turnReportOption && await readFile(turnReportOption.slice('--turns-from='.length));
 const turns = new Map();
 if (turnBytes) {
@@ -189,6 +218,7 @@ function prepareScopedAccess(world, storage, survey, candidate) {
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
   const requestedTurn = turns.get(canonicalId) ?? commonTurn;
+  const authoredTrade = authoredTradeFixtures.get(canonicalId);
   const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   const stable = entry?.category === 'stable';
   const inn = hearthReport && entry?.category === 'inn' && originalRegionalInns.find(row =>
@@ -277,6 +307,8 @@ for (const canonicalId of ids) {
         continue;
       }
       contract = createPlacementContract(originalModulePlacement(blueprint, sourceVersion, site.biome));
+    } else if (authoredTrade) {
+      contract = authoredTrade.contract;
     } else if (Array.isArray(blueprint.voxels)) {
       contract = createPlacementContract(createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 }));
     } else throw Error('Original source requires a different receiving construction owner');
@@ -489,7 +521,8 @@ for (const canonicalId of ids) {
       mountedRefusals.push({ origin: plan.origin, turns: plan.turns, type: error.name, reason: error.message });
     }
   }
-  const result = { canonicalId, sourceVersion, ...producer, role, state: accepted ? 'native-placement' : 'exception', centers: centers.length,
+  const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
+    state: accepted ? 'native-placement' : 'exception', centers: centers.length,
     attempts, indexedRefusals, screenedPoseRefusals, refusals, mountedRefusals, ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);
   console.log(JSON.stringify(result));
