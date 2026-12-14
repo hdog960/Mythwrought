@@ -5,6 +5,8 @@ import {ENVIRONMENT_GROUND} from '../src/environment-ground.mjs';
 import {VEILREACH_GRASS_ID} from '../src/veilreach/flora.mjs';
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_FORMAT,PACK3_RUNTIME_LIVE} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_BUILDER_SYMBOLS} from '../src/builder-assets/pack3.mjs';
+import {COMPACT_PACK3_ROOF_MATERIAL, compactPack3Surface} from '../src/builder-assets/pack3-roof-compaction.mjs';
+import {composeTerrainMesh} from '../src/terrain-mesh-composition.mjs';
 const empty=(seed=179)=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
 
 test('all 56 approved physical orientations produce exposed, nondegenerate nine-float vertices',()=>{
@@ -137,4 +139,50 @@ test('failing validation never spills into legacy save schema or claims live dep
   assert.throws(()=>rt.restore('malformed'),TypeError);
   assert.equal(JSON.stringify(w.save()),before);
   assert.equal(rt.size(),0);
+});
+
+test('shared authored roof corners retain source winding, color, and interpolated UV coordinates',()=>{
+  for(const symbol of ['pack3:023','pack3:024','pack3:025','pack3:026'])for(const turn of [0,1,2,3]){
+    const original=meshPack3PhysicalAsset(symbol,turn,true).vertices;
+    const {vertices,indices}=compactPack3Surface(original);
+    assert.equal(indices.length,original.length/9);
+    assert.ok(vertices.length/9<indices.length/6*4);
+    for(let index=0;index<indices.length;index+=3){
+      const face=indices[index+2]*9;
+      const material=vertices[face+8];
+      assert.equal(Math.floor(material),COMPACT_PACK3_ROOF_MATERIAL);
+      const axes=(material-COMPACT_PACK3_ROOF_MATERIAL)*32;
+      const uAxis=axes%3,vAxis=Math.floor(axes/3)%3,corner=Math.floor(axes/9);
+      const before=[0,1,2].map(offset=>[...original.subarray((index+offset)*9,(index+offset+1)*9)]);
+      const recovered=[0,1,2].map(offset=>{
+        const vertex=indices[index+offset]*9;
+        const [x,y,z]=vertices.subarray(vertex,vertex+3);
+        const u=corner+(vertices[vertex+uAxis]-vertices[face+uAxis])/vertices[face+6];
+        const v=corner+(vertices[vertex+vAxis]-vertices[face+vAxis])/vertices[face+7];
+        return [x,y,z,...vertices.subarray(face+3,face+6),u,v,3];
+      });
+      assert.ok(before.some((_,start)=>recovered.every((vertex,offset)=>vertex.every((value,field)=>
+        Math.abs(value-before[(start+offset)%3][field])<1e-6))));
+    }
+  }
+});
+
+test('authored civic roofs compact within the inherited vertex, triangle and byte budgets',()=>{
+  const cells=Array.from({length:80},(_,index)=>({at:[index%16,18,Math.floor(index/16)],asset:'pack3:024',orientation:0}));
+  const live=createPack3RuntimeStage(empty(),{allowIndexed:true});
+  assert.throws(()=>live.placeMany(cells),/Pack 3 physical chunk GPU budget exceeded/);
+  assert.equal(live.size(),0);
+  const authored=cells.map(cell=>({...cell,authoredRoof:true}));
+  assert.equal(live.placeMany(authored,{allowAuthoredRoofs:true}),80);
+  const mesh=composeTerrainMesh(new Float32Array(),live,new Float32Array(),null,0,0,0);
+  assert.equal(mesh.indices.length,80*meshPack3PhysicalAsset('pack3:024').vertexCount);
+  assert.ok(mesh.indices.length<=24000 && mesh.vertices.length/9<=12000);
+  assert.ok(mesh.vertices.byteLength+mesh.indices.byteLength<=12000*36);
+  const raw=live.serialize();
+  const recovered=createPack3RuntimeStage(empty(),{allowIndexed:true});
+  assert.equal(recovered.restore(raw),80);
+  assert.deepEqual(recovered.compactChunkMesh(0,0),mesh);
+  const over=Array.from({length:16},(_,index)=>({at:[index,18,5],asset:'pack3:024',orientation:0,authoredRoof:true}));
+  assert.throws(()=>recovered.placeMany(over,{allowAuthoredRoofs:true}),/Pack 3 physical chunk GPU budget exceeded/);
+  assert.equal(recovered.serialize(),raw);
 });

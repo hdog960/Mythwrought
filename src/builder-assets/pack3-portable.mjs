@@ -51,7 +51,7 @@ export function inspectPack3Portable(raw,world){
      file.seed!==world.seed||!file.overlay||typeof file.overlay!=='object')
     throw new Error('Pack 3 backup format, schema or world seed mismatch');
   const overlay=JSON.stringify(file.overlay);
-  const prospective=createPack3RuntimeStage(world,{worldId:'seed-'+world.seed});
+  const prospective=createPack3RuntimeStage(world,{worldId:'seed-'+world.seed,allowIndexed:true});
   // Full geometry, symbol, height, overlap, orientation and world-edit checks.
   prospective.restore(overlay);
   for(const {supports} of world.manual14Layer?.entries?.()??[]){

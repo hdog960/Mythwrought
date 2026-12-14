@@ -56,9 +56,10 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     const temple = openPlacedSettlementTemple(activePorts, receipts, { ...saffronvaultTemple, landmark });
     const hasLibrary = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'library');
     const hasBlacksmith = plots.some(({ canonicalId, sourceVersion }) => hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+    const hasCivicHall = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'civic-hall');
     const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
       reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
-    const [residents, school, produce, library, blacksmith] = await Promise.all([
+    const [residents, school, produce, library, blacksmith, civic] = await Promise.all([
       sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
       import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
       openCinnabarProduceMarket(activePorts, receipts),
@@ -66,13 +67,16 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
         openPlacedDesertLibrary(activePorts, receipts, plots, catalog)) : null,
       hasBlacksmith ? import('./original-blacksmith-workplace.mjs').then(({ openPlacedDesertBlacksmith }) =>
         openPlacedDesertBlacksmith(activePorts, receipts, plots, catalog)) : null,
+      hasCivicHall ? import('./original-civic-hall.mjs').then(({ openPlacedDesertCivicHall }) =>
+        openPlacedDesertCivicHall(activePorts, receipts, plots, catalog)) : null,
     ]);
     if (!isCurrent()) return null;
     const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce].filter(Boolean));
-    const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen].filter(Boolean);
+    const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen, civic?.citizen].filter(Boolean);
     return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...workers],
-      temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson, blacksmith,
-      observe: () => temple?.read() ?? school?.lesson.observe() ?? library?.lesson.observe() ?? blacksmith?.observe() ?? null, isCurrent,
+      temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson, civicLesson: civic?.lesson, blacksmith,
+      observe: () => temple?.read() ?? school?.lesson.observe() ?? library?.lesson.observe() ??
+        civic?.lesson.observe() ?? blacksmith?.observe() ?? null, isCurrent,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }

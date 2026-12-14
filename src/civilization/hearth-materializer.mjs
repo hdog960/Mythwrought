@@ -18,7 +18,7 @@ function requirePlacement(ok, reason) {
   if (!ok) throw Error(reason);
 }
 
-const resolveHearthCell = cell => resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
+export const resolveHearthCell = cell => resolveManualFivePackAsset(cell.asset, { numericId: cell.numericId,
   orientation: cell.orientation === 'none' ? 'north' : cell.orientation, variant: cell.variant });
 
 function manualHearthRow(cell, shape, orientation, at) {
@@ -52,7 +52,7 @@ function hearthRoofRow(cell, overlay, plan, at) {
     requirePlacement(cell.numericId === undefined || cell.numericId === source.blockId, 'Original roof material identity differs');
     const orientation = (source.yaw + plan.turns) % 4;
     return { at: at(cell.at), asset: cell.asset, orientation,
-      ...(source.kind === 'roof-surface' && orientation !== 0 && { authoredRoof: true }) };
+      ...(source.kind === 'roof-surface' && { authoredRoof: true }) };
   }
   const { orientation } = resolveHearthCell(cell);
   return { at: at(cell.at), asset: cell.asset, orientation: (orientation + plan.turns) % 4 };

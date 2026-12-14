@@ -7,12 +7,20 @@ import { collides } from '../../src/voxel.mjs';
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 
 export function prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract) {
-  const { entries, materials, placement, overlay } = originalInstitutionPlacement(blueprint, sourceVersion);
-  return { entries, materials, contract: createPlacementContract(placement), overlay };
+  const { entries, materials, placement, overlay, publicApproach } = originalInstitutionPlacement(blueprint, sourceVersion);
+  return { entries, materials, contract: createPlacementContract(placement), overlay, publicApproach };
 }
 
-export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay }, plan, doorCrossing) {
+export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay, publicApproach }, plan, doorCrossing) {
   const { at, playerAt } = housePositions(overlay, plan);
+  if (publicApproach.length > 1) {
+    const route = publicApproach.map(local => {
+      const [x, feet, z] = at(local);
+      return { x, feet, z };
+    });
+    const forward = traverseRetainedDescent(world, route), reverse = traverseRetainedDescent(world, route.toReversed());
+    assert.ok(forward.ok && reverse.ok, JSON.stringify({ reason: 'original-civic-forecourt', forward, reverse }));
+  }
   const fixtureMaterials = new Map(materials.map(material => [material.ref, material]));
   const fixtures = overlay.staticPlacements.filter(({ asset }) => fixtureMaterials.has(asset))
     .map(({ at: position, asset, orientation }) => {

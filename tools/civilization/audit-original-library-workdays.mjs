@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
+import { inspectOriginalCivicHall } from '../../src/civilization/original-civic-hall.mjs';
 import { inspectOriginalLibraryCourse } from '../../src/civilization/original-library-course.mjs';
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
@@ -12,7 +13,7 @@ import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, reportPath, output, geometryDirectory, ...extra] = process.argv.slice(2);
 assert.ok(builder && reportPath && output && !extra.length,
-  'Pass BUILDER, a native Library terrain report, OUTPUT and an optional directory of authenticated geometry.');
+  'Pass BUILDER, a native institution terrain report, OUTPUT and an optional directory of authenticated geometry.');
 const began = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const native = JSON.parse(await readFile(reportPath, 'utf8'));
@@ -21,8 +22,10 @@ const { builderHead, builderTree, git, inherited, sources } = await openPinnedBu
 assert.deepEqual([native.builderHead, native.builderTree], [builderHead, builderTree]);
 const { species } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:root-archivist');
 
+const inspectCourse = { library: inspectOriginalLibraryCourse, 'civic-hall': inspectOriginalCivicHall };
+
 function verifyWorkday(world, original, plot) {
-  const course = inspectOriginalLibraryCourse(world, original, plot);
+  const course = inspectCourse[original.type](world, original, plot);
   if (!course) return { state: 'staff-cell-route-refused' };
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
   const { route } = course;
@@ -37,7 +40,7 @@ for (const row of native.results) {
   if (row.state !== 'native-placement') continue;
   const { canonicalId, sourceVersion, accepted } = row;
   const original = sources.get(canonicalId);
-  assert.equal(inherited.get(canonicalId).category, 'library');
+  assert.ok(Object.hasOwn(inspectCourse, inherited.get(canonicalId).category));
   assert.deepEqual([original.version, git('rev-parse', builderHead + ':' + original.sourcePath)], [sourceVersion, original.sourceBlob]);
   const record = await readFile(reportPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
   assert.equal(sha(record), accepted.stageSha256);
@@ -46,7 +49,7 @@ for (const row of native.results) {
   const evidence = await inspectSavedVillageStage(record, world => {
     const snapshot = () => JSON.stringify([world.save(), world.pack2Snapshot(), world.manual14Layer.snapshot(), world.pack5Layer.snapshot()]);
     const initial = snapshot();
-    const workday = verifyWorkday(world, blueprint, { ...accepted, sourceVersion });
+    const workday = verifyWorkday(world, blueprint, { ...accepted, canonicalId, sourceVersion });
     assert.equal(snapshot(), initial);
     return workday;
   });

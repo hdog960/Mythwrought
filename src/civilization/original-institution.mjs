@@ -27,7 +27,17 @@ export function originalInstitutionPlacement(blueprint, sourceVersion) {
       ...(physical.sourcePack === 2 && { pack: 2 }) };
   });
   const { id, bounds, biome } = blueprint;
-  const entrances = entries.map(({ at }) => ({ at, facing: 'north', road: true }));
+  const navigation = new Set(blueprint.navigation.filter(node => node.mode === 'walk').map(({ at }) => at.join(',')));
+  const publicApproach = [entries[0].at];
+  if (legacy) {
+    const [x, y, z] = entries[0].at;
+    // Some original public halls put their doorway behind an authored forecourt.
+    // The road joins the outer edge of the original continuous walking surface.
+    for (let outside = z - 1; outside >= 0 && navigation.has([x, y, outside].join(',')); outside--) {
+      publicApproach.unshift([x, y, outside]);
+    }
+  }
+  const entrances = [{ at: publicApproach[0], facing: 'north', road: true }];
   const foundations = blueprint.cells.filter(cell => legacy ? cell.at[1] === 0 : cell.role === 'foundation').map(({ at: [x, , z] }) => [x, z]);
   const placement = { canonicalId: id, sourceVersion, dimensions: bounds,
     orientations: [0, 1, 2, 3], foundations, entrances, surfaceKinds: [biome], setbacks: 1,
@@ -46,5 +56,5 @@ export function originalInstitutionPlacement(blueprint, sourceVersion) {
         cells: [at, [x, y + 1, z]], axis: directions[facing], yaw, openOffset: yaw < 2 ? .1 : -.1, asset: plannedClosure };
     }),
   };
-  return { entries, materials, placement, overlay };
+  return { entries, materials, placement, overlay, publicApproach };
 }

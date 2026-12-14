@@ -8,6 +8,7 @@ import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-m
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { Pack3ChunkBudgetExceeded } from '../../src/builder-assets/pack3-runtime.mjs';
 import { inspectSettlementHomes } from '../../src/civilization/desert-village-residents.mjs';
+import { inspectDesertVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
@@ -64,7 +65,8 @@ let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead
 const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
-  const [role] = representedSettlementFunctions('city', [entry?.category]);
+  const auxiliary = site.biome === 'desert' && canonicalId.startsWith('r1:') && ['bathhouse', 'farm-barn'].includes(entry?.category);
+  const [role] = auxiliary ? ['auxiliary'] : representedSettlementFunctions('city', [entry?.category]);
   if (!source || entry?.biome !== site.biome || !['medium', 'large'].includes(entry.size) || !role) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
@@ -83,18 +85,19 @@ for (const canonicalId of ids) {
   // producer payload and its verified archive identity stay intact.
   const blueprint = producerId === canonicalId ? authoredBlueprint : { ...authoredBlueprint, id: canonicalId };
   const producer = producerId === canonicalId ? {} : { producerId };
-  let institution, contract, home, moduleCells;
+  let institution, contract, hearthEntry, moduleCells;
   try {
-    if (role === 'housing') {
+    if (role === 'housing' || auxiliary) {
       production ??= await openOrdinaryDesertProduction({ assets: catalogRoot, async fetcher(url) {
         const relative = new URL(url).pathname.slice(catalogRoot.pathname.length);
         return new Response(await readFile(new URL(relative, assetRoot)));
       } });
-      home = production.catalog.get(canonicalId);
-      assert.equal(home?.sourceVersion, sourceVersion);
-      assert.ok(home.settlements?.includes('town') && production.residentCapacity(home) > 0,
+      hearthEntry = production.catalog.get(canonicalId);
+      assert.equal(hearthEntry?.sourceVersion, sourceVersion);
+      if (auxiliary) assert.ok(hearthEntry.settlements?.includes('village'), 'Auxiliary service needs a qualified shared workplace');
+      else assert.ok(hearthEntry.settlements?.includes('town') && production.residentCapacity(hearthEntry) > 0,
         'Exact medium or large residence needs a qualified shared house contract');
-      contract = createPlacementContract(home.placement);
+      contract = createPlacementContract(hearthEntry.placement);
     } else if (isOriginalInstitutionBlueprint(blueprint)) {
       institution = prepareOriginalInstitution(blueprint, sourceVersion, createPlacementContract);
       contract = institution.contract;
@@ -117,8 +120,8 @@ for (const canonicalId of ids) {
     continue;
   }
   const promising = [], seenPlots = new Set(), refusals = {};
-  const hearth = home && production.buildHearthsDoorSuccessor(blueprint);
-  const roof = home || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
+  const hearth = hearthEntry && production.buildHearthsDoorSuccessor(blueprint);
+  const roof = hearth || institution ? (hearth || institution.overlay).staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
     blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
       .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ?? [];
   const authoredRoofOrientations = institution?.overlay.authoredRoofOrientations;
@@ -163,7 +166,7 @@ for (const canonicalId of ids) {
   let attempts = 0, indexedRefusals = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, 'city', {
-      centers: centers.slice(offset, offset + 8), radius: 8, stride: 1, tradeApproach: !home,
+      centers: centers.slice(offset, offset + 8), radius: 8, stride: 1, tradeApproach: !hearthEntry,
       screenFoundation: (x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns),
       acceptPlacement(candidate) {
         const key = [candidate.plan.turns, ...candidate.plan.origin].join(',');
@@ -211,7 +214,7 @@ for (const canonicalId of ids) {
       const catalog = { loadBlueprint: (id, scope) => id === canonicalId && scope.version === sourceVersion &&
         scope.settlement === 'city' ? blueprint : null };
       const writer = await prepareSettlementMaterializer({ world, survey, catalog,
-        buildHearthsDoorSuccessor: home && production.buildHearthsDoorSuccessor });
+        buildHearthsDoorSuccessor: hearthEntry && production.buildHearthsDoorSuccessor });
       let readback;
       const stage = writer.stage(storage, value => { readback = value; });
       assert.ok(stage.ok && readback.reopened?.source === 'primary');
@@ -219,12 +222,18 @@ for (const canonicalId of ids) {
       mountSettlementConstruction(cold, readback.storage, { allowCompactPack1: readback.allowCompactPack1 });
       assert.ok(hasWalkableSettlementEntrance(cold, candidate), 'Original public approach is unusable');
       let interiors;
-      if (home) {
+      if (hearthEntry) {
         const plots = [{ canonicalId, sourceVersion, origin: plan.origin, turns: plan.turns }];
-        const homes = inspectSettlementHomes(cold, site.id, plots, production.homeTemplates, site.biome);
-        assert.equal(homes.length, production.residentCapacity(home), 'Every original room requires its verified bed and grounded two-way course');
-        interiors = { rooms: homes.map(({ id, room, bed, bedVariant, bedRotation, route }) =>
-          ({ id, room, bed, bedVariant, bedRotation, routePositions: route.length })), exactColdHousing: true };
+        if (auxiliary) {
+          const [verified] = inspectDesertVillageWorkplaces(cold, plots);
+          assert.ok(verified?.publicCell, 'The original staffed service requires its mounted workday and public stance');
+          interiors = { occupation: verified.contract.occupation, route: verified.route, publicCell: verified.publicCell };
+        } else {
+          const homes = inspectSettlementHomes(cold, site.id, plots, production.homeTemplates, site.biome);
+          assert.equal(homes.length, production.residentCapacity(hearthEntry), 'Every original room requires its verified bed and grounded two-way course');
+          interiors = { rooms: homes.map(({ id, room, bed, bedVariant, bedRotation, route }) =>
+            ({ id, room, bed, bedVariant, bedRotation, routePositions: route.length })), exactColdHousing: true };
+        }
       } else if (institution) interiors = verifyOriginalInstitution(cold, blueprint, institution, plan, hearthsDoorCrossing);
       else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {

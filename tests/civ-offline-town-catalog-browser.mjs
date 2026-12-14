@@ -58,7 +58,7 @@ try {
   assert.equal(catalog.qualifiedVersions, capacity.qualifiedVersions);
   assert.equal(catalog.originalVersions, capacity.originalVersions);
   assert.deepEqual(catalog[classification], capacity.matrix.find(row => row.biome === 'desert' && row.classification === classification));
-  assert.deepEqual(catalog.checked, originals.map(row => ({ ...row, classes: row.classes.slice().sort(), turns: [row.turns] })));
+  assert.deepEqual(catalog.checked, originals.map(row => ({ ...row, classes: row.classes.slice().sort(), turns: [row.turns].flat() })));
   assert.equal(catalog.fetched.filter(path => /\/[a-f0-9]{64}\.json\.gz$/.test(path)).length, originals.length);
   report.stage = `exact original ${label} catalog and building payloads verified offline`;
 } catch (error) {

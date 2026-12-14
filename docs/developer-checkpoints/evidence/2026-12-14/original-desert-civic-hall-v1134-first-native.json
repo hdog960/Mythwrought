@@ -1,0 +1,124 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1467945716,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1467945716:3:-1",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      2719,
+      8,
+      -333
+    ],
+    "radius": 48,
+    "minY": 5,
+    "maxY": 10,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 1,
+  "archiveReads": 0,
+  "transferReads": 1,
+  "rejectedBeforeRead": 0,
+  "results": [
+    {
+      "canonicalId": "r4:civic-hall:desert:medium:01",
+      "sourceVersion": "0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818",
+      "role": "civic",
+      "state": "native-placement",
+      "centers": 16,
+      "attempts": 372,
+      "indexedRefusals": 12,
+      "refusals": {
+        "pack3-section-budget": 270,
+        "road": 86,
+        "unconnected-plot": 3,
+        "plot-surface": 12
+      },
+      "mountedRefusals": [],
+      "accepted": {
+        "origin": [
+          2736,
+          10,
+          -331
+        ],
+        "turns": 3,
+        "foundations": 772,
+        "stageSha256": "60e2d27877d6fdc0a7c53fbc210cd77168ad8f8846ed92c090b8650940388229",
+        "mountedEntrances": [
+          {
+            "at": [
+              2736,
+              11,
+              -319
+            ],
+            "facing": "west",
+            "road": true
+          }
+        ],
+        "interiors": {
+          "rooms": [
+            {
+              "kind": "meeting",
+              "entranceToRoom": 23,
+              "steps": 1,
+              "forward": 345,
+              "reverse": 342
+            },
+            {
+              "kind": "administration",
+              "entranceToRoom": 11,
+              "steps": 0,
+              "forward": 151,
+              "reverse": 151
+            },
+            {
+              "kind": "public-gallery",
+              "entranceToRoom": 26,
+              "steps": 4,
+              "forward": 365,
+              "reverse": 445
+            }
+          ],
+          "fixtures": [
+            {
+              "at": [
+                2744,
+                12,
+                -309
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2744,
+                12,
+                -329
+              ],
+              "id": 159
+            },
+            {
+              "at": [
+                2756,
+                12,
+                -329
+              ],
+              "id": 159
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 20603
+}

@@ -5,12 +5,11 @@ import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { privateCivilizationActor as actorId } from './private-inventory-ports.mjs';
 
 const accept = 'adventure:quest:accept';
-const study = 'adventure:school:study';
 const complete = 'adventure:quest:complete';
 const initialState = JSON.stringify({ run: null });
 
 export async function openOriginalSchoolStudy({ indexedDB, scope, lesson, isCurrent, readVisit }) {
-  const { id, name, description, instruction, classroom, studyRoom, placement } = lesson;
+  const { id, name, description, instruction, classroom, studyRoom, placement, studySource: study = 'adventure:school:study' } = lesson;
   const questScope = { ...scope, generation: 'civ-study:' + classroom.id };
   const actorScope = { ...questScope, actorId };
   const goal = { id: id.replace('discovery:quest:', 'discovery:objective:'), kind: study, sourceRef: studyRoom.id,

@@ -11,12 +11,14 @@ import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
 import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
+import {compactPack3Surface} from './pack3-roof-compaction.mjs';
 import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY,UpperIndexedMap} from '../world-height.mjs';
 
 export const PACK3_RUNTIME_FORMAT='mythwrought.pack3-construction-overlay.v1';
 export const PACK3_RUNTIME_LIMIT=4096;
 // Equal to the Pack 3 live chunk GPU vertex budget; checked before any write.
 export const PACK3_RUNTIME_CHUNK_VERTEX_LIMIT=12000;
+export const PACK3_RUNTIME_INDEX_INPUT_LIMIT=24000;
 const chunkByteLimit=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT*9*Float32Array.BYTES_PER_ELEMENT;
 export class Pack3ChunkBudgetExceeded extends RangeError {
   constructor(sectionKey){
@@ -30,6 +32,7 @@ const LIGHTS=[[.73,.77],[.48,1],[.67,.85]];
 const colorCache=new Map();
 const meshCache=new Map();
 const indexedAssetCost=new WeakMap();
+const compactAssetMeshes=new WeakMap();
 const coord=at=>{
   if(!Array.isArray(at)||at.length!==3||!at.every(Number.isSafeInteger))
     throw new TypeError('Pack 3 cell coordinates must be safe integers');
@@ -135,24 +138,52 @@ export function pack3AssetBudget(asset,yaw,authoredRoof=false){
   return indexedAssetCost.get(mesh);
 }
 
-function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
-  const sums=new Map();
-  function add(sums,bucket,entry){
-    if(allowIndexed){
-      const cost=pack3AssetBudget(entry.asset,entry.yaw,entry.authoredRoof);
-      sums.raw+=cost.raw;sums.vertices+=cost.vertices;sums.bytes+=cost.bytes;
-    }else sums.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
-    if(sums.raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&
-        (!allowIndexed||sums.vertices>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||sums.bytes>chunkByteLimit))
-      throw new Pack3ChunkBudgetExceeded(bucket);
+function compactRoofMesh(entry){
+  const mesh=meshPack3PhysicalAsset(entry.asset,entry.yaw,true);
+  if(!compactAssetMeshes.has(mesh))compactAssetMeshes.set(mesh,compactPack3Surface(mesh.vertices));
+  return compactAssetMeshes.get(mesh);
+}
+
+function measureChunk(entries,allowIndexed){
+  const totals={raw:0,vertices:0,bytes:0,compactVertices:0,compactBytes:0,authored:false};
+  for(const entry of entries){
+    if(!allowIndexed){
+      totals.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
+      continue;
+    }
+    const cost=pack3AssetBudget(entry.asset,entry.yaw,entry.authoredRoof);
+    totals.raw+=cost.raw;
+    totals.vertices+=cost.vertices;
+    totals.bytes+=cost.bytes;
+    if(entry.authoredRoof){
+      const compact=compactRoofMesh(entry);
+      totals.compactVertices+=compact.vertices.length/9;
+      totals.compactBytes+=compact.vertices.byteLength+compact.indices.byteLength;
+      totals.authored=true;
+    }else{
+      totals.compactVertices+=cost.vertices;
+      totals.compactBytes+=cost.bytes;
+    }
   }
+  return totals;
+}
+
+const fitsIndexed=(vertices,bytes)=>vertices<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&bytes<=chunkByteLimit;
+const fitsCompact=totals=>totals.authored&&totals.raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT&&
+  fitsIndexed(totals.compactVertices,totals.compactBytes);
+
+function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
+  const groups=new Map();
   for(const entry of entries){
     const bucket=bucketKey(entry.at);
-    if(!sums.has(bucket))sums.set(bucket,{raw:0,vertices:0,bytes:0});
-    add(sums.get(bucket),bucket,entry);
+    if(!groups.has(bucket))groups.set(bucket,[]);
+    groups.get(bucket).push(entry);
   }
-  for(const [bucket,sum] of sums){
-    for(const entry of existingInBucket(bucket)?.values()??[])add(sum,bucket,entry);
+  for(const [bucket,group] of groups){
+    group.push(...(existingInBucket(bucket)?.values()??[]));
+    const totals=measureChunk(group,allowIndexed);
+    if(totals.raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&
+      !(allowIndexed&&(fitsIndexed(totals.vertices,totals.bytes)||fitsCompact(totals))))throw new Pack3ChunkBudgetExceeded(bucket);
   }
 }
 
@@ -204,7 +235,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(!PACK3_BUILDER_SYMBOLS.includes(symbol))throw new RangeError('Unregistered Pack 3 symbol');
     const authored=allowAuthoredRoofs===true&&record.authoredRoof===true;
     const asset=resolveAsset(symbol,record.orientation??'north',authored);
-    if(record.authoredRoof!==undefined&&(!authored||asset.kind!=='roof-surface'||asset.yaw===0))
+    if(record.authoredRoof!==undefined&&(!authored||asset.kind!=='roof-surface'))
       throw new RangeError('Invalid authored Pack 3 roof orientation record');
     return Object.freeze({at:Object.freeze(at),asset:symbol,id:asset.blockId,yaw:asset.yaw,
       ...(authored&&{authoredRoof:true})});
@@ -340,6 +371,26 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     }
     return false;
   }
+  function compactChunkMesh(cx,cz,section=0){
+    if(!allowIndexed)return null;
+    const entries=[...(byChunk.get(`${cx},${cz},${section}`)?.values()??[])].sort(compare);
+    if(!entries.some(entry=>entry.authoredRoof))return null;
+    const totals=measureChunk(entries,true);
+    if(fitsIndexed(totals.vertices,totals.bytes)||!fitsCompact(totals))return null;
+    const vertices=new Float32Array(totals.compactVertices*9), indices=new Uint16Array(totals.raw);
+    let vertexOffset=0,indexOffset=0;
+    for(const entry of entries){
+      const part=entry.authoredRoof?compactRoofMesh(entry):
+        indexTerrainTriangles([meshPack3PhysicalAsset(entry.asset,entry.yaw).vertices]);
+      vertices.set(part.vertices,vertexOffset*9);
+      for(let field=vertexOffset*9,end=field+part.vertices.length;field<end;field+=9){
+        for(let axis=0;axis<3;axis++)vertices[field+axis]+=entry.at[axis];
+      }
+      for(const index of part.indices)indices[indexOffset++]=vertexOffset+index;
+      vertexOffset+=part.vertices.length/9;
+    }
+    return {vertices,indices};
+  }
   function serialize(){
     const doc={format:PACK3_RUNTIME_FORMAT,seed:world.seed,worldId,
       entries:entries().map(e=>({at:e.at,asset:e.asset,orientation:e.yaw,...(e.authoredRoof&&{authoredRoof:true})}))};
@@ -359,7 +410,7 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   }
   return Object.freeze({
     format:PACK3_RUNTIME_FORMAT,liveGameRegistered:false,
-    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,
+    placeMany,remove,get,entries,readShape,target,playerFits,chunkMesh,chunkNeedsIndex,compactChunkMesh,
     serialize,restore,size:()=>overlays.size,
     upperOccupied:key=>overlays.upperOccupied(key),get upperRevision(){return overlays.upperRevision;}
   });
