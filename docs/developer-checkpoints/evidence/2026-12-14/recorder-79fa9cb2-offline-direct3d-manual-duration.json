@@ -1,0 +1,23 @@
+{
+  "scope": "Installed exact private Recorder candidate manual clip. Automatic capture did not run after the manual duration assertion.",
+  "implementation": "79fa9cb28a99df2ddefeb46fc2a9cdd8663bf1d4",
+  "recorderSha256": "12d96d3479bdfb1855fd0409ee4341f3882ea7f882d59cdf258c8e57cb7b0701",
+  "manifestSha256": "8e2fae3e4644ee4fb75c47c1e3cfc7d60979f76eb7882a24a4a142dea5864390",
+  "browser": "159.0.8154.58",
+  "renderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "offline": true,
+  "result": "failed existing three-second duration check",
+  "expectedSeconds": [
+    2.3,
+    4.5
+  ],
+  "observed": {
+    "codec_name": "h264",
+    "width": 596,
+    "height": 368,
+    "avg_frame_rate": "40000/2297",
+    "duration": "5.053533"
+  },
+  "videoBytes": 430789,
+  "videoSha256": "01049ff8a62c3ada73cd560327581b0a65d8e46a8bb20837fc61a69735b5021b"
+}
