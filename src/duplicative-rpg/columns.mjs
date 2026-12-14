@@ -11,28 +11,36 @@ export class ColumnIndex {
   #dimensions = new Map();
   count = 0;
 
-  add(dimension, x, z) {
-    if (!dimension || !columnCoordinate(x) || !columnCoordinate(z)) throw new Error('Invalid column');
+  #tiles(dimension) {
     let tiles = this.#dimensions.get(dimension);
     if (!tiles) {
       tiles = {rows: new Map(), levels: new Map()};
       this.#dimensions.set(dimension, tiles);
     }
-    const tx = Math.floor(x / TILE), tz = Math.floor(z / TILE);
+    return tiles;
+  }
+
+  add(dimension, x, z) {
+    if (!dimension || !columnCoordinate(x) || !columnCoordinate(z)) throw new Error('Invalid column');
+    const tiles = this.#tiles(dimension), tx = Math.floor(x / TILE), tz = Math.floor(z / TILE);
     const key = tileKey(tx, tz);
     let rows = tiles.rows.get(key);
     if (!rows) tiles.rows.set(key, rows = new Uint16Array(TILE));
     const dz = z - tz * TILE, bit = 1 << (x - tx * TILE);
     if (rows[dz] & bit) return false;
     rows[dz] |= bit;
-    this.count++;
+    this.#addCounts(tiles,x,z,1);
+    return true;
+  }
+
+  #addCounts(tiles,x,z,count) {
+    this.count += count;
     for (let scale = TILE; scale <= MAX_SCALE; scale *= 2) {
       let level = tiles.levels.get(scale);
       if (!level) tiles.levels.set(scale, level = new Map());
       const parent = tileKey(Math.floor(x / scale), Math.floor(z / scale));
-      level.set(parent, (level.get(parent) ?? 0) + 1);
+      level.set(parent, (level.get(parent) ?? 0) + count);
     }
-    return true;
   }
 
   has(dimension, x, z) {
@@ -81,12 +89,12 @@ export class ColumnIndex {
       const key = JSON.stringify([dimension, x, z]);
       if (seen.has(key)) throw new Error('Duplicate discovery tile');
       seen.add(key);
-      for (let dz = 0; dz < TILE; dz++) {
-        for (let bits = masks[dz]; bits; bits &= bits - 1) {
-          const dx = 31 - Math.clz32(bits & -bits);
-          index.add(dimension, x * TILE + dx, z * TILE + dz);
-        }
-      }
+      let count = 0;
+      for (const mask of masks)
+        for (let bits = mask; bits; bits &= bits - 1) count++;
+      const tiles = index.#tiles(dimension);
+      tiles.rows.set(tileKey(x,z), Uint16Array.from(masks));
+      index.#addCounts(tiles,x*TILE,z*TILE,count);
     }
     return index;
   }
@@ -174,6 +182,10 @@ export class TemporalTerrain {
 
   natural(dimension, x, y, z) {
     if (!physicalCellY(y) || !this.has(dimension, x, z)) return 0;
+    return this.#readNatural(dimension,x,y,z);
+  }
+
+  #readNatural(dimension,x,y,z) {
     const key = JSON.stringify([dimension, x, z]);
     const cells = this.#cache.get(key);
     // A mesh or map read outside the stencil never reaches the provider. A
@@ -183,7 +195,7 @@ export class TemporalTerrain {
 
   get(dimension, x, y, z) {
     if (!physicalCellY(y) || !this.has(dimension, x, z)) return 0;
-    return this.#source(dimension).edited?.(x, y, z) ?? this.natural(dimension, x, y, z);
+    return this.#source(dimension).edited?.(x, y, z) ?? this.#readNatural(dimension, x, y, z);
   }
 
   set(dimension, x, y, z, id, rotation = 0) {

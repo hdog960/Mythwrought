@@ -1,25 +1,26 @@
+import {immutableJSON} from './receipts.mjs';
 import {integrity} from './recording.mjs';
 
 const encoder = new TextEncoder();
-const requestResult = request => new Promise((resolve, reject) => {
-  request.onsuccess = () => resolve(request.result);
-  request.onerror = () => reject(request.error);
-});
 const transactionDone = transaction => new Promise((resolve, reject) => {
   transaction.oncomplete = () => resolve();
   transaction.onabort = () => reject(transaction.error ?? new Error('Checkpoint transaction aborted'));
 });
 
-function stateHash(state) {
+function stateHash(state, runtime) {
   const {active, ...metadata} = state;
   const {data, ...activeMeta} = active;
-  return integrity(encoder.encode(JSON.stringify({metadata, activeMeta, activeHash: integrity(data)})));
+  return integrity(encoder.encode(JSON.stringify({metadata, activeMeta, activeHash: integrity(data), runtime})));
 }
 
 function checkHead(head) {
   if (!head || !Number.isSafeInteger(head.revision) || head.revision < 1 ||
-      head.hash !== stateHash(head.state)) throw new Error('Temporal checkpoint metadata is corrupt');
+      head.hash !== stateHash(head.state, head.runtime)) throw new Error('Temporal checkpoint metadata is corrupt');
   return head;
+}
+
+function validateSlot(slot) {
+  if (typeof slot !== 'string' || !slot) throw new Error('Invalid temporal slot');
 }
 
 // A host-provided database name keeps all experimental writes away from the
@@ -35,26 +36,44 @@ export async function openCheckpointStore(factory, name) {
   const db = await new Promise((resolve, reject) => {
     request.onsuccess = () => resolve(request.result);
     request.onerror = () => reject(request.error);
-    request.onblocked = () => reject(new Error('Temporal database open blocked'));
+    request.onblocked = () => {
+      request.onsuccess = () => request.result.close();
+      reject(new Error('Temporal database open blocked'));
+    };
   });
   db.onversionchange = () => db.close();
 
-  function begin(mode) {
-    const transaction = mode === 'readwrite' ?
-      db.transaction(['heads', 'lives'], mode, {durability: 'strict'}) :
-      db.transaction(['heads', 'lives'], mode);
-    return {transaction, done: transactionDone(transaction),
-      heads: transaction.objectStore('heads'), lives: transaction.objectStore('lives')};
+  async function withSlot(slot, mode, operation) {
+    let transaction;
+    if (mode === 'readwrite') {
+      try { transaction = db.transaction(['heads','lives'],mode,{durability:'strict'}); }
+      catch (error) {
+        if (!(error instanceof TypeError)) throw error;
+        transaction = db.transaction(['heads','lives'],mode);
+      }
+    } else transaction = db.transaction(['heads','lives'],mode);
+    const done = transactionDone(transaction);
+    let result, failure;
+    const heads = transaction.objectStore('heads'), lives = transaction.objectStore('lives');
+    const lookup = heads.get(slot);
+    lookup.onsuccess = () => {
+      // Schedule all dependent operations directly in the active IndexedDB
+      // request callback, including on WebKit.
+      try { operation(lookup.result,{heads,lives,deliver:value => {result=value;}}); }
+      catch (error) { failure=error; transaction.abort(); }
+    };
+    try { await done; } catch (error) { throw failure ?? error; }
+    return result;
   }
 
   return Object.freeze({
     close: () => db.close(),
-    async commit(slot, session, expectedRevision = 0) {
-      if (typeof slot !== 'string' || !slot || !Number.isSafeInteger(expectedRevision) || expectedRevision < 0)
+    async commit(slot, session, expectedRevision = 0, {runtime: runtimeState = null} = {}) {
+      validateSlot(slot);
+      if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0)
         throw new Error('Invalid temporal checkpoint lease');
-      const {transaction, done, heads, lives} = begin('readwrite');
-      try {
-        const value = await requestResult(heads.get(slot));
+      const runtime = immutableJSON(runtimeState);
+      return withSlot(slot,'readwrite',(value,{heads,lives,deliver}) => {
         const existing = value?.current ? checkHead(value.current) : null;
         if ((existing?.revision ?? 0) !== expectedRevision || !Number.isSafeInteger(expectedRevision + 1))
           throw new Error('Temporal checkpoint lease is stale');
@@ -63,34 +82,24 @@ export async function openCheckpointStore(factory, name) {
             state.lives === existing.state.lives && state.clock < existing.state.clock))
           throw new Error('Temporal checkpoint differs from its leased world or clock');
         for (const recording of recordings) lives.add(recording, [slot, recording.id]);
-        const current = {state, revision: expectedRevision + 1, hash: stateHash(state)};
+        const current = {state, runtime, revision: expectedRevision + 1, hash: stateHash(state, runtime)};
         heads.put({current, previous: existing}, slot);
-        await done;
-        return current.revision;
-      } catch (error) {
-        try { transaction.abort(); } catch {}
-        await done.catch(() => {});
-        throw error;
-      }
+        deliver(current.revision);
+      });
     },
     async load(slot, {previous = false} = {}) {
-      if (typeof slot !== 'string' || !slot) throw new Error('Invalid temporal slot');
-      const {done, heads, lives} = begin('readonly');
-      try {
-        const value = await requestResult(heads.get(slot));
-        if (!value) { await done; return null; }
-        const head = previous ? value.previous : value.current;
-        if (!head) { await done; return null; }
-        const {state, revision} = checkHead(head);
-        const recordings = state.lives ?
-          await requestResult(lives.getAll(IDBKeyRange.bound([slot, 1], [slot, state.lives]))) : [];
-        await done;
-        if (recordings.length !== state.lives) throw new Error('Temporal archive is incomplete');
-        return {revision, state, recordings};
-      } catch (error) {
-        await done.catch(() => {});
-        throw error;
-      }
+      validateSlot(slot);
+      return withSlot(slot,'readonly',(value,{lives,deliver}) => {
+        const head = previous ? value?.previous : value?.current;
+        if (!head) { deliver(null); return; }
+        const {state,revision,runtime} = checkHead(head);
+        if (!state.lives) { deliver({revision,state,runtime,recordings:[]}); return; }
+        const rows = lives.getAll(IDBKeyRange.bound([slot,1],[slot,state.lives]));
+        rows.onsuccess = () => deliver({revision,state,runtime,recordings:rows.result});
+      }).then(result => {
+        if (result && result.recordings.length !== result.state.lives) throw new Error('Temporal archive is incomplete');
+        return result;
+      });
     }
   });
 }

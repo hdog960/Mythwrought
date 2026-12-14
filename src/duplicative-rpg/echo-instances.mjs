@@ -13,10 +13,10 @@ export class EchoInstances {
         typeof submit !== 'function') throw new Error('Invalid instance collection camera');
     let close = 0, distant = 0, visible = 0;
     const near2 = near * near, far2 = far * far;
-    for (const {pose} of session.echoes(dimension, x - far, z - far, x + far, z + far)) {
+    session.visitEchoes(dimension, x - far, z - far, x + far, z + far, pose => {
       const dx = pose.x - x, dy = pose.y - y, dz = pose.z - z;
       const distance = dx * dx + dy * dy + dz * dz;
-      if (distance >= far2) continue;
+      if (distance >= far2) return;
       const detailed = distance < near2;
       const target = detailed ? this.#near : this.#far;
       const offset = (detailed ? close++ : distant++) * INSTANCE_FLOATS;
@@ -28,7 +28,7 @@ export class EchoInstances {
       visible++;
       if (close === INSTANCES_PER_BATCH) { submit('near', this.#near, close); close = 0; }
       if (distant === INSTANCES_PER_BATCH) { submit('far', this.#far, distant); distant = 0; }
-    }
+    });
     if (close) submit('near', this.#near, close);
     if (distant) submit('far', this.#far, distant);
     return visible;

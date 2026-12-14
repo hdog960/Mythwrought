@@ -4,6 +4,19 @@ const MAGIC = [77, 87, 68, 1];
 const KIND = ['move', 'arrive', 'action', 'death'];
 const encoder = new TextEncoder(), decoder = new TextDecoder('utf-8', {fatal: true});
 const POSE_FIELDS = ['x', 'y', 'z', 'yaw', 'pitch'];
+const receiptCache = new Map();
+
+function decodeReceipt(text) {
+  let value = receiptCache.get(text);
+  if (value) return value;
+  value = event({at:0,kind:'action',receipt:JSON.parse(text)}).receipt;
+  if (JSON.stringify(value) !== text) throw new Error('Noncanonical action bytes');
+  if (text.length <= 4096) {
+    receiptCache.set(text,value);
+    if (receiptCache.size > 256) receiptCache.delete(receiptCache.keys().next().value);
+  }
+  return value;
+}
 
 export function integrity(bytes) {
   let hash = 2166136261;
@@ -102,8 +115,13 @@ class LifetimeCursor {
   #at = 0;
   #pose = new Uint8Array(40);
   #view = new DataView(this.#pose.buffer);
+  #verify;
 
-  constructor(data) { this.#data = data; }
+  constructor(data, verify) {
+    this.#data = data;
+    this.#verify = verify;
+  }
+
   get done() { return this.#offset === this.#data.length; }
 
   #byte() {
@@ -139,7 +157,7 @@ class LifetimeCursor {
         if (changed & (1 << b)) this.#pose[offset + b] = this.#byte();
       result[POSE_FIELDS[i]] = this.#view.getFloat64(offset, true);
     }
-    return result;
+    return Object.freeze(result);
   }
 
   nextTick() {
@@ -156,10 +174,21 @@ class LifetimeCursor {
     this.#at += this.#integer();
     const kind = KIND[this.#byte()], at = this.#at;
     switch (kind) {
-      case 'move': return event({at, kind, pose: this.#readPose()});
-      case 'arrive': return event({at, kind, dimension: this.#text(), pose: this.#readPose()});
-      case 'action': return event({at, kind, receipt: JSON.parse(this.#text())});
-      case 'death': return event({at, kind, cause: this.#text()});
+      case 'move': {
+        const row = {at, kind, pose: this.#readPose()};
+        return this.#verify ? event(row) : row;
+      }
+      case 'arrive': {
+        const row = {at, kind, dimension: this.#text(), pose: this.#readPose()};
+        return this.#verify ? event(row) : row;
+      }
+      case 'action':
+        if (!tick(at)) throw new Error('Invalid action clock');
+        return {at,kind,receipt:decodeReceipt(this.#text())};
+      case 'death': {
+        const row = {at, kind, cause: this.#text()};
+        return this.#verify ? event(row) : row;
+      }
       default: throw new Error('Unknown lifetime opcode');
     }
   }
@@ -168,24 +197,31 @@ class LifetimeCursor {
 export class LifetimeRecording {
   #data;
 
-  constructor(snapshot, complete, {copy = true} = {}) {
+  constructor(snapshot, complete) {
     if (!tick(snapshot?.id) || snapshot.id === 0 || !tick(snapshot.count) || !tick(snapshot.last) ||
         snapshot.complete !== complete || !(snapshot.data instanceof Uint8Array))
       throw new Error('Invalid lifetime envelope');
-    this.#data = copy ? new Uint8Array(snapshot.data) : snapshot.data;
+    this.#data = new Uint8Array(snapshot.data);
     if (MAGIC.some((byte, i) => this.#data[i] !== byte) || integrity(this.#data) !== snapshot.hash)
       throw new Error('Corrupted lifetime recording');
-    const cursor = this.cursor();
+    const cursor = new LifetimeCursor(this.#data, true), best = new Map();
+    let fastest = null;
     let count = 0, last = 0, dead = false;
     for (let row; (row = cursor.read());) {
       if (dead) throw new Error('Event after recorded death');
       count++;
       last = row.at;
       dead = row.kind === 'death';
+      if (row.kind === 'action' && row.receipt.boss) {
+        const {boss, success} = row.receipt;
+        best.set(boss,Math.min(best.get(boss) ?? Infinity, row.at));
+        if (success) fastest = Math.min(fastest ?? Infinity,row.at);
+      }
     }
     if (count !== snapshot.count || last !== snapshot.last || dead !== complete)
       throw new Error('Incomplete lifetime recording');
-    Object.assign(this, {id: snapshot.id, count, last, complete, hash: snapshot.hash});
+    Object.assign(this, {id: snapshot.id, count, last, complete, hash: snapshot.hash, fastest,
+      bossTimes: Object.freeze([...best].map(pair => Object.freeze(pair)))});
     Object.freeze(this);
   }
 

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mythwrought | Duplicative RPG test</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #10171d; color: #e2eee7; font: 15px system-ui, sans-serif; }
+  main { max-width: 1000px; padding: 12px; margin: auto; }
+  h1 { font: 28px Georgia, serif; margin: 0 0 10px; }
+  .surface { height: min(50vh, 475px); min-height: 156px; border: 1px solid #54675c; position: relative; }
+  #terrain { width: 100%; height: 100%; display: block; touch-action: none; }
+  #map { position: absolute; top: 8px; right: 8px; width: 96px; height: 96px; image-rendering: pixelated; border: 1px solid #b0c4af; }
+  #legend { display: flex; flex-wrap: wrap; gap: 5px 15px; margin: 7px 0; font-size: 12px; }
+  #legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; background: var(--dot); margin-right: 5px; }
+  nav { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
+  button { color: #e2eee7; background: #21332c; border: 1px solid #698675; border-radius: 5px; min-height: 38px; padding: 4px 11px; touch-action: none; }
+  button:focus-visible { outline: 2px solid #ffdf8b; outline-offset: 2px; }
+  p { margin: 7px 0; }
+</style>
+<main>
+  <h1>Duplicative RPG test</h1>
+  <div class="surface"><canvas id="terrain" aria-label="Voxel world"></canvas>
+    <canvas id="map" width="32" height="32" aria-label="Lifetime minimap"></canvas></div>
+  <div id="legend" aria-label="Map legend">
+    <span style="--dot:#10171d">Undiscovered</span><span style="--dot:#7b72a2">Past discovery</span>
+    <span style="--dot:#84bd93">Materialized</span><span style="--dot:#ffdf8b">You</span>
+    <span style="--dot:#7fd2f5">Past lives</span>
+  </div>
+  <nav aria-label="Test controls">
+    <button id="walk">Walk</button><button id="mine">Mine below</button><button id="die">End life</button>
+    <button id="save">Save</button><button id="zoom">Zoom map</button>
+  </nav>
+  <p id="stats"></p><p id="status" role="status">Opening test world</p>
+  <p>WASD to move, space to jump, drag to look.</p>
+</main>
+<script type="module" src="./harness.mjs"></script>
+</html>
