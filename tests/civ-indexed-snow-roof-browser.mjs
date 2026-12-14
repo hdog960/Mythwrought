@@ -14,11 +14,12 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_INDEXED_ROOF_FIXTURE: input, CIV_INDEXED_ROOF_REPORT: output, CIV_INDEXED_ROOF_BATCH: batchPath,
   CIV_INDEXED_ROOF_PROFILE: profile, CIV_INDEXED_ROOF_RELEASE: expectedRelease,
   CIV_INDEXED_ROOF_ART_PARITY_SHA256: parityManifestSha256, CIV_INDEXED_ROOF_ART_PROBE: probe,
-  CIV_INDEXED_ROOF_ART_LITERAL: expectLiteral,
+  CIV_INDEXED_ROOF_ART_LITERAL: expectLiteral, CIV_INDEXED_ROOF_DEFAULT_GPU: defaultGpu,
   CIV_INDEXED_ROOF_CANDIDATE: candidate = 'snow-small' } = process.env;
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(batchPath || Object.hasOwn(indexedRoofFixtures, candidate));
 assert.ok(!profile || expectedRelease, 'A prepared profile requires its verified installed release');
+assert.ok(!defaultGpu || defaultGpu === '1');
 assert.ok(!probe || (probe === 'detail-residual' && parityManifestSha256), 'A roof art probe needs exact installed parity mode');
 assert.ok(!expectLiteral || (expectLiteral === '1' && parityManifestSha256 && !probe), 'Literal roof proof needs exact installed parity mode');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
@@ -49,7 +50,7 @@ const selections = batchPath ? JSON.parse(await readFile(batchPath, 'utf8')).cas
 assert.ok(Array.isArray(selections) && selections.length > 0 && selections.length <= 16);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const options = { executablePath,
-  args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] };
+  args: ['--enable-webgl', ...(defaultGpu ? [] : ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'])] };
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
 const browser = profile ? null : await chromium.launch(options);
 const context = profile ? await chromium.launchPersistentContext(profile, { ...options, ...viewport }) : await browser.newContext(viewport);
@@ -87,7 +88,7 @@ async function runSelection(selection) {
     ...(selection.contacts && { contacts: true, visibleVertices }),
     layout: selection.alignment, section: [selection.chunkX ?? 0, selection.section, selection.chunkZ ?? 0],
     ...(selection.asset ? {} : { materials: Object.fromEntries(counts) }),
-    stage: 'install original indexed roof candidate', errors: [] };
+    stage: 'install original indexed roof candidate', graphicsMode: defaultGpu ? 'browser-default' : 'forced-swiftshader', errors: [] };
   const wait = (fn, value, timeout = 180000) => page.waitForFunction(fn, value, { timeout, polling: 90 });
   const waitForIndexedDraw = () => wait(() => Number(document.querySelector('#scene').dataset.pack3IndexedDraws) > 0);
   const aimAtRoof = () => page.evaluate(at => window.__mythwroughtTest.aimAt(...at), fixture.geometry.at(Math.floor(selection.count / 2)).at);
