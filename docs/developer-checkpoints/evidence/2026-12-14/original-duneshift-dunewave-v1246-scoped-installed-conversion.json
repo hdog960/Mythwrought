@@ -1,0 +1,166 @@
+{
+  "status": "First installed service and separate offline Chromium reopening passed for both exact original versions",
+  "priorNativeCohort": "original-duneshift-dunewave-v1246-cohort-conversion.json",
+  "exactRelease": {
+    "build": "20261214-v1246",
+    "release": "20261214-desert-workplaces-hearth-descent-rc1",
+    "implementation": "d120572d77f5ecf19036afb315e8857a7e3ddf05",
+    "offlineManifestSha256": "7ca864aa16035ada59d373c369a1e32dd569d48845686a1bdf152e1d60b5c3ed",
+    "stageWorkerSha256": "3a0f2eb9302bd17185a6ed6287a3523f078cfb775c693cf9e87852d2618640f9",
+    "manifestAssets": 1484
+  },
+  "execution": {
+    "runner": "node tests/civ-original-snow-workplaces-browser.mjs",
+    "runnerSha256": "041aebb942ab7b00bf8d0ae967269f5d9e6660764c856a3856a9c47d152f9b30",
+    "runnerCommit": "ad44982b",
+    "chromiumVersion": "159.0.8154.58",
+    "playwright": "1.58.2",
+    "os": "Windows",
+    "origin": "http://127.0.0.1:49215/",
+    "exactFixture": {
+      "path": "original-duneshift-dunewave-copperfold-joint-native-stage.json.gz",
+      "sha256": "38740a382cfe4d5ac08b14592696bf0692f0bfe42092190c40d9bff661d33e5e"
+    },
+    "attempts": 1,
+    "previousScopedReceiptUsed": false,
+    "elapsedSeconds": 102.5476513,
+    "raw": {
+      "path": "original-duneshift-dunewave-v1246-grain-court-cold-installed.json.gz",
+      "jsonSha256": "974e380e47f2139da1084c8c458a810d255d3bd5a2609429211efb1e6266a59f",
+      "gzipSha256": "40c16973052b1c878485d5c0a3eb7cdd6954719958135f891fe79e6506251743"
+    }
+  },
+  "scope": {
+    "site": "civ:surface-v1:1417612859:1:5",
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "class": "village",
+    "biome": "desert",
+    "turns": 0,
+    "worldLease": {
+      "seed": 1417612859,
+      "generator": "mythwrought-world-ascension-v120",
+      "saveLease": true,
+      "offline": true
+    },
+    "receipts": {
+      "placementSha256": "b012e36393b5df361706b2a0b89aa133b2f145a2edcc39b12c6199c9669d70de",
+      "pavedStageSha256": "b8cb1236de6a69bd983f778b1f1a5b5f1bb0a22406816fddd443eaa8bb2602db"
+    }
+  },
+  "steps": [
+    "Opened the exact offline stock release with a new short profile and checked the live 193 of 3,030 catalog withheld both originals.",
+    "Recovered archived placement and original paving through the actual scoped settlement owner on the ordinary regional generator.",
+    "At the grounded Duneshift entrance the original registered worker reached the public counter, completed one finite supply cycle and sold one grain through the real trade UI. The single paid receipt cost 120 and the wallet finished at 880.",
+    "Reached the original Dunewave court through its grounded original entrance. The exact staffed court interaction registered its source-specific map landmark.",
+    "Closed the initial Chromium context, reopened the same profile offline, recovered both exact placement/paving receipts and the exact ledger and checked the original court map landmark."
+  ],
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:desert:small:002",
+      "sourceVersion": "5a8602154700065a62671a1cf15d1b0734fabb0020cca7dc78c59e1ab0461bdd",
+      "result": "scoped installed paid and cold service passed",
+      "stance": {
+        "x": 1345.5,
+        "z": 4240.5,
+        "feet": 13.01,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "workday": {
+        "id": "civ:surface-v1:1417612859:1:5:r1-farm-barn-desert-small-002:barn-worker",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-grain-reception",
+        "restored": false,
+        "completedCycles": 1,
+        "actor": {
+          "id": "mob-ng0d2z-1",
+          "position": [
+            1346.5000982446356,
+            13,
+            4240.616082200525
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "singlePurchase": {
+        "itemId": "artifice:material:threshed-grain",
+        "quantity": 1,
+        "totalUnits": 120,
+        "revision": 6
+      },
+      "exactColdLedger": true
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:small:003",
+      "sourceVersion": "4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473",
+      "result": "scoped installed staffed court and cold landmark passed",
+      "stance": {
+        "x": 1225.5,
+        "z": 4271.5,
+        "feet": 11.01,
+        "yaw": 0,
+        "seed": 1417612859,
+        "creative": false,
+        "onGround": true
+      },
+      "workday": {
+        "id": "civ:surface-v1:1417612859:1:5:r1-bathhouse-desert-small-003:bath-attendant",
+        "registrationRevision": 1,
+        "placementRevision": 1,
+        "intent": "attend-bathing-court",
+        "restored": false,
+        "actor": {
+          "id": "mob-ng0d2z-4",
+          "position": [
+            1224.4999993808426,
+            11,
+            4271.584212529092
+          ],
+          "state": "idle",
+          "grounded": true
+        }
+      },
+      "landmark": {
+        "id": "civ_1_5_r1-bathhouse-desert-small-003",
+        "kind": "institution",
+        "x": 1225.5,
+        "y": 11,
+        "z": 4271.5,
+        "label": "Dunewave Cleft Arcade Baths"
+      },
+      "exactColdLandmark": true
+    }
+  ],
+  "cold": {
+    "exactLedger": true,
+    "exactReceipts": true,
+    "ledgerSha256": "394eea469d0d310ea0a3f3867a5f1a34ba9cd783a423a2893e93853aa1e1436c",
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  },
+  "counts": {
+    "newDesignOrProductionEligibilityChanges": 0,
+    "newlyInstalledScopedServiceVerified": 2,
+    "newProductionAdmitted": 0,
+    "catalogQualifiedVersions": 193
+  },
+  "next": {
+    "inspection": "Review all 17 original planned views, nine Duneshift and eight Dunewave. Continue visual-only with the same preserved exact staged profile and first paid proof. The owner fixture and paid actions are already complete.",
+    "visualPlan": {
+      "path": "original-duneshift-dunewave-copperfold-native-visual-plan.json.gz",
+      "sha256": "24fc30eea8cb55dfc6a5aac5a66bc19d842020463d8d929025dfabf1194e4193"
+    },
+    "outstanding": [
+      "individual installed visual acceptance",
+      "candidate payload packing under canonical review",
+      "independent pending stock and separate cold catalog qualification",
+      "canonical production admission"
+    ]
+  }
+}
