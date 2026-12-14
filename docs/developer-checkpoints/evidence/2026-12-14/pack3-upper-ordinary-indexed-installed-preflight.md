@@ -23,4 +23,10 @@ $env:CIV_UPPER_ROOF_WITNESS = 'ordinary-snow-medium'
 node tests/civ-upper-compact-roof-composition-browser.mjs
 ```
 
-The v1241 dense Clay evidence attests its original compact-only product scope. The ordinary runner rejected the v1241 indexer pin before browser setup, as expected. Its positive installed witness awaits the next immutable stage and physical-device qualification retains its own gate. [Exact v1241 dense Clay evidence](pack3-v1241-upper-direct-composition-first-installed.json)
+The v1241 dense Clay evidence attests its original compact-only product scope. The ordinary runner rejected the v1241 indexer pin before browser setup, as expected. [Exact v1241 dense Clay evidence](pack3-v1241-upper-direct-composition-first-installed.json)
+
+## First installed result
+
+The first exact v1242 run passed under manifest `84522b3ec9abecde4060ff74611f077f0f91789f5832ffa15b4d81ab74d9ffe7` and release `20261214-consolidated-source-compatibility-rc1`. It used the committed harness `79edf83716e2d406fda40e2786048d0bb89e5e91`. The same 60 source cells, untouched historical save and 31,830-index draw recovered after a cold disconnected service-worker reload. The one upper owner used 827,580 GPU bytes before and after reload. The exact shader replay preserved all nine attributes of 5,520 ordered original triangles. Above detail exercised 264,651 art-active pixels and beneath exercised 14,623. Both views matched the reference RGBA and silhouette exactly. No WebGL or browser errors were reported.
+
+The two grounded captures show the same controlled roof section and adjacent original natural terrain. Their full PNG digests differ across the two live frames. The raw report SHA-256 is `45590365943a27d389d000ac453ebc6700eb35e9f0676ef35c8dbdef8e7c4179`. This exact terrain and mesh result leaves building admission and physical iPhone qualification to their separate checks. [First installed report](pack3-v1242-upper-ordinary-snow/v1242-ordinary-snow-first.json) · [Grounded view](pack3-v1242-upper-ordinary-snow/v1242-ordinary-snow-first.json.grounded.png) · [Cold offline grounded view](pack3-v1242-upper-ordinary-snow/v1242-ordinary-snow-first.json.grounded-cold.png)
