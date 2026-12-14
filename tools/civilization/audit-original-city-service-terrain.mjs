@@ -57,7 +57,8 @@ assert.ok(!reservedLotsOption || villageHomeOption && Array.isArray(reservedLots
 const forestBathsOnly = selection.some(value => value.startsWith('--forest-baths='));
 const forestOption = selection.find(value => /^--forest-(baths|services)=/.test(value));
 const forestReport = forestOption && JSON.parse(await readFile(forestOption.slice(forestOption.indexOf('=') + 1)));
-const hearthOption = selection.find(value => /^--(?:desert-services|hearth-workplaces)=/.test(value));
+const hearthOption = selection.find(value => /^--(?:desert-services|hearth-workplaces|city-hearth-workplaces)=/.test(value));
+const cityHearth = hearthOption?.startsWith('--city-hearth-workplaces=');
 const hearthReportPath = hearthOption?.slice(hearthOption.indexOf('=') + 1);
 const hearthBytes = hearthReportPath && await readFile(hearthReportPath);
 const hearthReport = hearthBytes && JSON.parse(hearthReportPath.endsWith('.gz') ? gunzipSync(hearthBytes) : hearthBytes);
@@ -70,8 +71,9 @@ const priorOption = selection.find(value => value.startsWith('--prior-approach-r
 const priorBytes = priorOption && await readFile(priorOption.slice(priorOption.indexOf('=') + 1));
 const priorReport = priorBytes && JSON.parse(priorBytes);
 const serviceReport = forestReport ?? hearthReport ?? shelterReport;
-const serviceBiome = forestReport ? 'enchanted-forest' : hearthOption?.startsWith('--desert-services=') ? 'desert' : null;
-const classification = serviceReport || villageHomeOption ? 'village' : 'city';
+const serviceBiome = forestReport ? 'enchanted-forest' :
+  cityHearth || hearthOption?.startsWith('--desert-services=') ? 'desert' : null;
+const classification = !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
   classification === 'village' ? '--village-site=' : '--city-site='));
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
@@ -96,7 +98,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
   Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
-  (!paveWorkplaces || hearthReport && classification === 'village') &&
+  (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth)) &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!(homeOption || villageHomeOption) || homeReport),
