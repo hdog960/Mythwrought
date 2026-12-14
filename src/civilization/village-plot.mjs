@@ -76,6 +76,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const [dx, dz] = directions[facing];
     const route = [], fill = [];
     let previousY = y;
+    let previousWasFilled = false;
     // Hearth lanes start beyond the exterior threshold. Trade lanes start
     // at the first step. Supported lanes step down to meet natural terrain.
     const first = tradeApproach ? 1 : 2;
@@ -88,12 +89,17 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       const surface = surfaceAt(px, pz);
       if (surface?.kind !== surfaceKind) break;
       const fromY = surface.topY + 1;
-      const feetY = gradeApproach && offset < 4 ? Math.max(fromY, y - offset + first - 1) : fromY;
+      // Continue an existing Hearth descent only until it can meet the natural landing.
+      const continueDescent = supportApproach && !tradeApproach && previousWasFilled && step < length - 1;
+      const gradedY = gradeApproach && offset < 4 ? y - offset + first - 1 :
+        continueDescent ? previousY - 1 : fromY;
+      const feetY = Math.max(fromY, gradedY);
       if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
           feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
           collides(world, px + .5, feetY, pz + .5)) break;
       route.push([px, feetY, pz]);
-      if (feetY > fromY) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
+      previousWasFilled = feetY > fromY;
+      if (previousWasFilled) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
       previousY = feetY;
     }
     if (supportApproach) {

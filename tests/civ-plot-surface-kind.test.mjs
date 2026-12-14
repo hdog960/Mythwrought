@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { placeHouse } from '../src/civilization/hearth-materializer.mjs';
-import { prepareHearthTownPlacement, surveyHearthTownPlot } from '../src/civilization/village-plot.mjs';
+import { prepareHearthTownPlacement, surveyHearthTownPlot, surveyHearthVillagePlot } from '../src/civilization/village-plot.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
 import { BLOCK, chunkCoord } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
@@ -153,4 +153,35 @@ test('the original footing supplies the approach step at the same cell', () => {
   const overlay = { staticPlacements: [], doors: [] };
   placeHouse(world, { pack5: { save() {} } }, overlay, supported.plan, point => point, supported.approachFill);
   assert.deepEqual([...world.edits], [['1194,6,389', BLOCK.STONE], ['1194,6,390', BLOCK.STONE]]);
+});
+
+test('a supported Hearth descent joins a lower natural lane without exceeding the support limit', () => {
+  let landingTop = 6;
+  const world = {
+    seed: -743,
+    edits: new Map(),
+    environmentCaves: new Map(),
+    naturalUnderworldCutAt: () => false,
+    get: (_x, y, z) => y <= (z >= 389 ? 9 : landingTop) ? BLOCK.STONE : BLOCK.AIR,
+  };
+  const site = { classification: 'village', biome: 'enchanted-forest', center: [1194, 10, 390], radius: 16 };
+  const contract = { dimensions: [3, 4, 3], orientations: [0], setbacks: 1, surfaceKinds: ['enchanted'] };
+  const options = { radius: 1, stride: 1, supportApproach: true, detourApproach: true,
+    screenPose: ({ origin }) => origin[0] === 1193 && origin[2] === 389 };
+  function planBuilding(_contract, { origin, turns }, ground) {
+    const entrance = { at: [1194, origin[1] + 1, 389], facing: 'north' };
+    if (!ground.canConnectRoad(entrance)) return { ok: false, reason: 'road' };
+    return { ok: true, origin, turns, entrances: [entrance] };
+  }
+  const { candidate } = surveyHearthVillagePlot(world, site, contract, planBuilding, options);
+  assert.deepEqual(candidate?.approaches, [[[1194, 10, 387], [1194, 9, 386], [1194, 8, 385], [1194, 7, 384], [1194, 7, 383]]]);
+  assert.deepEqual(candidate.approachFill, [
+    { x: 1194, z: 388, fromY: 7, toYExclusive: 10 },
+    { x: 1194, z: 387, fromY: 7, toYExclusive: 10 },
+    { x: 1194, z: 386, fromY: 7, toYExclusive: 9 },
+    { x: 1194, z: 385, fromY: 7, toYExclusive: 8 },
+  ]);
+  assert.equal(surveyHearthVillagePlot(world, site, contract, planBuilding, { ...options, supportApproach: false }).candidate, null);
+  landingTop = 4;
+  assert.equal(surveyHearthVillagePlot(world, site, contract, planBuilding, options).candidate, null);
 });
