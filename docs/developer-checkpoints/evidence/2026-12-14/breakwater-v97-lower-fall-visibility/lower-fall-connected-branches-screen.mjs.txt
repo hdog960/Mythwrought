@@ -1,0 +1,92 @@
+import assert from 'node:assert/strict';
+import {writeFile} from 'node:fs/promises';
+import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR as generator} from './src/environment-ground.mjs';
+import {FourRegionWorld,fourRegionProfile} from './src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from './src/pack2-world.mjs';
+import {waterImmersion} from './src/physics.mjs';
+import {BLOCK,collides,raycast} from './src/voxel.mjs';
+const [output]=process.argv.slice(2),start=performance.now(),seed=27206;
+const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
+const terrain=world.save(),pack2=world.pack2Snapshot(),{islands,spans}=world.base.celestialFrontierArchipelago;
+const spillway=world.base.celestialFrontierSpillway;
+assert.deepEqual(spillway.drop.at(-1),[615,155,505]);
+const lower=spillway.drop.slice(8);
+const expected=prior=>prior===76||prior===BLOCK.AIR;
+const samples=[ [.5,.5,.5],[.72,.62,.77],[.28,.62,.23],[.72,.62,.23],[.28,.62,.77] ];
+const eyeOffsets=[[.5,.5],[.24,.5],[.76,.5],[.5,.24],[.5,.76],[.24,.24],[.76,.24],[.24,.76],[.76,.76]];
+const counts={}, hits=[], probable=[], blockers=new Map(), groupOnly={};
+let rays=0, stanceChecks=0;
+function dry(x,feet,z) {
+  stanceChecks++;
+  return !collides(world,x,feet,z)&&collides(world,x,feet-.002,z)&&waterImmersion(world,{x,feet,z})===0;
+}
+function observe(stance, hit, limit, collect) {
+  const eye=[stance[0],stance[1]+1.55,stance[2]];
+  for(const sample of samples) {
+    const point=hit.map((value,index)=>value+sample[index]);
+    const aim=point.map((coordinate,index)=>coordinate-eye[index]), distance=Math.hypot(...aim);
+    if(distance>limit)continue;
+    rays++;
+    const result=raycast(world,eye,aim,distance+.03,{includeNaturalPack2Water:true});
+    if(result?.hit.every((value,index)=>value===hit[index])) {
+      assert.equal(world.getPack2State(...hit).falling,true);
+      return {hit,point,distance:result.distance};
+    }
+    if(collect&&result?.hit){
+      const [x,y,z]=result.hit, id=world.get(x,y,z), key=[id,y].join(',');
+      const count=blockers.get(key)??{id,y,count:0,example:[x,y,z]};
+      count.count++;blockers.set(key,count);
+    }
+  }
+  return null;
+}
+const zones=[
+  {name:'breakwater-bastion-bridge',minX:599,maxX:601,minZ:531,maxZ:557,minY:146,maxY:160,step:1,limit:63.97,near:false},
+  ...islands.filter(island=>['lattice-pillars','sound-mesa','sound-bastion'].includes(island.id)).map(island=>({
+    name:island.id,minX:island.x-island.radius,maxX:island.x+island.radius,
+    minZ:island.z-island.radiusZ,maxZ:island.z+island.radiusZ,minY:island.floor-3,maxY:island.floor+34,
+    step:1,limit:63.97,near:false,
+  })),
+];
+for(const zone of zones) {
+  const limit=zone.limit;
+  const count=counts[zone.name]={supportCells:0,centered:0,shoulders:0,lower:[0,0,0,0,0,0,0,0]};
+  const startRays=rays;
+  for(let z=zone.minZ;z<=zone.maxZ;z+=zone.step)for(let x=zone.minX;x<=zone.maxX;x+=zone.step){
+    if(Math.hypot(x+.5-lower.at(-1)[0]-.5,z+.5-lower.at(-1)[2]-.5)>limit)continue;
+    for(let feet=zone.minY;feet<=zone.maxY;feet++){
+      if(expected(world.get(x,feet-1,z))||!expected(world.get(x,feet,z)))continue;
+      count.supportCells++;
+      const center=[x+.5,feet,z+.5];
+      if(!dry(...center))continue;
+      count.centered++;
+      if(!zone.near) {
+        const bottom=observe(center,lower.at(-1),limit,true);
+        if(bottom) hits.push({zone:zone.name,stance:center,top:observe(center,lower[0],limit,false),bottom});
+        continue;
+      }
+      for(const [offsetX,offsetZ] of eyeOffsets) {
+        const stance=[x+offsetX,feet,z+offsetZ];
+        if((offsetX!==.5||offsetZ!==.5)&&!dry(...stance))continue;
+        count.shoulders++;
+        const witnesses=lower.map((hit,i)=>{const seen=observe(stance,hit,limit,i===7);if(seen)count.lower[i]++;return seen;}).filter(Boolean);
+        if(witnesses.length) probable.push({zone:zone.name,stance,witnesses});
+        if(witnesses.at(-1)?.hit[1]===lower.at(-1)[1])
+          hits.push({zone:zone.name,stance,full:witnesses.length,feet,witnesses});
+      }
+    }
+  }
+  count.rays=rays-startRays;
+  console.log(JSON.stringify({phase:'geometric screen',zone:zone.name,count,totalBottom:hits.length,
+    milliseconds:Math.round(performance.now()-start)}));
+}
+hits.sort((a,b)=>(b.full??1)-(a.full??1)||(a.witnesses?.at(-1)??a.bottom).distance-(b.witnesses?.at(-1)??b.bottom).distance);
+probable.sort((a,b)=>b.witnesses.length-a.witnesses.length);
+assert.deepEqual(world.save(),terrain);assert.deepEqual(world.pack2Snapshot(),pack2);
+const result={seed,generator,course:spillway,zones,counts,rays,stanceChecks,bottomCandidates:hits.length,topBottomCandidates:hits.slice(0,32),
+  partialCandidates:probable.length,topPartial:probable.slice(0,12),
+  commonBottomBlockers:[...blockers.values()].sort((a,b)=>b.count-a.count).slice(0,8),
+  lowerFaces:lower.map(([x,y,z])=>({y,west:world.get(x-1,y,z),east:world.get(x+1,y,z),north:world.get(x,y,z-1),south:world.get(x,y,z+1),below:world.get(x,y-1,z)})), islands,terrainAndPack2Exact:true,milliseconds:Math.round(performance.now()-start)};
+await writeFile(output,JSON.stringify(result,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({bottomCandidates:hits.length,partial:probable.length,milliseconds:result.milliseconds,
+  first:hits[0],partialFirst:probable[0]}));
