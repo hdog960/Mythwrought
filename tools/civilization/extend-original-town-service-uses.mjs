@@ -6,10 +6,13 @@ import { gzipSync } from 'node:zlib';
 import { createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
+import { review as westernTown } from '../../assets/civilization/negative1247-v55-western-desert-town/review.mjs';
 import { openOriginalServiceProduction } from './write-original-service-production.mjs';
 
 const [production, output, ...extra] = process.argv.slice(2);
-assert.ok(production && output && !extra.length, 'Pass the pinned production catalog and a new output directory');
+const westernHousing = extra[0] === '--western-housing';
+assert.ok(production && output && extra.length === Number(westernHousing), 'Pass the pinned production catalog and a new output directory');
 const began = performance.now();
 const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const builderTree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
@@ -24,7 +27,7 @@ const scopes = new Map([
 const sources = new Map(catalog.sources.map(source => [source.canonicalId, source]));
 const admissions = new Map(packet.admissions.map(admission => [admission.canonicalId, admission]));
 const checked = [];
-for (const [file, role] of scopes) {
+for (const [file, role] of westernHousing ? [] : scopes) {
   const bytes = await readFile(new URL(file, evidence));
   const proof = JSON.parse(bytes);
   assert.deepEqual([proof.builderHead, proof.builderTree], [builderHead, builderTree]);
@@ -51,7 +54,45 @@ for (const [file, role] of scopes) {
       classes: ['village', 'town'], retainedEvidence: { ...admission.receipts } });
   }
 }
-assert.equal(new Set(checked.map(row => row.canonicalId)).size, 6);
+if (westernHousing) {
+  const [prior, native, installed] = await Promise.all([
+    readFile(new URL('ordinary-desert-production-nine-versions.json', evidence)),
+    readFile(new URL('../2026-12-12/v917-western-desert-town-native.json', evidence)),
+    readFile(new URL('../2026-12-12/v917-western-desert-town-stock.json', evidence)),
+  ]);
+  const qualification = JSON.parse(prior), routes = JSON.parse(native), runtime = JSON.parse(installed);
+  assert.deepEqual([qualification.builderHead, qualification.builderTree, routes.builderHead, westernTown.builderHead],
+    [builderHead, builderTree, builderHead, builderHead]);
+  assert.equal(settlementClassForSite(westernTown.scope.site), 'town');
+  for (const { scope, placementSha256, pavedStageSha256 } of [routes, runtime])
+    assert.deepEqual([scope, placementSha256, pavedStageSha256],
+      [westernTown.scope, westernTown.placementSha256, westernTown.pavedStageSha256]);
+  assert.ok(runtime.pass && runtime.exactColdOrdinarySave && runtime.residents.exactColdWorkday &&
+    runtime.residents.restored.restored === true && runtime.residents.restored.actor.grounded);
+  assert.deepEqual(runtime.errors, []);
+  for (const plot of westernTown.selection) {
+    const { canonicalId, sourceVersion, origin, turns } = plot;
+    const admission = admissions.get(canonicalId);
+    if (!canonicalId.startsWith('r1:house:') || admission?.settlements?.includes('town')) continue;
+    const original = qualification.buildings.find(row => row.canonicalId === canonicalId);
+    const homes = routes.residents.filter(row => row.house === canonicalId);
+    const previous = 'sha256:' + sha(prior) + '#' + canonicalId;
+    assert.deepEqual([sources.get(canonicalId).version, original.sourceVersion, admission.sourceVersion, admission.receipts.approval],
+      [sourceVersion, sourceVersion, sourceVersion, previous]);
+    assert.deepEqual(admission.settlements, ['village']);
+    assert.deepEqual(admission.placement.orientations, [turns]);
+    assert.equal(homes.length, admission.residentCapacity);
+    assert.equal(new Set(homes.map(home => home.room)).size, homes.length);
+    assert.ok(homes.length > 0 && homes.every(home => home.sourceVersion === sourceVersion && home.turns === turns &&
+      home.origin.every((value, axis) => value === origin[axis]) && home.bedVariant && home.outward.ok && home.returnPath.ok &&
+      home.outward.grounded && home.returnPath.grounded && runtime.residents.ids.includes(home.id)));
+    checked.push({ canonicalId, sourceVersion, role: 'housing', scope: 'original Town residences', turns, rooms: homes.length,
+      previousApproval: previous, placementContractSha256: sha(JSON.stringify(admission.placement)), classes: ['village', 'town'],
+      nativeTownRoutes: 'sha256:' + sha(native), installedTownResidents: 'sha256:' + sha(installed), retainedEvidence: { ...admission.receipts } });
+  }
+}
+assert.ok(checked.length > 0);
+assert.equal(new Set(checked.map(row => row.canonicalId)).size, checked.length);
 const record = JSON.stringify({ schema: 'mythwrought.original-service-eligibility.v1', builderHead, builderTree,
   previousProductionVersions: admissions.size, additionalTownUses: checked.length, settlementPlacementsApproved: 0,
   entries: checked }, null, 2) + '\n';

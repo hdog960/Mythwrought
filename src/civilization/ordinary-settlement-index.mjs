@@ -1,5 +1,5 @@
 import { worldSlotKey } from '../seeds.mjs';
-import { settlementLandmarkId } from './settlement-identity.mjs';
+import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
 
 const indexKey = seed => worldSlotKey(seed) + '-civ-ordinary-sites-v1';
 const digestPattern = /^[a-f0-9]{64}$/;
@@ -76,10 +76,12 @@ export async function recoverOrdinarySettlementPlacement(host, locations, catalo
   return recoverReviewedVillagePlacement({ ...host, async verifyReview({ scope, record, pavingRecord }) {
     const location = locations.find(row => row.scope.site === scope.site);
     if (!location || !await matchesReviewedSettlementDraft(location, { scope, record, roadRecord: pavingRecord })) return false;
+    const classification = settlementClassForSite(scope.site);
+    if (!classification) return false;
     const { stage } = openVillagePlacementStage(pavingRecord, scope);
     return Boolean(stage && stage.plots.every(plot => {
       const entry = catalog.get(plot.canonicalId);
-      return entry?.sourceVersion === plot.sourceVersion && entry.settlements?.includes('village') &&
+      return entry?.sourceVersion === plot.sourceVersion && entry.settlements?.includes(classification) &&
         entry.placement?.orientations.includes(plot.turns);
     }) && JSON.stringify(stage.road.map(cell => cell.at.join(','))) === JSON.stringify(location.roads));
   } });

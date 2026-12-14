@@ -13,6 +13,7 @@ assert.ok(directory && output && [4, 5].includes(files.length) && /^http:\/\/(lo
 const [installed, hollow, upper, approach, resume] = await Promise.all(files.map(async file => JSON.parse(await readFile(file))));
 assert.equal(installed.stage, 'stock Under the Crown progression and offline recovery verified');
 const seed = installed.seed, generator = installed.reopened.profile.generator;
+const release = resume?.release ?? installed.release;
 for (const stage of [...hollow.tracks, upper, approach]) {
   assert.deepEqual([stage.seed, stage.generator], [seed, generator]);
   assert.equal(createHash('sha256').update(JSON.stringify(stage.route)).digest('hex'), stage.routeSha256);
@@ -25,7 +26,7 @@ const context = await chromium.launchPersistentContext(directory, { executablePa
 const page = await context.newPage();
 await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.close()));
 page.setDefaultTimeout(420000);
-const report = { seed, generator, release: installed.release, stage: 'restore the completed stock Hollow quest', errors: [] };
+const report = { seed, generator, release, hollowRelease: installed.release, stage: 'restore the completed stock Hollow quest', errors: [] };
 const questId = 'discovery:quest:frontier-survey-return-route';
 const readReceipts = lifetime => readStockFrontierReceipts(page, seed, lifetime, 'adventure:gleamstep-return-route');
 const saveReport = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
@@ -109,7 +110,7 @@ try {
   const stockUrl = origin + '?alpha-preview&frontier-qualification=hollow-lanterncap';
   await context.setOffline(true);
   assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
-  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), installed.release);
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
   const original = await wait(({ seed, generator, revision }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile(), current = game?.duplicativeStatus();
     return profile?.seed === seed && profile.generator === generator && current?.revision === revision &&
@@ -131,7 +132,7 @@ try {
   await closeHelp();
   report.groundStops = [];
   if (resume) {
-    assert.deepEqual([resume.seed, resume.release, resume.quests[questId]], [seed, installed.release, await liveQuest('active', 1)]);
+    assert.deepEqual([resume.seed, resume.quests[questId]], [seed, await liveQuest('active', 1)]);
     const south = await pose();
     assert.ok(south.onGround && Math.abs(south.feet - vents[1].lower) < .025 &&
       Math.hypot(south.x - vents[1].x, south.z - vents[1].z) < .32);

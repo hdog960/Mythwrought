@@ -5,6 +5,7 @@ import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { discoverSettlementSite, surveyMountainSettlementAlternate } from '../src/civilization/site-discovery.mjs';
 import { rankExactVillageFoundationCenters } from '../src/civilization/settlement-foundation-centers.mjs';
+import { settlementClassForSite } from '../src/civilization/settlement-identity.mjs';
 import { openSettlementSiteSurvey } from '../src/civilization/site-survey.mjs';
 import { surveySettlement, surveySettlementBatched } from '../src/civilization/settlement-survey.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
@@ -31,6 +32,7 @@ test('procedural discovery reports the same native mountain site that placement 
     assert.equal(discoverSettlementSite(world, rx, rz), null);
     const alternate = surveyMountainSettlementAlternate(world, rx, rz);
     assert.equal(alternate?.classification, kind);
+    assert.equal(settlementClassForSite(alternate.id), kind);
     assert.equal(alternate.biome, 'mountain');
     const bounds = { minX: rx, maxX: rx, minZ: rz, maxZ: rz };
     const host = { getWorld: () => world, regionX: rx, regionZ: rz,
@@ -51,6 +53,8 @@ test('procedural discovery leaves a suitable primary site first and unique', () 
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
   const primary = discoverSettlementSite(world, rx, rz);
   assert.equal(primary?.classification, 'city');
+  assert.equal(settlementClassForSite(primary.id), 'city');
+  assert.equal(settlementClassForSite('civ:surface-v1:042:-9:-10'), null);
   const bounds = { minX: rx, maxX: rx, minZ: rz, maxZ: rz };
   const survey = openSettlementSiteSurvey(() => world, bounds, { includeMountainAlternates: true });
   assert.deepEqual(survey.read(1).sites, [primary]);
@@ -65,6 +69,7 @@ function obstructedVillage({ spareLots = 1, houseAlternate = false } = {}) {
   };
   const site = discoverSettlementSite(world, regionX, regionZ);
   assert.equal(site?.classification, 'village');
+  assert.equal(settlementClassForSite(site.id), 'village');
   const [cx, y, cz] = site.center;
   const alternateHouseZ = cz + 16;
   const spareCenters = Array.from({ length: spareLots }, (_, index) => cx + 20 + index * 12);

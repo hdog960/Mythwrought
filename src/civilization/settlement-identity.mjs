@@ -24,6 +24,11 @@ function settlementCoordinates(id) {
     id === 'civ:surface-v1:' + [seed, regionX, regionZ].join(':') ? [seed, regionX, regionZ] : null;
 }
 
+export function settlementClassForSite(site) {
+  const coordinates = settlementCoordinates(site);
+  return coordinates ? settlementClassAtRegion(...coordinates) : null;
+}
+
 /** Map records already live within a world seed. Encode the region in its landmark identifier grammar. */
 export function settlementLandmarkId(site, service = '') {
   const coordinates = settlementCoordinates(site);
@@ -40,10 +45,8 @@ function namePart(id, purpose, parts) {
 /** Derive a display identity from the source site without creating another saved owner. */
 export function describeProceduralSettlement(site, survey) {
   const { id, biome, classification } = site ?? {};
-  const parts = settlementCoordinates(id);
-  if (!parts || !Object.hasOwn(regionalNames, biome) || !Object.hasOwn(settlementNames, classification)) return null;
-  const [seed, regionX, regionZ] = parts;
-  if (settlementClassAtRegion(seed, regionX, regionZ) !== classification) return null;
+  if (!Object.hasOwn(regionalNames, biome) || !Object.hasOwn(settlementNames, classification) ||
+      settlementClassForSite(id) !== classification) return null;
 
   const names = regionalNames[biome];
   const prefix = namePart(id, 'region', names);

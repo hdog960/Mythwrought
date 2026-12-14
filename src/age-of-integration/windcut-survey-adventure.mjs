@@ -169,14 +169,18 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
     [{id:claims[1],point:[Math.floor(vent.x),gate.launch,Math.floor(vent.z)]},
      {id:claims[2],point:[gate.x,gate.floor+1,gate.z]}];
   const plants=base.celestialFrontierLanterncaps??[];
+  const materializedColumn=crossing&&temporalCapture?.session.view().hasColumn;
+  // A Duplicative crossing witnesses the physical stencil. The renderer can
+  // still be building the launch mesh when the grounded player starts moving.
+  const crossingResident=materializedColumn?(x,_y,z)=>materializedColumn(x,z):resident;
   const nativeResident=(x,y,z)=>{
     const cell=[x,y,z],key=worldKey(...cell);
-    return resident(...cell)&&!world.edits?.has(key)&&!world.pack2Cells?.has(key)&&
+    return crossingResident(...cell)&&!world.edits?.has(key)&&!world.pack2Cells?.has(key)&&
       !world.pack3Runtime?.get?.(cell)&&!world.manual14Layer?.get?.(cell)&&!world.pack5Layer?.cell?.(cell);
   };
 
   const survey=crossing?createGleamstepCrossingWitness(world,nativeResident,
-    temporalCapture&&{materializedColumn:temporalCapture.session.view().hasColumn}):null;
+    materializedColumn?{materializedColumn}:undefined):null;
   if(crossing&&!survey)return null;
   let crossingProof=null;
 
