@@ -134,7 +134,23 @@ test('the original footing supplies the approach step at the same cell', () => {
   assert.deepEqual(candidate.approachFill, []);
   assert.deepEqual(prepareHearthTownPlacement(() => world, site, contract, planBuilding, candidate, options).recheck(),
     { ok: true, candidate });
+  const graded = { ...options, detourApproach: true };
+  const { candidate: supported } = surveyHearthTownPlot(world, site, contract, planBuilding, graded);
+  assert.deepEqual(supported.plan, candidate.plan);
+  assert.deepEqual(supported.approaches, candidate.approaches);
+  assert.deepEqual(supported.approachFill, [{ x: 1194, z: 390, fromY: 6, toYExclusive: 7 }]);
+  assert.deepEqual(prepareHearthTownPlacement(() => world, site, contract, planBuilding, supported, graded).recheck(),
+    { ok: true, candidate: supported });
+
+  function raisedEntrance(...args) {
+    const plan = planBuilding(...args);
+    return { ...plan, entrances: [{ at: [1194, 9, 391], facing: 'north' }] };
+  }
+  const { candidate: raised } = surveyHearthTownPlot(world, site, contract, raisedEntrance, graded);
+  assert.ok(!raised.approachFill.some(cell => cell.x === 1194 && cell.z === 390),
+    'Straight approach support must stay below the authored base');
+
   const overlay = { staticPlacements: [], doors: [] };
-  placeHouse(world, { pack5: { save() {} } }, overlay, candidate.plan, point => point, candidate.approachFill);
-  assert.deepEqual([...world.edits], [['1194,6,389', BLOCK.STONE]]);
+  placeHouse(world, { pack5: { save() {} } }, overlay, supported.plan, point => point, supported.approachFill);
+  assert.deepEqual([...world.edits], [['1194,6,389', BLOCK.STONE], ['1194,6,390', BLOCK.STONE]]);
 });

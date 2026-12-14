@@ -76,9 +76,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const [dx, dz] = directions[facing];
     const route = [], fill = [];
     let previousY = y;
-    // The Hearth source already supplies the exterior threshold. The trade
-    // source uses its original stepped approach starting at the first cell.
-    // Supported approaches step down from the threshold and meet natural terrain.
+    // Hearth lanes start beyond the exterior threshold. Trade lanes start
+    // at the first step. Supported lanes step down to meet natural terrain.
     const first = tradeApproach ? 1 : 2;
     for (let step = 0; step < length; step++) {
       const offset = first + step;
@@ -116,25 +115,35 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return { route, fill };
   }
 
-  function approach(anchor, length, inPlot) {
+  function approach(anchor, length, inPlot, sourceBaseY) {
     const straight = traceApproach(anchor, length);
     const beforeTurn = straight.route.length;
-    if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0 || beforeTurn === length) return straight;
+    if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0) return straight;
     const { at: [x, y, z], facing } = anchor;
+    const toYExclusive = y - 1;
+    const straightReachesRoad = beforeTurn === length;
+    if (straightReachesRoad && !(toYExclusive <= sourceBaseY)) return straight;
     const [dx, dz] = directions[facing];
     const lx = x + dx, lz = z + dz;
     const lip = surfaceAt(lx, lz);
     if (lip?.kind !== surfaceKind) return straight;
-    const fromY = lip.topY + 1, toYExclusive = y - 1;
+    const fromY = lip.topY + 1;
     const gap = toYExclusive - fromY;
     if (gap > 4 || gap > 0 && !isClear({ min: [lx, fromY, lz], max: [lx + 1, toYExclusive, lz + 1] })) return straight;
+    const support = gap > 0 ? { x: lx, z: lz, fromY, toYExclusive } : null;
+    if (straightReachesRoad) {
+      // Keep straight lanes grounded at the same portal step as bent lanes.
+      // Below the source base the support cannot occupy original geometry.
+      if (support) straight.fill.unshift(support);
+      return straight;
+    }
     let fallback;
     for (let sideLength = length - beforeTurn; sideLength > 0; sideLength--) {
       for (const side of [1, -1]) {
         const bent = traceApproach(anchor, length, beforeTurn, side, sideLength);
         if (bent.route.length !== length) continue;
         // Supply the supported step between the native lane and the original portal.
-        if (gap > 0) bent.fill.unshift({ x: lx, z: lz, fromY, toYExclusive });
+        if (support) bent.fill.unshift(support);
         const [endX, , endZ] = bent.route.at(-1);
         if (!inPlot(endX, endZ)) return bent;
         fallback ??= bent;
@@ -177,7 +186,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
     });
     if (!plan.ok) return plan;
-    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot));
+    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1]));
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
       ...(gradeApproach ? { approachFill: approachFillBeyondFoundation(lanes, plan.foundation) } : {}) } };
   };
