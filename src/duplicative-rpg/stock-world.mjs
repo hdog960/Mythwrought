@@ -1,6 +1,6 @@
 import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
-import { COYOTE_TIME, JUMP_BUFFER } from '../physics.mjs';
+import { COYOTE_TIME, JUMP_BUFFER, validWindRideSnapshot } from '../physics.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
@@ -100,6 +100,9 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     const saved = await store?.load(slot);
     if (create === Boolean(saved)) throw new Error(create ? 'Duplicative RPG slot already exists' : 'Saved lifetime checkpoint is unavailable');
     const movement = readSavedMovement(saved?.runtime);
+    const windRide = saved?.runtime?.windRide;
+    if (windRide !== undefined && !validWindRideSnapshot(windRide))
+      throw new Error('Saved lifetime wind ride requires recovery');
     if (saved) {
       if (saved.state.identity.seed !== seed) throw new Error('Saved lifetime checkpoint belongs to another seed');
       session = DuplicativeSession.restore(saved, ports);
@@ -116,14 +119,16 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       revision = await store.commit(slot, session);
     }
     mountStockColumnGate(world, session.view());
-    driver = createMotionDriver(session, movement, saved?.runtime?.stepTarget);
+    driver = createMotionDriver(session, movement, saved?.runtime?.stepTarget, windRide);
   } catch (error) {
     store?.close();
     throw error;
   }
 
   async function persist() {
-    const runtime = { pending, health, movement: driver.movementState(), stepTarget: driver.stepTarget };
+    const windRide = driver.windRideSnapshot();
+    const runtime = { pending, health, movement: driver.movementState(), stepTarget: driver.stepTarget,
+      ...(windRide ? { windRide } : {}) };
     revision = await store.commit(slot, session, revision, { runtime });
     return revision;
   }

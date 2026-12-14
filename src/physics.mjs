@@ -194,6 +194,29 @@ export function sweptPlayerDisplacement(world,player,toward,maxDistance){
 }
 
 const windRides=new WeakMap();
+const windBounds=['x','z','lower','upper'];
+
+export function validWindRideSnapshot(snapshot){
+  return snapshot!==null&&typeof snapshot==='object'&&Object.keys(snapshot).length===windBounds.length+1&&
+    (snapshot.direction===1||snapshot.direction===-1)&&windBounds.every(key=>Number.isFinite(snapshot[key]))&&
+    snapshot.lower<snapshot.upper;
+}
+
+export function captureWindRide(world,player){
+  const ride=windRides.get(player);
+  if(ride?.world!==world)return null;
+  const {x,z,lower,upper}=ride.entry;
+  const snapshot={direction:ride.direction,x,z,lower,upper};
+  return validWindRideSnapshot(snapshot)?snapshot:null;
+}
+
+export function restoreWindRide(world,player,snapshot,readWind){
+  if(!validWindRideSnapshot(snapshot))return false;
+  const entry=readWind?.(player);
+  if(!entry||!windBounds.every(key=>entry[key]===snapshot[key]))return false;
+  windRides.set(player,{world,direction:snapshot.direction,entry});
+  return true;
+}
 
 export function stepPlayer(world,p,input,dt,readWind=null){
   if(!Number.isFinite(dt)||dt<0)throw Error('Invalid physics delta');
@@ -211,7 +234,7 @@ export function stepPlayer(world,p,input,dt,readWind=null){
   if(ride?.world!==world||!entry)ride=null;
   if(entry&&input.jump&&!climbAt()){
     const direction=ride?-ride.direction:p.feet>=entry.upper-.4?-1:1;
-    ride={world,direction};
+    ride={world,direction,entry};
     out.windStart={direction};
     windRides.set(p,ride);
   }else if(input.jump&&!climbAt())p.jumpBuffer=JUMP_BUFFER;
@@ -296,6 +319,7 @@ export function stepPlayer(world,p,input,dt,readWind=null){
       p.vY+=(target-p.vY)*Math.min(1,8*h);
       if(p.onGround&&p.vY<0)p.vY=0;
     }else if(wind){
+      ride.entry=wind;
       const remaining=(ride.direction>0?wind.upper:wind.lower)-p.feet;
       p.vY=ride.direction*Math.max(0,Math.min(8,remaining*ride.direction/h));
       p.jumpBuffer=0;p.coyote=0;

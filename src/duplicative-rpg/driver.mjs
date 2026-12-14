@@ -1,4 +1,4 @@
-import {findSafeSpawn, stepPlayer} from '../physics.mjs';
+import {captureWindRide, findSafeSpawn, restoreWindRide, stepPlayer} from '../physics.mjs';
 import {TICKS_PER_SECOND} from './session.mjs';
 
 export const PLAYER_STEP = 10000;
@@ -13,8 +13,8 @@ export function planCanonicalSpawn(source, originX = 0, originZ = 0) {
   return {x, y: feet, z, yaw: Math.PI, pitch: -.12};
 }
 
-export function createMotionDriver(session, begin = {}, savedTarget = null) {
-  let view, lifetime, dimension, actor, target = null;
+export function createMotionDriver(session, begin = {}, savedTarget = null, savedWindRide = null) {
+  let view, lifetime, dimension, actor, pendingWind, target = null;
   function sync(velocities = {}) {
     const player = session.player;
     lifetime = player.id;
@@ -24,8 +24,10 @@ export function createMotionDriver(session, begin = {}, savedTarget = null) {
     actor = {x, feet, z, yaw, pitch, vX: 0, vY: 0, vZ: 0, onGround: false, coyote: 0,
       jumpBuffer: 0, ...velocities};
     target = null;
+    pendingWind = null;
   }
   sync(begin);
+  pendingWind = savedWindRide;
   if (savedTarget !== null && (!Number.isSafeInteger(savedTarget) || savedTarget < session.clock ||
       savedTarget - session.clock > PLAYER_STEP)) throw new Error('Saved lifetime movement target requires recovery');
   target = savedTarget;
@@ -33,12 +35,17 @@ export function createMotionDriver(session, begin = {}, savedTarget = null) {
     sync,
     get backlog() { return target !== null; },
     get stepTarget() { return target; },
+    windRideSnapshot() { return pendingWind ?? captureWindRide(view, actor); },
     step(input, {eventBudget = 1024, readWind, sampleMovement} = {}) {
       const player = session.player;
       if (player.id !== lifetime || player.dimension !== dimension ||
           player.pose.x !== actor.x || player.pose.z !== actor.z || player.pose.y !== actor.feet) sync();
       target ??= session.clock + PLAYER_STEP;
       if (!session.advanceTo(target, {eventBudget}).reached) return false;
+      if (pendingWind) {
+        restoreWindRide(view, actor, pendingWind, readWind);
+        pendingWind = null;
+      }
       const before = player.pose;
       const previous = sampleMovement && { x: actor.x, feet: actor.feet, z: actor.z, onGround: actor.onGround };
       actor.yaw = input.yaw ?? actor.yaw;

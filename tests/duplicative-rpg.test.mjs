@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {BLOCK, VoxelWorld, baseBlock, meshChunk, raycast, terrainHeight} from '../src/voxel.mjs';
 import {GLEAMSTEP_RUSH_ID} from '../src/veilreach/flora.mjs';
@@ -21,6 +22,7 @@ import {worldSlotKey} from '../src/seeds.mjs';
 import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR, WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR} from '../src/environment-ground.mjs';
 import {WATER_CANDIDATE_ID} from '../src/block-packs/pack-2/water.mjs';
 import {waterImmersion} from '../src/physics.mjs';
+import {readFrontierLift} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {gameplayTransition} from '../src/age-of-integration/gameplay-transactions.mjs';
 
 const p = (x, z, y = 3, yaw = 0) => ({x, y, z, yaw, pitch: 0});
@@ -562,6 +564,46 @@ test('stock lifetime saves resume native momentum and accept older checkpoints t
     assert.deepEqual(previous.runtime, priorRuntime);
   } finally {
     checkpoint.close();
+    live.close();
+  }
+});
+
+test('stock cold recovery continues both directions of an active original Windcut lift', async () => {
+  const original = JSON.parse(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-14/' +
+    'duplicative-rpg-original-windcut-upper-v1044-native.json', import.meta.url)));
+  assert.deepEqual([original.seed, original.generator], [1775983142, WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR]);
+  const settings = nativeStockFixture(original);
+  const live = await openStockDuplicativeWorld({ ...settings, create: true });
+  const movement = slot => ({ readWind: point => readFrontierLift(slot.world, point) });
+  const lift = original.lift;
+  const origin = { x: lift.x, feet: lift.lower, z: lift.z };
+  assert.deepEqual(readFrontierLift(live.world, origin), lift);
+  live.session.arrive(0, 'overworld', { x: lift.x, y: lift.lower, z: lift.z, pitch: 0, yaw: 0 });
+  const advance = (slot, input) => assert.ok(slot.step(input, movement(slot)));
+  let resumed;
+  try {
+    for (const [direction, sign] of [['ascending', 1], ['descending', -1]]) {
+      advance(live, { jump: true });
+      for (let frame = 0; frame < 16; frame++) advance(live, {});
+      const prior = live.session.player.pose;
+      assert.ok(prior.y > lift.lower && prior.y < lift.upper);
+      assert.equal(live.movementState().vY, sign * 8);
+      const revision = await live.save();
+      resumed = await openStockDuplicativeWorld(settings);
+      assert.equal(resumed.revision, revision);
+      assert.deepEqual(resumed.session.player.pose, prior);
+      assert.deepEqual(resumed.movementState(), live.movementState());
+      for (let frame = 0; frame < 8; frame++) {
+        advance(live, {});
+        advance(resumed, {});
+        assert.deepEqual(resumed.session.player.pose, live.session.player.pose, direction + ' must continue without another jump');
+        assert.deepEqual(resumed.movementState(), live.movementState());
+      }
+      resumed.close();
+      resumed = null;
+    }
+  } finally {
+    resumed?.close();
     live.close();
   }
 });
