@@ -1,0 +1,58 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-2130162699:-1:-1",
+    "seed": -2130162699,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "place": "Brookfold",
+  "runtime": {
+    "commit": "b52e32feff0685e4194f67e945a90c560039c0cb",
+    "release": "20261214-alderlamps-catalog-rc1",
+    "manifestEntries": 1480,
+    "manifestSha256": "3c518f65aa9eadb2f40a8f605b4b446ddfa55a4b45688be9adcaa14829f9e788"
+  },
+  "servedImmutableOrigin": {
+    "origin": "http://127.0.0.1:49203/",
+    "release": "20261214-alderlamps-catalog-rc1",
+    "entries": 1480,
+    "manifestSha256": "3c518f65aa9eadb2f40a8f605b4b446ddfa55a4b45688be9adcaa14829f9e788"
+  },
+  "creation": {
+    "file": "ordinary-brookfold-v1235-stock-creation.json",
+    "sha256": "74c71b33285b89c9f158c226f633bd45286133582ac97d6806d8800f8c2bc5e7"
+  },
+  "stockJourney": {
+    "file": "ordinary-brookfold-v1235-stock-services-and-cold.json.gz",
+    "sha256": "d0cc4c5073d08e9804b2f573fa739982809aa8945105b1d3d3f628e08abf5758"
+  },
+  "sourceNativeDraft": {
+    "file": "ordinary-brookfold-v1235-exact-mounted-native.json.gz",
+    "sha256": "6bcc6bd6541e41c75bf49c00eb7d5ac63c12ee3ebbbdf6feba9fe8c19eb84e97",
+    "elapsedMilliseconds": 44807
+  },
+  "exactPlacementPaving": {
+    "placement": "05eaf3fe19ea32bd517657b2418dde52b680b735fad420bc58cfac43f76e7d13",
+    "paving": "9231377d0f4ecb15e4335c76bec969bbfa08af4177fcace0dd61a7c9abb168ce"
+  },
+  "stockRouteStops": {
+    "groundStops": 147,
+    "barnStops": 23,
+    "lodgingStops": 66,
+    "guestStops": 15,
+    "stableStops": 146
+  },
+  "stockGroundedTotal": 397,
+  "services": {
+    "barnWallet": 880,
+    "lodgingWallet": 760,
+    "lodgingRoom": "west-guest",
+    "originalStable": "r1:stable:temperate:small:004"
+  },
+  "cold": {
+    "exactReceipts": true,
+    "exactLedger": true,
+    "restoredCitizens": 11
+  },
+  "errors": [],
+  "reviewStatus": "Stock journey and offline recovery verified. The independent owned-animal run is recorded separately before strict owner intake."
+}
