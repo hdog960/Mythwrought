@@ -1,0 +1,65 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:-1763390187:0:-1",
+    "generator": "mythwrought-world-ascension-v120",
+    "district": 2,
+    "center": [
+      510,
+      8,
+      -305
+    ]
+  },
+  "catalogCommit": "c8db0d1055841d99f4be495163874af616877f0b",
+  "productionApprovalsSha256": "c296f3224c260418d6981170d10ce8df0bc785197e6486c5df2c580e2f393067",
+  "nativeImplementationCommit": "288f9b284ce2078051a2db4aa13c95fe9bcc4cdc",
+  "command": "node tools/civilization/audit-ordinary-village-cohort.mjs <NEW_JSON> desert 1 0 --production --class=city --count=20 --seed=-1763390187 --region=0,-1 --city-site=2",
+  "control": {
+    "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-control.json.gz",
+    "sha256": "784f58e0c881b5b1d60ebf395ca4b939111f4b4bff908abee92bb2f5942d2133",
+    "geometryReads": 20,
+    "nativeMilliseconds": 166689,
+    "rolesMissing": [],
+    "houseSearches": {
+      "r1:house:desert:large:014": {
+        "fits": 1,
+        "displacementRefusals": 0
+      },
+      "r1:house:desert:large:018": {
+        "fits": 0,
+        "displacementRefusals": 60
+      }
+    },
+    "newLargeLibrariesSurveyed": 0,
+    "reproduced184SourceLayout": true
+  },
+  "trial": {
+    "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-reversed-housing-trial.json.gz",
+    "sha256": "8347344c91c99f141d8ffa9c73743090493e472476c69ab6b6b43fa5b9554305",
+    "geometryReads": 20,
+    "nativeMilliseconds": 146461,
+    "rolesMissing": [],
+    "houseSearches": {
+      "r1:house:desert:large:014": {
+        "fits": 1,
+        "displacementRefusals": 5
+      },
+      "r1:house:desert:large:018": {
+        "fits": 1,
+        "displacementRefusals": 60
+      }
+    },
+    "sequence": "Try the same two required houses in reverse order once after the first house fit and the second failed",
+    "testedSourceSha256": "7e79f2cbda6f3cffd9d1c496ae4db6f621a51854a3c8fe5574c2dc9f6047017a",
+    "maximumDisplacedLots": 2,
+    "implementationRetained": false,
+    "reproducedControlLayout": true
+  },
+  "strongest": {
+    "plots": 18,
+    "requiredPlots": 20,
+    "plannedBeds": 27,
+    "requiredBeds": 32,
+    "qualified": false
+  },
+  "timingScope": "Native measurements while other qualification ran. No throughput comparison."
+}
