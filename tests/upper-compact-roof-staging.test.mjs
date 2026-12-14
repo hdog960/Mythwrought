@@ -35,6 +35,12 @@ const cases = [
   { owner: [5, 4, 8], top: 147, fixture: 'snow-large-literal', opaqueBytes: 549720, uploadBytes: 714108, backingPeak: 2161176,
     directPeak: 1580916, roof: [72, 7704, 19872, 317088], output: ['df48074fa88ce40606d1cc50db3eb3e8a2db9fe7f052e5d8bfcaeb2b12bec448',
       'ecee9a650e0491e8df2de9c02028ba53299a15846437e1ecc73fbe638c0e6759'] },
+  { owner: [5, 4, 8], top: 147, fixture: 'desert-compact-medium', opaqueBytes: 549720, uploadBytes: 774156, backingPeak: 2281272,
+    directPeak: 1701012, roof: [81, 9153, 23814, 377136], output: ['a3d3d44c53b4ba83c69c12f98538b36bc5d3350d9e69903053df4c375c6caef6',
+      '678937d1d817d35e72d99c04f987d5bf284c28a6acae95bd41571003899f5261'] },
+  { owner: [5, 4, 8], top: 147, fixture: 'desert-windcatcher', opaqueBytes: 549720, uploadBytes: 769500, backingPeak: 2271960,
+    directPeak: 1691700, roof: [80, 9040, 23520, 372480], output: ['9c3cfd3d1eb1af6c24bcf28215674daceba045d5031723a7e68105d94acfb451',
+      '4ab1b92bd67fdc78f9be4953969094afb8b7bc8f042e62e36dde826b74846eaf'] },
 ];
 const empty = new Float32Array();
 const hash = values => createHash('sha256').update(Buffer.from(values.buffer, values.byteOffset, values.byteLength)).digest('hex');
@@ -47,7 +53,7 @@ function positionRoof(geometry, cx, cz, top) {
 test('natural upper owners compose three authenticated compact roof materials within both inherited budgets', async t => {
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR)));
   const previous = world.save();
-  const fixtureNames = ['desert-contact-upper', 'forest-compact-cottage', 'snow-large-literal'];
+  const fixtureNames = ['desert-contact-upper', 'forest-compact-cottage', 'snow-large-literal', 'desert-compact-medium', 'desert-windcatcher'];
   const fixtures = new Map(await Promise.all(fixtureNames.map(async name =>
     [name, await readOriginalRoof(indexedRoofFixtures[name] ?? literalRoofMaterialFixtures[name])])));
   let tightCase;
@@ -99,7 +105,7 @@ test('natural upper owners compose three authenticated compact roof materials wi
   }
   await t.test('exact Wood and Slate sources still overlap the separate natural owner at every checked lift', () => {
     const { minY, maxY } = runtimeSectionBounds(6);
-    for (const name of fixtureNames.slice(1)) {
+    for (const name of ['forest-compact-cottage', 'snow-large-literal']) {
       const { geometry } = fixtures.get(name);
       for (let top = maxY; top >= minY + 2; top--)
         assert.ok(positionRoof(geometry, 2, 2, top).some(({ at }) => world.get(...at)), name);
