@@ -7,7 +7,8 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from '../../src/civilization/bounded-building-source.mjs';
 import { buildReviewedHearthOverlay } from '../../src/civilization/reviewed-hearth-overlay.mjs';
-import { pack3AssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+  PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { resolvePack5BuilderAsset } from '../../src/pack5-integration/catalog.mjs';
 import { PACK5_GPU_PAGE_BYTES, pack5TerrainVertices } from '../../src/pack5-integration/terrain-buffer.mjs';
 import { measureNorthRoofSections } from './north-roof-budget.mjs';
@@ -37,7 +38,7 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
   assert.ok([...materials.values()].every(count => Number.isSafeInteger(count) && count > 0));
   let raw = 0, vertices = 0, meshBytes = 0, cells = 0;
   for (const [asset, count] of materials) {
-    const cost = pack3AssetBudget(asset, indexed.yaw);
+    const cost = (indexed.compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, indexed.yaw);
     raw += count * cost.raw;
     vertices += count * cost.vertices;
     meshBytes += count * cost.bytes;
@@ -45,6 +46,10 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
   }
   assert.equal(cells, indexed.exactOriginalCells);
   assert.ok(raw > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+  if (indexed.compact) {
+    assert.equal(indexed.rawVertices, raw);
+    assert.ok(raw <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
+  }
   assert.ok(vertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && meshBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
   if (indexed.roofVertices !== undefined) {
     assert.deepEqual([indexed.roofVertices, indexed.roofBytes], [vertices, meshBytes]);
@@ -52,7 +57,7 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
   }
   assert.match(indexed.overlaySha256, /^[a-f0-9]{64}$/);
   assert.deepEqual(indexed.errors, []);
-  const evidence = { receipt: ref(bytes, indexed.source), vertices, meshBytes, materials };
+  const evidence = { receipt: ref(bytes, indexed.source), vertices, meshBytes, materials, compact: indexed.compact === true };
   if (indexed.materials) {
     assert.ok(materials.size > 1 && Number.isSafeInteger(indexed.indexedDraws) && indexed.indexedDraws > 0);
     assert.ok([indexed.layout, indexed.section].every(point => point.length === 3 && point.every(Number.isSafeInteger)));
@@ -60,15 +65,17 @@ for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))
     mixed.push({ ...evidence, layout: indexed.layout, section: indexed.section.join(',') });
     indexedMixedBySource.set(indexed.sourceVersion, mixed);
   } else {
-    assert.ok(!indexedByAsset.has(indexed.asset));
-    indexedByAsset.set(indexed.asset, evidence);
+    const key = [indexed.asset, evidence.compact].join(':');
+    assert.ok(!indexedByAsset.has(key));
+    indexedByAsset.set(key, evidence);
   }
 }
 
 function indexedRoofReceipts(blueprint, result) {
   const originalRoof = blueprint.placements.filter(cell => cell.asset.startsWith('pack3:'));
   assert.ok(result.turns === 0 && originalRoof.every(cell => ['none', 'north'].includes(cell.orientation)));
-  const sections = measureNorthRoofSections(originalRoof, result.roofAlignment.origin);
+  const compact = result.roofAlignment.compact === true;
+  const sections = measureNorthRoofSections(originalRoof, result.roofAlignment.origin, { compact });
   const mixed = indexedMixedBySource.get(result.sourceVersion) ?? [];
   const coveredMixed = mixed.filter(witness => {
     const sourceSection = sections.get(witness.section);
@@ -79,9 +86,10 @@ function indexedRoofReceipts(blueprint, result) {
   const receipts = new Set();
   for (const section of sections.values()) {
     if (section.raw <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT) continue;
-    const candidates = section.counts.size === 1 ? [indexedByAsset.get(section.counts.keys().next().value)] : coveredMixed;
+    const candidates = section.counts.size === 1 ? [indexedByAsset.get([section.counts.keys().next().value, compact].join(':'))] : coveredMixed;
     const witness = candidates.find(evidence => evidence && section.vertices <= evidence.vertices &&
-      section.bytes <= evidence.meshBytes && [...section.counts].every(([asset, count]) => count <= evidence.materials.get(asset)));
+      evidence.compact === compact && section.bytes <= evidence.meshBytes &&
+      [...section.counts].every(([asset, count]) => count <= evidence.materials.get(asset)));
     assert.ok(witness, 'Missing installed indexed roof evidence at the original material and density');
     receipts.add(witness.receipt);
   }

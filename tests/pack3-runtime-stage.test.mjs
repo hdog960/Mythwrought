@@ -167,14 +167,19 @@ test('shared authored roof corners retain source winding, color, and interpolate
   }
 });
 
-test('authored civic roofs compact within the inherited vertex, triangle and byte budgets',()=>{
+test('civic and standard roofs compact within the inherited vertex, triangle and byte budgets',()=>{
   const cells=Array.from({length:80},(_,index)=>({at:[index%16,18,Math.floor(index/16)],asset:'pack3:024',orientation:0}));
+  const unindexed=createPack3RuntimeStage(empty());
+  assert.throws(()=>unindexed.placeMany(cells),/Pack 3 physical chunk GPU budget exceeded/);
+  assert.equal(unindexed.size(),0);
+  const standard=createPack3RuntimeStage(empty(),{allowIndexed:true});
+  assert.equal(standard.placeMany(cells),80);
+  assert.ok(JSON.parse(standard.serialize()).entries.every(cell=>cell.authoredRoof===undefined));
   const live=createPack3RuntimeStage(empty(),{allowIndexed:true});
-  assert.throws(()=>live.placeMany(cells),/Pack 3 physical chunk GPU budget exceeded/);
-  assert.equal(live.size(),0);
   const authored=cells.map(cell=>({...cell,authoredRoof:true}));
   assert.equal(live.placeMany(authored,{allowAuthoredRoofs:true}),80);
   const mesh=composeTerrainMesh(new Float32Array(),live,new Float32Array(),null,0,0,0);
+  assert.deepEqual(standard.compactChunkMesh(0,0),mesh);
   assert.equal(mesh.indices.length,80*meshPack3PhysicalAsset('pack3:024').vertexCount);
   assert.ok(mesh.indices.length<=24000 && mesh.vertices.length/9<=12000);
   assert.ok(mesh.vertices.byteLength+mesh.indices.byteLength<=12000*36);

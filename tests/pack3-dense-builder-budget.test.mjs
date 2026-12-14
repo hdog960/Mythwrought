@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import {BLOCK} from '../src/voxel.mjs';
 import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS} from '../src/builder-assets/pack3.mjs';
 import {createPack3RuntimeStage,meshPack3PhysicalAsset,PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
- PACK3_RUNTIME_LIMIT,validatePack3ChunkVertexBudget} from '../src/builder-assets/pack3-runtime.mjs';
+ PACK3_RUNTIME_INDEX_INPUT_LIMIT,PACK3_RUNTIME_LIMIT,validatePack3ChunkVertexBudget} from '../src/builder-assets/pack3-runtime.mjs';
 import {PACK3_MAX_ADDED_VERTICES_PER_CHUNK} from '../src/builder-assets/pack3-live.mjs';
 import {indexTerrainTriangles} from '../src/indexed-terrain-geometry.mjs';
 const world=seed=>({seed,edits:new Map(),get:()=>BLOCK.AIR});
@@ -81,7 +81,8 @@ test('physical chunk cap is independently enforced in underground sections',()=>
  assert.equal(rt.chunkMesh(0,0,-2).length,0);
 });
 test('indexed roof placement preserves exact triangles and the original vertex and byte limits',()=>{
- const rows=Array.from({length:61},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
+ const triangleLimit=Math.floor(PACK3_RUNTIME_INDEX_INPUT_LIMIT/meshPack3PhysicalAsset('pack3:025').vertexCount);
+ const rows=Array.from({length:triangleLimit+1},(_,i)=>({asset:'pack3:025',orientation:0,at:[i%16,22,Math.floor(i/16)]}));
  const roof=rows.slice(0,56),stage=createPack3RuntimeStage(world(92),{allowIndexed:true});
  assert.throws(()=>validatePack3ChunkVertexBudget(roof),/GPU budget/);
  assert.doesNotThrow(()=>validatePack3ChunkVertexBudget(roof,{allowIndexed:true}));
@@ -95,8 +96,11 @@ test('indexed roof placement preserves exact triangles and the original vertex a
  for(const [position,index] of indices.entries())reconstructed.set(vertices.subarray(index*9,index*9+9),position*9);
  assert.deepEqual(reconstructed,original);
  const saved=stage.serialize();
- assert.throws(()=>stage.placeMany(rows.slice(56)),/GPU budget/);
- assert.equal(stage.serialize(),saved);
+ assert.equal(stage.placeMany(rows.slice(56,triangleLimit)),triangleLimit-56);
+ assert.equal(stage.compactChunkMesh(0,0,1).indices.length,triangleLimit*meshPack3PhysicalAsset('pack3:025').vertexCount);
+ const dense=stage.serialize();
+ assert.throws(()=>stage.placeMany(rows.slice(triangleLimit)),/GPU budget/);
+ assert.equal(stage.serialize(),dense);
  const reopened=createPack3RuntimeStage(world(92),{allowIndexed:true});
  assert.equal(reopened.restore(saved),56);
  assert.deepEqual(reopened.chunkMesh(0,0,1),original);

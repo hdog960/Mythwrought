@@ -14,8 +14,8 @@ import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const appearance = 'aw:seed-trader';
-const original = ELDERWOOD_WORKERS.find(worker => worker.id === appearance).species;
-const worker = { ...original, movement: { ...original.movement, stepHeight: 0 } };
+const groundedWorkers = new Map(ELDERWOOD_WORKERS.map(({ id, species }) =>
+  [id, { ...species, movement: { ...species.movement, stepHeight: 0 } }]));
 
 // Exact Builder rooms and portals. These routes use the native mounted floor.
 const workplaces = [
@@ -66,7 +66,8 @@ export function inspectVillageWorkplaces(world, plots, contracts) {
   });
   return contracts.flatMap(contract => {
     const plot = plots.find(candidate => candidate.canonicalId === contract.canonicalId);
-    if (plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
+    const worker = groundedWorkers.get(contract.appearance ?? appearance);
+    if (!worker || plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
     for (const fixture of contract.fixtures ?? (contract.fixture ? [contract.fixture] : [])) {
       const { asset, block, pack2, variant, numericId, orientation } = fixture;
@@ -139,7 +140,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
     const citizen = await openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
       scopeToSite: true, registryGeneration: 'civ-' + biome + '-village-' + occupation, workplace: scope.site + ':' + key,
-      biome, appearance, displayName, participates: routeClear, trackCycles: tracksDelivery,
+      biome, appearance: contract.appearance ?? appearance, displayName, participates: routeClear, trackCycles: tracksDelivery,
       serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
         (!tracksDelivery || (citizen.readCompletedCycles() ?? 0) > 0),
       assignment: { id, occupation, home: route[0], station, placement: placementSha256 },

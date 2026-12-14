@@ -3,6 +3,7 @@ import {priceQuote} from './commerce-quote.mjs';
 import {recipes as artificeRecipes} from '../age-of-artifice/cp/craft.mjs';
 import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
 import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
+import {originalShopWares} from '../civilization/original-shop-wares.mjs';
 import {cinnabarProduceStall, originalStallMerchantId} from '../civilization/market-stall-identity.mjs';
 
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
@@ -41,6 +42,8 @@ const staffedDeliveries = new Map([
   [desertLumberyardStockPolicy, Object.freeze({ canonicalId: 'r3:lumberyard:desert:small:1',
     itemId: 'artifice:material:splitwood-slat', capacity: 8 })],
   ...blacksmithDeliveries,
+  ...originalShopWares.map(({ canonicalId, policy, item, capacity }) =>
+    [policy, Object.freeze({ canonicalId, itemId: item.id, capacity })]),
 ]);
 export const deliveryStockForPolicy = policy => staffedDeliveries.get(policy) ?? barnProduction.get(policy);
 export const allowsRegisteredMerchantWare = terms => Boolean(terms.originalStall) ||

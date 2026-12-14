@@ -1,0 +1,87 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:bookshop:desert:medium:04",
+  "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+  "stageSha256": "195c0e9bf1fdaebac4b604e09d048f522c497d85d010296d29d2003703661714",
+  "scope": "Representative installed City workplace on original generated terrain",
+  "stage": "original City workplace staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261214-original-shop-floor-recovery-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:1467945716:3:-1:ochreprint:bookseller",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-bookshop-counter",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2682.600549616409,
+          13,
+          -294.49064791798173
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 1610,
+    "visit": {
+      "id": "civ_3_-1_ochreprint",
+      "label": "Ochreprint Dogleg Bookshop",
+      "canonicalId": "r2:bookshop:desert:medium:04",
+      "sourceVersion": "dbe37159a5fe73dd0833c60b169f5e7d680533f0f1a63fb29b6f3ad411f7be27",
+      "sourceRevision": 0,
+      "point": [
+        2682,
+        13,
+        -293
+      ]
+    },
+    "worldExact": true,
+    "trade": {
+      "wallet": 880,
+      "stock": {
+        "artifice:material:desert-travel-volume": 1
+      }
+    },
+    "ledgerKey": "[\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:1467945716:3:-1:ochreprint-workday-v1:1467945716"
+  },
+  "output": {
+    "revision": 3,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 2,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:bookshop:desert:medium:04\",\"itemId\":\"artifice:material:desert-travel-volume\",\"cycle\":1,\"quantity\":1}"
+  },
+  "purchase": {
+    "revision": 5,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "b6f3bc4b-ffd5-4713-9e8a-2928c02f0040:action",
+      "expectedRevision": 4,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"b6f3bc4b-ffd5-4713-9e8a-2928c02f0040:action\",\"itemId\":\"artifice:material:desert-travel-volume\",\"merchantId\":\"r2:bookshop:desert:medium:04\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:ochreprint:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:ochreprint-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:ochreprint-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "b6f3bc4b-ffd5-4713-9e8a-2928c02f0040:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"b6f3bc4b-ffd5-4713-9e8a-2928c02f0040\",\"quoteId\":\"b6f3bc4b-ffd5-4713-9e8a-2928c02f0040\",\"merchantId\":\"r2:bookshop:desert:medium:04\",\"itemId\":\"artifice:material:desert-travel-volume\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

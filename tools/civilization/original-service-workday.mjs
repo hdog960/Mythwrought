@@ -63,6 +63,25 @@ function originalProduceStall(world, blueprint, plan, orient, grounded) {
   }));
 }
 
+function originalShopCounter(world, blueprint, plan, orient, grounded, visitor, staff) {
+  const rooms = blueprint.rooms.filter(room => room.uses?.includes('service-counter'));
+  const inside = ([x, , z], { bounds: { x0, x1, z0, z1 } }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+  const room = rooms.find(room => inside(point(visitor), room));
+  if (!room) return [];
+  return blueprint.voxels.filter(cell => cell.material === 'pack5:086' && inside(point(cell), room)).flatMap(counter => {
+    const at = point(counter), mounted = world.pack5Layer?.cell(orient(at));
+    const yaw = counter.orientation ?? 0, variant = counter.physicalVariant ?? 'ledger-service';
+    if (mounted?.symbolicId !== counter.material || mounted.variant !== variant || mounted.rotation !== (yaw + plan.turns) % 4 ||
+        mounted.anchor.join(',') !== orient(at).join(',')) return [];
+    const [dx, dz] = [[0, 1], [-1, 0], [0, -1], [1, 0]][yaw];
+    const publicCell = [counter.x + dx, counter.y, counter.z + dz], station = [counter.x - dx, counter.y, counter.z - dz];
+    if (![publicCell, station].every(cell => inside(cell, room) && grounded(cell))) return [];
+    const [x, y, z] = publicCell;
+    return [{ visitor: { ...visitor, x, y, z }, staff, serving: [station],
+      sourceAnchors: { counter: at }, fixtures: [{ asset: counter.material, at, orientation: yaw, variant }] }];
+  });
+}
+
 function authoredMarketStalls(blueprint, targets, grounded) {
   const sections = blueprint.rooms.filter(room => room.uses?.includes('vendor-stalls')).map(room => room.bounds);
   const within = ([x, , z], { x0, x1, z0, z1 }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
@@ -218,7 +237,7 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
   throw Error('The original reception lacks a bidirectional innkeeper route');
 }
 
-export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketStalls = false, produceCounter = false } = {}) {
+export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketStalls = false, produceCounter = false, shopCounter = false } = {}) {
   const policy = roles[blueprint.category];
   assert.ok(policy, 'No established workday contract for original role');
   assert.ok(!(marketStalls || produceCounter) || blueprint.category === 'market-square', 'Vendor-level checks require an original market');
@@ -241,6 +260,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
     return supported.get(key);
   };
   const workstations = produceCounter ? originalProduceStall(world, blueprint, plan, orient, grounded) :
+    shopCounter && visitor && staff ? originalShopCounter(world, blueprint, plan, orient, grounded, visitor, staff) :
     !marketStalls && visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
     blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded) : [];
   assert.ok(marketStalls || workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
@@ -276,7 +296,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
             station: current.local, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
             verifiedMovementTicks: [forward.ticks, reverse.ticks],
             ...(workday.sourceAnchors && { sourceAnchors: workday.sourceAnchors }),
-            ...(produceCounter && { localRoute, fixtures: workday.fixtures }) };
+            ...((produceCounter || shopCounter) && { localRoute, fixtures: workday.fixtures }) };
           if (!marketStalls) return witness;
           verifiedStalls.set(workday.visitor.name, witness);
           continue workstation;
@@ -286,7 +306,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
       const neighbors = horizontalNeighbors(current.local);
       // Some original stalls use an open corner between their display and stock.
       // The resident engine must physically traverse each diagonal in both directions.
-      if (useSteering) neighbors.push(...diagonalNeighbors(current.local));
+      if (useSteering && !shopCounter) neighbors.push(...diagonalNeighbors(current.local));
       for (const local of neighbors) {
         const key = local.join(',');
         if (reached.has(key) || key === visitorAt.join(',') || workday.inHall && !workday.inHall(local) || !grounded(local)) continue;

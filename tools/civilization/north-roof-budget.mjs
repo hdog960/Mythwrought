@@ -1,5 +1,5 @@
-import { meshPack3PhysicalAsset, pack3AssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
-  PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { meshPack3PhysicalAsset, pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+  PACK3_RUNTIME_INDEX_INPUT_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { CHUNK_SIZE } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 
@@ -14,13 +14,13 @@ function northSectionHeights(roof) {
     new Map(localHeights.map(height => [height, runtimeSectionForY(height + minFoundationY + index)])));
 }
 
-export function measureNorthRoofSections(placements, [x, y, z]) {
+export function measureNorthRoofSections(placements, [x, y, z], { compact = false } = {}) {
   const sections = new Map();
   const costs = new Map();
   for (const { at: [dx, dy, dz], asset } of placements) {
     const key = [Math.floor((x + dx) / CHUNK_SIZE), runtimeSectionForY(y + dy), Math.floor((z + dz) / CHUNK_SIZE)].join(',');
     if (!sections.has(key)) sections.set(key, { counts: new Map(), raw: 0, vertices: 0, bytes: 0 });
-    if (!costs.has(asset)) costs.set(asset, pack3AssetBudget(asset, 0));
+    if (!costs.has(asset)) costs.set(asset, (compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, 0));
     const section = sections.get(key), cost = costs.get(asset);
     section.counts.set(asset, (section.counts.get(asset) ?? 0) + 1);
     section.raw += cost.raw;
@@ -80,6 +80,22 @@ export function chooseNorthRoofOrigin(placements, preferred, acceptOrigin = () =
       if (peak > limit) continue;
       const indexedBytes = sectionPeak(byteCosts, origin, byteLimit, sections);
       if (indexedBytes <= byteLimit && accepted(origin)) return { roofCells: roof.length, count, origin, peak, indexedBytes };
+    }
+  }
+  const compact = placements.filter(cell => cell.asset.startsWith('pack3:')).map(({ at, asset, orientation }) => ({
+    at, ...pack3CompactAssetBudget(asset, orientation === 'none' ? 'north' : orientation),
+  }));
+  const compactBytes = compact.map(({ at, bytes }) => ({ at, vertices: bytes }));
+  for (let y = minFoundationY; y <= maxFoundationY; y++) {
+    const sections = heights[y - minFoundationY];
+    for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
+      const origin = [x, y, z];
+      const raw = sectionPeak(roof, origin, PACK3_RUNTIME_INDEX_INPUT_LIMIT, sections);
+      if (raw > PACK3_RUNTIME_INDEX_INPUT_LIMIT) continue;
+      const peak = sectionPeak(compact, origin, limit, sections);
+      if (peak > limit) continue;
+      const indexedBytes = sectionPeak(compactBytes, origin, byteLimit, sections);
+      if (indexedBytes <= byteLimit && accepted(origin)) return { roofCells: roof.length, count, origin, peak, indexedBytes, raw, compact: true };
     }
   }
   return { roofCells: roof.length, count, failure: rejectedByReceiver ? 'No joint Pack 3 and receiving section alignment' :

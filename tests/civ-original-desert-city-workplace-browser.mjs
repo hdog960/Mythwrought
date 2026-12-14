@@ -11,8 +11,11 @@ assert.ok(terrainPath && canonicalId && output && /^http:\/\/(localhost|127\.0\.
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const terrain = JSON.parse(await readFile(terrainPath));
 const row = terrain.results.find(entry => entry.canonicalId === canonicalId && entry.state === 'native-placement');
-assert.ok(row?.accepted.interiors.publicCell);
-const proof = row.accepted.interiors;
+assert.ok(row?.accepted.interiors.publicCell || row?.accepted.interiors.workday?.visitor.cell);
+const shop = Boolean(row.accepted.interiors.workday);
+const at = local => local.map((coordinate, axis) => coordinate + row.accepted.origin[axis]);
+const proof = shop ? { route: row.accepted.interiors.workday.route.map(at), publicCell: at(row.accepted.interiors.workday.visitor.cell) } :
+  row.accepted.interiors;
 const record = await readFile(terrainPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
 assert.equal(sha(record), row.accepted.stageSha256);
 const identity = villagePlacementStageScope(record);
@@ -60,7 +63,7 @@ try {
   await context.setOffline(true);
   report.stage = 'mount the original City workplace and finish a staffed visit';
   await write();
-  report.workday = await page.evaluate(async ({ entries, record, identity, stageSha256, proof, canonicalId }) => {
+  report.workday = await page.evaluate(async ({ entries, record, identity, stageSha256, proof, canonicalId, shop }) => {
     const [owner, repair, stageOps, service, mountain, runtime, materializer, civilization, live] = await Promise.all([
       'civilization/placement-owner', 'civilization/placement-save-repair', 'civilization/placement-stage',
       'civilization/service-placement', 'manual-biomes/mountain-v8-isolated-storage', 'manual-biomes/m2-runtime-bridge',
@@ -89,29 +92,33 @@ try {
     const ports = { indexedDB, storage, getWorld: () => world, readPlayer: () => pose,
       readCitizen: id => mobs?.citizenStatus(id), isCurrent: () => true, canTrade: () => true };
     const receipts = { scope: identity, placement: committed.receipt, placementSha256: stageSha256 };
-    const auxiliary = await civilization.openDesertSettlementWorkplaces(ports, receipts);
-    const workplace = auxiliary.workplaces.find(row => row.canonicalId === canonicalId && row.occupation === proof.occupation);
+    const auxiliary = shop ? null : await civilization.openDesertSettlementWorkplaces(ports, receipts);
+    const workplace = shop ? (await (await import('/src/civilization/original-desert-shop-workplaces.mjs'))
+      .openOriginalDesertShops(ports, receipts)).find(row => row.canonicalId === canonicalId) :
+      auxiliary.workplaces.find(row => row.canonicalId === canonicalId && row.occupation === proof.occupation);
     require(workplace?.citizen, 'The original City workplace could not register');
     const barn = proof.occupation === 'barn-worker';
+    const venue = shop ? workplace.commerce : barn ? auxiliary.grain : null;
     mobs = live.createLiveMobSession({ world, seed: scope.seed, storage, physicalSections: true, resident: () => true,
       biomeAt: () => 'desert', skyAt: () => ({ light: 1, dayPhase: 'day' }), caveAt: () => ({ underground: false }),
       playerAt: () => [pose.x, pose.feet, pose.z], playerGrounded: () => pose.onGround, protectedCitizens: [workplace.citizen] });
     try {
-      const available = barn ? auxiliary.grain.isTradeAvailable : auxiliary.readWarmRoom;
+      const available = venue ? venue.isTradeAvailable : auxiliary.readWarmRoom;
       require(!available(), 'The unstaffed service opened');
       const [x, feet, z] = proof.publicCell;
       pose = poseAt([x + .5, feet, z + .5]);
       let ticks = 0;
       while (!available() && ticks < 3600) { mobs.advance(.05); ticks++; }
       const citizen = mobs.citizenStatus(workplace.citizen.id);
-      const expected = barn ? 'attend-cart-receiving' : 'attend-warm-room';
+      const expected = shop ? workplace.occupation === 'bookseller' ? 'staff-bookshop-counter' : 'staff-jewelry-counter' :
+        barn ? 'attend-cart-receiving' : 'attend-warm-room';
       require(citizen.actor.grounded && citizen.intent === expected, 'The original workday did not finish: ' + JSON.stringify(citizen));
       const visit = workplace.observe();
       require(visit?.point.join(',') === proof.publicCell.join(','), 'The original visitor stance differs');
       require(mobs.saveCitizen() === true, 'The canonical workplace did not save');
       let trade;
-      if (barn) {
-        const merchant = await auxiliary.grain.openCommerce();
+      if (venue) {
+        const merchant = await venue.openCommerce();
         const quote = await merchant?.requestQuote('buy');
         require(quote?.ok && quote.totalUnits === 120, 'The original grain quote did not verify');
         require((await merchant.submitTrade({ quoteId: quote.quoteId, offerId: 'buy' })).committed, 'The original grain purchase failed');
@@ -126,12 +133,14 @@ try {
         ledgerKey: JSON.stringify([transactionScope.worldId, transactionScope.profileId, transactionScope.generation]),
         scheduleKey: 'mythwrought-civ-' + workplaceId + '-workday-v1:' + identity.seed };
     } finally { mobs.dispose(); }
-  }, { entries, record, identity, proof, stageSha256: row.accepted.stageSha256, canonicalId });
+  }, { entries, record, identity, proof, stageSha256: row.accepted.stageSha256, canonicalId, shop });
   assert.ok(report.workday.worldExact);
   const before = await coldRead(report.workday);
   const receipts = JSON.parse(before.ledger).receipts;
-  if (proof.occupation === 'barn-worker') {
-    assert.deepEqual([report.workday.trade.wallet, report.workday.trade.stock['artifice:material:threshed-grain']], [880, 1]);
+  if (shop || proof.occupation === 'barn-worker') {
+    const itemId = shop ? (canonicalId.includes(':bookshop:') ? 'artifice:material:desert-travel-volume' :
+      'artifice:material:desert-bead-strand') : 'artifice:material:threshed-grain';
+    assert.deepEqual([report.workday.trade.wallet, report.workday.trade.stock[itemId]], [880, 1]);
     report.output = receipts.find(row => row.request.source === 'civ:commerce:restock');
     report.purchase = receipts.find(row => row.request.source === 'civ:commerce:action');
     assert.equal(JSON.parse(report.output.outcome).merchantId, canonicalId);

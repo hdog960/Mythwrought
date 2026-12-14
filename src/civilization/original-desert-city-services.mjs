@@ -3,6 +3,7 @@ import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from './dese
 import { inspectOriginalBlacksmithWorkplace } from './original-blacksmith-workplace.mjs';
 import { cinnabarProduceWorkday } from './original-cinnabar-produce.mjs';
 import { inspectOriginalCivicHall } from './original-civic-hall.mjs';
+import { originalDesertShopWorkplaces } from './original-desert-shop-workplaces.mjs';
 import { inspectPlacedDesertLibrary } from './original-library-service.mjs';
 import { inspectOrdinarySaffrongateSchool } from './saffrongate-teacher.mjs';
 import { representedSettlementFunctions } from './settlement-catalog-offer.mjs';
@@ -20,7 +21,7 @@ const inspectAuthoredService = {
 export async function inspectOriginalDesertCityServices(world, site, plots, homeTemplates, minimumResidents, catalog, surveyedPlots) {
   const beds = inspectSettlementHomes(world, site.id, plots, homeTemplates, site.biome).length;
   const workplaces = inspectDesertVillageWorkplaces(world, plots);
-  const market = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday]);
+  const market = inspectVillageWorkplaces(world, plots, [cinnabarProduceWorkday, ...originalDesertShopWorkplaces]);
   const temple = inspectPlacedSettlementTemple(world, plots, saffronvaultTemple);
   const services = new Set([...market, ...workplaces].map(({ contract }) => contract.canonicalId));
   if (temple) services.add(saffronvaultTemple.canonicalId);

@@ -138,39 +138,35 @@ export function pack3AssetBudget(asset,yaw,authoredRoof=false){
   return indexedAssetCost.get(mesh);
 }
 
-function compactRoofMesh(entry){
-  const mesh=meshPack3PhysicalAsset(entry.asset,entry.yaw,true);
+function compactRoofMesh(asset,yaw,authoredRoof){
+  if(resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')return null;
+  const mesh=meshPack3PhysicalAsset(asset,yaw,authoredRoof);
   if(!compactAssetMeshes.has(mesh))compactAssetMeshes.set(mesh,compactPack3Surface(mesh.vertices));
   return compactAssetMeshes.get(mesh);
 }
 
-function measureChunk(entries,allowIndexed){
-  const totals={raw:0,vertices:0,bytes:0,compactVertices:0,compactBytes:0,authored:false};
+export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false){
+  const cost=pack3AssetBudget(asset,yaw,authoredRoof), compact=compactRoofMesh(asset,yaw,authoredRoof);
+  return compact?{raw:cost.raw,vertices:compact.vertices.length/9,bytes:compact.vertices.byteLength+compact.indices.byteLength}:cost;
+}
+
+function measureChunk(entries,allowIndexed,compact=false){
+  const totals={raw:0,vertices:0,bytes:0};
   for(const entry of entries){
     if(!allowIndexed){
       totals.raw+=meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertexCount;
       continue;
     }
-    const cost=pack3AssetBudget(entry.asset,entry.yaw,entry.authoredRoof);
+    const cost=(compact?pack3CompactAssetBudget:pack3AssetBudget)(entry.asset,entry.yaw,entry.authoredRoof);
     totals.raw+=cost.raw;
     totals.vertices+=cost.vertices;
     totals.bytes+=cost.bytes;
-    if(entry.authoredRoof){
-      const compact=compactRoofMesh(entry);
-      totals.compactVertices+=compact.vertices.length/9;
-      totals.compactBytes+=compact.vertices.byteLength+compact.indices.byteLength;
-      totals.authored=true;
-    }else{
-      totals.compactVertices+=cost.vertices;
-      totals.compactBytes+=cost.bytes;
-    }
   }
   return totals;
 }
 
 const fitsIndexed=(vertices,bytes)=>vertices<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&bytes<=chunkByteLimit;
-const fitsCompact=totals=>totals.authored&&totals.raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT&&
-  fitsIndexed(totals.compactVertices,totals.compactBytes);
+const canCompact=totals=>totals.raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT;
 
 function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
   const groups=new Map();
@@ -182,8 +178,12 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
   for(const [bucket,group] of groups){
     group.push(...(existingInBucket(bucket)?.values()??[]));
     const totals=measureChunk(group,allowIndexed);
-    if(totals.raw>PACK3_RUNTIME_CHUNK_VERTEX_LIMIT&&
-      !(allowIndexed&&(fitsIndexed(totals.vertices,totals.bytes)||fitsCompact(totals))))throw new Pack3ChunkBudgetExceeded(bucket);
+    if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&fitsIndexed(totals.vertices,totals.bytes))continue;
+    if(allowIndexed&&canCompact(totals)){
+      const compact=measureChunk(group,true,true);
+      if(fitsIndexed(compact.vertices,compact.bytes))continue;
+    }
+    throw new Pack3ChunkBudgetExceeded(bucket);
   }
 }
 
@@ -374,14 +374,15 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
   function compactChunkMesh(cx,cz,section=0){
     if(!allowIndexed)return null;
     const entries=[...(byChunk.get(`${cx},${cz},${section}`)?.values()??[])].sort(compare);
-    if(!entries.some(entry=>entry.authoredRoof))return null;
     const totals=measureChunk(entries,true);
-    if(fitsIndexed(totals.vertices,totals.bytes)||!fitsCompact(totals))return null;
-    const vertices=new Float32Array(totals.compactVertices*9), indices=new Uint16Array(totals.raw);
+    if(fitsIndexed(totals.vertices,totals.bytes)||!canCompact(totals))return null;
+    const compact=measureChunk(entries,true,true);
+    if(!fitsIndexed(compact.vertices,compact.bytes))return null;
+    const vertices=new Float32Array(compact.vertices*9), indices=new Uint16Array(totals.raw);
     let vertexOffset=0,indexOffset=0;
     for(const entry of entries){
-      const part=entry.authoredRoof?compactRoofMesh(entry):
-        indexTerrainTriangles([meshPack3PhysicalAsset(entry.asset,entry.yaw).vertices]);
+      const part=compactRoofMesh(entry.asset,entry.yaw,entry.authoredRoof)??
+        indexTerrainTriangles([meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertices]);
       vertices.set(part.vertices,vertexOffset*9);
       for(let field=vertexOffset*9,end=field+part.vertices.length;field<end;field+=9){
         for(let axis=0;axis<3;axis++)vertices[field+axis]+=entry.at[axis];

@@ -1,5 +1,6 @@
 import { tradeActionReference } from '../age-of-discovery/pending-trade-plan.mjs';
 import { allowsRegisteredMerchantWare } from '../age-of-discovery/commerce-settlement.mjs';
+import { originalShopWares } from '../civilization/original-shop-wares.mjs';
 import { craftPreview, known as craftItems, recipes } from '../age-of-artifice/cp/craft.mjs';
 import { known, lootTables, mobIds, resolvePreview } from '../age-of-artifice/lr/loot.mjs';
 import { forgottenDepthsRelics } from '../age-of-artifice/lr/forgotten-depths-relics.mjs';
@@ -75,8 +76,9 @@ const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
 const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierWallrunnerPadScale,...atmosphereItems.values()];
 const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
+const shopItems=originalShopWares.map(({ item })=>item);
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
-  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain]);
+  ...botanicalItems, privateWeatherSealant, privateSurveyMarkerPlates, ...gatheredItems,...instrumentParts,threshedGrain,...shopItems]);
 const materials = new Map(privateInventoryItems.map(item => [item.id, item.stackMax]));
 const privateCraftItems = Object.freeze([...craftItems, ...fishingItems.map(item => item.id),
   ...[...botanicalItems,privateWeatherSealant,privateSurveyMarkerPlates,...gatheredItems,...instrumentParts].map(item=>item.id)]);
@@ -92,7 +94,7 @@ const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
 outputLimits.set(privateOasisPerch.id, privateOasisPerch.stackMax);
 outputLimits.set(frontierKiteQuill.id,frontierKiteQuill.stackMax);
 outputLimits.set(threshedGrain.id, threshedGrain.stackMax);
-for (const { id, stackMax } of [...botanicalItems,...gatheredItems]) outputLimits.set(id, stackMax);
+for (const { id, stackMax } of [...botanicalItems,...gatheredItems,...shopItems]) outputLimits.set(id, stackMax);
 for (const { id, stackMax } of forgottenDepthsRelics) outputLimits.set(id, stackMax);
 export const privateHandcraftRecipe = id => recipesById.get(id);
 

@@ -24,6 +24,7 @@ import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
 import { runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
 import { originalModulePlacement, verifyOriginalModuleNavigation } from './original-module-placement.mjs';
+import { verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
@@ -66,7 +67,8 @@ const results = [], producerBlobs = new Map();
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
   const auxiliary = site.biome === 'desert' && canonicalId.startsWith('r1:') && ['bathhouse', 'farm-barn'].includes(entry?.category);
-  const [role] = auxiliary ? ['auxiliary'] : representedSettlementFunctions('city', [entry?.category]);
+  const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
+  const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : representedSettlementFunctions('city', [entry?.category])[0];
   if (!source || entry?.biome !== site.biome || !['medium', 'large'].includes(entry.size) || !role) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
@@ -241,6 +243,7 @@ for (const canonicalId of ids) {
         const routeTargets = readOriginalTradeRouteTargets(blueprint);
         interiors = traceTradeNavigation({ ...blueprint, routeTargets }, point => !collides(cold, ...at(point, 0)));
         assert.ok(interiors.reachedPositions > 0);
+        if (tradeShop) interiors.workday = verifyAuthoredServiceWorkday(cold, blueprint, plan, { shopCounter: true });
       }
       await writeFile(output + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', stage.record, { flag: 'wx' });
       accepted = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,

@@ -12,8 +12,8 @@ assert.equal(boot.mode, 'rpg');
 const classification = decision.additionalCityUses || decision.entries.every(row => row.classes.length === 1 && row.classes[0] === 'city') ?
   'city' : 'town';
 const label = classification === 'city' ? 'City' : 'Town';
-const originals = decision.entries.map(({ canonicalId, sourceVersion, classes, turns, rooms = 0 }) =>
-  ({ canonicalId, sourceVersion, classes, turns, rooms }));
+const originals = decision.entries.map(({ canonicalId, sourceVersion, classes, turns, orientation, rooms = 0 }) =>
+  ({ canonicalId, sourceVersion, classes, turns: [turns ?? orientation].flat(), rooms }));
 assert.ok(originals.length && originals.every(row => row.classes.includes(classification)));
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -58,7 +58,7 @@ try {
   assert.equal(catalog.qualifiedVersions, capacity.qualifiedVersions);
   assert.equal(catalog.originalVersions, capacity.originalVersions);
   assert.deepEqual(catalog[classification], capacity.matrix.find(row => row.biome === 'desert' && row.classification === classification));
-  assert.deepEqual(catalog.checked, originals.map(row => ({ ...row, classes: row.classes.slice().sort(), turns: [row.turns].flat() })));
+  assert.deepEqual(catalog.checked, originals.map(row => ({ ...row, classes: row.classes.slice().sort() })));
   assert.equal(catalog.fetched.filter(path => /\/[a-f0-9]{64}\.json\.gz$/.test(path)).length, originals.length);
   report.stage = `exact original ${label} catalog and building payloads verified offline`;
 } catch (error) {

@@ -5,7 +5,8 @@ import { createRequire } from 'node:module';
 import { gunzipSync } from 'node:zlib';
 import { pack3OverlayKey } from '../src/builder-assets/pack3-live.mjs';
 import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
-import { pack3AssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
+import { pack3AssetBudget, pack3CompactAssetBudget, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+  PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { chunkCoord } from '../src/voxel.mjs';
 import { runtimeSectionForY } from '../src/world-height.mjs';
 
@@ -21,6 +22,8 @@ const candidates = {
     sourceVersion: '17c62a4b1076ad7c1a17993913935e5e6a348779da4c0ab2c91a76fbe4411161' },
   'temperate-small': { canonicalId: 'r1:house:temperate:small:002', alignment: [7, 14, 7], asset: 'pack3:023', section: 0, count: 45,
     sourceVersion: 'ed2c0a885d59b0f09f5a716746527357833fca385b840d7d0c6054c073a10593' },
+  'desert-compact-medium': { canonicalId: 'r1:house:desert:medium:002', alignment: [6, 4, 7], asset: 'pack3:024', section: 0, count: 81,
+    sourceVersion: '44cf4e2008c32dc16da4366ed5814ca6d09be7d002f424c83ec20b0349a6cc95', compact: true, elevationOffset: 9 },
 };
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(Object.hasOwn(candidates, candidate));
@@ -31,15 +34,16 @@ const counts = new Map();
 let roofVertices = 0, roofBytes = 0, rawVertices = 0;
 for (const { asset } of fixture.geometry) {
   counts.set(asset, (counts.get(asset) ?? 0) + 1);
-  const cost = pack3AssetBudget(asset, 0);
+  const cost = (selection.compact ? pack3CompactAssetBudget : pack3AssetBudget)(asset, 0);
   roofVertices += cost.vertices;
   roofBytes += cost.bytes;
   rawVertices += cost.raw;
 }
 assert.ok(rawVertices > PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
+if (selection.compact) assert.ok(rawVertices <= PACK3_RUNTIME_INDEX_INPUT_LIMIT);
 assert.ok(roofVertices <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT && roofBytes <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT * 36);
 const { chromium } = createRequire(import.meta.url)('playwright');
-async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, section, count }) {
+async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, section, count, elevationOffset = 0 }) {
   const payload = gunzipSync(await readFile(input ?? new URL('../assets/civilization/ordinary-desert-production/housing/' +
     sourceVersion + '.json.gz', import.meta.url)));
   assert.equal(createHash('sha256').update(payload).digest('hex'), sourceVersion);
@@ -50,13 +54,17 @@ async function readOriginalRoof({ sourceVersion, canonicalId, asset, alignment, 
     .filter(({ at: [x, y, z] }) => chunkCoord(x) === 0 && chunkCoord(z) === 0 && runtimeSectionForY(y) === section);
   assert.equal(geometry.length, count);
   assert.ok(geometry.every(row => ['none', 'north'].includes(row.orientation)));
-  return { canonicalId, sourceVersion, geometry: geometry.map(row => ({ ...row, orientation: 'north' })) };
+  return { canonicalId, sourceVersion, geometry: geometry.map(({ at: [x, y, z], asset }) => {
+    assert.equal(runtimeSectionForY(y + elevationOffset), section);
+    return { at: [x, y + elevationOffset, z], asset, orientation: 'north' };
+  }) };
 }
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
 const page = await context.newPage();
 const report = { source: fixture.canonicalId, sourceVersion: fixture.sourceVersion,
   asset: selection.asset, yaw: 0, roofVertices, roofBytes,
+  ...(selection.compact && { compact: true, rawVertices, elevationOffset: selection.elevationOffset }),
   ...(selection.asset ? {} : { layout: selection.alignment, section: [0, selection.section, 0], materials: Object.fromEntries(counts) }),
   stage: 'install original indexed roof candidate', errors: [] };
 const wait = (fn, value, timeout = 120000) => page.waitForFunction(fn, value, { timeout, polling: 90 });
