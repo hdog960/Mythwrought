@@ -13,6 +13,7 @@ const manualCaptureMaxMs=4500;
 const manualMinimumActiveMs=2450;
 const offline=process.argv.includes('--offline');
 const defaultGpu=process.argv.includes('--default-gpu');
+const firstRecorderGesture=process.argv.includes('--first-rec-gesture');
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
   '--enable-webgl',...(defaultGpu?[]:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
@@ -28,6 +29,7 @@ const sha256Of=raw=>createHash('sha256').update(raw).digest('hex');
 const report={
   kind:'MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC',
   sourceHead,browser:browser.version(),graphicsMode:defaultGpu?'browser-default':'forced-swiftshader',
+  manualSetup:firstRecorderGesture?'REC as first trusted input':'REC during admitted gameplay',
   captureSeconds,requestedFramesPerSecond:CAPTURE_FPS,byteLimit:MAX_CAPTURE_BYTES,
   recorderSha256:sha256Of(await readFile(new URL('../src/gameplay-recorder.mjs',import.meta.url))),
   physicalIphone:false,productionDeployed:false,
@@ -58,6 +60,60 @@ async function beginCapture(){
     'Recorder did not start: '+await page.locator('#captureInfo').textContent());
   await page.locator('#scene').focus();
 }
+async function settleOriginalGameplay(){
+  const scene=page.locator('#scene');
+  const snapshot=()=>page.evaluate(()=>{
+    const game=window.__mythwroughtTest, canvas=document.querySelector('#scene');
+    return {
+      atMs:performance.now(),player:game.m5ObservedPose(),
+      frames:Number(canvas.dataset.renderedFrames),pending:Number(canvas.dataset.pendingChunks),
+      loaded:Number(canvas.dataset.loadedChunks),
+      recorderPressed:document.querySelector('#captureToggle').getAttribute('aria-pressed')
+    };
+  });
+  const audio=await context.newCDPSession(page);
+  const audioStates=new Map(), audioEvents=[];
+  const enter=event=>({context:state})=>{
+    const record={event,state:state.contextState,kind:state.contextType};
+    audioStates.set(state.contextId,record.state);
+    audioEvents.push(record);
+  };
+  audio.on('WebAudio.contextCreated',enter('created'));
+  audio.on('WebAudio.contextChanged',enter('changed'));
+  const prep={audioEvents};
+  report.manualGameplayPreflight=prep;
+  try{
+    try{await audio.send('WebAudio.enable');}
+    catch(error){prep.audioObservationError=String(error.message||error);}
+    prep.before=await snapshot();
+    prep.audioBefore=[...audioStates.values()];
+    assert.equal(prep.before.recorderPressed,'false');
+    await scene.focus();
+    await page.keyboard.down('ArrowLeft');
+    try{
+      await page.waitForFunction(({yaw,frames})=>{
+        const game=window.__mythwroughtTest, canvas=document.querySelector('#scene');
+        return game.m5ObservedPose().yaw!==yaw&&Number(canvas.dataset.renderedFrames)>frames;
+      },{yaw:prep.before.player.yaw,frames:prep.before.frames},{timeout:15000,polling:'raf'});
+    }finally{await page.keyboard.up('ArrowLeft');}
+    const afterControls=await snapshot();
+    await page.waitForFunction(frames=>{
+      const canvas=document.querySelector('#scene');
+      return Number(canvas.dataset.renderedFrames)>=frames+3&&
+        Number(canvas.dataset.loadedChunks)===25&&Number(canvas.dataset.pendingChunks)===0;
+    },afterControls.frames,{timeout:15000,polling:'raf'});
+    const audioDeadline=performance.now()+2000;
+    const audioStillSuspended=()=>[...audioStates.values()].includes('suspended')&&
+      ![...audioStates.values()].includes('running');
+    while(audioStillSuspended()&&performance.now()<audioDeadline)
+      await new Promise(resolve=>setTimeout(resolve,50));
+    prep.after=await snapshot();
+    prep.audioAfter=[...audioStates.values()];
+    assert.equal(prep.after.recorderPressed,'false');
+    assert.notEqual(prep.after.player.yaw,prep.before.player.yaw);
+  }finally{await audio.detach();}
+}
+
 async function runManualCapture(){
   await page.evaluate(({durationMs,limitMs,minimumActiveMs})=>{
     const button=document.querySelector('#captureToggle');
@@ -67,6 +123,8 @@ async function runManualCapture(){
     const timing={targetMs:durationMs,limitMs,minimumActiveMs,minimumLiveFrames};
     const listeners=new AbortController();
     const options={capture:true,signal:listeners.signal};
+    let allowMovement;
+    const movementTarget=new Promise(resolve=>{allowMovement=resolve;});
     const stopTarget=new Promise(resolve=>{
       let deadlineTimer,watchdog;
       function offerStop(){
@@ -80,7 +138,7 @@ async function runManualCapture(){
           return;
         }
         // Require both enough active recording time and actual movement frames inside the original manual window.
-        if(Number(scene.dataset.renderedFrames)-timing.framesAtActivation<minimumLiveFrames){
+        if(timing.framesAtMovement===undefined||Number(scene.dataset.renderedFrames)-timing.framesAtMovement<minimumLiveFrames){
           requestAnimationFrame(offerStop);
           return;
         }
@@ -95,6 +153,8 @@ async function runManualCapture(){
         observer.disconnect();
         timing.activatedAtMs=performance.now();
         timing.framesAtActivation=Number(scene.dataset.renderedFrames);
+        scene.focus({preventScroll:true});
+        allowMovement(document.activeElement===scene);
         offerStop();
       });
       observer.observe(button,{attributes:true,attributeFilter:['aria-pressed']});
@@ -111,6 +171,7 @@ async function runManualCapture(){
             timing.deadlineExpiredAtMs=performance.now();
             observer.disconnect();
             listeners.abort();
+            allowMovement(false);
             resolve(null);
           },limitMs);
           return;
@@ -123,9 +184,11 @@ async function runManualCapture(){
       },options);
     });
     document.addEventListener('keydown',event=>{
-      if(event.isTrusted&&event.code==='ArrowRight')timing.movementStartedAtMs=performance.now();
+      if(!event.isTrusted||event.target!==scene||event.code!=='ArrowRight'||event.repeat)return;
+      timing.movementStartedAtMs=performance.now();
+      timing.framesAtMovement=Number(scene.dataset.renderedFrames);
     },options);
-    window.__recorderManualCaptureTest={timing,stopTarget};
+    window.__recorderManualCaptureTest={timing,stopTarget,movementTarget};
   },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs,minimumActiveMs:manualMinimumActiveMs});
   try{
     await Promise.all([
@@ -138,10 +201,9 @@ async function runManualCapture(){
       })(),
       (async()=>{
         await page.locator('#captureToggle').click();
-        // Let the real encoder finish starting before moving the original camera.
-        await page.waitForFunction(()=>document.querySelector('#captureToggle').getAttribute('aria-pressed')==='true',null,
-          {timeout:manualCaptureMaxMs});
-        await page.locator('#scene').focus();
+        // Activation focuses the scene in the same callback, before the trusted key is sent.
+        assert.ok(await page.evaluate(()=>window.__recorderManualCaptureTest.movementTarget),
+          'Active recorder could not focus the original gameplay scene');
         await page.keyboard.down('ArrowRight');
       })()
     ]);
@@ -152,7 +214,7 @@ async function runManualCapture(){
   const timing=report.manualCaptureTiming;
   assert.ok(timing?.activatedAtMs>=timing?.requestedAtMs&&timing?.stopClickedAtMs>=timing?.deadlineAtMs&&
     timing.stopClickedAtMs<=timing.latestStopAtMs&&timing.stopElapsedFromActivationMs>=timing.minimumActiveMs&&
-    timing.framesAtStop-timing.framesAtActivation>=timing.minimumLiveFrames,
+    timing.framesAtStop-timing.framesAtMovement>=timing.minimumLiveFrames,
     'Trusted manual stop did not reach the active Recorder with live frames inside the original capture window');
   assert.ok(timing.movementStartedAtMs>=timing.activatedAtMs&&timing.movementStartedAtMs<timing.stopClickedAtMs,
     'Trusted gameplay movement did not begin during the manual recording');
@@ -269,6 +331,7 @@ try{
   const beforeSave=await saved();
   const firstFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
   const shortCanvas=await canvasSize();
+  if(!firstRecorderGesture)await settleOriginalGameplay();
   await runManualCapture();
   const short=await getClip();
   assert.ok(short.bytes>2048,'3-second recording has no encoded video bytes');
