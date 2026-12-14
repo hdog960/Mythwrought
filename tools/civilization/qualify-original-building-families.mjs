@@ -1,17 +1,25 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { link, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { registerHooks } from 'node:module';
-import { resolve } from 'node:path';
+import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { readReusableHearthEvidence } from './hearth-qualification-evidence.mjs';
 
 const [builder, output, mode, ...options] = process.argv.slice(2);
 assert.ok(builder && output && ['--inventory', '--residential', '--derived-residential', '--hearth-services',
   '--selected-hearth-services', '--selected-houses'].includes(mode),
   'Pass the frozen Builder checkout, a new report path and a supported qualification mode.');
 const began = performance.now();
+const initialCpu = process.cpuUsage();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
+async function publishReport(filename, report) {
+  const staged = filename + '.' + process.pid + '.writing';
+  await writeFile(staged, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  try { await link(staged, filename); }
+  finally { await rm(staged, { force: true }); }
+}
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const fixturePath = 'docs/building-pool/unified/qualification/fixture-placement-candidates.json';
 const fixtureBytes = await readFile(resolve(builder, fixturePath));
@@ -56,19 +64,25 @@ if (mode === '--inventory') {
   Object.assign(report, { geometryReads: 0, milliseconds: Math.round(performance.now() - began),
     groups: [...familyGroups.values()], members });
 } else {
-  const reuse = options.find(option => option.startsWith('--reuse='))?.slice('--reuse='.length);
+  const reuse = options.filter(option => option.startsWith('--reuse=')).map(option => option.slice('--reuse='.length));
+  const reuseDirectories = options.filter(option => option.startsWith('--reuse-dir=')).map(option => option.slice('--reuse-dir='.length));
   const transfers = options.find(option => option.startsWith('--transfers='))?.slice('--transfers='.length);
   const sourceList = options.find(option => option.startsWith('--sources='))?.slice('--sources='.length);
+  const biome = options.find(option => option.startsWith('--biome='))?.slice('--biome='.length);
+  const category = options.find(option => option.startsWith('--category='))?.slice('--category='.length);
+  const cohort = options.includes('--cohort'), pending = options.includes('--pending');
   const allowCompactPack1 = options.includes('--compact-pack1');
   const selection = new Set(sourceList?.split(','));
-  const ranges = options.filter(option => !option.startsWith('--reuse=') && !option.startsWith('--transfers=') &&
-    !option.startsWith('--sources=') && option !== '--compact-pack1');
-  const [start = '0', limit = '24'] = ranges;
+  const ranges = options.filter(option => !['--reuse=', '--reuse-dir=', '--transfers=', '--sources=', '--biome=', '--category=']
+    .some(prefix => option.startsWith(prefix)) && !['--compact-pack1', '--cohort', '--pending'].includes(option));
+  const [start = '0', limit = cohort ? '120' : '24'] = ranges;
   const selected = mode === '--selected-hearth-services' || mode === '--selected-houses';
-  assert.ok(options.length === ranges.length + Number(Boolean(reuse)) + Number(Boolean(transfers)) +
-    Number(Boolean(sourceList)) + Number(allowCompactPack1) && ranges.length <= 2 &&
+  assert.ok(options.length === ranges.length + reuse.length + reuseDirectories.length + Number(Boolean(transfers)) +
+    Number(Boolean(sourceList)) + Number(allowCompactPack1) + Number(cohort) + Number(pending) + Number(Boolean(biome)) +
+    Number(Boolean(category)) && ranges.length <= 2 && [...reuse, ...reuseDirectories].every(Boolean) &&
+    (!biome || members.some(row => row.biome === biome)) && (!category || members.some(row => row.category === category)) &&
     Boolean(sourceList) === selected &&
-    /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= 30);
+    /^\d+$/.test(start) && /^\d+$/.test(limit) && Number(limit) > 0 && Number(limit) <= (cohort ? 480 : 30));
   const candidates = mode === '--derived-residential' ? members.filter(row => row.category === 'house' && !originalFixtures.has(row.canonicalId)) :
     selected ? members.filter(row => selection.has(row.canonicalId) && row.canonicalId.startsWith('r1:') &&
       (row.category === 'house') === (mode === '--selected-houses')).map(row => originalFixtures.get(row.canonicalId) ?? row) :
@@ -77,10 +91,13 @@ if (mode === '--inventory') {
       return mode === '--hearth-services' ? canonicalId.startsWith('r1:') && entry.category !== 'house' : entry.category === 'house';
     });
   if (sourceList) assert.equal(candidates.length, selection.size);
-  const batch = candidates.slice(Number(start), Number(start) + Number(limit));
-  assert.ok(batch.length > 0);
+  const planned = candidates.filter(row => {
+    const original = inherited.get(row.canonicalId);
+    return (!pending || !admitted.has(row.canonicalId)) && (!biome || original.biome === biome) && (!category || original.category === category);
+  }).slice(Number(start), Number(start) + Number(limit));
+  assert.ok(planned.length > 0);
   const root = new URL('../../', import.meta.url).href;
-  const modules = new Set([import.meta.url]);
+  const modules = new Set();
   const hook = registerHooks({ load(url, context, next) {
     if (url.startsWith(root)) modules.add(url);
     return next(url, context);
@@ -92,20 +109,44 @@ if (mode === '--inventory') {
       const files = await Promise.all(names.map(async name => [name.slice(root.length), sha(await readFile(new URL(name)))]));
       return { files, digest: sha(JSON.stringify(files)) };
     };
-    const dependencies = await capture();
-    const reusable = reuse ? JSON.parse(await readFile(reuse)) : null;
-    const previous = reusable?.scopeMode === mode && reusable.builderTree === builderTree &&
-      Boolean(reusable.allowCompactPack1) === allowCompactPack1 &&
-      reusable.originalFixtureSha256 === report.originalFixtureSha256 && reusable.dependencies?.digest === dependencies.digest ?
-      new Map(reusable.results.map(row => [row.canonicalId, row])) : null;
-    Object.assign(report, await qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch,
-      geometryDirectory: output + '.geometry', transfers, previous, previousGeometryDirectory: reuse && reuse + '.geometry', allowCompactPack1 }));
-    report.dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
-    report.scopeMode = mode;
-    if (allowCompactPack1) report.allowCompactPack1 = true;
+    let dependencies = await capture();
+    const options = { paths: reuse, directories: reuseDirectories, builderHead, builderTree,
+      originalFixtureSha256: report.originalFixtureSha256, dependencies, allowCompactPack1 };
+    const reusable = await readReusableHearthEvidence(options);
+    const geometryDirectory = output + '.geometry';
+    const partsDirectory = output + '.batches';
+    if (cohort) await mkdir(partsDirectory);
+    const parts = [], batchSize = cohort ? 24 : planned.length;
+    for (let start = 0; start < planned.length; start += batchSize) {
+      const part = await qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch: planned.slice(start, start + batchSize),
+        geometryDirectory, transfers, previous: reusable.previous, allowCompactPack1 });
+      dependencies = modules.size === dependencies.files.length ? dependencies : await capture();
+      parts.push(part);
+      if (cohort) {
+        const filename = 'batch-' + String(parts.length).padStart(3, '0') + '.json';
+        const partReport = { ...report, ...part, dependencies, scopeMode: mode, allowCompactPack1,
+          geometryDirectory: '../' + basename(geometryDirectory) };
+        await publishReport(resolve(partsDirectory, filename), partReport);
+        console.log(JSON.stringify({ batch: parts.length, inspected: part.inspected, passed: part.passed,
+          geometryReads: part.geometryReads, reusedNative: part.reusedNative, milliseconds: part.milliseconds }));
+      }
+    }
+    if (cohort) {
+      const results = parts.flatMap(part => part.results);
+      for (const count of ['inspected', 'geometryReads', 'reusedNative', 'transferReads', 'passed'])
+        report[count] = parts.reduce((total, part) => total + part[count], 0);
+      const groupedFailures = Object.groupBy(results.filter(row => row.state === 'exception'), row => row.failedCheck);
+      const failures = Object.fromEntries(Object.entries(groupedFailures).map(([check, rows]) => [check, rows.map(row => row.canonicalId)]));
+      Object.assign(report, { results, batches: parts.length, evidenceScope: parts[0].evidenceScope,
+        failures, milliseconds: Math.round(performance.now() - began) });
+    } else Object.assign(report, parts[0]);
+    Object.assign(report, { dependencies, scopeMode: mode, evidenceReuse: reusable.reuse,
+      ...(allowCompactPack1 && { allowCompactPack1: true }) });
   } finally { hook.deregister(); }
 }
-await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+const consumed = process.cpuUsage(initialCpu);
+report.cpuMilliseconds = Math.round((consumed.user + consumed.system) / 1000);
+await publishReport(output, report);
 console.log(JSON.stringify({ mode, originalVersions: report.originalVersions, originalBuildingTypes: report.originalBuildingTypes,
   geometryReads: report.geometryReads, reusedNative: report.reusedNative, transferReads: report.transferReads, passed: report.passed,
   milliseconds: report.milliseconds }));

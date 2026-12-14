@@ -2,7 +2,8 @@ import { prepareProceduralSettlementRegion } from './combined-settlement-region.
 import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
-import { proceduralSettlementSites, readSettlementPlotBearing, settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
+import { createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
+  settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
 
 const retryableLayouts = new Set(['incomplete-settlement', 'incomplete-settlement-functions', 'incomplete-settlement-housing',
   'disconnected-settlement', 'incomplete-settlement-services', 'construction-layout-refused', 'road-preflight', 'road-navigation']);
@@ -31,16 +32,18 @@ export async function prepareExploredSettlement({
   const candidates = proceduralSettlementSites(world, regionX, regionZ);
   const site = candidates.next().value;
   if (!site || !acceptsSite(site)) return { ok: false, state: 'unsuitable-site' };
+  const hasRegionalAlternates = site.biome === 'enchanted-forest' && site.classification === 'village' ||
+    site.biome === 'desert' && site.classification !== 'village';
+  const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const roof = screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
   const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
     rankExactVillageFoundations: screenPoses, ...(roof ? { verifyPlot: roof.verifyPlot } : {}), verifyServices,
+    ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
   }, roof ? { ...scheduling, preparePlot: roof.preparePlot } : scheduling);
   let result = await prepareAt(0);
-  const hasRegionalAlternates = site.biome === 'enchanted-forest' && site.classification === 'village' ||
-    site.biome === 'desert' && site.classification !== 'village';
   if (!hasRegionalAlternates) return result;
   // The regional identity and class remain fixed while a refused placement checks another natural site.
   for (let index = 1; index < regionalSiteAttempts && retryableLayouts.has(result.state); index++) {

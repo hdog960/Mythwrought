@@ -3,7 +3,30 @@ import test from 'node:test';
 import { placeHouse } from '../src/civilization/hearth-materializer.mjs';
 import { prepareHearthTownPlacement, surveyHearthTownPlot } from '../src/civilization/village-plot.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
-import { BLOCK } from '../src/voxel.mjs';
+import { BLOCK, chunkCoord } from '../src/voxel.mjs';
+import { runtimeSectionForY } from '../src/world-height.mjs';
+import { measureNorthRoofCost } from '../tools/civilization/north-roof-budget.mjs';
+
+test('roof section alignment sums match the physical section keys across both sides of chunk boundaries', () => {
+  const roof = [{ at: [-17, 2, -13], vertices: 640 }, { at: [-1, 7, 0], vertices: 450 },
+    { at: [0, 7, 0], vertices: 900 }, { at: [12, 13, 16], vertices: 800 }, { at: [16, 13, 14], vertices: 750 }];
+  const measured = measureNorthRoofCost(roof, 1300), expected = [];
+  let smallest = Infinity;
+  for (let y = measured.minFoundationY; y <= measured.maxFoundationY; y++) {
+    for (let x = 0; x < 16; x++) for (let z = 0; z < 16; z++) {
+      const sections = new Map();
+      for (const { at: [dx, dy, dz], vertices } of roof) {
+        const key = [chunkCoord(x + dx), runtimeSectionForY(y + dy), chunkCoord(z + dz)].join(',');
+        sections.set(key, (sections.get(key) ?? 0) + vertices);
+      }
+      const peak = Math.max(...sections.values());
+      smallest = Math.min(smallest, peak);
+      if (peak <= 1300) expected.push({ x, y, z, peak });
+    }
+  }
+  assert.deepEqual(measured.viable, expected);
+  assert.equal(measured.smallestPeak, smallest);
+});
 
 test('Enchanted Forest plots use the original Builder surface kind', () => {
   const world = {

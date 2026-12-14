@@ -11,6 +11,13 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { cinnabarProduceWorkday } from '../../src/civilization/original-cinnabar-produce.mjs';
 import { desertLumberyardWorkday } from '../../src/civilization/original-desert-lumberyard.mjs';
+import { readProductionResidenceCatalog } from '../../src/civilization/desert-village-residents.mjs';
+import { inspectProductionVillageServices } from '../../src/civilization/ordinary-desert-production.mjs';
+import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
+import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
+import { originalRegionalGrainBarns } from '../../src/civilization/original-grain-barns.mjs';
+import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
 import { redwashCounterAt } from '../../src/civilization/redwash-counter.mjs';
 import { VILLAGE_ROAD_PAVING_ID, pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
@@ -21,7 +28,7 @@ import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [output, stagesPath, nativePath, approachPath, guestReferencePath, ...extra] = process.argv.slice(2);
 assert.ok(output && stagesPath && nativePath && approachPath && !extra.length,
-  'Pass OUTPUT STAGES NATIVE_DRAFT SPAWN_APPROACH and an original guest room course for a Town.');
+  'Pass OUTPUT STAGES NATIVE_DRAFT SPAWN_APPROACH and an original guest room course when applicable.');
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const read = async filename => {
   const bytes = await readFile(filename);
@@ -29,15 +36,18 @@ const read = async filename => {
 };
 const [{ placement, paving }, { rows }, overland] = await Promise.all([stagesPath, nativePath, approachPath].map(read));
 const scope = villagePlacementStageScope(placement);
-assert.equal(overland.approach.site, scope.site);
+assert.equal(overland.approach?.site ?? overland.scope?.site, scope.site);
 assert.deepEqual([overland.seed, overland.generator], [scope.seed, scope.generator]);
 assert.equal(digest(JSON.stringify(overland.route)), overland.routeSha256);
 assert.ok(overland.forward.ok && overland.reverse.ok && overland.terrainAndPack2Exact);
 const { stage } = openVillagePlacementStage(paving, scope), { seed, generator } = scope;
 const draft = rows.find(row => row.site.id === scope.site && row.state === 'native-draft');
-assert.ok(draft?.verifiedServices?.ok && draft.site.biome === 'desert');
+assert.ok(draft && ['desert', 'temperate', 'mountain', 'enchanted-forest'].includes(draft.site.biome));
+const regional = draft.site.biome !== 'desert';
+assert.ok(draft.verifiedServices?.ok || regional && draft.verifiedServices === undefined);
 const town = draft.site.classification === 'town';
-assert.ok(town ? guestReferencePath : draft.site.classification === 'village' && !guestReferencePath);
+assert.ok(!regional || !town);
+assert.ok(town ? guestReferencePath : draft.site.classification === 'village' && (regional || !guestReferencePath));
 assert.deepEqual([digest(placement), digest(paving)], [draft.placementSha256, draft.pavingSha256]);
 const storage = storageForVillageImage(seed, stage.staged);
 const initialStorage = Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]);
@@ -47,15 +57,21 @@ assert.equal(live.base.generationProfile.generator, generator);
 const base = live.base;
 const world = mountClosedV41Entrance(live, storage);
 mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3'), allowCompactPack1: true });
+if (regional && draft.verifiedServices === undefined) {
+  const { templates } = await readProductionResidenceCatalog();
+  assert.ok(inspectProductionVillageServices(world, draft.site, stage.plots, templates).ok);
+}
 const initial = JSON.stringify(live.save()), initialPack2 = JSON.stringify(world.pack2Snapshot());
 const originalStart = overland.route.at(-1);
 const [x, , z] = originalStart;
 const roads = stage.road.map(({ at: [rx, y, rz] }) => [rx, y + 1, rz]);
 roads.sort(([a, , b], [c, , d]) => Math.hypot(a - x, b - z) - Math.hypot(c - x, d - z));
 const redwash = stage.plots.find(plot => redwashCounterAt(plot));
-assert.ok(redwash, 'Original Redwash placement required');
-const counter = redwashCounterAt(redwash);
-const workplaces = inspectDesertVillageWorkplaces(world, stage.plots);
+assert.ok(regional || redwash, 'Original Redwash placement required');
+const counter = redwash && redwashCounterAt(redwash);
+const workplaces = regional ? inspectVillageWorkplaces(world, stage.plots,
+  [...originalRegionalGrainBarns, ...originalFiberBarns, ...originalRegionalInns, ...originalForestBathhouses]) :
+  inspectDesertVillageWorkplaces(world, stage.plots);
 const barn = workplaces.find(row => row.contract.occupation === 'barn-worker');
 const bath = workplaces.find(row => row.contract.occupation === 'bath-attendant');
 const inn = workplaces.find(row => row.contract.occupation === 'innkeeper');
@@ -84,7 +100,7 @@ function isDry(point){
   const id=key(point);
   if(!checked.has(id)){
     const [vx,feet,vz]=precise(point),x=vx+.5,z=vz+.5;
-    let usable=feet>=terrainHeight(vx,vz,seed)-2||id===key(goal)||id===key(start);
+    let usable=feet>=terrainHeight(Math.floor(x),Math.floor(z),seed)-2||id===key(goal)||id===key(start);
     if(usable){
       selectScene(x,feet,z);
       usable=!collides(world,x,feet,z)&&collides(world,x,feet-.002,z)&&waterImmersion(world,{x,feet,z})===0;
@@ -118,11 +134,11 @@ function pop(heap){
   heap[index]=last;
   return first;
 }
-function search(){
+function search(stride, bounds){
   const first={point:start,cost:0,score:priority(start),prior:null};
   const heap=[first],best=new Map([[key(start),first]]);
-  const west=Math.min(start[0],goal[0])-64,east=Math.max(start[0],goal[0])+64;
-  const north=Math.min(start[2],goal[2])-64,south=Math.max(start[2],goal[2])+64;
+  const [west, north, east, south] = bounds ?? [Math.min(start[0],goal[0])-64, Math.min(start[2],goal[2])-64,
+    Math.max(start[0],goal[0])+64, Math.max(start[2],goal[2])+64];
   let nearest=start;
   while(heap.length&&best.size<100000){
     const row=pop(heap), id=key(row.point);
@@ -135,11 +151,11 @@ function search(){
       return route.reverse();
     }
     for(const [dx,dz] of moves){
-      const nx=x+dx,nz=z+dz;
+      const nx=x+dx*stride,nz=z+dz*stride;
       if(nx<west||nx>east||nz<north||nz>south)continue;
       for(const dy of [0,1,-1,.5,-.5]){
         const point=[nx,feet+dy,nz],next=key(point);
-        const cost=row.cost+Math.hypot(dx,dz)+.11*Math.abs(dy);
+        const cost=row.cost+Math.hypot(dx,dz)*stride+.11*Math.abs(dy);
         if((best.get(next)?.cost??Infinity)<=cost||excluded.has(edge(point,row.point))||!isDry(point))continue;
         const node={point,cost,score:cost+1.62*priority(point),prior:row};
         best.set(next,node);
@@ -157,7 +173,7 @@ const controller={collides,stepPlayer(world,pose,input,seconds){
   selectScene(pose.x,pose.feet,pose.z);
   return stepPlayer(world,pose,input,seconds);
 }};
-function connect(from, to) {
+function connect(from, to, { stride = 1, bounds } = {}) {
   start = from;
   goal = to;
   checked.clear();
@@ -165,7 +181,7 @@ function connect(from, to) {
   assert.ok(isDry(start) && isDry(goal), JSON.stringify({ from, to, dryStart: isDry(start), dryGoal: isDry(goal) }));
   const rejected = [];
   for (let attempt = 0; attempt < 18; attempt++) {
-    const grid = search(), route = grid?.map(precise);
+    const grid = search(stride, bounds), route = grid?.map(precise);
     if (!route) return { from, to, rejected, refusal: 'no grounded route' };
     selectScene(from[0]+.5,from[1],from[2]+.5);
     const forward = traverseRetainedDescent(world, mapped(route), controller);
@@ -265,7 +281,81 @@ function verifyDoorway(lane, inside) {
 const evidence = leg => ({ scope, ...leg, routeSha256: digest(JSON.stringify(leg.route)), terrainAndPack2Exact: true,
   stages: { placement: draft.placementSha256, paving: draft.pavingSha256 } });
 let report;
-if (town) {
+if (regional) {
+  const match = stage.plots.flatMap(plot => originalRegionalStableShelters.filter(contract => contract.canonicalId === plot.canonicalId &&
+    contract.sourceVersion === plot.sourceVersion && contract.turns === plot.turns).map(contract => ({ plot, contract })));
+  assert.equal(match.length, 1, 'Original regional pen placement required');
+  const [{ plot: stable, contract }] = match;
+  const roadColumns = new Set(stage.road.map(row => row.at.join(',')));
+  function regionalCourse(...legs) {
+    const route = legs.flatMap(({ route }, index) => {
+      if (!index) return route;
+      assert.deepEqual(route[0], legs[index - 1].route.at(-1));
+      return route.slice(1);
+    });
+    const pavingStops = route.flatMap(([x, feet, z], index) => roadColumns.has([x, Math.floor(feet - .02), z].join(',')) ? [index] : []);
+    return evidence({ route, pavingStops, ...verifyCourse(route) });
+  }
+  function visitRegional(from, workplace) {
+    const { canonicalId } = workplace.contract, lane = publicLane(canonicalId);
+    return regionalCourse(verifyLeg(canonicalId + ' approach', from, lane.from), lane,
+      verifyLeg(canonicalId + ' interior', lane.to, workplace.publicCell));
+  }
+  const ground = regionalCourse(overland, street);
+  const barnRoute = visitRegional(street.to, barn);
+  const service = inn ?? bath;
+  const serviceRoute = visitRegional(barn.publicCell, service);
+  let roomRoute;
+  if (inn) {
+    const innPlot = stage.plots.find(row => row.canonicalId === inn.contract.canonicalId);
+    const guest = inspectVillageGuestRooms(world, innPlot)?.rooms.find(row => row.id === inn.contract.rooms[0]?.id);
+    assert.ok(guest);
+    const guestCell = [guest.stance[0] - .5, guest.stance[1], guest.stance[2] - .5];
+    if (guestReferencePath) {
+      const reference = await read(guestReferencePath);
+      assert.equal(digest(JSON.stringify(reference.route)), reference.routeSha256);
+      let route = reference.route;
+      if (reference.scope.site === scope.site) {
+        assert.deepEqual(reference.scope, scope);
+        assert.deepEqual(reference.stages, { placement: draft.placementSha256, paving: draft.pavingSha256 });
+      } else {
+        const original = reference.originalPlacement;
+        assert.deepEqual([original.canonicalId, original.sourceVersion, original.turns],
+          [innPlot.canonicalId, innPlot.sourceVersion, innPlot.turns]);
+        const offset = innPlot.origin.map((coordinate, axis) => coordinate - original.origin[axis]);
+        route = route.map(point => point.map((coordinate, axis) => coordinate + offset[axis]));
+      }
+      assert.deepEqual(route[0], inn.publicCell);
+      assert.deepEqual(route.at(-1), guestCell);
+      roomRoute = regionalCourse({ route });
+    } else {
+      const [innX, , innZ] = innPlot.origin;
+      const { x: width, z: depth } = inn.contract.extents;
+      const [innWidth, innDepth] = innPlot.turns % 2 ? [depth, width] : [width, depth];
+      const guestLeg = connect(inn.publicCell, guestCell, { stride: .25,
+        bounds: [innX - 1, innZ - 1, innX + innWidth, innZ + innDepth] });
+      assert.ok(guestLeg.route, JSON.stringify({ name: 'original guest room', ...guestLeg }));
+      roomRoute = regionalCourse(guestLeg);
+    }
+  } else assert.equal(guestReferencePath, undefined);
+  const [x, y, z] = stable.origin;
+  const stableLane = publicLane(stable.canonicalId);
+  const exterior = verifyLeg('original stable approach', street.to, stableLane.from);
+  const returnToStreet = [roomRoute, serviceRoute, barnRoute].filter(Boolean).map(leg => ({ route: leg.route.toReversed() }));
+  let stableRoute;
+  for (const [dx, dz] of contract.columns) {
+    const pen = [x + dx, y + 1, z + dz];
+    if (!isDry(pen)) continue;
+    const candidate = connect(stableLane.to, pen);
+    if (candidate.route) {
+      stableRoute = regionalCourse(...returnToStreet, exterior, stableLane, candidate);
+      break;
+    }
+  }
+  assert.ok(stableRoute, 'No grounded route reaches the exact original pen');
+  report = { scope, service: inn ? 'lodging' : 'bathhouse', routes: [ground, barnRoute, serviceRoute,
+    ...(roomRoute ? [roomRoute] : []), stableRoute] };
+} else if (town) {
   const vendors = inspectVillageWorkplaces(world, stage.plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
   assert.equal(vendors.length, 2);
   const visits = [{ service: 'map-discovery', ...street }];

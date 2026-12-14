@@ -3,22 +3,30 @@ import { createHash } from 'node:crypto';
 import { readFile, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs';
+import { originalForestBathhouses } from '../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from '../src/civilization/original-grain-barns.mjs';
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { originalRegionalStableShelters } from '../src/civilization/original-stable-shelters.mjs';
 import { settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
-import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { overlandStops, walkStockStop, walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_ORDINARY_CHROMIUM_PROFILE: directory, CIV_ORDINARY_REGIONAL_REPORT: output } = process.env;
 const [creationPath, draftPath, ...routePaths] = process.argv.slice(2);
-assert.ok(directory && output && creationPath && draftPath && routePaths.length === 5 &&
+assert.ok(directory && output && creationPath && draftPath && [1, 4, 5].includes(routePaths.length) &&
   /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-const [creation, native, approach, barnRoute, innRoute, roomRoute, stableRoute] = await Promise.all([
+const [creation, native, ...routeInputs] = await Promise.all([
   creationPath, draftPath, ...routePaths,
 ].map(async path => JSON.parse(await readFile(path))));
+const routes = routeInputs.length === 1 ? routeInputs[0].routes : routeInputs;
+assert.ok(routes.length === 4 || routes.length === 5);
+const bathing = routes.length === 4;
+if (routeInputs.length === 1 && routeInputs[0].service !== undefined)
+  assert.equal(routeInputs[0].service, bathing ? 'bathhouse' : 'lodging');
+const [approach, barnRoute, localServiceRoute] = routes;
+const roomRoute = bathing ? null : routes[3], stableRoute = routes.at(-1);
 assert.ok(creation.stage === 'stock random Survival world created offline' ||
   creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1);
 assert.deepEqual(creation.errors, []);
@@ -41,17 +49,17 @@ const matched = contracts => {
   assert.fail('No exact original service matches the production placement');
 };
 const barn = matched([...originalRegionalGrainBarns, ...originalFiberBarns]);
-const inn = matched(originalRegionalInns);
+const localService = matched(bathing ? originalForestBathhouses : originalRegionalInns);
 const stable = matched(originalRegionalStableShelters);
 const fiber = originalFiberBarns.includes(barn.contract);
 const product = fiber ? { title: 'Plant Fiber', id: 'artifice:material:plant-fiber', intent: 'attend-fiber-reception' } :
   { title: 'Threshed Grain', id: 'artifice:material:threshed-grain', intent: 'attend-grain-reception' };
-const room = inn.contract.rooms[0];
+const room = localService.contract.rooms?.[0];
 const barnAt = tradePlacementTransform(barn.contract, barn.plot);
-const innAt = tradePlacementTransform(inn.contract, inn.plot);
+const serviceAt = tradePlacementTransform(localService.contract, localService.plot);
 const center = ([x, y, z]) => [x + .5, y, z + .5];
-const routeNames = ['groundStops', 'barnStops', 'lodgingStops', 'guestStops', 'stableStops'];
-const routes = [approach, barnRoute, innRoute, roomRoute, stableRoute];
+const routeNames = bathing ? ['groundStops', 'barnStops', 'bathStops', 'stableStops'] :
+  ['groundStops', 'barnStops', 'lodgingStops', 'guestStops', 'stableStops'];
 for (const [index, route] of routes.entries()) {
   assert.deepEqual(route.scope, identity);
   assert.deepEqual([route.stages.placement, route.stages.paving], expected);
@@ -61,8 +69,8 @@ for (const [index, route] of routes.entries()) {
 }
 assert.deepEqual(center(approach.route[0]), [spawn.x, spawn.feet, spawn.z]);
 assert.deepEqual(barnRoute.route.at(-1), barnAt(barn.contract.publicCell));
-assert.deepEqual(innRoute.route.at(-1), innAt(inn.contract.publicCell));
-assert.deepEqual(center(roomRoute.route.at(-1)), innAt(room.stance, 0));
+assert.deepEqual(localServiceRoute.route.at(-1), serviceAt(localService.contract.publicCell));
+if (roomRoute) assert.deepEqual(center(roomRoute.route.at(-1)), serviceAt(room.stance, 0));
 assert.ok(routes.some(route => route.pavingStops.length));
 const [x, y, z] = stable.plot.origin;
 const [penX, penY, penZ] = stableRoute.route.at(-1);
@@ -86,11 +94,11 @@ const profile = () => wait(({ seed, generator }) => {
   const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
   return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease && game.m5ObservedPose();
 }, identity);
-const liveVillage = () => wait(({ site, beds }) => {
+const liveVillage = () => wait(({ site, beds, occupation }) => {
   const live = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
   return live?.site?.site === site && live.citizens.length >= beds + 2 &&
-    live.citizens.some(id => id.endsWith(':barn-worker')) && live.citizens.some(id => id.endsWith(':innkeeper')) && live;
-}, { site: identity.site, beds: draft.verifiedHomes.length });
+    live.citizens.some(id => id.endsWith(':barn-worker')) && live.citizens.some(id => id.endsWith(':' + occupation)) && live;
+}, { site: identity.site, beds: draft.verifiedHomes.length, occupation: localService.contract.occupation });
 const receipts = () => page.evaluate(async scope => {
   const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
   const result = await inspectCombinedVillagePlacement({ indexedDB, identity: scope, isCurrent: () => true, includePaving: true });
@@ -127,22 +135,25 @@ async function walk(route, field) {
   report[field] = [];
   await save();
   const paved = route.pavingStops.map(index => ({ p: route.route[index] }));
-  for (const point of overlandStops(route.route, paved)) {
+  const points = overlandStops(route.route, paved);
+  for (let offset = 0; offset < points.length;) {
     const before = await phase();
-    let reached;
-    try { reached = await walkStockStop(page, point, -1.15); }
-    catch (error) {
-      if (before === 'placed' || !['building', 'placed'].includes(await phase())) throw error;
-      await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
-      reached = await walkStockStop(page, point, -1.15);
+    const result = await walkStockStopBatch(page, points.slice(offset, offset + 32), -1.15);
+    report[field].push(...result.completed);
+    offset += result.completed.length;
+    if (result.blocked) {
+      if (before !== 'placed' && ['building', 'placed'].includes(await phase()))
+        await wait(() => document.querySelector('#scene').dataset.ordinaryVillagePhase === 'placed');
+      const { point } = result.blocked;
+      report[field].push({ point, reached: await walkStockStop(page, point, -1.15) });
+      offset++;
     }
-    report[field].push({ point, reached });
-    if (report[field].length % 20 === 0) await save();
+    await save();
   }
 }
 
-async function mapLandmark(name) {
-  const mapId = settlementLandmarkId(identity.site);
+async function mapLandmark(name, key) {
+  const mapId = settlementLandmarkId(identity.site, key);
   await page.locator('#miniMapButton').tap();
   const list = page.locator('#navLandmarkList');
   const option = list.locator('option[value="' + mapId + '"]');
@@ -204,36 +215,48 @@ try {
   report.barn = { worker: barnWorker, delivery, account: boughtState.merchantAccount, inventory: boughtState.inventory };
   report.mapDiscovery = await mapLandmark(report.liveVillage.name);
 
-  report.stage = 'stock walk to the original staffed paid lodging';
-  await walk(innRoute, routeNames[2]);
-  const innkeeper = await workplace('innkeeper', 'staff-guest-reception');
-  await page.getByRole('button', { name: 'Rent a room' }).tap();
-  const offer = page.getByRole('dialog', { name: inn.contract.label });
-  assert.equal(await offer.getByLabel('Guest room').locator('option').count(), inn.contract.rooms.length);
-  await offer.getByLabel('Guest room').selectOption(room.id);
-  await offer.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
-  await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
-  const paid = JSON.parse(await ledger()), paidState = JSON.parse(paid.state);
-  assert.equal(paidState.merchantAccount.wallet, 760);
-  assert.equal(paidState.lodging.stay.binding.room, room.id);
-  assert.equal(paid.receipts.at(-1).request.source, 'civ:lodging:check-in');
+  if (bathing) {
+    report.stage = 'stock walk to the original staffed Forest bathing court';
+    await walk(localServiceRoute, routeNames[2]);
+    const attendant = await workplace('bath-attendant', 'attend-bathing-court');
+    const court = page.getByRole('button', { name: 'Use the bathing court' });
+    await court.tap();
+    await wait(label => document.querySelector('#status').textContent === 'You use the staffed bathing court at ' + label + '.',
+      localService.contract.building);
+    const map = await mapLandmark(localService.contract.building, localService.contract.key);
+    report.bath = { canonicalId: localService.plot.canonicalId, sourceVersion: localService.plot.sourceVersion, attendant, ...map };
+  } else {
+    report.stage = 'stock walk to the original staffed paid lodging';
+    await walk(localServiceRoute, routeNames[2]);
+    const innkeeper = await workplace('innkeeper', 'staff-guest-reception');
+    await page.getByRole('button', { name: 'Rent a room' }).tap();
+    const offer = page.getByRole('dialog', { name: localService.contract.label });
+    assert.equal(await offer.getByLabel('Guest room').locator('option').count(), localService.contract.rooms.length);
+    await offer.getByLabel('Guest room').selectOption(room.id);
+    await offer.getByRole('button', { name: 'Rent room for 120 coins' }).tap();
+    await wait(() => document.querySelector('#status').textContent === 'Room rented. Rest at your guest bed.');
+    const paid = JSON.parse(await ledger()), paidState = JSON.parse(paid.state);
+    assert.equal(paidState.merchantAccount.wallet, 760);
+    assert.equal(paidState.lodging.stay.binding.room, room.id);
+    assert.equal(paid.receipts.at(-1).request.source, 'civ:lodging:check-in');
 
-  report.stage = 'stock walk and rest in the paid original guest room';
-  await walk(roomRoute, routeNames[3]);
-  const rest = page.getByRole('button', { name: 'Rest in rented room' });
-  await rest.tap();
-  await wait(label => document.querySelector('#status').textContent === 'You rest in the ' + label.toLowerCase() + '.', room.label);
-  const rested = JSON.parse(await ledger()), restedState = JSON.parse(rested.state);
-  assert.deepEqual(restedState.lodging, { funds: 120, stay: null });
-  assert.equal(restedState.merchantAccount.wallet, 760);
-  assert.equal(rested.receipts.at(-1).request.source, 'civ:lodging:rest');
-  assert.equal(await rest.isVisible(), false);
-  report.lodging = { canonicalId: inn.plot.canonicalId, sourceVersion: inn.plot.sourceVersion, innkeeper,
-    offeredRooms: inn.contract.rooms.length, room: room.id, spent: 120, wallet: restedState.merchantAccount.wallet,
-    checkIn: paid.receipts.at(-1), rest: rested.receipts.at(-1), repeatRefused: true };
+    report.stage = 'stock walk and rest in the paid original guest room';
+    await walk(roomRoute, routeNames[3]);
+    const rest = page.getByRole('button', { name: 'Rest in rented room' });
+    await rest.tap();
+    await wait(label => document.querySelector('#status').textContent === 'You rest in the ' + label.toLowerCase() + '.', room.label);
+    const rested = JSON.parse(await ledger()), restedState = JSON.parse(rested.state);
+    assert.deepEqual(restedState.lodging, { funds: 120, stay: null });
+    assert.equal(restedState.merchantAccount.wallet, 760);
+    assert.equal(rested.receipts.at(-1).request.source, 'civ:lodging:rest');
+    assert.equal(await rest.isVisible(), false);
+    report.lodging = { canonicalId: localService.plot.canonicalId, sourceVersion: localService.plot.sourceVersion, innkeeper,
+      offeredRooms: localService.contract.rooms.length, room: room.id, spent: 120, wallet: restedState.merchantAccount.wallet,
+      checkIn: paid.receipts.at(-1), rest: rested.receipts.at(-1), repeatRefused: true };
+  }
 
   report.stage = 'stock walk to the original animal shelter';
-  await walk(stableRoute, routeNames[4]);
+  await walk(stableRoute, routeNames.at(-1));
   const intact = await page.evaluate(async plot => {
     const { inspectRegionalStableShelter } = await import('/src/civilization/icetrail-animal-shelter.mjs');
     const game = window.__mythwroughtTest;
@@ -257,6 +280,10 @@ try {
   assert.equal(await ledger(), saved);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   assert.deepEqual(await mapLandmark(reopened.name), report.mapDiscovery);
+  if (bathing) {
+    assert.equal((await mapLandmark(localService.contract.building, localService.contract.key)).mapId, report.bath.mapId);
+    report.bath.exactColdDiscovery = true;
+  }
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   assert.deepEqual(report.errors, []);
   report.cold = { exactReceipts: true, exactLedger: true, restoredCitizens: reopened.citizens.length };

@@ -4,11 +4,12 @@ import { readFile } from 'node:fs/promises';
 import { basename, dirname, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
+import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from '../../src/civilization/original-grain-barns.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { cinnabarProduceStall, originalStallMerchantId } from '../../src/civilization/market-stall-identity.mjs';
 import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
-import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
+import { originalSettlementBuildingCount, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
 
 const [input, ...extra] = process.argv.slice(2);
@@ -106,7 +107,7 @@ async function verifySnowVillage(row, installed) {
   return ['groundStops', 'barnStops', 'bathStops', 'stableStops'];
 }
 
-async function verifyRegionalLodgingVillage(row, installed, entry) {
+async function verifyRegionalVillage(row, installed, entry) {
   assert.ok(['temperate', 'mountain', 'enchanted-forest'].includes(row.site.biome));
   assert.equal(row.site.classification, 'village');
   assert.ok(row.plots.length >= 6 && row.plots.length <= 8);
@@ -132,18 +133,28 @@ async function verifyRegionalLodgingVillage(row, installed, entry) {
   assert.equal(account.wallet, 880);
   assert.equal(inventory.stock[item], 1);
 
-  const inn = matchingContract(originalRegionalInns), { lodging } = installed;
-  assert.ok(inn);
-  assert.deepEqual([lodging.canonicalId, lodging.sourceVersion], [inn.canonicalId, inn.sourceVersion]);
-  assert.ok(lodging.innkeeper.actor.grounded && lodging.repeatRefused);
-  assert.equal(lodging.innkeeper.intent, 'staff-guest-reception');
-  assert.equal(lodging.offeredRooms, inn.rooms.length);
-  assert.ok(inn.rooms.some(room => room.id === lodging.room));
-  assert.equal(lodging.spent, 120);
-  assert.equal(lodging.wallet, account.wallet - lodging.spent);
-  assert.equal(lodging.checkIn.request.source, 'civ:lodging:check-in');
-  assert.equal(lodging.rest.request.source, 'civ:lodging:rest');
-  assert.equal(lodging.rest.revision, lodging.checkIn.revision + 1);
+  const bathing = entry.contract === 'forest-village-commerce-agriculture-bathhouse-animal-shelter';
+  if (bathing) {
+    const original = matchingContract(originalForestBathhouses), { bath } = installed;
+    assert.ok(row.site.biome === 'enchanted-forest' && original && bath);
+    assert.deepEqual([bath.canonicalId, bath.sourceVersion, bath.label, bath.site, bath.mapId],
+      [original.canonicalId, original.sourceVersion, original.building, row.site.id, settlementLandmarkId(row.site.id, original.key)]);
+    assert.ok(bath.attendant.actor.grounded && bath.exactColdDiscovery && installed.liveVillage.citizens.includes(bath.attendant.id));
+    assert.equal(bath.attendant.intent, 'attend-bathing-court');
+  } else {
+    const inn = matchingContract(originalRegionalInns), { lodging } = installed;
+    assert.ok(inn);
+    assert.deepEqual([lodging.canonicalId, lodging.sourceVersion], [inn.canonicalId, inn.sourceVersion]);
+    assert.ok(lodging.innkeeper.actor.grounded && lodging.repeatRefused);
+    assert.equal(lodging.innkeeper.intent, 'staff-guest-reception');
+    assert.equal(lodging.offeredRooms, inn.rooms.length);
+    assert.ok(inn.rooms.some(room => room.id === lodging.room));
+    assert.equal(lodging.spent, 120);
+    assert.equal(lodging.wallet, account.wallet - lodging.spent);
+    assert.equal(lodging.checkIn.request.source, 'civ:lodging:check-in');
+    assert.equal(lodging.rest.request.source, 'civ:lodging:rest');
+    assert.equal(lodging.rest.revision, lodging.checkIn.revision + 1);
+  }
 
   const stable = row.plots.find(plot => plot.canonicalId.split(':')[1] === 'stable');
   const structure = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
@@ -156,14 +167,15 @@ async function verifyRegionalLodgingVillage(row, installed, entry) {
   assert.deepEqual(structure(shelter.stable), structure(stable));
   assert.deepEqual(shelter.errors, []);
   assert.ok(shelter.exactOfflineOwnership && shelter.untamedRefused && shelter.cow.entityId === shelter.recoveredId);
-  return ['groundStops', 'barnStops', 'lodgingStops', 'guestStops', 'stableStops'];
+  return ['groundStops', 'barnStops', ...(bathing ? ['bathStops'] : ['lodgingStops', 'guestStops']), 'stableStops'];
 }
 
 const verifiers = {
   'desert-village-commerce-agriculture-bathhouse': verifyDesertVillage,
   'desert-village-commerce-agriculture-paid-lodging': verifyDesertLodgingVillage,
   'snow-village-commerce-agriculture-bathhouse-animal-shelter': verifySnowVillage,
-  'regional-village-commerce-agriculture-paid-lodging-animal-shelter': verifyRegionalLodgingVillage,
+  'regional-village-commerce-agriculture-paid-lodging-animal-shelter': verifyRegionalVillage,
+  'forest-village-commerce-agriculture-bathhouse-animal-shelter': verifyRegionalVillage,
 };
 
 async function verifyDesertTown(row, installed, entry) {
@@ -272,6 +284,7 @@ for (const entry of index.sites) {
   assert.equal(native.scope, 'Native production catalog cohort');
   assert.ok(native.requirePopulation && native.qualifiedVersions > 0);
   assert.equal(row?.state, 'native-draft');
+  assert.equal(row.plots.length, originalSettlementBuildingCount(row.site));
   assert.equal(new Set(row.plots.map(plot => plot.canonicalId)).size, row.plots.length);
   assert.ok(row.roadLengths.length === row.plots.length - 1 && row.roadLengths.every(length => length > 1));
   assert.equal(installed.release, entry.release);

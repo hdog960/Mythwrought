@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-original-forest-bathhouses-rc1';
-const ASSET_RELEASE='20261214-original-forest-bathhouses-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-civilization-cohort-qualification-rc1';
+const ASSET_RELEASE='20261214-civilization-cohort-qualification-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -909,6 +909,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/housing/cc6667ba5280b4e2dffa446aaa90cfb62998b2491902c6da73c065237e5ca844.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/3e9ddfdb3c11d7524ed1f73508acaeff66a77270911ad0ee8f860ea9f7c98993.json.gz",
   "./assets/civilization/ordinary-desert-production/housing/10f81c52596f6e5afceebbaeae5b897f045d95edd114c60256cb550c0f419c91.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/72bdc34f6beb7c4d0818273fb75b20e395ab24ae247c2a84eb2308bf5ab60b40.json.gz",
+  "./assets/civilization/ordinary-desert-production/housing/d25447b32e16a831becee57eca5aa771af06ea8a60ade5dd6deb7613389c7cb3.json.gz",
   "./assets/civilization/ordinary-desert-production/services/0e9a93e319aebf03966844b0af09c992d42d7ef8154a3dafe04ec7559c375818.json.gz",
   "./assets/civilization/ordinary-desert-production/services/8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c.json.gz",
   "./assets/civilization/ordinary-desert-production/services/b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d.json.gz",

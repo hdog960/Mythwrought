@@ -6,7 +6,8 @@ import { ENVIRONMENT_GROUND, isConnectedUnderworldGenerator, isWorldAscensionGen
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
 import { v6BiomeAt } from '../manual-biomes/v6-balanced-biomes.mjs';
-import { BLOCK, collides, worldKey } from '../voxel.mjs';
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
+import { BLOCK, CHUNK_SIZE, collides, worldKey } from '../voxel.mjs';
 
 export const civilizationBiomes = Object.freeze(['temperate', 'desert', 'snow', 'enchanted-forest', 'mountain']);
 
@@ -115,6 +116,41 @@ export function readSettlementBearingColumn(world, x, z, { beneathCanopy = false
 
 export function readSettlementPlotBearing(world, x, z, biome) {
   return readSettlementBearingColumn(world, x, z, { beneathCanopy: biome === 'enchanted-forest' });
+}
+
+/** Retain the exact bearing observations shared by nearby attempts in one region. */
+export function createRegionalBearingReader(world, regionX, regionZ, biome, read = readSettlementPlotBearing) {
+  const revision = createMobSourceRevision(world);
+  const startX = regionX * spacing, startZ = regionZ * spacing;
+  const chunksAcross = spacing / CHUNK_SIZE;
+  let pages = [], observedRevision;
+  return () => {
+    const current = revision();
+    if (current !== observedRevision) {
+      pages = [];
+      observedRevision = current;
+    }
+    const attempt = pages;
+    // The enclosing survey checks this source's revision before using its results.
+    return (source, x, z, targetBiome) => {
+      const dx = x - startX, dz = z - startZ;
+      if (source !== world || targetBiome !== biome || !Number.isInteger(dx) || !Number.isInteger(dz) ||
+          dx < 0 || dz < 0 || dx >= spacing || dz >= spacing) return read(source, x, z, targetBiome);
+      const chunk = Math.floor(dz / CHUNK_SIZE) * chunksAcross + Math.floor(dx / CHUNK_SIZE);
+      const column = (dz % CHUNK_SIZE) * CHUNK_SIZE + dx % CHUNK_SIZE;
+      const page = attempt[chunk] ??= new Uint32Array(CHUNK_SIZE ** 2);
+      const value = page[column];
+      if (value === 1) return null;
+      if (value === 2) return { water: true };
+      if (value) return { topY: value >>> 16, id: value & 65535 };
+      const bearing = read(source, x, z, targetBiome);
+      if (!bearing) page[column] = 1;
+      else if (bearing.water) page[column] = 2;
+      else if (Number.isInteger(bearing.topY) && bearing.topY >= 1 && bearing.topY <= 65535 &&
+          Number.isInteger(bearing.id) && bearing.id >= 0 && bearing.id <= 65535) page[column] = (bearing.topY << 16) | bearing.id;
+      return bearing;
+    };
+  };
 }
 
 /** Read-only surface shortlist. Exact plot, road and ownership admission follow this survey. */

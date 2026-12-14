@@ -36,7 +36,7 @@ const resident = { ...species, movement: { ...species.movement, stepHeight: 0 } 
 const sectionCoordinate = coordinate => (coordinate % 16 + 16) % 16;
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
-  transfers, previous, previousGeometryDirectory, allowCompactPack1 = false }) {
+  transfers, previous, allowCompactPack1 = false }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
@@ -48,21 +48,25 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
   const started = performance.now();
   const evidence = new Map(), producerBlobs = new Map(), results = [];
   let geometryReads = 0, reusedNative = 0, transferReads = 0;
-  if (geometryDirectory) await mkdir(geometryDirectory);
+  if (geometryDirectory) await mkdir(geometryDirectory, { recursive: true });
   for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     const original = sources.get(canonicalId);
     const { biome, category } = inherited.get(canonicalId);
     const result = { canonicalId, sourceVersion, biome, category,
       producer: { path: original.sourcePath, blob: original.sourceBlob } };
-    const previousResult = previous?.get(canonicalId);
+    const prior = previous?.get(canonicalId), previousResult = prior?.row;
     if (previousResult?.sourceVersion === sourceVersion && previousResult.producer.path === original.sourcePath &&
         previousResult.producer.blob === original.sourceBlob) {
       if (previousResult.state === 'native-compatible') {
         const filename = sourceVersion + '.json.gz';
-        const packed = await readFile(resolve(previousGeometryDirectory, filename)).catch(error => {
-          if (error.code !== 'ENOENT') throw error;
-          return null;
-        });
+        let packed;
+        for (const directory of prior.directories) {
+          packed = await readFile(resolve(directory, filename)).catch(error => {
+            if (error.code !== 'ENOENT') throw error;
+            return null;
+          });
+          if (packed) break;
+        }
         if (packed) {
           transferReads++;
           assert.equal(sha(gunzipSync(packed)), sourceVersion);
@@ -72,7 +76,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
           continue;
         }
       }
-      if (previousResult.state === 'exception' && previousResult.failedCheck === 'native-roof-alignment' && previousResult.roofAlignment?.failure) {
+      if (previousResult.state === 'exception') {
         results.push(previousResult);
         reusedNative++;
         continue;

@@ -3,13 +3,41 @@ import assert from 'node:assert/strict';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR as generator } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
-import { discoverSettlementSite, proceduralSettlementSites, settlementRegionAt, surveyMountainSettlementAlternate } from '../src/civilization/site-discovery.mjs';
+import { createRegionalBearingReader, discoverSettlementSite, proceduralSettlementSites,
+  settlementRegionAt, surveyMountainSettlementAlternate } from '../src/civilization/site-discovery.mjs';
 import { rankExactVillageFoundationCenters } from '../src/civilization/settlement-foundation-centers.mjs';
 import { settlementClassForSite } from '../src/civilization/settlement-identity.mjs';
 import { openSettlementSiteSurvey } from '../src/civilization/site-survey.mjs';
 import { surveySettlement, surveySettlementBatched } from '../src/civilization/settlement-survey.mjs';
 import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
 import { BLOCK, chunkCoord } from '../src/voxel.mjs';
+
+test('nearby attempts reuse exact bearing only for the same biome and source revision', () => {
+  const world = { get() {} }, sibling = { get() {} };
+  let reads = 0, topY = 9;
+  const repeat = createRegionalBearingReader(world, -1, 0, 'enchanted-forest', (_world, x) => {
+    reads++;
+    if (x === -767) return { water: true };
+    if (x === -766) return null;
+    return { topY, id: 405 };
+  });
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const measure = repeat();
+    assert.deepEqual(measure(world, -768, 0, 'enchanted-forest'), { topY: 9, id: 405 });
+    assert.deepEqual(measure(world, -767, 0, 'enchanted-forest'), { water: true });
+    assert.equal(measure(world, -766, 0, 'enchanted-forest'), null);
+  }
+  assert.equal(reads, 3);
+  const fresh = repeat();
+  fresh(world, 0, 0, 'enchanted-forest');
+  fresh(world, -768, 0, 'temperate');
+  fresh(sibling, -768, 0, 'enchanted-forest');
+  assert.equal(reads, 6);
+  topY = 13;
+  markMobSourceMutation(world);
+  assert.deepEqual(repeat()(world, -768, 0, 'enchanted-forest'), { topY: 13, id: 405 });
+  assert.equal(reads, 7);
+});
 
 test('a reservation refusal leaves the same natural bearing available to a later layout', () => {
   const size = 9, stride = size + 1;
