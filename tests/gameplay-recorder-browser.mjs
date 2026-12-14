@@ -58,24 +58,16 @@ async function beginCapture(){
   await page.locator('#scene').focus();
 }
 async function runManualCapture(){
-  await page.evaluate(({durationMs,limitMs,maxCaptureMs})=>{
+  await page.evaluate(({durationMs,limitMs})=>{
     const button=document.querySelector('#captureToggle');
     const scene=document.querySelector('#scene');
     const active=()=>button.getAttribute('aria-pressed')==='true';
-    const timing={targetMs:durationMs,limitMs};
+    const minimumLiveFrames=3;
+    const timing={targetMs:durationMs,limitMs,minimumLiveFrames};
     const listeners=new AbortController();
     const options={capture:true,signal:listeners.signal};
     const stopTarget=new Promise(resolve=>{
       let deadlineTimer,watchdog;
-      function watchStopWindow(){
-        clearTimeout(watchdog);
-        watchdog=setTimeout(()=>{
-          timing.deadlineExpiredAtMs=performance.now();
-          observer.disconnect();
-          listeners.abort();
-          resolve(null);
-        },Math.max(0,timing.latestStopAtMs-performance.now()));
-      }
       function offerStop(){
         const now=performance.now();
         if(timing.requestedAtMs===undefined||timing.deadlineReadyAtMs!==undefined||now>timing.latestStopAtMs)return;
@@ -85,7 +77,13 @@ async function runManualCapture(){
           deadlineTimer=setTimeout(offerStop,Math.ceil(remaining));
           return;
         }
-        if(!active())return;
+        if(!active()||timing.activatedAtMs===undefined)return;
+        // The encoder may activate after the requested deadline. Give it
+        // actual gameplay frames while the original manual window is open.
+        if(Number(scene.dataset.renderedFrames)-timing.framesAtActivation<minimumLiveFrames){
+          requestAnimationFrame(offerStop);
+          return;
+        }
         clearTimeout(watchdog);
         timing.deadlineReadyAtMs=now;
         const {left,top,width,height}=button.getBoundingClientRect();
@@ -97,14 +95,6 @@ async function runManualCapture(){
         observer.disconnect();
         timing.activatedAtMs=performance.now();
         timing.framesAtActivation=Number(scene.dataset.renderedFrames);
-        // Give a late encoder its full manual recording window. A trusted stop
-        // at the old deadline would finalize without a second gameplay frame.
-        if(timing.activatedAtMs>=timing.requestDeadlineAtMs){
-          timing.deadlineBasis='late-activation';
-          timing.deadlineAtMs=timing.activatedAtMs+durationMs;
-          timing.latestStopAtMs=Math.min(timing.activatedAtMs+limitMs,timing.requestedAtMs+maxCaptureMs);
-          watchStopWindow();
-        }
         offerStop();
       });
       observer.observe(button,{attributes:true,attributeFilter:['aria-pressed']});
@@ -114,11 +104,15 @@ async function runManualCapture(){
         if(!active()){
           timing.requestedAtMs=now;
           timing.framesAtRequest=Number(scene.dataset.renderedFrames);
-          timing.deadlineBasis='request';
-          timing.requestDeadlineAtMs=timing.deadlineAtMs=now+durationMs;
+          timing.deadlineAtMs=now+durationMs;
           timing.latestStopAtMs=now+limitMs;
           deadlineTimer=setTimeout(offerStop,durationMs);
-          watchStopWindow();
+          watchdog=setTimeout(()=>{
+            timing.deadlineExpiredAtMs=performance.now();
+            observer.disconnect();
+            listeners.abort();
+            resolve(null);
+          },limitMs);
           return;
         }
         timing.stopClickedAtMs=now;
@@ -132,7 +126,7 @@ async function runManualCapture(){
       if(event.isTrusted&&event.code==='ArrowRight')timing.movementStartedAtMs=performance.now();
     },options);
     window.__recorderManualCaptureTest={timing,stopTarget};
-  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs,maxCaptureMs:MAX_CAPTURE_MS});
+  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs});
   try{
     await Promise.all([
       (async()=>{
@@ -154,7 +148,9 @@ async function runManualCapture(){
   }
   const timing=report.manualCaptureTiming;
   assert.ok(timing?.activatedAtMs>=timing?.requestedAtMs&&timing?.stopClickedAtMs>=timing?.deadlineAtMs&&
-    timing.stopClickedAtMs>=timing.activatedAtMs,'Trusted manual stop did not reach the active Recorder');
+    timing.stopClickedAtMs<=timing.latestStopAtMs&&timing.stopClickedAtMs>=timing.activatedAtMs&&
+    timing.framesAtStop-timing.framesAtActivation>=timing.minimumLiveFrames,
+    'Trusted manual stop did not reach the active Recorder with live frames inside the original capture window');
   assert.ok(timing.movementStartedAtMs>=timing.requestedAtMs&&timing.movementStartedAtMs<timing.stopClickedAtMs,
     'Trusted gameplay movement did not begin during the manual recording');
 }

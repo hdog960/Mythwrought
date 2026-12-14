@@ -50,6 +50,18 @@ December 14, 2026 Central. The controlled Personal continuation verified seven s
 
 Resume using the current checkpoint and the repository portfolio of scoped tests. Assignments marked active describe the checkpoint-time state. Verify actual availability on takeover. [Permanent resource directive](../DEVELOPER_EFFICIENCY.md#parallel-development-and-qualification)
 
+### Six-developer efficiency trial
+
+Started December 14, 2026 at 4:32:22 PM CST from published checkpoint 1275 `4553d037ca96a2a424df5c5ac51ae2843c88175c`, implementation `df14c9d9e91d06399a2c3bb20d57fb0a6adf607e`, runtime v1238. Remote lease remained `personal-20261214-alpha-takeover-01`. Actual simultaneous allocation was six. Five active helpers resumed renderer, overlay, catalog, settlement and rotating UNI work. The two earlier Frontier and Aetherwilds slots remain available for rotation. The existing project and user settings both still hold seven. Numeric live usage was unavailable. Exclude the gap between sessions when measuring active time.
+
+| Measurement | Recorded state |
+| --- | --- |
+| Previous eight-developer interval, supplied by creator | 1 hour 11 minutes 52 seconds active, 20 weekly usage points, 4.82 weighted Alpha points, 4.02 per hour and 0.241 per usage point. Six additional buildings and two settlements, including the first City. Comparative usage efficiency remains unmeasured. |
+| Starting qualification | 190 of 3,030 original buildings, 12 villages, three towns, one city, six biome/class pairs, eight independent seeds, 48 automated candidates and 2,792 shared dependencies. Preserve the historical audit baseline at December 13, 2026, 8:15:40 PM CST and the existing New-Series records. |
+| Hardware and lanes | 16 logical processors and 15.71 GiB RAM. At resumption 4.95 GiB was free. At 4:34:33 PM under active work a single sample reached 91% CPU and 2.17 GiB free. Keep no more than two installed lanes and defer added heavy batches while this load persists. |
+| Evidence recovery | Brookfold's stock journey required zero repeated browser runs. The existing raw report and saved profile remained available. The Windows v1238 Recorder pass and separate Linux manual-clip refusal survived. The Switchback visual run retained six original images and its paid ledger, with additional exterior evidence pending. |
+| Observed CI failures | v1238 Linux Recorder decoded 15 frames at 6.043167 seconds, outside the manual limit. Main verification on Node 22 lacked native Web Locks and had an outdated sky-clock source assertion. Retain both exact failures and verify the next runs independently. [Recorder refusal](evidence/2026-12-14/recorder-v1238-ci-manual-duration-refusal/README.md) · [Native verification](https://github.com/hdog960/Mythwrought/actions/runs/49396773752/job/152035602814) |
+
 ## Historical Business-to-Personal transfer
 
 The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)

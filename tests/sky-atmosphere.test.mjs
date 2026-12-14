@@ -102,7 +102,8 @@ test('S2 maintains the existing fullscreen sky pass and avoids all S3 assets',()
 test('S2 synchronizes sky pass and all terrain / water / economy fog paths',()=>{
   const main=readFileSync(new URL('../src/main.mjs',import.meta.url),'utf8');
   const pipeline=readFileSync(new URL('../src/gpu-pipeline.mjs',import.meta.url),'utf8');
-  assert.match(main,/sampleSkyAtmosphere\(sampleSkyClock\(skyClock,now\)\)/);
+  assert.match(main,/const skyPhase=now=>temporalSlot\?normalizeSkyPhase\(temporalSlot\.session\.worldTime\/1000\):sampleSkyClock\(skyClock,now\)/);
+  assert.match(main,/const atmosphere=sampleSkyAtmosphere\(skyPhase\(now\)\)/);
   assert.match(main,/gl\.clearColor\(\.\.\.atmosphere\.fog,1\)/);
   assert.match(main,/gl\.uniform3fv\(U\.uFog,atmosphere\.fog\)/);
   assert.match(main,/gl\.uniform3fv\(U\.uSkyLight,atmosphere\.light\)/);

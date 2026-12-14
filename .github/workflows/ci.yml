@@ -23,7 +23,7 @@ jobs:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
       - name: Determine verification scope (fail closed)
         id: scope
         env:
@@ -58,7 +58,7 @@ jobs:
           path: |
             ~/.npm
             ~/.cache/ms-playwright
-          key: mythwrought-ubuntu-node22-playwright1.58.2-pngjs7-v1
+          key: mythwrought-ubuntu-node24-playwright1.58.2-pngjs7-v1
       - name: Install pinned browser test tools
         id: browser_tools
         if: steps.scope.outputs.mode != 'docs-only'
