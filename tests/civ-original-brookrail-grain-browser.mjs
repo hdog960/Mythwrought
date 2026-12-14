@@ -314,6 +314,23 @@ async function reopenPaidVisualPhase() {
   await saveReport();
   await context.setOffline(true);
   const cached = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  if (dryOnly) {
+    const witness = await page.evaluate(async () => {
+      const release = document.querySelector('meta[name="mythwrought-release"]')?.content ?? null;
+      const registration = await navigator.serviceWorker?.getRegistration();
+      const cacheNames = await globalThis.caches?.keys() ?? [];
+      const banks = await Promise.all(cacheNames.filter(name => name.startsWith('mythwrought-m5-shell-')).map(async name => {
+        const root = await caches.match(new URL('./', location.href), { cacheName: name });
+        const index = await caches.match(new URL('index.html', location.href), { cacheName: name });
+        return { name, rootStatus: root?.status ?? null, indexStatus: index?.status ?? null };
+      }));
+      return { release, recoveryRelease: document.documentElement.dataset.mwRelease ?? null, title: document.title,
+        online: navigator.onLine, worker: registration?.active?.scriptURL ?? null, banks };
+    }).catch(error => ({ probeError: error.message }));
+    report.bootstrap = { url: page.url(), status: cached.status(), fromServiceWorker: cached.fromServiceWorker(), ...witness };
+    await saveReport();
+    assert.equal(report.bootstrap.release, earlier.release, 'Cold paid profile did not open the exact game shell');
+  }
   assert.ok(cached.fromServiceWorker());
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(report.release, earlier.release);

@@ -1,0 +1,17 @@
+{
+  "attempt": 3,
+  "exitCode": 1,
+  "path": "attempt-03.json",
+  "sha256": "3391bcc618a210373fca3946efc700b50acd99339ccc127f2265539571892fed",
+  "observedLiveStage": {
+    "build": "20261214-v1237",
+    "expectedRelease": "20261214-native-ground-granary-rc1",
+    "manifestSha256": "6a1638b40497f2a29f28c6947f1a1b4add73656653404c9b84a9e902d49d1378"
+  },
+  "previousScopedVisuals": "../switchback-quarry-v1237-visual-supplement/scope.json",
+  "runner": "f4ca5d41",
+  "failure": "The disconnected service-worker navigation never exposed the required game release meta within 30 seconds. The final document URL and CacheStorage entries were not captured on this attempt.",
+  "capturedImages": 0,
+  "animalClearanceObserved": false,
+  "productionQualified": false
+}
