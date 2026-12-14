@@ -129,10 +129,12 @@ const originalBarnRoles = new Map([
   ['r1:farm-barn:mountain:small:001', { visitor: 'stone-unloading-deck', staff: 'west-dry-granary-bin', activity: 'grain handling' }],
   ['r1:farm-barn:enchanted-forest:small:001', { visitor: 'front-empty-cart-and-fiber', staff: 'west-shaded-drying-bay', activity: 'fiber drying' }],
   ['r1:farm-barn:enchanted-forest:medium:001', { visitor: 'wagon-inbound-and-loading', staff: 'west-drying-bay', activity: 'drying and sorting' }],
+  ['r1:farm-barn:enchanted-forest:large:001', { visitor: 'wagon-load-transverse', staff: 'east-plant-fiber-hall', activity: 'fiber curing' }],
 ]);
 const originalBathRoles = new Map([
   ['r1:bathhouse:enchanted-forest:small:001', { visitor: 'middle-open-moon-court', staff: 'dry-service-shelter' }],
   ['r1:bathhouse:enchanted-forest:medium:001', { visitor: 'center-open-cloister', staff: 'rear-dry-towel-gallery' }],
+  ['r1:bathhouse:enchanted-forest:large:001', { visitor: 'west-therapy-pavilion', staff: 'rear-dressing-vault' }],
 ]);
 
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {

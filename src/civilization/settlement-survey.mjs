@@ -9,7 +9,7 @@ import { createIndexedFoundationScreen, rankExactVillageFoundationCenters, scanV
   scanVillageFoundationPlot, scarceVillageResidentialFootprints } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
-import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
+import { createPlotClearanceCache, hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
 
 const prepareCohort = {
@@ -249,6 +249,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   // Share only the original terrain observations during this revision-checked
   // survey. Reservations and the later write preflight still use fresh checks.
   const bearingColumns = new Map();
+  // Layout reservations change between candidates. The clearance cache covers
+  // only source cells and is discarded with this revision-checked survey.
+  const woodlandClearance = exactVillage && site.biome === 'enchanted-forest' ? createPlotClearanceCache(world) : undefined;
   const sampleBearing = observeBearingColumn ?? readSettlementPlotBearing;
   const bearingColumnAt = (x, z) => {
     const key = x + ',' + z;
@@ -323,7 +326,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       let exit;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-          ...options, isReserved: reservedPlot, bearingColumnAt,
+          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance,
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),

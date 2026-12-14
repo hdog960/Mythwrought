@@ -15,7 +15,7 @@ assert.equal(prior.schema, schema);
 assert.equal(cohort.schema, 'mythwrought.ordinary-settlement-candidates.v1');
 assert.ok(cohort.sites.length > 0 && cohort.sites.length <= 30);
 const required = ['native', 'installed'];
-const references = [...required, 'creation', 'exploration', 'originalRandomWorld', 'shelter'];
+const references = [...required, 'creation', 'exploration', 'originalRandomWorld', 'shelter', 'approach', 'serviceRoutes'];
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const stored = new Set(prior.sites.map(entry => entry.site));
 const passed = [], refused = [];

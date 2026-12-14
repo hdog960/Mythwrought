@@ -12,6 +12,7 @@ import { cinnabarProduceStall, originalStallMerchantId } from '../../src/civiliz
 import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
 import { originalSettlementBuildingCount, representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { chunkCoord } from '../../src/voxel.mjs';
+import { verifyDesertCity } from './audit-production-desert-city.mjs';
 
 async function readEvidenceBytes(input, { file, sha256, date }) {
   assert.equal(file, basename(file));
@@ -287,6 +288,11 @@ export async function auditOrdinarySettlementAcceptance(index, input) {
     assert.ok(row.roadLengths.length === row.plots.length - 1 && row.roadLengths.every(length => length > 1));
     assert.equal(installed.release, entry.release);
     assert.deepEqual(installed.errors, []);
+    if (entry.contract === 'desert-city-original-services-and-recovery') {
+      const { name, citizens, journeys } = await verifyDesertCity(row, installed, entry, evidence);
+      qualify(row, name, citizens, journeys);
+      continue;
+    }
     if (entry.contract === 'desert-town-three-merchants-and-paid-lodging') {
       const { name, citizens, journeys } = await verifyDesertTown(row, installed, entry, evidence, evidenceBytes);
       qualify(row, name, citizens, journeys);

@@ -13,9 +13,36 @@ import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer,
   originalSettlementBuildingCount } from '../src/civilization/settlement-catalog-offer.mjs';
 import { createIndexedFoundationScreen, scanVillageBearingTerrain,
   screenIndexedFoundation } from '../src/civilization/settlement-foundation-centers.mjs';
+import { createPlotClearanceCache } from '../src/civilization/village-plot.mjs';
+import { BLOCK } from '../src/voxel.mjs';
 
 const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
 const sourceVersion = 'd'.repeat(64);
+
+test('overlapping plot checks reuse exact air and obstruction evidence within the terrain revision', () => {
+  const reads = [], protections = [];
+  let obstruction = 12;
+  const world = {
+    get(x, y, z) { reads.push([x, y, z]); return y === obstruction ? BLOCK.STONE : BLOCK.AIR; },
+    edits: new Map(),
+    naturalUnderworldCutAt(x, y, z) { protections.push([x, y, z]); return y === 17; },
+    environmentCaves: { get: () => undefined },
+  };
+  const clearance = createPlotClearanceCache(world);
+  assert.equal(clearance.isColumnClear(2, 3, 8, 12), true);
+  assert.equal(clearance.isColumnClear(2, 3, 10, 15), false);
+  assert.equal(clearance.isColumnClear(2, 3, 9, 14), false);
+  assert.equal(clearance.isColumnClear(2, 3, 11, 12), true);
+  assert.equal(clearance.isColumnClear(2, 3, 15, 19), false);
+  assert.equal(clearance.isColumnClear(2, 3, 16, 18), false);
+  assert.equal(clearance.isColumnClear(2, 3, 13, 16), true);
+  assert.equal(clearance.isColumnClear(2, 3, 14, 17), true);
+  assert.deepEqual(reads.map(([, y]) => y), [8, 9, 10, 11, 12, 15, 16, 17, 13, 14, 15, 16]);
+  assert.deepEqual(protections.map(([, y]) => y), [8, 9, 10, 11, 15, 16, 17, 13, 14, 15, 16]);
+  obstruction = 9;
+  clearance.clear();
+  assert.equal(clearance.isColumnClear(2, 3, 8, 12), false);
+});
 
 test('the placement roof screen preserves the original institution footprint and roof facing', async () => {
   const entry = { canonicalId: 'r4:civic-hall:desert:medium:01', sourceVersion };

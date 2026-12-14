@@ -20,7 +20,18 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   if (blueprint.category !== 'stable') return undefined;
   const rooms = blueprint.rooms.filter(room => legacyPlan ? penNames.has(room.id) :
     /^(?:west|east)-.+-(?:stall|shelter)$|^(?:west|east)-.+-pen(?:-|$)/.test(room.id));
-  const aisleRoom = blueprint.rooms.find(room => legacyPlan ? room.id === 'aisle' : /aisle|carriage-lane/.test(room.id));
+  const namedAisle = blueprint.rooms.find(room => legacyPlan ? room.id === 'aisle' : /aisle|carriage-lane/.test(room.id));
+  const penIds = new Set(rooms.map(room => room.id));
+  const adjoining = new Map();
+  for (const { from, to } of blueprint.portals) {
+    const [pen, neighbor] = penIds.has(from) ? [from, to] : [to, from];
+    if (!penIds.has(pen) || penIds.has(neighbor) || neighbor === 'outside') continue;
+    const connected = adjoining.get(neighbor) ?? new Set();
+    connected.add(pen);
+    adjoining.set(neighbor, connected);
+  }
+  const junctions = blueprint.rooms.filter(room => adjoining.get(room.id)?.size === rooms.length);
+  const aisleRoom = namedAisle ?? (!legacyPlan && junctions.length === 1 ? junctions[0] : undefined);
   const entrance = blueprint.portals.find(portal => portal.from === 'outside');
   if (!legacyPlan && (!aisleRoom || rooms.length < 4)) return undefined;
   if (legacyPlan) assert.equal(rooms.length, penNames.size);

@@ -12,12 +12,42 @@ const maxClearanceColumns = 8192;
 const builderSurfaceKind = (biome, contract) =>
   biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
 
+/** Reuse exact air and protection reads across plots on one source revision. */
+export function createPlotClearanceCache(world) {
+  const columns = new Map();
+  return {
+    clear: () => columns.clear(),
+    isColumnClear(x, z, bottom, top) {
+      const key = x + ',' + z;
+      const known = columns.get(key);
+      if (known?.bottom <= bottom && top <= known.top) return true;
+      if (bottom <= known?.blocked && known.blocked < top) return false;
+      if (!known && columns.size === maxClearanceColumns) columns.clear();
+      for (let y = bottom; y < top; y++) {
+        if (known?.bottom <= y && y < known.top) {
+          y = known.top - 1;
+          continue;
+        }
+        if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) {
+          columns.set(key, { ...known, blocked: y });
+          return false;
+        }
+      }
+      // Merge only overlapping or adjoining ranges already read cell by cell.
+      columns.set(key, known?.bottom <= top && bottom <= known.top
+        ? { bottom: Math.min(bottom, known.bottom), top: Math.max(top, known.top), blocked: known.blocked }
+        : { bottom, top, blocked: known?.blocked });
+      return true;
+    },
+  };
+}
+
 function createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
   isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
   bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose,
+  clearance = createPlotClearanceCache(world),
 } = {}) {
   const surfaces = new Map();
-  const clearedColumns = new Map();
   const readRevision = createMobSourceRevision(world);
   let revision = readRevision();
   const gradeApproach = tradeApproach || supportApproach;
@@ -37,28 +67,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
     for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
       if (isReserved(x, z)) return false;
-      if (!isClearColumn(x, z, y0, y1)) return false;
-    }
-    return true;
-  }
-
-  function isClearColumn(x, z, bottom, top) {
-    const key = x + ',' + z;
-    const known = clearedColumns.get(key);
-    if (known && known.bottom <= bottom && top <= known.top) return true;
-    for (let y = bottom; y < top; y++) {
-      if (known && known.bottom <= y && y < known.top) {
-        y = known.top - 1;
-        continue;
-      }
-      if (world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
-    }
-    // Join only overlapping or adjacent ranges, both verified cell by cell.
-    if (known && bottom <= known.top && top >= known.bottom) {
-      clearedColumns.set(key, { bottom: Math.min(bottom, known.bottom), top: Math.max(top, known.top) });
-    } else {
-      if (!known && clearedColumns.size === maxClearanceColumns) clearedColumns.clear();
-      clearedColumns.set(key, { bottom, top });
+      if (!clearance.isColumnClear(x, z, y0, y1)) return false;
     }
     return true;
   }
@@ -138,7 +147,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     const current = readRevision();
     if (current !== revision) {
       surfaces.clear();
-      clearedColumns.clear();
+      clearance.clear();
       revision = current;
     }
     if (site.classification !== classification || !contract.surfaceKinds.includes(surfaceKind) ||
@@ -237,7 +246,8 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
-  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, screenFoundation, screenPose, includeFineAlignments = false,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, clearance, screenFoundation, screenPose,
+  includeFineAlignments = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -248,7 +258,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   if (!Array.isArray(centers) || !centers.length || centers.length > 8 || typeof acceptPlacement !== 'function' ||
       !centers.every(center => Array.isArray(center) && center.length === 3 && center.every(Number.isSafeInteger))) return result;
   const tryPlot = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
-    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt,
+    isReserved, tradeApproach, supportApproach, detourApproach, bearingColumnAt, clearance,
     screenPose: screenPose && (pose => {
       const resultAtPose = screenPose(pose);
       if (resultAtPose === false || typeof resultAtPose === 'string') result.screenedPoseRefusals = (result.screenedPoseRefusals ?? 0) + 1;
