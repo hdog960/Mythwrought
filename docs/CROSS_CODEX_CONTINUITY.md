@@ -144,7 +144,7 @@ Personal recovery 1259 preserves a separate fresh stock creation and all 4,326 g
 
 For the shared Manual 1/4 support diagnostic, materialize the baseline and current exact packages with `node tools/devkit/materialize-stage.mjs OUTPUT`. Then run `node tools/civilization/audit-manual14-support-lookups.mjs BASELINE_STAGE CANDIDATE_STAGE VERIFIED_STAGE NATIVE_DRAFT`. Pass the canonical `ordinary-sunford-city-v1188-native-construction-and-paving.json.gz` and `ordinary-sunford-city-v1190-third-stock-district-native.json.gz` as the last two inputs. The standard Node setup is sufficient. Output is JSON on stdout and no cache is required. Give the A/B run a dedicated processor or otherwise keep competing work off its CPU.
 
-Materialized stages include the network recovery page when the verified worker uses it. The tool checks the page's release against that worker and reports `recoverySha256` separately from the offline asset manifest.
+Materialized stages include both the network recovery page and its executable module when the verified worker uses them. The tool checks the page's release against that worker and reports `recoverySha256` and `recoveryModuleSha256` separately from the offline asset manifest.
 
 ### Original regional inn terrain and lodging
 

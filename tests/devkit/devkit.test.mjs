@@ -1,8 +1,11 @@
 import { strict as assert } from 'node:assert';
-import { mkdtemp, rm, rmdir, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdtemp, readFile, rm, rmdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { authenticate, diagnose, plan } from '../../tools/devkit/inspect.mjs';
 import { digest, makeRepo, repository } from '../../tools/devkit/repo.mjs';
 
@@ -14,6 +17,37 @@ const archive = Buffer.from('controlled artifact bytes');
 const gate = { head: source, tree, workflow: '.github/workflows/fixture.yml', workflowBlob, branch: 'fixture', run: 42, attempt: 2,
   job: 43, jobName: 'check', steps: ['execute'], fixture: 'f'.repeat(40), reuse: 'toolkit-only',
   artifact: { id: 44, name: 'proof', digest: digest(archive) } };
+
+test('materialized stages carry both network recovery assets without changing the cache inventory', async () => {
+  const root = await mkdtemp(join(tmpdir(), 'mw-devkit-recovery-'));
+  const candidate = join(root, 'stage');
+  const source = fileURLToPath(new URL('../../tools/devkit/materialize-stage.mjs', import.meta.url));
+  const release = 'exact-recovery-rc1';
+  const index = '<html>Game</html>';
+  const worker = `const ASSET_RELEASE='${release}';\nconst recovery=new URL('recover.html',root);`;
+  const recovery = `<html data-mw-release="${release}"><script type="module" src="./recover.mjs"></script></html>`;
+  const module = 'export const repairAvailable = true;\n';
+  const sha = contents => createHash('sha256').update(contents).digest('hex');
+  const manifest = JSON.stringify({ version: '20261214-v1241', assets: { './': sha(index), './sw-m5.js': sha(worker) } });
+  try {
+    await Promise.all(Object.entries({ 'index.html': index, 'sw-m5.js': worker, 'recover.html': recovery,
+      'nonblock-stage-assets.json': manifest }).map(([file, text]) => writeFile(join(root, file), text)));
+    const run = () => spawnSync(process.execPath, [source, candidate], { cwd: root, encoding: 'utf8' });
+    const missing = run();
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /recover\.mjs/);
+    await assert.rejects(readFile(join(candidate, 'nonblock-stage-assets.json')), { code: 'ENOENT' });
+
+    await writeFile(join(root, 'recover.mjs'), module);
+    const complete = run();
+    assert.equal(complete.status, 0, complete.stderr);
+    assert.deepEqual(JSON.parse(complete.stdout), { version: '20261214-v1241', assets: 2, files: 2,
+      assetBytes: index.length + worker.length, linked: 0, copied: 2, manifestSha256: sha(manifest),
+      recoverySha256: sha(recovery), recoveryModuleSha256: sha(module) });
+    assert.deepEqual(await Promise.all(['recover.html', 'recover.mjs', 'nonblock-stage-assets.json']
+      .map(file => readFile(join(candidate, file), 'utf8'))), [recovery, module, manifest]);
+  } finally { await rm(root, { recursive: true }); }
+});
 
 function responses(overrides = {}) {
   return {

@@ -25,7 +25,7 @@ if (await lstat(stage).then(() => true, error => { if (error.code !== 'ENOENT') 
 
 const temporary = await mkdtemp(resolve(dirname(stage), '.' + basename(stage) + '-'));
 let linked = 0, copied = 0, assetBytes = 0;
-let recoverySha256;
+let recoverySha256, recoveryModuleSha256;
 try {
   for (let first = 0; first < entries.length; first += 32) {
     const batch = await Promise.allSettled(entries.slice(first, first + 32).map(async ([path, sha]) => {
@@ -61,10 +61,18 @@ try {
       const cached = Object.hasOwn(assets, './recover.html');
       const target = resolve(temporary, 'recover.html');
       const recovery = await readFile(cached ? target : 'recover.html');
-      if (!release || !recovery.toString().includes('data-mw-release="' + release + '"'))
+      const html = recovery.toString();
+      if (!release || !html.includes('data-mw-release="' + release + '"'))
         throw Error('Stage recovery document does not match the verified worker release');
+      if (!html.includes('src="./recover.mjs"')) throw Error('Stage recovery document does not reference its recovery module');
+      const moduleTarget = resolve(temporary, 'recover.mjs');
+      const moduleCached = Object.hasOwn(assets, './recover.mjs');
+      const module = await readFile(moduleCached ? moduleTarget : 'recover.mjs');
+      if (!module.length) throw Error('Stage recovery module is empty');
       if (!cached) await writeFile(target, recovery, { flag: 'wx' });
+      if (!moduleCached) await writeFile(moduleTarget, module, { flag: 'wx' });
       recoverySha256 = digest(recovery);
+      recoveryModuleSha256 = digest(module);
     }
   }
   await writeFile(resolve(temporary, manifestName), manifest, { flag: 'wx' });
@@ -74,4 +82,4 @@ try {
   throw error;
 }
 console.log(JSON.stringify({ version, assets: inventory.length, files: entries.length, assetBytes, linked, copied,
-  manifestSha256: digest(manifest), recoverySha256 }));
+  manifestSha256: digest(manifest), recoverySha256, recoveryModuleSha256 }));

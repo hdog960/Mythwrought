@@ -62,9 +62,9 @@ export async function verifySwitchbackReceiving(reviewPath, contract, installed,
   assert.deepEqual(Object.keys(views).sort(), [...visualViews.keys()].sort());
   const reviewFolder = dirname(resolve(reviewPath));
   for (const [id, plan] of visualViews) {
-    const { report, reportSha256, imageSha256 } = views[id];
+    const { report, reportSha256, imageSha256, image } = views[id];
     const reportPath = resolve(reviewFolder, report), location = relative(reviewFolder, reportPath);
-    assert.ok(location && !isAbsolute(location) && !location.startsWith('..' + sep));
+    assert.ok(location && !isAbsolute(location) && location !== '..' && !location.startsWith('..' + sep));
     const rawReport = await readFile(reportPath);
     assert.equal(sha(rawReport), reportSha256);
     const run = JSON.parse(unpack(rawReport));
@@ -77,12 +77,13 @@ export async function verifySwitchbackReceiving(reviewPath, contract, installed,
     [canonicalId, sourceVersion, turns, plan, { width: 932, height: 430 }, 483, 6, 7, true, 0, false]);
     const capture = visual.captures.find(view => view.id === id);
     assert.equal(capture.filename, id + '.png');
-    assert.equal(capture.filename, basename(capture.filename));
+    const imageName = image ?? capture.filename;
+    assert.ok(imageName.endsWith('.png') && imageName === basename(imageName));
     assert.ok(capture.pose.onGround && capture.vertices > 0);
     if (id === 'drying-corner') assert.ok(capture.naturalMovement?.consecutiveClear >= 3,
       'The original drying furnishings still require the unobstructed stock capture');
     if (visual.supplemental) assert.ok(capture.residency?.length && capture.residency.every(row => row.resident));
-    const png = await readFile(resolve(dirname(reportPath), capture.filename));
+    const png = await readFile(resolve(dirname(reportPath), imageName));
     assert.deepEqual([sha(png), png.length, png.readUInt32BE(16), png.readUInt32BE(20)],
       [imageSha256, capture.bytes, 932, 430]);
     assert.equal(capture.sha256, imageSha256);

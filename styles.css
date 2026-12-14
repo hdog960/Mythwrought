@@ -324,6 +324,11 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .creative-hud{display:inline-flex;flex:none;align-items:center;justify-content:center;gap:4px;border:1px solid #c8ab75;border-radius:7px;background:#263f39;color:#f5edc8;min-height:26px;padding:2px 5px;font-size:clamp(9px,1.2vw,11px);font-weight:850;white-space:nowrap;touch-action:manipulation}
 .creative-hud input{margin:0;width:15px;height:15px;accent-color:#9fe2ae}
 .creative-hud:has(input:checked){background:#3f754d;border-color:#c8ec9e;color:white}
+@media(max-height:390px){
+  .helpbody.compact-menu{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);column-gap:8px;align-content:start}
+  .compact-menu-heading,.compact-menu-actions,.compact-menu-status,.compact-menu>#advancedMenu{grid-column:1/-1}
+  .compact-menu .world-mode-choice{margin:0;padding:0 4px}
+}
 @media(max-height:355px){.helpbody.compact-menu{padding:8px 10px}.compact-menu-heading{top:-8px;padding-bottom:6px}.compact-menu-actions button,.compact-menu-heading button,.compact-menu summary{min-height:36px}.compact-menu-status p{font-size:10px!important}}
 @media(max-width:700px){.bezel:not(.foot){gap:4px;padding-inline:4px}.bezel:not(.foot)>span:first-child{display:none}.bezel b{font-size:10px;letter-spacing:0}.bezel small{font-size:8px}.creative-hud{padding-inline:3px;gap:2px}.creative-hud input{width:12px;height:12px}}
 

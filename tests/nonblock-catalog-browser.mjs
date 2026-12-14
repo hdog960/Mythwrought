@@ -126,10 +126,21 @@ try{
     window.__mythwroughtTest.aimAtStagedPoint(...point);
     return at;
   },aim);
-  const waitForTerrain=({x,z})=>page.waitForFunction(center=>{
-    const data=document.querySelector('#scene').dataset;
-    return data.chunkCenter===center&&Number(data.loadedChunks)===25&&Number(data.pendingChunks)===0;
-  },chunkCoord(x)+','+chunkCoord(z),{timeout:45000});
+  async function waitForTerrain({x,z}){
+    const center=chunkCoord(x)+','+chunkCoord(z);
+    try{
+      await page.waitForFunction(expected=>{
+        const data=document.querySelector('#scene').dataset;
+        return data.chunkCenter===expected&&Number(data.loadedChunks)===25&&Number(data.pendingChunks)===0;
+      },center,{timeout:45000});
+    }catch(error){
+      const observed=await canvas.evaluate(({dataset})=>({
+        chunkCenter:dataset.chunkCenter,loaded:dataset.loadedChunks,pending:dataset.pendingChunks,
+        renderedFrames:dataset.renderedFrames,x:dataset.playerX,z:dataset.playerZ,feet:dataset.playerFeet,
+      }));
+      throw Error('Original scenery terrain did not settle: '+JSON.stringify({center,x,z,observed,errors}),{cause:error});
+    }
+  }
   await waitForTerrain(await setView(benchmark));
   await page.waitForFunction(expected=>{
     const data=document.querySelector('#scene').dataset;
