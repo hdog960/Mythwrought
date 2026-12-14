@@ -14,20 +14,34 @@ function baseKeys(seed) {
   return [primary, primary + SAVE_JOURNAL_SUFFIX, primary + SAVE_BACKUP_SUFFIX];
 }
 
+function pack3SaveKeys(seed) {
+  const key = pack3OverlayKey(seed);
+  return [key, key + PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX];
+}
+
+export function bindVillagePack3Save(storage, seed, recorded) {
+  const keys = pack3SaveKeys(seed);
+  const bytes = recorded ?? keys.map(key => storage.getItem(key));
+  return { bytes, matches: saves => keys.every((key, index) => saves.getItem(key) === bytes[index]) };
+}
+
+export function isVillagePavingStage({ road, extension }) {
+  return Array.isArray(road) || /^street--?\d+--?\d+--?\d+$/.test(extension ?? '');
+}
+
 export function villagePlacementSaveKeys(seed, { includePack3 = false } = {}) {
   const base = baseKeys(seed);
   const profile = base[0] + BIOME_PROFILE_SUFFIX;
   const pack2 = pack2StorageKey(seed);
   const manual14 = MANUAL14_STORAGE_PREFIX + seed;
   const pack5 = pack5SidecarKey(seed);
-  const pack3 = includePack3 ? pack3OverlayKey(seed) : null;
   return {
     base,
     profile: [profile, profile + '-journal'],
     pack2: [pack2, pack2 + '-journal', pack2 + '-backup'],
     manual14: [manual14, manual14 + ':previous-good'],
     pack5: [pack5, pack5 + '.journal', pack5 + '.backup'],
-    ...(pack3 ? { pack3: [pack3, pack3 + PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX] } : {}),
+    ...(includePack3 ? { pack3: pack3SaveKeys(seed) } : {}),
   };
 }
 
@@ -50,8 +64,12 @@ export function draftVillagePlacementStorage(seed, snapshot) {
 
 // Publish a native draft whose complete stage has already been matched to the
 // reviewed source. Every interrupted key must still match one of its two images.
-export function writeReviewedVillageSave(storage, { seed, before, staged }) {
+export function writeReviewedVillageSave(storage, stage) {
+  const { seed, before, staged } = stage;
   const options = { includePack3: Object.hasOwn(staged, 'pack3') };
+  const roof = !options.includePack3 && isVillagePavingStage(stage) ? bindVillagePack3Save(storage, seed, [null, null]) : null;
+  const sameRoof = () => !roof || roof.matches(storage);
+  if (!sameRoof()) return false;
   const observed = readVillagePlacementSave(storage, seed, options);
   if (Object.entries(observed).some(([owner, values]) => values.some((bytes, index) =>
     bytes !== before[owner][index] && bytes !== staged[owner][index]))) return false;
@@ -62,19 +80,19 @@ export function writeReviewedVillageSave(storage, { seed, before, staged }) {
     for (let index = group.length - 1; index >= 0; index--) {
       const key = group[index], bytes = staged[owner][index], prior = storage.getItem(key);
       if (prior === bytes) continue;
-      if (prior !== observed[owner][index]) return false;
+      if (prior !== observed[owner][index] || !sameRoof()) return false;
       if (bytes === null) storage.removeItem(key);
       else storage.setItem(key, bytes);
       if (storage.getItem(key) !== bytes) throw Error('Reviewed settlement save readback failed');
     }
   }
-  return true;
+  return sameRoof();
 }
 
 // The durable owner may also complete an interrupted Pack 2 or base journal
 // when all construction sidecars already match the verified staging.
 export function repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority,
-  resumePartial = false } = {}) {
+  resumePartial = false, paving = false } = {}) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof hasWriteAuthority !== 'function')
     return { ok: false, state: 'invalid-request' };
 
@@ -108,13 +126,19 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
     // Pre-Pack 3 witnesses remain byte-compatible. Check any since-placed
     // shaped construction against the candidate terrain before recovery.
     const unrecordedRoof = includePack3 ? null : storage.getItem(roofKey);
-    const roofStillCurrent = () => includePack3 || storage.getItem(roofKey) === unrecordedRoof;
+    const legacyPaving = paving && !includePack3 ? bindVillagePack3Save(storage, seed, [null, null]) : null;
+    const roofStillCurrent = () => includePack3 || storage.getItem(roofKey) === unrecordedRoof &&
+      (!legacyPaving || legacyPaving.matches(storage));
     const observed = snapshot();
     const { state, ownerStates } = classifyVillagePlacementRecovery(before, staged, observed);
     if (state === 'staged') {
       reopen('primary', storage, unrecordedRoof);
-      return roofStillCurrent() ? { ok: true, state, repaired: false } : { ok: false, state: 'readback-conflict' };
+      return includePack3 || storage.getItem(roofKey) === unrecordedRoof
+        ? { ok: true, state, repaired: false } : { ok: false, state: 'readback-conflict' };
     }
+    // A completed legacy receipt can replay after later edits. A pending road
+    // write still needs the source generation used when it was staged.
+    if (legacyPaving && !legacyPaving.matches(storage)) return { ok: false, state: 'unknown-bytes' };
     const earlyInterrupt = resumePartial && state === 'partial' &&
       (ownerStates.base === 'prior' || ownerStates.base === 'staged-backup') &&
       (includePack3 ? ['manual14', 'pack5', 'pack3'] : ['manual14', 'pack5'])

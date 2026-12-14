@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
@@ -10,8 +11,9 @@ import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
-import { consecutiveVillageRoadStages, encodeVillagePlacementStage, openVillagePlacementStage,
-  villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { consecutiveVillageRoadStages, encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
+  repairVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { prepareVillageBridgePlacement, prepareVillageRoadPlacement, writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
@@ -377,4 +379,72 @@ test('the native oasis bridge protects a Pack 3 save from another tab and binds 
   assert.ok(deck.every(cell => cold.get(...cell) === BLOCK.WOOD));
   assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions).pack3, roofs);
   assert.equal(createPack3LiveBridge(cold, storage).getAt(...upper)?.asset, asset);
+});
+
+test('native paving refuses an unrecorded Pack 3 obstruction during live use and legacy recovery', async () => {
+  const fixture = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v309-snow-cottage-roof.json', import.meta.url);
+  const { site, plan } = JSON.parse(await readFile(fixture, 'utf8'));
+  const seed = 180, generator = 'mythwrought-world-ascension-v45', chooser = planM2WorldChoice(String(seed));
+  const scope = { site: site.id, seed, generator };
+  const source = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged: world } = await openVillageDraft(source);
+  const route = [[-1985, 13, 345], [-1984, 14, 345], [-1983, 14, 345]];
+  const prepare = (disk, mounted) => prepareVillageRoadPlacement({ getWorld: () => mounted, storage: disk, site, route,
+    plots: [plan], reserved: () => false, verifyNavigation: true });
+  const candidate = prepare(storage, world);
+  assert.ok(candidate.ok, JSON.stringify(candidate));
+  const { stage } = openVillagePlacementStage(candidate.record, scope);
+  assert.equal(Object.hasOwn(stage.before, 'pack3'), false);
+  assert.equal(Object.hasOwn(stage.staged, 'pack3'), false);
+  assert.equal(createHash('sha256').update(candidate.record).digest('hex'),
+    '54c19ac0e5407bde63ce82b7648be77c80e1a660848255545a2733e7bc1aa5d1');
+  const authority = { storage, isolated: false, scope, verifyWriteAuthority: ({ seed: actual }) => seed === actual };
+  const otherOwner = createPack3LiveBridge(openM2World(storage, chooser).world, storage);
+  const obstructed = route[1];
+  assert.ok(otherOwner.placeMany([{ at: obstructed, asset: 'pack3:025', orientation: 0 }]).ok);
+  const roofBytes = otherOwner.lastSeenRaw;
+  const keyOptions = { includePack3: true };
+  const expectedBefore = { ...stage.before, pack3: [roofBytes, null] };
+
+  const result = await candidate.place({ ...authority, record: candidate.record });
+  assert.equal(result.state, 'stale-road');
+  assert.equal(storage.getItem(villagePlacementWitnessKey(seed)), null);
+  assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions), expectedBefore);
+  assert.throws(() => writeStagedVillagePaving(storage, scope, candidate.record), /exact village paving could not be applied/);
+  const extension = 'street-' + route.at(-1).join('-');
+  const street = encodeVillagePlacementStage({ ...scope, plans: [plan],
+    before: stage.before, staged: stage.staged, extension });
+  assert.equal(writeReviewedVillageSave(storage, openVillagePlacementStage(street, scope).stage), false);
+  assert.equal(inspectVillagePlacementStage(storage, candidate.record, scope, { preparing: true }).state, 'unknown-bytes');
+  assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions), expectedBefore);
+
+  const base = villagePlacementSaveKeys(seed).base;
+  const interrupted = storageForVillageImage(seed, stage.staged);
+  interrupted.setItem(base[0], stage.before.base[0]);
+  interrupted.setItem(otherOwner.key, roofBytes);
+  const paused = readVillagePlacementSave(interrupted, seed, keyOptions);
+  assert.deepEqual(repairVillagePlacementStage(interrupted, candidate.record, scope, value => value === seed),
+    { ok: false, state: 'unknown-bytes' });
+  assert.deepEqual(readVillagePlacementSave(interrupted, seed, keyOptions), paused);
+
+  // A historically staged road is still recognized. Reconstruct its physical
+  // prior false success to verify the competing roof obstructs both walks.
+  const blockedDisk = storageForVillageImage(seed, { ...stage.staged, pack3: [roofBytes, null] });
+  const { world: blocked } = openM2World(blockedDisk, chooser);
+  assert.equal(createPack3LiveBridge(blocked, blockedDisk).getAt(...obstructed)?.asset, 'pack3:025');
+  const blockedRoutes = verifyPavedVillageConnections(blocked, [route]);
+  for (const direction of ['forward', 'reverse']) {
+    assert.equal(blockedRoutes[direction].reason, 'TARGET_NOT_REACHED');
+    assert.deepEqual(blockedRoutes[direction].blockedAt, { x: obstructed[0], feet: obstructed[1], z: obstructed[2] });
+  }
+  assert.equal(inspectVillagePlacementStage(blockedDisk, candidate.record, scope).state, 'staged');
+
+  const clean = storageForVillageImage(seed, stage.before);
+  const { world: cleanWorld } = openM2World(clean, chooser);
+  const accepted = prepare(clean, cleanWorld);
+  assert.equal(accepted.record, candidate.record);
+  assert.equal((await accepted.place({ ...authority, storage: clean, record: accepted.record })).state, 'staged');
+  assert.deepEqual(readVillagePlacementSave(clean, seed), stage.staged);
+  const { world: reopened } = openM2World(clean, chooser);
+  assert.deepEqual(verifyPavedVillageConnections(reopened, [route]), { ok: true });
 });

@@ -4,7 +4,7 @@ import { saveFingerprint } from '../persistence.mjs';
 import { worldSlotKey } from '../seeds.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
-import { readVillagePlacementSave, repairVillagePlacementSave } from './placement-save-repair.mjs';
+import { bindVillagePack3Save, isVillagePavingStage, readVillagePlacementSave, repairVillagePlacementSave } from './placement-save-repair.mjs';
 import { settlementClassAtRegion } from './site-discovery.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 import { expandTerrainDelta, expandTerrainRuns, MAX_TERRAIN_RUN_ROWS, packTerrainDelta, packTerrainRuns } from '../terrain-save-runs.mjs';
@@ -470,9 +470,12 @@ export function inspectVillagePlacementStage(storage, record, expectedScope, { p
   const repeated = preparing ? repeatedBuildingType(plots) : null;
   if (repeated) return { state: 'duplicate-building-type', type: repeated };
   try {
-    return classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed, {
-      includePack3: Object.hasOwn(staged, 'pack3'),
-    }));
+    const includePack3 = Object.hasOwn(staged, 'pack3');
+    const status = classifyVillagePlacementRecovery(before, staged, readVillagePlacementSave(storage, seed, { includePack3 }));
+    if (!includePack3 && isVillagePavingStage(result.stage) && ['prior', 'partial', 'journal-recoverable'].includes(status.state) &&
+        !bindVillagePack3Save(storage, seed, [null, null]).matches(storage))
+      return { state: 'unknown-bytes', ownerStates: { ...status.ownerStates, pack3: 'unknown' } };
+    return status;
   } catch {
     return { state: 'owner-unavailable' };
   }
@@ -482,5 +485,6 @@ export function repairVillagePlacementStage(storage, record, expectedScope, hasW
   const result = openVillagePlacementStage(record, expectedScope);
   if (!result.stage) return { ok: false, state: result.state };
   const { seed, before, staged } = result.stage;
-  return repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority, resumePartial });
+  return repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority, resumePartial,
+    paving: isVillagePavingStage(result.stage) });
 }

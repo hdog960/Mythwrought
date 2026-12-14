@@ -1,7 +1,7 @@
-import { matchesPack3OverlayGeneration, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
+import { matchesPack3OverlayGeneration } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
-import { draftVillagePlacementStorage, readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
+import { bindVillagePack3Save, draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -10,7 +10,8 @@ import { verifyPavedVillageConnections } from './village-connection.mjs';
 import { paveVillageRoad, prepareCityRoad, prepareTownRoad, prepareVillageRoad } from './village-road.mjs';
 import { BLOCK } from '../voxel.mjs';
 
-const writeRoad = (storage, scope, cells, verifyRoutes, constructionOwners) => {
+const writeRoad = (storage, scope, cells, roof, verifyRoutes, constructionOwners) => {
+  if (!roof.matches(storage)) return { ok: false };
   const { world, base, source } = openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || base.generationProfile?.generator !== scope.generator || !paveVillageRoad(world, cells))
     return { ok: false };
@@ -24,13 +25,23 @@ const writeRoad = (storage, scope, cells, verifyRoutes, constructionOwners) => {
       return { ok: false, sectionKey: error.sectionKey, reason: error.message };
     }
   }
-  return saveM2World(storage, world);
+  const requireRoof = () => {
+    if (!roof.matches(storage)) throw Error('Paving construction source changed');
+  };
+  const saves = {
+    getItem: key => storage.getItem(key),
+    setItem(key, bytes) { requireRoof(); storage.setItem(key, bytes); },
+    removeItem(key) { requireRoof(); storage.removeItem(key); },
+  };
+  const result = saveM2World(saves, world);
+  return roof.matches(storage) ? result : { ok: false };
 };
 
 export function writeStagedVillagePaving(storage, scope, record) {
   const { stage } = openVillagePlacementStage(record, scope);
-  if (!stage?.road || !writeRoad(storage, scope, stage.road).ok)
-    throw Error('The exact village paving could not be applied');
+  if (!stage?.road) throw Error('The exact village paving could not be applied');
+  const roof = bindVillagePack3Save(storage, scope.seed, stage.before.pack3 ?? [null, null]);
+  if (!writeRoad(storage, scope, stage.road, roof).ok) throw Error('The exact village paving could not be applied');
 }
 
 export const prepareVillageRoadPlacement = options => prepareRoadPlacement(prepareVillageRoad, options);
@@ -45,23 +56,21 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
   const { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile.generator });
   // Bind a mounted Pack 3 generation, including the transition from an empty slot.
-  const roofKeys = villagePlacementSaveKeys(seed, { includePack3: true }).pack3;
-  const roofBefore = roofKeys.map(key => storage.getItem(key));
-  const sameRoof = saves => roofKeys.every((key, index) => saves.getItem(key) === roofBefore[index]);
-  const includePack3 = Boolean(world.pack3Runtime?.size()) || roofBefore.some(bytes => bytes !== null);
+  const roof = bindVillagePack3Save(storage, seed);
+  const includePack3 = Boolean(world.pack3Runtime?.size()) || roof.bytes.some(bytes => bytes !== null);
   const owners = { includePack3, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
   const before = readVillagePlacementSave(storage, seed, owners);
   if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()) ||
-      !sameRoof(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roofBefore[0]))
+      !roof.matches(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roof.bytes[0]))
     return { ok: false, state: 'unsaved-source' };
 
   function writeBridge(writes) {
-    if (!sameRoof(writes)) return { ok: false };
+    if (!roof.matches(writes)) return { ok: false };
     const { world: candidate, base, source } = openM2World(writes, planM2WorldChoice(String(seed)));
     if (source !== 'primary' || base.generationProfile?.generator !== scope.generator ||
         plan.deck.some(at => candidate.get(...at) !== BLOCK.AIR)) return { ok: false };
     mountSettlementConstruction(candidate, writes, owners);
-    if (!plan.deck.every(at => candidate.set(...at, plan.material)) || !sameRoof(writes)) return { ok: false };
+    if (!plan.deck.every(at => candidate.set(...at, plan.material)) || !roof.matches(writes)) return { ok: false };
     return saveM2World(writes, candidate);
   }
 
@@ -71,7 +80,7 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
   const anchor = plan.deck.toSorted(([x, , z], [a, , b]) => x - a || z - b)[0];
   const extension = 'bridge-' + anchor.join('-');
   const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, extension });
-  const isCurrent = () => getWorld() === world && sameRoof(storage) && plan.isCurrent();
+  const isCurrent = () => getWorld() === world && roof.matches(storage) && plan.isCurrent();
 
   async function place({ record: supplied, verifyWriteAuthority, ...options }) {
     if (supplied !== record) return { ok: false, state: 'unmatched-stage' };
@@ -92,17 +101,18 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile?.generator });
   const plan = prepareRoad(world, { site, route, routes, reserved, retainNaturalApproaches });
   if (!plan) return { ok: false, state: 'road-preflight' };
-  const includePack3 = Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null;
+  const roof = bindVillagePack3Save(storage, seed);
+  const includePack3 = Boolean(world.pack3Runtime?.size()) || roof.bytes.some(bytes => bytes !== null);
   const saveOwners = { includePack3, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
   const before = readVillagePlacementSave(storage, seed, saveOwners);
   const pack2 = world.pack2Snapshot();
   if (before.base[0] !== JSON.stringify(world.save()) ||
       (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
     return { ok: false, state: 'unsaved-source' };
-  if (includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, before.pack3[0]))
+  if (!roof.matches(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roof.bytes[0]))
     return { ok: false, state: 'unsaved-source' };
   const staging = draftVillagePlacementStorage(seed, before);
-  const result = writeRoad(staging, scope, plan.cells, verifyNavigation ? routes ?? [route] : undefined, saveOwners);
+  const result = writeRoad(staging, scope, plan.cells, roof, verifyNavigation ? routes ?? [route] : undefined, saveOwners);
   if (result.navigation) return { ok: false, state: 'road-navigation', ...result.navigation };
   if (!result.ok) return { ok: false, state: 'road-staging',
     ...(result.sectionKey && { sectionKey: result.sectionKey, reason: result.reason }) };
@@ -110,7 +120,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const extension = extendExistingStreet ? 'street-' + route.at(-1).join('-') : undefined;
   const detail = extension ? { extension } : { road: plan.cells };
   const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, ...detail });
-  const sameSource = () => getWorld() === world && plan.sameRevision();
+  const sameSource = () => getWorld() === world && roof.matches(storage) && plan.sameRevision();
   const isCurrent = () => sameSource() && plan.isCurrent();
 
   async function place({ record: supplied, verifyWriteAuthority, ...options }) {
@@ -120,7 +130,7 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
       verifyWriteAuthority: identity => verifyWriteAuthority(identity) === true && sameSource() }, async owner => {
       if (!isCurrent()) return { ok: false, state: 'stale-road' };
       const result = await owner.prepare(record);
-      return result.state === 'prior' ? owner.apply(writes => writeRoad(writes, scope, plan.cells)) : result;
+      return result.state === 'prior' ? owner.apply(writes => writeRoad(writes, scope, plan.cells, roof)) : result;
     });
   }
   return Object.freeze({ ok: true, record, ...(extension ? { extension } : {}), place });
