@@ -1,0 +1,47 @@
+{
+  "status": "pending-canonical-review",
+  "privateStage": "20261214-v124409",
+  "scope": {
+    "seed": 1417612859,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1417612859:1:5"
+  },
+  "fixtureSha256": "355a000770b221b8c1128ab7a4b9df7da98b466d70447b04d3d94797f840b9d5",
+  "placementSha256": "cfb7016fc4fd4ddcba1406545b28506b7a183eb2723c96735fe9be211be5f39d",
+  "linkedPavingRereadSha256": "38494c0a590a6b6b5aff8f46b77b933f17658d882866c73bbbebd98076bee39f",
+  "originalWorldUnchanged": true,
+  "identicalPlacementBytes": true,
+  "originalVersions": 3030,
+  "privateQualifiedVersions": 193,
+  "observedSourceReads": [
+    "assets/civilization/ordinary-desert-production/services/e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6.json.gz",
+    "assets/civilization/ordinary-desert-production/services/501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4.json.gz"
+  ],
+  "bindings": [
+    {
+      "canonicalId": "r1:farm-barn:desert:medium:002",
+      "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+      "publicCell": [
+        1347,
+        13,
+        4239
+      ],
+      "routePositions": 22
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:small:002",
+      "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+      "publicCell": [
+        1202,
+        11,
+        4272
+      ],
+      "routePositions": 27
+    }
+  ],
+  "productionQualified": false,
+  "installedQualified": false,
+  "milliseconds": 9249,
+  "producerReportSha256": "eae429d1a20815c122ded4efa1cee8554d4962eb9f506a4ee410aa21b458925d",
+  "qualificationScope": "Native source loading and materialization from the corrected immutable private stage. The archived authored stage storage was used as input. Installed ordinary settlement index qualification is separate."
+}
