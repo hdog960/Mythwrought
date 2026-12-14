@@ -193,7 +193,14 @@ page.on('pageerror', error => report.errors.push(error.message));
 page.on('dialog', dialog => dialog.accept());
 try {
   const launch = origin + (scoped ? '?alpha-preview' : '?alpha-preview&civ-qualification=reviewed-procedural-snow-38612');
-  if (isolated) {
+  const reopenFrostgate = Boolean(frostgatePath && reuseScopedFixture);
+  if (reopenFrostgate) {
+    report.stage = 'cold reopen the existing Frostgate browser profile';
+    await save();
+    await context.setOffline(true);
+    const response = await page.goto(launch, { waitUntil: 'domcontentloaded' });
+    assert.ok(response?.fromServiceWorker());
+  } else if (isolated) {
     const bootstrap = origin + 'native-stage-start';
     await page.route(bootstrap, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
     await page.goto(bootstrap);
@@ -202,15 +209,17 @@ try {
     await page.goto(launch, { waitUntil: 'domcontentloaded' });
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   }
-  report.stage = isolated ? 'start the recovery shell for the scoped Snow receipt' : 'start the exact Snow browser runtime';
-  await save();
-  if (!isolated) await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
-  report.stage = 'install and verify the complete offline cache';
-  await save();
-  assert.equal(await page.evaluate(async () => {
-    const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
-    return (await ensureM5OfflineCache()).supported;
-  }), true);
+  if (!reopenFrostgate) {
+    report.stage = isolated ? 'start the recovery shell for the scoped Snow receipt' : 'start the exact Snow browser runtime';
+    await save();
+    if (!isolated) await wait(() => Boolean(window.__mythwroughtTest), undefined, 420000);
+    report.stage = 'install and verify the complete offline cache';
+    await save();
+    assert.equal(await page.evaluate(async () => {
+      const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
+      return (await ensureM5OfflineCache()).supported;
+    }), true);
+  }
   await wait(() => Boolean(navigator.serviceWorker.controller));
   await context.setOffline(true);
   const initial = isolated ? null : await page.evaluate(() => window.__mythwroughtTest.fourBiomeProfile());
@@ -222,13 +231,15 @@ try {
       identity: scope, ...scoped, expected: [placementSha256, pavedStageSha256], name: originalSettlement?.name ?? 'Frostgate',
     });
     assert.ok(recovered);
-    if (isolated) await page.evaluate(async () => {
-      const { RENDER_PREF } = await import('/src/render-budget.mjs');
-      localStorage.setItem(RENDER_PREF, 'battery');
-    });
-    const response = isolated ? await page.goto(launch, { waitUntil: 'domcontentloaded' }) :
-      await page.reload({ waitUntil: 'domcontentloaded' });
-    assert.ok(response.fromServiceWorker());
+    if (!reopenFrostgate) {
+      if (isolated) await page.evaluate(async () => {
+        const { RENDER_PREF } = await import('/src/render-budget.mjs');
+        localStorage.setItem(RENDER_PREF, 'battery');
+      });
+      const response = isolated ? await page.goto(launch, { waitUntil: 'domcontentloaded' }) :
+        await page.reload({ waitUntil: 'domcontentloaded' });
+      assert.ok(response.fromServiceWorker());
+    }
   } else if (initial?.seed !== scope.seed || initial?.generator !== scope.generator) {
     await page.locator('#menu').tap();
     await page.locator('#newWorld').tap();
