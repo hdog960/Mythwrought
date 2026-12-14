@@ -157,10 +157,13 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
       report.services[service] = await buy(id, 'Cinnabar Produce Counter', 'artifice:material:threshed-grain', 'Threshed Grain',
         await worker('market-vendor', 'staff-produce-counter', 1));
     } else if (service === 'forge') {
-      const label = await page.evaluate(async canonicalId => {
+      const venue = await page.evaluate(async canonicalId => {
         const { openOrdinaryDesertProduction } = await import('/src/civilization/ordinary-desert-production.mjs');
-        return (await openOrdinaryDesertProduction()).catalog.get(canonicalId).name;
+        const entry = (await openOrdinaryDesertProduction()).catalog.get(canonicalId);
+        return entry && { canonicalId: entry.canonicalId, sourceVersion: entry.sourceVersion, name: entry.name };
       }, canonicalId);
+      assert.deepEqual([venue?.canonicalId, venue?.sourceVersion], [canonicalId, sourceVersion]);
+      const label = venue.name ?? 'Desert Blacksmith';
       report.services[service] = await buy(canonicalId, label, 'artifice:material:flint-flake', 'Flint Flake',
         await worker('blacksmith', 'work-at-anvil', 1));
     } else if (studies[service]) {
