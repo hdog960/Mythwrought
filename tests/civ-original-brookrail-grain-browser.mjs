@@ -17,7 +17,7 @@ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-s
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_BROOKRAIL_REPORT: output,
   CIV_FERNHOOK: fernhook, CIV_SWITCHBACK_SCOPED_STAGES: switchback, CIV_SWITCHBACK_PROFILE: directory,
   CIV_SWITCHBACK_VISUAL_PLAN: visualPath, CIV_SWITCHBACK_VISUAL_DIR: images, CIV_SWITCHBACK_PAID_VISUAL_RESUME: resume,
-  CIV_SWITCHBACK_DRYING_ONLY: dryOnly } = process.env;
+  CIV_SWITCHBACK_DRYING_ONLY: dryOnly, CIV_SWITCHBACK_RECOVERY: recover } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 const checkLodging = process.env.CIV_SPINNERBROOK === '1';
@@ -28,6 +28,7 @@ assert.ok(!(directory || visualPath || images || resume) || switchback);
 assert.ok(!(images || resume) || visualPath && images && directory);
 assert.ok(!visualPath || preflight || images);
 assert.ok(!dryOnly || dryOnly === '1' && !preflight && resume);
+assert.ok(!recover || recover === '1' && dryOnly);
 const archiveName = fernhook ? 'v395-woodland' : 'v392-negative88-temperate-city';
 const archive = switchback ?? new URL(`../docs/developer-checkpoints/evidence/2026-12-10/${archiveName}.stage.json.gz`, import.meta.url);
 const bytes = await readFile(archive);
@@ -310,6 +311,20 @@ async function captureSwitchback(paidLedger) {
 }
 
 async function reopenPaidVisualPhase() {
+  if (recover) {
+    report.stage = 'run the original online recovery page for the copied paid profile';
+    await saveReport();
+    const response = await page.goto(origin + 'recover.html', { waitUntil: 'domcontentloaded' });
+    assert.equal(response.status(), 200);
+    const recoveryRelease = await page.locator('html').getAttribute('data-mw-release');
+    assert.equal(recoveryRelease, earlier.release);
+    await wait(() => !document.querySelector('#openGame').hidden || !document.querySelector('#retryRecovery').hidden, null, 95000);
+    const status = await page.locator('#recoveryStatus').textContent();
+    report.onlineRecovery = { url: page.url(), status, release: recoveryRelease,
+      openGame: await page.locator('#openGame').isVisible(), retry: await page.locator('#retryRecovery').isVisible() };
+    await saveReport();
+    assert.ok(report.onlineRecovery.openGame && !report.onlineRecovery.retry, status);
+  }
   report.stage = 'offline reopen of the preserved Switchback paid visual phase';
   await saveReport();
   await context.setOffline(true);
