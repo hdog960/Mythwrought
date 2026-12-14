@@ -68,5 +68,21 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:inn:snow:small:001": {
+    "sourceVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+    "overrides": [
+      [
+        630,
+        {
+          "at": [
+            7,
+            3,
+            2
+          ],
+          "orientation": "south"
+        }
+      ]
+    ]
   }
 };
