@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+import { gunzipSync } from 'node:zlib';
+import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementStageScope }
+  from '../src/civilization/placement-stage.mjs';
 import { originalRegionalStableShelters } from '../src/civilization/original-stable-shelters.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { mobSaveKey } from '../src/mobs/live-game.mjs';
@@ -11,14 +13,20 @@ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-s
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_STABLE_STAGE: input, CIV_STABLE_REPORT: output } = process.env;
-assert.ok(input && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
-const { placement, paving } = JSON.parse(await readFile(input));
+const [mode, ...extra] = process.argv.slice(2);
+const prepareOnly = mode === '--prepare';
+assert.ok((mode === undefined || prepareOnly) && !extra.length && input && output &&
+  (prepareOnly || /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin)));
+const bytes = await readFile(input);
+const { placement, paving } = JSON.parse(input.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 const identity = villagePlacementStageScope(placement);
+assert.ok(consecutiveVillageRoadStages(placement, paving, identity), 'Stable fixture requires consecutive exact placement and paving');
 const { stage } = openVillagePlacementStage(placement, identity);
 const stable = stage.plots.find(plot => originalRegionalStableShelters.some(policy =>
   plot.canonicalId === policy.canonicalId && plot.sourceVersion === policy.sourceVersion && plot.turns === policy.turns));
 assert.ok(stable, 'The exact regional stable is absent from this native stage');
-const policy = originalRegionalStableShelters.find(row => row.canonicalId === stable.canonicalId);
+const policy = originalRegionalStableShelters.find(row => row.canonicalId === stable.canonicalId &&
+  row.sourceVersion === stable.sourceVersion && row.turns === stable.turns);
 assert.equal(stable.turns, 0);
 const [x, floor, z] = stable.origin;
 const columns = new Set(policy.columns.map(([dx, dz]) => [x + dx, z + dz].join(',')));
@@ -29,7 +37,16 @@ const approaches = policy.columns.flatMap(([dx, dz]) => directions.flatMap(([sx,
     position: [x + dx + .5, floor + 1, z + dz + .5], yaw: Math.atan2(sx, sz) }] : [];
 }));
 assert.ok(approaches.length);
-const expected = [placement, paving].map(raw => createHash('sha256').update(raw).digest('hex'));
+const fixtureApproaches = approaches.slice(0, 16);
+const sha = raw => createHash('sha256').update(raw).digest('hex');
+const expected = [placement, paving].map(sha);
+if (prepareOnly) {
+  const report = { stage: 'prepared exact regional stable fixture', identity, stable, stageSha256: sha(bytes),
+    receipts: expected, approachCandidates: approaches.length, plannedApproaches: fixtureApproaches,
+    installedQualified: false };
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+  process.exit(0);
+}
 const key = V8_STORAGE_PREFIX + mobSaveKey(identity.seed);
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath });
@@ -109,7 +126,7 @@ try {
   await saveReport();
   let cow, pen;
   report.refusedStances = [];
-  for (const [index, approach] of approaches.slice(0, 16).entries()) {
+  for (const [index, approach] of fixtureApproaches.entries()) {
     await move(approach.stance, approach.yaw);
     await openMenu();
     const result = await page.evaluate(position => {
