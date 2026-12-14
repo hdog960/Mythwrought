@@ -6,12 +6,22 @@ import {storageForVillageImage} from '../tools/civilization/village-plot-replay.
 import {openVillagePlacementStage,villagePlacementStageScope} from '../src/civilization/placement-stage.mjs';
 
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const [terrainPath, coursePath, sourcePath, output] = process.argv.slice(2);
+const [terrainPath, coursePath, sourcePath, output, candidateId, ...extra] = process.argv.slice(2);
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
-assert.ok(terrainPath && coursePath && sourcePath && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+assert.ok(terrainPath && coursePath && sourcePath && output && !extra.length && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 const native = JSON.parse(await readFile(coursePath));
-const proof=native.results[0];
+const canonicalId=candidateId??native.results[0]?.canonicalId;
+const witnesses=native.results.filter(row=>row.canonicalId===canonicalId);
+assert.equal(witnesses.length,1,'Pass one verified native workday identity');
+const [proof]=witnesses;
 assert.equal(proof.state,'native-workday');
+const terrain=JSON.parse(await readFile(terrainPath));
+const placements=terrain.results.filter(row=>row.canonicalId===canonicalId);
+assert.equal(placements.length,1,'Pass one verified native placement identity');
+const [placement]=placements;
+assert.equal(placement.state,'native-placement');
+assert.deepEqual([proof.sourceVersion,proof.origin,proof.turns,proof.stageSha256],
+  [placement.sourceVersion,placement.accepted.origin,placement.accepted.turns,placement.accepted.stageSha256]);
 const record = await readFile(terrainPath + '.' + proof.canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
 assert.equal(sha(record),proof.stageSha256);
 const source=await readFile(sourcePath);
@@ -20,6 +30,7 @@ const blueprint=JSON.parse(source), identity=villagePlacementStageScope(record);
 const {stage}=openVillagePlacementStage(record,identity);
 assert.deepEqual(stage.plots,[{canonicalId:proof.canonicalId,sourceVersion:proof.sourceVersion,origin:proof.origin,turns:proof.turns}]);
 assert.equal(native.scope,identity.site);
+assert.deepEqual(identity,{seed:terrain.seed,generator:terrain.generator,site:terrain.site.id});
 assert.equal(blueprint.id,proof.canonicalId);
 assert.ok(proof.forward.ok&&proof.reverse.ok&&['civic-hall','library'].includes(blueprint.type));
 const library=blueprint.type==='library';
