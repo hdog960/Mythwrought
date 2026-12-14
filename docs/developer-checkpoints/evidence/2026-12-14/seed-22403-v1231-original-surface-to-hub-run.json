@@ -1,0 +1,41 @@
+{
+  "implementation": "eb7fadd73c63ee3499ecc44456d392c7f0bab831",
+  "harness": "66505e4d646c16fda37b96d6e19b4c25405b19fc",
+  "build": "v1231",
+  "release": "20261214-frostgate-catalog-rc1",
+  "manifestSha256": "ecaad70a7b14ac1b13d22b9ac147e29b67adf8ccb464712af96daea79831775b",
+  "fixture": "docs/developer-checkpoints/evidence/2026-12-13/v925-business-seed-22403-observed-descent-native.json.gz",
+  "fixtureSha256": "5fb7d86b0415dcd57dd648812b1a0681933167b009c6999f4d8aaf15093c754e",
+  "routeSha256": "e62a5938fa89b7b6bf0a1764845ff669cbcab57c61a5e10f7cff4e1593fda328",
+  "reportSha256": "27dcd5bd09e8bf3de106e2e26eafc6aeaf4972735f50e90fc2aefcb42220a64c",
+  "compressedReportSha256": "a0a9580f5fd6a063b65b0e394c87c8c6d24919f19d0cc2f55aadba8220cc7e9e",
+  "browser": "Chromium 159.0.8154.58",
+  "playwright": "1.58.2",
+  "node": "v26.15.0",
+  "viewport": [
+    932,
+    430
+  ],
+  "command": "node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-hub",
+  "environment": {
+    "ALPHA_WA_DUNGEON_ROUTE": "docs/developer-checkpoints/evidence/2026-12-13/v925-business-seed-22403-observed-descent-native.json.gz",
+    "ALPHA_WA_ADVENTURE_REPORT": "<fresh output>.json",
+    "VEILREACH_ORIGIN": "http://127.0.0.1:49196/"
+  },
+  "attempt": 1,
+  "wallSeconds": 259.77,
+  "wrapperExitCode": 0,
+  "terminalReport": "complete",
+  "runnerStderrBytes": 0,
+  "stagedAtVerifiedSurface": [
+    58,
+    4,
+    695
+  ],
+  "coldAdventureReceipts": 3,
+  "coldDungeonRooms": [
+    "r0.0",
+    "r0.1"
+  ],
+  "physicalIphone": false
+}
