@@ -15,6 +15,7 @@ import { NATIVE_STARTER_WITNESS_LIMIT, readNativeStarterBirth } from '../mobs/li
 import { readVillageCohortPlacements, readVillageExtensionPlacements, readVillageServicePlacement,
   validVillagePlacementReceiptOutcome, villagePlacementReceiptRoute }
   from '../civilization/placement-stage.mjs';
+import { originalStallMerchantId } from '../civilization/market-stall-identity.mjs';
 import { planPrivateOasisCatch, privateFishingCatchSource, validPrivateOasisCatch } from './private-oasis-catch.mjs';
 import { readSettledStarterDamage } from './durable-attack-reservation.mjs';
 import { isLodgingSource, lodgingCheckInSource, lodgingRestSource, planSharedLodging, validLodgingAccount } from './shared-lodging-plan.mjs';
@@ -45,13 +46,18 @@ const validPolicyRef = value => typeof value === 'string' && /^[a-z0-9:._/-]{1,1
 function validSharedMerchantOffer(binding) {
   if (!binding || typeof binding.placementReference !== 'string' || !binding.terms) return false;
   const { terms } = binding;
-  const { stockCapacity, stock, items, itemId, playerFunds, merchantFunds, productionFunding } = terms;
-  const itemCapacity = privateCommerceInventoryCapacity(readPrivateInventory('{}', actorId), itemId);
+  const { stockCapacity, stock, items, itemId, playerFunds, merchantFunds, productionFunding, originalStall } = terms;
+  const itemCapacity = privateCommerceInventoryCapacity(readPrivateInventory('{}', actorId), itemId, Boolean(originalStall));
   if (itemCapacity === undefined || ![stockCapacity, stock, items, playerFunds, merchantFunds].every(natural) ||
       stockCapacity < 1 || stockCapacity > 999 || stock > stockCapacity || items > itemCapacity ||
       !/^[a-f0-9]{64}$/.test(terms.placementVersion ?? '') ||
       !['currencyRef', 'catalogRevision', 'valuationRevision', 'stockPolicyRevision'].every(key => validPolicyRef(terms[key])))
     return false;
+  if (originalStall !== undefined) {
+    if (!originalStall || Object.keys(originalStall).length !== 2) return false;
+    const merchantId = originalStallMerchantId(originalStall.buildingId, terms.placementVersion, originalStall.name);
+    if (!merchantId || merchantId !== terms.merchantId) return false;
+  }
   const production = barnProductionForStockPolicy(terms.stockPolicyRevision);
   if (production && (terms.merchantId !== production.canonicalId || itemId !== production.itemId ||
        stock !== 0 || stockCapacity !== production.capacity)) return false;
@@ -224,7 +230,8 @@ function sharedCommerceFrame(scope, terms, account, inventory, request, accessib
     catalogRevision: terms.catalogRevision, valuationRevision: terms.valuationRevision, stockPolicyRevision: terms.stockPolicyRevision,
     mode: 'survival', active: true, authorized: accessible, inReach: accessible, aggregateRevision: request.expectedRevision,
     stockCapacity: terms.stockCapacity, balance: account.wallet, merchantFunds: account.funds,
-    inventoryQuantity: inventory.stock[terms.itemId] ?? 0, inventoryCapacity: privateCommerceInventoryCapacity(inventory, terms.itemId),
+    inventoryQuantity: inventory.stock[terms.itemId] ?? 0,
+    inventoryCapacity: privateCommerceInventoryCapacity(inventory, terms.itemId, Boolean(terms.originalStall)),
     quoteInput: merchantQuoteInput(terms, account, side, quantity) };
 }
 
@@ -244,7 +251,8 @@ function matchingMerchantPlacement(placements, binding) {
   const placement = placements.find(receipt => receipt.request.evidence === binding.placementReference);
   const recorded = placement && placementReads.get(placement.request.source)(placement.request.evidence, placement.outcome);
   const plots = Array.isArray(recorded) ? recorded : recorded ? [recorded] : [];
-  return plots.some(plot => plot.canonicalId === binding.terms.merchantId &&
+  const buildingId = binding.terms.originalStall?.buildingId ?? binding.terms.merchantId;
+  return plots.some(plot => plot.canonicalId === buildingId &&
     plot.sourceVersion === binding.terms.placementVersion) ? placement : null;
 }
 
@@ -270,8 +278,10 @@ function readSharedMerchantOffers(receipts, placements, state) {
 function readBoundMerchantCounter(terms, readCounter, isCurrent) {
   if (isCurrent() !== true) return null;
   const counter = readCounter();
-  return counter?.canonicalId === terms.merchantId && counter.sourceVersion === terms.placementVersion &&
-    natural(counter.sourceRevision) ? counter : null;
+  if (counter?.sourceVersion !== terms.placementVersion || !natural(counter.sourceRevision)) return null;
+  const stall = terms.originalStall;
+  if (stall) return counter.canonicalId === stall.buildingId && counter.stall === stall.name ? counter : null;
+  return counter.canonicalId === terms.merchantId ? counter : null;
 }
 
 export async function quoteSharedMerchantOffer({ indexedDB, scope, seed, merchantId, isCurrent, readCounter, side, quantity }) {
@@ -351,7 +361,7 @@ export async function settleSharedMerchantOffer({ indexedDB, scope, seed, isCurr
   function applyCommerce(raw, plan) {
     const state = JSON.parse(raw);
     const slot = merchantSlot(state, terms.merchantId);
-    const inventory = applyPrivateCommerceInventory(readPrivateInventory(raw, actorId), plan);
+    const inventory = applyPrivateCommerceInventory(readPrivateInventory(raw, actorId), plan, Boolean(terms.originalStall));
     return inventory && slot?.account && replacePrivateInventory(
       JSON.stringify(withMerchantAccount(state, slot, applySharedMerchantEconomy(slot.account, plan))), actorId, inventory);
   }

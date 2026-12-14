@@ -19,9 +19,22 @@ const sharedPanel = process.argv[3] === '--shared-panel';
 const sharedSettlement = process.argv[3] === '--shared-settlement';
 const sharedFunding = process.argv[3] === '--shared-funding';
 const sharedTownMerchants = process.argv[3] === '--shared-town-merchants';
+const sameMarket = process.argv[3] === '--same-market';
 const saltwindGrain = process.argv[3] === '--saltwind-grain';
 let sharedOffer;
-if (fixture) {
+if (sameMarket) {
+  const bytes = await readFile(fixture);
+  const native = JSON.parse(fixture.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+  const row = native.results.find(result => result.canonicalId === 'r2:market-square:enchanted-forest:medium:01');
+  assert.equal(row.state, 'native-compatible');
+  assert.ok(['living-fiber', 'mushrooms'].every(name => row.marketStalls.some(stall => stall.visitor.name === name)));
+  const placementScope = { site: 'civ:surface-v1:27206:-2:9', seed: 27206, generator: 'mythwrought-world-ascension-v55' };
+  const original = { canonicalId: row.canonicalId, sourceVersion: row.sourceVersion,
+    origin: row.roofAlignment.origin, turns: row.intrinsic.turns };
+  const reference = villagePlacementReceiptReference(placementScope, createHash('sha256').update(bytes).digest('hex'), 'placement');
+  sharedOffer = { placementScope, scope: combinedVillagePlacementScope(placementScope), original,
+    reference, outcome: JSON.stringify({ reference, placements: [original] }) };
+} else if (fixture) {
   const bytes = await readFile(fixture);
   const { placement } = JSON.parse(fixture.endsWith('.gz') ? gunzipSync(bytes) : bytes);
   const placementScope = villagePlacementStageScope(placement);
@@ -147,7 +160,7 @@ try {
     const page = await testContext.newPage();
     await page.goto(url);
     try {
-      return await page.evaluate(async ({ write, fixture, reverseOrder }) => {
+      return await page.evaluate(async ({ write, fixture, reverseOrder, sameMarket }) => {
         const require = (condition, message) => { if (!condition) throw Error(message); };
         const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
         const { openGameplayTransactions } = await import('/age-of-integration/gameplay-transactions.mjs');
@@ -168,7 +181,23 @@ try {
             readCounter: () => ({ canonicalId: merchantId, sourceVersion: placementVersion, sourceRevision: 1 }),
             readSupplyCycle: () => 1 };
         };
-        const saffron = venue(fixture.original, saffroncupStockTerms), redwash = venue(fixture.redwash, redwashTerms);
+        let saffron, redwash;
+        if (sameMarket) {
+          const { originalStallMerchantId } = await import('/civilization/market-stall-identity.mjs');
+          const { privateBotanicalItem } = await import('/age-of-integration/private-inventory-ports.mjs');
+          const { canonicalId, sourceVersion } = fixture.original;
+          const marketVenue = (name, itemId, terms) => {
+            const result = venue(fixture.original, { ...terms, itemId });
+            const merchantId = originalStallMerchantId(canonicalId, sourceVersion, name);
+            return { ...result, merchantId, terms: { ...result.terms, merchantId, originalStall: { buildingId: canonicalId, name } },
+              readCounter: () => ({ ...result.readCounter(), stall: name }) };
+          };
+          saffron = marketVenue('living-fiber', 'artifice:material:plant-fiber', saffroncupStockTerms);
+          redwash = marketVenue('mushrooms', privateBotanicalItem('veilreach:flora:hollow-lanterncap').id, redwashTerms);
+        } else {
+          saffron = venue(fixture.original, saffroncupStockTerms);
+          redwash = venue(fixture.redwash, redwashTerms);
+        }
         const [firstHost, secondHost] = reverseOrder ? [redwash, saffron] : [saffron, redwash];
         const open = plan => openGameplayTransactions({ indexedDB, scope, readContext, validateState,
           initialState: '{}', canInitialize: () => write, plan });
@@ -196,8 +225,15 @@ try {
           const oldTrade = await quote(firstHost, 'buy', 2);
           require(oldTrade.ok && (await settleSharedMerchantOffer({ ...firstHost, quote: oldTrade })).ok, 'Original one-merchant trade refused');
           const legacy = await snapshot();
-          require((await adoptSharedMerchantOffer({ ...secondHost, readCounter: () => null })).state === 'merchant-unavailable',
-            'The unstaffed second counter could register');
+          const unstaffed = await adoptSharedMerchantOffer({ ...secondHost, readCounter: () => null });
+          require(unstaffed.state === 'merchant-unavailable', 'The unstaffed second counter returned ' + unstaffed.state);
+          if (sameMarket) {
+            require((await adoptSharedMerchantOffer({ ...secondHost, readCounter: firstHost.readCounter })).state === 'merchant-unavailable',
+              'Another original stall could register the observed offer');
+            const forged = { ...secondHost.terms, originalStall: { ...secondHost.terms.originalStall, name: 'unverified-stall' } };
+            require((await adoptSharedMerchantOffer({ ...secondHost, terms: forged })).state === 'merchant-terms',
+              'An unverified original stall identity could register');
+          }
           require((await adoptSharedMerchantOffer(secondHost)).ok, 'Second original offer refused');
           const [old, fresh] = await Promise.all([quote(firstHost), quote(secondHost)]);
           require(old.ok && fresh.ok && old.aggregateRevision === fresh.aggregateRevision, 'Unpaired quote controls');
@@ -215,10 +251,13 @@ try {
           const beforeSupply = await census();
           require(beforeSupply.one.wallet === beforeSupply.two.wallet && beforeSupply.one.wallet ===
             firstHost.terms.playerFunds-oldTrade.totalUnits-fresh.totalUnits+sale.totalUnits, 'The second offer changed the original purse');
+          const firstItem = firstHost.terms.itemId, secondItem = secondHost.terms.itemId;
+          const stock = beforeSupply.inventory.stock;
+          const expectedStock = firstItem === secondItem ? stock[firstItem] === 2 : stock[firstItem] === 1 && stock[secondItem] === 1;
           require(beforeSupply.one.funds === firstHost.terms.merchantFunds + oldTrade.totalUnits - sale.totalUnits &&
             beforeSupply.two.funds === secondHost.terms.merchantFunds + fresh.totalUnits &&
             beforeSupply.one.stock === firstHost.terms.stock - 1 && beforeSupply.two.stock === secondHost.terms.stock - 1 &&
-            beforeSupply.inventory.stock['artifice:material:dry-twig'] === 2, 'One operation changed the other merchant’s stock or funds');
+            expectedStock, 'One operation changed the other merchant’s stock or funds');
           const [primary, secondary] = await Promise.all([openSharedMerchantCommerce(firstHost), openSharedMerchantCommerce(secondHost)]);
           require(primary && secondary && await primary.refresh() && await secondary.refresh(), 'A staffed original supply cycle refused');
           const supplied = await census();
@@ -232,7 +271,7 @@ try {
           require(same(await census(), supplied), 'Reopening a completed supply cycle credited stock again');
         }
         return census();
-      }, { write, fixture: sharedOffer, reverseOrder });
+      }, { write, fixture: sharedOffer, reverseOrder, sameMarket });
     } finally { await page.close(); }
   }
 
@@ -585,17 +624,19 @@ try {
     assert.deepEqual(cold, initial);
     console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
       isolatedCompletedWorkdays: true, canonicalTrade: true, exactColdState: true, ...cold }, null, 2));
-  } else if (sharedTownMerchants) {
+  } else if (sharedTownMerchants || sameMarket) {
     const orders = [];
     for (const reverseOrder of [false, true]) {
       const testContext = reverseOrder ? await browser.newContext() : context;
       const initial = await rehearseTownMerchants(testContext, true, reverseOrder);
       const cold = await rehearseTownMerchants(testContext, false, reverseOrder);
       assert.deepEqual(cold, initial);
-      orders.push({ first: reverseOrder ? 'Redwash' : 'Saffroncup', ...cold });
+      const first = sameMarket ? (reverseOrder ? 'mushrooms' : 'living-fiber') : (reverseOrder ? 'Redwash' : 'Saffroncup');
+      orders.push({ first, ...cold });
       await testContext.close();
     }
     console.log(JSON.stringify({ chromium: browser.version(), scope: sharedOffer.placementScope,
+      ...(sameMarket && { scopedLedgerFixture: true, originalMarket: sharedOffer.original.canonicalId }),
       exactColdState: true, preservedLegacyTrade: true, exactSameCycleSupplyReceipts: true,
       crossCounterStaleQuoteRefused: true, noExtraPurse: true, orders }, null, 2));
   } else {

@@ -126,15 +126,16 @@ export function replacePrivateInventory(raw, actor, inventory) {
   return validPrivateInventory(inventory) ? JSON.stringify({ ...state, inventory }) : null;
 }
 
-export function privateCommerceInventoryCapacity(inventory, itemId) {
-  return Object.hasOwn(inventory.capacity, itemId) ? inventory.capacity[itemId] :
-    itemId === threshedGrain.id ? threshedGrain.stackMax : undefined;
+export function privateCommerceInventoryCapacity(inventory, itemId, allowRegisteredWare = false) {
+  if (Object.hasOwn(inventory.capacity, itemId)) return inventory.capacity[itemId];
+  if (itemId === threshedGrain.id) return threshedGrain.stackMax;
+  if (allowRegisteredWare && materials.has(itemId)) return outputLimits.get(itemId);
 }
 
-export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta }) {
+export function applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta }, allowRegisteredWare = false) {
   if (!inventory || (inventory !== emptyStarterInventory && !validPrivateInventory(inventory)) ||
       !Number.isSafeInteger(playerItemDelta) || playerItemDelta === 0) return null;
-  const limit = privateCommerceInventoryCapacity(inventory, itemId);
+  const limit = privateCommerceInventoryCapacity(inventory, itemId, allowRegisteredWare);
   const quantity = (inventory.stock[itemId] ?? 0) + playerItemDelta;
   if (limit === undefined || !Number.isSafeInteger(quantity) || quantity < 0 || quantity > limit ||
       inventory.revision >= Number.MAX_SAFE_INTEGER) return null;
@@ -252,7 +253,8 @@ export function replayPrivateCommerceInventory(inventory, receipt, offer, scope,
         !Number.isSafeInteger(outcome.quantity) || outcome.quantity < 1 || !['buy', 'sell'].includes(outcome.side) ||
         !['itemId', 'merchantId', 'quantity', 'side'].every(field => quote[field] === outcome[field])) return null;
     const { itemId, quantity, side } = outcome;
-    return applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta: side === 'buy' ? quantity : -quantity });
+    return applyPrivateInventoryDelta(inventory, { itemId, playerItemDelta: side === 'buy' ? quantity : -quantity },
+      Boolean(offer.originalStall));
   } catch {
     return null;
   }
