@@ -153,6 +153,23 @@ Reuse the published terrain and stage-pair evidence when those dependencies matc
 
 For shared door changes, run `node tools/civilization/audit-legacy-stable-doors.mjs BUILDER door-controls.json --original-house-jambs`. This verifies the four exact original house sources, their changed-orientation refusals, the preexisting stable controls and the byte-identical reviewed overlay controls. The pinned Builder checkout and standard Node setup are sufficient. To rerun the full ten-house native follow-up, use `node tools/civilization/qualify-original-building-families.mjs BUILDER native-houses.json --selected-houses --compact-pack1 --sources=IDS`, with the comma-separated canonical IDs in the original doorway input report. [Original doorway input report](developer-checkpoints/evidence/2026-12-14/original-builder-doorway-compatibility-inputs.json.gz)
 
+### Linked original Aetherwilds harvest
+
+Use the existing Playwright and Chrome setup with an immutable loopback stage and a fresh report path. Run from the checkout containing the receiving harness. The exact native proof for each destination must match the original linked fixture and v121 generator.
+
+```powershell
+$evidence = 'docs/developer-checkpoints/evidence/2026-12-13'
+$env:VEILREACH_ORIGIN = 'http://127.0.0.1:4211/'
+$env:AETHERWILDS_OVERLAND_COHORT = "$evidence/v921-business-aether-linked-three-original-areas-fixture.json.gz"
+$env:AETHERWILDS_SURVEY_REPORT = 'linked-aw-stock.json'
+$env:AETHERWILDS_OVERLAND_CASE = $null
+$env:AETHERWILDS_OVERLAND_NATIVE_PROOF = $null
+$proofs = 'prismatic','dreadmire','golden' | ForEach-Object { "--overland-native-proof=$evidence/v934-business-original-$_-overland-native.json" }
+node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --linked-overland --overland-harvest @proofs
+```
+
+The linked stock test reuses the original route prefixes and qualifies each harvest and cold receipt individually. The native endpoint receipt records the exact finite plans, fresh terrain observations and duplicate refusals. The installed journey and its paired return retain a separate result. [Native endpoint evidence](developer-checkpoints/evidence/2026-12-14/original-linked-v121-finite-harvest-native-endpoints.json)
+
 ## Business Codex continuation prompt
 
 > Fetch `hdog960/Mythwrought` branch `dev/business/mythwrought-alpha-civilization-20261203` and run `node tools/devkit/continuity.mjs status`. Read the reported checkpoint, ALPHA_REMAINING_WORK and the shared tool setup here. Inspect any recorded UNVERIFIED recovery ref separately. Confirm Personal ceased canonical writes, then claim its recorded release or use creator-authorized exact-HEAD recovery after an interruption. Restore the tools needed for the checkpoint's `next` command, execute it, and publish the next verified milestone through the same lease. Keep the final physical iPhone and production gates.
