@@ -1,0 +1,24 @@
+{
+  "schema": "mythwrought.original-catalog-installed-provenance.v1",
+  "baseImplementation": "86211c75b93c27bb7976a70f3f3c629cbacb5ba9",
+  "privateRelease": "20261214-switchback-original-private-rc1",
+  "privateRunVersion": "v124206",
+  "privateManifest": "7a89d356250b3cb867d80a0827944dc4980641c393d35b07148697822b15d43f",
+  "assets": 1481,
+  "browser": "Chrome 159.0.8154.58",
+  "playwright": "1.58.2",
+  "runnerCommands": [
+    "node tests/civ-ordinary-random-world-browser.mjs",
+    "node tests/civ-offline-town-catalog-browser.mjs STOCK DECISION CAPACITY"
+  ],
+  "stockSha256": "a05eede709e2a1bb3bd73b7650519a0b66febdc3f75dd338e6dd998bbb1f9155",
+  "coldSha256": "2df84cbe16194d66f9b45f5960e497cd35789c51692e9ef586e665fa34c9b40c",
+  "decisionSha256": "af0ee44d6b08992d141646a8c26fe39f8d7ee8aaf1040f67dfc30ec5514ecabe",
+  "capacitySha256": "855cb82aca3ed02541f9ba3b86b247d4815a26aed8a9e77e07cda63907afd488",
+  "productionFileSha256": {
+    "catalog-pins.mjs": "25142debd49dec067b40e04ee87573797f21a38923836719a6b7c1ffe1bf4dde",
+    "catalog.json.gz": "9f7719f54fb415b8500305696656d7965022f55f96e7a6e09d4dcbbce31e2b8e",
+    "production-approvals.json.gz": "966077f2d05ae5817d95d4086b582f2c5f3da68e9a8125b9fe9c4b508f5f705a",
+    "services/2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f.json.gz": "dbef762a48801284891f7449488108f943a427bb2a9acd1caf3e6170869bd1e9"
+  }
+}
