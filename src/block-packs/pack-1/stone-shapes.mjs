@@ -7,6 +7,7 @@ import {masonryTexture} from './core-masonry.mjs';
 export const STONE_SHAPE_IDS=Object.freeze({
   SLAB:15, STAIR:16, WALL:17, PILLAR:18, ARCH:19, RAILING:20
 });
+export const PAIRED_STONE_SLAB='paired-stone-slab';
 const full=[0,0,0,1,1,1];
 const DATA=[
   [15,7,'stone-slab','Stone slab','slab',13,'Honed stone with a cut front lip and level half-height walkable surface'],
@@ -29,6 +30,7 @@ const LOOKUP=new Map(STONE_SHAPES.map(d=>[d.id,d]));
 export function stoneShapeDefinition(id){return LOOKUP.get(id)??null;}
 function box(...v){return Object.freeze(v);}
 function baseBoxes(kind,variant){
+  if(variant===PAIRED_STONE_SLAB)return [box(...full)];
   if(kind==='slab')return [box(0,variant==='upper'?.5:0,0,1,variant==='upper'?1:.5,1)];
   if(kind==='stairs')return variant==='upper'
     ?[box(0,.5,0,1,1,1),box(0,0,.5,1,.5,1)]
@@ -74,7 +76,9 @@ export function stoneShapeDescriptor(id,{rotation=0,variant='lower'}={}){
   if(!asset)throw new RangeError('Unknown Pack 1 stone-shape ID');
   if(!Number.isInteger(rotation)||rotation<0||rotation>3)
     throw new RangeError('Rotation must be an integer quarter-turn 0..3');
-  if(!['lower','upper'].includes(variant))throw new RangeError('Unknown variant');
+  if(!['lower','upper',PAIRED_STONE_SLAB].includes(variant))throw new RangeError('Unknown variant');
+  if(variant===PAIRED_STONE_SLAB&&id!==STONE_SHAPE_IDS.SLAB)
+    throw new RangeError('A paired stone slab requires the original slab family');
   if(variant==='upper'&&!['slab','stairs'].includes(asset.kind))
     throw new RangeError('Upper variant only valid for slab and stair');
   const boxes=Object.freeze(baseBoxes(asset.kind,variant).map(b=>rotateBox(b,rotation)));

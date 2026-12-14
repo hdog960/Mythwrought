@@ -32,9 +32,9 @@ function emit(out,at,p,rgb,alpha=1,uv=[0,0]){
 }
 function trianglesForPack1(asset,compact){
  const out=[],transparent=[];
- const original=candidateSurface(asset.numericId,asset.orientation);
+ const original=candidateSurface(asset.numericId,asset.orientation,asset.variant??'lower');
  const textureCache=new Map();
- const rows=compact?compactPack1FaceRows(asset.numericId,asset.orientation):null;
+ const rows=compact?compactPack1FaceRows(asset.numericId,asset.orientation,asset.variant??'lower'):null;
  for(const [index,face] of original.quads.entries()){
   const indices=rows?.[index];
   if(indices){

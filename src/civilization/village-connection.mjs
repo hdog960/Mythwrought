@@ -1,6 +1,7 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 import { traverseRetainedDescent } from '../living-underworld/retained-switchback-descent-route.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
+import { collides } from '../voxel.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from './village-road.mjs';
 
 const maxRouteAttempts = 4;
@@ -10,6 +11,17 @@ const maxCachedWalkCells = 8192;
 function roadPose(world, [x, feet, z]) {
   return world.get(x, feet - 1, z) === VILLAGE_ROAD_PAVING_ID
     ? pavedRoadPosition(world, x, feet, z) : { x, feet, z };
+}
+
+function mountedEntrancePose(world, x, feet, z) {
+  const bodyX = x + .5, bodyZ = z + .5;
+  const groundedAt = y => !collides(world, bodyX, y, bodyZ) && collides(world, bodyX, y - .002, bodyZ);
+  const deck = world.manual14Layer?.get?.([Math.floor(bodyX), feet - 1, Math.floor(bodyZ)]);
+  if (!deck || deck.sourcePack !== 1 || groundedAt(feet)) return { x, feet, z };
+  // Some original entrances name their cell boundary above a half-height deck.
+  // Only use a real top surface under the full player collision body.
+  const heights = [...new Set(deck.shape.collisionBoxes.map(box => feet - 1 + box[4]))].sort((a, b) => b - a);
+  return { x, feet: heights.find(height => height < feet && groundedAt(height)) ?? feet, z };
 }
 
 // A native walk is synchronous and read-only. Cache repeated block reads
@@ -74,8 +86,8 @@ export function hasWalkableSettlementEntrance(world, { plan, approaches }) {
           else step.x += offset;
         }
         return step;
-      }), { x: x + (lateral === 0 ? offset : 0), feet: y, z: z + (lateral === 2 ? offset : 0) },
-      { x: x + ix, feet: y, z: z + iz });
+      }), mountedEntrancePose(terrain, x + (lateral === 0 ? offset : 0), y, z + (lateral === 2 ? offset : 0)),
+      mountedEntrancePose(terrain, x + ix, y, z + iz));
       const forward = traverseRetainedDescent(terrain, route);
       if (forward.ok && traverseRetainedDescent(terrain, route.toReversed()).ok) return true;
     }

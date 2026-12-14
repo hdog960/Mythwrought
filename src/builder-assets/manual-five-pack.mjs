@@ -3,6 +3,7 @@
 // The live renderer/placement hookup is a separately tested release gate.
 import {BIOME130_REGISTERED_IDS} from '../biome130-registry.mjs';
 import {PACK1_BUILDER_CATALOG,pack1BuilderShape} from '../block-packs/pack-1/builder-handoff.mjs';
+import {PAIRED_STONE_SLAB} from '../block-packs/pack-1/stone-shapes.mjs';
 import {PACK2_BUILDER_SYMBOLS,PACK2_BUILDER_IDS,resolvePack2BuilderAsset} from './pack2.mjs';
 import {pack2ShapeOf} from '../pack2-integration.mjs';
 import {PACK3_BUILDER_SYMBOLS,PACK3_BUILDER_IDS,resolvePack3BuilderAsset} from './pack3.mjs';
@@ -91,6 +92,7 @@ export function resolveManualFivePackAsset(symbol,{
     const a=pack1BuilderShape(meta.numericId,{rotation:yaw,variant:variant??'lower'});
     visible=a.shape.boxes;selection=a.selection.boxes;collision=a.collision.boxes;
     supportPolicy=a.support;chosen=variant??'lower';
+    if(chosen===PAIRED_STONE_SLAB){supports=[[0,-1,0]];supportPolicy='stone-bearing';}
   }else if(meta.pack===2){
     if(variant!==null)throw Error('Pack 2 variants use explicit state');
     const a=resolvePack2BuilderAsset(symbol,yaw,state);

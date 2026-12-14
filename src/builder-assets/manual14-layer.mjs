@@ -115,6 +115,8 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
     throw Error('Blocked by an existing saved/foreign physical cell');
    for(const support of entry.supports)if(world.ownsForgottenDepthsConstructionCell?.(...support)||!solidAt(support,entries))
     throw Error('Missing certified structural mount at '+key(support));
+   if(entry.shape.supportPolicy==='stone-bearing'&&entry.supports.some(support=>world.get(...support)!==BLOCK.STONE))
+    throw Error('The paired stone slab requires its stone bearing');
    if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
     const [x,y,z]=entry.at, below=entries.get(key([x,y-1,z]));
     if((entry.variant===OPEN_FLUE_MASONRY||below?.variant===OPEN_FLUE_MASONRY)&&

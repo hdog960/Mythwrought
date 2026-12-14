@@ -1,4 +1,5 @@
 import {candidateFaceTexture,candidateSurface} from '../block-packs/pack-1/webgl2-candidates.mjs';
+import {PAIRED_STONE_SLAB,STONE_SHAPE_IDS} from '../block-packs/pack-1/stone-shapes.mjs';
 
 export const COMPACT_PACK1_MATERIAL=31;
 export const PACK1_FACE_LIGHT=Object.freeze({west:.78,east:.91,bottom:.54,top:1,north:.84,south:.94});
@@ -35,9 +36,11 @@ export function samplePack1Triangle(face,start,texture,visit){
 function atlas(){
  if(collected)return collected;
  const samples=[], byAsset=new Map(),known=new Map(),textures=new Map();
- for(let id=9;id<=23;id++)for(let orientation=0;orientation<4;orientation++){
+ const forms=Array.from({length:15},(_,i)=>({id:i+9,variant:'lower'}));
+ forms.push({id:STONE_SHAPE_IDS.SLAB,variant:PAIRED_STONE_SLAB});
+ for(const {id,variant} of forms)for(let orientation=0;orientation<4;orientation++){
   const rows=[];
-  for(const face of candidateSurface(id,orientation).quads){
+  for(const face of candidateSurface(id,orientation,variant).quads){
    const textureKey=[id,face.role,face.face].join(':');
    if(!textures.has(textureKey)){
     const texture=candidateFaceTexture(id,face.role,face.face,24);
@@ -67,7 +70,7 @@ function atlas(){
    }
    rows.push(Object.freeze(indices));
   }
-  byAsset.set(id+':'+orientation,Object.freeze(rows));
+  byAsset.set([id,orientation,variant].join(':'),Object.freeze(rows));
  }
  const width=rowWidth*atlasColumns,height=Math.ceil(samples.length/atlasColumns);
  const pixels=new Float32Array(width*height*4);
@@ -76,9 +79,9 @@ function atlas(){
  return collected;
 }
 
-export function compactPack1FaceRows(id,orientation){
+export function compactPack1FaceRows(id,orientation,variant='lower'){
  if(id<9||id>23)return null;
- return atlas().byAsset.get(id+':'+orientation)??null;
+ return atlas().byAsset.get([id,orientation,variant].join(':'))??null;
 }
 
 export function uploadCompactPack1Atlas(gl){

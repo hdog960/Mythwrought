@@ -1,4 +1,5 @@
 import { OPEN_FLUE_MASONRY } from '../block-packs/pack-4/hearth-civic.mjs';
+import { PAIRED_STONE_SLAB } from '../block-packs/pack-1/stone-shapes.mjs';
 
 const originalHearths = new Map([
   ['r3:blacksmith:desert:medium:1', 'b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d'],
@@ -8,7 +9,7 @@ const bearingRoles = new Set(['structure', 'wall', 'flue-support', 'support']);
 const chimney = 'pack4:063';
 const fireplace = 'pack4:064';
 
-/** Apply the frozen Builder's original physically resolved hearth plan. */
+/** Reuse the original Builder hearth and bind the declared anvil to its stone deck. */
 export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, placements) {
   const version = originalHearths.get(blueprint.id);
   if (!version || version !== sourceVersion) return placements;
@@ -27,6 +28,14 @@ export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, pla
   const dimensions = [width, height, depth];
   const key = point => point.join(',');
   const occupied = new Set(placements.map(row => key(row.at)));
+  const anvil = blueprint.features.find(({ name, assetRef }) => name === 'anvil' && assetRef === 'pack5:088');
+  const [anvilX, anvilY, anvilZ] = anvil?.position ?? [];
+  const bearing = placements.find(({ at }) => key(at) === key([anvilX, anvilY - 1, anvilZ]));
+  if (bearing?.asset !== 'pack1:007' || bearing.variant ||
+      !placements.some(row => row.asset === 'pack5:088' && key(row.at) === key(anvil.position)) ||
+      !blueprint.modules.some(({ role, cells }) => role === 'foundation' && cells.some(([x, y, z, asset]) =>
+        x === anvilX && y === anvilY - 2 && z === anvilZ && asset === 'builtin:stone')))
+    throw Error('Original anvil no longer aligns over the stone deck and foundation');
   const additions = [];
   function add(at, asset, variant) {
     if (occupied.has(key(at)) || at.some((value, axis) => value < 0 || value >= dimensions[axis]))
@@ -45,6 +54,7 @@ export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, pla
 
   return [...placements.map(row => {
     if (row === hearth) return { ...row, orientation: backed ? 'east' : 'north', variant: OPEN_FLUE_MASONRY };
+    if (row === bearing) return { ...row, variant: PAIRED_STONE_SLAB };
     if (row.asset === chimney && row.at[1] < top) return { ...row, variant: OPEN_FLUE_MASONRY };
     return row;
   }), ...additions];

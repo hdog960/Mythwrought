@@ -4,6 +4,7 @@ import { settlementBiomeAt } from '../src/civilization/site-discovery.mjs';
 import { findVillageConnection, hasWalkableSettlementEntrance, scanVillageConnection,
   verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { BLOCK } from '../src/voxel.mjs';
+import { createManual14Layer } from '../src/builder-assets/manual14-layer.mjs';
 import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
 import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 
@@ -103,4 +104,20 @@ test('the mounted public entrance refuses a road waypoint inside its raised door
   assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches: [outside] }), true);
   terrain.stagedNonblockCollision = ([x, y, , maxX, maxY]) => x < 1.05 && maxX > .95 && y < 8 && maxY > 6;
   assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches: [outside] }), false);
+});
+
+test('an original half-height entrance deck must provide real clearance and grounding', () => {
+  const terrain = world(() => false);
+  const layer = createManual14Layer(terrain);
+  terrain.manual14Layer = layer;
+  terrain.manual14Collision = layer.collision;
+  layer.placeMany([1, 2].map(x => ({ asset: 'pack1:007', numericId: 15, at: [x, 5, 0] })));
+  const plan = { entrances: [{ at: [1, 6, 0], facing: 'west' }] };
+  const approaches = [[[0, 5, 0], [-1, 5, 0], [-2, 5, 0]]];
+  assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches }), true);
+  terrain.stagedNonblockCollision = ([x, y, , maxX, maxY]) => x < 1.04 && maxX > .96 && y < 8 && maxY > 5.8;
+  assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches }), false);
+  terrain.stagedNonblockCollision = () => false;
+  layer.remove([1, 5, 0]);
+  assert.equal(hasWalkableSettlementEntrance(terrain, { plan, approaches }), false);
 });

@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {VoxelWorld,BLOCK} from '../src/voxel.mjs';
 import {MANUAL_FIVE_PACK_CATALOG} from '../src/builder-assets/manual-five-pack.mjs';
 import {PACK1_BUILDER_CATALOG} from '../src/block-packs/pack-1/builder-handoff.mjs';
+import {PAIRED_STONE_SLAB} from '../src/block-packs/pack-1/stone-shapes.mjs';
 import {OPEN_FLUE_MASONRY} from '../src/block-packs/pack-4/hearth-civic.mjs';
 import {createManual14Layer,createManual14SavedBridge,MANUAL14_FORMAT} from '../src/builder-assets/manual14-layer.mjs';
+import {createPack5LiveAdapter} from '../src/pack5-integration/live-adapter.mjs';
 
 const selected=(pack,id)=>MANUAL_FIVE_PACK_CATALOG.find(x=>x.pack===pack&&x.numericId===id);
 function store(){const data=new Map();return {
@@ -95,6 +97,33 @@ test('the original hollow hearth retains load-bearing joints and an open shaft a
  assert.equal(cold.layer.collision([x+.19,y+.97,z+.21,x+.21,y+2,z+.25]),true);
  assert.throws(()=>cold.layer.remove(hearth.at),/mounted dependent objects/);
  assert.equal(JSON.stringify(world.save()),before);
+});
+test('a paired original slab on stone carries the real anvil and keeps its support after cold recovery',()=>{
+ const {world,storage}=fixture();
+ const slab={asset:'pack1:007',numericId:15,at:[510,18,500]};
+ const paired={...slab,variant:PAIRED_STONE_SLAB};
+ const anvil=[510,19,500];
+ const bridge=createManual14SavedBridge(world,storage);
+ world.manual14Layer=bridge.layer;
+ const pack5=createPack5LiveAdapter(world,{storage});
+ world.pack5Layer=pack5.layer;
+ assert.equal(bridge.placeMany([paired]).ok,false);
+ assert.equal(world.set(510,17,500,BLOCK.STONE),true);
+ assert.equal(bridge.placeMany([slab]).ok,true);
+ assert.equal(pack5.layer.place('pack5:088',anvil,0,'blackiron-horn').reason,'Missing world attachment');
+ assert.equal(bridge.remove(slab.at).ok,true);
+ assert.equal(bridge.placeMany([paired]).ok,true);
+ assert.equal(bridge.layer.supportsLegacyCell([510,17,500]),true);
+ assert.equal(pack5.layer.place('pack5:088',anvil,0,'blackiron-horn').ok,true);
+ pack5.save();
+ assert.equal(bridge.remove(slab.at).ok,false);
+ const cold=createManual14SavedBridge(world,storage);
+ world.manual14Layer=cold.layer;
+ const recovered=createPack5LiveAdapter(world,{storage});
+ assert.deepEqual(cold.snapshot(),bridge.snapshot());
+ assert.deepEqual(recovered.snapshot(),pack5.snapshot());
+ assert.equal(recovered.layer.supportsLegacyCell(slab.at),true);
+ assert.equal(recovered.layer.cell(anvil).variant,'blackiron-horn');
 });
 test('external-tab and damaged manual14 sidecars fail closed without overwriting bytes',()=>{
  const {world,storage,masonry}=fixture();
