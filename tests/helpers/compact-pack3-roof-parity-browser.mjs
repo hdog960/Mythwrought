@@ -9,7 +9,7 @@ export function capturePack3TerrainSources() {
   };
 }
 
-export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit }) {
+export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit, probe }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -116,43 +116,136 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
   }
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibo);
   gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, compact.indices, gl.STATIC_DRAW);
-  const uniform = name => gl.getUniformLocation(program, name);
-  const scalar = (name, value) => gl.uniform1f(uniform(name), value);
-  const vector = (name, value) => gl.uniform3fv(uniform(name), value);
+  const scalar = (name, value, active = program) => gl.uniform1f(gl.getUniformLocation(active, name), value);
+  const vector = (name, value, active = program) => gl.uniform3fv(gl.getUniformLocation(active, name), value);
   gl.viewport(0, 0, canvas.width, canvas.height);
   gl.clearColor(0, 0, 0, 0);
   gl.enable(gl.DEPTH_TEST);
   gl.depthFunc(gl.LEQUAL);
   gl.disable(gl.CULL_FACE);
   gl.disable(gl.DITHER);
-  scalar('uAspect', canvas.width / canvas.height);
-  scalar('uVeilreachWorld', 1);
-  scalar('uIslandView', 1);
-  vector('uFog', [.13, .21, .34]);
-  vector('uSkyLight', [.94, .96, 1]);
+  const setWorld = active => {
+    scalar('uAspect', canvas.width / canvas.height, active);
+    scalar('uVeilreachWorld', 1, active);
+    scalar('uIslandView', 1, active);
+    vector('uFog', [.13, .21, .34], active);
+    vector('uSkyLight', [.94, .96, 1], active);
+  };
+  setWorld(program);
   const target = cells.reduce((sum, { at }) => sum.map((value, axis) => value + at[axis] / count), [.5, .14, .5]);
   const normalize = values => values.map(v => v / Math.hypot(...values));
   const cross = ([a, b, c], [d, e, f]) => [b * f - c * e, c * d - a * f, a * e - b * d];
   const pixel = () => new Uint8Array(canvas.width * canvas.height * 4);
-  const render = (vertices, indexed, art) => {
-    scalar('uArtQuality', art);
+  const draw = (vertices, indexed) => {
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     if (indexed) gl.drawElements(gl.TRIANGLES, compact.indices.length, gl.UNSIGNED_SHORT, 0);
     else gl.drawArrays(gl.TRIANGLES, 0, original.length / 9);
+  };
+  const render = (vertices, indexed, art) => {
+    scalar('uArtQuality', art);
+    draw(vertices, indexed);
     const output = pixel();
     gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, output);
     return output;
   };
+  const setView = (offset, tanHalfFov, active) => {
+    const forward = normalize(offset.map(v => -v)), right = normalize(cross([0, 1, 0], forward));
+    scalar('uTan', tanHalfFov, active);
+    vector('uEye', target.map((v, axis) => v + offset[axis]), active);
+    vector('uForward', forward, active);
+    vector('uRight', right, active);
+    vector('uUp', cross(forward, right), active);
+  };
+
+  // A separate diagnostic link retains the full stock color path at mode zero.
+  // Capture float bits from the same program only if that control matches the strict draw.
+  function probeDetail({ offset, tanHalfFov }, reference, indexed) {
+    const coordinates = [[394, 228], [354, 404]];
+    const fields = {
+      u: 'vUv.x', v: 'vUv.y', footprintU: 'fwidth(roofArtUv).x', footprintV: 'fwidth(roofArtUv).y',
+      near: 'near', distance: 'vDistance', red: 'sourceColor.r', green: 'sourceColor.g', blue: 'sourceColor.b',
+      lastVertex: 'float(vRoofParityLastVertex)',
+    };
+    const switchCases = Object.entries(fields).map(([, expression], index) =>
+      `case ${index + 1}: value=${expression}; break;`).join('\n');
+    const declarations = 'uniform int uRoofParityProbe; flat in int vRoofParityLastVertex;\n';
+    const injected = fragment.replace('void main(){', declarations + 'void main(){')
+      .replace(/float near=[^;]+;/, near => near + `
+        if(uRoofParityProbe!=0){
+          float value=0.0;
+          switch(uRoofParityProbe){ ${switchCases} }
+          uint bits=floatBitsToUint(value);
+          outColor=vec4(uvec4(bits,bits>>8u,bits>>16u,bits>>24u)&uvec4(255u))/255.0;
+          return;
+        }`);
+    if (!injected.includes('switch(uRoofParityProbe)')) throw Error('Cannot locate the installed roof art calculation');
+    const probeVertex = vertex.replace('void main(){',
+      'flat out int vRoofParityLastVertex;\nvoid main(){ vRoofParityLastVertex=gl_VertexID;');
+    const vertexShader = compile(gl.VERTEX_SHADER, probeVertex), fragmentShader = compile(gl.FRAGMENT_SHADER, injected);
+    const diagnostic = gl.createProgram();
+    try {
+      gl.attachShader(diagnostic, vertexShader);
+      gl.attachShader(diagnostic, fragmentShader);
+      for (const name of ['aPos', 'aColor', 'aUv', 'aMat'])
+        gl.bindAttribLocation(diagnostic, gl.getAttribLocation(program, name), name);
+      gl.linkProgram(diagnostic);
+      if (!gl.getProgramParameter(diagnostic, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(diagnostic));
+      gl.useProgram(diagnostic);
+      setWorld(diagnostic);
+      setView(offset, tanHalfFov, diagnostic);
+      scalar('uArtQuality', 1, diagnostic);
+      // Retain both pixels' full 2×2 helper quads while limiting extra fragment work.
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(352, 226, 46, 182);
+      const mode = gl.getUniformLocation(diagnostic, 'uRoofParityProbe');
+      const bytes = new Uint8Array(4), buffer = new DataView(bytes.buffer);
+      const read = ([x, y]) => {
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, bytes);
+        return [...bytes];
+      };
+      const measure = (vertices, useIndex, strict) => {
+        const samples = coordinates.map(pixel => ({ pixel, values: {} }));
+        gl.uniform1i(mode, 0);
+        draw(vertices, useIndex);
+        for (const { pixel: [x, y] } of samples) {
+          const start = (y * canvas.width + x) * 4;
+          if (read([x, y]).some((channel, c) => channel !== strict[start + c]))
+            throw Error('Diagnostic link did not reproduce strict RGB at ' + x + ',' + y);
+        }
+        for (const [index, field] of Object.keys(fields).entries()) {
+          gl.uniform1i(mode, index + 1);
+          draw(vertices, useIndex);
+          for (const { pixel, values } of samples) {
+            read(pixel);
+            values[field] = buffer.getFloat32(0, true);
+            if (!Number.isFinite(values[field])) throw Error('Non-finite roof probe ' + field);
+          }
+        }
+        for (const { values } of samples) {
+          values.pigmentHashCells = [[14, 14], [11, 13], [4, 5]].map(([u, v]) =>
+            [Math.floor(Math.fround(values.u * u)), Math.floor(Math.fround(values.v * v))]);
+          values.triangles = useIndex ? [] : [Math.floor(values.lastVertex / 3)];
+          if (useIndex) for (let index = 2; index < compact.indices.length; index += 3)
+            if (compact.indices[index] === values.lastVertex) values.triangles.push(Math.floor(index / 3));
+        }
+        return samples;
+      };
+      return { scope: 'GPU diagnostic at two fixed above-detail pixels', controlMatchesStrict: true,
+        reference: measure(original, false, reference), indexed: measure(compact.vertices, true, indexed) };
+    } finally {
+      gl.disable(gl.SCISSOR_TEST);
+      gl.useProgram(program);
+      gl.deleteProgram(diagnostic);
+      gl.deleteShader(fragmentShader);
+      gl.deleteShader(vertexShader);
+    }
+  }
   const views = [];
+  let diagnostic;
   try {
     for (const [title, offset, tanHalfFov] of [['above-detail', [.75, 2, -1.1], .3], ['beneath', [-7, -10, 12], .58]]) {
-      const forward = normalize(offset.map(v => -v)), right = normalize(cross([0, 1, 0], forward));
-      scalar('uTan', tanHalfFov);
-      vector('uEye', target.map((v, axis) => v + offset[axis]));
-      vector('uForward', forward);
-      vector('uRight', right);
-      vector('uUp', cross(forward, right));
+      setView(offset, tanHalfFov, program);
       const reference = render(original, false, 1), indexed = render(compact.vertices, true, 1), economy = render(original, false, 0);
       let visible = 0, silhouette = 0, changed = 0, aboveTolerance = 0, maxRgbDelta = 0, artPixels = 0;
       const firstFailures = [];
@@ -170,6 +263,13 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
       }
       views.push({ title, offset, tanHalfFov, visible, artPixels, silhouette, changed, aboveTolerance, maxRgbDelta, firstFailures,
         referenceSha256: await digest(reference), indexedSha256: await digest(indexed) });
+      if (probe && title === 'above-detail') {
+        try {
+          diagnostic = probeDetail({ offset, tanHalfFov }, reference, indexed);
+        } catch (error) {
+          diagnostic = { failure: error.message };
+        }
+      }
     }
     const debug = gl.getExtension('WEBGL_debug_renderer_info');
     return { scope: 'installed upper roof shader replay', rise, owner, observedCells: observedCells.length,
@@ -178,7 +278,7 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
       renderer: gl.getParameter(debug?.UNMASKED_RENDERER_WEBGL ?? gl.RENDERER), glError: gl.getError(),
       attributes: { triangles: compact.indices.length / 3, packedVertices: compact.vertices.length / 9, uvTolerance, maxUvError,
         sourceSha256: await digest(original), packedSha256: await digest(compact.vertices), indicesSha256: await digest(compact.indices) },
-      framebuffer: [canvas.width, canvas.height], rgbTolerance: 1, silhouetteTolerance: 0, views };
+      framebuffer: [canvas.width, canvas.height], rgbTolerance: 1, silhouetteTolerance: 0, views, ...(diagnostic && { diagnostic }) };
   } finally {
     gl.deleteBuffer(ibo);
     gl.deleteBuffer(vbo);

@@ -15,7 +15,7 @@ import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/c
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   CIV_INDEXED_ROOF_FIXTURE: input, CIV_INDEXED_ROOF_REPORT: output, CIV_INDEXED_ROOF_BATCH: batchPath,
   CIV_INDEXED_ROOF_PROFILE: profile, CIV_INDEXED_ROOF_RELEASE: expectedRelease,
-  CIV_INDEXED_ROOF_ART_PARITY_SHA256: parityManifestSha256,
+  CIV_INDEXED_ROOF_ART_PARITY_SHA256: parityManifestSha256, CIV_INDEXED_ROOF_ART_PROBE: probe,
   CIV_INDEXED_ROOF_CANDIDATE: candidate = 'snow-small' } = process.env;
 const candidates = {
   'snow-small': { canonicalId: 'r1:house:snow:small:003', alignment: [5, 14, 6], asset: 'pack3:025', section: 1, count: 56,
@@ -40,6 +40,7 @@ const candidates = {
 assert.ok(output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(batchPath || Object.hasOwn(candidates, candidate));
 assert.ok(!profile || expectedRelease, 'A prepared profile requires its verified installed release');
+assert.ok(!probe || (probe === 'detail-residual' && parityManifestSha256), 'A roof art probe needs exact installed parity mode');
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 let parityManifest;
 if (parityManifestSha256) {
@@ -179,7 +180,7 @@ async function runSelection(selection) {
       report.manifest = parityManifest;
       report.artParity = await page.evaluate(compareCompactPack3Roof, { raw: after.raw, seed, count: selection.count,
         observedCells: after.cells, assets: parityManifest.assets, indexLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
-        vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT });
+        vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, probe });
       assert.equal(report.artParity.overlaySha256, sha256(after.raw));
       assert.equal(report.artParity.glError, 0);
       assert.ok(report.artParity.views.every(view => view.visible > 100), 'The upper roof camera did not see enough of the source');
