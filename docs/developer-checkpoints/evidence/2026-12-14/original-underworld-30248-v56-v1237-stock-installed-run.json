@@ -1,0 +1,39 @@
+{
+  "implementation": "3afef1d13f30d26254f42cfb506f0d40dbfbe2be",
+  "harness": "66b83641b5a2d1509416ff644bc13ae64f58e5bd",
+  "nativeRouteCommit": "9580f048463ab86f164fc4b883b44711a53b7886",
+  "build": "v1237",
+  "manifestVersion": "20261214-v1237",
+  "releaseExpected": "20261214-native-ground-granary-rc1",
+  "releaseObserved": "20261214-native-ground-granary-rc1",
+  "manifestSha256": "6a1638b40497f2a29f28c6947f1a1b4add73656653404c9b84a9e902d49d1378",
+  "descentFixture": "docs/developer-checkpoints/evidence/2026-12-14/original-underworld-30248-v56-lower-stair-native.json.gz",
+  "descentFixtureSha256": "1d9626e4a09b1d575c29ed2a74193e1e76fa723c8cb81dab0a1e7fd43f92db99",
+  "spawnFixture": "docs/developer-checkpoints/evidence/2026-12-14/original-underworld-30248-v56-retained-spawn-native.json.gz",
+  "spawnFixtureSha256": "ac065a195d652978029f39406581098dfc0a0af47b8bc79f0e9e3d933219cc1a",
+  "reportSha256": "3bd2bca7dc821b8e7c7cbcb5f6b7b7f1fbc5e7d76df9aa299b11f5870e1f9686",
+  "compressedReportSha256": "776b6baebccebaacce34d1c79e1cabfcd9032b548e03895c3ac498cab2defc0d",
+  "browser": "Chromium 159.0.8154.58",
+  "playwright": "1.58.2",
+  "node": "v26.15.0",
+  "viewport": [
+    932,
+    430
+  ],
+  "command": "node tests/world-ascension-ordinary-adventure-browser.mjs --rotated-surface-to-hub",
+  "origin": "http://127.0.0.1:49202/",
+  "attempt": 1,
+  "exitCode": 0,
+  "wallSeconds": 471.9,
+  "passed": true,
+  "terminalStage": "complete",
+  "groundedStops": {
+    "spawn": 214,
+    "firstDescent": 85,
+    "lowest": 331,
+    "hub": 62,
+    "traceSamples": 0
+  },
+  "runnerStderrBytes": 0,
+  "physicalIphone": false
+}
