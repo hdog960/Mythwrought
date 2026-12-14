@@ -1,0 +1,220 @@
+{
+  "status": "Three current City terrain candidates independently verified. Runtime binding and installed business remain open.",
+  "exactV1246Implementation": "d120572d77f5ecf19036afb315e8857a7e3ddf05",
+  "checkedCanonicalHead": "6dfa5912d899283d95b6645da59bb976d8d40009",
+  "sameExactOwnerFiles": [
+    "assets/civilization/ordinary-desert-production/hearth-workplaces.mjs",
+    "src/civilization/desert-village-workplaces.mjs",
+    "src/civilization/ordinary-desert-village.mjs",
+    "src/civilization/settlement-identity.mjs",
+    "src/age-of-discovery/commerce-settlement.mjs",
+    "tests/helpers/civ-reviewed-offline-stage.mjs"
+  ],
+  "classification": "city",
+  "nextPrimaryPair": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "name": "Sungate",
+    "seed": 1467945716,
+    "entries": [
+      "r1:farm-barn:desert:large:001",
+      "r1:bathhouse:desert:large:001"
+    ]
+  },
+  "baseline": {
+    "path": "original-builder-handoff-v1246-193-qualified-reconciliation.json.gz",
+    "sha256": "095bf594f285e0a623aa92d39be635b21b621aebfb0256407eb7ab672102196e",
+    "catalog": 193,
+    "automated": 45
+  },
+  "evidence": {
+    "intrinsicSourceAndOriginalRoutes": {
+      "path": "mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz",
+      "gzipSha256": "107bee8ad28fea8533bccb572f80808d6ec21840004f72130b776dfbcfdf597d",
+      "jsonSha256": "1b3e09e6c716477b1fe3e9479f1cce0f6711ab5633a75bfb67ce092b0db4108a"
+    },
+    "siteOne": {
+      "path": "original-large-desert-hearth-1775983142-city-native.json.gz",
+      "gzipSha256": "8364d531844740f29a2439083724029aab50bdec756e2c969ea02dd28f3ce7d9",
+      "jsonSha256": "f59ad916c6fd2599df3fefecb9db3470d7cb075d37495c5134a50ea787f73588"
+    },
+    "siteTwo": {
+      "path": "original-large-desert-hearth-1467945716-city-native.json.gz",
+      "gzipSha256": "61a16574a3315f10e6be3ffe906bfe9b462f691d17a3cc814ac3a2f1844aa0ce",
+      "jsonSha256": "f66e2e4568669127b8342ddece6ab028e5f6bb9bc40958c91ed217a3b988f588"
+    },
+    "exactJointReceipt": {
+      "path": "original-large-desert-hearth-1467945716-joint-city-native-stage.json.gz",
+      "gzipSha256": "9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2",
+      "jsonSha256": "d1ffa9461a28ff3a3338f93087d061231f2491ec30ea9e03702f0f4b0d3c5fb6"
+    }
+  },
+  "entries": [
+    {
+      "canonicalId": "r1:farm-barn:desert:large:001",
+      "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+      "building": "Oasiscourt Three-Wing Granary",
+      "originalTurn": 0,
+      "originalProducer": {
+        "path": "src/building-pool/roadmap-1b/m2-community-structures.mjs",
+        "blob": "64b93c02e262b7fe4049408c2458faa985a710a3"
+      },
+      "occupation": "barn-worker",
+      "routePositions": 13,
+      "originalFixtureOverrides": 0,
+      "storedStockPolicyMissing": true,
+      "optionalExistingGrainPolicyName": "adventure:ad6:r1-farm-barn-desert-large-001-grain-v1",
+      "ordinaryWorkplaceBindingPresent": false,
+      "approvedCatalogPayloadPresent": false,
+      "proposedMapId": "civ_3_-1_r1-farm-barn-desert-large-001",
+      "native": [
+        {
+          "site": "civ:surface-v1:1775983142:1:2",
+          "seed": 1775983142,
+          "origin": [
+            1094,
+            12,
+            2051
+          ],
+          "publicCell": [
+            1108,
+            13,
+            2055
+          ]
+        },
+        {
+          "site": "civ:surface-v1:1467945716:3:-1",
+          "seed": 1467945716,
+          "origin": [
+            2677,
+            10,
+            -299
+          ],
+          "publicCell": [
+            2691,
+            11,
+            -295
+          ]
+        }
+      ],
+      "intendedNextClass": "city"
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:large:001",
+      "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+      "building": "Qasr Sun-Arcade Baths",
+      "originalTurn": 0,
+      "originalProducer": {
+        "path": "src/building-pool/roadmap-1b/m2-diverse-regions.mjs",
+        "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+      },
+      "occupation": "bath-attendant",
+      "routePositions": 38,
+      "originalFixtureOverrides": 0,
+      "storedStockPolicyMissing": false,
+      "ordinaryWorkplaceBindingPresent": false,
+      "approvedCatalogPayloadPresent": false,
+      "proposedMapId": "civ_3_-1_r1-bathhouse-desert-large-001",
+      "native": [
+        {
+          "site": "civ:surface-v1:1775983142:1:2",
+          "seed": 1775983142,
+          "origin": [
+            1093,
+            12,
+            2051
+          ],
+          "publicCell": [
+            1098,
+            13,
+            2067
+          ]
+        },
+        {
+          "site": "civ:surface-v1:1467945716:3:-1",
+          "seed": 1467945716,
+          "origin": [
+            2736,
+            10,
+            -333
+          ],
+          "publicCell": [
+            2741,
+            11,
+            -317
+          ]
+        }
+      ],
+      "intendedNextClass": "city"
+    },
+    {
+      "canonicalId": "r1:bathhouse:desert:large:002",
+      "sourceVersion": "603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce",
+      "building": "Sirocco Rift-Court Thermae",
+      "originalTurn": 0,
+      "originalProducer": {
+        "path": "src/building-pool/roadmap-1b/m2m-regional-source.mjs",
+        "blob": "653cdb3529cb40f769e65f06a939200aa86cc77b"
+      },
+      "occupation": "bath-attendant",
+      "routePositions": 71,
+      "originalFixtureOverrides": 1,
+      "storedStockPolicyMissing": false,
+      "ordinaryWorkplaceBindingPresent": false,
+      "approvedCatalogPayloadPresent": false,
+      "proposedMapId": "civ_3_-1_r1-bathhouse-desert-large-002",
+      "native": [
+        {
+          "site": "civ:surface-v1:1775983142:1:2",
+          "seed": 1775983142,
+          "origin": [
+            1129,
+            12,
+            1881
+          ],
+          "publicCell": [
+            1162,
+            13,
+            1898
+          ]
+        },
+        {
+          "site": "civ:surface-v1:1467945716:3:-1",
+          "seed": 1467945716,
+          "origin": [
+            2666,
+            12,
+            -279
+          ],
+          "publicCell": [
+            2699,
+            13,
+            -262
+          ]
+        }
+      ],
+      "intendedNextClass": "city"
+    }
+  ],
+  "intakeCounts": {
+    "previouslyRecordedDesignEligible": 3,
+    "newDesignOrProductionEligibilityChanges": 0,
+    "newNativeWorkplacesInThisAnalysis": 0,
+    "originalNativeWorkplacesReused": 3,
+    "exactCurrentOrdinaryRuntimeWorkplaces": 0,
+    "newInstalledQualified": 0,
+    "newProductionAdmitted": 0
+  },
+  "executableOrder": [
+    "Extract the three exact nativeBinding records from the authenticated intrinsic report and add only original Desert workplace data at assets/civilization/ordinary-desert-production/hearth-workplaces.mjs. Add the canonical stock-policy key only for Oasiscourt and publicService bathhouse only for the two original baths. Exact ID, version, turn, route, support, floor and shifted schedules stay binding. The ordinary City and commerce owners already import this authority. Keep legacy Qasr proof at its own original signed site.",
+    "Use the existing scoped fixture recovery helper and exact linked City receipt. Extend the Desert runner with a distinct authenticated City case using settlementClassForSite, exact City scope, 91 paved cells, 93 road positions and both paired worker ticks. Verify that the existing inspectors accept original physical bodies and fail mismatched source, turn, terrain or receipt. Record a separate ground-to-worker pose for each original service.",
+    "On the next exact installed build, batch one finite original Oasiscourt payment and one staffed Qasr bathing action in the retained City profile. Reopen the profile offline and confirm the exact shared placement/paving and unchanged paid ledger and individual workday/map identity. Confirm no overlap with the old locked seed -88 Qasr landmark path.",
+    "Mount Sirocco independently at its exact second City site with its retained single-pair receipt. Keep its one authenticated fixture override and its 71 position authored walk. Capture the actual bathing court and exact distinct cold map identity and prove the two City baths do not alias.",
+    "Plan and review each original installed visual scope, following the original geometry and resident renderer owner with no threshold changes. Keep the two truly empty approved fixture sets empty. Extend the private candidate packer from the actual evidence to City only and verify independent stock and cold catalog before canonical admission."
+  ],
+  "constraints": [
+    "These scoped original City workplaces must stay separate from any whole-City settlement result or existing settlement admission.",
+    "The two large :001 placements on the first seed overlap. Use their per-version evidence there and use the already linked second site for one installed batch.",
+    "Before these catalog packets are individually verified their original Town eligibility is design metadata only.",
+    "Existing small pair runner and packer are explicitly pinned to Village scope. Reuse their exact within-authority mechanisms and add disjoint City case bindings."
+  ]
+}
