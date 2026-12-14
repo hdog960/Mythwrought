@@ -155,9 +155,9 @@ async function walkToRush(field, waitForReplayOrder = false) {
 
 const readRushBlock = () => page.evaluate(cell => window.__mythwroughtTest.block(...cell), journey[1].resource);
 
-async function gatherRush() {
+async function gatherRush(verifiedAim = false) {
   assert.equal(await readRushBlock(), GLEAMSTEP_RUSH_ID);
-  await aimStockVoxel(page, journey[1].resource, .32);
+  if (!verifiedAim) await aimStockVoxel(page, journey[1].resource, .32);
   await save();
   await page.locator('#dig').tap();
   return wait(item => {
@@ -165,7 +165,7 @@ async function gatherRush() {
     const state = game.duplicativeStatus();
     const actor = game.duplicativeActor(state.player.id);
     return actor?.inventory[item]?.count === 1 && state.inventory[item] === 1 && state;
-  }, plantFiber);
+  }, plantFiber, verifiedAim ? 30000 : undefined);
 }
 
 async function acceptedRush(lifetime) {
@@ -198,8 +198,34 @@ async function verifySingleRush() {
   if (rushGoal === 'approach') return;
 
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  report.rushAim = await page.evaluate(async ({seed, cell, rushId}) => {
+    const [{prefixedStorage}, {openM2World, planM2WorldChoice}] = await Promise.all([
+      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/manual-biomes/m2-runtime-bridge.mjs'),
+    ]);
+    const raw = prefixedStorage(localStorage, `mythwrought-duplicative-rpg-source-v1:${seed}:`);
+    const original = openM2World(raw, planM2WorldChoice(String(seed)));
+    if (original.source !== 'primary' || original.recovered) throw Error('Original stock rush source did not reopen directly');
+    const game = window.__mythwroughtTest, pose = game.m5ObservedPose(), support = [cell[0], cell[1] - 1, cell[2]];
+    const expectedSupport = original.world.get(...support), actualSupport = game.block(...support);
+    const attempts = [];
+    if (actualSupport !== expectedSupport) return {support, expectedSupport, actualSupport, attempts};
+    // A trusted movement stop permits more than one stance. The thin authored
+    // rush can fall outside the center ray from the eastern edge of that stop.
+    for (const offset of [[.5, .32, .5], [.375, .44, .5], [.5, .44, .625]]) {
+      const dx = cell[0] + offset[0] - pose.x, dz = cell[2] + offset[2] - pose.z;
+      const yaw = Math.atan2(dx, dz), pitch = Math.atan2(cell[1] + offset[1] - pose.feet - 1.55, Math.hypot(dx, dz));
+      game.setOrientation(yaw, pitch);
+      const {hit, block} = game.heightTarget();
+      attempts.push({offset, hit, block});
+      if (block === rushId && hit?.every((value, axis) => value === cell[axis]))
+        return {support, expectedSupport, actualSupport, attempts, accepted: offset};
+    }
+    return {support, expectedSupport, actualSupport, attempts};
+  }, {seed, cell: rushRoute.cell, rushId: GLEAMSTEP_RUSH_ID});
+  assert.equal(report.rushAim.actualSupport, report.rushAim.expectedSupport, 'Original authored rush support must be intact');
+  assert.ok(report.rushAim.accepted, 'The stock ray must hit the exact rush before mining');
   report.stage = 'gather the original Gleamstep rush once through the stock control';
-  const acquisition = await gatherRush();
+  const acquisition = await gatherRush(true);
   assert.equal(await readRushBlock(), 0);
   assert.ok(acquisition.revision > report.rushApproach.revision);
   const owner = await acceptedRush(1);
