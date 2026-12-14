@@ -62,11 +62,23 @@ const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
   pavedStageSha256: sha(scoped.paving), selection: openVillagePlacementStage(scoped.placement,
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
+const desertPairs = [
+  { barn: 'r1:farm-barn:desert:medium:002', bath: 'r1:bathhouse:desert:small:002', grainName: 'Sunbreak', bathName: 'Sunharp',
+    pavingCells: 151, ticks: [[682, 680], [838, 838]] },
+  { barn: 'r1:farm-barn:desert:small:002', bath: 'r1:bathhouse:desert:small:003', grainName: 'Duneshift', bathName: 'Dunewave',
+    pavingCells: 166, ticks: [[680, 680], [1076, 1076]] },
+];
+const desertPair = desertPath && desertPairs.find(({ barn, bath }) =>
+  selection.length === 2 && selection.some(plot => plot.canonicalId === barn) && selection.some(plot => plot.canonicalId === bath));
+assert.ok(!desertPath || desertPair, 'The exact Desert workplace pair is required');
+assert.ok(!(desertPlanPath || desertResumePath) || desertPair === desertPairs[0], 'Earlier evidence belongs to Sunbreak and Sunharp');
+const desertServiceStage = desertPair &&
+  'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture';
 const isolated = Boolean(original || pairPath);
 const biome = desertPath ? 'desert' : alderlampsPath ? 'enchanted-forest' : 'snow';
 const regionLabel = desertPath ? 'Desert' : alderlampsPath ? 'Forest' : 'Snow';
-const pairLabel = desertPath ? 'Sunbreak and Sunharp' : alderlampsPath ? 'Alderlamps' : 'Frostgate';
-const pairBarns = desertPath ? originalDesertHearthWorkplaces.filter(row => row.canonicalId === 'r1:farm-barn:desert:medium:002') :
+const pairLabel = desertPair ? desertPair.grainName + ' and ' + desertPair.bathName : alderlampsPath ? 'Alderlamps' : 'Frostgate';
+const pairBarns = desertPair ? originalDesertHearthWorkplaces.filter(row => row.canonicalId === desertPair.barn) :
   alderlampsPath ? originalFiberBarns.filter(({ key }) => key === 'fernhook') : originalSnowHearthWorkplaces;
 const originalSettlement = isolated && describeProceduralSettlement({ id: scope.site, biome, classification: 'village' });
 if (isolated) assert.ok(originalSettlement);
@@ -74,7 +86,7 @@ const exactPlot = contract => selection.some(plot => plot.canonicalId === contra
   plot.sourceVersion === contract.sourceVersion && plot.turns === contract.turns);
 const pairBarn = pairPath && pairBarns.find(contract => contract.occupation === 'barn-worker' && exactPlot(contract));
 const pairInn = lodgingPath && originalRegionalInns.find(({ key }) => key === pairLabel.toLowerCase());
-const pairBath = desertPath && originalDesertHearthWorkplaces.find(row => row.canonicalId === 'r1:bathhouse:desert:small:002');
+const pairBath = desertPair && originalDesertHearthWorkplaces.find(row => row.canonicalId === desertPair.bath);
 const companion = pairInn || pairBath;
 if (pairPath) {
   const { qualification } = scoped;
@@ -88,10 +100,10 @@ if (desertPath) {
   const { qualification } = scoped, { stage: paving } = openVillagePlacementStage(scoped.paving, scope);
   assert.deepEqual(scope, { site: 'civ:surface-v1:1417612859:1:5', seed: 1417612859, generator: 'mythwrought-world-ascension-v120' });
   assert.deepEqual([selection.length, paving.road.length, qualification.installedWorkdaysVerified, qualification.status],
-    [2, 151, false, 'joint-native-workdays-verified']);
+    [2, desertPair.pavingCells, false, 'joint-native-workdays-verified']);
   assert.deepEqual(paving.plots, selection);
   assert.deepEqual(qualification.workdays.map(({ canonicalId, forward, reverse }) => [canonicalId, forward.ticks, reverse.ticks]),
-    [[pairBarn.canonicalId, 682, 680], [pairBath.canonicalId, 838, 838]]);
+    [[pairBarn.canonicalId, ...desertPair.ticks[0]], [pairBath.canonicalId, ...desertPair.ticks[1]]]);
 }
 if (alderlampsPath) {
   assert.deepEqual(scope, { seed: -1928978366, generator: 'mythwrought-world-ascension-v120', site: 'civ:surface-v1:-1928978366:-2:-4' });
@@ -171,7 +183,7 @@ if (desertPlan) {
   assert.equal(desertPlan.pendingCanonicalReview, true);
   assert.equal(desertPlan.productionQualified, false);
   assert.deepEqual([desertPaid.scope, desertPaid.receipts, desertPaid.errors, desertPaid.stage],
-    [scope, { placementSha256, pavedStageSha256 }, [], 'original Sunbreak grain trade and Sunharp bath recovered offline in scoped Desert service fixture']);
+    [scope, { placementSha256, pavedStageSha256 }, [], desertServiceStage]);
   assert.ok(desertPaid.cold.exactLedger && desertPaid.cold.exactReceipts && desertPaid.cold.offline &&
     desertPaid.bathService.exactColdLandmark && desertPaid.cold.glError === 0 && !desertPaid.cold.contextLost);
   if (desertInitial) {
@@ -806,11 +818,11 @@ async function runQualification() {
         { observed, observations: window.fircrestHealthObservations };
     }, { site: scoped && scope.site, staffIntent, hostileSpecies, stance: report.barnStance },
     240000).then(handle => handle.jsonValue());
-    if (service.observations) report[desertPath ? 'sunbreakHealthObservations' :
+    if (service.observations) report[desertPair ? desertPair.grainName.toLowerCase() + 'HealthObservations' :
       alderlampsPath ? 'fernhookHealthObservations' : 'fircrestHealthObservations'] = service.observations;
     if (service.interrupted) {
       report.barnInterruption = service.interrupted;
-      throw Error('Survival left the original ' + (desertPath ? 'Sunbreak' : alderlampsPath ? 'Fernhook' : 'Fircrest') + ' counter before service');
+      throw Error('Survival left the original ' + (desertPair?.grainName ?? (alderlampsPath ? 'Fernhook' : 'Fircrest')) + ' counter before service');
     }
     report.barnWorkday = service.observed;
     await save();
@@ -946,7 +958,7 @@ async function runQualification() {
     if (report.lodging) report.lodging.exactCold = true;
     report.cold = { exactLedger: true, exactReceipts: true, ledgerSha256: sha(coldLedger),
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
-    report.stage = desertPath ? 'original Sunbreak grain trade and Sunharp bath recovered offline in scoped Desert service fixture' :
+    report.stage = desertPair ? desertServiceStage :
       'original ' + pairLabel + ' paid check-in and rest recovered offline in scoped ' + regionLabel + ' service fixture';
     if (visualDirectory) {
       await save();
