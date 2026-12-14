@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {VoxelWorld,BLOCK,collides} from '../src/voxel.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {createManual14SavedBridge,prepareManual14MasonryRecovery} from '../src/builder-assets/manual14-layer.mjs';
 import {createPack5ConstructionLayer} from '../src/pack5-integration/construction-layer.mjs';
 import {createPack5LiveAdapter} from '../src/pack5-integration/live-adapter.mjs';
+import {savedPack5EditBlocker} from '../src/builder-assets/manual-five-pack-live.mjs';
 import {pack5TerrainVertices,createPack5GpuStream} from '../src/pack5-integration/terrain-buffer.mjs';
 import {pack5SidecarKey,loadPack5SidecarSafe,savePack5SidecarSafe} from '../src/pack5-integration/sidecar-storage.mjs';
 import {saveFingerprint} from '../src/persistence.mjs';
@@ -345,4 +347,113 @@ test('stale pages are suppressed after a failed GPU upload; recovery never leaks
   assert.ok(stream.draw({atPos:0,atColor:1,atUv:2,atMat:3})>0);
   stream.dispose();
   assert.equal(stream.stats().bytes,0);
+});
+
+test('the stock Pack 5 mount retires interrupted world requests across a rapid same-seed return', async () => {
+  const storage = store();
+  const seedA = 179, seedB = 2026, firstA = new VoxelWorld(seedA), worldB = new VoxelWorld(seedB);
+  const a = [0,19,0], journalOnly = [2,19,0], b = [4,19,0];
+  for (const cell of [a, journalOnly, b]) {
+    firstA.set(...cell, BLOCK.AIR);
+    worldB.set(...cell, BLOCK.AIR);
+  }
+  const protectedA = createPack5LiveAdapter(firstA, {storage}), protectedB = createPack5LiveAdapter(worldB, {storage});
+  assert.ok(protectedA.layer.place('pack5:080', a).ok);
+  protectedA.save();
+  const keyA = pack5SidecarKey(seedA), beforePrimary = storage.getItem(keyA);
+  assert.ok(protectedA.layer.place('pack5:080', journalOnly, 1).ok);
+  protectedA.save();
+  const journalSnapshot = protectedA.snapshot();
+  // Restore just the preceding primary. The actual owner wrote the other two slots.
+  storage.setItem(keyA, beforePrimary);
+  assert.ok(protectedB.layer.place('pack5:080', b, 2).ok);
+  protectedB.save();
+  const bytes = new Map(storage.m);
+  const reopenedA = VoxelWorld.restore(firstA.save());
+
+  // Use the stock host bodies. Only module timing and the DOM/WebGL ports are
+  // supplied by this native harness.
+  const source = readFileSync(new URL('../src/main.mjs', import.meta.url), 'utf8');
+  function hostCode(start, end) {
+    const begin = source.indexOf(start), finish = source.indexOf(end, begin);
+    assert.ok(begin >= 0 && finish > begin);
+    return source.slice(begin, finish);
+  }
+  const reset = hostCode('  function resetPack5ForWorld(){', '  // G2B only:');
+  const mount = hostCode('  async function ensurePack5Loaded(){', "  pack5Enabled.addEventListener('change'")
+    .replace("import('./pack5-integration/live-adapter.mjs')", 'requestAdapter()')
+    .replace("import('./pack5-integration/terrain-buffer.mjs')", 'requestGpu()');
+  assert.match(mount, /requestAdapter\(\)/);
+  assert.match(mount, /requestGpu\(\)/);
+  let ready;
+  const module = new Promise(resolve => { ready = resolve; });
+  const gl = mockGl();
+  const host = new Function('ports', `
+    const { firstA, storage: localStorage, gl, requestAdapter, requestGpu,
+      savedPack5EditBlocker, createManual14SavedBridge, prepareManual14MasonryRecovery } = ports;
+    const document = { getElementById: () => ({}), createElement: () => ({}) };
+    const pack5Family = { replaceChildren(){}, append(){} }, pack5Status = {};
+    const alphaPreview = false, storageReadOnly = false, caveSession = null, temporalSlot = null;
+    const developmentHost = null, villagePlayLease = null;
+    const player = { x: 1, feet: 22, z: 3 }, eye = () => [1, 23.55, 3];
+    const manual14MeshCache = new Map(), refreshPack5Variants = () => {};
+    const rebuildUpperPack5 = () => { throw Error('Unexpected upper geometry'); };
+    const refreshManual14Cells = rebuildUpperPack5;
+    let pack5Builder = null, pack5Gpu = null, pack5LoadFailure = null, pack5Mode = false;
+    let pack5LoadPromise = null, pack5LoadWorld = null, creativePack5Owned = false, pack5ToggleEpoch = 0;
+    let world = firstA, manual14 = createManual14SavedBridge(world, localStorage);
+    ${reset}
+    ${mount}
+    return {
+      ensure: ensurePack5Loaded,
+      switchTo(next) {
+        world = next;
+        manual14 = createManual14SavedBridge(world, localStorage);
+        resetPack5ForWorld();
+      },
+      get builder() { return pack5Builder; },
+      get gpu() { return pack5Gpu; }
+    };
+  `)({ firstA, storage, gl, requestAdapter: () => module, requestGpu: () => Promise.resolve({createPack5GpuStream}),
+    savedPack5EditBlocker, createManual14SavedBridge, prepareManual14MasonryRecovery });
+
+  const retiredA = host.ensure();
+  host.switchTo(worldB);
+  const retiredB = host.ensure();
+  host.switchTo(reopenedA);
+  const current = host.ensure();
+  const opened = [];
+  ready({createPack5LiveAdapter(world, options) {
+    opened.push(world);
+    return createPack5LiveAdapter(world, options);
+  }});
+
+  assert.deepEqual(await Promise.all([retiredA, retiredB, current]), [false, false, true]);
+  assert.deepEqual(opened, [reopenedA]);
+  assert.equal(firstA.pack5Layer, undefined);
+  assert.equal(worldB.pack5Layer, undefined);
+  assert.equal(reopenedA.pack5Layer, host.builder.layer);
+  assert.equal(host.builder.load.recovered, true);
+  assert.deepEqual(host.builder.snapshot(), journalSnapshot);
+  assert.ok(host.builder.layer.cell(journalOnly));
+  assert.equal(host.builder.layer.cell(b), null);
+
+  const attrs = {atPos:0,atColor:1,atUv:2,atMat:3}, formerGpu = host.gpu;
+  assert.ok(formerGpu.draw(attrs) > 0);
+  assert.equal(formerGpu.refresh([4096, 23.55, 4096]), true);
+  assert.equal(formerGpu.draw(attrs), 0);
+  assert.deepEqual(host.builder.snapshot(), journalSnapshot);
+  assert.equal(formerGpu.refresh([1, 23.55, 3]), true);
+  assert.ok(formerGpu.draw(attrs) > 0);
+  host.switchTo(worldB);
+  assert.equal(formerGpu.draw(attrs), 0);
+  assert.equal(formerGpu.stats().bytes, 0);
+  assert.equal(host.builder, null);
+  assert.equal(await host.ensure(), true);
+  assert.deepEqual(opened, [reopenedA, worldB]);
+  assert.equal(worldB.pack5Layer, host.builder.layer);
+  assert.deepEqual(host.builder.snapshot(), protectedB.snapshot());
+  assert.equal(host.builder.layer.cell(journalOnly), null);
+  assert.ok(host.gpu.draw(attrs) > 0);
+  assert.deepEqual(storage.m, bytes);
 });
