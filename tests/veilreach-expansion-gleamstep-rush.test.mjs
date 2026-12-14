@@ -74,6 +74,11 @@ test('Gleamstep rush grows on native terraces and can be mined from the original
   assert.deepEqual(restored.save(),world.save());
 
   const [sx,sy,sz]=plants.find(other=>other!==plant);
+  const beforeProtectedSupport=world.save();
+  const refused=applyBlockAction(world,[sx+.8,sy+2,sz+.8],[0,-1,0],'mine',BLOCK.STONE,player,undefined,
+    {allowAffectedCell:([x,y,z])=>x===sx&&y===sy-1&&z===sz});
+  assert.equal(refused.ok,false);
+  assert.deepEqual(world.save(),beforeProtectedSupport);
   const support=applyBlockAction(world,[sx+.8,sy+2,sz+.8],[0,-1,0],'mine',BLOCK.STONE,player);
   assert.equal(support.ok,true);
   assert.deepEqual(support.affectedCells,[[sx,sy-1,sz],[sx,sy,sz]]);

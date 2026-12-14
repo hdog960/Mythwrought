@@ -410,15 +410,27 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     owner,
     ledger: 'gi2:frontier-gathering',
     map(accepted, row, ownerState) {
+      const savedInventory = readPrivateInventory(ownerState, actorId);
+      const recipe = recipes.get(row.request.source);
+      if(recipe){
+        if(!savedInventory||privateHandcraftOutcome(recipe,savedInventory)!==row.outcome)
+          throw Error('Original handcraft receipt could not be projected');
+        const items=[...new Set([...recipe.ingredients,...recipe.outputs].map(({itemId})=>itemId))];
+        const equipped=temporalCapture.session.actorState(temporalCapture.session.player.id)?.equipment.get('frontier-tool');
+        return {domain:'craft',operation:'frontier-handcraft',outcome:accepted,
+          inventory:items.map(id=>[id,savedInventory.stock[id]?{count:savedInventory.stock[id]}:null]),
+          equipment:equipped&&!savedInventory.stock[equipped.itemId]?[['frontier-tool',null]]:[]};
+      }
       const binding = bindingAt(world, accepted.cell);
-      const quantity = readPrivateInventory(ownerState, actorId)?.stock[accepted.itemId];
+      const quantity = savedInventory?.stock[accepted.itemId];
       if (accepted.kind !== 'harvest-collected' || !binding || binding.preserve || binding.source !== row.request.source ||
           binding.item.id !== accepted.itemId || !Number.isSafeInteger(quantity) || quantity < accepted.quantity)
         throw Error('Original gathering receipt could not be projected');
       return { domain:'gather',operation:'base-voxel',inventory:[[accepted.itemId,{count:quantity}]],
         outcome:{cell:accepted.cell,before:binding.block,after:BLOCK.AIR} };
     },
-    project({ outcome }) {
+    project({ operation, outcome }) {
+      if(operation==='frontier-handcraft')return;
       const { cell, before, after } = outcome;
       const block = world.get(...cell);
       if (block !== after && (block !== before || !projectHarvest([[...cell, after]])))
@@ -622,7 +634,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
       }
     },
     async craft(recipeId) {
-      if (temporalCapture) return false;
+      if (temporalCapture?.inputBlocked) return false;
       const pose = available() && readCraftPose(), worldRevision = readRevision(),recipe=recipes.get(recipeId);
       if (!recipe || !pose || inFlight || crafting || activity.snapshot()) return false;
       crafting = {pose,worldRevision,request:null};
@@ -634,8 +646,12 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
         const request = {actorId,source:recipe.id,attemptId:crypto.randomUUID(),expectedRevision:revision,
           sourceRevision:String(inventory.revision),evidence:craftEvidence(recipe,pose,worldRevision)};
         crafting.request = request;
-        const committed = await owner.commit(request).catch(() => null);
-        const result = committed?.ok ? committed : await owner.recover(request);
+        let result;
+        if (temporalCapture) result = await temporalCapture.commitOwner(temporalGathering, request);
+        else {
+          const committed = await owner.commit(request).catch(() => null);
+          result = committed?.ok ? committed : await owner.recover(request);
+        }
         return await refresh() && result.ok;
       } finally { crafting = null; }
     },

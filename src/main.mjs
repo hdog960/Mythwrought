@@ -2154,10 +2154,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
                 residentAt,creative:false,revision:readRevision(),tool:frontierEquippedTool}):null});
           if(!current()){owner.dispose();return;}
           frontierHarvest=owner;
+          if(temporalSlot){
+            const {session}=temporalSlot;
+            frontierEquippedTool=session.actorState(session.player.id)?.equipment.get('frontier-tool')?.itemId??null;
+          }
           frontierInventoryView=mountPrivateInventory(document.getElementById('advancedMenu'),owner.inventory(),async recipe=>{
-            const crafted=await owner.craft(recipe);
-            if(frontierHarvest===owner)showFrontierInventory(owner);
-            return crafted;
+            try{
+              const crafted=await owner.craft(recipe);
+              if(frontierHarvest===owner)showFrontierInventory(owner);
+              return crafted;
+            }catch(error){
+              if(!temporalSlot)throw error;
+              storageReadOnly=true;
+              message('Crafting needs recovery: '+String(error.message||error));
+              return false;
+            }
           },null,{id:'frontierInventory',...harvest.frontierInventoryCatalog(next)});
           const equipment=[];
           if(owner.supportsBoundWedge)equipment.push([boundWedgeTool,'Bound Wedge']);
@@ -2166,10 +2177,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           for(const [id,label] of equipment){
             const button=document.createElement('button');
             button.type='button';
-            button.onclick=()=>{
+            button.onclick=async()=>{
               if(frontierHarvest!==owner||g2CreativeEnabled||nativeDimension||!owner.inventory().stock[id])return;
-              frontierEquippedTool=frontierEquippedTool===id?null:id;
-              showFrontierInventory(owner);
+              const nextTool=frontierEquippedTool===id?null:id;
+              if(temporalSlot?.inputBlocked)return;
+              button.disabled=true;
+              try{
+                if(temporalSlot)await temporalSlot.recordFrontierTool(nextTool);
+                if(frontierHarvest===owner){frontierEquippedTool=nextTool;showFrontierInventory(owner);}
+              }catch(error){
+                if(temporalSlot)storageReadOnly=true;
+                message('Equipment change needs recovery: '+String(error.message||error));
+              }finally{button.disabled=false;}
             };
             frontierToolButtons.set(id,{button,label});
             document.getElementById('frontierInventory').append(button);
@@ -5205,12 +5224,25 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function edit(mode){return miningTrace?miningTrace.action(mode,traceContext(),()=>editOriginal(mode)):editOriginal(mode);}
   function temporalEdit(mode){
-    if(temporalSlot.paused)return;
+    if(temporalSlot.inputBlocked)return;
     if(mode==='mine'&&frontierHarvest?.start(Math.floor(performance.now()))){
       message('Gathering original resource…');
       return;
     }
-    message('No qualified gathering source in reach');
+    const target=inspectBlockTarget(world,eye(),facing(),selected,player,selectedRotation);
+    if(mode==='mine'&&(target.block===GLEAMSTEP_RUSH_ID||veilreachPlant(target.block)?.harvest||
+      target.hit&&frontierNativeMaterial(world,target.hit)?.block===target.block)){
+      message('Original gathering source could not be reached');return;
+    }
+    void temporalSlot.editVoxel({eye:eye(),direction:facing(),mode,selected,player,rotation:selectedRotation}).then(result=>{
+      if(!result.ok){message(result.reason);return;}
+      worldEditSound?.playPersistedEdit(result,[player.x,player.feet,player.z]);
+      worldEditParticles?.persistedEdit(world,result);
+      message((mode==='place'?'Placed ':'Removed ')+(BLOCK_NAMES[result.block]||'block')+' · lifetime saved');
+    }).catch(error=>{
+      storageReadOnly=true;
+      message('Lifetime edit recovery needed: '+String(error.message||error));
+    });
   }
   function editOriginal(mode){
     // No world mutation behind settings, during app suspension, or on lost WebGL.

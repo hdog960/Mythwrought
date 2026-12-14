@@ -304,6 +304,11 @@ for (const seed of seeds) {
     const row = { seed, generator, site, state: survey.ok ? 'native-draft' : survey.state, nativeMilliseconds: Math.round(performance.now() - since),
       checkedPlacements: Object.fromEntries(checks), refusedLayouts, ...(selectedRegion ? { roads } : {}), ...(survey.ok ? {
         plots: survey.plots.map(({ candidate }) => candidate.plan), roadLengths: survey.links.map(link => link.length),
+        travel: {
+          approaches: survey.plots.map(({ candidate }) => ({ canonicalId: candidate.plan.canonicalId,
+            sourceVersion: candidate.plan.sourceVersion, positions: candidate.approaches[0] })),
+          streets: survey.links,
+        },
         placementSha256: sha(draft.placement), pavingSha256: sha(draft.paving),
         ...(requirePopulation ? { verifiedHomes: homes.map(({ id, house, bed, route }) => ({ id, house, bed, positions: route.length })) } : {}),
       } : { reason: survey.reason ?? null, plotsFound: survey.plotsFound ?? null, beds: survey.beds ?? null,

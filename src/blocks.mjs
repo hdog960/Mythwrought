@@ -130,6 +130,8 @@ export function applyBlockAction(world,eye,direction,mode,selected,player,rebuil
       !world.getPack2State?.(...c)&&!world.pack3Runtime?.get?.(c)&&
       !world.manual14Layer?.get?.(c)&&!world.pack5Layer?.cell?.(c)&&
       world.get(...c)===base.get(...c))];
+    if(cells.some(c=>!allowAffectedCell(c)))
+      return {ok:false,reason:'Supported vegetation has a protected footprint'};
     const before=cells.map(c=>({cell:c,id:world.get(...c),rotation:world.rotationAt?.(...c)??0}));
     const written=[];
     try{

@@ -1,3 +1,5 @@
+import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
+import { isPack2LiveId } from '../pack2-integration.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
@@ -61,7 +63,9 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const ports = {
     openSource: source,
     openProjection({ terrain }) {
-      return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns, owners });
+      return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns,
+        owners: { craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
+          equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection', ...owners } });
     },
   };
   try {
@@ -94,7 +98,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
 
   async function resolveOwner({ ledger, owner, map, project }, request, recovery) {
     const pendingRecord = { ledger, request, at: session.clock, lifetime: session.player.id };
-    if (busy || closed || session.fault) throw Error('Lifetime owner transaction is busy or requires recovery');
+    if (busy || closed || session.fault || driver.backlog) throw Error('Lifetime owner transaction is busy or requires recovery');
     if (recovery) {
       if (JSON.stringify(immutableJSON(pendingRecord)) !== JSON.stringify(pending))
         throw Error('Lifetime owner recovery differs from the stored intent');
@@ -134,6 +138,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     get world() { return world; },
     get revision() { return revision; },
     get paused() { return busy || closed || pending !== null || session.fault !== null; },
+    get inputBlocked() { return this.paused || driver.backlog; },
     get session() { return session; },
     movementState: driver.movementState,
     step(input, budget) {
@@ -144,6 +149,51 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       busy = true;
       try { return await persist(); }
       finally { busy = false; }
+    },
+    async editVoxel({ eye, direction, mode, selected, player, rotation }) {
+      if (this.inputBlocked) throw new Error('Lifetime edits are busy or require recovery');
+      busy = true;
+      try {
+        let result;
+        const recorded = session.transact(session.clock, () => {
+          const target = inspectBlockTarget(world, eye, direction, selected, player, rotation);
+          const cell = mode === 'place' ? target.adjacent : target.hit;
+          if (!cell) {
+            result = { ok: false, reason: target.reason || 'Look at a nearby block' };
+            return null;
+          }
+          if (world.getPack2State(...cell) || world.pack5Layer?.cell?.(cell) ||
+              (mode === 'place' && isPack2LiveId(selected))) {
+            result = { ok: false, reason: 'This action needs a qualified physical owner' };
+            return null;
+          }
+          const before = world.get(...cell);
+          result = applyBlockAction(world, eye, direction, mode, selected, player, undefined,
+            { rotation, allowAffectedCell: ([x, y, z]) => x === cell[0] && y === cell[1] && z === cell[2] });
+          if (result.requiresRecovery) throw new Error('The original physical owner requires recovery');
+          if (!result.ok) return null;
+          changed(dimension, cell);
+          return { domain: mode === 'place' ? 'construct' : 'destroy', operation: 'base-voxel',
+            outcome: { cell, before, after: world.get(...cell), rotation: world.rotationAt(...cell) } };
+        });
+        if (recorded) await persist();
+        return result;
+      } catch (error) {
+        this.close();
+        throw error;
+      } finally { busy = false; }
+    },
+    async recordFrontierTool(itemId) {
+      if (this.inputBlocked) throw new Error('Lifetime equipment changes are busy or require recovery');
+      busy = true;
+      try {
+        session.action(session.clock, { domain: 'equip', operation: 'frontier-tool-selection',
+          equipment: [['frontier-tool', itemId ? { itemId } : null]] });
+        await persist();
+      } catch (error) {
+        this.close();
+        throw error;
+      } finally { busy = false; }
     },
     commitOwner(binding, request) { return resolveOwner(binding, request, false); },
     recoverOwner(binding) {

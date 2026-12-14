@@ -28,6 +28,7 @@ export function createMotionDriver(session, begin = {}) {
   sync(begin);
   return Object.freeze({
     sync,
+    get backlog() { return target !== null; },
     step(input, {eventBudget = 1024, readWind} = {}) {
       const player = session.player;
       if (player.id !== lifetime || player.dimension !== dimension ||
