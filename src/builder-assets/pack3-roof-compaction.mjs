@@ -1,6 +1,32 @@
 export const COMPACT_PACK3_ROOF_MATERIAL = 32;
 const vertexFields = 9;
 
+// Give each face a distinct corner when possible. Move a chain of assigned
+// diagonals to free one without changing any source triangle's winding.
+function shareFaceCorner(face, owners) {
+  const pending = [face], previous = new Map([[face, null]]);
+  for (const candidate of pending) {
+    for (const diagonal of [0, 2]) {
+      const corner = candidate.keys[diagonal];
+      const owner = owners.get(corner);
+      if (owner) {
+        if (!previous.has(owner)) {
+          previous.set(owner, { face: candidate, diagonal });
+          pending.push(owner);
+        }
+        continue;
+      }
+      let next = { face: candidate, diagonal };
+      while (next) {
+        next.face.diagonal = next.diagonal;
+        owners.set(next.face.keys[next.diagonal], next.face);
+        next = previous.get(next.face);
+      }
+      return;
+    }
+  }
+}
+
 /** Share roof corners while each triangle's last vertex retains its original face attributes. */
 export function compactPack3Surface(vertices) {
   if (!(vertices instanceof Float32Array) || !vertices.length || vertices.length / vertexFields > 65536 ||
@@ -11,7 +37,14 @@ export function compactPack3Surface(vertices) {
   for (let index = 0; index < vertices.length / vertexFields; index += 6) {
     const points = [0, 1, 2, 5].map(offset => pointAt(index + offset));
     const keys = points.map(point => point.join(','));
-    const diagonal = corners.has(keys[0]) && !corners.has(keys[2]) ? 2 : 0;
+    const face = { points, keys, diagonal: corners.has(keys[0]) && !corners.has(keys[2]) ? 2 : 0 };
+    if (corners.has(keys[face.diagonal])) shareFaceCorner(face, corners);
+    else corners.set(keys[face.diagonal], face);
+    faces.push(face);
+  }
+  corners.clear();
+  for (const [faceIndex, face] of faces.entries()) {
+    const { points, keys, diagonal } = face;
     const anchor = points[diagonal];
     const uAxis = points[3].findIndex((value, axis) => value !== points[0][axis]);
     const vAxis = points[1].findIndex((value, axis) => value !== points[0][axis]);
@@ -20,9 +53,10 @@ export function compactPack3Surface(vertices) {
     const height = points[1][vAxis] - points[0][vAxis];
     const material = COMPACT_PACK3_ROOF_MATERIAL + (uAxis + 3 * vAxis + (diagonal === 2 ? 9 : 0)) / 32;
     const destination = packed.length / vertexFields;
-    packed.push(...anchor, ...vertices.subarray(index * vertexFields + 3, index * vertexFields + 6), width, height, material);
+    const start = faceIndex * 6 * vertexFields;
+    packed.push(...anchor, ...vertices.subarray(start + 3, start + 6), width, height, material);
     if (!corners.has(keys[diagonal])) corners.set(keys[diagonal], destination);
-    faces.push({ points, keys, diagonal, anchor: destination });
+    face.anchor = destination;
   }
   const indices = new Uint16Array(vertices.length / vertexFields);
   for (const [faceIndex, { points, keys, diagonal, anchor }] of faces.entries()) {

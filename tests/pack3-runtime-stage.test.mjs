@@ -142,11 +142,15 @@ test('failing validation never spills into legacy save schema or claims live dep
 });
 
 test('shared authored roof corners retain source winding, color, and interpolated UV coordinates',()=>{
+  const packedVertices={
+    'pack3:023':[82,78,82,78], 'pack3:024':[70,60,70,60],
+    'pack3:025':[64,62,64,62], 'pack3:026':[100,84,100,84],
+  };
   for(const symbol of ['pack3:023','pack3:024','pack3:025','pack3:026'])for(const turn of [0,1,2,3]){
     const original=meshPack3PhysicalAsset(symbol,turn,true).vertices;
     const {vertices,indices}=compactPack3Surface(original);
     assert.equal(indices.length,original.length/9);
-    assert.ok(vertices.length/9<indices.length/6*4);
+    assert.equal(vertices.length/9,packedVertices[symbol][turn]);
     for(let index=0;index<indices.length;index+=3){
       const face=indices[index+2]*9;
       const material=vertices[face+8];
