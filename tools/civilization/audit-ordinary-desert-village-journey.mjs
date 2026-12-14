@@ -10,18 +10,24 @@ import { BLOCK, collides, terrainHeight } from '../../src/voxel.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { cinnabarProduceWorkday } from '../../src/civilization/original-cinnabar-produce.mjs';
+import { inspectOriginalBlacksmithWorkplace } from '../../src/civilization/original-blacksmith-workplace.mjs';
+import { inspectOriginalCivicHall } from '../../src/civilization/original-civic-hall.mjs';
 import { desertLumberyardWorkday } from '../../src/civilization/original-desert-lumberyard.mjs';
+import { originalDesertShopWorkplaces } from '../../src/civilization/original-desert-shop-workplaces.mjs';
 import { readProductionResidenceCatalog } from '../../src/civilization/desert-village-residents.mjs';
-import { inspectProductionVillageServices } from '../../src/civilization/ordinary-desert-production.mjs';
+import { inspectProductionVillageServices, openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from '../../src/civilization/original-grain-barns.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { inspectPlacedDesertLibrary } from '../../src/civilization/original-library-service.mjs';
 import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
 import { redwashCounterAt } from '../../src/civilization/redwash-counter.mjs';
 import { VILLAGE_ROAD_PAVING_ID, pavedRoadPosition } from '../../src/civilization/village-road.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { inspectOrdinarySaffrongateSchool } from '../../src/civilization/saffrongate-teacher.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { desertTempleServices, inspectPlacedSettlementTemple } from '../../src/civilization/settlement-temple.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
@@ -38,16 +44,24 @@ const [{ placement, paving }, { rows }, overland] = await Promise.all([stagesPat
 const scope = villagePlacementStageScope(placement);
 assert.equal(overland.approach?.site ?? overland.scope?.site, scope.site);
 assert.deepEqual([overland.seed, overland.generator], [scope.seed, scope.generator]);
-assert.equal(digest(JSON.stringify(overland.route)), overland.routeSha256);
-assert.ok(overland.forward.ok && overland.reverse.ok && overland.terrainAndPack2Exact);
+assert.ok(overland.terrainAndPack2Exact);
+if (!overland.arrivalOnly) {
+  assert.equal(digest(JSON.stringify(overland.route)), overland.routeSha256);
+  assert.ok(overland.forward.ok && overland.reverse.ok);
+}
 const { stage } = openVillagePlacementStage(paving, scope), { seed, generator } = scope;
 const draft = rows.find(row => row.site.id === scope.site && row.state === 'native-draft');
 assert.ok(draft && ['desert', 'temperate', 'mountain', 'enchanted-forest'].includes(draft.site.biome));
 const regional = draft.site.biome !== 'desert';
 assert.ok(draft.verifiedServices?.ok || regional && draft.verifiedServices === undefined);
 const town = draft.site.classification === 'town';
-assert.ok(!regional || !town);
-assert.ok(town ? guestReferencePath : draft.site.classification === 'village' && (regional || !guestReferencePath));
+const city = draft.site.classification === 'city';
+if (overland.arrivalOnly) {
+  assert.ok(city && overland.point?.length === 3);
+  assert.deepEqual(overland.surveyedCenter, draft.site.center);
+}
+assert.ok(!regional || !town && !city);
+assert.ok(town ? guestReferencePath : (city || draft.site.classification === 'village') && (regional || !guestReferencePath));
 assert.deepEqual([digest(placement), digest(paving)], [draft.placementSha256, draft.pavingSha256]);
 const storage = storageForVillageImage(seed, stage.staged);
 const initialStorage = Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]);
@@ -62,12 +76,12 @@ if (regional && draft.verifiedServices === undefined) {
   assert.ok(inspectProductionVillageServices(world, draft.site, stage.plots, templates).ok);
 }
 const initial = JSON.stringify(live.save()), initialPack2 = JSON.stringify(world.pack2Snapshot());
-const originalStart = overland.route.at(-1);
+const originalStart = overland.arrivalOnly ? overland.point : overland.route.at(-1);
 const [x, , z] = originalStart;
 const roads = stage.road.map(({ at: [rx, y, rz] }) => [rx, y + 1, rz]);
 roads.sort(([a, , b], [c, , d]) => Math.hypot(a - x, b - z) - Math.hypot(c - x, d - z));
 const redwash = stage.plots.find(plot => redwashCounterAt(plot));
-assert.ok(regional || redwash, 'Original Redwash placement required');
+assert.ok(regional || city || redwash, 'Original Redwash placement required');
 const counter = redwash && redwashCounterAt(redwash);
 const workplaces = regional ? inspectVillageWorkplaces(world, stage.plots,
   [...originalRegionalGrainBarns, ...originalFiberBarns, ...originalRegionalInns, ...originalForestBathhouses]) :
@@ -75,7 +89,7 @@ const workplaces = regional ? inspectVillageWorkplaces(world, stage.plots,
 const barn = workplaces.find(row => row.contract.occupation === 'barn-worker');
 const bath = workplaces.find(row => row.contract.occupation === 'bath-attendant');
 const inn = workplaces.find(row => row.contract.occupation === 'innkeeper');
-assert.ok(town ? inn : barn && (bath || inn), 'Missing original settlement workplace');
+assert.ok(city || (town ? inn : barn && (bath || inn)), 'Missing original settlement workplace');
 let start, goal;
 const scenes=new Map();
 const occupied=(x,y,z)=>Boolean(world.getPack2State(x,y,z));
@@ -239,7 +253,7 @@ const outward = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 function publicLane(canonicalId) {
   const { positions } = draft.travel.approaches.find(row => row.canonicalId === canonicalId);
   const { entrances } = draft.plots.find(row => row.canonicalId === canonicalId);
-  if (town) {
+  if (town || city) {
     const placed = draft.roads?.find(attempt => attempt.complete)?.plots.find(row => row.canonicalId === canonicalId);
     for (const [index, entrance] of entrances.entries()) {
       const approach = placed?.approaches[index] ?? (index === 0 ? positions : null);
@@ -247,7 +261,7 @@ function publicLane(canonicalId) {
       const lane = verifiedLane(approach, entrance);
       if (lane.route) return lane;
     }
-    throw Error('Original Town entrance is unusable for ' + canonicalId);
+    throw Error('Original settlement entrance is unusable for ' + canonicalId);
   }
   const entrance = entrances.find(({ at: [x, , z], facing }) => {
     const [dx, dz] = outward[facing];
@@ -264,15 +278,19 @@ function verifyLeg(name, from, to) {
   console.log(JSON.stringify({ site: scope.site, leg: name, positions: leg.route.length }));
   return leg;
 }
-function verifyCourse(cells) {
+function testCourse(cells) {
   const points = mapped(cells);
   const select = ([x, feet, z]) => selectScene(x + .5, feet, z + .5);
   select(cells[0]);
   const forward = traverseRetainedDescent(world, points, controller);
   select(cells.at(-1));
   const reverse = traverseRetainedDescent(world, points.toReversed(), controller);
-  assert.ok(forward.ok && reverse.ok);
   return { forward, reverse };
+}
+function verifyCourse(cells) {
+  const course = testCourse(cells);
+  assert.ok(course.forward.ok && course.reverse.ok);
+  return course;
 }
 function verifyDoorway(lane, inside) {
   const cells = [...lane.route, ...inside.route.slice(1)];
@@ -355,6 +373,84 @@ if (regional) {
   assert.ok(stableRoute, 'No grounded route reaches the exact original pen');
   report = { scope, service: inn ? 'lodging' : 'bathhouse', routes: [ground, barnRoute, serviceRoute,
     ...(roomRoute ? [roomRoute] : []), stableRoute] };
+} else if (city) {
+  const { catalog } = await openOrdinaryDesertProduction({
+    assets: new URL('http://localhost/assets/civilization/'),
+    async fetcher(url) { return new Response(await readFile(new URL('../../' + new URL(url).pathname.slice(1), import.meta.url))); },
+  });
+  const neighbors = new Map();
+  for (const road of draft.travel.streets) {
+    for (const [index, point] of road.entries()) {
+      const id = key(point);
+      if (!neighbors.has(id)) neighbors.set(id, []);
+      if (index > 0) neighbors.get(id).push(road[index - 1]);
+      if (index + 1 < road.length) neighbors.get(id).push(road[index + 1]);
+    }
+  }
+  // Traverse the already verified road network once and replay each route on the paved world.
+  const origin = { point: street.to, prior: null }, reachable = new Map([[key(origin.point), origin]]), paths = [origin];
+  for (const prior of paths) {
+    for (const point of neighbors.get(key(prior.point)) ?? []) {
+      if (reachable.has(key(point))) continue;
+      const next = { point, prior };
+      paths.push(next);
+      reachable.set(key(point), next);
+    }
+  }
+  function cityStreet(label, to) {
+    const cells = [];
+    for (let step = reachable.get(key(to)); step; step = step.prior) cells.push(precise(step.point));
+    const route = cells.reverse();
+    if (route.length > 1) {
+      const course = testCourse(route);
+      if (course.forward.ok && course.reverse.ok) return { from: street.to, to, route, ...course,
+        routeSha256: digest(JSON.stringify(route)), fromPavedNetwork: true };
+    }
+    return verifyLeg(label + ' approach', street.to, to);
+  }
+
+  const visits = [{ service: 'map-discovery', ...street }];
+  function visit(service, plot, point, secondPoint) {
+    assert.ok(point?.length === 3, 'Missing original public anchor for ' + service);
+    const { canonicalId, sourceVersion } = plot, lane = publicLane(canonicalId);
+    visits.push({ service, canonicalId, sourceVersion, point, lane, road: cityStreet(service, lane.from),
+      inside: verifyLeg(service + ' interior', lane.to, point),
+      ...(secondPoint && { followup: verifyLeg(service + ' second room', point, secondPoint) }) });
+  }
+  const staffed = inspectVillageWorkplaces(world, stage.plots, [cinnabarProduceWorkday, ...originalDesertShopWorkplaces]);
+  assert.ok(staffed.some(({ contract }) => contract === cinnabarProduceWorkday));
+  for (const { contract, publicCell } of [...staffed, ...workplaces]) {
+    if (publicCell) visit(contract.key, stage.plots.find(plot => plot.canonicalId === contract.canonicalId), publicCell);
+  }
+  const cell = ([x, feet, z]) => [Math.floor(x), feet, Math.floor(z)];
+  for (const plot of stage.plots) {
+    const type = catalog.get(plot.canonicalId)?.category;
+    if (!['blacksmith', 'civic-hall', 'library', 'schoolhouse'].includes(type)) continue;
+    const blueprint = await catalog.loadBlueprint(plot.canonicalId, { settlement: 'city', version: plot.sourceVersion });
+    assert.ok(blueprint);
+    if (type === 'blacksmith') {
+      const forge = inspectOriginalBlacksmithWorkplace(world, blueprint, plot);
+      visit('forge', plot, forge?.publicCell);
+    } else if (type === 'civic-hall') {
+      const hall = inspectOriginalCivicHall(world, blueprint, plot);
+      visit('civic', plot, hall?.records, hall?.council);
+    } else if (type === 'library') {
+      const library = inspectPlacedDesertLibrary(world, blueprint, plot);
+      visit('library', plot, library?.catalogue, library?.reading);
+    } else {
+      const school = inspectOrdinarySaffrongateSchool(world, blueprint, plot);
+      assert.ok(school?.study.route.length > 1);
+      visit('school', plot, cell(school.study.route[0]), cell(school.study.route.at(-1)));
+    }
+  }
+  for (const temple of desertTempleServices) {
+    const point = inspectPlacedSettlementTemple(world, stage.plots, temple);
+    if (point) visit('temple', stage.plots.find(plot => plot.canonicalId === temple.canonicalId), point);
+  }
+  assert.ok(['cinnabar-produce-counter', 'forge', 'civic', 'temple'].every(service => visits.some(visit => visit.service === service)) &&
+    visits.some(visit => ['library', 'school'].includes(visit.service)));
+  report = { scope, originalStart, visits, terrainAndPack2Exact: true,
+    stages: { placement: draft.placementSha256, paving: draft.pavingSha256 } };
 } else if (town) {
   const vendors = inspectVillageWorkplaces(world, stage.plots, [cinnabarProduceWorkday, desertLumberyardWorkday]);
   assert.equal(vendors.length, 2);
