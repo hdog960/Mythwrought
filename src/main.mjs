@@ -8690,6 +8690,10 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         const citizen=stockSettlement?.readEasternTownPublican?.();
         return citizen?{citizen,access:stockSettlement.observe()}:null;
       },
+      stockCinnabarProduceVendor(){
+        const owner=stockSettlement?.citizens?.find(citizen=>citizen.id.endsWith(':cinnabar-produce-counter:market-vendor'));
+        return owner?mobSession?.citizenStatus?.(owner.id)??null:null;
+      },
       needlewalkTrapStatus(){return needlewalkTrap?.status()??null;},
       needlewalkRegisterState(){return needlewalkRegister?.read()??null;},
       needlewatchEncounterStatus(){return needlewatchEncounter?.status()??null;},

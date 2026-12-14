@@ -2,11 +2,13 @@
 import {priceQuote} from './commerce-quote.mjs';
 import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
 import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
+import {cinnabarProduceStall, originalStallMerchantId} from '../civilization/market-stall-identity.mjs';
 
 export const saffroncupStockPolicy = 'adventure:ad6:saffroncup-v1';
 export const redwashStockPolicy = 'adventure:ad6:redwash-v1';
 export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
 export const snowrootGrainStockPolicy = 'adventure:ad6:snowroot-grain-v1';
+export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workday-v1';
 export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
@@ -20,12 +22,17 @@ const barnProduction = new Map([
     [stockPolicyRevision, { canonicalId, itemId: 'artifice:material:plant-fiber', capacity: 8 }]),
 ].map(([policy, production]) => [policy, Object.freeze(production)]));
 export const barnProductionForStockPolicy = policy => barnProduction.get(policy);
+const cinnabarDelivery = Object.freeze({
+  merchantId: originalStallMerchantId(cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, cinnabarProduceStall.name),
+  itemId: 'artifice:material:threshed-grain', capacity: saltwindDeliveryLots,
+});
+export const deliveryStockForPolicy = policy => policy === cinnabarProduceStockPolicy ? cinnabarDelivery : barnProduction.get(policy);
 export const isWorkdayStockPolicy = policy => policy === saffroncupStockPolicy || policy === redwashStockPolicy ||
-  barnProduction.has(policy);
+  Boolean(deliveryStockForPolicy(policy));
 
 export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedCycle = 0) {
   // A founding cart supplies finite inputs, and each complete barn workday processes one lot.
-  const production = barnProductionForStockPolicy(offer.stockPolicyRevision);
+  const production = deliveryStockForPolicy(offer.stockPolicyRevision);
   if (production) {
     const quantity = Math.min(completedCycle, production.capacity) - priorCycle;
     return quantity <= offer.stockCapacity - stock ? quantity : 0;

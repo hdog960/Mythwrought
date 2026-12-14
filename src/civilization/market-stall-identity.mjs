@@ -1,4 +1,7 @@
-// Original stall names and exact versions from the verified native market family ledger.
+export const cinnabarProduceStall = Object.freeze({ canonicalId: 'r2:market-square:desert:medium:04',
+  sourceVersion: '24773dc5d7bb6dffa2fcc0d5332cf88555d07a05dd18af671bf8fbd7874abe38', name: 'produce' });
+
+// Original stall names and exact versions from the verified native market family ledger and authored counter checks.
 const originalMarkets = [
   ["r2:market-square:enchanted-forest:medium:01", "4c1b6ca2c53eab11df91c23953c38342ab3d503193277f5dfd65a08aa11212e9", [
     "mushrooms", "berries", "fae-inks", "living-fiber", "root-dyes", "forest-craft"
@@ -15,6 +18,7 @@ const originalMarkets = [
   ["r2:market-square:desert:large:01", "079aae7a3b3154a090e411e8a2a84f9796178375a5a632de79fa90b41fa91fa5", [
     "west-salt", "east-textiles", "west-grain", "east-pottery", "north-scrolls", "north-metals"
   ]],
+  [cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, [cinnabarProduceStall.name]],
 ];
 
 const marketStalls = new Map(originalMarkets.map(([canonicalId, version, stalls]) =>

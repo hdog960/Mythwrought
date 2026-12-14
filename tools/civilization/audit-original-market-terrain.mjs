@@ -153,7 +153,13 @@ for (const site of sites) {
           const circulation = traceTradeNavigation({ ...blueprint, routeTargets }, point => !collides(cold, ...at(point, 0)));
           const workday = verifyAuthoredServiceWorkday(cold, blueprint, plan);
           const stalls = original.stalls.length ? verifyAuthoredServiceWorkday(cold, blueprint, plan, { marketStalls: true }) : [];
-          return { circulation, workday, stalls };
+          let produce;
+          // This inherited market carries an explicit room, counter and stock display.
+          if (canonicalId === 'r2:market-square:desert:medium:04') {
+            try { produce = verifyAuthoredServiceWorkday(cold, blueprint, plan, { produceCounter: true }); }
+            catch (error) { produce = { refusal: error.message }; }
+          }
+          return { circulation, workday, stalls, ...(produce && { produce }) };
         });
         const staged = output + '.' + site.id.split(':').slice(-2).join('_') + '.' + canonicalId.split(':').slice(-2).join('-') + '.stage.json';
         await writeFile(staged, mounted.record, { flag: 'wx' });

@@ -2,19 +2,23 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { writeFile } from 'node:fs/promises';
 import { originalCinnabarMarketCourse } from '../src/civilization/cinnabar-citizen.mjs';
+import { cinnabarProduceWorkday } from '../src/civilization/original-cinnabar-produce.mjs';
 import { combinedVillagePlacementScope } from '../src/civilization/service-placement.mjs';
+import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { readRedwashWorkday } from '../src/civilization/redwash-citizen.mjs';
 import { GAMEPLAY_DB, GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { V8_STORAGE_PREFIX } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
+import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
 
 const east=process.argv.includes('--east');
 const supplyOnly=process.argv.includes('--supply-only');
 const verifySupply=supplyOnly||process.argv.includes('--supply');
 const twoMerchants=process.argv.includes('--two-merchants');
-const skipQuest=supplyOnly||twoMerchants;
+const produce=process.argv.includes('--produce');
+const skipQuest=supplyOnly||twoMerchants||produce;
 assert.equal(east,true);
-assert.ok(!twoMerchants||!verifySupply,'Choose the two-merchant or full supply-cycle replay');
+assert.ok([twoMerchants,verifySupply,produce].filter(Boolean).length<=1);
 const {tavernWorkday}=await import('../assets/civilization/negative1247-v55-eastern-desert-town/saffroncup-workday.mjs');
 const {review}=east?await import('../assets/civilization/negative1247-v55-eastern-desert-town/review.mjs'):
   await import('../assets/civilization/negative1247-v55-western-desert-town/review.mjs');
@@ -367,6 +371,42 @@ try{
     await wait(()=>window.__mythwroughtTest.stockEasternDesertTownResidents().length===11,null,300000);
     assert.deepEqual(await registered(),identities);
     report.commerce.supply={completed,receipt,account:after.merchantAccount,exactColdSupply:true};
+  }
+  if(produce){
+    report.stage='verify the original Cinnabar supply and staffed produce counter';
+    const at=tradePlacementTransform(cinnabarProduceWorkday,market);
+    const standing=at(cinnabarProduceWorkday.publicCell).map((value,axis)=>value+(axis===1?0:.5));
+    await standAt([standing[0]+1,standing[1],standing[2]]);
+    await tradeButton.waitFor({state:'hidden'});
+    const reached=await walkStockStop(page,standing);
+    const vendor=await wait(()=>{
+      const row=window.__mythwroughtTest.stockCinnabarProduceVendor();
+      return row?.actor?.grounded&&row.intent==='staff-produce-counter'&&row.completedCycles>0&&row;
+    },null,420000).then(handle=>handle.jsonValue());
+    const supplyState=await trade('Buy Threshed Grain',120,'Cinnabar Produce Counter');
+    const account=JSON.parse(supplyState.state);
+    const [stall]=account.additionalMerchants;
+    const item='artifice:material:threshed-grain';
+    assert.equal(account.inventory.stock[item],1);
+    assert.equal(account.inventory.stock[twig],1);
+    assert.deepEqual(account.merchantAccount,{...primary,wallet:720});
+    assert.deepEqual(stall.binding.terms.originalStall,{buildingId:market.canonicalId,name:'produce'});
+    assert.equal(stall.binding.terms.placementVersion,market.sourceVersion);
+    const delivery=supplyState.receipts.filter(row=>row.request.source==='civ:commerce:restock');
+    assert.equal(delivery.length,1);
+    const supplied=JSON.parse(delivery[0].outcome);
+    assert.equal(supplied.merchantId,stall.binding.terms.merchantId);
+    assert.equal(supplied.itemId,item);
+    assert.ok(supplied.cycle>0&&supplied.cycle<=vendor.completedCycles&&supplied.quantity===supplied.cycle);
+    assert.deepEqual(stall.account,{funds:1120,stock:supplied.quantity-1,revision:2,lastSupplyCycle:supplied.cycle});
+    const exact=await readCommerce();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    await active();
+    assert.deepEqual(await settled(),town);
+    assert.equal(await readCommerce(),exact);
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    report.produce={vendor,reached,neighborRefused:true,delivery:delivery[0],stall,inventory:account.inventory.stock,
+      wallet:account.merchantAccount.wallet,exactColdCommerce:true};
   }
   if(!skipQuest){
     await page.locator('#miniMapButton').tap();

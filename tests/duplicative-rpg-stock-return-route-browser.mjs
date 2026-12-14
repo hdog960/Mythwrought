@@ -79,7 +79,19 @@ async function rideToLower({ x, z, lower, upper }) {
     await page.keyboard.press('Space');
     await wait(upper => window.__mythwroughtTest.m5ObservedPose().feet > upper - .04, upper);
   }
-  await page.keyboard.press('Space');
+  // Confirm an accepted downward step before waiting for the complete descent.
+  // With software rendering the first press can be sampled before the ride reaches its upper stop.
+  let descending = false;
+  for (let attempt = 0; attempt < 3 && !descending; attempt++) {
+    await page.evaluate(() => document.activeElement?.blur());
+    await page.keyboard.press('Space');
+    try {
+      await wait(height => window.__mythwroughtTest.m5ObservedPose().feet < height - .5, upper, 12000);
+      descending = true;
+    } catch (error) {
+      if (error.name !== 'TimeoutError' || attempt === 2) throw error;
+    }
+  }
   return wait(({ x, z, lower }) => {
     const p = window.__mythwroughtTest.m5ObservedPose();
     return p.onGround && Math.abs(p.feet - lower) < .03 && Math.hypot(p.x - x, p.z - z) < .32 && p;
@@ -119,6 +131,8 @@ try {
   await saveReport();
   for (const track of hollow.tracks.toReversed()) await walk(track.route.toReversed());
   await walk(upper.route.toReversed());
+  report.stage = 'descend the original Windcut lift';
+  await saveReport();
   report.windcutLanding = await rideToLower(upper.lift);
   await walkStockStop(page, approach.route[0].map((value, axis) => value + (axis === 1 ? 0 : .5)), -1.15);
   report.stage = 'walk the original surface to the north Gleamstep vent';

@@ -67,9 +67,9 @@ export function inspectVillageWorkplaces(world, plots, contracts) {
     const plot = plots.find(candidate => candidate.canonicalId === contract.canonicalId);
     if (plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
-    if (contract.fixture) {
-      const { asset, variant, numericId, orientation } = contract.fixture;
-      const point = at(contract.fixture.at), facing = (orientation + plot.turns) % 4;
+    for (const fixture of contract.fixtures ?? (contract.fixture ? [contract.fixture] : [])) {
+      const { asset, variant, numericId, orientation } = fixture;
+      const point = at(fixture.at), facing = (orientation + plot.turns) % 4;
       if (asset?.startsWith('pack5:')) {
         const original = world.pack5Layer?.cell(point);
         if (original?.symbolicId !== asset || original.variant !== variant || original.rotation !== facing ||
@@ -108,6 +108,7 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
   const active = await Promise.all(inspectVillageWorkplaces(world, plots, contracts).map(async ({ contract, route, publicCell }) => {
     const { key, displayName, occupation, intents, building, publicShift, canonicalId, sourceVersion } = contract;
     const id = scope.site + ':' + key + ':' + occupation;
+    const tracksDelivery = occupation === 'barn-worker' || contract.stall !== undefined;
     const station = route.at(-1);
     const publicStation = publicShift === 0 ? station : route[0];
     let checkedRevision = revision(), clear = true;
@@ -122,14 +123,15 @@ export async function openVillageWorkplaces(ports, { scope, placement, placement
     }
     const readPublic = () => publicCell && observeGroundedService({
       getWorld, readPlayer, isCurrent, point: publicCell, floor: contract.floor ?? BLOCK.STONE,
-      source: { id: settlementLandmarkId(scope.site, key), label: building, canonicalId, sourceVersion },
+      source: { id: settlementLandmarkId(scope.site, key), label: building, canonicalId, sourceVersion,
+        ...(contract.stall && { stall: contract.stall }) },
     })?.read();
     const citizen = await openWorkplaceCitizen({ ...ports, indexedDB: mountainV8DatabaseFactory(ports.indexedDB),
       scope: ownerScope, placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference,
       scopeToSite: true, registryGeneration: 'civ-' + biome + '-village-' + occupation, workplace: scope.site + ':' + key,
-      biome, appearance, displayName, participates: routeClear, trackCycles: occupation === 'barn-worker',
+      biome, appearance, displayName, participates: routeClear, trackCycles: tracksDelivery,
       serviceShift: publicShift, servesAtStation: () => ports.canTrade?.() === true && Boolean(readPublic()) &&
-        (occupation !== 'barn-worker' || (citizen.readCompletedCycles() ?? 0) > 0),
+        (!tracksDelivery || (citizen.readCompletedCycles() ?? 0) > 0),
       assignment: { id, occupation, home: route[0], station, placement: placementSha256 },
       shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
     });
