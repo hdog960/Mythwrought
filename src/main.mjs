@@ -983,14 +983,14 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     'in vec3 aPos; in vec3 aColor; in vec2 aUv; in float aMat;',
     'uniform vec3 uEye,uForward,uRight,uUp;',
     'uniform float uAspect,uTan,uVeilreachWorld;',
-    'out vec3 vColor,vSkyWorld; out float vDistance; out vec2 vTextureUv; flat out int vMat,vVeilreachSky; out float vPack2Alpha;',
+    'out vec3 vColor,vSkyWorld,vRoofEyePoint; out float vDistance; out vec2 vTextureUv; flat out int vMat,vVeilreachSky; out float vPack2Alpha;',
     'flat out vec3 vRoofAnchor,vRoofColor; flat out vec2 vRoofFaceSize; flat out int vRoofAxes;',
     'void main(){ vec3 d=aPos-uEye;',
     'float x=dot(d,uRight); float y=dot(d,uUp); float z=dot(d,uForward);',
     'vVeilreachSky=int(uVeilreachWorld>.5&&aPos.y>=35.0);',
     'gl_Position=vec4(x/(uAspect*uTan),y/uTan,1.0015*z-0.1501,z);',
-    'vColor=aColor; vSkyWorld=aPos; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001));'+
-    'vPack2Alpha=fract(aMat); vRoofAnchor=aPos; vRoofColor=aColor; vRoofFaceSize=aUv; vRoofAxes=int(vPack2Alpha*32.0+.5); }'
+    'vColor=aColor; vSkyWorld=aPos; vRoofEyePoint=d; vDistance=length(d); vTextureUv=aUv; vMat=int(floor(aMat+.001));'+
+    'vPack2Alpha=fract(aMat); vRoofAnchor=d; vRoofColor=aColor; vRoofFaceSize=aUv; vRoofAxes=int(vPack2Alpha*32.0+.5); }'
   ].join('\n');
   // Reserved transparent-water material 20; legacy materials stay unchanged.
   const terrainFragment=STORYBOOK_MATERIAL_FRAGMENT_SHADER

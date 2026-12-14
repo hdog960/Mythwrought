@@ -3,7 +3,7 @@ export function capturePack3TerrainSources() {
   const sources = window.__pack3RoofParitySources = {};
   const prototype = WebGL2RenderingContext.prototype, shaderSource = prototype.shaderSource;
   prototype.shaderSource = function (shader, source) {
-    if (source.includes('flat out int vRoofAxes;') && source.includes('vRoofAnchor=aPos')) sources.vertex = source;
+    if (source.includes('flat out int vRoofAxes;') && /vRoofAnchor=(?:aPos|d);/.test(source)) sources.vertex = source;
     if (source.includes('float veilreachArtFilter(') && source.includes('bool compactRoof=')) sources.fragment = source;
     return shaderSource.call(this, shader, source);
   };

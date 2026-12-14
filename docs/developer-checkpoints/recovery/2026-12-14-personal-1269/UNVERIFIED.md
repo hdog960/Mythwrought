@@ -1,0 +1,5 @@
+# UNVERIFIED Pack 3 roof parity recovery
+
+The last published implementation at snapshot creation is 7416bcf3f20ddc9445894be0ada0406011f085d9, checkpoint 1268 at defdaaa1d2a9ec613634ee6346105a5c27a346eb, staged v1232. This recovery reference applies only the isolated shader candidate, focused fixtures and exact invocation to that base.
+
+The first comparison used the published v1231 staging package. Its source and replay, partial result, pending optical checks, native tests and separate reproduction instructions are in [Pack 3 recovery notes](../../evidence/2026-12-14/pack3-upper-parity-unverified-recovery.md). Restore from this snapshot by inspecting the isolated diff against checkpoint 1268. Build the exact private comparison described there and run the unchanged optical gate. For a clean discard, continue from the current canonical checkpoint.

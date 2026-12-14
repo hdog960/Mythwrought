@@ -79,7 +79,7 @@ export function compactPack3Surface(vertices) {
 export function withCompactPack3RoofSampling(fragment) {
   const start = fragment.indexOf('void main(){');
   if (start < 0 || !fragment.includes('vec2 vUv=vTextureUv;')) throw new Error('Unexpected Pack 3 terrain shader ABI');
-  const inputs = '\nflat in vec3 vRoofAnchor, vRoofColor; flat in vec2 vRoofFaceSize; flat in int vRoofAxes;\n';
+  const inputs = '\nin vec3 vRoofEyePoint; flat in vec3 vRoofAnchor, vRoofColor; flat in vec2 vRoofFaceSize; flat in int vRoofAxes;\n';
   const main = fragment.slice(start).replace(/\bvColor\b/g, 'sourceColor').replace(/\bvMat\b/g, 'sourceMaterial')
     .replace('veilreachArtFilter(vTextureUv)', 'veilreachArtFilter(roofArtUv)')
     .replace('void main(){', `void main(){
@@ -88,11 +88,12 @@ export function withCompactPack3RoofSampling(fragment) {
   vec3 sourceColor=compactRoof?vRoofColor:vColor;`)
     .replace('vec2 vUv=vTextureUv;', `vec2 vUv=vTextureUv, roofArtUv=vTextureUv;
   if(compactRoof){
-    vec3 relative=vSkyWorld-vRoofAnchor;
+    vec3 relative=vRoofEyePoint-vRoofAnchor;
     int uAxis=vRoofAxes%3, vAxis=(vRoofAxes/3)%3;
     float corner=float(vRoofAxes/9);
     roofArtUv=vec2(corner)+vec2(relative[uAxis],relative[vAxis])/vRoofFaceSize;
-    vUv=clamp(roofArtUv,vec2(0),vec2(1));
+    // Preserve the source rasterizer's slight UV extrapolation at edges.
+    vUv=roofArtUv;
   }`);
   return fragment.slice(0, start) + inputs + main;
 }

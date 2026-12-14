@@ -206,14 +206,36 @@ test('civic and standard roofs compact within the inherited vertex, triangle and
   assert.equal(recovered.serialize(),raw);
 });
 
-test('upper roof art filters reconstructed texture coordinates before clamping',()=>{
+test('upper roof art and pigment use the same unclamped texture coordinates',()=>{
   const fragment=withCompactPack3RoofSampling(`void main(){
     vec2 vUv=vTextureUv;
     float near=veilreachArtFilter(vTextureUv);
   }`);
   assert.match(fragment,/roofArtUv=vTextureUv;[\s\S]*if\(compactRoof\)\{/);
+  assert.match(fragment,/vec3 relative=vRoofEyePoint-vRoofAnchor;/);
   assert.match(fragment,/roofArtUv=vec2\(corner\)\+vec2\(relative\[uAxis\],relative\[vAxis\]\)\/vRoofFaceSize;/);
-  assert.match(fragment,/vUv=clamp\(roofArtUv,vec2\(0\),vec2\(1\)\);\s*}\s*float near=veilreachArtFilter\(roofArtUv\);/);
+  assert.match(fragment,/vUv=roofArtUv;\s*}\s*float near=veilreachArtFilter\(roofArtUv\);/);
+});
+
+test('compact roof edge extrapolation retains the original pigment hash cells',()=>{
+  // Native projection of the authenticated upper fixture at framebuffer
+  // [190, 21]. Both interpolants fall slightly outside the authored face.
+  const source=-0.00011288053792668507, compact=-0.00011301040649414062;
+  const hashCells=uv=>[4,11,14].map(scale=>Math.floor(Math.fround(uv*scale)));
+  assert.deepEqual(hashCells(source),[-1,-1,-1]);
+  assert.deepEqual(hashCells(compact),hashCells(source));
+  assert.deepEqual(hashCells(Math.max(0,compact)),[0,0,0]);
+});
+
+test('camera-relative roof coordinates retain the source art cell at an upper hash boundary',()=>{
+  // The authenticated upper clay fixture has a material edge of length .15625
+  // at y=52.125. The shader's source art hashes floor(vUv * 14.0).
+  const float=Math.fround, anchor=52.125, size=.15625, eye=float(54.56857142857143);
+  const sample=anchor+size*(1/14-3e-7), cell=uv=>Math.floor(float(uv*14));
+  const source=cell(float((sample-anchor)/size));
+  const world=cell(float(float(float(sample)-anchor)/size));
+  const relative=cell(float(float(float(sample-eye)-float(anchor-eye))/size));
+  assert.deepEqual([source,world,relative],[0,1,0]);
 });
 
 test('touching roof bases drop only concealed faces within a section and retain their collision on restore',()=>{
