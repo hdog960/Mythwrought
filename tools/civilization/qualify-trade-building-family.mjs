@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { Manual14ChunkBudgetExceeded, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
-import { placeVillageTrade, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { placeVillageTrade, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK, collides } from '../../src/voxel.mjs';
@@ -176,7 +176,20 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
 
     check = 'original-physical-circulation';
     const clear = point => !collides(cold, ...orient(point, 0));
-    const navigation = traceTradeNavigation(blueprint, clear);
+    const routeTargets = readOriginalTradeRouteTargets(blueprint);
+    if (routeTargets !== blueprint.routeTargets) row.authoredFloorTargets = routeTargets.filter((target, index) => target !== blueprint.routeTargets[index]);
+    let navigation;
+    try { navigation = traceTradeNavigation({ ...blueprint, routeTargets }, clear); }
+    catch (error) {
+      if (derived) {
+        const offsets = [[0, 0], [0, -.2], [0, .2], [-.2, 0], [.2, 0]];
+        row.routeTargetStances = routeTargets.map(({ x, y, z, name }) => ({ name, at: [x, y, z],
+          groundedOffsets: offsets.filter(([dx, dz]) => clear([x + .5 + dx, y, z + .5 + dz]) &&
+            !clear([x + .5 + dx, y - .002, z + .5 + dz])),
+        }));
+      }
+      throw error;
+    }
     if (prior) assert.equal(navigation.reachedPositions, prior.replay.navigation.reachedPositions);
     else assert.ok(navigation.reachedPositions > 0 && blueprint.routeTargets.length > 0);
     for (const open of [false, true]) {
@@ -184,7 +197,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       for (const { x, y, z } of doors) assert.equal(clear([x + .6, y, z + .5]), open);
     }
     row.intrinsic = { turns, dimensions: contract.dimensions, entrances: plan.entrances.length, navigation,
-      targets: blueprint.routeTargets.map(({ name, x, y, z }) => ({ name, local: [x, y, z] })) };
+      targets: routeTargets.map(({ name, x, y, z }) => ({ name, local: [x, y, z] })) };
     if (role) {
       try { row.workday = verifyAuthoredServiceWorkday(cold, blueprint, plan); }
       catch (error) { row.workdayRefusal = String(error.message).split('\n')[0]; }

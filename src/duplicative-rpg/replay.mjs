@@ -29,8 +29,9 @@ export class ReplayQueue {
       replacement = heap.pop();
       if (!heap.length) return;
     } else {
-      entry.at = next;
       entry.sequence++;
+      if (entry.at === next) return;
+      entry.at = next;
     }
     let i = 0;
     for (let child = 1; child < heap.length; child = i * 2 + 1) {

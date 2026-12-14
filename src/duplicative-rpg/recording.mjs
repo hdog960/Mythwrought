@@ -38,8 +38,7 @@ function putText(output, text) {
   for (const byte of data) output.push(byte);
 }
 
-function putPose(output, pose, previous) {
-  const current = new DataView(new ArrayBuffer(8));
+function putPose(output, pose, previous, current) {
   for (let i = 0; i < POSE_FIELDS.length; i++) {
     current.setFloat64(0, pose[POSE_FIELDS[i]], true);
     const offset = i * 8;
@@ -56,6 +55,7 @@ export class LifetimeWriter {
   #id;
   #pieces = [];
   #pose = new Uint8Array(40);
+  #poseScratch = new DataView(new ArrayBuffer(8));
   #at = 0;
   #ended = false;
   #tail = [];
@@ -79,9 +79,9 @@ export class LifetimeWriter {
     switch (value.kind) {
       case 'arrive':
         putText(row, value.dimension);
-        putPose(row, value.pose, this.#pose);
+        putPose(row, value.pose, this.#pose, this.#poseScratch);
         break;
-      case 'move': putPose(row, value.pose, this.#pose); break;
+      case 'move': putPose(row, value.pose, this.#pose, this.#poseScratch); break;
       case 'action': putText(row, JSON.stringify(value.receipt)); break;
       case 'death': putText(row, value.cause); break;
     }
@@ -151,14 +151,15 @@ class LifetimeCursor {
   }
 
   #readPose() {
-    const result = {};
     for (let i = 0; i < POSE_FIELDS.length; i++) {
-      const changed = this.#byte(), offset = i * 8;
-      for (let b = 0; b < 8; b++)
-        if (changed & (1 << b)) this.#pose[offset + b] = this.#byte();
-      result[POSE_FIELDS[i]] = this.#view.getFloat64(offset, true);
+      const offset = i * 8;
+      for (let changed = this.#byte(); changed; changed &= changed - 1) {
+        const byteIndex = 31 - Math.clz32(changed & -changed);
+        this.#pose[offset + byteIndex] = this.#byte();
+      }
     }
-    return Object.freeze(result);
+    return Object.freeze({ x: this.#view.getFloat64(0, true), y: this.#view.getFloat64(8, true),
+      z: this.#view.getFloat64(16, true), yaw: this.#view.getFloat64(24, true), pitch: this.#view.getFloat64(32, true) });
   }
 
   nextTick() {

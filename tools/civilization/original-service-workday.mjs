@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
-import { tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { findRoute } from '../../src/mobs/navigation.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
@@ -30,6 +30,30 @@ export const authoredServiceWorkdayCategories = Object.freeze(Object.keys(roles)
 const directions = [[1, 0], [-1, 0], [0, 1], [0, -1]];
 const point = ({ x, y, z }) => [x, y, z];
 const horizontalNeighbors = ([x, y, z]) => directions.map(([dx, dz]) => [x + dx, y, z + dz]);
+
+function authoredMarketStalls(blueprint, targets, grounded) {
+  const sections = blueprint.rooms.filter(room => room.uses?.includes('vendor-stalls')).map(room => room.bounds);
+  const within = ([x, , z], { x0, x1, z0, z1 }) => x >= x0 && x <= x1 && z >= z0 && z <= z1;
+  return targets.flatMap(visitor => {
+    const visitorAt = point(visitor);
+    const section = sections.find(bounds => within(visitorAt, bounds));
+    if (!section || !grounded(visitorAt)) return [];
+    const counters = blueprint.voxels.filter(cell => cell.material === 'pack5:086' && cell.role === visitor.name + '-trade-counter');
+    const supplies = blueprint.voxels.filter(cell => cell.role === visitor.name + '-stock' || cell.role === visitor.name + '-supply');
+    if (!counters.length || supplies.length !== 1 || !within(point(supplies[0]), section)) return [];
+    const stock = supplies[0];
+    return horizontalNeighbors(visitorAt).flatMap(station => {
+      if (!within(station, section) || !grounded(station)) return [];
+      const counter = counters.find(cell => horizontalNeighbors(point(cell)).some(at => at.join(',') === station.join(',')));
+      if (!counter) return [];
+      return horizontalNeighbors(point(stock)).filter(at => within(at, section) && grounded(at) &&
+        at.join(',') !== station.join(',') && at.join(',') !== visitorAt.join(',')).map(([x, y, z]) => ({
+        visitor, staff: { name: stock.role, x, y, z }, serving: [station],
+        sourceAnchors: { counter: point(counter), stock: point(stock) },
+      }));
+    });
+  });
+}
 const snowHearthRoles = {
   'farm-barn': { visitor: 'sled-loading-hall', staff: 'cold-grain-store', occupation: 'barn-worker' },
   bathhouse: { visitor: 'dry-warming-zone', staff: 'snow-entry-changing', occupation: 'bath-attendant' },
@@ -133,10 +157,10 @@ export function verifyAuthoredInnReception(world, blueprint, plan, overlay) {
 export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
   const policy = roles[blueprint.category];
   assert.ok(policy, 'No established workday contract for original role');
-  const visitor = blueprint.routeTargets.filter(target => policy.visitor.test(target.name)).at(-1);
-  const findStaff = pattern => blueprint.routeTargets.find(target => target !== visitor && pattern?.test(target.name));
+  const targets = readOriginalTradeRouteTargets(blueprint);
+  const visitor = targets.filter(target => policy.visitor.test(target.name)).at(-1);
+  const findStaff = pattern => targets.find(target => target !== visitor && pattern?.test(target.name));
   const staff = findStaff(policy.staff) ?? findStaff(policy.alternateStaff);
-  assert.ok(visitor && staff, 'Original rooms do not identify both public and staff areas');
   const species = ELDERWOOD_WORKERS.find(worker => worker.id === policy.appearance).species;
   const movement = { ...species, movement: { ...species.movement, stepHeight: 0 } };
   const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true, sectionAt: runtimeSectionForY,
@@ -144,41 +168,46 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan) {
   const orient = tradePlacementTransform(blueprint, plan);
   const center = ([x, y, z]) => orient([x + .5, y, z + .5], 0);
   const floor = new Set(blueprint.voxels.filter(cell => cell.kind === 'floor').map(({ x, y, z }) => `${x},${y + 1},${z}`));
-  const visitorAt = point(visitor), staffAt = point(staff);
   const grounded = local => floor.has(local.join(',')) && query.grounded(center(local), movement.body);
-  assert.ok(grounded(visitorAt) && grounded(staffAt), 'Original public or staff stance lacks grounding');
-  const serving = horizontalNeighbors(visitorAt).filter(grounded);
-  assert.ok(serving.length > 0, 'Original service area lacks a separate grounded staff stance');
-  const stations = new Set(serving.map(local => local.join(',')));
-  const first = { local: staffAt, previous: null };
-  const queue = [first], reached = new Set([staffAt.join(',')]);
+  const workstations = visitor && staff ? [{ visitor, staff, serving: horizontalNeighbors(point(visitor)).filter(grounded) }] :
+    blueprint.category === 'market-square' ? authoredMarketStalls(blueprint, targets, grounded) : [];
+  assert.ok(workstations.length, 'Original rooms and fixtures do not identify both public and staff areas');
   const certified = (a, b) => {
     const result = findRoute(query, movement, a, b, { quota: 6, radius: 2 });
     return result.status === 'complete' && result.nodes.length === 1;
   };
-  for (let index = 0; index < queue.length; index++) {
-    const current = queue[index];
-    if (current.previous && stations.has(current.local.join(','))) {
-      const route = [];
-      for (let leg = current; leg; leg = leg.previous) route.unshift(center(leg.local));
-      const forward = walkResidentRoute(query, route, world.seed, movement);
-      const reverse = walkResidentRoute(query, route.toReversed(), world.seed, movement);
-      if (forward.ok && reverse.ok) {
-        const mounted = orient(visitorAt);
-        return { appearance: policy.appearance, visitor: { name: visitor.name, cell: visitorAt,
-          floor: world.get(mounted[0], mounted[1] - 1, mounted[2]) }, staff: { name: staff.name, cell: staffAt },
-          station: current.local, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
-          verifiedMovementTicks: [forward.ticks, reverse.ticks] };
+  for (const workday of workstations) {
+    const visitorAt = point(workday.visitor), staffAt = point(workday.staff);
+    assert.ok(grounded(visitorAt) && grounded(staffAt), 'Original public or staff stance lacks grounding');
+    assert.ok(workday.serving.length > 0, 'Original service area lacks a separate grounded staff stance');
+    const stations = new Set(workday.serving.map(local => local.join(',')));
+    const walk = workday.sourceAnchors ? (a, b) => walkResidentRoute(query, [a, b], world.seed, movement).ok : certified;
+    const queue = [{ local: staffAt, previous: null }], reached = new Set([staffAt.join(',')]);
+    for (let index = 0; index < queue.length; index++) {
+      const current = queue[index];
+      if (current.previous && stations.has(current.local.join(','))) {
+        const route = [];
+        for (let leg = current; leg; leg = leg.previous) route.unshift(center(leg.local));
+        const forward = walkResidentRoute(query, route, world.seed, movement);
+        const reverse = walkResidentRoute(query, route.toReversed(), world.seed, movement);
+        if (forward.ok && reverse.ok) {
+          const mounted = orient(visitorAt);
+          return { appearance: policy.appearance, visitor: { name: workday.visitor.name, cell: visitorAt,
+            floor: world.get(mounted[0], mounted[1] - 1, mounted[2]) }, staff: { name: workday.staff.name, cell: staffAt },
+            station: current.local, route: route.map(at => at.map((value, axis) => value - plan.origin[axis])),
+            verifiedMovementTicks: [forward.ticks, reverse.ticks],
+            ...(workday.sourceAnchors && { sourceAnchors: workday.sourceAnchors }) };
+        }
       }
-    }
-    const from = center(current.local);
-    for (const local of horizontalNeighbors(current.local)) {
-      const key = local.join(',');
-      if (reached.has(key) || key === visitorAt.join(',') || !grounded(local)) continue;
-      const to = center(local);
-      if (!certified(from, to) || !certified(to, from)) continue;
-      reached.add(key);
-      queue.push({ local, previous: current });
+      const from = center(current.local);
+      for (const local of horizontalNeighbors(current.local)) {
+        const key = local.join(',');
+        if (reached.has(key) || key === visitorAt.join(',') || !grounded(local)) continue;
+        const to = center(local);
+        if (!walk(from, to) || !walk(to, from)) continue;
+        reached.add(key);
+        queue.push({ local, previous: current });
+      }
     }
   }
   throw Error('Original staff area lacks a bidirectional engine route to the service stance');

@@ -1083,6 +1083,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     session.visitEchoes(session.player.dimension,player.x-range,player.z-range,player.x+range,player.z+range,(pose,id)=>{
       const dx=pose.x-eyeX,dy=pose.y-eyeY,dz=pose.z-eyeZ,distance=dx*dx+dy*dy+dz*dz;
       if(distance>range**2)return;
+      if(nearest.length===LIVE_CREATURE_DRAW_LIMIT&&distance>=nearest.at(-1).distance)return;
       const farther=nearest.findIndex(item=>item.distance>distance);
       const index=farther<0?nearest.length:farther;
       if(index>=LIVE_CREATURE_DRAW_LIMIT)return;

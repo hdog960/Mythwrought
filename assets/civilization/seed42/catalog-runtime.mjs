@@ -888,17 +888,32 @@ function hearthsDoorCrossingSweep(door2, offset = door2.openOffset) {
   const a = hearthsDoorCrossing(door2, offset), [dx, dz] = door2.axis;
   return [a[0] - Math.abs(dx), a[1], a[2] - Math.abs(dz), a[3] + Math.abs(dx), a[4], a[5] + Math.abs(dz)];
 }
+function originalInternalPortalAxis(portal, leaf, placements, walk, rooms) {
+  if (portal.from === "outside" || portal.passable !== true || portal.opening !== "hinged-leaf" || !leaf) return null;
+  const [x, y, z] = portal.at;
+  const [leafX, leafY, leafZ] = leaf.at;
+  const wallX = leafX - x, wallZ = leafZ - z;
+  if (leafY !== y || Math.abs(wallX) + Math.abs(wallZ) !== 1) return null;
+  const supported = (px, pz) => walk.has(key([px, y, pz])) &&
+    !placements.has(key([px, y, pz])) && !placements.has(key([px, y + 1, pz])) &&
+    ["foundation", "floor"].includes(placements.get(key([px, y - 1, pz]))?.role);
+  const candidates = directions.filter(([dx, dz]) => dx * wallX + dz * wallZ === 0 &&
+    supported(x - dx, z - dz) && supported(x + dx, z + dz) &&
+    (inside(rooms.get(portal.from), x - dx, z - dz) || inside(rooms.get(portal.to), x + dx, z + dz)));
+  return candidates.length === 1 ? candidates[0] : null;
+}
 function buildHearthsDoorSuccessor(original) {
   const map = new Map(original.placements.map((p) => [key(p.at), p])), walk = new Set(original.walkable.map(key)), rooms = new Map(original.rooms.map((r) => [r.id, r]));
   const doors = [], restored = [], claimed = /* @__PURE__ */ new Set();
   for (const portal of original.portals) {
     const [x, y, z] = portal.at;
-    const axis = directions.find(([dx2, dz2]) => {
+    const authoredAxis = directions.find(([dx2, dz2]) => {
       const a = [x - dx2, z - dz2], b = [x + dx2, z + dz2];
       return (portal.from === "outside" ? a[0] === x && a[1] === 0 : inside(rooms.get(portal.from), ...a)) && inside(rooms.get(portal.to), ...b) && walk.has(key([a[0], y, a[1]])) && walk.has(key([b[0], y, b[1]]));
     });
-    if (!axis) throw Error("No authentic portal approach " + original.id + " " + key(portal.at));
     const leaves = original.placements.filter((p) => p.role === "door" && p.mount?.[0] === x && p.mount?.[1] === z);
+    const axis = authoredAxis ?? originalInternalPortalAxis(portal, leaves.length === 1 && leaves[0], map, walk, rooms);
+    if (!axis) throw Error("No authentic portal approach " + original.id + " " + key(portal.at));
     if (isOriginalOpenStableBay(original, portal, leaves, map)) continue;
     if (leaves.length !== 1) throw Error("Missing unique historical stowed leaf");
     const old = leaves[0], jamb = readOriginalStableDoorJamb(original, portal, old, map);
@@ -912,7 +927,8 @@ function buildHearthsDoorSuccessor(original) {
     const oldSide = dx !== 0 ? old.at[2] - z : old.at[0] - x;
     const yaw = oldSide > 0 ? yawOptions[1] : yawOptions[0];
     const openOffset = yaw === 0 || yaw === 1 ? 0.1 : -0.1;
-    const door2 = { id: original.id + "#portal:" + key(portal.at), portalAt: [...portal.at], axis: [...axis], cells, yaw, openOffset, asset: "pack2:020", initialOpen: true, sourceStowedAt: [...old.at], from: portal.from, to: portal.to };
+    const door2 = { id: original.id + "#portal:" + key(portal.at), portalAt: [...portal.at], axis: [...axis], cells, yaw, openOffset, asset: "pack2:020", initialOpen: true, sourceStowedAt: [...old.at], from: portal.from, to: portal.to,
+      ...(authoredAxis ? {} : { axisFromAuthoredFloor: true }) };
     restored.push({ ...jamb, at: [...old.at] });
     doors.push(door2);
   }

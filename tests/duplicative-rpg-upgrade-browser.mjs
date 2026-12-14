@@ -56,19 +56,22 @@ const report = { stage: 'open the verified previous installation', seed: witness
 const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
 
 try {
+  await save();
   context = await chromium.launchPersistentContext(directory, { executablePath,
     viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
-  const old = context.pages();
-  const page = await context.newPage();
-  await Promise.all(old.map(tab => tab.close()));
-  page.setDefaultTimeout(240000);
-  page.on('pageerror', error => report.errors.push(error.message));
+  let page, coldBoot = 0;
   const wait = (predicate, argument) => page.waitForFunction(predicate, argument, { timeout: 300000, polling: 150 })
     .then(handle => handle.jsonValue());
 
   async function coldRead(release) {
     await context.setOffline(true);
-    assert.ok((await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+    const tabs = context.pages();
+    page = await context.newPage();
+    await Promise.all(tabs.map(tab => tab.close()));
+    page.setDefaultTimeout(240000);
+    page.on('pageerror', error => report.errors.push(error.message));
+    const navigation = await page.goto(`${origin}?alpha-preview&offline-check=${++coldBoot}`, { waitUntil: 'domcontentloaded' });
+    assert.ok(navigation?.fromServiceWorker());
     const installed = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
     assert.equal(installed, release);
     const state = await wait(({ seed, cell, history }) => {
@@ -83,23 +86,39 @@ try {
     assert.deepEqual(state.original, witness.created.temporal.original);
     assert.equal(state.block, 0);
     assert.ok(state.offline);
+    assert.equal(state.historical, JSON.stringify({ schema: 1, seed: 179, edits: [] }));
     return state;
   }
 
   async function verifyInstalledAssets(candidate) {
-    return page.evaluate(async ({ release, assets }) => {
-      const cache = await caches.open('mythwrought-m5-shell-' + release);
-      const keys = await cache.keys();
-      const entries = Object.entries(assets);
-      if (keys.length !== entries.length) throw Error('Installed asset count differs');
-      for (const [path, expected] of entries) {
-        const response = await cache.match(new URL(path, location.origin + '/'));
-        if (!response) throw Error('Missing installed asset ' + path);
-        const hash = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
-        const actual = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
-        if (actual !== expected) throw Error('Installed asset differs ' + path);
-      }
-      return entries.length;
+    return page.evaluate(({ release, assets }) => {
+      const source = `onmessage = async ({ data: { release, origin, assets } }) => {
+        try {
+          const cache = await caches.open('mythwrought-m5-shell-' + release);
+          const keys = await cache.keys();
+          const entries = Object.entries(assets);
+          if (keys.length !== entries.length) throw Error('Installed asset count differs');
+          for (let offset = 0; offset < entries.length; offset += 24) {
+            await Promise.all(entries.slice(offset, offset + 24).map(async ([path, expected]) => {
+              const response = await cache.match(new URL(path, origin));
+              if (!response) throw Error('Missing installed asset ' + path);
+              const hash = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
+              const actual = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
+              if (actual !== expected) throw Error('Installed asset differs ' + path);
+            }));
+          }
+          postMessage({ count: entries.length });
+        } catch (error) { postMessage({ error: error.message }); }
+      };`;
+      const url = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+      const worker = new Worker(url);
+      return new Promise((resolve, reject) => {
+        const cleanup = () => { worker.terminate(); URL.revokeObjectURL(url); clearTimeout(timer); };
+        const timer = setTimeout(() => { cleanup(); reject(Error('Installed asset verification timed out')); }, 180000);
+        worker.onmessage = ({ data }) => { cleanup(); data.error ? reject(Error(data.error)) : resolve(data.count); };
+        worker.onerror = error => { cleanup(); reject(Error(error.message)); };
+        worker.postMessage({ release, assets, origin: location.origin + '/' });
+      });
     }, { release: candidate.release, assets: candidate.assets });
   }
 
@@ -125,11 +144,16 @@ try {
         controller.postMessage('mythwrought-worker-release', [message.port2]);
       });
     }, candidate.release);
+    report.checkedCandidateAssets = await verifyInstalledAssets(candidate);
+    await save();
     const state = await coldRead(candidate.release);
-    return { release: candidate.release, state, assets: await verifyInstalledAssets(candidate) };
+    return { release: candidate.release, state, assets: report.checkedCandidateAssets };
   }
 
-  report.before = { release: previous.release, state: await coldRead(previous.release), assets: await verifyInstalledAssets(previous) };
+  report.before = { release: previous.release, state: await coldRead(previous.release) };
+  report.stage = 'verify the previous installed cache assets';
+  await save();
+  report.before.assets = await verifyInstalledAssets(previous);
   report.stage = 'upgrade the same installed world';
   await save();
   report.upgrade = await changeRelease(next);

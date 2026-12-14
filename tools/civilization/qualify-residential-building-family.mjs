@@ -101,6 +101,9 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
 
       check = 'materials-and-entrance';
       const { overlay, overrides } = nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources });
+      const floorPortals = overlay.doors.filter(door => door.axisFromAuthoredFloor);
+      if (floorPortals.length) result.portalApproaches = floorPortals.map(({ portalAt, axis, sourceStowedAt, from, to }) =>
+        ({ portalAt, axis, sourceStowedAt, from, to }));
       let origin;
       if (testedSite) {
         origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];

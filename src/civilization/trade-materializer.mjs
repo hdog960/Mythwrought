@@ -21,6 +21,30 @@ export function tradePlacementTransform(blueprint, { origin: [ox, oy, oz], turns
   };
 }
 
+export function readOriginalTradeRouteTargets(blueprint) {
+  const targets = blueprint.routeTargets;
+  if (targets.every(target => Number.isSafeInteger(target.y))) return targets;
+  const occupied = new Set(), floors = new Map();
+  for (const { x, y, z, kind } of blueprint.voxels) {
+    occupied.add([x, y, z].join(','));
+    if (kind !== 'floor') continue;
+    const column = [x, z].join(',');
+    if (!floors.has(column)) floors.set(column, []);
+    floors.get(column).push(y);
+  }
+  return targets.map(target => {
+    if (target.y !== undefined) {
+      requirePlacement(Number.isSafeInteger(target.y), `Invalid authored trade route height for ${target.name}`);
+      return target;
+    }
+    const { x, z, name } = target;
+    const options = (floors.get([x, z].join(',')) ?? []).filter(y =>
+      !occupied.has([x, y + 1, z].join(',')) && !occupied.has([x, y + 2, z].join(',')));
+    requirePlacement(options.length === 1, `Original trade route target ${name} lacks a unique clear authored floor`);
+    return { ...target, y: options[0] + 1 };
+  });
+}
+
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
 export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, candidate, orient) {
   const { plan, approachFill } = candidate;

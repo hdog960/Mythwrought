@@ -1,5 +1,14 @@
 import assert from 'node:assert/strict';
 
+export function aimStockVoxel(page, [x, y, z], height = .5) {
+  return page.evaluate(({ x, y, z, height }) => {
+    const game = window.__mythwroughtTest;
+    const pose = game.m5ObservedPose();
+    const dx = x + .5 - pose.x, dz = z + .5 - pose.z;
+    game.setOrientation(Math.atan2(dx, dz), Math.atan2(y + height - pose.feet - 1.55, Math.hypot(dx, dz)));
+  }, { x, y, z, height });
+}
+
 export function overlandStops(path,crossed,keepDiagonals=false){
   const required=new Set(crossed.map(({p})=>p.join(',')));
   const stops=[];

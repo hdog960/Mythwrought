@@ -4,7 +4,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { GLEAMSTEP_RUSH_ID } from '../src/veilreach/flora.mjs';
-import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { aimStockVoxel, overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_REPORT: output, DUPLICATIVE_STOCK_PROFILE: directory,
@@ -85,7 +86,7 @@ async function walkToResource(index) {
   for (const point of overlandStops(upper.route, [])) await recordStop(point);
   const block = await page.evaluate(([x, y, z]) => window.__mythwroughtTest.block(x, y, z), upper.resource);
   assert.equal(block, GLEAMSTEP_RUSH_ID);
-  await aimAtBlock(upper.resource, .32);
+  await aimStockVoxel(page, upper.resource, .32);
   report.stage = `gather through the canonical owner in lifetime ${index}`;
   await save();
   await page.locator('#dig').tap();
@@ -97,40 +98,10 @@ async function walkToResource(index) {
   }, plantFiber);
 }
 
-function aimAtBlock([x, y, z], height = .5) {
-  return page.evaluate(({ x, y, z, height }) => {
-    const game = window.__mythwroughtTest;
-    const pose = game.m5ObservedPose();
-    const dx = x + .5 - pose.x, dz = z + .5 - pose.z;
-    game.setOrientation(Math.atan2(dx, dz), Math.atan2(y + height - pose.feet - 1.55, Math.hypot(dx, dz)));
-  }, { x, y, z, height });
-}
-
 async function acceptedRush(lifetime) {
-  const witness = await page.evaluate(async ({ seed, lifetime }) => {
-    const [{ duplicativeLifePorts }, { GAMEPLAY_DB, GAMEPLAY_STORE }] = await Promise.all([
-      import('/src/duplicative-rpg/stock-world-slots.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
-    ]);
-    const profile = window.__mythwroughtTest.fourBiomeProfile();
-    const ports = duplicativeLifePorts(localStorage, indexedDB, seed, lifetime);
-    const request = ports.indexedDB.open(GAMEPLAY_DB);
-    const database = await new Promise((resolve, reject) => {
-      request.onupgradeneeded = () => request.transaction.abort();
-      request.onerror = () => reject(request.error);
-      request.onsuccess = () => resolve(request.result);
-    });
-    try {
-      const transaction = database.transaction(GAMEPLAY_STORE, 'readonly');
-      const key = JSON.stringify(['world:' + seed, profile.generator, 'frontier-survival-v1']);
-      const query = transaction.objectStore(GAMEPLAY_STORE).get(key);
-      const stored = await new Promise((resolve, reject) => {
-        transaction.onabort = () => reject(transaction.error);
-        transaction.oncomplete = () => resolve(query.result);
-      });
-      const row = JSON.parse(stored).receipts.find(entry => entry.request.source === 'harvest:foraging:gleamstep-rush');
-      return { source: row.request.source, claim: row.claim, revision: row.revision, outcome: JSON.parse(row.outcome) };
-    } finally { database.close(); }
-  }, { seed, lifetime });
+  const receipts = await readStockFrontierReceipts(page, seed, lifetime);
+  const witness = receipts.find(row => row.source === 'harvest:foraging:gleamstep-rush');
+  assert.ok(witness);
   assert.equal(witness.revision, 1);
   assert.equal(witness.outcome.kind, 'harvest-collected');
   assert.equal(witness.outcome.itemId, plantFiber);
@@ -219,14 +190,14 @@ async function verifyConstruction() {
     return state?.revision > previous && !state.paused && game.block(...cell) === block && state.revision;
   }, { cell, block, previous });
   const block = () => page.evaluate(cell => window.__mythwroughtTest.block(...cell), cell);
-  await aimAtBlock(support, .95);
+  await aimStockVoxel(page, support, .95);
   await page.locator('#place').tap();
   const placed = await waitForSavedBlock(3, report.created.temporal.revision);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
   await modeReady();
   assert.equal(await block(), 3);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  await aimAtBlock(cell);
+  await aimStockVoxel(page, cell);
   await page.locator('#dig').tap();
   const removed = await waitForSavedBlock(0, placed);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
@@ -251,7 +222,7 @@ async function verifyConstruction() {
     };
   });
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  await aimAtBlock(support, .95);
+  await aimStockVoxel(page, support, .95);
   await page.locator('#place').tap();
   await page.getByText(/^Lifetime edit recovery needed:/).waitFor();
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
@@ -259,7 +230,7 @@ async function verifyConstruction() {
   assert.equal(recovered.temporal.revision, removed);
   assert.equal(await block(), 0);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  await aimAtBlock(support, .95);
+  await aimStockVoxel(page, support, .95);
   await page.locator('#place').tap();
   const retried = await waitForSavedBlock(3, removed);
   assert.equal(retried, removed + 1);
