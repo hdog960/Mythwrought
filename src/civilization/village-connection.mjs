@@ -67,13 +67,17 @@ export function verifyPavedVillageConnections(world, routes) {
 
 /** Verify the actual open leaf and raised threshold on the mounted draft. */
 export function hasWalkableSettlementEntrance(world, { plan, approaches }) {
+  return findWalkableSettlementEntrance(world, { plan, approaches }) !== null;
+}
+
+export function findWalkableSettlementEntrance(world, { plan, approaches }) {
   const roadEnd = approaches[0]?.at(-1);
-  if (!roadEnd) return false;
+  if (!roadEnd) return null;
   const terrain = walkWorld(world);
   const directions = { north: [0, 1], east: [-1, 0], south: [0, -1], west: [1, 0] };
-  return plan.entrances.some(({ at: entry, facing }, index) => {
+  for (const [index, { at: entry, facing }] of plan.entrances.entries()) {
     const approach = approaches[index];
-    if (!approach?.length) return false;
+    if (!approach?.length) continue;
     const [ix, iz] = directions[facing], lateral = ix ? 2 : 0;
     const [x, y, z] = entry;
     for (const offset of [.1, -.1, 0, .25, -.25, .375, -.375]) {
@@ -89,10 +93,10 @@ export function hasWalkableSettlementEntrance(world, { plan, approaches }) {
       }), mountedEntrancePose(terrain, x + (lateral === 0 ? offset : 0), y, z + (lateral === 2 ? offset : 0)),
       mountedEntrancePose(terrain, x + ix, y, z + iz));
       const forward = traverseRetainedDescent(terrain, route);
-      if (forward.ok && traverseRetainedDescent(terrain, route.toReversed()).ok) return true;
+      if (forward.ok && traverseRetainedDescent(terrain, route.toReversed()).ok) return route;
     }
-    return false;
-  });
+  }
+  return null;
 }
 
 export function findVillageConnection(...args) {

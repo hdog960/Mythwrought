@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile, rename, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementRegionAt } from '../../src/civilization/site-discovery.mjs';
 import { mountClosedV41Entrance } from '../../src/forgotten-depths/closed-v41-entrance.mjs';
@@ -205,6 +205,31 @@ if (arrivalOnly) {
   process.exit(0);
 }
 const began = performance.now(), cpu = process.cpuUsage();
+const journalPath = process.env.CIV_ORDINARY_ROUTE_JOURNAL;
+const journalBasis = journalPath && {
+  seed, generator, site: siteId, start, goal,
+  tool: digest(await readFile(new URL(import.meta.url), 'utf8')),
+  runtime: digest(await readFile(new URL('../../nonblock-stage-assets.json', import.meta.url), 'utf8')),
+  placement: clearance?.placementSha256 ?? null,
+  paving: clearance?.pavingSha256 ?? null,
+  nativeState: digest([initial, initialPack2]),
+};
+const rejected = [];
+if (journalPath) {
+  const persisted = await readFile(journalPath, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  if (persisted) {
+    const saved = JSON.parse(persisted);
+    assert.deepEqual(saved.basis, journalBasis, 'Native route journal describes a different source or search');
+    for (const rejection of saved.rejected) {
+      assert.ok(typeof rejection.banned === 'string' && !excluded.has(rejection.banned));
+      excluded.add(rejection.banned);
+      rejected.push(rejection);
+    }
+  }
+}
 let route, prefix, forward, reverse, reused = false;
 if (earlier) {
   assert.deepEqual([earlier.seed, earlier.generator, earlier.approach.site, earlier.spawn], [seed, generator, siteId, spawn]);
@@ -225,8 +250,7 @@ if (earlier) {
     if (firstNearby > 0 && dry(earlier.route[firstNearby])) prefix = earlier.route.slice(0, firstNearby + 1);
   }
 }
-const rejected = [];
-for (let attempt = 0; !route && attempt < 24; attempt++) {
+for (let attempt = rejected.length; !route && attempt < 24; attempt++) {
   const suffix = search(prefix?.at(-1) ?? start);
   if (!suffix && prefix) {
     prefix = undefined;
@@ -249,6 +273,11 @@ for (let attempt = 0; !route && attempt < 24; attempt++) {
   const forwardIndex = forward.ok ? oriented.length - 1 - failed.reached : failed.reached - 1;
   if (prefix && forwardIndex < prefix.length - 1) prefix = undefined;
   rejected.push({ banned, forward, backward: reverse });
+  if (journalPath) {
+    const temporary = journalPath + '.' + process.pid + '.writing';
+    await writeFile(temporary, JSON.stringify({ basis: journalBasis, rejected }) + '\n', { flag: 'wx' });
+    await rename(temporary, journalPath);
+  }
 }
 assert.ok(route, JSON.stringify({ start, goal, checked: checked.size, rejected }));
 assert.equal(JSON.stringify(live.save()), initial);
