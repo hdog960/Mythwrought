@@ -173,12 +173,33 @@ function deriveSnowHearthRoles(blueprint) {
   return undefined;
 }
 
+function deriveMountainBarnRoles(blueprint) {
+  if (blueprint.biome !== 'mountain' || blueprint.category !== 'farm-barn') return undefined;
+  const entrances = blueprint.portals.filter(portal => portal.from === 'outside' && portal.passable);
+  const feedRooms = blueprint.rooms.filter(({ id }) => /(?:^|-)feed-(?:gallery|store|vault)$/.test(id));
+  if (entrances.length !== 1 || feedRooms.length !== 1) return undefined;
+  const visitor = entrances[0].to;
+  const staff = feedRooms[0].id;
+  if (!/(?:^|-)(?:unloading|loading)$/.test(visitor) || staff === visitor) return undefined;
+  return { visitor, staff, occupation: 'barn-worker', activity: 'hay and feed handling' };
+}
+
+function deriveForestBathRoles(blueprint) {
+  if (blueprint.biome !== 'enchanted-forest' || blueprint.category !== 'bathhouse') return undefined;
+  const baths = blueprint.rooms.filter(({ id }) => /(?:^|-)bath$/.test(id));
+  const changingRooms = blueprint.rooms.filter(({ id }) => /(?:^|-)cloakroom$/.test(id));
+  if (baths.length !== 1 || changingRooms.length !== 1) return undefined;
+  return { visitor: baths[0].id, staff: changingRooms[0].id, occupation: 'bath-attendant' };
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
   const snow = blueprint.biome === 'snow' && snowHearthRoles[blueprint.category];
   const originalSnow = snow && [snow.visitor, snow.staff].every(id => blueprint.rooms.some(room => room.id === id)) ? snow : null;
-  const derived = !barn && !baths && !originalSnow && (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint));
+  const derived = !barn && !baths && !originalSnow &&
+    (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
+      deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;

@@ -5,9 +5,9 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
-import { manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { Manual14ChunkBudgetExceeded, manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
 import { inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
-import { housePositions, placeHouse } from '../../src/civilization/hearth-materializer.mjs';
+import { housePositions, placeHouse, validateHearthManual14Budget } from '../../src/civilization/hearth-materializer.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
@@ -163,7 +163,21 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
         origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
       } else {
         check = 'native-roof-alignment';
-        result.roofAlignment = chooseNorthRoofOrigin(overlay.staticPlacements, [8, 8, 8]);
+        const manualCells = overlay.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset));
+        let manualBudgetRefusals = 0;
+        result.roofAlignment = chooseNorthRoofOrigin(overlay.staticPlacements, [8, 8, 8], origin => {
+          if (!manualCells.length) return true;
+          const north = { origin, turns: 0, entrances: [{ facing: 'north' }] };
+          try {
+            validateHearthManual14Budget(manualCells, north, housePositions(overlay, north).at, allowCompactPack1);
+          } catch (error) {
+            if (!(error instanceof Manual14ChunkBudgetExceeded)) throw error;
+            manualBudgetRefusals++;
+            return false;
+          }
+          return true;
+        });
+        if (manualBudgetRefusals) result.roofAlignment.manualBudgetRefusals = manualBudgetRefusals;
         assert.ok(result.roofAlignment.origin, result.roofAlignment.failure);
         origin = result.roofAlignment.origin;
       }
