@@ -2,7 +2,7 @@
   "schema": 1,
   "owner": "world-ascension",
   "branch": "dev/business/mythwrought-alpha-civilization-20261203",
-  "head": "1d57eb3ce5df61ec9bd6f6902a75c97a5ca6b8f9",
+  "head": "aba1dc4a66c2824fffa01b72f3f7fd81a78ac8d4",
   "base": "9f4d86074f65a98d7bbbbf447a20805d2ddf5a6f",
   "pr": 564,
   "systems": [
@@ -48,33 +48,33 @@
   ],
   "evidence": [],
   "pending": [],
-  "phase": "Alpha Civilization | original Snow and Forest inn terrain and receipt pairs",
+  "phase": "Alpha Civilization | exact original Hearth jamb compatibility and v1224 stock recovery",
   "session": "personal-20261214-alpha-takeover-01",
   "operator": "personal",
-  "done": "The v1222 native receiver checks source-bound original inn fixtures, living reception route, both exact guest beds, bidirectional original guest routes, placement and linked paving. Frostgate at Frostfold and Alderlamps in the western Forest both passed at their original rotations. Separate full composition diagnostics reached 6 of 7 Snow plots and 4 of 6 Forest plots.",
-  "blocker": "Both natural whole-layout diagnostics ran and refused with distinct terrain and building-fit shortages. The exact original compositions have been kept. Copperhall's original Business browser profile is unavailable. The verified v1190 fresh stock replay has crossed 2,528 grounded stops with zero errors so far. Device acceptance is still pending.",
-  "remaining": "184/3030 production building admissions and 14/150 strict settlements (11 Villages, 3 Towns, 0 Cities), 5/15 combinations and 7/10 independent settlement seeds. The 0/71/2775/0 Builder reconciliation remains at its recorded v1222 scope. Both inns still need a joint suitable settlement layout with staffed commerce, installed paid service and applicable production proof. Integrated Alpha, Recorder/Share, physical iPhone Home Screen and production authorization remain open.",
-  "next": "Continue the durable Copperhall v1190 replay and run strict whole-City intake only after the complete stock and offline service report. Reuse the published Snow and Forest natural terrain results. Advance the canonical original doorway receiver against the exact frozen jamb cases in original-builder-doorway-compatibility-inputs.json.gz, preserving original source fixtures, open and closed collision requirements, and unchanged reviewed output controls. Use the witnessed inn stages for installed validation after finding a combined stage with an actual staffed purse.",
+  "done": "The authoritative door overlay accepts original full masonry beneath the existing Desert window and continuous original ash log cells through three regional house versions. Source geometry bytes, window, Pack 2 shape and original facing all stay exact. Four original overlay cases pass; all four altered-orientation controls still refuse. A native receiving batch reused 10 exact transfers. Three previously jamb-blocked houses now reach the same Pack 3 section limit, one reaches the overlay limit and six original approaches remain refused. v1224 stock RPG cold recovery passed.",
+  "blocker": "Copperhall's exact Business browser profile is unavailable. The fresh v1190 stock replay passed 3136 grounded approach stops with zero recorded errors at this checkpoint. Whole-City service, cold recovery and strict intake remain open. The Snow and Forest standalone inns still need complete combined settlements with a commissioned purse. Six Hearth source approaches still need original support or fixture resolution.",
+  "remaining": "184/3030 production building admissions, 11/50 Villages, 3/50 Towns, 0/50 Cities, 5/15 combinations and 7/10 independent settlement seeds. 63 source-digested inputs, 3030 reconciled rows, 0 ready/71 automated/2775 shared/0 individual. Existing integrated, physical iPhone, Recorder/Share and production authorization gates remain open.",
+  "next": "Keep Copperhall's v1190 stock approach, exact staffed services and cold recovery going. If it reaches the complete evidence scope, run the strict whole-City audit using the verified creation, native draft, approach, service routes and released identity. In parallel, isolate the existing Forgotten Depths refusal for seed -1777979795 using a scoped observation of the current authoritative admission search while retaining its physical checks, original candidate order and budget. Continue the original building queue using the v1224 exact dependency classifications.",
   "roadmapVersion": "2026-12-03 Unified Alpha, CIV and permanent cross-Codex continuity",
   "tests": [
-    "Native Frostgate and Alderlamps terrain commands in CROSS_CODEX_CONTINUITY.md passed. Each read one original geometry, checked both original beds and guest routes, and recovered exact placement plus five linked paving cells.",
-    "Native regional candidate cohorts returned incomplete-settlement at 6/7 and 4/6; the exact component evidence and distinct causes remain recorded.",
-    "node --test tests/civ-lodging.test.mjs passed 3/3. node --check tools/civilization/audit-original-city-service-terrain.mjs and git diff --check passed.",
-    "The game remains v1222 with stock RPG evidence attached to implementation a1e0745f8711cce595e66ae38d24269aa11e6759 and manifest d268ac4d04557e04c4495714770aad4c7942c742c8fe8ae0546abbad2f331726."
+    "node tools/civilization/audit-legacy-stable-doors.mjs BUILDER OUTPUT --original-house-jambs verified four historic jambs, four negative controls, all 15 original stables and nine unchanged reviewed controls.",
+    "node tools/civilization/qualify-original-building-families.mjs BUILDER OUTPUT --selected-houses --compact-pack1 --sources=IDS inspected all ten exact cases with ten transfers and no archive reads in 3602 ms.",
+    "13 focused Pack 2, lodging, offline shell and both-directions continuity tests passed. git diff --check passed.",
+    "node scripts/ci/build-stage-cache-manifest.mjs --check passed. Fresh exact installed stock RPG passed with 1474 cache entries and manifest SHA-256 9062a7c3d55d36dfa585fb26330138bfa0e60cc6f4046cf53697a394b26bbd6c.",
+    "155 ms zero-read 3030-source reconciliation matched the 60 historical inputs by digest and added three scoped reports."
   ],
   "files": [
     "docs/CROSS_CODEX_CONTINUITY.md",
     "docs/civilization/PRODUCTION_CRITICAL_PATH.md",
-    "tools/civilization/audit-original-city-service-terrain.mjs",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-frostgate-v1222-natural-terrain.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-frostgate-v1222-natural-stage-pair.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-frostgate-v1222-cohort-refusal.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-alderlamps-v1222-natural-terrain.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-alderlamps-v1222-natural-stage-pair.json.gz",
-    "docs/developer-checkpoints/evidence/2026-12-14/original-alderlamps-v1222-cohort-refusal.json.gz"
+    "src/civilization/legacy-stable-doors.mjs",
+    "assets/civilization/seed42/catalog-runtime.mjs",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-hearth-jambs-v1224-regression.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-ten-house-doorways-v1224-native.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-14/original-builder-handoff-v1224-184-qualified-reconciliation.json.gz",
+    "docs/developer-checkpoints/evidence/2026-12-14/stock-rpg-v1224-installed.json"
   ],
   "recovery": [
-    "Business Copperhall recovery 1251 at 3220671bcbcaee30c22355b9190cfe564a1783c2 retains the original natural approach and first purchase. The portable fresh replay recipe in CROSS_CODEX_CONTINUITY.md uses pinned Node, Chromium and source inputs.",
-    "Keep the v1222 scoped game evidence under checkpoint 1256 at dd9a95c0b52c7dc2fa7952de3d3f4013271a60b7 and the inherited release guards. Incoming Business repository access was not exercised from Personal."
+    "Verified prior checkpoint 1257 at 9c0c45db39410ca67f648f56672d5ffbc2dbd6d2 preserves original Snow and Forest inn receipts and both cohort refusals.",
+    "Business Copperhall recovery 1251 at 3220671bcbcaee30c22355b9190cfe564a1783c2 remains the published partial stock approach and first purchase. Use the immutable v1190 package and portable recipe for independent replay. Incoming Business account repository access was not tested in Personal."
   ]
 }
