@@ -1,4 +1,5 @@
 import { pins } from '../../assets/civilization/ordinary-desert-production/catalog-pins.mjs';
+import { fixtureOverlays as serviceFixtures } from '../../assets/civilization/ordinary-desert-production/service-receiving.mjs';
 import { buildHearthsDoorSuccessor, createBuildingCatalog } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { openProductionBoundedSettlementCatalog } from './bounded-building-source.mjs';
 import { inspectSettlementHomes, readProductionResidenceCatalog } from './desert-village-residents.mjs';
@@ -60,13 +61,17 @@ export async function openOrdinaryDesertProduction({
         entry.placement.orientations.includes(policy.turns))));
   });
   const villageBiomes = Object.freeze(['desert', 'snow', ...regionalBiomes]);
+  const overlays = {
+    doorOverlays: residences.doorOverlays,
+    fixtureOverlays: { ...residences.fixtureOverlays, ...serviceFixtures },
+  };
   return Object.freeze({
     ...opened,
     homeTemplates: residences.templates,
     villageBiomes,
     acceptsSite: site => villageBiomes.includes(site.biome) && site.classification === 'village',
     buildHearthsDoorSuccessor: blueprint => buildReviewedHearthOverlay(blueprint,
-      opened.catalog.get(blueprint.id).sourceVersion, residences, buildHearthsDoorSuccessor),
+      opened.catalog.get(blueprint.id).sourceVersion, overlays, buildHearthsDoorSuccessor),
     verifyServices: (world, site, plots) => inspectProductionVillageServices(world, site, plots, residences.templates),
   });
 }

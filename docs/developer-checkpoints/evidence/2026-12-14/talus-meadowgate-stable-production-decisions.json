@@ -1,0 +1,123 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 114,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:stable:mountain:small:001",
+      "sourceVersion": "272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "owned animal shelter",
+      "nativeSnapshot": "e7df67af38b470402afead5e99bf153480ed1cb2fe5128481581ecf6107d4629",
+      "coveredPens": [
+        "west-front",
+        "east-front",
+        "west-rear",
+        "east-rear"
+      ],
+      "roofPeakVertices": 11040,
+      "fixtureOverrides": [
+        [
+          723,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          724,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          725,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          726,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          727,
+          {
+            "variant": "pantry-cupboard"
+          }
+        ]
+      ],
+      "native": "sha256:ba7ac696f2e3d4f6f26ac0ecd8124f587d603edb4864d62807f34051a61b36d9#r1:stable:mountain:small:001",
+      "functional": "sha256:aa44cd7501a0be25ccb22f8516c2cb526fa17206d2c6459823aa964f816f1abf#r1:stable:mountain:small:001",
+      "installedRepresentativeTerrain": "sha256:398497b5b3feb8c77da80c7a6c2745c4f6045cb2d14829b2b2a69482f6aa5116#civ:surface-v1:1518278573:-1:0",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+        "blob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8"
+      },
+      "placementContractSha256": "992ea9e142dcea8c2dd6e68ddd944f1a0811d3332fb91c9ccce0eccd0dfa0d19"
+    },
+    {
+      "canonicalId": "r1:stable:temperate:small:001",
+      "sourceVersion": "e3b748631d3833a0399ad1b100eee3ed28ed0d2a18378917a8ef5fc51c2948c8",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "owned animal shelter",
+      "nativeSnapshot": "3f6d82f022c6f64f6b9c8b4e4a3dd216923e41f0c80647fcc31001d22d1be978",
+      "coveredPens": [
+        "west-front",
+        "east-front",
+        "west-rear",
+        "east-rear"
+      ],
+      "roofPeakVertices": 11328,
+      "fixtureOverrides": [
+        [
+          654,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          655,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          656,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          657,
+          {
+            "variant": "stone-feed-trough"
+          }
+        ],
+        [
+          658,
+          {
+            "variant": "pantry-cupboard"
+          }
+        ]
+      ],
+      "native": "sha256:ba7ac696f2e3d4f6f26ac0ecd8124f587d603edb4864d62807f34051a61b36d9#r1:stable:temperate:small:001",
+      "functional": "sha256:aa44cd7501a0be25ccb22f8516c2cb526fa17206d2c6459823aa964f816f1abf#r1:stable:mountain:small:001",
+      "installedRepresentativeTerrain": "sha256:398497b5b3feb8c77da80c7a6c2745c4f6045cb2d14829b2b2a69482f6aa5116#civ:surface-v1:1518278573:-1:0",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/legacy-import.mjs",
+        "blob": "7fc6a9ff83b8668b605911596e18d6d0e973b7c8"
+      },
+      "placementContractSha256": "e292d3919bdebb11566227f69771d758872277f7473da243bc5c0a5442d6703b"
+    }
+  ]
+}

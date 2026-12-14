@@ -1,9 +1,9 @@
 export const pins = {
   "expectedBuilderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
-  "expectedIndexBytes": 1033699,
-  "expectedIndexSha256": "fd0de2120346c36614689bc039c5727f07485b9d60684ff411f9c0c6a774d6e5",
-  "expectedApprovalBytes": 966955,
-  "expectedApprovalSha256": "254d564b02375c82a837c1e11642dfae09a5388c32eedb6908380bada7de364a",
+  "expectedIndexBytes": 1035677,
+  "expectedIndexSha256": "22ecdebf85d00b278cfa78daaa4e7945d6d5a559903f01892fc67ce441f4d848",
+  "expectedApprovalBytes": 971755,
+  "expectedApprovalSha256": "cd46a2dd20f9279e261be574eaf90ab2aca0e6087c4e84cd4d017690add0c3d3",
   "geometry": {
     "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78": "seed27051-desert-village",
     "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33": "seed27051-desert-village",
@@ -118,6 +118,8 @@ export const pins = {
     "5ecf7a897b1d8a3c4c30f0848186dbe455324ed35d0c1ce2339559c1f32dafb0": "negative743-woodland",
     "b28c0bc1be1f2ecd408cc0b587193e7beb67fe6a0b40bbcf93e817c840115045": "ordinary-desert-production/services",
     "23e681323e93f5baef7fbd9e04ecddfe02ce005dfb746e4a08f23f264824b1eb": "ordinary-desert-production/housing",
-    "1e416d4abef52cc27707d8a210aa7263c218360266b6b6d7af027a1f8fc2eb32": "ordinary-desert-production/services"
+    "1e416d4abef52cc27707d8a210aa7263c218360266b6b6d7af027a1f8fc2eb32": "ordinary-desert-production/services",
+    "272fc95799e32bb80e52741b2b13808da72b4c0946e95d7fa1e9f1ee271ad53b": "ordinary-desert-production/services",
+    "e3b748631d3833a0399ad1b100eee3ed28ed0d2a18378917a8ef5fc51c2948c8": "ordinary-desert-production/services"
   }
 };

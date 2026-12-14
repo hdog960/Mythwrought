@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
@@ -17,8 +18,17 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const readReport = (path, bytes) => JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 const stableFurnishings = { 'stone-feed-trough': 'pack5:096', 'pantry-cupboard': 'pack5:085' };
 const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
-const [{ catalog, packet, geometry }, nativeBytes, terrainBytes, installedBytes] = await Promise.all([
+const receivingFile = resolve(production, 'service-receiving.mjs');
+const priorFixtures = readFile(receivingFile).then(
+  async () => (await import(pathToFileURL(receivingFile))).fixtureOverlays,
+  error => {
+    if (error.code === 'ENOENT') return {};
+    throw error;
+  },
+);
+const [{ catalog, packet, geometry }, nativeBytes, terrainBytes, installedBytes, existingFixtures] = await Promise.all([
   openOriginalServiceProduction(production, { builderHead, builderTree }), readFile(nativePath), readFile(terrainPath), readFile(installedPath),
+  priorFixtures,
 ]);
 const native = readReport(nativePath, nativeBytes), stages = readReport(terrainPath, terrainBytes);
 const installed = readReport(installedPath, installedBytes);
@@ -38,7 +48,7 @@ assert.deepEqual(installed.receipts, [sha(placement), sha(paving)]);
 const plot = stage.plots.find(row => row.canonicalId === installedId);
 assert.deepEqual([plot.sourceVersion, plot.turns, plot.origin], [installedVersion, installedTurns, origin]);
 
-const payloads = new Map(), entries = [], fixtureOverlays = {};
+const payloads = new Map(), entries = [], fixtureOverlays = { ...existingFixtures };
 const indexedRoof = representative.roofAsset.startsWith('pack3:');
 for (const stable of originalRegionalStableShelters) {
   if (indexedRoof ? !stable.roofAsset.startsWith('pack3:') : stable.roofAsset !== representative.roofAsset) continue;
