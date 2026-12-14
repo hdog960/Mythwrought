@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { groundCell } from '../src/block-packs/pack-2/ground.mjs';
 import { PACK3_RUNTIME_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
@@ -11,7 +12,7 @@ import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/ci
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, openVillagePlacementStage,
   villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
-import { prepareVillageRoadPlacement, writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
+import { prepareVillageBridgePlacement, prepareVillageRoadPlacement, writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../src/manual-biomes/m2-runtime-bridge.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
@@ -310,4 +311,70 @@ test('native paving and its cold repair keep the exact mounted Pack 3 v1 generat
   assert.ok(mounted.runtime.placeMany([{ ...roof, at: [-1888, 22, 364] }]));
   assert.deepEqual(prepare(), { ok: false, state: 'unsaved-source' });
   assert.equal(storage.getItem(roofKey), mountedRaw);
+});
+
+test('the native oasis bridge protects a Pack 3 save from another tab and binds the mounted generation', async () => {
+  const original = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v294-natural-oasis-village-native.json', import.meta.url);
+  const crossing = new URL('../docs/developer-checkpoints/evidence/2026-12-04/v308-oasis-bridge-native.json', import.meta.url);
+  const { scope, plotted } = JSON.parse(await readFile(original, 'utf8'));
+  const { start, end, deck } = JSON.parse(await readFile(crossing, 'utf8'));
+  const { seed, generator } = scope, chooser = planM2WorldChoice(String(seed));
+  const site = { id: scope.site, classification: 'village', biome: 'desert' };
+  const plots = plotted.map(({ id: canonicalId, version: sourceVersion, origin, turns }) =>
+    ({ canonicalId, sourceVersion, origin, turns }));
+  const initial = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const { storage, staged: world } = await openVillageDraft(initial);
+  assert.ok(world.set(2007, 8, -525, BLOCK.AIR));
+  assert.ok(world.placePack2(2007, 8, -525, 71, groundCell(71, 1)));
+  assert.ok(saveM2World(storage, world).ok);
+  const keyOptions = { includePack3: true };
+  const before = readVillagePlacementSave(storage, seed, keyOptions);
+  const prepare = source => prepareVillageBridgePlacement({ getWorld: () => source, storage, site, start, end, plots, reserved: () => false });
+  const authority = { storage, isolated: false, scope, verifyWriteAuthority: ({ seed: actual }) => seed === actual };
+  const candidate = prepare(world);
+  assert.ok(candidate.ok, JSON.stringify(candidate));
+  const { stage: legacy } = openVillagePlacementStage(candidate.record, scope);
+  assert.equal(Object.hasOwn(legacy.before, 'pack3'), false);
+
+  const external = createPack3LiveBridge(openM2World(storage, chooser).world, storage);
+  const at = deck[0], asset = 'pack3:025';
+  assert.ok(external.placeMany([{ at, asset, orientation: 0 }]).ok);
+  assert.deepEqual(await candidate.place({ ...authority, record: candidate.record }), { ok: false, state: 'stale-bridge' });
+  assert.equal(storage.getItem(villagePlacementWitnessKey(seed)), null);
+  const after = readVillagePlacementSave(storage, seed, keyOptions);
+  assert.deepEqual(after.base, before.base);
+  assert.deepEqual(after.pack3, [external.lastSeenRaw, null]);
+  // The old witness can still exist after a base writer stopped at its journal.
+  const paused = storageForVillageImage(seed, legacy.before);
+  const [baseKey, journal, backup] = villagePlacementSaveKeys(seed, keyOptions).base;
+  paused.setItem(journal, legacy.staged.base[1]);
+  paused.setItem(backup, legacy.staged.base[2]);
+  paused.setItem(external.key, external.lastSeenRaw);
+  assert.deepEqual(repairVillagePlacementSave(paused, { seed, before: legacy.before, staged: legacy.staged,
+    hasWriteAuthority: value => value === seed }), { ok: false, state: 'owner-verification-failed' });
+  assert.equal(paused.getItem(baseKey), legacy.before.base[0]);
+  assert.equal(paused.getItem(external.key), external.lastSeenRaw);
+
+  const initialCold = openM2World(storage, chooser).world;
+  assert.equal(initialCold.get(...at), BLOCK.AIR);
+  const saved = createPack3LiveBridge(initialCold, storage);
+  assert.equal(saved.getAt(...at)?.asset, asset);
+  assert.ok(saved.mutate({ mode: 'mine', cell: at, rebuild() {} }).ok);
+  const upper = [at[0], 22, at[2]];
+  assert.ok(saved.placeMany([{ at: upper, asset, orientation: 0 }]).ok);
+  paused.setItem(saved.key, saved.lastSeenRaw);
+  assert.deepEqual(repairVillagePlacementSave(paused, { seed, before: legacy.before, staged: legacy.staged,
+    hasWriteAuthority: value => value === seed }), { ok: true, state: 'staged', repaired: true });
+  assert.equal(paused.getItem(saved.key), saved.lastSeenRaw);
+  const valid = prepare(initialCold);
+  assert.ok(valid.ok, JSON.stringify(valid));
+  const { stage } = openVillagePlacementStage(valid.record, scope);
+  const roofs = [saved.lastSeenRaw, storage.getItem(saved.backupKey)];
+  assert.deepEqual(stage.before.pack3, roofs);
+  assert.deepEqual(stage.staged.pack3, roofs);
+  assert.equal((await valid.place({ ...authority, record: valid.record })).state, 'staged');
+  const cold = openM2World(storage, chooser).world;
+  assert.ok(deck.every(cell => cold.get(...cell) === BLOCK.WOOD));
+  assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions).pack3, roofs);
+  assert.equal(createPack3LiveBridge(cold, storage).getAt(...upper)?.asset, asset);
 });

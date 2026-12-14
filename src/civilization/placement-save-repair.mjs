@@ -83,30 +83,37 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
   const snapshot = () => readVillagePlacementSave(storage, seed, keyOptions);
   const inspect = () => classifyVillagePlacementRecovery(before, staged, snapshot()).state;
   const choice = planM2WorldChoice(String(seed));
-  function reopen(source, savedStorage = storage) {
+  const roofKey = pack3OverlayKey(seed);
+  function reopen(source, savedStorage, unrecordedRoof) {
     const result = openM2World(savedStorage, choice);
     if (result.source !== source || result.mode !== 'four-regions' ||
         JSON.stringify(result.base.save()) !== staged.base[0]) throw Error('Village base readback does not match staging');
     const pack2 = result.world.pack2Snapshot();
     if (staged.pack2[0] === null ? pack2.cells.length > 0 : JSON.stringify(pack2) !== staged.pack2[0])
       throw Error('Village Pack 2 readback does not match staging');
-    if (includePack3) {
+    if (includePack3 || unrecordedRoof !== null) {
+      const expectedRoof = includePack3 ? staged.pack3[0] : unrecordedRoof;
       const readOnly = () => { throw Error('Village verification cannot write Pack 3'); };
       const roof = createPack3LiveBridge(result.world, {
-        getItem: key => savedStorage.getItem(key), setItem: readOnly, removeItem: readOnly,
+        getItem: key => key === roofKey && !includePack3 ? unrecordedRoof : savedStorage.getItem(key),
+        setItem: readOnly, removeItem: readOnly,
       });
-      if (!matchesPack3OverlayGeneration(roof.runtime, staged.pack3[0]))
+      if (!matchesPack3OverlayGeneration(roof.runtime, expectedRoof))
         throw Error('Village Pack 3 readback does not match staging');
     }
     return result.world;
   }
 
   try {
+    // Pre-Pack 3 witnesses remain byte-compatible. Check any since-placed
+    // shaped construction against the candidate terrain before recovery.
+    const unrecordedRoof = includePack3 ? null : storage.getItem(roofKey);
+    const roofStillCurrent = () => includePack3 || storage.getItem(roofKey) === unrecordedRoof;
     const observed = snapshot();
     const { state, ownerStates } = classifyVillagePlacementRecovery(before, staged, observed);
     if (state === 'staged') {
-      reopen('primary');
-      return { ok: true, state, repaired: false };
+      reopen('primary', storage, unrecordedRoof);
+      return roofStillCurrent() ? { ok: true, state, repaired: false } : { ok: false, state: 'readback-conflict' };
     }
     const earlyInterrupt = resumePartial && state === 'partial' &&
       (ownerStates.base === 'prior' || ownerStates.base === 'staged-backup') &&
@@ -117,8 +124,9 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
     const keyGroups = villagePlacementSaveKeys(seed, keyOptions);
     const expected = new Map(Object.entries(keyGroups).flatMap(([owner, keys]) =>
       keys.map((key, index) => [key, staged[owner][index]])));
-    const world = earlyInterrupt ? reopen('primary', { getItem: key => expected.get(key) ?? null }) : reopen('journal');
-    if (hasWriteAuthority(seed) !== true || JSON.stringify(snapshot()) !== JSON.stringify(observed))
+    const world = earlyInterrupt ? reopen('primary', { getItem: key => expected.get(key) ?? null }, unrecordedRoof) :
+      reopen('journal', storage, unrecordedRoof);
+    if (hasWriteAuthority(seed) !== true || !roofStillCurrent() || JSON.stringify(snapshot()) !== JSON.stringify(observed))
       return { ok: false, state: 'stale-repair' };
     const keys = new Set(keyGroups.base);
     // The normal combined writer saves Pack 2 before base terrain. A known
@@ -129,7 +137,7 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
     const writer = {
       getItem: key => storage.getItem(key),
       setItem(key, bytes) {
-        if (!keys.has(key) || expected.get(key) !== bytes || hasWriteAuthority(seed) !== true)
+        if (!keys.has(key) || expected.get(key) !== bytes || hasWriteAuthority(seed) !== true || !roofStillCurrent())
           throw Error('Village repair write is outside the verified staged owner bytes');
         storage.setItem(key, bytes);
       },
@@ -138,8 +146,8 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
       return { ok: false, state: 'write-failed', observed: inspect() };
     const saved = saveWorldSafe(writer, world.base, { select: false });
     if (!saved.ok) return { ok: false, state: 'write-failed', observed: inspect() };
-    if (inspect() !== 'staged') return { ok: false, state: 'readback-conflict' };
-    reopen('primary');
+    if (!roofStillCurrent() || inspect() !== 'staged') return { ok: false, state: 'readback-conflict' };
+    reopen('primary', storage, unrecordedRoof);
     return { ok: true, state: 'staged', repaired: true };
   } catch {
     return { ok: false, state: 'owner-verification-failed' };

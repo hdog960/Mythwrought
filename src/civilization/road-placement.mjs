@@ -1,7 +1,7 @@
 import { matchesPack3OverlayGeneration, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { withVillagePlacementOwner } from './placement-owner.mjs';
-import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
+import { draftVillagePlacementStorage, readVillagePlacementSave, villagePlacementSaveKeys } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage, openVillagePlacementStage } from './placement-stage.mjs';
 import { mountSettlementConstruction } from './settlement-materializer.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
@@ -44,25 +44,34 @@ export function prepareVillageBridgePlacement({ getWorld, storage, site, start, 
   if (!plan) return { ok: false, state: 'bridge-preflight' };
   const { seed } = world;
   const scope = Object.freeze({ site: site.id, seed, generator: world.base.generationProfile.generator });
-  const before = readVillagePlacementSave(storage, seed);
-  if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
+  // Bind a mounted Pack 3 generation, including the transition from an empty slot.
+  const roofKeys = villagePlacementSaveKeys(seed, { includePack3: true }).pack3;
+  const roofBefore = roofKeys.map(key => storage.getItem(key));
+  const sameRoof = saves => roofKeys.every((key, index) => saves.getItem(key) === roofBefore[index]);
+  const includePack3 = Boolean(world.pack3Runtime?.size()) || roofBefore.some(bytes => bytes !== null);
+  const owners = { includePack3, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
+  const before = readVillagePlacementSave(storage, seed, owners);
+  if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()) ||
+      !sameRoof(storage) || includePack3 && !matchesPack3OverlayGeneration(world.pack3Runtime, roofBefore[0]))
     return { ok: false, state: 'unsaved-source' };
 
   function writeBridge(writes) {
+    if (!sameRoof(writes)) return { ok: false };
     const { world: candidate, base, source } = openM2World(writes, planM2WorldChoice(String(seed)));
     if (source !== 'primary' || base.generationProfile?.generator !== scope.generator ||
         plan.deck.some(at => candidate.get(...at) !== BLOCK.AIR)) return { ok: false };
-    if (!plan.deck.every(at => candidate.set(...at, plan.material))) return { ok: false };
+    mountSettlementConstruction(candidate, writes, owners);
+    if (!plan.deck.every(at => candidate.set(...at, plan.material)) || !sameRoof(writes)) return { ok: false };
     return saveM2World(writes, candidate);
   }
 
   const staging = draftVillagePlacementStorage(seed, before);
   if (!writeBridge(staging).ok) return { ok: false, state: 'bridge-staging' };
-  const staged = readVillagePlacementSave(staging, seed);
+  const staged = readVillagePlacementSave(staging, seed, owners);
   const anchor = plan.deck.toSorted(([x, , z], [a, , b]) => x - a || z - b)[0];
   const extension = 'bridge-' + anchor.join('-');
   const record = encodeVillagePlacementStage({ ...scope, plans: plots, before, staged, extension });
-  const isCurrent = () => getWorld() === world && plan.isCurrent();
+  const isCurrent = () => getWorld() === world && sameRoof(storage) && plan.isCurrent();
 
   async function place({ record: supplied, verifyWriteAuthority, ...options }) {
     if (supplied !== record) return { ok: false, state: 'unmatched-stage' };
