@@ -219,8 +219,12 @@ async function captureFrostgate(receiptBytes) {
   const sconce = at([7, 3, 2]);
   const guests = scoped.qualification.guests;
   assert.equal(guests.length, inn.rooms.length);
-  const exterior = scoped.qualification.linkedRoad.find(point => point.join(',') === '-433,11,2813');
-  assert.ok(exterior, 'The original Frostfold road has no exterior capture stance');
+  // Use the last paved cell on the original approach. The earlier rise at Z 2813
+  // exposed the capture stance to the cold profile's surviving creature encounter.
+  const exterior = scoped.qualification.linkedRoad.find(point => point.join(',') === '-433,10,2817');
+  assert.ok(exterior && stage.road.some(({ at: [x, y, z] }) =>
+    x === exterior[0] && y + 1 === exterior[1] && z === exterior[2]),
+  'The exact paved Frostfold exterior capture stance is missing');
   const center = ([x, y, z]) => [x + .5, y, z + .5];
   const reception = center(at(inn.publicCell));
   const views = [
@@ -236,12 +240,15 @@ async function captureFrostgate(receiptBytes) {
     captures: [] };
   for (const [id, stance, aim] of views) {
     report.stage = 'capture Frostgate ' + id;
+    report.visual.pending = { id, stance, aim, phase: 'grounded-stance' };
     await save();
     await stand(stance);
     const frame = await page.evaluate(point => {
       window.__mythwroughtTest.aimAtStagedPoint(...point);
       return Number(document.querySelector('#scene').dataset.renderedFrames);
     }, aim);
+    report.visual.pending.phase = 'settled-render';
+    report.visual.pending.startFrame = frame;
     await wait(({ frame, exterior }) => {
       const canvas = document.querySelector('#scene');
       return Number(canvas.dataset.renderedFrames) > frame + 4 && Number(canvas.dataset.pendingChunks) === 0 &&
@@ -273,6 +280,7 @@ async function captureFrostgate(receiptBytes) {
     report.visual.captures.push({ id, filename, sha256: sha(screenshot), bytes: screenshot.length,
       pose: observed.pose, aim, draws: observed.draws, indexedSections: observed.indexedSections });
   }
+  delete report.visual.pending;
   assert.deepEqual(report.errors, []);
   assert.ok(await ledger(scope) === receiptBytes, 'The original paid ledger changed during visual verification');
   Object.assign(report.visual, { roofCells: roof.length, roofOverlaySha256: sha(roofBytes), table, sconce,
@@ -532,6 +540,10 @@ try {
     status: document.querySelector('#status')?.textContent, writer: document.querySelector('#scene')?.dataset.mobWriter,
     profile: window.__mythwroughtTest?.fourBiomeProfile(), settlement: window.__mythwroughtTest?.ordinaryVillageAcceptance(site),
     ordinaryStatus: window.__mythwroughtTest?.ordinarySettlementStatus() }), scope.site).catch(() => null);
+  if (report.visual?.pending) report.visual.pending.observed = await page.evaluate(() => {
+    const { renderedFrames, pendingChunks, pack3IndexedDraws, pack3IndexedSections } = document.querySelector('#scene').dataset;
+    return { pose: window.__mythwroughtTest?.m5ObservedPose(), renderedFrames, pendingChunks, pack3IndexedDraws, pack3IndexedSections };
+  }).catch(() => null);
   throw error;
 } finally {
   await save();
