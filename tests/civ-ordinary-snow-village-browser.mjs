@@ -73,7 +73,9 @@ const readyVillage = () => wait(site => {
 }, identity.site).then(value => value.jsonValue());
 async function walk(route, field) {
   const stops = report[field] ??= [];
-  const required = (route.pavingStops ?? []).map(index => ({ p: route.route[index] }));
+  const indices = [...(route.pavingStops ?? []), ...(route.requiredStops ?? [])];
+  assert.ok(indices.every(index => Number.isSafeInteger(index) && index >= 0 && index < route.route.length));
+  const required = indices.map(index => ({ p: route.route[index] }));
   for (const point of overlandStops(route.route, required)) {
     const before = await pagePhase();
     let reached;

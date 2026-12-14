@@ -8,6 +8,12 @@ const roofCosts = placements => placements.filter(cell => cell.asset.startsWith(
     at: cell.at, vertices: meshPack3PhysicalAsset(cell.asset, cell.orientation === 'none' ? 'north' : cell.orientation).vertexCount,
 }));
 
+function northSectionHeights(roof) {
+  const localHeights = [...new Set(roof.map(({ at }) => at[1]))];
+  return Array.from({ length: maxFoundationY - minFoundationY + 1 }, (_, index) =>
+    new Map(localHeights.map(height => [height, runtimeSectionForY(height + minFoundationY + index)])));
+}
+
 export function measureNorthRoofSections(placements, [x, y, z]) {
   const sections = new Map();
   const costs = new Map();
@@ -24,12 +30,13 @@ export function measureNorthRoofSections(placements, [x, y, z]) {
   return sections;
 }
 
-function sectionPeak(roof, [x, y, z], stopAt = Infinity) {
+function sectionPeak(roof, [x, y, z], stopAt = Infinity, heights) {
   const buckets = new Map();
   let peak = 0;
   for (const { at: [dx, dy, dz], vertices } of roof) {
     const chunkX = Math.floor((x + dx) / CHUNK_SIZE), chunkZ = Math.floor((z + dz) / CHUNK_SIZE);
-    const key = [chunkX, runtimeSectionForY(y + dy), chunkZ].join(',');
+    const section = heights ? heights.get(dy) : runtimeSectionForY(y + dy);
+    const key = `${chunkX},${section},${chunkZ}`;
     const total = (buckets.get(key) ?? 0) + vertices;
     if (total > stopAt) return total;
     buckets.set(key, total);
@@ -45,25 +52,29 @@ export function chooseNorthRoofOrigin(placements, preferred) {
   let count = 1;
   const preferredPeak = sectionPeak(roof, preferred, limit);
   if (preferredPeak <= limit) return { roofCells: roof.length, count, origin: preferred, peak: preferredPeak };
+  const heights = northSectionHeights(roof);
   for (let y = minFoundationY; y <= maxFoundationY; y++) {
     for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
       if (x === preferred[0] && y === preferred[1] && z === preferred[2]) continue;
       count++;
-      const origin = [x, y, z], peak = sectionPeak(roof, origin, limit);
+      const origin = [x, y, z], peak = sectionPeak(roof, origin, limit, heights[y - minFoundationY]);
       if (peak <= limit) return { roofCells: roof.length, count, origin, peak };
     }
   }
   const indexed = placements.filter(cell => cell.asset.startsWith('pack3:')).map(({ at, asset, orientation }) => ({
     at, ...pack3AssetBudget(asset, orientation === 'none' ? 'north' : orientation),
   }));
-  const vertexFits = measureNorthRoofCost(indexed.map(({ at, vertices }) => ({ at, vertices })), limit);
   const byteLimit = limit * 9 * Float32Array.BYTES_PER_ELEMENT;
-  const byteFits = measureNorthRoofCost(indexed.map(({ at, bytes }) => ({ at, vertices: bytes })), byteLimit);
-  const bytesAt = new Map(byteFits.viable.map(({ x, y, z, peak }) => [`${x},${y},${z}`, peak]));
-  const first = vertexFits.viable.find(({ x, y, z }) => bytesAt.has(`${x},${y},${z}`));
-  if (first) {
-    const origin = [first.x, first.y, first.z];
-    return { roofCells: roof.length, count, origin, peak: first.peak, indexedBytes: bytesAt.get(origin.join(',')) };
+  const byteCosts = indexed.map(({ at, bytes }) => ({ at, vertices: bytes }));
+  for (let y = minFoundationY; y <= maxFoundationY; y++) {
+    const sections = heights[y - minFoundationY];
+    for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
+      const origin = [x, y, z];
+      const peak = sectionPeak(indexed, origin, limit, sections);
+      if (peak > limit) continue;
+      const indexedBytes = sectionPeak(byteCosts, origin, byteLimit, sections);
+      if (indexedBytes <= byteLimit) return { roofCells: roof.length, count, origin, peak, indexedBytes };
+    }
   }
   return { roofCells: roof.length, count, failure: 'Pack 3 section limit across bounded roof alignments' };
 }
@@ -77,9 +88,10 @@ export function measureNorthRoofBudget(placements) {
 export function measureNorthRoofCost(roof, limit) {
   const viable = [];
   let smallestPeak = Infinity;
+  const heights = northSectionHeights(roof);
   for (let y = minFoundationY; y <= maxFoundationY; y++) {
     for (let x = 0; x < CHUNK_SIZE; x++) for (let z = 0; z < CHUNK_SIZE; z++) {
-      const peak = sectionPeak(roof, [x, y, z]);
+      const peak = sectionPeak(roof, [x, y, z], Infinity, heights[y - minFoundationY]);
       smallestPeak = Math.min(smallestPeak, peak);
       if (peak <= limit) viable.push({ x, y, z, peak });
     }
