@@ -6,7 +6,7 @@ import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageC
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
 import { rankExactVillageFoundationCenters, scanVillageBearingTerrain, scanVillageFoundationPlot,
-  scarceVillageResidentialFootprints } from './settlement-foundation-centers.mjs';
+  scarceVillageResidentialFootprints, screenIndexedFoundation } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -292,6 +292,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
           ...options, isReserved: reservedPlot, bearingColumnAt,
+          ...(rankedTown && foundationTerrain ? {
+            screenFoundation: (x, z, turns) => screenIndexedFoundation(foundationTerrain, entry.placement, x, z, turns),
+          } : {}),
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
             if (skippedForEntry?.has(poseKey(candidate))) return 'already-refused-pose';
@@ -308,8 +311,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
         step = search.next();
       }
       if (!isCurrent()) return null;
-      const { candidate, attempts, refusals } = step.value;
-      onPlotSurvey?.({ canonicalId: entry.canonicalId, centers: options.centers?.length, attempts, refusals });
+      const { candidate, attempts, refusals, indexedRefusals } = step.value;
+      onPlotSurvey?.({ canonicalId: entry.canonicalId, centers: options.centers?.length, attempts, refusals,
+        ...(indexedRefusals ? { indexedRefusals } : {}) });
       if (!candidate) continue;
       yield;
       if (!isCurrent()) return null;

@@ -71,6 +71,37 @@ export function* scanVillageBearingTerrain(world, site, readBearing, isCurrent, 
   return { top, missing, size, stride, startX, startZ };
 }
 
+/** Reject only poses the unchanged bearing index can prove impossible. */
+export function screenIndexedFoundation(terrain, contract, x, z, turns) {
+  const { top, missing, size, stride, startX, startZ } = terrain;
+  const [width, , depth] = contract.dimensions;
+  const [w, d] = turns % 2 ? [depth, width] : [width, depth];
+  const margin = contract.setbacks;
+  const left = x - margin - startX, front = z - margin - startZ;
+  const right = left + w + 2 * margin, back = front + d + 2 * margin;
+  if (left < 0 || front < 0 || right > size || back > size) return;
+  if (missing[back * stride + right] - missing[back * stride + left] -
+      missing[front * stride + right] + missing[front * stride + left] !== 0) return 'plot-surface';
+
+  // Each sampled height is a lower bound for the no-cut base elevation.
+  // Check the actual rotated Builder contacts against that bound.
+  const rear = (back - 1) * size, near = front * size;
+  const lowerBound = Math.max(top[near + left], top[near + right - 1], top[rear + left], top[rear + right - 1],
+    top[(z - startZ + Math.floor(d / 2)) * size + x - startX + Math.floor(w / 2)]);
+  let total = 0, minimum = Infinity, maximum = -Infinity;
+  for (const [localX, localZ] of contract.foundations) {
+    const [dx, dz] = orientFoundationContact(localX, localZ, width, depth, turns);
+    const height = top[(z - startZ + dz) * size + x - startX + dx];
+    const gap = Math.max(0, lowerBound - height);
+    if (gap > contract.maxFoundationDepth) return 'foundation-depth';
+    minimum = Math.min(minimum, height);
+    maximum = Math.max(maximum, height);
+    if (maximum - minimum > contract.maxSurfaceRise) return 'surface-rise';
+    total += gap;
+    if (total > contract.maxFoundationCells) return 'foundation-budget';
+  }
+}
+
 export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = []) {
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
@@ -147,9 +178,16 @@ function orientedContacts(contract, turns, foundations) {
   const [width, , depth] = contract.dimensions;
   const [w, d] = turns % 2 ? [depth, width] : [width, depth];
   return foundations.map(([x, z]) => {
-    const [a, b] = [[x, z], [depth - 1 - z, x], [width - 1 - x, depth - 1 - z], [z, width - 1 - x]][turns];
+    const [a, b] = orientFoundationContact(x, z, width, depth, turns);
     return [a - Math.floor(w / 2), b - Math.floor(d / 2)];
   });
+}
+
+function orientFoundationContact(x, z, width, depth, turns) {
+  if (turns === 0) return [x, z];
+  if (turns === 1) return [depth - 1 - z, x];
+  if (turns === 2) return [width - 1 - x, depth - 1 - z];
+  return [z, width - 1 - x];
 }
 
 function extremalContacts(foundations) {

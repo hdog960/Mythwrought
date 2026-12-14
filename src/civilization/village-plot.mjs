@@ -233,7 +233,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
-  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, includeFineAlignments = false,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, screenFoundation, includeFineAlignments = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -262,7 +262,9 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       const key = [x, z, turns].join(',');
       if (tried.has(key)) continue;
       tried.add(key);
-      const plot = tryPlot(x, z, turns);
+      const staticRefusal = screenFoundation?.(x, z, turns);
+      const plot = staticRefusal ? { ok: false, reason: staticRefusal } : tryPlot(x, z, turns);
+      if (staticRefusal) result.indexedRefusals = (result.indexedRefusals ?? 0) + 1;
       result.attempts++;
       const accepted = plot.ok && acceptPlacement(plot.candidate);
       if (accepted === true) {

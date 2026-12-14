@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { worldSlotKey } from '../src/seeds.mjs';
 import { overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
-import { readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
+import { readRecordedQuestRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_RETURN_PROFILE: directory, DUPLICATIVE_RETURN_REPORT: output } = process.env;
@@ -198,11 +198,20 @@ try {
   report.receipts = await readReceipts(original.player.id);
   assert.deepEqual(report.receipts.map(row => row.claim),
     [questId, 'gleamstep-north-to-south', 'gleamstep-south-to-north', questId + ':complete']);
+  report.completedReturn = report.completed;
+  report.returnReceipts = (await readRecordedQuestRows(page, seed, questId)).map(row => row.receipt);
+  assert.deepEqual(report.returnReceipts.map(({ provenance: { source, claim, revision } }) => [source, claim, revision]),
+    report.receipts.map(({ source, claim, revision }) => [source, claim, revision]));
+  assert.ok(report.returnReceipts.every(({ provenance }) => provenance.ledger === 'gi2:adventure:gleamstep-return-route'));
+  assert.deepEqual(report.returnReceipts[2].outcome.evidence, report.receipts[2].outcome);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   assert.deepEqual(await liveQuest('completed', 1), report.completed);
   assert.equal((await state()).revision, report.saved.revision);
+  report.reopened = await page.evaluate(() => ({ temporal: window.__mythwroughtTest.duplicativeStatus(),
+    profile: window.__mythwroughtTest.fourBiomeProfile(), offline: !navigator.onLine }));
   assert.deepEqual(await readReceipts(original.player.id), report.receipts);
-  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  assert.deepEqual((await readRecordedQuestRows(page, seed, questId)).map(row => row.receipt), report.returnReceipts);
+  assert.equal(report.reopened.offline, true);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), oldSlot), historical);
   assert.deepEqual(report.errors, []);
   report.stage = resume ? 'stock Return Route resumed at the original south landing and recovered offline' :

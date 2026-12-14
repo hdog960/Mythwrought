@@ -25,10 +25,13 @@ import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 const [builder, ledgerFile, output, seedText, requestedGenerator, biome, ...flags] = process.argv.slice(2);
 const seed = Number(seedText), regionFlag = flags.find(flag => flag.startsWith('--region='));
 const region = regionFlag?.slice('--region='.length).split(',').map(Number);
+const classFlag = flags.find(flag => flag.startsWith('--class='));
+const classification = classFlag?.slice('--class='.length) ?? 'town';
 const wanted = flags.filter(flag => flag.startsWith('--source=')).map(flag => flag.slice('--source='.length));
 assert.ok(builder && ledgerFile && output && seedText && seed === (seed | 0) && requestedGenerator && biome &&
   (!regionFlag || region.length === 2 && region.every(Number.isSafeInteger)) &&
-  flags.length === wanted.length + Number(Boolean(regionFlag)) && new Set(wanted).size === wanted.length);
+  ['town', 'city'].includes(classification) && flags.length === wanted.length + Number(Boolean(regionFlag)) + Number(Boolean(classFlag)) &&
+  new Set(wanted).size === wanted.length);
 const began = performance.now(), sha = value => createHash('sha256').update(value).digest('hex');
 const ledgerBytes = await readFile(ledgerFile), ledger = JSON.parse(ledgerBytes);
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
@@ -60,12 +63,12 @@ const candidates = [];
 if (region) candidates.push(region);
 else {
   for (let z = -5; z <= 5; z++) for (let x = -5; x <= 5; x++) {
-    if (settlementClassAtRegion(seed, x, z) === 'town' && mayHaveSettlementBiome(seed, x, z, biome, true)) candidates.push([x, z]);
+    if (settlementClassAtRegion(seed, x, z) === classification && mayHaveSettlementBiome(seed, x, z, biome, true)) candidates.push([x, z]);
   }
   candidates.sort(([a, b], [x, z]) => Math.hypot(a, b) - Math.hypot(x, z));
 }
 const sites = candidates.map(([x, z]) => discoverProceduralSettlementSite(world, x, z))
-  .filter(site => site?.biome === biome && site.classification === 'town').slice(0, 3);
+  .filter(site => site?.biome === biome && site.classification === classification).slice(0, 3);
 const opened = [];
 for (const row of sites.length ? selected : []) {
   const { canonicalId, sourceVersion } = row;
@@ -120,7 +123,7 @@ for (const site of sites) {
     const attempts = new Set(), promising = [], refused = {};
     let checked = 0;
     for (const group of [centers.slice(0, 8), centers.slice(8)]) {
-      const scan = scanHearthPlot(world, site, contract, planBuildingPlacement, 'town', {
+      const scan = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
         centers: group, radius: 8, stride: 1, tradeApproach: true,
         acceptPlacement(candidate) {
           const { plan } = candidate;
@@ -145,7 +148,7 @@ for (const site of sites) {
       try {
         const prepared = await prepareSettlementMaterializer({ world, survey: { site, plots: [{ candidate }], isCurrent: () => true },
           catalog: { loadBlueprint: (id, { settlement, version }) =>
-            id === canonicalId && settlement === 'town' && version === sourceVersion ? blueprint : null } });
+            id === canonicalId && settlement === classification && version === sourceVersion ? blueprint : null } });
         const mounted = prepared.stage(storage);
         if (!mounted.ok) throw Error(mounted.state);
         const witness = await inspectSavedVillageStage(mounted.record, cold => {
@@ -176,5 +179,6 @@ for (const site of sites) {
 }
 assert.equal(JSON.stringify([world.save(), world.pack2Snapshot()]), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, ledgerSha256: sha(ledgerBytes), seed, biome,
+  ...(classFlag && { classification }),
   generator: world.base.generationProfile.generator, geometryReads: opened.length, milliseconds: Math.round(performance.now() - began),
   ordinarySettlementQualified: false, rows }, null, 2) + '\n', { flag: 'wx' });

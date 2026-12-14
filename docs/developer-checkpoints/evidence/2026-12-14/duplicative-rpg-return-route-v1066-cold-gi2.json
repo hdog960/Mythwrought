@@ -1,0 +1,274 @@
+{
+  "release": "20261214-desert-town-recovery-and-return-rc1",
+  "seed": 27206,
+  "stage": "stock Return Route progression and offline recovery verified",
+  "errors": [],
+  "reopened": {
+    "profile": {
+      "kind": "mythwrought-generation-profile",
+      "version": 1,
+      "generator": "mythwrought-world-ascension-v78",
+      "seed": 27206
+    },
+    "temporal": {
+      "revision": 28,
+      "original": {
+        "seed": 27206,
+        "generator": "mythwrought-world-ascension-v78",
+        "dimension": "overworld",
+        "startTime": 720000000,
+        "spawn": {
+          "x": 0.5,
+          "y": 6,
+          "z": 0.5,
+          "yaw": 3.141592653589793,
+          "pitch": -0.12
+        },
+        "profile": {
+          "generator": "mythwrought-world-ascension-v78",
+          "kind": "mythwrought-generation-profile",
+          "seed": 27206,
+          "version": 1
+        }
+      },
+      "player": {
+        "id": 1,
+        "dimension": "overworld",
+        "pose": {
+          "x": 282.49999999552114,
+          "y": 9,
+          "z": 486.2625268311563,
+          "yaw": -3.1415926435641817,
+          "pitch": -0.22
+        }
+      },
+      "statistics": {
+        "lifetime": 1,
+        "historicalLives": 0,
+        "currentTime": 358770000,
+        "totalTime": 358770000,
+        "activeHistoricalLives": 0,
+        "fastestSuccessful": null,
+        "bossTimes": {},
+        "discoveredColumns": 2436,
+        "materializedColumns": 2436
+      },
+      "paused": false,
+      "replayBacklog": false,
+      "health": 100,
+      "inventory": {}
+    },
+    "completed": {
+      "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+      "stage": 1,
+      "status": "completed"
+    },
+    "offline": true
+  },
+  "completedReturn": {
+    "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+    "stage": 1,
+    "status": "completed"
+  },
+  "receipts": [
+    {
+      "source": "adventure:quest:accept",
+      "claim": "discovery:quest:frontier-survey-return-route",
+      "revision": 1,
+      "outcome": {
+        "quest": "discovery:quest:frontier-survey-return-route"
+      }
+    },
+    {
+      "source": "frontier-crossing-completed",
+      "claim": "gleamstep-north-to-south",
+      "revision": 2,
+      "outcome": {
+        "id": "gleamstep-north-to-south",
+        "from": [
+          282,
+          9,
+          486
+        ],
+        "to": [
+          282,
+          9,
+          531
+        ]
+      }
+    },
+    {
+      "source": "frontier-crossing-completed",
+      "claim": "gleamstep-south-to-north",
+      "revision": 3,
+      "outcome": {
+        "id": "gleamstep-south-to-north",
+        "from": [
+          282,
+          9,
+          531
+        ],
+        "to": [
+          282,
+          9,
+          486
+        ]
+      }
+    },
+    {
+      "source": "adventure:quest:complete",
+      "claim": "discovery:quest:frontier-survey-return-route:complete",
+      "revision": 4,
+      "outcome": {
+        "questId": "discovery:quest:frontier-survey-return-route",
+        "definitionVersion": 1,
+        "attempt": 1,
+        "scope": {
+          "worldId": "world:27206",
+          "profileId": "mythwrought-world-ascension-v78",
+          "generation": "adventure:gleamstep-return-route",
+          "actorId": "player:veilreach"
+        },
+        "objectiveCounts": {
+          "discovery:objective:frontier-survey-north-to-south": 1,
+          "discovery:objective:frontier-survey-south-to-north": 1
+        }
+      }
+    }
+  ],
+  "returnReceipts": [
+    {
+      "domain": "quest",
+      "operation": "quest-progress",
+      "inventory": [],
+      "equipment": [],
+      "outcome": {
+        "evidence": {
+          "quest": "discovery:quest:frontier-survey-return-route"
+        },
+        "progress": {
+          "stage": 0,
+          "status": "active"
+        },
+        "questId": "discovery:quest:frontier-survey-return-route"
+      },
+      "provenance": {
+        "actor": "player:veilreach",
+        "attempt": "discovery:quest:frontier-survey-return-route",
+        "claim": "discovery:quest:frontier-survey-return-route",
+        "ledger": "gi2:adventure:gleamstep-return-route",
+        "revision": 1,
+        "source": "adventure:quest:accept",
+        "sourceRevision": "1"
+      }
+    },
+    {
+      "domain": "quest",
+      "operation": "quest-progress",
+      "inventory": [],
+      "equipment": [],
+      "outcome": {
+        "evidence": {
+          "from": [
+            282,
+            9,
+            486
+          ],
+          "id": "gleamstep-north-to-south",
+          "to": [
+            282,
+            9,
+            531
+          ]
+        },
+        "progress": {
+          "stage": 1,
+          "status": "active"
+        },
+        "questId": "discovery:quest:frontier-survey-return-route"
+      },
+      "provenance": {
+        "actor": "player:veilreach",
+        "attempt": "gleamstep-north-to-south",
+        "claim": "gleamstep-north-to-south",
+        "ledger": "gi2:adventure:gleamstep-return-route",
+        "revision": 2,
+        "source": "frontier-crossing-completed",
+        "sourceRevision": "celestial-frontier-windcut-lanterncap-v1:gleamstep-north-to-south"
+      }
+    },
+    {
+      "domain": "quest",
+      "operation": "quest-progress",
+      "inventory": [],
+      "equipment": [],
+      "outcome": {
+        "evidence": {
+          "from": [
+            282,
+            9,
+            531
+          ],
+          "id": "gleamstep-south-to-north",
+          "to": [
+            282,
+            9,
+            486
+          ]
+        },
+        "progress": {
+          "stage": 1,
+          "status": "ready"
+        },
+        "questId": "discovery:quest:frontier-survey-return-route"
+      },
+      "provenance": {
+        "actor": "player:veilreach",
+        "attempt": "gleamstep-south-to-north",
+        "claim": "gleamstep-south-to-north",
+        "ledger": "gi2:adventure:gleamstep-return-route",
+        "revision": 3,
+        "source": "frontier-crossing-completed",
+        "sourceRevision": "celestial-frontier-windcut-lanterncap-v1:gleamstep-south-to-north"
+      }
+    },
+    {
+      "domain": "quest",
+      "operation": "quest-progress",
+      "inventory": [],
+      "equipment": [],
+      "outcome": {
+        "evidence": {
+          "attempt": 1,
+          "definitionVersion": 1,
+          "objectiveCounts": {
+            "discovery:objective:frontier-survey-north-to-south": 1,
+            "discovery:objective:frontier-survey-south-to-north": 1
+          },
+          "questId": "discovery:quest:frontier-survey-return-route",
+          "scope": {
+            "actorId": "player:veilreach",
+            "generation": "adventure:gleamstep-return-route",
+            "profileId": "mythwrought-world-ascension-v78",
+            "worldId": "world:27206"
+          }
+        },
+        "progress": {
+          "completionClaim": "discovery:quest:frontier-survey-return-route:complete",
+          "stage": 1,
+          "status": "completed"
+        },
+        "questId": "discovery:quest:frontier-survey-return-route"
+      },
+      "provenance": {
+        "actor": "player:veilreach",
+        "attempt": "discovery:quest:frontier-survey-return-route:complete",
+        "claim": "discovery:quest:frontier-survey-return-route:complete",
+        "ledger": "gi2:adventure:gleamstep-return-route",
+        "revision": 4,
+        "source": "adventure:quest:complete",
+        "sourceRevision": "1"
+      }
+    }
+  ]
+}

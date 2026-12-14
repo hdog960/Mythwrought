@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../src/seeds.mjs';
 import { GLEAMSTEP_RUSH_ID } from '../src/veilreach/flora.mjs';
 import { aimStockVoxel, overlandStops, walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
-import { readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
+import { readRecordedQuestRows, readStockFrontierReceipts } from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_REPORT: output, DUPLICATIVE_STOCK_PROFILE: directory,
@@ -14,7 +14,8 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_UPPER: upperFile, DUPLICATIVE_STOCK_RESUME: resumeFile,
   DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction,
   DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut,
-  DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile } = process.env;
+  DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
+  DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -24,12 +25,18 @@ assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
 assert.ok(!verifyHealth || verifyHealth === '1' && mode === 'duplicative-rpg' && !groundFile && !verifyBuild && damageFixture === 'goblin');
 assert.ok(!verifyWindcut || verifyWindcut === '1' && groundFile && (hollowFile || damageFixture === 'goblin'));
 assert.ok(!hollowFile || verifyWindcut && !resumeFile && !damageFixture);
-assert.ok(!hollowReplayFile || !groundFile && !resumeFile && !hollowFile && mode === 'duplicative-rpg' && damageFixture === 'goblin');
+assert.ok(!(hollowReplayFile && returnReplayFile));
+const replayFile = hollowReplayFile || returnReplayFile;
+assert.ok(!replayFile || !groundFile && !resumeFile && !hollowFile && mode === 'duplicative-rpg' && damageFixture === 'goblin');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
-const hollowReplay = hollowReplayFile && JSON.parse(await readFile(hollowReplayFile));
-const stockUrl = origin + '?alpha-preview' + (hollow || hollowReplay ? '&frontier-qualification=hollow-lanterncap' : '');
+const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
+const replayChapter = returnReplayFile ? { name: 'Return Route', questId: 'discovery:quest:frontier-survey-return-route',
+  completed: 'completedReturn', receipts: 'returnReceipts', archive: 'archivedReturn', recovered: 'recoveredReturn' } :
+  { name: 'Under the Crown', questId: 'discovery:quest:frontier-survey-hollow-record', completed: 'completedHollow',
+    receipts: 'hollowReceipts', archive: 'archivedHollow', recovered: 'recoveredHollow' };
+const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '');
 if (resume) {
   assert.ok(journey && resume.seed === seed && resume.mode === mode);
   if (verifyWindcut) {
@@ -405,18 +412,7 @@ async function verifyUnderCrown() {
   assert.equal(report.reopened.temporal.revision, report.saved.revision);
   assert.equal(report.reopened.profile.generator, hollow.generator);
   assert.deepEqual(await progress('completed', 1), report.completedHollow);
-  report.hollowReceipts = await page.evaluate(async ({seed, questId}) => {
-    const [{openCheckpointStore}, {LifetimeRecording}] = await Promise.all([
-      import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
-    ]);
-    const store = await openCheckpointStore(indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
-    try {
-      const saved = await store.load(String(seed));
-      const cursor = new LifetimeRecording(saved.state.active, false).cursor(), receipts = [];
-      for (let row; (row = cursor.read());) if (row.receipt?.outcome?.questId === questId) receipts.push(row.receipt);
-      return receipts;
-    } finally { store.close(); }
-  }, {seed, questId});
+  report.hollowReceipts = (await readRecordedQuestRows(page, seed, questId)).map(row => row.receipt);
   assert.deepEqual(report.hollowReceipts.map(row => row.provenance.source),
     ['adventure:quest:accept', 'frontier-site-visited', 'frontier-plant-examined', 'adventure:quest:complete']);
   assert.ok(report.hollowReceipts.every(row => row.provenance.ledger === 'gi2:adventure:windcut-under-crown'));
@@ -462,56 +458,50 @@ async function verifyWindcutReplay(quest, x, z, lower) {
   assert.equal(await historicalBytes(), historical);
 }
 
-async function verifyHollowReplay() {
-  const questId = 'discovery:quest:frontier-survey-hollow-record';
-  assert.equal(hollowReplay.stage, 'stock Under the Crown progression and offline recovery verified');
-  assert.equal(hollowReplay.seed, seed);
+async function verifyFrontierChapterReplay() {
+  const { name, questId, completed, receipts, archive, recovered } = replayChapter;
+  const expectedQuest = chapterReplay[completed];
+  const qualifiedStages = [`stock ${name} progression and offline recovery verified`];
+  if (returnReplayFile) qualifiedStages.push('stock Return Route resumed at the original south landing and recovered offline',
+    'stock Return Route completed on both original crossings and recovered offline');
+  assert.ok(qualifiedStages.includes(chapterReplay.stage));
+  assert.ok(expectedQuest?.status === 'completed' && chapterReplay[receipts]?.length === 4);
+  assert.equal(chapterReplay.seed, seed);
   await context.setOffline(true);
   assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  assert.equal(report.release, hollowReplay.release);
+  assert.equal(report.release, chapterReplay.release);
   report.created = await modeReady();
-  assert.equal(report.created.temporal.revision, hollowReplay.reopened.temporal.revision);
-  assert.deepEqual(report.created.temporal.original, hollowReplay.reopened.temporal.original);
+  assert.equal(report.created.temporal.revision, chapterReplay.reopened.temporal.revision);
+  assert.deepEqual(report.created.temporal.original, chapterReplay.reopened.temporal.original);
   const accounts = (expected, timeout) => wait(({ questId, expected }) => {
     const game = window.__mythwroughtTest, life = game?.duplicativeStatus()?.player.id;
     const prior = game?.duplicativeActor(1)?.quests?.[questId], current = game?.duplicativeActor(2);
     return life === expected && prior?.status === 'completed' && (expected === 1 || current) &&
       { historical: prior, current: current?.quests?.[questId] ?? null };
   }, { questId, expected }, timeout);
-  assert.deepEqual((await accounts(1)).historical, hollowReplay.completedHollow);
+  assert.deepEqual((await accounts(1)).historical, expectedQuest);
   await combatDeath();
-  report.archivedHollow = await page.evaluate(async ({ seed, questId }) => {
-    const [{ openCheckpointStore }, { LifetimeRecording }] = await Promise.all([
-      import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
-    ]);
-    const store = await openCheckpointStore(indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
-    try {
-      const saved = await store.load(String(seed));
-      const cursor = new LifetimeRecording(saved.recordings[0], true).cursor(), receipts = [];
-      for (let row; (row = cursor.read());) if (row.receipt?.outcome?.questId === questId) receipts.push(row);
-      return receipts;
-    } finally { store.close(); }
-  }, { seed, questId });
-  assert.deepEqual(report.archivedHollow.map(row => row.receipt), hollowReplay.hollowReceipts);
-  report.stage = 'play the sealed original Under the Crown outcomes';
+  report[archive] = await readRecordedQuestRows(page, seed, questId, true);
+  assert.deepEqual(report[archive].map(row => row.receipt), chapterReplay[receipts]);
+  report.stage = `play the sealed original ${name} outcomes`;
   await save();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  const accountsAfterDeath = { historical: hollowReplay.completedHollow, current: null };
+  const accountsAfterDeath = { historical: expectedQuest, current: null };
   assert.deepEqual(await accounts(2, 600000), accountsAfterDeath);
   report.saved = await saveActiveLifetime();
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
   report.reopened = await modeReady();
   assert.equal(report.reopened.temporal.revision, report.saved.revision);
-  report.recoveredHollow = await accounts(2);
-  assert.deepEqual(report.recoveredHollow, accountsAfterDeath);
+  report[recovered] = await accounts(2);
+  assert.deepEqual(report[recovered], accountsAfterDeath);
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   assert.equal(await historicalBytes(), historical);
 }
 
 try {
-  if (hollowReplay) {
-    await verifyHollowReplay();
+  if (chapterReplay) {
+    await verifyFrontierChapterReplay();
   } else if (resume && verifyWindcut) {
     await context.setOffline(true);
     assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
@@ -595,7 +585,7 @@ try {
     if (mode === 'duplicative-rpg') report.physicalColumns = await verifyPhysicalColumns();
   }
 
-  if (hollowReplay) {
+  if (chapterReplay) {
     assert.equal(report.reopened.temporal.player.id, 2);
   } else if (verifyWindcut) {
     await verifyWindcutQuest();
@@ -668,7 +658,7 @@ try {
     assert.equal(await historicalBytes(), historical);
   }
   assert.deepEqual(report.errors, []);
-  report.stage = hollowReplay ? 'stock Under the Crown historical outcomes and offline recovery verified' :
+  report.stage = chapterReplay ? `stock ${replayChapter.name} historical outcomes and offline recovery verified` :
     hollow ? 'stock Under the Crown progression and offline recovery verified' :
     verifyWindcut ? 'stock Windcut quest, historical quest progression and offline recovery verified' :
     journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
@@ -679,7 +669,7 @@ try {
 } catch (error) {
   report.failure = error.message;
   report.status = await page.locator('#status').textContent({ timeout: 1000 }).catch(() => null);
-  if (verifyWindcut || hollowReplay) report.replayDiagnostic = await page.evaluate(() => ({
+  if (verifyWindcut || chapterReplay) report.replayDiagnostic = await page.evaluate(() => ({
     temporal: window.__mythwroughtTest?.duplicativeStatus(), historical: window.__mythwroughtTest?.duplicativeActor(1),
     menuOpen: Boolean(document.querySelector('#closeHelp')?.getClientRects().length),
   })).catch(() => null);

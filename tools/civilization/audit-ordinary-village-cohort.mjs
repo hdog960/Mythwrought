@@ -254,7 +254,7 @@ for (const seed of seeds) {
     const since = performance.now();
     console.log(JSON.stringify({ stage: 'surveying', seed, generator, site: site.id, center: site.center }));
     const checks = new Map(), refusedLayouts = {}, roads = [];
-    let surveyedPoses = 0, nextProgress = since + 60_000;
+    let surveyedPoses = 0, indexedRejections = 0, nextProgress = since + 60_000;
     const screenPoses = regionalCandidate || useProduction && (biome !== 'desert' || classification === 'town');
     const roof = screenPoses ? createHearthRoofScreen(catalog, buildingOverlay) : null;
     let draft, homes, verifiedServices;
@@ -265,18 +265,20 @@ for (const seed of seeds) {
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
       ...(selectedRegion ? { onRoadSurvey: road => roads.push(road) } : {}),
-      onPlotSurvey({ canonicalId, centers, attempts, refusals }) {
+      onPlotSurvey({ canonicalId, centers, attempts, refusals, indexedRefusals = 0 }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
         total.attempts += attempts;
         surveyedPoses += attempts;
+        indexedRejections += indexedRefusals;
+        if (indexedRefusals) total.indexedRefusals = (total.indexedRefusals ?? 0) + indexedRefusals;
         total.centers += centers;
         for (const [reason, count] of Object.entries(refusals)) total.refusals[reason] = (total.refusals[reason] ?? 0) + count;
         checks.set(canonicalId, total);
         if (classification !== 'village' && performance.now() >= nextProgress) {
           const now = performance.now();
           console.log(JSON.stringify({ stage: 'placement progress', site: site.id, versions: checks.size, surveyedPoses,
-            milliseconds: Math.round(now - since) }));
+            indexedRejections, latestVersion: canonicalId, latestRefusals: total.refusals, milliseconds: Math.round(now - since) }));
           nextProgress = now + 60_000;
         }
       },

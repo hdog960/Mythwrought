@@ -7,9 +7,43 @@ import { describeOrdinarySettlementLocation, enableOrdinarySettlementSlot, readO
   storeOrdinarySettlementLocation } from '../src/civilization/ordinary-settlement-index.mjs';
 import { villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer } from '../src/civilization/settlement-catalog-offer.mjs';
+import { scanVillageBearingTerrain, screenIndexedFoundation } from '../src/civilization/settlement-foundation-centers.mjs';
 
 const site = { id: 'civ:surface-v1:180:4:-2', biome: 'temperate', classification: 'village' };
 const sourceVersion = 'd'.repeat(64);
+
+test('indexed bearing refuses impossible rotated Town plots and leaves exact owner checks for the rest', () => {
+  const world = { seed: 1775983142 }, town = { biome: 'desert', center: [1179, 11, 1925] };
+  const [x, , z] = town.center;
+  const index = read => {
+    const scan = scanVillageBearingTerrain(world, town, read, () => true, 5);
+    let step = scan.next();
+    while (!step.done) step = scan.next();
+    return step.value;
+  };
+  const contract = { dimensions: [3, 4, 2], setbacks: 1, foundations: [[0, 0], [2, 0]],
+    maxFoundationDepth: 3, maxSurfaceRise: 2, maxFoundationCells: 4 };
+  const flat = index(() => ({ topY: 10 }));
+  for (const turns of [0, 1, 2, 3]) assert.equal(screenIndexedFoundation(flat, contract, x, z, turns), undefined);
+  assert.equal(screenIndexedFoundation(flat, contract, x + 5, z, 1), undefined);
+
+  const lostBearing = index((px, pz) => px === x - 1 && pz === z + 3 ? null : { topY: 10 });
+  assert.equal(screenIndexedFoundation(lostBearing, contract, x, z, 1), 'plot-surface');
+  assert.equal(screenIndexedFoundation(lostBearing, contract, x, z, 0), undefined);
+
+  const relief = index((px, pz) => ({ topY: px === x + 1 && pz === z ? 6 : 10 }));
+  assert.equal(screenIndexedFoundation(relief, contract, x, z, 1), 'foundation-depth');
+  assert.equal(screenIndexedFoundation(relief, contract, x, z, 0), undefined);
+  assert.equal(screenIndexedFoundation(relief, { ...contract, maxFoundationDepth: 4 }, x, z, 1), 'surface-rise');
+
+  const stoneBudget = index((px, pz) => ({ topY: px === x + 1 && (pz === z || pz === z + 2) ? 7 : 10 }));
+  assert.equal(screenIndexedFoundation(stoneBudget, contract, x, z, 1), 'foundation-budget');
+  // The highest interior cell is deliberately absent from the lower-bound sample.
+  // Its clearance and foundation effects still belong to the exact planner.
+  const interiorPeak = index((px, pz) => ({ topY: px === x && pz === z + 2 ? 17 : 10 }));
+  assert.equal(screenIndexedFoundation(interiorPeak, contract, x, z, 1), undefined);
+});
+
 function catalogFor(categories, scope = site, size = 'small') {
   const entries = categories.map((category, index) => {
     const canonicalId = ['r1', category, scope.biome, size, index].join(':');
