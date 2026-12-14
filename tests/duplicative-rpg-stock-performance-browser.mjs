@@ -30,9 +30,10 @@ for (const count of selected) {
   const result = { count, stage: 'prepare a disposable copy of the verified stock world', errors: [] };
   report.cases.push(result);
   await saveReport();
+  let page;
   try {
     const existing = context.pages();
-    const page = await context.newPage();
+    page = await context.newPage();
     await Promise.all(existing.map(tab => tab.close()));
     page.setDefaultTimeout(300000);
     page.on('pageerror', error => result.errors.push(error.message));
@@ -92,12 +93,15 @@ for (const count of selected) {
     await context.setOffline(true);
     assert.ok((await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
     assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), witness.release);
+    await page.waitForFunction(seed => window.__mythwroughtTest?.duplicativeStatus()?.original.seed === seed,
+      witness.seed, { timeout: 240000, polling: 100 });
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-    const ready = await page.waitForFunction(expected => {
+    const ready = await page.waitForFunction(() => {
       const temporal = window.__mythwroughtTest?.duplicativeStatus();
-      return temporal?.revision === expected && temporal.statistics.currentTime >= 1400000 &&
-        temporal.statistics.activeHistoricalLives === 0 && { offline: !navigator.onLine, statistics: temporal.statistics };
-    }, result.archive.revision, { timeout: 300000, polling: 100 }).then(handle => handle.jsonValue());
+      return temporal?.statistics.currentTime >= 1400000 && temporal.statistics.activeHistoricalLives === 0 &&
+        { offline: !navigator.onLine, revision: temporal.revision, statistics: temporal.statistics };
+    }, null, { timeout: 300000, polling: 100 }).then(handle => handle.jsonValue());
+    assert.equal(ready.revision, result.archive.revision);
     assert.equal(ready.statistics.historicalLives, count);
     assert.ok(ready.offline);
     const frames = await page.evaluate(() => window.__stockReplayBenchmark);
@@ -113,9 +117,13 @@ for (const count of selected) {
     result.stage = 'all historical lives completed playback in the stock installation';
   } catch (error) {
     result.failure = error.message;
-    throw error;
+    if (page) result.diagnostic = await page.evaluate(() => ({
+      status: document.querySelector('#status')?.textContent,
+      temporal: window.__mythwroughtTest?.duplicativeStatus(), lastFrame: window.__stockReplayBenchmark?.at(-1),
+    })).catch(() => null);
   } finally {
     await saveReport();
     await context.close();
   }
 }
+assert.ok(report.cases.every(result => !result.failure), 'One or more installed replay cohorts need follow-up');

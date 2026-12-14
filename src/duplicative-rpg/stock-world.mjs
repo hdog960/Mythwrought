@@ -45,7 +45,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   if (seed !== (seed | 0) || typeof openNative !== 'function') throw new Error('A pinned stock world is required');
   const slot = String(seed);
   const store = await openCheckpointStore(indexedDB, storeName);
-  let world, session, driver, revision, pending = null, busy = false, closed = false, first;
+  let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
   const openFresh = () => {
     const candidate = first ?? openNative();
     first = null;
@@ -67,7 +67,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns,
         owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
           craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
-          equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection', ...owners } });
+          equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
+          survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners } });
     },
   };
   try {
@@ -78,6 +79,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       session = DuplicativeSession.restore(saved, ports);
       revision = saved.revision;
       pending = saved.runtime?.pending ?? null;
+      health = saved.runtime?.health ?? 100;
+      if (!Number.isFinite(health) || health <= 0 || health > 100) throw new Error('Saved lifetime health requires recovery');
     } else {
       first = openFresh();
       const adapter = adaptVoxelWorld(first);
@@ -94,8 +97,16 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   }
 
   async function persist() {
-    revision = await store.commit(slot, session, revision, { runtime: pending ? { pending } : null });
+    const runtime = pending || health !== 100 ? { pending, health } : null;
+    revision = await store.commit(slot, session, revision, { runtime });
     return revision;
+  }
+
+  function resetLife(cause) {
+    session.die(session.clock, cause);
+    mountStockColumnGate(world, session.view());
+    driver.sync();
+    health = 100;
   }
 
   async function resolveOwner({ ledger, owner, map, project }, request, recovery) {
@@ -143,6 +154,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   return Object.freeze({
     get world() { return world; },
     get revision() { return revision; },
+    get health() { return health; },
     get paused() { return busy || closed || pending !== null || session.fault !== null; },
     get inputBlocked() { return this.paused || driver.backlog; },
     get session() { return session; },
@@ -217,6 +229,23 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         throw error;
       } finally { busy = false; }
     },
+    async recordDamage({ health: remaining, amount, down }) {
+      if (this.inputBlocked || !Number.isFinite(amount) || amount <= 0 ||
+          remaining !== Math.max(0, health - amount) || down !== (remaining === 0))
+        throw new Error('Stock damage does not match the current lifetime');
+      busy = true;
+      try {
+        session.action(session.clock, { domain: 'survival', operation: 'stock-health',
+          outcome: { before: health, after: remaining, amount } }, { committed: true });
+        if (down) resetLife('combat');
+        else health = remaining;
+        await persist();
+        return down;
+      } catch (error) {
+        this.close();
+        throw error;
+      } finally { busy = false; }
+    },
     commitOwner(binding, request) { return resolveOwner(binding, request, false); },
     recoverOwner(binding) {
       if (!pending) return Promise.resolve(null);
@@ -227,9 +256,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       if (this.paused) throw new Error('Lifetime reset is busy or requires recovery');
       busy = true;
       try {
-        session.die(session.clock, cause);
-        mountStockColumnGate(world, session.view());
-        driver.sync();
+        resetLife(cause);
         await persist();
         return world;
       } catch (error) {

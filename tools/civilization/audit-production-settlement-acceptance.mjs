@@ -15,9 +15,11 @@ assert.ok(input && !extra.length, 'Pass the ordinary settlement acceptance evide
 const index = JSON.parse(await readFile(input));
 assert.equal(index.schema, 'mythwrought.ordinary-settlement-acceptance.v1');
 
-async function evidence({ file, sha256 }) {
+async function evidence({ file, sha256, date }) {
   assert.equal(file, basename(file));
-  const bytes = await readFile(resolve(dirname(input), file));
+  assert.ok(date === undefined || /^\d{4}-\d{2}-\d{2}$/.test(date));
+  const folder = date ? resolve(dirname(input), '..', date) : dirname(input);
+  const bytes = await readFile(resolve(folder, file));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256, file);
   return JSON.parse(file.endsWith('.gz') ? gunzipSync(bytes) : bytes);
 }
@@ -187,6 +189,13 @@ for (const entry of index.sites) {
     assert.deepEqual(creation.created.village, { site: null, citizens: [], tradeAvailable: false });
     assert.deepEqual(installed.stockSpawn, creation.created.spawn);
     assert.ok(installed.stockResume.pose.onGround && !installed.stockResume.pose.creative && installed.stockResume.pose.seed === row.seed);
+    if (entry.originalRandomWorld) {
+      const original = await evidence(entry.originalRandomWorld);
+      assert.equal(original.stage, 'stock random Survival world created offline');
+      assert.deepEqual(original.errors, []);
+      assert.deepEqual([original.created.seed, original.created.generator], [row.seed, row.generator]);
+      assert.deepEqual(original.created.spawn, creation.created.spawn);
+    }
   } else {
     assert.ok(installed.newWorldSettlementStatus.enabled && installed.newWorldSettlementStatus.saveLease);
   }

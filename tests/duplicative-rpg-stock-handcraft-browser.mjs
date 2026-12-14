@@ -79,6 +79,17 @@ try {
       controller.postMessage('mythwrought-worker-release', [message.port2]);
     });
   }, release);
+  await wait(async expected => {
+    const cache = await caches.open('mythwrought-m5-shell-' + expected);
+    const html = await cache.match(new URL('/', location.href));
+    return html?.ok && (await html.text()).includes(`data-mw-release="${expected}"`);
+  }, release);
+  const online = new URL(origin);
+  online.searchParams.set('alpha-preview', '');
+  online.searchParams.set('mw-refresh', release);
+  await page.goto(online.href, { waitUntil: 'domcontentloaded' });
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
+  assert.equal((await stock(fiber, 1)).state.revision, witness.saved.revision);
   await context.setOffline(true);
   const previous = page;
   page = await context.newPage();

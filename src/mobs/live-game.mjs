@@ -73,6 +73,7 @@ export function classifyLiveBiome(name,feet,cave){
 export function createLiveMobSession({
   world,seed,storage,resident,biomeAt,skyAt,caveAt,playerAt,playerGrounded=()=>false,
   worldKind='normal',spawnOnFirstVisit=false,allowWrites=()=>true,onPlayerDamage=()=>{},physicalSections=false,
+  initialHealth=100,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
   consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
@@ -86,6 +87,8 @@ export function createLiveMobSession({
     throw TypeError('Invalid live mob host');
   if(canonicalHealth!==null&&!validCanonicalHealth(canonicalHealth))
     throw TypeError('Invalid canonical health lease');
+  if(!Number.isFinite(initialHealth)||initialHealth<=0||initialHealth>100)
+    throw TypeError('Invalid initial player health');
   if(encounterAuthority!==null&&!world.forgottenDepthsLayout)
     throw TypeError('Missing dungeon world for creature encounter authority');
   const authorityFor=id=>id===frontierEncounter?.actorId||frontierEncounter?.ownsActor?.(id)?
@@ -119,7 +122,7 @@ export function createLiveMobSession({
   if(!Number.isInteger(starterWitnessLimit)||starterWitnessLimit<1||starterWitnessLimit>NATIVE_STARTER_WITNESS_LIMIT)
     throw TypeError('Invalid natural starter witness limit');
   const nativeStarterBirths=trackBirth?new Map():null;
-  let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=canonicalHealth===null?100:null,lastStored=null,elapsed=0;
+  let damaged=false,readOnly=projection,disposed=false,damageCooldown=0,health=canonicalHealth===null?initialHealth:null,lastStored=null,elapsed=0;
   let dungeonSound=null;
   let ownsCanonicalHealth=canonicalHealth!==null;
   const playerHealth=()=>canonicalHealth===null?health:canonicalHealth.project()?.health??null;

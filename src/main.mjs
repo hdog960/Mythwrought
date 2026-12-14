@@ -1159,6 +1159,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       (isConnectedUnderworldGenerator(creatureGenerator)||creatureGenerator===WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR);
     const options={
       world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
+      initialHealth:temporalSlot?.health??100,
       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
       ...(hasHalflightCommission(world.base??world)?{
         onNativeDefense:event=>{if(world===ownerWorld)frontierExpedition?.observeDefense?.(event);}
@@ -1198,11 +1199,21 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       },
       playerAt:()=>[player.x,player.feet,player.z],
       playerGrounded:()=>player.onGround,
-      allowWrites:()=>!storageReadOnly&&(!temporalSlot||!temporalSlot.paused)&&
+      allowWrites:()=>!storageReadOnly&&!temporalReset&&!temporalSlot?.inputBlocked&&
         (!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true),
       onPlayerDamage:event=>{
+        if(temporalSlot){
+          if(event.down){temporalReset=true;cancelAllPointers();}
+          void temporalSlot.recordDamage(event).then(down=>{
+            if(down)location.reload();
+          }).catch(error=>{
+            storageReadOnly=true;
+            message('Lifetime health recovery needed: '+String(error.message||error));
+          });
+          if(!event.down&&event.health<50)message('CREATURE ATTACK · health '+Math.ceil(event.health)+'/100');
+          return;
+        }
         if(event.down){
-          if(temporalSlot){temporalPendingDeath='combat';void resetDuplicativeLife();return;}
           respawnPrototype();
           void mobSession?.revive();
           message('CREATURE ENCOUNTER · returned safely to spawn');
@@ -2117,7 +2128,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       closeFrontierHarvest();
       frontierHarvestWorld=next;
       if(!next)return;
-      const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly;
+      const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly&&!temporalReset;
       const readRevision=createMobSourceRevision(next);
       const growthTimeOrigin=Date.now()-performance.now();
       const readTime=temporalSlot?()=>Math.floor(temporalSlot.session.worldTime/1000):
@@ -5244,7 +5255,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   function edit(mode){return miningTrace?miningTrace.action(mode,traceContext(),()=>editOriginal(mode)):editOriginal(mode);}
   function temporalEdit(mode){
-    if(temporalSlot.inputBlocked)return;
+    if(temporalReset||temporalSlot.inputBlocked)return;
     if(mode==='mine'&&frontierHarvest?.start(Math.floor(performance.now()))){
       message('Gathering original resource…');
       return;
@@ -8307,7 +8318,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         if(!temporalSlot)return null;
         const {session}=temporalSlot;
         return {revision:temporalSlot.revision,original:session.original,player:session.player,
-          statistics:session.statistics(),paused:temporalSlot.paused,inventory:frontierHarvest?.inventory()?.stock??{}};
+          statistics:session.statistics(),paused:temporalSlot.paused,health:temporalSlot.health,
+          inventory:frontierHarvest?.inventory()?.stock??{}};
       },
       duplicativeActor(id){
         const actor=temporalSlot?.session.actorState(id);

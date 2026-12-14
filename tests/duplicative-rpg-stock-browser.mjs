@@ -12,13 +12,15 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_MODE: mode = 'duplicative-rpg', DUPLICATIVE_STOCK_SEED: seedText = '1775983142',
   DUPLICATIVE_STOCK_DAMAGE_FIXTURE: damageFixture, DUPLICATIVE_STOCK_GROUND: groundFile,
   DUPLICATIVE_STOCK_UPPER: upperFile, DUPLICATIVE_STOCK_RESUME: resumeFile,
-  DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction } = process.env;
+  DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction,
+  DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
 assert.equal(Boolean(groundFile), Boolean(upperFile));
 assert.ok(!verifyBuild || verifyBuild === '1' && mode === 'duplicative-rpg' && !groundFile && !damageFixture);
 assert.ok(!abortAction || abortAction === '1' && verifyBuild === '1');
+assert.ok(!verifyHealth || verifyHealth === '1' && mode === 'duplicative-rpg' && !groundFile && !verifyBuild && damageFixture === 'goblin');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 if (resume) {
@@ -243,6 +245,64 @@ async function verifyConstruction() {
   assert.equal(report.interruptedConstruction.offline, true);
 }
 
+async function verifyDurableHealth() {
+  report.stage = 'recover accepted creature damage and end the wounded life through stock combat';
+  await save();
+  if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+  await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceFixture('goblin', { freeze: false }));
+  await page.locator('#closeHelp').tap();
+  await wait(() => {
+    const state = window.__mythwroughtTest.duplicativeStatus();
+    return state.health > 0 && state.health < 100 && !state.paused;
+  });
+  await page.locator('#menu').tap();
+  report.wounded = await wait(() => {
+    const state = window.__mythwroughtTest.duplicativeStatus();
+    const observation = Number(document.querySelector('#scene').dataset.mobHealth);
+    return state.health === observation && observation > 0 && observation < 100 && !state.paused && state;
+  });
+  assert.ok(report.wounded.revision > report.created.temporal.revision);
+  await save();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+  report.recoveredWound = await wait(expected => {
+    const state = window.__mythwroughtTest?.duplicativeStatus();
+    const observation = Number(document.querySelector('#scene')?.dataset.mobHealth);
+    return state?.revision === expected.revision && state.health === expected.health && state.health === observation && state;
+  }, { health: report.wounded.health, revision: report.wounded.revision });
+  assert.deepEqual(report.recoveredWound.original, report.wounded.original);
+  await combatDeath();
+  assert.equal(report.afterDeath.temporal.health, 100);
+  report.archivedDamage = await page.evaluate(async seed => {
+    const [{ openCheckpointStore }, { LifetimeRecording }] = await Promise.all([
+      import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
+    ]);
+    const store = await openCheckpointStore(indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
+    try {
+      const saved = await store.load(String(seed));
+      const cursor = new LifetimeRecording(saved.recordings[0], true).cursor();
+      const damage = [];
+      let death;
+      for (let row; (row = cursor.read());) {
+        if (row.kind === 'action' && row.receipt.operation === 'stock-health')
+          damage.push({ at: row.at, ...row.receipt.outcome });
+        if (row.kind === 'death') death = row;
+      }
+      return { revision: saved.revision, damage, death };
+    } finally { store.close(); }
+  }, seed);
+  const { revision, damage, death } = report.archivedDamage;
+  assert.equal(revision, report.afterDeath.temporal.revision);
+  assert.equal(damage[0].before, 100);
+  assert.ok(damage.some(hit => hit.after === report.wounded.health));
+  for (const [index, hit] of damage.entries()) {
+    if (index) assert.equal(hit.before, damage[index - 1].after);
+    assert.equal(hit.after, Math.max(0, hit.before - hit.amount));
+  }
+  assert.equal(damage.at(-1).after, 0);
+  assert.deepEqual(death, { at: damage.at(-1).at, kind: 'death', cause: 'combat' });
+  assert.equal(await historicalBytes(), historical);
+}
+
 try {
   if (resume) {
     await context.setOffline(true);
@@ -346,6 +406,8 @@ try {
     assert.equal(await historicalBytes(), historical);
   } else if (verifyBuild) {
     await verifyConstruction();
+  } else if (verifyHealth) {
+    await verifyDurableHealth();
   } else if (mode === 'duplicative-rpg') {
     report.stage = 'verify stock temporal admission, movement and offline recovery';
     await save();
@@ -386,7 +448,8 @@ try {
   report.stage = journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
     abortAction ? 'interrupted construction checkpoint recovered and retried offline' :
       verifyBuild ? 'stock construction and removal recovered offline' :
-        'stock mode creation, installed cold reload and original save preservation verified';
+        verifyHealth ? 'stock damage and death recovered through the lifetime checkpoint offline' :
+          'stock mode creation, installed cold reload and original save preservation verified';
 } catch (error) {
   report.failure = error.message;
   report.status = await page.locator('#status').textContent({ timeout: 1000 }).catch(() => null);
