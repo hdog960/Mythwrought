@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
 import { housePositions } from '../../src/civilization/hearth-materializer.mjs';
 import { openRegionalAnimalShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
+import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { findRoute } from '../../src/mobs/navigation.mjs';
 import { getSpecies } from '../../src/mobs/species.mjs';
@@ -23,10 +24,14 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const legacyPlan = blueprint.architecturalIdentity?.plan === 'stable';
   if (blueprint.category !== 'stable') return undefined;
   const brambleclasp = blueprint.id === 'r1:stable:enchanted-forest:medium:005';
-  const authoredPens = legacyPlan ? penNames : brambleclasp ? brambleclaspPens : null;
+  const linkedPolicy = originalRegionalStableShelters.find(policy => policy.canonicalId === blueprint.id &&
+    policy.sourceVersion === plan.sourceVersion && policy.turns === plan.turns && policy.linkedPenAisle);
+  const linkedPens = brambleclasp || Boolean(linkedPolicy);
+  const authoredPens = legacyPlan ? penNames : brambleclasp ? brambleclaspPens :
+    linkedPolicy ? new Set(linkedPolicy.penNames) : null;
   const rooms = blueprint.rooms.filter(room => authoredPens ? authoredPens.has(room.id) :
     /^(?:west|east)-(?:forward|middle|rear)$|^(?:west|east)-.+-(?:stall|shelter)$|^(?:west|east)-.+-pen(?:-|$)/.test(room.id));
-  const authoredAisle = legacyPlan ? 'aisle' : brambleclasp ? 'front-bough-reception' : null;
+  const authoredAisle = legacyPlan ? 'aisle' : brambleclasp ? 'front-bough-reception' : linkedPolicy?.linkedPenAisle;
   const namedAisle = blueprint.rooms.find(room => authoredAisle ? room.id === authoredAisle : /aisle|carriage-lane/.test(room.id));
   const penIds = new Set(rooms.map(room => room.id));
   const adjoining = new Map();
@@ -53,7 +58,7 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
   const inRoom = (point, room) => point.every((value, axis) => value >= room.min[axis] && value < room.max[axis]);
   const groundedInside = (point, room) => inRoom(point, room) && query.grounded(playerAt(center(point)), animal.body);
   const aisleCenter = aisleRoom.min.map((value, axis) => (value + aisleRoom.max[axis] - 1) / 2);
-  const aislePoints = rooms.length > 4 || brambleclasp ? blueprint.walkable.filter(point => inRoom(point, aisleRoom))
+  const aislePoints = rooms.length > 4 || linkedPens ? blueprint.walkable.filter(point => inRoom(point, aisleRoom))
     .sort((first, second) => distanceTo(first, aisleCenter) - distanceTo(second, aisleCenter)) : blueprint.walkable;
   const aisleStance = aislePoints.find(point => groundedInside(point, aisleRoom));
   assert.ok(aisleStance, 'No grounded livestock stance inside the original aisle');
@@ -89,12 +94,12 @@ export function verifyOriginalStableShelter(world, blueprint, plan, overlay) {
         const mounted = world.pack3Runtime?.get(at(roof.at));
         if (mounted?.id !== resolvePack3BuilderAsset(roof.asset, roofYaw).blockId || mounted.yaw !== roofYaw) continue;
       } else if (world.get(...at(roof.at)) !== roofId) continue;
-      certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset, ...(brambleclasp && { roofYaw }) });
+      certified.push({ at: [x, y, z], floor: floorId, roof: roof.at, roofAsset: roof.asset, ...(linkedPens && { roofYaw }) });
     }
     // The split wings enter each rear pen through its already verified front pen.
-    const linked = brambleclasp && blueprint.portals.find(({ from, to, passable }) =>
+    const linked = linkedPens && blueprint.portals.find(({ from, to, passable }) =>
       to === room.id && passable && reachedRooms.has(from));
-    if (brambleclasp) assert.ok(linked, 'No reached authored passage to the original covered pen ' + room.id);
+    if (linkedPens) assert.ok(linked, 'No reached authored passage to the original covered pen ' + room.id);
     const departure = linked ? reachedRooms.get(linked.from) : aisle;
     const stance = certified.find(cell => {
       const target = playerAt(center(cell.at));
