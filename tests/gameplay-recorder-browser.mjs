@@ -8,6 +8,8 @@ import {createRequire} from 'node:module';
 import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
+const manualCaptureMs=3150;
+const manualCaptureMaxMs=4500;
 const offline=process.argv.includes('--offline');
 const defaultGpu=process.argv.includes('--default-gpu');
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -43,6 +45,107 @@ function checkVideoSize(clip,canvas){
     const source=canvas[index],even=source-source%2;
     assert.ok(pixels===source||pixels===even,`Unexpected video dimension ${pixels} from canvas ${source}`);
   }
+}
+async function beginCapture(){
+  const button=page.locator('#captureToggle');
+  await button.click();
+  await page.waitForFunction(()=>{
+    const active=document.querySelector('#captureToggle')?.getAttribute('aria-pressed')==='true';
+    return active||document.querySelector('#capturePanel')?.hidden===false;
+  },null,{timeout:15000});
+  assert.equal(await button.getAttribute('aria-pressed'),'true',
+    'Recorder did not start: '+await page.locator('#captureInfo').textContent());
+  await page.locator('#scene').focus();
+}
+async function runManualCapture(){
+  await page.evaluate(({durationMs,limitMs})=>{
+    const button=document.querySelector('#captureToggle');
+    const scene=document.querySelector('#scene');
+    const active=()=>button.getAttribute('aria-pressed')==='true';
+    const timing={targetMs:durationMs,limitMs};
+    const listeners=new AbortController();
+    const options={capture:true,signal:listeners.signal};
+    const stopTarget=new Promise(resolve=>{
+      let deadlineTimer,watchdog;
+      function offerStop(){
+        const now=performance.now();
+        if(timing.requestedAtMs===undefined||timing.deadlineReadyAtMs!==undefined||now>timing.latestStopAtMs)return;
+        const remaining=timing.deadlineAtMs-now;
+        if(remaining>0){
+          clearTimeout(deadlineTimer);
+          deadlineTimer=setTimeout(offerStop,Math.ceil(remaining));
+          return;
+        }
+        if(!active())return;
+        clearTimeout(watchdog);
+        timing.deadlineReadyAtMs=now;
+        const {left,top,width,height}=button.getBoundingClientRect();
+        const x=left+width/2,y=top+height/2;
+        resolve(!button.disabled&&document.elementFromPoint(x,y)===button?{x,y}:null);
+      }
+      const observer=new MutationObserver(()=>{
+        if(!active())return;
+        observer.disconnect();
+        timing.activatedAtMs=performance.now();
+        timing.framesAtActivation=Number(scene.dataset.renderedFrames);
+        offerStop();
+      });
+      observer.observe(button,{attributes:true,attributeFilter:['aria-pressed']});
+      button.addEventListener('click',event=>{
+        if(!event.isTrusted)return;
+        const now=performance.now();
+        if(!active()){
+          // The encoded MP4 timeline begins with the request, before the
+          // encoder reports that it started. Only click when the control is active.
+          timing.requestedAtMs=now;
+          timing.framesAtRequest=Number(scene.dataset.renderedFrames);
+          timing.deadlineAtMs=now+durationMs;
+          timing.latestStopAtMs=now+limitMs;
+          deadlineTimer=setTimeout(offerStop,durationMs);
+          watchdog=setTimeout(()=>{
+            timing.deadlineExpiredAtMs=performance.now();
+            observer.disconnect();
+            listeners.abort();
+            resolve(null);
+          },limitMs);
+          return;
+        }
+        timing.stopClickedAtMs=now;
+        timing.stopElapsedMs=now-timing.requestedAtMs;
+        timing.stopElapsedFromActivationMs=now-timing.activatedAtMs;
+        timing.framesAtStop=Number(scene.dataset.renderedFrames);
+        listeners.abort();
+      },options);
+    });
+    document.addEventListener('keydown',event=>{
+      if(event.isTrusted&&event.code==='ArrowRight')timing.movementStartedAtMs=performance.now();
+    },options);
+    window.__recorderManualCaptureTest={timing,stopTarget};
+  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs});
+  try{
+    await Promise.all([
+      (async()=>{
+        const target=await page.evaluate(()=>window.__recorderManualCaptureTest.stopTarget);
+        assert.ok(target,'Active recorder stop button was unavailable in the manual capture window');
+        // Dispatch a trusted pointer directly after the deadline; a locator click
+        // could wait another rendering cycle for actionability.
+        await page.mouse.click(target.x,target.y);
+      })(),
+      (async()=>{
+        await page.locator('#captureToggle').click();
+        await page.locator('#scene').focus();
+        await page.keyboard.down('ArrowRight');
+      })()
+    ]);
+  }finally{
+    report.manualCaptureTiming=await page.evaluate(()=>window.__recorderManualCaptureTest.timing).catch(()=>null);
+    await page.keyboard.up('ArrowRight');
+  }
+  const timing=report.manualCaptureTiming;
+  assert.ok(timing?.activatedAtMs>=timing?.requestedAtMs&&timing?.stopClickedAtMs>=timing?.deadlineAtMs&&
+    timing.stopClickedAtMs>=timing.activatedAtMs,'Trusted manual stop did not reach the active Recorder');
+  assert.ok(timing.movementStartedAtMs>=timing.requestedAtMs&&timing.movementStartedAtMs<timing.stopClickedAtMs,
+    'Trusted gameplay movement did not begin during the manual recording');
 }
 async function getClip(){
   await page.waitForFunction(()=>{
@@ -102,7 +205,7 @@ async function preserveVerifiedClip(label,metadata,{manual=false}={}){
     'Encoded video height differs from actual decoded preview beyond proven H.264 alignment');
   const duration=Number(info.format?.duration??stream.duration);
   assert.ok(Number.isFinite(duration),'Actual video duration not measurable');
-  assert.ok(manual?duration>=2.3&&duration<=4.5:
+  assert.ok(manual?duration>=2.3&&duration<=manualCaptureMaxMs/1000:
     duration>=captureSeconds-2&&duration<=captureSeconds+1.5,'Genuine '+label+' seconds duration invalid: '+duration);
   const decode=spawnSync('ffmpeg',['-v','error','-i',target,'-vf','scale=16:16','-f','framemd5','-'],
     {encoding:'utf8',timeout:45000});
@@ -156,12 +259,7 @@ try{
   const beforeSave=await saved();
   const firstFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
   const shortCanvas=await canvasSize();
-  await page.locator('#captureToggle').click();
-  await page.locator('#scene').focus();
-  await page.keyboard.down('ArrowRight');
-  await page.waitForTimeout(3150);
-  await page.keyboard.up('ArrowRight');
-  await page.locator('#captureToggle').click();
+  await runManualCapture();
   const short=await getClip();
   assert.ok(short.bytes>2048,'3-second recording has no encoded video bytes');
   assert.ok(short.width>200&&short.height>100,'3-second recording is missing actual scene pixels');
@@ -180,8 +278,7 @@ try{
   assert.ok(await page.locator('#capturePanel').isHidden());
   const fullCanvas=await canvasSize();
   assert.deepEqual(fullCanvas,shortCanvas,'Canvas dimensions changed between recordings');
-  await page.locator('#captureToggle').click();
-  await page.locator('#scene').focus();
+  await beginCapture();
   await page.keyboard.down('ArrowRight');
   let full;
   try{full=await getClip();} // Wait for the actual automatic stop during movement.
