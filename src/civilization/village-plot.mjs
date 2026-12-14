@@ -134,7 +134,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return fallback ?? straight;
   }
 
-  return (x, z, turns, requestedBaseY, screenElevation) => {
+  return (x, z, turns) => {
     const current = readRevision();
     if (current !== revision) {
       surfaces.clear();
@@ -158,13 +158,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         highest = Math.max(highest, surface.topY);
       }
     }
-    const minimumBaseY = highest + 1;
-    const baseY = requestedBaseY ?? minimumBaseY;
-    if (baseY < minimumBaseY || baseY - minimumBaseY > contract.maxFoundationDepth)
-      return { ok: false, reason: 'foundation-depth' };
-    const origin = [x, baseY, z];
-    if (screenElevation && !screenElevation(origin, turns)) return { ok: false, reason: 'plot-render-budget', baseY };
-    const plan = planBuildingPlacement(contract, { origin, turns }, {
+    const plan = planBuildingPlacement(contract, { origin: [x, highest + 1, z], turns }, {
       isClear, surfaceAt,
       canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
       canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
@@ -239,7 +233,7 @@ function surveyHearthPlot(world, site, contract, planBuildingPlacement, classifi
 export function* scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
   isReserved, stride = searchStride, radius = site.radius - site.radius % stride,
   tradeApproach = false, supportApproach = false, detourApproach = false,
-  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, includeFineAlignments = false, screenElevation,
+  centers = [site.center], acceptPlacement = () => true, bearingColumnAt, includeFineAlignments = false,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -268,21 +262,16 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       const key = [x, z, turns].join(',');
       if (tried.has(key)) continue;
       tried.add(key);
-      const first = tryPlot(x, z, turns, undefined, screenElevation);
-      const raised = screenElevation && first.reason === 'plot-render-budget' ? contract.maxFoundationDepth : 0;
-      for (let offset = 0; offset <= raised; offset++) {
-        const plot = offset ? tryPlot(x, z, turns, first.baseY + offset, screenElevation) : first;
-        result.attempts++;
-        const accepted = plot.ok && acceptPlacement(plot.candidate);
-        if (accepted === true) {
-          result.candidate = plot.candidate;
-          return result;
-        }
-        const reason = plot.ok ? typeof accepted === 'string' ? accepted : 'unconnected-plot' : plot.reason;
-        result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
-        if (offset && !plot.ok && plot.reason === 'foundation-depth') break;
-        yield;
+      const plot = tryPlot(x, z, turns);
+      result.attempts++;
+      const accepted = plot.ok && acceptPlacement(plot.candidate);
+      if (accepted === true) {
+        result.candidate = plot.candidate;
+        return result;
       }
+      const reason = typeof accepted === 'string' ? accepted : plot.reason ?? 'unconnected-plot';
+      result.refusals[reason] = (result.refusals[reason] ?? 0) + 1;
+      yield;
     }
   }
   return result;
@@ -312,7 +301,7 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
   const world = getWorld();
   const revision = createMobSourceRevision(world);
   const expectedRevision = revision();
-  const { origin: [x, baseY, z], turns } = candidate.plan;
+  const { origin: [x, , z], turns } = candidate.plan;
   const expected = JSON.stringify(candidate);
   let refusal = null;
   function stale() {
@@ -327,7 +316,7 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
   function recheck() {
     checkRevision();
     if (refusal) return Object.freeze(refusal);
-    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, options)(x, z, turns, baseY);
+    const current = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, options)(x, z, turns);
     refusal ??= stale();
     if (!refusal && !current.ok) refusal = current;
     if (!refusal && JSON.stringify(current.candidate) !== expected) {

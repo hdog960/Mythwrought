@@ -16,6 +16,7 @@ const penRoof = [0, 0, 7, 8, 8, 9, 9, 0, 0, 0, 0, 0, 9, 9, 8, 8, 7];
 const penColumns = x => x >= 2 && x < 7 || x >= 12 && x < 17;
 const penRows = z => z >= 3 && z < 9 || z >= 10 && z < 17;
 const originalStable = plots => plots.find(plot => plot.canonicalId === stableId && plot.sourceVersion === stableVersion && plot.turns === 0);
+const nativeCanopies = { 'live:wood': BLOCK.WOOD, 'live:stone': BLOCK.STONE };
 
 export function inspectIcetrailShelter(world, plots) {
   const stable = originalStable(plots);
@@ -69,12 +70,12 @@ function regionalShelters(world, plots) {
     if (!stable) return [];
     const [originX, floorY, originZ] = stable.origin;
     const columns = new Map(policy.columns.map(([x, z, height]) => [[x + originX, z + originZ].join(','), floorY + height]));
-    const woodRoof = policy.roofAsset === 'live:wood';
-    const roofId = woodRoof ? BLOCK.WOOD : resolvePack3BuilderAsset(policy.roofAsset, policy.turns).blockId;
+    const nativeRoof = nativeCanopies[policy.roofAsset];
+    const roofId = nativeRoof ?? resolvePack3BuilderAsset(policy.roofAsset, policy.turns).blockId;
     const covered = (x, z) => {
       const roofY = columns.get([x, z].join(','));
       if (roofY === undefined || world.get(x, floorY, z) !== policy.floor) return false;
-      if (woodRoof) return world.get(x, roofY, z) === roofId;
+      if (nativeRoof !== undefined) return world.get(x, roofY, z) === roofId;
       const roof = world.pack3Runtime?.get([x, roofY, z]);
       return roof?.id === roofId && roof.yaw === policy.turns;
     };

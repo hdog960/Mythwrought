@@ -40,9 +40,11 @@ assert.deepEqual([plot.sourceVersion, plot.turns, plot.origin], [installedVersio
 
 const payloads = new Map(), entries = [], fixtureOverlays = {};
 const indexedRoof = representative.roofAsset.startsWith('pack3:');
-for (const stable of originalRegionalStableShelters.filter(policy => policy.roofAsset.startsWith('pack3:') === indexedRoof)) {
+for (const stable of originalRegionalStableShelters) {
+  if (indexedRoof ? !stable.roofAsset.startsWith('pack3:') : stable.roofAsset !== representative.roofAsset) continue;
   const { canonicalId, sourceVersion, turns } = stable;
   const row = native.results.find(entry => entry.canonicalId === canonicalId);
+  if (!row) continue;
   const source = sources.get(canonicalId);
   assert.deepEqual([row.state, row.sourceVersion, row.turns, row.producer.path, row.producer.blob],
     ['native-compatible', sourceVersion, turns, source.sourcePath, source.sourceBlob]);
@@ -70,7 +72,8 @@ for (const stable of originalRegionalStableShelters.filter(policy => policy.roof
   catalog.geometry.records.push({ canonicalId, version: sourceVersion, sourcePath: source.sourcePath, sourceExport: source.sourceExport,
     sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: payload.length });
   payloads.set(sourceVersion, payload);
-  geometry[sourceVersion] = indexedRoof ? 'ordinary-desert-production/services' : 'negative743-woodland';
+  geometry[sourceVersion] = canonicalId === 'r1:stable:enchanted-forest:small:004' ?
+    'negative743-woodland' : 'ordinary-desert-production/services';
   if (row.fixtureOverrides.length) fixtureOverlays[canonicalId] = { sourceVersion, overrides: row.fixtureOverrides };
   entries.push({ canonicalId, sourceVersion, turns, classes: ['village'], role: 'owned animal shelter',
     nativeSnapshot: row.nativeSnapshot, coveredPens: row.shelter.pens.map(({ room }) => room),
@@ -79,6 +82,7 @@ for (const stable of originalRegionalStableShelters.filter(policy => policy.roof
     installedRepresentativeTerrain: 'sha256:' + sha(terrainBytes) + '#' + installed.identity.site,
     source: row.producer, placement: row.placement });
 }
+assert.ok(entries.length > 0, 'The native report has no newly qualified version in the installed shelter family');
 const outcome = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads });
 if (Object.keys(fixtureOverlays).length)
   await writeFile(resolve(output, 'service-receiving.mjs'), 'export const fixtureOverlays = ' + JSON.stringify(fixtureOverlays, null, 2) + ';\n');
