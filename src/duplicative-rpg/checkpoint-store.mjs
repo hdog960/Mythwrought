@@ -25,22 +25,35 @@ function validateSlot(slot) {
 
 // A host-provided database name keeps all experimental writes away from the
 // RPG save keys. Lifetime rows are append-only once committed.
-export async function openCheckpointStore(factory, name) {
+export async function openCheckpointStore(factory, name, {existingOnly = false} = {}) {
   if (typeof factory?.open !== 'function' || typeof name !== 'string' || !name)
     throw new Error('An isolated IndexedDB name is required');
   const request = factory.open(name, 1);
-  request.onupgradeneeded = () => {
-    request.result.createObjectStore('heads');
-    request.result.createObjectStore('lives');
-  };
   const db = await new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
+    let abandoned = false, missing = false;
+    request.onupgradeneeded = () => {
+      if (abandoned || existingOnly) {
+        missing = existingOnly;
+        request.transaction.abort();
+        return;
+      }
+      request.result.createObjectStore('heads');
+      request.result.createObjectStore('lives');
+    };
+    request.onsuccess = () => {
+      if (abandoned) request.result.close();
+      else resolve(request.result);
+    };
+    request.onerror = () => {
+      if (missing) resolve(null);
+      else reject(request.error);
+    };
     request.onblocked = () => {
-      request.onsuccess = () => request.result.close();
+      abandoned = true;
       reject(new Error('Temporal database open blocked'));
     };
   });
+  if (db === null) return null;
   db.onversionchange = () => db.close();
 
   async function withSlot(slot, mode, operation) {

@@ -67,7 +67,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   changed = () => {}, columns = () => {}, owners = {} }) {
   if (seed !== (seed | 0) || typeof openNative !== 'function') throw new Error('A pinned stock world is required');
   const slot = String(seed);
-  const store = await openCheckpointStore(indexedDB, storeName);
+  const store = await openCheckpointStore(indexedDB, storeName, { existingOnly: !create });
   let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
   const openFresh = () => {
     const candidate = first ?? openNative();
@@ -96,7 +96,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     },
   };
   try {
-    const saved = await store.load(slot);
+    const saved = await store?.load(slot);
     if (create === Boolean(saved)) throw new Error(create ? 'Duplicative RPG slot already exists' : 'Saved lifetime checkpoint is unavailable');
     const movement = readSavedMovement(saved?.runtime);
     if (saved) {
@@ -117,7 +117,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     mountStockColumnGate(world, session.view());
     driver = createMotionDriver(session, movement, saved?.runtime?.stepTarget);
   } catch (error) {
-    store.close();
+    store?.close();
     throw error;
   }
 

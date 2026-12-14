@@ -473,6 +473,51 @@ function nativeStockFixture() {
   return {indexedDB, seed, openNative};
 }
 
+test('cold stock recovery refuses a missing checkpoint database without creating it', async () => {
+  const created = [];
+  let aborted = false;
+  const indexedDB = {open(name, version) {
+    assert.equal(name, 'mythwrought-duplicative-rpg-checkpoints-v1');
+    assert.equal(version, 1);
+    const request = {result: {
+      createObjectStore: name => created.push(name),
+      transaction: () => assert.fail('A missing checkpoint database has no readable rows'),
+      close() {},
+    }, transaction: {abort() { aborted = true; }}, error: new DOMException('Upgrade aborted', 'AbortError')};
+    queueMicrotask(() => {
+      request.onupgradeneeded();
+      if (aborted) request.onerror();
+      else request.onsuccess();
+    });
+    return request;
+  }};
+  await assert.rejects(openStockDuplicativeWorld({indexedDB, seed: 179,
+    openNative: () => assert.fail('Recovery must not initialize the native source')}), error => {
+    assert.deepEqual(created, []);
+    assert.match(error.message, /checkpoint is unavailable/);
+    return true;
+  });
+  assert.equal(aborted, true);
+});
+
+test('a rejected blocked checkpoint open cannot initialize the database later', async () => {
+  const created = [];
+  let aborted = false, closed = false;
+  const request = {result: {
+    createObjectStore: name => created.push(name),
+    close() { closed = true; },
+  }, transaction: {abort() { aborted = true; }}, error: new DOMException('Upgrade aborted', 'AbortError')};
+  const opening = openCheckpointStore({open: () => request}, 'blocked-temporal-checkpoint');
+  request.onblocked();
+  await assert.rejects(opening, /database open blocked/);
+  request.onupgradeneeded();
+  if (aborted) request.onerror();
+  else request.onsuccess();
+  assert.deepEqual(created, []);
+  assert.equal(aborted, true);
+  assert.equal(closed, false);
+});
+
 test('stock lifetime saves resume native momentum and accept older checkpoints that omit it', async () => {
   const settings = nativeStockFixture();
   const {indexedDB, seed} = settings;
