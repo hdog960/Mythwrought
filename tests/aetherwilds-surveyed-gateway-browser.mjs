@@ -15,7 +15,7 @@ import {WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR, WORLD_ASCENSION_AETHERWI
   WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR,WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR,
-  WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
+  WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR} from '../src/environment-ground.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {SKY_DAY_MS} from '../src/world-clock.mjs';
@@ -25,10 +25,11 @@ import {SURVEYED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwi
 import {validAetherwildsHealth} from '../src/world-ascension/aetherwilds-health-owner.mjs';
 import {aetherwildsItemName} from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 
-const withDreadmireShadow=process.argv.includes('--dreadmire-shadow');
+const ordinaryShadow=process.argv.includes('--ordinary-shadow');
+const withDreadmireShadow=ordinaryShadow||process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
-const plainPreview=process.argv.includes('--plain-preview');
+const plainPreview=ordinaryShadow||process.argv.includes('--plain-preview');
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
 const stockGatewayBytes=stockGatewayPath?await readFile(stockGatewayPath):null;
 const stockGateway=stockGatewayBytes?JSON.parse(stockGatewayPath.endsWith('.gz')?gunzipSync(stockGatewayBytes):stockGatewayBytes):null;
@@ -89,7 +90,7 @@ if(linkedOverland){
     assert.deepEqual(row.path.slice(0,previous.path.length),previous.path);
   }
 }
-const withPrismAndMire=plainPreview&&!stockGateway&&!miningCohort&&!overlandCohort||process.argv.includes('--prism-and-mire');
+const withPrismAndMire=plainPreview&&!stockGateway&&!miningCohort&&!overlandCohort&&!ordinaryShadow||process.argv.includes('--prism-and-mire');
 const floraCohortPath=process.env.AETHERWILDS_FLORA_COHORT;
 const floraCohort=floraCohortPath?JSON.parse(await readFile(floraCohortPath,'utf8')):null;
 const withRegionalWildlife=withPrismAndMire||withPrismaticWildlife||withElderwoodWildlife||process.argv.includes('--regional-wildlife');
@@ -105,10 +106,31 @@ const withFungalWildlife=process.argv.includes('--fungal-wildlife');
 const withVerdantWildlife=withFungalWildlife||process.argv.includes('--verdant-wildlife');
 const withWildlife=withRegionalWildlife||withVerdantWildlife||withDreamwood||process.argv.includes('--wildlife');
 const generator=stockGateway?.generator??overlandProof?.generator??(withPrismAndMire||floraCohort||miningCohort||overlandCohort?WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR:
+  ordinaryShadow?WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR:
   withElderwoodWildlife?WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR:
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR);
 if(overlandCohort)assert.ok(overlandCases.length,'No original overland case matches the selection');
+let ordinaryShadowProof;
+if(ordinaryShadow){
+  assert.ok(!stockGateway&&!miningCohort&&!overlandCohort&&!floraCohort&&!withWildlife&&!withGoldenCounterweight,
+    'Use the ordinary Shadow course as a single qualification');
+  const proofBytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-dreadmire-shadow-v121-native.json',
+    import.meta.url));
+  const proof=JSON.parse(proofBytes);
+  const sourceBytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v580-dreadmire-shadow-native.json',
+    import.meta.url));
+  const routeBytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-12/v580-dreadmire-full-approach.json.gz',
+    import.meta.url));
+  assert.equal(createHash('sha256').update(sourceBytes).digest('hex'),proof.originalEvidenceSha256);
+  assert.equal(createHash('sha256').update(routeBytes).digest('hex'),proof.originalRouteSha256);
+  assert.deepEqual([proof.seed,proof.generator,proof.site],[seed,generator,JSON.parse(sourceBytes).site]);
+  assert.equal(proof.positions,JSON.parse(gunzipSync(routeBytes)).route.length);
+  assert.ok(proof.arrivalCourse.forward.ok&&proof.arrivalCourse.reverse.ok&&proof.exactColdReceiptAndTerrain);
+  assert.deepEqual(proof.receipts.map(row=>JSON.parse(row.outcome).action),
+    ['regional-entry','regional-device','regional-device','regional-device','regional-gallery','regional-sanctum']);
+  ordinaryShadowProof={...proof,sha256:createHash('sha256').update(proofBytes).digest('hex')};
+}
 for(const {id,path,digest,resource,crossed} of overlandCases){
   assert.equal(createHash('sha256').update(JSON.stringify(path)).digest('hex'),digest);
   if(overlandProof){
@@ -744,6 +766,8 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
     await followWildlifeTrail(positions(stations.slice(1)));
   }
   const before=JSON.parse(await readReceipt());
+  const terrainBefore=ordinaryShadow?await exactTerrain():null;
+  if(ordinaryShadow)assert.ok(terrainBefore);
   report.stage='reach the original '+trial.name+' gate through its native cave';
   await stageNativePosition(positions(cave)[0]);
   await walk(cave);
@@ -802,6 +826,16 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
   assert.equal(record.site,native.site);
   assert.equal(record.gallery,'trial-verified');
   assert.equal(record.sanctum,'gallery-verified');
+  if(ordinaryShadow){
+    const outcomes=rows=>rows.map(row=>{
+      const outcome=JSON.parse(row.outcome);
+      if(outcome.puzzle.lastTick!==null)outcome.puzzle.lastTick=null;
+      return outcome;
+    });
+    assert.deepEqual(receipts.map(row=>JSON.parse(row.request.evidence).target),
+      ordinaryShadowProof.receipts.map(row=>JSON.parse(row.request.evidence).target));
+    assert.deepEqual(outcomes(receipts),outcomes(ordinaryShadowProof.receipts));
+  }
 
   await menu();
   const advanced=page.locator('#advancedMenu');
@@ -824,6 +858,12 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
   await walk(cave.toReversed());
   report[trial.record]={site:native.site,rooms:native.rooms,reached,restored,nativeReturn:true,ticks,
     receipts,exactOfflineRecovery:true};
+  if(ordinaryShadow){
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    assert.equal(await exactTerrain(),terrainBefore);
+    Object.assign(report[trial.record],{nativeProofSha256:ordinaryShadowProof.sha256,
+      stagedCaveStart:cave[0],exactMainTerrain:true});
+  }
   await stageNativePosition([entry.x,entry.feet,entry.z]);
   await aim([entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5]);
   await tap('Return through the rod');
@@ -1265,6 +1305,7 @@ async function expedition(){
   const arrival=await page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
   assert.deepEqual([arrival.x,arrival.z],[expected.x,expected.z]);
   assert.ok(Math.abs(arrival.feet-expected.feet)<.03&&arrival.onGround);
+  if(ordinaryShadow)assert.deepEqual(expected,ordinaryShadowProof.arrival);
   if(overlandCohort){
     await sampleOverland({ready,entry:expected,arrival});
     return;

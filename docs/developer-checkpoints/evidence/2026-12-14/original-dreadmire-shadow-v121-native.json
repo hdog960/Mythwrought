@@ -1,0 +1,207 @@
+{
+  "seed": -757,
+  "generator": "mythwrought-world-ascension-v121",
+  "site": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3",
+  "originalEvidenceSha256": "21ec3ed7679fa09ebfa58b110ddbe5dc300b9d260a46919acb8bacc133624366",
+  "originalRouteSha256": "4a9bb445e19555a3ee8096eab3ccc947de55b4aacee44e56ed50f6c2b67f660e",
+  "arrival": {
+    "dimension": "aetherwilds_v1",
+    "x": 296.5,
+    "feet": 23,
+    "z": 1225.5,
+    "rod": {
+      "dimension": "aetherwilds_v1",
+      "x": 297,
+      "y": 23,
+      "z": 1225
+    }
+  },
+  "positions": 2921,
+  "arrivalCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 53388,
+      "reached": 2921,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 52279,
+      "reached": 2921,
+      "reason": null
+    }
+  },
+  "caveCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 390,
+      "reached": 28,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 500,
+      "reached": 28,
+      "reason": null
+    }
+  },
+  "entryCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 383,
+      "reached": 28,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 383,
+      "reached": 28,
+      "reason": null
+    }
+  },
+  "trialCourse": {
+    "forward": {
+      "ok": true,
+      "frames": 425,
+      "reached": 31,
+      "reason": null
+    },
+    "reverse": {
+      "ok": true,
+      "frames": 425,
+      "reached": 31,
+      "reason": null
+    }
+  },
+  "roomCourses": [
+    {
+      "forward": {
+        "ok": true,
+        "frames": 290,
+        "reached": 21,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 362,
+        "reached": 21,
+        "reason": null
+      }
+    },
+    {
+      "forward": {
+        "ok": true,
+        "frames": 559,
+        "reached": 40,
+        "reason": null
+      },
+      "reverse": {
+        "ok": true,
+        "frames": 576,
+        "reached": 40,
+        "reason": null
+      }
+    }
+  ],
+  "rooms": [
+    {
+      "name": "Mourning gallery",
+      "center": [
+        -1491,
+        -35,
+        1077
+      ]
+    },
+    {
+      "name": "Eclipse sanctum",
+      "center": [
+        -1459,
+        -34,
+        1070
+      ]
+    }
+  ],
+  "changed": 15004,
+  "changedDigest": "38e3fbcb6e11d855c845329053662a18acdac7a2f0da2705bb3d3b1993f2aed8",
+  "receipts": [
+    {
+      "revision": 1,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-shadow-modelled-arrival",
+        "expectedRevision": 0,
+        "attemptId": "1",
+        "evidence": "{\"target\":{\"kind\":\"regional-entry\",\"region\":\"shadow\",\"position\":{\"x\":-1538,\"y\":-39,\"z\":1080},\"cell\":[-1536,-38,1080]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:1",
+      "outcome": "{\"action\":\"regional-entry\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"room\":\"aw:dungeon-room:3:trial\",\"kind\":\"shadow-timing\",\"revision\":0,\"values\":[0,0,0],\"progress\":0,\"lastTick\":null,\"complete\":false}}"
+    },
+    {
+      "revision": 2,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-shadow-modelled-arrival",
+        "expectedRevision": 1,
+        "attemptId": "2",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":0,\"position\":{\"x\":-1526,\"y\":-39,\"z\":1080},\"cell\":[-1526,-38,1079]},\"tick\":1}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:2",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":1,\"expectedRevision\":0,\"values\":[0,0,0],\"progress\":1,\"lastTick\":1,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 3,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-shadow-modelled-arrival",
+        "expectedRevision": 2,
+        "attemptId": "3",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":1,\"position\":{\"x\":-1520,\"y\":-39,\"z\":1080},\"cell\":[-1520,-38,1079]},\"tick\":2}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:3",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":2,\"expectedRevision\":1,\"values\":[0,0,0],\"progress\":2,\"lastTick\":2,\"complete\":false,\"result\":\"candidate-puzzle-progress\"}}"
+    },
+    {
+      "revision": 4,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-shadow-modelled-arrival",
+        "expectedRevision": 3,
+        "attemptId": "4",
+        "evidence": "{\"target\":{\"kind\":\"regional-device\",\"region\":\"shadow\",\"ordinal\":2,\"position\":{\"x\":-1514,\"y\":-39,\"z\":1080},\"cell\":[-1514,-38,1079]},\"tick\":3}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:4",
+      "outcome": "{\"action\":\"regional-device\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":3,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"}}"
+    },
+    {
+      "revision": 5,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-shadow-modelled-arrival",
+        "expectedRevision": 4,
+        "attemptId": "5",
+        "evidence": "{\"target\":{\"kind\":\"regional-gallery\",\"region\":\"shadow\",\"position\":{\"x\":-1508,\"y\":-39,\"z\":1080},\"cell\":[-1507,-38,1080]},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:5",
+      "outcome": "{\"action\":\"regional-gallery\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":3,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\"}"
+    },
+    {
+      "revision": 6,
+      "request": {
+        "actorId": "ordinary-player",
+        "source": "aetherwilds:regional-trial",
+        "sourceRevision": "native-shadow-modelled-arrival",
+        "expectedRevision": 5,
+        "attemptId": "6",
+        "evidence": "{\"target\":{\"kind\":\"regional-sanctum\",\"region\":\"shadow\",\"position\":{\"x\":-1491,\"y\":-35,\"z\":1077}},\"tick\":null}"
+      },
+      "claim": "aw:underground25:entry-trial:3009692879:-1565:-39:1080:3:6",
+      "outcome": "{\"action\":\"regional-sanctum\",\"region\":\"shadow\",\"site\":\"aw:underground25:entry-trial:3009692879:-1565:-39:1080:3\",\"gate\":\"entry-verified\",\"puzzle\":{\"kind\":\"shadow-timing\",\"room\":\"aw:dungeon-room:3:trial\",\"revision\":3,\"expectedRevision\":2,\"values\":[0,0,0],\"progress\":3,\"lastTick\":3,\"complete\":true,\"result\":\"request-owner-puzzle-verification\"},\"gallery\":\"trial-verified\",\"sanctum\":\"gallery-verified\"}"
+    }
+  ],
+  "exactColdReceiptAndTerrain": true
+}
