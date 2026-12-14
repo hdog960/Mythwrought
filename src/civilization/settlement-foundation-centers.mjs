@@ -1,7 +1,12 @@
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
-const absentBearingFootprints = new WeakMap();
-const maxRememberedFoundationPoses = 8192;
+const bearingFootprintOrigins = new WeakMap();
+const bearingCenterOrders = new WeakMap();
+const maxRememberedBearingFootprints = 16;
+const maxRememberedCenterOrderBytes = 2 * 1024 * 1024;
+const foundationPageWidth = 16;
+const maxRememberedFoundationPages = 1024;
+const foundationDecisions = [undefined, 'plot-surface', 'foundation-depth', 'surface-rise', 'foundation-budget'];
 
 // Screen every origin in the bounded window using the same complete clearance
 // rectangle that the plot owner reads. The owner still decides every placement.
@@ -105,90 +110,140 @@ export function screenIndexedFoundation(terrain, contract, x, z, turns) {
 
 /** Reuse static bearing decisions while reservations and roads change during a survey. */
 export function createIndexedFoundationScreen(terrain) {
-  let byContract = new WeakMap(), remembered = 0;
+  const contractIndices = new WeakMap(), pages = new Map();
+  let contracts = 0;
   const { startX, startZ, size } = terrain;
+  const pagesAcross = Math.ceil(size / foundationPageWidth);
+  const pagesPerContract = pagesAcross * pagesAcross;
   return (contract, x, z, turns) => {
     const dx = x - startX, dz = z - startZ;
     if (dx < 0 || dx >= size || dz < 0 || dz >= size) return;
-    const key = (dz * size + dx) * 4 + turns;
-    let poses = byContract.get(contract);
-    if (poses?.has(key)) return poses.get(key);
+    let index = contractIndices.get(contract);
+    if (index === undefined) contractIndices.set(contract, index = contracts++);
+    const key = index * pagesPerContract + Math.floor(dz / foundationPageWidth) * pagesAcross + Math.floor(dx / foundationPageWidth);
+    const local = ((dz % foundationPageWidth) * foundationPageWidth + dx % foundationPageWidth) * 4 + turns;
+    let page = pages.get(key);
+    const decision = page?.[local];
+    if (decision) return foundationDecisions[decision - 1];
     const refusal = screenIndexedFoundation(terrain, contract, x, z, turns);
-    if (remembered === maxRememberedFoundationPoses) {
-      byContract = new WeakMap();
-      remembered = 0;
-      poses = undefined;
+    if (!page) {
+      if (pages.size === maxRememberedFoundationPages) pages.delete(pages.keys().next().value);
+      pages.set(key, page = new Uint8Array(foundationPageWidth * foundationPageWidth * 4));
     }
-    if (!poses) byContract.set(contract, poses = new Map());
-    poses.set(key, refusal);
-    remembered++;
+    page[local] = foundationDecisions.indexOf(refusal) + 1;
     return refusal;
   };
 }
 
-export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240,
-  preferVerifiedContacts = false, screenFoundation = (contract, x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns)) {
+/** Index original footprints against static bearing before layout reservations are applied. */
+function bearingOrigins(site, terrain, width, depth, setback, maxDistance) {
+  const [cx, , cz] = site.center;
+  const { missing, size, stride, startX, startZ } = terrain;
+  const key = [cx, cz, width, depth, setback, maxDistance].join(',');
+  let footprints = bearingFootprintOrigins.get(terrain);
+  if (!footprints) bearingFootprintOrigins.set(terrain, footprints = new Map());
+  const remembered = footprints.get(key);
+  if (remembered) return remembered;
+
+  const origins = new Uint32Array(Math.ceil(size * size / 32));
+  const spanX = width + 2 * setback, spanZ = depth + 2 * setback;
+  const middleX = Math.floor(width / 2) + setback, middleZ = Math.floor(depth / 2) + setback;
+  for (let z = 0; z <= size - spanZ; z++) {
+    const remaining = maxDistance - Math.abs(startZ + z + middleZ - cz);
+    if (remaining < 0) continue;
+    const first = Math.max(0, Math.ceil(cx - remaining - startX - middleX));
+    const last = Math.min(size - spanX, Math.floor(cx + remaining - startX - middleX));
+    for (let x = first; x <= last; x++) {
+      const at = z * stride + x, right = at + spanX, bottom = at + spanZ * stride;
+      if (missing[bottom + spanX] - missing[bottom] - missing[right] + missing[at] !== 0) continue;
+      const offset = z * size + x;
+      origins[offset >>> 5] |= 1 << (offset & 31);
+    }
+  }
+  if (footprints.size === maxRememberedBearingFootprints) footprints.delete(footprints.keys().next().value);
+  footprints.set(key, origins);
+  return origins;
+}
+
+function orderBearingCenters(site, contract, terrain, competingFootprints, maxDistance) {
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
-  const { top, missing, size, stride, startX, startZ } = terrain;
+  const { top, size, startX, startZ } = terrain;
   const parities = new Set(contract.orientations.map(turns => turns % 2));
-  const footprintKey = [cx, cz, width, depth, setback, maxDistance, ...parities].join(',');
-  let absent = absentBearingFootprints.get(terrain);
-  if (absent?.has(footprintKey)) return [];
-  let hasBearing = false;
+  const orderKey = [cx, cz, width, depth, setback, maxDistance, ...parities].join(',') + ':' + competingFootprints.join(';');
+  let cache = bearingCenterOrders.get(terrain);
+  if (!cache) bearingCenterOrders.set(terrain, cache = { orders: new Map(), bytes: 0 });
+  const remembered = cache.orders.get(orderKey);
+  if (remembered) return remembered;
   const collect = new Map();
   for (const parity of parities) {
     const [w, d] = parity ? [depth, width] : [width, depth];
     const spanX = w + 2 * setback, spanZ = d + 2 * setback;
     const middleX = Math.floor(w / 2) + setback, middleZ = Math.floor(d / 2) + setback;
-    for (let z = 0; z <= size - spanZ; z++) for (let x = 0; x <= size - spanX; x++) {
-      const at = z * stride + x, right = at + spanX, bottom = at + spanZ * stride;
-      if (missing[bottom + spanX] - missing[bottom] - missing[right] + missing[at] !== 0) continue;
-      const wx = startX + x + middleX, wz = startZ + z + middleZ;
-      const distant = Math.abs(wx - cx) + Math.abs(wz - cz);
-      if (distant > maxDistance) continue;
-      hasBearing = true;
-      if (isReserved(wx, wz)) continue;
-      const h = [top[z * size + x], top[z * size + x + spanX - 1], top[(z + spanZ - 1) * size + x],
-        top[(z + spanZ - 1) * size + x + spanX - 1], top[(z + middleZ) * size + x + middleX]];
-      const relief = Math.max(...h) - Math.min(...h);
-      const minX = startX + x, minZ = startZ + z;
-      const conflicts = competingFootprints.reduce((cost, [left, front, right, back, beds]) =>
-        cost + (minX < right && minX + spanX > left && minZ < back && minZ + spanZ > front ? beds : 0), 0);
-      const key = `${wx},${wz}`;
-      const prior = collect.get(key);
-      if (!prior || conflicts < prior.conflicts || conflicts === prior.conflicts && relief < prior.relief)
-        collect.set(key, { wx, wz, y: h[4] + 1, distant, relief, conflicts });
+    const possible = bearingOrigins(site, terrain, w, d, setback, maxDistance);
+    for (let word = 0; word < possible.length; word++) {
+      for (let remaining = possible[word]; remaining; remaining &= remaining - 1) {
+        const offset = word * 32 + 31 - Math.clz32(remaining & -remaining);
+        const x = offset % size, z = Math.floor(offset / size);
+        const wx = startX + x + middleX, wz = startZ + z + middleZ;
+        const distant = Math.abs(wx - cx) + Math.abs(wz - cz);
+        const center = offset + middleZ * size + middleX;
+        const h = [top[offset], top[offset + spanX - 1], top[offset + (spanZ - 1) * size],
+          top[offset + (spanZ - 1) * size + spanX - 1], top[center]];
+        const relief = Math.max(...h) - Math.min(...h);
+        const minX = startX + x, minZ = startZ + z;
+        const conflicts = competingFootprints.reduce((cost, [left, front, right, back, beds]) =>
+          cost + (minX < right && minX + spanX > left && minZ < back && minZ + spanZ > front ? beds : 0), 0);
+        const prior = collect.get(center);
+        if (!prior || conflicts < prior.conflicts || conflicts === prior.conflicts && relief < prior.relief)
+          collect.set(center, { center, distant, relief, conflicts });
+      }
     }
   }
-  // Only remember terrain that cannot fit the footprint. Reservations can
-  // change when the same layout search backtracks past an otherwise legal plot.
-  if (!hasBearing) {
-    if (!absent) absentBearingFootprints.set(terrain, absent = new Set());
-    if (absent.size < 64) absent.add(footprintKey);
-    return [];
-  }
   const ranked = [...collect.values()].sort((a, b) => a.conflicts - b.conflicts || a.relief - b.relief || a.distant - b.distant);
+  const offsets = Uint32Array.from(ranked, ({ center }) => center);
+  if (offsets.byteLength <= maxRememberedCenterOrderBytes) {
+    while (cache.orders.size && (cache.orders.size === 16 || cache.bytes + offsets.byteLength > maxRememberedCenterOrderBytes)) {
+      const [oldKey, oldOffsets] = cache.orders.entries().next().value;
+      cache.bytes -= oldOffsets.byteLength;
+      cache.orders.delete(oldKey);
+    }
+    cache.orders.set(orderKey, offsets);
+    cache.bytes += offsets.byteLength;
+  }
+  return offsets;
+}
+
+export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240,
+  preferVerifiedContacts = false, screenFoundation = (contract, x, z, turns) => screenIndexedFoundation(terrain, contract, x, z, turns)) {
+  const [width, , depth] = contract.dimensions;
+  const { top, size, startX, startZ } = terrain;
+  const ranked = orderBearingCenters(site, contract, terrain, competingFootprints, maxDistance);
   const centers = [];
-  const append = ({ wx, wz, y }) => {
-    if (centers.every(([x, , z]) => Math.abs(x - wx) + Math.abs(z - wz) >= 12)) centers.push([wx, y, wz]);
+  const append = (wx, wz, offset) => {
+    if (centers.every(([x, , z]) => Math.abs(x - wx) + Math.abs(z - wz) >= 12)) centers.push([wx, top[offset] + 1, wz]);
   };
   if (preferVerifiedContacts) {
     // Coarse corner relief can hide a gully inside a City-sized foundation.
     // Give exact bearings a bounded first pass while preserving ordinary nearby alternatives.
-    for (const center of ranked.slice(0, 768)) {
+    let examined = 0;
+    for (const offset of ranked) {
+      const wx = startX + offset % size, wz = startZ + Math.floor(offset / size);
+      if (isReserved(wx, wz)) continue;
       if (contract.orientations.some(turn => {
         const [w, d] = turn % 2 ? [depth, width] : [width, depth];
-        const left = center.wx - Math.floor(w / 2), front = center.wz - Math.floor(d / 2);
+        const left = wx - Math.floor(w / 2), front = wz - Math.floor(d / 2);
         return ![[left, front], [left + w - 1, front], [left, front + d - 1],
           [left + w - 1, front + d - 1]].some(([x, z]) => isReserved(x, z)) &&
           !screenFoundation(contract, left, front, turn);
-      })) append(center);
-      if (centers.length === 12) break;
+      })) append(wx, wz, offset);
+      if (centers.length === 12 || ++examined === 768) break;
     }
   }
-  for (const center of ranked) {
-    append(center);
+  for (const offset of ranked) {
+    const wx = startX + offset % size, wz = startZ + Math.floor(offset / size);
+    if (isReserved(wx, wz)) continue;
+    append(wx, wz, offset);
     if (centers.length === 16) break;
   }
   return centers;

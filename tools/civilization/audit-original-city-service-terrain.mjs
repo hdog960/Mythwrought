@@ -34,23 +34,26 @@ const [builder, output, seedText, generator, regionText, ...selection] = process
 const directoryOption = selection.find(value => value.startsWith('--geometry-directory='));
 const geometryDirectory = directoryOption?.slice('--geometry-directory='.length);
 const homeOption = selection.find(value => value.startsWith('--native-homes='));
-const homeReport = homeOption && JSON.parse(await readFile(homeOption.slice('--native-homes='.length)));
+const villageHomeOption = selection.find(value => value.startsWith('--village-homes='));
+const homeReportPath = homeOption?.slice('--native-homes='.length) ?? villageHomeOption?.slice('--village-homes='.length);
+const homeReport = homeReportPath && JSON.parse(await readFile(homeReportPath));
 const bathOption = selection.find(value => value.startsWith('--forest-baths='));
 const bathReport = bathOption && JSON.parse(await readFile(bathOption.slice('--forest-baths='.length)));
-const classification = bathReport ? 'village' : 'city';
-const siteOption = selection.find(value => value.startsWith(bathReport ? '--forest-clearing=' : '--city-site='));
+const classification = bathReport || villageHomeOption ? 'village' : 'city';
+const siteOption = selection.find(value => value.startsWith(bathReport ? '--forest-clearing=' : villageHomeOption ? '--village-site=' : '--city-site='));
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const requestedTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
-const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, bathOption, siteOption].includes(value));
+const ids = selection.filter(value => ![directoryOption, orientationOption, homeOption, villageHomeOption, bathOption, siteOption].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
   (!directoryOption || geometryDirectory) && (!orientationOption || /^--turn=[0-3]$/.test(orientationOption)) &&
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
-  Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(bathOption)) + Number(Boolean(siteOption)) &&
-  (!bathReport || !homeReport),
-'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight City designs, or --forest-baths=REPORT and original Forest bathhouses.');
+  Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
+  Number(Boolean(bathOption)) + Number(Boolean(siteOption)) &&
+  [homeOption, villageHomeOption, bathOption].filter(Boolean).length <= 1 && (!(homeOption || villageHomeOption) || homeReport),
+'Pass BUILDER OUTPUT SEED GENERATOR REGION and up to eight original designs. Use --forest-baths=REPORT or --village-homes=REPORT for Village scope.');
 const began = performance.now();
 const load = file => import(pathToFileURL(resolve(builder, file)));
 const [{ builderHead, builderTree, git, inherited, sources }, { createPlacementContract, planBuildingPlacement },
@@ -86,8 +89,9 @@ for (const canonicalId of ids) {
     ['bathhouse', 'farm-barn'].includes(entry?.category);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
   const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : representedSettlementFunctions(classification, [entry?.category])[0];
+  const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   if (!source || entry?.biome !== site.biome || !(bathReport ? forestBath && entry.category === 'bathhouse' :
-    ['medium', 'large'].includes(entry.size) && role)) {
+    villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) : ['medium', 'large'].includes(entry.size) && role)) {
     const result = { canonicalId, state: 'catalog-scope-refusal', biome: entry?.biome, size: entry?.size };
     results.push(result);
     rejectedBeforeRead++;
@@ -107,7 +111,6 @@ for (const canonicalId of ids) {
   const producer = producerId === canonicalId ? {} : { producerId };
   let institution, contract, hearthEntry, homeTemplates, buildingOverlay, moduleCells;
   try {
-    const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
     if (forestBath) {
       assert.ok(forestBath.state === 'native-compatible' && forestBath.nativeAccess.walkableCellsChecked > 0 &&
         forestBath.workday?.occupation === 'bath-attendant' && forestBath.workday.liveCoverage);

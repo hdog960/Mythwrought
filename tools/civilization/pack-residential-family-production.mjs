@@ -39,16 +39,23 @@ const [galleryTerrain, galleryInstalled] = await Promise.all([
 ]);
 for (const { data } of galleryTerrain) {
   assert.deepEqual([data.builderHead, data.builderTree], [builderHead, builderTree]);
-  assert.ok(data.saveUnchanged && data.site.biome === 'desert' && settlementClassForSite(data.site.id) === 'city');
+  assert.ok(data.saveUnchanged && data.site.biome === 'desert' && ['city', 'village'].includes(data.site.classification) &&
+    settlementClassForSite(data.site.id) === data.site.classification);
 }
-assert.equal(new Set(galleryTerrain.map(({ data }) => data.seed)).size, galleryTerrain.length);
+assert.equal(new Set(galleryTerrain.map(({ data }) => data.site.id)).size, galleryTerrain.length);
 assert.equal(new Set(galleryInstalled.map(({ data }) => data.canonicalId)).size, galleryInstalled.length);
 assert.equal(options.length, reports.length + evidencePaths.length + galleryTerrain.length + galleryInstalled.length);
 const indexedByAsset = new Map();
 const indexedMixedBySource = new Map();
 const indexedContactsBySource = new Map();
-for (const bytes of await Promise.all(evidencePaths.map(path => readFile(path)))) {
-  const indexed = JSON.parse(bytes);
+const indexedReports = (await Promise.all(evidencePaths.map(path => readFile(path)))).flatMap(bytes => {
+  const data = JSON.parse(bytes);
+  if (data.schema !== 'mythwrought.indexed-roof-installed-cohort.v1') return [{ indexed: data, bytes }];
+  assert.ok(Array.isArray(data.reports) && data.reports.length);
+  return data.reports.filter(indexed => indexed.stage === 'indexed original roof rendered and recovered exactly offline')
+    .map(indexed => ({ indexed, bytes }));
+});
+for (const { indexed, bytes } of indexedReports) {
   assert.equal(indexed.stage, 'indexed original roof rendered and recovered exactly offline');
   assert.equal(sources.get(indexed.source)?.version, indexed.sourceVersion);
   assert.equal(indexed.yaw, 0);
@@ -164,10 +171,12 @@ function verifyGalleryMount(result, overlay) {
   assert.ok(proof && proof.data.stage === 'original gallery mounting, grounded bedroom route and cold stock recovery verified',
     'Original cross-pack gallery needs its installed physical and recovery evidence');
   const { scope, stageSha256, recovered, groundStops, errors } = proof.data;
+  const classification = settlementClassForSite(scope.site);
   assert.ok(recovered.exactSave && recovered.historical && recovered.offline && recovered.mesh.furnishingVertices > 0);
   assert.ok(groundStops.length > 3 && groundStops.every(({ reached }) => reached.onGround && !reached.creative));
   assert.deepEqual(errors, []);
   const placements = galleryTerrain.flatMap(({ bytes, data }) => {
+    if (data.site.classification !== classification) return [];
     const row = data.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion && row.state === 'native-placement');
     if (!row) return [];
     const { accepted } = row;
@@ -179,7 +188,8 @@ function verifyGalleryMount(result, overlay) {
     return [{ scope: { seed: data.seed, site: data.site.id, generator: data.generator }, stageSha256: accepted.stageSha256,
       origin: accepted.origin, evidence: ref(bytes, canonicalId) }];
   });
-  assert.ok(placements.length >= 2, 'Original gallery mounting needs independent ordinary terrain evidence');
+  assert.ok(new Set(placements.map(row => row.scope.seed)).size >= 2,
+    'Original gallery mounting needs independent ordinary terrain evidence in its installed settlement class');
   const placement = placements.find(row => row.stageSha256 === stageSha256 && row.scope.site === scope.site &&
     row.scope.seed === scope.seed && row.scope.generator === scope.generator);
   assert.ok(placement);
@@ -187,7 +197,7 @@ function verifyGalleryMount(result, overlay) {
   const worldAt = point => point.map((value, axis) => value + placement.origin[axis]);
   assert.deepEqual([recovered.lamp, recovered.backing, recovered.light, recovered.wall.asset, recovered.wall.variant],
     [worldAt(fixture.at), worldAt(localBacking), { asset: fixture.asset, orientation, supports: [worldAt(localBacking)] }, wall.asset, wall.variant]);
-  return { installed: ref(proof.bytes, canonicalId), placements };
+  return { installed: ref(proof.bytes, canonicalId), classification, placements };
 }
 const { pins: prior } = await import(pathToFileURL(resolve(priorDirectory, 'catalog-pins.mjs')));
 const [indexBytes, approvalBytes, installedSmall, installedMedium, installedCity, installedCompactPack1] = await Promise.all([
@@ -296,8 +306,10 @@ for (const filename of reports) {
         pack5Bytes += meshSizes.get(key);
       }
       const orientation = result.turns;
-      const supported = galleryMount ? ['city'] : blueprint.size === 'small' ? ['village', 'town'] : blueprint.size === 'medium' ?
+      const allowedClasses = blueprint.size === 'small' ? ['village', 'town'] : blueprint.size === 'medium' ?
         ['village', 'town', 'city'] : ['town', 'city'];
+      if (galleryMount) assert.ok(allowedClasses.includes(galleryMount.classification));
+      const supported = galleryMount ? [galleryMount.classification] : allowedClasses;
       const native = ref(archive, canonicalId);
       const visualPath = original.visualEvidence;
       check = 'version-and-family-evidence';

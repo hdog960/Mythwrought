@@ -1,0 +1,61 @@
+import { constants } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFile, lstat, link, mkdir, mkdtemp, readFile, rename, rm, writeFile } from 'node:fs/promises';
+import { basename, dirname, resolve } from 'node:path';
+
+const [arg, priorArg, ...extra] = process.argv.slice(2);
+if (!arg || priorArg && !/^--reuse=.+$/.test(priorArg) || extra.length)
+  throw Error('From the verified checkout, pass STAGE_DIRECTORY and optionally --reuse=IMMUTABLE_STAGE_DIRECTORY');
+const stage = resolve(arg);
+const prior = priorArg && resolve(priorArg.slice('--reuse='.length));
+const manifestName = 'nonblock-stage-assets.json';
+const manifest = await readFile(manifestName);
+const { version, assets } = JSON.parse(manifest);
+const inventory = Object.entries(assets);
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+if (!/^\d{8}-v\d+$/.test(version) || !inventory.length || !Object.hasOwn(assets, './') || inventory.some(([path, sha]) =>
+  !/^\.\/[\w./-]*$/.test(path) || path.includes('..') || path !== './' && path.endsWith('/') || !/^[a-f0-9]{64}$/.test(sha)))
+  throw Error('Invalid generated stage manifest');
+if (Object.hasOwn(assets, './index.html') && assets['./index.html'] !== assets['./'])
+  throw Error('Stage shell entries disagree');
+const entries = inventory.filter(([path]) => path !== './index.html');
+const previousAssets = prior ? JSON.parse(await readFile(resolve(prior, manifestName))).assets : {};
+if (await lstat(stage).then(() => true, error => { if (error.code !== 'ENOENT') throw error; return false; }))
+  throw Error('The stage directory already exists');
+
+const temporary = await mkdtemp(resolve(dirname(stage), '.' + basename(stage) + '-'));
+let linked = 0, copied = 0, assetBytes = 0;
+try {
+  for (let first = 0; first < entries.length; first += 32) {
+    const batch = await Promise.allSettled(entries.slice(first, first + 32).map(async ([path, sha]) => {
+      const relative = path === './' ? 'index.html' : path;
+      const target = resolve(temporary, relative);
+      const reusable = prior && previousAssets[path] === sha;
+      const source = resolve(reusable ? prior : '.', relative);
+      await mkdir(dirname(target), { recursive: true });
+      let shared = false;
+      if (reusable) {
+        try {
+          await link(source, target);
+          shared = true;
+        } catch (error) {
+          if (!['EXDEV', 'EPERM', 'ENOTSUP', 'EMLINK'].includes(error.code)) throw error;
+        }
+      }
+      if (!shared) await copyFile(source, target, constants.COPYFILE_FICLONE | constants.COPYFILE_EXCL);
+      const bytes = await readFile(target);
+      if (digest(bytes) !== sha) throw Error('Stage asset bytes differ from the manifest: ' + path);
+      assetBytes += bytes.byteLength;
+      if (shared) linked++;
+      else copied++;
+    }));
+    const failed = batch.find(result => result.status === 'rejected');
+    if (failed) throw failed.reason;
+  }
+  await writeFile(resolve(temporary, manifestName), manifest, { flag: 'wx' });
+  await rename(temporary, stage);
+} catch (error) {
+  await rm(temporary, { recursive: true, force: true });
+  throw error;
+}
+console.log(JSON.stringify({ version, assets: inventory.length, files: entries.length, assetBytes, linked, copied, manifestSha256: digest(manifest) }));

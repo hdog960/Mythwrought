@@ -102,7 +102,7 @@ export function inspectSettlementCatalogCapacity({ catalog, biome, classificatio
 /** Offer the original catalog's admitted building metadata for a surveyed site.
  * The host supplies observed geography. Only the catalog can plan a physical fit. */
 export function openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition = false,
-  preserveBuildingCount = false, residentCapacity } = {}) {
+  preserveBuildingCount = false, residentCapacity, reserveHousingFirst = false } = {}) {
   const selectedCount = originalSettlementBuildingCount(site);
   if (selectedCount === undefined || typeof site.biome !== 'string' ||
       typeof catalog?.query !== 'function' || typeof catalog.get !== 'function' ||
@@ -161,7 +161,9 @@ export function openSettlementCatalogOffer({ catalog, site, isGeographicallyElig
     const placedTypes = placed.map(key => admitted.get(key).category).filter(type => type !== 'house');
     const usedTypes = new Set(placedTypes);
     if (usedTypes.size !== placedTypes.length) return [];
-    const required = functions[missingFunctions(placed)[0]];
+    const nextRole = reserveHousingFirst && residentCapacity && placedHousing(placed) < policy.minimumResidents ?
+      'housing' : missingFunctions(placed)[0];
+    const required = functions[nextRole];
     const available = new Map(sizes.map(size => [size, groups.get(size).filter(entry =>
       !used.has(entry.canonicalId) && !usedTypes.has(entry.category) && (!required || required.includes(entry.category)) &&
       (!residentCapacity || possibleHousing([...placed, entry.canonicalId]) >= policy.minimumResidents))]));

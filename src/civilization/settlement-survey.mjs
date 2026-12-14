@@ -169,7 +169,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
-  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false }, checkLayout = false, loadPlotSource = false) {
+  rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
+  reserveHousingFirst = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -183,7 +184,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   if (!site) return { ok: false, state: 'unsuitable-site' };
 
   const offer = openSettlementCatalogOffer({ catalog, site, isGeographicallyEligible, requireFunctionalComposition,
-    preserveBuildingCount, residentCapacity });
+    preserveBuildingCount, residentCapacity, reserveHousingFirst });
   if (!offer.ok) return { ...offer, site };
   const minimum = preserveBuildingCount ? offer.count : offer.minimum;
   if (!Number.isSafeInteger(candidatesPerPlot) || candidatesPerPlot < 1) return { ok: false, state: 'invalid-survey-limit' };
