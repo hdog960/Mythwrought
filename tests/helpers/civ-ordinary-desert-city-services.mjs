@@ -35,7 +35,11 @@ export async function verifyOrdinaryDesertCityServices({ page, identity, draft, 
   const carried = prior?.serviceStops ?? [];
   const carriedServices = prior?.services ?? {};
   let matched = 0;
-  assert.ok(carried.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === identity.seed));
+  carried.forEach(({ point: [x, feet, z], reached }, index) => {
+    assert.ok(reached.seed === identity.seed && reached.onGround === true && reached.creative === false &&
+      Number.isFinite(reached.yaw) && Math.abs(reached.feet - feet) < .045 && Math.hypot(reached.x - x, reached.z - z) < .14,
+    `Prior City services contain an unverified stock stop at ${index + 1}`);
+  });
   report.services = { ...carriedServices };
   report.serviceStops = [...carried];
   async function walk(leg, reverse = false) {
