@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
@@ -8,14 +9,22 @@ import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-wo
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {frontierProgressAchievements} from '../src/veilreach-expansion/frontier-progress-achievements.mjs';
-import {windfoldShouldersCommission} from '../src/veilreach-expansion/frontier-commissions.mjs';
+import {hasWindfoldCommission,windfoldReturnLine,windfoldShouldersCommission}
+  from '../src/veilreach-expansion/frontier-commissions.mjs';
 
-const {seed,proofs,results}=JSON.parse(await readFile(process.env.FRONTIER_ROUTE_PLAN,'utf8'));
+const routePlan=await readFile(process.env.FRONTIER_ROUTE_PLAN);
+const {seed,proofs,results}=JSON.parse(routePlan);
 const landmarkId=process.env.FRONTIER_LANDMARK_ID;
 const landmark=results?.find(row=>row.id===landmarkId);
 const layout=landmark?.archipelago??process.env.FRONTIER_ROUTE_LAYOUT;
 const testCommission=process.env.FRONTIER_ROUTE_COMMISSION==='windfold-shoulders';
+const testReturnLine=process.env.FRONTIER_ROUTE_COMMISSION==='windfold-return-line';
+const expectedRelease=process.env.FRONTIER_ROUTE_EXPECTED_RELEASE;
 if(testCommission)assert.ok(!landmark&&layout===windfoldShouldersCommission.scope);
+if(testReturnLine){
+  assert.ok(!landmark&&layout===windfoldReturnLine.scope);
+  assert.ok(expectedRelease,'Windfold Return Line requires the exact installed release');
+}
 const routes=landmark?(landmark.span?[{...landmark.span,span:landmark.span.layout,
   from:landmark.span.layout.from,to:landmark.span.layout.to,results:landmark.span}]:[]):
   proofs.filter(row=>row.layout===layout);
@@ -28,6 +37,7 @@ const definition=frontierProgressAchievements.find(({requires})=>landmark?
     kind==='frontier-site-visited'||routes.some(row=>source===routeKey(row))));
 assert.ok(definition);
 const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+if(testReturnLine)assert.ok(hasWindfoldCommission(base),'Windfold Return Line requires the original v85 seed and source');
 const islands=new Map(base.celestialFrontierArchipelago.islands.map(row=>['veilreach:island:'+row.id,row]));
 const landmarkPlan=landmark?.kind==='structure'?base.celestialFrontierStructure:base.celestialFrontierCavern;
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -38,6 +48,7 @@ const report={seed,layout,generator,...(landmark?{landmark:landmark.id}:{}),erro
 const prior={key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const journal=page.locator('dialog.adventure-fixture-dialog');
 const awards='adventure:frontier-achievements';
+const windfoldGeneration='adventure:frontier-commission-windfold-shoulders';
 const scopeFor=kind=>!landmark||kind==='frontier-route-segment-completed'?frontierRouteGeneration:frontierLandmarkGeneration;
 const wait=(predicate,arg,timeout=60000)=>page.waitForFunction(predicate,arg,{timeout,polling:80});
 const tap=(name,root=page)=>root.getByRole('button',{name,exact:true}).tap();
@@ -153,7 +164,7 @@ async function reopen(){
 
 async function qualifyWindfoldCommission(oldRouteAndBadge,generations){
   const definition=windfoldShouldersCommission;
-  const generation='adventure:frontier-commission-windfold-shoulders';
+  const generation=windfoldGeneration;
   const [visit,ascent,descent]=definition.stages.map(([objective])=>objective);
   const verge=islands.get(visit.sourceRef);
   const startingPoint=[verge.x+.5,verge.floor+1,verge.z+.5];
@@ -210,6 +221,88 @@ async function qualifyWindfoldCommission(oldRouteAndBadge,generations){
   Object.assign(report.commission,{continuous:true,receipts,state,exactCompletedRecovery:true,priorAwardBytesPreserved:true});
 }
 
+async function qualifyWindfoldReturnLine(oldRouteAndBadge,generations){
+  const definition=windfoldReturnLine,generation=windfoldGeneration;
+  const objectives=definition.stages.map(([objective])=>objective);
+  const directions=['windfold-verge:paired-spurs','paired-spurs:windfold-headland',
+    'windfold-headland:paired-spurs','paired-spurs:windfold-verge'];
+  assert.deepEqual(objectives.map(({sourceRef})=>sourceRef),directions);
+  const spanProof=objective=>{
+    const [from,to]=objective.sourceRef.split(':');
+    const row=routes.find(route=>routeKey(route)===objective.sourceRef||routeKey(route)===to+':'+from);
+    assert.ok(row,'Missing native route '+objective.sourceRef);
+    const [start,end]=endpoints({...row,from,to});
+    return {source:objective.sourceRef,kind:objective.kind,from:[start.x,start.z],to:[end.x,end.z]};
+  };
+  const verge=islands.get('veilreach:island:windfold-verge');
+  const headland=islands.get('veilreach:island:windfold-headland');
+  const footing=island=>[island.x+.5,island.floor+1,island.z+.5];
+  const walkTo=async(island,direction)=>{
+    await page.evaluate(yaw=>{
+      document.activeElement?.blur();
+      window.__mythwroughtTest.setOrientation(yaw,0);
+    },direction*Math.PI/2);
+    await page.keyboard.down('w');
+    try{
+      return await wait(([x,y,z])=>{
+        const game=window.__mythwroughtTest,pose=game.m5ObservedPose();
+        return pose.onGround&&!pose.creative&&game.flightInfo().resident&&Math.abs(y-pose.feet)<.04&&
+          Math.hypot(pose.x-x,pose.z-z)<.38&&pose;
+      },footing(island),65000).then(handle=>handle.jsonValue());
+    }finally{await page.keyboard.up('w');}
+  };
+  report.returnLine={quest:definition.id,stagedStart:footing(verge),
+    routePlanSha256:createHash('sha256').update(routePlan).digest('hex')};
+  report.stage='begin Windfold Return Line and refuse a staged crossing';
+  await tap('Begin '+definition.name,journal);
+  const accepted=await untilReceipt(generation,definition.id);
+  const opened=await records(generation);
+  assert.equal(accepted.revision,1);
+  await tap('Close',journal);
+  const [,endpoint]=endpoints(routes.find(row=>routeKey(row)===directions[0]));
+  await place(center(endpoint));
+  await page.waitForTimeout(750);
+  assert.equal(await records(generation),opened,'A staged endpoint and historical route award cannot settle the Return Line');
+  await reopen();
+  assert.equal(await records(generation),opened);
+  report.returnLine.shortcutAndPriorAwardRefused=true;
+
+  report.stage='walk both original Windfold spans outward and back without staging between crossings';
+  await place(footing(verge));
+  report.returnLine.turn=await walkTo(headland,1);
+  const outbound=await Promise.all(objectives.slice(0,2).map(({id})=>untilReceipt(generation,id)));
+  report.returnLine.reached=await walkTo(verge,-1);
+  const inbound=await Promise.all(objectives.slice(2).map(({id})=>untilReceipt(generation,id)));
+  const received=[...outbound,...inbound];
+  for(const [index,row] of received.entries()){
+    assert.equal(row.revision,index+2);
+    assert.equal(row.request.actorId,'player:veilreach');
+    assert.equal(row.request.sourceRevision,base.upperSourceProfile.sourceVersion);
+    assert.deepEqual(JSON.parse(row.outcome),{quest:definition.id,proof:spanProof(objectives[index])});
+  }
+  const readyRaw=await records(generation);
+  assert.equal(JSON.parse(JSON.parse(readyRaw).state)[definition.id].status,'ready');
+  report.returnLine.directedSpans=received.map(row=>JSON.parse(row.outcome).proof);
+  await reopen();
+  assert.equal(await records(generation),readyRaw);
+  report.returnLine.exactReadyRecovery=true;
+
+  report.stage='complete the Return Line through the Adventure Journal and reopen offline';
+  await tap('Adventure Journal');
+  await tap('Complete '+definition.name,journal);
+  await untilReceipt(generation,definition.id+':complete');
+  const raw=await records(generation);
+  const {receipts,state,revision}=JSON.parse(raw);
+  assert.equal(revision,6);
+  assert.equal(JSON.parse(state)[definition.id].status,'completed');
+  await reopen();
+  await tap('Adventure Journal');
+  await journal.getByRole('heading',{name:definition.name,exact:true}).waitFor();
+  assert.equal(await records(generation),raw);
+  assert.deepEqual(await Promise.all([...generations,awards].map(records)),oldRouteAndBadge);
+  Object.assign(report.returnLine,{continuous:true,receipts,state,exactCompletedRecovery:true,priorAwardBytesPreserved:true});
+}
+
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 try{
@@ -229,6 +322,7 @@ try{
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   await page.getByRole('button',{name:'Adventure Journal',exact:true}).waitFor();
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  if(expectedRelease)assert.equal(report.build,expectedRelease);
   const generations=[...new Set(definition.requires.map(({kind})=>scopeFor(kind)))];
   if(landmark){
     await place(centered(landmark.point));
@@ -275,6 +369,7 @@ try{
   await journal.getByRole('heading',{name:definition.name,exact:true}).waitFor();
   assert.deepEqual(await Promise.all([...generations,awards].map(records)),snapshots);
   if(testCommission)await qualifyWindfoldCommission(snapshots,generations);
+  if(testReturnLine)await qualifyWindfoldReturnLine(snapshots,generations);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
   assert.deepEqual(report.errors,[]);
   Object.assign(report,{pass:true,stage:'complete',badge:definition.id,exactOfflineRecovery:true,priorSavePreserved:true});
