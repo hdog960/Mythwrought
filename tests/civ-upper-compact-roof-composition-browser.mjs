@@ -9,18 +9,20 @@ import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/c
 import { captureUpperCompactRoofDraw, prepareUpperCompactRoofWitness, upperWitnessDigest } from './helpers/upper-compact-roof-witness.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_INDEXED_ROOF_REPORT: output,
-  CIV_INDEXED_ROOF_RELEASE: release, CIV_INDEXED_ROOF_ART_PARITY_SHA256: manifestSha256 } = process.env;
+  CIV_INDEXED_ROOF_RELEASE: release, CIV_INDEXED_ROOF_ART_PARITY_SHA256: manifestSha256, CIV_UPPER_ROOF_WITNESS: witness } = process.env;
 assert.ok(output && release && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) && /^[0-9a-f]{64}$/.test(manifestSha256));
+assert.ok(witness === undefined || witness === 'dense-clay', 'Unknown upper composition witness');
 const staged = await fetch(new URL('nonblock-stage-assets.json', origin));
 assert.ok(staged.ok);
 const manifestBytes = Buffer.from(await staged.arrayBuffer());
 assert.equal(upperWitnessDigest(manifestBytes), manifestSha256);
 const { version, assets } = JSON.parse(manifestBytes);
-const paths = ['./src/main.mjs', './src/terrain-mesh-composition.mjs', './src/builder-assets/pack3-runtime.mjs',
+const paths = ['./src/main.mjs', './src/terrain-mesh-composition.mjs', './src/indexed-terrain-geometry.mjs', './src/builder-assets/pack3-runtime.mjs',
   './src/builder-assets/pack3-roof-compaction.mjs', './src/builder-assets/pack3-roof-contact.mjs', './src/storybook-materials.mjs'];
 const installedAssets = Object.fromEntries(paths.map(path => [path, assets[path]]));
 for (const digest of Object.values(installedAssets)) assert.match(digest, /^[0-9a-f]{64}$/);
-const fixture = await prepareUpperCompactRoofWitness();
+const fixture = await prepareUpperCompactRoofWitness({ dense: witness === 'dense-clay' });
+for (const [path, digest] of Object.entries(fixture.requiredAssets ?? {})) assert.equal(installedAssets['./' + path], digest);
 const { source, sourceVersion, seed, generator, owner, key, stance, aim, geometry, upload } = fixture;
 const report = { scope: 'Installed exact original Clay roof and natural upper terrain composition', source, sourceVersion, seed,
   generator, owner, key, stance, aim, stage: 'install exact composed owner', expectedUpload: upload,
