@@ -2,27 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { settlementLandmarkId } from '../../src/civilization/settlement-identity.mjs';
 import { overlandStops, walkStockStopBatch } from './aetherwilds-stock-walk.mjs';
-
-async function readLedger(page, identity) {
-  return page.evaluate(async identity => {
-    const [{ combinedVillagePlacementScope }, { GAMEPLAY_DB, GAMEPLAY_STORE }, { V8_STORAGE_PREFIX }] = await Promise.all([
-      import('/src/civilization/service-placement.mjs'), import('/src/age-of-integration/gameplay-transactions.mjs'),
-      import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
-    ]);
-    const { worldId, profileId, generation } = combinedVillagePlacementScope(identity);
-    return new Promise((resolve, reject) => {
-      const opened = indexedDB.open(V8_STORAGE_PREFIX + GAMEPLAY_DB);
-      opened.onerror = () => reject(opened.error);
-      opened.onsuccess = () => {
-        const database = opened.result;
-        const transaction = database.transaction(GAMEPLAY_STORE);
-        const read = transaction.objectStore(GAMEPLAY_STORE).get(JSON.stringify([worldId, profileId, generation]));
-        transaction.oncomplete = () => { database.close(); resolve(read.result); };
-        transaction.onabort = () => { database.close(); reject(transaction.error); };
-      };
-    });
-  }, identity);
-}
+import { readOrdinaryPlacementReceipts, readOrdinaryServiceLedger } from './civ-ordinary-service-ledger.mjs';
 
 export async function verifyOrdinaryDesertTownServices({ page, identity, report, save, residentIds, fixture, resume = false }) {
   const { visits, guestRooms, guest, stages } = fixture;
@@ -32,7 +12,7 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
   const byService = new Map(visits.map(visit => [visit.service, visit]));
   const wait = (callback, argument, timeout = 180000) => page.waitForFunction(callback, argument, { timeout, polling: 90 });
   const ledger = async () => {
-    const committed = JSON.parse(await readLedger(page, identity));
+    const committed = JSON.parse(await readOrdinaryServiceLedger(page, identity));
     return { ...committed, state: JSON.parse(committed.state) };
   };
   const mapId = settlementLandmarkId(identity.site);
@@ -170,23 +150,15 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
   if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
   await page.locator('#save').tap();
   await page.getByText('World edits verified and saved', { exact: true }).waitFor();
-  const exactLedger = await readLedger(page, identity);
+  const exactLedger = await readOrdinaryServiceLedger(page, identity);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
   const live = await wait(({ site, residentIds }) => {
     const town = window.__mythwroughtTest?.ordinaryVillageAcceptance(site);
     return town?.phase === 'reopened' && residentIds.every(id => town.citizens.includes(id)) && town;
   }, { site: identity.site, residentIds }).then(result => result.jsonValue());
   assert.equal(await page.evaluate(() => navigator.onLine), false);
-  assert.equal(await readLedger(page, identity), exactLedger);
-  const recovery = await page.evaluate(async identity => {
-    const [{ inspectCombinedVillagePlacement }, { readVillageCohortPlacements }] = await Promise.all([
-      import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-stage.mjs'),
-    ]);
-    const { receipt, placementSha256, pavedStageSha256 } = await inspectCombinedVillagePlacement({
-      indexedDB, identity, isCurrent: () => true, includePaving: true,
-    });
-    return { placementSha256, pavedStageSha256, plots: readVillageCohortPlacements(receipt.request.evidence, receipt.outcome) };
-  }, identity);
+  assert.equal(await readOrdinaryServiceLedger(page, identity), exactLedger);
+  const recovery = await readOrdinaryPlacementReceipts(page, identity);
   assert.deepEqual([recovery.placementSha256, recovery.pavedStageSha256], [stages.placement, stages.paving]);
   assert.ok(recovery.plots?.length >= 12);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
