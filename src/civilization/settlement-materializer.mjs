@@ -1,9 +1,11 @@
 import { createManual14SavedBridge, MANUAL14_MAX_CELLS, prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
+import { PACK3_RUNTIME_LIMIT } from '../builder-assets/pack3-runtime.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
+import { PACK5_BUILDER_MAX_INSTANCES } from '../pack5-integration/construction-layer.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
 import { CHUNK_SIZE, chunkCoord, meshChunk } from '../voxel.mjs';
 import { physicalCellY } from '../world-height.mjs';
@@ -16,7 +18,7 @@ import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
-import { placeVillageTrade, tradePlacementTransform } from './trade-materializer.mjs';
+import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
 
@@ -197,6 +199,33 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   return { manual14, pack5, ...(pack3 && { pack3 }), validateUpperFurnishings };
 }
 
+// Rotation and terrain elevation cannot change how many exact instances a seed owns.
+export function requireSettlementOverlayCapacity(layers, positioned) {
+  const added = { manual14: 0, pack3: 0, pack5: 0 };
+  function count(asset) {
+    if (asset.startsWith('pack1:') || asset.startsWith('pack4:')) added.manual14++;
+    else if (asset.startsWith('pack3:')) added.pack3++;
+    else if (asset.startsWith('pack5:')) added.pack5++;
+  }
+  for (const { overlay, blueprint } of positioned) {
+    if (overlay) {
+      for (const { asset } of overlay.staticPlacements) count(asset);
+    } else {
+      const overrides = tradeNativeMaterialOverrides(blueprint);
+      for (const { x, y, z, material } of blueprint.voxels) {
+        if (!overrides.size || !overrides.get([x, y, z].join(','))) count(material);
+      }
+    }
+  }
+  const limits = [
+    ['Manual 1/4', layers.manual14.layer.size() + added.manual14, MANUAL14_MAX_CELLS, 'cells'],
+    ['Pack 3', (layers.pack3?.runtime.size() ?? 0) + added.pack3, PACK3_RUNTIME_LIMIT, 'cells'],
+    ['Pack 5', layers.pack5.layer.count() + added.pack5, PACK5_BUILDER_MAX_INSTANCES, 'instances'],
+  ];
+  for (const [owner, used, limit, unit] of limits)
+    if (used > limit) throw new SettlementLayoutRefusal(owner + ' seed overlay capacity: ' + used + ' ' + unit + ' exceed ' + limit);
+}
+
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
   const { site } = survey;
   const requireCurrent = () => {
@@ -238,6 +267,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     requireCurrent();
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
+    requireSettlementOverlayCapacity(layers, positioned);
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
     const mounted = positioned.map(plot => {
       if (!plot.overlay) return { ...plot, ...placeVillageTrade(candidateWorld, layers, plot.blueprint, plot.candidate, plot.orient) };

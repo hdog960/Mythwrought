@@ -12,7 +12,7 @@ import { PACK3_RUNTIME_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
 import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
-import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
+import { mountSettlementConstruction, requireSettlementOverlayCapacity } from '../src/civilization/settlement-materializer.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
@@ -507,4 +507,44 @@ test('deferred Pack 5 hydration protects the exact Yarrowbrook quilt from every 
   assert.equal(world.get(...ordinary.cell), BLOCK.WOOD);
   assert.deepEqual(pack5.snapshot(), furniture);
   assert.deepEqual(readVillagePlacementSave(storage, seed, keyOptions).pack5, stage.staged.pack5);
+});
+
+test('ordinary same-seed City and Town refuse aggregate Manual 1/4 capacity before a draft write', async () => {
+  const [city, town] = await Promise.all([
+    ['ordinary-sunford-city-v1188-native-construction-and-paving.json.gz',
+      '1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350'],
+    ['ordinary-second-desert-town-v1108-native-stages.json.gz',
+      '6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e'],
+  ].map(async ([name, digest]) => {
+    const file = new URL('../docs/developer-checkpoints/evidence/2026-12-14/' + name, import.meta.url);
+    const { placement, paving } = JSON.parse(gunzipSync(await readFile(file)));
+    const scope = villagePlacementStageScope(paving);
+    assert.equal(createHash('sha256').update(paving).digest('hex'), digest);
+    assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
+    return openVillagePlacementStage(paving, scope).stage;
+  }));
+  assert.equal(city.seed, 1775983142);
+  assert.equal(town.seed, city.seed);
+  assert.equal(town.generator, city.generator);
+  assert.deepEqual([city.plots.length, town.plots.length], [20, 14]);
+  const from = stage => JSON.parse(stage.staged.manual14[0]).entries;
+  const cityRows = from(city), townRows = from(town);
+  assert.deepEqual([cityRows.length, townRows.length], [1148, 987]);
+  assert.equal(new Set([...cityRows, ...townRows].map(({ at }) => at.join(','))).size, 2135);
+
+  const storage = storageForVillageImage(town.seed, town.staged);
+  const { world } = openM2World(storage, planM2WorldChoice(String(town.seed)));
+  const layers = mountSettlementConstruction(world, storage, { allowCompactPack1: true });
+  const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  const cells = rows => rows.map(row => row.at.join(',')).sort();
+  assert.equal(layers.manual14.layer.size(), 987);
+  const mounted = layers.manual14.snapshot();
+  assert.equal(digest(cells(mounted.entries)), digest(cells(townRows)));
+  const keyOptions = { includePack3: true };
+  const before = digest(readVillagePlacementSave(storage, town.seed, keyOptions));
+  const draft = { overlay: { staticPlacements: cityRows } };
+  assert.throws(() => requireSettlementOverlayCapacity(layers, [draft]),
+    error => error instanceof SettlementLayoutRefusal && error.message === 'Manual 1/4 seed overlay capacity: 2135 cells exceed 2048');
+  assert.equal(digest(readVillagePlacementSave(storage, town.seed, keyOptions)), before);
+  assert.equal(digest(layers.manual14.snapshot()), digest(mounted));
 });

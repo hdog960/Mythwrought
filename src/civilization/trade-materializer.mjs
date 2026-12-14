@@ -48,6 +48,10 @@ export function readOriginalTradeRouteTargets(blueprint) {
   });
 }
 
+export function tradeNativeMaterialOverrides(blueprint) {
+  return new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
+}
+
 // Adapt the pinned Builder trade fixture to the receiving native save owners.
 export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, candidate, orient) {
   const { plan, approachFill } = candidate;
@@ -55,7 +59,7 @@ export function placeVillageTrade(world, { manual14, pack3, pack5 }, blueprint, 
     requirePlacement(world.get(x, y, z) === BLOCK.AIR, 'Service foundation is occupied');
     requirePlacement(world.set(x, y, z, BLOCK.STONE), 'Service foundation was refused');
   }
-  const overrides = new Map((blueprint.nativeMaterialOverrides ?? []).map(({ at, asset }) => [at.join(','), liveIds[asset]]));
+  const overrides = tradeNativeMaterialOverrides(blueprint);
   const artisans = [], roofs = [], furnishings = [];
   const choices = blueprint.category === 'butcher' ? readOriginalButcherFixtures(blueprint) :
     blueprint.category === 'market-square' ? readOriginalMarketFixtures(blueprint, cell => cell.physicalVariant === undefined) : null;
