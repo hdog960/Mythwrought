@@ -1,16 +1,14 @@
 {
   "schema": 1,
-  "sequence": 1253,
+  "sequence": 1254,
   "active": {
     "operator": "personal",
     "session": "personal-20261214-alpha-takeover-01"
   },
   "nextOperator": null,
   "lastAction": {
-    "type": "recover",
-    "authorization": "Creator authorization in the 2026-12-14 Personal takeover instruction and affirmative confirmation of Business cessation",
-    "reason": "Business stopped before releasing. The creator verified that no canonical writes are queued. Preserve Business checkpoint 1252 and published recovery 1251.",
-    "previousSession": "business-20261213-alpha-88692bd7-01",
-    "previousHead": "3f7c6ce77e8c1909b79394923f80bb3478a1b7c1"
+    "type": "checkpoint",
+    "codeHead": "1017e20699dc3dd87f5a8a3610c8829276ff7ede",
+    "previousHead": "cbdd7c40a92d9028903a3a06f52fc9ab6fd63c1c"
   }
 }
