@@ -1257,7 +1257,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           const generator=ownerWorld.base?.generationProfile?.generator;
           const current=()=>epoch===mobWriterEpoch&&world===ownerWorld&&lease===villagePlayLease&&
             lease.isCurrent()&&isHeld()&&!storageReadOnly;
-          const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,
+          const ports={indexedDB:rawDatabase,storage,getWorld:()=>world,readPlayer:shrinePlayer,readSchoolPlayer,
             readCitizen:id=>mobSession?.citizenStatus?.(id),enableTreatment:alphaPreview,enableSchool:alphaPreview,
             canTrade:()=>!nativeDimension&&!g2CreativeEnabled&&mobSession?.status().health>0,isCurrent:current};
           const index=readOrdinarySettlementIndex(storage,ownerWorld.seed,generator);
@@ -2687,6 +2687,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   let willowchoirAltar=null,willowchoirCourt=null;
   const shrinePlayer=()=>storageReadOnly||document.hidden||graphicsLost||g2Active()||!help.hidden||exploration.isOpen()?null:player;
+  const readSchoolPlayer=()=>{
+    if(storageReadOnly||document.hidden||graphicsLost||g2Active()||exploration.isOpen())return null;
+    return help.hidden||help.classList.contains('mw-inventory-paused')&&
+      document.querySelector('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)')?player:null;
+  };
   let frontierInscription=null;
   function updateFrontierInscription(){
     const relic=frontierLandmarkOwner?.collectible();

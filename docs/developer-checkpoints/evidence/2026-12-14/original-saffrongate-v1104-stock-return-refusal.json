@@ -1,0 +1,222 @@
+{
+  "scope": {
+    "site": "civ:surface-v1:32231:3:4",
+    "seed": 32231,
+    "generator": "mythwrought-world-ascension-v55"
+  },
+  "chromium": "156.0.0.0",
+  "errors": [],
+  "stage": "complete the original classroom and astronomy library lesson",
+  "build": "20261214-original-school-civic-rc1",
+  "entrancePose": {
+    "x": 2482.6,
+    "z": 3404.760249350387,
+    "feet": 15.00093375,
+    "yaw": 0,
+    "seed": 32231,
+    "creative": false,
+    "onGround": true
+  },
+  "teacher": {
+    "moving": {
+      "id": "citizen:saffrongate-school:32231:teacher",
+      "registrationRevision": 1,
+      "placementRevision": 3,
+      "intent": "walk-to-classroom",
+      "restored": false,
+      "actor": {
+        "id": "mob-ovb-1",
+        "position": [
+          2482.5,
+          15,
+          3413.2731043618824
+        ],
+        "state": "active",
+        "grounded": true
+      }
+    },
+    "teaching": {
+      "id": "citizen:saffrongate-school:32231:teacher",
+      "registrationRevision": 1,
+      "placementRevision": 3,
+      "intent": "teach-in-classroom",
+      "restored": false,
+      "actor": {
+        "id": "mob-ovb-1",
+        "position": [
+          2468.6141619890113,
+          15,
+          3428.5000000000005
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  },
+  "study": {
+    "footsteps": [
+      {
+        "point": [
+          2478.5,
+          15,
+          3428.5
+        ],
+        "reached": {
+          "x": 2478.439399928234,
+          "z": 3428.5,
+          "feet": 15.001601742999995,
+          "yaw": 1.5707963267948966,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2478.5,
+          15,
+          3435.5
+        ],
+        "reached": {
+          "x": 2478.5004291254054,
+          "z": 3435.4815378818366,
+          "feet": 15.001601742999995,
+          "yaw": -0.023239378347667542,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2484.5,
+          15,
+          3435.5
+        ],
+        "reached": {
+          "x": 2484.505638599345,
+          "z": 3435.499805855957,
+          "feet": 15.001601742999995,
+          "yaw": 1.6052139908206966,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2484.5,
+          15,
+          3445.5
+        ],
+        "reached": {
+          "x": 2484.5014983805854,
+          "z": 3445.4334829247273,
+          "feet": 15.001601742999995,
+          "yaw": -0.022522445755999244,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2484.5,
+          15,
+          3435.5
+        ],
+        "reached": {
+          "x": 2484.500008977741,
+          "z": 3435.5626333402556,
+          "feet": 15.001601742999995,
+          "yaw": -3.1414493155291954,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2478.5,
+          15,
+          3435.5
+        ],
+        "reached": {
+          "x": 2478.6232371028536,
+          "z": 3435.4966592976893,
+          "feet": 15.001601742999995,
+          "yaw": -1.5436950376521907,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2478.5,
+          15,
+          3428.5
+        ],
+        "reached": {
+          "x": 2478.4998245273155,
+          "z": 3428.5122869255406,
+          "feet": 15.001601742999995,
+          "yaw": 3.127312372092151,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      },
+      {
+        "point": [
+          2468.5,
+          15,
+          3428.5
+        ],
+        "reached": {
+          "x": 2468.6386285880008,
+          "z": 3428.497119549052,
+          "feet": 15.001601742999995,
+          "yaw": -1.5500211276225773,
+          "seed": 32231,
+          "creative": false,
+          "onGround": true
+        }
+      }
+    ],
+    "libraryCompletionRefused": true
+  },
+  "failure": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('button', { name: 'Complete Study caravan astronomy', exact: true }) to be hidden\u001b[22m\n\u001b[2m    62 × locator resolved to visible <button type=\"button\">Complete Study caravan astronomy</button>\u001b[22m\n",
+  "observed": {
+    "notice": "",
+    "status": "Astronomy study recorded in the Adventure Journal",
+    "pose": {
+      "x": 2468.635340607213,
+      "z": 3428.4971878673373,
+      "feet": 15.001601742999995,
+      "yaw": -1.5500211276225773,
+      "seed": 32231,
+      "creative": false,
+      "onGround": true
+    },
+    "generator": "mythwrought-world-ascension-v55",
+    "worker": "activated",
+    "teacher": {
+      "id": "citizen:saffrongate-school:32231:teacher",
+      "registrationRevision": 1,
+      "placementRevision": 3,
+      "intent": "teach-in-classroom",
+      "restored": false,
+      "actor": {
+        "id": "mob-ovb-1",
+        "position": [
+          2468.6141631280675,
+          15,
+          3428.5000000000005
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    }
+  }
+}

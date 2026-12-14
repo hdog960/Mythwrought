@@ -46,6 +46,7 @@ const stableFlag = flags.find(flag => flag.startsWith('--stable-evidence='));
 const barnFlag = flags.find(flag => flag.startsWith('--barn-evidence='));
 const bathFlag = flags.find(flag => flag.startsWith('--bath-evidence='));
 const surveyForestDistricts = flags.includes('--forest-district-search');
+const retryDisconnectedTownPlot = flags.includes('--town-disconnected-plot');
 const selectedSeed = seedFlag ? Number(seedFlag.match(/^--seed=(-?\d+)$/)?.[1]) : undefined;
 const selectedRegion = regionFlag?.match(/^--region=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
 const siteCandidate = clearingFlag || townSiteFlag ? Number((clearingFlag ?? townSiteFlag).match(/=(\d+)$/)?.[1]) : 0;
@@ -68,9 +69,11 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   Boolean(builderFlag) === regionalCandidate && Boolean(innFlag || bathFlag) === regionalCandidate && (!stableFlag || regionalCandidate) &&
   (!(barnFlag || bathFlag) || regionalCandidate && biome === 'enchanted-forest') &&
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
+  (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&
   flags.length === Number(Boolean(countFlag)) + Number(Boolean(classFlag)) + Number(Boolean(seedFlag)) + Number(Boolean(regionFlag)) +
     Number(Boolean(clearingFlag)) + Number(Boolean(townSiteFlag)) + Number(Boolean(builderFlag)) + Number(Boolean(innFlag)) +
-    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) + Number(surveyForestDistricts));
+    Number(Boolean(stableFlag)) + Number(Boolean(barnFlag)) + Number(Boolean(bathFlag)) + Number(surveyForestDistricts) +
+    Number(retryDisconnectedTownPlot));
 const head = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const tree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
 const assets = new URL('../../assets/civilization/', import.meta.url);
@@ -270,7 +273,7 @@ for (const seed of seeds) {
       preserveOasisAccess: true, isGeographicallyEligible: entry => entry.biome === biome,
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
-      surveyForestDistricts,
+      surveyForestDistricts, retryDisconnectedTownPlot,
       ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
       ...(selectedRegion ? { onRoadSurvey(road) {
         roads.push(road);
@@ -371,6 +374,7 @@ await writeFile(output, JSON.stringify({
   requirePopulation, ...(targetCount ? { originalBuildingCount: targetCount, regionRadius } : {}),
   ...(clearingFlag ? { forestClearing: siteCandidate } : {}),
   ...(surveyForestDistricts ? { forestDistrictSearch: true } : {}),
+  ...(retryDisconnectedTownPlot ? { targetedRoadRewind: true } : {}),
   ...(townSiteFlag ? { townSiteCandidate: siteCandidate } : {}),
   ...(expandHousing ? { diagnosticHousingCandidates: [...mediumHouses] } : {}),
   biome, ...(classFlag ? { classification } : {}), builderHead: head, builderTree: tree, preservedIdentities: catalog.query({}).length,

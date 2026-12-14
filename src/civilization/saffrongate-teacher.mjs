@@ -47,7 +47,7 @@ export function openOrdinarySaffrongateSchool(ports, { scope, placement, paving,
     teacherId: scope.site + ':saffrongate:teacher', ordinary: true });
 }
 
-async function openPlacedSchool({ indexedDB, storage, getWorld, readPlayer, readCitizen, isCurrent },
+async function openPlacedSchool({ indexedDB, storage, getWorld, readPlayer, readSchoolPlayer = readPlayer, readCitizen, isCurrent },
   { scope, plot, receipt, reference, digest, teacherId, ordinary = false }) {
   const world = getWorld();
   const current = () => getWorld() === world && isCurrent();
@@ -56,7 +56,7 @@ async function openPlacedSchool({ indexedDB, storage, getWorld, readPlayer, read
   const classroom = { id: ordinary ? settlementLandmarkId(scope.site, 'saffrongate-school') : 'saffrongate-school',
     label: 'Saffrongate Caravan Astronomy School', point: at([9, 2, 25]) };
   const schoolPorts = {
-    indexedDB: mountainV8DatabaseFactory(indexedDB), storage, getWorld, readPlayer, readCitizen, isCurrent: current,
+    indexedDB: mountainV8DatabaseFactory(indexedDB), storage, getWorld, readPlayer: readSchoolPlayer, readCitizen, isCurrent: current,
     scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
   };
   const windowCell = at([19, 3, 2]);

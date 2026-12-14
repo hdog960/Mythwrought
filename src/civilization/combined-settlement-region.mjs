@@ -84,7 +84,8 @@ export function prepareCombinedSettlementRegion(host, scheduling) {
 /** Prepare a new procedural region through the same staged placement and paving owners. */
 export function prepareProceduralSettlementRegion(host, scheduling) {
   return prepareSettlementRegion({ ...host, requireFunctionalComposition: true, preserveBuildingCount: true, preserveOasisAccess: true,
-    rankVillageFoundations: true, rankTownFoundations: true, retryObstructedLayouts: true, verifyPavedNavigation: true }, scheduling, false);
+    rankVillageFoundations: true, rankTownFoundations: true, retryObstructedLayouts: true, retryDisconnectedTownPlot: true,
+    verifyPavedNavigation: true }, scheduling, false);
 }
 
 // Run before admitting a normal gameplay lease for this slot.

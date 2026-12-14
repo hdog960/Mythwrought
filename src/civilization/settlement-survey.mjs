@@ -169,7 +169,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
-  surveyForestDistricts = false }, checkLayout = false, loadPlotSource = false) {
+  surveyForestDistricts = false, retryDisconnectedTownPlot = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -349,6 +349,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   let searchOptions = primary, firstFailure, nativeRefusal, fallbackAttempt = 0, mostPlaced = 0;
   const rewinds = retryObstructedLayouts ? (exactVillage ? scarceVillageRewindDepths : layoutRewindDepths) : [];
   const targetedSections = new Set();
+  const targetedRoadPlots = new Set();
   for (let attempt = 0; ; attempt++) {
     while (plots.length < offer.count) {
       const placed = yield* scanSlot(plots.length, searchOptions);
@@ -366,7 +367,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     }
 
     const missing = offer.missingFunctions?.(selected);
-    let failure;
+    let failure, connectedPlots;
     if (plots.length < minimum) {
       failure = { state: 'incomplete-settlement', plotsFound: plots.length, minimum };
     } else if (missing?.length) {
@@ -374,12 +375,13 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     } else if (offer.placedHousing && offer.placedHousing(selected) < offer.minimumResidents) {
       failure = { state: 'incomplete-settlement-housing', beds: offer.placedHousing(selected), minimumResidents: offer.minimumResidents };
     } else {
-      const links = yield* connectSettlementPlots(world, site, plots, reservedRoad, isCurrent, bearingColumnAt, onRoadSurvey);
+      const connection = yield* connectSettlementPlots(world, site, plots, reservedRoad, isCurrent, bearingColumnAt, onRoadSurvey);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
-      if (!links) {
+      if (connection.connected.size < plots.length) {
         failure = { state: 'disconnected-settlement', plotsFound: plots.length };
+        connectedPlots = connection.connected;
       } else {
-        const layout = proposal(links);
+        const layout = proposal(connection.links);
         if (!checkLayout) return layout;
         const verified = yield { layout };
         if (!isCurrent()) return { ok: false, state: 'stale-world' };
@@ -403,13 +405,20 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     // held by any of the withdrawn plots. Drop their reservations together.
     const sectionKey = failure.state === 'construction-layout-refused' ? failure.sectionKey : undefined;
     const conflictingPlot = sectionKey && !targetedSections.has(sectionKey) ? lastPlotInSection(plots, sectionKey) : -1;
+    const isolatedPlot = retryDisconnectedTownPlot && site.classification === 'town' && connectedPlots
+      ? plots.findIndex(({ entry }, index) => !connectedPlots.has(index) && !targetedRoadPlots.has(entry.canonicalId)) : -1;
     // Try replacing a contributor to the exact overfull render section
     // before moving unrelated lots. Later refusals can visit earlier plots.
     if (conflictingPlot >= 0) {
       targetedSections.add(sectionKey);
       fallbackAttempt = 0;
     }
-    const rewind = conflictingPlot >= 0 ? conflictingPlot : Math.max(0, plots.length - rewinds[fallbackAttempt++]);
+    if (isolatedPlot >= 0) {
+      targetedRoadPlots.add(plots[isolatedPlot].entry.canonicalId);
+      fallbackAttempt = 0;
+    }
+    const target = Math.max(conflictingPlot, isolatedPlot);
+    const rewind = target >= 0 ? target : Math.max(0, plots.length - rewinds[fallbackAttempt++]);
     const { entry, candidate } = plots[rewind];
     const refused = skippedPoses[rewind] ?? new Map();
     const poses = refused.get(entry.canonicalId) ?? new Set();
@@ -487,5 +496,5 @@ function* connectSettlementPlots(world, site, plots, reserved, isCurrent, bearin
   if (onRoadSurvey) onRoadSurvey({ complete, endpoints, connected: [...connected], checks,
     plots: plots.map(({ candidate: { plan, approaches }, entry }) => ({ canonicalId: entry.canonicalId, origin: plan.origin,
       turns: plan.turns, bounds: plan.bounds, approaches })) });
-  return complete ? links : null;
+  return { links, connected };
 }

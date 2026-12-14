@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {readFile,writeFile} from 'node:fs/promises';
 import {review} from '../assets/civilization/seed32231-v55-desert-city/review.mjs';
@@ -14,15 +15,24 @@ const verifyTeacher=process.argv.includes('--teacher');
 const studyPath=process.argv.find(value=>value.startsWith('--study='))?.slice('--study='.length);
 const study=studyPath&&JSON.parse(await readFile(studyPath,'utf8'));
 assert.ok(!study||verifyTeacher&&study.forward.ok&&study.reverse.ok);
+if(study){
+  assert.deepEqual([study.scope,study.canonicalId,study.placement], [scope,id,JSON.parse(desertSchoolReference).digest]);
+  assert.equal(createHash('sha256').update(JSON.stringify(study.route)).digest('hex'),study.routeSha256);
+}
 const teacherId='citizen:saffrongate-school:32231:teacher';
 const teacherStorageKey=V8_STORAGE_PREFIX+'mythwrought-civ-'+teacherId+'-workday-v1:'+scope.seed;
 const classroom=[2468.5,15,3428.5];
 const {chromium}=createRequire(import.meta.url)('playwright');
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
-  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const context=await browser.newContext({viewport:{width:720,height:360},isMobile:true,hasTouch:true});
+const launch={executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
+  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']};
+const view={viewport:{width:720,height:360},isMobile:true,hasTouch:true};
+const profile=process.env.MW_SCHOOL_PROFILE;
+const browser=profile?null:await chromium.launch(launch);
+const context=profile?await chromium.launchPersistentContext(profile,{...launch,...view}):await browser.newContext(view);
 const page=await context.newPage();
-const report={scope,chromium:browser.version(),errors:[]};
+await Promise.all(context.pages().filter(tab=>tab!==page).map(tab=>tab.close()));
+const chromiumVersion=browser?.version()??await page.evaluate(()=>navigator.userAgent.match(/Chrome\/([\d.]+)/)?.[1]);
+const report={scope,chromium:chromiumVersion,errors:[]};
 const root=process.env.MW_SCHOOL_ORIGIN??'http://127.0.0.1:4235/';
 const preview=root+'?alpha-preview&civ-qualification=reviewed-v55';
 const historical={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
@@ -68,7 +78,7 @@ const readStudySave=()=>page.evaluate(async ({seed,generator})=>{
   });
 },scope);
 async function studyWalk(route){
-  const points=overlandStops(route,[]);
+  const points=overlandStops(route.map(([x,y,z])=>[x-.5,y,z-.5]),[]);
   for(let offset=0;offset<points.length;offset+=16){
     const result=await walkStockStopBatch(page,points.slice(offset,offset+16),-1.15);
     assert.equal(result.blocked,undefined,JSON.stringify(result.blocked));
@@ -185,6 +195,7 @@ try{
     await page.getByRole('button',{name:lessonName,exact:true}).tap({timeout:240000});
     await page.getByText(lessonName+' started',{exact:true}).waitFor();
     assert.equal(JSON.parse(await readStudySave()).revision,1);
+    console.log('Started the stock lesson with the grounded teacher');
     await studyWalk(study.route);
     await page.getByText('Astronomy study recorded in the Adventure Journal',{exact:true}).waitFor();
     const atLibrary=await readStudySave();
@@ -197,17 +208,25 @@ try{
     assert.equal(await readStudySave(),atLibrary);
     await page.getByRole('button',{name:'Close',exact:true}).tap();
     report.study.libraryCompletionRefused=true;
+    console.log('Walked to the original astronomy library and verified its lesson receipt');
     await studyWalk(study.route.toReversed());
     await wait(()=>window.__mythwroughtTest.stockSaffrongateTeacher()?.intent==='teach-in-classroom',null,300000);
     await journal.tap();
     await complete.tap();
-    await complete.waitFor({state:'hidden'});
+    const completion=await wait(name=>{
+      const dialog=document.querySelector('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)');
+      const refusal=Array.from(dialog?.querySelectorAll('[role=status]')??[]).some(row=>row.textContent===name+' could not be completed.');
+      if(refusal)return 'refused';
+      return dialog&&!Array.from(dialog.querySelectorAll('button')).some(button=>button.textContent==='Complete '+name)&&'completed';
+    },lessonName,30000).then(handle=>handle.jsonValue());
+    assert.equal(completion,'completed');
     await page.getByRole('button',{name:'Close',exact:true}).tap();
     const finished=JSON.parse(await readStudySave());
     assert.deepEqual(finished.receipts.map(receipt=>receipt.request.source),
       ['adventure:quest:accept','adventure:school:study','adventure:quest:complete']);
     assert.equal(JSON.parse(finished.state).run.status,'completed');
     report.study.finished=finished;
+    console.log('Completed the original lesson at the classroom through the Adventure Journal');
   }
   await menu();
   if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
@@ -263,5 +282,5 @@ try{
   throw error;
 }finally{
   await writeFile(process.env.MW_SCHOOL_REPORT??'civ-reviewed-v55-desert-schoolhouse-browser.json',JSON.stringify(report,null,2)+'\n');
-  await browser.close();
+  if(browser)await browser.close();else await context.close();
 }
