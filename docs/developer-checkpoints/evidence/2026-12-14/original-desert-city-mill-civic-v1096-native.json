@@ -1,0 +1,126 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "seed": 1775983142,
+  "generator": "mythwrought-world-ascension-v120",
+  "site": {
+    "id": "civ:surface-v1:1775983142:1:2",
+    "classification": "city",
+    "biome": "desert",
+    "center": [
+      1179,
+      11,
+      1925
+    ],
+    "radius": 48,
+    "minY": 4,
+    "maxY": 12,
+    "bearingSamples": 25,
+    "surfaceMaterials": [
+      257,
+      258,
+      259,
+      260,
+      261
+    ],
+    "waterSamples": 0
+  },
+  "geometryReads": 7,
+  "results": [
+    {
+      "canonicalId": "r3:mill:desert:medium:1",
+      "sourceVersion": "c877c428155e0878f4d8e88c0e8d60a89a349012ea01735225197ba7b0464cd5",
+      "role": "industry",
+      "state": "intrinsic-construction-limit",
+      "owner": "manual14",
+      "cells": 2267,
+      "limit": 2048,
+      "attempts": 0
+    },
+    {
+      "canonicalId": "r3:mill:desert:medium:2",
+      "sourceVersion": "1fc56e408da9ce9ed44a2c01750de5955d92ae2453f9ffaa01584c65404461f2",
+      "role": "industry",
+      "state": "intrinsic-construction-limit",
+      "owner": "manual14",
+      "cells": 2221,
+      "limit": 2048,
+      "attempts": 0
+    },
+    {
+      "canonicalId": "r3:mill:desert:medium:3",
+      "sourceVersion": "2041bb3bf3d3c4f681f8220ced80827a1efa73e250ba2d5764eaf6d802160364",
+      "role": "industry",
+      "state": "intrinsic-construction-limit",
+      "owner": "manual14",
+      "cells": 5250,
+      "limit": 2048,
+      "attempts": 0
+    },
+    {
+      "canonicalId": "r3:mill:desert:medium:4",
+      "sourceVersion": "e7ddddccf70d3304296b0f86a10299d69b4af33e57f336829d6826dba896dcec",
+      "role": "industry",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 4273,
+      "indexedRefusals": 4069,
+      "refusals": {
+        "surface-rise": 1592,
+        "plot-surface": 1273,
+        "foundation-depth": 1257,
+        "pack3-section-budget": 58,
+        "road": 50,
+        "already-tested-pose": 39,
+        "entrance": 4
+      },
+      "mountedRefusals": []
+    },
+    {
+      "canonicalId": "r4:civic-hall:desert:medium:02",
+      "sourceVersion": "0379c865c38e020329530ba033db4da0d6426452ebb7429b5073718a4ddb0810",
+      "role": "civic",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 16880,
+      "indexedRefusals": 9353,
+      "refusals": {
+        "pack3-section-budget": 966,
+        "pack3-uncertified-rotation": 3402,
+        "plot-surface": 4894,
+        "road": 390,
+        "foundation-depth": 3871,
+        "surface-rise": 2088,
+        "already-tested-pose": 1269
+      },
+      "mountedRefusals": []
+    },
+    {
+      "canonicalId": "r4:embassy:desert:medium:01",
+      "sourceVersion": "d2c9b82583bff026ae9e23c73f8d849124cb7030a59f3b900c302ffe0fa29386",
+      "role": "civic",
+      "state": "source-contract-exception",
+      "reason": "Original source requires a different receiving construction owner"
+    },
+    {
+      "canonicalId": "r4:schoolhouse:desert:medium:01",
+      "sourceVersion": "27ae8b4099f06a2771a1563cc65db6db291e2ba9f5773393d5c9a8fb1572df8a",
+      "role": "education",
+      "state": "exception",
+      "centers": 16,
+      "attempts": 17084,
+      "indexedRefusals": 16918,
+      "refusals": {
+        "foundation-depth": 5220,
+        "surface-rise": 5972,
+        "plot-surface": 5864,
+        "road": 16,
+        "entrance": 12
+      },
+      "mountedRefusals": []
+    }
+  ],
+  "saveUnchanged": true,
+  "productionQualified": false,
+  "milliseconds": 424967
+}

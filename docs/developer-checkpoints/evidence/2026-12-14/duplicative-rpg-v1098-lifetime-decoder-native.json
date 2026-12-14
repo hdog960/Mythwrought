@@ -1,0 +1,110 @@
+{
+  "scope": "Native Node replay on a shared Linux host with 10000 histories and a deterministic read-only terrain source",
+  "originalArchiveAndOutputPreserved": true,
+  "baseline": {
+    "release": "20261214-shared-city-religion-rc1",
+    "source": "ade11a61fa0609822094301bad138e80d1ee18e0",
+    "samples": [
+      {
+        "restoreMs": 741.2841720000001,
+        "replayMs": 2928.002226,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 45233408
+      },
+      {
+        "restoreMs": 721.9253899999994,
+        "replayMs": 2448.2687749999996,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 88920776
+      },
+      {
+        "restoreMs": 586.1220569999987,
+        "replayMs": 1924.5431450000015,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 50360488
+      },
+      {
+        "restoreMs": 401.84332300000096,
+        "replayMs": 2095.9364910000004,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 55952256
+      },
+      {
+        "restoreMs": 752.7191509999993,
+        "replayMs": 3089.528471999998,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 51373568
+      }
+    ]
+  },
+  "candidate": {
+    "release": "20261214-temporal-recording-rc1",
+    "manifest": "782b6334a1962058a6e535ad2c927b3a9193eb1352aa20d1cc3110ccd08b60e7",
+    "samples": [
+      {
+        "restoreMs": 589.4895199999996,
+        "replayMs": 1827.6119370000001,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 50807048
+      },
+      {
+        "restoreMs": 370.5267480000002,
+        "replayMs": 1964.197518,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 64397936
+      },
+      {
+        "restoreMs": 629.6638500000008,
+        "replayMs": 1891.2750969999997,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 60562496
+      },
+      {
+        "restoreMs": 454.594873,
+        "replayMs": 1658.6626510000006,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 63366264
+      },
+      {
+        "restoreMs": 556.8959699999996,
+        "replayMs": 1600.8658759999998,
+        "processed": 670000,
+        "slices": 655,
+        "cacheBytes": 99004,
+        "discovered": 106,
+        "heapBytes": 59840320
+      }
+    ]
+  },
+  "medianReplayMilliseconds": {
+    "baseline": 2448.2687749999996,
+    "candidate": 1827.6119370000001
+  }
+}

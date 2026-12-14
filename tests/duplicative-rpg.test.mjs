@@ -297,6 +297,9 @@ test('binary pose codec preserves float bits and verifies checksums, grammar and
   const infiniteX = new Uint8Array([77, 87, 68, 1, 1, 0, 0xc0, 0xf0, 0x7f, 0, 0, 0, 0]);
   assert.throws(() => new LifetimeRecording({ id: 99, count: 1, last: 1, complete: false,
     data: infiniteX, hash: integrity(infiniteX) }, false), /Invalid recorded pose/);
+  const partialPose = infiniteX.slice(0, 8);
+  assert.throws(() => new LifetimeRecording({ id: 99, count: 1, last: 1, complete: false,
+    data: partialPose, hash: integrity(partialPose) }, false), /Truncated lifetime recording/);
   const invalidDimension = new Uint8Array([77, 87, 68, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0]);
   assert.throws(() => new LifetimeRecording({ id: 99, count: 1, last: 1, complete: false,
     data: invalidDimension, hash: integrity(invalidDimension) }, false), /Invalid dimension/);

@@ -139,7 +139,10 @@ export class DuplicativeSession {
           throw new Error('Movement receipt must contain accepted motion substeps; use arrival for a discontinuity');
         // Most physics samples remain in the same column. No stencil work or
         // traversal allocation is needed until an accepted boundary crossing.
-        if (Math.floor(actor.pose.x) !== Math.floor(row.pose.x) || Math.floor(actor.pose.z) !== Math.floor(row.pose.z))
+        const x = Math.floor(row.pose.x), z = Math.floor(row.pose.z);
+        const span = Math.abs(Math.floor(actor.pose.x) - x) + Math.abs(Math.floor(actor.pose.z) - z);
+        if (span === 1) this.#occupy(dimension, x, z);
+        else if (span > 1)
           for (const [x, z] of crossedColumns(actor.pose, row.pose)) this.#occupy(dimension, x, z);
       } else this.#occupy(dimension, Math.floor(row.pose.x), Math.floor(row.pose.z));
       if (historical) this.#index.move(actor, dimension, row.pose);

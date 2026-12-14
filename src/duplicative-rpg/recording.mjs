@@ -151,13 +151,17 @@ class LifetimeCursor {
   }
 
   #readPose() {
+    const data = this.#data, poseBytes = this.#pose;
+    let cursor = this.#offset;
     for (let i = 0; i < POSE_FIELDS.length; i++) {
       const offset = i * 8;
-      for (let changed = this.#byte(); changed; changed &= changed - 1) {
+      for (let changed = data[cursor++]; changed; changed &= changed - 1) {
         const byteIndex = 31 - Math.clz32(changed & -changed);
-        this.#pose[offset + byteIndex] = this.#byte();
+        poseBytes[offset + byteIndex] = data[cursor++];
       }
     }
+    if (cursor > data.length) throw new Error('Truncated lifetime recording');
+    this.#offset = cursor;
     const x = this.#view.getFloat64(0, true), y = this.#view.getFloat64(8, true), z = this.#view.getFloat64(16, true);
     const yaw = this.#view.getFloat64(24, true), pitch = this.#view.getFloat64(32, true);
     if (this.#verify) {

@@ -9,13 +9,16 @@ import { cinnabarProduceWorkday } from '../../src/civilization/original-cinnabar
 import { representedSettlementFunctions } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { settlementClassForSite } from '../../src/civilization/settlement-identity.mjs';
 import { review as westernTown } from '../../assets/civilization/negative1247-v55-western-desert-town/review.mjs';
+import { review as desertCity } from '../../assets/civilization/seed32231-v55-desert-city/review.mjs';
 import { openOriginalServiceProduction } from './write-original-service-production.mjs';
 
 const [production, output, ...extra] = process.argv.slice(2);
 const westernHousing = extra[0] === '--western-housing';
 const villageHousing = extra[0] === '--village-housing';
 const cityMarket = extra[0] === '--city-cinnabar';
-assert.ok(production && output && extra.length === Number(westernHousing || villageHousing || cityMarket),
+const cityHousing = extra[0] === '--city-housing';
+const city = cityMarket || cityHousing;
+assert.ok(production && output && extra.length === Number(westernHousing || villageHousing || city),
   'Pass the pinned production catalog, a new output directory and optionally the housing or City market evidence family');
 const began = performance.now();
 const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
@@ -31,7 +34,7 @@ const scopes = new Map([
 const sources = new Map(catalog.sources.map(source => [source.canonicalId, source]));
 const admissions = new Map(packet.admissions.map(admission => [admission.canonicalId, admission]));
 const checked = [];
-for (const [file, role] of westernHousing || villageHousing || cityMarket ? [] : scopes) {
+for (const [file, role] of westernHousing || villageHousing || city ? [] : scopes) {
   const bytes = await readFile(new URL(file, evidence));
   const proof = JSON.parse(bytes);
   assert.deepEqual([proof.builderHead, proof.builderTree], [builderHead, builderTree]);
@@ -178,9 +181,58 @@ if (cityMarket) {
     previousApproval, placementContractSha256: sha(JSON.stringify(admission.placement)), classes: ['town', 'city'],
     versionScopedPlacements: placements, installedMarket: 'sha256:' + sha(installed), retainedEvidence: { ...admission.receipts } });
 }
+if (cityHousing) {
+  const [native, installed, ...terrain] = await Promise.all([
+    '../2026-12-12/v552-desert-city-native-residents.json', '../2026-12-12/v552-desert-city-stock-residents.json',
+    '../2026-12-14/original-desert-city-housing-v1096-first-native.json',
+    '../2026-12-14/original-desert-city-housing-v1096-second-native.json',
+  ].map(file => readFile(new URL(file, evidence))));
+  const reviewed = JSON.parse(native), runtime = JSON.parse(installed);
+  assert.equal(settlementClassForSite(desertCity.scope.site), 'city');
+  for (const { scope, placementSha256, pavedStageSha256 } of [reviewed, runtime])
+    assert.deepEqual([scope, placementSha256, pavedStageSha256],
+      [desertCity.scope, desertCity.placementSha256, desertCity.pavedStageSha256]);
+  assert.ok(runtime.pass && runtime.exactColdOrdinarySave && runtime.residents.exactColdWorkday &&
+    runtime.residents.registered === reviewed.logicalPopulation && runtime.residents.restored.actor.grounded);
+  assert.deepEqual(runtime.errors, []);
+  for (const canonicalId of ['r1:house:desert:medium:011', 'r1:house:desert:medium:018']) {
+    const admission = admissions.get(canonicalId);
+    const { sourceVersion, origin, turns } = desertCity.selection.find(plot => plot.canonicalId === canonicalId);
+    assert.equal(sources.get(canonicalId).version, sourceVersion);
+    assert.equal(admission.sourceVersion, sourceVersion);
+    assert.deepEqual([admission.settlements, admission.placement.orientations], [['village', 'town'], [turns]]);
+    const rooms = reviewed.homes.filter(home => home.house === canonicalId).sort((a, b) => a.room.localeCompare(b.room));
+    assert.equal(rooms.length, admission.residentCapacity);
+    assert.equal(new Set(rooms.map(home => home.room)).size, rooms.length);
+    assert.ok(rooms.every(home => home.sourceVersion === sourceVersion && home.positions > 1 && home.homeRouteSha256));
+    const relativeBeds = (homes, placed) => homes.map(({ room, bed, variant, rotation, positions }) =>
+      [room, bed.map((value, axis) => value - placed[axis]), variant, rotation, positions]);
+    const places = terrain.flatMap(bytes => {
+      const proof = JSON.parse(bytes), { site, seed, generator } = proof;
+      assert.deepEqual([proof.builderHead, proof.builderTree, site.biome], [builderHead, builderTree, 'desert']);
+      assert.equal(settlementClassForSite(site.id), 'city');
+      assert.ok(proof.saveUnchanged && seed !== desertCity.scope.seed);
+      const row = proof.results.find(result => result.canonicalId === canonicalId);
+      assert.equal(row?.sourceVersion, sourceVersion);
+      if (row.state !== 'native-placement') return [];
+      const placed = row.accepted;
+      assert.equal(placed.turns, turns);
+      assert.ok(placed.interiors.exactColdHousing && placed.mountedEntrances.length === 1);
+      const placedRooms = placed.interiors.rooms.map(({ room, bed, bedVariant: variant, bedRotation: rotation, routePositions: positions }) =>
+        ({ room, bed, variant, rotation, positions })).sort((a, b) => a.room.localeCompare(b.room));
+      assert.deepEqual(relativeBeds(placedRooms, placed.origin), relativeBeds(rooms, origin));
+      return { seed, site: site.id, generator, origin: placed.origin, stageSha256: placed.stageSha256, evidence: 'sha256:' + sha(bytes) };
+    });
+    assert.ok(places.length > 0);
+    checked.push({ canonicalId, sourceVersion, role: 'housing', scope: 'original three-bedroom City residence', turns, rooms: rooms.length,
+      previousApproval: admission.receipts.approval, placementContractSha256: sha(JSON.stringify(admission.placement)),
+      classes: ['village', 'town', 'city'], reviewedCity: 'sha256:' + sha(native), installedCity: 'sha256:' + sha(installed),
+      versionScopedPlacements: places, retainedEvidence: { ...admission.receipts } });
+  }
+}
 assert.ok(checked.length > 0);
 assert.equal(new Set(checked.map(row => row.canonicalId)).size, checked.length);
-const additionalUses = cityMarket ? { additionalCityUses: checked.length } : { additionalTownUses: checked.length };
+const additionalUses = city ? { additionalCityUses: checked.length } : { additionalTownUses: checked.length };
 const record = JSON.stringify({ schema: 'mythwrought.original-service-eligibility.v1', builderHead, builderTree,
   previousProductionVersions: admissions.size, ...additionalUses, settlementPlacementsApproved: 0,
   entries: checked }, null, 2) + '\n';
@@ -209,8 +261,8 @@ assert.equal(opened.qualifiedVersions, admissions.size);
 assert.equal(opened.catalog.query({}).length, 3030);
 for (const use of checked) {
   const entry = opened.catalog.get(use.canonicalId);
-  assert.ok((cityMarket ? ['medium', 'large'] : ['small', 'medium']).includes(entry.size));
-  assert.ok(representedSettlementFunctions(cityMarket ? 'city' : 'town', [entry.category]).includes(use.role));
+  assert.ok((city ? ['medium', 'large'] : ['small', 'medium']).includes(entry.size));
+  assert.ok(representedSettlementFunctions(city ? 'city' : 'town', [entry.category]).includes(use.role));
   assert.deepEqual(entry.settlements, use.classes.toSorted());
   assert.equal(entry.biome, use.canonicalId.split(':')[2]);
   assert.deepEqual(entry.placement.surfaceKinds, admissions.get(use.canonicalId).placement.surfaceKinds);
