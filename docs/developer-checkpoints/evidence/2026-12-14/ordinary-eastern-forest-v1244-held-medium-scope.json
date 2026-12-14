@@ -1,0 +1,71 @@
+{
+  "site": "civ:surface-v1:17666723:-1:-1",
+  "seed": 17666723,
+  "generator": "mythwrought-world-ascension-v120",
+  "clearing": 2,
+  "runtimeBase": "8d6fa6c1eaae3e9d5f90f605c1525e0bb067d787",
+  "existingProductionControl": {
+    "path": "ordinary-eastern-forest-v1235-reconciliation.json",
+    "existingPlots": 7,
+    "requiredPlots": 8,
+    "existingBeds": 6,
+    "requiredBeds": 8
+  },
+  "catalog": {
+    "previousQualifiedVersions": 190,
+    "currentQualifiedVersions": 191,
+    "identicalEnchantedForestApprovalRows": 33,
+    "productionApprovalSha256": "966077f2d05ae5817d95d4086b582f2c5f3da68e9a8125b9fe9c4b508f5f705a",
+    "villageApprovedVersions": 28,
+    "villageUniqueBuildingCapacity": 23,
+    "nominalCapacity": [
+      {
+        "plots": 6,
+        "beds": 9
+      },
+      {
+        "plots": 7,
+        "beds": 11
+      },
+      {
+        "plots": 8,
+        "beds": 13
+      }
+    ]
+  },
+  "originalRoomProof": "../2026-12-13/ordinary-residential-family-native-02.json.gz",
+  "reusedExistingOriginals": "assets/civilization/ordinary-desert-production/housing",
+  "existingReservations": "ordinary-eastern-forest-v1235-held-lot-bounds.json",
+  "preload": "ordinary-eastern-forest-v1235-held-lot-preload.mjs",
+  "report": {
+    "path": "ordinary-eastern-forest-v1244-held-medium-native.json.gz",
+    "sha256": "70e97e594897174e4a75ce822fd98de011892a290605aec43c838ff23e114e93",
+    "uncompressedSha256": "49806be577fd72a29bc50f76eaa78cfc1d6da2c1096ba3a9efe3e1b0a5561d6b"
+  },
+  "measured": {
+    "endToEndMilliseconds": 111322,
+    "worldMilliseconds": 29973,
+    "authenticatedTransfers": 2,
+    "archiveReads": 0
+  },
+  "selected": [
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:012",
+      "sourceVersion": "0554cac96a3492248d2d42d4377386a6030bdc7f49c39960dfd84a8b38f220b4",
+      "turns": 1,
+      "authoredBeds": 3,
+      "rankedCenters": 0,
+      "placementAttempts": 0
+    },
+    {
+      "canonicalId": "r1:house:enchanted-forest:medium:016",
+      "sourceVersion": "5952f5032d915848531d247b1c7436b19770d46254bf79fa28292403c860b08e",
+      "turns": 1,
+      "authoredBeds": 2,
+      "rankedCenters": 0,
+      "placementAttempts": 0
+    }
+  ],
+  "scope": "The two original housing variants were screened with the existing seven lot reservations. No final building was placed.",
+  "strictSettlementQualified": false
+}
