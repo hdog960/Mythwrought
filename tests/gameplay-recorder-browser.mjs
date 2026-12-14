@@ -10,6 +10,7 @@ import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-reco
 const captureSeconds=MAX_CAPTURE_MS/1000;
 const manualCaptureMs=3150;
 const manualCaptureMaxMs=4500;
+const manualMinimumActiveMs=2450;
 const offline=process.argv.includes('--offline');
 const defaultGpu=process.argv.includes('--default-gpu');
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -58,12 +59,12 @@ async function beginCapture(){
   await page.locator('#scene').focus();
 }
 async function runManualCapture(){
-  await page.evaluate(({durationMs,limitMs})=>{
+  await page.evaluate(({durationMs,limitMs,minimumActiveMs})=>{
     const button=document.querySelector('#captureToggle');
     const scene=document.querySelector('#scene');
     const active=()=>button.getAttribute('aria-pressed')==='true';
     const minimumLiveFrames=3;
-    const timing={targetMs:durationMs,limitMs,minimumLiveFrames};
+    const timing={targetMs:durationMs,limitMs,minimumActiveMs,minimumLiveFrames};
     const listeners=new AbortController();
     const options={capture:true,signal:listeners.signal};
     const stopTarget=new Promise(resolve=>{
@@ -71,15 +72,14 @@ async function runManualCapture(){
       function offerStop(){
         const now=performance.now();
         if(timing.requestedAtMs===undefined||timing.deadlineReadyAtMs!==undefined||now>timing.latestStopAtMs)return;
-        const remaining=timing.deadlineAtMs-now;
+        if(!active()||timing.activatedAtMs===undefined)return;
+        const remaining=Math.max(timing.deadlineAtMs,timing.activatedAtMs+minimumActiveMs)-now;
         if(remaining>0){
           clearTimeout(deadlineTimer);
           deadlineTimer=setTimeout(offerStop,Math.ceil(remaining));
           return;
         }
-        if(!active()||timing.activatedAtMs===undefined)return;
-        // The encoder may activate after the requested deadline. Give it
-        // actual gameplay frames while the original manual window is open.
+        // Require both enough active recording time and actual movement frames inside the original manual window.
         if(Number(scene.dataset.renderedFrames)-timing.framesAtActivation<minimumLiveFrames){
           requestAnimationFrame(offerStop);
           return;
@@ -126,7 +126,7 @@ async function runManualCapture(){
       if(event.isTrusted&&event.code==='ArrowRight')timing.movementStartedAtMs=performance.now();
     },options);
     window.__recorderManualCaptureTest={timing,stopTarget};
-  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs});
+  },{durationMs:manualCaptureMs,limitMs:manualCaptureMaxMs,minimumActiveMs:manualMinimumActiveMs});
   try{
     await Promise.all([
       (async()=>{
@@ -138,6 +138,9 @@ async function runManualCapture(){
       })(),
       (async()=>{
         await page.locator('#captureToggle').click();
+        // Let the real encoder finish starting before moving the original camera.
+        await page.waitForFunction(()=>document.querySelector('#captureToggle').getAttribute('aria-pressed')==='true',null,
+          {timeout:manualCaptureMaxMs});
         await page.locator('#scene').focus();
         await page.keyboard.down('ArrowRight');
       })()
@@ -148,10 +151,10 @@ async function runManualCapture(){
   }
   const timing=report.manualCaptureTiming;
   assert.ok(timing?.activatedAtMs>=timing?.requestedAtMs&&timing?.stopClickedAtMs>=timing?.deadlineAtMs&&
-    timing.stopClickedAtMs<=timing.latestStopAtMs&&timing.stopClickedAtMs>=timing.activatedAtMs&&
+    timing.stopClickedAtMs<=timing.latestStopAtMs&&timing.stopElapsedFromActivationMs>=timing.minimumActiveMs&&
     timing.framesAtStop-timing.framesAtActivation>=timing.minimumLiveFrames,
     'Trusted manual stop did not reach the active Recorder with live frames inside the original capture window');
-  assert.ok(timing.movementStartedAtMs>=timing.requestedAtMs&&timing.movementStartedAtMs<timing.stopClickedAtMs,
+  assert.ok(timing.movementStartedAtMs>=timing.activatedAtMs&&timing.movementStartedAtMs<timing.stopClickedAtMs,
     'Trusted gameplay movement did not begin during the manual recording');
 }
 async function getClip(){

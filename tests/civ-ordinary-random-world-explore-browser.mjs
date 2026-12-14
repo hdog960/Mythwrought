@@ -138,6 +138,11 @@ async function verifyInstalledDocument(navigation, field) {
 try {
   await context.setOffline(true);
   await verifyInstalledDocument(await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }), 'navigation');
+  report.stage = 'load the ordinary production owner offline';
+  assert.ok(await page.evaluate(async () => {
+    const { openOrdinaryDesertProduction } = await import('/src/civilization/ordinary-desert-production.mjs');
+    return typeof openOrdinaryDesertProduction === 'function';
+  }));
   const spawn = await wait(({ seed, generator }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     const status = game?.ordinarySettlementStatus();
