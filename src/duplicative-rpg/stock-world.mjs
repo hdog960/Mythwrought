@@ -1,5 +1,6 @@
 import { applyBlockAction, inspectBlockTarget } from '../blocks.mjs';
 import { isPack2LiveId } from '../pack2-integration.mjs';
+import { COYOTE_TIME, JUMP_BUFFER } from '../physics.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { frontierSurveyQuests } from '../veilreach-expansion/frontier-quests.mjs';
 import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
@@ -23,6 +24,16 @@ const windcutQuestLedgers = new Map([
 function acceptsWindcutQuest({ receipt }) {
   const ledger = windcutQuestLedgers.get(receipt.outcome?.questId);
   return receipt.operation === 'quest-progress' && Boolean(ledger) && receipt.provenance?.ledger === ledger;
+}
+
+function readSavedMovement(runtime) {
+  // v1 checkpoints written before movement capture keep their original default.
+  if (runtime?.movement === undefined) return undefined;
+  const { vX, vY, vZ, onGround, coyote, jumpBuffer } = runtime.movement ?? {};
+  if (![vX, vY, vZ, coyote, jumpBuffer].every(Number.isFinite) || typeof onGround !== 'boolean' ||
+      coyote < 0 || coyote > COYOTE_TIME || jumpBuffer < 0 || jumpBuffer > JUMP_BUFFER)
+    throw new Error('Saved lifetime movement requires recovery');
+  return { vX, vY, vZ, onGround, coyote, jumpBuffer };
 }
 
 /** Install the physical column gate at the original world read/write boundary. */
@@ -87,6 +98,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   try {
     const saved = await store.load(slot);
     if (create === Boolean(saved)) throw new Error(create ? 'Duplicative RPG slot already exists' : 'Saved lifetime checkpoint is unavailable');
+    const movement = readSavedMovement(saved?.runtime);
     if (saved) {
       if (saved.state.identity.seed !== seed) throw new Error('Saved lifetime checkpoint belongs to another seed');
       session = DuplicativeSession.restore(saved, ports);
@@ -103,14 +115,14 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       revision = await store.commit(slot, session);
     }
     mountStockColumnGate(world, session.view());
-    driver = createMotionDriver(session);
+    driver = createMotionDriver(session, movement);
   } catch (error) {
     store.close();
     throw error;
   }
 
   async function persist() {
-    const runtime = pending || health !== 100 ? { pending, health } : null;
+    const runtime = { pending, health, movement: driver.movementState() };
     revision = await store.commit(slot, session, revision, { runtime });
     return revision;
   }

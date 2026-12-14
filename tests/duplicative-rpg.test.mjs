@@ -12,6 +12,10 @@ import {integrity, LifetimeRecording, LifetimeWriter} from '../src/duplicative-r
 import {projectBaseVoxel, projectReceipts} from '../src/duplicative-rpg/projection.mjs';
 import {DuplicativeSession} from '../src/duplicative-rpg/session.mjs';
 import {CURRENT_GENERATOR, LEGACY_GENERATOR, openCanonicalOverworld} from '../src/duplicative-rpg/voxel-adapter.mjs';
+import {openCheckpointStore} from '../src/duplicative-rpg/checkpoint-store.mjs';
+import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
+import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 
 const p = (x, z, y = 3, yaw = 0) => ({x, y, z, yaw, pitch: 0});
 const identity = {seed: 179, generator: 'qualification-source-v1', startTime: 42000000,
@@ -348,6 +352,85 @@ test('current player uses native physics and only accepted motion reveals column
   assert.deepEqual(s.player.pose,identity.spawn);
   s.advanceTo(900000);
   assert.deepEqual(s.actorState(1).pose,end);
+});
+
+test('stock lifetime saves resume native momentum and accept older checkpoints that omit it', async () => {
+  // Model the IndexedDB request boundary and cloning of checkpoint metadata.
+  // This case keeps one active life and does not read the completed-life store.
+  let head;
+  const indexedDB = {
+    open() {
+      const request = {result: {
+        close() {},
+        transaction() {
+          const tx = {
+            objectStore(name) {
+              if (name === 'lives') return {};
+              assert.equal(name, 'heads');
+              return {
+                get() {
+                  const lookup = {result: structuredClone(head)};
+                  queueMicrotask(() => lookup.onsuccess());
+                  return lookup;
+                },
+                put(value) { head = structuredClone(value); },
+              };
+            },
+          };
+          setImmediate(() => tx.oncomplete());
+          return tx;
+        },
+      }};
+      queueMicrotask(() => request.onsuccess());
+      return request;
+    },
+  };
+  const seed = 179;
+  const openNative = () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, CURRENT_GENERATOR)));
+  const settings = {indexedDB, seed, openNative};
+  const live = await openStockDuplicativeWorld({...settings, create: true});
+  assert.ok(live.step({forward: 1, jump: true}));
+  for (let frame = 0; frame < 8; frame++) assert.ok(live.step({forward: 1}));
+  const savedPose = live.session.player.pose;
+  const savedMovement = live.movementState();
+  assert.equal(savedMovement.onGround, false);
+  assert.ok(savedMovement.vY > 0 && Math.abs(savedMovement.vZ) > 0);
+  const revision = await live.save();
+  const checkpoint = await openCheckpointStore(indexedDB, 'mythwrought-duplicative-rpg-checkpoints-v1');
+  try {
+    const resumed = await openStockDuplicativeWorld(settings);
+    assert.equal(resumed.revision, revision);
+    assert.deepEqual(resumed.session.player.pose, savedPose);
+    assert.deepEqual(resumed.movementState(), savedMovement);
+    for (let frame = 0; frame < 12; frame++) {
+      const input = {forward: .5, strafe: -.25};
+      assert.ok(live.step(input));
+      assert.ok(resumed.step(input));
+      assert.deepEqual(resumed.session.player.pose, live.session.player.pose);
+      assert.deepEqual(resumed.movementState(), live.movementState());
+      assert.deepEqual(resumed.session.statistics(), live.session.statistics());
+    }
+    resumed.close();
+
+    // Keep the older runtime envelope, with health but no movement record.
+    const priorRuntime = {health: 93, pending: null};
+    const priorRevision = await checkpoint.commit(String(seed), live.session, revision, {runtime: priorRuntime});
+    const legacy = await openStockDuplicativeWorld(settings);
+    assert.equal(legacy.health, 93);
+    assert.deepEqual(legacy.session.player.pose, live.session.player.pose);
+    assert.equal(legacy.movementState().vY, 0);
+    legacy.close();
+
+    await checkpoint.commit(String(seed), live.session, priorRevision,
+      {runtime: {...priorRuntime, movement: {...savedMovement, jumpBuffer: -1}}});
+    await assert.rejects(openStockDuplicativeWorld(settings), /movement requires recovery/);
+    const previous = await checkpoint.load(String(seed), {previous: true});
+    assert.equal(previous.revision, priorRevision);
+    assert.deepEqual(previous.runtime, priorRuntime);
+  } finally {
+    checkpoint.close();
+    live.close();
+  }
 });
 
 test('instance batching processes all visible actors, spatial culling leaves simulation intact', () => {
