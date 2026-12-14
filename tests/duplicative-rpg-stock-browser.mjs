@@ -16,7 +16,8 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut,
   DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
   DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
-  DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile } = process.env;
+  DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile,
+  DUPLICATIVE_STOCK_WEDGE_GROUND: wedgeGroundFile, DUPLICATIVE_STOCK_WEDGE_UPPER: wedgeUpperFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -42,13 +43,17 @@ const replayFile = replayChapter?.file;
 assert.ok(!replayFile || !groundFile && !resumeFile && !hollowFile && mode === 'duplicative-rpg' && damageFixture === 'goblin');
 assert.ok(!chapterResumeFile || replayFile);
 assert.equal(Boolean(crewReplayFile && !chapterResumeFile), Boolean(crewGroundFile));
+assert.equal(Boolean(wedgeGroundFile), Boolean(wedgeUpperFile));
+assert.ok(!wedgeGroundFile || mode === 'duplicative-rpg' && !replayFile && !groundFile && !resumeFile && damageFixture === 'goblin');
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
 const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
 const chapterResume = chapterResumeFile && JSON.parse(await readFile(chapterResumeFile));
 const crewGround = crewGroundFile && JSON.parse(await readFile(crewGroundFile));
-const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '');
+const wedge = wedgeGroundFile && await Promise.all([wedgeGroundFile, wedgeUpperFile].map(async file => JSON.parse(await readFile(file))));
+const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '') +
+  (wedge ? '&frontier-botany=windfold-chain' : '');
 if (resume) {
   assert.ok(journey && resume.seed === seed && resume.mode === mode);
   if (verifyWindcut) {
@@ -172,22 +177,22 @@ async function combatDeath() {
   assert.equal(await page.evaluate(() => navigator.onLine), false);
 }
 
-async function returnCrewToGround() {
-  assert.equal(crewGround.seed, seed);
-  assert.equal(crewGround.generator, report.created.profile.generator);
-  assert.ok(crewGround.unchanged);
+async function returnFromNorthLift(course, label, walkField, landingField) {
+  assert.equal(course.seed, seed);
+  assert.equal(course.generator, report.created.profile.generator);
+  assert.ok(course.unchanged);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  report.stage = 'walk the original Crew route back to the north landing for combat';
-  report.crewReturn = [];
+  report.stage = 'walk the original ' + label + ' route back to the north landing for combat';
+  report[walkField] = [];
   await save();
-  for (const { route, routeSha256, reverse } of crewGround.legs.toReversed()) {
+  for (const { route, routeSha256, reverse } of course.legs.toReversed()) {
     assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), routeSha256);
     assert.ok(reverse.ok);
     for (const point of overlandStops(route.toReversed(), [])) {
-      report.crewReturn.push({ point, reached: await walkStockStop(page, point, -.22) });
+      report[walkField].push({ point, reached: await walkStockStop(page, point, -.22) });
     }
   }
-  const { x, z, lower, upper } = crewGround.vent;
+  const { x, z, lower, upper } = course.vent;
   await page.evaluate(({ x, z }) => {
     document.activeElement?.blur();
     const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
@@ -215,7 +220,7 @@ async function returnCrewToGround() {
     }), { x, z, upper });
     assert.ok(rim.arrived, JSON.stringify(rim));
   } finally { await page.keyboard.up('w'); }
-  report.crewLanding = await wait(({ x, z, lower }) => {
+  report[landingField] = await wait(({ x, z, lower }) => {
     const pose = window.__mythwroughtTest.m5ObservedPose();
     return pose.onGround && Math.abs(pose.feet - lower) < .03 && Math.hypot(pose.x - x, pose.z - z) < .32 && pose;
   }, { x, z, lower });
@@ -564,7 +569,7 @@ async function verifyFrontierChapterReplay() {
     report.created = opened;
     assert.equal(opened.temporal.revision, chapterReplay.reopened.temporal.revision);
     assert.deepEqual(await accounts(1), accountsAfterDeath);
-    if (crewGround) await returnCrewToGround();
+    if (crewGround) await returnFromNorthLift(crewGround, 'Crew', 'crewReturn', 'crewLanding');
     await combatDeath();
   }
   report[archive] = await readRecordedQuestRows(page, seed, questId, true);
@@ -582,6 +587,89 @@ async function verifyFrontierChapterReplay() {
   assert.equal(report.reopened.temporal.revision, report.saved.revision);
   report[recovered] = await accounts(2);
   assert.deepEqual(report[recovered], accountsAfterDeath);
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  assert.equal(await historicalBytes(), historical);
+}
+
+async function verifyBoundWedge() {
+  const [ground, upper] = wedge;
+  for (const course of wedge) assert.deepEqual([course.seed, course.generator], [seed, report.created.profile.generator]);
+  assert.ok(ground.terrainAndPack2Exact && upper.unchanged);
+  report.wedgeWalk = [];
+  async function walk({ route, routeSha256, forward, reverse }) {
+    assert.ok(forward.ok && reverse.ok);
+    assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), routeSha256);
+    for (const point of overlandStops(route, [])) report.wedgeWalk.push({ point, reached: await walkStockStop(page, point, -.22) });
+    await save();
+  }
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  const twig = 'artifice:material:dry-twig', shard = 'artifice:material:flint-shard';
+  const item = 'artifice:tool:bound-wedge', slot = 'frontier-tool';
+  report.wedgeHarvests = [];
+  async function gather(cell, height, item, count) {
+    report.stage = 'harvest original Bound Wedge material at ' + cell.join(',');
+    await aimStockVoxel(page, cell, height);
+    await page.locator('#dig').tap();
+    await wait(({ item, count }) => window.__mythwroughtTest.duplicativeStatus()?.inventory[item] === count, { item, count });
+    const accepted = (await readStockFrontierReceipts(page, seed, 1)).at(-1);
+    assert.deepEqual([accepted.outcome.cell, accepted.outcome.itemId, accepted.outcome.quantity], [cell, item, 1]);
+    report.wedgeHarvests.push(accepted);
+    await save();
+  }
+  report.stage = 'walk to the original fallen bough';
+  await walk(ground.legs[0]);
+  await gather([38, 9, 94], .32, twig, 1);
+  report.stage = 'walk to the original Gleamstep north vent';
+  await walk(ground.legs[1]);
+  const { x, z, lower, upper: height } = upper.vent;
+  await walkStockStop(page, [x, lower, z], -.22);
+  await page.evaluate(() => window.__mythwroughtTest.setOrientation(0, -.22));
+  await page.keyboard.press('Space');
+  await wait(height => window.__mythwroughtTest.m5ObservedPose().feet >= height - .04, height);
+  await walkStockStop(page, [upper.exit[0] + .5, upper.exit[1], upper.exit[2] + .5], -.22);
+  for (const [index, leg] of upper.legs.entries()) {
+    await walk(leg);
+    await gather(leg.cell, leg.aim[1] - leg.cell[1], index < 3 ? shard : plantFiber, index < 3 ? index + 1 : index - 2);
+  }
+  report.stage = 'craft and equip Bound Wedge through the stock inventory';
+  await page.locator('#menu').tap();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  const inventory = page.locator('#frontierInventory');
+  await inventory.getByRole('button', { name: 'Craft Bound Wedge', exact: true }).tap();
+  await inventory.getByText('1 × Bound Wedge', { exact: true }).waitFor();
+  await inventory.getByRole('button', { name: 'Equip Bound Wedge', exact: true }).tap();
+  const equipped = (life, archived) => wait(({ life, archived, item, slot }) => {
+    const game = window.__mythwroughtTest, state = game?.duplicativeStatus();
+    const owner = game?.duplicativeActor(1), current = game?.duplicativeActor(2);
+    return state?.player.id === life && owner?.inventory[item]?.count === 1 && owner.equipment[slot]?.itemId === item &&
+      (!archived || current) && { owner: owner.equipment, stock: owner.inventory,
+        current: current?.equipment ?? null, currentStock: current?.inventory ?? null, at: state.statistics.currentTime };
+  }, { life, archived, item, slot }, 1200000);
+  report.equipped = await equipped(1, false);
+  assert.deepEqual(report.equipped.stock, { [item]: { count: 1 } });
+  assert.equal((await readStockFrontierReceipts(page, seed, 1)).at(-1).source, 'artifice:recipe:bound-wedge');
+  await page.locator('#closeHelp').tap();
+  report.savedEquipped = await saveActiveLifetime();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+  assert.equal((await modeReady()).temporal.revision, report.savedEquipped.revision);
+  assert.deepEqual((await equipped(1, false)).owner, { [slot]: { itemId: item } });
+  await returnFromNorthLift(upper, 'Bound Wedge', 'wedgeReturn', 'wedgeLanding');
+  await combatDeath();
+  report.stage = 'replay Bound Wedge equipment after the stock death';
+  await save();
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  report.replayedEquipment = await equipped(2, true);
+  assert.deepEqual(report.replayedEquipment.owner, report.equipped.owner);
+  assert.deepEqual(report.replayedEquipment.stock, report.equipped.stock);
+  assert.deepEqual([report.replayedEquipment.current, report.replayedEquipment.currentStock], [{}, {}]);
+  report.saved = await saveActiveLifetime();
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+  report.reopened = await modeReady();
+  assert.equal(report.reopened.temporal.revision, report.saved.revision);
+  const recovered = await equipped(2, true);
+  for (const field of ['owner', 'stock', 'current', 'currentStock']) assert.deepEqual(recovered[field], report.replayedEquipment[field]);
+  report.recoveredEquipment = recovered;
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   assert.equal(await historicalBytes(), historical);
 }
@@ -674,6 +762,8 @@ try {
 
   if (chapterReplay) {
     assert.equal(report.reopened.temporal.player.id, 2);
+  } else if (wedge) {
+    await verifyBoundWedge();
   } else if (verifyWindcut) {
     await verifyWindcutQuest();
   } else if (journey) {
@@ -746,6 +836,7 @@ try {
   }
   assert.deepEqual(report.errors, []);
   report.stage = chapterReplay ? `stock ${replayChapter.name} historical outcomes and offline recovery verified` :
+    wedge ? 'stock Bound Wedge gathering, equipment and historical recovery verified' :
     hollow ? 'stock Under the Crown progression and offline recovery verified' :
     verifyWindcut ? 'stock Windcut quest, historical quest progression and offline recovery verified' :
     journey ? 'stock original gathering, health death, duplicate owner outcomes and offline recovery verified' :
@@ -756,7 +847,7 @@ try {
 } catch (error) {
   report.failure = error.message;
   report.status = await page.locator('#status').textContent({ timeout: 1000 }).catch(() => null);
-  if (verifyWindcut || chapterReplay) report.replayDiagnostic = await page.evaluate(() => ({
+  if (verifyWindcut || chapterReplay || wedge) report.replayDiagnostic = await page.evaluate(() => ({
     temporal: window.__mythwroughtTest?.duplicativeStatus(), historical: window.__mythwroughtTest?.duplicativeActor(1),
     menuOpen: Boolean(document.querySelector('#closeHelp')?.getClientRects().length),
   })).catch(() => null);

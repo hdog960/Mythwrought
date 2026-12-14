@@ -160,13 +160,20 @@ export async function verifyOrdinaryDesertTownServices({ page, identity, report,
   assert.equal(await page.evaluate(() => navigator.onLine), false);
   assert.equal(await readLedger(page, identity), exactLedger);
   const recovery = await page.evaluate(async identity => {
-    const { inspectCombinedVillagePlacement } = await import('/src/civilization/service-placement.mjs');
-    return inspectCombinedVillagePlacement({ indexedDB, identity, isCurrent: () => true, includePaving: true });
+    const [{ inspectCombinedVillagePlacement }, { readVillageCohortPlacements }] = await Promise.all([
+      import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-stage.mjs'),
+    ]);
+    const { receipt, placementSha256, pavedStageSha256 } = await inspectCombinedVillagePlacement({
+      indexedDB, identity, isCurrent: () => true, includePaving: true,
+    });
+    return { placementSha256, pavedStageSha256, plots: readVillageCohortPlacements(receipt.request.evidence, receipt.outcome) };
   }, identity);
   assert.deepEqual([recovery.placementSha256, recovery.pavedStageSha256], [stages.placement, stages.paving]);
+  assert.ok(recovery.plots?.length >= 12);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   await verifyMap();
   assert.deepEqual(report.errors, []);
-  report.cold = { residents: live.citizens, exactPlacement: true, exactPaving: true, exactLedger: true, exactMap: true };
+  report.cold = { residents: live.citizens, exactPlacement: true, exactPaving: true, exactLedger: true, exactMap: true,
+    offline: true, plots: recovery.plots };
   report.stage = 'stock ordinary Desert Town services and offline recovery verified';
 }
