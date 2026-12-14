@@ -72,10 +72,11 @@ const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const commonTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
 const turnReportOption = selection.find(value => value.startsWith('--turns-from='));
+const paveWorkplaces = selection.find(value => value === '--pave-hearth-workplaces');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
-  priorOption, siteOption, wideCityOption].includes(value));
+  priorOption, siteOption, wideCityOption, paveWorkplaces].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -84,7 +85,8 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number.isSafeInteger(alternateSite) && selection.length === ids.length + Number(Boolean(directoryOption)) +
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
-  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(wideCityOption)) && (!wideCityOption || classification === 'city') &&
+  Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) &&
+  (!wideCityOption || classification === 'city') && (!paveWorkplaces || hearthReport && classification === 'village') &&
   [homeOption, villageHomeOption, forestOption, hearthOption, shelterOption].filter(Boolean).length <= 1 &&
   (!retainedOption || !priorOption && (retainedWorkplace ? hearthReport : shelterReport)) &&
   (!(homeOption || villageHomeOption) || homeReport),
@@ -472,7 +474,7 @@ for (const canonicalId of ids) {
       const placementEvidence = { origin: plan.origin, turns: plan.turns, foundations: plan.foundationCells,
         stageSha256: createHash('sha256').update(stage.record).digest('hex'), mountedEntrances: plan.entrances, interiors };
       if (retained) assert.equal(placementEvidence.stageSha256, retained.stageSha256, 'Retained placement bytes changed before road qualification');
-      if (shelterReport || retainedWorkplace || inn) {
+      if (shelterReport || retainedWorkplace || inn || paveWorkplaces) {
         const scopedRoad = prepareScopedAccess(cold, readback.storage, survey, candidate);
         if (scopedRoad.ok) {
           await writeFile(artifact + (shelterReport ? '.shelter.json' : inn ? '.inn.json' : '.workplace.json'),
