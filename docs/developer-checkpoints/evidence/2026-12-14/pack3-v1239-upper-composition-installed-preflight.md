@@ -14,4 +14,10 @@ $env:CIV_INDEXED_ROOF_REPORT = $newAttemptReport
 node tests/civ-upper-compact-roof-composition-browser.mjs
 ```
 
-The native staging correction also passed 31 separate native placement, dense geometry, Pack 3 live storage, sidecar and Pack 5 regression checks. The exact browser result remains pending.
+The native staging correction also passed 31 separate native placement, dense geometry, Pack 3 live storage, sidecar and Pack 5 regression checks.
+
+## First installed result
+
+The first attempt passed on exact published v1239 checkpoint `625a81422d585c970bed9a85673cd724f42693be` using harness `fdf477e6fe78757d310410d2ebab7c5f0adec963`. The physical owner drew both original terrain and the exact compact roof with the expected vertex and index buffer digests before and after a disconnected service-worker reload. The same 84 cells and independent schema-1 save recovered. Native upper residency measured 1,079,052 bytes over three owners before reload and 698,244 bytes in one owner after reload. The renderer fault checks and browser error list stayed empty.
+
+The separate literal replay at the original upper elevation preserved all 7,684 ordered source triangles with zero UV error. Above detail exercised 190,343 art-active pixels and stayed within one RGB value. Beneath exercised 23,065 and matched byte for byte. Both silhouettes matched exactly. The first report SHA-256 is `4d9ad9c9c063cb3026d8d5ce2b3d683f91413ea32105729bff19f91e3182dc73`. This is one installed exact composed physical owner. Device acceptance and production catalog decisions retain their separate gates. [First installed report](pack3-v1239-upper-composition-first-installed.json)
