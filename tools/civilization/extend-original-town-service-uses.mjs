@@ -12,7 +12,9 @@ import { openOriginalServiceProduction } from './write-original-service-producti
 
 const [production, output, ...extra] = process.argv.slice(2);
 const westernHousing = extra[0] === '--western-housing';
-assert.ok(production && output && extra.length === Number(westernHousing), 'Pass the pinned production catalog and a new output directory');
+const villageHousing = extra[0] === '--village-housing';
+assert.ok(production && output && extra.length === Number(westernHousing || villageHousing),
+  'Pass the pinned production catalog, a new output directory and optionally the housing evidence family');
 const began = performance.now();
 const builderHead = 'adcdef7351e4c18a0129c50624cad4f7889e828b';
 const builderTree = '37724a4ae58188243c8482dc97f36ba1cdc39b37';
@@ -27,7 +29,7 @@ const scopes = new Map([
 const sources = new Map(catalog.sources.map(source => [source.canonicalId, source]));
 const admissions = new Map(packet.admissions.map(admission => [admission.canonicalId, admission]));
 const checked = [];
-for (const [file, role] of westernHousing ? [] : scopes) {
+for (const [file, role] of westernHousing || villageHousing ? [] : scopes) {
   const bytes = await readFile(new URL(file, evidence));
   const proof = JSON.parse(bytes);
   assert.deepEqual([proof.builderHead, proof.builderTree], [builderHead, builderTree]);
@@ -89,6 +91,43 @@ if (westernHousing) {
     checked.push({ canonicalId, sourceVersion, role: 'housing', scope: 'original Town residences', turns, rooms: homes.length,
       previousApproval: previous, placementContractSha256: sha(JSON.stringify(admission.placement)), classes: ['village', 'town'],
       nativeTownRoutes: 'sha256:' + sha(native), installedTownResidents: 'sha256:' + sha(installed), retainedEvidence: { ...admission.receipts } });
+  }
+}
+if (villageHousing) {
+  const [prior, representative, native, installed] = await Promise.all([
+    readFile(new URL('ordinary-desert-production-nine-versions.json', evidence)),
+    readFile(new URL('../2026-12-14/original-western-desert-town-housing-v1066-decision.json', evidence)),
+    readFile(new URL('../2026-12-12/v917-western-desert-town-native.json', evidence)),
+    readFile(new URL('../2026-12-12/v917-western-desert-town-stock.json', evidence)),
+  ]);
+  const qualification = JSON.parse(prior), shared = JSON.parse(representative), routes = JSON.parse(native), runtime = JSON.parse(installed);
+  for (const proof of [qualification, shared]) assert.deepEqual([proof.builderHead, proof.builderTree], [builderHead, builderTree]);
+  assert.equal(routes.builderHead, builderHead);
+  assert.equal(settlementClassForSite(routes.scope.site), 'town');
+  assert.ok(runtime.pass && runtime.exactColdOrdinarySave && runtime.residents.exactColdWorkday && runtime.residents.restored.actor.grounded);
+  assert.deepEqual(runtime.errors, []);
+  const witnessedTown = shared.entries.find(row => row.canonicalId.startsWith('r1:house:desert:small:') && row.rooms === 2);
+  assert.ok(witnessedTown && witnessedTown.classes.includes('town'));
+  assert.deepEqual([witnessedTown.nativeTownRoutes, witnessedTown.installedTownResidents], ['sha256:' + sha(native), 'sha256:' + sha(installed)]);
+  for (const { canonicalId, sourceVersion, orientation: turns, residentCapacity: beds, functional, installedResidents, placements,
+    structural, visual } of qualification.buildings) {
+    const admission = admissions.get(canonicalId);
+    if (!canonicalId.startsWith('r1:house:desert:small:') || admission?.settlements?.includes('town')) continue;
+    const previous = 'sha256:' + sha(prior) + '#' + canonicalId;
+    assert.deepEqual([sources.get(canonicalId).version, admission.sourceVersion, admission.receipts.approval, admission.residentCapacity],
+      [sourceVersion, sourceVersion, previous, beds]);
+    assert.deepEqual(admission.settlements, ['village']);
+    assert.deepEqual(admission.placement.orientations, [turns]);
+    assert.ok(beds === witnessedTown.rooms && installedResidents.length === beds && new Set(installedResidents).size === beds &&
+      structural.sourceCells > 0 && structural.nativeStandingCells > 0 && functional.nativeDoorPairs > 0 && functional.stockEntryVerified && visual.sha256);
+    assert.ok(new Set(placements.map(row => row.scope.seed)).size >= 2 && placements.every(row => row.turns === turns &&
+      row.placementSha256 && row.pavingSha256 && row.pavingCells > 0 && row.rooms.length === beds &&
+      row.rooms.every(room => room.bedVariant && room.bidirectionalPositions > 1 &&
+        installedResidents.some(id => id.endsWith('-' + room.room)))));
+    checked.push({ canonicalId, sourceVersion, role: 'housing', scope: 'original small Desert residences', turns, rooms: beds,
+      previousApproval: previous, placementContractSha256: sha(JSON.stringify(admission.placement)), classes: ['village', 'town'],
+      versionScopedPlacements: placements, installedResidents, retainedEvidence: { ...admission.receipts },
+      sharedTownHousing: 'sha256:' + sha(representative) + '#' + witnessedTown.canonicalId });
   }
 }
 assert.ok(checked.length > 0);

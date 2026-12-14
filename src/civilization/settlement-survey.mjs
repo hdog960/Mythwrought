@@ -348,7 +348,12 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     while (plots.length < offer.count) {
       const placed = yield* scanSlot(plots.length, searchOptions);
       if (!isCurrent()) return { ok: false, state: 'stale-world' };
-      if (placed) continue;
+      if (placed) {
+        // A wide search for one Town building does not imply the next
+        // original footprint needs the wider districts as well.
+        if (rankedTown && searchOptions === secondary) searchOptions = primary;
+        continue;
+      }
       if (!secondary || searchOptions === secondary) break;
       searchOptions = secondary;
       yield 'fallback-district';

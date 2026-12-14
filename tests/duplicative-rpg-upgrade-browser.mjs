@@ -78,14 +78,20 @@ try {
     assert.ok(navigation?.fromServiceWorker());
     const installed = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
     assert.equal(installed, release);
-    const state = await wait(({ seed, cell, history }) => {
+    report.coldBoot = { release, stage: 'recover the saved lifetime' };
+    await save();
+    await wait(seed => {
+      const state = window.__mythwroughtTest?.duplicativeStatus();
+      return state?.original.seed === seed && !state.paused;
+    }, witness.seed);
+    const state = await page.evaluate(({ cell, history }) => {
       const game = window.__mythwroughtTest;
-      const state = game?.duplicativeStatus();
-      return state?.original.seed === seed && !state.paused && {
+      const state = game.duplicativeStatus();
+      return {
         original: state.original, player: state.player, revision: state.revision, discoveries: state.statistics.discoveredColumns,
         ...(cell && { block: game.block(...cell) }), historical: localStorage.getItem(history), offline: !navigator.onLine,
       };
-    }, { seed: witness.seed, cell: witness.construction?.cell, history: worldSlotKey(179) });
+    }, { cell: witness.construction?.cell ?? null, history: worldSlotKey(179) });
     assert.equal(state.revision, expectedRevision);
     assert.deepEqual(state.original, original);
     if (!witness.construction) assert.deepEqual(state.player, witness.reopened.temporal.player);

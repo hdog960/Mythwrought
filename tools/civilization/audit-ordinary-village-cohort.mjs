@@ -268,7 +268,11 @@ for (const seed of seeds) {
       ...(requirePopulation ? { residentCapacity: production?.residentCapacity ?? candidateCapacity } : {}),
       rankVillageFoundations: true, rankExactVillageFoundations: screenPoses || snowCandidate, rankTownFoundations: useProduction,
       ...(roof ? { verifyPlot: roof.verifyPlot } : {}),
-      ...(selectedRegion ? { onRoadSurvey: road => roads.push(road) } : {}),
+      ...(selectedRegion ? { onRoadSurvey(road) {
+        roads.push(road);
+        if (classification !== 'village') console.log(JSON.stringify({ stage: 'road progress', site: site.id,
+          plots: road.endpoints.length, connected: road.connected.length, complete: road.complete, checkedPairs: road.checks.length }));
+      } } : {}),
       onPlotSurvey({ canonicalId, slot, selectedCount, placed, centers, attempts, refusals, indexedRefusals = 0 }) {
         const total = checks.get(canonicalId) ?? { searches: 0, centers: 0, attempts: 0, refusals: {} };
         total.searches++;
@@ -295,6 +299,8 @@ for (const seed of seeds) {
       ...(roof ? { preparePlot: roof.preparePlot } : {}), async verifyLayout(proposal) {
       function refused(result) {
         refusedLayouts[result.state] = (refusedLayouts[result.state] ?? 0) + 1;
+        if (selectedRegion && classification !== 'village') console.log(JSON.stringify({ stage: 'native draft refused', site: site.id,
+          state: result.state, reason: result.reason, sectionKey: result.sectionKey, missing: result.missing, beds: result.beds }));
         return { ...result, retry: true };
       }
       try {

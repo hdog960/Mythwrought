@@ -15,7 +15,8 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_BUILD: verifyBuild, DUPLICATIVE_STOCK_ABORT_ACTION: abortAction,
   DUPLICATIVE_STOCK_HEALTH_CHECK: verifyHealth, DUPLICATIVE_STOCK_WINDCUT: verifyWindcut,
   DUPLICATIVE_STOCK_HOLLOW: hollowFile, DUPLICATIVE_STOCK_HOLLOW_REPLAY: hollowReplayFile,
-  DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile } = process.env;
+  DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
+  DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -39,10 +40,12 @@ assert.ok(replayChapters.length <= 1);
 const [replayChapter] = replayChapters;
 const replayFile = replayChapter?.file;
 assert.ok(!replayFile || !groundFile && !resumeFile && !hollowFile && mode === 'duplicative-rpg' && damageFixture === 'goblin');
+assert.equal(Boolean(crewReplayFile), Boolean(crewGroundFile));
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
 const chapterReplay = replayFile && JSON.parse(await readFile(replayFile));
+const crewGround = crewGroundFile && JSON.parse(await readFile(crewGroundFile));
 const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '');
 if (resume) {
   assert.ok(journey && resume.seed === seed && resume.mode === mode);
@@ -140,10 +143,12 @@ async function acceptedRush(lifetime) {
 
 async function combatDeath() {
   report.stage = 'die through stock creature combat';
-  const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 240000 });
+  const navigation = page.waitForNavigation({ waitUntil: 'domcontentloaded', timeout: 240000 })
+    .then(response => ({ response }), error => ({ error }));
   if (damageFixture === 'goblin') {
     if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
     report.hostile = await page.evaluate(species => window.__mythwroughtTest.mobAcceptanceFixture(species, { freeze: false }), damageFixture);
+    await save();
     await page.locator('#closeHelp').tap();
   }
   report.healthBeforeReset = await wait(() => {
@@ -151,7 +156,9 @@ async function combatDeath() {
     return health > 0 && health < 100 && health;
   });
   await save();
-  assert.ok((await navigation)?.fromServiceWorker());
+  const { response, error } = await navigation;
+  if (error) throw error;
+  assert.ok(response?.fromServiceWorker());
   report.afterDeath = await modeReady();
   const next = report.afterDeath.temporal;
   assert.deepEqual(next.original, report.created.temporal.original);
@@ -161,6 +168,56 @@ async function combatDeath() {
   await wait(() => document.querySelector('#scene')?.dataset.mobHealth === '100');
   assert.ok(await page.evaluate(() => Boolean(window.__mythwroughtTest.duplicativeActor(1))));
   assert.equal(await page.evaluate(() => navigator.onLine), false);
+}
+
+async function returnCrewToGround() {
+  assert.equal(crewGround.seed, seed);
+  assert.equal(crewGround.generator, report.created.profile.generator);
+  assert.ok(crewGround.unchanged);
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  report.stage = 'walk the original Crew route back to the north landing for combat';
+  report.crewReturn = [];
+  await save();
+  for (const { route, routeSha256, reverse } of crewGround.legs.toReversed()) {
+    assert.equal(createHash('sha256').update(JSON.stringify(route)).digest('hex'), routeSha256);
+    assert.ok(reverse.ok);
+    for (const point of overlandStops(route.toReversed(), [])) {
+      report.crewReturn.push({ point, reached: await walkStockStop(page, point, -.22) });
+    }
+  }
+  const { x, z, lower, upper } = crewGround.vent;
+  await page.evaluate(({ x, z }) => {
+    document.activeElement?.blur();
+    const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+    game.setOrientation(Math.atan2(x - pose.x, z - pose.z), -.22);
+  }, { x, z });
+  await page.keyboard.down('w');
+  try {
+    const rim = await page.evaluate(({ x, z, upper }) => new Promise(resolve => {
+      const until = performance.now() + 45000;
+      function watch() {
+        const pose = window.__mythwroughtTest.m5ObservedPose();
+        const arrived = Math.hypot(pose.x - x, pose.z - z) < .16 && Math.abs(pose.feet - upper) < .4;
+        if (arrived || performance.now() > until) {
+          document.dispatchEvent(new KeyboardEvent('keyup', { key: 'w', code: 'KeyW', bubbles: true }));
+          if (arrived) {
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ', code: 'Space', bubbles: true }));
+            document.dispatchEvent(new KeyboardEvent('keyup', { key: ' ', code: 'Space', bubbles: true }));
+          }
+          resolve({ arrived, pose });
+          return;
+        }
+        requestAnimationFrame(watch);
+      }
+      requestAnimationFrame(watch);
+    }), { x, z, upper });
+    assert.ok(rim.arrived, JSON.stringify(rim));
+  } finally { await page.keyboard.up('w'); }
+  report.crewLanding = await wait(({ x, z, lower }) => {
+    const pose = window.__mythwroughtTest.m5ObservedPose();
+    return pose.onGround && Math.abs(pose.feet - lower) < .03 && Math.hypot(pose.x - x, pose.z - z) < .32 && pose;
+  }, { x, z, lower });
+  await save();
 }
 
 async function saveActiveLifetime() {
@@ -492,6 +549,7 @@ async function verifyFrontierChapterReplay() {
   const accountsAfterDeath = { historical: expectedQuest, current: null,
     ...(itemId && { historicalItem: { count: 1 }, currentItem: null }) };
   assert.deepEqual(await accounts(1), accountsAfterDeath);
+  if (crewGround) await returnCrewToGround();
   await combatDeath();
   report[archive] = await readRecordedQuestRows(page, seed, questId, true);
   assert.deepEqual(report[archive].map(row => row.receipt), expectedReceipts);

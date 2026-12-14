@@ -1,0 +1,94 @@
+{
+  "release": "20261214-small-desert-town-housing-rc1",
+  "errors": [],
+  "catalog": {
+    "checked": [
+      {
+        "canonicalId": "r1:house:desert:small:015",
+        "sourceVersion": "691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          3
+        ],
+        "rooms": 2
+      },
+      {
+        "canonicalId": "r1:house:desert:small:012",
+        "sourceVersion": "215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          3
+        ],
+        "rooms": 2
+      },
+      {
+        "canonicalId": "r1:house:desert:small:011",
+        "sourceVersion": "b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84",
+        "classes": [
+          "town",
+          "village"
+        ],
+        "turns": [
+          3
+        ],
+        "rooms": 2
+      }
+    ],
+    "offline": true,
+    "qualifiedVersions": 120,
+    "originalVersions": 3030,
+    "town": {
+      "biome": "desert",
+      "classification": "town",
+      "originalSizes": [
+        12,
+        16
+      ],
+      "minimumResidents": 16,
+      "qualifiedVersions": 21,
+      "uniqueBuildingCapacity": 21,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 12,
+          "possibleBeds": 24,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 13,
+          "possibleBeds": 26,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 14,
+          "possibleBeds": 28,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 15,
+          "possibleBeds": 30,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 16,
+          "possibleBeds": 32,
+          "state": "ready-for-terrain-survey"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/seed27051-desert-village/691d7d7e1fe302524fa500d5f71c9a0a4f19af5bdeef15dfd86a7575ff1a8c78.json.gz",
+      "/assets/civilization/seed27051-desert-village/215f985769bf82253eee01497b30eaf9b7128a139a78c52af6d0be8adfbd0e33.json.gz",
+      "/assets/civilization/seed27051-desert-village/b5e99f21e34862c4285010c1b2c853158833096b994dc92cfbb2af3973858c84.json.gz"
+    ]
+  },
+  "stage": "exact original Town catalog and building payloads verified offline"
+}
