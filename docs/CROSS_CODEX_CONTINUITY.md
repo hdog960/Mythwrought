@@ -182,7 +182,7 @@ $proofs = 'prismatic','dreadmire','golden' | ForEach-Object { "--overland-native
 node tests/aetherwilds-surveyed-gateway-browser.mjs --plain-preview --linked-overland --overland-harvest @proofs
 ```
 
-The linked stock test reuses the original route prefixes and qualifies each harvest and cold receipt individually. The native endpoint receipt records the exact finite plans, fresh terrain observations and duplicate refusals. The installed journey and its paired return retain a separate result. [Native endpoint evidence](developer-checkpoints/evidence/2026-12-14/original-linked-v121-finite-harvest-native-endpoints.json)
+The linked stock test reuses the original route prefixes and qualifies each harvest and cold receipt individually. Exact v1224 on seed `-757` verified the original Prismatic Facet Orchid, Dreadmire Night Pod and Golden Savannah Dawn Cactus, each with its own harvest, depletion and byte-exact offline journal. The three post-gateway legs ran in one linked journey with 761 outbound and 761 return stops, ending at the paired rod with main-world crossing receipt 24 and unchanged terrain. The original underground recipe positions were staged. The Windows Chromium run took approximately 26 minutes with the Temperate browser active for part of the run. It reused one gateway setup for all three cases. No like-for-like wall-time comparison was measured. [Native endpoint evidence](developer-checkpoints/evidence/2026-12-14/original-linked-v121-finite-harvest-native-endpoints.json) · [Complete installed linked evidence](developer-checkpoints/evidence/2026-12-14/original-aetherwilds-v1224-linked-three-harvests-stock-installed.json.gz)
 
 ## Resume Personal after a controlled Codex restart
 
