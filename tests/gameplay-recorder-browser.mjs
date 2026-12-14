@@ -44,6 +44,17 @@ function checkVideoSize(clip,canvas){
     assert.ok(pixels===source||pixels===even,`Unexpected video dimension ${pixels} from canvas ${source}`);
   }
 }
+async function beginCapture(){
+  const button=page.locator('#captureToggle');
+  await button.click();
+  await page.waitForFunction(()=>{
+    const active=document.querySelector('#captureToggle')?.getAttribute('aria-pressed')==='true';
+    return active||document.querySelector('#capturePanel')?.hidden===false;
+  },null,{timeout:15000});
+  assert.equal(await button.getAttribute('aria-pressed'),'true',
+    'Recorder did not start: '+await page.locator('#captureInfo').textContent());
+  await page.locator('#scene').focus();
+}
 async function getClip(){
   await page.waitForFunction(()=>{
     const panel=document.querySelector('#capturePanel');
@@ -156,8 +167,7 @@ try{
   const beforeSave=await saved();
   const firstFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
   const shortCanvas=await canvasSize();
-  await page.locator('#captureToggle').click();
-  await page.locator('#scene').focus();
+  await beginCapture();
   await page.keyboard.down('ArrowRight');
   await page.waitForTimeout(3150);
   await page.keyboard.up('ArrowRight');
@@ -180,8 +190,7 @@ try{
   assert.ok(await page.locator('#capturePanel').isHidden());
   const fullCanvas=await canvasSize();
   assert.deepEqual(fullCanvas,shortCanvas,'Canvas dimensions changed between recordings');
-  await page.locator('#captureToggle').click();
-  await page.locator('#scene').focus();
+  await beginCapture();
   await page.keyboard.down('ArrowRight');
   let full;
   try{full=await getClip();} // Wait for the actual automatic stop during movement.
