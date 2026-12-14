@@ -1,0 +1,65 @@
+{
+  "schema": "mythwrought.original-service-production.v1",
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+  "priorProductionVersions": 177,
+  "newlyAdmitted": 2,
+  "entries": [
+    {
+      "canonicalId": "r1:stable:snow:medium:004",
+      "sourceVersion": "7508ef429649a24477819797183164711adc93d7f2a697adbcb6091215687f81",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "owned animal shelter",
+      "nativeSnapshot": "efee3145bc428cbac876d13f2d9f7a16079f4f6ec77b0f14ec0f81da74988bf8",
+      "coveredPens": [
+        "west-forward",
+        "west-middle",
+        "west-rear",
+        "east-forward",
+        "east-middle",
+        "east-rear"
+      ],
+      "roofPeakVertices": 0,
+      "fixtureOverrides": [],
+      "native": "sha256:b97645ef97882291bd4057c68bf506f38f85c04b7eef8211a1f3e6574f113ab1#r1:stable:snow:medium:004",
+      "functional": "sha256:75f6fde056dd5f927daf2f0ceb5132ba46a56215dca6ce41f5ff3b14afcbcdad#r1:stable:snow:medium:004",
+      "installedRepresentativeTerrain": "sha256:fa9658e4387718adff32d8627bc4d8a686dabc8d81d94fdda2e3d74d37b24ab9#civ:surface-v1:1518278573:-1:3",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m1-cross-biome-plans.mjs",
+        "blob": "d7a65145270ce8dc28dfdd6980ed083ca0e8edf7"
+      },
+      "placementContractSha256": "42f6611cdbf3b797c4c53ab0af821cefcc8a3974df6eb48b9bc2171a54513de7"
+    },
+    {
+      "canonicalId": "r1:stable:temperate:medium:004",
+      "sourceVersion": "74a7172fd5e59a4bfb1b38cee0b92c768a67e5d21e4ac4afe383efe94f816d76",
+      "turns": 0,
+      "classes": [
+        "village"
+      ],
+      "role": "owned animal shelter",
+      "nativeSnapshot": "93cc86acd09db492ebb460db5bb91df3d8be3ef31f110fe3f4f5d34f275a20bc",
+      "coveredPens": [
+        "west-front-empty-pen",
+        "west-middle-empty-pen",
+        "west-back-empty-pen",
+        "east-front-empty-pen",
+        "east-middle-empty-pen",
+        "east-back-empty-pen"
+      ],
+      "roofPeakVertices": 0,
+      "fixtureOverrides": [],
+      "native": "sha256:b97645ef97882291bd4057c68bf506f38f85c04b7eef8211a1f3e6574f113ab1#r1:stable:temperate:medium:004",
+      "functional": "sha256:f59f8a3cf01c469aa3bf890f323ef384feb6c4c112c149adb73de37f69cdb8fc#r1:stable:temperate:medium:004",
+      "installedRepresentativeTerrain": "sha256:61dce97f5881b979aac692f22477cb1cfb61bd5ed0cc4f9f10e939b99a295132#civ:surface-v1:-1828312652:2:0",
+      "source": {
+        "path": "src/building-pool/roadmap-1b/m2-diverse-regions.mjs",
+        "blob": "cf4526cec43e1211d0175998c9e9d257857dc63b"
+      },
+      "placementContractSha256": "ff08f983b53e386f13fb6661be7665e726dea733183980623bf6c3d863376cae"
+    }
+  ]
+}

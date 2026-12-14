@@ -86,7 +86,9 @@ function prepareRoadPlacement(prepareRoad, { getWorld, storage, site, route, rou
   const includePack3 = Boolean(world.pack3Runtime?.size()) || storage.getItem(pack3OverlayKey(seed)) !== null;
   const saveOwners = { includePack3, allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true };
   const before = readVillagePlacementSave(storage, seed, saveOwners);
-  if (before.base[0] !== JSON.stringify(world.save()) || before.pack2[0] !== JSON.stringify(world.pack2Snapshot()))
+  const pack2 = world.pack2Snapshot();
+  if (before.base[0] !== JSON.stringify(world.save()) ||
+      (before.pack2[0] === null ? pack2.cells.length !== 0 : before.pack2[0] !== JSON.stringify(pack2)))
     return { ok: false, state: 'unsaved-source' };
   if (includePack3 && (!world.pack3Runtime || before.pack3[0] !== world.pack3Runtime.serialize()))
     return { ok: false, state: 'unsaved-source' };

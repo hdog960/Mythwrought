@@ -59,7 +59,7 @@ const classification = classFlag ? classFlag.slice('--class='.length) : 'village
 const targetCount = expandHousing ? 6 : Number(countFlag?.match(/^--count=(\d+)$/)?.[1] ?? 0);
 const requirePopulation = populationFlag === '--population' || usesProductionCatalog || expandHousing;
 const packageOnly = populationFlag === '--package-qualification';
-const biomes = regionalCandidate ? ['temperate', 'mountain', 'enchanted-forest'] : useProduction ? civilizationBiomes : ['desert', 'snow'];
+const biomes = regionalCandidate ? ['temperate', 'mountain', 'enchanted-forest', 'snow'] : useProduction ? civilizationBiomes : ['desert', 'snow'];
 assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && limit > 0 && limit <= 8 &&
   Number.isSafeInteger(cohortStart) && cohortStart >= 0 && cohortStart <= 64 &&
   (populationFlag === undefined || useProduction || regionalCandidate || (snowCandidate ? biome === 'snow' : (requirePopulation || packageOnly) && biome === 'desert')) &&
@@ -73,7 +73,7 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   (!citySiteFlag || !clearingFlag && !townSiteFlag && useProduction && biome === 'desert' && classification === 'city' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
-  Boolean(builderFlag) === regionalCandidate && Boolean(innFlag || bathFlag) === regionalCandidate && (!stableFlag || regionalCandidate) &&
+  Boolean(builderFlag) === regionalCandidate && Boolean(innFlag || stableFlag || bathFlag) === regionalCandidate &&
   (!(barnFlag || bathFlag) || regionalCandidate && biome === 'enchanted-forest') &&
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
   (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&

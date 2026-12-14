@@ -10,9 +10,10 @@ import { openVillagePlacementStage } from '../../src/civilization/placement-stag
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
-const [builder, production, output, nativePath, terrainPath, installedPath, ...extra] = process.argv.slice(2);
-assert.ok(builder && production && output && nativePath && terrainPath && installedPath && !extra.length,
-  'Pass the pinned Builder, prior packet, new output, native shelter, mounted terrain and installed shelter evidence');
+const [builder, production, output, nativePath, ...witnessPaths] = process.argv.slice(2);
+assert.ok(builder && production && output && nativePath && witnessPaths.length >= 2 && witnessPaths.length <= 12 &&
+  witnessPaths.length % 2 === 0,
+  'Pass the pinned Builder, prior packet, new output, native shelter and pairs of mounted terrain and installed shelter evidence');
 const started = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const readReport = (path, bytes) => JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -26,35 +27,46 @@ const priorFixtures = readFile(receivingFile).then(
     throw error;
   },
 );
-const [{ catalog, packet, geometry }, nativeBytes, terrainBytes, installedBytes, existingFixtures] = await Promise.all([
-  openOriginalServiceProduction(production, { builderHead, builderTree }), readFile(nativePath), readFile(terrainPath), readFile(installedPath),
-  priorFixtures,
+const [{ catalog, packet, geometry }, nativeBytes, existingFixtures, ...witnessBytes] = await Promise.all([
+  openOriginalServiceProduction(production, { builderHead, builderTree }), readFile(nativePath), priorFixtures,
+  ...witnessPaths.map(path => readFile(path)),
 ]);
-const native = readReport(nativePath, nativeBytes), stages = readReport(terrainPath, terrainBytes);
-const installed = readReport(installedPath, installedBytes);
+const native = readReport(nativePath, nativeBytes);
 assert.deepEqual([native.builderHead, native.builderTree], [builderHead, builderTree]);
-assert.equal(installed.stage, 'original regional stable sheltered the same owned animal offline');
-assert.deepEqual(installed.errors, []);
-assert.ok(installed.untamedRefused && installed.exactOfflineOwnership);
-assert.equal(installed.recoveredId, installed.cow.entityId);
-const { canonicalId: installedId, sourceVersion: installedVersion, turns: installedTurns, origin } = installed.stable;
-const representative = originalRegionalStableShelters.find(stable => stable.canonicalId === installedId);
-assert.deepEqual([installedVersion, installedTurns], [representative.sourceVersion, representative.turns]);
-const { placement, paving = stages.paved } = stages;
-const { stage } = openVillagePlacementStage(placement, installed.identity);
-const { stage: road } = openVillagePlacementStage(paving, installed.identity);
-assert.ok(stage && road.road.length);
-assert.deepEqual(installed.receipts, [sha(placement), sha(paving)]);
-const plot = stage.plots.find(row => row.canonicalId === installedId);
-assert.deepEqual([plot.sourceVersion, plot.turns, plot.origin], [installedVersion, installedTurns, origin]);
+const witnesses = new Map();
+for (let index = 0; index < witnessPaths.length; index += 2) {
+  const [terrainBytes, installedBytes] = witnessBytes.slice(index, index + 2);
+  const stages = readReport(witnessPaths[index], terrainBytes);
+  const installed = readReport(witnessPaths[index + 1], installedBytes);
+  assert.equal(installed.stage, 'original regional stable sheltered the same owned animal offline');
+  assert.deepEqual(installed.errors, []);
+  assert.ok(installed.untamedRefused && installed.exactOfflineOwnership);
+  assert.equal(installed.recoveredId, installed.cow.entityId);
+  const { canonicalId, sourceVersion, turns, origin } = installed.stable;
+  const representative = originalRegionalStableShelters.find(stable => stable.canonicalId === canonicalId);
+  assert.deepEqual([sourceVersion, turns], [representative.sourceVersion, representative.turns]);
+  const { placement, paving = stages.paved } = stages;
+  const { stage } = openVillagePlacementStage(placement, installed.identity);
+  const { stage: road } = openVillagePlacementStage(paving, installed.identity);
+  assert.ok(stage && road.road.length);
+  assert.deepEqual(installed.receipts, [sha(placement), sha(paving)]);
+  const plot = stage.plots.find(row => row.canonicalId === canonicalId);
+  assert.deepEqual([plot.sourceVersion, plot.turns, plot.origin], [sourceVersion, turns, origin]);
+  assert.ok(!witnesses.has(canonicalId), 'Use one exact installed receipt per original shelter');
+  witnesses.set(canonicalId, { representative, installed, terrainBytes, installedBytes });
+}
 
 const payloads = new Map(), entries = [], fixtureOverlays = { ...existingFixtures };
-const indexedRoof = representative.roofAsset.startsWith('pack3:');
+const admitted = new Set(packet.admissions.map(({ canonicalId }) => canonicalId));
 for (const stable of originalRegionalStableShelters) {
-  if (indexedRoof ? !stable.roofAsset.startsWith('pack3:') : stable.roofAsset !== representative.roofAsset) continue;
   const { canonicalId, sourceVersion, turns } = stable;
+  if (admitted.has(canonicalId)) continue;
   const row = native.results.find(entry => entry.canonicalId === canonicalId);
   if (!row) continue;
+  const indexedRoof = stable.roofAsset.startsWith('pack3:');
+  const witness = witnesses.get(canonicalId) ?? (!stable.penNames && [...witnesses.values()].find(({ representative }) =>
+    indexedRoof ? representative.roofAsset.startsWith('pack3:') : representative.roofAsset === stable.roofAsset));
+  if (!witness) continue;
   const source = sources.get(canonicalId);
   assert.deepEqual([row.state, row.sourceVersion, row.turns, row.producer.path, row.producer.blob],
     ['native-compatible', sourceVersion, turns, source.sourcePath, source.sourceBlob]);
@@ -63,7 +75,8 @@ for (const stable of originalRegionalStableShelters) {
   assert.ok(row.nativeSnapshot && row.nativeAccess.walkableCellsChecked > 0 && row.roofAlignment.peak <= PACK3_RUNTIME_CHUNK_VERTEX_LIMIT);
   assert.equal(row.shelter.animal, 'cow');
   assert.equal(row.shelter.liveCoverage, true);
-  assert.equal(row.shelter.pens.length, 4);
+  assert.equal(row.shelter.pens.length, stable.penNames?.length ?? 4);
+  if (stable.penNames) assert.deepEqual(row.shelter.pens.map(({ room }) => room), stable.penNames);
   assert.ok(row.shelter.pens.every(pen => pen.certified.length > 0 && pen.certified.every(cell =>
     cell.floor === stable.floor && cell.roofAsset === stable.roofAsset)));
   const payload = gunzipSync(await readFile(resolve(nativePath + '.geometry', sourceVersion + '.json.gz')));
@@ -88,8 +101,9 @@ for (const stable of originalRegionalStableShelters) {
   entries.push({ canonicalId, sourceVersion, turns, classes: ['village'], role: 'owned animal shelter',
     nativeSnapshot: row.nativeSnapshot, coveredPens: row.shelter.pens.map(({ room }) => room),
     roofPeakVertices: row.roofAlignment.peak, fixtureOverrides: row.fixtureOverrides,
-    native: 'sha256:' + sha(nativeBytes) + '#' + canonicalId, functional: 'sha256:' + sha(installedBytes) + '#' + installedId,
-    installedRepresentativeTerrain: 'sha256:' + sha(terrainBytes) + '#' + installed.identity.site,
+    native: 'sha256:' + sha(nativeBytes) + '#' + canonicalId,
+    functional: 'sha256:' + sha(witness.installedBytes) + '#' + witness.representative.canonicalId,
+    installedRepresentativeTerrain: 'sha256:' + sha(witness.terrainBytes) + '#' + witness.installed.identity.site,
     source: row.producer, placement: row.placement });
 }
 assert.ok(entries.length > 0, 'The native report has no newly qualified version in the installed shelter family');

@@ -122,15 +122,19 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
   const housing = openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
     const [residents, services] = await Promise.all([housing, openSnowVillageWorkplaces(activePorts, receipts)]);
-    if (!services || !isCurrent()) return null;
-    const lodging = services.reception ? await openVillageLodging(activePorts, receipts, plots, services.reception) : null;
     if (!isCurrent()) return null;
-    const trade = routeStockSettlementVenues(services.commerce ? [services.commerce] : []);
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...services.citizens], isCurrent,
+    const lodging = services?.reception ? await openVillageLodging(activePorts, receipts, plots, services.reception) : null;
+    if (!isCurrent()) return null;
+    const trade = routeStockSettlementVenues(services?.commerce ? [services.commerce] : []);
+    const icetrailShelter = openPlacedIcetrailShelter(world, plots, isCurrent);
+    const regionalShelter = openRegionalAnimalShelter(world, plots, isCurrent);
+    const readAnimalShelter = icetrailShelter && regionalShelter ?
+      (mob, query) => icetrailShelter(mob, query) ?? regionalShelter(mob, query) : icetrailShelter ?? regionalShelter;
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...(services?.citizens ?? [])], isCurrent,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readLodgingOffer: lodging?.readOffer, readGuestRest: lodging?.readRest,
-      readWarmRoom: services.readWarmRoom, readAnimalShelter: openPlacedIcetrailShelter(world, plots, isCurrent) });
+      readWarmRoom: services?.readWarmRoom, readAnimalShelter });
   }
   if (originalBarns.length || originalInns.length) {
     const [residents, workplaces] = await Promise.all([housing,

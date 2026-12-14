@@ -38,7 +38,8 @@ function inspectVillageServices(world, site, plots, beds) {
   if (!staffed('barn-worker')) missing.push('barn-worker');
   const lodging = !snow && staffed('innkeeper') && plots.some(plot => inspectVillageGuestRooms(world, plot));
   if (!staffed('bath-attendant') && !lodging) missing.push(snow ? 'bath-attendant' : 'bathhouse-or-paid-lodging');
-  if (snow && !inspectIcetrailShelter(world, plots) || regional && !inspectRegionalStableShelter(world, plots)) missing.push('animal-shelter');
+  if ((snow || regional) && !(snow && inspectIcetrailShelter(world, plots)) && !inspectRegionalStableShelter(world, plots))
+    missing.push('animal-shelter');
   return { ok: beds >= 8 && missing.length === 0, beds, minimumResidents: 8, missing };
 }
 

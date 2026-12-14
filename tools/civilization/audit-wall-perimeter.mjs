@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { gunzipSync } from 'node:zlib';
+import { deriveOriginalWallGateContract } from '../../src/civilization/original-wall-gate-assemblies.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -10,29 +12,42 @@ import { FourRegionWorld, fourRegionProfile } from '../../src/manual-biomes/prof
 import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { BLOCK } from '../../src/voxel.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../../src/world-ascension/aetherwilds-gateway.mjs';
-import { discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
+import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
   settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
-import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
+import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const generatedSite = flags.find(flag => flag.startsWith('--v52-site='));
+const ordinarySite = flags.find(flag => flag.startsWith('--ordinary-site='));
+const ordinaryGenerator = flags.find(flag => flag.startsWith('--generator='));
+const groupOption = flags.find(flag => flag.startsWith('--grouped-wall-evidence='));
+const groupPath = groupOption?.slice('--grouped-wall-evidence='.length);
+const ordinaryIdentity = ordinarySite?.match(/^--ordinary-site=civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/)?.slice(1).map(Number);
+const nativeGenerator = ordinaryGenerator?.slice('--generator='.length);
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => flag === generatedSite || ['--connected-galleries', '--all-center-positions'].includes(flag)) &&
+  flags.every(flag => [generatedSite, ordinarySite, ordinaryGenerator, groupOption, '--connected-galleries', '--all-center-positions'].includes(flag)) &&
+  Boolean(ordinarySite) === Boolean(ordinaryGenerator) && (!ordinaryGenerator || nativeGenerator) &&
+  (!groupOption || ordinarySite && groupPath) &&
+  (!ordinarySite || !generatedSite && !connectedGalleries && ordinaryIdentity?.every(Number.isSafeInteger) &&
+    ordinaryIdentity[0] === (ordinaryIdentity[0] | 0)) &&
   (!generatedSite || !connectedGalleries && /^--v52-site=-?\d+,-?\d+$/.test(generatedSite)) &&
-  (!allCenterPositions || connectedGalleries || generatedSite),
-  'Pass the pinned Builder checkout with --connected-galleries or --v52-site=X,Z and optionally --all-center-positions');
-const generator = generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
-  connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR;
-const { builderHead, inherited } = await openPinnedBuilderSources(builder);
+  (!allCenterPositions || connectedGalleries || generatedSite || ordinarySite),
+  'Pass the pinned Builder checkout and an existing site scope, with --generator=ID for --ordinary-site=SITE.');
+const generator = nativeGenerator ?? (generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
+  connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
+const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
 const { createWallPlacementContract, planWallPlacement } = await import(pathToFileURL(
   resolve(builder, 'src/building-pool/unified/wall-placement.mjs')));
 const readJson = async path => JSON.parse(await readFile(path, 'utf8'));
 const { rows } = await readJson(resolve(builder,
   'docs/building-pool/unified/qualification/session58-medium-walls-placement.json'));
+const groupedBytes = groupPath && await readFile(groupPath);
+const grouped = groupedBytes && JSON.parse(groupPath.endsWith('.gz') ? gunzipSync(groupedBytes) : groupedBytes);
+if (grouped) assert.deepEqual([grouped.builderHead, grouped.builderTree], [builderHead, builderTree]);
 const evidence = new URL('../../docs/developer-checkpoints/evidence/', import.meta.url);
-const distribution = generatedSite ? null : await readJson(new URL(connectedGalleries ?
+const distribution = generatedSite || ordinarySite ? null : await readJson(new URL(connectedGalleries ?
   '2026-12-04/civ-v45-site-distribution.json' : '2026-12-04/civ-site-distribution.json', evidence));
 if (connectedGalleries) assert.equal(distribution.generator, generator);
 const additionalDesertSites = connectedGalleries ? await Promise.all([
@@ -42,10 +57,10 @@ const additionalDesertSites = connectedGalleries ? await Promise.all([
 for (const { scope } of additionalDesertSites) assert.equal(scope.generator, generator);
 const directions = { north: [0, -1], east: [1, 0], south: [0, 1], west: [-1, 0] };
 const offsets = Array.from({ length: 13 }, (_, i) => (i - 6) * 8);
-const coreOffsets = connectedGalleries || generatedSite ? Array.from({ length: 33 }, (_, i) => i - 16) : [];
+const coreOffsets = connectedGalleries || generatedSite || ordinarySite ? Array.from({ length: 33 }, (_, i) => i - 16) : [];
 const centers = offsets.flatMap(dz => offsets.map(dx => [dx, dz]));
 for (const dz of coreOffsets) for (const dx of coreOffsets) if (dx % 8 || dz % 8) centers.push([dx, dz]);
-const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+const bearingByWorld = new WeakMap();
 
 let selected;
 if (generatedSite) {
@@ -54,6 +69,14 @@ if (generatedSite) {
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
   const site = discoverSettlementSite(world, rx, rz);
   assert.equal(site?.classification, 'city', 'The selected v52 region must have a native city');
+  selected = { site, world };
+}
+if (ordinaryIdentity) {
+  const [seed, rx, rz] = ordinaryIdentity;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const site = discoverProceduralSettlementSite(world, rx, rz);
+  assert.equal(site?.classification, 'city', 'The selected ordinary region must have a native City');
+  assert.equal(site.id, ordinarySite.slice('--ordinary-site='.length));
   selected = { site, world };
 }
 
@@ -91,13 +114,19 @@ function survey(world, site, contract, kind) {
   const [cx, , cz] = site.center;
   const contacts = orderedContacts(contract.placement.foundations);
   const surfaces = new Map(), refusals = {};
-  let attempted = 0, flat = 0;
+  if (!bearingByWorld.has(world)) bearingByWorld.set(world, new Map());
+  const bearing = bearingByWorld.get(world);
+  let attempted = 0, flat = 0, nativeColumnReads = 0, reusedBearingReads = 0;
   let candidate;
   function surfaceAt(x, z) {
     const key = x + ',' + z;
     if (!surfaces.has(key)) {
-      const surface = settlementBiomeAt(x, z, world.seed) === site.biome
-        ? readSettlementBearingColumn(world, x, z) : null;
+      const matchingBiome = settlementBiomeAt(x, z, world.seed) === site.biome;
+      if (matchingBiome && !bearing.has(key)) {
+        bearing.set(key, readSettlementBearingColumn(world, x, z));
+        nativeColumnReads++;
+      } else if (matchingBiome) reusedBearingReads++;
+      const surface = matchingBiome ? bearing.get(key) : null;
       surfaces.set(key, surface && !surface.water ? { ...surface, kind, bearing: true } : null);
     }
     return surfaces.get(key);
@@ -151,16 +180,28 @@ function survey(world, site, contract, kind) {
       refusals[reason] = (refusals[reason] ?? 0) + 1;
     }
   }
-  return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}), distinctColumnReads: surfaces.size, refusals, candidate: candidate ?? null };
+  return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}),
+    distinctColumnReads: surfaces.size, nativeColumnReads, reusedBearingReads, refusals, candidate: candidate ?? null };
 }
 
 const results = [];
-for (const { canonicalId, sourceVersion, criteria } of rows) {
+const archivedCriteria = new Map(rows.map(row => [row.canonicalId, row.criteria]));
+const contracts = grouped ? grouped.results.filter(row => ['existing-authored-assembly', 'native-gate-geometry'].includes(row.state))
+  .map(({ canonicalId, sourceVersion }) => ({ canonicalId, sourceVersion, criteria: archivedCriteria.get(canonicalId) })) : rows;
+const started = performance.now();
+for (const { canonicalId, sourceVersion, criteria: archived } of contracts) {
   if (selected && inherited.get(canonicalId)?.biome !== selected.site.biome) continue;
-  const { blueprint, entry } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
-  assert.equal(digest(blueprint), sourceVersion);
+  const { blueprint: original, entry } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
+  const source = sources.get(canonicalId);
+  assert.equal(source.version, sourceVersion);
+  authenticatePinnedBlueprint(original, source);
+  const assembly = !original.gateAssemblies && deriveOriginalWallGateContract(original);
+  const blueprint = assembly ? { ...original, gateAssemblies: assembly.assemblies } : original;
+  const criteria = archived ?? { sourceVersion, orientations: [0, 1, 2, 3], surfaceKinds: [entry.biome],
+    maxFoundationDepth: 1, maxSurfaceRise: 0, maxFoundationCells: original.modules
+      .filter(({ role }) => role === 'foundation').reduce((count, { cells }) => count + cells.length, 0) };
   assert.equal(criteria.maxSurfaceRise, 0);
-  assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
+  if (!grouped) assert.equal(await inherited.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion }), null);
   const contract = createWallPlacementContract(blueprint, criteria);
   const [kind] = contract.placement.surfaceKinds;
   const cases = [];
@@ -181,9 +222,12 @@ for (const { canonicalId, sourceVersion, criteria } of rows) {
     assert.deepEqual(world.save(), prior);
   }
   results.push({ canonicalId, sourceVersion, dimensions: contract.placement.dimensions,
-    contacts: contract.placement.foundations.length, criteria, cases });
+    contacts: contract.placement.foundations.length, criteria,
+    ...(grouped && { criteriaBasis: archived ? 'frozen original' : 'bounded flat bearing comparison' }), cases });
 }
-assert.ok(results.length, 'There is no original medium wall source for this biome');
-console.log(JSON.stringify({ builderHead, generator,
+assert.ok(results.length, 'There is no original wall source for this biome');
+console.log(JSON.stringify({ builderHead, builderTree, generator,
+  ...(grouped && { groupedEvidenceSha256: createHash('sha256').update(groupedBytes).digest('hex'),
+    geometryReads: results.length, milliseconds: Math.round(performance.now() - started), productionQualified: false }),
   ...(allCenterPositions ? { allCenterPositions: true } : { offsets,
     ...(coreOffsets.length ? { coreOffsets, centersPerOrientation: centers.length } : {}) }), results }, null, 2));
