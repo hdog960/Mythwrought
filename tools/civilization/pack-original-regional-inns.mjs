@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { packAlderlamps } from './alderlamps-receiving-evidence.mjs';
 import { packFrostgate } from './frostgate-receiving-evidence.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -11,10 +12,10 @@ import { openOriginalServiceProduction, writeOriginalServiceProduction } from '.
 
 const [builder, production, output, nativePath, installedPath, ...extra] = process.argv.slice(2);
 const sharedDeskFamily = extra[0] === '--shared-desk-family';
-const frostgate = extra[0] === '--frostgate';
+const scopedInn = extra[0] === '--frostgate' ? packFrostgate : extra[0] === '--alderlamps' ? packAlderlamps : null;
 assert.ok(builder && production && output && nativePath && installedPath &&
-  (frostgate ? [1, 3].includes(extra.length) : extra.length === Number(sharedDeskFamily)),
-  'Pass the pinned Builder, prior packet, output, native rooms and installed lodging; use --frostgate [VISUAL_REPORT PNG_DIR] for the scoped candidate');
+  (scopedInn ? [1, 3].includes(extra.length) : extra.length === Number(sharedDeskFamily)),
+  'Pass the pinned Builder, prior packet, output, native rooms and installed lodging. Use --frostgate or --alderlamps with optional VISUAL_REPORT and PNG_DIR.');
 const started = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const pinned = await openPinnedBuilderSources(builder);
@@ -24,9 +25,9 @@ const [prior, nativeBytes, installedBytes] = await Promise.all([
 ]);
 const native = JSON.parse(nativePath.endsWith('.gz') ? gunzipSync(nativeBytes) : nativeBytes);
 const installed = JSON.parse(installedPath.endsWith('.gz') ? gunzipSync(installedBytes) : installedBytes);
-if (frostgate) {
+if (scopedInn) {
   const [, visualPath, images] = extra;
-  const result = await packFrostgate({ pinned, prior, native, installed, nativeSha: sha(nativeBytes),
+  const result = await scopedInn({ pinned, prior, native, installed, nativeSha: sha(nativeBytes),
     installedSha: sha(installedBytes), production, output, visualPath, images });
   console.log(JSON.stringify({ ...result, milliseconds: Math.round(performance.now() - started) }));
 } else {
