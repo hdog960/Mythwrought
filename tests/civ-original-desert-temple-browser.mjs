@@ -26,6 +26,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath });
 const context = await browser.newContext({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true });
 const page = await context.newPage();
+page.setDefaultTimeout(120000);
 const report = { stage: 'install the original temple candidate', canonicalId, sourceVersion: site.sourceVersion, identity,
   stageSha256: site.accepted.stageSha256, errors: [] };
 const write = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
@@ -51,8 +52,10 @@ async function readReligion(key) {
 
 try {
   await write();
-  await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
-  report.release = await page.locator('meta[data-mw-release]').getAttribute('content');
+  const bootstrap = origin + 'native-stage-start';
+  await page.route(bootstrap, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
+  await page.goto(bootstrap);
+  await page.unroute(bootstrap);
   assert.equal(await page.evaluate(async () => {
     const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
     return (await ensureM5OfflineCache()).supported;
@@ -119,7 +122,10 @@ try {
   const ledger = JSON.parse(raw);
   assert.deepEqual(JSON.parse(ledger.state)[temple.key], { known: true, revision: 1 });
   assert.equal(ledger.receipts.find(row => row.request.source === 'divinity-discovery').claim, contract.temple.claim);
-  assert.equal((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker(), true);
+  const response = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
+  assert.equal(response?.fromServiceWorker(), true);
+  report.release = await page.locator('meta[data-mw-release]').getAttribute('content');
+  assert.ok(report.release);
   assert.equal(await readReligion(key), raw);
   report.cold = { offline: await page.evaluate(() => !navigator.onLine), exactLedger: true };
   assert.ok(report.cold.offline);

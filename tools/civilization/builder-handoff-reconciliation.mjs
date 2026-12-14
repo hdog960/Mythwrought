@@ -109,9 +109,14 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       } else if (state !== 'native-compatible' && state !== 'exception' && !gateProofs.has(state)) continue;
       const verified = state === 'native-compatible' && Boolean(result.nativeSnapshot || data.scope === 'Native building evidence from authenticated batches');
       if (state === 'native-compatible' && !verified) continue;
+      const movement = result.workday?.verifiedMovementTicks;
+      const workday = verified && Array.isArray(movement) && movement.length === 2 &&
+        movement.every(ticks => Number.isSafeInteger(ticks) && ticks > 0);
       const receipt = { state, report: file, digest, currentDependencies,
         ...(failedCheck && { failedCheck }), ...(reason && { reason }), ...((placement || terrainRefusal) && { terrain }),
         ...(terrainRefusal && Number.isSafeInteger(result.attempts) && { attempts: result.attempts }),
+        ...(verified && isDigest(result.nativeSnapshot) && { nativeSnapshot: result.nativeSnapshot }),
+        ...(workday && { workdayMovementTicks: movement }),
         ...(placement && { placement: { origin: placement.origin, turns: placement.turns, sha256: placement.stageSha256,
           ...(placement.pavedStageSha256 && { roadSha256: placement.pavedStageSha256 }) } }) };
       if (!runtimeEvidence.has(canonicalId)) runtimeEvidence.set(canonicalId, []);
@@ -139,7 +144,7 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
   }
   const reusable = { geometry: 0, authoredPlacement: 0, originalNativeReplay: 0, originalNavigation: 0, originalVisual: 0,
     pendingWithAdditionalBuilderEvidence: 0, sourceMatchedRuntimeResult: 0, currentRuntimeResult: 0,
-    sourceMatchedTerrainPlacement: 0, sourceMatchedTerrainRefusal: 0 };
+    sourceMatchedTerrainPlacement: 0, sourceMatchedTerrainRefusal: 0, sourceMatchedReceivingSnapshot: 0, sourceMatchedWorkday: 0 };
   const totals = Object.fromEntries(actionOrder.map(action => [action, 0]));
   const dependencies = new Map();
   const output = [];
@@ -189,6 +194,8 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
     const placedOnTerrain = applicableTerrain.filter(({ state }) => state === 'native-placement');
     if (receipts.length) reusable.sourceMatchedRuntimeResult++;
     if (receipts.some(receipt => receipt.currentDependencies)) reusable.currentRuntimeResult++;
+    if (receipts.some(receipt => receipt.nativeSnapshot)) reusable.sourceMatchedReceivingSnapshot++;
+    if (receipts.some(receipt => receipt.workdayMovementTicks)) reusable.sourceMatchedWorkday++;
     if (placedOnTerrain.length) reusable.sourceMatchedTerrainPlacement++;
     if (applicableTerrain.some(({ state }) => state === 'exception')) reusable.sourceMatchedTerrainRefusal++;
     let action = 'production-admitted', dependency;
@@ -231,7 +238,7 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
       } else if (covered && !eligibleClasses.some(classification => covered.has(classification))) {
         action = 'shared-correction';
         dependency = 'runtime scope for ' + role(member) + ' in ' + eligibleClasses.join(', ');
-      } else if (native || covered) {
+      } else if (covered) {
         action = 'automated-verification';
         dependency = placedOnTerrain.some(({ terrain }) => covered?.has(terrain.classification)) ?
           'applicable installed evidence after verified terrain replay' :

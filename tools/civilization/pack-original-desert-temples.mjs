@@ -9,10 +9,14 @@ import { tradePlacementTransform } from '../../src/civilization/trade-materializ
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
-const [builder, production, output, transfers, first, independent, readbacks, ...installedFiles] = process.argv.slice(2);
+const [builder, production, output, transfers, first, independent, readbacks, ...evidenceFiles] = process.argv.slice(2);
+const additionalTerrain = evidenceFiles.filter(value => value.startsWith('--terrain='));
+const installedFiles = evidenceFiles.filter(value => !additionalTerrain.includes(value));
+const terrainFiles = [first, independent, ...additionalTerrain.map(value => value.slice('--terrain='.length))];
 assert.ok(builder && production && output && transfers && first && independent && readbacks && installedFiles.length > 0 &&
-  installedFiles.length <= desertTempleServices.length - 1 && new Set(installedFiles).size === installedFiles.length,
-'Pass BUILDER PRODUCTION OUTPUT TRANSFERS FIRST_SITE SECOND_SITE NATIVE_ALTARS and one installed report per original temple.');
+  installedFiles.length <= desertTempleServices.length - 1 && new Set(installedFiles).size === installedFiles.length &&
+  terrainFiles.every(Boolean) && new Set(terrainFiles).size === terrainFiles.length,
+'Pass BUILDER PRODUCTION OUTPUT TRANSFERS FIRST_SITE SECOND_SITE NATIVE_ALTARS, optional --terrain=REPORT and one installed report per original temple.');
 const began = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const receipt = (bytes, id) => 'sha256:' + sha(bytes) + '#' + id;
@@ -21,10 +25,10 @@ const openEvidence = async path => {
   return { bytes, data: JSON.parse(bytes) };
 };
 const [{ builderHead, builderTree, git, inherited, sources }, terrain, altars, installed] = await Promise.all([
-  openPinnedBuilderSources(builder), Promise.all([first, independent].map(openEvidence)), openEvidence(readbacks),
+  openPinnedBuilderSources(builder), Promise.all(terrainFiles.map(openEvidence)), openEvidence(readbacks),
   Promise.all(installedFiles.map(openEvidence)),
 ]);
-assert.equal(new Set(terrain.map(({ data }) => data.seed)).size, 2);
+assert.ok(new Set(terrain.map(({ data }) => data.seed)).size >= 2);
 assert.equal(new Set(installed.map(({ data }) => data.canonicalId)).size, installed.length);
 assert.equal(new Set(installed.map(({ data }) => data.release)).size, 1);
 for (const { data } of terrain) {
@@ -41,7 +45,8 @@ for (const { bytes: installedBytes, data: proof } of installed) {
   const contract = desertTempleServices.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
   assert.ok(contract?.fitting);
   const original = sources.get(canonicalId), metadata = inherited.get(canonicalId);
-  assert.deepEqual([metadata.category, metadata.biome, metadata.size], ['temple', 'desert', 'medium']);
+  assert.deepEqual([metadata.category, metadata.biome], ['temple', 'desert']);
+  assert.ok(['medium', 'large'].includes(metadata.size));
   assert.deepEqual([original.version, git('rev-parse', builderHead + ':' + original.sourcePath)], [sourceVersion, original.sourceBlob]);
   assert.ok(!catalog.sources.some(row => row.canonicalId === canonicalId) && !packet.admissions.some(row => row.canonicalId === canonicalId));
   const [{ blueprint, archiveRead }, visual] = await Promise.all([
@@ -63,17 +68,19 @@ for (const { bytes: installedBytes, data: proof } of installed) {
 
   const placement = createTradeFixtureContract(blueprint, { sourceVersion, turns: 0, maxFoundationCells: 3000 });
   assert.deepEqual([placement.dimensions, placement.orientations], [metadata.dimensions, [0]]);
-  const placements = terrain.map(({ bytes, data }) => {
+  const placements = terrain.flatMap(({ bytes, data }) => {
     const row = data.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
-    assert.equal(row?.state, 'native-placement');
+    if (row?.state !== 'native-placement') return [];
     const { accepted } = row;
     assert.ok(accepted.turns === 0 && accepted.foundations > 0 && accepted.mountedEntrances.length === placement.entrances.length &&
       accepted.interiors.reachedPositions >= blueprint.routeTargets.length && accepted.interiors.clearRouteEdges > 0);
     const point = tradePlacementTransform(blueprint, accepted)(contract.altar);
     assert.deepEqual(altars.data.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion &&
-      row.seed === data.seed)?.point, point);
-    return { seed: data.seed, site: data.site.id, generator: data.generator, point, ...accepted, evidence: receipt(bytes, canonicalId) };
+      row.seed === data.seed && (row.site === undefined || row.site === data.site.id) &&
+      (row.stageSha256 === undefined || row.stageSha256 === accepted.stageSha256))?.point, point);
+    return [{ seed: data.seed, site: data.site.id, generator: data.generator, point, ...accepted, evidence: receipt(bytes, canonicalId) }];
   });
+  assert.ok(new Set(placements.map(row => row.seed)).size >= 2, 'Original temple needs verified placements on two independent seeds');
   const active = placements.find(row => row.seed === proof.identity.seed && row.site === proof.identity.site &&
     row.generator === proof.identity.generator && row.stageSha256 === proof.stageSha256);
   assert.ok(active && proof.temple.worldExact && proof.cold.offline && proof.cold.exactLedger);

@@ -1,0 +1,37 @@
+{
+  "stage": "original temple discovery and covenant recovered byte for byte offline",
+  "canonicalId": "r2:temple:desert:large:04",
+  "sourceVersion": "3002d5d788310287caee644606e14bb334d82e89e46e3abb3ac8b704776e4972",
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stageSha256": "b7ce6d1b02925b73c797f066026cd9be807c4c02535591ee926014096ad4c195",
+  "errors": [],
+  "temple": {
+    "visit": {
+      "id": "civ_3_-1_emberdune-horizon-altar",
+      "label": "Emberdune Long Horizon Temple",
+      "sourceRevision": 0,
+      "point": [
+        2743,
+        12,
+        -308
+      ]
+    },
+    "covenant": "divinity:covenant:eternal-flame",
+    "key": "emberdune",
+    "joined": {
+      "ok": true,
+      "revision": 4,
+      "state": "{\"divinity\":{\"version\":2,\"core\":{\"version\":1,\"scope\":\"world:1467945716:divinity-v1\",\"active\":\"divinity:covenant:eternal-flame\",\"records\":[{\"id\":\"divinity:covenant:eternal-flame\",\"devotion\":0,\"joins\":1}],\"cursors\":{\"discovery\":1,\"activity\":0}},\"lastTick\":0,\"prayerReadyAt\":0,\"recent\":[],\"claimed\":[]},\"emberdune\":{\"known\":true,\"revision\":1},\"divinityPending\":null}"
+    },
+    "worldExact": true
+  },
+  "release": "20261214-original-temple-courts-receiving-rc1",
+  "cold": {
+    "offline": true,
+    "exactLedger": true
+  }
+}

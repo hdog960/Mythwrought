@@ -34,6 +34,24 @@ export const desertTempleServices = Object.freeze([saffronvaultTemple,
     temple: { actorId: 'player:divinity', claim: 'civ:duskglass-inscription', covenant: 'divinity:covenant:veiled-order',
       mappingRevision: 'civ:duskglass:1', discoveryKey: 'duskglass', hasCourt: false },
   }),
+  Object.freeze({ canonicalId: 'r2:temple:desert:large:03',
+    sourceVersion: '15fbeb615e6638d55c6abfd36296919b0bd53113942836b2ea383f04044b5493',
+    extents: { x: 50, z: 42 }, altar: [24, 2, 34], floor: BLOCK.WOOD,
+    fitting: { point: [24, 2, 36], block: BLOCK.STONE },
+    landmark: { id: 'sunlintel-procession-altar', label: 'Sunlintel Temple of the Procession' },
+    // The original noon procession and sunlit ceremony reuse the celestial tradition.
+    temple: { actorId: 'player:divinity', claim: 'civ:sunlintel-inscription', covenant: 'divinity:covenant:astral-communion',
+      mappingRevision: 'civ:sunlintel:1', discoveryKey: 'sunlintel', hasCourt: false },
+  }),
+  Object.freeze({ canonicalId: 'r2:temple:desert:large:04',
+    sourceVersion: '3002d5d788310287caee644606e14bb334d82e89e46e3abb3ac8b704776e4972',
+    extents: { x: 55, z: 43 }, altar: [29, 2, 36], floor: BLOCK.WOOD,
+    fitting: { point: [29, 2, 37], block: BLOCK.STONE },
+    landmark: { id: 'emberdune-horizon-altar', label: 'Emberdune Long Horizon Temple' },
+    // The authored Ember procession and altar reuse the existing fire covenant.
+    temple: { actorId: 'player:divinity', claim: 'civ:emberdune-inscription', covenant: 'divinity:covenant:eternal-flame',
+      mappingRevision: 'civ:emberdune:1', discoveryKey: 'emberdune', hasCourt: false },
+  }),
 ]);
 
 export function inspectPlacedSettlementTemple(world, plots, { canonicalId, sourceVersion, extents, altar, floor, fitting }) {
