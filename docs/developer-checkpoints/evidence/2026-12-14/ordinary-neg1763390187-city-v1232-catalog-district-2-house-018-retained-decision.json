@@ -1,0 +1,63 @@
+{
+  "scope": {
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1763390187:0:-1",
+    "district": 2,
+    "center": [
+      510,
+      8,
+      -305
+    ]
+  },
+  "catalogCommit": "c8db0d1055841d99f4be495163874af616877f0b",
+  "candidate": {
+    "canonicalId": "r1:house:desert:large:018",
+    "sourceVersion": "cb08671cb1d2b7a4a6254c19eb2da2b080e64bf9c94d5f1eee1586ca2fc76b8e",
+    "turns": 1
+  },
+  "plannedWithdrawals": [
+    "r1:house:desert:medium:002",
+    "r2:temple:desert:medium:03"
+  ],
+  "retainedBounds": 17,
+  "frozenResults": {
+    "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-house-018-retained-native.json.gz",
+    "sha256": "9cf5ee36b82454b8c533c5b8777ed6ae64ee47b274277338de983b1d0e3d0b5e"
+  },
+  "reservationInputs": {
+    "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-house-018-retained-bounds.json",
+    "sha256": "36547a14f074ce5bdcba24b03c2a4f6bc474a59323866e46aab0b21b9740384e"
+  },
+  "scopedAuditLoader": {
+    "file": "ordinary-neg1763390187-city-v1232-catalog-district-2-house-018-retained-preload.mjs",
+    "sha256": "b3eed5f6b4449dc104fc3975ba94005771ee3b1dfbc555607d8a7fef7accf414"
+  },
+  "command": "node --import <PRELOAD_FILE_URI> tools/civilization/audit-original-city-service-terrain.mjs <PINNED_BUILDER> <NEW_JSON> -1763390187 mythwrought-world-ascension-v120 0,-1 --city-site=2 --wide-city-survey --turn=1 --geometry-directory=<APPROVED_HOUSING_PAYLOADS> r1:house:desert:large:018",
+  "setup": "Set MYTHWROUGHT_SECOND_CITY_BOUNDS to the retained-bounds JSON path. Copy the exact approved :018 gzip payload from assets/civilization/ordinary-desert-production/housing into the geometry directory. Run from the receiving checkout and pass the preload as a file URI.",
+  "initialLaunch": {
+    "state": "harness-setup-refusal",
+    "reason": "Node requires a file URI for absolute Windows --import paths. The corrected run used the same bounds and source payload."
+  },
+  "survey": {
+    "centers": 16,
+    "attempts": 4468,
+    "indexedRefusals": 4292,
+    "refusals": {
+      "surface-rise": 1369,
+      "plot-surface": 1501,
+      "foundation-depth": 1389,
+      "foundation-budget": 33,
+      "plot-reserved": 176
+    },
+    "mountedCandidates": 0,
+    "archiveReads": 0,
+    "authenticatedTransfers": 1,
+    "nativeMilliseconds": 77888
+  },
+  "coherentCity": {
+    "plots": 18,
+    "plannedBeds": 27,
+    "qualified": false
+  }
+}
