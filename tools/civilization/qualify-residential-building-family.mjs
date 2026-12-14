@@ -11,6 +11,7 @@ import { housePositions, placeHouse, validateHearthManual14Budget } from '../../
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
+import { originalScreeledgeBath } from '../../src/civilization/original-screeledge-bath.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
@@ -286,7 +287,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       } else {
         try {
           result.workday = verifyAuthoredHearthWorkday(cold, blueprint, plan, overlay, doorSource);
-          const policy = [...originalForestBathhouses, ...originalFiberBarns].find(contract =>
+          const policy = [...originalForestBathhouses, ...originalFiberBarns, originalScreeledgeBath].find(contract =>
             contract.canonicalId === canonicalId && contract.sourceVersion === sourceVersion);
           if (policy) {
             const row = result.workday;
@@ -305,7 +306,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
               publicShift: 0, intents: derivedWorkdayIntents[activity] ?? derivedWorkdayIntents[occupation] };
             assert.equal(inspectVillageWorkplaces(cold, [{ ...plan, canonicalId }], [binding]).length, 1,
               'The derived room binding failed the existing physical workplace owner');
-            result.workday.nativeBinding = binding;
+            result.workday.nativeBinding = policy === originalScreeledgeBath ? policy : binding;
           }
         }
         catch (error) { result.workdayRefusal = String(error.message).split('\n')[0]; }

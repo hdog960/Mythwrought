@@ -78,7 +78,8 @@ assert.ok(output && biomes.includes(biome) && Number.isSafeInteger(limit) && lim
   (!citySiteFlag || !clearingFlag && !townSiteFlag && useProduction && biome === 'desert' && classification === 'city' &&
     selectedRegion && Number.isSafeInteger(siteCandidate) && siteCandidate > 0) &&
   Boolean(builderFlag) === regionalCandidate && Boolean(innFlag || stableFlag || bathFlag) === regionalCandidate &&
-  (!(barnFlag || bathFlag) || regionalCandidate && biome === 'enchanted-forest') &&
+  (!barnFlag || regionalCandidate && biome === 'enchanted-forest') &&
+  (!bathFlag || regionalCandidate && ['enchanted-forest', 'mountain'].includes(biome)) &&
   (!surveyForestDistricts || usesProductionCatalog && biome === 'enchanted-forest' && classification === 'village') &&
   (!retryDisconnectedTownPlot || useProduction && classification === 'town') &&
   (!populationBeforeInfill || useProduction && classification === 'city') &&

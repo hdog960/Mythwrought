@@ -11,6 +11,7 @@ import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
+import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { originalRegionalStableShelters } from './original-stable-shelters.mjs';
 import { buildReviewedHearthOverlay } from './reviewed-hearth-overlay.mjs';
 import { inspectRedwashWorkday } from './redwash-citizen.mjs';
@@ -20,7 +21,7 @@ import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 import { inspectVillageGuestRooms } from './village-lodging.mjs';
 
 const regionalBarns = [...originalRegionalGrainBarns, ...originalFiberBarns];
-const regionalServices = [...originalRegionalInns, ...originalForestBathhouses];
+const regionalServices = [...originalRegionalInns, ...originalForestBathhouses, originalScreeledgeBath];
 const regionalWorkplaces = [...regionalBarns, ...regionalServices];
 const regionalVillageBiomes = ['temperate', 'mountain', 'enchanted-forest'];
 

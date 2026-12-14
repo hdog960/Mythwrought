@@ -11,6 +11,7 @@ import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
+import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
@@ -117,7 +118,8 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
   const originalBarns = (biome === 'enchanted-forest' ? originalFiberBarns : originalRegionalGrainBarns)
     .filter(contract => contract.canonicalId.split(':')[2] === biome);
   const originalInns = originalRegionalInns.filter(contract => contract.canonicalId.split(':')[2] === biome);
-  const originalBaths = biome === 'enchanted-forest' ? originalForestBathhouses : [];
+  const originalBaths = biome === 'mountain' ? [originalScreeledgeBath] :
+    biome === 'enchanted-forest' ? originalForestBathhouses : [];
   if (!['desert', 'snow'].includes(biome) && !originalBarns.length && !originalInns.length) return null;
   const housing = openOrdinaryVillageResidents(activePorts, receipts, biome);
   if (biome === 'snow') {
