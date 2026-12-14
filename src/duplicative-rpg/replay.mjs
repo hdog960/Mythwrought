@@ -19,19 +19,27 @@ export class ReplayQueue {
     heap[i] = entry;
   }
 
-  take() {
-    const heap = this.#heap, first = heap[0], last = heap.pop();
-    if (heap.length) {
-      let i = 0;
-      for (let child = 1; child < heap.length; child = i * 2 + 1) {
-        if (child + 1 < heap.length && before(heap[child + 1], heap[child])) child++;
-        if (!before(heap[child], last)) break;
-        heap[i] = heap[child];
-        i = child;
-      }
-      heap[i] = last;
+  get first() { return this.#heap[0]; }
+
+  step() {
+    const heap = this.#heap, entry = heap[0];
+    const next = entry.cursor.nextTick();
+    let replacement = entry;
+    if (next === Infinity) {
+      replacement = heap.pop();
+      if (!heap.length) return;
+    } else {
+      entry.at = next;
+      entry.sequence++;
     }
-    return first;
+    let i = 0;
+    for (let child = 1; child < heap.length; child = i * 2 + 1) {
+      if (child + 1 < heap.length && before(heap[child + 1], heap[child])) child++;
+      if (!before(heap[child], replacement)) break;
+      heap[i] = heap[child];
+      i = child;
+    }
+    heap[i] = replacement;
   }
 }
 

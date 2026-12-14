@@ -113,6 +113,7 @@ class LifetimeCursor {
   #data;
   #offset = MAGIC.length;
   #at = 0;
+  #pending;
   #pose = new Uint8Array(40);
   #view = new DataView(this.#pose.buffer);
   #verify;
@@ -122,7 +123,7 @@ class LifetimeCursor {
     this.#verify = verify;
   }
 
-  get done() { return this.#offset === this.#data.length; }
+  get done() { return this.#offset === this.#data.length && this.#pending === undefined; }
 
   #byte() {
     if (this.#offset >= this.#data.length) throw new Error('Truncated lifetime recording');
@@ -162,16 +163,15 @@ class LifetimeCursor {
 
   nextTick() {
     if (this.done) return Infinity;
-    const start = this.#offset;
-    const at = this.#at + this.#integer();
-    this.#offset = start;
-    if (!tick(at)) throw new Error('Invalid lifetime clock');
-    return at;
+    this.#pending ??= this.#at + this.#integer();
+    if (!tick(this.#pending)) throw new Error('Invalid lifetime clock');
+    return this.#pending;
   }
 
   read() {
     if (this.done) return null;
-    this.#at += this.#integer();
+    this.#at = this.nextTick();
+    this.#pending = undefined;
     const kind = KIND[this.#byte()], at = this.#at;
     switch (kind) {
       case 'move': {

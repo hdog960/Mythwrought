@@ -347,3 +347,21 @@ test('one creation selector exposes three official modes and recognizes existing
   assert.equal(resolveGameMode('duplicative-rpg'),'duplicative-rpg');
   assert.throws(()=>resolveGameMode(undefined),/Unknown/);
 });
+
+test('same-tick heap keeps per-life causal order across budget boundaries', () => {
+  const observed = [], session = new DuplicativeSession(identity,fixed(observed));
+  const action = name => ({domain:'craft',operation:name});
+  session.action(7,action('one-a'));
+  session.action(7,action('one-b'));
+  session.die(8,'fall');
+  session.action(7,action('two-a'));
+  session.action(7,action('two-b'));
+  session.die(8,'fall');
+  observed.length = 0;
+  assert.equal(session.advanceTo(7,{eventBudget:1}).reached,false);
+  assert.throws(()=>session.checkpoint(),/Complete the current replay tick/);
+  while (!session.advanceTo(7,{eventBudget:1}).reached) {}
+  assert.deepEqual(observed.map(e=>e.receipt.operation),['one-a','one-b','two-a','two-b']);
+  session.advanceTo(8);
+  assert.equal(session.statistics().activeHistoricalLives,0);
+});
