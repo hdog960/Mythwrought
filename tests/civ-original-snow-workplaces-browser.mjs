@@ -11,10 +11,11 @@ import { originalFiberBarns } from '../src/civilization/original-fiber-barns.mjs
 import { originalRegionalInns } from '../src/civilization/original-regional-inns.mjs';
 import { originalSnowHearthWorkplaces } from '../src/civilization/original-snow-hearth-workplaces.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
-import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
+import { describeProceduralSettlement, settlementLandmarkId } from '../src/civilization/settlement-identity.mjs';
 import { tradePlacementTransform } from '../src/civilization/trade-materializer.mjs';
 import { pavedRoadPosition, VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { speciesRegistry } from '../src/mobs/species.mjs';
+import { NAVIGATION_LANDMARK_STORAGE_PREFIX } from '../src/navigation00/navigation-observation-catalog.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EXECUTABLE_PATH: executablePath,
@@ -22,7 +23,8 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_FROSTGATE_SCOPED_STAGES: frostgatePath, CIV_ALDERLAMPS_SCOPED_STAGES: alderlampsPath, CIV_SNOW_REUSE_SCOPED_FIXTURE: reuseScopedFixture,
   CIV_FROSTGATE_VISUAL_DIR: frostgateVisual, CIV_FROSTGATE_PAID_PROOF: frostgatePaid,
   CIV_ALDERLAMPS_VISUAL_DIR: alderlampsVisual, CIV_ALDERLAMPS_PAID_PROOF: alderlampsPaid,
-  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath } = process.env;
+  CIV_ALDERLAMPS_VISUAL_PLAN: alderlampsVisualPlan, CIV_DESERT_HEARTH_SCOPED_STAGES: desertPath,
+  CIV_DESERT_HEARTH_PAID_INTERRUPTION: desertResumePath, CIV_DESERT_HEARTH_UPDATED_RELEASE: desertUpdatedRelease } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -43,6 +45,8 @@ const scoped = bytes ? JSON.parse(scopedPath.endsWith('.gz') ? gunzipSync(bytes)
 const original = originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === originalId);
 assert.ok(!originalId || original && workplacePath && !pairPath);
 assert.ok(!reuseScopedFixture || (original || pairPath) && directory && reuseScopedFixture === '1');
+assert.ok(!desertResumePath || desertPath && reuseScopedFixture && !preflight && desertResumePath !== output);
+assert.ok(Boolean(desertResumePath) === Boolean(desertUpdatedRelease));
 assert.ok(!(alderlampsPath || desertPath) || preflight || directory, 'Use a disposable persistent profile for the exact service pair');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
@@ -131,6 +135,20 @@ if (preflight) {
 }
 const paidBytes = paidProof && await readFile(paidProof);
 const acceptedStay = paidBytes ? JSON.parse(paidProof.endsWith('.gz') ? gunzipSync(paidBytes) : paidBytes) : null;
+const desertResumeBytes = desertResumePath && await readFile(desertResumePath);
+const priorDesertReport = desertResumeBytes && (desertResumePath.endsWith('.gz') ? gunzipSync(desertResumeBytes) : desertResumeBytes);
+const desertResume = priorDesertReport && JSON.parse(priorDesertReport);
+if (desertResume) {
+  assert.deepEqual([desertResume.scope, desertResume.receipts, desertResume.release],
+    [scope, { placementSha256, pavedStageSha256 }, '20261214-construction-recovery-desert-workplaces-rc1']);
+  assert.deepEqual([desertResume.stage, desertResume.errors, desertResume.productionQualified, desertResume.wholeSettlementQualified],
+    ['staffed Desert bathhouse', [], false, false]);
+  assert.match(desertResume.failure, /page\.waitForFunction: Timeout/);
+  assert.equal(desertResume.observed.status, 'The warm room visit could not be saved.');
+  assert.match(desertUpdatedRelease, /^\d{8}-[a-z0-9-]+$/);
+  assert.notEqual(desertUpdatedRelease, desertResume.release);
+  assert.ok(desertResume.worldLease.offline && desertResume.failedLedger && desertResume.grain.purchase && !desertResume.bathService);
+}
 if (acceptedStay) {
   assert.deepEqual([acceptedStay.scope, acceptedStay.receipts], [scope, { placementSha256, pavedStageSha256 }]);
   assert.ok(acceptedStay.lodging.exactColdEntitlement && acceptedStay.lodging.exactCold && acceptedStay.cold.offline &&
@@ -202,12 +220,28 @@ function expectUnpaidPair(raw) {
   return sha(raw);
 }
 
+function expectRecoveredDesertGrain(raw) {
+  const { revision, state: encodedState, receipts } = JSON.parse(raw), state = JSON.parse(encodedState);
+  const { grain, failedLedger } = desertResume;
+  assert.deepEqual([revision, state, receipts.map(receipt => receipt.request.source)],
+    [failedLedger.revision, failedLedger.state, failedLedger.sources]);
+  assert.deepEqual(receipts.filter(receipt => receipt.request.source === 'civ:commerce:action'), [grain.purchase]);
+  assert.deepEqual(receipts.filter(receipt => receipt.request.source === 'civ:commerce:restock').map(receipt => JSON.parse(receipt.outcome)),
+    [grain.restock]);
+  const { merchantId, itemId, side, quantity, totalUnits } = JSON.parse(grain.purchase.outcome);
+  assert.deepEqual([merchantId, itemId, side, quantity, totalUnits, state.merchantAccount.wallet, state.inventory.stock[itemId]],
+    [pairBarn.canonicalId, 'artifice:material:threshed-grain', 'buy', 1, 120, 880, 1]);
+  assert.deepEqual([state.merchantAccount, state.inventory], [grain.account, grain.inventory]);
+  return raw;
+}
+
 async function reuseExactScopedFixture() {
   const placed = await receipts(scope);
   assert.deepEqual([placed.placementSha256, placed.pavedStageSha256], [placementSha256, pavedStageSha256]);
   if (pairPath) {
     const saved = await ledger(scope);
     if (acceptedStay) assert.ok(saved === acceptedStay.lodging.ledgerAfterRest, pairLabel + ' paid ledger differs on reopen');
+    else if (desertResume) expectRecoveredDesertGrain(saved);
     else expectUnpaidPair(saved);
   }
   return page.evaluate(async ({ scope, oldName, name, placementSha256, pavedStageSha256 }) => {
@@ -233,6 +267,46 @@ async function reuseExactScopedFixture() {
     }
     return true;
   }, { scope, oldName: original?.building ?? originalSettlement.name, name: originalSettlement.name, placementSha256, pavedStageSha256 });
+}
+
+function readBathLandmark(id) {
+  return page.evaluate(({ key, id }) => {
+    const raw = localStorage.getItem(key);
+    return raw && JSON.parse(raw).marks.find(row => row.id === id);
+  }, { key: NAVIGATION_LANDMARK_STORAGE_PREFIX + scope.seed, id });
+}
+
+async function upgradeDesertServiceProfile(launch) {
+  // This run keeps the exact paid IndexedDB on the same origin. Update through
+  // the regular service worker before proving the corrected build offline.
+  await page.goto(launch, { waitUntil: 'domcontentloaded' });
+  const previous = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.ok([desertResume.release, desertUpdatedRelease].includes(previous));
+  if (previous !== desertUpdatedRelease) {
+    await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.getRegistration('/');
+      if (!navigator.onLine || !navigator.serviceWorker.controller || !registration?.active)
+        throw Error('The prior paid profile must have its active worker before upgrading');
+      await registration.update();
+    });
+  }
+  await wait(expected => new Promise(resolve => {
+    const worker = navigator.serviceWorker.controller;
+    if (!worker) return resolve(false);
+    const { port1, port2 } = new MessageChannel();
+    const timer = setTimeout(() => { port1.close(); resolve(false); }, 1000);
+    port1.onmessage = ({ data }) => {
+      clearTimeout(timer);
+      port1.close();
+      resolve(data === expected);
+    };
+    worker.postMessage('mythwrought-worker-release', [port2]);
+  }), desertUpdatedRelease, 240000);
+  await context.setOffline(true);
+  const response = await page.reload({ waitUntil: 'domcontentloaded' });
+  assert.ok(response?.fromServiceWorker());
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), desertUpdatedRelease);
+  report.workerUpgrade = { previous, active: desertUpdatedRelease, offline: true };
 }
 
 async function stand(point, groundedPoint = point) {
@@ -423,9 +497,12 @@ async function runQualification() {
   if (reopenPair) {
     report.stage = 'cold reopen the existing ' + pairLabel + ' browser profile';
     await save();
-    await context.setOffline(true);
-    const response = await page.goto(launch, { waitUntil: 'domcontentloaded' });
-    assert.ok(response?.fromServiceWorker());
+    if (desertResume) await upgradeDesertServiceProfile(launch);
+    else {
+      await context.setOffline(true);
+      const response = await page.goto(launch, { waitUntil: 'domcontentloaded' });
+      assert.ok(response?.fromServiceWorker());
+    }
   } else if (isolated) {
     const bootstrap = origin + 'native-stage-start';
     await page.route(bootstrap, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
@@ -487,7 +564,7 @@ async function runQualification() {
     assert.deepEqual([report.settlement.site, report.settlement.name], [{ ...scope, isolated: true }, originalSettlement.name]);
   }
   if (alderlampsPath || desertPath) {
-    if (!acceptedStay) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
+    if (!acceptedStay && !desertResume) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
     report.worldLease = await wait(({ seed, generator }) => {
       const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile(), status = game?.ordinarySettlementStatus();
       return profile?.seed === seed && profile.generator === generator && status?.enabled && status.saveLease &&
@@ -519,7 +596,14 @@ async function runQualification() {
   }
 
   let expectedLedger, purchaseWallet;
-  if (!original || original.occupation === 'barn-worker') {
+  if (desertResume) {
+    assert.equal(report.release, desertUpdatedRelease);
+    expectedLedger = expectRecoveredDesertGrain(await ledger(scope));
+    report.resumedFrom = { sha256: sha(desertResumeBytes), rawSha256: sha(priorDesertReport),
+      exactPurchasedLedgerSha256: sha(expectedLedger), purchaseReplayed: false };
+    report.grain = desertResume.grain;
+    report.barnWorkday = desertResume.barnWorkday;
+  } else if (!original || original.occupation === 'barn-worker') {
     const barn = original ?? pairBarn;
     const goods = alderlampsPath ? { title: 'Plant Fiber', id: 'artifice:material:plant-fiber' } :
       { title: 'Threshed Grain', id: 'artifice:material:threshed-grain' };
@@ -618,7 +702,8 @@ async function runQualification() {
     report.bathWorkday = await workplace('bath-attendant');
     await save();
     if (!bath) assert.ok(report.bathWorkday, 'The original Hearthfrost attendant must be registered');
-    const warm = page.getByRole('button', { name: 'Use the warm room' });
+    const facility = desertPath ? 'bathing court' : 'warm room';
+    const warm = page.getByRole('button', { name: 'Use the ' + facility, exact: true });
     await warm.waitFor({ state: 'visible', timeout: 240000 });
     if (bath) {
       report.bathWorkday = await workplace('bath-attendant');
@@ -626,11 +711,20 @@ async function runQualification() {
       assert.ok(report.bathWorkday.actor.grounded);
     }
     await warm.tap();
-    await wait(label => document.querySelector('#status').textContent === 'You use the staffed warm room at ' + label + '.', bathLabel);
+    await wait(message => document.querySelector('#status').textContent === message,
+      'You use the staffed ' + facility + ' at ' + bathLabel + '.');
     await page.locator('#miniMapButton').tap();
     await page.locator('#navLandmarkList').getByRole('option', { name: bathLabel, exact: true }).waitFor({ state: 'attached' });
     await page.locator('#closeExploration').tap();
-    if (desertPath) report.bathService = { canonicalId: bath.canonicalId, sourceVersion: bath.sourceVersion, label: bathLabel, warmed: true };
+    if (desertPath) {
+      const id = settlementLandmarkId(scope.site, bath.key);
+      const plot = selection.find(({ canonicalId }) => canonicalId === bath.canonicalId);
+      const [x, y, z] = tradePlacementTransform(bath, plot)(bath.publicCell);
+      const landmark = await readBathLandmark(id);
+      assert.deepEqual(landmark, { id, kind: 'institution', x: x + .5, y, z: z + .5, label: bathLabel });
+      report.bathService = { canonicalId: bath.canonicalId, sourceVersion: bath.sourceVersion, label: bathLabel, landmark };
+      await save();
+    }
   }
   if (lodgingPath) {
     report.wholeSettlementQualified = false;
@@ -649,6 +743,11 @@ async function runQualification() {
   assert.deepEqual([reopened.placementSha256, reopened.pavedStageSha256], [placementSha256, pavedStageSha256]);
   const coldLedger = await ledger(scope);
   assert.equal(coldLedger, expectedLedger);
+  if (desertPath) {
+    const { landmark } = report.bathService;
+    assert.deepEqual(await readBathLandmark(landmark.id), landmark);
+    report.bathService.exactColdLandmark = true;
+  }
   assert.deepEqual(report.errors, []);
   report.stage = 'representative installed Snow workday, service and cold recovery verified';
   if (original) {
