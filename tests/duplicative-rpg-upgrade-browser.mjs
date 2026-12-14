@@ -80,14 +80,15 @@ try {
     assert.equal(installed, release);
     const state = await wait(({ seed, cell, history }) => {
       const game = window.__mythwroughtTest;
-      const state = game?.duplicativeStatus(), pose = game?.m5ObservedPose();
-      return state?.original.seed === seed && pose?.onGround && {
-        original: state.original, revision: state.revision, discoveries: state.statistics.discoveredColumns,
+      const state = game?.duplicativeStatus();
+      return state?.original.seed === seed && !state.paused && {
+        original: state.original, player: state.player, revision: state.revision, discoveries: state.statistics.discoveredColumns,
         ...(cell && { block: game.block(...cell) }), historical: localStorage.getItem(history), offline: !navigator.onLine,
       };
     }, { seed: witness.seed, cell: witness.construction?.cell, history: worldSlotKey(179) });
     assert.equal(state.revision, expectedRevision);
     assert.deepEqual(state.original, original);
+    if (!witness.construction) assert.deepEqual(state.player, witness.reopened.temporal.player);
     if (witness.construction) assert.equal(state.block, 0);
     assert.ok(state.offline);
     assert.equal(state.historical, JSON.stringify({ schema: 1, seed: 179, edits: [] }));
