@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { pack4BuilderAsset } from '../../src/block-packs/pack-4/builder-handoff.mjs';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
+import { prepareHearthDoorFixtureInput } from '../../src/civilization/reviewed-hearth-overlay.mjs';
 import { PACK5_FIRED_BRICK } from '../../src/pack5-integration/construction-layer.mjs';
 
 const facings = ['north', 'east', 'south', 'west'];
@@ -18,13 +19,14 @@ function originalStableTroughs(blueprint) {
     cell.variant === undefined && legacyStablePens.has(cell.room)).map(cell => [cell.at.join(','), { variant: 'stone-feed-trough' }]));
 }
 
-function authoredLampMount(cell, occupied, blueprint, entrance) {
+function authoredLampMount(cell, occupied, blueprint, entrance, allowOriginalPlank = false) {
   if (cell.asset !== 'pack4:064' || cell.role !== 'furnishing' || cell.supportAt) return null;
   const mount = (at, orientation) => {
     const [offset] = resolveManualFivePackAsset(cell.asset, { orientation }).supportOffsets;
     if (!offset) return false;
     const backing = occupied.get(at.map((value, axis) => value + offset[axis]).join(','));
-    return backing && ['wall', 'partition', 'support'].includes(backing.role) && solidWall.has(backing.asset) ? backing : null;
+    return backing && ['wall', 'partition', 'support'].includes(backing.role) &&
+      (solidWall.has(backing.asset) || allowOriginalPlank && backing.asset === 'pack1:004') ? backing : null;
   };
   const originalFacing = cell.orientation === 'none' ? 'north' : cell.orientation;
   if (mount(cell.at, originalFacing)) return null;
@@ -64,8 +66,30 @@ function authoredLampMount(cell, occupied, blueprint, entrance) {
 }
 
 export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, auditM1PhysicalSources, mount }) {
-  const authored = blueprint.placements.some(cell => cell.role === 'door') ? buildHearthsDoorSuccessor(blueprint) :
-    { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
+  const entrance = blueprint.portals.find(portal => portal.from === 'outside');
+  let authored = { original: blueprint, staticPlacements: blueprint.placements, doors: [] };
+  const overrides = [];
+  const mountedForPortal = new Set();
+  if (blueprint.placements.some(cell => cell.role === 'door')) {
+    try {
+      authored = buildHearthsDoorSuccessor(blueprint);
+    } catch (error) {
+      if (!error.message.startsWith('No authentic portal approach ')) throw error;
+      const occupied = new Map(blueprint.placements.map(cell => [cell.at.join(','), cell]));
+      const lamps = blueprint.placements.flatMap((cell, index) => {
+        const patch = authoredLampMount(cell, occupied, blueprint, entrance, true);
+        return patch?.at ? [[index, patch]] : [];
+      });
+      const received = prepareHearthDoorFixtureInput(blueprint, lamps);
+      if (received === blueprint) throw error;
+      authored = { ...buildHearthsDoorSuccessor(received), original: blueprint };
+      for (const [index, patch] of lamps) {
+        if (received.placements[index] === blueprint.placements[index]) continue;
+        overrides.push([index, patch]);
+        mountedForPortal.add(index);
+      }
+    }
+  }
   // Legacy windows author the Pack 4 family and facing. Keep that pose and
   // use the Pack 4 owner's default only when the original has no variant ID.
   const glazing = new Map(blueprint.placements.filter(cell => cell.role === 'window' && cell.asset === 'pack4:031' &&
@@ -74,7 +98,6 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
   }]));
   const fixtureVariants = new Map([...glazing, ...originalStableTroughs(blueprint)]);
   const occupied = new Map(authored.staticPlacements.map(cell => [cell.at.join(','), cell]));
-  const entrance = blueprint.portals.find(portal => portal.from === 'outside');
   const sourceAudit = auditM1PhysicalSources(fixtureVariants.size ? { ...blueprint, placements: blueprint.placements.map(cell =>
     fixtureVariants.has(cell.at.join(',')) ? { ...cell, ...fixtureVariants.get(cell.at.join(',')) } : cell) } : blueprint);
   assert.equal(sourceAudit.errors.length, 0,
@@ -88,8 +111,8 @@ export function nativeHearthOverlay(blueprint, { buildHearthsDoorSuccessor, audi
     const fixture = resolveManualFivePackAsset(mount.asset, { orientation: mount.supportedFacing });
     assert.deepEqual(fixture.supportOffsets.map(offset => mount.at.map((n, i) => n + offset[i])), [mount.wallAt]);
   }
-  const overrides = [];
   const staticPlacements = authored.staticPlacements.map((cell, index) => {
+    if (mountedForPortal.has(index)) return cell;
     const fixture = fixtureVariants.get(cell.at.join(','));
     if (fixture) {
       assert.ok(cell.asset === 'pack4:031' || cell.asset === 'pack5:096');
