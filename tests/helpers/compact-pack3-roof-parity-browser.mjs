@@ -10,7 +10,7 @@ export function capturePack3TerrainSources() {
 }
 
 export async function compareCompactPack3Roof({ raw, seed, count, observedCells, assets, indexLimit, vertexLimit,
-  expectedVisibleVertices, contactUnderlay, probeBaseline }) {
+  expectedVisibleVertices, contactUnderlay, probeBaseline, replayRise = 32 }) {
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   const [{ createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay },
@@ -33,9 +33,9 @@ export async function compareCompactPack3Roof({ raw, seed, count, observedCells,
 
   const document = JSON.parse(raw);
   if (document.entries.length !== count || observedCells.length !== count) throw Error('The original overlay is not isolated');
-  // Retain the exact stock layout inside its owner. Replay it 32 cells higher
-  // in the isolated comparison to exercise upper artwork without streaming a second world.
-  const rise = 32;
+  // Retain the exact stock layout. Lower fixtures move into one upper owner;
+  // an already upper live fixture can replay at its original elevation.
+  const rise = replayRise;
   const runtime = createPack3RuntimeStage({ seed, edits: new Map(), get: () => 0 },
     { worldId: document.worldId, allowIndexed: true });
   if (runtime.restore(raw) !== count) throw Error('The original verified overlay did not restore');

@@ -1,0 +1,125 @@
+import assert from 'node:assert/strict';
+import { writeFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
+import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
+import { V8_ACTIVE_KEY } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
+import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/compact-pack3-roof-parity-browser.mjs';
+import { captureUpperCompactRoofDraw, prepareUpperCompactRoofWitness, upperWitnessDigest } from './helpers/upper-compact-roof-witness.mjs';
+
+const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_INDEXED_ROOF_REPORT: output,
+  CIV_INDEXED_ROOF_RELEASE: release, CIV_INDEXED_ROOF_ART_PARITY_SHA256: manifestSha256 } = process.env;
+assert.ok(output && release && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) && /^[0-9a-f]{64}$/.test(manifestSha256));
+const staged = await fetch(new URL('nonblock-stage-assets.json', origin));
+assert.ok(staged.ok);
+const manifestBytes = Buffer.from(await staged.arrayBuffer());
+assert.equal(upperWitnessDigest(manifestBytes), manifestSha256);
+const { version, assets } = JSON.parse(manifestBytes);
+const paths = ['./src/main.mjs', './src/terrain-mesh-composition.mjs', './src/builder-assets/pack3-runtime.mjs',
+  './src/builder-assets/pack3-roof-compaction.mjs', './src/builder-assets/pack3-roof-contact.mjs', './src/storybook-materials.mjs'];
+const installedAssets = Object.fromEntries(paths.map(path => [path, assets[path]]));
+for (const digest of Object.values(installedAssets)) assert.match(digest, /^[0-9a-f]{64}$/);
+const fixture = await prepareUpperCompactRoofWitness();
+const { source, sourceVersion, seed, generator, owner, key, stance, aim, geometry, upload } = fixture;
+const report = { scope: 'Installed exact original Clay roof and natural upper terrain composition', source, sourceVersion, seed,
+  generator, owner, key, stance, aim, stage: 'install exact composed owner', expectedUpload: upload,
+  manifest: { version, sha256: manifestSha256, assets: installedAssets }, errors: [] };
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+let browser;
+try {
+  browser = await chromium.launch({ executablePath,
+    args: ['--enable-webgl', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const context = await browser.newContext({ viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  page.on('pageerror', error => report.errors.push(error.message));
+  await page.addInitScript(({ active, entries }) => {
+    if (localStorage.getItem(active) === null) for (const [name, value] of entries) localStorage.setItem(name, value);
+  }, { active: V8_ACTIVE_KEY, entries: fixture.entries });
+  await page.addInitScript(capturePack3TerrainSources);
+  await page.addInitScript(captureUpperCompactRoofDraw, upload);
+  const wait = (fn, args) => page.waitForFunction(fn, args, { timeout: 180000, polling: 90 });
+  const rendererReady = () => wait(({ seed, generator }) => {
+    const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
+    return profile?.seed === seed && profile.generator === generator;
+  }, { seed, generator });
+  const position = async () => {
+    if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+    await page.evaluate(({ stance, aim }) => {
+      const game = window.__mythwroughtTest;
+      game.teleportCave(...stance);
+      game.aimAt(...aim);
+    }, { stance, aim });
+    await wait(({ key, stance }) => {
+      const game = window.__mythwroughtTest, pose = game.m5ObservedPose(), scene = document.querySelector('#scene').dataset;
+      return pose.onGround && !pose.creative && Math.abs(pose.feet - stance[1]) < .04 &&
+        Math.hypot(pose.x - stance[0] - .5, pose.z - stance[2] - .5) < .17 &&
+        scene.veilreachVisibleOwners?.split(';').includes(key) && window.__upperCompactRoofDraw;
+    }, { key, stance });
+  };
+  const read = () => page.evaluate(async ({ overlayKey, legacyKey, cells }) => {
+    const { mountainV8Storage } = await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+    const game = window.__mythwroughtTest, data = document.querySelector('#scene').dataset;
+    return { exactDraw: window.__upperCompactRoofDraw, raw: mountainV8Storage(localStorage).getItem(overlayKey),
+      cells: cells.map(at => game.pack3Block(...at)), legacy: localStorage.getItem(legacyKey), offline: !navigator.onLine,
+      upperBytes: Number(data.upperGpuBytes), upperOwners: Number(data.upperGpuOwners), faults: game.gpuUploadFaults() };
+  }, { overlayKey: fixture.overlayKey, legacyKey: fixture.legacyKey, cells: geometry.map(row => row.at) });
+  const verifyResidency = ({ upperBytes, upperOwners, offline, faults }) => {
+    assert.ok(offline && Number.isSafeInteger(upperOwners) && upperOwners > 0 && upperOwners <= UPPER_GPU_OWNERS);
+    assert.ok(upperBytes >= upload.vertexBytes + upload.indexBytes && upperBytes <= UPPER_RESIDENT_BYTES);
+    assert.deepEqual(faults, []);
+    return { upperBytes, upperOwners };
+  };
+  await page.goto(origin, { waitUntil: 'domcontentloaded' });
+  await rendererReady();
+  report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  assert.equal(report.release, release);
+  assert.equal(await page.evaluate(async () => {
+    const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
+    return (await ensureM5OfflineCache()).supported;
+  }), true);
+  await wait(() => Boolean(navigator.serviceWorker.controller));
+  await context.setOffline(true);
+  report.stage = 'draw the exact natural owner and original compact roof';
+  await position();
+  const before = await read();
+  assert.equal(upperWitnessDigest(before.raw), fixture.overlaySha256);
+  const material = resolvePack3BuilderAsset('pack3:024').blockId;
+  assert.ok(before.cells.every(cell => cell?.id === material && cell.yaw === 0));
+  assert.equal(before.legacy, fixture.legacy);
+  report.beforeResidency = verifyResidency(before);
+  report.beforeDraw = before.exactDraw;
+  report.stage = 'recover the exact composed owner cold offline';
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
+  await rendererReady();
+  await position();
+  const after = await read();
+  assert.equal(after.raw, before.raw);
+  assert.deepEqual(after.cells, before.cells);
+  assert.equal(after.legacy, before.legacy);
+  assert.deepEqual(after.exactDraw, before.exactDraw);
+  report.afterResidency = verifyResidency(after);
+  report.afterDraw = after.exactDraw;
+  report.exactOriginalCells = after.cells.length;
+  report.overlaySha256 = upperWitnessDigest(after.raw);
+  report.stage = 'verify the original material with the installed literal shader';
+  const optical = await page.evaluate(compareCompactPack3Roof, { raw: after.raw, seed, count: geometry.length,
+    observedCells: after.cells, assets: installedAssets, indexLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
+    vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, expectedVisibleVertices: 23052, contactUnderlay: true, replayRise: 0 });
+  report.artParity = optical;
+  assert.equal(optical.overlaySha256, report.overlaySha256);
+  assert.equal(optical.glError, 0);
+  assert.equal(optical.attributes.literalTriangles, optical.attributes.triangles);
+  assert.equal(optical.attributes.maxUvError, 0);
+  assert.ok(optical.views.every(view => view.visible > 100 && view.artPixels > 100 && view.silhouette === 0 && view.maxRgbDelta <= 1));
+  assert.deepEqual(report.errors, []);
+  report.stage = 'exact composed owner drawn and recovered offline with strict literal parity';
+} catch (error) {
+  report.failure = error.message;
+  throw error;
+} finally {
+  await writeFile(output, JSON.stringify(report, null, 2) + '\n');
+  await browser?.close();
+}
