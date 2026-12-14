@@ -290,23 +290,40 @@ async function upgradeDesertServiceProfile(launch) {
       await registration.update();
     });
   }
-  await wait(expected => new Promise(resolve => {
-    const worker = navigator.serviceWorker.controller;
-    if (!worker) return resolve(false);
-    const { port1, port2 } = new MessageChannel();
-    const timer = setTimeout(() => { port1.close(); resolve(false); }, 1000);
-    port1.onmessage = ({ data }) => {
-      clearTimeout(timer);
-      port1.close();
-      resolve(data === expected);
-    };
-    worker.postMessage('mythwrought-worker-release', [port2]);
-  }), desertUpdatedRelease, 240000);
+  const active = await page.evaluate(async expected => {
+    const deadline = performance.now() + 240000;
+    let last;
+    while (performance.now() < deadline) {
+      const worker = navigator.serviceWorker.controller;
+      if (worker) {
+        last = await new Promise(resolve => {
+          const { port1, port2 } = new MessageChannel();
+          const timer = setTimeout(() => { port1.close(); resolve(null); }, 1000);
+          port1.onmessage = ({ data }) => {
+            clearTimeout(timer);
+            port1.close();
+            resolve(data);
+          };
+          worker.postMessage('mythwrought-worker-release', [port2]);
+        });
+        if (last === expected && navigator.serviceWorker.controller === worker) return last;
+      }
+      await new Promise(resolve => setTimeout(resolve, 250));
+    }
+    throw Error('The corrected worker never controlled the paid profile. Last answer: ' + last);
+  }, desertUpdatedRelease);
+  report.workerUpgrade = { previous, active };
+  report.stage = 'open the corrected Desert service shell offline';
+  await save();
+  await page.goto('about:blank');
   await context.setOffline(true);
-  const response = await page.reload({ waitUntil: 'domcontentloaded' });
+  const target = new URL(launch);
+  target.searchParams.set('civ-offline-reopen', desertUpdatedRelease);
+  const response = await page.goto(target.href, { waitUntil: 'domcontentloaded' });
   assert.ok(response?.fromServiceWorker());
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), desertUpdatedRelease);
-  report.workerUpgrade = { previous, active: desertUpdatedRelease, offline: true };
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  report.workerUpgrade.offline = true;
 }
 
 async function stand(point, groundedPoint = point) {
