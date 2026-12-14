@@ -5,11 +5,15 @@ import {review} from '../assets/civilization/seed32231-v55-desert-city/review.mj
 import {desertSchoolReference} from '../src/civilization/reviewed-desert-school.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {overlandStops, walkStockStopBatch} from './helpers/aetherwilds-stock-walk.mjs';
 
 const {stockEntrance,fixtures,scope,id}=await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v567-desert-schoolhouse-native.json',import.meta.url),'utf8').then(JSON.parse);
 assert.deepEqual(scope,review.scope);
 const verifyTeacher=process.argv.includes('--teacher');
+const studyPath=process.argv.find(value=>value.startsWith('--study='))?.slice('--study='.length);
+const study=studyPath&&JSON.parse(await readFile(studyPath,'utf8'));
+assert.ok(!study||verifyTeacher&&study.forward.ok&&study.reverse.ok);
 const teacherId='citizen:saffrongate-school:32231:teacher';
 const teacherStorageKey=V8_STORAGE_PREFIX+'mythwrought-civ-'+teacherId+'-workday-v1:'+scope.seed;
 const classroom=[2468.5,15,3428.5];
@@ -48,6 +52,29 @@ const receipts=()=>page.evaluate(async ({scope,reference})=>{
 
 const readTeacher=()=>page.evaluate(()=>window.__mythwroughtTest.stockSaffrongateTeacher());
 const readTeacherSave=()=>page.evaluate(key=>localStorage.getItem(key),teacherStorageKey);
+const lessonName='Study caravan astronomy';
+const readStudySave=()=>page.evaluate(async ({seed,generator})=>{
+  const {GAMEPLAY_DB,GAMEPLAY_STORE}=await import('/src/age-of-integration/gameplay-transactions.mjs');
+  const {V8_STORAGE_PREFIX}=await import('/src/manual-biomes/mountain-v8-isolated-storage.mjs');
+  return new Promise((resolve,reject)=>{
+    const opened=indexedDB.open(V8_STORAGE_PREFIX+GAMEPLAY_DB);
+    opened.onerror=()=>reject(opened.error);
+    opened.onsuccess=()=>{
+      const database=opened.result,transaction=database.transaction(GAMEPLAY_STORE);
+      const request=transaction.objectStore(GAMEPLAY_STORE).get(JSON.stringify(['world:'+seed,generator,'civ-study:saffrongate-school']));
+      transaction.oncomplete=()=>{database.close();resolve(request.result);};
+      transaction.onabort=()=>{database.close();reject(transaction.error);};
+    };
+  });
+},scope);
+async function studyWalk(route){
+  const points=overlandStops(route,[]);
+  for(let offset=0;offset<points.length;offset+=16){
+    const result=await walkStockStopBatch(page,points.slice(offset,offset+16),-1.15);
+    assert.equal(result.blocked,undefined,JSON.stringify(result.blocked));
+    report.study.footsteps.push(...result.completed);
+  }
+}
 async function enterTeacherArea(){
   if(!await page.locator('#closeHelp').isVisible())await menu();
   await page.evaluate(()=>window.__mythwroughtTest.teleportCave(2482,15,3410));
@@ -149,6 +176,39 @@ try{
     },classroom).then(handle=>handle.jsonValue());
     report.teacher={moving,teaching};
   }
+  if(study){
+    report.stage='complete the original classroom and astronomy library lesson';
+    report.study={footsteps:[]};
+    await menu();
+    await page.evaluate(([x,y,z])=>window.__mythwroughtTest.teleportCave(Math.floor(x),y,Math.floor(z)),classroom);
+    await page.locator('#closeHelp').tap();
+    await page.getByRole('button',{name:lessonName,exact:true}).tap({timeout:240000});
+    await page.getByText(lessonName+' started',{exact:true}).waitFor();
+    assert.equal(JSON.parse(await readStudySave()).revision,1);
+    await studyWalk(study.route);
+    await page.getByText('Astronomy study recorded in the Adventure Journal',{exact:true}).waitFor();
+    const atLibrary=await readStudySave();
+    assert.equal(JSON.parse(atLibrary).revision,2);
+    const journal=page.getByRole('button',{name:'Adventure Journal',exact:true});
+    const complete=page.getByRole('button',{name:'Complete '+lessonName,exact:true});
+    await journal.tap();
+    await complete.tap();
+    await page.getByText(lessonName+' could not be completed.',{exact:true}).waitFor();
+    assert.equal(await readStudySave(),atLibrary);
+    await page.getByRole('button',{name:'Close',exact:true}).tap();
+    report.study.libraryCompletionRefused=true;
+    await studyWalk(study.route.toReversed());
+    await wait(()=>window.__mythwroughtTest.stockSaffrongateTeacher()?.intent==='teach-in-classroom',null,300000);
+    await journal.tap();
+    await complete.tap();
+    await complete.waitFor({state:'hidden'});
+    await page.getByRole('button',{name:'Close',exact:true}).tap();
+    const finished=JSON.parse(await readStudySave());
+    assert.deepEqual(finished.receipts.map(receipt=>receipt.request.source),
+      ['adventure:quest:accept','adventure:school:study','adventure:quest:complete']);
+    assert.equal(JSON.parse(finished.state).run.status,'completed');
+    report.study.finished=finished;
+  }
   await menu();
   if(!await page.locator('#advancedMenu').evaluate(node=>node.open))await page.locator('#advancedMenu summary').tap();
   await page.locator('#save').tap();
@@ -168,6 +228,10 @@ try{
   report.restoredFixtures=await page.evaluate(fixtures=>fixtures.filter(
     ({at,id})=>window.__mythwroughtTest.block(...at)===id).length,fixtures);
   assert.equal(report.restoredFixtures,40);
+  if(study){
+    assert.deepEqual(JSON.parse(await readStudySave()),report.study.finished);
+    report.study.exactColdLesson=true;
+  }
   if(verifyTeacher){
     await wait(()=>Boolean(window.__mythwroughtTest.stockSaffrongateTeacher()));
     assert.equal(await readTeacherSave(),report.teacher.workday);

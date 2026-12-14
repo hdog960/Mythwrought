@@ -102,12 +102,12 @@ export function screenIndexedFoundation(terrain, contract, x, z, turns) {
   }
 }
 
-export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = []) {
+export function rankExactVillageFoundationCenters(site, contract, terrain, isReserved, competingFootprints = [], maxDistance = 240) {
   const [width, , depth] = contract.dimensions;
   const [cx, , cz] = site.center, setback = contract.setbacks;
   const { top, missing, size, stride, startX, startZ } = terrain;
   const parities = new Set(contract.orientations.map(turns => turns % 2));
-  const footprintKey = [cx, cz, width, depth, setback, ...parities].join(',');
+  const footprintKey = [cx, cz, width, depth, setback, maxDistance, ...parities].join(',');
   let absent = absentBearingFootprints.get(terrain);
   if (absent?.has(footprintKey)) return [];
   let hasBearing = false;
@@ -121,7 +121,7 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
       if (missing[bottom + spanX] - missing[bottom] - missing[right] + missing[at] !== 0) continue;
       const wx = startX + x + middleX, wz = startZ + z + middleZ;
       const distant = Math.abs(wx - cx) + Math.abs(wz - cz);
-      if (distant > 240) continue;
+      if (distant > maxDistance) continue;
       hasBearing = true;
       if (isReserved(wx, wz)) continue;
       const h = [top[z * size + x], top[z * size + x + spanX - 1], top[(z + spanZ - 1) * size + x],
@@ -151,14 +151,14 @@ export function rankExactVillageFoundationCenters(site, contract, terrain, isRes
   return centers;
 }
 
-export function scarceVillageResidentialFootprints(site, terrain, entries, residentCapacity) {
+export function scarceVillageResidentialFootprints(site, terrain, entries, residentCapacity, maxDistance = 240) {
   const footprints = new Map();
   for (const entry of entries) {
     const contract = entry.placement;
     if (entry.category !== 'house' || !contract || contract.orientations.length !== 1) continue;
     const beds = residentCapacity(entry);
     if (beds < 2) continue;
-    const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false);
+    const centers = rankExactVillageFoundationCenters(site, contract, terrain, () => false, [], maxDistance);
     if (centers.length > 4) continue;
     const [width, , depth] = contract.dimensions;
     const [w, d] = contract.orientations[0] % 2 ? [depth, width] : [width, depth];

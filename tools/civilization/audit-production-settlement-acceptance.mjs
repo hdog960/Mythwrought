@@ -279,7 +279,7 @@ for (const entry of index.sites) {
   assert.equal(installed.liveVillage.site.site, entry.site);
   assert.equal(installed.stage, 'ordinary placement, resident registration and offline evidence verified');
   assert.equal(installed.offline, true);
-  if (installed.stockResume) {
+  if (installed.stockResume || entry.creation && !installed.newWorldSettlementStatus) {
     const creation = await evidence(entry.creation);
     assert.ok(creation.stage === 'stock random Survival world created offline' ||
       creation.stage === 'stock Survival world created offline after a controlled random draw' && creation.replayedDraws === 1);
@@ -289,7 +289,8 @@ for (const entry of index.sites) {
     assert.ok(creation.created.status.enabled && creation.created.status.saveLease && creation.created.offline);
     assert.deepEqual(creation.created.village, { site: null, citizens: [], tradeAvailable: false });
     assert.deepEqual(installed.stockSpawn, creation.created.spawn);
-    assert.ok(installed.stockResume.pose.onGround && !installed.stockResume.pose.creative && installed.stockResume.pose.seed === row.seed);
+    if (installed.stockResume)
+      assert.ok(installed.stockResume.pose.onGround && !installed.stockResume.pose.creative && installed.stockResume.pose.seed === row.seed);
     if (entry.originalRandomWorld) {
       const original = await evidence(entry.originalRandomWorld);
       assert.equal(original.stage, 'stock random Survival world created offline');

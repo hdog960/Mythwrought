@@ -1,0 +1,34 @@
+{
+  "scope": "Exact v1104 Adventure owner with source-local classroom and library visit fixtures",
+  "wrongClassroomDenied": true,
+  "wrongStudyRoomDenied": true,
+  "reviewOutsideClassroomDenied": true,
+  "repeatedLessonDenied": true,
+  "coldJournalExact": true,
+  "chromium": "156.0.8078.79",
+  "journal": {
+    "ok": true,
+    "rows": [
+      {
+        "questId": "discovery:quest:saffrongate-astronomy",
+        "attempt": 1,
+        "title": "Study caravan astronomy",
+        "description": "Study in the astronomy library and return to the teacher.",
+        "status": "completed",
+        "stage": 0,
+        "objectives": [
+          {
+            "id": "discovery:objective:saffrongate-astronomy",
+            "description": "Visit the astronomy library.",
+            "optional": false,
+            "stage": 0,
+            "target": 1,
+            "progress": 1
+          }
+        ],
+        "rewardPreview": "Unverified rewards unavailable",
+        "mapGuidance": null
+      }
+    ]
+  }
+}

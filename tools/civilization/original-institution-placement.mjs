@@ -13,10 +13,19 @@ export function prepareOriginalInstitution(blueprint, sourceVersion, createPlace
 
 export function verifyOriginalInstitution(world, blueprint, { entries, materials, overlay }, plan, doorCrossing) {
   const { at, playerAt } = housePositions(overlay, plan);
-  const materialIds = new Map(materials.map(({ ref, numericId }) => [ref, numericId]));
-  const fixtures = overlay.staticPlacements.filter(({ asset }) => materialIds.has(asset))
-    .map(({ at: position, asset }) => ({ at: at(position), id: materialIds.get(asset) }));
-  for (const fixture of fixtures) assert.equal(world.manual14Layer.get(fixture.at)?.numericId, fixture.id);
+  const fixtureMaterials = new Map(materials.map(material => [material.ref, material]));
+  const fixtures = overlay.staticPlacements.filter(({ asset }) => fixtureMaterials.has(asset))
+    .map(({ at: position, asset, orientation }) => {
+      const { numericId: id, pack } = fixtureMaterials.get(asset);
+      return { at: at(position), id, ...(pack === 2 && { rotation: (Object.keys(directions).indexOf(orientation) + plan.turns) % 4 }) };
+    });
+  for (const fixture of fixtures) {
+    if (fixture.rotation === undefined) assert.equal(world.manual14Layer.get(fixture.at)?.numericId, fixture.id);
+    else {
+      assert.equal(world.get(...fixture.at), fixture.id);
+      assert.equal(world.getPack2State(...fixture.at)?.rotation, fixture.rotation);
+    }
+  }
   if (blueprint.type === 'civic-hall' && blueprint.schema === 'mythwrought.building-pool.roadmap-4.v1')
     return { rooms: verifyCivicGallery(world, blueprint, playerAt, entries[0].at), fixtures };
 

@@ -168,7 +168,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
   observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true,
   onPlotSurvey, onRoadSurvey, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
-  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false }, checkLayout = false, loadPlotSource = false) {
+  residentCapacity, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
+  surveyForestDistricts = false }, checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
   const sourceRevision = createMobSourceRevision(world);
@@ -195,8 +196,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     if (!isCurrent()) return { ok: false, state: 'stale-world' };
   }
   const oasisApproach = new Set(oasisAccess?.route.map(([x, , z]) => x + ',' + z));
-  const preserveTownRegion = rankTownFoundations && site.classification === 'town';
-  const reservedGround = (x, z) => preserveTownRegion && !settlementRegionContains(regionX, regionZ, x, z) ||
+  const forestDistricts = surveyForestDistricts && rankExactVillageFoundations && site.biome === 'enchanted-forest' && site.classification === 'village';
+  const preserveRegion = forestDistricts || rankTownFoundations && site.classification === 'town';
+  const reservedGround = (x, z) => preserveRegion && !settlementRegionContains(regionX, regionZ, x, z) ||
     isReserved(x, z) || oasisApproach.has(x + ',' + z);
   const plots = [], selected = [], reservations = [], placementOptions = [], roadExits = [];
   const reservedRoad = (x, z) => reservedGround(x, z) || reservations.some(reserves => reserves(x, z));
@@ -208,18 +210,20 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const exactVillage = rankedVillage && rankExactVillageFoundations;
   const rankedFoundations = rankedVillage || rankedTown;
   const screenIndexedPoses = rankedTown || exactVillage && site.biome === 'enchanted-forest';
+  const bearingReach = forestDistricts ? 256 : 192;
+  const maxDistrictDistance = forestDistricts ? 320 : 240;
   let foundationTerrain, residentialClearings;
   function* foundationOptions(entry, fallback) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
     if (!exactVillage && !rankedTown) return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
-    foundationTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent);
+    foundationTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent, bearingReach);
     if (!foundationTerrain) return { centers: [], radius: 2, stride: 1 };
     if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {
       residentialClearings = scarceVillageResidentialFootprints(site, foundationTerrain,
-        catalog.query({ biome: site.biome, settlement: site.classification }), residentCapacity);
+        catalog.query({ biome: site.biome, settlement: site.classification }), residentCapacity, maxDistrictDistance);
     }
     const conflicts = entry.category === 'house' ? undefined : residentialClearings;
-    const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts);
+    const ranked = rankExactVillageFoundationCenters(site, entry.placement, foundationTerrain, reservedPlot, conflicts, maxDistrictDistance);
     const hearth = entry.canonicalId.startsWith('r1:');
     const centers = ranked.slice(fallback ? 8 : 0, fallback ? 16 : 8);
     return { centers, radius: 4, stride: 1,

@@ -53,7 +53,10 @@ export async function openOrdinarySettlement(ports, scope) {
   if (classification === 'city' && biome === 'desert') {
     const landmark = { ...saffronvaultTemple.landmark, id: settlementLandmarkId(scope.site, saffronvaultTemple.landmark.id) };
     const temple = openPlacedSettlementTemple(activePorts, receipts, { ...saffronvaultTemple, landmark });
-    return temple ? Object.freeze({ site: scope.site, citizens: [], temple, observe: temple.read, isCurrent }) : null;
+    const [residents, school] = await Promise.all([openOrdinaryVillageResidents(activePorts, receipts, biome),
+      import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts))]);
+    return isCurrent() ? Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? [])], temple,
+      schoolLesson: school?.lesson, observe: () => temple?.read() ?? school?.lesson.observe() ?? null, isCurrent }) : null;
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (classification !== 'village' && !desertTown) return null;

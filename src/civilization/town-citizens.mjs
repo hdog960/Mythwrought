@@ -135,7 +135,8 @@ async function openGeneratedTownServices(ports, world, generator) {
   const venues = [housing?.commerce, redwash, snowWorkplaces?.commerce, produceMarket?.commerce].filter(Boolean);
   const trade = routeStockSettlementVenues(venues);
   return { citizens: [...(desert?.citizens ?? []), ...(snow?.citizens ?? []), ...residents],
-    observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.observe() ?? null, readCounter: desert?.readCounter,
+    observe: () => desert?.observe() ?? snow?.observe() ?? housing?.observe?.() ?? school?.lesson.observe() ?? null,
+    schoolLesson: school?.lesson, readCounter: desert?.readCounter,
     readDunefluteCityPublican:reviewedCity ? housing?.readPublican : undefined,
     readEasternTownPublican:easternTown ? housing?.readPublican : undefined,
     easternTownGuard: easternTown ? housing?.citizens.find(citizen => citizen.watchHostiles) : undefined,

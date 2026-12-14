@@ -3008,6 +3008,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
   const observedInstitutions=new Set();
   let institutionPresent=null,updateCinnabarQuest=null,stockInstitutionWorld=null,readStockInstitution=null,closeStockCinnabar=null;
+  let studySource=null,closeSchoolStudy=null,updateSchoolStudy=null;
   let stockTemple=null,stockTempleSource=null,reviewedStockTemple=null;
   let windcutAdventureWorld=null,windcutAdventure=null,windcutJournal=null,windcutMount=null;
   let hollowAdventure=null,hollowJournal=null,hollowMount=null,lanterncapAction=null;
@@ -3655,7 +3656,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   }
 
   function updateInstitutionDiscovery(){
-    if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);return;}
+    if(g2CreativeEnabled||nativeDimension){updateCinnabarQuest?.(null);updateSchoolStudy?.(null);return;}
     advanceOrdinarySettlement();
     if(villagePlayLease?.isCurrent()&&stockInstitutionWorld!==world){
       const active=world,lease=villagePlayLease;
@@ -3679,7 +3680,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           .then(stock=>{
             if(!stock||!current())return;
             readStockInstitution=stock.observe;
-            if(stock.connectCinnabarQuest)closeStockCinnabar=mountCinnabarQuest(stock.connectCinnabarQuest,stock.observe,current);
+            if(stock.connectCinnabarQuest)closeStockCinnabar=mountStockInstitutionQuest(stock.connectCinnabarQuest,stock.observe,current);
             reviewedStockTemple=stock.temple??null;
           }).catch(()=>{});
       }
@@ -3704,8 +3705,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       observedInstitutions.add(visit.id);
     institutionPresent=visit?.id??null;
     updateCinnabarQuest?.(visit);
+    const school=stockSettlement?.schoolLesson??ordinaryStock.find(owner=>owner.schoolLesson?.observe())?.schoolLesson??
+      ordinaryStock.find(owner=>owner.schoolLesson===studySource)?.schoolLesson??null;
+    if(school!==studySource){
+      closeSchoolStudy?.();
+      studySource=school;
+      closeSchoolStudy=school?mountStockInstitutionQuest(school.connect,school.observe,
+        ()=>stockSettlement?.schoolLesson===school||ordinaryStock.some(owner=>owner.schoolLesson===school),{
+          setUpdate(update){updateSchoolStudy=update;},
+          trackingHint:'Visit the astronomy library in the south wing, then return to the classroom.',
+          recordedMessage:'Astronomy study recorded in the Adventure Journal',
+          title:'Saffrongate study',
+          trackDestination:false,
+        }):null;
+    }
+    updateSchoolStudy?.(school?.observe());
   }
-  function mountCinnabarQuest(connect,observe,isHostCurrent){
+  function mountStockInstitutionQuest(connect,observe,isHostCurrent,{
+    setUpdate=update=>{updateCinnabarQuest=update;},trackingHint='Follow the arcade to the low red market court.',
+    recordedMessage='Cinnabar market recorded in the Adventure Journal',title='Cinnabar quest',trackDestination=true,
+  }={}){
     const questWorld=world,readRevision=createMobSourceRevision(questWorld);
     let closed=false,quest=null,questJournal=null;
     const isCurrent=()=>!closed&&world===questWorld&&isHostCurrent()&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&!g2Active();
@@ -3724,7 +3743,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     canvas.parentElement.append(controls);
     const close=()=>{
       closed=true;
-      updateCinnabarQuest=null;
+      setUpdate(null);
       questJournal?.dispose();
       quest?.dispose();
       controls.remove();
@@ -3738,13 +3757,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       if(!isCurrent()){owner.dispose();return;}
       quest=owner;
       begin.textContent=owner.questName;
+      const destinationId=owner.destinationId??owner.marketId;
+      const recordDestination=owner.recordDestination??owner.recordMarket;
       function showJournal(){
         if(questJournal||!isCurrent()||owner.status()==='available')return;
         questJournal=journal.mountCandidateAdventureJournal({root:status.parentElement,owner,pauseWorld:pauseAdventure,
           resumeWorld:resumeAdventure,questId:owner.questId,questName:owner.questName,
-          trackingHint:'Follow the arcade to the low red market court.',
+          trackingHint,
           trackLandmark:close=>isCurrent()&&exploration.openLandmark(
-            owner.status()==='active'?owner.arrivalId:owner.marketId,close)});
+            owner.status()==='active'||!trackDestination?owner.arrivalId:destinationId,close)});
       }
       showJournal();
       begin.onclick=async()=>{
@@ -3754,26 +3775,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             showJournal();
             message(owner.questName+' started');
           }
-        }catch{if(isCurrent())message('The Cinnabar quest could not be started');}
+        }catch{if(isCurrent())message('The '+title+' could not be started');}
         finally{begin.disabled=false;canvas.focus({preventScroll:true});}
       };
-      let lastMarketAttempt=-Infinity;
-      updateCinnabarQuest=visit=>{
+      let lastDestinationAttempt=-Infinity;
+      setUpdate(visit=>{
         const available=visit?.id===owner.arrivalId&&owner.canBegin();
         if(controls.hidden===available)controls.hidden=!available;
-        if(visit?.id!==owner.marketId||owner.status()!=='active')return;
+        if(visit?.id!==destinationId||owner.status()!=='active')return;
         const now=performance.now();
-        if(now-lastMarketAttempt<500)return;
-        lastMarketAttempt=now;
-        void Promise.resolve(owner.recordMarket()).then(recorded=>{
-          if(recorded&&isCurrent())message('Cinnabar market recorded in the Adventure Journal');
-        }).catch(()=>{if(isCurrent())message('The Cinnabar market could not be recorded');});
-      };
-    }).catch(()=>{if(isCurrent())message('The Cinnabar Adventure Journal is unavailable');});
+        if(now-lastDestinationAttempt<500)return;
+        lastDestinationAttempt=now;
+        void Promise.resolve(recordDestination()).then(recorded=>{
+          if(recorded&&isCurrent())message(recordedMessage);
+        }).catch(()=>{if(isCurrent())message('The '+title+' progress could not be recorded');});
+      });
+    }).catch(()=>{if(isCurrent())message('The Adventure Journal is unavailable for '+title);});
     return close;
   }
   if(civGameFixture&&launchOptions.has('civ-cinnabar-quest')&&developmentHost?.connectCinnabarQuest)
-    mountCinnabarQuest(developmentHost.connectCinnabarQuest,()=>developmentHost.readInstitutionVisit(()=>world,shrinePlayer),()=>true);
+    mountStockInstitutionQuest(developmentHost.connectCinnabarQuest,()=>developmentHost.readInstitutionVisit(()=>world,shrinePlayer),()=>true);
   function readWillowchoirVisit(){
     if(willowchoirAltar)return willowchoirAltar.read();
     const candidate=developmentHost?.connectWillowchoir?.(()=>world,shrinePlayer);

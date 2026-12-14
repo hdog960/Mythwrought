@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-desert-city-housing-rc1';
-const ASSET_RELEASE='20261214-desert-city-housing-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-original-school-civic-rc1';
+const ASSET_RELEASE='20261214-original-school-civic-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -297,6 +297,7 @@ const SOURCE_ASSETS=[
   "./src/age-of-integration/private-temple-landmark.mjs",
   "./src/age-of-integration/private-willowchoir-quest.mjs",
   "./src/age-of-integration/private-cinnabar-quest.mjs",
+  "./src/age-of-integration/original-school-study.mjs",
   "./src/age-of-integration/private-inventory-ports.mjs",
   "./src/age-of-integration/private-oasis-catch.mjs",
   "./src/age-of-integration/private-button-mushroom-foraging.mjs",

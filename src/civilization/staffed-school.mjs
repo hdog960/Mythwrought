@@ -14,7 +14,7 @@ export const schoolWorkdayIntents = Object.freeze({
 });
 
 export async function openStaffedSchool({ indexedDB, storage, scope, getWorld, readPlayer, readCitizen, isCurrent },
-  { placement, reference, placementReceipt, teacherId, displayName, biome, visit, route, hasOriginalFittings }) {
+  { placement, reference, placementReceipt, teacherId, displayName, biome, visit, route, hasOriginalFittings, scopeToSite = false }) {
   const world = getWorld();
   const current = () => getWorld() === world && isCurrent();
   if (!current()) return null;
@@ -39,7 +39,7 @@ export async function openStaffedSchool({ indexedDB, storage, scope, getWorld, r
     registryGeneration: teacherId, workplace: teacherId, displayName, appearance, biome,
     shifts: [route.slice(1), route.slice(0, -1).reverse()], participates: routeClear,
     assignment: { id: teacherId, occupation: 'teacher', home: route[0], classroom, placement: placement.digest },
-    intents: schoolWorkdayIntents,
+    intents: schoolWorkdayIntents, scopeToSite,
   });
   if (!citizen || !current()) return null;
   return { citizens: [citizen], observe() {
