@@ -16,6 +16,9 @@ const [output, source, siteId, bootstrap, ...extra] = process.argv.slice(2);
 assert.ok(output && source && siteId && !extra.length,
   'Pass OUTPUT NATIVE_DRAFT SITE_ID [PRIOR_ROUTE] or OUTPUT --generator=ID SITE_ID ALTERNATE_INDEX.');
 const arrivalOnly = process.env.CIV_ORDINARY_ARRIVAL_ONLY === '1';
+const routeAttempts = Number(process.env.CIV_ORDINARY_ROUTE_ATTEMPTS ?? 24);
+assert.ok(Number.isSafeInteger(routeAttempts) && routeAttempts >= 1 && routeAttempts <= 96);
+const priorJournalTool = '4d914315bbe41466b9f711f5d2be928eade49ec67467b411d2b9c6516e7090d9';
 const read = async path => {
   const bytes = await readFile(path);
   return JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
@@ -243,7 +246,10 @@ if (journalPath) {
   });
   if (persisted) {
     const saved = JSON.parse(persisted);
-    assert.deepEqual(saved.basis, journalBasis, 'Native route journal describes a different source or search');
+    // The previous tool used the same search observations, terrain and world
+    // replay. This revision adds bounded prefix retreat and retries.
+    const savedBasis = saved.basis.tool === priorJournalTool ? { ...saved.basis, tool: journalBasis.tool } : saved.basis;
+    assert.deepEqual(savedBasis, journalBasis, 'Native route journal describes a different source or search');
     for (const rejection of saved.rejected) {
       assert.ok(typeof rejection.banned === 'string' && !excluded.has(rejection.banned));
       excluded.add(rejection.banned);
@@ -277,7 +283,7 @@ if (earlier) {
     if (!prefix && firstNearby > 0 && dry(earlier.route[firstNearby])) prefix = earlier.route.slice(0, firstNearby + 1);
   }
 }
-for (let attempt = rejected.length; !route && attempt < 24; attempt++) {
+for (let attempt = rejected.length; !route && attempt < routeAttempts; attempt++) {
   const suffix = search(prefix?.at(-1) ?? start, prefix);
   if (!suffix && prefix) {
     prefix = undefined;
@@ -297,7 +303,11 @@ for (let attempt = rejected.length; !route && attempt < 24; attempt++) {
   const banned = edge(oriented[failed.reached - 1], oriented[failed.reached]);
   assert.ok(!excluded.has(banned));
   excluded.add(banned);
-  const forwardIndex = forward.ok ? oriented.length - 1 - failed.reached : failed.reached - 1;
+  const previous = rejected.at(-1);
+  const lastBlock = (previous?.forward.ok ? previous.backward : previous?.forward)?.blockedAt;
+  const block = failed.blockedAt;
+  const retreat = lastBlock && block && Math.hypot(lastBlock.x - block.x, lastBlock.z - block.z) < 8 ? 32 : 0;
+  const forwardIndex = (forward.ok ? oriented.length - 1 - failed.reached : failed.reached - 1) - retreat;
   prefix = forwardIndex > 16 && dry(candidate[forwardIndex]) ? candidate.slice(0, forwardIndex + 1) : undefined;
   rejected.push({ banned, forward, backward: reverse });
   if (journalPath) {
