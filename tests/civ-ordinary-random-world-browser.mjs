@@ -12,7 +12,13 @@ const expectedSeed = replayDraw === undefined ? null : Number(replayDraw);
 assert.ok(expectedSeed === null || /^-?(0|[1-9]\d*)$/.test(replayDraw) && expectedSeed === (expectedSeed | 0));
 const decisionPath = process.env.CIV_ORDINARY_CATALOG_DECISION;
 const decision = decisionPath ? JSON.parse(await readFile(decisionPath, 'utf8')) : null;
-if (decision) assert.equal(decision.entries.length, decision.newlyAdmitted);
+const pendingCanonicalReview = decision?.status === 'pending-canonical-review';
+const decisionCount = pendingCanonicalReview ? decision.candidateVersions : decision?.newlyAdmitted;
+if (decision) {
+  assert.ok(Number.isSafeInteger(decisionCount) && decisionCount > 0);
+  assert.equal(decision.entries.length, decisionCount);
+  if (pendingCanonicalReview) assert.equal(decision.newlyAdmitted, undefined);
+}
 const { chromium } = createRequire(import.meta.url)('playwright');
 const { CIV_ORDINARY_CHROMIUM_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
 const viewport = { viewport: { width: 668, height: 375 }, isMobile: true, hasTouch: true };
@@ -189,10 +195,10 @@ try {
     }, expected);
     assert.deepEqual(catalog.checked, expected);
     assert.equal(catalog.fetched.filter(path => /\/[a-f0-9]{64}\.json\.gz$/.test(path)).length, expected.length);
-    assert.equal(catalog.qualifiedVersions, decision.priorProductionVersions + decision.newlyAdmitted);
+    assert.equal(catalog.qualifiedVersions, decision.priorProductionVersions + decisionCount);
     assert.ok(catalog.offline && catalog.originalVersions === 3030);
     assert.deepEqual(report.errors, []);
-    report.catalogVerification = catalog;
+    report.catalogVerification = pendingCanonicalReview ? { ...catalog, pendingCanonicalReview } : catalog;
   }
 } catch (error) {
   report.failure = error.message;

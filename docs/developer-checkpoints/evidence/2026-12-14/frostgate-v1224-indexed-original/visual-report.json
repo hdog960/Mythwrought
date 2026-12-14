@@ -1,0 +1,192 @@
+{
+  "stage": "original Frostgate stock visual evidence captured for review",
+  "scope": {
+    "site": "civ:surface-v1:1518278573:-1:3",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "errors": [],
+  "reusedScopedFixture": true,
+  "initial": null,
+  "release": "20261214-original-hearth-jambs-rc1",
+  "receipts": {
+    "placementSha256": "5da4b754ed674c374204997044782c0a23ebe382baa70e8a26e5d2f7c160efed",
+    "pavedStageSha256": "762d4f75b014d7018364a9950cefb925a0d6205e53551f3b5c26763ff92f1178"
+  },
+  "settlement": {
+    "site": {
+      "site": "civ:surface-v1:1518278573:-1:3",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120",
+      "isolated": true
+    },
+    "name": "Frostfold",
+    "phase": "reopened",
+    "citizens": [
+      "civ:surface-v1:1518278573:-1:3:r1-farm-barn-snow-medium-001:barn-worker",
+      "civ:surface-v1:1518278573:-1:3:frostgate:innkeeper"
+    ],
+    "tradeAvailable": false
+  },
+  "visual": {
+    "canonicalId": "r1:inn:snow:small:001",
+    "sourceVersion": "82040edbe2215a4823e4628de8fd5a055ffb41f6f2f5d0b32826aac53d722e27",
+    "turns": 0,
+    "scope": {
+      "site": "civ:surface-v1:1518278573:-1:3",
+      "seed": 1518278573,
+      "generator": "mythwrought-world-ascension-v120"
+    },
+    "viewport": {
+      "width": 932,
+      "height": 430
+    },
+    "paidLedgerSha256": "60fd74737e3e518f0ea8e84c588c3b40d870837f9a33954a0cbe6e219ce2002c",
+    "paidEvidenceSha256": "760badfaa8aa29757dae1491bd1eddd387df8fd975a707190f6f6f1878b1a4ac",
+    "captures": [
+      {
+        "id": "exterior-roof",
+        "filename": "exterior-roof.png",
+        "sha256": "b78c511a3b346c7b8806dc816f31aebc830037679ec38106fb12dce108d181f8",
+        "bytes": 388906,
+        "pose": {
+          "x": -432.5,
+          "z": 2817.5,
+          "feet": 9.931204814999985,
+          "yaw": -0.03569911267932397,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "aim": [
+          -433,
+          16,
+          2831.5
+        ],
+        "draws": 4,
+        "indexedSections": 4
+      },
+      {
+        "id": "reception",
+        "filename": "reception.png",
+        "sha256": "17c9faa9927455c7f7ca418d4650bdaf474567d497f4314936dfe79426cf9f37",
+        "bytes": 341899,
+        "pose": {
+          "x": -431.5,
+          "z": 2826.5,
+          "feet": 11.001535642000002,
+          "yaw": 0,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "aim": [
+          -431.5,
+          11.4,
+          2827.5
+        ],
+        "draws": 4,
+        "indexedSections": 4
+      },
+      {
+        "id": "commons-sconce",
+        "filename": "commons-sconce.png",
+        "sha256": "d53cb36a5c2a611414936dcb79dcdcf55c1474dc211e237c95f56c06c795b304",
+        "bytes": 377051,
+        "pose": {
+          "x": -431.5,
+          "z": 2826.5,
+          "feet": 11.001865951,
+          "yaw": -1.892546881191539,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "aim": [
+          -434.5,
+          13.5,
+          2825.5
+        ],
+        "draws": 4,
+        "indexedSections": 4
+      },
+      {
+        "id": "guest-front",
+        "filename": "guest-front.png",
+        "sha256": "2fb1a80408f426791190167d471059487636a9e6bd489ccec38b5d769c635ec5",
+        "bytes": 321004,
+        "pose": {
+          "x": -430.5,
+          "z": 2831.5,
+          "feet": 11.001800634000004,
+          "yaw": 1.5707963267948966,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "aim": [
+          -429.5,
+          11.35,
+          2831.5
+        ],
+        "draws": 2,
+        "indexedSections": 4
+      },
+      {
+        "id": "guest-back",
+        "filename": "guest-back.png",
+        "sha256": "b87b184e4d66f1b2e3d58b9e9bb475717d1406efb6a20ae5db3fa2ab5aa91de7",
+        "bytes": 315644,
+        "pose": {
+          "x": -428.5,
+          "z": 2835.5,
+          "feet": 11.001469247000003,
+          "yaw": 1.5707963267948966,
+          "seed": 1518278573,
+          "creative": false,
+          "onGround": true
+        },
+        "aim": [
+          -427.5,
+          11.35,
+          2835.5
+        ],
+        "draws": 2,
+        "indexedSections": 4
+      }
+    ],
+    "roofCells": 306,
+    "roofOverlaySha256": "9475209bcba60684eaade557801b1c7bcddae79747ac0caa3f186241c30999ec",
+    "table": [
+      -432,
+      11,
+      2827
+    ],
+    "sconce": [
+      -435,
+      13,
+      2825
+    ],
+    "beds": [
+      {
+        "id": "guest-front",
+        "bed": [
+          -430,
+          11,
+          2831
+        ]
+      },
+      {
+        "id": "guest-back",
+        "bed": [
+          -428,
+          11,
+          2835
+        ]
+      }
+    ],
+    "offline": true,
+    "glError": 0,
+    "contextLost": false
+  }
+}
