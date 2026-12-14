@@ -15,6 +15,8 @@ export function adaptVoxelWorld(world) {
   const set = world.set.bind(world);
   const rotationAt = world.rotationAt.bind(world);
   const getPack2State = world.getPack2State?.bind(world);
+  const spillway = base.celestialFrontierSpillway;
+  const spillwayCells = spillway && new Set([spillway.feed, ...spillway.drop].map(cell => cell.join(',')));
   return {
     seed: world.seed,
     profile: base.generationProfile,
@@ -22,7 +24,13 @@ export function adaptVoxelWorld(world) {
     overlayCells: world.pack2Cells,
     biomeCount: () => world.biomeCellCount ?? 0,
     natural: (x, y, z) => base.naturalAndLandmarkBlock(x, y, z),
-    edited: (x, y, z) => world.pack2Cells?.get(x + ',' + y + ',' + z)?.id ?? base.edits?.get(x + ',' + y + ',' + z),
+    edited(x, y, z) {
+      const key = x + ',' + y + ',' + z;
+      // The Pack 2 owner supplies flowing water at these authored cells.
+      // Keep the cached natural column independent of its current flow.
+      return world.pack2Cells?.get(key)?.id ??
+        (spillwayCells?.has(key) ? getPack2State?.(x, y, z)?.id : undefined) ?? base.edits?.get(key);
+    },
     set,
     rotationAt,
     getPack2State,

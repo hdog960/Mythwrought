@@ -11,12 +11,15 @@ import {TemporalMinimap} from '../src/duplicative-rpg/minimap.mjs';
 import {integrity, LifetimeRecording, LifetimeWriter} from '../src/duplicative-rpg/recording.mjs';
 import {projectBaseVoxel, projectReceipts} from '../src/duplicative-rpg/projection.mjs';
 import {DuplicativeSession} from '../src/duplicative-rpg/session.mjs';
-import {CURRENT_GENERATOR, LEGACY_GENERATOR, openCanonicalOverworld} from '../src/duplicative-rpg/voxel-adapter.mjs';
+import {adaptVoxelWorld, CURRENT_GENERATOR, LEGACY_GENERATOR, openCanonicalOverworld} from '../src/duplicative-rpg/voxel-adapter.mjs';
 import {openCheckpointStore} from '../src/duplicative-rpg/checkpoint-store.mjs';
-import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
+import {mountStockColumnGate, openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {worldSlotKey} from '../src/seeds.mjs';
+import {WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR} from '../src/environment-ground.mjs';
+import {WATER_CANDIDATE_ID} from '../src/block-packs/pack-2/water.mjs';
+import {waterImmersion} from '../src/physics.mjs';
 
 const p = (x, z, y = 3, yaw = 0) => ({x, y, z, yaw, pitch: 0});
 const identity = {seed: 179, generator: 'qualification-source-v1', startTime: 42000000,
@@ -178,6 +181,53 @@ test('production profile samples a real upper source through physical Y=256 with
   session.move(2,p(crown.x+1.5,crown.z+.5,top+1));
   assert.equal(view.get(...flank),source.natural(...flank));
   assert.equal(session.statistics().materializedColumns,21);
+});
+
+test('the stock temporal column gate keeps original Breakwater flow and voxel reads in agreement', () => {
+  const seed = 27206;
+  const generator = WORLD_ASCENSION_BREAKWATER_WASH_GENERATOR;
+  const native = () => new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const ordinary = native(), stock = native();
+  const {id, feed, drop} = stock.base.celestialFrontierSpillway;
+  assert.equal(id, 'veilreach:watercourse:breakwater-wash');
+  assert.deepEqual(feed, [614, 170, 505]);
+  assert.deepEqual(drop.at(-1), [615, 155, 505]);
+
+  const adapter = adaptVoxelWorld(stock), terrain = new TemporalTerrain(() => adapter);
+  const dimension = 'overworld';
+  const view = terrain.view(dimension);
+  mountStockColumnGate(stock, view);
+  assert.equal(ordinary.get(...feed), WATER_CANDIDATE_ID);
+  assert.equal(stock.get(...feed), BLOCK.AIR);
+  assert.equal(stock.getPack2State(...feed), undefined);
+  assert.equal(stock.set(...drop[0], BLOCK.STONE), false);
+  assert.equal(terrain.materializedCount, 0);
+
+  assert.equal(terrain.occupy(dimension, feed[0], feed[2]).length, 9);
+  const parity = () => {
+    for (const cell of [feed, ...drop]) {
+      assert.equal(stock.get(...cell), ordinary.get(...cell));
+      assert.deepEqual(stock.getPack2State(...cell), ordinary.getPack2State(...cell));
+    }
+  };
+  parity();
+  assert.equal(terrain.natural(dimension, ...feed), BLOCK.AIR);
+  const [x, feet, z] = drop.at(-1);
+  assert.ok(waterImmersion(view, {x: x + .5, feet, z: z + .5}) > .95);
+
+  const dam = drop[0];
+  for (const value of [BLOCK.STONE, BLOCK.AIR]) {
+    assert.ok(stock.set(...dam, value));
+    assert.ok(ordinary.set(...dam, value));
+    for (const _ of drop) {
+      assert.deepEqual(stock.advanceNaturalWater(.075), ordinary.advanceNaturalWater(.075));
+      parity();
+    }
+    assert.equal(stock.get(...drop.at(-1)), value === BLOCK.STONE ? BLOCK.AIR : WATER_CANDIDATE_ID);
+    assert.deepEqual(stock.save(), ordinary.save());
+    assert.deepEqual(stock.pack2Snapshot().cells, []);
+    assert.equal(terrain.materializedCount, 9);
+  }
 });
 
 test('same tick events are ordered by older lifetime then capture sequence, including contested acquisition', () => {
