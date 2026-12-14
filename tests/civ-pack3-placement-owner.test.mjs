@@ -3,8 +3,10 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { gunzipSync } from 'node:zlib';
 import { createPack3LiveBridge } from '../src/builder-assets/pack3-live.mjs';
+import { PACK3_RUNTIME_LIMIT } from '../src/builder-assets/pack3-runtime.mjs';
 import { createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { placeHouses } from '../src/civilization/hearth-materializer.mjs';
+import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, openVillagePlacementStage,
@@ -98,6 +100,39 @@ test('multiple hearth roofs in one draft retain the previous committed roof imag
   const entries = JSON.parse(storage.getItem(layers.pack3.key)).entries;
   assert.deepEqual(entries.map(row => row.at[0]), [-1889, -1888, -1887]);
   assert.ok(entries.every(row => row.asset === asset && row.orientation === 0));
+});
+
+test('the Hearth cohort checks retained Pack 3 capacity before writing any native shell', () => {
+  const seed = 180;
+  const base = new FourRegionWorld(seed, fourRegionProfile(seed, 'mythwrought-world-ascension-v45'));
+  base.legacyBlockAt = (_, y) => y < 10 ? BLOCK.STONE : BLOCK.AIR;
+  base.naturalAndLandmarkBlock = base.legacyBlockAt;
+  base.environmentWaterState = () => null;
+  const world = new Pack2LiveWorld(base);
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value),
+    removeItem: key => values.delete(key) };
+  const pack3 = createPack3LiveBridge(world, storage);
+  const asset = 'pack3:025';
+  const retained = Array.from({ length: PACK3_RUNTIME_LIMIT - 2 }, (_, index) => ({
+    at: [1600 + Math.floor(index / 16) * 16, 22, index % 16], asset, orientation: 0,
+  }));
+  assert.deepEqual(pack3.placeMany(retained), { ok: true, added: PACK3_RUNTIME_LIMIT - 2 });
+  const previous = storage.getItem(pack3.key);
+  const plots = [1, 2, 3].map(x => ({
+    overlay: { staticPlacements: [{ at: [x, 22, 0], asset, orientation: 'north' }], doors: [] },
+    plan: { foundation: [{ x, z: 0, fromY: 21, toYExclusive: 22 }], foundationCells: 1, turns: 0 },
+    at: cell => cell, writePack5: false,
+  }));
+  assert.throws(() => placeHouses(world, { pack3 }, plots), error =>
+    error instanceof SettlementLayoutRefusal && /Pack 3 seed overlay capacity/.test(error.message));
+  assert.equal(world.edits.size, 0);
+  assert.deepEqual([...values], [[pack3.key, previous]]);
+
+  placeHouses(world, { pack3 }, plots.slice(0, 2));
+  assert.equal(pack3.runtime.size(), PACK3_RUNTIME_LIMIT);
+  assert.equal(world.edits.size, 2);
+  assert.equal(storage.getItem(pack3.backupKey), previous);
 });
 
 test('reviewed extension resumes an interrupted previous-good write without accepting a reversed or foreign slot', async () => {

@@ -7,7 +7,7 @@ import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
 import { physicalCellY } from '../world-height.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
-import { requireFittedConstruction } from './settlement-fit.mjs';
+import { requireFittedConstruction, SettlementLayoutRefusal } from './settlement-fit.mjs';
 
 const liveIds = { 'live:stone': BLOCK.STONE, 'live:wood': BLOCK.WOOD, 'live:crystal': BLOCK.CRYSTAL,
   'live:dirt': BLOCK.DIRT, 'live:deepstone': BLOCK.DEEPSTONE,
@@ -118,13 +118,23 @@ export function placeHouse(world, layers, overlay, plan, at, approachFill, { wri
 }
 
 export function placeHouses(world, { manual14, pack5, pack3 }, plots) {
+  // A layout can combine individually supported originals and still exhaust the seed overlay.
+  let roofCells = 0;
+  for (const { overlay } of plots) for (const { asset } of overlay.staticPlacements) {
+    if (asset.startsWith('pack3:')) roofCells++;
+  }
+  if (roofCells) {
+    requirePlacement(pack3, 'House requires its Pack 3 construction owner');
+    requirePlacement(!pack3.blocked, pack3.blocked);
+    const seedCells = pack3.runtime.size() + roofCells;
+    if (seedCells > PACK3_RUNTIME_LIMIT)
+      throw new SettlementLayoutRefusal('Pack 3 seed overlay capacity: ' + seedCells + ' cells exceed ' + PACK3_RUNTIME_LIMIT);
+  }
+
   const manualRows = [], roofRows = [], furnishingRows = [];
   for (const { overlay, plan, at, approachFill = [] } of plots)
     placeHearthShell(world, overlay, plan, at, approachFill, manualRows, roofRows, furnishingRows);
-  if (roofRows.length) {
-    requirePlacement(pack3, 'House requires its Pack 3 construction owner');
-    requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
-  }
+  if (roofRows.length) requireFittedConstruction(pack3.placeMany(roofRows, { allowAuthoredRoofs: true }));
   function placeFurnishing({ asset, position, orientation, variant }) {
     const result = pack5.layer.place(asset, position, orientation, variant);
     requirePlacement(result.ok, result.reason);
