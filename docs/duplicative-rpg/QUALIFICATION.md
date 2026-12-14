@@ -37,4 +37,19 @@ DUPLICATIVE_WEBGL_BENCH=1 node tests/duplicative-rpg-browser.mjs
 
 For the protected Alpha check, make a detached worktree at `b9b5c1d5a32f98f496baa1250fa689d70f6861fc`. Overlay `src/duplicative-rpg/`, `tests/duplicative-rpg.test.mjs` and `tests/duplicative-rpg-alpha.mjs` from the pinned candidate. Run both test scripts directly there. The integration probe uses the canonical GI2 reducer with a controlled, single-action authority host. Stock combat, quests, agriculture, storage, dimensional travel and civilization still require their actual owner projections and an integrated release run.
 
+### Stock Gleamstep acquisition and cold recovery
+
+Serve the exact staged package using `node tools/devkit/preview.mjs 4173` from its checkout. In a shell with Playwright and Chromium available, run the stock harness with a fresh disposable Chromium profile. It checks one acquisition on original seed `1775983142` and its exact GI2/temporal receipts, removed voxel and inventory after an offline reopen. The two committed route files supply the previously verified stock approach.
+
+```sh
+VEILREACH_ORIGIN=http://127.0.0.1:4173/ \
+DUPLICATIVE_STOCK_GROUND=docs/developer-checkpoints/evidence/2026-12-14/duplicative-rpg-gleamstep-ground-v1020-native.json \
+DUPLICATIVE_STOCK_UPPER=docs/developer-checkpoints/evidence/2026-12-14/duplicative-rpg-gleamstep-upper-v1020-native.json \
+DUPLICATIVE_STOCK_PROFILE=/path/to/disposable-profile \
+DUPLICATIVE_STOCK_REPORT=/path/to/acquisition.json \
+DUPLICATIVE_STOCK_RUSH_GOAL=acquire node tests/duplicative-rpg-stock-browser.mjs
+```
+
+Use `DUPLICATIVE_STOCK_RUSH_GOAL=approach` to walk the route, save through the game and close the browser before gathering. Keep the report and closed profile together. For an acquisition from that approach, use a disposable copy of the closed profile at the same origin and release, add `DUPLICATIVE_STOCK_RUSH_RESUME=/path/to/approach.json`, and set the goal back to `acquire`. The runner checks the saved revision, position and original source before using the stock Mine control. The native suite separately exercises a refused physical projection and a same-process receipt retry.
+
 The feature branch has no push-triggered qualification entries under its exact name. No workflow dispatch, merge, or deployment was performed. PR requirements and production approval remain with ALPHA 1.0 DEV. [Consolidation handoff](HANDOFF.md)

@@ -21,7 +21,8 @@ const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_RETURN_REPLAY: returnReplayFile, DUPLICATIVE_STOCK_CREW_REPLAY: crewReplayFile,
   DUPLICATIVE_STOCK_CREW_GROUND: crewGroundFile, DUPLICATIVE_STOCK_CHAPTER_RESUME: chapterResumeFile,
   DUPLICATIVE_STOCK_WEDGE_GROUND: wedgeGroundFile, DUPLICATIVE_STOCK_WEDGE_UPPER: wedgeUpperFile,
-  DUPLICATIVE_STOCK_WEDGE_RESUME: wedgeResumeFile, DUPLICATIVE_STOCK_CHECKPOINT_LIFECYCLE: checkpointLifecycle } = process.env;
+  DUPLICATIVE_STOCK_WEDGE_RESUME: wedgeResumeFile, DUPLICATIVE_STOCK_CHECKPOINT_LIFECYCLE: checkpointLifecycle,
+  DUPLICATIVE_STOCK_RUSH_GOAL: rushGoal, DUPLICATIVE_STOCK_RUSH_RESUME: rushResumeFile } = process.env;
 const seed = Number(seedText);
 assert.ok(directory && output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok(['freeplay', 'rpg', 'duplicative-rpg'].includes(mode) && seed === (seed | 0));
@@ -51,6 +52,9 @@ assert.equal(Boolean(crewReplayFile && !chapterResumeFile), Boolean(crewGroundFi
 assert.equal(Boolean(wedgeGroundFile), Boolean(wedgeUpperFile));
 assert.ok(!wedgeGroundFile || mode === 'duplicative-rpg' && !replayFile && !groundFile && !resumeFile && damageFixture === 'goblin');
 assert.ok(!wedgeResumeFile || wedgeGroundFile);
+assert.ok(!rushGoal || ['approach', 'acquire'].includes(rushGoal) && mode === 'duplicative-rpg' && groundFile &&
+  !resumeFile && !hollowFile && !replayFile && !wedgeGroundFile && !damageFixture && !verifyBuild && !verifyWindcut);
+assert.ok(!rushResumeFile || rushGoal === 'acquire' && !expectedInstalledRelease);
 const journey = groundFile && await Promise.all([groundFile, upperFile].map(async file => JSON.parse(await readFile(file))));
 const resume = resumeFile && JSON.parse(await readFile(resumeFile));
 const hollow = hollowFile && JSON.parse(await readFile(hollowFile));
@@ -59,6 +63,9 @@ const chapterResume = chapterResumeFile && JSON.parse(await readFile(chapterResu
 const crewGround = crewGroundFile && JSON.parse(await readFile(crewGroundFile));
 const wedge = wedgeGroundFile && await Promise.all([wedgeGroundFile, wedgeUpperFile].map(async file => JSON.parse(await readFile(file))));
 const wedgeResume = wedgeResumeFile && JSON.parse(await readFile(wedgeResumeFile));
+const rushResume = rushResumeFile && JSON.parse(await readFile(rushResumeFile));
+const rushRoute = rushGoal && { generator: journey[1].generator, cell: journey[1].resource,
+  routes: journey.map(({ routeSha256 }) => routeSha256) };
 assert.ok(!checkpointLifecycle || checkpointLifecycle === '1' && mode === 'duplicative-rpg' &&
   !resume && !chapterReplay && !wedge && !journey && !damageFixture && !verifyBuild);
 const stockUrl = origin + '?alpha-preview' + (hollow || chapterReplay ? '&frontier-qualification=hollow-lanterncap' : '') +
@@ -79,6 +86,13 @@ if (journey) {
     assert.ok(stage.forward.ok && stage.reverse.ok);
     if (hollow) assert.equal(stage.generator, hollow.generator);
   }
+}
+if (rushResume) {
+  assert.equal(rushResume.mode, mode);
+  assert.equal(rushResume.seed, seed);
+  assert.deepEqual(rushResume.rushRoute, rushRoute);
+  assert.ok(rushResume.rushApproach?.revision > 0);
+  assert.deepEqual(rushResume.errors, []);
 }
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -112,12 +126,18 @@ page.on('dialog', dialog => {
 
 const plantFiber = 'artifice:material:plant-fiber';
 async function walkToResource(index) {
-  const [ground, upper] = journey;
   const field = index === 1 ? 'firstWalk' : 'secondWalk';
   report.stage = `stock walk and original updraft for lifetime ${index}`;
+  await walkToRush(field, index === 1);
+  report.stage = `gather through the canonical owner in lifetime ${index}`;
+  return gatherRush();
+}
+
+async function walkToRush(field, waitForReplayOrder = false) {
+  const [ground, upper] = journey;
   report[field] = [];
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
-  if (index === 1) await wait(() => window.__mythwroughtTest.duplicativeStatus().statistics.currentTime >= 25000000);
+  if (waitForReplayOrder) await wait(() => window.__mythwroughtTest.duplicativeStatus().statistics.currentTime >= 25000000);
   await save();
   const recordStop = async point => {
     report[field].push({ point, reached: await walkStockStop(page, point, -1.15) });
@@ -131,10 +151,13 @@ async function walkToResource(index) {
   await wait(crown => window.__mythwroughtTest.m5ObservedPose().feet >= crown - .04, crown);
   await recordStop(upper.exit);
   for (const point of overlandStops(upper.route, [])) await recordStop(point);
-  const block = await page.evaluate(([x, y, z]) => window.__mythwroughtTest.block(x, y, z), upper.resource);
-  assert.equal(block, GLEAMSTEP_RUSH_ID);
-  await aimStockVoxel(page, upper.resource, .32);
-  report.stage = `gather through the canonical owner in lifetime ${index}`;
+}
+
+const readRushBlock = () => page.evaluate(cell => window.__mythwroughtTest.block(...cell), journey[1].resource);
+
+async function gatherRush() {
+  assert.equal(await readRushBlock(), GLEAMSTEP_RUSH_ID);
+  await aimStockVoxel(page, journey[1].resource, .32);
   await save();
   await page.locator('#dig').tap();
   return wait(item => {
@@ -155,6 +178,57 @@ async function acceptedRush(lifetime) {
   assert.equal(witness.outcome.quantity, 1);
   assert.deepEqual(witness.outcome.cell, journey[1].resource);
   return witness;
+}
+
+async function verifySingleRush() {
+  report.rushRoute = rushRoute;
+  assert.equal((rushResume ? report.resumedRush : report.created).profile.generator, rushRoute.generator);
+  if (!rushResume) {
+    report.stage = 'walk the verified stock route to the original Gleamstep rush';
+    await walkToRush('rushWalk');
+    assert.equal(await readRushBlock(), GLEAMSTEP_RUSH_ID);
+    report.rushApproach = await saveActiveLifetime();
+  } else report.rushApproach = rushResume.rushApproach;
+  assert.equal(report.rushApproach.player.id, 1);
+  assert.equal(report.rushApproach.inventory[plantFiber] ?? 0, 0);
+  assert.equal(await historicalBytes(), historical);
+  assert.equal(await readRushBlock(), GLEAMSTEP_RUSH_ID);
+  report.stage = 'stock original rush approach saved without gathering';
+  await save();
+  if (rushGoal === 'approach') return;
+
+  if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
+  report.stage = 'gather the original Gleamstep rush once through the stock control';
+  const acquisition = await gatherRush();
+  assert.equal(await readRushBlock(), 0);
+  assert.ok(acquisition.revision > report.rushApproach.revision);
+  const owner = await acceptedRush(1);
+  const rows = await readRecordedVoxelRows(page, seed, rushRoute.cell);
+  assert.equal(rows.length, 1);
+  const [recorded] = rows;
+  assert.deepEqual(recorded.receipt.outcome, { cell: rushRoute.cell, before: GLEAMSTEP_RUSH_ID, after: 0 });
+  assert.deepEqual(recorded.receipt.inventory, [[plantFiber, { count: 1 }]]);
+  const { source, claim, revision } = recorded.receipt.provenance;
+  assert.deepEqual({ source, claim, revision }, { source: owner.source, claim: owner.claim, revision: owner.revision });
+  report.rushAcquired = { acquisition, owner, recorded };
+  report.saved = await saveActiveLifetime();
+  report.stage = 'reopen the exact stock rush outcome entirely offline';
+  await save();
+
+  assert.ok((await page.reload({ waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), report.release);
+  report.reopened = await modeReady();
+  assert.equal(report.reopened.temporal.revision, report.saved.revision);
+  assert.deepEqual(report.reopened.temporal.original, report.saved.original);
+  report.rushRecovered = await wait(item => {
+    const game = window.__mythwroughtTest, state = game?.duplicativeStatus();
+    return state?.inventory[item] === 1 && game.duplicativeActor(state.player.id)?.inventory[item]?.count === 1 && state;
+  }, plantFiber);
+  assert.equal(await readRushBlock(), 0);
+  assert.deepEqual(await acceptedRush(1), owner);
+  assert.deepEqual(await readRecordedVoxelRows(page, seed, rushRoute.cell), [recorded]);
+  assert.equal(await historicalBytes(), historical);
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
 }
 
 async function combatDeath() {
@@ -745,7 +819,17 @@ async function verifyBoundWedge() {
 }
 
 try {
-  if (chapterReplay) {
+  if (rushResume) {
+    await context.setOffline(true);
+    assert.ok((await page.goto(stockUrl, { waitUntil: 'domcontentloaded' }))?.fromServiceWorker());
+    report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+    assert.equal(report.release, rushResume.release);
+    report.created = rushResume.created;
+    report.resumedRush = await modeReady();
+    assert.equal(report.resumedRush.temporal.revision, rushResume.rushApproach.revision);
+    assert.deepEqual(report.resumedRush.temporal.original, rushResume.rushApproach.original);
+    assert.deepEqual(report.resumedRush.temporal.player, rushResume.rushApproach.player);
+  } else if (chapterReplay) {
     await verifyFrontierChapterReplay();
   } else if (wedgeResume) {
     assert.equal(wedgeResume.seed, seed);
@@ -853,10 +937,12 @@ try {
     assert.equal(await historicalBytes(), historical);
     assert.equal(report.created.flight.creativeEnabled, mode === 'freeplay');
     assert.equal(report.created.flight.active, false);
-    if (mode === 'duplicative-rpg') report.physicalColumns = await verifyPhysicalColumns();
+    if (mode === 'duplicative-rpg' && !rushGoal) report.physicalColumns = await verifyPhysicalColumns();
   }
 
-  if (chapterReplay) {
+  if (rushGoal) {
+    await verifySingleRush();
+  } else if (chapterReplay) {
     assert.equal(report.reopened.temporal.player.id, 2);
   } else if (wedge) {
     await verifyBoundWedge();
@@ -931,7 +1017,9 @@ try {
     assert.equal(await historicalBytes(), historical);
   }
   assert.deepEqual(report.errors, []);
-  report.stage = chapterReplay ? `stock ${replayChapter.name} historical outcomes and offline recovery verified` :
+  report.stage = rushGoal === 'approach' ? 'stock original rush approach saved without gathering' :
+    rushGoal === 'acquire' ? 'stock original rush acquisition, receipts and offline voxel recovery verified' :
+    chapterReplay ? `stock ${replayChapter.name} historical outcomes and offline recovery verified` :
     wedge ? 'stock Bound Wedge gathering, equipment and historical recovery verified' :
     hollow ? 'stock Under the Crown progression and offline recovery verified' :
     verifyWindcut ? 'stock Windcut quest, historical quest progression and offline recovery verified' :
