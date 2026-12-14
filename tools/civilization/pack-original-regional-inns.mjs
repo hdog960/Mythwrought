@@ -8,31 +8,49 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
 const [builder, production, output, nativePath, installedPath, ...extra] = process.argv.slice(2);
-assert.ok(builder && production && output && nativePath && installedPath && !extra.length,
+const sharedDeskFamily = extra[0] === '--shared-desk-family';
+assert.ok(builder && production && output && nativePath && installedPath && extra.length === Number(sharedDeskFamily),
   'Pass the pinned Builder, prior packet, new output, native room checks and installed lodging evidence');
 const started = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const { builderHead, builderTree, sources } = await openPinnedBuilderSources(builder);
+const { builderHead, builderTree, sources, inherited } = await openPinnedBuilderSources(builder);
 const [{ catalog, packet, geometry }, nativeBytes, installedBytes] = await Promise.all([
   openOriginalServiceProduction(production, { builderHead, builderTree }), readFile(nativePath), readFile(installedPath),
 ]);
 const native = JSON.parse(nativePath.endsWith('.gz') ? gunzipSync(nativeBytes) : nativeBytes);
-const installed = JSON.parse(installedBytes);
+const installed = JSON.parse(installedPath.endsWith('.gz') ? gunzipSync(installedBytes) : installedBytes);
 assert.deepEqual([native.builderHead, native.builderTree], [builderHead, builderTree]);
-assert.equal(installed.stage, 'original Brookrail worker supplied grain, traded and recovered offline');
 assert.deepEqual(installed.errors, []);
-const representative = originalRegionalInns.find(inn => inn.key === 'spinnerbrook');
+const representative = originalRegionalInns.find(inn => inn.key === (sharedDeskFamily ? 'quarrystone' : 'spinnerbrook'));
 const lodging = installed.lodging;
-assert.deepEqual([lodging.canonicalId, lodging.sourceVersion, lodging.guestRooms, lodging.spent, lodging.wallet],
+assert.deepEqual([lodging.canonicalId, lodging.sourceVersion, lodging.guestRooms ?? lodging.offeredRooms, lodging.spent, lodging.wallet],
   [representative.canonicalId, representative.sourceVersion, representative.rooms.length, 120, 760]);
-assert.ok(lodging.exactCold && lodging.wrongRoomRefused && lodging.repeatRefused);
+if (sharedDeskFamily) {
+  assert.equal(installed.stage, 'ordinary placement, resident registration and offline evidence verified');
+  assert.ok(installed.offline && installed.cold.exactLedger && installed.cold.exactReceipts && lodging.innkeeper.actor.grounded &&
+    lodging.repeatRefused && lodging.checkIn.request.source === 'civ:lodging:check-in' && lodging.rest.request.source === 'civ:lodging:rest');
+} else {
+  assert.equal(installed.stage, 'original Brookrail worker supplied grain, traded and recovered offline');
+  assert.ok(lodging.exactCold && lodging.wrongRoomRefused && lodging.repeatRefused);
+}
 
 const payloads = new Map(), entries = [];
 const priorSpinnerbrook = 'negative88-temperate';
 const archived = new URL('../../assets/civilization/' + priorSpinnerbrook + '/', import.meta.url);
-// This packet reconstructs the four-version intake from the original scoped evidence.
-for (const key of ['hawthorn', 'quarrystone', 'cloudhollow', 'spinnerbrook']) {
-  const inn = originalRegionalInns.find(candidate => candidate.key === key);
+const materialKey = ({ asset, variant, physicalVariant }) => [asset, variant ?? physicalVariant ?? null].join('/');
+let representativeMaterials;
+if (sharedDeskFamily) {
+  const payload = gunzipSync(await readFile(resolve(production, 'services', representative.sourceVersion + '.json.gz')));
+  assert.equal(sha(payload), representative.sourceVersion);
+  representativeMaterials = new Set(JSON.parse(payload).placements.map(materialKey));
+}
+const previouslyAdmitted = new Set(packet.admissions.map(row => row.canonicalId));
+const covered = sharedDeskFamily ? originalRegionalInns.filter(inn =>
+  !previouslyAdmitted.has(inn.canonicalId) && inn.fixture.asset === representative.fixture.asset &&
+  inn.fixture.variant === representative.fixture.variant && native.results.some(row => row.canonicalId === inn.canonicalId)) :
+  ['hawthorn', 'quarrystone', 'cloudhollow', 'spinnerbrook'].map(key => originalRegionalInns.find(inn => inn.key === key));
+assert.ok(covered.length > 0);
+for (const inn of covered) {
   const { canonicalId, sourceVersion, turns } = inn;
   const row = native.results.find(entry => entry.canonicalId === canonicalId);
   const source = sources.get(canonicalId);
@@ -49,11 +67,17 @@ for (const key of ['hawthorn', 'quarrystone', 'cloudhollow', 'spinnerbrook']) {
   assert.equal(row.fixtureOverrides.length, 0);
   assert.equal(row.compactPack1Sections.length, 0);
   assert.equal(row.roofAlignment?.indexedBytes, undefined);
-  const reused = canonicalId === representative.canonicalId;
-  const payload = gunzipSync(await readFile(reused ? new URL(sourceVersion + '.json.gz', archived) :
-    resolve(nativePath + '.geometry', sourceVersion + '.json.gz')));
+  const reused = !sharedDeskFamily && canonicalId === representative.canonicalId;
+  const payload = sharedDeskFamily ? Buffer.from(JSON.stringify(await inherited.inspectBlueprint(canonicalId, sourceVersion))) :
+    gunzipSync(await readFile(reused ? new URL(sourceVersion + '.json.gz', archived) :
+      resolve(nativePath + '.geometry', sourceVersion + '.json.gz')));
   const blueprint = JSON.parse(payload);
   assert.deepEqual([sha(payload), blueprint.id, blueprint.category], [sourceVersion, canonicalId, 'inn']);
+  const materials = sharedDeskFamily ? [...new Set(blueprint.placements.map(materialKey))].sort() : [];
+  if (sharedDeskFamily) {
+    assert.ok(materials.every(material => representativeMaterials.has(material)), 'A different original material requires its own installed evidence');
+    assert.ok(['small', 'medium'].includes(inherited.get(canonicalId).size));
+  }
   assert.ok(!catalog.sources.some(entry => entry.canonicalId === canonicalId));
   assert.ok(!packet.admissions.some(entry => entry.canonicalId === canonicalId));
   catalog.sources.push({ ...source, sourceSelection: 'bounded' });
@@ -61,10 +85,12 @@ for (const key of ['hawthorn', 'quarrystone', 'cloudhollow', 'spinnerbrook']) {
     sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: payload.length });
   payloads.set(sourceVersion, payload);
   geometry[sourceVersion] = reused ? priorSpinnerbrook : 'ordinary-desert-production/services';
-  entries.push({ canonicalId, sourceVersion, turns, classes: ['village'], role: 'staffed paid lodging',
+  entries.push({ canonicalId, sourceVersion, turns, classes: sharedDeskFamily ? ['village', 'town'] : ['village'], role: 'staffed paid lodging',
     originalWitness: row.originalWitness, guestRooms: row.rooms.length, nativeSnapshot: row.nativeSnapshot,
+    ...(sharedDeskFamily && { materials, representative: representative.canonicalId }),
     native: 'sha256:' + sha(nativeBytes) + '#' + canonicalId, functional: 'sha256:' + sha(installedBytes) + '#' + representative.canonicalId,
     source: row.producer, placement: row.placement });
 }
 const outcome = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry, entries, payloads });
-console.log(JSON.stringify({ ...outcome, milliseconds: Math.round(performance.now() - started) }));
+console.log(JSON.stringify({ ...outcome, ...(sharedDeskFamily && { sourceReads: entries.length, representativeReads: 1 }),
+  milliseconds: Math.round(performance.now() - started) }));
