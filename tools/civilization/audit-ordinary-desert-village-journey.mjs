@@ -76,6 +76,7 @@ const barn = workplaces.find(row => row.contract.occupation === 'barn-worker');
 const bath = workplaces.find(row => row.contract.occupation === 'bath-attendant');
 const inn = workplaces.find(row => row.contract.occupation === 'innkeeper');
 assert.ok(town ? inn : barn && (bath || inn), 'Missing original settlement workplace');
+assert.ok(!guestReferencePath || inn, 'The original guest room reference requires a mounted inn');
 let start, goal;
 const scenes=new Map();
 const occupied=(x,y,z)=>Boolean(world.getPack2State(x,y,z));
@@ -395,7 +396,7 @@ if (regional) {
   const exterior = verifyLeg('exterior', street.to, lane.from), inside = verifyLeg('inside', lane.to, counter);
   const barnWalk = verifyLeg('barn', lane.from, barn.publicCell);
   report = { street: evidence(street), exterior: evidence(exterior), doorway: evidence(verifyDoorway(lane, inside)), barn: evidence(barnWalk) };
-  if (bath) report.bath = evidence(verifyLeg('bath', barn.publicCell, bath.publicCell));
+  if (bath && !guestReferencePath) report.bath = evidence(verifyLeg('bath', barn.publicCell, bath.publicCell));
   else {
     const innLane = publicLane(inn.contract.canonicalId);
     report.lodging = evidence(verifyLeg('inn', barn.publicCell, innLane.from));
