@@ -1,0 +1,131 @@
+{
+  "canonicalId": "r1:bathhouse:mountain:small:001",
+  "sourceVersion": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954",
+  "producer": {
+    "path": "src/building-pool/roadmap-1b/m2-next-regions.mjs",
+    "blob": "d318f16bb801398a0d25a740d154ce243d5bd587"
+  },
+  "exactOriginalGeometry": {
+    "path": "assets/civilization/seed180-mountain/72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954.json.gz",
+    "uncompressedSha256": "72b718a23a1af251611d8a5e80ca8efcb51be3059e800c04b4656e67bce28954"
+  },
+  "site": {
+    "id": "civ:surface-v1:167826651:9:8",
+    "classification": "village",
+    "biome": "mountain",
+    "center": [
+      7372,
+      12,
+      6527
+    ],
+    "radius": 16,
+    "minY": 10,
+    "maxY": 16,
+    "bearingSamples": 23,
+    "surfaceMaterials": [
+      502,
+      503,
+      504,
+      505
+    ],
+    "waterSamples": 0
+  },
+  "seed": 167826651,
+  "generator": "mythwrought-world-ascension-v120",
+  "contactBearing": {
+    "ranked": 16,
+    "verified": 11,
+    "disjointEasternShortlist": [
+      [
+        7406,
+        6527
+      ],
+      [
+        7409,
+        6475
+      ],
+      [
+        7411,
+        6465
+      ]
+    ]
+  },
+  "boundedOriginalWorkday": {
+    "walkableCells": 306,
+    "staffRoom": "stone-switchback-entry",
+    "publicRoom": "east-dry-therapy",
+    "localPublicCell": [
+      13,
+      1,
+      14
+    ],
+    "routePositions": 16,
+    "movementTicks": [
+      482,
+      482
+    ]
+  },
+  "coldNativeScope": {
+    "origin": [
+      7356,
+      18,
+      6474
+    ],
+    "turns": 0,
+    "publicCell": [
+      7369,
+      19,
+      6488
+    ],
+    "foundationCells": 415,
+    "routePositions": 16,
+    "entrance": {
+      "at": [
+        7365,
+        19,
+        6475
+      ],
+      "facing": "north",
+      "road": true
+    },
+    "refusals": {
+      "unconnected-plot": 3
+    },
+    "placementSha256": "126c26356ca6e732def0d2ea722dfa4d94f3bccae68ab233c286e0756b5985a1",
+    "pavedStageSha256": "d08b6abf924d984d2df7fc8771519718199b0898bfd9add7cf89c51e974fee20",
+    "geometryReads": 1,
+    "transferReads": 1,
+    "terrainUnchanged": true,
+    "milliseconds": 33413
+  },
+  "commands": [
+    "node tools/civilization/qualify-original-building-families.mjs BUILDER INTRINSIC_JSON --selected-hearth-services --sources=r1:bathhouse:mountain:small:001 --transfers=assets/civilization/seed180-mountain",
+    "node tools/civilization/audit-original-city-service-terrain.mjs BUILDER NEW_JSON 167826651 mythwrought-world-ascension-v120 9,8 --hearth-workplaces=INTRINSIC_JSON --geometry-directory=assets/civilization/seed180-mountain --turn=0 --pave-hearth-workplaces r1:bathhouse:mountain:small:001"
+  ],
+  "evidence": [
+    {
+      "path": "bearing.json",
+      "sha256": "ea157eb44b4b499cba51eb5bad11df45f509c51e84da8502aaca32ba9e4463d9",
+      "uncompressedSha256": "ea157eb44b4b499cba51eb5bad11df45f509c51e84da8502aaca32ba9e4463d9"
+    },
+    {
+      "path": "original-intrinsic.json.gz",
+      "sha256": "46b21866f2d05deb5c9bef0d594896a88282e8bed52bc7ba0499201cb71decf6",
+      "uncompressedSha256": "29538df85fc39317f97a928a611bfacdd796ae1454f6f4e4f4c54574ff1cd388"
+    },
+    {
+      "path": "natural-placement.json",
+      "sha256": "b1ddc78fa156e7c3fb5f86537114a45182b94609bbe390c9ab9fa1338039a63a",
+      "uncompressedSha256": "b1ddc78fa156e7c3fb5f86537114a45182b94609bbe390c9ab9fa1338039a63a"
+    },
+    {
+      "path": "native-stage-pair.json.gz",
+      "sha256": "485cded643a14ce5e4aad96ff00741a314cddc68e87ec7772d0591b1a22f3d00",
+      "uncompressedSha256": "93d0dbc3c456059a8374bd9d341bd51adca1c4bd8b15bdef6aa2d18e44dd1c7f"
+    }
+  ],
+  "comparativeScope": "The mounted northern bath overlaps the prior draft barn. The disjoint eastern positions retain their contact-screen-only status.",
+  "installedServiceQualified": false,
+  "wholeSettlementQualified": false,
+  "productionQualified": false
+}

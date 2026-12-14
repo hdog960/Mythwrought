@@ -202,6 +202,16 @@ function deriveForestBathRoles(blueprint) {
   return { visitor: baths[0].id, staff: changingRooms[0].id, occupation: 'bath-attendant' };
 }
 
+function deriveScreeledgeBathRoles(blueprint) {
+  if (blueprint.id !== 'r1:bathhouse:mountain:small:001' || blueprint.architecturalIdentity?.heating !== false)
+    return undefined;
+  const staff = 'stone-switchback-entry', visitor = 'east-dry-therapy';
+  const changingBench = blueprint.placements.some(cell =>
+    cell.purpose === 'stone-change-bench' && cell.role === 'furnishing' && cell.workingMechanics === false);
+  const passage = blueprint.portals.some(portal => portal.from === staff && portal.to === visitor && portal.passable);
+  return changingBench && passage ? { visitor, staff, occupation: 'bath-attendant' } : undefined;
+}
+
 export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doors) {
   const barn = originalBarnRoles.get(blueprint.id);
   const baths = originalBathRoles.get(blueprint.id);
@@ -209,7 +219,7 @@ export function verifyAuthoredHearthWorkday(world, blueprint, plan, overlay, doo
   const originalSnow = snow && [snow.visitor, snow.staff].every(id => blueprint.rooms.some(room => room.id === id)) ? snow : null;
   const derived = !barn && !baths && !originalSnow &&
     (deriveDesertHearthRoles(blueprint) ?? deriveSnowHearthRoles(blueprint) ??
-      deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint));
+      deriveMountainBarnRoles(blueprint) ?? deriveForestBathRoles(blueprint) ?? deriveScreeledgeBathRoles(blueprint));
   const roles = barn ? { ...barn, occupation: 'barn-worker' } : baths ? { ...baths, occupation: 'bath-attendant' } :
     originalSnow ?? derived;
   if (!roles) return undefined;
