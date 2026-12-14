@@ -26,11 +26,13 @@ const [builder, ledgerFile, output, seedText, requestedGenerator, biome, ...flag
 const seed = Number(seedText), regionFlag = flags.find(flag => flag.startsWith('--region='));
 const region = regionFlag?.slice('--region='.length).split(',').map(Number);
 const classFlag = flags.find(flag => flag.startsWith('--class='));
+const priorPosesFlag = flags.find(flag => flag.startsWith('--prior-poses='));
 const classification = classFlag?.slice('--class='.length) ?? 'town';
 const wanted = flags.filter(flag => flag.startsWith('--source=')).map(flag => flag.slice('--source='.length));
 assert.ok(builder && ledgerFile && output && seedText && seed === (seed | 0) && requestedGenerator && biome &&
   (!regionFlag || region.length === 2 && region.every(Number.isSafeInteger)) &&
-  ['town', 'city'].includes(classification) && flags.length === wanted.length + Number(Boolean(regionFlag)) + Number(Boolean(classFlag)) &&
+  (!priorPosesFlag || regionFlag) && ['town', 'city'].includes(classification) &&
+  flags.length === wanted.length + Number(Boolean(regionFlag)) + Number(Boolean(classFlag)) + Number(Boolean(priorPosesFlag)) &&
   new Set(wanted).size === wanted.length);
 const began = performance.now(), sha = value => createHash('sha256').update(value).digest('hex');
 const ledgerBytes = await readFile(ledgerFile), ledger = JSON.parse(ledgerBytes);
@@ -43,6 +45,10 @@ const fixtures = new Map(JSON.parse(indexBytes).rows.map(row => [row.canonicalId
 const selected = ledger.results.filter(row => row.state === 'native-compatible' &&
   row.canonicalId.split(':')[2] === biome && (!wanted.length || wanted.includes(row.canonicalId)));
 assert.ok(selected.length > 0 && (!wanted.length || selected.length === wanted.length));
+const priorBytes = priorPosesFlag && await readFile(priorPosesFlag.slice('--prior-poses='.length));
+const prior = priorBytes && JSON.parse(priorBytes);
+if (prior) assert.deepEqual([prior.builderHead, prior.builderTree, prior.ledgerSha256, prior.seed, prior.biome,
+  prior.classification ?? 'town', prior.generator], [builderHead, builderTree, sha(ledgerBytes), seed, biome, classification, requestedGenerator]);
 const load = path => import(pathToFileURL(resolve(builder, path)));
 const [{ createPlacementContract, planBuildingPlacement }, { createTradeFixtureContract }, { traceTradeNavigation }] =
   await Promise.all([load('src/building-pool/unified/placement.mjs'), load('tools/building-pool/fixture-placement-contracts.mjs'),
@@ -113,28 +119,42 @@ function placementFilter(blueprint, plan) {
 const rows = [];
 for (const site of sites) {
   const started = performance.now();
-  const terrain = scanVillageBearingTerrain(world, site, (x, z) => readSettlementPlotBearing(world, x, z, biome), () => true);
   let indexed;
-  do { indexed = terrain.next(); } while (!indexed.done);
+  if (!prior) {
+    const terrain = scanVillageBearingTerrain(world, site, (x, z) => readSettlementPlotBearing(world, x, z, biome), () => true);
+    do { indexed = terrain.next(); } while (!indexed.done);
+  }
+  const priorSite = prior?.rows.find(row => row.site.id === site.id);
+  if (prior) assert.deepEqual(priorSite?.site, site);
   const bearingMilliseconds = Math.round(performance.now() - started);
   const results = [];
   for (const { blueprint, contract, original, payload } of opened) {
     const { canonicalId, sourceVersion } = original;
-    const centers = rankExactVillageFoundationCenters(site, contract, indexed.value, () => false);
     const attempts = new Set(), promising = [], refused = {};
     let checked = 0;
-    for (const group of [centers.slice(0, 8), centers.slice(8)]) {
+    const old = priorSite?.results.find(row => row.canonicalId === canonicalId);
+    const centers = prior ? [] : rankExactVillageFoundationCenters(site, contract, indexed.value, () => false);
+    if (prior) assert.deepEqual([old?.sourceVersion, old?.payload], [sourceVersion, payload]);
+    const searches = prior ? old.tested.map(pose => {
+      const [x, y, z] = pose.origin;
+      const [w, , d] = contract.dimensions;
+      const [width, depth] = pose.turns % 2 ? [d, w] : [w, d];
+      return { centers: [[x + Math.floor(width / 2), y, z + Math.floor(depth / 2)]], radius: 1, priorPose: pose };
+    }) : [centers.slice(0, 8), centers.slice(8)].map(group => ({ centers: group, radius: 8 }));
+    for (const { centers: group, radius, priorPose } of searches) {
       const scan = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
-        centers: group, radius: 8, stride: 1, tradeApproach: true,
+        centers: group, radius, stride: 1, tradeApproach: true,
         acceptPlacement(candidate) {
           const { plan } = candidate;
+          if (priorPose && (plan.turns !== priorPose.turns || plan.origin.some((value, axis) => value !== priorPose.origin[axis])))
+            return 'other-pose';
           const key = [plan.turns, ...plan.origin].join();
           if (attempts.has(key)) return 'already-attempted';
           attempts.add(key);
           const fit = placementFilter(blueprint, plan);
           if (fit !== true) return fit;
           promising.push(candidate);
-          return promising.length === 4;
+          return Boolean(priorPose) || promising.length === 4;
         },
       });
       let result;
@@ -156,7 +176,9 @@ for (const site of sites) {
           const at = tradePlacementTransform(blueprint, plan), routeTargets = readOriginalTradeRouteTargets(blueprint);
           const circulation = traceTradeNavigation({ ...blueprint, routeTargets }, point => !collides(cold, ...at(point, 0)));
           const workday = verifyAuthoredServiceWorkday(cold, blueprint, plan);
-          const stalls = original.stalls.length ? verifyAuthoredServiceWorkday(cold, blueprint, plan, { marketStalls: true }) : [];
+          const stallNames = original.stalls ?? original.marketStalls?.map(({ visitor }) => visitor.name) ?? [];
+          const stalls = stallNames.length ? verifyAuthoredServiceWorkday(cold, blueprint, plan, { marketStalls: true }) : [];
+          assert.deepEqual(stalls.map(({ visitor }) => visitor.name).sort(), [...stallNames].sort());
           let produce;
           // This inherited market carries an explicit room, counter and stock display.
           if (canonicalId === 'r2:market-square:desert:medium:04') {
@@ -164,7 +186,7 @@ for (const site of sites) {
             catch (error) { produce = { refusal: error.message }; }
           }
           return { circulation, workday, stalls, ...(produce && { produce }) };
-        });
+        }, { allowCompactPack1: world.manual14Layer.allowCompactPack1 });
         const staged = output + '.' + site.id.split(':').slice(-2).join('_') + '.' + canonicalId.split(':').slice(-2).join('-') + '.stage.json';
         await writeFile(staged, mounted.record, { flag: 'wx' });
         tested.push({ origin: plan.origin, turns: plan.turns, foundationCells: plan.foundationCells,
@@ -182,4 +204,4 @@ assert.equal(JSON.stringify([world.save(), world.pack2Snapshot()]), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, ledgerSha256: sha(ledgerBytes), seed, biome,
   ...(classFlag && { classification }),
   generator: world.base.generationProfile.generator, geometryReads: opened.length, milliseconds: Math.round(performance.now() - began),
-  ordinarySettlementQualified: false, rows }, null, 2) + '\n', { flag: 'wx' });
+  ...(prior && { poseEvidenceSha256: sha(priorBytes) }), ordinarySettlementQualified: false, rows }, null, 2) + '\n', { flag: 'wx' });

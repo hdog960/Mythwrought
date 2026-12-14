@@ -43,6 +43,8 @@ Both satellite histories branch from the preserved canonical commit `d3b1a7d3288
 
 ## Duplicative RPG integration
 
+Exact v1178 (`911a287f899a3fef7e7a149132f0e206db1a1a42`) verified stock New World creation, confirmation, and cold offline recovery in all three modes with the existing historical save preserved. The installed Duplicative RPG check admitted 4,203 original cells in exactly nine columns across Y −210 to 256 and kept all 7,472 tested exterior cells outside that gate. The current exact package has 1,452 pinned asset entries. Long-history sustained performance and physical iPhone qualification remain open. [Freeplay](evidence/2026-12-14/stock-freeplay-v1178-installed.json) · [RPG](evidence/2026-12-14/stock-rpg-v1178-installed.json) · [Duplicative RPG](evidence/2026-12-14/stock-duplicative-rpg-v1178-installed.json)
+
 The receiving Alpha head was `b66dd7f32c112dc68f5729bbdc90771dcf9fb8bb`, sequence 1175, with `business-20261213-alpha-88692bd7-01` as the active writer. The handoff published at `1b7161e6cf866037d9c851a4e177c0567c772e3c` and its qualified code was `e720ec424ca723da853caeb9edf4f0134547a920`. The receiving branch preserved the intervening Civilization changes at `22b2b0b875f258178297caa868136404b19ed096` and applied the four additive commits and evidence at `44792b1b9a17783fe1e0a58f80db06ac92f93a32`. The imported source and isolated fixture files match the qualified candidate byte for byte. All six archived evidence checksums matched. The native core and the real GI2 lost-reply, exact-once capture, and deterministic replay probe passed on the receiving branch. [Handoff](../duplicative-rpg/HANDOFF.md) · [Source qualification and benchmark archive](../duplicative-rpg/QUALIFICATION.md)
 
 | Deliverable | Acceptance work |

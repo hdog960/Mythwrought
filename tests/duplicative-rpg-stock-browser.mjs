@@ -9,6 +9,7 @@ import { readRecordedQuestRows, readStockFrontierReceipts } from './helpers/dupl
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_STOCK_REPORT: output, DUPLICATIVE_STOCK_PROFILE: directory,
+  DUPLICATIVE_STOCK_INSTALLED_RELEASE: expectedInstalledRelease,
   DUPLICATIVE_STOCK_MODE: mode = 'duplicative-rpg', DUPLICATIVE_STOCK_SEED: seedText = '1775983142',
   DUPLICATIVE_STOCK_DAMAGE_FIXTURE: damageFixture, DUPLICATIVE_STOCK_GROUND: groundFile,
   DUPLICATIVE_STOCK_UPPER: upperFile, DUPLICATIVE_STOCK_RESUME: resumeFile,
@@ -751,11 +752,12 @@ try {
       report.afterDeath = resumed;
     }
   } else {
-    await page.addInitScript(({ selection, oldSlot, historical, occupied, seed }) => {
-      if (localStorage.getItem(selection) !== null) return;
-      localStorage.setItem(selection, '179');
-      localStorage.setItem(oldSlot, historical);
-      for (const [key, bytes] of occupied) localStorage.setItem(key, bytes);
+    await page.addInitScript(({ selection, oldSlot, historical, occupied, seed, cached }) => {
+      if (localStorage.getItem(selection) === null) {
+        localStorage.setItem(selection, '179');
+        localStorage.setItem(oldSlot, historical);
+        for (const [key, bytes] of occupied) localStorage.setItem(key, bytes);
+      } else if (!cached) return;
       const draw = crypto.getRandomValues.bind(crypto);
       let sampled = false;
       crypto.getRandomValues = values => {
@@ -764,14 +766,21 @@ try {
         values[0] = seed;
         return values;
       };
-    }, { selection: SELECTED_SEED_KEY, oldSlot: worldSlotKey(179), historical, occupied, seed });
-    await page.goto(stockUrl, { waitUntil: 'domcontentloaded' });
+    }, { selection: SELECTED_SEED_KEY, oldSlot: worldSlotKey(179), historical, occupied, seed, cached: Boolean(expectedInstalledRelease) });
+    if (expectedInstalledRelease) await context.setOffline(true);
+    const response = await page.goto(stockUrl, { waitUntil: 'domcontentloaded' });
     await wait(() => Boolean(window.__mythwroughtTest));
     report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    assert.equal(await page.evaluate(async () => {
-      const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
-      return (await ensureM5OfflineCache()).supported;
-    }), true);
+    if (expectedInstalledRelease) {
+      assert.ok(response.fromServiceWorker());
+      assert.equal(report.release, expectedInstalledRelease);
+      assert.ok(await page.evaluate(key => localStorage.getItem(key) === null, worldSlotKey(seed)), 'Use an unused seed in the copied stock profile');
+    } else {
+      assert.equal(await page.evaluate(async () => {
+        const { ensureM5OfflineCache } = await import('/src/manual-biomes/m5-offline-registration.mjs');
+        return (await ensureM5OfflineCache()).supported;
+      }), true);
+    }
     await wait(() => Boolean(navigator.serviceWorker.controller));
     await context.setOffline(true);
     assert.equal(await historicalBytes(), historical);
