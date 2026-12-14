@@ -31,3 +31,18 @@ The same exact runtime and fixture reader tested seed `1417612859` at region `0,
 | Jeweler | `[400,11,-2768]`, turn 1 | 2,226 | 728 | 944 |
 
 The 53.988-second run evaluated four poses per source. Every stage was reopened against the exact seed, site, version and orientation. The saved source world remained unchanged. Each receipt covers one independently mounted shop at its original scope. Installed visuals, grounded circulation, commerce, and catalog admission remain open for both exact versions. [Independent native report](original-desert-large-shops-v1237-independent-authored-turns-native.json) · [Bookshop stage](original-desert-large-shops-v1237-independent-authored-turns-native.json.r2-bookshop-desert-large-03.stage.json.gz) · [Jeweler stage](original-desert-large-shops-v1237-independent-authored-turns-native.json.r2-jeweler-desert-large-03.stage.json.gz)
+
+## Prepared installed geometry checks
+
+The stock geometry runner now uses the same authored tile transform for each saved fixture and preserves the native workday route's already-rotated points. With the two exact reports and four archived stages, native preflight matched the saved `pack5:086` service counter at the addressed cell and the original rotation for every case. On seed `1467945716` the route prefixes have 32 and 30 stops, with counters at `[2741,12,-309]` and `[2694,14,-259]`. On seed `1417612859` the corresponding counters are `[419,13,-2736]` and `[430,13,-2754]`.
+
+Provide the exact staged release, stage manifest SHA-256 and isolated preview origin. Run separately with the report and source identity to preserve each primary installed result. The runner can read the original gzip-compressed stage files beside the report and verifies the uncompressed bytes before starting Chrome.
+
+```powershell
+$env:CIV_ORIGINAL_SHOP_RELEASE = $stagedRelease
+$env:CIV_ORIGINAL_SHOP_MANIFEST_SHA256 = $stageManifest
+$env:VEILREACH_ORIGIN = $stagedOrigin
+node tests/civ-original-desert-shop-geometry-browser.mjs $nativeReport 'r2:bookshop:desert:large:03' $newBrowserReport $builderCheckout
+```
+
+The corresponding jeweler identity is `r2:jeweler:desert:large:03`. Both still need an installed geometry run, reviewed visuals and original service registration before their individual production decisions.

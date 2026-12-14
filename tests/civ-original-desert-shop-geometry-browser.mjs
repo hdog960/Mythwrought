@@ -1,39 +1,34 @@
 import assert from 'node:assert/strict';
-import {createHash} from 'node:crypto';
-import {readFile,writeFile} from 'node:fs/promises';
+import {writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {openVillagePlacementStage} from '../src/civilization/placement-stage.mjs';
 import {V8_ACTIVE_KEY,V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {storageForVillageImage} from '../tools/civilization/village-plot-replay.mjs';
 import {overlandStops, walkStockStopBatch} from './helpers/aetherwilds-stock-walk.mjs';
+import {originalShopDigest,prepareOriginalDesertShopGeometry} from './helpers/original-desert-shop-geometry.mjs';
 
-const [reportPath, canonicalId, output] = process.argv.slice(2);
-const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const terrain = JSON.parse(await readFile(reportPath));
-const entry = terrain.results.find(row => row.canonicalId === canonicalId);
-assert.equal(entry?.state, 'native-placement');
-const witness = entry.accepted.interiors.workday;
-assert.ok(witness.verifiedMovementTicks.every(ticks => ticks > 0));
-const scope = { seed: terrain.seed, generator: terrain.generator, site: terrain.site.id };
-const record = await readFile(reportPath + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
-assert.equal(sha(record), entry.accepted.stageSha256);
-const { stage } = openVillagePlacementStage(record, scope);
-assert.deepEqual(stage.plots, [{ canonicalId, sourceVersion: entry.sourceVersion, origin: entry.accepted.origin, turns: 0 }]);
-const at = local => local.map((coordinate, axis) => coordinate + entry.accepted.origin[axis]);
-const route = witness.route.map(at);
+const [reportPath, canonicalId, output, builder] = process.argv.slice(2);
+const {entry,scope,stage,route,fixtures}=await prepareOriginalDesertShopGeometry(reportPath,canonicalId,builder);
 const saved=storageForVillageImage(scope.seed,stage.staged);
 const legacy=[worldSlotKey(179), JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})];
 const initial=Array.from({length:saved.length},(_,i)=>{const key=saved.key(i);return [V8_STORAGE_PREFIX+key,saved.getItem(key)];});
 initial.push([V8_ACTIVE_KEY,'1'],[SELECTED_SEED_KEY,'179'],legacy);
-const { VEILREACH_ORIGIN: origin }=process.env;
+const {VEILREACH_ORIGIN:origin,CIV_ORIGINAL_SHOP_RELEASE:expectedRelease,CIV_ORIGINAL_SHOP_MANIFEST_SHA256:expectedManifest}=process.env;
 assert.ok(/^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
+assert.ok(!entry.accepted.turns || expectedRelease && expectedManifest, 'Rotated shop replay needs an exact staged release and manifest');
+if(expectedManifest){
+  assert.match(expectedManifest,/^[0-9a-f]{64}$/);
+  const response=await fetch(new URL('nonblock-stage-assets.json',origin));
+  assert.ok(response.ok);
+  assert.equal(originalShopDigest(Buffer.from(await response.arrayBuffer())),expectedManifest);
+}
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
   args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const context=await browser.newContext({viewport:{width:844,height:390},hasTouch:true,isMobile:true});
 const page=await context.newPage();
-const report={scope,canonicalId,sourceVersion:entry.sourceVersion,stageSha256:sha(record),scopeKind:'Representative installed building, exact native generated terrain stage',
+const report={scope,canonicalId,sourceVersion:entry.sourceVersion,turns:entry.accepted.turns,stageSha256:entry.accepted.stageSha256,
+  ...(expectedManifest&&{manifestSha256:expectedManifest}),scopeKind:'Representative installed building, exact native generated terrain stage',
   stage:'load exact candidate',groundStops:[],productionAdmitted:false,errors:[]};
 const write=()=>writeFile(output,JSON.stringify(report,null,2)+'\n');
 page.on('pageerror',error=>report.errors.push(error.message));
@@ -46,7 +41,7 @@ const readOwners=()=>page.evaluate(async ({seed,fixtures,includePack3})=>{
  return {image:readVillagePlacementSave(mountainV8Storage(localStorage),seed,{includePack3}),
    fixtures:fixtures.map(({at})=>{const row=t.pack5Block(...at);return {at,symbolicId:row?.symbolicId,variant:row?.variant,rotation:row?.rotation};}),
    gpu:t.mobAcceptanceSnapshot().glError};
-},{seed:scope.seed,includePack3:Object.hasOwn(stage.staged,'pack3'),fixtures:witness.fixtures.map(fixture=>({...fixture,at:at(fixture.at)}))});
+},{seed:scope.seed,includePack3:Object.hasOwn(stage.staged,'pack3'),fixtures});
 try{
   await page.addInitScript(({active,rows})=>{if(localStorage.getItem(active)!==null)return;
     for(const [key,value] of rows)localStorage.setItem(key,value);},{active:V8_ACTIVE_KEY,rows:initial});
@@ -56,6 +51,7 @@ try{
     return (await ensureM5OfflineCache()).supported;}),true);
   await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller));
   report.release=await page.locator('meta[data-mw-release]').getAttribute('content');
+  if(expectedRelease)assert.equal(report.release,expectedRelease);
   await context.setOffline(true);
   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
   const start=route[0];
@@ -65,8 +61,7 @@ try{
     return p.onGround&&Math.abs(p.feet-y)<.035&&Math.hypot(p.x-x-.5,p.z-z-.5)<.15;},entrance,{timeout:75000});
   const before=await readOwners();
   assert.deepEqual(before.image,stage.staged);
-  assert.deepEqual(before.fixtures,witness.fixtures.map(({at:local,asset,variant,orientation})=>
-    ({at:at(local),symbolicId:asset,variant,rotation:orientation})));
+  assert.deepEqual(before.fixtures,fixtures);
   assert.equal(before.gpu,0);
   const renderer = await page.waitForFunction(()=>{
     const data=document.querySelector('#scene').dataset;
