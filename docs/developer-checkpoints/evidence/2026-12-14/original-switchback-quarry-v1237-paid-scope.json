@@ -1,0 +1,63 @@
+{
+  "schema": "mythwrought.original-switchback-quarry-paid-readback.v1",
+  "pendingCanonicalReview": true,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalIPhoneVerified": false,
+  "runtime": {
+    "build": "20261214-v1237",
+    "release": "20261214-native-ground-granary-rc1",
+    "manifestSha256": "6a1638b40497f2a29f28c6947f1a1b4add73656653404c9b84a9e902d49d1378",
+    "assetCount": 1480
+  },
+  "fixture": {
+    "path": "original-switchback-quarry-granitestead-paid-native-stage.json.gz",
+    "sha256": "c7d01ab4eeefddf87f2049c9e1f6592d3e4da2778a2eb5a244ef0d4ed127b38c",
+    "site": "civ:surface-v1:1518278573:-1:0",
+    "seed": 1518278573,
+    "generator": "mythwrought-world-ascension-v120",
+    "placementSha256": "1464e6df92e878443d3fe543c7897ce79ddb64810b2f2875a14ae9d01975b900",
+    "pavedStageSha256": "fdccc0773b94155736098c1cd76199038c677ca24e3107a4aa9cbae9cc6071f5"
+  },
+  "test": {
+    "path": "tests/civ-original-brookrail-grain-browser.mjs",
+    "commit": "7f1a6abc",
+    "firstAttempt": true,
+    "exitCode": 0,
+    "elapsedMilliseconds": 145184,
+    "output": {
+      "stdoutBytes": 0,
+      "stderrBytes": 0
+    }
+  },
+  "report": {
+    "path": "original-switchback-quarry-v1237-paid-attempt-01.json.gz",
+    "sha256": "5474973548f0143aee06f95123ff4b547c77501a9b474b7fb51c61a45c12e3b7",
+    "uncompressedSha256": "6d310183c7ca1482fb3368123880e80c7a4fa9f23e98de2f8c2eb04cc23e362b"
+  },
+  "paid": {
+    "canonicalId": "r1:farm-barn:mountain:medium:001",
+    "sourceVersion": "2a828ac5b52347cdf357328fe1a2d8103c051ce570066199a4aae4445e4dae1f",
+    "worker": "civ:surface-v1:1518278573:-1:0:switchback-quarry-granary:barn-worker",
+    "item": "artifice:material:threshed-grain",
+    "restockCycle": 1,
+    "suppliedUnits": 1,
+    "wallet": 880,
+    "merchantFunds": 1120,
+    "remainingInventory": 0
+  },
+  "cold": {
+    "ledgerSha256": "a0399aa9074e7c55bb2f5a88517539dae2689a80d3312287b2b10b12436cc424",
+    "exactReceipts": true,
+    "worker": "civ:surface-v1:1518278573:-1:0:switchback-quarry-granary:barn-worker",
+    "glError": 0,
+    "contextLost": false,
+    "offline": true,
+    "saveLease": true
+  },
+  "remaining": [
+    "Independent Mountain placement",
+    "Applicable original visual review",
+    "Version-specific canonical catalog admission"
+  ]
+}
