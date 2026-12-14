@@ -125,11 +125,19 @@ async function readPlacedSettlement({ reopened = false } = {}) {
   return { live, receipt: await readPlacementReceipt() };
 }
 
+async function verifyInstalledDocument(navigation, field) {
+  const document = await page.evaluate(() => ({ title: window.document.title, offline: !navigator.onLine,
+    worker: navigator.serviceWorker.controller?.scriptURL,
+    release: window.document.querySelector('meta[name="mythwrought-release"]')?.content ?? null }));
+  report[field] = { status: navigation?.status(), fromWorker: navigation?.fromServiceWorker(),
+    url: page.url(), ...document };
+  assert.ok(navigation?.ok() && report[field].fromWorker && document.offline);
+  assert.equal(document.release, creation.release);
+}
+
 try {
   await context.setOffline(true);
-  const navigation = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
-  assert.ok(navigation?.fromServiceWorker());
-  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), creation.release);
+  await verifyInstalledDocument(await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' }), 'navigation');
   const spawn = await wait(({ seed, generator }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     const status = game?.ordinarySettlementStatus();
@@ -233,9 +241,7 @@ try {
   if (!town && !city && verifyPopulation) {
     report.stage = 'cold readback of the exact ordinary Village and its residents';
     await save();
-    assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
-    assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), creation.release);
-    assert.equal(await page.evaluate(() => navigator.onLine), false);
+    await verifyInstalledDocument(await page.reload({ waitUntil: 'domcontentloaded' }), 'coldNavigation');
     const restored = await readPlacedSettlement({ reopened: true });
     assert.deepEqual(restored.live.site, identity);
     assert.equal(restored.live.name, live.name);
