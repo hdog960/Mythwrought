@@ -16,6 +16,7 @@ import {openCheckpointStore} from '../src/duplicative-rpg/checkpoint-store.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {worldSlotKey} from '../src/seeds.mjs';
 
 const p = (x, z, y = 3, yaw = 0) => ({x, y, z, yaw, pitch: 0});
 const identity = {seed: 179, generator: 'qualification-source-v1', startTime: 42000000,
@@ -517,6 +518,33 @@ test('one creation selector exposes three official modes and recognizes existing
   assert.equal(resolveGameMode(undefined,{historical:true}),'rpg');
   assert.equal(resolveGameMode('duplicative-rpg'),'duplicative-rpg');
   assert.throws(()=>resolveGameMode(undefined),/Unknown/);
+});
+
+test('only an absent world mode record falls back to historical RPG', async () => {
+  const {GAME_MODES, readWorldGameMode, persistWorldGameMode} = await import('../src/duplicative-rpg/game-mode.mjs');
+  const data = new Map();
+  const storage = {getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value)};
+  const key = seed => worldSlotKey(seed) + '-mode-v1';
+  assert.equal(readWorldGameMode(storage, 100), 'rpg');
+  assert.equal(data.size, 0);
+
+  for (const [index, {id}] of GAME_MODES.entries()) {
+    const seed = 101 + index;
+    persistWorldGameMode(storage, seed, id);
+    assert.equal(readWorldGameMode(storage, seed), id);
+  }
+  const historical = JSON.stringify({version: 1, seed: 104, mode: 'creative'});
+  storage.setItem(key(104), historical);
+  assert.equal(readWorldGameMode(storage, 104), 'freeplay');
+  assert.equal(storage.getItem(key(104)), historical);
+
+  // Keep the field count but substitute a damaged key. The embedded value
+  // must never select ordinary RPG or permit the mode record to be rewritten.
+  const damaged = JSON.stringify({version: 1, seed: 105, gameMode: 'duplicative-rpg'});
+  storage.setItem(key(105), damaged);
+  assert.throws(() => readWorldGameMode(storage, 105), /mode is damaged/);
+  assert.throws(() => persistWorldGameMode(storage, 105, 'rpg'), /mode is damaged/);
+  assert.equal(storage.getItem(key(105)), damaged);
 });
 
 test('same-tick heap keeps per-life causal order across budget boundaries', () => {

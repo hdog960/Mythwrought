@@ -23,7 +23,8 @@ export function readWorldGameMode(storage, seed) {
   const bytes = storage.getItem(modeKey(seed));
   if (bytes === null) return resolveGameMode(undefined, { historical: true });
   const record = JSON.parse(bytes);
-  if (record?.version !== 1 || record.seed !== seed || Object.keys(record).length !== 3)
+  if (record?.version !== 1 || record.seed !== seed || !Object.hasOwn(record, 'mode') ||
+      Object.keys(record).length !== 3)
     throw new Error('Saved world mode is damaged');
   return resolveGameMode(record.mode, { historical: true });
 }
