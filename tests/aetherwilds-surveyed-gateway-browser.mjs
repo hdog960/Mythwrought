@@ -25,7 +25,8 @@ import {SURVEYED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwi
 import {validAetherwildsHealth} from '../src/world-ascension/aetherwilds-health-owner.mjs';
 import {aetherwildsItemName} from '../src/world-ascension/aetherwilds-local-harvest.mjs';
 
-const ordinaryShadow=process.argv.includes('--ordinary-shadow');
+const ordinaryShadowOverland=process.argv.includes('--ordinary-shadow-overland');
+const ordinaryShadow=ordinaryShadowOverland||process.argv.includes('--ordinary-shadow');
 const withDreadmireShadow=ordinaryShadow||process.argv.includes('--dreadmire-shadow');
 const withPrismaticWildlife=process.argv.includes('--prismatic-wildlife');
 const withElderwoodWildlife=process.argv.includes('--elderwood-wildlife');
@@ -111,7 +112,7 @@ const generator=stockGateway?.generator??overlandProof?.generator??(withPrismAnd
   withPrismaticWildlife?WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR:
   withRegionalWildlife?WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR:withDreadmireShadow?WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR:withGoldenCounterweight?WORLD_ASCENSION_AETHERWILDS_GOLDEN_COUNTERWEIGHT_GENERATOR:withPropagation?WORLD_ASCENSION_AETHERWILDS_SEED_PROPAGATION_GENERATOR:withFungalWildlife?WORLD_ASCENSION_AETHERWILDS_FUNGAL_WILDLIFE_GENERATOR:withVerdantWildlife?WORLD_ASCENSION_AETHERWILDS_VERDANT_WILDLIFE_GENERATOR:withFungal?WORLD_ASCENSION_AETHERWILDS_FUNGAL_TRIAL_GENERATOR:withWind?WORLD_ASCENSION_AETHERWILDS_WIND_RELIQUARY_GENERATOR:withWillow?WORLD_ASCENSION_AETHERWILDS_SILVER_WILLOW_GENERATOR:withStone?WORLD_ASCENSION_AETHERWILDS_VERDANT_STONE_GENERATOR:withDreamwood?WORLD_ASCENSION_AETHERWILDS_DREAMWOOD_GENERATOR:withWildlife?WORLD_ASCENSION_AETHERWILDS_WILDLIFE_GENERATOR:WORLD_ASCENSION_SURVEYED_AETHERWILDS_GENERATOR);
 if(overlandCohort)assert.ok(overlandCases.length,'No original overland case matches the selection');
-let ordinaryShadowProof;
+let ordinaryShadowProof, ordinaryShadowRoute;
 if(ordinaryShadow){
   assert.ok(!stockGateway&&!miningCohort&&!overlandCohort&&!floraCohort&&!withWildlife&&!withGoldenCounterweight,
     'Use the ordinary Shadow course as a single qualification');
@@ -125,7 +126,17 @@ if(ordinaryShadow){
   assert.equal(createHash('sha256').update(sourceBytes).digest('hex'),proof.originalEvidenceSha256);
   assert.equal(createHash('sha256').update(routeBytes).digest('hex'),proof.originalRouteSha256);
   assert.deepEqual([proof.seed,proof.generator,proof.site],[seed,generator,JSON.parse(sourceBytes).site]);
-  assert.equal(proof.positions,JSON.parse(gunzipSync(routeBytes)).route.length);
+  const archived=JSON.parse(gunzipSync(routeBytes));
+  assert.equal(proof.positions,archived.route.length);
+  if(ordinaryShadowOverland){
+    const native=JSON.parse(sourceBytes);
+    assert.deepEqual([archived.seed,archived.generator],[seed,native.generator]);
+    assert.equal(proof.arrivalCourse.forward.reached,proof.positions);
+    assert.equal(proof.arrivalCourse.reverse.reached,proof.positions);
+    assert.deepEqual(archived.route[0],{x:Math.floor(proof.arrival.x),feet:proof.arrival.feet,z:Math.floor(proof.arrival.z)});
+    assert.deepEqual(archived.route.at(-1),native.caveApproach.at(-1));
+    ordinaryShadowRoute=archived.route.map(({x,feet,z})=>[x,feet,z]);
+  }
   assert.ok(proof.arrivalCourse.forward.ok&&proof.arrivalCourse.reverse.ok&&proof.exactColdReceiptAndTerrain);
   assert.deepEqual(proof.receipts.map(row=>JSON.parse(row.outcome).action),
     ['regional-entry','regional-device','regional-device','regional-device','regional-gallery','regional-sanctum']);
@@ -166,12 +177,26 @@ const waitForGlider=()=>wait(home=>{
     glider.originalHome.every((value,index)=>value===home[index]);
 },gliderHome);
 
+const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
+let shadowEnvironment;
+if(ordinaryShadowOverland){
+  const response=await fetch(new URL('nonblock-stage-assets.json',origin),{signal:AbortSignal.timeout(15000)});
+  assert.ok(response.ok,'The exact installation manifest is unavailable');
+  const bytes=Buffer.from(await response.arrayBuffer());
+  const manifestSha256=createHash('sha256').update(bytes).digest('hex');
+  const expected=process.env.AETHERWILDS_EXPECTED_MANIFEST_SHA256;
+  if(expected)assert.equal(manifestSha256,expected);
+  shadowEnvironment={origin,node:process.version,manifestVersion:JSON.parse(bytes).version,manifestSha256};
+}
 const {chromium}=createRequire(import.meta.url)('playwright');
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,
-  args:['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const context=await browser.newContext({viewport:{width:720,height:360},hasTouch:true,isMobile:true});
+const browserArgs=['--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'];
+const viewport={width:720,height:360};
+const started=performance.now();
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH,args:browserArgs});
+const context=await browser.newContext({viewport,hasTouch:true,isMobile:true});
 const page=await context.newPage();
 const report={seed,generator,browser:browser.version(),errors:[]};
+if(shadowEnvironment)report.environment={...shadowEnvironment,viewport,browserArgs};
 const reportPath=process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-surveyed-gateway-browser.json';
 async function saveReport(){
   const temporary=reportPath+'.tmp';
@@ -738,6 +763,30 @@ async function sampleWindReliquary({ready}) {
   console.log('Walked the original Wind Reliquary progression, solved its bells, and reopened the completed Cloud Gallery return offline');
 }
 
+async function walkOrdinaryShadowOverland(route,direction,boundary) {
+  const targets=overlandStops(route,[],true);
+  const [x,feet,z]=route[0];
+  const start=await readPose();
+  assert.ok(start.onGround&&!start.creative&&Math.hypot(start.x-x-.5,start.feet-feet,start.z-z-.5)<.34);
+  report.stage=direction==='outbound'?'walk from the paired rod to the original Shadow cave':'walk from the original Shadow cave back to the paired rod';
+  const leg={start,requiredStops:targets.length,stops:[]};
+  report.shadowOverland[direction]=leg;
+  await saveReport();
+  for(const point of targets){
+    leg.target=point;
+    leg.stops.push({point,pose:await walkStockStop(page,point)});
+    if(leg.stops.length%32===0)await saveReport();
+  }
+  leg.end=await readPose();
+  const current=JSON.parse(await readReceipt());
+  assert.ok(validAetherwildsHealth(JSON.parse(current.state)));
+  const extension=gatewayReceiptExtension(boundary,current);
+  assert.ok(extension.every(isGatewayHealthReceipt));
+  leg.healthReceipts=extension;
+  await saveReport();
+  return current;
+}
+
 async function sampleSurveyedRegionalTrial({ready,entry}) {
   const trial=withDreadmireShadow?{
     region:'shadow', name:'Shadow trial', status:'Shadow timing', action:ordinal=>'Pulse '+ordinal+' shadow rune',
@@ -765,12 +814,19 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
     await page.evaluate(()=>{if(document.activeElement instanceof HTMLElement)document.activeElement.blur();});
     await followWildlifeTrail(positions(stations.slice(1)));
   }
-  const before=JSON.parse(await readReceipt());
+  const initial=JSON.parse(await readReceipt());
   const terrainBefore=ordinaryShadow?await exactTerrain():null;
   if(ordinaryShadow)assert.ok(terrainBefore);
+  if(ordinaryShadowOverland){
+    report.shadowOverland={originalRouteSha256:ordinaryShadowProof.originalRouteSha256,
+      nativePositions:ordinaryShadowRoute.length,groundedDestinationStaging:false};
+  }
+  const before=ordinaryShadowOverland?await walkOrdinaryShadowOverland(ordinaryShadowRoute,'outbound',initial):initial;
   report.stage='reach the original '+trial.name+' gate through its native cave';
-  await stageNativePosition(positions(cave)[0]);
-  await walk(cave);
+  if(!ordinaryShadowOverland){
+    await stageNativePosition(positions(cave)[0]);
+    await walk(cave);
+  }
   await walk(native.entranceApproach);
   await aim(native.entryAim);
   await tap('Open '+trial.name+' gate');
@@ -855,16 +911,18 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
   await walk(gallery.toReversed());
   await walk(native.walkTrial.toReversed());
   await walk(native.entranceApproach.toReversed());
-  await walk(cave.toReversed());
+  if(!ordinaryShadowOverland)await walk(cave.toReversed());
   report[trial.record]={site:native.site,rooms:native.rooms,reached,restored,nativeReturn:true,ticks,
     receipts,exactOfflineRecovery:true};
   if(ordinaryShadow){
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
     assert.equal(await exactTerrain(),terrainBefore);
-    Object.assign(report[trial.record],{nativeProofSha256:ordinaryShadowProof.sha256,
-      stagedCaveStart:cave[0],exactMainTerrain:true});
+    Object.assign(report[trial.record],{nativeProofSha256:ordinaryShadowProof.sha256,exactMainTerrain:true});
+    if(!ordinaryShadowOverland)report[trial.record].stagedCaveStart=cave[0];
   }
-  await stageNativePosition([entry.x,entry.feet,entry.z]);
+  if(ordinaryShadowOverland){
+    await walkOrdinaryShadowOverland(ordinaryShadowRoute.toReversed(),'inbound',JSON.parse(saved));
+  }else await stageNativePosition([entry.x,entry.feet,entry.z]);
   await aim([entry.rod.x+.5,entry.rod.y+.72,entry.rod.z+.5]);
   await tap('Return through the rod');
   await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
@@ -872,6 +930,13 @@ async function sampleSurveyedRegionalTrial({ready,entry}) {
   assert.deepEqual(returned.receipts.slice(0,boundary.revision),boundary.receipts);
   report.returnReceipt=returned.receipts.at(-1);
   report.offlineDestination=true;
+  if(ordinaryShadowOverland){
+    assert.equal(report.returnReceipt.request.source,'aetherwilds:crossing-settled');
+    assert.deepEqual(JSON.parse(report.returnReceipt.outcome).destination,{dimension:'main',x:96,y:-27,z:153});
+    assert.equal(await exactTerrain(),terrainBefore);
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    report.shadowOverland.returnedThroughPairedRod=true;
+  }
 }
 
 async function sampleSurveyedPropagation({ready,entry}) {
@@ -1494,7 +1559,6 @@ async function expedition(){
 page.on('pageerror',error=>report.errors.push(error.message));
 page.on('dialog',dialog=>dialog.accept());
 async function runQualification(){
-  const origin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4211/';
   if(existingStockProfileOnly){
     report.stage='reopen the original existing v48 world on the same seed';
     await verifyExistingSameSeed(origin);
@@ -1533,6 +1597,8 @@ async function runQualification(){
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   if(plainPreview)assert.equal(new URL(page.url()).search,entry);
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  const expectedRelease=process.env.AETHERWILDS_EXPECTED_RELEASE;
+  if(ordinaryShadowOverland&&expectedRelease)assert.equal(report.build,expectedRelease);
   console.log('Created the surveyed Aetherwilds gateway world through the ordinary seed control');
 
   const terrain=stockGateway?await exactTerrain():null;
@@ -1615,6 +1681,7 @@ try{
     profile:window.__mythwroughtTest?.fourBiomeProfile(),pose:window.__mythwroughtTest?.m5ObservedPose()})).catch(()=>null);
   throw error;
 }finally{
+  if(shadowEnvironment)report.wallSeconds=Math.round((performance.now()-started)/10)/100;
   await saveReport();
   await browser.close();
 }
