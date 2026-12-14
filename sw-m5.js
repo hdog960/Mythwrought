@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-original-civic-roof-orientations-rc1';
-const ASSET_RELEASE='20261214-original-civic-roof-orientations-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-original-desert-smithy-catalog-rc1';
+const ASSET_RELEASE='20261214-original-desert-smithy-catalog-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -732,6 +732,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-fit.mjs",
   "./src/civilization/settlement-materializer.mjs",
   "./src/civilization/original-blacksmith-hearth.mjs",
+  "./src/civilization/original-blacksmith-workplace.mjs",
   "./src/civilization/original-library-course.mjs",
   "./src/civilization/original-library-service.mjs",
   "./src/civilization/settlement-oasis-access.mjs",
@@ -893,6 +894,8 @@ const SOURCE_ASSETS=[
   "./assets/civilization/ordinary-desert-production/housing/f92764ab8b901e96edb7f0f5835e2566e8fa87118edab4213685e8762e982ac7.json.gz",
   "./assets/civilization/ordinary-desert-production/catalog.json.gz",
   "./assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+  "./assets/civilization/ordinary-desert-production/services/8ed5be2c79cc6979830ac7bc2791a8a536d6eb2c032fbe91394895e154e8715c.json.gz",
+  "./assets/civilization/ordinary-desert-production/services/b613ecfcafdd6a8a65f4843c416fd7d3b5d63e782ae767ef66c89e02aef7ef2d.json.gz",
   "./assets/civilization/ordinary-desert-production/services/04680505ce95a8994cfb14d5a3e01895e27cb6a309dd891f584aef797cc92cfc.json.gz",
   "./assets/civilization/ordinary-desert-production/services/32b9044999cd082132dcfb29a1b27774094ac70f5b9fa69595dd4cbb5eee0365.json.gz",
   "./assets/civilization/ordinary-desert-production/services/afe2c52baffdc985c685280966eca7dd1ba95edadc5d1c4146440f96408d0d7a.json.gz",

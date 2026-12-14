@@ -1,5 +1,6 @@
 // AD5/AD6 pure trade proposal. The host must authenticate the quote, access, actual item/denomination, balances and inventory and atomically commit all deltas with replay protection; no settlement authority here.
 import {priceQuote} from './commerce-quote.mjs';
+import {recipes as artificeRecipes} from '../age-of-artifice/cp/craft.mjs';
 import {originalRegionalGrainBarns} from '../civilization/original-grain-barns.mjs';
 import {originalFiberBarns} from '../civilization/original-fiber-barns.mjs';
 import {cinnabarProduceStall, originalStallMerchantId} from '../civilization/market-stall-identity.mjs';
@@ -10,6 +11,9 @@ export const saltwindGrainStockPolicy = 'adventure:ad6:saltwind-grain-v1';
 export const snowrootGrainStockPolicy = 'adventure:ad6:snowroot-grain-v1';
 export const cinnabarProduceStockPolicy = 'adventure:ad6:cinnabar-produce-workday-v1';
 export const desertLumberyardStockPolicy = 'adventure:ad6:desert-lumberyard-workday-v1';
+const blacksmithPolicies = new Map(['medium', 'large'].map(size =>
+  ['r3:blacksmith:desert:' + size + ':1', 'adventure:ad6:desert-blacksmith-' + size + '-workday-v1']));
+export const desertBlacksmithStockPolicy = canonicalId => blacksmithPolicies.get(canonicalId);
 export const saltwindDeliveryLots = 8;
 const grainBarns = new Map([
   [saltwindGrainStockPolicy, 'r1:farm-barn:desert:medium:001'],
@@ -27,10 +31,16 @@ const cinnabarDelivery = Object.freeze({
   merchantId: originalStallMerchantId(cinnabarProduceStall.canonicalId, cinnabarProduceStall.sourceVersion, cinnabarProduceStall.name),
   itemId: 'artifice:material:threshed-grain', capacity: saltwindDeliveryLots,
 });
+const flintRecipe = artificeRecipes.find(recipe => recipe.id === 'artifice:recipe:flint-flake');
+const foundingForgeLots = 4;
+const blacksmithDeliveries = [...blacksmithPolicies].map(([canonicalId, policy]) =>
+  [policy, Object.freeze({ canonicalId, itemId: flintRecipe.outputs[0].itemId, crafting: flintRecipe,
+    foundingLots: foundingForgeLots, capacity: foundingForgeLots * flintRecipe.outputs[0].quantity })]);
 const staffedDeliveries = new Map([
   [cinnabarProduceStockPolicy, cinnabarDelivery],
   [desertLumberyardStockPolicy, Object.freeze({ canonicalId: 'r3:lumberyard:desert:small:1',
     itemId: 'artifice:material:splitwood-slat', capacity: 8 })],
+  ...blacksmithDeliveries,
 ]);
 export const deliveryStockForPolicy = policy => staffedDeliveries.get(policy) ?? barnProduction.get(policy);
 export const allowsRegisteredMerchantWare = terms => Boolean(terms.originalStall) ||
@@ -42,7 +52,8 @@ export function merchantRestockQuantity(offer, stock, priorCycle = 0, completedC
   // Each completed workday delivers one lot from a finite founding delivery.
   const production = deliveryStockForPolicy(offer.stockPolicyRevision);
   if (production) {
-    const quantity = Math.min(completedCycle, production.capacity) - priorCycle;
+    const lots = Math.min(completedCycle, production.foundingLots ?? production.capacity) - priorCycle;
+    const quantity = lots * (production.crafting?.outputs[0].quantity ?? 1);
     return quantity <= offer.stockCapacity - stock ? quantity : 0;
   }
   return Math.min(2, offer.stock - stock);

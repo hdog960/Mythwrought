@@ -9,10 +9,11 @@ const bearingRoles = new Set(['structure', 'wall', 'flue-support', 'support']);
 const chimney = 'pack4:063';
 const fireplace = 'pack4:064';
 
+export const hasOriginalBlacksmithHearth = (id, version) => originalHearths.get(id) === version && originalHearths.has(id);
+
 /** Reuse the original Builder hearth and bind the declared anvil to its stone deck. */
 export function originalBlacksmithHearthPlacements(blueprint, sourceVersion, placements) {
-  const version = originalHearths.get(blueprint.id);
-  if (!version || version !== sourceVersion) return placements;
+  if (!hasOriginalBlacksmithHearth(blueprint.id, sourceVersion)) return placements;
   const hearths = placements.filter(row => row.asset === fireplace);
   const courses = placements.filter(row => row.asset === chimney);
   if (hearths.length !== 1 || courses.length !== 3) throw Error('Original forge hearth or courses changed');

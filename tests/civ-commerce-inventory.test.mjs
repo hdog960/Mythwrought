@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { applyPrivateCommerceInventory, privateCivilizationActor,
   readPrivateInventory, replayPrivateCommerceInventory, replayPrivateCommercePending } from '../src/age-of-integration/private-inventory-ports.mjs';
-import { grainBarnForStockPolicy, merchantRestockQuantity, saltwindDeliveryLots, saltwindGrainStockPolicy,
+import { allowsRegisteredMerchantWare, deliveryStockForPolicy, desertBlacksmithStockPolicy, grainBarnForStockPolicy,
+  merchantRestockQuantity, saltwindDeliveryLots, saltwindGrainStockPolicy,
   snowrootGrainStockPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
 
 test('commerce applies one catalog item delta to the existing inventory', () => {
@@ -47,6 +48,27 @@ test('original barn grain is bounded by completed workdays and adds capacity onl
   assert.equal(bought.capacity[itemId], 32);
   assert.deepEqual(readPrivateInventory(JSON.stringify({ inventory: bought }), privateCivilizationActor), bought);
   assert.equal(Object.hasOwn(before.capacity, itemId), false);
+});
+
+test('original smithies process one exact Artifice recipe per completed founding-stock workday', () => {
+  for (const size of ['medium', 'large']) {
+    const canonicalId = `r3:blacksmith:desert:${size}:1`;
+    const stockPolicyRevision = desertBlacksmithStockPolicy(canonicalId);
+    const supply = deliveryStockForPolicy(stockPolicyRevision);
+    assert.equal(supply.canonicalId, canonicalId);
+    assert.equal(supply.crafting.id, 'artifice:recipe:flint-flake');
+    assert.deepEqual(supply.crafting.ingredients, [{ itemId: 'artifice:material:flint-shard', quantity: 1 }]);
+    const terms = { stockCapacity: supply.capacity, stockPolicyRevision };
+    assert.equal(merchantRestockQuantity(terms, 0, 0, 0), 0);
+    assert.equal(merchantRestockQuantity(terms, 0, 0, 1), 2);
+    assert.equal(merchantRestockQuantity(terms, 1, 1, 1), 0);
+    assert.equal(merchantRestockQuantity(terms, 1, 1, 4), 6);
+    assert.equal(merchantRestockQuantity(terms, 3, 1, 4), 0);
+    assert.equal(merchantRestockQuantity(terms, 0, 4, 12), 0);
+    const inventory = readPrivateInventory('{}', privateCivilizationActor);
+    const admitted = allowsRegisteredMerchantWare({ ...terms, itemId: supply.itemId });
+    assert.equal(applyPrivateCommerceInventory(inventory, { itemId: supply.itemId, playerItemDelta: 1 }, admitted).stock[supply.itemId], 1);
+  }
 });
 
 test('cold trade replay applies the exact settled receipt to the same inventory', () => {

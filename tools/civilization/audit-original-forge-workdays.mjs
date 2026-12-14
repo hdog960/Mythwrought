@@ -5,15 +5,18 @@ import { OPEN_FLUE_MASONRY } from '../../src/block-packs/pack-4/hearth-civic.mjs
 import { PAIRED_STONE_SLAB } from '../../src/block-packs/pack-1/stone-shapes.mjs';
 import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { inspectOriginalBlacksmithWorkplace } from '../../src/civilization/original-blacksmith-workplace.mjs';
 import { collides } from '../../src/voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
-const [builder, output, geometryDirectory, ...reports] = process.argv.slice(2);
+const [builder, output, geometryDirectory, ...inputs] = process.argv.slice(2);
+const atAnvil = inputs.includes('--anvil');
+const reports = inputs.filter(input => input !== '--anvil');
 assert.ok(builder && output && geometryDirectory && reports.length >= 1 && reports.length <= 8,
-  'Pass BUILDER OUTPUT GEOMETRY_DIRECTORY and up to eight native forge assessment reports.');
+  'Pass BUILDER OUTPUT GEOMETRY_DIRECTORY and up to eight native forge assessment reports, with optional --anvil.');
 const { species: baseWorker } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:seed-trader');
 const worker = { ...baseWorker, movement: { ...baseWorker.movement, stepHeight: 0 } };
 const began = performance.now();
@@ -74,19 +77,29 @@ for (const report of reports) {
       archiveReads += Number(archiveRead);
       originals.set(sourceVersion, blueprint);
     }
-    const { origin, stageSha256 } = accepted;
+    const { origin, turns, stageSha256 } = accepted;
     const stage = await readFile(report + '.' + canonicalId.replaceAll(':', '-') + '.stage.json', 'utf8');
     assert.equal(sha(stage), stageSha256);
     const evidence = await inspectSavedVillageStage(stage, world => {
       assert.equal(world.seed, terrain.seed);
       const snapshot = () => JSON.stringify([world.save(), world.manual14Layer.snapshot(), world.pack5Layer.snapshot()]);
       const before = snapshot();
-      const result = workday(world, originals.get(sourceVersion), origin);
+      const blueprint = originals.get(sourceVersion);
+      let result;
+      if (atAnvil) {
+        const course = inspectOriginalBlacksmithWorkplace(world, blueprint, { canonicalId, sourceVersion, origin, turns });
+        if (course) {
+          const query = createWorldQuery(createM7MobCollisionReader(world), { resident: () => true });
+          const forward = walkResidentRoute(query, course.route, world.seed, worker);
+          const reverse = walkResidentRoute(query, course.route.toReversed(), world.seed, worker);
+          result = { ...course, forward, reverse, state: forward.ok && reverse.ok ? 'native-workday' : 'native-workday-refusal' };
+        } else result = { state: 'native-anvil-access-refusal' };
+      } else result = workday(world, blueprint, origin);
       assert.equal(snapshot(), before);
       return result;
     }, { allowCompactPack1: true });
     results.push({ canonicalId, sourceVersion, site: terrain.site.id, origin, stageSha256, ...evidence });
-    console.log(JSON.stringify({ canonicalId, site: terrain.site.id, state: evidence.state, positions: evidence.route.length }));
+    console.log(JSON.stringify({ canonicalId, site: terrain.site.id, state: evidence.state, positions: evidence.route?.length ?? 0 }));
   }
 }
 await writeFile(output, JSON.stringify({ builderHead, builderTree, archiveReads, transferReads: originals.size - archiveReads,

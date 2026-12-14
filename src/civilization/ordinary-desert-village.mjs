@@ -3,6 +3,7 @@ import { openOrdinaryVillageResidents } from './desert-village-residents.mjs';
 import { openDesertVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { openPlacedIcetrailShelter, openRegionalAnimalShelter } from './icetrail-animal-shelter.mjs';
 import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
+import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
 import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
@@ -54,20 +55,24 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
     const landmark = { ...saffronvaultTemple.landmark, id: settlementLandmarkId(scope.site, saffronvaultTemple.landmark.id) };
     const temple = openPlacedSettlementTemple(activePorts, receipts, { ...saffronvaultTemple, landmark });
     const hasLibrary = plots.some(plot => catalog?.get(plot.canonicalId)?.category === 'library');
+    const hasBlacksmith = plots.some(({ canonicalId, sourceVersion }) => hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
     const sameReviewedPopulation = reviewedPopulation?.site === scope.site &&
       reviewedPopulation.placementSha256 === placementSha256 && reviewedPopulation.pavedStageSha256 === pavedStageSha256;
-    const [residents, school, produce, library] = await Promise.all([
+    const [residents, school, produce, library, blacksmith] = await Promise.all([
       sameReviewedPopulation ? reviewedPopulation.residents : openOrdinaryVillageResidents(activePorts, receipts, biome),
       import('./saffrongate-teacher.mjs').then(({ openOrdinarySaffrongateSchool }) => openOrdinarySaffrongateSchool(activePorts, receipts)),
       openCinnabarProduceMarket(activePorts, receipts),
       hasLibrary ? import('./original-library-service.mjs').then(({ openPlacedDesertLibrary }) =>
         openPlacedDesertLibrary(activePorts, receipts, plots, catalog)) : null,
+      hasBlacksmith ? import('./original-blacksmith-workplace.mjs').then(({ openPlacedDesertBlacksmith }) =>
+        openPlacedDesertBlacksmith(activePorts, receipts, plots, catalog)) : null,
     ]);
     if (!isCurrent()) return null;
-    const trade = routeStockSettlementVenues(produce ? [produce.commerce] : []);
-    return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...[produce?.citizen, library?.citizen].filter(Boolean)],
-      temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson,
-      observe: () => temple?.read() ?? school?.lesson.observe() ?? library?.lesson.observe() ?? null, isCurrent,
+    const trade = routeStockSettlementVenues([produce?.commerce, blacksmith?.commerce].filter(Boolean));
+    const workers = [produce?.citizen, library?.citizen, blacksmith?.citizen].filter(Boolean);
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...(school?.citizens ?? []), ...workers],
+      temple, schoolLesson: school?.lesson, libraryLesson: library?.lesson, blacksmith,
+      observe: () => temple?.read() ?? school?.lesson.observe() ?? library?.lesson.observe() ?? blacksmith?.observe() ?? null, isCurrent,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }

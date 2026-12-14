@@ -129,7 +129,7 @@ function validMerchantBalance(account, terms) {
         !natural(treasury) || treasury > terms.productionFunding.treasury)) ||
       (lastSupplyCycle !== undefined && (!isWorkdayStockPolicy(terms.stockPolicyRevision) ||
         !natural(lastSupplyCycle) || lastSupplyCycle === 0 ||
-        production && lastSupplyCycle > production.capacity))) return false;
+        production && lastSupplyCycle > (production.foundingLots ?? production.capacity)))) return false;
   return [account.wallet, account.funds, account.stock, account.revision].every(natural) &&
     account.stock <= terms.stockCapacity;
 }
@@ -170,13 +170,16 @@ function planSharedMerchantRestock({ terms, account, pending, request, primary =
       request.actorId !== actorId || request.source !== sharedRestockSource || request.attemptId !== claim ||
       !natural(account.revision + 1)) return null;
   const production = deliveryStockForPolicy(terms.stockPolicyRevision);
-  if (production && cycle > production.capacity) return null;
-  const quantity = merchantRestockQuantity(terms, account.stock, account.lastSupplyCycle ?? 0, cycle);
+  if (production && cycle > (production.foundingLots ?? production.capacity)) return null;
+  const priorCycle = account.lastSupplyCycle ?? 0;
+  const quantity = merchantRestockQuantity(terms, account.stock, priorCycle, cycle);
   if (quantity <= 0) return null;
+  const recipe = production?.crafting;
   return { claim, account: { ...account, stock: account.stock + quantity,
     revision: account.revision + 1, lastSupplyCycle: cycle },
     outcome: JSON.stringify({ kind: 'adventure-merchant-restock', merchantId: terms.merchantId,
-      itemId: terms.itemId, cycle, quantity }) };
+      itemId: terms.itemId, cycle, quantity, ...(recipe && { recipeId: recipe.id,
+        consumed: recipe.ingredients.map(({ itemId, quantity }) => ({ itemId, quantity: quantity * (cycle - priorCycle) })) }) }) };
 }
 
 /**
