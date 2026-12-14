@@ -40,13 +40,18 @@ export async function prepareExploredSettlement({
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
     { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true }) :
     screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
-  const prepareAt = siteCandidate => prepareProceduralSettlementRegion({
+  const prepareAt = (siteCandidate, budget = plotBudget) => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
-    rankExactVillageFoundations: screenPoses, ...(plotBudget ? { verifyPlot: plotBudget.verifyPlot, screenPlotPose: plotBudget.verifyPose } : {}), verifyServices,
+    rankExactVillageFoundations: screenPoses, ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.verifyPose } : {}), verifyServices,
     ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
-  }, plotBudget ? { ...scheduling, preparePlot: plotBudget.preparePlot } : scheduling);
+  }, budget ? { ...scheduling, preparePlot: budget.preparePlot } : scheduling);
   let result = await prepareAt(0);
+  // Preserve the existing Desert Village search. A verified section refusal can
+  // retry the same natural site using the shared exact roof pose screen.
+  if (!screenPoses && result.state === 'construction-layout-refused' && result.sectionKey &&
+      result.reason === 'Pack 3 physical chunk GPU budget exceeded' && getWorld() === world)
+    result = await prepareAt(0, createHearthRoofScreen(catalog, buildHearthsDoorSuccessor));
   if (!hasRegionalAlternates) return result;
   // The regional identity and class remain fixed while a refused placement checks another natural site.
   for (let index = 1; index < regionalSiteAttempts && retryableLayouts.has(result.state); index++) {
