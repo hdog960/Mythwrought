@@ -10,8 +10,8 @@ import { Pack2LiveWorld } from '../src/pack2-world.mjs';
 import { composeTerrainMesh } from '../src/terrain-mesh-composition.mjs';
 import { meshChunk } from '../src/voxel.mjs';
 import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from '../src/world-height-budget.mjs';
-import { runtimeMeshKey } from '../src/world-height.mjs';
-import { indexedRoofFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
+import { runtimeMeshKey, runtimeSectionBounds } from '../src/world-height.mjs';
+import { indexedRoofFixtures, literalRoofMaterialFixtures, readOriginalRoof } from './helpers/pack3-indexed-roof-fixtures.mjs';
 
 const seed = 180;
 const cases = [
@@ -20,32 +20,44 @@ const cases = [
   { owner: [3, 1, 6], top: 115, opaqueBytes: 353808, uploadBytes: 627576, backingPeak: 1726896 },
   { owner: [4, 3, 8], top: 147, opaqueBytes: 347544, uploadBytes: 623052, backingPeak: 1709496 },
   { owner: [2, 3, 7], top: 131, opaqueBytes: 311688, uploadBytes: 597156, backingPeak: 1609896 },
+  { owner: [2, 1, 6], top: 114, fixture: 'forest-compact-cottage', opaqueBytes: 368280, uploadBytes: 638220, backingPeak: 1767480,
+    roof: [66, 9042, 23364, 372240], output: ['ca9885701b84d14896f80a419b491989550f2d8de5289eb936430a3567e36e78',
+      'fc4b55a1b2bca0a7f2c3b7d78910937b0418da750e0106ba381d7f937daf2d9c'] },
+  { owner: [2, 1, 6], top: 115, fixture: 'snow-large-literal', opaqueBytes: 368280, uploadBytes: 583068, backingPeak: 1657176,
+    roof: [72, 7704, 19872, 317088], output: ['307f229c70206b2640b552ab980d3ba8e91b80b24d952cbea29e1a5c46fd4250',
+      'a59c5cae6f4a47326e5575d431df1f3f5d33cc1fbdf7298c22d8f228f7d9c112'] },
 ];
 const empty = new Float32Array();
 const hash = values => createHash('sha256').update(Buffer.from(values.buffer, values.byteOffset, values.byteLength)).digest('hex');
 
-test('five natural owners compose the same authenticated compact Clay roof within both inherited budgets', async t => {
-  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR)));
-  const { geometry } = await readOriginalRoof(indexedRoofFixtures['desert-contact-upper']);
+function positionRoof(geometry, cx, cz, top) {
   const localTop = Math.max(...geometry.map(row => row.at[1]));
+  return geometry.map(({ at: [x, y, z], ...row }) => ({ ...row, at: [16 * cx + x, top - localTop + y, 16 * cz + z] }));
+}
+
+test('natural upper owners compose three authenticated compact roof materials within both inherited budgets', async t => {
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, VEILREACH_GENERATOR)));
   const previous = world.save();
+  const fixtureNames = ['desert-contact-upper', 'forest-compact-cottage', 'snow-large-literal'];
+  const fixtures = new Map(await Promise.all(fixtureNames.map(async name =>
+    [name, await readOriginalRoof(indexedRoofFixtures[name] ?? literalRoofMaterialFixtures[name])])));
   let tightCase;
   for (const detail of cases) {
-    const { owner: [cx, cz, section], top, opaqueBytes, uploadBytes, backingPeak } = detail;
-    await t.test(`natural physical owner ${cx},${cz},${section}`, () => {
+    const { owner: [cx, cz, section], top, fixture = 'desert-contact-upper', opaqueBytes, uploadBytes, backingPeak,
+      roof: [cellCount, roofVertices, roofInputs, roofUploadBytes] = [84, 9054, 23052, 372048], output } = detail;
+    await t.test(`${fixture} at natural physical owner ${cx},${cz},${section}`, () => {
       const terrain = meshChunk(world, cx, cz, section), water = pack2WaterSectionVertices(world, cx, cz, section);
       assert.equal(terrain.byteLength, opaqueBytes);
       assert.equal(water.byteLength, 0);
       const originalDigest = hash(terrain);
-      const cells = geometry.map(({ at: [x, y, z], ...row }) =>
-        ({ ...row, at: [16 * cx + x, top - localTop + y, 16 * cz + z] }));
+      const cells = positionRoof(fixtures.get(fixture).geometry, cx, cz, top);
       assert.ok(cells.every(({ at }) => !world.get(...at)));
       const runtime = createPack3RuntimeStage(world, { worldId: 'upper-staging-native-witness', allowIndexed: true });
-      assert.equal(runtime.placeMany(cells), 84);
+      assert.equal(runtime.placeMany(cells), cellCount);
       const savedRoof = runtime.serialize(), roof = runtime.compactChunkMesh(cx, cz, section);
-      assert.equal(roof.vertices.length / 9, 9054);
-      assert.equal(roof.indices.length, 23052);
-      assert.equal(roof.vertices.byteLength + roof.indices.byteLength, 372048);
+      assert.equal(roof.vertices.length / 9, roofVertices);
+      assert.equal(roof.indices.length, roofInputs);
+      assert.equal(roof.vertices.byteLength + roof.indices.byteLength, roofUploadBytes);
       const plain = indexTerrainTriangles([terrain]);
       const mesh = composeTerrainMesh(terrain, runtime, empty, null, cx, cz, section);
       const vertexOffset = plain.vertices.length / 9;
@@ -53,6 +65,7 @@ test('five natural owners compose the same authenticated compact Clay roof withi
       assert.deepEqual(mesh.vertices.subarray(plain.vertices.length), roof.vertices);
       assert.deepEqual(mesh.indices.subarray(0, plain.indices.length), plain.indices);
       assert.deepEqual(mesh.indices.subarray(plain.indices.length), roof.indices.map(index => vertexOffset + index));
+      if (output) assert.deepEqual([hash(mesh.vertices), hash(mesh.indices)], output);
       assert.equal(hash(terrain), originalDigest);
       assert.equal(runtime.serialize(), savedRoof);
 
@@ -68,6 +81,14 @@ test('five natural owners compose the same authenticated compact Clay roof withi
       if (!tightCase) tightCase = { detail, terrain, runtime, beforeCopy: retained + indexing };
     });
   }
+  await t.test('exact Wood and Slate sources still overlap the separate natural owner at every checked lift', () => {
+    const { minY, maxY } = runtimeSectionBounds(6);
+    for (const name of fixtureNames.slice(1)) {
+      const { geometry } = fixtures.get(name);
+      for (let top = maxY; top >= minY + 2; top--)
+        assert.ok(positionRoof(geometry, 2, 2, top).some(({ at }) => world.get(...at)), name);
+    }
+  });
   assert.deepEqual(world.save(), previous);
 
   await t.test('retained backing bytes count before indexing and before the final copy', () => {
