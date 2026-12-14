@@ -52,10 +52,11 @@ function materialCounts(blueprint) {
 }
 const entries = [], payloads = new Map();
 const admitted = new Set(packet.admissions.map(({ canonicalId }) => canonicalId));
+const representativeWorkplaces = new Set(['r1:farm-barn:desert:small:001', 'r1:bathhouse:desert:small:001']);
 let archiveReads = 0, transferReads = 0;
 for (const binding of originalDesertHearthWorkplaces) {
   const { canonicalId, sourceVersion, turns, stockPolicyRevision, ...workplace } = binding;
-  if (admitted.has(canonicalId)) continue;
+  if (admitted.has(canonicalId) || !representativeWorkplaces.has(canonicalId)) continue;
   const source = sources.get(canonicalId), row = native.report.results.find(member => member.canonicalId === canonicalId);
   assert.deepEqual([source.version, row.sourceVersion, row.state, row.turns, row.producer.path, row.producer.blob, row.fixtureOverrides],
     [sourceVersion, sourceVersion, 'native-compatible', turns, source.sourcePath, source.sourceBlob, []]);

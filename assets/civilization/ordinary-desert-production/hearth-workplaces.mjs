@@ -80,5 +80,317 @@ export const originalDesertHearthWorkplaces = [
       ]
     },
     "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-small-001-grain-v1"
+  },
+  {
+    "key": "r1-farm-barn-desert-medium-002",
+    "canonicalId": "r1:farm-barn:desert:medium:002",
+    "sourceVersion": "e044287890473f66c6ff745a61108b8da08580d52c7a42ec5708087341f7d9e6",
+    "turns": 0,
+    "extents": {
+      "x": 34,
+      "z": 39
+    },
+    "building": "Sunbreak Serrated Granary",
+    "displayName": "Sunbreak Serrated Granary Barn Worker",
+    "occupation": "barn-worker",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        5.5,
+        1,
+        14.5
+      ],
+      [
+        6.5,
+        1,
+        14.5
+      ],
+      [
+        7.5,
+        1,
+        14.5
+      ],
+      [
+        8.5,
+        1,
+        14.5
+      ],
+      [
+        8.5,
+        1,
+        13.5
+      ],
+      [
+        8.5,
+        1,
+        12.5
+      ],
+      [
+        8.5,
+        1,
+        11.5
+      ],
+      [
+        8.5,
+        1,
+        10.5
+      ],
+      [
+        8.5,
+        1,
+        9.5
+      ],
+      [
+        9.5,
+        1,
+        9.5
+      ],
+      [
+        9.5,
+        1,
+        8.5
+      ],
+      [
+        10.5,
+        1,
+        8.5
+      ],
+      [
+        11.5,
+        1,
+        8.5
+      ],
+      [
+        12.5,
+        1,
+        8.5
+      ],
+      [
+        13.5,
+        1,
+        8.5
+      ],
+      [
+        14.5,
+        1,
+        8.5
+      ],
+      [
+        15.5,
+        1,
+        8.5
+      ],
+      [
+        16.5,
+        1,
+        8.5
+      ],
+      [
+        17.5,
+        1,
+        8.5
+      ],
+      [
+        17.5,
+        1,
+        7.5
+      ],
+      [
+        17.5,
+        1,
+        6.5
+      ],
+      [
+        17.5,
+        1,
+        5.5
+      ]
+    ],
+    "publicCell": [
+      16,
+      1,
+      5
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-grain-reception",
+        "return-to-grain-store"
+      ],
+      "rest": [
+        "attend-grain-reception",
+        "work-in-grain-store"
+      ]
+    },
+    "stockPolicyRevision": "adventure:ad6:r1-farm-barn-desert-medium-002-grain-v1"
+  },
+  {
+    "key": "r1-bathhouse-desert-small-002",
+    "canonicalId": "r1:bathhouse:desert:small:002",
+    "sourceVersion": "501559c83313776b1ab4a4bbac5b2468ba0e5a3a25b4869e56f8ae8e996141b4",
+    "turns": 0,
+    "extents": {
+      "x": 32,
+      "z": 35
+    },
+    "building": "Sunharp Fan-Court Baths",
+    "displayName": "Sunharp Fan-Court Baths Bath Attendant",
+    "occupation": "bath-attendant",
+    "appearance": "aw:seed-trader",
+    "routeOffset": [
+      [
+        19.5,
+        1,
+        26.5
+      ],
+      [
+        18.5,
+        1,
+        26.5
+      ],
+      [
+        18.5,
+        1,
+        25.5
+      ],
+      [
+        17.5,
+        1,
+        25.5
+      ],
+      [
+        16.5,
+        1,
+        25.5
+      ],
+      [
+        15.5,
+        1,
+        25.5
+      ],
+      [
+        14.5,
+        1,
+        25.5
+      ],
+      [
+        13.5,
+        1,
+        25.5
+      ],
+      [
+        13.5,
+        1,
+        24.5
+      ],
+      [
+        13.5,
+        1,
+        23.5
+      ],
+      [
+        13.5,
+        1,
+        22.5
+      ],
+      [
+        13.5,
+        1,
+        21.5
+      ],
+      [
+        12.5,
+        1,
+        21.5
+      ],
+      [
+        12.5,
+        1,
+        20.5
+      ],
+      [
+        11.5,
+        1,
+        20.5
+      ],
+      [
+        10.5,
+        1,
+        20.5
+      ],
+      [
+        9.5,
+        1,
+        20.5
+      ],
+      [
+        8.5,
+        1,
+        20.5
+      ],
+      [
+        7.5,
+        1,
+        20.5
+      ],
+      [
+        6.5,
+        1,
+        20.5
+      ],
+      [
+        6.5,
+        1,
+        19.5
+      ],
+      [
+        6.5,
+        1,
+        18.5
+      ],
+      [
+        6.5,
+        1,
+        17.5
+      ],
+      [
+        6.5,
+        1,
+        16.5
+      ],
+      [
+        6.5,
+        1,
+        15.5
+      ],
+      [
+        6.5,
+        1,
+        14.5
+      ],
+      [
+        5.5,
+        1,
+        14.5
+      ]
+    ],
+    "publicCell": [
+      4,
+      1,
+      14
+    ],
+    "floor": 3,
+    "publicShift": 0,
+    "intents": {
+      "travel": [
+        "walk-to-bathing-court",
+        "return-to-changing-room"
+      ],
+      "rest": [
+        "attend-bathing-court",
+        "attend-changing-room"
+      ]
+    }
   }
 ];

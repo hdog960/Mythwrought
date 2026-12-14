@@ -30,7 +30,8 @@ test('original barn grain is bounded by completed workdays and adds capacity onl
     ['adventure:ad6:brookrail-grain-v1', 'r1:farm-barn:temperate:medium:001'],
     ['adventure:ad6:wheatfield-grain-v1', 'r1:farm-barn:temperate:small:001'],
     ['adventure:ad6:talus-storehouse-grain-v1', 'r1:farm-barn:mountain:small:001'],
-    ['adventure:ad6:switchback-quarry-granary-grain-v1', 'r1:farm-barn:mountain:medium:001']]) {
+    ['adventure:ad6:switchback-quarry-granary-grain-v1', 'r1:farm-barn:mountain:medium:001'],
+    ['adventure:ad6:r1-farm-barn-desert-medium-002-grain-v1', 'r1:farm-barn:desert:medium:002']]) {
     assert.equal(grainBarnForStockPolicy(policy), canonicalId);
     const offer = { stockCapacity: saltwindDeliveryLots, stockPolicyRevision: policy };
     assert.equal(merchantRestockQuantity(offer, 0, 0, 0), 0);
