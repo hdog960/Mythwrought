@@ -3,12 +3,19 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { openPinnedBuilderSources, readPinnedBlueprint } from '../tools/civilization/pinned-builder-sources.mjs';
-import { meshPack3PhysicalAsset, pack3HasFullRoofUnderlay, Pack3ChunkBudgetExceeded, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
+import { createPack3RuntimeStage, meshPack3PhysicalAsset, pack3HasFullRoofUnderlay, Pack3ChunkBudgetExceeded, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT,
   PACK3_RUNTIME_INDEX_INPUT_LIMIT, validatePack3ChunkVertexBudget } from '../src/builder-assets/pack3-runtime.mjs';
 import { compactPack3LiteralSurface, COMPACT_PACK3_ROOF_MATERIAL, PACK3_LITERAL_ROOF_CODE_SCALE,
   PACK3_LITERAL_ROOF_TAG } from '../src/builder-assets/pack3-roof-compaction.mjs';
 import { removeHiddenRoofUnderlayFaces, touchingRoofUnderlays } from '../src/builder-assets/pack3-roof-contact.mjs';
-import { runtimeSectionForY } from '../src/world-height.mjs';
+import { runtimeMeshKey, runtimeSectionBounds, runtimeSectionForY } from '../src/world-height.mjs';
+import { VEILREACH_GENERATOR } from '../src/environment-ground.mjs';
+import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
+import { pack2WaterSectionVertices } from '../src/pack2-integration.mjs';
+import { Pack2LiveWorld } from '../src/pack2-world.mjs';
+import { meshChunk } from '../src/voxel.mjs';
+import { admitUpperGpuBatch, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded } from '../src/world-height-budget.mjs';
+import { composeTerrainMesh } from '../src/terrain-mesh-composition.mjs';
 
 const [builder, archivedScreen, output, ...rest] = process.argv.slice(2);
 assert.ok(builder && archivedScreen && output && !rest.length,
@@ -94,7 +101,10 @@ const screen = JSON.parse(gunzipSync(screenBytes));
 const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
 assert.deepEqual([builderHead, builderTree], [screen.builderHead, screen.builderTree]);
 const results = [];
+const empty = new Float32Array();
+const makeOwner = () => createPack3RuntimeStage({ seed: 180, edits: new Map(), get: () => 0 }, { allowIndexed: true });
 const tilePlans = new Map();
+let natural;
 for (const [id, expectedFit] of facesToCheck) {
   const source = sources.get(id);
   const previous = screen.results.find(row => row.id === id);
@@ -109,13 +119,31 @@ for (const [id, expectedFit] of facesToCheck) {
     return [{ asset, at: at.map((coord, axis) => coord + origin[axis]), yaw: row.orientation ?? 'north', authoredRoof: true }];
   });
   assert.equal(roof.length, previous.originalRoofCells);
-  let stockRefusal;
-  assert.throws(() => validatePack3ChunkVertexBudget(roof.map(({ yaw, ...row }) => ({ ...row, orientation: yaw })),
-    { allowIndexed: true }), error => {
-    if (!(error instanceof Pack3ChunkBudgetExceeded)) return false;
-    stockRefusal = error.sectionKey;
-    return true;
-  });
+  const records=roof.map(({ yaw, ...row }) => ({ ...row, orientation: yaw }));
+  const owner=makeOwner(), cold=makeOwner();
+  let ownerRefusal, snapshotSha256;
+  if (expectedFit) {
+    validatePack3ChunkVertexBudget(records, { allowIndexed: true });
+    assert.equal(owner.placeMany(records,{allowAuthoredRoofs:true}),roof.length);
+    const saved=owner.serialize();
+    snapshotSha256=hash().update(saved).digest('hex');
+    assert.equal(cold.restore(saved),roof.length);
+    assert.equal(cold.serialize(),saved);
+    for(const {at} of records) {
+      assert.ok(owner.readShape(...at));
+      assert.deepEqual(cold.readShape(...at),owner.readShape(...at));
+    }
+  } else {
+    assert.throws(() => validatePack3ChunkVertexBudget(records,{allowIndexed:true}),
+      error=>error instanceof Pack3ChunkBudgetExceeded);
+    const saved=owner.serialize();
+    assert.throws(() => owner.placeMany(records,{allowAuthoredRoofs:true}), error=>{
+      if(!(error instanceof Pack3ChunkBudgetExceeded))return false;
+      ownerRefusal=error.sectionKey;
+      return true;
+    });
+    assert.equal(owner.serialize(),saved);
+  }
   const groups = new Map();
   for (const row of roof) {
     const [x, y, z] = row.at;
@@ -170,16 +198,91 @@ for (const [id, expectedFit] of facesToCheck) {
     assert.equal(expandedSha256, originalSha256);
     const sectionSize = { indices: ebo.length, vertices: vertexCount, bytes: vbo.byteLength + ebo.byteLength };
     for (const field of Object.keys(limits)) aggregate[field] = Math.max(aggregate[field], sectionSize[field]);
-    sections.push({ section, cells: entries.length, literalInputs, restarts, ...sectionSize, originalSha256,
+    let actualFan = false;
+    if(expectedFit){
+      const coordinates=section.split(',').map(Number);
+      const warm=composeTerrainMesh(empty,owner,empty,null,...coordinates);
+      const reopened=composeTerrainMesh(empty,cold,empty,null,...coordinates);
+      assert.deepEqual(reopened,warm);
+      actualFan=warm.fanIndexOffset===0;
+      assert.equal(actualFan,literalInputs>limits.indices);
+      if(actualFan){
+        assert.deepEqual(warm.vertices,vbo);
+        assert.deepEqual(warm.indices,ebo);
+        const saved=owner.serialize(),at=entries[0].at;
+        const record=records.find(row=>row.at===at), shape=owner.readShape(...at);
+        assert.ok(owner.remove(at));
+        assert.equal(owner.readShape(...at),null);
+        assert.doesNotThrow(()=>composeTerrainMesh(empty,owner,empty,null,...coordinates));
+        assert.equal(owner.placeMany([record],{allowAuthoredRoofs:true}),1);
+        assert.deepEqual(owner.readShape(...at),shape);
+        assert.equal(owner.serialize(),saved);
+        assert.deepEqual(composeTerrainMesh(empty,owner,empty,null,...coordinates),warm);
+        if(id==='r1:house:enchanted-forest:small:006'){
+          assert.equal(natural,undefined);
+          natural=verifyNaturalFan(entries,coordinates);
+        }
+      }
+    }
+    sections.push({ section, cells: entries.length, literalInputs, restarts, actualFan, ...sectionSize, originalSha256,
       expandedSha256, vboSha256: hash().update(bytes(vbo)).digest('hex'), eboSha256: hash().update(bytes(ebo)).digest('hex') });
   }
   assert.equal(Math.max(...sections.map(({ literalInputs }) => literalInputs)), previous.metrics.current.minimum);
   const fitsAllSections = Object.keys(limits).every(field => aggregate[field] <= limits[field]);
   assert.equal(fitsAllSections, expectedFit, id);
-  results.push({ id, version: source.version, origin, ownerRefusal: stockRefusal, roofCells: roof.length, fitsAllSections,
+  if(expectedFit)assert.ok(sections.some(({actualFan})=>actualFan));
+  results.push({ id, version: source.version, origin, ownerRefusal, snapshotSha256, roofCells: roof.length, fitsAllSections,
     sectionMaxima: aggregate, sections });
 }
 
-await writeFile(output, JSON.stringify({ scope: 'Experimental roof-only proof in native Float32 arithmetic. No stock renderer or device qualification.',
+await writeFile(output, JSON.stringify({ scope: 'Exact pure Pack 3 owner placement, combined native roof buffers, edit and cold recovery. No receiver terrain or GPU execution.',
   builderHead, builderTree, limits, rawScreenArchiveSha256: hash().update(screenBytes).digest('hex'),
-  restartIndex: restart, elapsedMs: Math.round(performance.now() - t0), results }, null, 2) + '\n', { flag: 'wx' });
+  restartIndex: restart, elapsedMs: Math.round(performance.now() - t0), natural, results }, null, 2) + '\n', { flag: 'wx' });
+
+function verifyNaturalFan(entries, [fromX, fromZ]) {
+  const seed=180, owner=[2,1,6], section=owner[2], key=runtimeMeshKey(...owner);
+  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,VEILREACH_GENERATOR)));
+  const before=world.save(), sourceHeight=Math.max(...entries.map(({at})=>at[1]));
+  const { minY,maxY }=runtimeSectionBounds(section);
+  let received;
+  for(let top=maxY;top>=minY;top--){
+    const translated=entries.map(({asset,yaw,at:[x,y,z]})=>({asset,orientation:yaw,authoredRoof:true,
+      at:[16*(owner[0]-fromX)+x,y+top-sourceHeight,16*(owner[1]-fromZ)+z]}));
+    if(translated.every(({at})=>at[1]>=minY&&!world.get(...at))){
+      received=translated;
+      break;
+    }
+  }
+  assert.ok(received);
+  const runtime=createPack3RuntimeStage(world,{worldId:'forest-house-fan-natural-owner',allowIndexed:true});
+  assert.equal(runtime.placeMany(received,{allowAuthoredRoofs:true}),entries.length);
+  const roof=runtime.compactChunkMesh(...owner), terrain=meshChunk(world,...owner), water=pack2WaterSectionVertices(world,...owner);
+  assert.equal(roof.fanIndexOffset,0);
+  const compose=original=>composeTerrainMesh(original,runtime,empty,null,...owner);
+  const joined=compose(terrain);
+  assert.ok(joined.fanIndexOffset>0);
+  assert.equal(joined.indices.length-joined.fanIndexOffset,roof.indices.length);
+  const [staged,peak] = [
+    joined.vertices.byteLength+joined.indices.byteLength+water.byteLength,
+    [terrain,roof.vertices,roof.indices,joined.vertices,joined.indices].reduce((n,view)=>n+view.buffer.byteLength,0),
+  ];
+  assert.ok(staged<=UPPER_SECTION_BYTES&&peak<=UPPER_STAGE_BYTES);
+  assert.equal(admitUpperGpuBatch(new Map(),[{key,section,...joined,water}]).staged,staged);
+  const padded=extra=>{
+    const backing=new Float32Array(terrain.length+(UPPER_STAGE_BYTES-peak)/4+extra);
+    backing.set(terrain);
+    return backing.subarray(0,terrain.length);
+  };
+  assert.deepEqual(compose(padded(0)),joined);
+  assert.throws(()=>compose(padded(1)),UpperTerrainBudgetExceeded);
+  const saved=runtime.serialize();
+  const cold=createPack3RuntimeStage(world,{worldId:'forest-house-fan-natural-owner',allowIndexed:true});
+  assert.equal(cold.restore(saved),entries.length);
+  assert.deepEqual(composeTerrainMesh(terrain,cold,empty,null,...owner),joined);
+  assert.deepEqual(world.save(),before);
+  return { seed,owner,overlayCells:received.length,top:Math.max(...received.map(({at})=>at[1])),
+    snapshotSha256:hash().update(saved).digest('hex'), fanIndexOffset:joined.fanIndexOffset,
+    indexCount:joined.indices.length, roofIndices:roof.indices.length, upperStageBytes:peak, uploadBytes:staged,
+    vboSha256:hash().update(bytes(joined.vertices)).digest('hex'), eboSha256:hash().update(bytes(joined.indices)).digest('hex'),
+    exactStagingBoundary:true, coldBuffersMatch:true };
+}

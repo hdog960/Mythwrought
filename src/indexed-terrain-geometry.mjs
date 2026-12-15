@@ -1,6 +1,15 @@
 const components = 9;
 // WebGL2 reserves 0xffff for fixed primitive restart, including triangle lists.
-export const MAX_INDEXED_TERRAIN_VERTICES = 0xffff;
+export const TERRAIN_RESTART_INDEX = 0xffff;
+export const TERRAIN_QUAD_FAN_INDICES = 5;
+export const MAX_INDEXED_TERRAIN_VERTICES = TERRAIN_RESTART_INDEX;
+
+export function hasTerrainIndexLayout(indices, fanIndexOffset) {
+  if (!(indices instanceof Uint16Array)) return false;
+  if (fanIndexOffset === undefined) return indices.length % 3 === 0;
+  return Number.isInteger(fanIndexOffset) && fanIndexOffset >= 0 && fanIndexOffset < indices.length &&
+    fanIndexOffset % 3 === 0 && (indices.length - fanIndexOffset) % TERRAIN_QUAD_FAN_INDICES === 0;
+}
 
 function terrainInputCount(parts) {
   if (!Array.isArray(parts) || parts.some(part => !(part instanceof Float32Array) || part.length % (3 * components)))
@@ -40,21 +49,22 @@ export function indexTerrainTriangles(parts) {
   return { vertices: vertices.subarray(0, written * components), indices };
 }
 
-/** Join ordinary and indexed triangle spans in source order with bounded draw buffers. */
+/** Join triangle spans and an optional restarted quad-fan suffix in source order. */
 export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutputBudget) {
   const spans = (suffix ? [...parts, suffix] : parts).map(part => {
     if (part instanceof Float32Array) return { raw: part, count: terrainInputCount([part]) };
+    const fan = part === suffix && part?.fanIndexOffset === 0;
     if (!(part?.vertices instanceof Float32Array) || part.vertices.length % components ||
-        !(part.indices instanceof Uint16Array) || part.indices.length % 3)
-      throw new TypeError('Expected complete indexed terrain triangles');
-    return { packed: part, count: part.indices.length };
+        !hasTerrainIndexLayout(part.indices, fan ? 0 : undefined) || (!fan && part.fanIndexOffset !== undefined))
+      throw new TypeError('Expected complete indexed terrain primitives');
+    return { packed: part, count: part.indices.length, fan };
   });
   const indexCount = spans.reduce((sum, span) => sum + span.count, 0);
   const elementBytes = indexCount * Uint16Array.BYTES_PER_ELEMENT;
   const minimumBytes = spans.reduce((sum, span) => sum + (span.packed?.vertices.byteLength ?? 0), elementBytes);
   requireOutputBudget(minimumBytes);
   const indices = new Uint16Array(indexCount);
-  let vertexCount = 0, indexOffset = 0;
+  let vertexCount = 0, indexOffset = 0, fanIndexOffset;
   for (const span of spans) {
     span.vertexOffset = vertexCount;
     span.indexOffset = indexOffset;
@@ -62,9 +72,15 @@ export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutput
       const count = span.packed.vertices.length / components;
       if (vertexCount + count > MAX_INDEXED_TERRAIN_VERTICES)
         throw new RangeError('Indexed terrain section exceeds addressable vertices');
+      if (span.fan) fanIndexOffset = indexOffset;
       for (const value of span.packed.indices) {
-        if (value >= count) throw new RangeError('Indexed terrain triangle refers to an unavailable vertex');
-        indices[indexOffset++] = vertexCount + value;
+        if (span.fan && (indexOffset - fanIndexOffset) % TERRAIN_QUAD_FAN_INDICES === TERRAIN_QUAD_FAN_INDICES - 1) {
+          if (value !== TERRAIN_RESTART_INDEX) throw new RangeError('Invalid terrain fan restart');
+          indices[indexOffset++] = value;
+        } else {
+          if (value >= count) throw new RangeError('Indexed terrain triangle refers to an unavailable vertex');
+          indices[indexOffset++] = vertexCount + value;
+        }
       }
       vertexCount += count;
     } else {
@@ -87,7 +103,7 @@ export function indexTerrainTrianglesInFinalBuffers(parts, suffix, requireOutput
       }
     }
   }
-  return { vertices, indices };
+  return { vertices, indices, ...(fanIndexOffset !== undefined && { fanIndexOffset }) };
 }
 
 function sameVertex(bits, first, second) {

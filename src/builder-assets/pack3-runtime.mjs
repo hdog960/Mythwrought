@@ -10,7 +10,7 @@ import {veilreachPlant} from '../veilreach/flora.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {biome130Block,isBiome130BlockId} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
-import {indexTerrainTriangles} from '../indexed-terrain-geometry.mjs';
+import {indexTerrainTriangles,TERRAIN_RESTART_INDEX} from '../indexed-terrain-geometry.mjs';
 import {compactPack3LiteralSurface,compactPack3Surface,PACK3_LITERAL_ROOF_MIN_Y} from './pack3-roof-compaction.mjs';
 import {removeHiddenRoofUnderlayFaces,touchingRoofUnderlays} from './pack3-roof-contact.mjs';
 import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeSectionBounds as sectionBounds,runtimeSectionForY as sectionForY,UpperIndexedMap} from '../world-height.mjs';
@@ -145,28 +145,28 @@ export function pack3AssetBudget(asset,yaw,authoredRoof=false){
 }
 
 const sunwardBattlement='pack3:070';
-function compactRoofMesh(asset,yaw,authoredRoof,contacts=0,literal=false,battlements=false){
+function compactRoofMesh(asset,yaw,authoredRoof,contacts=0,literal=false,battlements=false,quadFans=false){
   const packBattlement=battlements&&asset===sunwardBattlement;
   if(!packBattlement&&resolveAsset(asset,yaw,authoredRoof).kind!=='roof-surface')return null;
   if(packBattlement){contacts=0;literal=true;}
   const mesh=meshPack3PhysicalAsset(asset,yaw,authoredRoof);
   if(!compactAssetMeshes.has(mesh))compactAssetMeshes.set(mesh,new Map());
   const variants=compactAssetMeshes.get(mesh);
-  const key=literal?contacts+16:contacts;
+  const key=contacts+(literal?16:0)+(quadFans?32:0);
   if(!variants.has(key)){
     const source=contacts?removeHiddenRoofUnderlayFaces(mesh.vertices,contacts):mesh.vertices;
-    variants.set(key,(literal?compactPack3LiteralSurface:compactPack3Surface)(source));
+    variants.set(key,literal?compactPack3LiteralSurface(source,{quadFans}):compactPack3Surface(source));
   }
   return variants.get(key);
 }
 
-export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false,contacts=0,literal=false,battlements=false){
-  const compact=compactRoofMesh(asset,yaw,authoredRoof,contacts,literal,battlements);
+export function pack3CompactAssetBudget(asset,yaw,authoredRoof=false,contacts=0,literal=false,battlements=false,quadFans=false){
+  const compact=compactRoofMesh(asset,yaw,authoredRoof,contacts,literal,battlements,quadFans);
   return compact?{raw:compact.indices.length,vertices:compact.vertices.length/9,
     bytes:compact.vertices.byteLength+compact.indices.byteLength}:pack3AssetBudget(asset,yaw,authoredRoof);
 }
 
-function measureChunk(entries,allowIndexed,{compact=false,contacts,literal=false,battlements=false}={}){
+function measureChunk(entries,allowIndexed,{compact=false,contacts,literal=false,battlements=false,quadFans=false}={}){
   const totals={raw:0,vertices:0,bytes:0};
   for(const entry of entries){
     if(!allowIndexed){
@@ -174,7 +174,7 @@ function measureChunk(entries,allowIndexed,{compact=false,contacts,literal=false
       continue;
     }
     const cost=(compact?pack3CompactAssetBudget:pack3AssetBudget)(entry.asset,entry.yaw,entry.authoredRoof,contacts?.get(entry),
-      literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y,battlements);
+      quadFans||literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y,battlements,quadFans);
     totals.raw+=cost.raw;
     totals.vertices+=cost.vertices;
     totals.bytes+=cost.bytes;
@@ -200,16 +200,22 @@ function compactSection(entries,raw){
     const totals=measureChunk(entries,true,{compact:true,contacts});
     if(fitsCompact(totals))return {totals,contacts};
   }
-  if(!entries.some(({asset})=>asset===sunwardBattlement))return null;
-  // The exact original battlement uses the existing literal material ABI.
-  // It changes only stored vertex records, with no face changes or neighbor inputs.
-  if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
-    const totals=measureChunk(entries,true,{compact:true,battlements:true});
-    if(fitsCompact(totals))return {totals,battlements:true};
+  if(entries.some(({asset})=>asset===sunwardBattlement)){
+    // The battlement keeps its existing literal material and triangle path.
+    if(raw<=PACK3_RUNTIME_INDEX_INPUT_LIMIT){
+      const totals=measureChunk(entries,true,{compact:true,battlements:true});
+      if(fitsCompact(totals))return {totals,battlements:true};
+    }
+    if(contacts.size){
+      const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
+      if(fitsCompact(totals))return {totals,contacts,battlements:true};
+    }
   }
-  if(!contacts.size)return null;
-  const totals=measureChunk(entries,true,{compact:true,contacts,battlements:true});
-  return fitsCompact(totals)?{totals,contacts,battlements:true}:null;
+  if(!entries.every(pack3HasFullRoofUnderlay))return null;
+  // A restarted four-corner fan emits the same two ordered source triangles.
+  // Its fifth submitted index is still charged against the section input cap.
+  const totals=measureChunk(entries,true,{compact:true,contacts,quadFans:true});
+  return fitsCompact(totals)?{totals,contacts,quadFans:true}:null;
 }
 
 function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowIndexed=false){
@@ -222,7 +228,7 @@ function requirePack3ChunkBudget(entries,existingInBucket=()=>undefined,allowInd
   for(const [bucket,group] of groups){
     group.push(...(existingInBucket(bucket)?.values()??[]));
     const totals=measureChunk(group,allowIndexed);
-    if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&fitsIndexed(totals.vertices,totals.bytes))continue;
+    if(totals.raw<=PACK3_RUNTIME_CHUNK_VERTEX_LIMIT||allowIndexed&&fitsCompact(totals))continue;
     if(allowIndexed&&compactSection(group,totals.raw))continue;
     throw new Pack3ChunkBudgetExceeded(bucket);
   }
@@ -422,10 +428,10 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     if(!allowIndexed)return null;
     const entries=[...(byChunk.get(`${cx},${cz},${section}`)?.values()??[])].sort(compare);
     const totals=measureChunk(entries,true);
-    if(fitsIndexed(totals.vertices,totals.bytes))return null;
+    if(fitsCompact(totals))return null;
     const compact=compactSection(entries,totals.raw);
     if(!compact)return null;
-    const literalTotals=entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
+    const literalTotals=!compact.quadFans&&entries.some(entry=>entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y)
       ?measureChunk(entries,true,{compact:true,contacts:compact.contacts,literal:true,battlements:compact.battlements}):null;
     const literal=literalTotals&&fitsCompact(literalTotals);
     const packed=literal?literalTotals:compact.totals;
@@ -433,16 +439,16 @@ export function createPack3RuntimeStage(world,{worldId='builder-preview',maxCell
     let vertexOffset=0,indexOffset=0;
     for(const entry of entries){
       const part=compactRoofMesh(entry.asset,entry.yaw,entry.authoredRoof,compact.contacts?.get(entry),
-        literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y,compact.battlements)??
+        compact.quadFans||literal&&entry.at[1]>=PACK3_LITERAL_ROOF_MIN_Y,compact.battlements,compact.quadFans)??
         indexTerrainTriangles([meshPack3PhysicalAsset(entry.asset,entry.yaw,entry.authoredRoof).vertices]);
       vertices.set(part.vertices,vertexOffset*9);
       for(let field=vertexOffset*9,end=field+part.vertices.length;field<end;field+=9){
         for(let axis=0;axis<3;axis++)vertices[field+axis]+=entry.at[axis];
       }
-      for(const index of part.indices)indices[indexOffset++]=vertexOffset+index;
+      for(const index of part.indices)indices[indexOffset++]=index===TERRAIN_RESTART_INDEX?index:vertexOffset+index;
       vertexOffset+=part.vertices.length/9;
     }
-    return {vertices,indices};
+    return {vertices,indices,...(compact.quadFans&&{fanIndexOffset:0})};
   }
   function serialize(){
     const doc={format:PACK3_RUNTIME_FORMAT,seed:world.seed,worldId,

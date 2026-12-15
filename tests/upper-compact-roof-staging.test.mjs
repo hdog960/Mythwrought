@@ -103,6 +103,35 @@ test('mixed indexed fittings retain ordered terrain, furniture and compact roof 
   assert.throws(() => assemble(padded(1)), UpperTerrainBudgetExceeded);
 });
 
+test('a compact fan suffix preserves the ordered indexed fitting prefix and counts its restart', () => {
+  const terrain = new Float32Array(27).fill(1);
+  const fittings = indexTerrainTriangles([new Float32Array(27).fill(2)]);
+  const furniture = new Float32Array(27).fill(3);
+  const roof = { vertices: Float32Array.from({ length: 36 }, (_, index) => index / 4),
+    indices: new Uint16Array([0, 1, 2, 3, 65535]), fanIndexOffset: 0 };
+  const roofOwner = { chunkNeedsIndex: () => true, compactChunkMesh: () => roof };
+  const assemble = original => composeTerrainMesh(original, roofOwner, empty, furniture, 0, 0, 1, null, fittings);
+  const output = assemble(terrain);
+  assert.equal(output.fanIndexOffset,9);
+  assert.deepEqual(output.indices,new Uint16Array([0,0,0,1,1,1,2,2,2,3,4,5,6,65535]));
+  assert.deepEqual(output.vertices.subarray(27),roof.vertices);
+  const staged = admitUpperGpuBatch(new Map(), [{ key:'sky:0,0,0', section:1, ...output, water:empty }]).staged;
+  assert.equal(staged,output.vertices.byteLength+output.indices.byteLength);
+  assert.throws(() => admitUpperGpuBatch(new Map(),
+    [{ key:'sky:0,0,0',section:1,...output,fanIndexOffset:8,water:empty }]), /Invalid upper terrain indices/);
+  const peak = [terrain,fittings.vertices,fittings.indices,furniture,roof.vertices,roof.indices,output.vertices,output.indices]
+    .reduce((bytes,part)=>bytes+part.buffer.byteLength,0);
+  const atLimit = new Float32Array(terrain.length+(UPPER_STAGE_BYTES-peak)/4+1);
+  atLimit.set(terrain);
+  assert.throws(() => assemble(atLimit.subarray(0,terrain.length)), UpperTerrainBudgetExceeded);
+  assert.deepEqual(assemble(atLimit.slice(0,-1).subarray(0,terrain.length)),output);
+  roof.indices[4]=0;
+  assert.throws(() => assemble(terrain), /Invalid terrain fan restart/);
+  roof.indices[4]=65535;
+  roof.indices[0]=65535;
+  assert.throws(() => assemble(terrain), /Indexed terrain triangle refers to an unavailable vertex/);
+});
+
 function positionRoof(geometry, cx, cz, top) {
   const localTop = Math.max(...geometry.map(row => row.at[1]));
   return geometry.map(({ at: [x, y, z], ...row }) => ({ ...row, at: [16 * cx + x, top - localTop + y, 16 * cz + z] }));

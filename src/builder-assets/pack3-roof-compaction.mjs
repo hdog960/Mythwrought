@@ -1,3 +1,5 @@
+import { TERRAIN_QUAD_FAN_INDICES, TERRAIN_RESTART_INDEX } from '../indexed-terrain-geometry.mjs';
+
 export const COMPACT_PACK3_ROOF_MATERIAL = 32;
 export const PACK3_LITERAL_ROOF_MIN_Y = 35;
 const literalFaceMode = 20;
@@ -112,7 +114,7 @@ function roofAxisCodes(faces, axis) {
 }
 
 /** Preserve source triangle order and interpolate literal UV endpoints on the GPU. */
-export function compactPack3LiteralSurface(vertices) {
+export function compactPack3LiteralSurface(vertices, { quadFans = false } = {}) {
   const faces = roofQuads(vertices), axisCodes = [0, 1, 2].map(axis => roofAxisCodes(faces, axis));
   const corners = new Map(), faceCorners = new Map(), packed = [];
   const add = (point, color, channels) => {
@@ -137,13 +139,16 @@ export function compactPack3LiteralSurface(vertices) {
       return destination;
     });
   }
-  const indices = new Uint16Array(vertices.length / vertexFields);
+  const faceIndices = quadFans ? TERRAIN_QUAD_FAN_INDICES : 6;
+  const indices = new Uint16Array(faces.length * faceIndices);
   for (const [index, { points, keys, anchors }] of faces.entries()) {
     const shared = [0, 1, 2].map(corner => {
       if (!corners.has(keys[corner])) corners.set(keys[corner], add(points[corner], [0, 0, 0], [0, 0]));
       return corners.get(keys[corner]);
     });
-    indices.set([shared[0], shared[1], anchors[0], shared[0], shared[2], anchors[1]], index * 6);
+    const face = quadFans ? [shared[0], shared[1], anchors[0], anchors[1], TERRAIN_RESTART_INDEX] :
+      [shared[0], shared[1], anchors[0], shared[0], shared[2], anchors[1]];
+    indices.set(face, index * faceIndices);
   }
   return { vertices: new Float32Array(packed), indices };
 }

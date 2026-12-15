@@ -1,3 +1,4 @@
+import {hasTerrainIndexLayout} from './indexed-terrain-geometry.mjs';
 // MYTHWROUGHT v0.10 Gate A: bounded retries after WebGL allocation/upload failure.
 // GPU faults are not Javascript exceptions. Preserve older valid chunk buffers,
 // never spend every animation frame reuploading an OOM candidate.
@@ -51,8 +52,8 @@ export function uploadChunkBuffer(gl,vertices,measure=null){
   return uploadChunkData(gl,vertices,gl?.ARRAY_BUFFER,measure);
 }
 
-export function uploadChunkIndexBuffer(gl,indices,measure=null){
-  if(!(indices instanceof Uint16Array)||indices.length%3||indices.byteLength>MAX_CHUNK_UPLOAD_BYTES)
+export function uploadChunkIndexBuffer(gl,indices,measure=null,fanIndexOffset){
+  if(!hasTerrainIndexLayout(indices,fanIndexOffset)||indices.byteLength>MAX_CHUNK_UPLOAD_BYTES)
     throw Error('Chunk indices exceed the safe staging budget');
   return uploadChunkData(gl,indices,gl?.ELEMENT_ARRAY_BUFFER,measure);
 }

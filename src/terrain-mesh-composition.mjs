@@ -11,15 +11,15 @@ function requireUpperStaging(bytes) {
     throw new UpperTerrainBudgetExceeded('Indexed upper terrain exceeds the staging budget');
 }
 
-function indexUpperTerrain(parts, existingBuffers = []) {
+function indexUpperTerrain(parts, existingBuffers = [], suffix) {
   const sources = new Set(existingBuffers);
-  for (const part of parts) {
+  for (const part of suffix ? [...parts, suffix] : parts) {
     if (part instanceof Float32Array) sources.add(part.buffer);
     else sources.add(part.vertices.buffer).add(part.indices.buffer);
   }
   let retainedBytes = 0;
   for (const source of sources) retainedBytes += source.byteLength;
-  return indexTerrainTrianglesInFinalBuffers(parts, null, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
+  return indexTerrainTrianglesInFinalBuffers(parts, suffix, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
 }
 
 export function combineTerrainVertices(base, extra) {
@@ -40,14 +40,16 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       maxVertices: roofNeedsIndex ? PACK3_RUNTIME_INDEX_INPUT_LIMIT : PACK3_MAX_ADDED_VERTICES_PER_CHUNK,
     });
     // Keep the stock opaque ordering, including the existing packed roof suffix.
-    const parts = [original, roofVertices, fittings, indexedFittings, furniture, compactRoof].filter(Boolean);
-    return indexUpperTerrain(parts, packedSources);
+    const fan = compactRoof?.fanIndexOffset === 0 ? compactRoof : undefined;
+    const parts = [original, roofVertices, fittings, indexedFittings, furniture, fan ? null : compactRoof].filter(Boolean);
+    return indexUpperTerrain(parts, packedSources, fan);
   }
   if (roofNeedsIndex) {
     const compact = roof.compactChunkMesh?.(cx, cz, section);
     const parts = compact ? [original, fittings] :
       [original, roof.chunkMesh(cx, cz, section, { maxVertices: PACK3_RUNTIME_INDEX_INPUT_LIMIT }), fittings];
     if (furniture) parts.push(furniture);
+    if (compact?.fanIndexOffset === 0) return indexUpperTerrain(parts, packedSources, compact);
     if (section > 0) {
       const inputBytes = parts.reduce((total, part) => total + part.byteLength, 0);
       const sources = new Set([...parts.map(part => part.buffer), ...packedSources]);
