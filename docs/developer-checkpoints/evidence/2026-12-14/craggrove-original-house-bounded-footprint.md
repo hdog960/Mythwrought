@@ -14,3 +14,5 @@ node tools/civilization/audit-original-footprint-preparation.mjs NEW_COLD.json -
 ```
 
 The latest protected footing control independently reproduced all three historical :018 placement stage digests, the original mounted shape and 576 stock walkable cells using the existing `bounded-original-footing-pilot.mjs --receiving` command. The separate signed Desert wall remains refused on its unchanged 1,976-source-contact and budget requirements. This Craggrove house is a native placement and cold recovery result. Full Village composition, services, and an installed ordinary gameplay run remain open.
+
+A separate cold receiving attempt used the accepted mixed pose at `[7348,17,6462]` with 22 protected cuts, four support fills and 20 remaining original foundation cells. It reached the final native construction owner, which refused the original roof's Pack 3 physical chunk GPU budget in section `459,404,1`. The successful cut-only scope does not approve this mixed pose.
