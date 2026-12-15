@@ -21,6 +21,10 @@ on:
         description: 'Include GPU and graphics timeline events in the Recorder startup trace'
         type: boolean
         default: false
+      trace_without_gmb_readback:
+        description: 'Run the exact SwiftShader comparison without GPU memory buffer canvas readback'
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -53,6 +57,7 @@ jobs:
         env:
           RECORDER_TRACE_STARTUP: ${{ inputs.trace_startup && '1' || '0' }}
           RECORDER_TRACE_GRAPHICS_STARTUP: ${{ inputs.trace_graphics_startup && '1' || '0' }}
+          RECORDER_TRACE_WITHOUT_GMB_READBACK: ${{ inputs.trace_without_gmb_readback && '1' || '0' }}
         run: |
           python3 -m http.server 4173 >/tmp/mythwrought-recorder.log 2>&1 &
           node tests/gameplay-recorder-browser.mjs

@@ -5,22 +5,43 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
+import {dirname,join} from 'node:path';
 import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
-import {summarizeCanvasReadback} from './helpers/gameplay-recorder-canvas-readback.mjs';
+import {summarizeCanvasReadback,summarizeCanvasTransferPath} from './helpers/gameplay-recorder-canvas-readback.mjs';
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
 const manualCaptureMs=3150;
 const manualCaptureMaxMs=4500;
 const manualMinimumActiveMs=2450;
 const offline=process.argv.includes('--offline');
-const traceGraphicsStartup=process.argv.includes('--trace-graphics-startup')||process.env.RECORDER_TRACE_GRAPHICS_STARTUP==='1';
+const traceWithoutGmb=process.argv.includes('--trace-without-gmb-readback')||
+  process.env.RECORDER_TRACE_WITHOUT_GMB_READBACK==='1';
+const traceGraphicsStartup=traceWithoutGmb||process.argv.includes('--trace-graphics-startup')||
+  process.env.RECORDER_TRACE_GRAPHICS_STARTUP==='1';
 const traceStartup=traceGraphicsStartup||process.argv.includes('--trace-startup')||process.env.RECORDER_TRACE_STARTUP==='1';
 const defaultGpu=process.argv.includes('--default-gpu');
 const firstRecorderGesture=process.argv.includes('--first-rec-gesture');
-const {chromium}=createRequire(import.meta.url)('playwright');
-const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
-  '--enable-webgl',...(defaultGpu?[]:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
-]});
+assert.ok(!traceWithoutGmb||(!defaultGpu&&!firstRecorderGesture&&!offline),
+  'The native readback comparison requires the exact online SwiftShader gameplay preflight');
+const disabledReadbackFeature='GpuMemoryBufferReadbackFromTexture';
+const require=createRequire(import.meta.url);
+const {chromium}=require('playwright');
+const args=['--enable-webgl',...(defaultGpu?[]:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])];
+let ignoredArgs,readbackFeatureArg;
+if(traceWithoutGmb){
+  // Chromium uses one effective switch value, so keep Playwright's pinned
+  // feature list and append just the experiment's feature to that same switch.
+  const coreManifest=require.resolve('playwright-core/package.json');
+  assert.equal(require(coreManifest).version,'1.58.2','Expected the baseline Playwright package');
+  const {chromiumSwitches}=require(join(dirname(coreManifest),'lib/server/chromium/chromiumSwitches.js'));
+  const defaultFeatureArgs=chromiumSwitches().filter(arg=>arg.startsWith('--disable-features='));
+  assert.equal(defaultFeatureArgs.length,1,'Expected one pinned default Chromium feature switch');
+  ignoredArgs=defaultFeatureArgs;
+  readbackFeatureArg=defaultFeatureArgs[0]+','+disabledReadbackFeature;
+  args.push(readbackFeatureArg);
+}
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,
+  args,ignoreDefaultArgs:ignoredArgs});
 const context=await browser.newContext({
   viewport:{width:932,height:430},deviceScaleFactor:1,hasTouch:true,isMobile:true,
   acceptDownloads:true
@@ -33,6 +54,7 @@ const report={
   kind:'MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC',
   sourceHead,browser:browser.version(),graphicsMode:defaultGpu?'browser-default':'forced-swiftshader',
   manualSetup:firstRecorderGesture?'REC as first trusted input':'REC during admitted gameplay',
+  ...(traceWithoutGmb?{readbackExperiment:{disabledFeature:disabledReadbackFeature,qualification:'diagnostic-only'}}:{}),
   captureSeconds,requestedFramesPerSecond:CAPTURE_FPS,byteLimit:MAX_CAPTURE_BYTES,
   recorderSha256:sha256Of(await readFile(new URL('../src/gameplay-recorder.mjs',import.meta.url))),
   physicalIphone:false,productionDeployed:false,
@@ -299,6 +321,8 @@ async function traceManualCapture(){
         'VideoTrackRecorderImpl::VideoTrackRecorderImpl','VideoTrackRecorderImpl::OnEncoderSupportKnown',
         'VideoTrackRecorderImpl::OnVideoFrame','VideoTrackRecorderImpl::InitializeEncoder',
         'HTMLCanvasElement::NotifyListenersCanvasChanged','VideoTrackAdapter::DeliverFrameOnVideoTaskRunner',
+        'StaticBitmapImageToVideoFrameCopier::Convert','RasterImplementation::ReadbackARGBPixelsAsync',
+        'RasterImplementation::ReadbackYUVPixelsAsync',
         'Encoder::StartFrameEncode','PreEncodeFrame',
         'MediaRecorderEncoderWrapper::OutputEncodeData','OnEncodedVideo',
       ]);
@@ -311,7 +335,8 @@ async function traceManualCapture(){
         row.count++;
       }
       report.manualRecorderStartupTrace={path,sha256:sha256Of(raw),bytes:raw.length,pageTimeline,categories,
-        alignedTrustedRequest:Boolean(request),events:first,canvasReadback:summarizeCanvasReadback(traceEvents,request)};
+        alignedTrustedRequest:Boolean(request),events:first,canvasReadback:summarizeCanvasReadback(traceEvents,request),
+        canvasTransferPath:summarizeCanvasTransferPath(traceEvents,request)};
     }catch(error){
       report.manualRecorderStartupTrace={error:String(error?.message||error),pageTimeline,categories};
     }
@@ -400,6 +425,16 @@ async function preserveVerifiedClip(label,metadata,{manual=false}={}){
 }
 try{
   await mkdir(OUT,{recursive:true});
+  if(traceWithoutGmb){
+    const commandLine=await browser.newBrowserCDPSession();
+    try{
+      const {arguments:actualArgs}=await commandLine.send('Browser.getBrowserCommandLine');
+      const effectiveFeatureArgs=actualArgs.filter(arg=>arg.startsWith('--disable-features='));
+      report.readbackExperiment.featureSwitches=effectiveFeatureArgs;
+      assert.deepEqual(effectiveFeatureArgs,[readbackFeatureArg],
+        'The Chromium command line departed from the pinned feature comparison');
+    }finally{await commandLine.detach();}
+  }
   await page.goto(process.env.RECORDER_ORIGIN??'http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
   if(offline){
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000,polling:200});
@@ -430,8 +465,21 @@ try{
   const beforeSave=await saved();
   const firstFrame=Number(await page.locator('#scene').getAttribute('data-rendered-frames'));
   const shortCanvas=await canvasSize();
+  if(traceWithoutGmb){
+    assert.equal(report.browser,'145.0.7632.6','The native readback comparison requires the exact baseline Chromium');
+    assert.match(report.graphicsRenderer,/SwiftShader/);
+    assert.deepEqual(shortCanvas,[596,369],'Canvas dimensions differ from the exact native readback baseline');
+  }
   if(!firstRecorderGesture)await settleOriginalGameplay();
   const short=await traceManualCapture();
+  if(traceWithoutGmb){
+    const path=report.manualRecorderStartupTrace?.canvasTransferPath;
+    assert.ok(path?.fallbackBitmap>0&&(path.yuvReadback>0||path.argbReadback>0),
+      'Chromium did not attest a bitmap fallback with a native alternate readback');
+    assert.equal(path.directCanvas+path.acceleratedBitmap,0,'An accelerated canvas capture path was still active');
+    assert.equal(report.manualRecorderStartupTrace.canvasReadback?.copyCalls,0,
+      'The recorder renderer still called the shared-image frame-pool copier');
+  }
   assert.ok(short.bytes>2048,'3-second recording has no encoded video bytes');
   assert.ok(short.width>200&&short.height>100,'3-second recording is missing actual scene pixels');
   checkVideoSize(short,shortCanvas);
@@ -491,11 +539,12 @@ try{
     'Actual two encoded videos have incompatible physical output dimensions');
   assert.equal(await saved(),beforeSave,'Recorder modified the canonical world save');
   report.canonicalSchema1SavePreserved=true;
-  report.status='ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC';
   const glError=await page.evaluate(()=>document.querySelector('#scene').getContext('webgl2').getError());
   assert.equal(glError,0,'WebGL error after recording');
   assert.deepEqual(errors,[],'Game threw errors while recording');
   assert.deepEqual(badResponses,[],'Missing assets during recording');
+  report.status=traceWithoutGmb?'DIAGNOSTIC_READBACK_VIDEOS_DECODED_AND_AUTHENTIC':
+    'ORIGINAL_GAME_MANUAL_AND_AUTOMATIC_VIDEOS_DECODED_AND_AUTHENTIC';
   console.log('PASS REAL '+captureSeconds+'s VIDEO',full,'decoded moving frames',play.sums,'no save changes/GL errors');
 }catch(error){
   report.errors.push(String(error?.stack||error));

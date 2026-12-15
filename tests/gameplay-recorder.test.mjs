@@ -1,4 +1,4 @@
-import { summarizeCanvasReadback } from './helpers/gameplay-recorder-canvas-readback.mjs';
+import { summarizeCanvasReadback, summarizeCanvasTransferPath } from './helpers/gameplay-recorder-canvas-readback.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -292,4 +292,28 @@ test('Recorder trace pairs native canvas readbacks by flow and renderer, leaving
     openFlows:[{id:1,submittedMs:130}],
   });
   assert.equal(summarizeCanvasReadback(trace,undefined),null);
+});
+
+test('Recorder trace recognizes native alternate readback from the trusted canvas renderer',()=>{
+  const request={pid:17,ts:100000};
+  const event=(name,args={},overrides={})=>({name,args,pid:17,ts:100700,ph:'X',...overrides});
+  const canvas='HTMLCanvasElement::NotifyListenersCanvasChanged';
+  const bitmap='StaticBitmapImageToVideoFrameCopier::Convert';
+  const yuv='RasterImplementation::ReadbackYUVPixelsAsync';
+  const argb='RasterImplementation::ReadbackARGBPixelsAsync';
+  const trace=[
+    event(canvas,{one_copy_canvas_capture:false}),
+    event(bitmap,{accelerated_frame_pool_copy:false}),
+    event(yuv),event(argb,{}, {ph:'B'}),
+    event(bitmap,{accelerated_frame_pool_copy:true},{pid:18}),
+    event(canvas,{one_copy_canvas_capture:true},{ts:99999}),
+    event(bitmap,{accelerated_frame_pool_copy:true},{ph:'E'}),
+  ];
+  assert.deepEqual(summarizeCanvasTransferPath(trace,request),{
+    directCanvas:0,acceleratedBitmap:0,fallbackBitmap:1,yuvReadback:1,argbReadback:1,
+  });
+  assert.deepEqual(summarizeCanvasTransferPath([
+    event(canvas,{one_copy_canvas_capture:true}),event(bitmap,{accelerated_frame_pool_copy:true}),
+  ],request),{directCanvas:1,acceleratedBitmap:1,fallbackBitmap:0,yuvReadback:0,argbReadback:0});
+  assert.equal(summarizeCanvasTransferPath(trace,undefined),null);
 });
