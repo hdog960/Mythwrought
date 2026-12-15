@@ -629,3 +629,122 @@ test('a cold original Yarrowbrook journal can receive the next stock furnishing 
   assert.equal(expected.entries.length, 12);
   assert.deepEqual(cold.snapshot(), expected);
 });
+
+test('a controlled original Duneclasp terrain cut reopens from the exact v11 write prefixes', async t => {
+  const archive = new URL('../docs/developer-checkpoints/evidence/2026-12-11/v495-duneclasp-gates.stage.json.gz', import.meta.url);
+  const sha = raw => createHash('sha256').update(raw).digest('hex');
+  const compressed = await readFile(archive);
+  assert.equal(sha(compressed), '34974b303d368db65272719b3aa7e7edfbe596c620c2f082bb7f8642a101c050');
+  const { record: original } = JSON.parse(gunzipSync(compressed));
+  assert.equal(sha(original), '93c7b616b1f62667b663a140e35efb26e601270942a1cc8fec907f5590173199');
+  const scope = villagePlacementStageScope(original);
+  assert.deepEqual(scope, { site: 'civ:surface-v1:-88:-9:10', seed: -88, generator: 'mythwrought-world-ascension-v45' });
+  const { stage: originalStage } = openVillagePlacementStage(original, scope);
+  const { seed } = scope, before = originalStage.staged, choice = planM2WorldChoice(String(seed));
+  assert.equal(JSON.parse(original).version, 11);
+  const cut = [-6597, 10, 8307], historic = [-6597, 10, 8308];
+  const historicEdit = [...historic, BLOCK.STONE];
+  const priorHistoric = JSON.parse(originalStage.before.base[0]).edits.find(row => row.slice(0, 3).join(',') === historic.join(','));
+  assert.deepEqual(priorHistoric, historicEdit);
+
+  // Generate a private native draft on the exact historical placement. This
+  // check exercises the save path while the production terrain planner owns
+  // placement, clearance and protection authorization separately.
+  const draft = storageForVillageImage(seed, before);
+  const source = openM2World(draft, choice);
+  assert.equal(source.source, 'primary');
+  assert.equal(JSON.stringify(source.base.save()) === before.base[0], true);
+  assert.equal(source.world.get(...cut), 261);
+  assert.equal(source.base.edits.has(cut.join(',')), false);
+  assert.equal(source.world.get(cut[0], cut[1] + 1, cut[2]), BLOCK.AIR);
+  assert.equal(source.base.edits.get(historic.join(',')), BLOCK.STONE);
+  const neighbors = [[-6596, 10, 8307], [-6598, 10, 8307], historic, [-6597, 10, 8306], [-6597, 9, 8307]];
+  const nearbyBefore = neighbors.map(at => source.world.get(...at));
+
+  const expected = JSON.parse(before.base[0]);
+  assert.equal(expected.schema, 1);
+  expected.edits.push([...cut, BLOCK.AIR]);
+  expected.edits.sort((a, b) => a[0] - b[0] || a[1] - b[1] || a[2] - b[2]);
+  assert.ok(source.world.set(...cut, BLOCK.AIR));
+  assert.ok(saveM2World(draft, source.world).ok);
+  const after = readVillagePlacementSave(draft, seed);
+  assert.equal(after.base[0] === JSON.stringify(expected), true, 'The one AIR row is the only schema-1 primary difference');
+  assert.equal(after.base[2] === before.base[0], true, 'The last exact primary is previous-good');
+  assert.equal(sha(after.base[0]), 'acaf33125e1f0a4583554bb78a6f743f2edefe8fc8413c810a1cece051ea3746');
+  const shapeDigests = image => Object.fromEntries(Object.entries(image).map(([owner, slots]) =>
+    [owner, slots.map(raw => raw === null ? null : sha(raw))]));
+  for (const owner of Object.keys(before)) {
+    if (owner !== 'base') assert.deepEqual(shapeDigests(after)[owner], shapeDigests(before)[owner]);
+  }
+
+  const record = encodeVillagePlacementStage({ ...scope, plans: originalStage.plots, before, staged: after,
+    extension: 'terrain-air-recovery-fixture' });
+  const wrapper = JSON.parse(record);
+  assert.equal(wrapper.version, 11);
+  assert.deepEqual(JSON.parse(wrapper.raw).staged.base[0].delta, [[...cut, BLOCK.AIR]]);
+  assert.equal(sha(record), 'd981384470b88beea3d6b0a2f5281c0f4d7e9910239235f992a60ed9b28013b4');
+  const { stage } = openVillagePlacementStage(record, scope);
+  assert.deepEqual(shapeDigests(stage.before), shapeDigests(before));
+  assert.deepEqual(shapeDigests(stage.staged), shapeDigests(after));
+
+  const [primary, journal, backup] = villagePlacementSaveKeys(seed).base;
+  const witness = villagePlacementWitnessKey(seed);
+  const verifyWriteAuthority = identity => identity.seed === seed &&
+    identity.site === scope.site && identity.generator === scope.generator;
+  const service = storage => ({ storage, scope, isolated: false, verifyWriteAuthority });
+  const phases = [
+    { label: 'ordinary staged apply', stopBefore: null, written: [backup, journal, primary], state: 'staged', base: 'staged' },
+    { label: 'previous-good prefix', stopBefore: journal, written: [backup], state: 'partial', base: 'staged-backup' },
+    { label: 'journal prefix', stopBefore: primary, written: [backup, journal], state: 'journal-recoverable', base: 'staged-journal' },
+  ];
+  for (const phase of phases) {
+    await t.test(phase.label, async () => {
+      const storage = storageForVillageImage(seed, before);
+      let prefix;
+      await withVillagePlacementOwner(service(storage), async owner => {
+        assert.equal((await owner.prepare(record)).state, 'prior');
+        assert.deepEqual(owner.repair(), { ok: false, state: 'prior' });
+        assert.deepEqual(shapeDigests(readVillagePlacementSave(storage, seed)), shapeDigests(before));
+        const written = [];
+        const apply = () => owner.apply(port => {
+          assert.ok(writeReviewedVillageSave({ ...port, setItem(key, bytes) {
+            if (key === phase.stopBefore) throw Error('Controlled terrain write interruption');
+            port.setItem(key, bytes);
+            written.push(key);
+          } }, stage));
+        });
+        if (phase.stopBefore) await assert.rejects(apply(), /Controlled terrain write interruption/);
+        else assert.equal((await apply()).state, 'staged');
+        assert.deepEqual(written, phase.written);
+        const status = owner.read();
+        assert.equal(status.state, phase.state);
+        assert.equal(status.ownerStates.base, phase.base);
+        prefix = readVillagePlacementSave(storage, seed);
+      });
+
+      // Reacquire the existing writer on a cold copy of only the stored bytes.
+      const cold = storageForVillageImage(seed, prefix);
+      cold.setItem(witness, storage.getItem(witness));
+      if (phase.stopBefore) {
+        assert.equal(prefix.base[0] === before.base[0], true);
+        assert.equal(prefix.base[2] === after.base[2], true);
+        const pending = openM2World(cold, choice);
+        assert.equal(pending.source, phase.stopBefore === primary ? 'journal' : 'primary');
+        assert.equal(pending.world.get(...cut), phase.stopBefore === primary ? BLOCK.AIR : 261);
+        assert.deepEqual(shapeDigests(readVillagePlacementSave(cold, seed)), shapeDigests(prefix));
+      }
+      await withVillagePlacementOwner(service(cold), async owner => {
+        assert.equal(owner.read().state, phase.state);
+        assert.deepEqual(owner.repair(), { ok: true, state: 'staged', repaired: Boolean(phase.stopBefore) });
+      });
+      assert.deepEqual(shapeDigests(readVillagePlacementSave(cold, seed)), shapeDigests(after));
+      const reopened = openM2World(cold, choice);
+      assert.equal(reopened.source, 'primary');
+      assert.equal(reopened.world.get(...cut), BLOCK.AIR);
+      assert.equal(reopened.base.edits.get(cut.join(',')), BLOCK.AIR);
+      assert.equal(reopened.base.edits.get(historic.join(',')), BLOCK.STONE);
+      assert.deepEqual(neighbors.map(at => reopened.world.get(...at)), nearbyBefore);
+      assert.equal(JSON.stringify(reopened.base.save()) === after.base[0], true);
+    });
+  }
+});
