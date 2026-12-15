@@ -8,6 +8,7 @@ import { fingerprintManual14Rows, manual14ExpandedKeys, openManual14ExpandedStor
   from '../../src/builder-assets/manual14-expanded-store.mjs';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
 import { createPack3RuntimeStage, PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, PACK3_RUNTIME_INDEX_INPUT_LIMIT, PACK3_RUNTIME_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
+import { indexTerrainTrianglesInFinalBuffers } from '../../src/indexed-terrain-geometry.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { Pack2LiveWorld, validatePack2Snapshot } from '../../src/pack2-world.mjs';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
@@ -327,6 +328,7 @@ async function measureOriginalRejectedSection(world, mounted) {
       exact.add(bits.subarray(cursor, cursor + attributes).join(','));
   }
   const exactSharedOutput = exact.size * 36 + 2 * indices;
+  const palette = measureExactVertexPalette(raw, outputVertices, indices, retainedBytes);
   const excludedUploads = water.byteLength + fittings.transparent.byteLength +
     (fittings.packedOpaque?.vertices.byteLength ?? 0) + (fittings.packedOpaque?.indices.byteLength ?? 0);
   return { key, stockRefusal, compositorSha256: createHash('sha256').update(sourceText).digest('hex'),
@@ -336,6 +338,82 @@ async function measureOriginalRejectedSection(world, mounted) {
     staging: probed.staging, measuredIndexCount: indices, measuredOutputVertices: outputVertices,
     inheritedStagingBytes: UPPER_STAGE_BYTES, stagingOverage: last.totalBytes - UPPER_STAGE_BYTES,
     completeProjectedUploadBytes: completeCount ? last.outputBytes + excludedUploads : null, inheritedPerSectionUploadBytes: UPPER_SECTION_BYTES,
+    palette,
     exactFullVertexEquality: { uniqueRows: exact.size, unchangedIndexCount: indices, indexedOutputBytes: exactSharedOutput,
       inputAndOutputBytes: retainedBytes + exactSharedOutput, uploadBytes: exactSharedOutput + excludedUploads } };
+}
+
+/** Compare a compact wire directly against the original ordered nine-field stream. */
+function measureExactVertexPalette(raw, expectedRows, expectedIndices, retainedBytes) {
+  // Use the stock topology as evidence. The read-only observer's counters
+  // remain separate from the runtime's admission and shader paths.
+  const { vertices, indices } = indexTerrainTrianglesInFinalBuffers(raw, null, () => {});
+  const fields = 9, rowBytes = 24;
+  const stockBits = new Uint32Array(vertices.buffer, vertices.byteOffset, vertices.length);
+  assert.equal(stockBits.length / fields, expectedRows);
+  assert.equal(indices.length, expectedIndices);
+  const elementBytes = new Uint8Array(indices.buffer, indices.byteOffset, indices.byteLength);
+  const indexDigest = createHash('sha256').update(elementBytes).digest('hex');
+  const packedRows = new DataView(new ArrayBuffer(expectedRows * rowBytes));
+  const originalFloatFields = [0, 1, 2, 6, 7];
+  const rgbIds = new Map(), materialIds = new Map(), rgbTable = [], materialTable = [];
+
+  function paletteId(map, key, add) {
+    if (map.has(key)) return map.get(key);
+    const id = map.size;
+    if (id > 0xffff) throw RangeError('Gatehouse section palette exceeds UInt16 capacity');
+    map.set(key, id);
+    add();
+    return id;
+  }
+
+  for (let row = 0; row < expectedRows; row++) {
+    const at = row * rowBytes, start = row * fields;
+    for (const [index, field] of originalFloatFields.entries())
+      packedRows.setUint32(at + 4 * index, stockBits[start + field], true);
+    const rgb = stockBits.subarray(start + 3, start + 6), material = stockBits[start + 8];
+    const rgbId = paletteId(rgbIds, rgb.join(','), () => rgbTable.push(...rgb));
+    const materialId = paletteId(materialIds, material, () => materialTable.push(material));
+    packedRows.setUint16(at + 20, rgbId, true);
+    packedRows.setUint16(at + 22, materialId, true);
+  }
+  const rgbBits = Uint32Array.from(rgbTable), materialBits = Uint32Array.from(materialTable);
+  const restored = new Uint32Array(fields);
+  function restore(row) {
+    const at = row * rowBytes, rgb = packedRows.getUint16(at + 20, true) * 3, material = packedRows.getUint16(at + 22, true);
+    assert.ok(rgb + 2 < rgbBits.length && material < materialBits.length);
+    for (const [index, field] of originalFloatFields.entries())
+      restored[field] = packedRows.getUint32(at + 4 * index, true);
+    for (let channel = 0; channel < 3; channel++) restored[channel + 3] = rgbBits[rgb + channel];
+    restored[8] = materialBits[material];
+  }
+  for (let row = 0; row < expectedRows; row++) {
+    restore(row);
+    for (let field = 0; field < fields; field++) assert.equal(restored[field], stockBits[row * fields + field]);
+  }
+  let index = 0;
+  for (const part of raw) {
+    const bits = new Uint32Array(part.buffer, part.byteOffset, part.length);
+    for (let start = 0; start < bits.length; start += fields) {
+      restore(indices[index++]);
+      for (let field = 0; field < fields; field++) assert.equal(restored[field], bits[start + field]);
+    }
+  }
+  assert.equal(index, indices.length);
+  assert.equal(createHash('sha256').update(elementBytes).digest('hex'), indexDigest);
+
+  const gpuBytes = packedRows.byteLength + rgbBits.byteLength + materialBits.byteLength + indices.byteLength;
+  const stagingBytes = retainedBytes + gpuBytes;
+  const alignedRgbPadding = rgbIds.size * Uint32Array.BYTES_PER_ELEMENT;
+  return {
+    rowBytes, rows: expectedRows, rebuiltSourceRows: index, exactNineFieldBitRoundtrip: true,
+    rgbPatterns: rgbIds.size, materialPatterns: materialIds.size,
+    materialBits: [...materialBits].map(bits => bits.toString(16).padStart(8, '0')),
+    vertexBytes: packedRows.byteLength, rgbDictionaryBytes: rgbBits.byteLength, materialDictionaryBytes: materialBits.byteLength,
+    exactIndexBytes: indices.byteLength, indexSha256: indexDigest, stagedInputsBytes: retainedBytes,
+    projectedUploadBytes: gpuBytes, uploadHeadroom: UPPER_SECTION_BYTES - gpuBytes,
+    projectedStagingBytes: stagingBytes, stagingHeadroom: UPPER_STAGE_BYTES - stagingBytes,
+    projectedRgbaAlignedPalette: { paddingBytes: alignedRgbPadding, uploadBytes: gpuBytes + alignedRgbPadding,
+      stagingBytes: stagingBytes + alignedRgbPadding },
+  };
 }

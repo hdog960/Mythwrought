@@ -23,3 +23,19 @@ With this section's exact element count and current byte layout, the final uploa
 ~~~powershell
 node tools/civilization/audit-temperate-gatehouse.mjs PINNED_BUILDER --measure-refusal FRESH_STAGING_REPORT.json
 ~~~
+
+
+## Exact per-section vertex palette
+
+The same rejected section has 49 distinct RGB bit patterns and three distinct material-field values. A 24-byte row retains the exact Float32 bits of XYZ and UV and stores a UInt16 index for each palette. The in-process proof reconstructs all nine original fields for all 27,492 stock vertices and each of the 35,298 ordered source triangle rows. It keeps the original index bytes and their SHA-256 `755c639ea00d35e873cceeb1369bdc9923416f3df4905bb2d1cbd1f8eaf40843`. The proof took 501 ms with 2,920 MiB free. [Exact palette measurement](original-temperate-small-gatehouse-exact-vertex-palette.json)
+
+| Exact representation cost | Bytes |
+| --- | ---: |
+| 24-byte vertex rows | 659,808 |
+| RGB palette | 588 |
+| Material palette | 12 |
+| Original UInt16 elements | 70,596 |
+| Projected draw buffers and dictionaries | 731,004 |
+| Projected staging with the original retained inputs | 2,001,732 |
+
+The projected draw cost leaves 153,732 bytes under the inherited section cap. Retained inputs and the packed outputs leave 95,420 bytes under the inherited staging cap. An RGBA-aligned RGB palette adds 196 bytes. The accounting assumes the renderer writes the compact output directly. The probe's ordinary Float32 reference buffer serves the bitwise comparison. Production encoding and shader integration, GPU behavior, fallback, and installed-device qualification remain separate.
