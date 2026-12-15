@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import {
-  fingerprintManual14Rows, manual14ExpandedKeys, openManual14ExpandedStore,
+  fingerprintManual14Rows, hasManual14ExpandedImage, manual14ExpandedKeys, openManual14ExpandedStore,
   prepareManual14Expansion, readManual14ConstructionFence,
 } from '../src/builder-assets/manual14-expanded-store.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_FORMAT } from '../src/builder-assets/manual14-layer.mjs';
@@ -77,6 +77,7 @@ test('the prepared pair fences an unsupported complete world before writing Manu
   storage.setItem(keys.fence, legacyAuthoredTerrain);
   storage.setItem(keys.primary, raw);
   storage.setItem(keys.previousGood, raw);
+  assert.equal(hasManual14ExpandedImage(storage, scope.seed), false);
   const legacyStorage = storage.snapshot();
   const terrain = new VoxelWorld(scope.seed), old = createManual14SavedBridge(terrain, storage);
   assert.doesNotThrow(() => assertAuthoredTerrainSlot(storage, scope.seed, terrainSource));
@@ -102,6 +103,11 @@ test('the prepared pair fences an unsupported complete world before writing Manu
   assert.equal(expanded.state, 'current');
   assert.deepEqual(expanded.readRow(loose.at), loose);
   assert.throws(() => readManual14ConstructionFence(conversion.staged.fence, { ...scope, seed: 123 }), /different world/);
+  storage.removeItem(keys.fence);
+  assert.equal(hasManual14ExpandedImage(storage, scope.seed), true);
+  storage.removeItem(keys.primary);
+  assert.equal(hasManual14ExpandedImage(storage, scope.seed), true);
+  assert.equal((await openManual14ExpandedStore(storage, auth)).state, 'refused');
 });
 
 test('an ordinary v1 world can load before fencing and the old loader cannot reopen afterward', async () => {

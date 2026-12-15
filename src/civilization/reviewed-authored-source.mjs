@@ -39,10 +39,16 @@ const editions = {
     bytes: 239197, archiveSha256: 'f6ade835534b2235f7bd8d89c14778a60b2ec938bc4c4793a4e80a2f01bb7f71',
   } },
 };
+const reviewedWorlds = new Map([[reviewedAuthoredSeed, { generator, editions }]]);
+
+function reviewedEdition(seed, generator, version) {
+  const world = reviewedWorlds.get(seed);
+  return world && world.generator === generator && [1, 2].includes(version) ? world.editions[version] : null;
+}
 
 export function reviewedAuthoredReservationValue(worldSeed, worldGenerator, version = 1) {
-  return worldSeed === reviewedAuthoredSeed && worldGenerator === generator && [1, 2].includes(version) ?
-    generator + ':authored-cities-v' + version : null;
+  return reviewedEdition(worldSeed, worldGenerator, version) ?
+    worldGenerator + ':authored-cities-v' + version : null;
 }
 
 export function reviewedAuthoredReservationVersion(seed, generator, reservation) {
@@ -51,9 +57,9 @@ export function reviewedAuthoredReservationVersion(seed, generator, reservation)
 }
 
 export function reviewedAuthoredReceiptPins(seed, generator, version = 1) {
-  return reviewedAuthoredReservationValue(seed, generator, version) ? editions[version].sites.map(
+  return reviewedEdition(seed, generator, version)?.sites.map(
     ({ site, placementSha256, sha256, roadSha256, extensionPins }) => ({ site, placementSha256, sha256,
-      ...(extensionPins ? { roadSha256, extensionPins } : {}) })) : null;
+      ...(roadSha256 ? { roadSha256 } : {}), ...(extensionPins ? { extensionPins } : {}) })) ?? null;
 }
 
 export function reviewedAuthoredDescriptorVersion(seed, generator, descriptor) {
@@ -90,8 +96,9 @@ async function readPinnedArchive({ url, bytes, archiveSha256 }) {
 }
 
 async function readSource({ site, placementSha256, sha256, roadSha256, extensionPins, ...archive }) {
-  const { placement, paved, extensions } = await readPinnedArchive(archive);
-  if (!extensionPins) return Object.freeze({ site, placement, placementSha256, record: paved, sha256 });
+  const { placement, paving, paved = paving, extensions } = await readPinnedArchive(archive);
+  if (!extensionPins) return Object.freeze({ site, placement, placementSha256, record: paved, sha256,
+    ...(roadSha256 ? { roadSha256 } : {}) });
   if (!Array.isArray(extensions) || extensions.length !== extensionPins.length)
     throw Error('Reviewed settlement receipt chain is incomplete');
   return Object.freeze({ site, placement, placementSha256, record: extensions.at(-1), sha256,
@@ -99,11 +106,12 @@ async function readSource({ site, placementSha256, sha256, roadSha256, extension
 }
 
 export async function openReviewedAuthoredSource(worldSeed, worldGenerator, version = 1) {
-  if (!reviewedAuthoredReservationValue(worldSeed, worldGenerator, version)) return null;
-  const sources = Object.freeze(await Promise.all(editions[version].sites.map(readSource)));
-  const authoredTerrain = await openReviewedAuthoredTerrain({ seed: reviewedAuthoredSeed, generator, sources, version });
+  const edition = reviewedEdition(worldSeed, worldGenerator, version);
+  if (!edition) return null;
+  const sources = Object.freeze(await Promise.all(edition.sites.map(readSource)));
+  const authoredTerrain = await openReviewedAuthoredTerrain({ seed: worldSeed, generator: worldGenerator, sources, version });
   if (!authoredTerrain) throw Error('Reviewed settlement terrain could not be verified');
-  return Object.freeze({ authoredTerrain, sources });
+  return Object.freeze({ authoredTerrain, sources, ...(edition.expandedConstruction === true ? { expandedConstruction: true } : {}) });
 }
 
 // Cold readback only needs the exact source terrain and original receipt pins.
@@ -111,14 +119,16 @@ export async function openReviewedAuthoredSource(worldSeed, worldGenerator, vers
 export async function openReviewedAuthoredReadback(seed, generator, version = 1) {
   const pins = reviewedAuthoredReceiptPins(seed, generator, version);
   if (!pins) return null;
-  try {
-    const archive = await readPinnedArchive(editions[version].terrainArchive);
+  const edition = reviewedEdition(seed, generator, version);
+  if (edition.terrainArchive) try {
+    const archive = await readPinnedArchive(edition.terrainArchive);
     const { sites: packedSites } = archive;
     if (archive.version === version && archive.seed === seed && archive.generator === generator &&
         Array.isArray(packedSites) && packedSites.length === pins.length &&
         pins.every(({ site, sha256 }, i) => packedSites[i]?.site === site && packedSites[i].sha256 === sha256)) {
       const authoredTerrain = indexReviewedTerrainRuns({ seed, generator, packedSites, version });
-      if (authoredTerrain) return { authoredTerrain, sources: pins };
+      if (authoredTerrain) return { authoredTerrain, sources: pins,
+        ...(edition.expandedConstruction === true ? { expandedConstruction: true } : {}) };
     }
   } catch { /* The original reviewed stages can still open this same slot. */ }
   return openReviewedAuthoredSource(seed, generator, version);

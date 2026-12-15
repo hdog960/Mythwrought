@@ -94,6 +94,7 @@ import {GAME_RELEASE,installGameUpdater} from './app-update.mjs';
 import {openCombinedVillagePlayLease,reviewedSettlementReservationKey,villagePlacementWitnessKey,withReviewedSettlementStartup}
   from './civilization/placement-owner.mjs';
 import {readManual14ConstructionFence} from './builder-assets/manual14-expanded-documents.mjs';
+import {hasManual14ExpandedImage} from './builder-assets/manual14-expanded-store.mjs';
 import {createLiveMobSession} from './mobs/live-game.mjs';
 import {createNeedlewatchLiveEncounter} from './age-of-integration/needlewatch-live-encounter.mjs';
 import {buildNeedlewatchWardenModel} from './veilreach-expansion/needlewatch-warden.mjs';
@@ -469,6 +470,8 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
   const lease=await openCombinedVillagePlayLease({storage:raw,seed,exclusive:groupedGates||Boolean(expansion)});
   try{
     if(storage.getItem(descriptorKey)!==storedDescriptor||!verifyCurrent())throw Error('World changed before the save lock opened.');
+    if(!expansion&&hasManual14ExpandedImage(storage,seed))
+      throw Error('World requires its verified expanded construction fence');
     let active=lease;
     if(expansion){
       const {openExpandedManual14World}=await import('./civilization/manual14-expanded-world.mjs');
@@ -478,10 +481,10 @@ async function openStockCombinedPlayLease(raw,seed,verifyCurrent){
       active=Object.freeze({...lease,expandedManual14});
     }
     if(descriptor===null){
-      if(seed===-88&&readFourRegionProfile(storage,seed)?.profile.generator===WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR){
+      if(isWorldAscensionGenerator(generator)){
         const {hasReviewedAuthoredReceiptPairs}=await import('./civilization/reviewed-authored-startup.mjs');
         if(await hasReviewedAuthoredReceiptPairs({indexedDB:globalThis.indexedDB,seed,
-          generator:WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
+          generator,isCurrent:()=>lease.isCurrent()&&verifyCurrent()}))
           throw Error('World requires its saved authored terrain reference');
       }
       return active;

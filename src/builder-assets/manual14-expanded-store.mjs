@@ -2,7 +2,8 @@ import { authoredTerrainSlotKey, saveConstructionPair } from '../persistence.mjs
 import { MANUAL14_STORAGE_PREFIX } from './manual14-layer.mjs';
 import {
   decodeManual14ExpandedDocument, encodeManual14ConstructionFence, encodeManual14ExpandedDocument,
-  manual14ExpandedScope, prepareManual14LegacyPages, readManual14ConstructionFence, verifyManual14ExpandedDocument,
+  MANUAL14_EXPANDED_FORMAT, manual14ExpandedScope, prepareManual14LegacyPages, readManual14ConstructionFence,
+  verifyManual14ExpandedDocument,
 } from './manual14-expanded-documents.mjs';
 
 export { fingerprintManual14Rows, readManual14ConstructionFence } from './manual14-expanded-documents.mjs';
@@ -13,6 +14,12 @@ export function manual14ExpandedKeys(seed) {
   if (!Number.isSafeInteger(seed) || seed !== (seed | 0)) throw TypeError('Invalid expanded Manual 1/4 seed');
   const primary = MANUAL14_STORAGE_PREFIX + seed;
   return Object.freeze({ fence: authoredTerrainSlotKey(seed), primary, previousGood: primary + ':previous-good' });
+}
+
+export function hasManual14ExpandedImage(storage, seed) {
+  const { primary, previousGood } = manual14ExpandedKeys(seed);
+  const prefix = '{"state":{"format":"' + MANUAL14_EXPANDED_FORMAT + '"';
+  return [primary, previousGood].some(key => storage.getItem(key)?.startsWith(prefix));
 }
 
 function verifyStorage(storage) {

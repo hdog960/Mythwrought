@@ -1,6 +1,7 @@
 import { saveM2World } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { authoredTerrainSlotKey, authoredTerrainSlotRecord } from '../persistence.mjs';
+import { readManual14ConstructionFence } from '../builder-assets/manual14-expanded-documents.mjs';
 import { withReviewedSettlementStartup, withVillagePlacementOwner, reviewedSettlementReservationKey } from './placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVillageSave } from './placement-save-repair.mjs';
 import { villagePlacementReceiptReference } from './placement-stage.mjs';
@@ -16,6 +17,7 @@ const saveOptions = Object.freeze({ includePack3: true });
 function prepareNativeSave(authoredTerrain, prepared) {
   const { seed } = authoredTerrain;
   const { construction } = prepared;
+  if (construction.expandedSave) return { before: prepared.before, staged: construction.expandedSave };
   const before = { ...prepared.before, pack3: [null, null] };
   const draft = draftVillagePlacementStorage(seed, before);
   const descriptor = authoredTerrainSlotRecord(authoredTerrain);
@@ -28,9 +30,11 @@ function prepareNativeSave(authoredTerrain, prepared) {
   return { before, staged: readVillagePlacementSave(draft, seed, saveOptions), descriptor };
 }
 
-function writeReservedSave(storage, seed, draft, isCurrent) {
+function writeReservedSave(storage, { seed, generator }, draft, isCurrent) {
   const key = authoredTerrainSlotKey(seed);
   const { before, staged, descriptor } = draft;
+  if (Object.hasOwn(staged, 'constructionFence'))
+    return writeReviewedVillageSave(storage, { seed, generator, before, staged }, { hasWriteAuthority: isCurrent });
   const current = storage.getItem(key);
   const observed = readVillagePlacementSave(storage, seed, saveOptions);
   // Only the pristine baseline may acquire the authored identity. One of its
@@ -91,7 +95,7 @@ export async function finishReviewedAuthoredStartup({ storage: raw, indexedDB, s
     const world = { storage: raw, scope: { seed, generator }, isolated: true, verifyWriteAuthority, locks };
     const written = await withVillagePlacementOwner(world, owner => {
       const isCurrent = () => owner.isCurrent() && owner.read().state === 'empty';
-      return { ok: isCurrent() && writeReservedSave(storage, seed, draft, isCurrent), state: 'authored-save-conflict' };
+      return { ok: isCurrent() && writeReservedSave(storage, input.authoredTerrain, draft, isCurrent), state: 'authored-save-conflict' };
     });
     if (!written.ok) return written;
     const receipts = await commitReviewedAuthoredReceipts({ ...input, storage: raw, indexedDB, verifyWriteAuthority, locks, prepared });
@@ -117,6 +121,9 @@ export async function openReadyReviewedAuthoredSlot({ storage: raw, indexedDB, s
   if (!version) return null;
   const input = await openReviewedAuthoredReadback(seed, generator, version);
   if (!input || descriptor !== authoredTerrainSlotRecord(input.authoredTerrain)) return null;
+  if (input.expandedConstruction &&
+      readManual14ConstructionFence(mountainV8Storage(raw).getItem(key), { seed, generator })?.legacyAuthoredTerrain !== descriptor)
+    return null;
   const current = () => isCurrent() && storage.getItem(key) === descriptor &&
     storage.getItem(reviewedSettlementReservationKey(seed)) === null;
   const pairs = await readReceiptPairs({ ...input, indexedDB, isCurrent: current });

@@ -205,6 +205,12 @@ Of the 382 frozen originals above the legacy Manual 1/4 cell bound, 263 fit the 
 
 Exact v1259 full workflow 49439311656 completed successfully. The complete 20-script WebGL2, staged non-block, and unified default-world and backup gates all passed. That workflow remains attached to v1259. The exact Recorder failure and physical iPhone release gate retain their separate scope. [Exact completed full verification](https://github.com/hdog960/Mythwrought/actions/runs/49439311656/job/152184344264)
 
+#### v1266 reviewed expanded startup
+
+The reviewed placement owner now publishes the complete bounded save through the existing fenced writer. It verifies both signed City and Town placement and paving chains against the mounted owner images before recording receipts. An expanded save whose fence is missing refuses stock startup, even when only the expanded previous-good image remains. Native controls confirmed both published −88 editions still assemble their original V1 owner images. The focused 15-check suite passed. The production source registry recovered two existing exact original smithy sources with 1,967 rows, one removed row, and an exact previous-good image. Fresh recovery used two pinned asset reads and refused missing or altered bytes. [Native reviewed and legacy checks](../../tests/civ-reviewed-authored-expanded-placement.test.mjs) · [Pinned production source checks](../../tests/civ-manual14-source-registry.test.mjs)
+
+The private v126601 stage includes both original v56 signed archives and an 88,161-byte source-bound compact terrain index. No public source selection or catalog changed. Materialize v1266, then run `node tools/civilization/stage-city-town-expanded-private.mjs BASE_STAGE 8c717dfad8747ddb5743092a25fbeac2fc6dc2479e8c389ce8bb52025561521d NEW_PRIVATE_STAGE`. The exact private manifest is `d2794ae5267a34c0f8d0701149e5c1226a3acd5ab73c5434573fff51fb7b4a2f`. Existing signed before bytes must enter the setup, and stock startup must write the fence and both receipt chains. The independent installed stock and cold checks remain open at this point.
+
 ## Historical Business-to-Personal transfer
 
 The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
