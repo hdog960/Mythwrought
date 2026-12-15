@@ -337,6 +337,100 @@ export function createManual14SectionView(world,{directory,readRows,readRow,gene
  });
 }
 
+/** Stock editing and rendering read one verified expanded view at a time.
+ * The store owns persistence and exact generation publication.
+ */
+export function createManual14ExpandedBridge(world,store,{
+  allowCompactPack1=false,externalCell=null,externalBacking=null,rebuild,
+}={}){
+ const physical=owner=>createManual14SectionView(world,{
+  directory:owner.directory,readRows:owner.readRows,readRow:owner.readRow,generation:owner.revision,
+ },{allowCompactPack1,externalCell,externalBacking});
+ let view=physical(store.view),redrawFailure=null;
+ const layer=Object.freeze({world,allowCompactPack1,
+  get upperRevision(){return view.upperRevision;},
+  get:at=>view.get(at),readShape:(...args)=>view.readShape(...args),
+  entries:()=>view.entries(),entriesInSection:(...args)=>view.entriesInSection(...args),
+  size:()=>view.size(),residency:()=>view.residency(),upperOccupied:key=>view.upperOccupied(key),
+  supportsLegacyCell:at=>view.supportsLegacyCell(at),
+  collision:body=>view.collision(body),target:(...args)=>view.target(...args),
+ });
+ const blocked=()=>redrawFailure??(!store.writable?'Protected expanded Manual 1/4 save; reload before editing':null);
+ function replaceRows(changes,playerBody=null){
+  const reason=blocked();
+  if(reason)return {ok:false,reason};
+  const prior=view,affected=changes.map(({at})=>at),bySection=new Map();
+  let activated=false;
+  try{
+   const current=store.view;
+   const pages=new Map(current.pages.map(page=>[page.key,page]));
+   for(const change of changes){
+    const {at,row}=change, name=manual14ChunkKey(at);
+    let edits=bySection.get(name);
+    if(!edits){
+     edits=new Map((pages.get(name)?.changes??[]).map(edit=>[key(edit.at),edit]));
+     bySection.set(name,edits);
+    }
+    const identity=key(at);
+    if(row===null&&!current.readSourceRow(at))edits.delete(identity);
+    else edits.set(identity,change);
+   }
+   for(const [name,edits] of bySection){
+    if(edits.size)pages.set(name,{key:name,changes:[...edits.values()]});
+    else pages.delete(name);
+   }
+   const candidate=store.prepareEdits([...pages.values()]);
+   const ready=physical(candidate);
+   if(playerBody!==null&&ready.collision(playerBody))throw Error('Physical placement intersects player');
+   const published=store.publish(candidate,{afterWrite(){
+    if(typeof rebuild!=='function')return;
+    view=ready;
+    activated=true;
+    rebuild(affected);
+   }});
+   if(!published.ok)throw Error(published.reason??'Expanded Manual 1/4 save was refused');
+   view=ready;
+   markMobSourceMutation(world);
+   return {ok:true,count:ready.size(),seed:world.seed};
+  }catch(error){
+   view=prior;
+   if(activated){
+    try{rebuild(affected);}
+    catch{redrawFailure='Expanded Manual 1/4 rollback mesh is unresolved; reload before editing';}
+   }
+   return {ok:false,reason:redrawFailure??String(error.message??error),
+    ...(error instanceof Manual14ChunkBudgetExceeded&&{layoutConstraint:true,sectionKey:error.sectionKey})};
+  }
+ }
+ function placeMany(records,{playerBody=null}={}){
+  if(!Array.isArray(records)||!records.length||records.length>MANUAL14_MAX_CELLS)
+   return {ok:false,reason:'Invalid manual 1/4 blueprint batch'};
+  try{
+   const changes=records.map(raw=>{
+    const entry=decodeRecord(raw);
+    if(view.get(entry.at))throw Error('Overlapping manually authored construction '+key(entry.at));
+    return {at:[...entry.at],row:asRecord(entry)};
+   });
+   if(new Set(changes.map(({at})=>key(at))).size!==changes.length)
+    throw Error('Overlapping manually authored construction in placement batch');
+   return replaceRows(changes,playerBody);
+  }catch(error){return {ok:false,reason:String(error.message??error)};}
+ }
+ function remove(at){
+  if(!bounded(at))return {ok:false,reason:'Invalid removal cell'};
+  if(!view.get(at))return {ok:false,reason:'No physical change'};
+  if(world.pack5Layer?.supportsLegacyCell?.(at))
+   return {ok:false,reason:'Remove the furnishing before its backing block'};
+  if(view.supportsLegacyCell(at))
+   return {ok:false,reason:'Remove mounted dependent objects before their backing block'};
+  return replaceRows([{at:[...at],row:null}]);
+ }
+ return Object.freeze({layer,key:MANUAL14_STORAGE_PREFIX+world.seed,placeMany,remove,
+  get blocked(){return blocked();},get lastRaw(){return store.view.raw;},
+  snapshot:()=>store.view,target:layer.target,supportsLegacyCell:layer.supportsLegacyCell,collision:layer.collision,
+ });
+}
+
 // Stronger than an unverified localStorage write: stale-tab detection,
 // previous-good readback, atomic in-memory rollback and read-only damaged saves.
 export function createManual14SavedBridge(world,storage,opts={}){

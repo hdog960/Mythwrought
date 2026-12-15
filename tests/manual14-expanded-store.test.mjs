@@ -6,8 +6,9 @@ import {
   fingerprintManual14Rows, manual14ExpandedKeys, openManual14ExpandedStore,
   prepareManual14Expansion, readManual14ConstructionFence,
 } from '../src/builder-assets/manual14-expanded-store.mjs';
-import { createManual14SavedBridge, MANUAL14_FORMAT } from '../src/builder-assets/manual14-layer.mjs';
+import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_FORMAT } from '../src/builder-assets/manual14-layer.mjs';
 import { manual14ChunkKey } from '../src/builder-assets/manual14-mesh.mjs';
+import { openManual14ConstructionWorldStorage } from '../src/civilization/manual14-construction-world-storage.mjs';
 import { loadFourRegionWorld } from '../src/manual-biomes/profile-storage.mjs';
 import { Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
 import { assertAuthoredTerrainSlot, authoredTerrainSlotRecord, saveWorldSafe } from '../src/persistence.mjs';
@@ -114,6 +115,74 @@ test('an ordinary v1 world can load before fencing and the old loader cannot reo
   assert.equal(saveWorldSafe(storage, terrain).ok, false);
   assert.equal(savePack2LiveWorld(storage, new Pack2LiveWorld(terrain)).ok, false);
   assert.deepEqual(storage.snapshot(), before);
+});
+
+test('only the verified expanded world port can reopen and update its base save', async () => {
+  const storage = memory(), terrain = new VoxelWorld(scope.seed);
+  assert.ok(saveWorldSafe(storage, terrain).ok);
+  const conversion = await prepareManual14Expansion(storage, scope);
+  publishInitial(storage, conversion.staged);
+  const { fence, primary, previousGood } = conversion.staged;
+  const draft = { ...scope, constructionFence: fence, manual14: [primary, previousGood] };
+  const readonly = openManual14ConstructionWorldStorage(storage, draft);
+  assert.equal(loadFourRegionWorld(readonly, scope.seed).source, 'primary');
+  assert.throws(() => readonly.setItem('other', 'data'), /does not own/);
+  let current = true;
+  const active = openManual14ConstructionWorldStorage(storage, { ...draft, hasWriteAuthority: () => current });
+  assert.ok(terrain.set(16, 22, 16, 3));
+  assert.ok(saveWorldSafe(active, terrain).ok);
+  assert.throws(() => active.removeItem(keys.primary), /does not own/);
+  current = false;
+  const after = storage.snapshot();
+  assert.equal(saveWorldSafe(active, terrain).ok, false);
+  assert.equal(saveWorldSafe(storage, terrain).ok, false);
+  assert.deepEqual(storage.snapshot(), after);
+  storage.setItem(keys.previousGood, 'foreign');
+  assert.throws(() => loadFourRegionWorld(active, scope.seed), /world changed/);
+});
+
+test('stock-shaped edits use the verified expanded read view before and after an exact cold reopen', async () => {
+  const storage = await migrated();
+  const options = { ...auth, async resolveSource() { return { recipeBytes, rows: recipeRows }; } };
+  const store = await openManual14ExpandedStore(storage, options);
+  assert.ok(store.publish(await store.prepare({ sources: [source], pages: store.view.pages })).ok);
+  const makeWorld = () => {
+    const world = new Pack2LiveWorld(new VoxelWorld(scope.seed));
+    assert.ok(world.placePack2(-5, 21, -20, 59, { rotation: 0 }));
+    return world;
+  };
+  let redraws = 0, failRedraw = true;
+  const world = makeWorld();
+  const bridge = createManual14ExpandedBridge(world, store, { allowCompactPack1: true, rebuild() {
+    redraws++;
+    if (failRedraw) {
+      failRedraw = false;
+      throw Error('Unable to replace resident mesh');
+    }
+  } });
+  world.manual14Layer = bridge.layer;
+  const before = storage.snapshot();
+  assert.equal(bridge.layer.size(), 2056);
+  assert.equal(bridge.remove(originalBrick).ok, false);
+  assert.equal(redraws, 2);
+  assert.deepEqual(storage.snapshot(), before);
+  assert.equal(bridge.layer.get(originalBrick)?.numericId, 10);
+  assert.ok(bridge.remove(originalBrick).ok);
+  assert.ok(bridge.remove(loose.at).ok);
+  assert.ok(bridge.remove(crateAt).ok);
+  assert.ok(bridge.placeMany([{ ...originalCrate, orientation: 1 }]).ok);
+  assert.equal(bridge.layer.get(crateAt)?.orientation, 1);
+  assert.equal(bridge.placeMany([originalCrate]).ok, false);
+  assert.ok(bridge.supportsLegacyCell([-5, 21, -20]));
+
+  const recoveredStore = await openManual14ExpandedStore(storage, options);
+  const recovered = createManual14ExpandedBridge(makeWorld(), recoveredStore, { allowCompactPack1: true });
+  assert.equal(recovered.layer.size(), 2054);
+  assert.equal(recovered.layer.get(loose.at), null);
+  assert.equal(recovered.layer.get(originalBrick), null);
+  assert.equal(recovered.layer.get(crateAt)?.orientation, 1);
+  assert.deepEqual(recovered.layer.get(crateAt).shape, bridge.layer.get(crateAt).shape);
+  assert.equal(recoveredStore.view.pages.flatMap(({ changes }) => changes).length, 2);
 });
 
 test('the exact original Carpenter and 2,048 v1 rows read cold with sparse edit publication', async t => {
