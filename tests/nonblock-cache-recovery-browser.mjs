@@ -5,6 +5,7 @@ import {createServer} from 'node:http';
 import {createRequire} from 'node:module';
 import {extname,resolve,sep} from 'node:path';
 import {describeCandidateObject} from '../src/nonblock/candidate-scene.mjs';
+import {waitForStagedController} from './helpers/nonblock-staged-controller.mjs';
 
 const {chromium}=createRequire(import.meta.url)('playwright');
 const root=process.cwd();
@@ -46,13 +47,14 @@ const server=createServer(async(req,res)=>{
   const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
   const file=resolve(root,pathname==='/'?'index.html':'.'+pathname);
   if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
+  const publication=publish;
   try{
     let body=await readFile(file);
-    if(publish!=='original'){
-      const release=releases[publish];
+    if(publication!=='original'){
+      const release=releases[publication];
       if(pathname==='/sw-nonblock-stage.js')body=Buffer.from(release.worker);
       if(pathname==='/'+manifestPath)body=Buffer.from(JSON.stringify(updateManifest(release))+'\n');
-      if(publish==='broken'&&pathname==='/src/nonblock/candidate-effects.mjs'){
+      if(publication==='broken'&&pathname==='/src/nonblock/candidate-effects.mjs'){
         body=Buffer.concat([body,Buffer.from('\n/* deliberately mismatched staged publish bytes */\n')]);
         alteredResponseCount++;
       }
@@ -190,33 +192,13 @@ try{
 
   publish='updated';
   await context.setOffline(false);
-  // The browser may already check for an update when the network returns.
-  // Query the controlling worker itself instead of requiring a transient event.
-  await retained.evaluate(async()=>{
-    const registration=await navigator.serviceWorker.getRegistration();
-    await registration.update();
+  const repair=await retained.evaluate(waitForStagedController,{
+    expected:next,repairedWorkerSha256:digest(repairedWorker)
+  }).catch(async error=>{
+    await writeFile(directory+'/repair-controller-failure.txt',String(error.stack??error)+'\n');
+    throw error;
   });
-  const waitForController=tab=>tab.evaluate(async expected=>{
-    // waitForFunction tests the returned Promise object for truthiness, before
-    // its reply resolves. Poll the actual version reported by the controller.
-    const deadline=performance.now()+90000;
-    while(performance.now()<deadline){
-      const worker=navigator.serviceWorker.controller;
-      if(worker?.state==='activated'){
-        const version=await new Promise(resolve=>{
-          const channel=new MessageChannel();
-          const finish=reply=>{clearTimeout(timer);channel.port1.close();resolve(reply);};
-          const timer=setTimeout(finish,750);
-          channel.port1.onmessage=event=>finish(event.data);
-          worker.postMessage('verify-staged-recovery-controller',[channel.port2]);
-        });
-        if(version===expected&&navigator.serviceWorker.controller===worker)return;
-      }
-      await new Promise(resolve=>setTimeout(resolve,300));
-    }
-    throw new Error('Controlling staged worker did not report '+expected);
-  },next);
-  await waitForController(retained);
+  await writeFile(directory+'/repair-controller.json',JSON.stringify(repair,null,2)+'\n');
   assert.deepEqual(await banks(retained),[oldBank,newBank,futureBank].sort());
   const expectedBanks=[{key:oldBank,version},{key:newBank,version:next}];
   await verifyCompleteBanks(retained,expectedBanks);
@@ -226,7 +208,7 @@ try{
   updated.on('pageerror',error=>errors.push(error.message));
   assert.equal((await updated.goto(route)).fromServiceWorker(),true);
   await count(updated,1);
-  await waitForController(updated);
+  await updated.evaluate(waitForStagedController,{expected:next});
   assert.deepEqual(await banks(updated),[oldBank,newBank,futureBank].sort());
   assert.equal(await updated.evaluate(async key=>{
     const response=await caches.match(new URL('/__future-bank',location.href),{cacheName:key});
@@ -241,7 +223,8 @@ try{
   await browser.close();
   await new Promise(resolve=>server.close(resolve));
 }
-const paths=['sw-nonblock-stage.js',manifestPath,'tests/nonblock-cache-recovery-browser.mjs'];
+const paths=['sw-nonblock-stage.js',manifestPath,'tests/nonblock-cache-recovery-browser.mjs',
+  'tests/helpers/nonblock-staged-controller.mjs'];
 const sourceSha256=Object.fromEntries(await Promise.all(paths.map(async path=>[path,digest(await readFile(path))])));
 await writeFile(directory+'/manifest.json',JSON.stringify({
   version,attemptedVersion:rejectedVersion,repairedVersion:next,rejectedVersionReuse:true,rejectedMismatchedAsset:true,previousShellOpenedOffline:true,
