@@ -39,3 +39,17 @@ The same rejected section has 49 distinct RGB bit patterns and three distinct ma
 | Projected staging with the original retained inputs | 2,001,732 |
 
 The projected draw cost leaves 153,732 bytes under the inherited section cap. Retained inputs and the packed outputs leave 95,420 bytes under the inherited staging cap. An RGBA-aligned RGB palette adds 196 bytes. The accounting assumes the renderer writes the compact output directly. The probe's ordinary Float32 reference buffer serves the bitwise comparison. Production encoding and shader integration, GPU behavior, fallback, and installed-device qualification remain separate.
+
+
+## Bounded direct packing
+
+The isolated native encoder writes the existing triangle-pair index order into its final UInt16 buffer and writes each XYZ, UV and palette-ID row directly into its final 24-byte buffer. It uses bounded RGBA-aligned RGB and material dictionaries with 5,120 bytes of total backing storage and no intermediate nine-float vertex allocation. Its reader checks section dimensions, element indices and palette IDs before exposing bit-exact rows. Focused tests exercise distinct Float32 bit patterns including signed zero and NaN payloads, both dictionary overflows, malformed inputs and a one-byte excess over either budget.
+
+The exact Gatehouse section reproduced the prior stock index digest and reconstructed all 35,298 ordered rows. The direct codec and reconstruction took 57 ms within a 558 ms native probe. The final 659,808 vertex bytes, 70,596 element bytes, 784 aligned RGB dictionary bytes and 12 material dictionary bytes total 731,200 uploaded bytes. The 1,270,728 live input bytes, final vertex and element arrays and full 5,120 bytes of palette storage total 2,006,252 staged bytes. The measured headroom is 153,536 per section and 90,900 in staging. [Direct codec result](original-temperate-small-gatehouse-direct-palette.json)
+
+~~~powershell
+node --test tests/terrain-section-palette.test.mjs
+node tools/civilization/audit-temperate-gatehouse.mjs PINNED_BUILDER --direct-palette FRESH_DIRECT_REPORT.json
+~~~
+
+This prototype is an isolated native representation. Stock rendering still uses its existing compositor. Integration, WebGL verification, combined resident workloads and installed optics remain separate.
