@@ -326,7 +326,12 @@ test('the original Frostcrown lining and pouch use same-world roots and exact ha
 
   const fiberMat=privateHandcraftRecipe('artifice:recipe:fiber-mat');
   const recipes=[fiberMat,frontierSleetLiningRecipe,frontierWinterHandlingPouchRecipe];
-  for(const recipe of recipes)assert.ok(frontierInventoryCatalog(world).recipes.includes(recipe));
+  const { recipes: availableRecipes, stockGroup } = frontierInventoryCatalog(world);
+  for(const recipe of recipes)assert.ok(availableRecipes.includes(recipe));
+  assert.deepEqual(stockGroup, {
+    requiredItem: frontierWinterHandlingPouchRecipe.outputs[0].itemId, label: 'Winter Handling Pouch',
+    itemIds: ['artifice:material:frontier-rime-needle-cluster'],
+  });
   assert.deepEqual(recipes.map(row=>row.durationTicks),[12,26,29]);
   assert.deepEqual(frontierSleetLiningRecipe.ingredients,[
     {itemId:'artifice:material:frontier-sleet-tassel',quantity:2},

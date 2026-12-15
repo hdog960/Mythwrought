@@ -23,7 +23,8 @@ const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/';
 const evidence = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
 const coldSampler = process.argv.includes('--cloudwell-cold-sampler');
-const winterPouch = process.argv.includes('--cloudwell-winter-pouch');
+const groupWinterReferences = process.argv.includes('--cloudwell-winter-pouch-group');
+const winterPouch = groupWinterReferences || process.argv.includes('--cloudwell-winter-pouch');
 const winterRoute = winterPouch
   ? await evidence('../docs/developer-checkpoints/evidence/2026-12-14/original-cloudwell-winter-pouch-route-native.json')
   : null;
@@ -732,6 +733,8 @@ async function verifyAtmosphere() {
     harvestRevision = recovered[0].receipt.revision;
     report.winterPouch = { vial: craft, originalRime: recovered[0], materials: [] };
     await handcraftWinterPouch(advanced, report.winterPouch);
+    if (groupWinterReferences)
+      await collectWinterReference(advanced, currentSamples[0], report.winterPouch);
   }
   const generations = [gathering];
   if (currentSamples.some(({ id }) => id === 'veilreach:resource:meadow-dawn-dew')) {
@@ -855,8 +858,47 @@ async function verifyWinterPouchCold(advanced, proof) {
   await openFrontierInventory(advanced);
   await inventory.getByText('1 \u00d7 ' + frontierWinterHandlingPouch.name, { exact: true }).waitFor();
   assert.ok(await inventory.getByRole('button', { name: 'Craft ' + frontierWinterHandlingPouch.name, exact: true }).isDisabled());
+  if (groupWinterReferences) await verifyWinterReferenceGrouping();
   await closeHelp();
-  proof.cold = { exactTerrain: true, consumedOriginalCells: true, originalPouchVisible: true, repeatRefused: true };
+  proof.cold = { exactTerrain: true, consumedOriginalCells: true, originalPouchVisible: true, repeatRefused: true,
+    ...(groupWinterReferences && { originalReferenceGrouped: true }) };
+}
+
+async function verifyWinterReferenceGrouping() {
+  const inventory = page.locator('#frontierInventory');
+  const reference = '1 \u00d7 Rime Needle Cluster';
+  const group = inventory.getByRole('region', { name: 'Winter Handling Pouch', exact: true });
+  await group.getByText(reference, { exact: true }).waitFor();
+  assert.equal(await inventory.getByText(reference, { exact: true }).count(), 1);
+}
+
+async function collectWinterReference(advanced, row, proof) {
+  const site = row.cells[1];
+  const binding = frontierAtmosphereBindings.find(({ resourceId }) => resourceId === row.id);
+  const before = JSON.parse(await read(gathering));
+  assert.equal(stock(before)[binding.item.id], undefined);
+  assert.notDeepEqual(site.cell, JSON.parse(proof.originalRime.receipt.request.evidence).cell);
+  report.stage = 'collect the second original reference for the Winter Handling Pouch';
+  await place(site.stance);
+  await selectSky('#skySetNight');
+  await page.clock.fastForward(row.phaseMs);
+  const sample = page.getByRole('button', { name: 'Collect ' + binding.item.name, exact: true });
+  await sample.tap();
+  const recovered = await receipt(gathering, record =>
+    record.request.source === binding.source && record.revision === before.revision + 1);
+  const observation = JSON.parse(recovered.request.evidence);
+  assert.deepEqual([observation.cell, observation.sourceVersion], [site.cell, row.sourceVersion]);
+  assert.ok(observation.phaseMs >= SKY_DAY_MS * row.hours[0] / 24 && observation.phaseMs < SKY_DAY_MS * row.hours[1] / 24);
+  const afterBytes = await read(gathering);
+  const after = JSON.parse(afterBytes);
+  assert.deepEqual(after.receipts, [...before.receipts, recovered]);
+  assert.deepEqual(stock(after), { ...stock(before), [binding.item.id]: 1 });
+  await openFrontierInventory(advanced);
+  await verifyWinterReferenceGrouping();
+  await closeHelp();
+  assert.equal(await read(gathering), afterBytes);
+  assert.equal(createHash('sha256').update(await halflightTerrain()).digest('hex'), proof.terrainSha256);
+  proof.grouping = { originalReference: recovered, itemQuantity: 1, stockUnchangedByGrouping: true };
 }
 
 async function handcraftColdSampler(advanced) {

@@ -43,6 +43,10 @@ const needlebeakResource='veilreach:resource:needlebeak-flight-feather';
 const padScaleSource='harvest:encounter:wallrunner-pad-scale';
 const atmosphereBySource=new Map(frontierAtmosphereBindings.map(binding=>[binding.source,binding]));
 const atmosphereByResource=new Map(frontierAtmosphereBindings.map(binding=>[binding.resourceId,binding]));
+const coldWeatherReferenceIds = new Set([
+  'veilreach:resource:rime-needle-cluster',
+  'veilreach:resource:hollowstone-cold-bloom',
+].map(id => atmosphereByResource.get(id).item.id));
 const atmosphereKey=(binding,cell)=>binding.slug+':'+worldKey(...cell);
 const atmosphereClaim=(binding,cell,cycle)=>binding.slug+':'+cell.join(':')+':'+cycle;
 const validCell = cell => Array.isArray(cell) && cell.length === 3 && cell.every(Number.isSafeInteger);
@@ -108,7 +112,13 @@ export function frontierInventoryCatalog(world) {
   const sleetLining=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:sleet-tassel'))&&
     botanical.includes(privateBotanicalItem('veilreach:flora:white-lip-lichen'));
   const winterPouch=sleetLining&&field&&wallrunner;
+  const atmosphere = field ? frontierAtmosphereItems(world) : [];
+  const pouchItems = winterPouch ? atmosphere.filter(({ id }) => coldWeatherReferenceIds.has(id)) : [];
   return {
+    ...(pouchItems.length && { stockGroup: {
+      requiredItem: frontierWinterHandlingPouch.id, label: 'Winter Handling Pouch',
+      itemIds: pouchItems.map(({ id }) => id),
+    } }),
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
       ...(boundWedge?frontierStarterItems:[]),
       ...(mining?[...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
@@ -116,7 +126,7 @@ export function frontierInventoryCatalog(world) {
       ...(bellfloat?[frontierBellfloatThread,frontierAshlarBrush]:[]),
       ...(wallrunner?[frontierWallrunnerPadScale]:[]),...(field&&wallrunner?[frontierColdSampler]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
-      ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
+      ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...atmosphere]:[]),
       ...(marker?[lightDustMarker]:[]),
       ...(sleetLining?[fiberMat,frontierSleetLining]:[]),...(winterPouch?[frontierWinterHandlingPouch]:[]),
       ...(canMakeSlat?[slat]:[]),...(windReader?[frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],

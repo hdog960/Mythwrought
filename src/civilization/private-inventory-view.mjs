@@ -3,7 +3,7 @@ import { hasPrivateFishingKit } from './private-oasis-fishing.mjs';
 
 export function mountPrivateInventory(root, inventory, craft, fishing, {
   id = 'civInventory', titleText = 'Inventory', items: catalog = privateInventoryItems, recipes = privateHandcraftRecipes,
-  consumable, purse,
+  consumable, purse, stockGroup,
 } = {}) {
   const { ownerDocument: doc } = root;
   const itemNames = new Map(catalog.map(({ id, name }) => [id, name]));
@@ -27,7 +27,18 @@ export function mountPrivateInventory(root, inventory, craft, fishing, {
   // Optional purse line: a host supplies the canonical balance and its currency label.
   const wallet = purse ? doc.createElement('p') : null;
   if (wallet) wallet.id = id + 'Purse';
-  section.append(...[title, wallet, empty, items, actions, feedback].filter(Boolean));
+  const groupedStock = stockGroup ? doc.createElement('section') : null;
+  const groupedItems = groupedStock && doc.createElement('ul');
+  const groupedIds = stockGroup && new Set(stockGroup.itemIds);
+  if (groupedStock) {
+    const heading = doc.createElement('h3');
+    groupedStock.id = id + 'StockGroup';
+    heading.id = groupedStock.id + 'Title';
+    heading.textContent = stockGroup.label;
+    groupedStock.setAttribute('aria-labelledby', heading.id);
+    groupedStock.append(heading, groupedItems);
+  }
+  section.append(...[title, wallet, empty, groupedStock, items, actions, feedback].filter(Boolean));
   root.querySelector(':scope > summary').after(section);
   const equip = doc.createElement('button');
   if (fishing) {
@@ -111,15 +122,22 @@ export function mountPrivateInventory(root, inventory, craft, fishing, {
       wallet.hidden = !Number.isSafeInteger(units);
       wallet.textContent = wallet.hidden ? '' : 'Purse: ' + units + ' ' + purse.label;
     }
-    const rows = Object.entries(current?.stock ?? {});
-    refreshActions();
-    empty.hidden = rows.length !== 0;
-    items.hidden = rows.length === 0;
-    items.replaceChildren(...rows.map(([id, quantity]) => {
+    const stock = current?.stock ?? {};
+    const useGroup = groupedStock && stock[stockGroup.requiredItem] > 0;
+    const rows = [], groupedRows = [];
+    for (const [itemId, quantity] of Object.entries(stock)) {
       const item = doc.createElement('li');
-      item.textContent = itemLabel({ itemId: id, quantity });
-      return item;
-    }));
+      item.textContent = itemLabel({ itemId, quantity });
+      (useGroup && groupedIds.has(itemId) ? groupedRows : rows).push(item);
+    }
+    refreshActions();
+    empty.hidden = rows.length !== 0 || groupedRows.length !== 0;
+    if (groupedStock) {
+      groupedStock.hidden = groupedRows.length === 0;
+      groupedItems.replaceChildren(...groupedRows);
+    }
+    items.hidden = rows.length === 0;
+    items.replaceChildren(...rows);
   }
   update(inventory);
   update.dispose = () => section.remove();
