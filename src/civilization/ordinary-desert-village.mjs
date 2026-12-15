@@ -7,6 +7,7 @@ import { openCinnabarProduceMarket } from './original-cinnabar-produce.mjs';
 import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
 import { openDesertLumberyard } from './original-desert-lumberyard.mjs';
 import { openOriginalDesertShops, originalDesertShopWorkplaces } from './original-desert-shop-workplaces.mjs';
+import { openOriginalMountainMarketStaff } from './original-mountain-market-workday.mjs';
 import { originalFiberBarns } from './original-fiber-barns.mjs';
 import { originalForestBathhouses } from './original-forest-bathhouses.mjs';
 import { originalRegionalGrainBarns } from './original-grain-barns.mjs';
@@ -115,6 +116,11 @@ export async function openOrdinarySettlement(ports, scope, { catalog, reviewedPo
       readWarmRoom: auxiliary.readWarmRoom,
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
+  }
+  if (classification === 'town' && biome === 'mountain') {
+    const market = await openOriginalMountainMarketStaff(activePorts, receipts);
+    if (!market) return null;
+    return Object.freeze({ site: scope.site, citizens: [market.citizen], isCurrent, observe: market.observe });
   }
   const desertTown = classification === 'town' && biome === 'desert';
   if (classification !== 'village' && !desertTown) return null;
