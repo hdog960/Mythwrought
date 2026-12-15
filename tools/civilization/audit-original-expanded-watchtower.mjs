@@ -23,13 +23,18 @@ import { composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
 import { BLOCK, collides, meshChunk } from '../../src/voxel.mjs';
 import { originalModulePlacement } from './original-module-placement.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
+import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 
-const [builder, reportPath, archivePath, ...rest] = process.argv.slice(2);
-assert.ok(builder && reportPath && !rest.length, 'Pass PINNED_BUILDER NEW_REPORT.json [NEW_EXACT_STAGE.json.gz]');
+const [builder, reportPath, ...options] = process.argv.slice(2);
+const smallOriginal = options.includes('--small-original');
+const [archivePath, ...rest] = options.filter(value => value !== '--small-original');
+assert.ok(builder && reportPath && !rest.length && options.length === Number(Boolean(archivePath)) + Number(smallOriginal),
+  'Pass PINNED_BUILDER NEW_REPORT.json [NEW_EXACT_STAGE.json.gz] [--small-original]');
 const start = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
-const canonicalId = 'r3:watchtower:temperate:large:1';
-const version = '4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b';
+const canonicalId = 'r3:watchtower:temperate:' + (smallOriginal ? 'small:1' : 'large:1');
+const version = smallOriginal ? '5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10' :
+  '4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b';
 const seed = -1777979795, generator = 'mythwrought-world-ascension-v120';
 const archive = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/ordinary-temperate-neg1777979795-v1226-production-stage.json.gz',
   import.meta.url);
@@ -55,14 +60,17 @@ const [{ builderHead, builderTree, sources, inherited }, { createPlacementContra
 ]);
 const pin = sources.get(canonicalId);
 assert.equal(pin.version, version);
-const { blueprint } = await readPinnedBlueprint(inherited, pin);
+const { blueprint, archiveRead } = smallOriginal ?
+  await readOriginalGeometryTransfer(inherited, pin, process.env.CIV_WATCHTOWER_GEOMETRY_DIRECTORY) :
+  await readPinnedBlueprint(inherited, pin);
 const contract = createPlacementContract(originalModulePlacement(blueprint, version, 'temperate'));
 const cells = originalModuleStaticPlacements(blueprint, version);
 const manual = cells.filter(row => /^pack[14]:/.test(row.asset));
 const roofs = cells.filter(row => row.asset.startsWith('pack3:'));
 const pack2 = cells.filter(row => row.asset.startsWith('pack2:'));
 const stone = cells.filter(row => row.asset === 'builtin:stone');
-assert.deepEqual([cells.length, manual.length, roofs.length, pack2.length, stone.length], [3365, 2628, 65, 28, 644]);
+assert.deepEqual([cells.length, manual.length, roofs.length, pack2.length, stone.length],
+  smallOriginal ? [1564, 1192, 44, 28, 300] : [3365, 2628, 65, 28, 644]);
 const catalog = {
   async loadBlueprint(id, options) {
     assert.equal(id, canonicalId);
@@ -72,9 +80,14 @@ const catalog = {
   },
 };
 const resolver = { resolveSource() { assert.fail('A literal placed-row draft must reopen without a recipe lookup'); } };
-const owners = { includePack3: true, includeConstructionFence: true, allowCompactPack1: true };
+const owners = { includePack3: true, includeConstructionFence: !smallOriginal, allowCompactPack1: true };
 const notices = blueprint.features.filter(feature => feature.unresolvedDependency);
-const candidates = [
+const candidates = smallOriginal ? [
+  // Match the exact previously walked Town approach while surveying the smaller original at its real ground height.
+  { region: [-4, -2], origin: [-2703, 10, -1090] },
+  { region: [-4, -2], origin: [-2703, 10, -1091] },
+  { region: [-4, -2], origin: [-2702, 10, -1090] },
+] : [
   { region: [-4, -2], origin: [-2707, 10, -1098] },
   { region: [-4, -2], origin: [-2707, 10, -1100] },
   { region: [-1, -2], origin: [-440, 8, -1046] },
@@ -130,7 +143,6 @@ for (const { region, origin } of candidates) {
   const site = discoverSettlementSite(world, ...region);
   assert.equal(site?.biome, 'temperate');
   const scope = { seed, generator, site: site.id };
-  const at = point => point.map((value, axis) => value + origin[axis]);
   const [x, y, z] = origin, [width, , depth] = contract.dimensions;
   const search = scanHearthPlot(world, site, contract, planBuildingPlacement, site.classification, {
     centers: [[x + Math.floor(width / 2), y, z + Math.floor(depth / 2)]], radius: 1, stride: 1,
@@ -140,37 +152,39 @@ for (const { region, origin } of candidates) {
   let step = search.next();
   while (!step.done) step = search.next();
   const { candidate, refusals } = step.value;
-  if (!candidate || candidate.plan.origin[1] !== y) {
+  if (!candidate || !smallOriginal && candidate.plan.origin[1] !== y) {
     observations.push({ scope, origin, state: 'natural-plot-refusal', actual: candidate?.plan.origin, refusals });
     continue;
   }
   const { plan } = candidate;
-  const result = { scope, origin, turns: plan.turns, foundationCells: plan.foundationCells, approaches: candidate.approaches };
+  const at = point => point.map((value, axis) => value + plan.origin[axis]);
+  const result = { scope, origin: plan.origin, turns: plan.turns, foundationCells: plan.foundationCells, approaches: candidate.approaches };
   let phase = 'physical-preflight';
   try {
     result.manual14Preflight = validateHearthManual14Budget(manual, plan, at, true);
     validateHearthRoofBudget({ staticPlacements: roofs }, plan, at);
-    phase = 'expanded-materializer';
+    phase = smallOriginal ? 'ordinary-materializer' : 'expanded-materializer';
     const survey = { site, plots: [{ contract, candidate, ...approachOptions }],
       isCurrent: () => before.base[0] === JSON.stringify(world.save()) };
     const materializer = await prepareSettlementMaterializer({ world, survey, catalog,
       buildHearthsDoorSuccessor: () => assert.fail('The watchtower owns its original module plan') });
     let readback;
-    const draft = await materializer.stageForWorld(storage, { resolveManual14Source: resolver.resolveSource },
-      value => { readback = value; });
+    const capture = value => { readback = value; };
+    const draft = smallOriginal ? materializer.stage(storage, capture) :
+      await materializer.stageForWorld(storage, { resolveManual14Source: resolver.resolveSource }, capture);
     assert.ok(draft.ok, JSON.stringify(draft));
     const { stage } = openVillagePlacementStage(draft.record, scope);
     assert.deepEqual(readVillagePlacementSave(readback.storage, seed, owners), stage.staged);
     phase = 'cold-physical-owners';
     const coldStorage = draftVillagePlacementStorage(seed, stage.staged);
-    const expanded = await openManual14ExpandedStore(coldStorage, { ...scope, ...resolver });
-    const port = openManual14ConstructionWorldStorage(coldStorage, { ...scope,
+    const expanded = smallOriginal ? null : await openManual14ExpandedStore(coldStorage, { ...scope, ...resolver });
+    const port = smallOriginal ? coldStorage : openManual14ConstructionWorldStorage(coldStorage, { ...scope,
       constructionFence: stage.staged.constructionFence[0], manual14: stage.staged.manual14 });
     const cold = openM2World(port, choice);
     assert.equal(cold.source, 'primary');
     const layers = mountSettlementConstruction(cold.world, port, { ...owners, expandedManual14Store: expanded });
     const upper = layers.validateUpperFurnishings();
-    assert.equal(expanded.view.count, manual.length);
+    assert.equal(smallOriginal ? layers.manual14.layer.size() : expanded.view.count, manual.length);
     for (const row of manual) {
       const shape = resolveHearthCell(row), actual = cold.world.manual14Layer.get(at(row.at));
       assert.deepEqual([actual.asset, actual.orientation, actual.variant, actual.shape.collisionBoxes],
@@ -201,7 +215,7 @@ for (const { region, origin } of candidates) {
     const state = publicEntrance && navigation.ok ? 'original-observation-route-native' : 'original-route-refusal';
     observations.push({ ...result, state, publicEntrance, navigation, surface, upper,
       exactStageSha256: sha(draft.record), exactStageBytes: Buffer.byteLength(draft.record),
-      constructionBytes: stage.staged.manual14.map(bytes => Buffer.byteLength(bytes)) });
+      constructionBytes: stage.staged.manual14.map(bytes => bytes === null ? 0 : Buffer.byteLength(bytes)) });
     if (state === 'original-observation-route-native') {
       if (archivePath) await writeFile(archivePath, gzipSync(draft.record), { flag: 'wx' });
       break;
@@ -214,7 +228,8 @@ assert.deepEqual(snapshot(), before);
 const report = { canonicalId, version, builderHead, builderTree, worldArchiveSha256, originalOwners: { manual14: manual.length,
   pack3: roofs.length, pack2: pack2.length, base: stone.length, pack5: 0 }, approachOptions, observations,
   unresolvedOriginalFeatures: notices, scope: 'One reviewed native original fixture. No production or signal-mechanism approval.',
-  elapsedMs: Math.round(performance.now() - start) };
+  elapsedMs: Math.round(performance.now() - start),
+  ...(smallOriginal && { archiveReads: Number(archiveRead), transferReads: Number(!archiveRead), legacyManual14: true }) };
 await writeFile(reportPath, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 console.log(JSON.stringify({ original: canonicalId, rows: report.originalOwners, observations: observations.map(
   ({ scope: { site }, origin, state, phase, reason, publicEntrance, navigation, exactStageSha256 }) =>
