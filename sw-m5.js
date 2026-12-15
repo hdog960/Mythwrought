@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261215-forest-lumberyard-staff-rc1';
-const ASSET_RELEASE='20261215-forest-lumberyard-staff-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261215-cloudwell-combat-rc1';
+const ASSET_RELEASE='20261215-cloudwell-combat-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -779,6 +779,7 @@ const SOURCE_ASSETS=[
   "./src/duplicative-rpg/recording.mjs",
   "./src/duplicative-rpg/replay.mjs",
   "./src/duplicative-rpg/session.mjs",
+  "./src/duplicative-rpg/frontier-fauna-combat.mjs",
   "./src/duplicative-rpg/stock-world.mjs",
   "./src/duplicative-rpg/stock-world-slots.mjs",
   "./src/duplicative-rpg/voxel-adapter.mjs",
