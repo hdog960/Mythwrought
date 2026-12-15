@@ -38,6 +38,16 @@ function snapshot(mob) {
   });
 }
 
+function checkpointRow(mob) {
+  return {
+    id:mob.id,species:mob.species.id,origin:[...mob.origin],position:[...mob.position],
+    velocity:[...mob.velocity],yaw:mob.yaw,state:mob.state,health:mob.health,
+    homeChunk:mob.homeChunk,important:mob.important,juvenile:mob.juvenile,randomState:mob.randomState,
+    ...(mob.scaledJuvenile === true ? { scaledJuvenile: true } : {}),
+    ...(mob.encounter === true ? { encounter: true } : {}),
+  };
+}
+
 function limits(value, min, max) {
   return Number.isInteger(value) && value >= min && value <= max;
 }
@@ -339,14 +349,42 @@ export class MobEngine {
     if (this.#disposed) throw TypeError('Cannot snapshot a disposed mob engine');
     return {
       seed: this.#seed, next: this.#next, maxEntities: this.#maxEntities, maxActive: this.#maxActive,
-      entities: Array.from(this.#entities.values(),mob=>({
-        id:mob.id,species:mob.species.id,origin:[...mob.origin],position:[...mob.position],
-        velocity:[...mob.velocity],yaw:mob.yaw,state:mob.state,health:mob.health,
-        homeChunk:mob.homeChunk,important:mob.important,juvenile:mob.juvenile,randomState:mob.randomState,
-        ...(mob.scaledJuvenile === true ? { scaledJuvenile: true } : {}),
-        ...(mob.encounter === true ? { encounter: true } : {}),
-      }))
+      entities: Array.from(this.#entities.values(),checkpointRow)
     };
+  }
+
+  checkpointActor(id) {
+    const mob = this.#entities.get(id);
+    return mob ? checkpointRow(mob) : null;
+  }
+
+  reserveNativeActorIdentity(id) {
+    const prefix='mob-'+(this.#seed>>>0).toString(36)+'-';
+    const suffix=typeof id==='string'&&id.startsWith(prefix)?id.slice(prefix.length):'';
+    const serial=Number.parseInt(suffix,36);
+    if(this.#disposed||!limits(serial,1,Number.MAX_SAFE_INTEGER-1)||serial.toString(36)!==suffix)return false;
+    this.#next=Math.max(this.#next,serial);
+    return true;
+  }
+
+  recoverNativeActor(row) {
+    const prefix = 'mob-' + (this.#seed >>> 0).toString(36) + '-';
+    if (this.#disposed || this.#entities.size >= this.#maxEntities || typeof row?.id !== 'string' ||
+        !row.id.startsWith(prefix) || Object.hasOwn(row,'encounter') || this.#entities.has(row.id)) return false;
+    const next = Math.max(this.#next,Number.parseInt(row.id.slice(prefix.length),36));
+    const state = {
+      seed:this.#seed,next,maxEntities:this.#maxEntities,maxActive:this.#maxActive,
+      entities:[this.#awake >= this.#maxActive && awake.has(row.state) ? {...row,state:'dormant'} : row],
+    };
+    let recovered;
+    try {
+      recovered = MobEngine.fromCheckpoint(this.#world,state,{resolveSpecies:this.#resolveSpecies});
+    } catch { return false; }
+    const mob = recovered.#entities.get(row.id);
+    this.#next = next;
+    this.#entities.set(row.id,mob);
+    if (awake.has(mob.state)) this.#awake++;
+    return true;
   }
 
   static fromCheckpoint(world, state, { resolveSpecies = getSpecies, encounterAuthority = null } = {}) {

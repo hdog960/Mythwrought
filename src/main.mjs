@@ -37,6 +37,7 @@ import {replayCreativeVoxelBatch} from './creative-integration/creative-voxel-ba
 import {DUPLICATIVE_RPG_MODE,GAME_MODES,persistWorldGameMode,readWorldGameMode,resolveGameMode} from './duplicative-rpg/game-mode.mjs';
 import {activeDuplicativeSeed,createStockDuplicativeSlot,duplicativeLifePorts,openSelectedDuplicativeSlot,selectDuplicativeSeed} from './duplicative-rpg/stock-world-slots.mjs';
 import {TemporalMinimap} from './duplicative-rpg/minimap.mjs';
+import {frontierFaunaCombatLedger,openFrontierFaunaCombat} from './duplicative-rpg/frontier-fauna-combat.mjs';
 import {LIVE_CREATURE_DRAW_DISTANCE,LIVE_CREATURE_DRAW_LIMIT} from './mobs/live-projectile-budget.mjs';
 import {VoxelWorld,BLOCK,BODY_RADIUS,BODY_HEIGHT,CHUNK_SIZE,chunkCoord,chunkWindow,terrainHeight,meshChunk,prepareChunkMesh,raycast,outlineVertices,collides,worldKey} from './voxel.mjs';
 import {MIMIC_COFFER_MODEL} from './forgotten-depths/deceptions.mjs';
@@ -116,7 +117,7 @@ import {normalizeRenderPreset,bufferDimensions,RENDER_PREF} from './render-budge
 import {installExplorationMap} from './exploration-map.mjs';
 import {observeFrontierWindReading,readFrontierLift} from './veilreach-expansion/windcut-lift.mjs';
 import {openFrontierBotanicalWildlife,openLatticeWildlife} from './veilreach-expansion/mounted-wildlife.mjs';
-import {needlebeakMoltPerch,surveyedFrontierFauna,surveyedFrontierObservationLayout} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
+import {needlebeakMoltPerch,surveyedFrontierFauna,surveyedFrontierObservationLayout,wallrunnerEncounterPerch,WALLRUNNER_SPECIES} from './veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
 import {openWindcutKite} from './veilreach-expansion/mounted-windcut-kite.mjs';
 import {GLEAMSTEP_RUSH_ID,veilreachPlant} from './veilreach/flora.mjs';
 import {boundWedgeTool,frontierNativeMaterial} from './veilreach-expansion/frontier-material-sources.mjs';
@@ -1188,6 +1189,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     frontierLiveArena=alphaPreview?createFrontierLiveArena({...encounterPorts,
       readCleared:()=>frontierArenaOwnerWorld===ownerWorld?frontierArenaOwner?.readCleared():null}):null;
     const frontierEncounter=needlewatchEncounter??frontierLiveArena;
+    const combatSlot=temporalSlot&&wallrunnerEncounterPerch(ownerWorld)?temporalSlot:null;
     if(world.forgottenDepthsLayout&&!dungeonEncounter){
       canvas.dataset.mobWriter='pending';
       return;
@@ -1203,6 +1205,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         !document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()&&
         (!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true)&&
         temporalSlot?.authorizesOwnerRead('gi2:frontier-gathering',request)===true,
+      ...(combatSlot&&{nativeFaunaCombat:{
+        speciesId:WALLRUNNER_SPECIES,readTime:combatSlot.readWorldTimeMs,
+        readLatest:()=>combatSlot.frontierFaunaStrike(),
+        canReadPending:request=>world===ownerWorld&&temporalSlot===combatSlot&&
+          !storageReadOnly&&!temporalReset&&!document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()&&
+          combatSlot.authorizesOwnerRead(frontierFaunaCombatLedger,request),
+      }}),
       ...(hasHalflightCommission(world.base??world)?{
         onNativeDefense:event=>{if(world===ownerWorld)frontierExpedition?.observeDefense?.(event);}
       }:{}),
@@ -2152,13 +2161,13 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       }
     }).catch(()=>{if(buttonForage===owner)message('Button Mushroom could not be collected');});
   }
-  let frontierHarvestWorld=null,frontierHarvest=null,frontierInventoryView=null,frontierRenewalCheck=0;
+  let frontierHarvestWorld=null,frontierHarvest=null,frontierFaunaCombat=null,frontierInventoryView=null,frontierRenewalCheck=0;
   let frontierEquippedTool=null,frontierFaunaYieldAction=null,frontierWindReaderAction=null,frontierAtmosphereAction=null;
   let frontierMarkerAction=null;
   const frontierToolButtons=new Map();
   function closeFrontierHarvest(){
-    frontierHarvest?.dispose();frontierInventoryView?.dispose();
-    frontierHarvest=null;frontierHarvestWorld=null;frontierInventoryView=null;
+    frontierHarvest?.dispose();frontierFaunaCombat?.dispose();frontierInventoryView?.dispose();
+    frontierHarvest=null;frontierFaunaCombat=null;frontierHarvestWorld=null;frontierInventoryView=null;
     frontierEquippedTool=null;frontierToolButtons.clear();
     frontierFaunaYieldAction?.actions.remove();frontierFaunaYieldAction=null;
     frontierWindReaderAction?.remove();frontierWindReaderAction=null;
@@ -2236,6 +2245,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(!current())return;
           const canGather=()=>current()&&!g2CreativeEnabled&&!nativeDimension&&!document.hidden&&!graphicsLost&&
             help.hidden&&!exploration.isOpen();
+          const combatSlot=temporalSlot&&wallrunnerEncounterPerch(next)?temporalSlot:null;
+          if(combatSlot){
+            const combat=await openFrontierFaunaCombat({indexedDB:databaseFactory,world:next,temporalCapture:combatSlot,
+              isCurrent:()=>current()&&temporalSlot===combatSlot,
+              readStrike:request=>canGather()?mobSession?.readNativeEncounterStrike?.(eye(),facing(),request):null,
+              applyStrike:(outcome,request)=>canGather()?mobSession?.applyNativeEncounterStrike?.(outcome,request):null});
+            if(!current()){combat?.dispose();return;}
+            frontierFaunaCombat=combat;
+          }
           const owner=await harvest.openGleamstepHarvest({indexedDB:databaseFactory,world:next,isCurrent:current,projectHarvest,readTime,
             temporalCapture:temporalSlot,
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
@@ -5491,6 +5509,24 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function edit(mode){return miningTrace?miningTrace.action(mode,traceContext(),()=>editOriginal(mode)):editOriginal(mode);}
   function temporalEdit(mode){
     if(temporalReset||temporalSlot.inputBlocked)return;
+    if(mode==='mine'&&mobRenderer&&!mobRuntimeError&&wallrunnerEncounterPerch(world)){
+      const session=mobSession,owner=frontierFaunaCombat;
+      if(session?.aimedMob(eye(),facing())?.species.id===WALLRUNNER_SPECIES){
+        if(!owner){message('Original encounter records are unavailable');return;}
+        void owner.strike().then(result=>{
+          if(frontierFaunaCombat!==owner||mobSession!==session)return;
+          if(!result.ok){message('Original encounter strike refused');return;}
+          const hit=result.impact;
+          if(!hit)throw Error('Accepted encounter strike requires reconciliation');
+          message('Hit '+hit.name+' · '+(hit.downed?'downed':Math.ceil(hit.health)+' health'));
+        }).catch(error=>{
+          if(frontierFaunaCombat!==owner)return;
+          storageReadOnly=true;
+          message('Original encounter needs recovery: '+String(error.message||error));
+        });
+        return;
+      }
+    }
     if(mode==='mine'&&needlewatchEncounter&&mobRenderer&&!mobRuntimeError&&mobSession){
       const origin=eye(),direction=facing();
       if(mobSession.aimedMob(origin,direction)?.id===needlewatchEncounter.actorId){

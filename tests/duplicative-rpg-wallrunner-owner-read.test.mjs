@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {frontierFaunaCombatLedger, openFrontierFaunaCombat} from '../src/duplicative-rpg/frontier-fauna-combat.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
@@ -35,7 +36,7 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
   const rawLedger = life => databases.get('mythwrought-duplicative-rpg-life-v1:' + seed + ':' + life + ':' + GAMEPLAY_DB)
     ?.get(GAMEPLAY_STORE)?.get(scope);
   let slot = await openStockDuplicativeWorld({...open, create: true});
-  let fauna, gathering, suspended = false, suspendAtSettlement = false, settlementReads = 0;
+  let fauna, gathering, combat, suspended = false, suspendAtSettlement = false, settlementReads = 0;
   const pose = () => {
     const {x, y, z} = slot.session.player.pose;
     return [x, y, z];
@@ -64,6 +65,9 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
       playerAt: pose, playerGrounded: () => slot.movementState().onGround, resident: () => true,
       biomeAt: () => 'alpine', caveAt: () => ({underground: false}), skyAt: () => ({light: 1, dayPhase: 'day'}),
       allowWrites: () => !suspended && !slot.inputBlocked,
+      nativeFaunaCombat: {speciesId: WALLRUNNER_SPECIES, readLatest: () => slot.frontierFaunaStrike(),
+        readTime: readWorldTimeMs,
+        canReadPending: request => !suspended && slot.authorizesOwnerRead(frontierFaunaCombatLedger, request)},
       allowGatheringSettlementRead(request) {
         assert.equal(request.source, source);
         assert.equal(slot.authorizesOwnerRead(ledger, {...request, attemptId: 'different-actor'}), false);
@@ -74,6 +78,14 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
         settlementReads++;
         return true;
       },
+    });
+    combat = await openFrontierFaunaCombat({world, indexedDB: life.indexedDB, isCurrent: () => world === slot.world,
+      temporalCapture: slot,
+      readStrike(request) {
+        const actor = fauna.nativeFaunaActors(WALLRUNNER_SPECIES)[0];
+        return actor && !suspended ? fauna.readNativeEncounterStrike(...sight(actor), request) : null;
+      },
+      applyStrike: (accepted, request) => fauna.applyNativeEncounterStrike(accepted, request),
     });
     gathering = await openGleamstepHarvest({world, indexedDB: life.indexedDB, isCurrent: () => world === slot.world,
       temporalCapture: slot, readRevision: createMobSourceRevision(world), readTime: readWorldTimeMs,
@@ -87,6 +99,7 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
     });
   }
   function dispose() {
+    combat?.dispose(); combat = null;
     gathering?.dispose(); gathering = null;
     fauna?.dispose(); fauna = null;
     slot?.close();
@@ -106,8 +119,10 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
     assert.equal(gathering.encounterYieldAvailable(), false);
     walk(578.5, 522.5);
     for (const health of [20, 16, 12, 8, 4, 0]) {
-      const actor = fauna.nativeFaunaActors(WALLRUNNER_SPECIES)[0];
-      assert.equal(fauna.attack(...sight(actor))?.health, health);
+      const strike=await combat.strike();
+      assert.equal(strike.ok, true, strike.reason);
+      assert.equal(strike.impact?.health, health);
+      assert.equal(slot.frontierFaunaStrike().actor.health, health);
       if (health) assert.equal(gathering.encounterYieldAvailable(), false);
     }
     const downed = fauna.nativeFaunaActors(WALLRUNNER_SPECIES)[0];
@@ -141,6 +156,7 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
     assert.deepEqual(JSON.parse(receipt.request.evidence), {...witness, sourceVersion: slot.world.base.upperSourceProfile.sourceVersion});
     assert.deepEqual(JSON.parse(receipt.outcome), {kind: 'harvest-collected', creature: downed.id, itemId, quantity: 1});
     assert.equal(slot.session.canonicalRevision(ledger), 1);
+    assert.equal(slot.session.canonicalRevision(frontierFaunaCombatLedger), 6);
     assert.deepEqual(slot.session.actorState(1).inventory.get(itemId), {count: 1});
     assert.equal(slot.world.base.edits.size, 0);
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
@@ -149,6 +165,10 @@ test('the exact original Wallrunner defeat can be re-read during its own Gatheri
     dispose();
     slot = await openStockDuplicativeWorld(open);
     await mount();
+    fauna.advance(.03);
+    const restored=fauna.nativeFaunaActors(WALLRUNNER_SPECIES)[0];
+    assert.deepEqual([restored?.id,restored?.state,restored?.position], [downed.id,'downed',downed.position]);
+    assert.equal(slot.session.canonicalRevision(frontierFaunaCombatLedger), 6);
     assert.equal(rawLedger(1), bytes);
     assert.equal(gathering.adventureEvidence().revision, 1);
     assert.deepEqual(slot.session.actorState(1).inventory.get(itemId), {count: 1});

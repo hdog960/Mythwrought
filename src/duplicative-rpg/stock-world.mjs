@@ -7,6 +7,8 @@ import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
 import { createMotionDriver, planCanonicalSpawn } from './driver.mjs';
+import { acceptsFrontierFaunaStrike, frontierFaunaCombatLedger, frontierFaunaStrikeOperation,
+  verifyFrontierFaunaStrike } from './frontier-fauna-combat.mjs';
 import { acceptsNeedlewalkRegisterReceipt, needlewalkRegisterLedger, needlewalkRevealSource, needlewalkRevealKind,
   projectNeedlewalkPanel } from './needlewalk-register-projection.mjs';
 import { projectBaseVoxel, projectReceipts } from './projection.mjs';
@@ -75,7 +77,8 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const slot = String(seed);
   const store = await openCheckpointStore(indexedDB, storeName, { existingOnly: !create });
   let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
-  let pendingProjection = null, projectRegisterPanel;
+  let pendingProjection = null, projectRegisterPanel, activeFaunaStrike = null;
+  const historicalFaunaStrikes = new Map();
   const openFresh = () => {
     const candidate = first ?? openNative();
     first = null;
@@ -94,8 +97,11 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const ports = {
     openSource: source,
     openProjection({ terrain }) {
+      activeFaunaStrike = null;
+      historicalFaunaStrikes.clear();
       projectRegisterPanel = (outcome, dimension) => projectNeedlewalkPanel({outcome, world, terrain, dimension, changed});
       return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns,
+        death: ({actor}) => historicalFaunaStrikes.delete(actor),
         owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
           craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
@@ -103,7 +109,15 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
           explore: ({receipt, dimension}) =>
             acceptsNeedlewalkRegisterReceipt(receipt, world.base?.celestialFrontierNeedlewalkVault) &&
             (receipt.outcome.kind !== needlewalkRevealKind || projectRegisterPanel(receipt.outcome, dimension)),
-          survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners } });
+          survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners,
+          combat: envelope => {
+            if (envelope.receipt.operation !== frontierFaunaStrikeOperation)
+              return owners.combat?.(envelope) ?? false;
+            if (!acceptsFrontierFaunaStrike(world, envelope)) return false;
+            if (envelope.origin === 'historical') historicalFaunaStrikes.set(envelope.actor, envelope.receipt.outcome);
+            else activeFaunaStrike = envelope.receipt.outcome;
+            return true;
+          } } });
     },
   };
   try {
@@ -218,6 +232,15 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
       return Boolean(request && busy && !closed && !session.fault && !driver.backlog && pending?.ledger === ledger &&
         pending.at === session.clock && pending.lifetime === session.player.id &&
         JSON.stringify(immutableJSON(request)) === JSON.stringify(pending.request));
+    },
+    frontierFaunaStrike(lifetime = session.player.id) {
+      return lifetime === session.player.id ? activeFaunaStrike : historicalFaunaStrikes.get(lifetime) ?? null;
+    },
+    projectFrontierFaunaStrike(accepted) {
+      if (!busy || pending?.ledger !== frontierFaunaCombatLedger || accepted !== pendingProjection ||
+          accepted.operation !== frontierFaunaStrikeOperation || !verifyFrontierFaunaStrike(world, accepted.outcome))
+        throw Error('Original Wallrunner combat projection was refused');
+      activeFaunaStrike = accepted.outcome;
     },
     movementState: driver.movementState,
     step(input, budget) {

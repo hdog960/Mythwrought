@@ -16,6 +16,7 @@ import {serializeRoster,restoreRoster} from './roster-persistence.mjs';
 import {speciesRegistry,getSpecies} from './species.mjs';
 import {sectionChunkRadius,sectionForY} from '../depth.mjs';
 import {runtimeSectionForY} from '../world-height.mjs';
+import {SKY_DAY_MS} from '../world-clock.mjs';
 import {outlineVertices} from '../voxel.mjs';
 import {observeLivestockCareSource} from '../civilization/livestock-care-source.mjs';
 import {openCanonicalMobHealth} from '../age-of-integration/canonical-mob-health.mjs';
@@ -77,6 +78,7 @@ export function createLiveMobSession({
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
   consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowGatheringSettlementRead=()=>false,
+  nativeFaunaCombat=null,
   allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
   onNativeDefense=null
 }={}){
@@ -230,6 +232,9 @@ export function createLiveMobSession({
   const moltOwner=faunaOwners.find(owner=>typeof owner.nearbyMolt==='function');
   const faunaSlots=faunaOwners.flatMap(owner=>Array.from({length:owner.count??1},(_,index)=>
     ({owner,index,actorId:null,admitted:false,nextReview:0,born:0,phase:null})));
+  const combatFauna=nativeFaunaCombat&&faunaSlots.find(({owner})=>
+    owner.species.id===nativeFaunaCombat.speciesId&&owner.readEncounterPoint);
+  let recoveredFaunaCombat=false;
   let residentHostiles=[];
   // An opt-in citizen whose authored route leaves the surface streaming window keeps its schedule there
   // without a physical actor. Only points that cannot become resident around the player qualify, so terrain
@@ -561,8 +566,30 @@ export function createLiveMobSession({
     const current=mob&&drawDungeon().some(actor=>actor.id===mob.id);
     return bossBattle.step(mob,current?target?.position??null:null,playerGrounded()===true);
   }
+  function setFaunaDefeat(slot,mob,point,healthBefore){
+    slot.defeat=Object.freeze({species:mob.species.id,actorId:mob.id,origin:mob.origin,
+      point,healthBefore,revision:query.revision()});
+  }
+  function recoverStruckFauna(phase){
+    if(!combatFauna||recoveredFaunaCombat)return;
+    recoveredFaunaCombat=true;
+    const accepted=nativeFaunaCombat.readLatest();
+    const row=accepted?.actor,owner=combatFauna.owner;
+    if(!row||
+        row.species!==owner.species.id||!row.origin.every((value,index)=>value===owner.perch[index]))return;
+    if(!engine.reserveNativeActorIdentity(row.id)||!owner.active(phase)||
+        Math.floor(accepted.worldTimeMs/SKY_DAY_MS)!==Math.floor(nativeFaunaCombat.readTime()/SKY_DAY_MS))return;
+    // A resolved same-day actor must not be replaced with a fresh encounter.
+    combatFauna.admitted=true;
+    if(accepted.removed||!engine.recoverNativeActor(row))return;
+    combatFauna.actorId=row.id;
+    combatFauna.born=elapsed;
+    faunaActors.set(row.id,combatFauna);
+    if(accepted.defeatPoint)combatFauna.recoveredDefeat=accepted;
+  }
   function updateNativeFauna(observer){
     const phase=skyAt(observer)?.dayPhase;
+    recoverStruckFauna(phase);
     for(const slot of faunaSlots){
       const {owner,actorId,index}=slot;
       slot.phase=phase;
@@ -574,6 +601,7 @@ export function createLiveMobSession({
         slot.actorId=null;
         slot.admitted=false;
         slot.defeat=null;
+        slot.recoveredDefeat=null;
         continue;
       }
       const live=actorId&&engine.get(actorId);
@@ -777,13 +805,31 @@ export function createLiveMobSession({
     const amount=best.species.classification==='hostile'?8:4;
     const slot=faunaActors.get(best.id);
     const encounterPoint=best.health<=amount&&allowNativeFauna()===true&&slot?.owner.readEncounterPoint?.(best,query);
-    if(!engine.damage(best.id,amount,encounterPoint?{recoverable:true}:undefined))return null;
-    if(encounterPoint&&engine.get(best.id)?.state==='downed')slot.defeat=Object.freeze({
-      species:best.species.id,actorId:best.id,origin:best.origin,point:encounterPoint,healthBefore:best.health,
-      revision:query.revision(),
-    });
+    return unarmedImpact(best,amount,slot,encounterPoint);
+  }
+  function unarmedImpact(best,amount,slot,encounterPoint){
+    if(!engine.damage(best.id,amount,{recoverable:Boolean(encounterPoint)}))return null;
+    if(encounterPoint&&engine.get(best.id)?.state==='downed')setFaunaDefeat(slot,best,encounterPoint,best.health);
     return {name:best.species.displayName,health:engine.get(best.id)?.health??0,
       downed:engine.get(best.id)?.state==='downed'};
+  }
+  function readNativeEncounterStrike(eye,forward,request){
+    if(!combatFauna||!player.alive||allowNativeFauna()!==true||!validPoint(eye)||!validPoint(forward)||
+        (!canAct()&&!(request&&canUseHost(()=>nativeFaunaCombat.canReadPending(request)))))return null;
+    const target=aimedMob(eye,forward);
+    if(!target||faunaActors.get(target.id)!==combatFauna)return null;
+    const actor=engine.checkpointActor(target.id);
+    const defeatPoint=target.health<=4?combatFauna.owner.readEncounterPoint(target,query)??null:null;
+    return {actor,revision:query.revision(),defeatPoint};
+  }
+  function applyNativeEncounterStrike(accepted,request){
+    const row=accepted?.actor,best=row&&engine.get(row.id);
+    if(!combatFauna||!canUseHost(()=>nativeFaunaCombat.canReadPending(request))||
+        !best||faunaActors.get(best.id)!==combatFauna||
+        nativeFaunaCombat.readLatest()!==accepted||best.health!==accepted.healthBefore||
+        String(accepted.revision)!==String(query.revision())||
+        !best.position.every((value,index)=>value===row.position[index]))return null;
+    return unarmedImpact(best,accepted.healthBefore-row.health,combatFauna,accepted.defeatPoint);
   }
   function applyWeaponImpact(id,eye,forward,amount,name,reach){
     const best=aimedMob(eye,forward,reach);
@@ -1053,18 +1099,25 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,settleDamage,
+    ...(combatFauna?{readNativeEncounterStrike,applyNativeEncounterStrike}:{}),
     ...(moltOwner?{nearbyFaunaMolt:request=>canReadFaunaWitness(request)?moltOwner.nearbyMolt(query,player.position):[]}:{}),
     ...(faunaSlots.length?{
       nativeFaunaStatus:()=>engine.get(faunaSlots[0].actorId)??null,
       nativeFaunaActors:speciesId=>engine.all().filter(mob=>faunaActors.has(mob.id)&&mob.species.id===speciesId),
       observeNativeFaunaYield(eye,forward,request){
         if(!climbFauna||!canReadFaunaWitness(request)||!validPoint(eye)||!validPoint(forward))return null;
-        for(const {owner,actorId,defeat} of faunaSlots){
-          if(!defeat||defeat.revision!==query.revision())continue;
+        for(const slot of faunaSlots){
+          const {owner,actorId,defeat,recoveredDefeat}=slot;
+          if(!recoveredDefeat&&(!defeat||defeat.revision!==query.revision()))continue;
           const mob=engine.get(actorId);
           if(mob?.state!=='downed'||mob.health!==0||!aimedCreature([mob],query,eye,forward))continue;
           const point=owner.readEncounterPoint(mob,query);
-          if(point&&point.every((value,axis)=>value===defeat.point[axis]))return defeat;
+          if(recoveredDefeat&&point?.every((value,axis)=>value===recoveredDefeat.defeatPoint[axis])){
+            setFaunaDefeat(slot,mob,point,recoveredDefeat.healthBefore);
+            slot.recoveredDefeat=null;
+            return slot.defeat;
+          }
+          if(defeat?.revision===query.revision()&&point?.every((value,axis)=>value===defeat.point[axis]))return defeat;
         }
         return null;
       },

@@ -30,6 +30,7 @@ assert.deepEqual([seed, generator, sourceVersion], [27206, 'mythwrought-world-as
 const id = 'frontier-frostcrown-wallrunner', source = 'harvest:encounter:wallrunner-pad-scale';
 const itemId = 'artifice:material:frontier-wallrunner-pad-scale';
 const ledger = 'gi2:frontier-gathering', gathering = 'frontier-survival-v1';
+const combatLedger = 'gi2:frontier-fauna-combat', combat = 'frontier-fauna-combat-v1';
 const originalPerch = [577.5,152,521.5], west = [575.5,152,521.5];
 const centers = points => points.map(([x, y, z]) => [x+.5, y, z+.5]);
 const surface = overlandStops(oldRoute.route, [], true);
@@ -109,8 +110,9 @@ const collectButton=()=>page.getByRole('button',{name:'Collect Wallrunner Pad Sc
 let context,page;
 async function open(offline) {
   context=await chromium.launchPersistentContext(directory,{executablePath,offline,viewport:{width:844,height:390},isMobile:true,hasTouch:true});
-  page=context.pages()[0]??await context.newPage();
+  page=offline?await context.newPage():context.pages()[0]??await context.newPage();
   await Promise.all(context.pages().filter(tab=>tab!==page).map(tab=>tab.close()));
+  if(offline)await context.setOffline(true);
   page.setDefaultTimeout(120000);
   page.on('pageerror',error=>report.errors.push(error.message));
   page.on('crash',()=>report.errors.push('Browser renderer crashed'));
@@ -165,7 +167,7 @@ const observe=()=>page.evaluate(id=>{
     profile:game?.fourBiomeProfile(),gameMode:scene?.dataset.gameMode,offline:!navigator.onLine};
 },id);
 function proof(includeRecording=false){
-  return page.evaluate(async ({seed,generator,source,gathering,legacy,includeRecording,dbName,storeName})=>{
+  return page.evaluate(async ({seed,generator,source,gathering,combat,legacy,includeRecording,dbName,storeName})=>{
     const [{openCheckpointStore},{LifetimeRecording},{duplicativeLifePorts}]=await Promise.all([
       import('/src/duplicative-rpg/checkpoint-store.mjs'),import('/src/duplicative-rpg/recording.mjs'),
       import('/src/duplicative-rpg/stock-world-slots.mjs')]);
@@ -176,28 +178,31 @@ function proof(includeRecording=false){
     const result={revision,identity:state.identity,lives:state.lives,clock:state.clock,runtime,legacy:legacy.map(([key])=>[key,localStorage.getItem(key)]),
       banks:Object.keys(localStorage).filter(key=>key.startsWith('mythwrought-duplicative-rpg-source-v1:'+seed+':')).sort()
         .map(key=>[key,localStorage.getItem(key)])};
-    const bytes=await new Promise((resolve,reject)=>{
+    const [bytes,combatBytes]=await new Promise((resolve,reject)=>{
       const request=duplicativeLifePorts(localStorage,indexedDB,seed,1).indexedDB.open(dbName);
       request.onupgradeneeded=()=>request.transaction.abort();
       request.onerror=()=>reject(request.error);
       request.onsuccess=()=>{
         const db=request.result,tx=db.transaction(storeName,'readonly');
-        const record=tx.objectStore(storeName).get(JSON.stringify(['world:'+seed,generator,gathering]));
-        tx.oncomplete=()=>{db.close();resolve(record.result??null);};
+        const store=tx.objectStore(storeName);
+        const records=(includeRecording?[gathering,combat]:[gathering])
+          .map(generation=>store.get(JSON.stringify(['world:'+seed,generator,generation])));
+        tx.oncomplete=()=>{db.close();resolve(records.map(record=>record.result??null));};
         tx.onabort=()=>{db.close();reject(tx.error);};
       };
     });
     if(!includeRecording)return bytes;
-    const recorded=[],edits=[];
+    const recorded=[],edits=[],strikes=[];
     const cursor=new LifetimeRecording(state.active,false).cursor();
     for(let row;(row=cursor.read());){
       if(row.receipt?.provenance?.source===source)recorded.push(row);
       if(row.receipt?.operation==='base-voxel')edits.push(row);
+      if(row.receipt?.operation==='frontier-fauna-strike')strikes.push(row);
     }
     const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',state.active.data)),
       byte=>byte.toString(16).padStart(2,'0')).join('');
-    return {...result,sha,recorded,edits,bytes};
-  },{seed,generator,source,gathering,legacy,includeRecording,dbName:GAMEPLAY_DB,storeName:GAMEPLAY_STORE});
+    return {...result,sha,recorded,edits,strikes,bytes,combatBytes};
+  },{seed,generator,source,gathering,combat,legacy,includeRecording,dbName:GAMEPLAY_DB,storeName:GAMEPLAY_STORE});
 }
 async function walk(key,targets){
   report[key]??=[];
@@ -276,6 +281,8 @@ try{
   assert.deepEqual(approach.banks,before.banks);
   assert.deepEqual(approach.edits,[]);
   assert.deepEqual(approach.bytes,before.bytes);
+  assert.deepEqual(approach.combatBytes,before.combatBytes);
+  assert.deepEqual(approach.strikes,[]);
   assert.deepEqual(approach.recorded,[]);
   assert.equal(approach.runtime.pending,null);
   report.approachSave={head:{revision:approach.revision,clock:approach.clock,sha:approach.sha,identity:approach.identity},
@@ -341,6 +348,19 @@ try{
     sourceRevision:exact.request.sourceRevision,attempt:exact.request.attemptId,claim:exact.claim});
   assert.deepEqual(JSON.parse(exact.request.evidence).origin,originalPerch);
   assert.equal(JSON.parse(exact.request.evidence).sourceVersion,sourceVersion);
+  const combatReceipts=JSON.parse(saved.combatBytes).receipts;
+  assert.equal(combatReceipts.length,6);
+  const outcomes=combatReceipts.map(row=>JSON.parse(row.outcome));
+  assert.deepEqual(outcomes.map(row=>[row.healthBefore,row.actor.health]),[[24,20],[20,16],[16,12],[12,8],[8,4],[4,0]]);
+  assert.ok(outcomes.every(row=>row.actor.id===report.downed.id&&row.sourceVersion===sourceVersion));
+  assert.deepEqual(outcomes.at(-1).defeatPoint,JSON.parse(exact.request.evidence).point);
+  assert.equal(saved.strikes.length,combatReceipts.length);
+  for(const [index,{receipt}] of saved.strikes.entries()){
+    const {revision,claim,request}=combatReceipts[index];
+    assert.deepEqual(receipt.outcome,outcomes[index]);
+    assert.deepEqual(receipt.provenance,{ledger:combatLedger,revision,claim,actor:request.actorId,source:request.source,
+      sourceRevision:request.sourceRevision,attempt:request.attemptId});
+  }
   await preserve('exact active lifetime and one Pad Scale persisted before shutdown');
   await context.close();context=undefined;
 
