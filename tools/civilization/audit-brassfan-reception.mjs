@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { gunzipSync } from 'node:zlib';
 import { reviewedBrassfanCatalog } from '../../src/civilization/brassfan-sites.mjs';
-import { readBrassfanReceptionPlan } from '../../src/civilization/brassfan-reception.mjs';
+import { brassfanWorkplace, readBrassfanReceptionPlan } from '../../src/civilization/brassfan-reception.mjs';
+import { inspectDesertVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { villageCohortPlacementOutcome, villagePlacementReceiptReference } from '../../src/civilization/placement-stage.mjs';
 import { createCitizenWorkday } from '../../src/civilization/workplace-citizen.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -19,6 +20,9 @@ const [builder, output] = process.argv.slice(2);
 assert.ok(builder && output, 'Pass the pinned Builder checkout and an output report');
 const { inherited, builderHead } = await openPinnedBuilderSources(builder);
 const sha = value => createHash('sha256').update(value).digest('hex');
+const { canonicalId, sourceVersion } = brassfanWorkplace;
+const bp = await inherited.inspectBlueprint(canonicalId, sourceVersion);
+assert.equal(sha(JSON.stringify(bp)), sourceVersion);
 const intents = { travel: ['to-reception', 'to-supper-room'], rest: ['at-reception', 'at-supper-room'] };
 const { species: template } = ELDERWOOD_WORKERS.find(worker => worker.id === 'aw:seed-trader');
 const species = { ...template, movement: { ...template.movement, stepHeight: 0 } };
@@ -29,14 +33,13 @@ for (const seed of [28473, 29705, 30231]) {
   const { review } = await catalog.read();
   const { scope, placementSha256, pavedStageSha256, selection: [identity] } = review;
   const dir = new URL('../../assets/civilization/' + catalog.directory + '/', import.meta.url);
-  const [placement, paving, bp] = await Promise.all([
+  const [placement, paving] = await Promise.all([
     readFile(new URL('placement.json.gz', dir)).then(gunzipSync).then(bytes => bytes.toString('utf8')),
     readFile(new URL('paving.json.gz', dir)).then(gunzipSync).then(bytes => bytes.toString('utf8')),
-    inherited.inspectBlueprint(identity.canonicalId, identity.sourceVersion)
   ]);
   assert.equal(sha(placement), placementSha256);
   assert.equal(sha(paving), pavedStageSha256);
-  assert.equal(sha(JSON.stringify(bp)), identity.sourceVersion);
+  assert.deepEqual([identity.canonicalId, identity.sourceVersion], [canonicalId, sourceVersion]);
   const reference = villagePlacementReceiptReference(scope, placementSha256);
   const pavingReference = villagePlacementReceiptReference(scope, pavedStageSha256, 'road');
   const receiptWitness = { scope,
@@ -59,6 +62,19 @@ for (const seed of [28473, 29705, 30231]) {
     }
     const [x,y,z] = plan.publicStance;
     assert.equal(world.get(x,y-1,z),BLOCK.STONE);
+    const ordinary = inspectDesertVillageWorkplaces(world, [identity]);
+    assert.equal(ordinary.length, 1);
+    assert.deepEqual([ordinary[0].route, ordinary[0].publicCell], [plan.route, plan.publicStance]);
+    assert.deepEqual(inspectDesertVillageWorkplaces(world, [{ ...identity, turns: 0 }]), []);
+    const getPack2State = world.getPack2State;
+    const firstLeaf = plan.doors[0].at.join(',');
+    try {
+      world.getPack2State = (...at) => {
+        const state = getPack2State.call(world, ...at);
+        return at.join(',') === firstLeaf ? { ...state, open: false } : state;
+      };
+      assert.deepEqual(inspectDesertVillageWorkplaces(world, [identity]), []);
+    } finally { world.getPack2State = getPack2State; }
     const path = plan.route.map(([x,feet,z]) => ({x:x-.5,feet,z:z-.5}));
     const forward = traverseRetainedDescent(world,path);
     const reverse = traverseRetainedDescent(world,path.toReversed());
@@ -79,7 +95,8 @@ for (const seed of [28473, 29705, 30231]) {
     }
     assert.ok(receptionTick > 0 && returnTick > receptionTick, JSON.stringify({ receptionTick, returnTick, actor:actor.position }));
     assert.ok(actor.grounded);
-    return { forward,reverse,receptionTick,returnTick,publicFloor: BLOCK.STONE };
+    return { forward,reverse,receptionTick,returnTick,publicFloor: BLOCK.STONE,
+      ordinary: { route: ordinary[0].route, publicCell: ordinary[0].publicCell, closedLeafRefused: true } };
   });
   evidence.push({ scope, placementSha256,pavedStageSha256,identity,plan, ...checked });
   console.log(JSON.stringify({ seed, receptionTick:checked.receptionTick, returnTick:checked.returnTick }));

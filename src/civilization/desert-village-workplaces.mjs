@@ -8,6 +8,7 @@ import { waterImmersion } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { runtimeSectionForY } from '../world-height.mjs';
+import { brassfanWorkplace } from './brassfan-reception.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements, readVillageExtensionPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { settlementLandmarkId } from './settlement-identity.mjs';
@@ -50,6 +51,7 @@ const workplaces = [
     intents: { travel: ['walk-to-guest-reception', 'walk-to-arrival-hall'],
       rest: ['staff-guest-reception', 'attend-arrival-hall'] },
   },
+  brassfanWorkplace,
   ...originalDesertHearthWorkplaces,
 ];
 
@@ -72,13 +74,13 @@ export function inspectVillageWorkplaces(world, plots, contracts) {
     if (!worker || plot?.sourceVersion !== contract.sourceVersion || plot.turns !== contract.turns) return [];
     const at = tradePlacementTransform(contract, plot);
     for (const fixture of contract.fixtures ?? (contract.fixture ? [contract.fixture] : [])) {
-      const { asset, block, pack2, variant, numericId, orientation } = fixture;
+      const { asset, block, pack2, open, variant, numericId, orientation } = fixture;
       const point = at(fixture.at), facing = (orientation + plot.turns) % 4;
       if (Number.isInteger(block)) {
         if (world.get(...point) !== block) return [];
       } else if (pack2) {
         const state = world.getPack2State(...point);
-        if (state?.id !== numericId || state.rotation !== facing) return [];
+        if (state?.id !== numericId || state.rotation !== facing || open !== undefined && state.open !== open) return [];
       } else if (asset?.startsWith('pack5:')) {
         const original = world.pack5Layer?.cell(point);
         if (original?.symbolicId !== asset || original.variant !== variant || original.rotation !== facing ||

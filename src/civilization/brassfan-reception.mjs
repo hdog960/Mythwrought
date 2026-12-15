@@ -11,6 +11,7 @@ import { openWorkplaceCitizen } from './workplace-citizen.mjs';
 
 const canonicalId = 'r1:inn:desert:small:004';
 const sourceVersion = '862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d';
+const turns = 3;
 const appearance = 'aw:seed-trader';
 const { body } = ELDERWOOD_WORKERS.find(worker => worker.id === appearance).species;
 const onDuty = 'staff-brassfan-reception';
@@ -26,6 +27,20 @@ const course = [
   [15.6, 1, 10.5], [15.6, 1, 9.5], [15.5, 1, 9.5], [15.5, 1, 8.5],
   [15.5, 1, 7.5], [15.5, 1, 6.5],
 ];
+const tableAt = [17, 1, 6];
+const publicAt = [16, 1, 6];
+const courseDoors = [{ at: [10, 1, 15], rotation: 0 }, { at: [15, 1, 10], rotation: 3 }];
+const intents = { travel: ['walk-to-brassfan-reception', 'walk-to-brassfan-supper-room'],
+  rest: [onDuty, 'rest-in-brassfan-supper-room'] };
+
+export const brassfanWorkplace = Object.freeze({
+  key: 'brassfan-reception', canonicalId, sourceVersion, appearance, turns, extents: { x: 36, z: 32 },
+  building: title, displayName: 'Brassfan Innkeeper', occupation: 'innkeeper',
+  routeOffset: course, publicCell: publicAt, publicShift: 0, intents,
+  fixtures: [{ at: tableAt, numericId: 172, orientation: 0 }, ...courseDoors.flatMap(({ at: [x, y, z], rotation }) =>
+    [y, y + 1].map(height => ({ at: [x, height, z], numericId: 67, orientation: (rotation - turns + 4) % 4,
+      pack2: true, open: true })))],
+});
 
 export function readBrassfanReceptionPlan(review, receipts) {
   if (!review || !receipts?.scope) return null;
@@ -42,14 +57,14 @@ export function readBrassfanReceptionPlan(review, receipts) {
   const [expected] = selection;
   if (plots?.length !== 1 || plot.canonicalId !== canonicalId || plot.sourceVersion !== sourceVersion ||
       expected.canonicalId !== canonicalId || expected.sourceVersion !== sourceVersion ||
-      plot.turns !== 3 || plot.turns !== expected.turns ||
+      plot.turns !== turns || plot.turns !== expected.turns ||
       !plot.origin.every((coordinate, axis) => coordinate === expected.origin[axis])) return null;
   const { playerAt, at } = housePositions({ original: { footprint: { width: 36 } } },
     { ...plot, entrances: [{ facing: 'west' }] });
   return {
     scope, plot, reference, digest: placementSha256, id: 'citizen:brassfan:' + scope.seed + ':innkeeper',
-    route: course.map(playerAt), table: at([17, 1, 6]), publicStance: at([16, 1, 6]),
-    doors: [{ at: at([10, 1, 15]), rotation: 0 }, { at: at([15, 1, 10]), rotation: 3 }],
+    route: course.map(playerAt), table: at(tableAt), publicStance: at(publicAt),
+    doors: courseDoors.map(({ at: point, rotation }) => ({ at: at(point), rotation })),
   };
 }
 
@@ -86,8 +101,7 @@ export async function openBrassfanReception({ indexedDB, storage, getWorld, read
     displayName: 'Brassfan Innkeeper', appearance, biome: 'desert',
     shifts: [route.slice(1), route.slice(0, -1).reverse()], participates: routeClear,
     assignment: { id, occupation: 'innkeeper', home: route[0], reception: station, placement: digest },
-    intents: { travel: ['walk-to-brassfan-reception', 'walk-to-brassfan-supper-room'],
-      rest: [onDuty, 'rest-in-brassfan-supper-room'] },
+    intents,
   });
   if (!citizen || !current()) return null;
   function observe() {
