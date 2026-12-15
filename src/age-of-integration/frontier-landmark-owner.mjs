@@ -5,6 +5,7 @@ import { observeMountedFrontierCavern } from '../veilreach-expansion/frontier-ca
 import { frontierProgressAchievements } from '../veilreach-expansion/frontier-progress-achievements.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
 import { frontierRouteGeneration } from './frontier-route-owner.mjs';
+import { openFrontierBrushObservation } from './frontier-ashlar-observation.mjs';
 
 export const frontierLandmarkGeneration = 'adventure:frontier-landmarks';
 const actorId = 'player:veilreach';
@@ -16,7 +17,7 @@ const landmarkAwards = frontierProgressAchievements.filter(({ requires }) =>
 const landmarkAwardIds = new Set(landmarkAwards.map(({ id }) => id));
 export const isFrontierLandmarkAward = id => landmarkAwardIds.has(id);
 
-export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, resident, isCurrent, readRoutes, readSight }) {
+export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, resident, isCurrent, readRoutes, readSight, readAshlarBrush }) {
   const base = world.base ?? world, archipelago = base.celestialFrontierArchipelago;
   const structure = mountedArchipelagoStructure(world), cavern = base.celestialFrontierCavern;
   const kind = structure ? structureKind : cavernKind;
@@ -109,6 +110,15 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
     throw error;
   }
 
+  let brush = null, brushRecoveryError = null;
+  try {
+    brush = await openFrontierBrushObservation({ indexedDB, world, isCurrent, readPlayer, resident,
+      readSight, readAshlarBrush, landmarkGeneration: frontierLandmarkGeneration,
+      readInscription: () => receipts.find(row => row.source === landmark.source) });
+  } catch (error) {
+    brushRecoveryError = String(error?.message || error);
+  }
+
   const nextLandmark = () => sites[receipts.filter(row => row.kind !== caveRelicKind).length];
   const relicRecovered = () => receipts.some(row => row.kind === caveRelicKind);
   function record(site) {
@@ -120,6 +130,10 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
   }
   return Object.freeze({
     readEvidence: () => isCurrent() ? { scope: actorScope, sourceVersion, receipts } : null,
+    brushAvailable: () => brush?.available() === true,
+    brushInscription: () => brush?.record() ?? null,
+    readBrushEvidence: () => brush?.read() ?? null,
+    brushRecoveryError: () => isCurrent() ? brushRecoveryError : null,
     advance: () => {
       const site = nextLandmark();
       return site?.kind === islandKind || site?.kind === cavernKind ? record(site) : null;
@@ -132,6 +146,6 @@ export async function openFrontierLandmarkOwner({ indexedDB, world, readPlayer, 
     takeRelic: () => record(relicSite),
     readLore: () => caveRelic && relicRecovered() ?
       { name: 'Frontier cave relics', entries: [{ name: caveRelic.name, text: caveRelic.use }] } : null,
-    dispose: store.close,
+    dispose() { brush?.dispose(); store.close(); },
   });
 }

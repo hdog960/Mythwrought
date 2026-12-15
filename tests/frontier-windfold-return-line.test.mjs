@@ -3,6 +3,10 @@ import test from 'node:test';
 import { openFrontierExpedition } from '../src/age-of-integration/frontier-expedition-adventure.mjs';
 import { FourRegionWorld, fourRegionProfile, restoreFourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
+import { frontierLandmarkGeneration, openFrontierLandmarkOwner } from '../src/age-of-integration/frontier-landmark-owner.mjs';
+import { frontierBrushObservationGeneration } from '../src/age-of-integration/frontier-ashlar-observation.mjs';
+import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
+import { worldGeneratorForStructure } from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
 import { stepPlayer } from '../src/physics.mjs';
 import { worldGeneratorForArchipelago } from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
 import { cloudwellRimCircuit, windfoldReturnLine, windfoldShouldersCommission } from '../src/veilreach-expansion/frontier-commissions.mjs';
@@ -11,6 +15,7 @@ function memoryDatabase() {
   let rows = new Map();
   return {
     row: key => rows.get(key),
+    replace: (key, value) => rows.set(key, value),
     indexedDB: {
       open() {
         const request = { result: {
@@ -199,4 +204,114 @@ test('the original Cloudwell Rim Circuit requires the resident four-span ring an
   assert.equal(db.row(key), completed);
   assert.deepEqual(world.save(), original);
   expedition.dispose();
+});
+
+test('the original Halflight face records one equipped Ashlar Brush use after its historic inscription', async () => {
+  const seed=27206,generator=worldGeneratorForStructure('halflight-cairns');
+  const profile=fourRegionProfile(seed,generator);
+  const world=new Pack2LiveWorld(new FourRegionWorld(seed,profile));
+  const before=JSON.stringify(world.save()), pack2=JSON.stringify(world.pack2Snapshot());
+  const db=memoryDatabase();
+  const key=JSON.stringify(['world:'+seed,generator,frontierLandmarkGeneration]);
+  const brushKey=JSON.stringify(['world:'+seed,generator,frontierBrushObservationGeneration]);
+  const saddle=world.base.celestialFrontierArchipelago.islands.find(row=>row.id==='lantern-high-saddle');
+  let player={x:saddle.x+.5,feet:saddle.floor+1,z:saddle.z+.5,onGround:true};
+  const tool={scope:{worldId:'world:'+seed,profileId:generator,generation:'frontier-survival-v1',actorId:'civ-builder'},
+    revision:13,craft:{revision:13,claim:'craft:original-brush-fixture'}};
+  let equipped=tool, current=true, visible=true, toolReads=0, removeOnRead=0;
+  let aim=[630.03,146.5,587.97], eyeOffset=0;
+  const open=()=>openFrontierLandmarkOwner({indexedDB:db.indexedDB,world,readPlayer:()=>player,
+    resident:(x,y,z)=>visible||x!==630||y!==146||z!==587,isCurrent:()=>current,readAshlarBrush:()=>{
+      if(++toolReads===removeOnRead)equipped=null;
+      return equipped;
+    },
+    readSight:()=>{
+      const eye=[player.x,player.feet+1.55+eyeOffset,player.z];
+      return {eye,direction:aim.map((value,axis)=>value-eye[axis])};
+    }});
+  let owner=await open();
+  assert.equal(await owner.advance(),true);
+  player={x:631.5,feet:142,z:589.5,onGround:true};
+  assert.equal(owner.brushInscription(),null,'An unrecorded original inscription is insufficient');
+  assert.equal(await owner.inspect(),true);
+  const old=JSON.parse(db.row(key)), originalEvidence=owner.readEvidence();
+  assert.deepEqual(JSON.parse(old.state),['veilreach:island:lantern-high-saddle','halflight-cairns']);
+  assert.equal(old.receipts.length,2);
+
+  equipped=null;
+  assert.equal(owner.brushAvailable(),false);
+  equipped={...tool,scope:{...tool.scope,profileId:'another-profile'}};
+  assert.equal(owner.brushInscription(),null);
+  equipped=tool;
+  aim=[630.5,146.5,587.5];
+  assert.equal(owner.brushInscription(),null,'The real lower pillar blocks this ray');
+  aim=[630.03,146.5,587.97];
+  visible=false;
+  assert.equal(owner.brushInscription(),null);
+  visible=true;
+  eyeOffset=.1;
+  assert.equal(owner.brushInscription(),null);
+  eyeOffset=0;
+  player.onGround=false;
+  assert.equal(owner.brushInscription(),null);
+  player.onGround=true;
+
+  const stale=owner.brushInscription();
+  assert.ok(stale);
+  markMobSourceMutation(world);
+  assert.equal(await stale,false,'A changed live source epoch refuses the pending attempt');
+  assert.equal(db.row(key),JSON.stringify(old));
+  assert.equal(db.row(brushKey),undefined);
+  removeOnRead=toolReads+4;
+  assert.equal(await owner.brushInscription(),false,'The equipped Brush is checked again by the final write guard');
+  assert.equal(equipped,null);
+  assert.equal(JSON.parse(db.row(brushKey)).revision,0);
+  assert.equal(db.row(key),JSON.stringify(old));
+  equipped=tool;
+  assert.equal(owner.brushAvailable(),true);
+  assert.equal(await owner.brushInscription(),true);
+  const committed=db.row(brushKey), saved=JSON.parse(committed), brush=saved.receipts.at(-1);
+  assert.equal(db.row(key),JSON.stringify(old),'The historical landmark never receives an extra row');
+  assert.equal(saved.revision,1);
+  assert.equal(brush.claim,'halflight-cairns:ashlar-brush');
+  assert.equal(brush.request.source,'frontier-inscription-brushed');
+  assert.deepEqual(JSON.parse(brush.outcome),{
+    kind:'frontier-inscription-brushed',
+    context:{worldId:'world:'+seed,profileId:generator,generation:frontierBrushObservationGeneration,
+      actorId:'player:veilreach',sourceVersion:'celestial-frontier-structure-halflight-cairns-v1'},
+    tool:'artifice:tool:frontier-ashlar-brush',point:[631,142,589],signature:[630,146,587],
+    inscription:{generation:frontierLandmarkGeneration,kind:'frontier-structure-observed',source:'halflight-cairns',revision:2},
+    gatheringRevision:13,craftRevision:13,craftClaim:tool.craft.claim,worldRevision:1,face:[630,146,588],
+  });
+  assert.deepEqual(owner.readEvidence(),originalEvidence);
+  const evidence=owner.readBrushEvidence();
+  assert.equal(owner.brushInscription(),null);
+  assert.equal(db.row(brushKey),committed);
+  assert.equal(db.row(key),JSON.stringify(old));
+  assert.equal(JSON.stringify(world.save()),before);
+  assert.equal(JSON.stringify(world.pack2Snapshot()),pack2);
+  owner.dispose();
+
+  equipped=null;
+  owner=await open();
+  assert.deepEqual(owner.readBrushEvidence(),evidence);
+  assert.deepEqual(owner.readEvidence(),originalEvidence);
+  assert.equal(owner.brushInscription(),null);
+  assert.equal(db.row(brushKey),committed);
+  assert.equal(db.row(key),JSON.stringify(old));
+  current=false;
+  assert.equal(owner.readBrushEvidence(),null);
+  owner.dispose();
+
+  current=true;
+  const corrupt=JSON.stringify({...saved,state:saved.state.replace('frontier-ashlar-brush','forged-tool')});
+  db.replace(brushKey,corrupt);
+  owner=await open();
+  assert.match(owner.brushRecoveryError(),/Brush record could not be recovered/);
+  assert.deepEqual(owner.readEvidence(),originalEvidence);
+  assert.equal(owner.readBrushEvidence(),null);
+  assert.equal(owner.brushInscription(),null);
+  assert.equal(db.row(key),JSON.stringify(old));
+  assert.equal(db.row(brushKey),corrupt);
+  owner.dispose();
 });

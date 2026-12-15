@@ -1,4 +1,4 @@
-import {BLOCK,worldKey} from '../voxel.mjs';
+import {BLOCK,collides,raycast,worldKey} from '../voxel.mjs';
 import {ENVIRONMENT_GROUND as rock} from '../environment-ground.mjs';
 import {runtimeSectionForY,PHYSICAL_MAX_Y} from '../world-height.mjs';
 import {createUpperNaturalRegistry} from '../world-height-natural-contract.mjs';
@@ -148,4 +148,21 @@ export function mountedArchipelagoStructure(world){
 export function readMountedArchipelagoInscription(world,player,isResident){
   const source=mountedArchipelagoStructure(world);
   return source&&observeArchipelagoStructure(source,world,player,isResident)?source.structure.inscription:null;
+}
+
+// The Cairns inscription uses the original W stance and retained signature.
+// A centered look at the signature is occluded by the original lower pillar.
+export function observeMountedHalflightBrushFace(world, player, isResident, sight) {
+  const source=mountedArchipelagoStructure(world),structure=source?.structure;
+  if(structure?.id!=='halflight-cairns'||!sight||
+     !observeArchipelagoStructure(source,world,player,isResident))return null;
+  const {x,feet,z}=player;
+  if(![x,feet,z].every(Number.isFinite)||collides(world,x,feet,z)||!collides(world,x,feet-.025,z))return null;
+  const eye=[x,feet+1.55,z];
+  if(!Array.isArray(sight.eye)||sight.eye.length!==3||!eye.every((value,axis)=>value===sight.eye[axis]))return null;
+  const hit=raycast(world,eye,sight.direction,5);
+  if(!hit?.adjacent||!hit.hit.every((value,axis)=>value===structure.signature[axis]))return null;
+  const overlay=world.pack5Layer?.raycast?.(eye,sight.direction,5);
+  if(overlay&&overlay.distance<=hit.distance)return null;
+  return [...hit.adjacent];
 }

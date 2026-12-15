@@ -24,6 +24,8 @@ import { observeAncientFrontierMaterial, observeArchipelagoOrganic } from './fro
 import { frontierAtmosphereBindings, frontierAtmosphereItems, frontierFieldVial, frontierFieldVialRecipe,
   hasFrontierFieldVial, lightDustMarker, lightDustMarkerRecipe, verifyFrontierAtmosphereEvidence } from './frontier-field-vial.mjs';
 
+export { frontierAshlarBrush };
+
 export const gleamstepFiber = privateInventoryItems.find(item => item.id === 'artifice:material:plant-fiber');
 export const gleamstepCordageRecipe = privateHandcraftRecipe('artifice:recipe:cordage');
 export const gleamstepCordage = privateInventoryItems.find(item => item.id === gleamstepCordageRecipe.outputs[0].itemId);
@@ -562,6 +564,12 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     supportsFieldVial:hasFieldVial,
     supportsBoundWedge:recipes.has('artifice:recipe:bound-wedge'),
     supportsLightDustMarker:recipes.has(lightDustMarkerRecipe.id),
+    supportsAshlarBrush:recipes.has(frontierAshlarBrushRecipe.id),
+    readAshlarBrush:()=>{
+      if(!available()||readEquipped()!==frontierAshlarBrush.id||inventory.stock[frontierAshlarBrush.id]!==1)return null;
+      const craft=adventureEvents.find(row=>row.kind==='artifice-crafted'&&row.sourceRef===frontierAshlarBrushRecipe.id);
+      return craft?{scope:{...scope,actorId},revision,craft}:null;
+    },
     hasWindReader:()=>Boolean(inventory.stock[frontierWindReader.id]),
     moltAvailable:()=>!temporalCapture?.inputBlocked&&!inFlight&&!crafting&&!activity.snapshot()&&currentMolt()!==null,
     async collectMolt(){
