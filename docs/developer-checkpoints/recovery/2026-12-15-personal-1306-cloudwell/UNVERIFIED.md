@@ -1,0 +1,5 @@
+# UNVERIFIED Cloudwell installed continuation
+
+The last published Personal checkpoint at preservation was 1305 at 39bcd9185b3d6b9e085813ba98094f957b9563c3. This isolated branch carries the first v1276 installed guard refusal and the portable native diagnosis. Its corrected installed harness targets staged v1280 at 233620fd3ba388f540f3953d1f99fd428f33a08c, release 20261214-veilreach-resident-remesh-rc1 and manifest 077789184ebea5ae16b31885ec5d5939793dec9090811fc687a45836bbe2532f. The exact package passed read-only preflight. No corrected browser result was recovered.
+
+After claiming, materialize that exact product and serve it on a fresh loopback port. Set VEILREACH_ORIGIN, DUPLICATIVE_WALLRUNNER_RELEASE, DUPLICATIVE_WALLRUNNER_MANIFEST and DUPLICATIVE_WALLRUNNER_WORKER_SHA256. Worker SHA is 52936e00ad505a4826aa51ede87ef7fd64c1e5ec2564a2985d94a9b3c938b27f. Use the committed residency note and its command for package preflight, then allocate one Chromium lane and a fresh DUPLICATIVE_WALLRUNNER_PROFILE. Verify guarded stock combat, one trophy and independent cold before adding any credit.

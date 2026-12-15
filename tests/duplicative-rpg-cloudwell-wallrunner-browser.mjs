@@ -34,6 +34,7 @@ const originalPerch = [577.5,152,521.5], west = [575.5,152,521.5];
 const centers = points => points.map(([x, y, z]) => [x+.5, y, z+.5]);
 const surface = overlandStops(oldRoute.route, [], true);
 const local = centers(plan.local.route);
+const admissionIndex = local.findIndex(point => point.join() === '576.5,152,523.5');
 assert.deepEqual([oldGuard.seed, oldGuard.generator, oldGuard.downed.origin], [seed, generator, originalPerch]);
 assert.ok(oldGuard.pass && oldGuard.exactOfflineRecovery && oldGuard.padScale.duplicateRefused);
 assert.equal(plan.legacyRouteSha, sha(raw[0]));
@@ -44,6 +45,7 @@ assert.ok(plan.local.forward.ok && plan.local.reverse.ok && plan.local.temporal.
 assert.equal(plan.local.temporal.length, local.length-1);
 assert.deepEqual(local[0], [568.5,147,516.5]);
 assert.deepEqual(local.at(-1), west);
+assert.equal(admissionIndex,14);
 const report = { scope: 'actual Duplicative Cloudwell v92 stock New World, recorded spawn-to-guard inputs, combat, one Gathering receipt and disconnected recovery',
   seed, generator, sourceVersion, spawn, vent, originalPerch, west, provenance: Object.fromEntries(files.map((name,index)=>[name,sha(raw[index])])),
   route: { surfaceStops: surface.length, local }, stage: 'native route and historical original combat authenticated', errors: [], confirmations: [], pass: false };
@@ -54,7 +56,8 @@ if (mode === '--prepare') {
 }
 const { VEILREACH_ORIGIN: origin, DUPLICATIVE_WALLRUNNER_PROFILE: directory, CHROMIUM_EXECUTABLE_PATH: executablePath,
   DUPLICATIVE_WALLRUNNER_RELEASE: release = '20261214-original-needlewalk-owner-rc1',
-  DUPLICATIVE_WALLRUNNER_MANIFEST: manifestSha256 = '619a920b8e15a90908c3ab279500550165ab3275436f922889e5e20528bd9ec6' } = process.env;
+  DUPLICATIVE_WALLRUNNER_MANIFEST: manifestSha256 = '619a920b8e15a90908c3ab279500550165ab3275436f922889e5e20528bd9ec6',
+  DUPLICATIVE_WALLRUNNER_WORKER_SHA256: expectedWorkerSha } = process.env;
 assert.match(origin ?? '', /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/);
 assert.match(manifestSha256, /^[a-f0-9]{64}$/);
 async function asset(path) {
@@ -66,12 +69,16 @@ const manifest=await asset('nonblock-stage-assets.json');
 assert.equal(sha(manifest),manifestSha256);
 const {assets,version}=JSON.parse(manifest);
 const checkedAssets=['./src/main.mjs','./src/mobs/live-game.mjs','./src/duplicative-rpg/stock-world.mjs',
-  './src/veilreach-expansion/gleamstep-harvest.mjs'];
+  './src/veilreach-expansion/gleamstep-harvest.mjs','./src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs',
+  './src/veilreach/flight-stream.mjs','./src/world-height-budget.mjs'];
 await Promise.all(checkedAssets.map(async path=>assert.equal(sha(await asset(path)),assets[path],path)));
 const [shell,worker]=await Promise.all(['index.html','sw-m5.js'].map(asset));
 assert.ok(shell.toString().includes('data-mw-release="'+release+'"'));
 assert.ok(worker.toString().includes("const CACHE_NAME=CACHE_PREFIX+'"+release+"'"));
-Object.assign(report,{origin,version,release,manifestSha256,checkedAssets,stage:'immutable package verified'});
+const workerSha256=sha(worker);
+if(expectedWorkerSha)assert.equal(workerSha256,expectedWorkerSha);
+Object.assign(report,{origin,version,release,manifestSha256,workerSha256,
+  checkedAssets:Object.fromEntries(checkedAssets.map(path=>[path,assets[path]])),stage:'immutable package verified'});
 if (mode === '--verify-stage') {
   await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
   console.log(JSON.stringify(report));
@@ -127,6 +134,16 @@ const ready=()=>wait(({seed,generator})=>{
 async function closeMenu(){
   if(await page.locator('#closeHelp').isVisible())await page.locator('#closeHelp').tap();
 }
+async function playLease(){
+  const name='mythwrought-duplicative-rpg-play-v1:'+seed;
+  const actual=await page.evaluate(async name=>{
+    const {held,pending}=await navigator.locks.query();
+    return {held:held.filter(lock=>lock.name===name).map(({name,mode})=>({name,mode})),
+      pending:pending.filter(lock=>lock.name===name).length};
+  },name);
+  assert.deepEqual(actual,{held:[{name,mode:'exclusive'}],pending:0});
+  return actual;
+}
 async function saveLife(){
   if(!await page.locator('#closeHelp').isVisible())await page.locator('#menu').tap();
   const advanced=page.locator('#advancedMenu');
@@ -177,7 +194,7 @@ function proof(includeRecording=false){
   },{seed,generator,source,gathering,legacy,includeRecording,dbName:GAMEPLAY_DB,storeName:GAMEPLAY_STORE});
 }
 async function walk(key,targets){
-  report[key]=[];
+  report[key]??=[];
   for(let index=0;index<targets.length;index+=24){
     const points=targets.slice(index,index+24);
     const result=await walkStockStopBatch(page,points,0,45000);
@@ -228,6 +245,7 @@ try{
   assert.equal(report.confirmations.length,1);
   assert.match(report.confirmations[0],/unused seed 27206 in Duplicative RPG/);
   report.created=initial;
+  report.createdLease=await playLease();
   await page.locator('#frontierInventory').waitFor({state:'attached'});
   const before=await proof(true);
   assert.deepEqual(before.legacy,legacy);
@@ -245,9 +263,32 @@ try{
   },vent,60000);
   report.crest=await observe();
   await walk('span',[[496.5,147,516.5],local[0]]);
+  await preserve('save the reached original Terrace through the stock menu');
+  await saveLife();
+  const approach=await proof(true);
+  assert.deepEqual(approach.legacy,legacy);
+  assert.deepEqual(approach.banks,before.banks);
+  assert.deepEqual(approach.edits,[]);
+  assert.deepEqual(approach.bytes,before.bytes);
+  assert.deepEqual(approach.recorded,[]);
+  assert.equal(approach.runtime.pending,null);
+  report.approachSave={head:{revision:approach.revision,clock:approach.clock,sha:approach.sha,identity:approach.identity},
+    runtime:approach.runtime,observed:await observe(),lease:await playLease()};
+  await closeMenu();
   await preserve('walk the live guard approach and retain the actual health and sky');
   report.beforeGuard=await observe();
-  await walk('terraces',local.slice(1));
+  assert.equal(report.beforeGuard.health,100);
+  await walk('terraces',local.slice(1,admissionIndex+1));
+  report.admission={first:await observe()};
+  const arm=report.admission.first.pose;
+  assert.ok(arm.onGround&&!arm.creative&&Math.hypot(arm.x-originalPerch[0],arm.feet-originalPerch[1],arm.z-originalPerch[2])>=2&&
+    Math.floor(arm.x/16)===Math.floor(originalPerch[0]/16)&&Math.floor(arm.z/16)===Math.floor(originalPerch[2]/16));
+  if(!report.admission.first.actor.some(actor=>actor.origin.join()===originalPerch.join())){
+    await preserve('wait within the original Wallrunner spawn annulus on the shared physical column');
+    report.admission.naturalActor=await wait(({id,perch})=>window.__mythwroughtTest.frontierWildlife(id)
+      .find(actor=>actor.origin.join()===perch.join()),{id,perch:originalPerch},12000).then(handle=>handle.jsonValue());
+  }
+  await walk('terraces',local.slice(admissionIndex+1));
   report.guardEntry=await observe();
   assert.ok(report.guardEntry.pose.onGround && !report.guardEntry.pose.creative);
   await preserve('verify the original guard strike, climb, downing and pending Gathering settlement');
@@ -292,7 +333,7 @@ try{
   assert.deepEqual(recovered.errors,[]);
   assert.equal(await collectButton().isVisible(),false);
   assert.deepEqual(report.errors,[]);
-  Object.assign(report,{cold:{revision:cold.revision,sha:cold.sha,exact:true},pass:true});
+  Object.assign(report,{cold:{revision:cold.revision,sha:cold.sha,lease:await playLease(),exact:true},pass:true});
   await preserve('complete');
 }catch(error){
   report.failure=error.message;
