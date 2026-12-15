@@ -174,12 +174,20 @@ test('dense authored Pack 1 sections retain their shape and use original samples
  assert.ok(gpu.opaque.every((value,i)=>i%9!==8||value===COMPACT_PACK1_MATERIAL));
  const first=layer.get(records[0].at);
  assert.deepEqual(first.shape.collisionBoxes,[[0,0,0,1,1,1]]);
- assert.throws(()=>layer.placeMany(records.slice(333)),/pre-save GPU chunk vertex budget exceeded/);
- assert.equal(layer.size(),333);
  const reopened=createManual14Layer(world,options);
  assert.equal(reopened.restore(layer.snapshot()),333);
  assert.deepEqual(reopened.snapshot(),layer.snapshot());
  assert.deepEqual(meshManual14Chunk(reopened,31,31,section),gpu);
+ assert.equal(layer.placeMany(records.slice(333)),1);
+ const contact=meshManual14Chunk(layer,31,31,section);
+ assert.equal(contact.instances,334);
+ assert.ok(contact.vertices<gpu.vertices);
+ assert.ok(contact.opaque.every((value,i)=>i%9!==8||value===COMPACT_PACK1_MATERIAL));
+ const over=Array.from({length:768},(_,i)=>placed(9,
+  [496+i%16,20+Math.floor(i/256),496+Math.floor(i/16)%16]));
+ const beforeRefusal=layer.snapshot();
+ assert.throws(()=>layer.placeMany(over),/pre-save GPU chunk vertex budget exceeded/);
+ assert.deepEqual(layer.snapshot(),beforeRefusal);
  assert.deepEqual(world.save(),before);
 });
 

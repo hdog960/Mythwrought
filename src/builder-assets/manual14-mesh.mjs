@@ -35,13 +35,23 @@ function emit(out,at,p,rgb,alpha=1,uv=[0,0]){
   alpha<.999?MATERIAL_ALPHA+clamp(alpha,.02,.998):MATERIAL_COLOR);
 }
 function trianglesForPack1(asset,compact){
- const out=[],transparent=[];
+ const out=[],transparent=[],contactFaces=new Array(6);
  const original=candidateSurface(asset.numericId,asset.orientation,asset.variant??'lower');
  const textureCache=new Map();
  const rows=compact?compactPack1FaceRows(asset.numericId,asset.orientation,asset.variant??'lower'):null;
  for(const [index,face] of original.quads.entries()){
   const indices=rows?.[index];
   if(indices){
+   const axis=face.normal.findIndex(Boolean), side=Number(face.normal[axis]>0);
+   if(face.positions.every(position=>position[axis]===side)){
+    const slot=axis*2+side;
+    const rectangle=[0,1,2].filter(i=>i!==axis).flatMap(i=>{
+     const values=face.positions.map(position=>position[i]);
+     return [Math.min(...values),Math.max(...values)];
+    }).join(',');
+    // Multiple co-planar pieces don't have a single whole-face match.
+    contactFaces[slot]=contactFaces[slot]===undefined?{rectangle,start:out.length}:null;
+   }
    for(const [triangle,row] of indices.entries()){
     const offset=triangle*3;
     for(const [corner,uv] of [[0,[0,0]],[1,[1,0]],[2,[0,1]]]){
@@ -63,7 +73,7 @@ function trianglesForPack1(asset,compact){
    });
   }
  }
- return {opaque:new Float32Array(out),transparent:new Float32Array(transparent)};
+ return {opaque:new Float32Array(out),transparent:new Float32Array(transparent),contactFaces};
 }
 function trianglesForPack4(asset){
  const rendered=pack4BuilderAsset(asset.asset,{candidateId:asset.numericId,rotation:asset.orientation,assembly:asset.variant});
@@ -78,7 +88,15 @@ function trianglesForPack4(asset){
    if(a>.001)emit(a<.999?transparent:out,[0,0,0],p,color,a,[p[0],p[1]]);
   }
  }
- return {opaque:new Float32Array(opaque),transparent:new Float32Array(transparent)};
+ // A split opaque draw can only meet another cell directly underneath.
+ let insetSides=true;
+ for(let i=0;i<opaque.length;i+=9){
+  if(!(opaque[i]>0&&opaque[i]<1&&opaque[i+1]>=0&&opaque[i+1]<1&&opaque[i+2]>0&&opaque[i+2]<1)){
+   insetSides=false;
+   break;
+  }
+ }
+ return {opaque:new Float32Array(opaque),transparent:new Float32Array(transparent),insetSides};
 }
 function geometry(asset,compact=false){
  compact=compact&&asset.sourcePack===1&&asset.numericId<=23&&asset.variant!=='upper';
@@ -136,6 +154,61 @@ function indexedPack4Section(entries,parts,inputs,maxVertices,section){
  if(vertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return null;
  return {vertices,inputs,indexed};
 }
+
+/** Only pair whole congruent opaque faces within a fixed two-cell cube. */
+function masonryContacts(entries,parts){
+ const offsets=new Map(),byCell=new Map();
+ for(const [index,{at}] of entries.entries())byCell.set(at.join(','),index);
+ let faces=0;
+ function hide(index,start){
+  let row=offsets.get(index);
+  if(!row)offsets.set(index,row=new Set());
+  row.add(start);
+  faces++;
+ }
+ for(const [index,{at}] of entries.entries()){
+  const part=parts[index];
+  if(!part.contactFaces||part.opaque.length<36*9||part.transparent.length)continue;
+  for(let axis=0;axis<3;axis++){
+   const near=part.contactFaces[axis*2+1];
+   if(!near||at[axis]%2!==0)continue;
+   const other=byCell.get(at.map((value,i)=>value+Number(i===axis)).join(','));
+   const neighbor=parts[other],far=neighbor?.contactFaces?.[axis*2];
+   if(!far||neighbor.opaque.length<36*9||neighbor.transparent.length||near.rectangle!==far.rectangle)continue;
+   hide(index,near.start);
+   hide(other,far.start);
+  }
+ }
+ // A removal can expose three neighbor faces at most. Each edge restores
+ // 12 ordered vertices across its two faces, and every paired row starts
+ // with at least 36. In-place removal therefore cannot increase the cost.
+ return {offsets,byCell,vertices:faces*6};
+}
+
+function contactGeometry(entries,parts,vertices,maxVertices,section){
+ if(section<=0||parts.some(part=>part.transparent.length))return null;
+ const contacts=masonryContacts(entries,parts);
+ const ordered=vertices-contacts.vertices;
+ if(ordered<=maxVertices)return {vertices:ordered,contacts};
+ if(ordered>packedOpaqueInputs)return null;
+ const packedRows=entries.filter(entry=>entry.sourcePack===4);
+ if(!packedRows.length)return null;
+ const packedParts=[];
+ for(const [index,row] of entries.entries()){
+  if(row.sourcePack!==4)continue;
+  const [x,y,z]=row.at,below=contacts.byCell.get([x,y-1,z].join(','));
+  if(!parts[index].insetSides||entries[below]?.sourcePack===1)return null;
+  packedParts.push(parts[index]);
+ }
+ const packedInputs=packedParts.reduce((count,part)=>count+meshVertices(part),0);
+ const packed=indexedPack4Section(packedRows,packedParts,packedInputs,maxVertices,section);
+ if(!packed)return null;
+ const masonry=ordered-packedInputs;
+ const total=masonry+packed.vertices;
+ const bytes=masonry*36+packed.vertices*32+packedInputs*Uint16Array.BYTES_PER_ELEMENT;
+ if(total>maxVertices||bytes>maxVertices*36)return null;
+ return {vertices:total,contacts,packed,packedRows};
+}
 function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  let parts=entries.map(asset=>geometry(asset));
  let vertices=parts.reduce((sum,part)=>sum+meshVertices(part),0);
@@ -150,14 +223,16 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  if(packed)return {vertices:packed.vertices,parts,compact,packed};
  const mixed=section>0&&vertices<=packedOpaqueInputs&&entries.some(row=>row.sourcePack===1)&&
   entries.some(row=>row.sourcePack===4)&&!parts.some(part=>part.transparent.length);
- if(!mixed)return {vertices,parts,compact};
+ const tryContactGeometry=()=>({vertices,parts,compact,
+  ...(compact?contactGeometry(entries,parts,vertices,maxVertices,section):null)});
+ if(!mixed)return tryContactGeometry();
  // Removing every fitting must leave a valid original Pack 1 section.
  const pack1Inputs=parts.reduce((sum,part,i)=>sum+(entries[i].sourcePack===1?part.opaque.length/9:0),0);
- if(pack1Inputs>maxVertices)return {vertices,parts,compact};
+ if(pack1Inputs>maxVertices)return tryContactGeometry();
  const indexed=parts.map((part,i)=>indexedManualOpaque(part,entries[i].sourcePack===4));
  const storedVertices=indexed.reduce((sum,part)=>sum+part.vertices.length/9,0);
  const bytes=storedVertices*9*Float32Array.BYTES_PER_ELEMENT+vertices*Uint16Array.BYTES_PER_ELEMENT;
- if(storedVertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return {vertices,parts,compact};
+ if(storedVertices>maxVertices||bytes>maxVertices*9*Float32Array.BYTES_PER_ELEMENT)return tryContactGeometry();
  return {vertices:storedVertices,parts,compact,indexedOpaque:{vertices:storedVertices,inputs:vertices,indexed}};
 }
 
@@ -172,12 +247,14 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
  const compiled=sectionGeometry(entries,maxVertices,layer.allowCompactPack1===true,section);
  if(compiled.vertices>maxVertices)throw RangeError('Manual 1/4 chunk exceeds bounded iPhone triangle budget');
  const indexedSection=compiled.packed??compiled.indexedOpaque;
+ let draw;
  if(indexedSection){
   const {indexed,inputs,vertices:count}=indexedSection;
   const stride=compiled.packed?packedOpaqueStride:9;
   const vertices=new Float32Array(count*stride),indices=new Uint16Array(inputs);
   let vertexOffset=0,indexOffset=0;
-  for(const [index,{at:[x,y,z]}] of entries.entries()){
+  const indexedRows=compiled.packedRows??entries;
+  for(const [index,{at:[x,y,z]}] of indexedRows.entries()){
    const part=indexed[index];
    for(let i=0;i<part.vertices.length;i+=9){
     const offset=(vertexOffset+i/9)*stride;
@@ -189,22 +266,23 @@ export function meshManual14Chunk(layer,cx,cz,section=0,{maxVertices=MANUAL14_VE
    for(const value of part.indices)indices[indexOffset++]=vertexOffset+value;
    vertexOffset+=part.vertices.length/9;
   }
-  const draw=compiled.packed?{packedOpaque:{vertices,indices}}:{indexedOpaque:{vertices,indices}};
-  return Object.freeze({opaque:new Float32Array(),transparent:new Float32Array(),...draw,
-   instances:entries.length,vertices:count,compactPack1:!compiled.packed&&compiled.compact,
-   authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
+  draw=compiled.packed?{packedOpaque:{vertices,indices}}:{indexedOpaque:{vertices,indices}};
  }
- for(const [index,asset] of entries.entries()){
+ for(const [index,asset] of (draw&&!compiled.packedRows?[]:entries).entries()){
+  if(compiled.packedRows&&asset.sourcePack===4)continue;
   const [x,y,z]=asset.at,parts=compiled.parts[index];
-  const add=(dest,arr)=>{for(let i=0;i<arr.length;i+=9){
+  const add=(dest,arr,hidden)=>{for(let i=0;i<arr.length;i+=9){
+    if(hidden?.has(i)){i+=45;continue;}
     dest.push(arr[i]+x,arr[i+1]+y,arr[i+2]+z,
       arr[i+3],arr[i+4],arr[i+5],arr[i+6],arr[i+7],arr[i+8]);
   }};
-  add(opaque,parts.opaque);add(transparent,parts.transparent);
+  add(opaque,parts.opaque,compiled.contacts?.offsets.get(index));add(transparent,parts.transparent);
  }
  return Object.freeze({opaque:new Float32Array(opaque),transparent:new Float32Array(transparent),
+   ...draw,
    instances:entries.length,vertices:compiled.vertices,
-   compactPack1:compiled.compact,authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
+   compactPack1:compiled.compact&&(!compiled.packed||Boolean(compiled.packedRows)),
+   authoringSource:'original-Pack1-pixels-and-Pack4-material-meshes'});
 }
 
 // Fail-closed PRE-SAVE validation of all manual14 objects, including shapes in
