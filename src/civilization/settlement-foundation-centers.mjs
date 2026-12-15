@@ -282,7 +282,7 @@ function orientedContacts(contract, turns, foundations) {
   });
 }
 
-function orientFoundationContact(x, z, width, depth, turns) {
+export function orientFoundationContact(x, z, width, depth, turns) {
   if (turns === 0) return [x, z];
   if (turns === 1) return [depth - 1 - z, x];
   if (turns === 2) return [width - 1 - x, depth - 1 - z];

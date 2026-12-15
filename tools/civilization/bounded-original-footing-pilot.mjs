@@ -9,14 +9,14 @@ import { housePositions, placeHouse, validateHearthRoofBudget } from '../../src/
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
-import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
-import { inspectTerrainPreparationCell } from '../../src/civilization/terrain-preparation-protection.mjs';
+import { discoverProceduralSettlementSite, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
+import { planBoundedFootingFill, previewSettlementFootingFills, settlementFootingContacts } from '../../src/civilization/settlement-footing-fills.mjs';
 import { surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
 import { openM2World, planM2WorldChoice, saveM2World } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
-import { BLOCK, chunkCoord, meshChunk, worldKey } from '../../src/voxel.mjs';
+import { BLOCK, chunkCoord, meshChunk } from '../../src/voxel.mjs';
 import { SELECTED_SEED_KEY } from '../../src/seeds.mjs';
 import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
@@ -25,59 +25,6 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const sha = raw => createHash('sha256').update(raw).digest('hex');
-
-/** Plan the minimum certified fill beneath already transformed authored footings. */
-export function planBoundedFootingFill(world, site, contract, contacts, baseY, {
-  maxGradeDepth, maxGradeCells, reservedAt,
-}) {
-  assert.ok(Number.isSafeInteger(baseY) && Number.isSafeInteger(maxGradeDepth) && maxGradeDepth >= 0 &&
-    Number.isSafeInteger(maxGradeCells) && maxGradeCells >= 0 && typeof reservedAt === 'function');
-  assert.equal(contacts.length, contract.foundations.length);
-  assert.ok(contacts.every(at => at.length === 2 && at.every(Number.isSafeInteger)));
-  assert.equal(new Set(contacts.map(at => at.join(','))).size, contacts.length);
-  const columns = contacts.map(([x, z]) => ({ x, z, bearing: readSettlementPlotBearing(world, x, z, site.biome) }));
-  const missing = columns.find(({ bearing }) => !bearing || bearing.water || !Number.isSafeInteger(bearing.topY));
-  if (missing) return { ok: false, reason: 'unverified-natural-bearing', column: [missing.x, missing.z] };
-  const top = Math.max(...columns.map(({ bearing }) => bearing.topY));
-  if (top >= baseY) return { ok: false, reason: 'cut-required' };
-  const total = columns.reduce((sum, { bearing }) => sum + baseY - bearing.topY - 1, 0);
-  if (total > contract.maxFoundationCells) return { ok: false, reason: 'foundation-budget', total };
-  const target = Math.max(baseY - 1 - contract.maxFoundationDepth, top - contract.maxSurfaceRise);
-  const edits = [];
-  for (const { x, z, bearing: { topY } } of columns) {
-    if (target - topY > maxGradeDepth) return { ok: false, reason: 'grade-depth', column: [x, z] };
-    for (let y = topY + 1; y <= target; y++) {
-      if (edits.length >= maxGradeCells) return { ok: false, reason: 'grade-budget' };
-      const at = [x, y, z], check = inspectTerrainPreparationCell(world, at, 'fill', { reservedAt });
-      if (!check.ok) return { ok: false, reason: check.reason, at: check.at };
-      edits.push({ at, before: check.material, after: BLOCK.STONE });
-    }
-  }
-  return { ok: true, edits, total, naturalMin: Math.min(...columns.map(({ bearing }) => bearing.topY)), naturalMax: top };
-}
-
-/** The original Builder transforms each authored contact. This pass only records coordinates. */
-function originalContacts(builder, contract, pose) {
-  const contacts = [];
-  const read = builder.planBuildingPlacement(contract, pose, {
-    isClear: () => true, canUseEntrance: () => true, canConnectRoad: () => true,
-    surfaceAt(x, z) {
-      contacts.push([x, z]);
-      return { kind: 'desert', bearing: true, topY: pose.origin[1] - 1 };
-    },
-  });
-  assert.ok(read.ok);
-  return contacts;
-}
-
-function projectedTerrain(world, edits) {
-  const cells = new Map(edits.map(({ at, after }) => [worldKey(...at), after]));
-  const projected = Object.create(world);
-  Object.defineProperty(projected, 'get', {
-    value: (x, y, z) => cells.get(worldKey(x, y, z)) ?? world.get(x, y, z),
-  });
-  return projected;
-}
 
 function exactSurvey(world, site, contract, planner, { origin, turns }, options, reservedAt) {
   const [x, y, z] = origin, [width, , depth] = contract.dimensions;
@@ -191,13 +138,15 @@ export async function runOriginalFootingPilot(builderCheckout) {
     const natural = exactSurvey(opened.world, site, contract, builder.planBuildingPlacement, pose, options, reservedAt);
     assert.equal(natural.candidate ? 'accepted' : Object.keys(natural.refusals).find(key => key !== 'different-pose'), naturalResult);
     if (natural.candidate) assert.equal(natural.candidate.plan.foundationCells, control.naturalFoundationCells);
-    const fill = planBoundedFootingFill(opened.world, site, contract, originalContacts(builder, contract, pose), pose.origin[1], {
-      maxGradeDepth: 1, maxGradeCells: 2, reservedAt,
+    const filled = planBoundedFootingFill(opened.world, site, contract, settlementFootingContacts(contract, pose), pose.origin[1], {
+      maxGradeCells: 2, reservedAt,
     });
+    const fill = filled.ok ? { ok: true, edits: filled.fills.map(({ at, material }) => ({ at, before: material, after: BLOCK.STONE })),
+      total: filled.totalFoundationCells, naturalMin: filled.naturalMin, naturalMax: filled.naturalMax } : filled;
     const evidence = { origin: pose.origin, naturalResult, fill };
     results.push(evidence);
-    if (!fill.ok) continue;
-    const view = projectedTerrain(opened.world, fill.edits);
+    if (!filled.ok) continue;
+    const view = previewSettlementFootingFills(opened.world, filled.fills);
     const proposed = exactSurvey(view, site, contract, builder.planBuildingPlacement, pose, options, reservedAt);
     if (!proposed.candidate) {
       evidence.postGradeRefusals = proposed.refusals;
@@ -205,7 +154,7 @@ export async function runOriginalFootingPilot(builderCheckout) {
     }
     const { plan, approaches, approachFill } = proposed.candidate;
     assert.deepEqual(plan.origin, pose.origin);
-    assert.equal(plan.foundationCells + fill.edits.length, fill.total);
+    assert.equal(plan.foundationCells, filled.remainingFoundationCells);
     evidence.foundationCells = plan.foundationCells;
     evidence.approaches = approaches;
     const draft = draftFrom(seed, originalBytes);
@@ -236,6 +185,7 @@ export async function runOriginalFootingPilot(builderCheckout) {
   }
 
   assert.equal(sha(JSON.stringify(overlay)), authored);
+  assert.equal(JSON.stringify(opened.world.save()) === originalBytes.base[0], true);
   assert.deepEqual(readVillagePlacementSave(initialStorage, seed, { includePack3: true }), originalBytes);
   return { scope: controls.scope, source: { canonicalId, sourceVersion, builderHead: source.builderHead, builderTree: source.builderTree },
     controlSha256: sha(controlsBytes), contractSha256: sha(JSON.stringify(contract)), originalOverlaySha256: authored,

@@ -14,6 +14,8 @@ Each prepared plot mounted through the existing house and native save owners, pa
 
 The report SHA-256 is `5e79df7b1d91eeb87c09ab713a1ee1aac365d4ff7f66d20144d43b762b8cde12`. Controlled setup retries corrected the private approval asset URL, mounted the three construction owners for the protection reader, recognized the third pose from the raw archived probe list, and cleared the disposable seed selection before initialization. The final successful run records the native result for all three original poses. The proof covers one original house and two alternative origins evaluated separately against the natural district. Whole City composition, protected-site authorizations and installed release gates retain their own requirements.
 
+The reusable footing planner passed the same three-pose replay in 28.963 seconds. The new report matched the frozen report in every field except elapsed time. The planner returns exact prior Air cells for owner-fixed Stone fills and includes those cells in the original foundation budget. The caller supplies the remaining site allowance when staging multiple plots. Focused planner and terrain protection tests passed all 11 cases.
+
 ~~~powershell
 node tools/civilization/bounded-original-footing-pilot.mjs PINNED_BUILDER_CHECKOUT FRESH_REPORT.json
 ~~~
