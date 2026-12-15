@@ -1,0 +1,24 @@
+# Private Mosswick v1249 installed fixture
+
+Candidate release `20261214-mosswick-ordinary-rc1` was generated from canonical checkpoint `72c142de` and the three verified native Mosswick commits, followed by the activation metadata correction. The private loopback run reserved port 49218 and a new disposable profile for seed `17666723` and generator `mythwrought-world-ascension-v120`. The production branch retains its independent version and deployment approval.
+
+`node scripts/ci/build-stage-cache-manifest.mjs --check` verified 1,484 assets. `node tools/devkit/materialize-stage.mjs NEW_STAGE` verified 1,483 physical files and wrote the matching network recovery page and module. The manifest SHA-256 is `f1d7de5c5644b2a595db184b69223670071d73d3a5cb68c01e863fe276297698`. The loopback worker, shell, construction owner and recovery files matched those bytes. Recovery HTML SHA-256 is `3d2faf9f41d0e71c058303c0d4ebf9642117dae96eca0b2e8dbfe7d7ac25264e` and the JavaScript module is `c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d`.
+
+From the checkout that contains those verified release files, start the static preview with the materialized directory as its working directory. Use the shared Playwright dependency location and Chromium executable. From the checkout, use one assigned lane for both commands with the same new profile and untouched origin. The output directory must already exist.
+
+```powershell
+$fixture = 'docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1246-stock-entry'
+$run = 'FRESH_EXISTING_OUTPUT_DIRECTORY'
+node --input-type=module -e "import {readFileSync,writeFileSync} from 'node:fs';import {gunzipSync} from 'node:zlib';import {join} from 'node:path';const [fixture,run]=process.argv.slice(1);for(const [source,out] of [['wide-native-report.json.gz','draft.json'],['native-journey-activation-input.json.gz','journey.json']])writeFileSync(join(run,out),gunzipSync(readFileSync(join(fixture,source))),{flag:'wx'});" $fixture $run
+$env:VEILREACH_ORIGIN = 'http://127.0.0.1:49218/'
+$env:CIV_ORDINARY_CHROMIUM_PROFILE = Join-Path $run 'p'
+$env:CIV_ORDINARY_REPLAY_RANDOM_DRAW = '17666723'
+$env:CIV_ORDINARY_RANDOM_REPORT = Join-Path $run 'creation.json'
+$env:CIV_ORDINARY_REGIONAL_REPORT = Join-Path $run 'first-installed-journey.json'
+node tests/civ-ordinary-random-world-browser.mjs
+if ($LASTEXITCODE -eq 0) {
+  node tests/civ-ordinary-regional-village-browser.mjs $env:CIV_ORDINARY_RANDOM_REPORT (Join-Path $run 'draft.json') (Join-Path $run 'journey.json')
+}
+```
+
+The two browser runners check a genuine controlled random draw, ordinary generated placement, exact rooms and road receipts, staffed fiber and bathing services, an original stable visit and cold recovery. Physical iPhone and owned-animal livestock remain independent acceptance gates.
