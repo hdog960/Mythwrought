@@ -1773,6 +1773,15 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   needlewalkLevelInspect.textContent='Inspect Surveyor’s Spirit Level';
   needlewalkRegisterControls.append(needlewalkRegisterAction,needlewalkLevelInspect);
   if(alphaPreview)canvas.parentElement.append(needlewalkRegisterControls);
+  function handleNeedlewalkRegisterFailure(owner,text){
+    if(owner!==needlewalkRegister)return;
+    if(temporalSlot?.paused&&!temporalReset&&!storageReadOnly){
+      owner.dispose();
+      needlewalkRegister=null;
+      needlewalkRegisterWorld=null;
+    }
+    message(text);
+  }
   needlewalkRegisterAction.onclick=async event=>{
     const owner=needlewalkRegister;
     if(!owner)return;
@@ -1800,7 +1809,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         message(world.base?.celestialFrontierDungeon?'Recovered '+name:'Surveyor’s Spirit Level recovered');
       }
       else message('Wind Register · '+result.progress.dials.join(' '));
-    }catch{if(owner===needlewalkRegister)message('The Wind Register record could not be saved.');}
+    }catch{handleNeedlewalkRegisterFailure(owner,'The Wind Register record could not be saved.');}
     finally{needlewalkRegisterAction.disabled=false;if(event.detail>0)canvas.focus({preventScroll:true});}
   };
   needlewalkLevelInspect.onclick=async()=>{
@@ -1811,7 +1820,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const result=await owner.use({inspectLevel:true});
       if(owner===needlewalkRegister&&result?.kind==='dungeon-reward-inspected-verified')
         message('Surveyor’s Spirit Level inspected');
-    }catch{if(owner===needlewalkRegister)message('The Spirit Level inspection could not be saved.');}
+    }catch{handleNeedlewalkRegisterFailure(owner,'The Spirit Level inspection could not be saved.');}
     finally{needlewalkLevelInspect.disabled=false;}
   };
   let lastDungeonAttempt=-Infinity,lastDungeonCamp=null;
@@ -2625,38 +2634,43 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
   }
   function updateNeedlewalkTrap(){
-    const next=world.base?.celestialFrontierNeedlewalkVault||world.base?.celestialFrontierDungeon?world:null;
+    const frontierDungeon=!temporalSlot&&world.base?.celestialFrontierDungeon;
+    const next=world.base?.celestialFrontierNeedlewalkVault||frontierDungeon?world:null;
     if(next!==needlewalkTrapWorld){
       needlewalkTrapWorld=next;
       needlewalkTrap=null;
       if(!next)return;
-      const current=()=>world===next&&needlewalkTrapWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled;
-      const loadTrap=next.base.celestialFrontierDungeon?
+      const current=()=>world===next&&needlewalkTrapWorld===next&&!storageReadOnly&&!nativeDimension&&!g2CreativeEnabled&&
+        !temporalReset&&!temporalSlot?.inputBlocked;
+      const loadTrap=frontierDungeon?
         import('./age-of-integration/frontier-dungeon-traps.mjs').then(module=>module.mountArchipelagoDungeonTrap):
         import('./age-of-integration/needlewalk-vault-traps.mjs').then(module=>module.mountNeedlewalkVaultTrap);
       void loadTrap.then(mountTrap=>{
         if(world!==next||needlewalkTrapWorld!==next)return;
         needlewalkTrap=mountTrap({world:next,readPlayer:shrinePlayer,isCurrent:current,notify:message,
-          resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))});
+          resident:([x,y,z])=>(!temporalView||temporalView.hasColumn(x,z))&&
+            chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y)))});
       }).catch(()=>{if(current())message('The dungeon trap mechanism is unavailable.');});
     }
     needlewalkTrap?.step();
   }
   function updateNeedlewalkRegister(){
-    const next=alphaPreview&&(world.base?.celestialFrontierNeedlewalkVault||world.base?.celestialFrontierDungeon)?world:null;
+    const frontierDungeon=!temporalSlot&&world.base?.celestialFrontierDungeon;
+    const next=alphaPreview&&(world.base?.celestialFrontierNeedlewalkVault||frontierDungeon)?world:null;
     if(next!==needlewalkRegisterWorld){
       needlewalkRegister?.dispose();
       needlewalkRegister=null;
       needlewalkRegisterWorld=next;
       if(next){
-        const current=()=>world===next&&needlewalkRegisterWorld===next&&!storageReadOnly;
-        const readPlayer=()=>g2CreativeEnabled||nativeDimension?null:shrinePlayer();
-        const loadOwner=next.base.celestialFrontierDungeon?
+        const current=()=>world===next&&needlewalkRegisterWorld===next&&!storageReadOnly&&!temporalReset;
+        const readPlayer=()=>g2CreativeEnabled||nativeDimension||temporalSlot?.inputBlocked?null:shrinePlayer();
+        const loadOwner=frontierDungeon?
           import('./age-of-integration/frontier-dungeon-owner.mjs').then(module=>module.openFrontierDungeon):
           import('./age-of-integration/needlewalk-register.mjs').then(module=>module.openNeedlewalkRegister);
         void loadOwner.then(async openOwner=>{
-          const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,
-            resident:([x,y,z])=>chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
+          const owner=await openOwner({indexedDB:databaseFactory,world:next,readPlayer,isCurrent:current,temporalCapture:temporalSlot,
+            resident:([x,y,z])=>(!temporalView||temporalView.hasColumn(x,z))&&
+              chunks.has(runtimeMeshKey(chunkCoord(x),chunkCoord(z),runtimeSectionForY(y))),
             readWardenDefeat:()=>world===next?needlewatchEncounter?.downed():null,
             readTrapWarning:()=>world===next&&needlewalkTrapWorld===next&&mobWriter?.isCurrent()===true?
               needlewalkTrap?.readWarning?.():null,
@@ -2673,7 +2687,11 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           });
           if(current())needlewalkRegister=owner;
           else owner?.dispose();
-        }).catch(()=>{if(current())message('The Wind Register record is unavailable.');});
+        }).catch(()=>{
+          if(!current())return;
+          if(temporalSlot?.paused)storageReadOnly=true;
+          message('The Wind Register record is unavailable.');
+        });
       }
     }
     const warning=needlewalkRegister?.recordTrapWarning?.();
@@ -5417,6 +5435,18 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function edit(mode){return miningTrace?miningTrace.action(mode,traceContext(),()=>editOriginal(mode)):editOriginal(mode);}
   function temporalEdit(mode){
     if(temporalReset||temporalSlot.inputBlocked)return;
+    if(mode==='mine'&&needlewatchEncounter&&mobRenderer&&!mobRuntimeError&&mobSession){
+      const origin=eye(),direction=facing();
+      if(mobSession.aimedMob(origin,direction)?.id===needlewatchEncounter.actorId){
+        const hit=mobSession.attack(origin,direction);
+        if(hit?.pending)message('Swinging '+hit.weapon);
+        else if(hit){
+          mobSession.save();
+          message('Hit '+hit.name+' ? '+(hit.downed?'downed':Math.ceil(hit.health)+' health'));
+        }
+        return;
+      }
+    }
     if(mode==='mine'&&frontierHarvest?.start(Math.floor(performance.now()))){
       message('Gathering original resource…');
       return;
@@ -6131,6 +6161,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
         updateFrontierTrees(now);
         updateFirstDescent(now);
         if(mountForgottenDepths)updateDungeonDiscovery(now);
+      }
+      if(!temporalSlot||world.base?.celestialFrontierNeedlewalkVault){
         updateNeedlewalkTrap();
         updateNeedlewalkRegister();
       }
