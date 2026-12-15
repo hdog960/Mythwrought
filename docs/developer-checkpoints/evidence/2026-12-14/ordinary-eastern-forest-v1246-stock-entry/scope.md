@@ -60,7 +60,7 @@ The native stock controller used the verified original spawn approach and the ac
 | Fiber barn to original bath attendant | 183 | 3,230 | 3,257 |
 | Bath attendant to original stable pen | 482 | 8,887 | 8,857 |
 
-The three original service endpoints are `[-317,11,-240]`, `[-157,14,-260]` and `[-275,10,-352]`. This verifies the physical approach and service course. Installed new-world discovery, work and product pickup, bath and animal interactions, persistence and cold recovery remain separate stock gates. The installed browser runner expects the uncompressed ready report and journey JSON files, together with the original stock creation report.
+The three original service endpoints are `[-317,11,-240]`, `[-157,14,-260]` and `[-275,10,-352]`. This verifies the physical approach and service course. Installed new-world discovery, work and product pickup, bath and animal interactions, persistence and cold recovery remain separate stock gates. The installed browser runner expects the uncompressed wider native report with its eight verified-home records and the journey JSON with the original activation center, together with the original stock creation report.
 
 ```sh
 node tools/civilization/audit-ordinary-desert-village-journey.mjs NEW_JOURNEY.json docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1246-stock-entry/wide-native-stage-pair.json.gz docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1246-stock-entry/owner-ready-report.json.gz docs/developer-checkpoints/evidence/2026-12-14/ordinary-eastern-forest-v1235-approach-native.json.gz
@@ -68,3 +68,8 @@ node tools/civilization/audit-ordinary-desert-village-journey.mjs NEW_JOURNEY.js
 
 - Native journey archive SHA-256 `a37c84d55af92d3c080b4e35e2052a6e10f8f27c7c1d3321ad5b71af41b1431f`.
 - Installed runner `tests/civ-ordinary-regional-village-browser.mjs` with a fresh isolated origin, the exact ordinary-generation build, and new stock seed `17666723` on generator `mythwrought-world-ascension-v120`.
+
+
+The original primary site center `[-292,4,-315]` matches both the preserved pre-construction approach and the first actual production site. The final layout centers on `[-292,7,-267]`. Selecting a browser wait from the final layout stopped 206.47 meters from the primary, beyond the game’s 185-meter discovery range. The existing route now supplies the observed original primary. The exact stop `[-173.5,10,-186.5]` is 174.80 meters from it and clear of proposed buildings and roads. This is a harness correction and adds no extra movement or resumed claim. The archived activation input keeps the same route arrays, route hashes, forward and reverse controllers, and stage digests.
+
+Use `wide-native-report.json.gz` and `native-journey-activation-input.json.gz` for the installed runner. The former carries the eight exact individual rooms with the byte-identical actual ordinary stage. The latter adds the activation center from the preserved approach. Its archive SHA-256 is `ba633a7ec9cf030a63b01ad66fd24b59c7fe7d3a07bbf1ae9cf5bb8fafdef59a`.

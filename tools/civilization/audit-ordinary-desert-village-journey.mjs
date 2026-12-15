@@ -302,7 +302,8 @@ if (regional) {
     return regionalCourse(verifyLeg(canonicalId + ' approach', from, lane.from), lane,
       verifyLeg(canonicalId + ' interior', lane.to, workplace.publicCell));
   }
-  const ground = regionalCourse(overland, street);
+  const ground = { ...regionalCourse(overland, street),
+    ...(overland.activationCenter && { activationCenter: overland.activationCenter }) };
   const barnRoute = visitRegional(street.to, barn);
   const service = inn ?? bath;
   const serviceRoute = visitRegional(barn.publicCell, service);
