@@ -11,42 +11,55 @@ import { worldSlotKey } from '../src/seeds.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
-const [fixturePath, output, mode, ...extra] = process.argv.slice(2);
-assert.ok(fixturePath && output && !extra.length && (mode === undefined || mode === '--prepare'));
+const [fixturePath, output, ...flags] = process.argv.slice(2);
+const prepare = flags.includes('--prepare'), smallOriginal = flags.includes('--small-original');
+assert.ok(fixturePath && output && flags.length === Number(prepare) + Number(smallOriginal));
 const env = process.env;
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const fixture = await readFile(fixturePath);
-assert.equal(hash(fixture), '36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e');
+assert.equal(hash(fixture), smallOriginal ? '1422e9ce8ddd14ca045bc2c88f0d9d1fc0dae9fd67da25674ee0b54438e81a6a' :
+  '36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e');
 const { identity, tower, placement, paving, expected, walk, edit, native } = JSON.parse(gunzipSync(fixture));
 assert.deepEqual(identity, { seed: -1777979795, generator: 'mythwrought-world-ascension-v120', site: 'civ:surface-v1:-1777979795:-4:-2' });
-assert.deepEqual(tower, { canonicalId: 'r3:watchtower:temperate:large:1',
+assert.deepEqual(tower, smallOriginal ? { canonicalId: 'r3:watchtower:temperate:small:1',
+  sourceVersion: '5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10',
+  origin: [-2702, 10, -1090], turns: 0 } : { canonicalId: 'r3:watchtower:temperate:large:1',
   sourceVersion: '4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b',
   origin: [-2707, 10, -1098], turns: 0 });
 assert.deepEqual(expected, [hash(placement), hash(paving)]);
-assert.deepEqual(expected, ['66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c',
-  '53d249a91a2b7a1923f20c44a73d8a828abf4242bf79f8f82ae6e960c5dd7eb9']);
+assert.deepEqual(expected, smallOriginal ?
+  ['eecaaac9e743a372c53892b49f5ddf89a2ff78d8e78d448e6b7cbdcb39dce0e5', '96870dfb5f7465bfb11f57a81bbf93e39d6e425b3cb070b89b0a31fbcb5df5a4'] :
+  ['66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c', '53d249a91a2b7a1923f20c44a73d8a828abf4242bf79f8f82ae6e960c5dd7eb9']);
 assert.ok(consecutiveVillageRoadStages(placement, paving, identity));
 const { stage: roads } = openVillagePlacementStage(paving, identity);
 assert.deepEqual(roads.plots, [tower]);
-assert.equal(JSON.parse(paving).version, 12);
-const baseline = decodeManual14ExpandedDocument(roads.staged.manual14[0], identity);
-assert.equal(baseline.revision, 1);
-assert.equal(baseline.pages.reduce((sum, page) => sum + page.changes.length, 0), 2628);
-assert.ok(native.forward.ok && native.reverse.ok && native.originalObservationStops === 65);
+assert.equal(JSON.parse(paving).version, smallOriginal ? 8 : 12);
+const originalRows = smallOriginal ? 1192 : 2628;
+const baseline = smallOriginal ? null : decodeManual14ExpandedDocument(roads.staged.manual14[0], identity);
+assert.ok(native.forward.ok && native.reverse.ok && native.originalObservationStops === (smallOriginal ? 41 : 65));
 assert.equal(native.forward.reached, walk.length);
-assert.ok(roads.road.some(row => row.at.join(',') === edit.support.join(',')));
-const editIndex = walk.findIndex(point => point.join(',') === edit.stance.join(','));
-assert.ok(editIndex >= 0 && editIndex < native.roadStops);
+let editIndex = 0;
+if (smallOriginal) {
+  assert.equal(JSON.parse(roads.staged.manual14[0]).entries.length, originalRows);
+  assert.equal(Object.hasOwn(roads.staged, 'constructionFence'), false);
+  assert.equal(edit, undefined);
+} else {
+  assert.equal(baseline.revision, 1);
+  assert.equal(baseline.pages.reduce((sum, page) => sum + page.changes.length, 0), originalRows);
+  assert.ok(roads.road.some(row => row.at.join(',') === edit.support.join(',')));
+  editIndex = walk.findIndex(point => point.join(',') === edit.stance.join(','));
+  assert.ok(editIndex >= 0 && editIndex < native.roadStops);
+}
 
 const name = describeProceduralSettlement({ id: identity.site, biome: 'temperate', classification: 'town' }).name;
 const report = { identity, name, tower, fixtureSha256: hash(fixture), receipts: expected, stage: 'verified native fixture',
-  native, originalRows: 2628, edit, errors: [], originalSignal: 'static original mount', ordinaryTownQualified: false };
+  native, originalRows, edit, errors: [], originalSignal: 'static original mount', ordinaryTownQualified: false };
 const save = async () => {
   await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
   await rename(output + '.writing', output);
 };
-await save();
-if (mode === '--prepare' && !env.VEILREACH_ORIGIN) process.exit(0);
+await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
+if (prepare && !env.VEILREACH_ORIGIN) process.exit(0);
 
 const origin = env.VEILREACH_ORIGIN, release = env.MANUAL14_WATCHTOWER_RELEASE, manifest = env.MANUAL14_WATCHTOWER_MANIFEST_SHA256;
 assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+\/$/);
@@ -63,7 +76,7 @@ assert.equal(hash(manifestBytes), manifest);
 report.runtime = { origin, release, manifest };
 report.stage = 'exact installed origin verified';
 await save();
-if (mode === '--prepare') process.exit(0);
+if (prepare) process.exit(0);
 
 const profile = env.MANUAL14_WATCHTOWER_PROFILE;
 assert.ok(profile, 'Supply a disposable Chromium profile directory');
@@ -85,7 +98,7 @@ function watchErrors(page) {
   page.on('crash', () => report.errors.push('Browser renderer crashed'));
   return page;
 }
-async function openStock(offline, count = 2628) {
+async function openStock(offline, count = originalRows) {
   const page = watchErrors(await context.newPage());
   const response = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
@@ -109,7 +122,7 @@ async function openStock(offline, count = 2628) {
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   return page;
 }
-const capture = page => page.evaluate(async ({ identity, historical }) => {
+const capture = page => page.evaluate(async ({ identity, historical, fenced }) => {
   const [{ readVillagePlacementSave }, { inspectCombinedVillagePlacement }, { mountainV8Storage, V8_STORAGE_PREFIX }, { worldSlotKey }] =
     await Promise.all([
     import('/src/civilization/placement-save-repair.mjs'), import('/src/civilization/service-placement.mjs'),
@@ -119,10 +132,10 @@ const capture = page => page.evaluate(async ({ identity, historical }) => {
   const leaseName = 'mythwrought-village-placement:' + V8_STORAGE_PREFIX + worldSlotKey(identity.seed);
   const leaseModes = (await navigator.locks.query()).held.filter(lock => lock.name === leaseName).map(lock => lock.mode);
   return { image: readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed, {
-    includePack3: true, includeConstructionFence: true }), receipts: [pair.receipt, pair.paving], revisions: [pair.receipt?.revision, pair.paving?.revision],
+    includePack3: true, includeConstructionFence: fenced }), receipts: [pair.receipt, pair.paving], revisions: [pair.receipt?.revision, pair.paving?.revision],
     stageDigests: [pair.placementSha256, pair.pavedStageSha256], historical: localStorage.getItem(historical.key),
     offline: !navigator.onLine, gpu: window.__mythwroughtTest.gpuUploadFaults(), leaseModes };
-}, { identity, historical });
+}, { identity, historical, fenced: !smallOriginal });
 const verifyOwners = (result, initial, offline) => {
   const shared = ({ manual14, ...others }) => others;
   assert.deepEqual(shared(result.image), shared(roads.staged));
@@ -167,7 +180,7 @@ try {
   await context.route(setupUrl, request => request.fulfill({ contentType: 'text/html', body: '<title>Private exact settlement fixture</title>' }));
   const setup = watchErrors(await context.newPage());
   await setup.goto(setupUrl);
-  report.stage = 'recover exact v12 placement and road through their leased writers';
+  report.stage = 'recover exact v' + JSON.parse(placement).version + ' placement and road through their leased writers';
   await save();
   assert.ok(await recoverScopedSettlementFixture(setup, { identity, placement, paving, expected, name }));
   assert.equal(await setup.evaluate(async ({ historical }) => {
@@ -189,12 +202,36 @@ try {
   verifyOwners(initial, initial, false);
   assert.deepEqual(initial.image, roads.staged);
   await standAt(stock, walk[0]);
-  await stock.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + 12, y + 12, z + 26), tower.origin);
+  const camera = smallOriginal ? [7, 8, 18] : [12, 12, 26];
+  await stock.evaluate(point => window.__mythwroughtTest.aimAtStagedPoint(...point), tower.origin.map((n, i) => n + camera[i]));
   await screenshot(stock, 'approach');
   await walkRoute(stock, walk.slice(1), 'forward');
   await screenshot(stock, 'observation');
   assert.deepEqual((await capture(stock)).gpu, []);
   await walkRoute(stock, walk.slice(editIndex, -1).toReversed(), 'reverse');
+  if (smallOriginal) {
+    report.stage = 'independent disconnected recovery of the original Small Watchtower legacy owners';
+    await save();
+    const warm = await capture(stock);
+    verifyOwners(warm, initial, false);
+    assert.deepEqual(warm.image, initial.image);
+    await context.close();
+    context = undefined;
+    await openProcess(true);
+    const cold = await openStock(true);
+    const recovered = await capture(cold);
+    verifyOwners(recovered, initial, true);
+    assert.deepEqual(recovered.image, initial.image);
+    const graphics = await cold.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
+    assert.deepEqual([graphics.glError, graphics.contextLost, report.errors], [0, false, []]);
+    report.cold = { offline: true, originalRows, baselineOwnerBytesExact: true, receipts: expected, glError: graphics.glError,
+      contextLost: graphics.contextLost };
+    report.stage = 'original Small Watchtower stock road, lookout and exact legacy offline recovery passed';
+    await save();
+    await context.close();
+    context = undefined;
+    process.exit(0);
+  }
   report.stage = 'place an exact loose stock brick at the verified road ray';
   await save();
   await stock.locator('#menu').tap();
