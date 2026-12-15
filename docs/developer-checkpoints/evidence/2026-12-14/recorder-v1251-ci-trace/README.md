@@ -1,0 +1,5 @@
+# Exact Recorder v1251 frame-delivery trace
+
+The first traced Linux SwiftShader run preserved the original Recorder, 932-by-430 game view, 24 FPS request, 20-second automatic timer and strict 4.5-second manual request. The native Recorder command returned at 4.1 ms and Chromium knew encoder support at 3.77 ms after the trusted REC input. The track received its first actual frame at 4,069.52 ms, the first encode began at 4,069.651 ms, and the activation event arrived at 4,081.4 ms. Three scene-counter updates in the first 312 ms preceded the frame delivery, with a following gap of about 3.76 seconds. The request reached the unchanged deadline before sufficient live recording, so the run refused and produced no clip. [Exact Linux run](https://github.com/hdog960/Mythwrought/actions/runs/49427869785/job/152144933177) · [Original video proof](original-video-proof.json) · [Original Chromium trace](original-video-startup-trace.json)
+
+The trace localizes this attempt's delay ahead of first encoder input. It leaves browser compositing and canvas frame availability to resolve and supplies no standalone iPhone, video acceptance or runtime throughput credit.

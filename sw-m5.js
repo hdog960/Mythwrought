@@ -732,6 +732,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/settlement-fit.mjs",
   "./src/civilization/settlement-entrance-cuts.mjs",
   "./src/civilization/terrain-preparation-protection.mjs",
+  "./src/age-of-integration/frontier-ashlar-observation.mjs",
   "./src/civilization/settlement-materializer.mjs",
   "./src/civilization/original-blacksmith-hearth.mjs",
   "./src/civilization/original-blacksmith-workplace.mjs",

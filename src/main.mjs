@@ -2222,6 +2222,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
           if(owner.supportsBoundWedge)equipment.push([boundWedgeTool,'Bound Wedge']);
           if(owner.supportsFieldVial)equipment.push([frontierFieldVial.id,frontierFieldVial.name]);
           if(owner.supportsLightDustMarker)equipment.push([lightDustMarker.id,lightDustMarker.name]);
+          if(owner.supportsAshlarBrush)equipment.push([harvest.frontierAshlarBrush.id,harvest.frontierAshlarBrush.name]);
           for(const [id,label] of equipment){
             const button=document.createElement('button');
             button.type='button';
@@ -2714,9 +2715,26 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       button.type='button';
       button.className='action';
       button.textContent='Read inscription';
-      controls.append(button);
+      const brush=document.createElement('button');
+      brush.type='button';
+      brush.className='action';
+      brush.textContent='Brush inscription';
+      brush.hidden=true;
+      controls.append(button,brush);
       canvas.parentElement.append(controls);
-      frontierInscription={controls,button};
+      frontierInscription={controls,button,brush};
+      brush.onclick=event=>{
+        const owner=frontierLandmarkOwner;
+        const stroke=owner?.brushInscription();
+        if(!stroke)return;
+        brush.disabled=true;
+        void stroke.then(recorded=>{
+          if(frontierLandmarkOwner===owner)message(recorded?'Inscription brushed':'Inscription brushing stopped');
+        }).catch(()=>{
+          if(frontierLandmarkOwner===owner)message('The Ashlar Brush record could not be saved');
+        }).finally(()=>{brush.disabled=false;});
+        if(event.detail>0)canvas.focus({preventScroll:true});
+      };
       button.onclick=event=>{
         const owner=frontierLandmarkOwner;
         const artifact=owner?.collectible();
@@ -2751,7 +2769,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     }
     const label=relic?'Recover '+relic.name:'Read inscription';
     if(frontierInscription.button.textContent!==label)frontierInscription.button.textContent=label;
-    frontierInscription.controls.hidden=!relic&&!readFrontierInscription();
+    frontierInscription.brush.hidden=frontierLandmarkOwner?.brushAvailable()!==true;
+    frontierInscription.controls.hidden=!relic&&!readFrontierInscription()&&frontierInscription.brush.hidden;
   }
   function readFrontierInscription(){
     return !nativeDimension&&!g2CreativeEnabled?readMountedArchipelagoInscription(world,shrinePlayer(),
@@ -3245,7 +3264,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
        (currentWorld.base?.celestialFrontierStructure||currentWorld.base?.celestialFrontierCavern)){
       const mount=Promise.all([import('./age-of-integration/frontier-landmark-owner.mjs'),
         import('./age-of-discovery/first-descent-journal.mjs')]).then(async ([landmarks,journal])=>{
-        const owner=await landmarks.openFrontierLandmarkOwner({...ports,readRoutes});
+        const owner=await landmarks.openFrontierLandmarkOwner({...ports,readRoutes,
+          readAshlarBrush:()=>frontierHarvestWorld===currentWorld?frontierHarvest?.readAshlarBrush():null});
         if(frontierLandmarkMount!==mount||!isCurrent()){owner?.dispose();return;}
         frontierLandmarkResolved=true;
         if(!owner)return;
