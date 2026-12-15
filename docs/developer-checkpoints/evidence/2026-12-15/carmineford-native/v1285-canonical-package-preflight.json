@@ -1,0 +1,100 @@
+{
+  "version": "20261215-v1285",
+  "release": "20261215-carmineford-city-catalog-rc1",
+  "origin": "http://127.0.0.1:4525/",
+  "seed": 1467945716,
+  "manifestSha256": "aa83205578e0e25ca98bb4855d5f7301481209b67a02382663138ba9b89a4fb2",
+  "workerSha256": "257e3642373024799cc96b60e2566872d7d2ebc66695c86f41dc86751e8b3678",
+  "shellSha256": "3e09e69a17d8724ba4b425fa8ec9eaf7d69e7e44a7b84fa0f871cc1a17d08c38",
+  "decisionSha256": "e42d0f8792897fb653e9db4f0d57a2de094408a7c5265bfcc30980e5003a3639",
+  "capacitySha256": "c983be294c7755adf3e93432e8cfb7023ed93ae65420cf01b99901e2e48bd154",
+  "liveQualified": 203,
+  "privateCandidateQualified": 204,
+  "pending": true,
+  "entry": {
+    "canonicalId": "r2:butcher:desert:large:03",
+    "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+    "turns": [
+      1
+    ],
+    "classes": [
+      "city"
+    ]
+  },
+  "files": {
+    "catalog.json.gz": "95915aa4f7ee49f64d8e74417332d83f6f3a3609ab6b82cfe1b40d20f8406ec3",
+    "catalog-pins.mjs": "7c81d63a3c0bd7ee06109da87d55fd62c1f0623cb794ab5178226f97789f524f",
+    "production-approvals.json.gz": "6a9dd215cfba1ee421c52a4f8cacea01c3798a213703938c4d92a2eeee2912d9",
+    "services/730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa.json.gz": "6ce44d2a41d01821017fc8e39b3beda20c29b131cb3bb5529ce8bcb87c6918f8"
+  },
+  "expectedDesertCity": {
+    "biome": "desert",
+    "classification": "city",
+    "originalSizes": [
+      20,
+      30
+    ],
+    "minimumResidents": 32,
+    "qualifiedVersions": 42,
+    "uniqueBuildingCapacity": 26,
+    "missingRoles": [],
+    "byCount": [
+      {
+        "count": 20,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 21,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 22,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 23,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 24,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 25,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 26,
+        "possibleBeds": 35,
+        "state": "ready-for-terrain-survey"
+      },
+      {
+        "count": 27,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 28,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 29,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      },
+      {
+        "count": 30,
+        "possibleBeds": 35,
+        "state": "insufficient-eligible-buildings"
+      }
+    ]
+  },
+  "preflightMilliseconds": 47
+}

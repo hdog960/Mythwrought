@@ -1,0 +1,126 @@
+{
+  "stage": "stock Survival world created offline after a controlled random draw",
+  "errors": [],
+  "release": "20261215-carmineford-city-catalog-rc1",
+  "creationMilliseconds": 15959,
+  "replayedDraws": 1,
+  "created": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120",
+    "status": {
+      "enabled": true,
+      "pack5Ready": false,
+      "saveLease": true,
+      "surveying": false,
+      "deferred": null,
+      "surveyStarts": 0
+    },
+    "spawn": {
+      "x": 0.5,
+      "z": 0.5,
+      "feet": 9,
+      "yaw": 3.141592653589793,
+      "seed": 1467945716,
+      "creative": false,
+      "onGround": true
+    },
+    "village": {
+      "site": null,
+      "citizens": [],
+      "tradeAvailable": false
+    },
+    "offline": true
+  },
+  "catalogVerification": {
+    "checked": [
+      {
+        "canonicalId": "r2:butcher:desert:large:03",
+        "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+        "classes": [
+          "city"
+        ],
+        "turns": [
+          1
+        ]
+      }
+    ],
+    "city": {
+      "biome": "desert",
+      "classification": "city",
+      "originalSizes": [
+        20,
+        30
+      ],
+      "minimumResidents": 32,
+      "qualifiedVersions": 42,
+      "uniqueBuildingCapacity": 26,
+      "missingRoles": [],
+      "byCount": [
+        {
+          "count": 20,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 21,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 22,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 23,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 24,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 25,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 26,
+          "possibleBeds": 35,
+          "state": "ready-for-terrain-survey"
+        },
+        {
+          "count": 27,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 28,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 29,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        },
+        {
+          "count": 30,
+          "possibleBeds": 35,
+          "state": "insufficient-eligible-buildings"
+        }
+      ]
+    },
+    "fetched": [
+      "/assets/civilization/ordinary-desert-production/production-approvals.json.gz",
+      "/assets/civilization/ordinary-desert-production/catalog.json.gz",
+      "/assets/civilization/ordinary-desert-production/services/730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa.json.gz"
+    ],
+    "offline": true,
+    "qualifiedVersions": 204,
+    "originalVersions": 3030,
+    "pendingCanonicalReview": true
+  }
+}

@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261215-sunbarter-west-trade-rc1';
-const ASSET_RELEASE='20261215-sunbarter-west-trade-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261215-carmineford-city-catalog-rc1';
+const ASSET_RELEASE='20261215-carmineford-city-catalog-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -805,6 +805,7 @@ const SOURCE_ASSETS=[
   "./src/civilization/village-lodging.mjs",
   "./src/civilization/ordinary-desert-production.mjs",
   "./assets/civilization/ordinary-desert-production/catalog-pins.mjs",
+  "./assets/civilization/ordinary-desert-production/services/730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa.json.gz",
   "./assets/civilization/ordinary-desert-production/services/5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10.json.gz",
   "./assets/civilization/ordinary-desert-production/services/ff2e4c1324692fcd19937fad8ca6874febf00f2e08c32957e08e984e97e2547d.json.gz",
   "./assets/civilization/ordinary-desert-production/services/4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b.json.gz",
