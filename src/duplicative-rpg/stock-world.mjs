@@ -7,6 +7,8 @@ import { SKY_DAY_TARGET_MS } from '../world-clock.mjs';
 import { bindCanonicalOwner } from './canonical-receipts.mjs';
 import { openCheckpointStore } from './checkpoint-store.mjs';
 import { createMotionDriver, planCanonicalSpawn } from './driver.mjs';
+import { acceptsNeedlewalkRegisterReceipt, needlewalkRegisterLedger, needlewalkRevealSource, needlewalkRevealKind,
+  projectNeedlewalkPanel } from './needlewalk-register-projection.mjs';
 import { projectBaseVoxel, projectReceipts } from './projection.mjs';
 import { immutableJSON } from './receipts.mjs';
 import { DuplicativeSession } from './session.mjs';
@@ -71,7 +73,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const slot = String(seed);
   const store = await openCheckpointStore(indexedDB, storeName, { existingOnly: !create });
   let world, session, driver, revision, health = 100, pending = null, busy = false, closed = false, first;
-  let pendingProjection = null;
+  let pendingProjection = null, projectRegisterPanel;
   const openFresh = () => {
     const candidate = first ?? openNative();
     first = null;
@@ -90,11 +92,15 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
   const ports = {
     openSource: source,
     openProjection({ terrain }) {
+      projectRegisterPanel = (outcome, dimension) => projectNeedlewalkPanel({outcome, world, terrain, dimension, changed});
       return projectReceipts({ voxel: projectBaseVoxel(terrain, { changed }), columns,
         owners: { gather: ({ receipt }) => receipt.operation === 'frontier-yield',
           craft: ({ receipt }) => receipt.operation === 'frontier-handcraft',
           equip: ({ receipt }) => receipt.operation === 'frontier-tool-selection',
           quest: acceptsWindcutQuest,
+          explore: ({receipt, dimension}) =>
+            acceptsNeedlewalkRegisterReceipt(receipt, world.base?.celestialFrontierNeedlewalkVault) &&
+            (receipt.outcome.kind !== needlewalkRevealKind || projectRegisterPanel(receipt.outcome, dimension)),
           survival: ({ receipt }) => receipt.operation === 'stock-health', ...owners } });
     },
   };
@@ -236,6 +242,10 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
             result = { ok: false, reason: target.reason || 'Look at a nearby block' };
             return null;
           }
+          if (world.base?.celestialFrontierNeedlewalkVault?.protectsCell(cell)) {
+            result = {ok: false, reason: 'The Survey Vault?s concealed stone panel is sealed.'};
+            return null;
+          }
           if (world.getPack2State(...cell) || world.pack5Layer?.cell?.(cell) ||
               (mode === 'place' && isPack2LiveId(selected))) {
             result = { ok: false, reason: 'This action needs a qualified physical owner' };
@@ -256,6 +266,11 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
         this.close();
         throw error;
       } finally { busy = false; }
+    },
+    projectNeedlewalkOpening(outcome) {
+      if (!busy || outcome !== pendingProjection?.outcome || pending?.ledger !== needlewalkRegisterLedger ||
+          pending.request.source !== needlewalkRevealSource || !projectRegisterPanel(outcome, session.player.dimension))
+        throw Error('Original Needlewalk panel projection was refused');
     },
     async recordFrontierTool(itemId) {
       if (this.inputBlocked) throw new Error('Lifetime equipment changes are busy or require recovery');

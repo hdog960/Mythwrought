@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 
-export function nativeJournalDatabases() {
+export function nativeJournalDatabases({abortPut = () => false} = {}) {
   // Model only IndexedDB requests and committed rows. The real stock owner,
   // checkpoint store, GI2 reducer and Adventure planner perform every write.
   const databases = new Map();
@@ -21,7 +21,10 @@ export function nativeJournalDatabases() {
         const store = tables.get(storeName);
         return {
           get: key => lookup(store.get(JSON.stringify(key))),
-          put: (value, key) => writes.push(() => store.set(JSON.stringify(key), structuredClone(value))),
+          put: (value, key) => {
+            if (abortPut(name, storeName, key, value)) aborted = true;
+            writes.push(() => store.set(JSON.stringify(key), structuredClone(value)));
+          },
           add: (value, key) => writes.push(() => {
             const encoded = JSON.stringify(key);
             assert.equal(store.has(encoded), false);

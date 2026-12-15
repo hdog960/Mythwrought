@@ -6,19 +6,18 @@ import { observeNeedlewatchRelay } from '../veilreach-expansion/needlewatch-sour
 import { planNeedlewatchWarden } from '../veilreach-expansion/needlewatch-warden.mjs';
 import { needlewatchWardenIdentity } from './needlewatch-live-encounter.mjs';
 import { openGameplayTransactions } from './gameplay-transactions.mjs';
+import { needlewalkRegisterActor as actorId, needlewalkRegisterLedger, needlewalkRegisterOperation,
+  needlewalkRevealSource as doorSource, needlewalkRevealKind, needlewalkPanelId as panelId } from '../duplicative-rpg/needlewalk-register-projection.mjs';
 
-const actorId = 'player:forgotten-depths';
 const puzzleSource = 'dungeon:puzzle:interact';
 const inspectSource = 'dungeon:puzzle:inspect';
-const doorSource = 'dungeon:concealed-door:reveal';
 const rewardSource = 'artifice:loot:dungeon-site';
 const levelInspectSource = 'dungeon:reward:inspect';
-const panelId = 'concealed-stone';
 const relaySource = 'adventure:inscription:needlewatch-relay';
 const relayId = 'needlewatch-relay';
 const wardenSource = 'artifice:loot:needlewatch-warden';
 
-export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, resident, isCurrent, onOpen, readWardenDefeat = () => null }) {
+export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, resident, isCurrent, onOpen, readWardenDefeat = () => null, temporalCapture }) {
   const base = world.base ?? world;
   const vault = base.celestialFrontierNeedlewalkVault;
   if (!vault || !isCurrent()) return null;
@@ -184,7 +183,7 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
     if (source !== doorSource || station !== panelId || !state.progress.solved || state.openDoors.length ||
         !pointIs(feetOf(body), doorStance) || Math.abs(body[1] - doorStance[1]) >= .035) return null;
     return { state: { ...state, openDoors: [panelId] },
-      outcome: { kind: 'dungeon-concealed-door-revealed', edgeId: panelId, remove: vault.hiddenPanel, layoutDigest: sourceVersion } };
+      outcome: { kind: needlewalkRevealKind, edgeId: panelId, remove: vault.hiddenPanel, layoutDigest: sourceVersion } };
   }
 
   const plan = (request, raw) => {
@@ -203,6 +202,20 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
     canInitialize: isCurrent, initialState: JSON.stringify(initialState), validateState: validState, plan,
   });
   if (!owner) return null;
+  const temporalRegister = temporalCapture && {
+    owner, ledger: needlewalkRegisterLedger,
+    map(outcome, _receipt, raw) {
+      if (!validState(raw)) throw Error('Needlewalk Register outcome has invalid owner state');
+      const {inventory, wardenReward} = JSON.parse(raw);
+      const stock = outcome.kind === 'dungeon-reward-taken' ? inventory?.stock :
+        outcome.kind === 'needlewatch-warden-defeated' ? wardenReward?.stock : null;
+      return {domain: 'explore', operation: needlewalkRegisterOperation, outcome,
+        ...(stock && {inventory: Object.entries(stock).map(([itemId, count]) => [itemId, {count}])})};
+    },
+    project({outcome}) {
+      if (outcome.kind === needlewalkRevealKind) temporalCapture.projectNeedlewalkOpening(outcome);
+    },
+  };
 
   function verify(raw) {
     const { receipts, state } = JSON.parse(raw);
@@ -229,15 +242,21 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
   async function refresh() {
     const saved = await owner.snapshot();
     const verified = saved.ok && verify(saved.raw);
-    if (!verified || !isCurrent()) return false;
+    if (!verified || !isCurrent() || temporalRegister &&
+        temporalCapture.session.canonicalRevision(needlewalkRegisterLedger) !== saved.revision) return false;
     const {state} = verified;
     current = { ...verified, revision: saved.revision };
-    if (state.openDoors.length) onOpen(vault.projectOpenDoor());
+    if (!temporalRegister && state.openDoors.length) onOpen(vault.projectOpenDoor());
     return true;
   }
   try {
     const initial = await owner.read();
-    if (!initial.ok && (initial.reason !== 'missing-profile' || !(await owner.initialize()).ok) || !await refresh()) {
+    if (!initial.ok && (initial.reason !== 'missing-profile' || !(await owner.initialize()).ok)) {
+      owner.close();
+      return null;
+    }
+    if (temporalRegister) await temporalCapture.recoverOwner(temporalRegister);
+    if (!await refresh()) {
       owner.close();
       return null;
     }
@@ -246,8 +265,8 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
     throw error;
   }
   let pending = false;
-  const interaction = () => !pending && current ? observe(current.state) : null;
-  const levelInspection=()=>!pending&&current?observeLevel(current.state):null;
+  const interaction = () => !pending && !temporalCapture?.inputBlocked && current ? observe(current.state) : null;
+  const levelInspection=()=>!pending&&!temporalCapture?.inputBlocked&&current?observeLevel(current.state):null;
   return Object.freeze({
     interaction, read: () => current?.state ?? null,
     canInspectLevel:()=>Boolean(levelInspection()),
@@ -266,8 +285,12 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, res
         evidence: JSON.stringify({ station: live.station, body: live.body, defeated: live.defeated }) };
       pending = true;
       try {
-        const result = await owner.commit(request).catch(() => null);
-        const recorded = result?.ok ? result : await owner.recover(request);
+        let recorded;
+        if (temporalRegister) recorded = await temporalCapture.commitOwner(temporalRegister, request);
+        else {
+          const result = await owner.commit(request).catch(() => null);
+          recorded = result?.ok ? result : await owner.recover(request);
+        }
         const refreshed = await refresh();
         return recorded.ok && refreshed ? JSON.parse(recorded.receipt.outcome) : null;
       } finally { pending = false; }

@@ -22,6 +22,8 @@ const edges=Object.freeze([
   passage('refuge-return','draft-instruments','wind-refuge',[2,11,6,13],'loop')
 ]);
 
+export const NEEDLEWALK_VAULT_LAYOUT_VERSION='needlewalk-survey-vault-v1';
+
 export function planNeedlewalkVault(source){
   const aerie=source.needlewalk;
   if(!aerie)return null;
@@ -52,7 +54,7 @@ export function planNeedlewalkVault(source){
   const panel=[];
   for(let dx=-9;dx<=-7;dx++)for(let dy=1;dy<=3;dy++)panel.push(cell(dx,dy,10));
   return Object.freeze({
-    id:'veilreach:needlewalk-survey-vault',sourceVersion:'needlewalk-survey-vault-v1',entrance:'survey-vestibule',
+    id:'veilreach:needlewalk-survey-vault',sourceVersion:NEEDLEWALK_VAULT_LAYOUT_VERSION,entrance:'survey-vestibule',
     rooms,edges,keys:Object.freeze([]),air:Object.freeze(air),
     hiddenDoor:cell(-8,1,10),hiddenPanel:Object.freeze(panel),
     trap:Object.freeze({
