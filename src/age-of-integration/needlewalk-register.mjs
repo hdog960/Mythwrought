@@ -16,6 +16,7 @@ const levelInspectSource = 'dungeon:reward:inspect';
 const relaySource = 'adventure:inscription:needlewatch-relay';
 const relayId = 'needlewatch-relay';
 const wardenSource = 'artifice:loot:needlewatch-warden';
+const sealedRegisterLedger = 'gi2:adventure:needlewatch-register';
 
 export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, readSettlingPlayer = readPlayer,
   resident, isCurrent, onOpen, readWardenDefeat = () => null, temporalCapture }) {
@@ -72,10 +73,10 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, rea
     } catch { return false; }
   }
 
-  function currentBody(request) {
+  function currentBody(request, ledger = needlewalkRegisterLedger) {
     if (!isCurrent()) return null;
     // The stock action remains blocked while its exact stored intent rechecks the physical stance.
-    const p = request && temporalCapture?.authorizesOwnerRead(needlewalkRegisterLedger, request) ?
+    const p = request && temporalCapture?.authorizesOwnerRead(ledger, request) ?
       readSettlingPlayer(request) : readPlayer();
     if (p?.onGround !== true || collides(world, p.x, p.feet, p.z) || !collides(world, p.x, p.feet - .002, p.z)) return null;
     return [p.x, p.feet, p.z];
@@ -275,8 +276,10 @@ export async function openNeedlewalkRegister({ indexedDB, world, readPlayer, rea
     interaction, read: () => current?.state ?? null,
     canInspectLevel:()=>Boolean(levelInspection()),
     adventureEvidence:()=>current&&isCurrent()?{events:current.adventureEvents,concealedPoint:[...relicStance]}:null,
-    observeConcealed(){
-      const body=current?.state.openDoors.includes(panelId)&&currentBody();
+    observeConcealed(request){
+      const visit = request?.source === 'frontier-site-visited' && request.actorId === 'player:veilreach' &&
+        request.attemptId === chamber.id && request.sourceRevision === base.upperSourceProfile?.sourceVersion + ':' + chamber.id;
+      const body = current?.state.openDoors.includes(panelId) && currentBody(visit ? request : undefined, sealedRegisterLedger);
       return body&&inChamber(body)?{id:chamber.id,point:[...relicStance]}:null;
     },
     level: () => current?.state.inventory?.stock[surveyorsSpiritLevel.id] === 1 ? surveyorsSpiritLevel : null,

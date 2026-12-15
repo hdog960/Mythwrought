@@ -3350,8 +3350,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
     mountMissingReturnMark(ports,journalFor,readHarvest);
     mountReadingNeedle(ports,journalFor,readHarvest);
     const readRegister=()=>needlewalkRegisterWorld===currentWorld?needlewalkRegister?.adventureEvidence?.()??null:null;
-    const observeConcealed=()=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
-      needlewalkRegister?.observeConcealed?.()??null:null;
+    const observeConcealed=request=>readPlayer()&&needlewalkRegisterWorld===currentWorld?
+      needlewalkRegister?.observeConcealed?.(request)??null:null;
     mountSealedRegister(ports,journalFor,readRegister,observeConcealed);
     mountNeedleSettles(ports,journalFor,readRegister,readHarvest);
     if(!readPlayer()){

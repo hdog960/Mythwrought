@@ -111,7 +111,7 @@ export function openSealedRegister(ports,hasCompletedReading,readRegister,observ
   if(vault.puzzle.id!==inspection.sourceRef||vault.reward.source!==chamberId)return null;
   const proofs={
     landmark:vault.landmark.id,
-    evidence(step,_receipts,live){
+    evidence(step,_receipts,live,_saved,request){
       const source=readRegister();
       if(!source)return null;
       if(step===1){
@@ -121,7 +121,7 @@ export function openSealedRegister(ports,hasCompletedReading,readRegister,observ
       const door=source.events.find(row=>row.kind==='dungeon-concealed-door-revealed'&&row.sourceRef==='concealed-stone');
       if(!door)return null;
       if(live){
-        const found=observeConcealed();
+        const found=observeConcealed(request);
         if(found?.id!==chamberId||comparable(found.point)!==comparable(source.concealedPoint))return null;
       }
       return {id:chamberId,point:source.concealedPoint,claim:door.claim,revision:door.revision};
@@ -224,17 +224,17 @@ async function openWindcutChapter({ indexedDB, world, readPlayer, readSight, res
       validateQuestRun(definition,run);
   }
 
-  function evidenceFor(step, run, live, saved, receipts) {
+  function evidenceFor(step, run, live, saved, receipts, request) {
     if(step===0)return {quest:definition.id};
     if(step===orderedSources.length-1)return run?.status==='ready'?questCompletionPlan(definition,run):null;
     if(run?.status!=='active'||run.stage!==step-1)return null;
-    if(proofs)return proofs.evidence(step,receipts,live,saved);
+    if(proofs)return proofs.evidence(step,receipts,live,saved,request);
     if(hollow&&step===2)return live?witnessed(step):nativePlant(saved)?saved:null;
     return live?witnessed(step):(survey?.expected??sites)[step-1];
   }
 
   function settle(step, request, before, live, receipts) {
-    const evidence=evidenceFor(step,before,live,live?null:JSON.parse(request.evidence),receipts);
+    const evidence=evidenceFor(step,before,live,live?null:JSON.parse(request.evidence),receipts,live?request:undefined);
     if(!evidence||request.actorId!==actorId||request.source!==orderedSources[step]||
       request.attemptId!==claims[step]||request.expectedRevision!==step||
       request.sourceRevision!==sourceRevision(step)||request.evidence!==comparable(evidence))return null;

@@ -52,7 +52,7 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const progress = id => slot.session.actorState(id)?.quests?.get(sealedRegisterQuest.id) ?? null;
   const readLedger = generation => databases.get('mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB)
     .get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, generation])));
-  let slot, register, reading, sealed, settles, gathering, aim;
+  let slot, register, reading, sealed, settles, gathering, aim, hideChamberDuringSettlement = false, settledChamberReads = 0;
   const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
   Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
   function closeOwners() {
@@ -67,10 +67,22 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   };
   const ports = () => ({world: slot.world, temporalCapture: slot, readPlayer, resident, isCurrent: () => true,
     indexedDB: duplicativeLifePorts(localStorage, indexedDB, seed, slot.session.player.id).indexedDB});
-  const openRegister = () => openNeedlewalkRegister({...ports(), resident: ([x, y, z]) => resident(x, y, z)});
+  const openRegister = () => openNeedlewalkRegister({...ports(), resident: ([x, y, z]) => resident(x, y, z),
+    readPlayer: () => slot.inputBlocked ? null : readPlayer(),
+    readSettlingPlayer(request) {
+      if (request.source === 'frontier-site-visited') {
+        assert.ok(slot.authorizesOwnerRead('gi2:' + scope, request));
+        assert.equal(request.attemptId, 'false-sounding');
+        assert.equal(slot.authorizesOwnerRead('gi2:' + scope, {...request, evidence: '{}'}), false);
+        if (hideChamberDuringSettlement) return null;
+        settledChamberReads++;
+      }
+      return readPlayer();
+    },
+  });
   const openReading = () => openReadingNeedle(ports(), () => slot.session.player.id === 1, () => harvest);
   const openSealed = () => openSealedRegister(ports(), () => reading?.status() === 'completed',
-    () => register.adventureEvidence(), () => register.observeConcealed());
+    () => register.adventureEvidence(), request => register.observeConcealed(request));
   const openSettles = () => openNeedleSettles(ports(), () => sealed?.status() === 'completed',
     () => register.adventureEvidence(), () => gathering.adventureEvidence());
   const endingProgress = id => slot.session.actorState(id)?.quests?.get(settlesNeedleQuest.id) ?? null;
@@ -184,7 +196,18 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.equal(await sealed.advance(), false);
     assert.equal(await sealed.complete(), false);
     arrive(original.chamber);
-    assert.equal(await sealed.advance(), true);
+    assert.deepEqual(register.observeConcealed(), {id: 'false-sounding', point: [211, 140, 284]});
+    const saving = slot.save();
+    assert.ok(slot.inputBlocked);
+    assert.equal(register.observeConcealed(), null);
+    assert.equal(await sealed.advance(), false);
+    await saving;
+    hideChamberDuringSettlement = true;
+    assert.equal(await sealed.advance(), false);
+    assert.equal(slot.session.canonicalRevision('gi2:' + scope), 2);
+    hideChamberDuringSettlement = false;
+    assert.equal(await sealed.advance(), true, 'The Journal must reobserve its original concealed chamber during its own write lock');
+    assert.equal(settledChamberReads, 1);
     assert.equal(await sealed.complete(), true);
     const sealedBytes = readLedger(scope);
     assert.deepEqual(JSON.parse(sealedBytes).receipts, original.receipts);
