@@ -1,8 +1,8 @@
 /** Mount the exact receipt pair in an isolated installed browser for scoped service qualification. */
-export async function recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name }) {
-  return page.evaluate(async ({ identity, placement, paving, expected, name }) => {
+export async function recoverScopedSettlementFixture(page, { identity, placement, paving, expected, name, requireExistingBefore = false }) {
+  return page.evaluate(async ({ identity, placement, paving, expected, name, requireExistingBefore }) => {
     const [{ mountainV8Storage, setMountainV8Active }, { withVillagePlacementOwner },
-      { recoverReviewedVillagePlacement }, { openVillagePlacementStage }, { villagePlacementSaveKeys },
+      { recoverReviewedVillagePlacement }, { openVillagePlacementStage }, { readVillagePlacementSave, villagePlacementSaveKeys },
       { enableOrdinarySettlementSlot, readOrdinarySettlementIndex, storeOrdinarySettlementLocation }, { SELECTED_SEED_KEY }] = await Promise.all([
       import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/civilization/placement-owner.mjs'),
       import('/src/civilization/service-placement.mjs'), import('/src/civilization/placement-stage.mjs'),
@@ -12,7 +12,14 @@ export async function recoverScopedSettlementFixture(page, { identity, placement
     const { stage } = openVillagePlacementStage(placement, identity);
     const { stage: roads } = openVillagePlacementStage(paving, identity);
     const scope = { ...identity, isolated: true };
-    for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(scope.seed, { includePack3: Object.hasOwn(stage.before, 'pack3') })))
+    const saveOptions = { includePack3: Object.hasOwn(stage.before, 'pack3'),
+      includeConstructionFence: Object.hasOwn(stage.before, 'constructionFence') };
+    if (requireExistingBefore) {
+      const actual = readVillagePlacementSave(storage, scope.seed, saveOptions);
+      for (const [owner, values] of Object.entries(stage.before))
+        if (JSON.stringify(actual[owner]) !== JSON.stringify(values))
+          throw Error('Existing settlement construction differs at ' + owner);
+    } else for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(scope.seed, { includePack3: saveOptions.includePack3 })))
       keys.forEach((key, index) => { if (stage.before[owner][index] !== null) storage.setItem(key, stage.before[owner][index]); });
     const verifyWriteAuthority = candidate => candidate.seed === scope.seed && candidate.generator === scope.generator && candidate.isolated === true;
     const options = { storage: localStorage, indexedDB, verifyWriteAuthority };
@@ -29,5 +36,5 @@ export async function recoverScopedSettlementFixture(page, { identity, placement
     storage.setItem(SELECTED_SEED_KEY, String(scope.seed));
     setMountainV8Active(localStorage, true);
     return recovered.ok;
-  }, { identity, placement, paving, expected, name });
+  }, { identity, placement, paving, expected, name, requireExistingBefore });
 }
