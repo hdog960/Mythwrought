@@ -1,4 +1,6 @@
-import { createManual14SavedBridge, MANUAL14_MAX_CELLS, prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
+import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
+import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_MAX_CELLS,
+  prepareManual14MasonryRecovery } from '../builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded, meshManual14Chunk } from '../builder-assets/manual14-mesh.mjs';
 import { createPack3LiveBridge, pack3OverlayKey } from '../builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_LIMIT } from '../builder-assets/pack3-runtime.mjs';
@@ -20,6 +22,7 @@ import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
+import { footprintCutsWithinPlan, maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
 import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 
@@ -161,9 +164,11 @@ export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, o
   });
 }
 
-export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false } = {}) {
-  const pack3 = includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
-    createPack3LiveBridge(world, storage) : null;
+export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false,
+  expandedManual14Store, pack3Bridge, rebuildManual14 } = {}) {
+  if (pack3Bridge && pack3Bridge.runtime !== world.pack3Runtime) throw Error('Stored Pack 3 world authority differs');
+  const pack3 = pack3Bridge ?? (includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
+    createPack3LiveBridge(world, storage) : null);
   if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
   // Trade voxels can affect an upper section without packed fittings or furniture.
   const upperFittingOwners = new Set(), upperTradeOwners = new Set();
@@ -175,11 +180,32 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   const registerUpperTradeCell = (x, y, z) => registerUpperCell(upperTradeOwners, x, y, z);
   const manualOptions = { allowCompactPack1, rebuild(cells) {
     for (const [x, y, z] of cells) registerUpperCell(upperFittingOwners, x, y, z);
+    rebuildManual14?.(cells);
   } };
-  const initialManual14 = createManual14SavedBridge(world, storage, manualOptions);
-  const mountManual14 = prepareManual14MasonryRecovery(world, storage, initialManual14, manualOptions);
-  if (initialManual14.blocked && !mountManual14) throw Error('Stored Manual 1–4 construction is damaged');
-  world.manual14Layer = initialManual14.layer;
+  let initialManual14, mountManual14;
+  if (expandedManual14Store) {
+    try {
+      initialManual14 = createManual14ExpandedBridge(world, expandedManual14Store, manualOptions);
+    } catch (error) {
+      if (!error.message.startsWith('Missing certified structural mount at ')) throw error;
+      mountManual14 = projection => {
+        let staged = projection;
+        try {
+          return createManual14ExpandedBridge(world, expandedManual14Store, { ...manualOptions,
+            externalCell: at => staged?.occupied(at) === true, externalBacking: at => staged?.backing(at) === true });
+        } finally { staged = null; }
+      };
+    }
+    for (const name of expandedManual14Store.view.directory.keys()) {
+      const [cx, cz, section] = name.split(',').map(Number);
+      if (section > 0) upperFittingOwners.add(runtimeMeshKey(cx, cz, section));
+    }
+  } else {
+    initialManual14 = createManual14SavedBridge(world, storage, manualOptions);
+    mountManual14 = prepareManual14MasonryRecovery(world, storage, initialManual14, manualOptions);
+    if (initialManual14.blocked && !mountManual14) throw Error('Stored Manual 1–4 construction is damaged');
+  }
+  world.manual14Layer = initialManual14?.layer ?? null;
   const upperFurnitureOwners = new Set();
   const pack5 = createPack5LiveAdapter(world, { storage, mountManual14, upperRebuild: (_next, affected) => {
     for (const key of affected) upperFurnitureOwners.add(key);
@@ -195,7 +221,8 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
       const [cx, cz, index] = key.slice(4).split(',').map(Number), section = index + 1;
       try {
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
-        if (!fittings.packedOpaque && !fittings.indexedOpaque && !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
+        if (!expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
+            !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
         const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
           pack5.layer.upperMesh(key), cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
@@ -212,7 +239,8 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     upperTradeOwners.clear();
     return measured;
   }
-  return { manual14, pack5, pack3, registerUpperTradeCell, validateUpperFurnishings };
+  const manual14Capacity = expandedManual14Store ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
+  return { manual14, manual14Capacity, pack5, pack3, registerUpperTradeCell, validateUpperFurnishings };
 }
 
 // Rotation and terrain elevation cannot change how many exact instances a seed owns.
@@ -234,7 +262,7 @@ export function requireSettlementOverlayCapacity(layers, positioned) {
     }
   }
   const limits = [
-    ['Manual 1/4', layers.manual14.layer.size() + added.manual14, MANUAL14_MAX_CELLS, 'cells'],
+    ['Manual 1/4', layers.manual14.layer.size() + added.manual14, layers.manual14Capacity ?? MANUAL14_MAX_CELLS, 'cells'],
     ['Pack 3', (layers.pack3?.runtime.size() ?? 0) + added.pack3, PACK3_RUNTIME_LIMIT, 'cells'],
     ['Pack 5', layers.pack5.layer.count() + added.pack5, PACK5_BUILDER_MAX_INSTANCES, 'instances'],
   ];
@@ -245,7 +273,7 @@ export function requireSettlementOverlayCapacity(layers, positioned) {
 /** Check all source cells before writing the existing detached placement draft. */
 export function applyPreparedSettlementTerrain(world, site, candidates, protection) {
   const pending = new Map();
-  let fillCount = 0;
+  let fillCount = 0, footprintCutCount = 0;
   function stage({ at, material }, action, permitted) {
     const [x, , z] = at, key = worldKey(...at);
     if (!permitted || !inSettlementSiteRegion(site, x, z) || pending.has(key))
@@ -255,13 +283,21 @@ export function applyPreparedSettlementTerrain(world, site, candidates, protecti
       throw new SettlementLayoutRefusal('Settlement terrain preparation source changed: ' + (observed.reason ?? 'material'));
     pending.set(key, { at, value: action === 'cut' ? BLOCK.AIR : BLOCK.STONE });
   }
-  for (const { plan, approaches, entranceCuts = [], footingFills = [], totalFoundationCells, footingBudget } of candidates) {
+  for (const { plan, approaches, entranceCuts = [], footingFills = [], footprintCuts = [],
+    footprintBounds, footprintSource, totalFoundationCells, footingBudget } of candidates) {
     fillCount += footingFills.length;
+    footprintCutCount += footprintCuts.length;
+    const preparationCells = footingFills.length + footprintCuts.length;
     if (entranceCuts.length > maxSettlementEntranceCuts || fillCount > maxSettlementFootingFills ||
-        footingFills.length && (!Number.isSafeInteger(footingBudget) || totalFoundationCells > footingBudget ||
-          totalFoundationCells !== plan.foundationCells + footingFills.length))
+        footprintCutCount > maxSettlementFootprintCuts ||
+        preparationCells && (!Number.isSafeInteger(footingBudget) || totalFoundationCells > footingBudget ||
+          totalFoundationCells !== plan.foundationCells + preparationCells))
       throw new SettlementLayoutRefusal('Settlement terrain preparation budget changed');
+    if (footprintCuts.length && (!footprintSource || footprintSource.maxFoundationCells !== footingBudget ||
+        !footprintCutsWithinPlan(plan, footprintSource, footprintBounds, footprintCuts)))
+      throw new SettlementLayoutRefusal('Settlement footprint preparation extent or source changed');
     for (const cut of entranceCuts) stage(cut, 'cut', entranceCutWithinPlan(plan, approaches, cut.at));
+    for (const cut of footprintCuts) stage(cut, 'cut', true);
     for (const fill of footingFills) {
       const [x, y, z] = fill.at;
       stage(fill, 'fill', plan.foundation.some(row => row.x === x && row.z === z && row.fromY - 1 === y));
@@ -282,11 +318,19 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const terrainCandidates = [];
   for (const { candidate } of survey.plots) {
     const planned = structuredClone(candidate);
-    if (planned.entranceCuts?.length || planned.footingFills?.length) terrainCandidates.push(planned);
     const { plan, approaches, approachFill } = planned;
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
     if (!blueprint) throw Error('The original catalog did not admit ' + plan.canonicalId);
+    if (planned.footprintCuts?.length) {
+      const entry = catalog.get?.(plan.canonicalId), contract = entry?.placement;
+      if (entry?.sourceVersion !== plan.sourceVersion || !contract?.orientations.includes(plan.turns))
+        throw new SettlementLayoutRefusal('Settlement footprint preparation requires the exact original placement contract');
+      const [width, , depth] = contract.dimensions;
+      planned.footprintSource = { width, depth, maxFoundationCells: contract.maxFoundationCells };
+    }
+    if (planned.entranceCuts?.length || planned.footingFills?.length || planned.footprintCuts?.length)
+      terrainCandidates.push(planned);
     const institution = isOriginalInstitutionBlueprint(blueprint);
     if (blueprint.type === 'city-wall') {
       const plot = originalWallPlot(blueprint, plan);
