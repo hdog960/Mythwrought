@@ -292,8 +292,8 @@ async function verifyRushPendingRecovery() {
   await save();
   await armRushCheckpointAbort(page, seed, rushRoute.cell, report.rushApproach.revision);
   await page.locator('#dig').tap();
-  await wait(() => window.__stockRushCheckpointAbort?.aborted === true, null, 30000);
-  await page.getByText(/gathering could not be saved/).waitFor({timeout: 30000});
+  await wait(() => window.__stockRushCheckpointAbort?.aborted === true &&
+    window.__mythwroughtTest?.duplicativeStatus()?.paused === true, null, 30000);
   const abort = await readRushCheckpointAbort(page);
   const staged = await readStockRushCheckpoint(page, seed);
   const owner = await acceptedRush(1);
