@@ -1,9 +1,11 @@
+import { deliveryStockForPolicy } from '../age-of-discovery/commerce-settlement.mjs';
 import { openVillageWorkplaces } from './desert-village-workplaces.mjs';
-import { originalStallMerchantId } from './market-stall-identity.mjs';
+import { originalStallMerchantId, switchbackCliffOreStall } from './market-stall-identity.mjs';
+import { switchbackCliffOreWare } from './original-shop-wares.mjs';
+import { redwashTerms } from './redwash-stock-commerce.mjs';
+import { openWorkdaySettlementCommerce } from './stock-settlement-commerce.mjs';
 
-const canonicalId = 'r2:market-square:mountain:medium:01';
-const sourceVersion = 'e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5';
-const stall = 'cliff-ore';
+const { canonicalId, sourceVersion, name: stall } = switchbackCliffOreStall;
 
 // The receiving proof uses the original grounded vendor course between the
 // supply crate and the middle service counter of this exact north-facing stall.
@@ -26,13 +28,24 @@ export const switchbackCliffOreWorkday = Object.freeze({
   },
 });
 
+const merchantId = originalStallMerchantId(canonicalId, sourceVersion, stall);
+const { policy } = switchbackCliffOreWare;
+const delivery = deliveryStockForPolicy(policy);
+export const switchbackCliffOreTerms = Object.freeze({
+  ...redwashTerms, itemId: delivery.itemId, merchantId,
+  placementVersion: sourceVersion, catalogRevision: 'civ:switchback-cliff-ore:wares-v1',
+  valuationRevision: 'adventure:ad5:switchback-cliff-ore-v1', stockPolicyRevision: policy,
+  stockCapacity: delivery.capacity, stock: 0, originalStall: Object.freeze({ buildingId: canonicalId, name: stall }),
+});
+
 export async function openOriginalMountainMarketStaff(ports, receipts) {
   const [workplace] = await openVillageWorkplaces(ports, receipts,
     { biome: 'mountain', contracts: [switchbackCliffOreWorkday] });
   if (!workplace || !ports.isCurrent()) return null;
-  const merchantId = originalStallMerchantId(canonicalId, sourceVersion, stall);
+  const commerce = await openWorkdaySettlementCommerce(ports, receipts, workplace,
+    { label: 'Cliff Ore Counter', terms: switchbackCliffOreTerms });
   return Object.freeze({
-    citizen: workplace.citizen,
+    citizen: workplace.citizen, commerce,
     observe() {
       const counter = ports.canTrade?.() === true ? workplace.observe() : null;
       return counter && { ...counter, merchantId };

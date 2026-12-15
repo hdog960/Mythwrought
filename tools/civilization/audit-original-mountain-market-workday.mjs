@@ -124,8 +124,9 @@ let town = await openOrdinarySettlement(ports, scope);
 const [citizen] = town.citizens;
 assert.equal(town.citizens.length, 1);
 assert.equal(citizen.id, scope.site + ':switchback-cliff-ore-counter:market-vendor');
-assert.equal(town.openCommerce, undefined);
+assert.equal(typeof town.openCommerce, 'function');
 assert.equal(town.isTradeAvailable(), false);
+assert.equal(await town.openCommerce(), null);
 
 const observer = offices[0].publicCell;
 customer = { x: observer[0] + .5, feet: observer[1], z: observer[2] + .5, onGround: true };
@@ -163,6 +164,7 @@ actorRead.intent = contract.intents.rest[1];
 assert.equal(town.observe(), null);
 actorRead.intent = contract.intents.rest[0];
 assert.equal(town.observe().merchantId, merchantId);
+assert.equal(town.isTradeAvailable(), true);
 const oldWorld = active;
 active = reopen();
 assert.equal(town.observe(), null, 'A previous world cannot retain a live station');

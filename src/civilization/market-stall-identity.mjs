@@ -4,13 +4,16 @@ export const cinnabarProduceStall = Object.freeze({ canonicalId: 'r2:market-squa
 export const sunbarterWesternProduceStall = Object.freeze({ canonicalId: 'r2:market-square:desert:large:03',
   sourceVersion: '13aaea4fa2acf070720c84cdbad9f95ea3ecc95bbdf93cfc126329a8179875e2', name: 'Western shaded stalls' });
 
+export const switchbackCliffOreStall = Object.freeze({ canonicalId: 'r2:market-square:mountain:medium:01',
+  sourceVersion: 'e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5', name: 'cliff-ore' });
+
 // Original stall names and exact versions from the verified native market family ledger and authored counter checks.
 const originalMarkets = [
   ["r2:market-square:enchanted-forest:medium:01", "4c1b6ca2c53eab11df91c23953c38342ab3d503193277f5dfd65a08aa11212e9", [
     "mushrooms", "berries", "fae-inks", "living-fiber", "root-dyes", "forest-craft"
   ]],
-  ["r2:market-square:mountain:medium:01", "e0cab7bbb2e597132777d6a1ff1d398503c0331f5156247aeab0d6c8a996b8e5", [
-    "cliff-ore", "cliff-wool", "mountain-provisions", "mineral-trader", "ridge-scribe"
+  [switchbackCliffOreStall.canonicalId, switchbackCliffOreStall.sourceVersion, [
+    switchbackCliffOreStall.name, "cliff-wool", "mountain-provisions", "mineral-trader", "ridge-scribe"
   ]],
   ["r2:market-square:mountain:small:02", "3fb5657f941f4237728f96d316316fcecd8dbc6b7e4e58d43c114cc2cbbed0b9", [
     "ore", "wool", "herbs", "traveler"

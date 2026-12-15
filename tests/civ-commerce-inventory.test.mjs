@@ -5,6 +5,8 @@ import { applyPrivateCommerceInventory, privateCivilizationActor,
 import { allowsRegisteredMerchantWare, deliveryStockForPolicy, desertBlacksmithStockPolicy, grainBarnForStockPolicy,
   merchantRestockQuantity, saltwindDeliveryLots, saltwindGrainStockPolicy,
   snowrootGrainStockPolicy } from '../src/age-of-discovery/commerce-settlement.mjs';
+import { originalStallMerchantId } from '../src/civilization/market-stall-identity.mjs';
+import { sunbarterWesternProduceWare, switchbackCliffOreWare } from '../src/civilization/original-shop-wares.mjs';
 
 test('commerce applies one catalog item delta to the existing inventory', () => {
   const inventory = readPrivateInventory('{}', privateCivilizationActor);
@@ -70,6 +72,25 @@ test('original smithies process one exact Artifice recipe per completed founding
     const inventory = readPrivateInventory('{}', privateCivilizationActor);
     const admitted = allowsRegisteredMerchantWare({ ...terms, itemId: supply.itemId });
     assert.equal(applyPrivateCommerceInventory(inventory, { itemId: supply.itemId, playerItemDelta: 1 }, admitted).stock[supply.itemId], 1);
+  }
+});
+
+test('authored market lots bind to the exact original stall and its registered commodity', () => {
+  const wares = [
+    [sunbarterWesternProduceWare, 'r2:market-square:desert:large:03/stall/western-shaded-stalls', 'artifice:material:dried-produce'],
+    [switchbackCliffOreWare, 'r2:market-square:mountain:medium:01/stall/cliff-ore', 'artifice:material:cliff-ore'],
+  ];
+  for (const [{ stall, policy }, merchantId, itemId] of wares) {
+    assert.equal(originalStallMerchantId(stall.canonicalId, stall.sourceVersion, stall.name), merchantId);
+    assert.equal(originalStallMerchantId(stall.canonicalId, '0'.repeat(64), stall.name), null);
+    assert.deepEqual(deliveryStockForPolicy(policy), { merchantId, itemId, capacity: 8 });
+    const terms = { stockCapacity: 8, stockPolicyRevision: policy };
+    assert.equal(merchantRestockQuantity(terms, 0, 0, 0), 0);
+    assert.equal(merchantRestockQuantity(terms, 0, 0, 1), 1);
+    assert.equal(merchantRestockQuantity(terms, 0, 0, 9), 8);
+    assert.equal(merchantRestockQuantity(terms, 0, 8, 9), 0);
+    const inventory = readPrivateInventory('{}', privateCivilizationActor);
+    assert.equal(applyPrivateCommerceInventory(inventory, { itemId, playerItemDelta: 1 }, true).stock[itemId], 1);
   }
 });
 

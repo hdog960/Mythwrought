@@ -132,9 +132,11 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
         openMountainTownLodging(activePorts, receipts, plots, source)) : null]);
     if (!isCurrent() || !market && !inn && !residents.length) return null;
     const workers = [market?.citizen, inn?.citizen].filter(Boolean);
+    const trade = routeStockSettlementVenues(market?.commerce ? [market.commerce] : []);
     return Object.freeze({ site: scope.site, citizens: [...residents, ...workers], isCurrent, observe: market?.observe,
       readLodgingOffer: inn?.lodging.readOffer, readGuestRest: inn?.lodging.readRest,
-      isTradeAvailable: () => false });
+      get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
+      openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
   if (classification === 'town' && biome === 'enchanted-forest') {
     const [yard] = await openVillageWorkplaces(activePorts, receipts, { biome, contracts: [forestLumberyardWorkday] });
