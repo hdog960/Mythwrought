@@ -9,3 +9,14 @@ The original supply crate is decorative. The frozen source names a trade counter
 ~~~text
 node tools/civilization/audit-original-mountain-market-workday.mjs PINNED_BUILDER NEW_NATIVE.json NEW_SCOPED_STAGE_PAIR.json.gz
 ~~~
+
+## Installed acceptance fixture
+
+The exact signed Town fixture includes five paving cells. The prepared public frontage is `[182.5,13,-2847.5]`. Stock native movement verified the three original grounded positions through the visitor stance in 30 frames in each direction. The stock browser runner uses the prepared world, follows the frontage on ordinary movement controls, waits for the real vendor's completed workday, and checks the exact landmark in a separate disconnected process. The runner requires the merchant selector to remain closed and the receipt journal to contain no commerce action. [Native frontage and installed preflight](original-switchback-market-v120-cliff-ore-installed-preflight.json)
+
+~~~text
+node tests/civ-original-switchback-market-browser.mjs NEW_PREFLIGHT.json --prepare
+node tests/civ-original-switchback-market-browser.mjs NEW_INSTALLED_REPORT.json
+~~~
+
+Set `VEILREACH_ORIGIN` to the candidate's immutable loopback preview, `CHROMIUM_EXECUTABLE_PATH` to its pinned Chromium executable and `CIV_SWITCHBACK_MARKET_PROFILE` to a fresh disposable profile. Supply the verified preview's release string and manifest digest with `CIV_SWITCHBACK_MARKET_RELEASE` and `CIV_SWITCHBACK_MARKET_MANIFEST`. Use the existing Playwright bootstrap. The installed lane remains pending.
