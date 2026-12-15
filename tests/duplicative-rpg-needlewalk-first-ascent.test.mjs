@@ -3,9 +3,11 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {openNeedlewalkRegister} from '../src/age-of-integration/needlewalk-register.mjs';
+import {mountNeedlewalkVaultTrap} from '../src/age-of-integration/needlewalk-vault-traps.mjs';
 import {firstAscentQuest, missingReturnMarkQuest, openFirstAscent, openMissingReturnMark, openReadingNeedle,
-  openReturnRoute, openUnderCrown, readingNeedleQuest, readWindcutSurveyorLore, returnRouteQuest,
-  underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
+  openNeedleSettles, openReturnRoute, openSealedRegister, openUnderCrown, readingNeedleQuest, readWindcutSurveyorLore,
+  returnRouteQuest, sealedRegisterQuest, settlesNeedleQuest, underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
 import {forwardVector} from '../src/camera.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
@@ -29,9 +31,9 @@ const readOriginal = async ({file, sha256}) => {
 };
 const exactLeg = ({route, routeSha256, forward, reverse}) => digest(route) === routeSha256 && forward.ok && reverse.ok;
 
-test('v93 stock temporal input earns the real Wind Reader and first six chapters from spawn', async () => {
-  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, markRoute, readerRoute, kites,
-    originalRushes] = await Promise.all([
+test('v93 stock temporal input earns all eight original chapters in one life from spawn', async () => {
+  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, markRoute, readerRoute, kites, registerSource,
+    sparSource, originalRushes] = await Promise.all([
     '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
     '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
     '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
@@ -42,6 +44,8 @@ test('v93 stock temporal input earns the real Wind Reader and first six chapters
     '2026-12-14/duplicative-rpg-v93-original-marker-route.json',
     '2026-12-14/duplicative-rpg-v93-original-reader-route.json',
     '2026-12-12/v688-native-windcut-kite.json',
+    '2026-12-12/v734-native-needlewatch-ending.json',
+    '2026-12-12/v716-native-needlewalk-spar.json',
   ].map(read).concat(readBytes('2026-12-12/v676-botanical-crew-rush-witnesses.json')));
   const {seed, generator, vent} = branch;
   assert.deepEqual([original.seed, original.generator], [seed, generator]);
@@ -75,6 +79,9 @@ test('v93 stock temporal input earns the real Wind Reader and first six chapters
   assert.deepEqual(readerMaterials.map(({cell, aim}) => ({cell, aim})),
     [...glass.lichen, ...twigs.twigs.slice(1), extraFlint.found, ...glass.quartz].map(({cell, aim}) => ({cell, aim})));
   assert.equal(kites.seed, seed);
+  assert.deepEqual([registerSource.seed, registerSource.generator, registerSource.exactCold], [seed, generator, true]);
+  assert.deepEqual([sparSource.seed, sparSource.generator], [seed, generator]);
+  assert.deepEqual(JSON.parse(original.needleSettles.bearingSource.request.evidence).pose, relayRoute.originalCraftStance);
   assert.ok(ground.legs.every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
   const approach = ground.legs[1].route.findIndex(point => point.join(',') === branch.start.join(','));
   assert.ok(approach > 0);
@@ -107,7 +114,7 @@ test('v93 stock temporal input earns the real Wind Reader and first six chapters
     return JSON.parse(bytes).receipts;
   }
   const receipts = scope => receiptRows(scope).map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
-  let hollow, crossing, gathering, crew, mark, fauna, reading;
+  let hollow, crossing, gathering, crew, mark, fauna, reading, register, trap, sealed, ending;
   const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
   Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
   try {
@@ -119,10 +126,16 @@ test('v93 stock temporal input earns the real Wind Reader and first six chapters
     assert.equal(await owner.advance(), false);
     const movement = {readWind: player => readFrontierLift(slot.world, player),
       sampleMovement: (before, after, state) => crossing?.sampleMovement(before, after, state)};
+    let trapObserved = false;
     let ticks = 0;
     function step(input = {}) {
       assert.ok(slot.step(input, movement));
       if (++ticks % 3 === 0) fauna?.advance(.03);
+      if (trap && Math.floor(ticks * 3 / 5) > Math.floor((ticks - 1) * 3 / 5)) {
+        trap.step();
+        trapObserved ||= trap.status()?.id === 'trap:counterweight-crossing';
+        assert.equal(trap.consumeDamage(() => assert.fail(JSON.stringify({trap: trap.status(), player: readPlayer()}))), false);
+      }
     }
     function toward(x, feet, z, tolerance = .14) {
       const start = readPlayer();
@@ -444,18 +457,140 @@ test('v93 stock temporal input earns the real Wind Reader and first six chapters
     expectedReading[1].request.evidence = expectedReading[1].outcome = liveReader;
     assert.deepEqual(receiptRows('adventure:needlewatch-reading'), expectedReading);
     assert.equal(slot.session.actorState(1).quests.get(readingNeedleQuest.id).status, 'completed');
-    assert.deepEqual(slot.world.base.save().edits.toSorted(), [...rushRoute.legs, ...markMaterials, ...readerMaterials]
-      .map(({cell}) => [...cell, 0]).toSorted());
+    const readingTicks = ticks;
+
+    const vaultPorts = {...ports, resident: ([x, y, z]) => ports.resident(x, y, z)};
+    const notifications = [];
+    trap = mountNeedlewalkVaultTrap({...vaultPorts, notify: text => notifications.push(text)});
+    register = await openNeedlewalkRegister(vaultPorts);
+    sealed = await openSealedRegister(ports, completed(reading), register.adventureEvidence, register.observeConcealed);
+    assert.ok(trap && register && sealed);
+    assert.equal(await openNeedleSettles(ports, completed(sealed), register.adventureEvidence, readHarvest), null);
+    assert.equal(await sealed.accept(), true);
+    assert.equal(await sealed.advance(), false);
+    const originalRegister = registerSource.registerReceipts;
+    assert.equal(originalRegister.length, 8);
+    assert.ok(vault.hiddenPanel.every(cell => slot.world.base.naturalAndLandmarkBlock(...cell) !== 0));
+    const [firstX, firstY, firstZ] = JSON.parse(originalRegister[0].request.evidence).body;
+    toward(vaultX + .5, firstY, firstZ);
+    toward(firstX, firstY, firstZ);
+    for (const row of originalRegister.slice(0, 7)) {
+      const [x, y, z] = JSON.parse(row.request.evidence).body;
+      toward(x, y, z);
+      assert.equal(register.interaction()?.source, row.request.source);
+      assert.deepEqual(await register.use(), JSON.parse(row.outcome));
+    }
+    assert.equal(await sealed.advance(), true);
+    assert.equal(await sealed.advance(), false);
+    assert.equal(await sealed.complete(), false);
+    const [doorX, doorY, doorZ] = vault.hiddenDoor;
+    toward(vaultX + .5, doorY, readPlayer().z);
+    toward(vaultX + .5, doorY, vaultZ + .5);
+    toward(doorX + 2.5, doorY, vaultZ + .5);
+    toward(doorX + 2.5, doorY, doorZ - .5);
+    assert.equal(trap.status()?.phase, 'ready');
+    toward(doorX + 1.83, doorY, doorZ - .5);
+    assert.equal(trap.status()?.phase, 'warning');
+    toward(doorX + 2.5, doorY, doorZ - .5);
+    for (let tick = 0; tick < 200 && trap.status()?.phase !== 'cooldown'; tick++) step();
+    assert.equal(trap.status()?.phase, 'cooldown');
+    assert.equal(trap.status()?.cycle, 1);
+    toward(doorX + .5, doorY, doorZ - .5);
+    assert.ok(vault.hiddenPanel.every(cell => slot.world.get(...cell) === slot.world.base.naturalAndLandmarkBlock(...cell)));
+    const doorOpening = originalRegister.at(-1);
+    assert.equal(register.interaction()?.source, doorOpening.request.source);
+    assert.deepEqual(await register.use(), JSON.parse(doorOpening.outcome));
+    assert.equal(await sealed.advance(), false);
+    const [chamberX, chamberY, chamberZ] = register.adventureEvidence().concealedPoint;
+    toward(chamberX + .5, chamberY, chamberZ + .5);
+    assert.equal(await sealed.advance(), true);
+    assert.equal(await sealed.complete(), true);
+    assert.deepEqual(receiptRows('adventure:needlewatch-register'), original.sealedRegister.receipts);
+    assert.equal(slot.session.actorState(1).quests.get(sealedRegisterQuest.id).status, 'completed');
+    assert.ok(vault.hiddenPanel.every(cell => slot.world.get(...cell) === 0));
+    assert.ok(trapObserved);
+    assert.equal(notifications.length, 2);
+    assert.match(notifications[0], /^Trap warning/);
+    assert.match(notifications[1], /active$/);
+    assert.equal(slot.health, 100);
+
+    ending = await openNeedleSettles(ports, completed(sealed), register.adventureEvidence, readHarvest);
+    assert.ok(ending);
+    assert.equal(await ending.accept(), true);
+    assert.equal(await ending.advance(), false);
+    const relicId = 'veilreach:artifact:surveyors-spirit-level';
+    assert.deepEqual(await register.use(), {kind: 'dungeon-reward-taken', room: vault.reward.source,
+      awards: [{itemId: relicId, quantity: 1}]});
+    assert.equal(await ending.advance(), false);
+    assert.deepEqual(await register.use({inspectLevel: true}), JSON.parse(original.needleSettles.levelSource.outcome));
+    assert.equal(await ending.advance(), true);
+    assert.equal(await ending.advance(), false);
+    assert.equal(await ending.complete(), false);
+    assert.deepEqual(receiptRows('adventure:needlewatch-level'), original.needleSettles.receipts.slice(0, 2));
+    assert.deepEqual(slot.session.actorState(1).inventory.get(relicId), {count: 1});
+    assert.equal(slot.session.actorState(1).quests.get(settlesNeedleQuest.id).status, 'active');
+    const registerRows = receiptRows(vault.sourceVersion);
+    assert.deepEqual(registerRows.slice(0, -2).map(({request, claim, outcome}) => [request.source, claim, outcome]),
+      originalRegister.map(({request, claim, outcome}) => [request.source, claim, outcome]));
+    assert.equal(registerRows.at(-1).claim, original.needleSettles.levelSource.claim);
+    const registerTicks = ticks;
+
+    toward(doorX + .5, doorY, doorZ + .5);
+    for (let tick = 0; tick < 220; tick++) step();
+    toward(doorX + .5, doorY, doorZ - .15);
+    assert.equal(trap.status()?.phase, 'warning');
+    assert.equal(trap.status()?.cycle, 2);
+    toward(doorX + .5, doorY, doorZ + .5);
+    for (let tick = 0; tick < 100; tick++) step();
+    toward(doorX + .5, doorY, doorZ - .5);
+    assert.equal(trap.status()?.phase, 'cooldown');
+    toward(doorX + 2.5, doorY, doorZ - .5);
+    toward(doorX + 2.5, doorY, vaultZ + .5);
+    toward(vaultX + .5, doorY, vaultZ + .5);
+    toward(vaultX + .5, sill, gateZ + .5);
+    walk(relayRoute.route.slice(0, junction + 1).toReversed());
+    const originalBearing = original.needleSettles.bearingSource;
+    const [craftX, craftY, craftZ] = relayRoute.originalCraftStance;
+    assert.equal(readEquipped(), wedge);
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:stone-grit'), {count: 1});
+    const {cell: spar, aim: sparAim} = sparSource.found;
+    await gather({cell: spar, aim: sparAim, route: [[Math.floor(craftX), Math.floor(craftY), Math.floor(craftZ)]]});
+    assert.equal(await gathering.craft(originalBearing.request.source), true);
+    const lastCraft = receiptRows('frontier-survival-v1').at(-1);
+    assert.equal(lastCraft.revision, originalBearing.revision);
+    assert.equal(lastCraft.outcome, originalBearing.outcome);
+    assert.equal(JSON.parse(lastCraft.request.evidence).elapsedTicks, JSON.parse(originalBearing.request.evidence).elapsedTicks);
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:frontier-spirit-level-bearing'), {count: 1});
+    assert.equal(await ending.advance(), true);
+    assert.equal(await ending.advance(), false);
+    assert.equal(await ending.complete(), false);
+    walk(relayRoute.route.slice(1));
+    assert.equal(await ending.advance(), true);
+    assert.equal(await ending.complete(), true);
+    const expectedEnding = structuredClone(original.needleSettles.receipts);
+    const actualBearing = JSON.stringify({id: lastCraft.request.source, claim: lastCraft.claim, revision: lastCraft.revision});
+    expectedEnding[2].request.evidence = expectedEnding[2].outcome = actualBearing;
+    assert.deepEqual(receiptRows('adventure:needlewatch-level'), expectedEnding);
+    assert.equal(slot.session.actorState(1).quests.get(settlesNeedleQuest.id).status, 'completed');
+    const expectedEdits = [...rushRoute.legs, ...markMaterials, ...readerMaterials].map(({cell}) => cell).concat(vault.hiddenPanel, [spar]);
+    assert.deepEqual(slot.world.base.save().edits.toSorted(), expectedEdits.map(cell => [...cell, 0]).toSorted());
+    assert.equal(slot.health, 100);
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
     console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
       crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, sightingTicks,
-      markTicks, moltTimes, readerTicks, ticks,
+      markTicks, moltTimes, readerTicks, readingTicks, registerTicks, ticks,
       stockMotion: true, originalFirstAscent: true, originalUnderCrown: true, lanterncap: cell,
       originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length,
       originalCrewCordage: true, crewRoutePoints: rushRoute.legs.map(({route}) => route.length),
       originalRelaySighting: relay.sightingLine, originalMarkerCells: markMaterials.map(({cell}) => cell), originalReturnMark: true,
-      originalReaderCells: readerMaterials.map(({cell}) => cell), originalReadingNeedle: true, originalVestibule: vault.landmark.point}));
+      originalReaderCells: readerMaterials.map(({cell}) => cell), originalReadingNeedle: true, originalVestibule: vault.landmark.point,
+      originalRegister: true, originalChamber: [chamberX, chamberY, chamberZ], exactPanelCells: vault.hiddenPanel,
+      spiritLevelInspected: true, trapObserved, health: slot.health,
+      originalBearing: true, originalBearingSpar: spar, endingRelay: relay.sightingLine}));
   } finally {
+    ending?.dispose();
+    sealed?.dispose();
+    register?.dispose();
     reading?.dispose();
     fauna?.dispose();
     mark?.dispose();
