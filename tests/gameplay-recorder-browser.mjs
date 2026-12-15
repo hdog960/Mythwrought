@@ -17,6 +17,41 @@ const traceGraphicsStartup=process.argv.includes('--trace-graphics-startup')||pr
 const traceStartup=traceGraphicsStartup||process.argv.includes('--trace-startup')||process.env.RECORDER_TRACE_STARTUP==='1';
 const defaultGpu=process.argv.includes('--default-gpu');
 const firstRecorderGesture=process.argv.includes('--first-rec-gesture');
+const verifyStageOnly=process.argv.includes('--verify-stage');
+const {RECORDER_ORIGIN:origin='http://127.0.0.1:4173/',RECORDER_EXPECTED_RELEASE:expectedRelease,
+  RECORDER_EXPECTED_MANIFEST_SHA256:expectedManifest}=process.env;
+const sha256Of=raw=>createHash('sha256').update(raw).digest('hex');
+const recorderSha256=sha256Of(await readFile(new URL('../src/gameplay-recorder.mjs',import.meta.url)));
+let stageProof;
+if(verifyStageOnly||expectedRelease||expectedManifest){
+  assert.ok(expectedRelease&&/^[a-f0-9]{64}$/.test(expectedManifest??''), 'Exact Recorder stage requires release and manifest SHA-256');
+  const base=new URL(origin);
+  assert.ok(base.protocol==='http:'&&['localhost','127.0.0.1'].includes(base.hostname), 'Use the authorized loopback stage');
+  async function served(path){
+    const response=await fetch(new URL(path,base),{signal:AbortSignal.timeout(15000)});
+    assert.ok(response.ok,path+' HTTP '+response.status);
+    return Buffer.from(await response.arrayBuffer());
+  }
+  const manifest=await served('nonblock-stage-assets.json');
+  assert.equal(sha256Of(manifest),expectedManifest);
+  const {version,assets}=JSON.parse(manifest);
+  const checkedAssets=['./src/main.mjs','./src/gameplay-recorder.mjs'];
+  const [checkedMain,checkedRecorder]=await Promise.all(checkedAssets.map(async path=>{
+    const actual=sha256Of(await served(path));
+    assert.equal(actual,assets[path],path);
+    return actual;
+  }));
+  assert.equal(checkedRecorder,recorderSha256,'Served Recorder differs from the run source checkout');
+  const [shell,worker]=await Promise.all(['index.html','sw-m5.js'].map(served));
+  assert.ok(shell.toString().includes('data-mw-release="'+expectedRelease+'"'));
+  assert.ok(worker.toString().includes("const CACHE_NAME=CACHE_PREFIX+'"+expectedRelease+"'"));
+  stageProof={origin,release:expectedRelease,manifestVersion:version,manifestSha256:expectedManifest,
+    mainSha256:checkedMain,recorderSha256:checkedRecorder};
+}
+if(verifyStageOnly){
+  console.log(JSON.stringify(stageProof));
+  process.exit(0);
+}
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,args:[
   '--enable-webgl',...(defaultGpu?[]:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
@@ -28,13 +63,12 @@ const context=await browser.newContext({
 const page=await context.newPage();
 const OUT=process.env.RECORDER_ARTIFACT_DIR||'artifacts/gameplay-recorder';
 const sourceHead=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim();
-const sha256Of=raw=>createHash('sha256').update(raw).digest('hex');
 const report={
   kind:'MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC',
   sourceHead,browser:browser.version(),graphicsMode:defaultGpu?'browser-default':'forced-swiftshader',
   manualSetup:firstRecorderGesture?'REC as first trusted input':'REC during admitted gameplay',
   captureSeconds,requestedFramesPerSecond:CAPTURE_FPS,byteLimit:MAX_CAPTURE_BYTES,
-  recorderSha256:sha256Of(await readFile(new URL('../src/gameplay-recorder.mjs',import.meta.url))),
+  recorderSha256,...(stageProof?{stageProof}:{}),
   physicalIphone:false,productionDeployed:false,
   canonicalSchema1SavePreserved:false,
   clips:[],errors:[],status:'INCOMPLETE'
@@ -400,14 +434,19 @@ async function preserveVerifiedClip(label,metadata,{manual=false}={}){
 }
 try{
   await mkdir(OUT,{recursive:true});
-  await page.goto(process.env.RECORDER_ORIGIN??'http://127.0.0.1:4173/',{waitUntil:'networkidle',timeout:30000});
+  await page.goto(origin,{waitUntil:'networkidle',timeout:30000});
+  if(stageProof||offline){
+    report.loadedRelease=await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
+    if(stageProof)assert.equal(report.loadedRelease,stageProof.release);
+  }
   if(offline){
     await page.waitForFunction(()=>Boolean(navigator.serviceWorker.controller),null,{timeout:60000,polling:200});
-    const release=await page.locator('meta[data-mw-release]').getAttribute('data-mw-release');
     await context.setOffline(true);
-    await page.reload({waitUntil:'domcontentloaded'});
+    const documentResponse=await page.reload({waitUntil:'domcontentloaded'});
+    report.documentFromServiceWorker=documentResponse?.fromServiceWorker()===true;
+    assert.ok(report.documentFromServiceWorker,'Disconnected Recorder document did not come from the installed service worker');
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
-    assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),release);
+    assert.equal(await page.locator('meta[data-mw-release]').getAttribute('data-mw-release'),report.loadedRelease);
     report.installedOffline=true;
   }
   await page.waitForFunction(()=>Number(document.querySelector('#scene')?.dataset.loadedChunks)===25,
