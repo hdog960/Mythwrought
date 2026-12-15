@@ -1,0 +1,80 @@
+{
+  "status": "Three narrowly corrected original City camera views are ready for actual daylight capture.",
+  "source": {
+    "canonicalId": "r1:farm-barn:desert:large:001",
+    "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "origin": [
+      2677,
+      10,
+      -299
+    ],
+    "turns": 0
+  },
+  "scope": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1467945716:3:-1"
+  },
+  "receiptPavingSha256": "e51c43c8cff8264b95feb478e912f07c5e1dc75097f78e30ac2cbc9a9f760cfe",
+  "archiveReads": 0,
+  "firstVisualReportSha256": "15c2dd99903cd609b6e2eab69cdaec582a689df9b72f40e981b0239a6c13d9e8",
+  "preflightLauncherRefusal": {
+    "exit": 1,
+    "elapsedSeconds": 0.4524205,
+    "message": "ReferenceError: Cannot access 'sungateSupplement' before initialization",
+    "stage": "before Chromium or any browser profile writes",
+    "correction": "Initialize the supplemental scope flag before checking immutable initial evidence."
+  },
+  "corrections": [
+    {
+      "view": "rear",
+      "pose": [
+        2691.5,
+        12,
+        -253.5
+      ],
+      "lowerWallNativeSightlines": 24,
+      "priorLowerWallSightlines": 21,
+      "bodyAndRoofNativeFramePreserved": true
+    },
+    {
+      "view": "entrance",
+      "pose": [
+        2691.5,
+        10,
+        -306.5
+      ],
+      "distinctActualOuterSill": [
+        2691,
+        10,
+        -299
+      ],
+      "clearApertureSamples": 28,
+      "visiblePavingCount": 9,
+      "actorControl": "Read the real registered worker schedule and wait for the visitor opening to clear. Preserve active worker and movement."
+    },
+    {
+      "view": "threshing-plinth-no-crops",
+      "pose": [
+        2687.5,
+        11,
+        -289.5
+      ],
+      "readableOriginalCourtPoints": 6,
+      "priorCourtPoints": 2,
+      "exactOriginalTimberCorners": 8
+    }
+  ],
+  "discovery": {
+    "path": "original-oasiscourt-sungate-supplement-optics-native-diagnostic.json.gz",
+    "sha256": "583149a60712ed5b314b9bf0783f9e7c9327fbd947a19b886b57fa0c530b26b4",
+    "elapsedMs": 20969
+  },
+  "exactPlan": {
+    "path": "original-oasiscourt-sungate-native-supplement-plan.json.gz",
+    "sha256": "fbbcd241af80a804f86fab0b25536a0a742e59f9833c1586a05c60a9a3b72d53"
+  },
+  "visualApproval": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false
+}

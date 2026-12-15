@@ -1,0 +1,64 @@
+{
+  "status": "Original City front, rear, public road threshold and each of eight authored timber bodies have physically grounded native optical positions.",
+  "scope": {
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:1467945716:3:-1"
+  },
+  "exactSource": {
+    "canonicalId": "r1:farm-barn:desert:large:001",
+    "sourceVersion": "49a7f293703bb405fd9d4b423ee415f90b0d9f146c26831516b67edc46531344",
+    "origin": [
+      2677,
+      10,
+      -299
+    ],
+    "turns": 0
+  },
+  "originalFixtureSha256": "9959b831689085eeba6901d4a1c50812d7ed2b38cbbeb5a3bce104edd0a975a2",
+  "pavedStageSha256": "e51c43c8cff8264b95feb478e912f07c5e1dc75097f78e30ac2cbc9a9f760cfe",
+  "diagnostic": {
+    "path": "original-oasiscourt-sungate-native-optics-diagnostic.json.gz",
+    "rawSha256": "e911dd609c90d0b8e3ee5213d5ab8654997397838c297bfed1b4e1f80f92b2e5",
+    "gzipSha256": "a0cf127542025ce18597de65386abafb1617490d368f377709587fbeb2d1392f",
+    "elapsedMs": 17138
+  },
+  "reproducibleAudit": {
+    "path": "original-oasiscourt-sungate-native-visual-plan.json.gz",
+    "sha256": "c46a35a981da5537152ac5ff228783456a996564dee5a8e81a8a8f9aeb4df54b",
+    "run": "node tools/civilization/audit-desert-workplace-visuals.mjs BUILDER_CHECKOUT OUTPUT --sungate-oasiscourt [AUTHENTICATED_GEOMETRY_TRANSFER]"
+  },
+  "stage": {
+    "manifestSha256": "1af804f7a52c13bf16085ad3d2f97f1d9774a6cab3238d882fcba129a7f835ae",
+    "build": "20261214-v125212"
+  },
+  "chosenEntrance": {
+    "stance": [
+      2693.5,
+      10,
+      -306.5
+    ],
+    "aim": [
+      2695,
+      10.55,
+      -303
+    ],
+    "actualOuterSill": [
+      2691,
+      10,
+      -299
+    ],
+    "verifiedApertureSamples": 28,
+    "physicallyVisiblePaving": 9,
+    "projectedRoadRegionPixels": [
+      483,
+      156
+    ]
+  },
+  "guard": "The inner portal marker sits one block behind the authentic outer sill. The scout initially reported zero combined views using the interior support plane. At the same approach and camera the first physical ray hits the outer authored sill. The corrected aperture proof covers each of the original three door columns and the unmodified adjacent paved road.",
+  "firstScoutDiagnostic": "The initial local native script stopped at a shadowed variable before producing evidence. The corrected strict scout verified the authored views and zero candidates for the wrong support plane. The retained diagnostic and standard native audit authenticate the actual original support without changing geometry.",
+  "archiveReads": 0,
+  "visualApproval": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false
+}
