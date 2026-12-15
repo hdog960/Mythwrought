@@ -1,0 +1,7 @@
+# Exact v1272 installed UNI chapters one through four
+
+The verified Business Kite revision-7 cold checkpoint supplied the starting save. The exact v1272 package at `6e115d90ebcb0be3a4c2bf43f035a6c2a6362db1` used release `20261214-construction-cells-and-kite-read-rc1` and manifest `dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669`. Chromium disconnected transport was measured before each signed worker boot without redoing the original Kite ground route. [Exact Kite cold proof](business-v1272-kite-exact-cold.json)
+
+The First Ascent, Under the Crown, The Return Route and A Line for the Next Crew completed through the stock world and Journal. All three original rushes and the Cordage craft advanced the canonical Gathering journal to revision 6. A separate restored Chromium process recovered the exact revision-55 save, recording SHA-256 `ba3e60afab1f368f6b7fd3f5145cb243ee83887ca8890571534be0207c9bc909`, plus matching Journal and Gathering bytes. The original browser run took 576.996 seconds, including 231.735 seconds of measured movement and no browser/GPU errors. [Exact stock and disconnected report](business-v1272-uni-chapters-one-to-four-stock.json.gz)
+
+This witness qualifies the four recorded chapters on the tested package. The original Missing Return Mark uses a new copy of the verified closed revision-55 profile with corrected vent coverage. The retained runner correction establishes genuine disconnected transport before the offline stock navigation. [Portable transport patch](business-v1272-uni-transport.patch)
