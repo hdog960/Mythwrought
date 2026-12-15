@@ -6,6 +6,9 @@ import { pathToFileURL } from 'node:url';
 import { gunzipSync, gzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
 import { Manual14ChunkBudgetExceeded, manual14ChunkKey, meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
+import { PACK3_ROOF_INSTANCE_FIELDS, PACK3_ROOF_STRIP_SELECTORS } from '../../src/builder-assets/pack3-roof-instancing.mjs';
+import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { housePositions, placeHouse, validateHearthManual14Budget } from '../../src/civilization/hearth-materializer.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
@@ -19,8 +22,10 @@ import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geome
 import { createWorldQuery } from '../../src/mobs/world-query.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
 import { worldSlotKey } from '../../src/seeds.mjs';
-import { BLOCK } from '../../src/voxel.mjs';
-import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { combineTerrainVertices, composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
+import { BLOCK, meshChunk } from '../../src/voxel.mjs';
+import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
+import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
 import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { nativeHearthOverlay } from './native-hearth-overlay.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
@@ -45,6 +50,26 @@ const derivedWorkdayIntents = {
   'bath-attendant': { travel: ['walk-to-bathing-court', 'return-to-changing-room'],
     rest: ['attend-bathing-court', 'attend-changing-room'] },
 };
+
+function readInstancedHearthComposition(world, layers, sections) {
+  const digest = view => sha(Buffer.from(view.buffer, view.byteOffset, view.byteLength));
+  return sections.map(owner => {
+    const [x, z, section] = owner.split(',').map(Number), key = runtimeMeshKey(x, z, section);
+    const manual = meshManual14Chunk(layers.manual14.layer, x, z, section);
+    const original = meshChunk(world, x, z, section);
+    const upper = section > 0 ? layers.pack5.layer.upperMesh(key) : null;
+    const { vertices, indices, roofInstances } = composeTerrainMesh(original, layers.pack3.runtime, manual.opaque, upper,
+      x, z, section, manual.packedOpaque, manual.indexedOpaque);
+    assert.ok(roofInstances?.length, 'Original receiving scope did not produce the expected Pack 3 strip');
+    const naturalWater = pack2WaterSectionVertices(world, x, z, section);
+    const water = manual.packedOpaque || manual.indexedOpaque ? naturalWater : combineTerrainVertices(naturalWater, manual.transparent);
+    const bytes = validateUpperSectionGeometry(vertices, water, indices, manual.packedOpaque, roofInstances);
+    const instances = roofInstances.length / PACK3_ROOF_INSTANCE_FIELDS;
+    return { key, bytes, trianglePrefixIndices: indices.length, instances,
+      stripInputs: instances * PACK3_ROOF_STRIP_SELECTORS.length, sourceTerrain: digest(original),
+      vertices: digest(vertices), indices: digest(indices), roofInstances: digest(roofInstances), water: digest(water) };
+  });
+}
 
 function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementContract) {
   const { width, height, depth } = blueprint.footprint;
@@ -81,7 +106,7 @@ function openPortalPlacement(blueprint, sourceVersion, turns, createPlacementCon
 }
 
 export async function qualifyHearthBatch({ builder, builderHead, inherited, sources, git, batch, geometryDirectory,
-  transfers, previous, allowCompactPack1 = false }) {
+  transfers, previous, allowCompactPack1 = false, roofInstanceWitnesses }) {
   const load = path => import(pathToFileURL(resolve(builder, path)));
   const [doorSource, { auditM1PhysicalSources }, { createPlacementContract, planBuildingPlacement },
     { createHearthFixtureContract }, hearthSchema, communitySchema] = await Promise.all([
@@ -99,6 +124,7 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
     const { biome, category } = inherited.get(canonicalId);
     const result = { canonicalId, sourceVersion, biome, category,
       producer: { path: original.sourcePath, blob: original.sourceBlob } };
+    const roofWitness = roofInstanceWitnesses?.get(canonicalId);
     const prior = previous?.get(canonicalId), previousResult = prior?.row;
     if (previousResult?.sourceVersion === sourceVersion && previousResult.producer.path === original.sourcePath &&
         previousResult.producer.blob === original.sourceBlob) {
@@ -164,6 +190,13 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       let origin;
       if (testedSite) {
         origin = [sectionCoordinate(testedSite.origin[0]), testedSite.origin[1], sectionCoordinate(testedSite.origin[2])];
+      } else if (roofWitness) {
+        assert.equal(roofWitness.version, sourceVersion);
+        origin = roofWitness.alignment;
+        const manualCells = overlay.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset));
+        const north = { origin, turns: 0, entrances: [{ facing: 'north' }] };
+        if (manualCells.length) validateHearthManual14Budget(manualCells, north, housePositions(overlay, north).at, allowCompactPack1);
+        result.roofAlignment = { origin, instancedSections: roofWitness.sections };
       } else {
         check = 'native-roof-alignment';
         const manualCells = overlay.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset));
@@ -225,10 +258,16 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       const memory = new Map();
       const storage = { getItem: key => memory.get(key) ?? null, setItem: (key, value) => memory.set(key, String(value)),
         removeItem: key => memory.delete(key) };
+      const mount = owner => mountSettlementConstruction(owner, storage, { includePack3, allowCompactPack1,
+        ...(roofWitness && { pack3Bridge: createPack3LiveBridge(owner, storage, { allowRoofInstancing: true }) }) });
       const world = new Pack2LiveWorld(fresh());
-      const layers = mountSettlementConstruction(world, storage, { includePack3, allowCompactPack1 });
+      const layers = mount(world);
       check = 'native-construction-and-render-budget';
       placeHouse(world, layers, overlay, plan, positions.at);
+      if (roofWitness) {
+        check = 'native-strip-receiving-composition';
+        result.composedRoof = readInstancedHearthComposition(world, layers, roofWitness.sections);
+      }
       check = 'cold-native-save';
       assert.ok(savePack2LiveWorld(storage, world).ok);
       const baseImage = world.save(), coldBase = fresh();
@@ -236,10 +275,11 @@ export async function qualifyHearthBatch({ builder, builderHead, inherited, sour
       for (const [x, y, z, id, rotation] of JSON.parse(storage.getItem(worldSlotKey(world.seed))).edits)
         assert.ok(coldBase.set(x, y, z, id, rotation ?? 0));
       const { world: cold } = loadPack2LiveWorld(storage, coldBase);
-      const state = mountSettlementConstruction(cold, storage, { includePack3, allowCompactPack1 });
+      const state = mount(cold);
       const snapshot = [cold.save(), cold.pack2Snapshot(), state.manual14.snapshot(), state.pack5.snapshot(), state.pack3?.runtime.serialize() ?? null];
       assert.deepEqual(snapshot, [baseImage, world.pack2Snapshot(), layers.manual14.snapshot(), layers.pack5.snapshot(), layers.pack3?.runtime.serialize() ?? null]);
       result.nativeSnapshot = sha(JSON.stringify(snapshot));
+      if (roofWitness) assert.deepEqual(readInstancedHearthComposition(cold, state, roofWitness.sections), result.composedRoof);
       if (allowCompactPack1) {
         const layer = state.manual14.layer;
         const sections = new Set(layer.entries().map(row => manual14ChunkKey(row.at)));
