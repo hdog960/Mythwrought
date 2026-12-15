@@ -55,13 +55,13 @@ export function commitPack3Overlay(storage,{backupMismatch='Pack 3 previous-good
 
 // Only this live bridge performs storage writes, with readback verification,
 // rollback and a hard read-only stop on ambiguous storage failure.
-export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed}={}){
+export function createPack3LiveBridge(world,storage,{worldId='seed-'+world?.seed,allowRoofInstancing=false}={}){
   if(!world||!Number.isSafeInteger(world.seed)||typeof world.get!=='function'||
       !(world.edits instanceof Map)||!storage||
       typeof storage.getItem!=='function'||typeof storage.setItem!=='function'||
       typeof storage.removeItem!=='function')
     throw new TypeError('Invalid Pack 3 live bridge inputs');
-  const runtime=createPack3RuntimeStage(world,{worldId,maxCells:PACK3_RUNTIME_LIMIT,allowIndexed:true});
+  const runtime=createPack3RuntimeStage(world,{worldId,maxCells:PACK3_RUNTIME_LIMIT,allowIndexed:true,allowRoofInstancing});
   const key=pack3OverlayKey(world.seed);
   const backupKey=key+PACK3_OVERLAY_PREVIOUS_GOOD_SUFFIX;
   let blocked=null,lastSeenRaw=null,lastSeenSnapshot;

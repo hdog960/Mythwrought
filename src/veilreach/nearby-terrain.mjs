@@ -1,6 +1,8 @@
 import {physicalRegionAt,runtimeMeshKey,runtimeSectionBounds,runtimeSectionForY,UPPER_SECTION_COUNT,upperOccupancy} from '../world-height.mjs';
-import {UPPER_SECTION_BYTES,UPPER_RESIDENT_BYTES,UPPER_STAGE_BYTES,terrainGpuChunkBytes,upperGpuStats} from '../world-height-budget.mjs';
+import {UPPER_SECTION_BYTES,UPPER_RESIDENT_BYTES,UPPER_STAGE_BYTES,terrainGpuChunkBytes,upperGpuStats,validateUpperSectionGeometry} from '../world-height-budget.mjs';
 import {GpuUploadRetry,uploadPackedOpaqueTerrain} from '../gpu-recovery.mjs';
+import {pack3RoofInstanceBytes} from '../builder-assets/pack3-roof-instancing.mjs';
+import {deletePack3RoofInstances} from '../builder-assets/pack3-roof-instance-gpu.mjs';
 import {veilreachProductionVP} from './native-volume-appearance.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './native-volume-frustum.mjs';
 import {raycast} from '../voxel.mjs';
@@ -79,7 +81,7 @@ function* pack(vertices,sourceBytes){
   return {vertices:new Uint8Array(packed,0,unique*stride),indices,count,bounds:veilreachUploadedBounds(vertices)};
 }
 
-export function createVeilreachNearbyTerrain(gl){
+export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
   const entries=new Map(), empty=new Set(), retry=new GpuUploadRetry();
   const tooLarge=new Map(), witnessed=new Map();
   let bytes=0, available=0, job=null, source=null, focus='', desired=[], ranks=new Map(), probes=[], failures=0,
@@ -93,6 +95,7 @@ export function createVeilreachNearbyTerrain(gl){
         if(part?.buffer)gl.deleteBuffer(part.buffer);
         if(part?.index)gl.deleteBuffer(part.index);
       }
+      if(entry.instancedRoof)deletePack3RoofInstances(gl,entry.instancedRoof);
     }
     entries.delete(key);bytes-=entry.bytes;revision++;
   }
@@ -145,9 +148,9 @@ export function createVeilreachNearbyTerrain(gl){
     ranks=new Map(desired.map(item=>[item.key,item.rank]));
     for(const [key,entry] of entries){
       if(Math.max(Math.abs(entry.x-cx),Math.abs(entry.z-cz),Math.abs(entry.section-section))>range)remove(key);
-      else if(entry.opaque?.bounds||entry.packedOpaque?.bounds){
+      else if(entry.opaque?.bounds||entry.packedOpaque?.bounds||entry.instancedRoof?.bounds){
         const rank=Math.min(viewRank(camera,planes,padded,entry.opaque?.bounds),
-          viewRank(camera,planes,padded,entry.packedOpaque?.bounds));
+          viewRank(camera,planes,padded,entry.packedOpaque?.bounds),viewRank(camera,planes,padded,entry.instancedRoof?.bounds));
         if(ranks.has(key)&&!witnessed.has(key))ranks.set(key,Number.isFinite(rank)?rank:radius*2);
       }
     }
@@ -159,17 +162,19 @@ export function createVeilreachNearbyTerrain(gl){
   }
   function prepare(item,mesh){
     return (function*(){
-      const {vertices,indices,water,packedOpaque}=yield*mesh(item.x,item.z,item.section);
+      const {vertices,indices,water,packedOpaque,roofInstances}=yield*mesh(item.x,item.z,item.section);
       const packedBytes=packedOpaque?packedOpaque.vertices.byteLength+packedOpaque.indices.byteLength:0;
-      const originalBytes=vertices.byteLength+water.byteLength+(indices?.byteLength??0)+packedBytes;
+      const instanceBytes=roofInstances?pack3RoofInstanceBytes(roofInstances)+indices.byteLength:0;
+      const originalBytes=roofInstances?validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances):
+        vertices.byteLength+water.byteLength+(indices?.byteLength??0)+packedBytes;
       if(originalBytes>UPPER_SECTION_BYTES)throw Error('Nearby terrain section exceeds the original mesh budget');
       const opaque=indices?{vertices,indices,count:indices.length,bounds:veilreachUploadedBounds(vertices),exact:true}:
         yield*pack(vertices,originalBytes);
       const transparent=yield*pack(water,originalBytes);
-      const size=opaque.vertices.byteLength+opaque.indices.byteLength+transparent.vertices.byteLength+transparent.indices.byteLength+packedBytes;
+      const size=opaque.vertices.byteLength+opaque.indices.byteLength+transparent.vertices.byteLength+transparent.indices.byteLength+packedBytes+instanceBytes;
       if(originalBytes*2>UPPER_STAGE_BYTES||size>UPPER_SECTION_BYTES)
         throw Error('Nearby terrain staging exceeds the renderer budget');
-      return {opaque,transparent,packedOpaque,size};
+      return {opaque,transparent,packedOpaque,roofInstances,size};
     })();
   }
   function upload(cpu){
@@ -244,23 +249,25 @@ export function createVeilreachNearbyTerrain(gl){
       do{part=item.work.next();}while(!part.done&&performance.now()<deadline);
       if(!part.done){item.stagedBytes=part.value;return false;}
       job=null;
-      const {opaque,transparent,packedOpaque,size}=part.value;
+      const {opaque,transparent,packedOpaque,roofInstances,size}=part.value;
       if(!size){empty.add(item.key);return true;}
       const retired=retirement(item.key,size);
       if(!retired){tooLarge.set(item.key,{size,revision});return true;}
-      let solid=null,packed=null,water=null;
+      let solid=null,packed=null,instancedRoof=null,water=null;
       try{
         solid=upload(opaque);
         if(packedOpaque){
           packed=uploadPackedOpaqueTerrain(gl,packedOpaque);
           packed.bounds=veilreachUploadedBounds(packedOpaque.vertices,8);
         }
+        if(roofInstances)instancedRoof=uploadInstancedRoof(roofInstances,opaque.indices.byteLength);
         water=upload(transparent);
         for(const key of retired)remove(key);
-        register(item.key,{x:item.x,z:item.z,section:item.section,opaque:solid,packedOpaque:packed,water,bytes:size});
+        register(item.key,{x:item.x,z:item.z,section:item.section,opaque:solid,packedOpaque:packed,instancedRoof,water,bytes:size});
         tooLarge.delete(item.key);retry.success(item.key);
       }catch(error){
         for(const item of [solid,packed,water])if(item){gl.deleteBuffer(item.buffer);gl.deleteBuffer(item.index);}
+        if(instancedRoof)deletePack3RoofInstances(gl,instancedRoof);
         throw error;
       }
     }catch(error){
@@ -329,10 +336,10 @@ export function createVeilreachNearbyTerrain(gl){
     const retired=retirement(key,size);
     if(!retired)return false;
     for(const id of retired)remove(id);
-    const {x,z,section,buffer,count,indexBuffer,indexCount,packedOpaque,waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
+    const {x,z,section,buffer,count,indexBuffer,indexCount,packedOpaque,instancedRoof,waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
     register(key,{x,z,section,bytes:size,
       opaque:buffer?{buffer,count:indexBuffer?indexCount:count,index:indexBuffer,exact:Boolean(indexBuffer),bounds:visualBounds}:null,
-      packedOpaque,
+      packedOpaque,instancedRoof,
       water:waterBuffer?{buffer:waterBuffer,count:waterCount,bounds:waterVisualBounds}:null});
     return true;
   }

@@ -35,7 +35,12 @@ export function combineTerrainVertices(base, extra) {
 export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings) {
   const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
   const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
-  const compact = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section) : null;
+  const compact = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section, { requireRoofInstanceStaging(bytes) {
+    const sourceSpans = [original.buffer, fittings.buffer, furniture?.buffer, indexedFittings?.vertices.buffer,
+      indexedFittings?.indices.buffer, ...packedSources].filter(Boolean);
+    for (const source of new Set(sourceSpans)) bytes += source.byteLength;
+    requireUpperStaging(bytes);
+  } }) : null;
   if (compact?.roofInstances) {
     const { roofInstances, roofInstanceScratchBytes } = compact;
     const parts = [original, fittings, indexedFittings, furniture, compact].filter(Boolean);
