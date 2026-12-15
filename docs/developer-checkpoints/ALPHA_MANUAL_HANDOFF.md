@@ -165,6 +165,12 @@ Duplicative RPG now uses the original Needlewatch Missing Return Mark quest thro
 
 Full integration workflow `49439311656` was dispatched from the verified v1259 checkpoint so later development checkpoints can advance independently. The separate v1257 graphics trace and installed v1254 Recorder outputs retain their own exact results. [v1259 full verification](https://github.com/hdog960/Mythwrought/actions/runs/49439311656)
 
+#### v1261 development intake
+
+Sirocco Rift-Court Thermae's exact original worker and masonry variant now use the shared City bathhouse owner. Both signed native City mounts preserved the original 71-position attendant workday. The first isolated v125912 stock bathing court passed in 69.303 seconds and a separate disconnected Chromium launch recovered the same map point, attendant, service ledger and construction receipts in 10.067 seconds. The scoped original remains withheld from the unchanged 197-version production catalog pending individual visual review and private catalog gates. [Exact Sirocco service and independent cold](evidence/2026-12-14/original-sirocco-v125912-stock-bath-and-independent-cold.json)
+
+The original seed-30248 v56 hub-to-bridge verifier captured 17 grounded native waypoints and all 13 original physical room, key and hatch actions. Its revision-15 journal and untouched deck exactly reproduce the preceding native evidence. The extended exact v1260 installed run starts at ordinary spawn and uses the normal First Descent, key and hatch controls in one profile. Combat remains separately qualified in its existing scope. [Native branch and installed runner](evidence/2026-12-14/original-underworld-30248-v56-to-mimic-native.md)
+
 ## Historical Business-to-Personal transfer
 
 The December 11 creator instructions assign the rest of Alpha development to Personal Codex and direct the Business session to stop at its next verified checkpoint. Open the canonical branch in a clean checkout and run `node tools/devkit/continuity.mjs status`. The reported remote HEAD and the active owner record govern the transition. [Ownership and recovery procedure](../CROSS_CODEX_CONTINUITY.md)
