@@ -17,6 +17,8 @@ const mountainCenterOffsets = [[0, -120], [0, 120], [-120, 0], [120, 0],
   [-120, -120], [-120, 120], [120, -120], [120, 120], [0, 0]];
 const forestClearingOffsets = [[0, -48], [-48, 0], [48, 0], [0, 48], [-48, -48], [48, -48], [-48, 48], [48, 48],
   [0, -96], [-96, 0], [96, 0], [0, 96]];
+const nearbyForestClearingOffsets = [[0, -24], [-24, 0], [24, 0], [0, 24],
+  [-24, -24], [24, -24], [-24, 24], [24, 24]];
 const desertDistrictOffsets = [[0, -120], [-120, 0], [120, 0], [0, 120], [-120, -120], [120, -120], [-120, 120], [120, 120]];
 const siteLimits = {
   village: { radius: 16, relief: 6 },
@@ -177,7 +179,7 @@ export function discoverProceduralSettlementSite(world, regionX, regionZ, candid
 export function* proceduralSettlementSites(world, regionX, regionZ) {
   const primary = discoverSettlementSite(world, regionX, regionZ);
   if (primary) yield primary;
-  yield* forestVillageAlternates(world, regionX, regionZ);
+  yield* forestVillageAlternates(world, regionX, regionZ, !primary);
   if (!primary) {
     const mountain = readMountainAlternate(world, regionX, regionZ);
     if (mountain) {
@@ -205,7 +207,7 @@ function* desertDistrictAlternates(world, regionX, regionZ) {
   }
 }
 
-function* forestVillageAlternates(world, regionX, regionZ) {
+function* forestVillageAlternates(world, regionX, regionZ, allowNearbyClearing) {
   const base = world.base ?? world, { seed } = base;
   if (!isConnectedUnderworldGenerator(base.generationProfile?.generator) ||
       !Number.isSafeInteger(regionX) || !Number.isSafeInteger(regionZ) ||
@@ -213,10 +215,18 @@ function* forestVillageAlternates(world, regionX, regionZ) {
       settlementClassAtRegion(seed, regionX, regionZ) !== 'village') return;
   const [x, z] = primarySettlementCenter(seed, regionX, regionZ);
   if (settlementBiomeAt(x, z, seed) !== 'enchanted-forest') return;
-  for (const [dx, dz] of forestClearingOffsets) {
-    if (settlementBiomeAt(x + dx, z + dz, seed) !== 'enchanted-forest') continue;
-    const candidate = readSettlementSite(world, seed, regionX, regionZ, 'village', x + dx, z + dz);
-    if (candidate) yield candidate;
+  // Keep every existing candidate when this region already has a site.
+  // Both offset rings and the village footprint stay within the seeded region.
+  for (const offsets of [forestClearingOffsets, nearbyForestClearingOffsets]) {
+    let found = false;
+    for (const [dx, dz] of offsets) {
+      if (settlementBiomeAt(x + dx, z + dz, seed) !== 'enchanted-forest') continue;
+      const candidate = readSettlementSite(world, seed, regionX, regionZ, 'village', x + dx, z + dz);
+      if (!candidate) continue;
+      found = true;
+      yield candidate;
+    }
+    if (found || !allowNearbyClearing) return;
   }
 }
 
