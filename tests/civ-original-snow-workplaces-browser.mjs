@@ -71,8 +71,8 @@ const desertPairs = [
 const desertPair = desertPath && desertPairs.find(({ barn, bath }) =>
   selection.length === 2 && selection.some(plot => plot.canonicalId === barn) && selection.some(plot => plot.canonicalId === bath));
 assert.ok(!desertPath || desertPair, 'The exact Desert workplace pair is required');
-assert.ok(!(desertResumePath || desertInitialProof || desertPreviousSupplementPath) || desertPair === desertPairs[0],
-  'Earlier interrupted or supplemental evidence belongs to Sunbreak and Sunharp');
+assert.ok(!(desertResumePath || desertPreviousSupplementPath) || desertPair === desertPairs[0],
+  'Earlier interrupted or repeated supplemental evidence belongs to Sunbreak and Sunharp');
 const desertServiceStage = desertPair &&
   'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture';
 const isolated = Boolean(original || pairPath);
@@ -174,13 +174,17 @@ if (desertPlan) {
   assert.deepEqual([desertPlan.scope, desertPlan.fixtureSha256, desertPlan.placementSha256, desertPlan.pavingSha256],
     [scope, sha(bytes), placementSha256, pavedStageSha256]);
   const finalView = desertPlan.rearOnly ? 'rear' : desertPlan.entranceOnly ? 'entrance' : null;
+  const nextPairEntrances = desertPlan.nextPairEntrances === true;
+  assert.ok(!nextPairEntrances || desertPair === desertPairs[1] && !finalView && !desertPlan.supplemental);
+  assert.ok(!desertInitial || desertPair === desertPairs[0] || nextPairEntrances,
+    'Duneshift and Dunewave supplements must use their own entrance plan');
   const chosenPlots = finalView === 'rear' ? [selection[0]] : finalView === 'entrance' ? [selection[1]] : selection;
   assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), chosenPlots);
-  assert.equal(Boolean(desertPlan.supplemental || finalView), Boolean(desertInitial));
+  assert.equal(Boolean(desertPlan.supplemental || finalView || nextPairEntrances), Boolean(desertInitial));
   assert.equal(Boolean(finalView), Boolean(desertPriorSupplement));
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
     finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] :
-      desertInitial ? [[913, 4], [570, 3]] : desertPair.firstVisualCounts);
+      nextPairEntrances ? [[656, 1], [936, 1]] : desertInitial ? [[913, 4], [570, 3]] : desertPair.firstVisualCounts);
   assert.equal(desertPlan.status, 'native capture locations verified');
   assert.equal(desertPlan.pendingCanonicalReview, true);
   assert.equal(desertPlan.productionQualified, false);
@@ -194,8 +198,9 @@ if (desertPlan) {
     assert.deepEqual([desertInitial.visual.paidEvidenceSha256, desertInitial.visual.paidLedgerSha256],
       [sha(desertVisualBytes), desertPaid.cold.ledgerSha256]);
     assert.deepEqual(desertInitial.visual.selections.map(({ plot }) => plot), selection);
-    assert.deepEqual(desertPlan.selections.map(({ views }) => views.map(({ id }) => id)),
-      finalView ? [[finalView]] : [['front', 'rear', 'inert-dune-scale', 'shipping-arch-sign'], ['entrance', 'quartz-cloak-seal', 'sunset-bath-route']]);
+    assert.deepEqual(desertPlan.selections.map(({ views }) => views.map(({ id }) => id)), finalView ? [[finalView]] :
+      nextPairEntrances ? [['entrance'], ['entrance']] :
+        [['front', 'rear', 'inert-dune-scale', 'shipping-arch-sign'], ['entrance', 'quartz-cloak-seal', 'sunset-bath-route']]);
   }
   if (desertPriorSupplement) {
     assert.deepEqual([desertPriorSupplement.scope, desertPriorSupplement.receipts, desertPriorSupplement.release, desertPriorSupplement.errors],
