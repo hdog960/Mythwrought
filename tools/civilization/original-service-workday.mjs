@@ -132,7 +132,8 @@ function originalRegionalStall(world, blueprint, plan, orient, grounded, group) 
     if (!inHall(staffAt) || !grounded(staffAt) || [visitorAt, station].some(at => at.join() === staffAt.join())) return [];
     const [staffX, staffY, staffZ] = staffAt;
     return [{ visitor: { name: group.name, x, y, z }, staff: { name: group.display, x: staffX, y: staffY, z: staffZ },
-      serving: [station], sourceAnchors: { counter: counter.at, stock: display.at }, fixtures: [counter, display], inHall }];
+      serving: [station], sourceAnchors: { counter: counter.at, stock: display.at }, fixtures: [counter, display],
+      inHall, requiresStockNavigation: true }];
   });
 }
 
@@ -428,7 +429,7 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
     const result = findRoute(query, movement, a, b, { quota: 6, radius: 2 });
     return result.status === 'complete' && result.nodes.length === 1;
   };
-  const knownLegs = { steering: new Map(), navigation: new Map() };
+  const knownLegs = { steering: new Map(), navigation: new Map(), stock: new Map() };
   const verifiedStalls = new Map();
   workstation:
   for (const workday of workstations) {
@@ -438,8 +439,14 @@ export function verifyAuthoredServiceWorkday(world, blueprint, plan, { marketSta
     assert.ok(workday.serving.length > 0, 'Original service area lacks a separate grounded staff stance');
     const stations = new Set(workday.serving.map(local => local.join(',')));
     const useSteering = workday.sourceAnchors && !produceCounter;
-    const walk = useSteering ? (a, b) => walkResidentRoute(query, [a, b], world.seed, movement).ok : certified;
-    const known = useSteering ? knownLegs.steering : knownLegs.navigation;
+    const walk = useSteering ? (a, b) => {
+      if (workday.requiresStockNavigation) {
+        const result = findRoute(query, movement, a, b, { quota: 8, radius: 5 });
+        if (result.status !== 'complete' || result.nodes.length !== 1) return false;
+      }
+      return walkResidentRoute(query, [a, b], world.seed, movement).ok;
+    } : certified;
+    const known = workday.requiresStockNavigation ? knownLegs.stock : useSteering ? knownLegs.steering : knownLegs.navigation;
     const queue = [{ local: staffAt, previous: null }], reached = new Set([staffAt.join(',')]);
     for (let index = 0; index < queue.length; index++) {
       const current = queue[index];
