@@ -157,6 +157,22 @@ const countQuills = count => wait(({item, count}) => {
   const actor = game?.duplicativeActor(1);
   return !temporal?.paused && !temporal?.replayBacklog && actor?.inventory[item]?.count === count && temporal.inventory[item] === count;
 }, {item, count});
+async function saveLife() {
+  if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+  const advanced = page.locator('#advancedMenu');
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+  await page.locator('#save').tap();
+  await page.getByText('Lifetime and discoveries verified and saved', {exact: true}).waitFor();
+  const snapshot = await ready();
+  verifySource(snapshot);
+  return snapshot;
+}
+const collectionState = () => page.evaluate(item => {
+  const game = window.__mythwroughtTest, temporal = game?.duplicativeStatus(), actor = game?.duplicativeActor(1);
+  return {clock: temporal?.statistics.currentTime, revision: temporal?.revision, paused: temporal?.paused,
+    actorQuills: actor?.inventory[item]?.count ?? 0, ownerQuills: temporal?.inventory[item] ?? 0,
+    status: document.getElementById('status')?.textContent, pose: game?.m5ObservedPose()};
+}, item);
 async function walk(key, targets) {
   const output = report[key] = [];
   for (let index = 0; index < targets.length; index += 24) {
@@ -313,26 +329,31 @@ try {
     report.stage = 'walk the original Windcut crest and naturally visit the Kite habitat';
     await walk('crest', centers(crestPrefix));
     await walk('habitat', habitatStops);
+    report.stage = 'preserve the actual reached habitat through stock Save';
+    const approachSave = await saveLife();
+    report.approachSave = {revision: approachSave.temporal.revision, pose: approachSave.pose};
+    await page.locator('#closeHelp').tap();
     report.stage = 'observe both original natural flights and grounded perch returns';
     await save();
     report.flights = await observeKites();
     assert.ok(report.flights.pass, JSON.stringify(report.flights));
     report.stage = 'collect the original naturally shed quills through stock controls';
+    report.collections = [];
     for (const [index, [x, feet, z]] of origins.entries()) {
       await walk('perch' + index, [[x, feet, z + .85]]);
+      const collection = {origin: origins[index], before: await collectionState(), tapped: false};
+      report.collections.push(collection);
       await collect().tap();
-      await countQuills(index + 1);
+      collection.tapped = true;
+      await save();
+      try { await countQuills(index + 1); }
+      finally { collection.after = await collectionState(); }
+      await save();
     }
     await collect().waitFor({state: 'hidden'});
     assert.deepEqual(await legacy(), legacySaves);
     report.stage = 'save the two original receipts and their exact lifetime clock provenance';
-    await page.locator('#menu').tap();
-    const advanced = page.locator('#advancedMenu');
-    if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
-    await page.locator('#save').tap();
-    await page.getByText('Lifetime and discoveries verified and saved', {exact: true}).waitFor();
-    const after = await ready();
-    verifySource(after);
+    const after = await saveLife();
     report.saved = await proof();
     report.savedPose = after.pose;
     verifyProof(report.saved, after);
