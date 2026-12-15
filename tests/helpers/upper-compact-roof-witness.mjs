@@ -2,12 +2,14 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { createPack3LiveBridge } from '../../src/builder-assets/pack3-live.mjs';
+import { inspectBlockTarget } from '../../src/blocks.mjs';
 import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from '../../src/builder-assets/pack3-runtime.mjs';
 import { VEILREACH_GENERATOR } from '../../src/environment-ground.mjs';
 import { indexTerrainTriangles } from '../../src/indexed-terrain-geometry.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { mountainV8Storage, setMountainV8Active } from '../../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
+import { Pack2LiveWorld } from '../../src/pack2-world.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../../src/seeds.mjs';
 import { composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
 import { collides, meshChunk, raycast } from '../../src/voxel.mjs';
@@ -92,7 +94,7 @@ export async function prepareUpperOrdinaryIndexedRoofWitness() {
   return prepareUpperRoofWitness(expected, proof.seed, row.fixture, proof.candidateDigests);
 }
 
-export async function prepareUpperPack3InstanceWitness(builder) {
+export async function prepareUpperPack3InstanceWitness(builder, { planMine = false } = {}) {
   const path = '../../docs/developer-checkpoints/evidence/2026-12-14/pack3-order-exact-instance-native.json';
   const proof = JSON.parse(await readFile(new URL(path, import.meta.url)));
   const expected = proof.cases.find(({ id }) => id === 'r1:house:enchanted-forest:small:006');
@@ -114,7 +116,7 @@ export async function prepareUpperPack3InstanceWitness(builder) {
   const rise = natural.top - Math.max(...rows.map(({ at }) => at[1]));
   const geometry = rows.map(({ at, ...row }) => ({ ...row, at: [at[0] + 16 * (x - priorOwner[0]), at[1] + rise, at[2] + 16 * (z - priorOwner[1])] }));
   assert.equal(geometry.length, record.tiles);
-  return prepareUpperRoofWitness({ owner: natural.owner, top: natural.top, stockSha256: natural.terrainSha256,
+  return prepareUpperRoofWitness({ owner: natural.owner, top: natural.top, stockSha256: natural.terrainSha256, planMine,
     sourceVersion: source.version, uploadBytes: natural.committedAndMetalBytes, instanced: natural.attributes,
     original: { canonicalId: source.canonicalId, sourceVersion: source.version, geometry } }, natural.seed);
 }
@@ -174,16 +176,83 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   raw.setItem(legacyKey, legacy);
   const overlay = storage.getItem(roof.key);
   assert.ok(overlay && roof.runtime.serialize() === overlay);
-  return { source: source.canonicalId, sourceVersion: source.sourceVersion, seed, generator: VEILREACH_GENERATOR, geometry,
+  const witness = { source: source.canonicalId, sourceVersion: source.sourceVersion, seed, generator: VEILREACH_GENERATOR, geometry,
     owner: expected.owner, key: runtimeMeshKey(cx, cz, section), ...view, upload, entries: [...values],
     overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets, opticalReference,
     instanced: expected.instanced, drawBounds };
+  if (expected.planMine) witness.edit = prepareMineWitness(world, roof, storage, terrain, expected, geometry, overlay);
+  return witness;
+}
+
+function prepareMineWitness(world, roof, storage, terrain, expected, rows, originalOverlay) {
+  const [cx, cz] = expected.owner;
+  const geometry = new Set(rows.map(({ at }) => at.join(',')));
+  let chosen;
+  for (let y = expected.top; !chosen && y >= expected.top - 6; y--) {
+    for (let x = cx * 16; !chosen && x < (cx + 1) * 16; x++) for (let z = cz * 16; !chosen && z < (cz + 1) * 16; z++) {
+      const player = { x: x + .5, feet: y, z: z + .5 };
+      if (collides(world, player.x, y + .01, player.z) || !collides(world, player.x, y - .02, player.z)) continue;
+      const eye = [player.x, y + 1.55, player.z];
+      for (const { at } of rows) {
+        const direction = [at[0] + .5 - eye[0], at[1] + .16 - eye[1], at[2] + .5 - eye[2]];
+        const distance = Math.hypot(...direction);
+        if (distance < 2 || distance > 5) continue;
+        const hit = inspectBlockTarget(world, eye, direction.map(value => value / distance), 1, player);
+        if (!hit.canMine || !geometry.has(hit.hit?.join(',')) || !roof.getAt(...hit.hit)) continue;
+        const [dx, dy, dz] = direction;
+        chosen = { stance: [x, y, z], cell: hit.hit, distance: hit.distance,
+          yaw: Math.atan2(dx, dz), pitch: Math.atan2(dy, Math.hypot(dx, dz)), previous: hit.block };
+        break;
+      }
+    }
+  }
+  assert.ok(chosen, 'No original roof cell visible within the stock mine reach');
+  let mesh;
+  const before = world.save();
+  const result = roof.mutate({ mode: 'mine', cell: chosen.cell, rebuild() {
+    mesh = composeTerrainMesh(terrain, roof.runtime, new Float32Array(), null, ...expected.owner);
+  } });
+  assert.deepEqual([result.ok, result.previous], [true, chosen.previous]);
+  const changedOverlay = storage.getItem(roof.key);
+  assert.equal(storage.getItem(roof.backupKey), originalOverlay);
+  assert.deepEqual(JSON.parse(changedOverlay).entries, JSON.parse(originalOverlay).entries.filter(row => row.at.join(',') !== chosen.cell.join(',')));
+  assert.deepEqual(world.save(), before);
+  assert.ok(mesh.indices?.length, 'Stock edit must retain an independently attested owner draw');
+  const upload = { vertices: digestView(mesh.vertices), indices: digestView(mesh.indices), vertexBytes: mesh.vertices.byteLength,
+    indexBytes: mesh.indices.byteLength, indexCount: mesh.indices.length, receiptKey: '__pack3RoofEditedDraw' };
+  if (mesh.roofInstances) {
+    upload.roofInstances = digestView(mesh.roofInstances);
+    upload.instanceBytes = mesh.roofInstances.byteLength;
+    upload.instanceCount = mesh.roofInstances.length / 9;
+    upload.selector = digestView(new Float32Array([0, 1, 0, 2, 3]));
+  }
+  const coldWorld = new Pack2LiveWorld(world.base);
+  const cold = createPack3LiveBridge(coldWorld, storage, { allowRoofInstancing: true });
+  assert.equal(cold.verifiedSnapshot(), changedOverlay);
+  assert.equal(cold.getAt(...chosen.cell), null);
+  assert.deepEqual(composeTerrainMesh(terrain, cold.runtime, new Float32Array(), null, ...expected.owner), mesh);
+  return { ...chosen, upload, overlaySha256: upperWitnessDigest(changedOverlay),
+    backupKey: roof.backupKey, backup: storage.getItem(roof.backupKey) };
 }
 
 // Observe the actual installed draw. The offscreen parity replay happens only after this receipt.
 export function captureUpperCompactRoofDraw(expected) {
   const uploads = new WeakMap(), prefixes = new WeakMap(), prototype = WebGL2RenderingContext.prototype;
   const put = prototype.bufferData, draw = prototype.drawElements, drawInstanced = prototype.drawArraysInstanced;
+  const receipt = expected.receiptKey ?? '__upperCompactRoofDraw';
+  let verifiedInstanceBuffer, verifiedInstanceVao;
+  if (expected.trackRetirement) {
+    const deleteBuffer = prototype.deleteBuffer, deleteVao = prototype.deleteVertexArray;
+    const retired = window.__pack3RoofRetired = { buffer: false, vao: false };
+    prototype.deleteBuffer = function (buffer) {
+      if (verifiedInstanceBuffer && buffer === verifiedInstanceBuffer) retired.buffer = true;
+      return deleteBuffer.call(this, buffer);
+    };
+    prototype.deleteVertexArray = function (vao) {
+      if (verifiedInstanceVao && vao === verifiedInstanceVao) retired.vao = true;
+      return deleteVao.call(this, vao);
+    };
+  }
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
   prototype.bufferData = function (target, value, ...options) {
@@ -199,7 +268,7 @@ export function captureUpperCompactRoofDraw(expected) {
   prototype.drawElements = function (mode, count, type, offset) {
     draw.call(this, mode, count, type, offset);
     prefixes.delete(this);
-    if (mode !== this.TRIANGLES || count !== expected.indexCount || type !== this.UNSIGNED_SHORT || offset || window.__upperCompactRoofDraw) return;
+    if (mode !== this.TRIANGLES || count !== expected.indexCount || type !== this.UNSIGNED_SHORT || offset || window[receipt]) return;
     const vertices = uploads.get(this.getParameter(this.ARRAY_BUFFER_BINDING));
     const indices = uploads.get(this.getParameter(this.ELEMENT_ARRAY_BUFFER_BINDING));
     if (!vertices || !indices) return;
@@ -209,7 +278,7 @@ export function captureUpperCompactRoofDraw(expected) {
     }
     void Promise.all([vertices, indices]).then(([vertexSha256, indexSha256]) => {
       if (vertexSha256 === expected.vertices && indexSha256 === expected.indices)
-        window.__upperCompactRoofDraw = { vertexSha256, indexSha256, indexCount: count };
+        window[receipt] = { vertexSha256, indexSha256, indexCount: count };
     });
   };
   if (!expected.roofInstances) return;
@@ -217,20 +286,25 @@ export function captureUpperCompactRoofDraw(expected) {
     drawInstanced.call(this, mode, start, count, instances);
     const prefix = prefixes.get(this);
     prefixes.delete(this);
-    if (!prefix || window.__upperCompactRoofDraw || mode !== this.TRIANGLE_STRIP || start !== 0 ||
+    if (!prefix || window[receipt] || mode !== this.TRIANGLE_STRIP || start !== 0 ||
         count !== 5 || instances !== expected.instanceCount) return;
     const program = this.getParameter(this.CURRENT_PROGRAM);
     const atFirst = this.getAttribLocation(program, 'aFirst'), atCorner = this.getAttribLocation(program, 'aCorner');
     if (atFirst < 0 || atCorner < 0 || this.getVertexAttrib(atFirst, this.VERTEX_ATTRIB_ARRAY_DIVISOR) !== 1 ||
         this.getVertexAttrib(atCorner, this.VERTEX_ATTRIB_ARRAY_DIVISOR) !== 0) return;
-    const roof = uploads.get(this.getVertexAttrib(atFirst, this.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING));
+    const buffer = this.getVertexAttrib(atFirst, this.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING);
+    const vao = expected.trackRetirement ? this.getParameter(this.VERTEX_ARRAY_BINDING) : null;
+    const roof = uploads.get(buffer);
     const selector = uploads.get(this.getVertexAttrib(atCorner, this.VERTEX_ATTRIB_ARRAY_BUFFER_BINDING));
     if (!roof || !selector) return;
     void Promise.all([prefix.vertices, prefix.indices, roof, selector]).then(([vertexSha256, indexSha256, roofSha256, selectorSha256]) => {
       if (vertexSha256 === expected.vertices && indexSha256 === expected.indices &&
-          roofSha256 === expected.roofInstances && selectorSha256 === expected.selector)
-        window.__upperCompactRoofDraw = { vertexSha256, indexSha256, indexCount: prefix.count,
+          roofSha256 === expected.roofInstances && selectorSha256 === expected.selector) {
+        verifiedInstanceBuffer = buffer;
+        verifiedInstanceVao = vao;
+        window[receipt] = { vertexSha256, indexSha256, indexCount: prefix.count,
           roofSha256, selectorSha256, instanceCount: instances, inputsPerInstance: count };
+      }
     });
   };
 }
