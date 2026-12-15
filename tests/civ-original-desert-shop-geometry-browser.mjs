@@ -113,13 +113,22 @@ try{
   if(capture){
     const doorway=entry.accepted.mountedEntrances.find(row=>row.road);
     assert.ok(doorway);
-    const yaw={north:0,east:-Math.PI/2,south:Math.PI,west:Math.PI/2}[doorway.facing];
-    assert.ok(Number.isFinite(yaw));
-    await page.evaluate(({at,yaw})=>{
+    const outside={north:[0,-1],east:[1,0],south:[0,1],west:[-1,0]}[doorway.facing];
+    assert.ok(outside);
+    const view=await page.evaluate(({at:[x,y,z],outside:[dx,dz]})=>{
       const game=window.__mythwroughtTest;
-      game.teleportCave(...at);
-      game.setOrientation(yaw,0);
-    },{at:doorway.at,yaw});
+      for(const distance of [3,4,2])for(const elevation of [0,-1,1,-2,2]){
+        const cx=x+dx*distance,cy=y+elevation,cz=z+dz*distance;
+        if(game.block(cx,cy-1,cz)===0||game.block(cx,cy,cz)!==0||game.block(cx,cy+1,cz)!==0)continue;
+        try{
+          const pose=game.teleportCave(cx,cy,cz);
+          game.setOrientation(Math.atan2(x+.5-pose.x,z+.5-pose.z),0);
+          return [cx,cy,cz];
+        }catch{ /* An occupied doorway can reject the observer's full body. */ }
+      }
+      return null;
+    },{at:doorway.at,outside});
+    assert.ok(view,'No grounded camera cell near the original doorway');
     await captureView('entrance',false);
   }
   const response=await page.reload({waitUntil:'domcontentloaded'});

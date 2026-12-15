@@ -77,6 +77,8 @@ const {assets,version}=JSON.parse(manifest);
 const checkedAssets=['./src/main.mjs','./src/mobs/live-game.mjs','./src/duplicative-rpg/stock-world.mjs',
   './src/veilreach-expansion/gleamstep-harvest.mjs','./src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs',
   './src/veilreach/flight-stream.mjs','./src/world-height-budget.mjs'];
+const combatAsset='./src/duplicative-rpg/frontier-fauna-combat.mjs';
+if(Object.hasOwn(assets,combatAsset))checkedAssets.push(combatAsset);
 await Promise.all(checkedAssets.map(async path=>assert.equal(sha(await asset(path)),assets[path],path)));
 const [shell,worker]=await Promise.all(['index.html','sw-m5.js'].map(asset));
 assert.ok(shell.toString().includes('data-mw-release="'+release+'"'));
@@ -121,6 +123,14 @@ async function open(offline) {
   const cdp=await context.newCDPSession(page);
   try{
     report[offline?'coldBrowser':'firstBrowser']=await cdp.send('Browser.getVersion');
+    if(offline){
+      await cdp.send('Network.setBypassServiceWorker',{bypass:true});
+      try{
+        const disconnected=await cdp.send('Page.navigate',{url:new URL('nonblock-stage-assets.json?cloudwell-offline=1',origin).href});
+        assert.equal(disconnected.errorText,'net::ERR_INTERNET_DISCONNECTED');
+        report.coldTransport=disconnected.errorText;
+      }finally{await cdp.send('Network.setBypassServiceWorker',{bypass:false});}
+    }
   }finally{await cdp.detach();}
   if(!offline)await page.addInitScript(({selection,legacy})=>{
     if(localStorage.getItem(selection)!==null)return;
