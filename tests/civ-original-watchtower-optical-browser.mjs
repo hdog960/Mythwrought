@@ -6,36 +6,52 @@ import { tmpdir } from 'node:os';
 import { basename, join, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
+import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 
 const [oldProfile, planPath, output, pictures, mode, ...extra] = process.argv.slice(2);
 assert.ok(oldProfile && planPath && output && pictures && !extra.length && (mode === undefined || mode === '--prepare'));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const evidence = new URL('../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
-const [planBytes, fixtureBytes, priorBytes] = await Promise.all([readFile(planPath),
-  readFile(new URL('original-temperate-watchtower-expanded-stock-fixture.json.gz', evidence)),
-  readFile(new URL('original-temperate-watchtower-v1268-stock-and-cold.json.gz', evidence)),
+const planBytes = await readFile(planPath), plan = JSON.parse(gunzipSync(planBytes));
+const { identity, tower, captures } = plan;
+const medium = tower.canonicalId === 'r3:watchtower:temperate:medium:1';
+const [fixtureBytes, priorBytes] = await Promise.all([
+  readFile(new URL(medium ? 'original-temperate-medium-watchtower-native-v12-fixture.json.gz' :
+    'original-temperate-watchtower-expanded-stock-fixture.json.gz', evidence)),
+  readFile(new URL(medium ? 'original-temperate-medium-watchtower-v1272-stock-compact.json' :
+    'original-temperate-watchtower-v1268-stock-and-cold.json.gz', evidence)),
 ]);
 const planPins = new Map([
   ['099a592a31bbeea870bd0024a692c625a801db57f7634e2bb5446f0ead38ada3',
     ['front-south', 'back-north', 'original-stair', 'static-signal-anchor']],
   ['26775bf388e21697bd591f94ff44f6c2ba3c2046826cc8b439241adf12f806fc', ['rear-foundation', 'stair-treads']],
+  ['24f5c39d00fb138a2e2abf9e6cb1c4a27bb94d514f0602092070cbed2c9021f4',
+    ['front-south', 'rear-foundation', 'stair-treads', 'lookout-and-static-signal']],
+  ['f366cd104e819a0de8132d6c2936169d75fe756ca242dfe85d5ffd54e6bb6035',
+    ['entrance-frame-and-footing', 'stair-close-ascent']],
 ]);
 const expectedCaptures = planPins.get(hash(planBytes));
 assert.ok(expectedCaptures, 'Unknown exact Watchtower optical plan');
-const plan = JSON.parse(gunzipSync(planBytes)), fixture = JSON.parse(gunzipSync(fixtureBytes));
-const rawPrior = gunzipSync(priorBytes), prior = JSON.parse(rawPrior);
-const priorSha256 = '1dd68a12788b920801c46c14137d9a118ccf21f398dd6f41bbc1936dc310474e';
+const fixture = JSON.parse(gunzipSync(fixtureBytes));
+const rawPrior = medium ? priorBytes : gunzipSync(priorBytes), prior = JSON.parse(rawPrior);
+const priorSha256 = medium ? '499b9e36d6894e53701066fec9f48fb970644c27a412b520db8b3b4c19ee5718' :
+  '1dd68a12788b920801c46c14137d9a118ccf21f398dd6f41bbc1936dc310474e';
 assert.equal(hash(rawPrior), priorSha256);
-const { identity, tower, captures } = plan;
-assert.deepEqual([identity, tower, plan.receipts, plan.fixtureSha256], [prior.identity, prior.tower, prior.receipts, hash(fixtureBytes)]);
-assert.equal(prior.cold.revision, 3);
-assert.deepEqual([prior.cold.primary, prior.cold.previousGood], [fixture.edit.hashes[1], fixture.edit.hashes[0]]);
+const pinnedTower = medium ? prior.city : prior.tower;
+const receipts = medium ? prior.cold.receipts[1] : prior.receipts;
+const saveDigests = medium ? prior.cold.hashes : [prior.cold.primary, prior.cold.previousGood];
+assert.deepEqual([identity, tower, plan.receipts, plan.fixtureSha256], [prior.identity, pinnedTower, receipts, hash(fixtureBytes)]);
+assert.equal(prior.cold.revision, medium ? 6 : 3);
+if (medium) assert.ok(prior.pass && prior.nativeAndInstalledRows === 4470);
+else assert.deepEqual(saveDigests, [fixture.edit.hashes[1], fixture.edit.hashes[0]]);
 assert.deepEqual(captures.map(view => view.id), expectedCaptures);
 assert.deepEqual(plan.framebuffer, [596, 369]);
 const { stage: paving } = openVillagePlacementStage(fixture.paving, identity);
-const { origin, release, manifest } = prior.runtime;
-assert.equal(origin, 'http://127.0.0.1:49254/');
-const report = { runtime: prior.runtime, identity, tower, priorSha256, planSha256: hash(planBytes),
+const runtime = medium ? prior.runtime.current : prior.runtime;
+const { origin, release, manifest } = runtime;
+assert.match(origin, /^http:\/\/127\.0\.0\.1:\d+\/$/);
+const count = medium ? 4470 : 2628;
+const report = { runtime, identity, tower, priorSha256, planSha256: hash(planBytes),
   stage: 'authenticated optical preflight', captures: [], errors: [] };
 const save = async () => {
   await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
@@ -132,18 +148,18 @@ try {
   });
   if (savedManifest !== null) assert.equal(savedManifest, manifest);
   report.offlineAssetPin = { workerIndexSha256: report.servedIndexSha256, cacheManifestSha256: savedManifest };
-  await wait(({ seed, generator }) => {
+  await wait(({ seed, generator, count }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease &&
-        Number(document.querySelector('#scene')?.dataset.manual14PhysicalCount) === 2628 && navigator.serviceWorker.controller;
-  }, identity, 150000);
+        Number(document.querySelector('#scene')?.dataset.manual14PhysicalCount) === count && navigator.serviceWorker.controller;
+  }, { ...identity, count }, 150000);
   const before = await readOwners();
-  assert.deepEqual(before.digests, prior.receipts);
+  assert.deepEqual(before.digests, receipts);
   assert.deepEqual(before.receipts.map(receipt => receipt.revision), [1, 2]);
   assert.deepEqual(before.lease, ['exclusive']);
   assert.ok(before.offline);
   for (const [owner, bytes] of Object.entries(before.bytes)) if (owner !== 'manual14') assert.deepEqual(bytes, paving.staged[owner]);
-  assert.deepEqual(before.bytes.manual14.map(hash), [prior.cold.primary, prior.cold.previousGood]);
+  assert.deepEqual(before.bytes.manual14.map(hash), saveDigests);
   await daylight(true);
   for (const view of captures) {
     report.stage = 'capture exact Watchtower ' + view.id;
@@ -179,6 +195,19 @@ try {
     report.captures.push({ view, observed, filename, sha256: hash(image) });
     delete report.pending;
     await save();
+  }
+  if (medium && expectedCaptures.includes('stair-close-ascent')) {
+    report.stage = 'walk the original medium lookout to the paved entrance in reverse';
+    await save();
+    const walk = fixture.result.navigation.route.toReversed().map(({ x, feet, z }) => [x + .5, feet, z + .5]);
+    await page.evaluate(([x, feet, z]) => window.__mythwroughtTest.teleportCave(Math.floor(x), Math.ceil(feet - .002), Math.floor(z)), walk[0]);
+    await wait(([x, feet, z]) => {
+      const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+      return pose.onGround && !pose.creative && game.flightInfo().resident &&
+        Math.hypot(pose.x - x, pose.feet - feet, pose.z - z) < .06;
+    }, walk[0]);
+    report.reverse = await walkStockStopBatch(page, walk.slice(1));
+    assert.equal(report.reverse.completed.length, walk.length - 1, JSON.stringify(report.reverse.blocked));
   }
   assert.deepEqual(await readOwners(), before);
   assert.deepEqual(report.errors, []);

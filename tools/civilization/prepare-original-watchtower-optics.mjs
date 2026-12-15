@@ -14,16 +14,23 @@ import { BLOCK, collides, raycast } from '../../src/voxel.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
 const [builder, output, mode, ...extra] = process.argv.slice(2);
-assert.ok(builder && output && !extra.length && (mode === undefined || mode === '--detail'),
-  'Pass PINNED_BUILDER FRESH_OPTICAL_PLAN.json.gz [--detail]');
+assert.ok(builder && output && !extra.length && (mode === undefined || ['--detail', '--medium', '--medium-detail'].includes(mode)),
+  'Pass PINNED_BUILDER FRESH_OPTICAL_PLAN.json.gz [--detail | --medium | --medium-detail]');
 const started = performance.now();
+const medium = mode === '--medium' || mode === '--medium-detail';
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
-const packed = await readFile(new URL('original-temperate-watchtower-expanded-stock-fixture.json.gz', evidence));
+const packed = await readFile(new URL(medium ? 'original-temperate-medium-watchtower-native-v12-fixture.json.gz' :
+  'original-temperate-watchtower-expanded-stock-fixture.json.gz', evidence));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
-const fixtureSha256 = '36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e';
+const fixtureSha256 = medium ? '1f180c161a2752cd33f632e5e90bffe40dc7c8ac09bd85d55a7c302a64fec1e8' :
+  '36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e';
 assert.equal(hash(packed), fixtureSha256);
-const { identity, tower, paving, expected, walk, native } = JSON.parse(gunzipSync(packed));
+const fixture = JSON.parse(gunzipSync(packed));
+const { identity, paving } = fixture;
 const { stage } = openVillagePlacementStage(paving, identity);
+const tower = medium ? stage.plots.find(({ canonicalId }) => canonicalId === 'r3:watchtower:temperate:medium:1') : fixture.tower;
+assert.ok(tower && tower.turns === 0);
+const expected = medium ? [fixture.result.placement, fixture.result.paving] : fixture.expected;
 const { seed } = identity;
 const storage = draftVillagePlacementStorage(seed, stage.staged);
 const construction = await openManual14ExpandedStore(storage, identity);
@@ -47,7 +54,8 @@ const same = (a, b) => a?.join(',') === b.join(',');
 const viewport = { width: 932, height: 430 };
 const framebuffer = [viewport.width - calculateGripWidth(viewport.width, viewport.height, 'regular') * 2, viewport.height - 61];
 const halfFov = Math.tan(Math.PI / 5);
-const look = walk.slice(-native.originalObservationStops);
+const look = medium ? fixture.result.navigation.route.map(({ x, feet, z }) => [x + .5, feet, z + .5]) :
+  fixture.walk.slice(-fixture.native.originalObservationStops);
 
 function inFrame(stance, aim, point, margin = .84) {
   const eye = eyeOf(stance), direction = minus(aim, eye), length = Math.hypot(...direction);
@@ -185,7 +193,107 @@ function pickStairDetail() {
   return best;
 }
 
-const captures = mode === '--detail' ? [pickRearDetail(), pickStairDetail()] :
+function pickMediumExterior(id, side) {
+  const xMid = (max[0] + min[0] + 1) / 2, zMid = (max[2] + min[2] + 1) / 2;
+  const face = side > 0 ? max[2] : min[2];
+  const aim = at([xMid, (max[1] + 1) / 2, zMid]);
+  const roles = new Set(['foundation', 'entry-frame', 'wall', 'battlement']);
+  const markers = geometry.filter(({ local: [x, y, z], role }) => roles.has(role) &&
+    Math.abs(z - face) <= 1 && x % 3 === 0 &&
+    (y % 3 === 0 || y === max[1]));
+  const offsets = [[0, 18], [-7, 18], [7, 18], [0, 27], [-10, 27], [10, 27], [0, 36], [-14, 36], [14, 36]];
+  for (const [dx, distance] of offsets) {
+    const stance = natural(Math.floor(xMid + dx), face + side * distance);
+    if (!stance || !grounded(stance) || !corners.every(point => inFrame(stance, aim, point))) continue;
+    const targets = targetsInFrame(stance, aim, markers);
+    const low = targets.filter(marker => marker.sourceY <= 2).length;
+    const high = targets.filter(marker => marker.sourceY >= max[1] - 2).length;
+    if (low >= 3 && high >= 2 && targets.length >= 12) return { id, stance, aim, targets, low, high };
+  }
+  assert.fail('No full medium exterior with grounded lower and upper original markers: ' + id);
+}
+
+function pickMediumEntrance() {
+  const face = max[2], portal = at([8.5, 2.4, face + 1.1]);
+  const aim = at([8.5, 5.25, face + .9]);
+  const markers = geometry.filter(({ local: [x, y, z], role }) => z >= face - 1 && x >= 3 && x <= 15 &&
+    (role === 'entry-frame' || (role === 'wall' || role === 'foundation') && x % 2 === 0 && y % 2 === 0));
+  const road = [...fixture.exterior, ...fixture.originalRoad]
+    .map(([x, feet, z]) => [x + .5, feet, z + .5]);
+  const adjacent = [[0, 11], [6, 9], [-6, 9], [0, 14], [8, 14], [-8, 14]]
+    .map(([dx, distance]) => natural(8 + dx, face + distance)).filter(Boolean);
+  for (const stance of [...adjacent, ...road.toReversed()]) {
+    if (!grounded(stance) || !inFrame(stance, aim, portal) || cast(stance, portal, -.08)) continue;
+    const targets = targetsInFrame(stance, aim, markers);
+    const frame = targets.filter(marker => marker.role === 'entry-frame').length;
+    const low = targets.filter(marker => marker.sourceY <= 1).length;
+    if (frame >= 4 && low >= 2 && targets.some(marker => marker.sourceY >= 6))
+      return { id: 'entrance-frame-and-footing', stance, aim, targets, frame, low };
+  }
+  assert.fail('No grounded medium Watchtower approach shows the original portal, frame and adjacent footing');
+}
+
+function pickMediumCloseStair() {
+  const [x0, y0, z0] = tower.origin;
+  const stairs = geometry.filter(({ role }) => role === 'stair');
+  const originalStairs = look.filter(([x, y]) => x === x0 + 3.5 && y >= y0 + 3 && y <= y0 + 10);
+  for (const [x, feet, z] of originalStairs) {
+    const near = stairs.filter(({ local }) => z0 + local[2] > z && z0 + local[2] < z + 6);
+    for (const stance of [[x + .55, feet, z], [x, feet, z + .12], [x + .25, feet, z]]) {
+      if (!grounded(stance)) continue;
+      for (const y of [2, 3, 4]) {
+        const aim = [x + .15, feet + y, z + 3.65];
+        const targets = targetsInFrame(stance, aim, near);
+        const levels = new Set(targets.map(marker => marker.sourceY)).size;
+        if (targets.length >= 3 && levels >= 2) return { id: 'stair-close-ascent', stance, aim, targets, levels };
+      }
+    }
+  }
+  assert.fail('No grounded close ascent supplements the earlier three-level stair coverage');
+}
+
+function pickMediumStair() {
+  const rows = geometry.filter(({ role }) => role === 'stair');
+  for (const [y, z] of [[4, 6], [6, 8], [8, 10], [10, 12]]) {
+    const aim = at([3.9, y + .4, z + .5]);
+    const near = rows.filter(({ local }) => Math.abs(local[2] - z) <= 4);
+    const stances = look.filter(stance => stance[0] >= tower.origin[0] + 3.25 && stance[0] <= tower.origin[0] + 8.75 &&
+      Math.hypot(...minus(stance, aim)) < 8 && Math.hypot(...minus(eyeOf(stance), aim)) > 2.5);
+    for (const stance of stances.slice(0, 8)) {
+      if (!grounded(stance)) continue;
+      const targets = targetsInFrame(stance, aim, near);
+      const levels = new Set(targets.map(marker => marker.sourceY)).size;
+      if (targets.length >= 4 && levels >= 3) return { id: 'stair-treads', stance, aim, targets, levels };
+    }
+  }
+  assert.fail('No grounded medium Watchtower view shows the three original stair levels');
+}
+
+function pickMediumLookout() {
+  const original = blueprint.features.find(row => row.name === 'static observation signal mount');
+  assert.equal(original.assetRef, null);
+  const anchor = at(original.position);
+  assert.equal(supported(anchor), BLOCK.AIR);
+  const [ax, ay, az] = original.position;
+  const aim = at([ax + .5, ay + .2, az + .5]);
+  const floor = geometry.find(({ local }) => same(local, [ax, ay - 1, az]));
+  assert.equal(floor?.asset, 'pack1:007');
+  const markers = [floor, ...geometry.filter(({ local: [x, , z], role }) =>
+    role === 'battlement' && x >= ax && z >= az - 2 && z <= az + 4)];
+  const stances = [ax - 3, ax - 4, ax - 2, ax - 5, ax - 6].flatMap(x =>
+    [az, az + 1, az + 2, az - 1, az + 3].flatMap(z => [at([x + .5, ay, z + .5]), at([x + .5, ay - .5, z + .5])]));
+  for (const stance of stances) {
+    if (!grounded(stance) || cast(stance, aim, -.02)) continue;
+    const targets = targetsInFrame(stance, aim, markers);
+    if (targets.length >= 2 && targets.some(marker => same(marker.point, at(floor.local))))
+      return { id: 'lookout-and-static-signal', stance, aim, targets, emptyAnchor: anchor, originalDependency: original.unresolvedDependency };
+  }
+  assert.fail('No grounded medium lookout view reaches the original signal anchor, local floor and parapet');
+}
+
+const captures = mode === '--medium-detail' ? [pickMediumEntrance(), pickMediumCloseStair()] :
+  medium ? [pickMediumExterior('front-south', 1), pickMediumExterior('rear-foundation', -1),
+  pickMediumStair(), pickMediumLookout()] : mode === '--detail' ? [pickRearDetail(), pickStairDetail()] :
   [pickExterior('front-south', 1), pickExterior('back-north', -1), pickStair(), pickSignal()];
 const elapsedMs = Math.round(performance.now() - started);
 const plan = { identity, tower, receipts: expected, fixtureSha256, builderHead, builderTree, viewport, framebuffer, captures,
