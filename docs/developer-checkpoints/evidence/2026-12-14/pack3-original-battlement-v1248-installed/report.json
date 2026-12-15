@@ -1,0 +1,308 @@
+{
+  "scope": "Exact 50 original Sunward battlements, natural upper owner draw and original GPU optics",
+  "boundaries": "One original section from the Desert Gatehouse. Full structure, defense functions, production and physical iPhone remain separate.",
+  "native": {
+    "source": {
+      "id": "r3:gatehouse:desert:small:1",
+      "version": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+      "payload": "05196ccf9f51d9a9d5e72946a432c482c92e05e81dd0cd2c604809b452fe8c65",
+      "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+      "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+      "nativeProofSha256": "186a38e1cd3919685e3bc494ab4275877b480ee66e71f8836834e158e4a9a957",
+      "phase": [
+        0,
+        4,
+        5
+      ],
+      "originalSection": [
+        0,
+        1,
+        0
+      ]
+    },
+    "phaseOffset": [
+      64,
+      131,
+      48
+    ],
+    "worldSeed": 180,
+    "generator": "mythwrought-upper-veilreach-v2",
+    "owner": [
+      4,
+      4,
+      8
+    ],
+    "key": "sky:4,4,7",
+    "stance": [
+      69,
+      140,
+      71
+    ],
+    "aim": [
+      73.48,
+      146.7,
+      79.48
+    ],
+    "control": {
+      "inputs": 24282,
+      "count": 57,
+      "section": "4,4,8",
+      "unchanged": true
+    },
+    "upload": {
+      "vertices": "85ca058c28573f7232f1d26d4f4e1a669c5f2c898ca95b735dbbabc004482888",
+      "indices": "1002769ffcd216400b86f7e981b9228a4c144040a85e169904f88adc4889e0ef",
+      "vertexBytes": 487656,
+      "indexBytes": 58788,
+      "indexCount": 29394,
+      "ownerBytes": 546444
+    },
+    "nativeSection": {
+      "key": "0,1,0",
+      "priorSizing": [
+        21300,
+        14200,
+        553800
+      ],
+      "vertexSha256": "0efe6e1b480bc912f9d0e87baa9e1d56be0bc3d98ca03be171b26786675dbfe9",
+      "indexSha256": "3f55bbca4abf2a81fe3f60216a3b0a07f642b7499c130d1f84e958ff07a41684",
+      "vertices": 8150,
+      "raw": 21300,
+      "bytes": 336000,
+      "battlements": 50,
+      "cull": false,
+      "edits": [
+        {
+          "asset": "pack3:070",
+          "at": [
+            0,
+            15,
+            16
+          ],
+          "remainingInputs": 20874
+        }
+      ]
+    },
+    "baseTerrainSha256": "d9f75a0435853865c0c0cad7abf7b975af7abcdbb659c571734be8d7f33aec7c",
+    "overlaySha256": "cd9d852cfe5a94f52f80c6e8bac5432474ea4c81c1414ee57da8685ec8591c60",
+    "runtimeSha256": "db9525253a0563740af0f8096d8eff3bdec0cd346c2dc829e35a024d40091a11"
+  },
+  "stage": "original stock battlements drawn and cold recovered with strict source-height and sky optics",
+  "errors": [],
+  "manifest": {
+    "version": "20261214-v1248",
+    "sha256": "e07d82a1f6dd883847be1fcfe08f8868e771115c092c344de9b9fbcf9ebd388c",
+    "assets": {
+      "./src/main.mjs": "6c8efc0660d2cfadd5b0d54b9634bc1171587b30514d7a6a9812f546ccbe6ffb",
+      "./src/builder-assets/pack3-runtime.mjs": "db9525253a0563740af0f8096d8eff3bdec0cd346c2dc829e35a024d40091a11",
+      "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+      "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+      "./src/terrain-mesh-composition.mjs": "95597780ef3377db2873465ba1b80f9371b833bacfa47358bae6bde01533d7a8",
+      "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+    }
+  },
+  "release": "20261214-battlement-and-halflight-rc1",
+  "first": {
+    "draw": {
+      "vertexSha256": "85ca058c28573f7232f1d26d4f4e1a669c5f2c898ca95b735dbbabc004482888",
+      "indexSha256": "1002769ffcd216400b86f7e981b9228a4c144040a85e169904f88adc4889e0ef",
+      "indexCount": 29394
+    },
+    "owners": 1,
+    "bytes": 546444,
+    "cells": 50,
+    "overlaySha256": "cd9d852cfe5a94f52f80c6e8bac5432474ea4c81c1414ee57da8685ec8591c60"
+  },
+  "grounded": {
+    "file": "mw-v1248-pack3-battlement-installed-first-optical.json.grounded.png",
+    "sha256": "716f2358bacae2d8532dcd397084ddf5ed4089855732fe3431bde1598f8df02e"
+  },
+  "cold": {
+    "draw": {
+      "vertexSha256": "85ca058c28573f7232f1d26d4f4e1a669c5f2c898ca95b735dbbabc004482888",
+      "indexSha256": "1002769ffcd216400b86f7e981b9228a4c144040a85e169904f88adc4889e0ef",
+      "indexCount": 29394
+    },
+    "owners": 1,
+    "bytes": 546444,
+    "cells": 50,
+    "overlaySha256": "cd9d852cfe5a94f52f80c6e8bac5432474ea4c81c1414ee57da8685ec8591c60"
+  },
+  "groundedCold": {
+    "file": "mw-v1248-pack3-battlement-installed-first-optical.json.grounded-cold.png",
+    "sha256": "8c74241aa60fa11c2fe214b8c739640e028dac8503e752c92792c5541f0d8ca1"
+  },
+  "refusal": {
+    "section": "4,4,8",
+    "unchanged": true,
+    "reason": "Pack 3 physical chunk GPU budget exceeded"
+  },
+  "optics": {
+    "sky": {
+      "scope": "installed upper roof shader replay",
+      "rise": 0,
+      "owner": [
+        4,
+        4,
+        8
+      ],
+      "observedCells": 50,
+      "contactUnderlay": false,
+      "visibleInputs": 21300,
+      "overlaySha256": "cd9d852cfe5a94f52f80c6e8bac5432474ea4c81c1414ee57da8685ec8591c60",
+      "installedAssets": {
+        "./src/main.mjs": "6c8efc0660d2cfadd5b0d54b9634bc1171587b30514d7a6a9812f546ccbe6ffb",
+        "./src/builder-assets/pack3-runtime.mjs": "db9525253a0563740af0f8096d8eff3bdec0cd346c2dc829e35a024d40091a11",
+        "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+        "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+        "./src/terrain-mesh-composition.mjs": "95597780ef3377db2873465ba1b80f9371b833bacfa47358bae6bde01533d7a8",
+        "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+      },
+      "shaders": {
+        "vertex": "346ddd68198e5dc9e75833baeaa95ca33987d9a3956822486f53a94b4f12c715",
+        "fragment": "a4025e1b1cfb17ddb1c4c01c1e109158e53cd3c4dbf94274110aaeb38487dacf"
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "varyingVectors": 31,
+      "glError": 0,
+      "attributes": {
+        "triangles": 7100,
+        "packedVertices": 8150,
+        "literalTriangles": 7100,
+        "packedBytes": 336000,
+        "uvTolerance": 0.000030517578125,
+        "maxUvError": 0,
+        "sourceSha256": "1ed42bb34e892cd9f87ccff3a879e875b7365635b86597718c361f51541ce5bc",
+        "packedSha256": "1ce05dc3f555cd0196c21bc95e1ba59dfa9f6d7763811818974fe2ab103ca82d",
+        "indicesSha256": "3f55bbca4abf2a81fe3f60216a3b0a07f642b7499c130d1f84e958ff07a41684"
+      },
+      "framebuffer": [
+        620,
+        460
+      ],
+      "rgbTolerance": 1,
+      "silhouetteTolerance": 0,
+      "views": [
+        {
+          "title": "above-detail",
+          "offset": [
+            0.75,
+            2,
+            -1.1
+          ],
+          "tanHalfFov": 0.3,
+          "visible": 130593,
+          "artPixels": 116343,
+          "silhouette": 0,
+          "changed": 4,
+          "aboveTolerance": 0,
+          "maxRgbDelta": 1,
+          "firstFailures": [],
+          "referenceSha256": "e589e5f6d6da5841db602ade8bb0bc2a8ef71e11d7cd25464f5cc36be708a296",
+          "indexedSha256": "2c42473ffdf6f767074893b379cd613c3ed85976a2bed2c556c16f5c6110f188"
+        },
+        {
+          "title": "beneath",
+          "offset": [
+            -7,
+            -10,
+            12
+          ],
+          "tanHalfFov": 0.58,
+          "visible": 20804,
+          "artPixels": 3688,
+          "silhouette": 0,
+          "changed": 0,
+          "aboveTolerance": 0,
+          "maxRgbDelta": 0,
+          "firstFailures": [],
+          "referenceSha256": "82e705ddf6222422cfaa2b06e71684e487197f37fd73b9ae6f102b82c2f9eb44",
+          "indexedSha256": "82e705ddf6222422cfaa2b06e71684e487197f37fd73b9ae6f102b82c2f9eb44"
+        }
+      ]
+    },
+    "origin-height": {
+      "scope": "installed upper roof shader replay",
+      "rise": -131,
+      "owner": [
+        4,
+        4,
+        0
+      ],
+      "observedCells": 50,
+      "contactUnderlay": false,
+      "visibleInputs": 21300,
+      "overlaySha256": "cd9d852cfe5a94f52f80c6e8bac5432474ea4c81c1414ee57da8685ec8591c60",
+      "installedAssets": {
+        "./src/main.mjs": "6c8efc0660d2cfadd5b0d54b9634bc1171587b30514d7a6a9812f546ccbe6ffb",
+        "./src/builder-assets/pack3-runtime.mjs": "db9525253a0563740af0f8096d8eff3bdec0cd346c2dc829e35a024d40091a11",
+        "./src/builder-assets/pack3-roof-compaction.mjs": "2f5de93956a4416b8f97768a6e91b2e1f0e2a3ce0c15ca81824c91d18f58ea79",
+        "./src/builder-assets/pack3-roof-contact.mjs": "679a4f3f3732cea19f72e547dac18e27f1198083258d8248ce72b935e694add8",
+        "./src/terrain-mesh-composition.mjs": "95597780ef3377db2873465ba1b80f9371b833bacfa47358bae6bde01533d7a8",
+        "./src/storybook-materials.mjs": "81c2e5ffa9941fb43821e47891b097bb9995d1467c7026c32b36c28bfec4d18c"
+      },
+      "shaders": {
+        "vertex": "346ddd68198e5dc9e75833baeaa95ca33987d9a3956822486f53a94b4f12c715",
+        "fragment": "a4025e1b1cfb17ddb1c4c01c1e109158e53cd3c4dbf94274110aaeb38487dacf"
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "varyingVectors": 31,
+      "glError": 0,
+      "attributes": {
+        "triangles": 7100,
+        "packedVertices": 8150,
+        "literalTriangles": 7100,
+        "packedBytes": 336000,
+        "uvTolerance": 0.000030517578125,
+        "maxUvError": 0,
+        "sourceSha256": "3512eb59e1a210c80d4f8590d7f79449c441b4e9b676f69bbdf58c6af16b6f76",
+        "packedSha256": "6fcb17bc0d85145d842fb7ed653f5662a0bd75e5de671c3d81ea4140e53c8b7a",
+        "indicesSha256": "3f55bbca4abf2a81fe3f60216a3b0a07f642b7499c130d1f84e958ff07a41684"
+      },
+      "framebuffer": [
+        620,
+        460
+      ],
+      "rgbTolerance": 1,
+      "silhouetteTolerance": 0,
+      "views": [
+        {
+          "title": "above-detail",
+          "offset": [
+            0.75,
+            2,
+            -1.1
+          ],
+          "tanHalfFov": 0.3,
+          "visible": 130593,
+          "artPixels": 130449,
+          "silhouette": 0,
+          "changed": 4,
+          "aboveTolerance": 0,
+          "maxRgbDelta": 1,
+          "firstFailures": [],
+          "referenceSha256": "d185732dade175a01200281f93705372568aba4fda1ae8b73bd706e5a80f5c7f",
+          "indexedSha256": "373295a5fc76571458d385cf65b8f8493cc0b68a755b616466cefbbd5e9c7494"
+        },
+        {
+          "title": "beneath",
+          "offset": [
+            -7,
+            -10,
+            12
+          ],
+          "tanHalfFov": 0.58,
+          "visible": 20804,
+          "artPixels": 20690,
+          "silhouette": 0,
+          "changed": 1,
+          "aboveTolerance": 0,
+          "maxRgbDelta": 1,
+          "firstFailures": [],
+          "referenceSha256": "6a04faccdf4a51e23cd23827765ddc725108ef84cb75b5ac01f2bfdf71e6c008",
+          "indexedSha256": "304db041c0f97875ad6c52762ec8b6a6149beb0e6c63d1125155f283ce09b47f"
+        }
+      ]
+    }
+  }
+}
