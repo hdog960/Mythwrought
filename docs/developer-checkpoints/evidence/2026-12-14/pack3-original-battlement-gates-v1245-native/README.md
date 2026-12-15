@@ -21,4 +21,4 @@ node tests/civ-original-battlement-gates-native.mjs <pinned-builder-root> docs/d
 node --test tests/pack3-literal-roof.test.mjs tests/pack3-dense-builder-budget.test.mjs tests/pack3-runtime-stage.test.mjs tests/upper-compact-roof-staging.test.mjs
 ```
 
-Native evidence covers only the approved support and material identity of the original Pack 3 geometry in the stated fixture. Natural structural placement, source-wide services, installed battlement optics and performance, deployment, and production admission remain outside this result.
+Native evidence covers the original Pack 3 coordinates and material identity in the stated air-world fixture. Natural structural placement, source-wide services, installed battlement optics and performance, deployment, and production admission are separate requirements.
