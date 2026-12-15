@@ -15,6 +15,11 @@ const paletteBackingBytes = paletteCapacity * (rgbStride + 1) * wordBytes;
 
 const budget = (value, maximum) => Number.isSafeInteger(value) && value > 0 && value <= maximum;
 const storage = view => view.buffer instanceof ArrayBuffer;
+const encodedSections = new WeakSet();
+
+export const UPPER_SECTION_PALETTE_LAYOUT = Object.freeze({
+  stride: vertexBytes, position: 0, uv: 3 * wordBytes, ids: rgbOffset,
+});
 
 function sameVertex(bits, a, b) {
   for (let field = 0; field < sourceFields; field++) {
@@ -115,9 +120,18 @@ export function encodeUpperSectionPalette(parts, {
     }
     elementOffset += count;
   }
-  return Object.freeze({ rows, elements, rgbPalette, materialPalette,
+  const section = Object.freeze({ rows, elements, rgbPalette, materialPalette,
     stats: Object.freeze({ vertexCount, elementCount, rgbEntries, materialEntries, retainedInputBytes, paletteBackingBytes,
       uploadBytes, stagingBytes }) });
+  encodedSections.add(section);
+  return section;
+}
+
+/** Accept only direct encoder output so retained staging bytes cannot be forged. */
+export function upperSectionPaletteUploadInfo(section) {
+  if (!encodedSections.has(section)) throw new TypeError('Invalid direct upper terrain palette section');
+  readUpperSectionPalette(section);
+  return section.stats;
 }
 
 /** Verify the compact dimensions and decode individual nine-field bit rows into caller-owned scratch. */
