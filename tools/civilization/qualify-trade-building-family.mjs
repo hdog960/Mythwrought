@@ -5,14 +5,19 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { resolveManualFivePackAsset } from '../../src/builder-assets/manual-five-pack.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
-import { Manual14ChunkBudgetExceeded, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
+import { Manual14ChunkBudgetExceeded, meshManual14Chunk, validateManual14ChunkBudgets } from '../../src/builder-assets/manual14-mesh.mjs';
 import { biome130Block } from '../../src/biome130-registry.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
-import { placeVillageTrade, readOriginalTradeRouteTargets, tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
+import { SettlementLayoutRefusal } from '../../src/civilization/settlement-fit.mjs';
+import { placeVillageTrade, readOriginalTradeRouteTargets, tradeNativeMaterialOverrides,
+  tradePlacementTransform } from '../../src/civilization/trade-materializer.mjs';
 import { FourRegionWorld, fourRegionProfile, M7_ENVIRONMENT_GENERATOR } from '../../src/manual-biomes/profile-world.mjs';
+import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../../src/pack2-world.mjs';
-import { BLOCK, collides } from '../../src/voxel.mjs';
-import { runtimeSectionForY } from '../../src/world-height.mjs';
+import { combineTerrainVertices, composeTerrainMesh } from '../../src/terrain-mesh-composition.mjs';
+import { BLOCK, chunkCoord, collides, meshChunk } from '../../src/voxel.mjs';
+import { validateUpperSectionGeometry } from '../../src/world-height-budget.mjs';
+import { runtimeMeshKey, runtimeSectionForY } from '../../src/world-height.mjs';
 import { authoredServiceWorkdayCategories, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { chooseNorthRoofOrigin } from './north-roof-budget.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
@@ -25,28 +30,34 @@ const derived = flags.includes('--derived');
 const marketStalls = flags.includes('--all-market-stalls');
 const sourceList = flags.find(flag => flag.startsWith('--sources='))?.slice('--sources='.length);
 const selectedSources = new Set(sourceList?.split(','));
-const exceptionPaths = flags.filter(flag => flag !== '--derived' && flag !== '--all-market-stalls' && !flag.startsWith('--sources='))
+const originFlag = flags.find(flag => flag.startsWith('--fixture-origin='));
+const requestedOrigin = originFlag?.match(/^--fixture-origin=(\d+),(\d+),(\d+)$/)?.slice(1).map(Number);
+const exceptionPaths = flags.filter(flag => flag !== '--derived' && flag !== '--all-market-stalls' &&
+  !flag.startsWith('--sources=') && flag !== originFlag)
   .map(flag => flag.match(/^--exceptions=(.+)$/)?.[1]);
 assert.ok(builder && output && Number.isSafeInteger(start) && start >= 0 && Number.isSafeInteger(limit) && limit > 0 &&
   limit <= 24 && (!roleFlag || authoredServiceWorkdayCategories.includes(role)) && exceptionPaths.every(Boolean) &&
-  (exceptionPaths.length === flags.length - Number(derived) - Number(marketStalls) - Number(Boolean(sourceList))) &&
+  (exceptionPaths.length === flags.length - Number(derived) - Number(marketStalls) - Number(Boolean(sourceList)) - Number(Boolean(originFlag))) &&
+  (!originFlag || derived && limit === 1 && selectedSources.size === 1 && requestedOrigin &&
+    requestedOrigin[0] < 16 && requestedOrigin[1] >= 4 && requestedOrigin[1] <= 22 && requestedOrigin[2] < 16) &&
   (!marketStalls || role === 'market-square') &&
   (!(derived || exceptionPaths.length) || role) && !(derived && exceptionPaths.length));
 const sha = value => createHash('sha256').update(value).digest('hex');
 
-function manual14OriginScreen(blueprint) {
+function manual14OriginScreen(blueprint, report) {
   let placements, localHeights;
   const alignments = new Map();
   return ([x, y, z]) => {
     if (!placements) {
-      const overrides = new Set((blueprint.nativeMaterialOverrides ?? []).map(row => row.at.join(',')));
+      const overrides = tradeNativeMaterialOverrides(blueprint);
       placements = blueprint.voxels.flatMap(({ x, y, z, material, orientation = 0, physicalVariant }) => {
         const at = [x, y, z];
-        if (!/^pack[14]:/.test(material) || overrides.has(at.join(','))) return [];
+        if (!/^pack[14]:/.test(material) || overrides.get(at.join(','))) return [];
         const shape = resolveManualFivePackAsset(material, { orientation, variant: physicalVariant });
         return [{ at, asset: material, numericId: shape.numericId, sourcePack: shape.sourcePack,
           orientation: shape.orientation, variant: shape.variant, shape }];
       });
+      report.manual14RequiredCells = placements.length;
       assert.ok(placements.length <= MANUAL14_MAX_CELLS, 'Pack 1/4 overlay placement limit');
       localHeights = [...new Set(placements.map(row => row.at[1]))];
     }
@@ -63,6 +74,33 @@ function manual14OriginScreen(blueprint) {
     return alignments.get(key);
   };
 }
+function measureTouchedUpperSections(world, layers, blueprint, orient, measured) {
+  // Explicit fixture probes also cover touched sections containing only sparse
+  // manual shapes or native Pack 2 cells, using the stock mesh composition.
+  const sections = new Map();
+  for (const { x, y, z } of blueprint.voxels) {
+    const [wx, wy, wz] = orient([x, y, z]);
+    const section = runtimeSectionForY(wy);
+    if (section <= 0) continue;
+    const cx = chunkCoord(wx), cz = chunkCoord(wz);
+    sections.set(runtimeMeshKey(cx, cz, section), [cx, cz, section]);
+  }
+  for (const { key } of measured) sections.delete(key);
+  for (const [key, [cx, cz, section]] of sections) {
+    try {
+      const { opaque, transparent, packedOpaque } = meshManual14Chunk(layers.manual14.layer, cx, cz, section);
+      const { vertices, indices } = composeTerrainMesh(meshChunk(world, cx, cz, section), layers.pack3?.runtime,
+        opaque, layers.pack5.layer.upperMesh(key), cx, cz, section, packedOpaque);
+      const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), transparent);
+      measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, packedOpaque) });
+    } catch (error) {
+      if (!(error instanceof RangeError)) throw error;
+      throw new SettlementLayoutRefusal(error.message, key);
+    }
+  }
+  measured.sort((a, b) => a.key.localeCompare(b.key));
+}
+
 const { builderHead, builderTree, git, inherited, sources } = await openPinnedBuilderSources(builder);
 const originalIndex = await readFile(resolve(builder, 'docs/building-pool/unified/qualification/fixture-placement-candidates.json'));
 const retries = new Set();
@@ -132,7 +170,9 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       check = 'native-roof-alignment';
       const roof = authoredRoof.map(({ x, y, z, material, orientation = 0 }) =>
         ({ at: [x, y, z], asset: material, orientation: ['north', 'east', 'south', 'west'][orientation] }));
-      row.roofAlignment = chooseNorthRoofOrigin(roof, [0, 17, 0], manual14OriginScreen(blueprint));
+      const manual14Fits = manual14OriginScreen(blueprint, row);
+      row.roofAlignment = chooseNorthRoofOrigin(roof, requestedOrigin ?? [0, 17, 0], origin =>
+        (!requestedOrigin || origin.every((value, axis) => value === requestedOrigin[axis])) && manual14Fits(origin));
       assert.ok(row.roofAlignment.origin, row.roofAlignment.failure);
       origin = row.roofAlignment.origin;
     }
@@ -167,6 +207,15 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     assert.equal(doors.length, plan.entrances.length);
     if (fixtureChoices.length) row.fixtureChoices = fixtureChoices;
 
+    row.manual14Cells = layers.manual14.layer.size();
+    check = 'native-upper-section-budget';
+    const upper = layers.validateUpperFurnishings();
+    if (requestedOrigin) {
+      check = 'native-touched-upper-section-budget';
+      measureTouchedUpperSections(world, layers, blueprint, orient, upper);
+    }
+    if (upper.length) row.upperSections = upper;
+
     check = 'native-cold-save';
     assert.ok(savePack2LiveWorld(storage, world).ok);
     const base = fresh(), edits = world.save();
@@ -179,6 +228,16 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
       originalSnapshot.push(layers.pack3.runtime.serialize());
     }
     assert.deepEqual(snapshot, originalSnapshot);
+    check = 'native-cold-upper-section-budget';
+    const coldUpper = restored.validateUpperFurnishings();
+    if (requestedOrigin) {
+      check = 'native-cold-touched-upper-section-budget';
+      measureTouchedUpperSections(cold, restored, blueprint, orient, coldUpper);
+      assert.deepEqual(coldUpper, upper, 'Original upper section sizes changed on cold restore');
+    }
+    if (coldUpper.length) row.coldUpperSections = coldUpper;
+
+    check = 'native-cold-save';
     const regionalMaterials = {};
     for (const { x, y, z, material, orientation = 0 } of blueprint.voxels) {
       if (!material.startsWith('biome130:')) continue;
@@ -230,6 +289,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
     row.state = 'exception';
     row.failedCheck = check;
     row.reason = String(error.message).split('\n')[0];
+    if (error.sectionKey) row.sectionKey = error.sectionKey;
   }
   results.push(row);
 }
@@ -237,6 +297,7 @@ for (const { canonicalId, sourceVersion, placement, testedSite } of batch) {
 const report = { scope: derived ? 'Source-derived intrinsic R2 contracts on bounded footing fixtures' :
   'Native source and original circulation of R2 service buildings', builderHead, builderTree,
   originalIndexSha256: sha(originalIndex), available: trade.length, checked: results.length, geometryReads, producerReuse: producer.stats(),
+  ...(requestedOrigin && { requestedOrigin }),
   ...(role ? { workdayRole: role, workdays: results.filter(row => row.workday).length } : {}),
   nativeCompatible: results.filter(row => row.state === 'native-compatible').length,
   exceptions: Object.groupBy(results.filter(row => row.state === 'exception').map(row => row.canonicalId),
