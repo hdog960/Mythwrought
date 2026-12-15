@@ -140,7 +140,7 @@ async function walk(route, field) {
   let observingAt = -1;
   if (route === approach && draft.travel?.streets?.length && draft.plots.every(plot => plot.bounds)) {
     const [regionX, regionZ] = identity.site.split(':').slice(-2).map(Number);
-    const [cx, , cz] = draft.site.center, streets = draft.travel.streets.flat();
+    const [cx, , cz] = route.activationCenter ?? draft.site.center, streets = draft.travel.streets.flat();
     // Stock placement protects the player's body from new lots and streets.
     // Observe it from an original grounded stop clear of both reservations.
     observingAt = points.findIndex(([x, , z]) => settlementRegionContains(regionX, regionZ, x, z) &&
