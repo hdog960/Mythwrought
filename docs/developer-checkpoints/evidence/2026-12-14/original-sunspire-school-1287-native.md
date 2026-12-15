@@ -6,7 +6,9 @@ Native seed `1467945716`, profile `mythwrought-world-ascension-v120`, and ordina
 
 The 53.248-second qualification included 6.476 seconds for world setup, one authenticated geometry transfer and zero archive geometry reads. The survey checked 3,485 poses at 16 centers and rejected 3,476 through the existing exact bearing index. Three later poses had no connected approach. The first cold mounted candidate passed. The first uncached process was stopped while loading the historical aggregate Builder modules after 103.172 process CPU seconds, before any placement result. Evaluating the original Sunspire plan and unchanged compiler body against the pinned schema produced the exact full payload hash in 0.389 seconds. The production runner authenticated that transfer using its standard byte check. The two paths did not finish an equivalent workload, so they provide no end-to-end speed comparison.
 
-The accepted Saffrongate astronomy lesson keeps its exact original version and scope. Sunspire has its own grounding, room identities and workday. Installed teacher and player controls, exact visual review, and a production admission remain pending.
+The normal Desert City staff path binds Sunspire to the existing teacher registration and workday after a matching placement and paving receipt, exact City source version, and a native-qualified facing. It checks all six original room floors and all 39 authored fitting identities, orientations and variants. The station is the original classroom. The accepted Saffrongate school retains its astronomy lesson and Journal scope. Sunspire contributes a grounded teacher visit under its own site identity. Installed teacher and player controls, exact visual review and production admission remain pending.
+
+`node --test tests/civ-sunspire-school.test.mjs` reopened both exact native stages and verified the original teacher and shared-study courses, rejection of an unqualified orientation or different version, and suspension and recovery of the exact fitting policy after genuine floor and furnishing mutations. The production catalog and settlement composition controls also passed 18 tests.
 
 ## Independent Desert City
 

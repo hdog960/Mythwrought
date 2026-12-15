@@ -8,13 +8,15 @@ import { inspectPlacedDesertLibrary } from './original-library-service.mjs';
 import { inspectOrdinarySaffrongateSchool } from './saffrongate-teacher.mjs';
 import { representedSettlementFunctions } from './settlement-catalog-offer.mjs';
 import { desertTempleServices, inspectPlacedSettlementTemple } from './settlement-temple.mjs';
+import { inspectOriginalSunspireSchool, sunspireSchoolId } from './sunspire-school.mjs';
 import { hasWalkableSettlementEntrance } from './village-connection.mjs';
 
 const inspectAuthoredService = {
   blacksmith: inspectOriginalBlacksmithWorkplace,
   'civic-hall': inspectOriginalCivicHall,
   library: inspectPlacedDesertLibrary,
-  schoolhouse: inspectOrdinarySaffrongateSchool,
+  schoolhouse: (world, blueprint, plot) => plot.canonicalId === sunspireSchoolId ?
+    inspectOriginalSunspireSchool(world, blueprint, plot) : inspectOrdinarySaffrongateSchool(world, blueprint, plot),
 };
 
 /** Verify the selected services against the cold, paved City draft before committing the delivery. */
