@@ -1,0 +1,15 @@
+# Original Small Temperate Watchtower source and Town route
+
+Original `r3:watchtower:temperate:small:1` is the north-turn-zero structure with source version `5130693fa9a4cea4a61056aaaf17b9b6e4dcb34e87a7191641de91ce5bc04a10` and Builder blob `2d4e1c7161072717009023cda132208bc9ea2234`. The southern approach witness for the previous large tower supplied the known Town shelf and untouched before-image. Its site is `civ:surface-v1:-1777979795:-4:-2`, v120 terrain. The small original has its own exact physically mounted source, road and lookout receipts. [Native result](original-temperate-small1-watchtower-v1272-native.json)
+
+The first two exact natural placements at `[-2703,10,-1090]` and `[-2703,10,-1091]` refused the original 12,000-vertex Manual 1/4 gate in section `-169,-68,0`. The neighboring natural pose `[-2702,10,-1090]` passed with all 1,564 authored rows and a busiest section of 11,496 vertices. The legacy game owners reopened all 1,192 Manual 1/4 rows, 44 Pack 3 cells, 28 Pack 2 cells, and 300 base foundation cells. Its complete 41-position exterior-to-lookout source route passed in both directions. The static observation signal is the original empty authored placeholder above the lookout floor. The source and ground images used in the comparison stayed byte-exact. Native elapsed time was 13.504 seconds with one verified geometry transfer. [Original native placement](original-temperate-small1-watchtower-v1272-native-placement.json.gz)
+
+The actual Town road writer produced four pavers in 12.423 seconds and kept the complete legacy owner image. The placed and paved records use consecutive signed receipt slots. Stock native movement crossed 52 positions from original road to lookout in 752 forward and 923 reverse frames. The fixture digest is `1422e9ce8ddd14ca045bc2c88f0d9d1fc0dae9fd67da25674ee0b54438e81a6a`. The browser harness can check the exact route, two owner receipts, original graphics constraints and recovery in a separate disconnected process. Visual acceptance, independent placement evidence and production admission remain open. [Exact stock fixture](original-temperate-small1-watchtower-v1272-town-road-fixture.json.gz)
+
+~~~powershell
+node tools/civilization/audit-original-expanded-watchtower.mjs PINNED_BUILDER NEW_NATIVE_REPORT.json NEW_NATIVE_PLACEMENT.json.gz --small-original
+node tools/civilization/prepare-original-expanded-watchtower-stock.mjs NEW_STOCK_FIXTURE.json.gz --small-original
+node tests/civ-original-expanded-watchtower-browser.mjs docs/developer-checkpoints/evidence/2026-12-14/original-temperate-small1-watchtower-v1272-town-road-fixture.json.gz NEW_REPORT.json --small-original --prepare
+~~~
+
+For the installed check, omit `--prepare` and use a fresh short-lived Playwright/Chromium profile in `MANUAL14_WATCHTOWER_PROFILE`. Set `VEILREACH_ORIGIN` to the exact loopback runtime, `MANUAL14_WATCHTOWER_RELEASE` to `20261214-construction-cells-and-kite-read-rc1`, and `MANUAL14_WATCHTOWER_MANIFEST_SHA256` to `dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669`. The fixture and immutable v1272 origin preflight passed. [Shared browser setup](../../../CROSS_CODEX_CONTINUITY.md)
