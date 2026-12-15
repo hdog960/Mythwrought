@@ -33,3 +33,19 @@ node tests/civ-ordinary-brassfan-paid-browser.mjs --visual $fixture $newReport $
 ```
 
 Native geometry and camera verification passed. Installed capture and independent review of the actual PNGs remain open.
+
+## First installed visual capture
+
+The first exact v1260 offline visual reentry completed all seven views. It matched the consumed paid ledger and both remembered wrong-room refusals, retained the exact stage receipts, and reported zero page or WebGL errors. [First raw visual report](original-brassfan-v1260-copperfold-visual-attempt-01.json.gz)
+
+The observed rear image contains both building edges and the original pitched roof. The reception image shows the original grounded host and wood desk, and the lantern image clearly shows the original fixture. The old bedside positions still show all three original quilt variants and identities. Independent review of the actual frames is open. The west front crops the left side of the building at the narrower gameplay canvas edge, and the bedside images cut the far bed end close to the grip. Those views are retained for provenance and require wider captures. The first seven images used the naturally present night light.
+
+- [West front](brassfan-v1260-copperfold-visual-attempt-01/front-west-facade.png)
+- [East rear](brassfan-v1260-copperfold-visual-attempt-01/rear-east-facade-roof.png)
+- [Staffed desk](brassfan-v1260-copperfold-visual-attempt-01/staffed-reception.png)
+- [Lantern](brassfan-v1260-copperfold-visual-attempt-01/courtyard-lantern.png)
+- [West bed](brassfan-v1260-copperfold-visual-attempt-01/west-guest.png)
+- [Middle bed](brassfan-v1260-copperfold-visual-attempt-01/middle-guest.png)
+- [East bed](brassfan-v1260-copperfold-visual-attempt-01/east-guest.png)
+
+The first installed archive SHA-256 is `547da41a6f6c34d4015140da4d9958272a4d59ce12bd8125fffbe601a637df71`. Each original PNG was verified against its raw report before archival.
