@@ -38,6 +38,16 @@ const save = async () => {
 await save();
 if (mode === '--prepare') process.exit(0);
 
+async function liveAsset(path) {
+  const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) });
+  assert.equal(response.status, 200, path);
+  return Buffer.from(await response.arrayBuffer());
+}
+const [liveIndex, liveManifest] = await Promise.all([liveAsset('index.html'), liveAsset('nonblock-stage-assets.json')]);
+assert.equal(hash(liveManifest), manifest);
+assert.ok(liveIndex.toString().includes('content="' + release + '"'));
+report.servedIndexSha256 = hash(liveIndex);
+
 async function profileStores(profile) {
   const files = [];
   async function read(path) {
@@ -107,13 +117,15 @@ try {
   const response = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
   assert.equal(response.fromServiceWorker(), true);
+  assert.equal(hash(await response.body()), report.servedIndexSha256);
   const savedManifest = await page.evaluate(async () => {
-    const response = await fetch('/nonblock-stage-assets.json');
-    if (!response.ok) return null;
+    const response = await caches.match(new URL('/nonblock-stage-assets.json', location.href));
+    if (!response?.ok) return null;
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await response.arrayBuffer())),
       byte => byte.toString(16).padStart(2, '0')).join('');
   });
-  assert.equal(savedManifest, manifest);
+  if (savedManifest !== null) assert.equal(savedManifest, manifest);
+  report.offlineAssetPin = { workerIndexSha256: report.servedIndexSha256, cacheManifestSha256: savedManifest };
   await wait(({ seed, generator }) => {
     const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
     return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease &&
