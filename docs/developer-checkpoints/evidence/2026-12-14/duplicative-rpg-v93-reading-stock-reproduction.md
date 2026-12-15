@@ -44,6 +44,21 @@ node tests/duplicative-rpg-v93-reading-stock-browser.mjs --recover-crew docs/dev
 
 The [Crew recovery](duplicative-rpg-v1272-stock-needlewatch-b2.json) passed on the exact v1272 worker. It matched the prior Return Route recording prefix and reopened the original ready Crew state at revision 52 from the closed B1 copy. It used the real stock turn-in and recovered completed revision 55 in an independent disconnected Chromium process. The active SHA-256 `245efc6fe92da2e94d5ac55d4ecb9044cce227bcf44bfb85a08b42d00a0e369e`, original terminal pose, 18 Journal receipts, both quills, three cuts, Cordage, and seven schema-1 controls matched exactly. Recovery took 23.673 seconds after profile preparation and issued zero repeated movement. The first run's 98.119 seconds of grounded walking remained intact in the preserved recording. No page or WebGL errors were captured.
 
-From the closed `mw-n-v1272-b2-2227` copy and the Crew recovery report, `--resume` through chapter 5 starts The Missing Return Mark in the same life. Chapter 6 adds Reading the Needle. The [corrected package transition](duplicative-rpg-needlewatch-v1272-v1276-upgrade-reproduction.md) can then carry the existing exact life into chapter 7 without altering its origin or replaying earlier chapters.
+## Next installed chapters from revision 55
+
+The exact v1272 manifest, ten served runtime owners, original routes and per-source witnesses passed preflight. The Crew recovery report hashes to `b299fe903bd9bc89a1d09a6a3b76183edae6db5b272d332568f467811ed20816` and binds the retained life to the two original Kite quills and completed Crew. The source report and its closed `mw-n-v1272-b2-2227` copy belong together. Preserve them and the earlier A3 and B1 copies.
+
+The original v737 stock test starts The Missing Return Mark with its exact Begin action after Crew. The player observes the original Relay at `[214, 147, 264]` before obtaining the nine original materials and making the Survey Marker Plates. This life already has the two quills, so the genuine Plates claim should be Gathering revision 18. Reading the Needle takes eight more original source gathers and crafts the Wind Reader at Gathering revision 33 before starting the Journal chapter. Its final original site is the Vault vestibule at `[219, 140, 279]`. Both chapters end at stage 1 under the pinned original definitions. The existing `--resume` runner follows these checks and reports the first refused action or approach if one occurs.
+
+On an assigned browser lane, keep the existing exact v1272 environment and use the following fresh paths. Complete and cold-verify chapter 5 before starting the longer chapter 6 continuation. For chapter 6, set the source to the successful closed chapter 5 copy, give it a new destination and output, and pass the successful chapter 5 report with `--resume` through chapter 6. This preserves a recoverable Mark checkpoint if the later run is interrupted. The [same-origin corrected v1276 package transition](duplicative-rpg-needlewatch-v1272-v1276-upgrade-reproduction.md) is a separate run before chapter 7.
+
+```powershell
+$env:DUPLICATIVE_READING_SOURCE_PROFILE = Join-Path $env:TEMP 'mw-n-v1272-b2-2227'
+$env:DUPLICATIVE_READING_PROFILE = Join-Path $env:TEMP 'mw-n-v1272-c1-mark'
+$env:DUPLICATIVE_READING_REPORT = Join-Path $env:TEMP 'mw-n-v1272-c1-mark.json'
+node tests/duplicative-rpg-v93-reading-stock-browser.mjs --resume docs/developer-checkpoints/evidence/2026-12-14/duplicative-rpg-v1272-stock-needlewatch-b2.json 5
+```
+
+Chapter 5 and 6 preflight used no Chromium. Their continuous installed execution remains pending.
 
 The physical iPhone release gates remain separate.
