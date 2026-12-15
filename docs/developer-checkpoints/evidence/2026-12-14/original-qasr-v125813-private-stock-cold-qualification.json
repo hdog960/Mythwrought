@@ -1,0 +1,84 @@
+{
+  "release": "20261214-qasr-city-private-catalog-rc1",
+  "build": "20261214-v125813",
+  "canonicalProductBasis": "3aef31f6a0c2ebad11f0d928b3a46d8ea6d97734",
+  "manifestSha256": "4551e8482fbf7c990495145d38ff1cabc3ba41a91a6600953f9993bc028b9de8",
+  "assets": 1493,
+  "recoverySha256": "c8d8c9d7a5d843e7f687a96951311202dc8a856381a81d23e65d759e0a4b6da6",
+  "recoveryModuleSha256": "c0b96849cb236f01f3a6ae5ecee7ec30373b67f949be6d48502f8caa5441c63d",
+  "environment": {
+    "chrome": "159.0.8154.58",
+    "node": "v26.15.0",
+    "playwright": "1.58.2"
+  },
+  "candidate": {
+    "canonicalId": "r1:bathhouse:desert:large:001",
+    "sourceVersion": "07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e",
+    "classes": [
+      "city"
+    ],
+    "turns": [
+      0
+    ]
+  },
+  "pendingCanonicalReview": true,
+  "previousProductionCount": 196,
+  "privateQualifiedCount": 197,
+  "originalCatalogCount": 3030,
+  "selection": {
+    "priorApprovalsPreserved": true,
+    "priorSourcesPreserved": true,
+    "priorGeometryPreserved": true,
+    "priorPinsAndCapsPreserved": true,
+    "existingServiceOwnerPreserved": true
+  },
+  "soleGeometryRead": "/assets/civilization/ordinary-desert-production/services/07cf6befd8e57c83d4e0562e0e89e02e0dd474918c6fd4a7f7f1aa0e5e742e1e.json.gz",
+  "releaseDecision": "original-qasr-v125612-canonical-visual-review.json",
+  "privateStage": "original-qasr-v125813-private-stage.json",
+  "candidateDecision": "original-qasr-v125813-private-decision.json",
+  "candidateDecisionSha256": "cb381fb6bd77b45dda95465d7eaf4336611ea07e339c27a70526f353af563521",
+  "capacity": "original-qasr-v125813-private-capacity.json",
+  "stockWorld": {
+    "seed": -1763390187,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "nativeSiteEvidenceClaimedHere": false,
+  "productionQualified": false,
+  "wholeSettlementQualified": false,
+  "physicalDeviceQualified": false,
+  "stock": {
+    "exit": 0,
+    "elapsedSeconds": 47.2797116,
+    "creationMilliseconds": 38040,
+    "lease": true,
+    "replayedControlledDraws": 1,
+    "offline": true,
+    "report": {
+      "path": "original-qasr-v125813-private-stock.json.gz",
+      "jsonSha256": "25d0c213799af8818eb7f60030c5e53cdb718059f7219e5309b236e6859d3783",
+      "gzipSha256": "81d31c44bd4fdf9b98ec9f45624f7bdc82f1e8dcb8f84ffdfd280220576647c6",
+      "rawBytes": 3162,
+      "gzipBytes": 872
+    }
+  },
+  "independentCold": {
+    "exit": 0,
+    "elapsedSeconds": 19.7532241,
+    "serviceWorkerDocument": true,
+    "offline": true,
+    "report": {
+      "path": "original-qasr-v125813-private-cold.json.gz",
+      "jsonSha256": "66f85dafe5ab7484e4e9c90972f7c1a47a8cc9b2579fe53af4acea835fd5472d",
+      "gzipSha256": "d12c2a83ba6e29e811d78c012cf4d2a1d07b2f02fc81062d5ada64ee1702104b",
+      "rawBytes": 2614,
+      "gzipBytes": 671
+    }
+  },
+  "firstAttemptFailures": [],
+  "timings": [
+    "START first Qasr private stock 2026-12-14T19:28:52.6487583-06:00",
+    "END Qasr private stock exit=0 elapsedSeconds=47.2797116 2026-12-14T19:29:39.9414836-06:00",
+    "START Qasr separate disconnected cold 2026-12-14T19:29:39.9434841-06:00",
+    "END Qasr separate disconnected cold exit=0 elapsedSeconds=19.7532241 2026-12-14T19:29:59.6975202-06:00"
+  ]
+}
