@@ -2,6 +2,8 @@
 
 Civilization production is the immediate priority under the creator's December 13 acceleration directive. The current dependency graph, receiving authority, ordinary settlement targets and qualification results are recorded in the [Civilization production critical path](../civilization/PRODUCTION_CRITICAL_PATH.md).
 
+The current v1269 development line carries 200 individually admitted originals. The versioned save has installed proof for the joint City and Town and the single original Temperate Watchtower above the legacy limit. The Watchtower still needs its individual visual and catalog gates. The original Mountain market has exact staffed counter and cold recovery evidence. Its commerce and complete Town qualifications remain open. The strict index stays at 20 settlements across seven biome/class combinations and 11 seeds. [Current developer handoff](ALPHA_MANUAL_HANDOFF.md)
+
 ## Authoritative ownership
 
 The creator’s reconsolidation trigger was met on December 12, 2026 Central. Both satellite branches published a terminal dependency ledger and explicitly relinquished their write ownership. ALPHA 1.0 DEV owns the canonical branch and the inherited Frontier, Civilization, UNI, World Ascension and Aetherwilds work. The creator authorized `personal-20261211-alpha-uni-lead-01` to close its current work and release the canonical lease to Business. The live writer record determines who may write. [Current writer record](active-development.json) · [Current checkpoint](world-ascension.json) · [Current handoff](ALPHA_MANUAL_HANDOFF.md#current-personal-to-business-continuity) · [Draft PR #564](https://github.com/hdog960/Mythwrought/pull/564)
