@@ -1,7 +1,9 @@
 import { combinePack3ChunkMesh, PACK3_MAX_ADDED_VERTICES_PER_CHUNK } from './builder-assets/pack3-live.mjs';
 import { PACK3_RUNTIME_INDEX_INPUT_LIMIT } from './builder-assets/pack3-runtime.mjs';
 import { pack3RoofInstanceBytes } from './builder-assets/pack3-roof-instancing.mjs';
-import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES } from './indexed-terrain-geometry.mjs';
+import { indexTerrainTriangles, indexTerrainTrianglesInFinalBuffers, MAX_INDEXED_TERRAIN_VERTICES,
+  measureIndexedTerrainTriangles } from './indexed-terrain-geometry.mjs';
+import { encodeUpperSectionPalette } from './terrain-section-palette.mjs';
 import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from './world-height-budget.mjs';
 
 const vertexBytes = 9 * Float32Array.BYTES_PER_ELEMENT;
@@ -32,7 +34,8 @@ export function combineTerrainVertices(base, extra) {
 }
 
 /** Assemble the same physical mesh for a proposed settlement and the stock renderer. */
-export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings) {
+export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, section, packedOpaque, indexedFittings,
+  { paletteCompanionBytes, palettePriorStagingBytes = 0 } = {}) {
   const packedSources = packedOpaque ? [packedOpaque.vertices.buffer, packedOpaque.indices.buffer] : [];
   const roofNeedsIndex = roof?.chunkNeedsIndex(cx, cz, section);
   const compact = roofNeedsIndex ? roof.compactChunkMesh?.(cx, cz, section, { requireRoofInstanceStaging(bytes) {
@@ -75,6 +78,28 @@ export function composeTerrainMesh(original, roof, fittings, furniture, cx, cz, 
       // Appending a packed roof normally retains the indexer's allocation
       // alongside the joined output, which is bounded by its full capacity.
       const allocationUpperBound = compact ? 2 * indexerBytes + suffixBytes : indexerBytes;
+      if (!compact && !packedOpaque && paletteCompanionBytes !== undefined) {
+        if (!Number.isSafeInteger(paletteCompanionBytes) || paletteCompanionBytes < 0 || paletteCompanionBytes >= UPPER_SECTION_BYTES)
+          throw RangeError('Invalid upper terrain palette companion budget');
+        const uploadLimit = UPPER_SECTION_BYTES - paletteCompanionBytes;
+        if (!Number.isSafeInteger(palettePriorStagingBytes) || palettePriorStagingBytes < 0 || palettePriorStagingBytes > UPPER_STAGE_BYTES)
+          throw RangeError('Invalid upper terrain palette prior staging');
+        const stagingLimit = UPPER_STAGE_BYTES - paletteCompanionBytes - palettePriorStagingBytes;
+        if (indexerBytes > uploadLimit || retainedBytes + indexerBytes > stagingLimit) {
+          const issuedBytes = measureIndexedTerrainTriangles(parts);
+          if (issuedBytes > uploadLimit || retainedBytes + issuedBytes > stagingLimit) {
+            if (stagingLimit <= 0) throw new UpperTerrainBudgetExceeded('Upper terrain palette exceeds the staging budget');
+            // Select the alternate layout before reserving the old index buffer.
+            const sectionPalette = encodeUpperSectionPalette(parts, { uploadLimit, stagingLimit });
+            return { vertices: new Float32Array(), sectionPalette };
+          }
+          // The conservative index allocation exceeded the real reservation.
+          return indexTerrainTrianglesInFinalBuffers(parts, null, outputBytes => {
+            if (retainedBytes + outputBytes > stagingLimit)
+              throw new UpperTerrainBudgetExceeded('Indexed upper terrain exceeds the staging budget');
+          });
+        }
+      }
       if (retainedBytes + allocationUpperBound > UPPER_STAGE_BYTES)
         return indexTerrainTrianglesInFinalBuffers(parts, compact, outputBytes => requireUpperStaging(retainedBytes + outputBytes));
     }

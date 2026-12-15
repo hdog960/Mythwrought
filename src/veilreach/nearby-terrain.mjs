@@ -81,7 +81,7 @@ function* pack(vertices,sourceBytes){
   return {vertices:new Uint8Array(packed,0,unique*stride),indices,count,bounds:veilreachUploadedBounds(vertices)};
 }
 
-export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
+export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof,uploadSectionPalette}={}){
   const entries=new Map(), empty=new Set(), retry=new GpuUploadRetry();
   const tooLarge=new Map(), witnessed=new Map();
   let bytes=0, available=0, job=null, source=null, focus='', desired=[], ranks=new Map(), probes=[], failures=0,
@@ -96,6 +96,7 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
         if(part?.index)gl.deleteBuffer(part.index);
       }
       if(entry.instancedRoof)deletePack3RoofInstances(gl,entry.instancedRoof);
+      entry.sectionPalette?.dispose();
     }
     entries.delete(key);bytes-=entry.bytes;revision++;
   }
@@ -148,9 +149,10 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
     ranks=new Map(desired.map(item=>[item.key,item.rank]));
     for(const [key,entry] of entries){
       if(Math.max(Math.abs(entry.x-cx),Math.abs(entry.z-cz),Math.abs(entry.section-section))>range)remove(key);
-      else if(entry.opaque?.bounds||entry.packedOpaque?.bounds||entry.instancedRoof?.bounds){
+      else if(entry.opaque?.bounds||entry.packedOpaque?.bounds||entry.instancedRoof?.bounds||entry.sectionPalette?.bounds){
         const rank=Math.min(viewRank(camera,planes,padded,entry.opaque?.bounds),
-          viewRank(camera,planes,padded,entry.packedOpaque?.bounds),viewRank(camera,planes,padded,entry.instancedRoof?.bounds));
+          viewRank(camera,planes,padded,entry.packedOpaque?.bounds),viewRank(camera,planes,padded,entry.instancedRoof?.bounds),
+          viewRank(camera,planes,padded,entry.sectionPalette?.bounds));
         if(ranks.has(key)&&!witnessed.has(key))ranks.set(key,Number.isFinite(rank)?rank:radius*2);
       }
     }
@@ -162,7 +164,13 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
   }
   function prepare(item,mesh){
     return (function*(){
-      const {vertices,indices,water,packedOpaque,roofInstances}=yield*mesh(item.x,item.z,item.section);
+      const {vertices,indices,water,packedOpaque,roofInstances,sectionPalette}=yield*mesh(item.x,item.z,item.section);
+      if(sectionPalette){
+        // The private Gatehouse phase uses the exact opaque section without a water companion.
+        if(!uploadSectionPalette||water.length)throw Error('Unsupported Gatehouse palette owner');
+        const size=validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances,sectionPalette);
+        return {sectionPalette,size};
+      }
       const packedBytes=packedOpaque?packedOpaque.vertices.byteLength+packedOpaque.indices.byteLength:0;
       const instanceBytes=roofInstances?pack3RoofInstanceBytes(roofInstances)+indices.byteLength:0;
       const originalBytes=roofInstances?validateUpperSectionGeometry(vertices,water,indices,packedOpaque,roofInstances):
@@ -249,25 +257,28 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
       do{part=item.work.next();}while(!part.done&&performance.now()<deadline);
       if(!part.done){item.stagedBytes=part.value;return false;}
       job=null;
-      const {opaque,transparent,packedOpaque,roofInstances,size}=part.value;
+      const {opaque,transparent,packedOpaque,roofInstances,sectionPalette,size}=part.value;
       if(!size){empty.add(item.key);return true;}
       const retired=retirement(item.key,size);
       if(!retired){tooLarge.set(item.key,{size,revision});return true;}
-      let solid=null,packed=null,instancedRoof=null,water=null;
+      let solid=null,packed=null,instancedRoof=null,water=null,palette=null;
       try{
-        solid=upload(opaque);
+        if(sectionPalette)palette=uploadSectionPalette(sectionPalette);
+        if(opaque)solid=upload(opaque);
         if(packedOpaque){
           packed=uploadPackedOpaqueTerrain(gl,packedOpaque);
           packed.bounds=veilreachUploadedBounds(packedOpaque.vertices,8);
         }
         if(roofInstances)instancedRoof=uploadInstancedRoof(roofInstances,opaque.indices.byteLength);
-        water=upload(transparent);
+        if(transparent)water=upload(transparent);
         for(const key of retired)remove(key);
-        register(item.key,{x:item.x,z:item.z,section:item.section,opaque:solid,packedOpaque:packed,instancedRoof,water,bytes:size});
+        register(item.key,{x:item.x,z:item.z,section:item.section,opaque:solid,packedOpaque:packed,instancedRoof,
+          sectionPalette:palette,water,bytes:size});
         tooLarge.delete(item.key);retry.success(item.key);
       }catch(error){
         for(const item of [solid,packed,water])if(item){gl.deleteBuffer(item.buffer);gl.deleteBuffer(item.index);}
         if(instancedRoof)deletePack3RoofInstances(gl,instancedRoof);
+        palette?.dispose();
         throw error;
       }
     }catch(error){
@@ -336,10 +347,11 @@ export function createVeilreachNearbyTerrain(gl,{uploadInstancedRoof}={}){
     const retired=retirement(key,size);
     if(!retired)return false;
     for(const id of retired)remove(id);
-    const {x,z,section,buffer,count,indexBuffer,indexCount,packedOpaque,instancedRoof,waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
+    const {x,z,section,buffer,count,indexBuffer,indexCount,packedOpaque,instancedRoof,sectionPalette,
+      waterBuffer,waterCount,visualBounds,waterVisualBounds}=chunk;
     register(key,{x,z,section,bytes:size,
       opaque:buffer?{buffer,count:indexBuffer?indexCount:count,index:indexBuffer,exact:Boolean(indexBuffer),bounds:visualBounds}:null,
-      packedOpaque,instancedRoof,
+      packedOpaque,instancedRoof,sectionPalette,
       water:waterBuffer?{buffer:waterBuffer,count:waterCount,bounds:waterVisualBounds}:null});
     return true;
   }

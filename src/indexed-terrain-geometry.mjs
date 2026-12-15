@@ -13,8 +13,7 @@ function writeTerrainIndices(parts, indices, vertices, written = 0, indexed = 0)
     const bits = new Uint32Array(part.buffer, part.byteOffset, part.length);
     const length = part.length / components;
     for (let current = 0; current < length; current++) {
-      let matching = current - current % 6;
-      while (matching < current && !sameVertex(bits, matching, current)) matching++;
+      const matching = firstEqualInTerrainPair(bits, current);
       if (matching < current) {
         indices[indexed + current] = indices[indexed + matching];
       } else {
@@ -29,6 +28,26 @@ function writeTerrainIndices(parts, indices, vertices, written = 0, indexed = 0)
     indexed += length;
   }
   return written;
+}
+
+function firstEqualInTerrainPair(bits, current) {
+  let matching = current - current % 6;
+  while (matching < current && !sameVertex(bits, matching, current)) matching++;
+  return matching;
+}
+
+/** Measure the legacy draw without reserving either final buffer. */
+export function measureIndexedTerrainTriangles(parts) {
+  const indexCount = terrainInputCount(parts);
+  let vertexCount = 0;
+  for (const part of parts) {
+    const bits = new Uint32Array(part.buffer, part.byteOffset, part.length);
+    for (let current = 0; current < part.length / components; current++) {
+      if (firstEqualInTerrainPair(bits, current) === current) vertexCount++;
+    }
+  }
+  if (vertexCount > MAX_INDEXED_TERRAIN_VERTICES) throw new RangeError('Indexed terrain section exceeds addressable vertices');
+  return vertexCount * components * Float32Array.BYTES_PER_ELEMENT + indexCount * Uint16Array.BYTES_PER_ELEMENT;
 }
 
 /** Preserve every triangle and vertex attribute while sharing vertices within triangle pairs. */

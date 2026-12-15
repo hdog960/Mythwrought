@@ -1,0 +1,413 @@
+{
+  "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+  "id": "r3:gatehouse:temperate:small:1",
+  "version": "012edd5fbbda042dd59aa2451dccf2f231c4b4327cdebbc3b0880caaace6b4f1",
+  "origin": [
+    12,
+    17,
+    12
+  ],
+  "cells": 5508,
+  "ownerCounts": {
+    "base": 1307,
+    "manual14": 3839,
+    "pack2": 32,
+    "pack3": 330
+  },
+  "originalStaticCache": {
+    "name": "supply cache",
+    "position": [
+      31,
+      2,
+      14
+    ],
+    "assetRef": "pack4:057"
+  },
+  "unresolved": {
+    "name": "future movable gate",
+    "position": [
+      19,
+      2,
+      32
+    ],
+    "assetRef": null,
+    "unresolvedDependency": "Gate actuator and guard staffing are not implemented"
+  },
+  "scope": "Complete original source and exact physical phase in a detached air-world fixture",
+  "cold": {
+    "exactOwners": true,
+    "revision": 1,
+    "sections": [
+      {
+        "key": "sky:0,1,0",
+        "bytes": 710160
+      },
+      {
+        "key": "sky:0,2,0",
+        "bytes": 250128
+      },
+      {
+        "key": "sky:1,0,0",
+        "bytes": 588360
+      },
+      {
+        "key": "sky:1,1,0",
+        "bytes": 712368
+      },
+      {
+        "key": "sky:1,2,0",
+        "bytes": 616272
+      },
+      {
+        "key": "sky:2,0,0",
+        "bytes": 604584
+      },
+      {
+        "key": "sky:2,1,0",
+        "bytes": 731200
+      },
+      {
+        "key": "sky:2,2,0",
+        "bytes": 702648
+      },
+      {
+        "key": "sky:3,0,0",
+        "bytes": 207792
+      },
+      {
+        "key": "sky:3,1,0",
+        "bytes": 599172
+      },
+      {
+        "key": "sky:3,2,0",
+        "bytes": 558000
+      }
+    ],
+    "primaryBytes": 518,
+    "previousGoodBytes": 182
+  },
+  "courses": [
+    {
+      "from": "south",
+      "to": "north",
+      "kind": "level",
+      "positions": 33,
+      "both": [
+        {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 454,
+          "reached": 33,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "south",
+      "to": "base-turn",
+      "kind": "level",
+      "positions": 29,
+      "both": [
+        {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 397,
+          "reached": 29,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "base-turn",
+      "to": "base",
+      "kind": "level",
+      "positions": 13,
+      "both": [
+        {
+          "ok": true,
+          "frames": 171,
+          "reached": 13,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 171,
+          "reached": 13,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "base",
+      "to": "step-0",
+      "kind": "level",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 20,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-0",
+      "to": "step-1",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-1",
+      "to": "step-2",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-2",
+      "to": "step-3",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-3",
+      "to": "step-4",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-4",
+      "to": "step-5",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-5",
+      "to": "step-6",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-6",
+      "to": "step-7",
+      "kind": "stair",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 26,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "step-7",
+      "to": "landing",
+      "kind": "level",
+      "positions": 2,
+      "both": [
+        {
+          "ok": true,
+          "frames": 27,
+          "reached": 2,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 16,
+          "reached": 2,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "landing",
+      "to": "upper-turn",
+      "kind": "level",
+      "positions": 13,
+      "both": [
+        {
+          "ok": true,
+          "frames": 171,
+          "reached": 13,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 171,
+          "reached": 13,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "upper-turn",
+      "to": "upper-lookout",
+      "kind": "level",
+      "positions": 18,
+      "both": [
+        {
+          "ok": true,
+          "frames": 242,
+          "reached": 18,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 242,
+          "reached": 18,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "south",
+      "to": "guard-turn",
+      "kind": "level",
+      "positions": 19,
+      "both": [
+        {
+          "ok": true,
+          "frames": 256,
+          "reached": 19,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 256,
+          "reached": 19,
+          "reason": null
+        }
+      ]
+    },
+    {
+      "from": "guard-turn",
+      "to": "guard",
+      "kind": "level",
+      "positions": 6,
+      "both": [
+        {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        },
+        {
+          "ok": true,
+          "frames": 72,
+          "reached": 6,
+          "reason": null
+        }
+      ]
+    }
+  ],
+  "coursesPassed": 16,
+  "elapsedMs": 5156
+}

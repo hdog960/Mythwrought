@@ -187,7 +187,7 @@ export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, o
 }
 
 export function mountSettlementConstruction(world, storage, { includePack3 = false, allowCompactPack1 = false,
-  expandedManual14Store, pack3Bridge, rebuildManual14 } = {}) {
+  expandedManual14Store, pack3Bridge, rebuildManual14, allowSectionPalette } = {}) {
   if (pack3Bridge && pack3Bridge.runtime !== world.pack3Runtime) throw Error('Stored Pack 3 world authority differs');
   const pack3 = pack3Bridge ?? (includePack3 || storage.getItem(pack3OverlayKey(world.seed)) !== null ?
     createPack3LiveBridge(world, storage) : null);
@@ -257,13 +257,16 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
         if (upper && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
-        const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
+        const waterMesh = () => combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
+        const qualificationWater = upper && allowSectionPalette?.(key) ? waterMesh() : null;
+        const { vertices, indices, sectionPalette } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
+          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque,
+          qualificationWater?.length === 0 ? { paletteCompanionBytes: 0 } : undefined);
         // Surface indexed fittings use the same bounded composition as rendering.
         // Only upper owners are governed by the separate upper GPU allocation.
         if (!upper) continue;
-        const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
-        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque) });
+        measured.push({ key, bytes: validateUpperSectionGeometry(vertices, qualificationWater ?? waterMesh(), indices,
+          fittings.packedOpaque, null, sectionPalette) });
       } catch (error) {
         if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
             (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))

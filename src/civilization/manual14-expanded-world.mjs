@@ -29,7 +29,7 @@ export async function resolveOriginalManual14Construction(catalog, source) {
   return {recipeBytes:new TextEncoder().encode(JSON.stringify(blueprint)),rows};
 }
 
-export async function openExpandedManual14World(storage,{seed,generator,constructionFence,hasWriteAuthority}){
+export async function openExpandedManual14World(storage,{seed,generator,constructionFence,hasWriteAuthority,allowSectionPalette}){
   let production;
   const resolveSource=async source=>{
     production??=openOrdinaryDesertProduction();
@@ -44,9 +44,9 @@ export async function openExpandedManual14World(storage,{seed,generator,construc
       return [primary,previousGood];
     },
   });
-  return Object.freeze({storage:worldStorage,store,resolveSource,
+  return Object.freeze({storage:worldStorage,store,resolveSource,allowSectionPalette,
     mount(world,options){
-      const session=mountSettlementConstruction(world,worldStorage,{...options,expandedManual14Store:store});
+      const session=mountSettlementConstruction(world,worldStorage,{...options,expandedManual14Store:store,allowSectionPalette});
       session.validateUpperFurnishings();
       return session.manual14;
     },
