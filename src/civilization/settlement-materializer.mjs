@@ -7,7 +7,7 @@ import { pack2WaterSectionVertices } from '../pack2-integration.mjs';
 import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { PACK5_BUILDER_MAX_INSTANCES } from '../pack5-integration/construction-layer.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
-import { CHUNK_SIZE, chunkCoord, meshChunk } from '../voxel.mjs';
+import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
 import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
@@ -18,7 +18,9 @@ import { readOriginalWallDoors } from './original-wall-gate-assemblies.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave } from './placement-save-repair.mjs';
 import { encodeVillagePlacementStage } from './placement-stage.mjs';
 import { SettlementLayoutRefusal } from './settlement-fit.mjs';
-import { applySettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
+import { entranceCutWithinPlan, inSettlementSiteRegion, maxSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
+import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
+import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
 import { placeVillageTrade, tradeNativeMaterialOverrides, tradePlacementTransform } from './trade-materializer.mjs';
 
 export const hearthUsesPack3 = ({ overlay }) => overlay.staticPlacements.some(cell => cell.asset.startsWith('pack3:'));
@@ -205,7 +207,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     upperFittingOwners.clear();
     return measured;
   }
-  return { manual14, pack5, ...(pack3 && { pack3 }), validateUpperFurnishings };
+  return { manual14, pack5, pack3, validateUpperFurnishings };
 }
 
 // Rotation and terrain elevation cannot change how many exact instances a seed owns.
@@ -235,6 +237,36 @@ export function requireSettlementOverlayCapacity(layers, positioned) {
     if (used > limit) throw new SettlementLayoutRefusal(owner + ' seed overlay capacity: ' + used + ' ' + unit + ' exceed ' + limit);
 }
 
+/** Check all source cells before writing the existing detached placement draft. */
+export function applyPreparedSettlementTerrain(world, site, candidates, protection) {
+  const pending = new Map();
+  let fillCount = 0;
+  function stage({ at, material }, action, permitted) {
+    const [x, , z] = at, key = worldKey(...at);
+    if (!permitted || !inSettlementSiteRegion(site, x, z) || pending.has(key))
+      throw new SettlementLayoutRefusal('Settlement terrain preparation extent changed');
+    const observed = inspectTerrainPreparationCell(world, at, action, protection);
+    if (!observed.ok || observed.material !== material)
+      throw new SettlementLayoutRefusal('Settlement terrain preparation source changed: ' + (observed.reason ?? 'material'));
+    pending.set(key, { at, value: action === 'cut' ? BLOCK.AIR : BLOCK.STONE });
+  }
+  for (const { plan, approaches, entranceCuts = [], footingFills = [], totalFoundationCells, footingBudget } of candidates) {
+    fillCount += footingFills.length;
+    if (entranceCuts.length > maxSettlementEntranceCuts || fillCount > maxSettlementFootingFills ||
+        footingFills.length && (!Number.isSafeInteger(footingBudget) || totalFoundationCells > footingBudget ||
+          totalFoundationCells !== plan.foundationCells + footingFills.length))
+      throw new SettlementLayoutRefusal('Settlement terrain preparation budget changed');
+    for (const cut of entranceCuts) stage(cut, 'cut', entranceCutWithinPlan(plan, approaches, cut.at));
+    for (const fill of footingFills) {
+      const [x, y, z] = fill.at;
+      stage(fill, 'fill', plan.foundation.some(row => row.x === x && row.z === z && row.fromY - 1 === y));
+    }
+  }
+  for (const { at, value } of pending.values()) {
+    if (!world.set(...at, value)) throw new SettlementLayoutRefusal('Settlement terrain preparation write was refused');
+  }
+}
+
 export async function prepareSettlementMaterializer({ world, survey, catalog, buildHearthsDoorSuccessor, priorSave }) {
   const { site } = survey;
   const requireCurrent = () => {
@@ -245,7 +277,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   const terrainCandidates = [];
   for (const { candidate } of survey.plots) {
     const planned = structuredClone(candidate);
-    if (planned.entranceCuts?.length) terrainCandidates.push(planned);
+    if (planned.entranceCuts?.length || planned.footingFills?.length) terrainCandidates.push(planned);
     const { plan, approaches, approachFill } = planned;
     const blueprint = await catalog.loadBlueprint(plan.canonicalId, { settlement: site.classification, version: plan.sourceVersion });
     requireCurrent();
@@ -279,7 +311,7 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
     if (candidateWorld === world || candidateWorld.seed !== seed || candidateWorld.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer requires a matching draft world');
     requireSettlementOverlayCapacity(layers, positioned);
-    applySettlementEntranceCuts(candidateWorld, site, terrainCandidates,
+    applyPreparedSettlementTerrain(candidateWorld, site, terrainCandidates,
       layers.pack3 === null ? { knownEmptyOwners: ['pack3'] } : undefined);
     if (mixedOwners) placeHouses(candidateWorld, layers, positioned.filter(plot => plot.overlay));
     const mounted = positioned.map(plot => {
@@ -293,7 +325,8 @@ export async function prepareSettlementMaterializer({ world, survey, catalog, bu
   }
 
   function openSource(storage) {
-    const { world: candidate, source } = openM2World(storage, planM2WorldChoice(String(seed)));
+    const { world: candidate, source } = openM2World(storage, planM2WorldChoice(String(seed)),
+      { authoredTerrain: world.base.authoredTerrain });
     if (source !== 'primary' || candidate.base.generationProfile?.generator !== generator)
       throw Error('Settlement materializer could not reopen the source primary');
     return candidate;

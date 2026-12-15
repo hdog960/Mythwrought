@@ -1,11 +1,10 @@
 import { BLOCK, collides, worldKey } from '../voxel.mjs';
 import { settlementCellProtected, settlementRegionAt, settlementRegionContains } from './site-discovery.mjs';
 import { inspectTerrainPreparationCell } from './terrain-preparation-protection.mjs';
-import { SettlementLayoutRefusal } from './settlement-fit.mjs';
 
 const maxDepth = 2;
 export const maxSettlementEntranceCuts = 6;
-const inSiteRegion = (site, x, z) => {
+export const inSettlementSiteRegion = (site, x, z) => {
   const region = settlementRegionAt(site.center[0], site.center[2]);
   return Boolean(region && settlementRegionContains(region.regionX, region.regionZ, x, z));
 };
@@ -24,7 +23,7 @@ export function previewSettlementEntranceCuts(world, cutKeys) {
 
 export function planSettlementEntranceCut(world, prepared, cutKeys, site, x, z, feet, naturalFeet, remaining) {
   const depth = naturalFeet - feet;
-  if (!inSiteRegion(site, x, z) || depth < 1 || depth > maxDepth || depth > remaining) return null;
+  if (!inSettlementSiteRegion(site, x, z) || depth < 1 || depth > maxDepth || depth > remaining) return null;
   const rows = [];
   for (let y = feet; y < naturalFeet; y++) {
     const at = [x, y, z];
@@ -43,25 +42,8 @@ export function planSettlementEntranceCut(world, prepared, cutKeys, site, x, z, 
   return null;
 }
 
-/** Apply exact expected source cells only to the existing detached placement draft. */
-export function applySettlementEntranceCuts(world, site, candidates, protection) {
-  const pending = new Map();
-  for (const { plan, approaches, entranceCuts = [] } of candidates) {
-    if (entranceCuts.length > maxSettlementEntranceCuts)
-      throw new SettlementLayoutRefusal('Settlement entrance cut budget exceeded');
-    for (const { at: [x, y, z], material } of entranceCuts) {
-      const within = (axis, value) => value >= plan.bounds.min[axis] && value < plan.bounds.max[axis];
-      const exit = approaches.some(lane => lane.slice(1, -1).some(([px, feet, pz]) =>
-        x === px && z === pz && y >= feet && y < feet + maxDepth));
-      const key = worldKey(x, y, z);
-      const current = inspectTerrainPreparationCell(world, [x, y, z], 'cut', protection);
-      if (!exit || !inSiteRegion(site, x, z) || (within(0, x) && within(2, z)) || pending.has(key) ||
-          !current.ok || current.material !== material)
-        throw new SettlementLayoutRefusal('Settlement entrance cut source or extent changed');
-      pending.set(key, [x, y, z]);
-    }
-  }
-  for (const [x, y, z] of pending.values()) {
-    if (!world.set(x, y, z, BLOCK.AIR)) throw new SettlementLayoutRefusal('Settlement entrance cut was refused');
-  }
+export function entranceCutWithinPlan(plan, approaches, [x, y, z]) {
+  const within = (axis, value) => value >= plan.bounds.min[axis] && value < plan.bounds.max[axis];
+  return !(within(0, x) && within(2, z)) && approaches.some(lane => lane.slice(1, -1).some(([px, feet, pz]) =>
+    x === px && z === pz && y >= feet && y < feet + maxDepth));
 }

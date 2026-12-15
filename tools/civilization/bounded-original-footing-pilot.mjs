@@ -5,10 +5,11 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { meshManual14Chunk } from '../../src/builder-assets/manual14-mesh.mjs';
+import { prepareHearthCityCohort } from '../../src/civilization/cohort-placement.mjs';
 import { housePositions, placeHouse, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
 import { readVillagePlacementSave } from '../../src/civilization/placement-save-repair.mjs';
-import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
+import { mountSettlementConstruction, prepareSettlementMaterializer } from '../../src/civilization/settlement-materializer.mjs';
 import { discoverProceduralSettlementSite, settlementRegionContains } from '../../src/civilization/site-discovery.mjs';
 import { planBoundedFootingFill, previewSettlementFootingFills, settlementFootingContacts } from '../../src/civilization/settlement-footing-fills.mjs';
 import { surveyHearthCityPlot } from '../../src/civilization/village-plot.mjs';
@@ -77,7 +78,7 @@ function draftFrom(seed, source) {
   return { storage, world: opened.world, layers, choice };
 }
 
-export async function runOriginalFootingPilot(builderCheckout) {
+export async function runOriginalFootingPilot(builderCheckout, { receiving = false } = {}) {
   const started = performance.now();
   const evidenceRoot = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
   const controlsBytes = await readFile(new URL('original-city-district-2-fast-terrain-replay-input.json', evidenceRoot));
@@ -146,8 +147,9 @@ export async function runOriginalFootingPilot(builderCheckout) {
     const evidence = { origin: pose.origin, naturalResult, fill };
     results.push(evidence);
     if (!filled.ok) continue;
-    const view = previewSettlementFootingFills(opened.world, filled.fills);
-    const proposed = exactSurvey(view, site, contract, builder.planBuildingPlacement, pose, options, reservedAt);
+    const receivingOptions = { ...options, adaptFootingTerrain: receiving, maxGradeCells: 2 };
+    const view = receiving ? opened.world : previewSettlementFootingFills(opened.world, filled.fills);
+    const proposed = exactSurvey(view, site, contract, builder.planBuildingPlacement, pose, receivingOptions, reservedAt);
     if (!proposed.candidate) {
       evidence.postGradeRefusals = proposed.refusals;
       continue;
@@ -157,24 +159,44 @@ export async function runOriginalFootingPilot(builderCheckout) {
     assert.equal(plan.foundationCells, filled.remainingFoundationCells);
     evidence.foundationCells = plan.foundationCells;
     evidence.approaches = approaches;
-    const draft = draftFrom(seed, originalBytes);
     try {
-      for (const { at, before, after } of fill.edits) {
-        assert.equal(draft.world.get(...at), before);
-        assert.ok(draft.world.set(...at, after));
-      }
       const positioned = housePositions(overlay, plan);
       validateHearthRoofBudget(overlay, plan, positioned.at);
-      placeHouse(draft.world, draft.layers, overlay, plan, positioned.at, approachFill);
-      evidence.upper = measureUpperSections(draft.world, draft.layers, overlay, positioned.at);
-      const shape = sha(JSON.stringify(savedShapeRows(draft.world, draft.layers, overlay, positioned.at, plan.origin)));
+      let storage, savedWorld, savedLayers;
+      if (receiving) {
+        const { candidate } = proposed;
+        assert.deepEqual(candidate.footingFills ?? [], filled.fills);
+        const plots = [{ contract, candidate, supportApproach: options.supportApproach,
+          detourApproach: options.detourApproach, adaptFootingTerrain: true }];
+        const current = () => JSON.stringify(opened.world.save()) === originalBytes.base[0];
+        const cohort = prepareHearthCityCohort({ getWorld: () => opened.world, site, plots,
+          planBuildingPlacement: builder.planBuildingPlacement, sourceIsCurrent: current, isReserved: (x, z) => reservedAt(x, 0, z) });
+        assert.ok(cohort.ok, cohort.state);
+        const survey = { site, plots, isCurrent: current };
+        const materializer = await prepareSettlementMaterializer({ world: opened.world, survey, catalog: production.catalog,
+          buildHearthsDoorSuccessor: production.buildHearthsDoorSuccessor });
+        const stage = materializer.stage(initialStorage, readback => { storage = readback.storage; savedWorld = readback.reopened.world; });
+        assert.ok(stage.ok, stage.state);
+        savedLayers = mountSettlementConstruction(savedWorld, storage, { includePack3: true, allowCompactPack1: true });
+        evidence.receivingStageSha256 = sha(stage.record);
+      } else {
+        const draft = draftFrom(seed, originalBytes);
+        for (const { at, before, after } of fill.edits) {
+          assert.equal(draft.world.get(...at), before);
+          assert.ok(draft.world.set(...at, after));
+        }
+        placeHouse(draft.world, draft.layers, overlay, plan, positioned.at, approachFill);
+        assert.ok(saveM2World(draft.storage, draft.world).ok);
+        ({ storage, world: savedWorld, layers: savedLayers } = draft);
+      }
+      evidence.upper = measureUpperSections(savedWorld, savedLayers, overlay, positioned.at);
+      const shape = sha(JSON.stringify(savedShapeRows(savedWorld, savedLayers, overlay, positioned.at, plan.origin)));
       if (receivedShape === undefined) receivedShape = shape;
       assert.equal(shape, receivedShape, 'Mounted original shape identity differs from the natural control');
       evidence.mountedOriginalShapeSha256 = shape;
-      assert.ok(saveM2World(draft.storage, draft.world).ok);
-      const cold = openM2World(draft.storage, draft.choice);
+      const cold = openM2World(storage, planM2WorldChoice(String(seed)));
       assert.equal(cold.source, 'primary');
-      const coldLayers = mountSettlementConstruction(cold.world, draft.storage, { includePack3: true, allowCompactPack1: true });
+      const coldLayers = mountSettlementConstruction(cold.world, storage, { includePack3: true, allowCompactPack1: true });
       assert.equal(sha(JSON.stringify(savedShapeRows(cold.world, coldLayers, overlay, positioned.at, plan.origin))), shape);
       for (const { at, after } of fill.edits) assert.equal(cold.world.get(...at), after);
       evidence.coldMounted = true;
@@ -187,14 +209,18 @@ export async function runOriginalFootingPilot(builderCheckout) {
   assert.equal(sha(JSON.stringify(overlay)), authored);
   assert.equal(JSON.stringify(opened.world.save()) === originalBytes.base[0], true);
   assert.deepEqual(readVillagePlacementSave(initialStorage, seed, { includePack3: true }), originalBytes);
+  if (receiving) assert.ok(results.every(row => row.receivingStageSha256 && row.coldMounted && row.walk),
+    JSON.stringify(results.map(({ origin, nativePlacementRefusal, postGradeRefusals }) => ({ origin, nativePlacementRefusal, postGradeRefusals }))));
   return { scope: controls.scope, source: { canonicalId, sourceVersion, builderHead: source.builderHead, builderTree: source.builderTree },
     controlSha256: sha(controlsBytes), contractSha256: sha(JSON.stringify(contract)), originalOverlaySha256: authored,
-    saveUnchanged: true, nativeMilliseconds: Math.round(performance.now() - started), results };
+    saveUnchanged: true, ...(receiving && { receivingCohortAndNativeStage: true }),
+    nativeMilliseconds: Math.round(performance.now() - started), results };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [builder, output, ...extra] = process.argv.slice(2);
-  assert.ok(builder && output && !extra.length, 'Supply exact Builder checkout and fresh output path');
-  const report = await runOriginalFootingPilot(builder);
+  const [builder, output, mode, ...extra] = process.argv.slice(2);
+  assert.ok(builder && output && !extra.length && (mode === undefined || mode === '--receiving'),
+    'Supply exact Builder checkout and fresh output path, optionally --receiving');
+  const report = await runOriginalFootingPilot(builder, { receiving: mode === '--receiving' });
   await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
 }

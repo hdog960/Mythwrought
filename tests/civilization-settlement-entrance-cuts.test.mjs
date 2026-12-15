@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
-import { applySettlementEntranceCuts, planSettlementEntranceCut, previewSettlementEntranceCuts }
+import { applyPreparedSettlementTerrain, mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
+import { planSettlementEntranceCut, previewSettlementEntranceCuts }
   from '../src/civilization/settlement-entrance-cuts.mjs';
 import { SettlementLayoutRefusal } from '../src/civilization/settlement-fit.mjs';
 import { prepareHearthVillagePlacement, surveyHearthVillagePlot } from '../src/civilization/village-plot.mjs';
@@ -40,10 +40,10 @@ test('a bounded natural entrance cut preserves its original draft, exact bearing
   assert.equal(preview.get(...surface), BLOCK.AIR);
   assert.ok(preview.get(-1600, 6, -1600) > BLOCK.AIR);
   const candidate = { plan: { bounds: scope }, approaches: [[[-1600, 8, -1601], surface, [-1600, 8, -1599]]], entranceCuts };
-  assert.throws(() => applySettlementEntranceCuts(world, { center: [0, 8, 0] }, [candidate]), SettlementLayoutRefusal);
-  assert.throws(() => applySettlementEntranceCuts(world, site, [candidate, candidate]), SettlementLayoutRefusal);
+  assert.throws(() => applyPreparedSettlementTerrain(world, { center: [0, 8, 0] }, [candidate]), SettlementLayoutRefusal);
+  assert.throws(() => applyPreparedSettlementTerrain(world, site, [candidate, candidate]), SettlementLayoutRefusal);
   assert.equal(JSON.stringify(world.save()), before);
-  applySettlementEntranceCuts(world, site, [candidate]);
+  applyPreparedSettlementTerrain(world, site, [candidate]);
   assert.equal(world.get(...surface), BLOCK.AIR);
   assert.equal(world.get(...retained), other);
   assert.equal(world.edits.get(worldKey(...surface)), BLOCK.AIR);
@@ -60,7 +60,7 @@ test('a later protected neighbor refuses before any prepared entrance cut change
     plan: { bounds: scope }, approaches: [[[-1600, 8, -1601], surface, [-1600, 8, -1599]]],
     entranceCuts: [{ at: surface, material: BLOCK.GRASS }],
   };
-  assert.throws(() => applySettlementEntranceCuts(world, site, [candidate]), SettlementLayoutRefusal);
+  assert.throws(() => applyPreparedSettlementTerrain(world, site, [candidate]), SettlementLayoutRefusal);
   assert.deepEqual(world.save(), before);
 });
 
@@ -92,7 +92,7 @@ test('the plot planner rechecks the same one-cell natural approach cut and stock
   assert.ok(checked.ok && checked.recheck().ok);
   const route = candidate.approaches[0].map(([x, feet, z]) => ({ x, feet, z }));
   assert.equal(traverseRetainedDescent(world, route).ok, false);
-  applySettlementEntranceCuts(world, naturalSite, [candidate]);
+  applyPreparedSettlementTerrain(world, naturalSite, [candidate]);
   assert.ok(traverseRetainedDescent(world, route).ok);
   assert.ok(traverseRetainedDescent(world, route.toReversed()).ok);
   t.diagnostic(JSON.stringify({ seed, naturalAttempts: baseline.attempts, adaptedAttempts: result.attempts,

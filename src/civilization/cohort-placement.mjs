@@ -30,10 +30,10 @@ function prepareHearthCohort({ getWorld, site, plots, planBuildingPlacement, sup
     return { ok: false, state: 'duplicate-building' };
   const reserves = plots.map(({ candidate }) => hearthPlotReservation(candidate));
   const checks = plots.map(({ contract, candidate, tradeApproach, supportApproach: supported = supportApproach,
-    detourApproach, screenPose, adaptEntranceTerrain }, index) => {
+    detourApproach, screenPose, adaptEntranceTerrain, adaptFootingTerrain }, index) => {
     const prepare = preparePlot === prepareHearthCityPlacement && tradeApproach ? prepareCityServicePlacement : preparePlot;
     return prepare(getWorld, site, contract, planBuildingPlacement, candidate, {
-      tradeApproach, supportApproach: supported, detourApproach, screenPose, adaptEntranceTerrain,
+      tradeApproach, supportApproach: supported, detourApproach, screenPose, adaptEntranceTerrain, adaptFootingTerrain,
       isReserved: (x, z) => isReserved(x, z) || reserves.some((covers, other) => other !== index && covers(x, z)),
     });
   });

@@ -98,6 +98,22 @@ test('the actual detached construction mount authorizes a natural cell and prote
   assert.deepEqual([...values], saved);
 });
 
+test('the detached mount certifies an absent Pack 3 owner and retains a stored owner', () => {
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
+  const emptyWorld = buildWorld();
+  const emptyMount = mountSettlementConstruction(emptyWorld, storage);
+  assert.equal(emptyMount.pack3, null);
+  assert.deepEqual(inspectTerrainPreparationCell(emptyWorld, surface, 'cut', { knownEmptyOwners: ['pack3'] }),
+    { ok: true, material: BLOCK.GRASS });
+  const actual = mountSettlementConstruction(emptyWorld, storage, { includePack3: true });
+  assert.equal(actual.pack3.placeMany([{ asset: 'pack3:070', orientation: 0, at: above(surface) }]).ok, true);
+  const reopened = buildWorld();
+  assert.ok(mountSettlementConstruction(reopened, storage).pack3);
+  assert.equal(inspectTerrainPreparationCell(reopened, surface, 'cut').reason, 'pack3-cell');
+});
+
 test('reviewed authored terrain protects its explicit AIR and individual registered dungeon cells', () => {
   const [x, y, z] = surface;
   const source = indexReviewedTerrainRuns({ seed, generator: VEILREACH_GENERATOR, packedSites: [

@@ -40,8 +40,8 @@ export async function prepareExploredSettlement({
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
     { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true }) :
     screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
-  let approachRefusal = false;
-  const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false, adaptEntranceTerrain = false) =>
+  let approachRefusal = false, footingRefusal = false;
+  const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false, terrain = {}) =>
     prepareProceduralSettlementRegion({
       getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
       storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
@@ -49,9 +49,10 @@ export async function prepareExploredSettlement({
       ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.screenPose ?? budget.verifyPose } : {}), verifyServices,
       ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
       ...(widerForestDistricts ? { surveyForestDistricts: true, populationBeforeInfill: true } : {}),
-      adaptEntranceTerrain,
+      ...terrain,
       onPlotSurvey({ refusals }) {
         approachRefusal ||= (refusals.road ?? 0) > 0;
+        footingRefusal ||= (refusals['foundation-depth'] ?? 0) > 0;
       },
     }, budget ? { ...scheduling, preparePlot: budget.preparePlot } : scheduling);
   let siteCandidate = 0;
@@ -63,6 +64,7 @@ export async function prepareExploredSettlement({
       result.reason === 'Pack 3 physical chunk GPU budget exceeded' && getWorld() === world) {
     activeBudget = createHearthRoofScreen(catalog, buildHearthsDoorSuccessor);
     approachRefusal = false;
+    footingRefusal = false;
     result = await prepareAt(siteCandidate, activeBudget);
   }
   // The regional identity and class remain fixed while a refused placement checks another natural site.
@@ -73,6 +75,7 @@ export async function prepareExploredSettlement({
     siteCandidate = index;
     activeBudget = plotBudget;
     approachRefusal = false;
+    footingRefusal = false;
     result = await prepareAt(siteCandidate);
   }
   // Preserve every successful district. Once a natural Forest Village is one
@@ -82,13 +85,17 @@ export async function prepareExploredSettlement({
   if (widerForestDistricts) {
     if (getWorld() !== world) return { ok: false, state: 'stale-world' };
     approachRefusal = false;
+    footingRefusal = false;
     result = await prepareAt(siteCandidate, plotBudget, true);
   }
-  // Only retry a nearly complete natural layout with a measured approach failure.
+  // Only retry a nearly complete natural layout with a measured terrain failure.
   // A pending sidecar cannot authorize changes to potentially occupied terrain.
-  if (approachRefusal && oneLotMissing(result) && world.manual14Layer && world.pack3Runtime && world.pack5Layer) {
+  const missingLots = result.state === 'incomplete-settlement' ? result.minimum - result.plotsFound : 0;
+  const adaptEntranceTerrain = approachRefusal && oneLotMissing(result);
+  const adaptFootingTerrain = footingRefusal && (missingLots === 1 || (site.classification === 'city' && missingLots === 2));
+  if ((adaptEntranceTerrain || adaptFootingTerrain) && world.manual14Layer && world.pack3Runtime && world.pack5Layer) {
     if (getWorld() !== world) return { ok: false, state: 'stale-world' };
-    return prepareAt(siteCandidate, activeBudget, widerForestDistricts, true);
+    return prepareAt(siteCandidate, activeBudget, widerForestDistricts, { adaptEntranceTerrain, adaptFootingTerrain });
   }
   return result;
 }

@@ -11,6 +11,7 @@ import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlement
 import { scanVillageConnection } from './village-connection.mjs';
 import { createPlotClearanceCache, hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
+import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 
 const prepareCohort = {
   village: prepareHearthVillageCohort,
@@ -24,6 +25,7 @@ const layoutRewindDepths = [1, 1, 2, 1, 2, 3, 1, 4];
 const scarceVillageRewindDepths = [1, 2, 3, 4, 5, 2, 5, 8];
 const roadDirections = [[1, 0], [0, -1], [-1, 0], [0, 1]];
 const poseKey = ({ plan: { origin, turns } }) => origin.join(',') + ':' + turns;
+const plannedFootingCells = (sum, { candidate }) => sum + (candidate.footingFills?.length ?? 0);
 
 function lastPlotInSection(plots, sectionKey) {
   if (typeof sectionKey !== 'string' || !/^-?\d+,-?\d+,-?\d+$/.test(sectionKey)) return -1;
@@ -173,7 +175,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   onPlotSurvey, onRoadSurvey, onLayoutRefusal, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
   rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
-  retryCityResidentialReservations = false, surveyOuterCityHousing = false, adaptEntranceTerrain = false },
+  retryCityResidentialReservations = false, surveyOuterCityHousing = false,
+  adaptEntranceTerrain = false, adaptFootingTerrain = false },
   checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -298,7 +301,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     selected.push(entry.canonicalId);
     reservations.push(hearthPlotReservation(candidate));
     placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach,
-      adaptEntranceTerrain,
+      adaptEntranceTerrain, adaptFootingTerrain,
       ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}) });
     roadExits.push(exit);
     usedSearchOptions.push(searchOptions);
@@ -330,7 +333,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       let exit;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance, adaptEntranceTerrain,
+          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance, adaptEntranceTerrain, adaptFootingTerrain,
+          ...(adaptFootingTerrain ? { maxGradeCells: maxSettlementFootingFills - plots.reduce(plannedFootingCells, 0) } : {}),
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
@@ -386,7 +390,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           supportApproach: true, tradeApproach: false, detourApproach: true };
         const search = scanHearthPlot(world, site, entry.placement,
           (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-            ...options, isReserved: newPlot, bearingColumnAt, adaptEntranceTerrain,
+            ...options, isReserved: newPlot, bearingColumnAt, adaptEntranceTerrain, adaptFootingTerrain,
+            ...(adaptFootingTerrain ? { maxGradeCells: maxSettlementFootingFills -
+              layout.reduce(plannedFootingCells, 0) - reservedHomes.reduce(plannedFootingCells, 0) } : {}),
             ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
             acceptPlacement(candidate) {
