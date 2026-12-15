@@ -1,0 +1,35 @@
+# Brassfan v1260 original Copperfold visual plan
+
+The visual plan uses the same sealed v1260 Copperfold preview, original construction and paving, and closed profile as the independently verified West rest. It binds the exact paid stock and cold archives, both wrong-room refusals, and the final full settlement ledger SHA-256 `6dc575ee73b804b285a1ab91693d7285cefff5096825b4a6abffdd72e21f23d3`. The visual runner checks that ledger before and after camera observation. It performs no further trade, booking or rest. [Native visual plan](original-brassfan-v1260-copperfold-native-visual-plan.json.gz) · [Paid and cold evidence](original-brassfan-saltwind-v120-copperfold.md)
+
+The native stage exposes the original 921 wooden roof cells, 12 oriented windows, eight original Pack 4 fixtures, and all three original Pack 5 bed variants at their exact saved anchors. The west front and east rear camera positions use real dry Desert ground and admit 18 and 23 unobstructed, in-frame witnesses across both lower wall spans and original roof edges. The staff view has clear rays to both the original desk and the paid run's real grounded host station. The separate courtyard image targets its original lantern. The three bedside views reuse the proven v55 local camera offsets and independently hit the matching original bed shapes on the v120 terrain.
+
+| View | Native grounded stance |
+| --- | --- |
+| West front | `[1175.5,11,4269.5]` |
+| East rear | `[1242.5,8,4274.5]` |
+| Staffed desk | `[1200.5,11,4274.5]` |
+| Courtyard lantern | `[1209.5,11,4280.5]` |
+| West room | `[1219.5,11,4283.5]` |
+| Middle room | `[1219.5,11,4274.5]` |
+| East room | `[1219.5,11,4266.5]` |
+
+The initial exterior screen looked for lower landmarks on an unbuilt section of the asymmetric source facade. The accepted screen derives the lower and roof-edge sample ranges from the actual original placements. The old v55 exterior camera also translates to a grounded v120 point and is recorded as provenance. The new broad views use the exact v120 lower facade and roof witnesses.
+
+The native plan archive SHA-256 is `f3cbe3cff4344b810a2b062199608316258a9a58e0ce2b3f62c1d0457a3b22b7`. Recreate it with:
+
+```powershell
+node tools/civilization/audit-brassfan-paid-visuals.mjs NEW_VISUAL_PLAN.json.gz
+```
+
+For installed pictures, use the same closed disposable paid profile and origin `http://127.0.0.1:49245/` while the independently verified v1260 manifest is unchanged. Use the pinned Playwright and Chromium setup, a fresh report path, and an existing empty directory for the seven PNGs. An assigned browser lane is required. The runner starts offline, reads the settled ledger, and waits for mounted source sections at each camera before taking the image.
+
+```powershell
+$fixture = 'docs/developer-checkpoints/evidence/2026-12-14/original-brassfan-saltwind-v120-copperfold-native.json.gz'
+$plan = 'docs/developer-checkpoints/evidence/2026-12-14/original-brassfan-v1260-copperfold-native-visual-plan.json.gz'
+$env:VEILREACH_ORIGIN = 'http://127.0.0.1:49245/'
+$env:CIV_BRASSFAN_VISUAL_DIR = $emptyViews
+node tests/civ-ordinary-brassfan-paid-browser.mjs --visual $fixture $newReport $closedPaidProfile '20261214-return-mark-and-ochrehollow-rc1' $plan
+```
+
+Native geometry and camera verification passed. Installed capture and independent review of the actual PNGs remain open.

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, rename, stat, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { readLodgingPolicy } from '../src/civilization/lodging-policy.mjs';
 import { consecutiveVillageRoadStages, openVillagePlacementStage, villagePlacementReceiptReference }
@@ -10,11 +11,12 @@ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [mode, input, output, profile, expectedRelease, bookedPath, ...extra] = process.argv.slice(2);
-assert.ok(['--prepare', '--stock', '--cold'].includes(mode) && input && !extra.length);
+assert.ok(['--prepare', '--stock', '--cold', '--visual'].includes(mode) && input && !extra.length);
 const sha = raw => createHash('sha256').update(raw).digest('hex');
 const load = async file => {
   const bytes = await readFile(file);
-  return { bytes, data: JSON.parse(file.endsWith('.gz') ? gunzipSync(bytes) : bytes) };
+  const pathname = file instanceof URL ? file.pathname : file;
+  return { bytes, data: JSON.parse(pathname.endsWith('.gz') ? gunzipSync(bytes) : bytes) };
 };
 const { bytes, data: { qualification, placement, paving } } = await load(input);
 const { scope, name, placementSha256, pavingSha256, pavingCells, plots, rooms, workdays, deskRoute, barnRoute, roadRoute } = qualification;
@@ -47,11 +49,15 @@ if (mode === '--prepare') {
 }
 const origin = process.env.VEILREACH_ORIGIN;
 const cold = mode === '--cold';
-assert.ok(output && profile && expectedRelease && cold === Boolean(bookedPath) &&
+const visual = mode === '--visual';
+const visualDirectory = process.env.CIV_BRASSFAN_VISUAL_DIR;
+const offlineResume = cold || visual;
+assert.ok(output && profile && expectedRelease && offlineResume === Boolean(bookedPath) &&
+  visual === Boolean(visualDirectory) &&
   /^http:\/\/(127\.0\.0\.1|localhost):\d+\/$/.test(origin));
-if (cold) assert.ok((await stat(profile)).isDirectory());
+if (offlineResume) assert.ok((await stat(profile)).isDirectory());
 else await assert.rejects(stat(profile), { code: 'ENOENT' });
-const fromStock = bookedPath && await load(bookedPath);
+const fromStock = cold && await load(bookedPath);
 const stocked = fromStock?.data;
 if (stocked) {
   assert.deepEqual([stocked.scope, stocked.release, stocked.fixtureSha256, stocked.receipts, stocked.errors],
@@ -59,8 +65,27 @@ if (stocked) {
   assert.equal(stocked.stage, 'stock Brassfan check-in and wrong-room refusal verified');
   assert.ok(stocked.lodging.wrongRooms.length === 2 && stocked.lodging.genuineStockGrain && !stocked.failure);
 }
+const opticInput = visual && await load(bookedPath);
+const optics = opticInput?.data;
+if (optics) {
+  const folder = new URL('../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
+  const [booked, rested] = await Promise.all(['stock-booked', 'cold-rest'].map(stem =>
+    load(new URL('original-brassfan-v1260-copperfold-' + stem + '.json.gz', folder))));
+  assert.deepEqual([optics.scope, optics.release, optics.fixtureSha256, optics.placementSha256, optics.pavingSha256],
+    [scope, expectedRelease, sha(bytes), ...expected]);
+  assert.deepEqual([optics.stockSha256, optics.coldSha256, optics.exactPaidLedgerSha256],
+    [sha(booked.bytes), sha(rested.bytes), sha(rested.data.lodging.ledgerAfterRest)]);
+  assert.deepEqual(booked.data.lodging.wrongRooms.map(({ id, refused }) => [id, refused]),
+    [['middle-guest', true], ['east-guest', true]]);
+  assert.ok(rested.data.lodging.exactColdEntitlement && rested.data.lodging.repeatRefused);
+  assert.equal(optics.roof.cells.length, 921);
+  assert.deepEqual(optics.views.map(view => view.id), ['front-west-facade', 'rear-east-facade-roof',
+    'staffed-reception', 'courtyard-lantern', ...rooms.map(room => room.id)]);
+  assert.ok((await stat(visualDirectory)).isDirectory());
+}
 const report = { scope, release: expectedRelease, fixtureSha256: sha(bytes), stage: 'open disposable scoped original',
-  errors: [], walking: {}, ...(fromStock && { stockReportSha256: sha(fromStock.bytes) }) };
+  errors: [], walking: {}, ...(fromStock && { stockReportSha256: sha(fromStock.bytes) }),
+  ...(optics && { visualPlanSha256: sha(opticInput.bytes), visual: [] }) };
 await writeFile(output, JSON.stringify(report) + '\n', { flag: 'wx' });
 const save = async () => {
   await writeFile(output + '.new', JSON.stringify(report) + '\n');
@@ -69,7 +94,7 @@ const save = async () => {
 const { chromium } = createRequire(import.meta.url)('playwright');
 const context = await chromium.launchPersistentContext(profile, {
   executablePath: process.env.CHROMIUM_EXECUTABLE_PATH, viewport: { width: 932, height: 430 },
-  isMobile: true, hasTouch: true, offline: cold,
+  isMobile: true, hasTouch: true, offline: offlineResume,
 });
 const restored = context.pages(), page = await context.newPage();
 await Promise.all(restored.map(existing => existing.close()));
@@ -109,8 +134,9 @@ async function activate() {
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), expectedRelease);
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
 }
-async function standExterior(point) {
-  // This is the only position fixture, at the authenticated public-road endpoint.
+async function standCamera(point) {
+  // Gameplay starts at the authenticated public-road endpoint. The visual run
+  // uses only the independently verified stances and never interacts with services.
   await page.evaluate(([x, feet, z]) => {
     const game = window.__mythwroughtTest;
     game.teleportCave(Math.floor(x), feet, Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
@@ -152,8 +178,51 @@ async function observedRoom(room) {
     return observed;
   });
 }
+async function captureOriginalViews(before) {
+  assert.equal(sha(before), optics.exactPaidLedgerSha256);
+  report.stage = 'capture original Brassfan pictures with exact consumed ledger';
+  await save();
+  const gameChecks = await page.evaluate(({ roof, manual }) => {
+    const game = window.__mythwroughtTest;
+    return {
+      roof: roof.cells.filter(cell => game.block(...cell) === roof.id).length,
+      manual: manual.filter(({ cell, id, asset, orientation }) => {
+        const visible = game.manual14Block(...cell);
+        return visible?.numericId === id && visible.asset === asset && visible.orientation === orientation;
+      }).length,
+    };
+  }, optics);
+  assert.deepEqual(gameChecks, { roof: optics.roof.cells.length, manual: optics.manual.length });
+  for (const view of optics.views) {
+    const pose = await standCamera(view.stance);
+    await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), view.aim);
+    const targets = view.witnesses?.map(({ cell }) => cell) ?? [view.table ?? view.lantern ?? view.bed];
+    const resident = await wait(cells => {
+      const game = window.__mythwroughtTest;
+      if (Number(document.querySelector('#scene').dataset.pendingChunks) !== 0) return false;
+      const rows = game.frontierFormationResidency(cells);
+      return rows.length && rows.every(({ resident, nearbyResident }) => resident || nearbyResident) && rows;
+    }, targets).then(result => result.jsonValue());
+    let bed, host;
+    if (view.bed) bed = await observedRoom(view);
+    if (view.host) {
+      host = await waitWorker('innkeeper', 0);
+      assert.ok(Math.hypot(...host.actor.position.map((value, axis) => value - view.host[axis])) <= view.hostTolerance);
+    }
+    const faults = await page.evaluate(() => window.__mythwroughtTest.gpuUploadFaults());
+    assert.deepEqual(faults, []);
+    const image = await page.screenshot();
+    const filename = view.id + '.png';
+    await writeFile(join(visualDirectory, filename), image, { flag: 'wx' });
+    report.visual.push({ id: view.id, filename, sha256: sha(image), pose, resident, ...(bed && { bed }), ...(host && { host }) });
+    await save();
+  }
+  assert.equal(await ledger(), before);
+  report.exactPaidLedgerAndRefusalsRetained = true;
+  report.stage = 'original Brassfan installed views captured for independent review';
+}
 try {
-  if (!cold) {
+  if (!offlineResume) {
     const bootstrap = origin + 'brassfan-v120-private-preparation';
     await page.route(bootstrap, route => route.fulfill({ status: 200, contentType: 'text/html', body: '<!doctype html>' }));
     await page.goto(bootstrap);
@@ -178,12 +247,15 @@ try {
   assert.deepEqual(report.receipts, expected);
   const [first, ...otherRooms] = rooms;
   const before = await ledger();
-  if (!cold) {
+  if (visual) {
+    await captureOriginalViews(before);
+    assert.deepEqual(await readReceipts(), originalReceipts);
+  } else if (!cold) {
     assert.deepEqual(JSON.parse(before).receipts.map(receipt => receipt.request.source), ['civ:placement', 'civ:road']);
     report.initialLedgerSha256 = sha(before);
     report.stage = 'grounded Saltwind trade and original settlement purse';
     await save();
-    report.stagedExterior = await standExterior(barnRoute.route[0]);
+    report.stagedExterior = await standCamera(barnRoute.route[0]);
     await walk('saltwind-counter', barnRoute.route);
     const barnWorker = await waitWorker('barn-worker', 1);
     await page.getByRole('button', { name: 'Trade', exact: true }).tap();
@@ -241,7 +313,7 @@ try {
     report.stage = 'cold original entitled guest room';
     report.coldEntitlementSha256 = sha(before);
     await save();
-    report.stagedExterior = await standExterior(deskRoute.route[0]);
+    report.stagedExterior = await standCamera(deskRoute.route[0]);
     await walk('cold-exterior-to-portal', deskRoute.route.slice(0, portalIndex + 1));
     await walk('cold-booked-' + first.id, first.route);
     report.westBed = await observedRoom(first);
