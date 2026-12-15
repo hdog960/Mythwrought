@@ -106,5 +106,16 @@ export const fixtureOverlays = {
         }
       ]
     ]
+  },
+  "r1:bathhouse:desert:small:003": {
+    "sourceVersion": "4b5e60dd820ad182612937b8845f9a926b1d9e6c0335ff8bbf7bd2edffdbe473",
+    "overrides": [
+      [
+        3383,
+        {
+          "variant": "hearth-running-bond"
+        }
+      ]
+    ]
   }
 };
