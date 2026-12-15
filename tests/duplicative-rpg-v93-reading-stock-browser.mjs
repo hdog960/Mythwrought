@@ -4,17 +4,18 @@ import {cp, lstat, readFile, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {resolve, sep} from 'node:path';
 import {worldSlotKey} from '../src/seeds.mjs';
+import {needlewalkRegisterLedger} from '../src/duplicative-rpg/needlewalk-register-projection.mjs';
 import {overlandStops, walkStockStopBatch} from './helpers/aetherwilds-stock-walk.mjs';
 import {readOriginalNeedlewatchCourse} from './helpers/duplicative-rpg-v93-needlewatch-course.mjs';
 import {readStockFrontierReceipts} from './helpers/duplicative-rpg-stock-receipts.mjs';
 
 const [mode, input, end = '6'] = process.argv.slice(2);
-assert.ok(mode === '--preflight' && !input || mode === '--resume' && input && /^[1-6]$/.test(end));
+assert.ok(mode === '--preflight' && !input || mode === '--resume' && input && /^[1-7]$/.test(end));
 const through = Number(end);
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const course = await readOriginalNeedlewatchCourse();
 const {seed, generator, original, phases, vent, gleamstep, crown, ground, branch, groundJunction,
-  ravineApproach, crew, marker, reader, relay, hollowAim, vestibule} = course;
+  ravineApproach, crew, marker, reader, relay, hollowAim, vestibule, vault, panelBlocks, register} = course;
 const provenance = {seed, generator, chapters: phases.map(({name}) => name), gleamstep,
   sourceHarvests: [crew.length, marker.twig.length + marker.flintAndFiber.length + marker.slate.length,
     reader.lichen.length + reader.twigShelf.length + reader.twigOutlier.length + reader.glass.length]};
@@ -39,7 +40,9 @@ const manifest = JSON.parse(manifestBytes);
 assert.equal(manifest.version, build);
 const checkedAssets = ['./src/main.mjs', './src/duplicative-rpg/stock-world.mjs', './src/duplicative-rpg/checkpoint-store.mjs',
   './src/veilreach-expansion/frontier-quests.mjs', './src/age-of-integration/windcut-survey-adventure.mjs',
-  './src/veilreach-expansion/gleamstep-harvest.mjs', './src/veilreach-expansion/windcut-lift.mjs'];
+  './src/veilreach-expansion/gleamstep-harvest.mjs', './src/veilreach-expansion/windcut-lift.mjs',
+  './src/age-of-integration/needlewalk-register.mjs', './src/duplicative-rpg/needlewalk-register-projection.mjs',
+  './src/age-of-integration/needlewalk-vault-traps.mjs'];
 await Promise.all(checkedAssets.map(async file => assert.equal(digest(await fetchBytes(file)), manifest.assets[file], file)));
 const [shell, worker] = await Promise.all(['index.html', 'sw-m5.js'].map(fetchBytes));
 assert.ok(shell.toString().includes(`name="mythwrought-release" data-mw-release="${release}" content="${release}"`));
@@ -312,6 +315,14 @@ async function riseFromTwig() {
 async function reverseLegs(name, legs) {
   for (const {route} of legs.toReversed()) await walk(name, centers(route.toReversed().slice(1)));
 }
+const panelState = () => page.evaluate(cells => cells.map(cell => window.__mythwroughtTest.block(...cell)), vault.hiddenPanel);
+const registerState = () => page.evaluate(() => window.__mythwroughtTest.needlewalkRegisterState());
+const trapWitness = (phase, cycle) => wait(({phase, cycle}) => {
+  const value = window.__mythwroughtTest.needlewalkTrapStatus();
+  return value?.id === 'trap:counterweight-crossing' && value.phase === phase && value.cycle === cycle && value;
+}, {phase, cycle}, 8000);
+const registerOutcome = ({request, claim, revision, outcome}) =>
+  ({source: request.source, claim, revision, outcome: typeof outcome === 'string' ? JSON.parse(outcome) : outcome});
 const phaseRuns = [
   async phase => {
     await begin(phase);
@@ -415,10 +426,47 @@ const phaseRuns = [
     Object.assign(expected[1][1], {claim: windReader.claim, revision: windReader.revision});
     return expected;
   },
+  async phase => {
+    await begin(phase);
+    assert.deepEqual(await panelState(), panelBlocks);
+    const [vaultX, , vaultZ] = vestibule;
+    const [, firstFeet, firstZ] = JSON.parse(register[0].request.evidence).body;
+    await walk('enter the original Wind Register gallery', [[vaultX + .5, firstFeet, firstZ]]);
+    for (const row of register.slice(0, 6)) {
+      const {body, station} = JSON.parse(row.request.evidence);
+      const index = vault.puzzle.stations.findIndex(({id}) => id === station);
+      assert.ok(index >= 0);
+      await walk('approach original register dial ' + station, [body]);
+      await page.getByRole('button', {name: `Turn ${station} dial · ${vault.puzzle.clues[index]}`, exact: true}).tap();
+      await wait(revision => window.__mythwroughtTest.needlewalkRegisterState()?.progress.revision === revision, row.revision);
+    }
+    assert.deepEqual((await registerState()).progress.dials, vault.puzzle.target);
+    await page.getByRole('button', {name: 'Inspect Wind Register', exact: true}).tap();
+    await progress(phase, 'active', 1);
+    const [doorX, doorFeet, doorZ] = vault.hiddenDoor;
+    const left = [doorX + 2.5, doorFeet, doorZ - .5];
+    await walk('approach the original counterweight from the safe side', [[vaultX + .5, doorFeet, (await pose()).z],
+      [vaultX + .5, doorFeet, vaultZ + .5], [doorX + 2.5, doorFeet, vaultZ + .5], left]);
+    const ready = await trapWitness('ready', 0);
+    await walk('cross the authenticated trap warning edge', [[doorX + 1.83, doorFeet, doorZ - .5]]);
+    const warning = await trapWitness('warning', 1);
+    await walk('step clear before the counterweight drops', [left]);
+    const cooldown = await trapWitness('cooldown', 1);
+    report.trap = {ready, warning, cooldown};
+    await walk('reach the original sealed panel control', [[doorX + .5, doorFeet, doorZ - .5]]);
+    assert.deepEqual(await panelState(), panelBlocks);
+    await page.getByRole('button', {name: 'Open concealed stone panel', exact: true}).tap();
+    await wait(cells => cells.every(cell => window.__mythwroughtTest.block(...cell) === 0), vault.hiddenPanel);
+    const actual = await rows(vault.sourceVersion);
+    assert.deepEqual(actual.map(registerOutcome), register.map(registerOutcome));
+    const expected = original.sealedRegister.receipts.map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
+    await walk('enter the original False Sounding chamber', centers([expected[2][1].point]));
+    return expected;
+  },
 ];
 
 async function checkpointProof() {
-  return page.evaluate(async ({seed, quests}) => {
+  return page.evaluate(async ({seed, quests, registerLedger}) => {
     const [{openCheckpointStore}, {LifetimeRecording}] = await Promise.all([
       import('/src/duplicative-rpg/checkpoint-store.mjs'), import('/src/duplicative-rpg/recording.mjs'),
     ]);
@@ -427,18 +475,19 @@ async function checkpointProof() {
     try { data = await store.load(String(seed)); }
     finally { store.close(); }
     const {revision, state, runtime} = data;
-    const questRows = {}, edits = [], gathering = [];
+    const questRows = {}, edits = [], gathering = [], register = [];
     const cursor = new LifetimeRecording(state.active, false).cursor();
     for (let row; (row = cursor.read());) {
       if (quests.includes(row.receipt?.outcome?.questId)) (questRows[row.receipt.outcome.questId] ??= []).push(row);
       if (row.receipt?.operation === 'base-voxel') edits.push(row);
       if (row.receipt?.provenance?.ledger === 'gi2:frontier-gathering') gathering.push(row);
+      if (row.receipt?.provenance?.ledger === registerLedger) register.push(row);
     }
     const sha = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', state.active.data)),
       byte => byte.toString(16).padStart(2, '0')).join('');
     return {head: {revision, identity: state.identity, clock: state.clock, lives: state.lives, runtime, sha},
-      questRows, edits, gatheringRecording: gathering};
-  }, {seed, quests: phases.map(({id}) => id)});
+      questRows, edits, gatheringRecording: gathering, ...(register.length && {registerRecording: register})};
+  }, {seed, quests: phases.map(({id}) => id), registerLedger: needlewalkRegisterLedger});
 }
 const provenanceTuple = ({source, claim, revision}) => [source, claim, revision];
 async function verifyStorage(count) {
@@ -456,7 +505,16 @@ async function verifyStorage(count) {
     assert.ok(proof.questRows[phase.id].every(row => row.receipt.provenance.ledger === 'gi2:' + phase.scope));
     assert.deepEqual(quests[phase.id], report.completed.find(({id}) => id === phase.id)?.quest);
   }
-  return {...proof, gathering, quests, inventory, equipment, journal, schema1: legacySlots};
+  let panel;
+  if (count === 7) {
+    const receipts = await rows(vault.sourceVersion), cells = await panelState();
+    assert.deepEqual(receipts.map(registerOutcome), register.map(registerOutcome));
+    assert.deepEqual(proof.registerRecording.map(row => provenanceTuple(row.receipt.provenance)), receipts.map(provenanceTuple));
+    assert.deepEqual(proof.registerRecording.map(row => row.receipt.outcome), receipts.map(row => row.outcome));
+    assert.deepEqual(cells, vault.hiddenPanel.map(() => 0));
+    panel = {receipts, cells};
+  }
+  return {...proof, gathering, quests, inventory, equipment, journal, schema1: legacySlots, ...(panel && {panel})};
 }
 try {
   report.stage = 'recover the exact prior cold checkpoint in an isolated profile copy';
@@ -486,10 +544,11 @@ try {
     report.savedPose = state.pose;
     await save();
   }
-  if (through === 6) {
+  if (through >= 6) {
+    const next = through === 6 ? 'The Sealed Register' : 'Where the Needle Settles';
     await openJournal();
-    await journalButton('Begin', 'The Sealed Register').waitFor();
-    report.nextOriginalActionAvailable = 'Begin The Sealed Register';
+    await journalButton('Begin', next).waitFor();
+    report.nextOriginalActionAvailable = 'Begin ' + next;
     await closeJournal();
   }
   await context.close();

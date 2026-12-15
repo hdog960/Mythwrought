@@ -22,7 +22,7 @@ async function checkSources(sources) {
 }
 
 export async function readOriginalNeedlewatchCourse() {
-  const [original, lower, crown, ground, ravineApproach, crew, relay, marker, reader] = await Promise.all([
+  const [original, lower, crown, ground, ravineApproach, crew, relay, marker, reader, register] = await Promise.all([
     '2026-12-12/v737-needlewatch-full-installed.json',
     '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
     '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
@@ -32,6 +32,7 @@ export async function readOriginalNeedlewatchCourse() {
     '2026-12-14/duplicative-rpg-v93-original-bearing-relay-route.json',
     '2026-12-14/duplicative-rpg-v93-original-marker-route.json',
     '2026-12-14/duplicative-rpg-v93-original-reader-route.json',
+    '2026-12-12/v734-native-needlewatch-ending.json',
   ].map(read));
   const {seed, generator} = original;
   assert.deepEqual([seed, generator], [27206, 'mythwrought-world-ascension-v93-windfold-needlewalk']);
@@ -62,19 +63,26 @@ export async function readOriginalNeedlewatchCourse() {
   const gleamstep = [-1, 1].map((side, index) => ({...gleamstepVent(ravine, side), lower: ravine.launches[index]}));
   assert.deepEqual(gleamstep.map(({x, lower, z}) => [x, lower, z].map(Math.floor)),
     original.returnRoute.landings.toReversed().map(({x, feet, z}) => [x, feet, z].map(Math.floor)));
-  const vestibule = world.celestialFrontierNeedlewalkVault.landmark.point;
+  const vault = world.celestialFrontierNeedlewalkVault;
+  const vestibule = vault.landmark.point;
   assert.deepEqual(vestibule, original.readingNeedle.receipts.map(({outcome}) => JSON.parse(outcome))[2].point);
+  assert.deepEqual([register.seed, register.generator, register.exactCold], [seed, generator, true]);
+  assert.equal(register.registerReceipts.length, 8);
+  assert.equal(register.registerReceipts[6].outcome, original.sealedRegister.inspection.outcome);
+  assert.equal(register.registerReceipts[7].outcome, original.sealedRegister.door.outcome);
+  assert.deepEqual(JSON.parse(register.registerReceipts[7].outcome).remove, vault.hiddenPanel);
+  const panelBlocks = vault.hiddenPanel.map(cell => world.naturalAndLandmarkBlock(...cell));
   const groundJunction = ground.legs[1].route.findIndex(point => point.join() === lower.start.join());
   const relayJunction = relay.route.findIndex(point => point.join() === '214,145,272');
   assert.ok(groundJunction > 0 && relayJunction > 0);
   assert.deepEqual(relay.route.at(-1), [214, 147, 264]);
   const cap = original.underCrown.cell, box = veilreachPlant(HOLLOW_LANTERNCAP_ID).boxes[1];
   const hollowAim = cap.map((axis, index) => axis + (box[index] + box[index + 3]) / 2);
-  const phases = [...frontierSurveyQuests, ...needlewatchMysteryQuests.slice(0, 2)].map(({id, name}, index) =>
+  const phases = [...frontierSurveyQuests, ...needlewatchMysteryQuests.slice(0, 3)].map(({id, name}, index) =>
     ({id, name, scope: ['adventure:windcut-first-ascent', 'adventure:windcut-under-crown', 'adventure:gleamstep-return-route',
-      'adventure:gleamstep-crew-cordage', 'adventure:needlewatch-return-mark', 'adventure:needlewatch-reading'][index],
+      'adventure:gleamstep-crew-cordage', 'adventure:needlewatch-return-mark', 'adventure:needlewatch-reading', 'adventure:needlewatch-register'][index],
     stage: index === 3 ? 3 : 1}));
   return {seed, generator, original, phases, vent, gleamstep, crown: crown.route, ground: ground.legs.map(({route}) => route),
     branch: lower.route, groundJunction, ravineApproach: ravineApproach.route, crew: crew.legs, marker: marker.groups, vestibule,
-    reader: reader.groups, relay: relay.route.slice(relayJunction), hollowAim};
+    reader: reader.groups, relay: relay.route.slice(relayJunction), hollowAim, vault, panelBlocks, register: register.registerReceipts};
 }
