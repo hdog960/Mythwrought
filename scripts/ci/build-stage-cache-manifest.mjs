@@ -41,7 +41,8 @@ export async function buildStageCacheManifest(root,{updatePins=false}={}) {
   const version=stage.match(/const STAGE_VERSION='(\d{8}-v\d+)'/)?.[1];
   const common=worker.match(/const SOURCE_ASSETS=\[([\s\S]*?)\];/)?.[1];
   const release=worker.match(/const ASSET_RELEASE='([^']+)'/)?.[1];
-  if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'"))
+  if(!version||!common||!release||!stage.includes("const SITE_RELEASE='"+release+"'")||
+      !worker.includes("const CACHE_NAME=CACHE_PREFIX+'"+release+"';"))
     throw new Error('Stage shell declarations missing or mismatched');
   const listed=[...common.matchAll(/^\s*"([.]\/[^"]*)",?$/gm)].map(m=>m[1]);
   const publicPaths=await includeProductionGeometry(root,worker,listed,updatePins);

@@ -37,6 +37,8 @@ assert.equal(result.sourceRows, 4470);
 const cityPlot = cityPlaced.plots.find(plot => plot.canonicalId === 'r3:watchtower:temperate:medium:1');
 assert.deepEqual([cityPlot.origin, cityPlot.turns, cityPlot.sourceVersion], [[-440, 8, -1046], 0,
   'ff2e4c1324692fcd19937fad8ca6874febf00f2e08c32957e08e984e97e2547d']);
+const [outsideX, outsideY, outsideZ] = city.exterior[0];
+const cityEntrance = [outsideX + .5, outsideY, outsideZ + .5];
 const compact = decodeManual14ExpandedDocument(cityPaved.staged.manual14[0], identity);
 assert.equal(compact.revision, 4);
 const historical = { key: worldSlotKey(179), raw: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };
@@ -58,9 +60,10 @@ async function pin(origin, release, manifest) {
     assert.ok(response.ok, path);
     return Buffer.from(await response.arrayBuffer());
   };
-  const [html, bytes] = await Promise.all([get('index.html'), get('nonblock-stage-assets.json')]);
+  const [html, bytes, worker] = await Promise.all([get('index.html'), get('nonblock-stage-assets.json'), get('sw-m5.js')]);
   assert.ok(release && html.toString().includes('content="' + release + '"'));
   assert.equal(sha(bytes), manifest);
+  assert.ok(worker.toString().includes("const CACHE_NAME=CACHE_PREFIX+'" + release + "';"));
   return { origin, release, manifest };
 }
 const [current, older] = await Promise.all([
@@ -192,11 +195,11 @@ try {
   assert.deepEqual(warm.receipts.map(chain => chain.stages), [town.expected, expected]);
   assert.deepEqual(warm.receipts.map(chain => chain.receipts.map(receipt => receipt.revision)), [[1, 2], [1, 2]]);
   await save('walk the City’s exact natural original entrance, stair, and observation route');
-  const walk = result.navigation.route.map(({ x, z, feet }) => [x, feet, z]);
+  const walk = result.navigation.route.map(({ x, z, feet }) => [x + .5, feet, z + .5]);
   assert.equal(walk.length, 53);
-  await standAt(stock, walk[0]);
-  report.walk = await walkStockStopBatch(stock, walk.slice(1));
-  assert.equal(report.walk.completed.length, walk.length - 1, JSON.stringify(report.walk.blocked));
+  await standAt(stock, cityEntrance);
+  report.walk = await walkStockStopBatch(stock, walk);
+  assert.equal(report.walk.completed.length, walk.length, JSON.stringify(report.walk.blocked));
   assert.ok(await stock.evaluate(() => {
     const scene = document.querySelector('#scene'), state = window.__mythwroughtTest.mobAcceptanceSnapshot();
     return Number(scene.dataset.manual14MeshVertices) > 0 && Number(scene.dataset.renderedMeshVertices) > 0 &&
@@ -224,7 +227,7 @@ try {
   await launch(true);
   const reopened = await openStock(true, 4470);
   assert.deepEqual(await capture(reopened), mined);
-  await standAt(reopened, walk[0]);
+  await standAt(reopened, cityEntrance);
   assert.deepEqual(await capture(reopened), mined);
   report.cold = { hashes: mined.image.manual14.map(sha), revision: final.revision, receipts: warm.receipts.map(chain => chain.stages),
     legacySchema1Unchanged: mined.historical === historical.raw };
