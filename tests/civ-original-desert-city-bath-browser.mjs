@@ -13,7 +13,8 @@ import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-s
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_CITY_BATH_PROFILE: directory,
   CIV_CITY_BATH_REPORT: output, CIV_CITY_BATH_RELEASE: release, CIV_CITY_BATH_STOCK_PROOF: stockProof,
-  CIV_CITY_BATH_VISUAL_PLAN: visualPlan, CIV_CITY_BATH_VISUAL_DIR: images } = process.env;
+  CIV_CITY_BATH_VISUAL_PLAN: visualPlan, CIV_CITY_BATH_VISUAL_DIR: images,
+  CIV_CITY_BATH_FIRST_VISUAL_PROOF: firstVisualProof } = process.env;
 const [mode, ...extra] = process.argv.slice(2);
 const preflight = mode === '--native-preflight';
 const independentCold = mode === '--independent-cold';
@@ -22,7 +23,7 @@ const visualPreflight = mode === '--visual-preflight';
 const visual = capture || visualPreflight;
 assert.ok(!extra.length && (!mode || preflight || independentCold || visual));
 assert.ok(Boolean(stockProof) === (independentCold || visual) && (!stockProof || stockProof !== output));
-assert.ok(Boolean(visualPlan) === visual && (!capture || images));
+assert.ok(Boolean(visualPlan) === visual && (!capture || images) && (!firstVisualProof || visual));
 assert.ok(preflight || visualPreflight && release || directory && output && release && /^http:\/\/127\.0\.0\.1:\d+\/$/.test(origin));
 const canonicalId = 'r1:bathhouse:desert:large:002';
 const sourceVersion = '603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce';
@@ -66,13 +67,16 @@ if (stock) {
 }
 const planBytes = visualPlan && await readFile(visualPlan);
 const plan = planBytes && JSON.parse(visualPlan.endsWith('.gz') ? gunzipSync(planBytes) : planBytes);
+const firstVisual = firstVisualProof && await readFile(firstVisualProof);
 if (visual) {
   assert.deepEqual([plan.status, plan.ochrekeepSirocco, plan.pendingCanonicalReview, plan.scope, plan.fixtureSha256,
     plan.placementSha256, plan.pavingSha256, plan.selections.length],
   ['native capture locations verified', true, true, scope, sha(fixture), ...expected, 1]);
   const selection = plan.selections[0];
+  assert.equal(Boolean(firstVisual), Boolean(plan.ochrekeepSiroccoGrade));
+  if (firstVisual) assert.equal(sha(firstVisual), 'a84b7e1da6b162cf8a600355d9099f4d20ed8dbf504d4db9dc5d255e659cc402');
   assert.deepEqual([selection.plot, selection.visibleSources.length, selection.views.map(view => view.id)], [native.plot, 1148,
-    ['front', 'rear', 'entrance', 'entrance-sill', 'inert-sun-basin', 'desert-thermal-record', 'dry-water-well',
+    firstVisual ? ['paved-grade', 'front-base'] : ['front', 'rear', 'entrance', 'entrance-sill', 'inert-sun-basin', 'desert-thermal-record', 'dry-water-well',
       'unheated-relief-bench', 'archived-sauna-chart', 'stone-cloak-locker', 'sunstone-facade-sample']]);
   if (visualPreflight) {
     console.log(JSON.stringify({ original: selection.plot, scope, release, planSha256: sha(planBytes), stockSha256: sha(stockBytes),
@@ -156,7 +160,7 @@ async function captureOriginal() {
   const before = await readSaved();
   const { plot, visibleSources, views } = plan.selections[0];
   report.visual = { plot, viewport, nativePlanSha256: sha(planBytes), stockProofSha256: sha(stockBytes),
-    captures: [], pendingCanonicalReview: true };
+    ...(firstVisual && { firstVisualProofSha256: sha(firstVisual) }), captures: [], pendingCanonicalReview: true };
   await mkdir(images);
   if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
   const menu = page.locator('#advancedMenu');
@@ -223,7 +227,8 @@ async function captureOriginal() {
   assert.deepEqual(await readSaved(), before);
   assert.deepEqual(report.errors, []);
   report.visual.exactLedgerAndLandmarkRetained = true;
-  report.stage = 'original Sirocco daylight coverage captured for independent review';
+  report.stage = firstVisual ? 'original Sirocco lower facade and paving captured for independent review' :
+    'original Sirocco daylight coverage captured for independent review';
 }
 async function runStock() {
   report.stage = 'install the exact private Sirocco release';

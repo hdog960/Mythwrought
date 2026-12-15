@@ -23,12 +23,13 @@ const saffronacre = options.includes('--saffronacre-duneshift');
 const sungateInitial = options.includes('--sungate-oasiscourt');
 const sungateSupplement = options.includes('--sungate-oasiscourt-supplement');
 const qasrThreshold = options.includes('--sungate-qasr-threshold');
-const sirocco = options.includes('--ochrekeep-sirocco');
+const siroccoGrade = options.includes('--ochrekeep-sirocco-grade');
+const sirocco = options.includes('--ochrekeep-sirocco') || siroccoGrade;
 const sungateQasr = options.includes('--sungate-qasr') || qasrThreshold;
 const sungate = sungateInitial || sungateSupplement || sungateQasr;
 const scopedOptions = ['--supplement', '--rear', '--entrance', '--duneshift-dunewave',
   '--duneshift-dunewave-entrances', '--saffronacre-duneshift', '--sungate-oasiscourt', '--sungate-oasiscourt-supplement',
-  '--sungate-qasr', '--sungate-qasr-threshold', '--ochrekeep-sirocco'];
+  '--sungate-qasr', '--sungate-qasr-threshold', '--ochrekeep-sirocco', '--ochrekeep-sirocco-grade'];
 const scopes = options.filter(value => scopedOptions.includes(value)).length;
 const transfers = options.filter(value => !scopedOptions.includes(value));
 const [transfer] = transfers;
@@ -230,7 +231,14 @@ const siroccoCameras = {
     ],
   },
 };
-const selectedCameras = entranceCamera || (sirocco ? siroccoCameras : qasrThreshold ? qasrThresholdCameras : sungateQasr ? qasrCameras :
+const siroccoGradeCameras = {
+  'r1:bathhouse:desert:large:002': {
+    entrance: { stance: [1145.5, 10, 1868.5], opening: [1149, 13, 1882], aim: [1150.5, 13.4, 1884] },
+    lowerFront: { stance: [1163.5, 10, 1873.5], aim: [1151, 14, 1882] },
+    interiors: [],
+  },
+};
+const selectedCameras = entranceCamera || (siroccoGrade ? siroccoGradeCameras : sirocco ? siroccoCameras : qasrThreshold ? qasrThresholdCameras : sungateQasr ? qasrCameras :
   sungateSupplement ? sungateSupplementCameras :
   sungate ? sungateCameras : saffronacre ? saffronacreCameras :
   nextEntrances ? nextEntranceCameras : nextPair ? nextPairCameras : rearOnly ? rearCamera : supplement ? supplementalCameras : cameras);
@@ -419,20 +427,28 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     if (sirocco) {
       const lip = [.2, .5, .8].flatMap(a => [.04, .15, .25].map(b => [x + a, y - b, z - .015])).filter(visible);
       assert.deepEqual([lip.length, visibleRoad.length], [9, stage.road.length], 'The whole original Ochrekeep sill and paved approach must read');
-      exterior.push({ id: 'entrance', stance, aim, threshold: opening, originalSupport: support, aperture, lip, visiblePaving: visibleRoad });
-      const { stance: close, aim: closeAim } = camera.nearEntrance;
-      const closeBearing = readSettlementPlotBearing(world, Math.floor(close[0]), Math.floor(close[2]), 'desert');
-      assert.ok(closeBearing && !closeBearing.water && close[1] === closeBearing.topY + 1);
-      grounded(close);
-      const closeEye = [close[0], close[1] + 1.55, close[2]];
-      const closeOwners = new Set(planHeightStream(world, { x: close[0], feet: close[1], z: close[2] },
-        chunkWindow(close[0], close[2]).map(row => ({ ...row, section: 0 }))).map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
-      assert.ok(closeOwners.has(owner(opening)) && closeOwners.has(owner(support)));
-      assert.ok([...aperture, ...lip].every(point => {
-        const ray = point.map((value, axis) => value - closeEye[axis]);
-        return withinCameraFrame(close, closeAim, [point], .84) && !raycast(world, closeEye, ray, Math.hypot(...ray) - .015);
-      }), 'The near stock-grounded view must resolve the original sill and true opening');
-      exterior.push({ id: 'entrance-sill', stance: close, aim: closeAim, threshold: opening, originalSupport: support, aperture, lip });
+      const pavingSurfaceRays = visibleRoad.map(([x, y, z]) => {
+        const { feet } = pavedRoadPosition(world, x, y + 1, z);
+        return [.22, .5, .78].flatMap(a => [.22, .5, .78].map(b => [x + a, feet + .014, z + b])).filter(visible).length;
+      });
+      if (siroccoGrade) assert.deepEqual(pavingSurfaceRays, [9, 9, 9, 9, 9]);
+      exterior.push({ id: siroccoGrade ? 'paved-grade' : 'entrance', stance, aim, threshold: opening, originalSupport: support,
+        aperture, lip, visiblePaving: visibleRoad, ...(siroccoGrade && { pavingSurfaceRays }) });
+      if (camera.nearEntrance) {
+        const { stance: close, aim: closeAim } = camera.nearEntrance;
+        const closeBearing = readSettlementPlotBearing(world, Math.floor(close[0]), Math.floor(close[2]), 'desert');
+        assert.ok(closeBearing && !closeBearing.water && close[1] === closeBearing.topY + 1);
+        grounded(close);
+        const closeEye = [close[0], close[1] + 1.55, close[2]];
+        const closeOwners = new Set(planHeightStream(world, { x: close[0], feet: close[1], z: close[2] },
+          chunkWindow(close[0], close[2]).map(row => ({ ...row, section: 0 }))).map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
+        assert.ok(closeOwners.has(owner(opening)) && closeOwners.has(owner(support)));
+        assert.ok([...aperture, ...lip].every(point => {
+          const ray = point.map((value, axis) => value - closeEye[axis]);
+          return withinCameraFrame(close, closeAim, [point], .84) && !raycast(world, closeEye, ray, Math.hypot(...ray) - .015);
+        }), 'The near stock-grounded view must resolve the original sill and true opening');
+        exterior.push({ id: 'entrance-sill', stance: close, aim: closeAim, threshold: opening, originalSupport: support, aperture, lip });
+      }
     } else {
       assert.ok(visibleRoad.length >= 8, 'At least eight actual connected paved cells must be visible');
       exterior.push({ id: 'entrance', stance, aim, threshold: opening, originalSupport: support, aperture,
@@ -450,6 +466,29 @@ const selections = await inspectSavedVillageStage(paving, world => originals.map
     assert.deepEqual(aim, at([portal.at[0] + .5, portal.at[1] + .8, portal.at[2] + .5], 0));
     assert.equal(hit(pose, aim), null, 'The original front portal must be unobstructed');
     exterior.push({ id: 'entrance', stance, aim, grounded: pose, pavement });
+  }
+  if (camera.lowerFront) {
+    const { stance, aim } = camera.lowerFront;
+    const [x, y, z] = stance;
+    const bearing = readSettlementPlotBearing(world, Math.floor(x), Math.floor(z), 'desert');
+    assert.ok(bearing && !bearing.water && y === bearing.topY + 1);
+    grounded(stance);
+    const stock = new Set(planHeightStream(world, { x, feet: y, z }, chunkWindow(x, z).map(row => ({ ...row, section: 0 })))
+      .map(row => runtimeMeshKey(row.cx, row.cz, row.section)));
+    const front = blueprint.placements.filter(cell => ['foundation', 'wall'].includes(cell.role) && cell.at[1] <= 3 && cell.at[2] < 6);
+    const lowerWall = [.05, .14, .23, .34, .44, .55, .67, .78, .88, .95].flatMap(fraction => [0, 1, 2, 3].map(level => {
+      const distance = ({ at: [a, b, c] }) => Math.abs(a - fraction * blueprint.footprint.width) * 5 + Math.abs(b - level) * 4 + Math.abs(c - 1);
+      const authored = front.reduce((closest, cell) => distance(cell) < distance(closest) ? cell : closest);
+      const point = hit(stance, center(at(authored.at)));
+      assert.ok(point && originalCells.has(point.join(',')) && point[1] <= plot.origin[1] + 3 && point[2] < plot.origin[2] + 6 &&
+        stock.has(owner(point)) && withinCameraFrame(stance, aim, [center(point)], .85));
+      return point;
+    }));
+    const columns = lowerWall.map(point => point[0] - plot.origin[0]);
+    assert.equal(lowerWall.length, 40);
+    assert.ok(Math.min(...columns) <= 10 && Math.max(...columns) >= 32 && new Set(columns).size >= 9);
+    exterior.push({ id: 'front-base', stance, aim, lowerWall, projectingFrontColumns: [9, 32],
+      visibleFrontColumns: [Math.min(...columns), Math.max(...columns)] });
   }
   const thresholds = (camera.thresholds ?? []).map(({ id, stance, aim, paving, levels }) => {
     grounded(stance);
@@ -565,7 +604,7 @@ const report = {
   ...(supplement && { supplemental: true }), ...(rearOnly && { rearOnly: true }),
   ...(nextEntrances && { nextPairEntrances: true }), ...(saffronacre && { saffronacreDuneshift: true }),
   ...(sungate && !sungateQasr && { sungateOasiscourt: true }), ...(sungateQasr && { sungateQasr: true }),
-  ...(qasrThreshold && { qasrThreshold: true, supplemental: true }), ...(sirocco && { ochrekeepSirocco: true }),
+  ...(qasrThreshold && { qasrThreshold: true, supplemental: true }), ...(sirocco && { ochrekeepSirocco: true }), ...(siroccoGrade && { ochrekeepSiroccoGrade: true, supplemental: true }),
   ...(sungateSupplement && { sungateOasiscourtSupplement: true, supplemental: true }),
   ...(entranceOnly && { entranceOnly: true, entranceEvidenceSha256: sha(entranceBytes) }),
   fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
