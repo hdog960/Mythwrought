@@ -1,0 +1,173 @@
+{
+  "readHeader": "v15 reader with unchanged object payload",
+  "current": {
+    "revision": 63,
+    "clock": 902480000,
+    "lives": 0,
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "runtime": {
+      "health": 92,
+      "movement": {
+        "coyote": 0.09,
+        "jumpBuffer": 0,
+        "onGround": true,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "ownerHash": 1629514738,
+    "recordingSha256": "f50f3fe267b5b004bdd93ebf80c785d9a01a3a56f7e2af695a13e4d22954b40a"
+  },
+  "previous": {
+    "revision": 62,
+    "clock": 773040000,
+    "lives": 0,
+    "identity": {
+      "seed": 27206,
+      "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+      "dimension": "overworld",
+      "startTime": 720000000,
+      "spawn": {
+        "x": 0.5,
+        "y": 6,
+        "z": 0.5,
+        "yaw": 3.141592653589793,
+        "pitch": -0.12
+      },
+      "profile": {
+        "generator": "mythwrought-world-ascension-v93-windfold-needlewalk",
+        "kind": "mythwrought-generation-profile",
+        "seed": 27206,
+        "version": 1
+      }
+    },
+    "runtime": {
+      "health": 92,
+      "movement": {
+        "coyote": 0.09,
+        "jumpBuffer": 0,
+        "onGround": true,
+        "vX": 0,
+        "vY": 0,
+        "vZ": 0
+      },
+      "pending": null,
+      "stepTarget": null
+    },
+    "ownerHash": 4247517686,
+    "recordingSha256": "ee2a70b70055545f593f0b9603c48afce3e34dfbdaae962c2063f354e41ec46a"
+  },
+  "health": [
+    {
+      "at": 551530000,
+      "pose": {
+        "x": 272.49999999980577,
+        "y": 8.9999908203125,
+        "z": 408.9885855579704,
+        "yaw": 3.14159265356933,
+        "pitch": -0.22
+      },
+      "outcome": {
+        "after": 92,
+        "amount": 8,
+        "before": 100
+      }
+    }
+  ],
+  "gathering": [
+    {
+      "revision": 1,
+      "claim": "kite-molt:272.5:145:257.5:1",
+      "source": "harvest:foraging:windcut-kite-molt"
+    },
+    {
+      "revision": 2,
+      "claim": "kite-molt:272.5:145:255.5:1",
+      "source": "harvest:foraging:windcut-kite-molt"
+    },
+    {
+      "revision": 3,
+      "claim": "gleamstep-rush:277:166:522:1",
+      "source": "harvest:foraging:gleamstep-rush"
+    },
+    {
+      "revision": 4,
+      "claim": "gleamstep-rush:274:166:493:1",
+      "source": "harvest:foraging:gleamstep-rush"
+    },
+    {
+      "revision": 5,
+      "claim": "gleamstep-rush:275:167:523:1",
+      "source": "harvest:foraging:gleamstep-rush"
+    },
+    {
+      "revision": 6,
+      "claim": "craft:ded2079b-a012-47b4-8810-00b8c3d4cc04",
+      "source": "artifice:recipe:cordage"
+    },
+    {
+      "revision": 7,
+      "claim": "fallen-bough:38:9:94:1",
+      "source": "harvest:woodcutting:fallen-giant-bough"
+    }
+  ],
+  "journal": [
+    {
+      "revision": 1,
+      "claim": "discovery:quest:frontier-survey-needlewatch-mark",
+      "source": "adventure:quest:accept",
+      "outcome": {
+        "evidence": {
+          "quest": "discovery:quest:frontier-survey-needlewatch-mark"
+        },
+        "progress": {
+          "stage": 0,
+          "status": "active"
+        },
+        "questId": "discovery:quest:frontier-survey-needlewatch-mark"
+      }
+    },
+    {
+      "revision": 2,
+      "claim": "veilreach:needlewatch-relay",
+      "source": "frontier-site-visited",
+      "outcome": {
+        "evidence": {
+          "before": 6,
+          "id": "veilreach:needlewatch-relay",
+          "point": [
+            214,
+            147,
+            264
+          ]
+        },
+        "progress": {
+          "stage": 1,
+          "status": "active"
+        },
+        "questId": "discovery:quest:frontier-survey-needlewatch-mark"
+      }
+    }
+  ]
+}
