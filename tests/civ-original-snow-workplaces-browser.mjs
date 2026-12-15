@@ -133,7 +133,17 @@ if (whitehook) {
       [sha(bytes), scope, selection[0]]);
     assert.deepEqual([whitehookPlan.placementSha256, whitehookPlan.pavingSha256, whitehookPlan.refusedViews, whitehookPlan.visibleSources.length],
       [placementSha256, pavedStageSha256, [], 1291]);
-    assert.deepEqual(whitehookPlan.views.map(({ id }) => id), ['front', 'rear', 'paved-entrance', 'winter-cargo-counter',
+    if (whitehookPlan.originalCaptureSha256) {
+      assert.equal(whitehookPlan.originalCaptureSha256, '5532b932935f335102c6470878e3bcc39833cc212835a6520fb9caf33f643231');
+      assert.equal(whitehookPlan.reusedExteriorNativeSha256, 'eb7a4f53ae3ab2e6e705512eee4a595363497619b5cb840cb3d43f83d721fd0b');
+      assert.equal(whitehookPlan.authoredRearBodyGap.originalCellsInGap, 0);
+      assert.deepEqual(whitehookPlan.views.map(({ id }) => id),
+        ['front', 'rear', 'paved-entrance', 'close-original-sill', 'ice-pallet-bridge', 'hay-warmth-record']);
+      for (const { id, previousStance, stance, clearSamples } of whitehookPlan.views.slice(-2)) {
+        assert.equal(clearSamples, 18, id);
+        assert.notDeepEqual(stance, previousStance);
+      }
+    } else assert.deepEqual(whitehookPlan.views.map(({ id }) => id), ['front', 'rear', 'paved-entrance', 'winter-cargo-counter',
       'hay-loft-sample', 'dry-mill-winch', 'ice-pallet-bridge', 'manual-feed-register', 'hay-warmth-record', 'wagon-license-board',
       'snow-hay-structural-reference']);
   }
@@ -1044,7 +1054,8 @@ async function reopenWhitehookProof() {
 }
 async function captureWhitehook(paid) {
   await mkdir(whitehookVisualDir);
-  report.visual = { pendingCanonicalReview: true, planSha256: sha(whitehookPlanBytes), captures: [], viewport: viewport.viewport };
+  report.visual = { pendingCanonicalReview: true, planSha256: sha(whitehookPlanBytes), captures: [], viewport: viewport.viewport,
+    ...(whitehookPlan.originalCaptureSha256 && { firstCaptureSha256: whitehookPlan.originalCaptureSha256 }) };
   const mismatches = await page.evaluate(rows => {
     const game = window.__mythwroughtTest;
     return rows.filter(({ at, asset, owner, numericId, orientation }) => {
@@ -1110,8 +1121,12 @@ async function runQualification() {
     else {
       await context.setOffline(true);
       const target = new URL(launch);
-      if (whitehook) target.searchParams.set('civ-offline-reopen', whitehookRelease +
-        (whitehookRetry ? '-whitehook-outdoor-retry' : whitehookPlan ? '-whitehook-visual' : '-whitehook-independent'));
+      if (whitehook) {
+        let phase = 'independent';
+        if (whitehookRetry) phase = 'outdoor-retry';
+        if (whitehookPlan) phase = whitehookPlan.originalCaptureSha256 ? 'visual-supplement' : 'visual';
+        target.searchParams.set('civ-offline-reopen', whitehookRelease + '-whitehook-' + phase);
+      }
       const response = await page.goto(target.href, { waitUntil: 'domcontentloaded' });
       assert.ok(response?.fromServiceWorker());
       if (whitehook) report.openedOfflineWorkerDocument = true;

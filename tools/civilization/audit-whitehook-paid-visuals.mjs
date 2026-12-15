@@ -15,10 +15,20 @@ import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
-const [builder, output, transfer, ...extra] = process.argv.slice(2);
-assert.ok(builder && output && !extra.length, 'Pass BUILDER OUTPUT [verified original geometry transfer directory]');
+const [builder, output, ...options] = process.argv.slice(2);
+const fittingOnly = options.includes('--fittings-only');
+const supplement = options.includes('--supplement') || fittingOnly;
+const [transfer, ...extra] = options.filter(value => !['--supplement', '--fittings-only'].includes(value));
+assert.ok(builder && output && !extra.length && options.length === Number(supplement) + Number(Boolean(transfer)),
+  'Pass BUILDER OUTPUT [verified original geometry transfer directory] [--supplement or --fittings-only]');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
+const firstCapture = supplement && await readFile(new URL('whitehook-v1269-frostfold-daylight-first/capture-report.json.gz', evidence));
+const firstCaptureRaw = firstCapture && gunzipSync(firstCapture);
+if (firstCaptureRaw) assert.equal(sha(firstCaptureRaw), '5532b932935f335102c6470878e3bcc39833cc212835a6520fb9caf33f643231');
+const priorCorrectionBytes = fittingOnly && await readFile(new URL('original-whitehook-v1268-frostfold-daylight-native-supplement-first.json.gz', evidence));
+const priorCorrection = priorCorrectionBytes && JSON.parse(gunzipSync(priorCorrectionBytes));
+if (priorCorrection) assert.equal(sha(priorCorrectionBytes), 'eb7a4f53ae3ab2e6e705512eee4a595363497619b5cb840cb3d43f83d721fd0b');
 const original = originalSnowHearthWorkplaces.find(({ canonicalId }) => canonicalId === 'r1:farm-barn:snow:small:003');
 const [fixture, originalProof, { builderHead, builderTree, inherited, sources }] = await Promise.all([
   readFile(new URL('original-whitehook-v1268-frostfold-stage-pair.json.gz', evidence)),
@@ -40,6 +50,11 @@ const { scope, placement, paving } = JSON.parse(gunzipSync(fixture));
 const { stage } = openVillagePlacementStage(paving, scope);
 const [plot] = stage.plots;
 assert.deepEqual(stage.plots, [{ canonicalId: original.canonicalId, sourceVersion: original.sourceVersion, origin: [-530, 10, 2795], turns: 0 }]);
+if (priorCorrection) {
+  assert.deepEqual([priorCorrection.scope, priorCorrection.plot, priorCorrection.placementSha256, priorCorrection.pavingSha256,
+    priorCorrection.builderHead, priorCorrection.builderTree, priorCorrection.originalCaptureSha256],
+  [scope, plot, sha(placement), sha(paving), builderHead, builderTree, sha(firstCaptureRaw)]);
+}
 const at = tradePlacementTransform(original, plot);
 const sourceRows = new Map(blueprint.placements.map(cell => [at(cell.at).join(','), cell]));
 const center = cell => cell.map(n => n + .5);
@@ -109,7 +124,8 @@ const visual = await inspectSavedVillageStage(paving, world => {
       sample.push(center(at(found.at)));
     }
     let best;
-    for (const lateral of [0, -6, 6, -12, 12]) for (const distance of [25, 30, 35, 40]) {
+    const lateralOffsets = supplement ? [-18, -14, -10, -6, -2, 2, 6, 10, 14, 18] : [0, -6, 6, -12, 12];
+    for (const lateral of lateralOffsets) for (const distance of supplement ? [21, 24, 27, 30, 33] : [25, 30, 35, 40]) {
       const stance = beneath(x + 21.5 + lateral, z + (front ? -distance : 46 + distance));
       if (!stance || !inFrame(stance, aim, points)) continue;
       const resident = owners(stance);
@@ -119,13 +135,20 @@ const visual = await inspectSavedVillageStage(paving, world => {
       const roof = hits.filter(point => sourceRows.get(point.join(',')).role === 'roof').length;
       const lower = new Set(hits.filter(point => point[1] < plot.origin[1] + 6).map(point => point[0])).size;
       if (span < .72 || roof < 3 || lower < 3) continue;
-      const score = hits.length + roof + 12 * span;
+      let facadeAtGround = 0;
+      if (supplement) {
+        const nearWall = (front ? [13, 16, 18, 21, 23, 25, 28, 31, 34, 37] : [3, 7, 11, 15, 18, 21, 24, 29, 34, 38])
+          .map(x => at([x, 2, front ? 2 : x <= 21 ? 42 : 43]));
+        facadeAtGround = nearWall.filter(point => trace(stance, center(point))?.join(',') === point.join(',')).length;
+        if (front && facadeAtGround < 8 || !front && facadeAtGround < 7) continue;
+      }
+      const score = hits.length + roof + 12 * span + facadeAtGround * 3;
       if (!best || score > best.score) best = { id: front ? 'front' : 'rear', stance, aim, span, roof, lower,
-        leadingSourceHits: hits, residentOwners: [...new Set(hits.map(meshKey))].sort(), score };
+        leadingSourceHits: hits, residentOwners: [...new Set(hits.map(meshKey))].sort(), score, ...(supplement && { facadeAtGround }) };
     }
     return best;
   }
-  function entrance() {
+  function entrance(close = false) {
     const [local] = blueprint.portals.filter(row => row.from === 'outside' && row.passable);
     assert.deepEqual(local.at, [24, 1, 2]);
     const support = at([local.at[0], local.at[1] - 1, local.at[2]]);
@@ -137,39 +160,73 @@ const visual = await inspectSavedVillageStage(paving, world => {
       return { cell: row.at, top: [row.at[0] + .5, position.feet + .02, row.at[2] + .5] };
     });
     let best;
-    for (let x = -513.5; x <= -500.5; x++) for (let z = 2782.5; z <= 2794.5; z++) {
+    const startZ = close ? 2791.5 : 2782.5, endZ = close ? 2796.5 : 2794.5;
+    for (let x = -513.5; x <= -500.5; x++) for (let z = startZ; z <= endZ; z++) {
       const stance = beneath(x, z);
       if (!stance || trace(stance, threshold, .02)) continue;
-      const aim = [threshold[0], threshold[1] - .65, threshold[2] - 3];
+      const aim = [threshold[0], threshold[1] - (close ? .1 : .65), threshold[2] - (close ? 0 : 3)];
+      const aperture = [24.22, 24.5, 24.78].flatMap(rx => [1.15, 1.55, 1.95, 2.35, 2.7].map(y => at([rx, y, 2.24], 0)));
+      const clearAperture = aperture.filter(point => inFrame(stance, aim, [point]) && !trace(stance, point, .02)).length;
+      if (supplement && clearAperture < (close ? aperture.length : 12)) continue;
       if (!inFrame(stance, aim, [threshold])) continue;
       const visiblePaving = pavers.filter(({ top }) => inFrame(stance, aim, [top]) && !trace(stance, top, .02)).map(({ cell }) => cell);
-      if (visiblePaving.length < 3) continue;
+      if (!close && visiblePaving.length < 3) continue;
       const supportEdge = at([24.5, .99, 1.985], 0);
       const supportClear = inFrame(stance, aim, [supportEdge]) && !trace(stance, supportEdge, .02);
       if (!supportClear) continue;
-      const score = 10 * visiblePaving.length - Math.hypot(x - threshold[0], z - threshold[2]);
-      if (!best || score > best.score) best = { id: 'paved-entrance', stance, aim, visiblePaving, support, supportEdge, threshold, score };
+      const score = (close ? 0 : 10 * visiblePaving.length) + (supplement ? clearAperture : 0) - Math.hypot(x - threshold[0], z - threshold[2]);
+      if (!best || score > best.score) best = { id: close ? 'close-original-sill' : 'paved-entrance', stance, aim,
+        ...(!close && { visiblePaving }), support, supportEdge, threshold, score, ...(supplement && { clearAperture }) };
     }
     return best;
   }
   function fitting({ at: target, purpose }) {
     const aim = center(target);
+    const previous = priorCorrection?.views.find(({ id }) => id === purpose);
     const candidates = blueprint.walkable.map(([x, y, z]) => at([x + .5, y, z + .5], 0)).map(stance =>
       ({ stance, range: Math.hypot(stance[0] - aim[0], stance[2] - aim[2]) }))
-      .filter(({ range }) => range >= 2.75 && range <= 6).sort((a, b) => Math.abs(a.range - 3.75) - Math.abs(b.range - 3.75));
-    const candidate = candidates.find(({ stance }) => !collides(world, ...stance) && collides(world, stance[0], stance[1] - .002, stance[2]) &&
-      trace(stance, aim)?.join(',') === target.join(','));
-    return candidate && { id: purpose, stance: candidate.stance, aim, firstHit: target };
+      .filter(({ range }) => range >= (fittingOnly ? 2.25 : 2.75) && range <= 6).sort((a, b) => Math.abs(a.range - 3.75) - Math.abs(b.range - 3.75));
+    const key = target.join(',');
+    const candidate = candidates.find(({ stance }) => {
+      if (collides(world, ...stance) || !collides(world, stance[0], stance[1] - .002, stance[2]) ||
+          trace(stance, aim)?.join(',') !== key) return false;
+      if (!supplement) return true;
+      const xDelta = stance[0] - aim[0], zDelta = stance[2] - aim[2];
+      if (previous) {
+        const oldBearing = [previous.stance[0] - aim[0], previous.stance[2] - aim[2]];
+        const currentBearing = [xDelta, zDelta];
+        const similarity = dot(oldBearing, currentBearing) / (Math.hypot(...oldBearing) * Math.hypot(...currentBearing));
+        if (similarity >= .65 || Math.min(Math.abs(xDelta), Math.abs(zDelta)) < .85) return false;
+      }
+      const dominant = Math.abs(xDelta) > Math.abs(zDelta) ? 0 : 2;
+      const axes = fittingOnly ? [0, 2] : [dominant];
+      return axes.every(axis => {
+        const towardsCamera = stance[axis] > aim[axis] ? .98 : .02;
+        const face = [.08, .5, .92].flatMap(y => [.08, .5, .92].map(lateral =>
+          axis === 0 ? [towardsCamera, y, lateral] : [lateral, y, towardsCamera]));
+        return face.every(point => trace(stance, target.map((value, i) => value + point[i]))?.join(',') === key);
+      });
+    });
+    return candidate && { id: purpose, stance: candidate.stance, aim, firstHit: target,
+      ...(previous && { previousStance: previous.stance, unobstructedFaces: 2, clearSamples: 18 }) };
   }
   const fittings = visibleSources.filter(({ role }) => role === 'furnishing');
-  const options = [['front', facade(true)], ['rear', facade(false)], ['paved-entrance', entrance()],
-    ...fittings.map(row => [row.purpose, fitting(row)])];
+  const reviewedFittings = supplement ? fittings.filter(({ purpose }) => ['ice-pallet-bridge', 'hay-warmth-record'].includes(purpose)) : fittings;
+  const outside = fittingOnly ? priorCorrection.views.slice(0, 4).map(row => [row.id, row]) :
+    [['front', facade(true)], ['rear', facade(false)], ['paved-entrance', entrance()],
+      ...(supplement ? [['close-original-sill', entrance(true)]] : [])];
+  const options = [...outside, ...reviewedFittings.map(row => [row.purpose, fitting(row)])];
   return { visibleSources, views: options.flatMap(([, result]) => result ? [result] : []),
     refusedViews: options.flatMap(([id, result]) => result ? [] : [id]) };
 }, { allowCompactPack1: true });
 const plan = { scope, plot, fixtureSha256: sha(fixture), placementSha256: sha(placement), pavingSha256: sha(paving),
   builderHead, builderTree, sourceBlob: source.sourceBlob, geometryArchiveReads: Number(archiveRead),
-  geometryTransferReads: Number(!archiveRead), pendingCanonicalReview: true, productionQualified: false, ...visual };
+  geometryTransferReads: Number(!archiveRead), pendingCanonicalReview: true, productionQualified: false, ...visual,
+  ...(supplement && { originalCaptureSha256: sha(firstCaptureRaw), authoredRearBodyGap: {
+    localColumns: [22, 23], localDepths: [42, 43], checkedRoles: ['foundation', 'wall', 'support'],
+    originalCellsInGap: blueprint.placements.filter(({ at: [x, , z], role }) => [22, 23].includes(x) && [42, 43].includes(z) &&
+      ['foundation', 'wall', 'support'].includes(role)).length,
+  } }), ...(fittingOnly && { reusedExteriorNativeSha256: sha(priorCorrectionBytes), exteriorWitnessesReused: 4 }) };
 const raw = JSON.stringify(plan) + '\n';
 const encoded = output.endsWith('.gz') ? gzipSync(raw) : raw;
 await writeFile(output, encoded, { flag: 'wx' });
