@@ -67,6 +67,7 @@ if (stocked) {
 }
 const opticInput = visual && await load(bookedPath);
 const optics = opticInput?.data;
+const supplemental = Boolean(optics?.firstVisualSha256);
 if (optics) {
   const folder = new URL('../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
   const [booked, rested] = await Promise.all(['stock-booked', 'cold-rest'].map(stem =>
@@ -79,8 +80,16 @@ if (optics) {
     [['middle-guest', true], ['east-guest', true]]);
   assert.ok(rested.data.lodging.exactColdEntitlement && rested.data.lodging.repeatRefused);
   assert.equal(optics.roof.cells.length, 921);
-  assert.deepEqual(optics.views.map(view => view.id), ['front-west-facade', 'rear-east-facade-roof',
-    'staffed-reception', 'courtyard-lantern', ...rooms.map(room => room.id)]);
+  const viewIds = supplemental ? ['front-west-complete', 'rear-east-day', ...rooms.map(room => room.id + '-complete')] :
+    ['front-west-facade', 'rear-east-facade-roof', 'staffed-reception', 'courtyard-lantern', ...rooms.map(room => room.id)];
+  assert.deepEqual(optics.views.map(view => view.id), viewIds);
+  if (supplemental) {
+    const first = await load(new URL('original-brassfan-v1260-copperfold-visual-attempt-01.json.gz', folder));
+    assert.equal(sha(first.bytes), optics.firstVisualSha256);
+    assert.deepEqual([first.data.scope, first.data.release, first.data.fixtureSha256, first.data.receipts],
+      [scope, expectedRelease, sha(bytes), expected]);
+    assert.ok(first.data.exactPaidLedgerAndRefusalsRetained && first.data.visual.length === 7);
+  }
   assert.ok((await stat(visualDirectory)).isDirectory());
 }
 const report = { scope, release: expectedRelease, fixtureSha256: sha(bytes), stage: 'open disposable scoped original',
@@ -193,6 +202,16 @@ async function captureOriginalViews(before) {
     };
   }, optics);
   assert.deepEqual(gameChecks, { roof: optics.roof.cells.length, manual: optics.manual.length });
+  if (supplemental) {
+    await page.locator('#menu').tap();
+    await page.locator('#skySetDay').tap();
+    await page.locator('#closeHelp').tap();
+    await wait(() => {
+      const { skyDaylight, skyClockTime } = document.querySelector('#scene').dataset;
+      return Number(skyDaylight) > .9 && skyClockTime?.startsWith('12:');
+    });
+    report.visualSupplement = { firstVisualSha256: optics.firstVisualSha256, stockClockControl: 'Set day' };
+  }
   for (const view of optics.views) {
     const pose = await standCamera(view.stance);
     await page.evaluate(aim => window.__mythwroughtTest.aimAtStagedPoint(...aim), view.aim);
@@ -211,10 +230,15 @@ async function captureOriginalViews(before) {
     }
     const faults = await page.evaluate(() => window.__mythwroughtTest.gpuUploadFaults());
     assert.deepEqual(faults, []);
+    const sky = supplemental && await page.locator('#scene').evaluate(scene => ({
+      daylight: Number(scene.dataset.skyDaylight), time: scene.dataset.skyClockTime,
+    }));
+    if (supplemental) assert.ok(sky.daylight > .9);
     const image = await page.screenshot();
     const filename = view.id + '.png';
     await writeFile(join(visualDirectory, filename), image, { flag: 'wx' });
-    report.visual.push({ id: view.id, filename, sha256: sha(image), pose, resident, ...(bed && { bed }), ...(host && { host }) });
+    report.visual.push({ id: view.id, filename, sha256: sha(image), pose, resident, ...(bed && { bed }), ...(host && { host }),
+      ...(sky && { sky }) });
     await save();
   }
   assert.equal(await ledger(), before);
