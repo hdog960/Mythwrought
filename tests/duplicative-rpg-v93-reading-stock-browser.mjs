@@ -142,8 +142,9 @@ async function openBrowser() {
   context = await chromium.launchPersistentContext(targetPath, {executablePath, offline: true,
     viewport: {width: 844, height: 390}, isMobile: true, hasTouch: true});
   assert.ok(!report.failure, report.failure);
-  page = context.pages()[0] ?? await context.newPage();
+  page = await context.newPage();
   await Promise.all(context.pages().filter(tab => tab !== page).map(tab => tab.close()));
+  await context.setOffline(true);
   page.setDefaultTimeout(120000);
   page.on('pageerror', error => report.errors.push(error.message));
   page.on('crash', () => report.errors.push('Browser renderer crashed'));
@@ -155,8 +156,24 @@ async function openBrowser() {
     void dialog.dismiss();
   });
   const cdp = await context.newCDPSession(page);
-  const version = await cdp.send('Browser.getVersion');
-  await cdp.detach();
+  let version;
+  try {
+    version = await cdp.send('Browser.getVersion');
+    assert.equal(await page.evaluate(() => navigator.onLine), false, 'New stock tab must report disconnected before boot');
+    await cdp.send('Network.setBypassServiceWorker', {bypass: true});
+    try {
+      const probe = new URL('nonblock-stage-assets.json?cold-network-probe=1', origin).href;
+      const transport = await cdp.send('Page.navigate', {url: probe});
+      assert.equal(transport.errorText, 'net::ERR_INTERNET_DISCONNECTED');
+      report.coldTransport ??= [];
+      report.coldTransport.push({stage: report.stage, networkError: transport.errorText});
+    } finally {
+      await cdp.send('Network.setBypassServiceWorker', {bypass: false});
+    }
+    await save();
+  } finally {
+    await cdp.detach();
+  }
   const response = await page.goto(url, {waitUntil: 'domcontentloaded'});
   assert.ok(response?.fromServiceWorker());
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);

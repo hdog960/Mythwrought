@@ -116,7 +116,7 @@ async function openBrowser(offline) {
   context = await chromium.launchPersistentContext(directory, {executablePath, offline,
     viewport: {width: 844, height: 390}, isMobile: true, hasTouch: true});
   assert.ok(!report.failure, report.failure);
-  page = context.pages()[0] ?? await context.newPage();
+  page = offline ? await context.newPage() : context.pages()[0] ?? await context.newPage();
   await Promise.all(context.pages().filter(other => other !== page).map(other => other.close()));
   page.setDefaultTimeout(120000);
   page.on('pageerror', error => report.errors.push(error.message));
@@ -129,9 +129,26 @@ async function openBrowser(offline) {
     void dialog.accept();
   });
   const cdp = await context.newCDPSession(page);
-  const version = await cdp.send('Browser.getVersion');
-  await cdp.detach();
-  return version;
+  try {
+    const version = await cdp.send('Browser.getVersion');
+    if (offline) {
+      await context.setOffline(true);
+      assert.equal(await page.evaluate(() => navigator.onLine), false);
+      await cdp.send('Network.setBypassServiceWorker', {bypass: true});
+      try {
+        const probe = new URL('nonblock-stage-assets.json?cold-network-probe=1', origin).href;
+        const transport = await cdp.send('Page.navigate', {url: probe});
+        assert.equal(transport.errorText, 'net::ERR_INTERNET_DISCONNECTED');
+        report.coldTransport = transport.errorText;
+      } finally {
+        await cdp.send('Network.setBypassServiceWorker', {bypass: false});
+      }
+      await save();
+    }
+    return version;
+  } finally {
+    await cdp.detach();
+  }
 }
 async function started({offline}) {
   const response = await page.goto(url, {waitUntil: 'domcontentloaded'});
@@ -366,7 +383,32 @@ try {
   report.coldChromium = await openBrowser(true);
   await started({offline: true});
   assert.equal(await cache(), true);
-  const after = await ready();
+  async function collectColdReadiness(label) {
+    const snapshot = await page.evaluate(async () => {
+      const game = window.__mythwroughtTest, state = game?.duplicativeStatus();
+      const { held, pending } = await navigator.locks.query();
+      return {
+        online: navigator.onLine,
+        gameMode: document.querySelector('#scene')?.dataset.gameMode,
+        profile: game?.fourBiomeProfile(), pose: game?.m5ObservedPose(),
+        lifetime: state && { playerId: state.player?.id, paused: state.paused,
+          replayBacklog: state.replayBacklog, revision: state.revision, health: state.health },
+        locks: { held: held.filter(row => row.name.startsWith('mythwrought-duplicative-rpg-play-v1:')),
+          pending: pending.filter(row => row.name.startsWith('mythwrought-duplicative-rpg-play-v1:')) },
+        visibility: document.visibilityState,
+        gpuFaults: game?.gpuUploadFaults(),
+      };
+    }).catch(observation => ({ observationError: observation.message }));
+    report.coldReadiness.push({ label, wallMs: Math.round(performance.now() - startedAt), ...snapshot });
+    await save();
+  }
+  report.coldReadiness = [];
+  await collectColdReadiness('exact worker and cache verified');
+  const after = await ready().catch(async error => {
+    await collectColdReadiness('existing 120-second readiness gate refused');
+    throw error;
+  });
+  await collectColdReadiness('existing readiness gate passed');
   verifySource(after);
   await countQuills(2);
   report.recovered = await proof();
