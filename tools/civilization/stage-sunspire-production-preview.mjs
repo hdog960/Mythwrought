@@ -29,10 +29,20 @@ const profiles = {
     sourceVersion: '603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce', turns: [0],
     packetIncludesReceiving: false,
   },
+  'brassfan-v1267': {
+    sourceHead: 'b7d13e4164b35bb43731db393b64c3cd0c7c614f',
+    baseManifestSha256: 'b4366f10b0cfa16f74d012d86929fc34c19967118655627c02926e91d1d85d04',
+    baseWorkerSha256: 'c028c5fffa483254b9ce06c33bca726026a8b9b6a461be10e70014ec4297a642',
+    baseVersion: '20261214-v1267', baseRelease: '20261214-surface-forge-and-expanded-receipts-rc1',
+    version: '20261214-v126701', release: '20261214-brassfan-production-candidate-rc1', previous: 199,
+    canonicalId: 'r1:inn:desert:small:004', classes: ['village'],
+    sourceVersion: '862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d', turns: [3],
+    reusedGeometryDirectory: 'seed30231-v55-brassfan', packetIncludesReceiving: false,
+  },
 };
 assert.ok(Object.hasOwn(profiles, preset), 'Unknown exact private stage preset');
 const { sourceHead, baseManifestSha256, baseWorkerSha256, baseVersion, baseRelease, version, release, previous,
-  canonicalId, sourceVersion, turns, packetIncludesReceiving } = profiles[preset];
+  canonicalId, sourceVersion, turns, classes = ['city'], reusedGeometryDirectory, packetIncludesReceiving } = profiles[preset];
 const directory = 'assets/civilization/ordinary-desert-production/';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const gitFile = name => execFileSync('git', ['show', sourceHead + ':' + name], {cwd:checkout,maxBuffer:32*1024*1024});
@@ -54,18 +64,21 @@ const decision = await get('decision.json');
 const review = JSON.parse(decision);
 assert.deepEqual([beforeApprovals.admissions.length,afterApprovals.admissions.length,review.priorProductionVersions,review.candidateVersions,
   review.status,[review.entries[0].turns].flat(),exactEntry.canonicalId,exactEntry.sourceVersion,exactEntry.settlements,exactEntry.placement.orientations,exactEntry.receipts.approval],
-[previous,previous+1,previous,1,'pending-canonical-review',turns,canonicalId,sourceVersion,['city'],turns,'sha256:'+sha(decision)+'#'+canonicalId]);
+[previous,previous+1,previous,1,'pending-canonical-review',turns,canonicalId,sourceVersion,classes,turns,'sha256:'+sha(decision)+'#'+canonicalId]);
 assert.deepEqual(afterApprovals.admissions.slice(0,-1),beforeApprovals.admissions);
 assert.deepEqual(afterCatalog.sources.slice(0,-1),beforeCatalog.sources);
 assert.deepEqual(afterCatalog.geometry.records.slice(0,-1),beforeCatalog.geometry.records);
 assert.deepEqual(Object.fromEntries(Object.entries(afterPins.geometry).filter(([key])=>key!==sourceVersion)),beforePins.geometry);
 assert.deepEqual([afterCatalog.sources.at(-1).canonicalId,afterCatalog.geometry.records.at(-1).version,afterPins.geometry[sourceVersion]],
-  [canonicalId,sourceVersion,'ordinary-desert-production/services']);
+  [canonicalId,sourceVersion,reusedGeometryDirectory??'ordinary-desert-production/services']);
 const receiving = gitFile(directory+'service-receiving.mjs');
 if(packetIncludesReceiving)assert.deepEqual(await get('service-receiving.mjs'),receiving);
 assert.equal(sha(receiving),'90fa5e86d13e58b93913accfeda1876fa088b25eb3f8d9d332cf6dd1d19871bf');
 const payloadName='services/'+sourceVersion+'.json.gz';
-assert.equal(sha(gunzipSync(await get(payloadName))),sourceVersion);
+const reusedPath=reusedGeometryDirectory&&'assets/civilization/'+reusedGeometryDirectory+'/'+sourceVersion+'.json.gz';
+const payload=reusedPath?gitFile(reusedPath):await get(payloadName);
+assert.equal(sha(gunzipSync(payload)),sourceVersion);
+if(reusedPath)assert.equal(sha(payload),assets['./'+reusedPath]);
 await mkdir(stage);
 let gitFallbacks=0;
 const copied=new Map();
@@ -89,10 +102,10 @@ const workerBefore=await readFile(stagedWorker,'utf8');
 await writeFile(stagedWorker,workerBefore.replaceAll(baseRelease,release)
   .replace("const STAGE_VERSION='"+baseVersion+"'", "const STAGE_VERSION='"+version+"'"));
 for(const [name,raw] of proposed)await writeFile(resolve(stage,directory+name),raw);
-await copyFile(resolve(packet,payloadName),resolve(stage,directory+payloadName));
+if(!reusedPath)await copyFile(resolve(packet,payloadName),resolve(stage,directory+payloadName));
 const manifest=await buildStageCacheManifest(stage,{updatePins:true});
 assert.equal(manifest.version,version);
-assert.deepEqual(Object.keys(manifest.assets).filter(path=>!Object.hasOwn(assets,path)),['./'+directory+payloadName]);
+assert.deepEqual(Object.keys(manifest.assets).filter(path=>!Object.hasOwn(assets,path)),reusedPath?[]:['./'+directory+payloadName]);
 const allowed=new Set(['./','./index.html','./src/app-update.mjs','./recover.html','./sw-m5.js','./sw-nonblock-stage.js',...names.map(name=>'./'+directory+name)]);
 const updated=Object.entries(assets).filter(([path,hash])=>manifest.assets[path]!==hash).map(([path])=>path);
 assert.ok(updated.every(path=>allowed.has(path)),JSON.stringify(updated));
