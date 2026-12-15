@@ -129,6 +129,22 @@ if (result.state === 'ready') {
     placementSha256: location.placementSha256,
     pavingSha256: location.pavedStageSha256,
   };
+  report.qualifiedVersions = production.qualifiedVersions;
+  report.rows = [{
+    seed,
+    generator,
+    site: survey.site,
+    state: 'native-draft',
+    verifiedServices: coldServices,
+    placementSha256: location.placementSha256,
+    pavingSha256: location.pavedStageSha256,
+    plots: survey.plots.map(({ candidate }) => candidate.plan),
+    travel: {
+      approaches: survey.plots.map(({ candidate }) => ({ canonicalId: candidate.plan.canonicalId,
+        sourceVersion: candidate.plan.sourceVersion, positions: candidate.approaches[0] })),
+      streets: survey.links,
+    },
+  }];
   const stageBytes = gzipSync(JSON.stringify({ placement: result.record, paving: result.roadRecord }));
   await writeFile(stageOutput, stageBytes, { flag: 'wx' });
   report.ready.stagePairSha256 = sha(stageBytes);
@@ -138,4 +154,4 @@ if (result.state === 'ready') {
 }
 
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
-console.log(JSON.stringify(report));
+console.log(JSON.stringify({ site, state: report.state, elapsedMs: report.elapsedMs, geometryReads, ready: report.ready, refusal: report.refusal }));

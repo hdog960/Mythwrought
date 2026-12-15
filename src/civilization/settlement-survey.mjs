@@ -296,7 +296,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     plots.push({ entry, candidate });
     selected.push(entry.canonicalId);
     reservations.push(hearthPlotReservation(candidate));
-    placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach });
+    placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach,
+      ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}) });
     roadExits.push(exit);
     usedSearchOptions.push(searchOptions);
     cityReservations = null;
