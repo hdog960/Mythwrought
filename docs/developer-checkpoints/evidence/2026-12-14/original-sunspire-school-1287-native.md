@@ -8,6 +8,12 @@ The 53.248-second qualification included 6.476 seconds for world setup, one auth
 
 The accepted Saffrongate astronomy lesson keeps its exact original version and scope. Sunspire has its own grounding, room identities and workday. Installed teacher and player controls, exact visual review, and a production admission remain pending.
 
+## Independent Desert City
+
+The same original passed on seed `1417612859`, profile `mythwrought-world-ascension-v120`, region `[0,-4]`. It faced south at `[592,11,-2703]` with turn 2, 2,943 foundation cells and the original entrance at `[620,13,-2656]`. The cold draft recovered the same 39 fixtures and all six independently mounted room routes. The teacher replay reached all 33 positions in 1,050 ticks each way. The native player reached all 30 classroom and shared-study positions in 411 frames each way. The area used the same original plan and the original source save stayed byte-identical. [Independent raw report](original-sunspire-school-1287-independent-native.json.gz) and [independent cold construction stage](original-sunspire-school-1287-independent-stage.json.gz).
+
+The independent qualification took 70.725 seconds including 8.156 seconds for world setup, one exact transfer and zero archive geometry reads. It evaluated 17,559 poses at 16 centers. The bearing index rejected 17,547 cases, eight poses failed the road check, and three had no connected approach. The first mounted candidate passed. Reuse the command below with seed `1417612859`, region `0,-4` and a fresh output path. Its report SHA-256 is `7af7d7d3b54c21bbdfec6e95c0bc7e5a317b8369aa8576a30629e522976bb28f`. Its stage SHA-256 is `afd6181f6e1b16c0e8d828ee5072ab3b88d499c92b1800b6b50b172ccb30fcb3`.
+
 ## Other pending original Desert schoolhouses
 
 | Original suffix | Source version prefix | Individual evidence |
