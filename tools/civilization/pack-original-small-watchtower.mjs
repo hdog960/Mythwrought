@@ -23,8 +23,13 @@ async function proof(file) {
 const exactNative = new URL('original-temperate-small1-watchtower-v1272-native.json', evidence);
 const exactFixture = new URL('original-temperate-small1-watchtower-v1272-town-road-fixture.json.gz', evidence);
 const exactPlan = new URL('original-temperate-small1-watchtower-v1272-optics-native-final.json.gz', evidence);
-const [native, fixture, plan, installed, visual] = await Promise.all([
+const detailPlanFile = new URL('original-temperate-small1-watchtower-v1272-footing-optics-native.json.gz', evidence);
+const detailInstalledFile = new URL('original-temperate-small1-watchtower-v1272-footing-optics-installed.json.gz', evidence);
+const detailReadabilityFile = new URL('original-temperate-small1-watchtower-v1272-footing-readability.json', evidence);
+const supportFile = new URL('original-temperate-small1-watchtower-v1276-physical-support-audit.json.gz', evidence);
+const [native, fixture, plan, installed, visual, detailPlan, detail, detailReadability, support] = await Promise.all([
   proof(exactNative), proof(exactFixture), proof(exactPlan), proof(installedFile), proof(approvedVisualFile),
+  proof(detailPlanFile), proof(detailInstalledFile), proof(detailReadabilityFile), proof(supportFile),
 ]);
 const { identity: scope, tower, placement, paving, expected: receipts, native: road, walk } = fixture.body;
 const { canonicalId, sourceVersion, turns } = tower;
@@ -55,10 +60,45 @@ assert.deepEqual([plan.body.identity, plan.body.tower, plan.body.expected, plan.
 assert.deepEqual([review.scope, review.tower, review.receipts, review.runtimeManifest, review.installedProofSha256,
   review.opticalPlanSha256, review.reviewed, stock.optics.nativePlanSha256, stock.optics.pending],
 [scope, tower, receipts, manifest, installed.digest, plan.digest, true, plan.digest, undefined]);
-assert.deepEqual(review.views.map(({ id }) => id), plan.body.views.map(({ id }) => id));
-assert.deepEqual(stock.optics.frames.map(({ id }) => id), review.views.map(({ id }) => id));
+const supplemental = detail.body, observedSupport = support.body, readability = detailReadability.body;
+assert.deepEqual([review.classification, review.orientation, review.turns, review.productionQualified,
+  review.supplementalInstalledProofSha256, review.supplementalOpticalPlanSha256, review.structuralProofSha256],
+['town', 'north', 0, false, detail.digest, detailPlan.digest, support.digest]);
+assert.deepEqual([supplemental.identity, supplemental.tower, supplemental.receipts, supplemental.fixtureSha256,
+  supplemental.runtime.manifest, supplemental.errors, supplemental.originalStockRouteReplayed,
+  supplemental.nativeOpticalPlanSha256, supplemental.optics.nativePlanSha256,
+  supplemental.priorInstalledStockAndOpticsSha256],
+[scope, tower, receipts, fixture.digest, manifest, [], false, detailPlan.digest, detailPlan.digest, installed.digest]);
+assert.deepEqual([detailPlan.body.identity, detailPlan.body.tower, detailPlan.body.expected, detailPlan.body.refusedViews,
+  detailPlan.body.firstInstalledOpticsSha256], [scope, tower, receipts, [], installed.digest]);
+assert.deepEqual([readability.scope, readability.tower, readability.receipts, readability.installedResultSha256,
+  readability.detailPlanSha256, readability.priorStockAndFirstOpticsSha256, readability.sourceStoreReadbackUnchanged,
+  readability.originalTerrainChanged, readability.originalStockRouteReplayed],
+[scope, tower, receipts, detail.digest, detailPlan.digest, installed.digest, true, false, false]);
+assert.deepEqual([observedSupport.small.identity, observedSupport.small.plot, observedSupport.small.receipts,
+  observedSupport.originalEvidence.stage.sha256, observedSupport.originalEvidence.stock.sha256,
+  observedSupport.originalEvidence.nativeDetails.sha256, observedSupport.originalEvidence.installedDetails.sha256,
+  observedSupport.small.ringWithAlternateOriginalContactPath, observedSupport.small.ringTerrainInSeam,
+  observedSupport.small.footingContract.sourceFoundationContacts, observedSupport.small.planes.map(({ area }) => area)],
+[scope, tower, receipts, fixture.digest, installed.digest, detailPlan.digest, detail.digest, 64, 0, 300, [19, 18]]);
+const threshold = observedSupport.entranceClearance;
+assert.deepEqual([threshold.clearApertureSamples, threshold.originalSourceSillTopY,
+  threshold.sillCells, review.structural.sourceFoundationContacts, review.structural.clearApertureSamples,
+  review.structural.stockSillTopY, review.structural.contactPlanes],
+[16, 11.5, [[-2696, 11, -1071], [-2695, 11, -1071]], 300, 16, 11.5,
+  [{ localY: 1.5, blocksSquared: 19 }, { localY: 2, blocksSquared: 18 }]]);
+assert.ok(threshold.firstStockForwardSill.length && threshold.firstStockReverseSill.length);
+const plannedFrames = [...plan.body.views, ...detailPlan.body.views];
+const recordedFrames = [...stock.optics.frames, ...supplemental.optics.frames];
+const details = ['threshold-sill', 'south-lowest-footing', 'north-lowest-footing'];
+assert.deepEqual(detailPlan.body.views.map(({ id }) => id), details);
+assert.deepEqual(supplemental.optics.frames.map(({ id }) => id), details);
+assert.equal(review.views.length, 8);
+for (const list of [plannedFrames, recordedFrames, observedSupport.originalEvidence.views])
+  assert.deepEqual(review.views.map(({ id }) => id), list.map(({ id }) => id));
 for (let index = 0; index < review.views.length; index++) {
-  const view = review.views[index], recorded = stock.optics.frames[index], planned = plan.body.views[index];
+  const view = review.views[index], recorded = recordedFrames[index], planned = plannedFrames[index];
+  assert.equal(view.sha256, observedSupport.originalEvidence.views[index].sha256);
   assert.match(view.file, /^(?:[a-z\d-]+\/)?[a-z\d-]+\.png$/);
   const png = await readFile(resolve(dirname(approvedVisualFile), view.file));
   assert.deepEqual([sha(png), recorded.sha256, recorded.originalTargets, png.subarray(0, 8).toString('hex'),
@@ -69,22 +109,27 @@ for (let index = 0; index < review.views.length; index++) {
   assert.deepEqual([recorded.observed.glError, recorded.observed.contextLost, recorded.observed.faults], [0, false, []]);
 }
 const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
-assert.deepEqual([native.body.builderHead, native.body.builderTree, plan.body.builderHead, plan.body.builderTree],
-  [builderHead, builderTree, builderHead, builderTree]);
+assert.deepEqual([native.body.builderHead, native.body.builderTree, plan.body.builderHead, plan.body.builderTree,
+  detailPlan.body.builderHead, detailPlan.body.builderTree, observedSupport.builderHead, observedSupport.builderTree],
+[builderHead, builderTree, builderHead, builderTree, builderHead, builderTree, builderHead, builderTree]);
 const source = sources.get(canonicalId);
-assert.deepEqual([source.version, source.sourceBlob], [sourceVersion, plan.body.sourceBlob]);
+assert.deepEqual([source.version, source.sourceBlob, source.sourceBlob, source.sourcePath, source.sourceBlob],
+[sourceVersion, plan.body.sourceBlob, detailPlan.body.sourceBlob, observedSupport.sourceProducer.path, observedSupport.sourceProducer.blob]);
 const { catalog, packet, geometry } = await openOriginalServiceProduction(production, { builderHead, builderTree });
 assert.ok(!catalog.sources.some(row => row.canonicalId === canonicalId) && !Object.hasOwn(geometry, sourceVersion));
 const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, source, transfer);
 const payload = Buffer.from(JSON.stringify(blueprint));
 assert.deepEqual([sha(payload), blueprint.id, blueprint.type], [sourceVersion, canonicalId, 'watchtower']);
+const placementContract = originalModulePlacement(blueprint, sourceVersion, 'temperate');
+assert.equal(sha(JSON.stringify(placementContract)), observedSupport.small.footingContract.sha256);
+assert.deepEqual(placementContract.orientations, [0]);
 catalog.sources.push({ ...source, sourceSelection: 'bounded' });
 catalog.geometry.records.push({ canonicalId, version: sourceVersion, sourcePath: source.sourcePath, sourceExport: source.sourceExport,
   sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: payload.length });
 geometry[sourceVersion] = 'ordinary-desert-production/services';
 const reference = digest => 'sha256:' + digest + '#' + canonicalId;
 const candidate = { canonicalId, sourceVersion, turns, classes: ['town'], role: 'original public lookout',
-  source: { path: source.sourcePath, blob: source.sourceBlob }, placement: originalModulePlacement(blueprint, sourceVersion, 'temperate'),
+  source: { path: source.sourcePath, blob: source.sourceBlob }, placement: placementContract,
   native: reference(native.digest), placementReceipt: reference(fixture.digest), functional: reference(installed.digest),
   originalVisual: reference(visual.digest), signal: 'static original mount' };
 const result = await writeOriginalServiceProduction({ output, builderHead, builderTree, catalog, packet, geometry,
