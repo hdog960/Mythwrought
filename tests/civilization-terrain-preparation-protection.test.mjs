@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { inspectTerrainPreparationCell } from '../src/civilization/terrain-preparation-protection.mjs';
 import { indexReviewedTerrainRuns } from '../src/civilization/reviewed-authored-terrain.mjs';
 import { settlementBiomeAt } from '../src/civilization/site-discovery.mjs';
+import { mountSettlementConstruction } from '../src/civilization/settlement-materializer.mjs';
 import { VEILREACH_GENERATOR } from '../src/environment-ground.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
 import { Pack2LiveWorld } from '../src/pack2-world.mjs';
@@ -79,6 +80,22 @@ test('protected occupancy and original furnishing supports veto changes in the a
   delete world.pack5Layer;
   assert.equal(world.set(...surface, BLOCK.AIR), true);
   assert.equal(inspectTerrainPreparationCell(world, surface, 'fill', empty).reason, 'saved-edit');
+});
+
+test('the actual detached construction mount authorizes a natural cell and protects a persisted neighbor', () => {
+  const world = buildWorld();
+  const values = new Map();
+  const storage = { getItem: key => values.get(key) ?? null,
+    setItem: (key, value) => values.set(key, String(value)), removeItem: key => values.delete(key) };
+  const owners = mountSettlementConstruction(world, storage, { includePack3: true, allowCompactPack1: true });
+  assert.deepEqual(inspectTerrainPreparationCell(world, surface, 'cut'), { ok: true, material: BLOCK.GRASS });
+  const at = above(surface);
+  assert.deepEqual(owners.pack3.placeMany([{ asset: 'pack3:070', orientation: 0, at }]), { ok: true, added: 1 });
+  const saved = [...values];
+  const refusal = inspectTerrainPreparationCell(world, surface, 'cut');
+  assert.equal(refusal.reason, 'pack3-cell');
+  assert.deepEqual(refusal.at, at);
+  assert.deepEqual([...values], saved);
 });
 
 test('reviewed authored terrain protects its explicit AIR and individual registered dungeon cells', () => {
