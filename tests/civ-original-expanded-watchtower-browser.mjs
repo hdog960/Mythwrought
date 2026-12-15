@@ -62,7 +62,8 @@ const smallOptical = smallOpticalBytes && JSON.parse(gunzipSync(smallOpticalByte
 const smallOpticalPriorBytes = smallOpticalPriorPath && await readFile(smallOpticalPriorPath);
 const smallOpticalPrior = smallOpticalPriorBytes && JSON.parse(gunzipSync(smallOpticalPriorBytes));
 if (smallOptical) {
-  if (!opticsOnly) assert.equal(hash(smallOpticalBytes), 'b26f0022a7db33779b03dd69008d0e6d09cc2e097758f0d72d2fcdf7039b5379');
+  assert.equal(hash(smallOpticalBytes), opticsOnly ? '867f2553328406b40431551b88a3ae6c564475436633952e84fc9e0cc19e84dc' :
+    'b26f0022a7db33779b03dd69008d0e6d09cc2e097758f0d72d2fcdf7039b5379');
   assert.deepEqual([smallOptical.identity, smallOptical.tower, smallOptical.fixtureSha256, smallOptical.expected, smallOptical.refusedViews],
     [identity, tower, hash(fixture), expected, []]);
   assert.deepEqual(smallOptical.views.map(({ id }) => id), opticsOnly ?
