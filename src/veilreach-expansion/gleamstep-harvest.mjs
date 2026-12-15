@@ -321,17 +321,17 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
        !Number.isFinite(healthBefore)||healthBefore<=0||healthBefore>4||!validRevision)return null;
     return {species,actorId:creature,origin,point,healthBefore,revision,sourceVersion:base.upperSourceProfile.sourceVersion};
   }
-  function readPadScale(){
+  function readPadScale(request){
     if(!wallrunner||!available()||(inventory.stock[frontierWallrunnerPadScale.id]??0)>=frontierWallrunnerPadScale.stackMax)return null;
-    const proof=padScaleProof(readEncounterYield());
+    const proof=padScaleProof(readEncounterYield(request));
     if(!proof||settledEncounters.has(proof.actorId))return null;
     const source={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago};
     const receipt={kind:'verified-encounter-yield',mode:'survival',profile:source.profile,species:proof.species};
     return observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt})?.id===wallrunnerPadScaleResource?proof:null;
   }
   function atEncounter(request){
-    return Boolean(pendingEncounter&&JSON.stringify(request)===JSON.stringify(pendingEncounter)&&
-      request.sourceRevision===String(readRevision())&&request.evidence===JSON.stringify(readPadScale()));
+    return Boolean(pendingEncounter&&request?.source===padScaleSource&&JSON.stringify(request)===JSON.stringify(pendingEncounter)&&
+      request.sourceRevision===String(readRevision())&&request.evidence===JSON.stringify(readPadScale(request)));
   }
   function planPadScale(request,raw,known){
     const proof=padScaleProof(JSON.parse(request.evidence)),gatheringEpoch=Number(request.sourceRevision);

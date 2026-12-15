@@ -76,7 +76,7 @@ export function createLiveMobSession({
   initialHealth=100,
   sourceRevision,canonicalRoster,trackNaturalStarter=false,starterWitnessLimit=1,canonicalHealth=null,protectedCitizens=[],
   encounterAuthority=null,frontierEncounter=null,persistEncounterActors=true,readEquipment=null,onWeaponImpact=()=>{},
-  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowMoltSettlementRead=()=>false,
+  consumeDungeonTrap=null,nativeFauna=null,allowNativeFauna=()=>true,allowGatheringSettlementRead=()=>false,
   allowLivestockGrowth=()=>false,onLivestockBirth=()=>{},
   onNativeDefense=null
 }={}){
@@ -501,6 +501,10 @@ export function createLiveMobSession({
   }
   function canAct({quarantineOnAuthorityError=false}={}){
     return canUseHost(allowWrites,quarantineOnAuthorityError);
+  }
+  function canReadFaunaWitness(request){
+    return allowNativeFauna()===true&&player.alive&&
+      (canAct()||request!==undefined&&canUseHost(()=>allowGatheringSettlementRead(request)));
   }
   async function settleDamage(event){
     if(!canAct()||!canonicalHealth)return null;
@@ -1049,14 +1053,12 @@ export function createLiveMobSession({
   const physicalBodies=()=>disposed?null:engine.all().map(({position:[x,y,z],species:{body:{radius,height}}})=>
     [x-radius,y,z-radius,x+radius,y+height,z+radius]);
   const session={advance,drawEntities,attack,aimedMob,ownedAnimalShelter,careForAnimal,ownedAnimalCare,interact,spawnCreative,save,dispose,status,revive,useCanonicalHealth,settleDamage,
-    ...(moltOwner?{nearbyFaunaMolt:request=>allowNativeFauna()===true&&player.alive&&
-      (canAct()||request!==undefined&&canUseHost(()=>allowMoltSettlementRead(request)))?
-      moltOwner.nearbyMolt(query,player.position):[]}:{}),
+    ...(moltOwner?{nearbyFaunaMolt:request=>canReadFaunaWitness(request)?moltOwner.nearbyMolt(query,player.position):[]}:{}),
     ...(faunaSlots.length?{
       nativeFaunaStatus:()=>engine.get(faunaSlots[0].actorId)??null,
       nativeFaunaActors:speciesId=>engine.all().filter(mob=>faunaActors.has(mob.id)&&mob.species.id===speciesId),
-      observeNativeFaunaYield(eye,forward){
-        if(!climbFauna||!canAct()||!player.alive||allowNativeFauna()!==true||!validPoint(eye)||!validPoint(forward))return null;
+      observeNativeFaunaYield(eye,forward,request){
+        if(!climbFauna||!canReadFaunaWitness(request)||!validPoint(eye)||!validPoint(forward))return null;
         for(const {owner,actorId,defeat} of faunaSlots){
           if(!defeat||defeat.revision!==query.revision())continue;
           const mob=engine.get(actorId);

@@ -1195,7 +1195,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       world,seed:world.seed,storage:localStorage,nativeFauna,physicalSections,
       initialHealth:temporalSlot?.health??100,
       allowNativeFauna:()=>!g2CreativeEnabled&&!nativeDimension,
-      allowMoltSettlementRead:request=>world===ownerWorld&&!storageReadOnly&&!temporalReset&&
+      allowGatheringSettlementRead:request=>world===ownerWorld&&!storageReadOnly&&!temporalReset&&
         !document.hidden&&!graphicsLost&&help.hidden&&!exploration.isOpen()&&
         (!connectAvalancheHospital||avalancheHealth?.health.isCurrent()===true)&&
         temporalSlot?.authorizesOwnerRead('gi2:frontier-gathering',request)===true,
@@ -2237,7 +2237,7 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
             readRevision,readCraftPose:()=>current()&&!g2CreativeEnabled&&!nativeDimension?observePrivateCraft():null,
             readEquipped:()=>frontierEquippedTool,
             readNearbyMolts:request=>canGather()&&player.onGround?mobSession?.nearbyFaunaMolt?.(request)??[]:[],
-            readEncounterYield:()=>canGather()&&player.onGround?mobSession?.observeNativeFaunaYield?.(eye(),facing()):null,
+            readEncounterYield:request=>canGather()&&player.onGround?mobSession?.observeNativeFaunaYield?.(eye(),facing(),request):null,
             readAtmosphere:()=>canGather()?observeFrontierAtmosphere({world:next,player,tool:frontierEquippedTool,residentAt,
               phaseMs:skyPhase(performance.now())}):null,
             canRenewBotany:([x,y,z])=>current()&&!nativeDimension&&!g2CreativeEnabled&&residentAt(x,y,z)&&residentAt(x,y-1,z)&&

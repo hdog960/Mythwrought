@@ -46,7 +46,7 @@ test('both original Kite molts use the live Duplicative clock and recover only i
       const life = duplicativeLifePorts(storage, indexedDB, seed, slot.session.player.id);
       fauna = mountNativeWindcutKites(slot, life.storage, formerClock ? undefined : readWorldTimeMs, {
         allowWrites: () => activity !== 'transition' && !slot.inputBlocked,
-        allowMoltSettlementRead(request) {
+        allowGatheringSettlementRead(request) {
           if (!authorizeSettlement || !canGather() || pauseAtSettlement) return false;
           settlementReads++;
           assert.equal(slot.authorizesOwnerRead('gi2:frontier-gathering', {...request, attemptId: request.attemptId + '-other'}), false);

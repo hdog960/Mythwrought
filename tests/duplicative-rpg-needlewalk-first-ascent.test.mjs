@@ -392,7 +392,7 @@ test('v93 stock temporal input earns and recovers all eight original chapters in
     fauna = mountNativeWindcutKites(slot, {getItem: key => faunaStorage.get(key) ?? null,
       setItem: (key, value) => faunaStorage.set(key, value)}, slot.readWorldTimeMs, {
       allowWrites: () => !slot.inputBlocked,
-      allowMoltSettlementRead: request => slot.authorizesOwnerRead('gi2:frontier-gathering', request),
+      allowGatheringSettlementRead: request => slot.authorizesOwnerRead('gi2:frontier-gathering', request),
     });
     assert.equal(gathering.moltAvailable(), false);
     const perchArrival = slot.readWorldTimeMs();
