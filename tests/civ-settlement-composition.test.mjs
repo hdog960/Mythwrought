@@ -98,6 +98,23 @@ test('a roof above the seed-wide Pack 3 cap refuses every pose without requiring
   assert.equal(screening.verifyPose(boundary, { origin: [0, 18, 0], turns: 0 }), true);
 });
 
+test('roof budget reuse keeps distinct native section crossings', async () => {
+  const entry = { canonicalId: 'r1:house:temperate:small:001', sourceVersion };
+  const blueprint = { id: entry.canonicalId, footprint: { width: 10, depth: 5 } };
+  const cells = Array.from({ length: 100 }, (_, i) => ({
+    at: [i % 10, Math.floor(i / 50), Math.floor(i % 50 / 10)],
+    asset: 'pack3:023', orientation: 0,
+  }));
+  const screen = createHearthRoofScreen({ async loadBlueprint() { return blueprint; } },
+    original => ({ original, staticPlacements: cells }));
+  await screen.preparePlot(entry, site);
+  const refused = 'pack3-section-budget';
+  for (const [height, result] of [[-6, refused], [-5, refused], [-4, true], [-3, refused], [18, refused],
+    [19, true], [20, refused], [21, refused], [19, true], [-4, true]]) {
+    assert.equal(screen.screenPose(entry, { origin: [-32, height, -16], turns: 0 }), result);
+  }
+});
+
 test('the City module screen checks exact section fit only within the seed-wide Manual 1/4 cap', async () => {
   const entry = { canonicalId: 'r3:blacksmith:desert:large:050', sourceVersion };
   const city = { ...site, biome: 'desert', classification: 'city' };

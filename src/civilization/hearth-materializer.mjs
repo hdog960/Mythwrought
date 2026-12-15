@@ -5,7 +5,7 @@ import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset } from '../builder-
 import { biome130Block } from '../biome130-registry.mjs';
 import { PACK5_FIRED_BRICK } from '../pack5-integration/construction-layer.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord } from '../voxel.mjs';
-import { physicalCellY } from '../world-height.mjs';
+import { physicalCellY, runtimeSectionForY } from '../world-height.mjs';
 import { isOriginalInstitutionBlueprint, originalInstitutionPlacement } from './original-institution.mjs';
 import { requireFittedConstruction, SettlementLayoutRefusal } from './settlement-fit.mjs';
 
@@ -69,9 +69,13 @@ export function createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) {
     if (profile?.overCapacity) return false;
     if (!profile?.staticPlacements.length) return true;
     const [x, y, z] = plan.origin;
-    if (!physicalCellY(y + profile.bottom) || !physicalCellY(y + profile.top)) return false;
-    // Horizontal alignment repeats every chunk. The exact height selects the inherited section boundaries.
-    const key = [x - CHUNK_SIZE * chunkCoord(x), y, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
+    const bottom = y + profile.bottom, top = y + profile.top;
+    if (!physicalCellY(bottom) || !physicalCellY(top)) return false;
+    const bottomSection = runtimeSectionForY(bottom);
+    // A roof confined to one physical section has the same contacts at every
+    // height within that section. A crossing still needs the exact elevation.
+    const height = bottomSection === runtimeSectionForY(top) ? 'section ' + bottomSection : y;
+    const key = [x - CHUNK_SIZE * chunkCoord(x), height, z - CHUNK_SIZE * chunkCoord(z), plan.turns].join(',');
     if (profile.decisions.has(key)) return profile.decisions.get(key);
     let decision = true;
     try {
