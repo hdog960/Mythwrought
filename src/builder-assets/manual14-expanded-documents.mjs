@@ -11,6 +11,9 @@ export const MANUAL14_EXPANDED_MAX_RECORD = 500_000;
 export const MANUAL14_EXPANDED_MAX_ROWS = MANUAL14_EXPANDED_MAX_CELLS;
 export const MANUAL14_EXPANDED_MAX_PAGE_ROWS = 1024;
 const fencePrefix = 'mythwrought.manual14.construction-fence.v2:';
+const compactPageEncoding = 'cells-v1';
+const documentFields = ['format', 'seed', 'generator', 'revision', 'sources', 'pages'];
+const packetEnvelopeLength = '{"state":,"checksum":"00000000"}'.length;
 const shaPattern = /^[a-f0-9]{64}$/;
 const ascii = /^[ -~]+$/;
 const integer = Number.isSafeInteger;
@@ -142,6 +145,56 @@ function normalizePages(pages) {
   return result;
 }
 
+function compactPage({ key, changes }) {
+  return { key, changes: changes.map(({ at, row }) => row === null ? at :
+    [...at, row.numericId, row.orientation, row.variant ?? null, ...(row.supportAt ?? [])]) };
+}
+
+function expandCompactPages(pages) {
+  if (!Array.isArray(pages) || pages.length > MANUAL14_EXPANDED_MAX_ROWS)
+    throw RangeError('Expanded Manual 1/4 compact page directory budget exceeded');
+  let count = 0;
+  return pages.map(page => {
+    if (!exact(page, ['key', 'changes']) || !Array.isArray(page.changes) || !page.changes.length ||
+        page.changes.length > MANUAL14_EXPANDED_MAX_PAGE_ROWS)
+      throw TypeError('Invalid expanded Manual 1/4 compact page');
+    count += page.changes.length;
+    if (count > MANUAL14_EXPANDED_MAX_ROWS) throw RangeError('Expanded Manual 1/4 edit budget exceeded');
+    return { key: page.key, changes: page.changes.map(cell => {
+      if (!Array.isArray(cell) || ![3, 6, 9].includes(cell.length))
+        throw TypeError('Invalid expanded Manual 1/4 compact cell');
+      const at = cell.slice(0, 3);
+      if (cell.length === 3) return { at, row: null };
+      const [, , , numericId, orientation, variant] = cell;
+      const asset = byNumericId.get(numericId)?.symbol;
+      const row = { asset, numericId, at, orientation, ...(variant !== null && { variant }),
+        ...(cell.length === 9 && { supportAt: cell.slice(6) }) };
+      return { at, row };
+    }) };
+  });
+}
+
+function boundedJSONList(items, toWire, maxLength) {
+  if (maxLength < 2) return null;
+  const parts = [];
+  let length = 2;
+  for (const item of items) {
+    const part = JSON.stringify(toWire(item));
+    length += part.length + Number(parts.length > 0);
+    if (length > maxLength) return null;
+    parts.push(part);
+  }
+  return '[' + parts.join(',') + ']';
+}
+
+function encodeBoundedPacket(header, sourceText, pages, toWire) {
+  const start = JSON.stringify(header).slice(0, -1) + ',"sources":' + sourceText + ',"pages":';
+  const pageText = boundedJSONList(pages, toWire, MANUAL14_EXPANDED_MAX_RECORD - packetEnvelopeLength - start.length - 1);
+  if (pageText === null) return null;
+  const body = start + pageText + '}';
+  return '{"state":' + body + ',"checksum":"' + saveFingerprint(body) + '"}';
+}
+
 export function encodeManual14ExpandedDocument(scope, revision, { sources, pages }) {
   if (!integer(revision) || revision < 0 || !Array.isArray(sources) || sources.length > MANUAL14_EXPANDED_MAX_ROWS)
     throw TypeError('Invalid expanded Manual 1/4 revision or source directory');
@@ -149,19 +202,27 @@ export function encodeManual14ExpandedDocument(scope, revision, { sources, pages
     orderText(a.canonicalId, b.canonicalId) || a.turns - b.turns || orderText(a.sourceVersion, b.sourceVersion));
   if (sourceRows.reduce((sum, row) => sum + row.count, 0) > MANUAL14_EXPANDED_MAX_ROWS)
     throw RangeError('Expanded Manual 1/4 source directory row budget exceeded');
-  const state = { format: MANUAL14_EXPANDED_FORMAT, ...manual14ExpandedScope(scope), revision,
-    sources: sourceRows, pages: normalizePages(pages) };
-  const raw = JSON.stringify({ state, checksum: saveFingerprint(JSON.stringify(state)) });
+  const header = { format: MANUAL14_EXPANDED_FORMAT, ...manual14ExpandedScope(scope), revision };
+  const normalized = normalizePages(pages);
+  const sourceText = boundedJSONList(sourceRows, row => row, MANUAL14_EXPANDED_MAX_RECORD);
+  if (sourceText === null) throw RangeError('Expanded Manual 1/4 record exceeds its ASCII save budget');
+  // Keep the established v2 image whenever it fits, including for existing edits.
+  const raw = encodeBoundedPacket(header, sourceText, normalized, page => page) ??
+    encodeBoundedPacket({ ...header, pageEncoding: compactPageEncoding }, sourceText, normalized, compactPage);
   if (!recordText(raw)) throw RangeError('Expanded Manual 1/4 record exceeds its ASCII save budget');
   return raw;
 }
 
 export function decodeManual14ExpandedDocument(raw, scope) {
   if (!recordText(raw)) throw Error('Missing, damaged or oversized expanded Manual 1/4 image');
-  const packet = JSON.parse(raw), state = packet?.state;
-  if (!exact(packet, ['state', 'checksum']) || !exact(state, ['format', 'seed', 'generator', 'revision', 'sources', 'pages']) ||
-      state.format !== MANUAL14_EXPANDED_FORMAT || state.seed !== scope.seed || state.generator !== scope.generator ||
-      encodeManual14ExpandedDocument(scope, state.revision, state) !== raw)
+  const packet = JSON.parse(raw), wire = packet?.state;
+  const packed = wire?.pageEncoding === compactPageEncoding;
+  if (!exact(packet, ['state', 'checksum']) || !exact(wire, packed ? [...documentFields, 'pageEncoding'] : documentFields) ||
+      wire.format !== MANUAL14_EXPANDED_FORMAT || wire.seed !== scope.seed || wire.generator !== scope.generator)
+    throw Error('Foreign or corrupt expanded Manual 1/4 image');
+  const state = packed ? { format: wire.format, seed: wire.seed, generator: wire.generator, revision: wire.revision,
+    sources: wire.sources, pages: expandCompactPages(wire.pages) } : wire;
+  if (encodeManual14ExpandedDocument(scope, state.revision, state) !== raw)
     throw Error('Foreign or corrupt expanded Manual 1/4 image');
   return state;
 }

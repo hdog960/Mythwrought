@@ -6,12 +6,13 @@ import {
   fingerprintManual14Rows, hasManual14ExpandedImage, manual14ExpandedKeys, openManual14ExpandedStore,
   prepareManual14Expansion, readManual14ConstructionFence,
 } from '../src/builder-assets/manual14-expanded-store.mjs';
+import { decodeManual14ExpandedDocument, encodeManual14ExpandedDocument } from '../src/builder-assets/manual14-expanded-documents.mjs';
 import { createManual14ExpandedBridge, createManual14SavedBridge, MANUAL14_FORMAT } from '../src/builder-assets/manual14-layer.mjs';
 import { manual14ChunkKey } from '../src/builder-assets/manual14-mesh.mjs';
 import { openManual14ConstructionWorldStorage } from '../src/civilization/manual14-construction-world-storage.mjs';
 import { loadFourRegionWorld } from '../src/manual-biomes/profile-storage.mjs';
 import { Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
-import { assertAuthoredTerrainSlot, authoredTerrainSlotRecord, saveWorldSafe } from '../src/persistence.mjs';
+import { assertAuthoredTerrainSlot, authoredTerrainSlotRecord, saveFingerprint, saveWorldSafe } from '../src/persistence.mjs';
 import { VoxelWorld } from '../src/voxel.mjs';
 
 const scope = { seed: 1467945716, generator: 'mythwrought-world-ascension-v120' };
@@ -65,6 +66,50 @@ function edits(...rows) {
   }
   return [...pages.values()];
 }
+
+test('a compact overflow page preserves exact rows, supports, tombstones and previous-good bytes', async () => {
+  const rows = Array.from({ length: 4050 }, (_, index) => {
+    const at = [-40_000_000 + index % 72, 25, -10_000_000 + Math.floor(index / 72)];
+    return [at, row(at, index === 0 ? { asset: 'pack1:007', numericId: 15, variant: 'upper', orientation: 3,
+      supportAt: [-40_000_000, 24, -10_000_000] } : {})];
+  });
+  const sources = [source];
+  const pages = edits(...rows, [originalBrick, null]);
+  const raw = encodeManual14ExpandedDocument(scope, 1, { sources, pages });
+  const wire = JSON.parse(raw).state;
+  assert.equal(wire.pageEncoding, 'cells-v1');
+  assert.ok(raw.length < 500_000);
+  assert.ok(wire.pages.some(page => page.changes.some(cell => cell.length === 9)));
+  assert.ok(wire.pages.some(page => page.changes.some(cell => cell.length === 3)));
+  const decoded = decodeManual14ExpandedDocument(raw, scope);
+  assert.equal(decoded.pages.reduce((count, page) => count + page.changes.length, 0), rows.length + 1);
+  assert.deepEqual(decoded.sources, sources);
+
+  const storage = memory();
+  const initial = await prepareManual14Expansion(storage, scope);
+  publishInitial(storage, { ...initial.staged, primary: raw });
+  const verify = { ...auth, resolveSource: () => ({ recipeBytes, rows: recipeRows }) };
+  const store = await openManual14ExpandedStore(storage, verify);
+  assert.ok(store.writable && hasManual14ExpandedImage(storage, scope.seed));
+  assert.equal(store.view.count, rows.length + recipeRows.length - 1);
+  assert.deepEqual(store.view.readRow(rows[0][0]), rows[0][1]);
+  assert.deepEqual(store.view.readRow(rows.at(-1)[0]), rows.at(-1)[1]);
+  assert.equal(store.view.readRow(originalBrick), null);
+  assert.ok(store.publish(store.prepareEdits(store.view.pages)).ok);
+  assert.equal(storage.getItem(keys.previousGood), raw);
+  const current = await openManual14ExpandedStore(storage, verify);
+  assert.equal(current.revision, 2);
+
+  const damaged = JSON.parse(current.view.raw);
+  const wrong = damaged.state.pages.flatMap(page => page.changes).find(cell => cell.length === 9);
+  wrong[3] = -1;
+  damaged.checksum = saveFingerprint(JSON.stringify(damaged.state));
+  storage.setItem(keys.primary, JSON.stringify(damaged));
+  const fallback = await openManual14ExpandedStore(storage, verify);
+  assert.equal(fallback.state, 'previous-good');
+  assert.equal(fallback.view.raw, raw);
+  assert.equal(fallback.writable, false);
+});
 
 test('the prepared pair fences an unsupported complete world before writing Manual 1/4', async () => {
   const storage = memory();
