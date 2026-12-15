@@ -11,6 +11,7 @@ import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlement
 import { scanVillageConnection } from './village-connection.mjs';
 import { createPlotClearanceCache, hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
+import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 
 const prepareCohort = {
@@ -26,6 +27,7 @@ const scarceVillageRewindDepths = [1, 2, 3, 4, 5, 2, 5, 8];
 const roadDirections = [[1, 0], [0, -1], [-1, 0], [0, 1]];
 const poseKey = ({ plan: { origin, turns } }) => origin.join(',') + ':' + turns;
 const plannedFootingCells = (sum, { candidate }) => sum + (candidate.footingFills?.length ?? 0);
+const plannedFootprintCuts = (sum, { candidate }) => sum + (candidate.footprintCuts?.length ?? 0);
 
 function lastPlotInSection(plots, sectionKey) {
   if (typeof sectionKey !== 'string' || !/^-?\d+,-?\d+,-?\d+$/.test(sectionKey)) return -1;
@@ -339,6 +341,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           adaptEntranceTerrain, adaptFootingTerrain, adaptFootprintTerrain,
           ...(adaptFootingTerrain || adaptFootprintTerrain ?
             { maxGradeCells: maxSettlementFootingFills - plots.reduce(plannedFootingCells, 0) } : {}),
+          ...(adaptFootprintTerrain ?
+            { maxFootprintCuts: maxSettlementFootprintCuts - plots.reduce(plannedFootprintCuts, 0) } : {}),
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
@@ -399,6 +403,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
             ...options, isReserved: newPlot, bearingColumnAt, adaptEntranceTerrain, adaptFootingTerrain, adaptFootprintTerrain,
             ...(adaptFootingTerrain || adaptFootprintTerrain ? { maxGradeCells: maxSettlementFootingFills -
               layout.reduce(plannedFootingCells, 0) - reservedHomes.reduce(plannedFootingCells, 0) } : {}),
+            ...(adaptFootprintTerrain ? { maxFootprintCuts: maxSettlementFootprintCuts -
+              layout.reduce(plannedFootprintCuts, 0) - reservedHomes.reduce(plannedFootprintCuts, 0) } : {}),
             ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
             ...(adaptFootingTerrain && { screenFootingFoundation: (x, z, turns, limit) =>
