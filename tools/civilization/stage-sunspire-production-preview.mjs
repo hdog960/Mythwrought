@@ -49,12 +49,12 @@ const profiles = {
     sourceVersion: '4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b', turns: [0],
     packetIncludesReceiving: false,
   },
-  'medium-watchtower-v1273': {
-    sourceHead: '8727d57ef21a755d664be5b0c1d365c5d244f560',
-    baseManifestSha256: '83a2fe3d65f1fe9101743fd3904f4b6889437a0a34a38d3f4ce2466e152fa930',
-    baseWorkerSha256: 'faa50f648fd3e2ec243f0d0ffe7bc17bbbb834c1b16a896ae72f1365ce645d11',
-    baseVersion: '20261214-v1273', baseRelease: '20261214-original-skyroot-fleece-rc1',
-    version: '20261214-v127301', release: '20261214-medium-watchtower-production-candidate-rc1', previous: 201,
+  'medium-watchtower-v1274': {
+    sourceHead: '5ad1a5a4fadb37d2bb6dd9218a52c8d0e000a3ad',
+    baseManifestSha256: '36e41a45e0c7b75f8a1185abd7bdacf48f1ded0516bb2ea1baf7be468c4983dd',
+    baseWorkerSha256: 'f0e2b89c974ee384ed977ce92b8e1d6d9a48c7735bca59e994169db7bf8e2d2a',
+    baseVersion: '20261214-v1274', baseRelease: '20261214-mountain-vegetation-and-wallrunner-rc1',
+    version: '20261214-v127401', release: '20261214-medium-watchtower-production-candidate-rc1', previous: 201,
     canonicalId: 'r3:watchtower:temperate:medium:1', classes: ['city'],
     sourceVersion: 'ff2e4c1324692fcd19937fad8ca6874febf00f2e08c32957e08e984e97e2547d', turns: [0],
     packetIncludesReceiving: false,

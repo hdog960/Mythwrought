@@ -7,6 +7,7 @@ import { gunzipSync, gzipSync } from 'node:zlib';
 import { decodeManual14ExpandedDocument, encodeManual14ExpandedDocument, MANUAL14_EXPANDED_MAX_RECORD,
   verifyManual14ExpandedDocument } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { openManual14ExpandedStore } from '../../src/builder-assets/manual14-expanded-store.mjs';
+import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { manual14ChunkKey } from '../../src/builder-assets/manual14-mesh.mjs';
 import { MANUAL_FIVE_PACK_CATALOG } from '../../src/builder-assets/manual-five-pack.mjs';
 import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-settlement-region.mjs';
@@ -39,6 +40,55 @@ const read = async path => await readFile(new URL(path, evidence));
 const [builder, reportPath, pairPath, ...extra] = process.argv.slice(2);
 const options = { includePack3: true, allowCompactPack1: true, includeConstructionFence: true };
 const controlKey = worldSlotKey(179), control = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
+if (builder === '--measure-residency') {
+  const bytes = await readFile(reportPath);
+  const fixtureSha256 = sha(bytes);
+  assert.equal(fixtureSha256, '1f180c161a2752cd33f632e5e90bffe40dc7c8ac09bd85d55a7c302a64fec1e8');
+  const { identity, placement, paving, result } = JSON.parse(gunzipSync(bytes));
+  const before = openVillagePlacementStage(placement, identity).stage.before;
+  const after = openVillagePlacementStage(paving, identity).stage.staged;
+  assert.deepEqual(after.manual14.map(sha), result.constructionDigests);
+  const samples = [];
+  for (const { label, image, logicalRows } of [
+    { label: 'original-town', image: before, logicalRows: 2628 },
+    { label: 'exact-town-and-city', image: after, logicalRows: 4470 },
+  ]) {
+    const disk = draftVillagePlacementStorage(identity.seed, image);
+    const store = await openManual14ExpandedStore(disk, identity);
+    assert.equal(store.state, 'current');
+    assert.equal(store.view.count, logicalRows);
+    const port = openManual14ConstructionWorldStorage(disk, { ...identity,
+      constructionFence: image.constructionFence[0], manual14: image.manual14 });
+    const { source, world } = openM2World(port, planM2WorldChoice(String(identity.seed)));
+    assert.equal(source, 'primary');
+    const { manual14, validateUpperFurnishings } = mountSettlementConstruction(world, port, { ...options, expandedManual14Store: store });
+    const layers = validateUpperFurnishings();
+    const { layer } = manual14;
+    const cold = layer.residency();
+    const directory = [...store.view.directory];
+    for (const direction of [directory, directory.toReversed()]) for (const [section, { count }] of direction) {
+      const rows = layer.entriesInSection(...section.split(',').map(Number));
+      assert.equal(rows.length, count);
+      const entry = rows.at(-1);
+      assert.equal(layer.get(entry.at).numericId, store.view.readRow(entry.at).numericId);
+    }
+    const traversed = layer.residency();
+    assert.equal(traversed.logicalRows, logicalRows);
+    const maximumPageRows = Math.max(...directory.map(([, { count }]) => count));
+    assert.ok(traversed.peakDecodedRows <= MANUAL14_MAX_CELLS);
+    assert.ok(traversed.cachedRows <= MANUAL14_MAX_CELLS / 2 - 1);
+    assert.deepEqual(readVillagePlacementSave(disk, identity.seed, options), image);
+    samples.push({ label, primary: image.manual14[0].length, previousGood: image.manual14[1].length,
+      maximumPageRows, visits: directory.length * 2, cold, traversed,
+      largestCheckedUpperSectionBytes: Math.max(0, ...layers.map(({ bytes }) => bytes)) });
+  }
+  const measurement = { identity, fixtureSha256, decodedRowCap: MANUAL14_MAX_CELLS, samples,
+    scope: 'Native physical decoded rows and validated section bytes. No process heap, GPU device residency or iPhone frame measurement.',
+    elapsedMs: Math.round(performance.now() - started) };
+  await writeFile(pairPath, JSON.stringify(measurement, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify(measurement));
+  process.exit(0);
+}
 if (builder === '--export-cold') {
   const { identity, paving, result } = JSON.parse(gunzipSync(await readFile(reportPath)));
   assert.equal(sha(paving), result.paving);

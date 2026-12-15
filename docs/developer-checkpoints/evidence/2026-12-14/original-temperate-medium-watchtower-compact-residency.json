@@ -1,0 +1,53 @@
+{
+  "identity": {
+    "seed": -1777979795,
+    "generator": "mythwrought-world-ascension-v120",
+    "site": "civ:surface-v1:-1777979795:-1:-2"
+  },
+  "fixtureSha256": "1f180c161a2752cd33f632e5e90bffe40dc7c8ac09bd85d55a7c302a64fec1e8",
+  "decodedRowCap": 2048,
+  "samples": [
+    {
+      "label": "original-town",
+      "primary": 324026,
+      "previousGood": 324147,
+      "maximumPageRows": 366,
+      "visits": 36,
+      "cold": {
+        "cachedRows": 678,
+        "peakDecodedRows": 1023,
+        "sections": 18,
+        "logicalRows": 2628
+      },
+      "traversed": {
+        "cachedRows": 882,
+        "peakDecodedRows": 1023,
+        "sections": 18,
+        "logicalRows": 2628
+      },
+      "largestCheckedUpperSectionBytes": 440856
+    },
+    {
+      "label": "exact-town-and-city",
+      "primary": 132994,
+      "previousGood": 324026,
+      "maximumPageRows": 404,
+      "visits": 60,
+      "cold": {
+        "cachedRows": 945,
+        "peakDecodedRows": 1023,
+        "sections": 30,
+        "logicalRows": 4470
+      },
+      "traversed": {
+        "cachedRows": 882,
+        "peakDecodedRows": 1023,
+        "sections": 30,
+        "logicalRows": 4470
+      },
+      "largestCheckedUpperSectionBytes": 440856
+    }
+  ],
+  "scope": "Native physical decoded rows and validated section bytes. No process heap, GPU device residency or iPhone frame measurement.",
+  "elapsedMs": 13041
+}
