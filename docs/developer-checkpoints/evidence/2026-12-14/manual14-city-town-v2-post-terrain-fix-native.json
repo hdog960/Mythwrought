@@ -1,0 +1,93 @@
+{
+  "scope": "Detached candidate mounting of two unchanged native receipt chains",
+  "nativeOnly": true,
+  "productionQualified": false,
+  "historicalReceiptsMutated": false,
+  "initialRss": 79355904,
+  "receipts": [
+    {
+      "site": "civ:surface-v1:1775983142:13:-2",
+      "placementSha256": "0357563acb7682f34bbb655a93e8a709fc7c0885238c1d55fd525674598293b6",
+      "roadSha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350"
+    },
+    {
+      "site": "civ:surface-v1:1775983142:-2:-2",
+      "placementSha256": "b21789b0c0973018a714a52422e0fdc59632643be8c18b18726a33626d8e7110",
+      "roadSha256": "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e"
+    }
+  ],
+  "ownerRows": {
+    "base": 236850,
+    "pack2": 3881,
+    "manual14": 2135,
+    "pack3": 583,
+    "pack5": 1048
+  },
+  "legacyReviewedPublisher": "Refused before world creation because the source records Pack 3",
+  "authoredTerrain": [
+    {
+      "site": "civ:surface-v1:1775983142:13:-2",
+      "sha256": "1c863e7252a15a6b12a6fbf79d53e5ac6b8936642387b0d4a0c2bd05c5519350",
+      "buildings": 20,
+      "runs": 18082,
+      "rows": 149868
+    },
+    {
+      "site": "civ:surface-v1:1775983142:-2:-2",
+      "sha256": "6dd11b16235c4e902f6bf45274f871afb1081cfce2f9ab077a2d469c6bcd5f9e",
+      "buildings": 14,
+      "runs": 10709,
+      "rows": 86982
+    }
+  ],
+  "storage": {
+    "keyCount": 12,
+    "analyticalChargeBytes": 1590520,
+    "cap": 10485760,
+    "manual14Pages": 241,
+    "manual14PrimaryUnits": 260675,
+    "manual14PreviousGoodUnits": 187,
+    "browserMeasured": false,
+    "namespaceOnly": true
+  },
+  "physicalStorageSha256": "29c486b0ab3038c3265fdc505f5406a9c71cea0e818feb3ed5c8a23aaebc3889",
+  "nativeWarm": {
+    "manual14RowsSha256": "392b6c4fe0ea77c9cb310b95aa986a84c5b6f9de0cf30e1418006694f10e4ac4",
+    "terrainReadback": 236850,
+    "pack2Sha256": "ae30cc7a9391d12f27e8aaebd9fbddab01991a9a480f750f89421a62fb407200",
+    "pack3Sha256": "0cd6eefa5ddab316cd71fa6f327202c6b6bcdf4a409319a9b0895a01b424cf02",
+    "pack5Sha256": "bb4dfec9e6e0e58e528beadf9d3c3871c12f4f2c47fc3c1f8b3769884495213b"
+  },
+  "nativeWarmSections": {
+    "manualSections": 241,
+    "manualPeak": 11664,
+    "upper": [
+      {
+        "key": "sky:-76,-75,0",
+        "bytes": 436320
+      },
+      {
+        "key": "sky:648,-64,0",
+        "bytes": 248832
+      },
+      {
+        "key": "sky:648,-65,0",
+        "bytes": 236736
+      },
+      {
+        "key": "sky:649,-64,0",
+        "bytes": 65232
+      },
+      {
+        "key": "sky:649,-65,0",
+        "bytes": 391824
+      }
+    ],
+    "measuredGpu": false
+  },
+  "warmRss": 479154176,
+  "coldReopened": true,
+  "coldRss": 469323776,
+  "maxRssKiB": 637880,
+  "elapsedMilliseconds": 17070
+}
