@@ -27,6 +27,14 @@ function updateWorker(target){
 const reusedWorker=originalWorker+'\n/* another worker under the published version */\n';
 const brokenWorker=updateWorker(rejectedVersion);
 const repairedWorker=updateWorker(next)+`
+// Identify this synthetic candidate while it is still installing.
+self.addEventListener('install',event=>{
+  event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{
+    for(const client of clients){
+      client.postMessage({type:'verify-staged-recovery-installer',version:STAGE_VERSION});
+    }
+  }));
+});
 self.addEventListener('message',event=>{
   if(event.data==='verify-staged-recovery-controller')event.ports[0]?.postMessage(STAGE_VERSION);
 });
@@ -43,7 +51,7 @@ const contentTypes={'.html':'text/html','.css':'text/css','.js':'text/javascript
   '.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 let publish='original';
 let alteredResponseCount=0;
-const transport={requests:[],installs:{},workerErrors:[],workerVersions:[],workerConsole:[]};
+const transport={requests:[],installs:{},offlineResponses:0,workerErrors:[],workerVersions:[],workerConsole:[]};
 function observeResponse({url,pathname,publication,status,headers,body,destination}){
   const cache=url.searchParams.get('mw-cache-install');
   const at=new Date().toISOString();
@@ -65,6 +73,16 @@ const server=createServer(async(req,res)=>{
   const file=resolve(root,pathname==='/'?'index.html':'.'+pathname);
   if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
   const publication=publish;
+  const destination=req.headers['sec-fetch-dest'];
+  if(publication==='disconnected'){
+    // Browser-side offline emulation may still allow background worker script
+    // requests outside the page. Withdraw the fixture responses for installs.
+    const headers={'Cache-Control':'no-store'};
+    transport.offlineResponses++;
+    observeResponse({url,pathname,publication,status:503,headers,destination});
+    res.writeHead(503,headers).end();
+    return;
+  }
   try{
     let body=await readFile(file);
     if(publication!=='original'){
@@ -77,10 +95,10 @@ const server=createServer(async(req,res)=>{
       }
     }
     const headers={'Content-Type':contentTypes[extname(file)]??'application/octet-stream','Cache-Control':'no-store'};
-    observeResponse({url,pathname,publication,status:200,headers,body,destination:req.headers['sec-fetch-dest']});
+    observeResponse({url,pathname,publication,status:200,headers,body,destination});
     res.writeHead(200,headers).end(body);
   }catch{
-    observeResponse({url,pathname,publication,status:404,destination:req.headers['sec-fetch-dest']});
+    observeResponse({url,pathname,publication,status:404,destination});
     res.writeHead(404).end();
   }
 });
@@ -207,6 +225,7 @@ try{
   assert.equal(await triggerUpdate(page),'redundant');
   assert.ok(alteredResponseCount>0);
   assert.deepEqual(await banks(page),[oldBank,futureBank].sort());
+  publish='disconnected';
   await page.close();
 
   await context.setOffline(true);
@@ -227,18 +246,24 @@ try{
   captures.push({file,sha256:digest(bytes),width:932,height:430});
   assert.equal(await retained.evaluate(()=>localStorage.getItem('mythwrought:nonblock-stage:v1:legacy:179')),originalTombstone);
 
-  publish='updated';
   await context.setOffline(false);
+  publish='updated';
+  const repairedWorkerSha256=digest(repairedWorker);
   const repair=await retained.evaluate(waitForStagedController,{
-    expected:next,repairedWorkerSha256:digest(repairedWorker)
+    expected:next,repairedWorkerSha256
   }).catch(async error=>{
     await writeFile(directory+'/repair-controller-failure.txt',String(error.stack??error)+'\n');
     throw error;
   });
   await writeFile(directory+'/repair-controller.json',JSON.stringify(repair,null,2)+'\n');
+  assert.ok(repair.candidates.some(candidate=>candidate.version===next),'The repaired installer did not identify itself');
+  assert.ok(transport.requests.some(request=>request.publication==='updated'&&request.destination==='serviceworker'&&
+    request.path==='/sw-nonblock-stage.js?nonblock-staging=1'&&request.status===200&&request.sha256===repairedWorkerSha256),
+    'Chromium did not request the exact repaired worker script outside the page');
   assert.deepEqual(await banks(retained),[oldBank,newBank,futureBank].sort());
   const expectedBanks=[{key:oldBank,version},{key:newBank,version:next}];
   await verifyCompleteBanks(retained,expectedBanks);
+  publish='disconnected';
   await retained.close();
   await context.setOffline(true);
   const updated=await context.newPage();
