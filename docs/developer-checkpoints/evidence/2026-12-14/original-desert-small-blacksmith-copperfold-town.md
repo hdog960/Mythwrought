@@ -1,0 +1,17 @@
+# Original Small Desert Blacksmith in Copperfold Town
+
+The pinned Builder source `r3:blacksmith:desert:small:1` at `0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea` supplies the original forge mouth, open flue, anvil and workbench. The frozen physical producer verifies one stone backwall and six hollow source courses. The earlier native witness without that source-authored attachment refused the missing backwall. [Original assembly comparison](original-desert-small-blacksmith-authored-open-flue-native.json) · [First mount refusal](original-desert-small-blacksmith-mount-before-authored-receiving.json)
+
+The exact archived v120 before-image belongs to seed `1467945716`, Desert Town region `[5,1]`. The original north-facing plot mounts at `[4267,10,1132]`, with 253 foundation placements. The native draft preserved its before-image, reopened its exact detached placement bytes and all 527 received Manual 1/4 rows. The grounded exterior entrance and both original interior courses passed in both directions. Surface owner `266,71,0` used the accepted nine-float representation with 13,524 ordered Manual inputs and 511,668 composed bytes. [Native placement report](original-desert-small-blacksmith-copperfold-town-native.json)
+
+The raw placement SHA-256 is `93088b3ebbf18f824a2bf956452c72f18e927134b4071e0741050e1656925188`. Decompress the existing placement archive before passing it to the reviewed authored placement verifier. [Exact detached placement](original-desert-small-blacksmith-copperfold-town.stage.json.gz)
+
+Run from a receiving checkout with the frozen Builder archive available. The optional authenticated transfer cache is portable across accounts. The two outputs are a native report and its separate `.placement.json` image.
+
+```powershell
+node tools/civilization/audit-original-small-blacksmith-town.mjs PINNED_BUILDER FRESH_REPORT.json
+```
+
+The first setup used the signed City and its existing minimum-size rule refused the Small version. A separate Town attempt invoked the entrance verifier with the wrong argument shape. The corrected Town run and the clean archive replay produced the same exact native stage. [City catalog refusal](original-desert-small-blacksmith-city-scope-refusal.json) · [Town harness refusal](original-desert-small-blacksmith-town-harness-first-refusal.json)
+
+Required next gates are private installed renderer and separate offline recovery on the immutable runtime, original staff and commerce, reviewed visuals, and ordinary production admission. The current artifact is an isolated native geometry, navigation and persistence witness.

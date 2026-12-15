@@ -186,7 +186,7 @@ function masonryContacts(entries,parts){
 }
 
 function contactGeometry(entries,parts,vertices,maxVertices,section){
- if(section<=0||parts.some(part=>part.transparent.length))return null;
+ if(section<0||parts.some(part=>part.transparent.length))return null;
  const contacts=masonryContacts(entries,parts);
  const ordered=vertices-contacts.vertices;
  if(ordered<=maxVertices)return {vertices:ordered,contacts};
@@ -221,7 +221,7 @@ function sectionGeometry(entries,maxVertices,allowCompactPack1,section){
  if(vertices<=maxVertices)return {vertices,parts,compact};
  const packed=indexedPack4Section(entries,parts,vertices,maxVertices,section);
  if(packed)return {vertices:packed.vertices,parts,compact,packed};
- const mixed=section>0&&vertices<=packedOpaqueInputs&&entries.some(row=>row.sourcePack===1)&&
+ const mixed=section>=0&&vertices<=packedOpaqueInputs&&entries.some(row=>row.sourcePack===1)&&
   entries.some(row=>row.sourcePack===4)&&!parts.some(part=>part.transparent.length);
  const tryContactGeometry=()=>({vertices,parts,compact,
   ...(compact?contactGeometry(entries,parts,vertices,maxVertices,section):null)});

@@ -12,7 +12,7 @@ import { createPack5LiveAdapter } from '../pack5-integration/live-adapter.mjs';
 import { PACK5_BUILDER_MAX_INSTANCES } from '../pack5-integration/construction-layer.mjs';
 import { combineTerrainVertices, composeTerrainMesh } from '../terrain-mesh-composition.mjs';
 import { BLOCK, CHUNK_SIZE, chunkCoord, meshChunk, worldKey } from '../voxel.mjs';
-import { physicalCellY, runtimeMeshKey, runtimeSectionForY, UPPER_MIN_Y } from '../world-height.mjs';
+import { physicalCellY, runtimeMeshKey, runtimeSectionForY } from '../world-height.mjs';
 import { UpperTerrainBudgetExceeded, validateUpperSectionGeometry } from '../world-height-budget.mjs';
 import { createHearthRoofScreen, housePositions, placeHouse, placeHouses, validateHearthManual14Budget } from './hearth-materializer.mjs';
 import { originalBlacksmithHearthPlacements } from './original-blacksmith-hearth.mjs';
@@ -175,15 +175,15 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     createPack3LiveBridge(world, storage) : null);
   if (pack3?.blocked) throw Error('Stored Pack 3 construction is damaged');
   // Trade voxels can affect an upper section without packed fittings or furniture.
-  const upperFittingOwners = new Set(), upperTradeOwners = new Set();
-  function registerUpperCell(owners, x, y, z) {
-    if (y < UPPER_MIN_Y) return;
+  const upperFittingOwners = new Set(), upperTradeOwners = new Set(), surfaceOwners = new Set();
+  function registerCompositionCell(owners, x, y, z) {
     const section = runtimeSectionForY(y);
     if (section > 0) owners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
+    else if (section === 0) surfaceOwners.add(runtimeMeshKey(chunkCoord(x), chunkCoord(z), section));
   }
-  const registerUpperTradeCell = (x, y, z) => registerUpperCell(upperTradeOwners, x, y, z);
+  const registerUpperTradeCell = (x, y, z) => registerCompositionCell(upperTradeOwners, x, y, z);
   const manualOptions = { allowCompactPack1, rebuild(cells) {
-    for (const [x, y, z] of cells) registerUpperCell(upperFittingOwners, x, y, z);
+    for (const [x, y, z] of cells) registerCompositionCell(upperFittingOwners, x, y, z);
     rebuildManual14?.(cells);
   } };
   let initialManual14, mountManual14;
@@ -203,6 +203,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     for (const name of expandedManual14Store.view.directory.keys()) {
       const [cx, cz, section] = name.split(',').map(Number);
       if (section > 0) upperFittingOwners.add(runtimeMeshKey(cx, cz, section));
+      else if (section === 0) surfaceOwners.add(runtimeMeshKey(cx, cz, section));
     }
   } else {
     initialManual14 = createManual14SavedBridge(world, storage, manualOptions);
@@ -221,19 +222,26 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
   world.pack5Collision = pack5.collision;
   function validateUpperFurnishings() {
     const measured = [];
-    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners])) {
-      const [cx, cz, index] = key.slice(4).split(',').map(Number), section = index + 1;
+    for (const key of new Set([...upperFurnitureOwners, ...upperFittingOwners, ...upperTradeOwners, ...surfaceOwners])) {
+      const upper = key.startsWith('sky:');
+      const [cx, cz, index] = (upper ? key.slice(4) : key).split(',').map(Number), section = upper ? index + 1 : 0;
       try {
+        if (!upper && !manual14.layer.entriesInSection(cx, cz, section).length) continue;
         const fittings = meshManual14Chunk(manual14.layer, cx, cz, section);
-        if (!expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
+        if (!upper && !fittings.indexedOpaque) continue;
+        if (upper && !expandedManual14Store && !fittings.packedOpaque && !fittings.indexedOpaque &&
             !upperFurnitureOwners.has(key) && !upperTradeOwners.has(key)) continue;
         const original = meshChunk(world, cx, cz, section);
         const { vertices, indices } = composeTerrainMesh(original, pack3?.runtime, fittings.opaque,
-          pack5.layer.upperMesh(key), cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
+          upper ? pack5.layer.upperMesh(key) : null, cx, cz, section, fittings.packedOpaque, fittings.indexedOpaque);
+        // Surface indexed fittings use the same bounded composition as rendering.
+        // Only upper owners are governed by the separate upper GPU allocation.
+        if (!upper) continue;
         const water = combineTerrainVertices(pack2WaterSectionVertices(world, cx, cz, section), fittings.transparent);
         measured.push({ key, bytes: validateUpperSectionGeometry(vertices, water, indices, fittings.packedOpaque) });
       } catch (error) {
-        if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError && error.message.includes('budget')))
+        if (!(error instanceof UpperTerrainBudgetExceeded || error instanceof RangeError &&
+            (error.message.includes('budget') || error.message === 'Indexed terrain section exceeds addressable vertices')))
           throw error;
         throw new SettlementLayoutRefusal(error.message, key);
       }
@@ -241,6 +249,7 @@ export function mountSettlementConstruction(world, storage, { includePack3 = fal
     upperFurnitureOwners.clear();
     upperFittingOwners.clear();
     upperTradeOwners.clear();
+    surfaceOwners.clear();
     return measured;
   }
   const manual14Capacity = expandedManual14Store ? MANUAL14_EXPANDED_MAX_ROWS : MANUAL14_MAX_CELLS;
