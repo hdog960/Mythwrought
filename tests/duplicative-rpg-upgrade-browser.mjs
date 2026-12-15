@@ -1,29 +1,49 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
-import { readFile, writeFile } from 'node:fs/promises';
+import { cp, lstat, readFile, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
-import { extname, resolve } from 'node:path';
+import { extname, resolve, sep } from 'node:path';
 import { worldSlotKey } from '../src/seeds.mjs';
+import { readNeedlewatchUpgradeState } from './helpers/duplicative-rpg-upgrade-state.mjs';
 
 const { DUPLICATIVE_UPGRADE_PREVIOUS: previousRoot, DUPLICATIVE_UPGRADE_NEXT: nextRoot,
   DUPLICATIVE_UPGRADE_PROFILE: directory, DUPLICATIVE_UPGRADE_REPORT: output,
   DUPLICATIVE_UPGRADE_WITNESS: witnessPath, DUPLICATIVE_UPGRADE_PORT: portText,
   DUPLICATIVE_UPGRADE_TARGET_NAVIGATION_FROM: requireTargetNavigationFrom,
+  DUPLICATIVE_UPGRADE_SOURCE_PROFILE: sourceDirectory, DUPLICATIVE_UPGRADE_NEXT_MANIFEST: nextManifest,
   CHROMIUM_EXECUTABLE_PATH: executablePath } = process.env;
+const options = process.argv.slice(2);
+assert.ok(options.every(option => ['--preflight', '--needlewatch'].includes(option)));
+const preflight = options.includes('--preflight'), needlewatch = options.includes('--needlewatch');
 const port = Number(portText);
-assert.ok(previousRoot && nextRoot && directory && output && witnessPath && Number.isInteger(port) && port > 1024);
+assert.ok(previousRoot && nextRoot && witnessPath && Number.isInteger(port) && port > 1024 && port <= 65535);
+assert.ok(preflight || directory && output);
 const origin = `http://127.0.0.1:${port}/`;
-const witness = JSON.parse(await readFile(witnessPath));
-assert.ok(['stock construction and removal recovered offline',
-  'stock mode creation, installed cold reload and original save preservation verified'].includes(witness.stage));
-assert.equal(witness.mode, 'duplicative-rpg');
-const expectedRevision = witness.construction?.removed ?? witness.reopened.temporal.revision;
-const original = witness.reopened?.temporal?.original ?? witness.created.temporal.original;
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+const witnessBytes = await readFile(witnessPath), witness = JSON.parse(witnessBytes);
+const generator = 'mythwrought-world-ascension-v93-windfold-needlewalk';
+const needlewatchLegacy = [179, 180, -743, 19, -88, 27051, 27193].map(seed =>
+  [worldSlotKey(seed), JSON.stringify({schema: 1, seed, edits: []})]);
+if (needlewatch) {
+  assert.ok(witness.pass && witness.saved?.head && witness.recovered);
+  assert.equal(witness.origin, origin, 'A stock worker upgrade must preserve the profile origin');
+  assert.deepEqual([witness.seed, witness.generator], [27206, generator]);
+  assert.deepEqual([witness.saved.head.identity.seed, witness.saved.head.identity.generator], [witness.seed, generator]);
+  assert.deepEqual(witness.saved, witness.recovered);
+  assert.match(nextManifest ?? '', /^[a-f0-9]{64}$/);
+} else {
+  assert.ok(['stock construction and removal recovered offline',
+    'stock mode creation, installed cold reload and original save preservation verified'].includes(witness.stage));
+  assert.equal(witness.mode, 'duplicative-rpg');
+}
+const expectedRevision = needlewatch ? witness.saved.head.revision : witness.construction?.removed ?? witness.reopened.temporal.revision;
+const original = needlewatch ? witness.saved.head.identity : witness.reopened?.temporal?.original ?? witness.created.temporal.original;
 const types = { '.html': 'text/html', '.mjs': 'text/javascript', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.webmanifest': 'application/manifest+json', '.svg': 'image/svg+xml' };
 
 async function readPackage(root) {
-  const manifest = JSON.parse(await readFile(resolve(root, 'nonblock-stage-assets.json')));
+  const bytes = await readFile(resolve(root, 'nonblock-stage-assets.json')), manifest = JSON.parse(bytes);
   const worker = await readFile(resolve(root, 'sw-m5.js'), 'utf8');
   const release = worker.match(/const ASSET_RELEASE='([^']+)'/)?.[1];
   const paths = worker.match(/const SOURCE_ASSETS=\[([\s\S]*?)\];/)?.[1];
@@ -35,12 +55,35 @@ async function readPackage(root) {
   }));
   assert.ok(assets['./'] && assets['./index.html'] === assets['./']);
   const served = new Set([...Object.keys(manifest.assets), './nonblock-stage-assets.json']);
-  return { root, release, assets, served };
+  return { root, release, build: manifest.version, manifestSha256: digest(bytes), assets, served };
 }
 
 const [previous, next] = await Promise.all([previousRoot, nextRoot].map(readPackage));
 assert.equal(previous.release, witness.release);
 assert.notEqual(previous.release, next.release);
+if (needlewatch) {
+  assert.deepEqual([previous.build, previous.manifestSha256], [witness.build, witness.manifestSha256]);
+  assert.equal(next.manifestSha256, nextManifest);
+  for (const candidate of [previous, next]) {
+    assert.equal(digest(await readFile(resolve(candidate.root, 'index.html'))), candidate.assets['./index.html']);
+  }
+}
+const packageProof = ({release, build, manifestSha256, assets}) => ({release, build, manifestSha256, assetCount: Object.keys(assets).length});
+const packageTransition = {origin, sourceReportSha256: digest(witnessBytes), seed: witness.seed,
+  previous: packageProof(previous), next: packageProof(next), expectedRevision,
+  ...(needlewatch && {activeSha256: witness.saved.head.sha, retiredLifeCount: witness.saved.head.lives})};
+if (preflight) {
+  console.log(JSON.stringify(packageTransition));
+  process.exit(0);
+}
+if (needlewatch) {
+  assert.ok(sourceDirectory, 'Supply the closed source profile at the witness origin');
+  const sourcePath = resolve(sourceDirectory), targetPath = resolve(directory), reportPath = resolve(output);
+  assert.ok((await lstat(sourcePath)).isDirectory());
+  assert.ok(![targetPath, reportPath].some(path => path.toLowerCase() === sourcePath.toLowerCase() ||
+    path.toLowerCase().startsWith(sourcePath.toLowerCase() + sep)));
+  await assert.rejects(lstat(targetPath), {code: 'ENOENT'}, 'Use a fresh destination profile');
+}
 let active = previous;
 const server = createServer(async (request, response) => {
   const selected = active;
@@ -56,13 +99,18 @@ const server = createServer(async (request, response) => {
 await new Promise((resolve, reject) => server.once('error', reject).listen(port, '127.0.0.1', resolve));
 const { chromium } = createRequire(import.meta.url)('playwright');
 let context;
-const report = { stage: 'open the verified previous installation', seed: witness.seed, errors: [] };
-const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
+let wroteReport = false;
+const report = { stage: 'open the verified previous installation', seed: witness.seed, errors: [],
+  ...(needlewatch && {packageTransition, pass: false}) };
+const save = (flag = 'w') => writeFile(output, JSON.stringify(report, null, 2) + '\n', {flag});
+const launch = (offline = false) => chromium.launchPersistentContext(directory, { executablePath, offline,
+  viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
 
 try {
-  await save();
-  context = await chromium.launchPersistentContext(directory, { executablePath,
-    viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true });
+  await save(needlewatch ? 'wx' : 'w');
+  wroteReport = true;
+  if (needlewatch) await cp(sourceDirectory, directory, {recursive: true, errorOnExist: true, force: false});
+  context = await launch(needlewatch);
   let page, coldBoot = 0;
   const wait = (predicate, argument) => page.waitForFunction(predicate, argument, { timeout: 300000, polling: 150 })
     .then(handle => handle.jsonValue());
@@ -74,7 +122,14 @@ try {
     await Promise.all(tabs.map(tab => tab.close()));
     page.setDefaultTimeout(240000);
     page.on('pageerror', error => report.errors.push(error.message));
-    const navigation = await page.goto(`${origin}?alpha-preview&offline-check=${++coldBoot}`, { waitUntil: 'domcontentloaded' });
+    if (needlewatch) {
+      page.on('crash', () => report.errors.push('Browser renderer crashed'));
+      page.on('console', message => {
+        if (message.type() === 'error' && /webgl/i.test(message.text())) report.errors.push(message.text());
+      });
+    }
+    const profile = needlewatch ? '&frontier-botany=windfold-needlewalk' : '';
+    const navigation = await page.goto(`${origin}?alpha-preview&offline-check=${++coldBoot}${profile}`, { waitUntil: 'domcontentloaded' });
     assert.ok(navigation?.fromServiceWorker());
     const installed = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
     assert.equal(installed, release);
@@ -94,9 +149,25 @@ try {
     }, { cell: witness.construction?.cell ?? null, history: worldSlotKey(179) });
     assert.equal(state.revision, expectedRevision);
     assert.deepEqual(state.original, original);
+    assert.ok(state.offline);
+    if (needlewatch) {
+      const proof = await readNeedlewatchUpgradeState(page, witness.seed, needlewatchLegacy.map(([key]) => key));
+      const {metadataSha, ...anchor} = proof.current;
+      assert.deepEqual(anchor, witness.saved.head);
+      assert.deepEqual(proof.legacy, needlewatchLegacy);
+      assert.equal(proof.retired.length, anchor.lives);
+      assert.equal(proof.active.owners.lifetime, anchor.lives + 1);
+      if (witness.saved.ledger) {
+        const key = JSON.stringify(['world:' + witness.seed, generator, 'frontier-survival-v1']);
+        assert.equal(proof.active.owners.ledgers.find(row => row.key === key)?.sha, digest(witness.saved.ledger));
+      }
+      if (witness.saved.inventory) {
+        assert.deepEqual(proof.actor, {inventory: witness.saved.inventory, equipment: witness.saved.equipment, quests: witness.saved.quests});
+      }
+      return {state, proof};
+    }
     if (!witness.construction) assert.deepEqual(state.player, witness.reopened.temporal.player);
     if (witness.construction) assert.equal(state.block, 0);
-    assert.ok(state.offline);
     assert.equal(state.historical, JSON.stringify({ schema: 1, seed: 179, edits: [] }));
     return state;
   }
@@ -144,7 +215,7 @@ try {
     await page.waitForURL(url => url.searchParams.has('mw-refresh'), { waitUntil: 'domcontentloaded' });
     const token = new URL(page.url()).searchParams.get('mw-refresh');
     const shell = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-    if (from === requireTargetNavigationFrom) assert.deepEqual([token, shell], [candidate.release, candidate.release]);
+    if (needlewatch || from === requireTargetNavigationFrom) assert.deepEqual([token, shell], [candidate.release, candidate.release]);
     await wait(async release => {
       const controller = navigator.serviceWorker.controller;
       if (!controller) return false;
@@ -173,17 +244,31 @@ try {
   await save();
   report.upgrade = await changeRelease(next);
   assert.deepEqual(report.upgrade.state, report.before.state);
-  report.stage = 'restore the previous verified package';
-  await save();
-  report.rollback = await changeRelease(previous);
-  assert.deepEqual(report.rollback.state, report.before.state);
+  if (needlewatch) {
+    report.stage = 'restart Chromium offline on the verified new package';
+    await save();
+    await context.close();
+    context = await launch(true);
+    report.coldRestart = await coldRead(next.release);
+    assert.deepEqual(report.coldRestart, report.before.state);
+    const {seed, generator, saved, recovered, completed} = witness;
+    report.continuation = {pass: true, seed, generator, origin, release: next.release, build: next.build,
+      manifestSha256: next.manifestSha256, saved, recovered, ...(completed && {completed})};
+  } else {
+    report.stage = 'restore the previous verified package';
+    await save();
+    report.rollback = await changeRelease(previous);
+    assert.deepEqual(report.rollback.state, report.before.state);
+  }
   assert.deepEqual(report.errors, []);
-  report.stage = 'same-install stock upgrade and rollback verified offline';
+  report.stage = needlewatch ? 'same-origin Needlewatch upgrade and independent offline recovery verified' :
+    'same-install stock upgrade and rollback verified offline';
+  if (needlewatch) report.pass = true;
 } catch (error) {
   report.failure = error.message;
   throw error;
 } finally {
-  await save();
+  if (wroteReport) await save();
   await context?.close();
   await new Promise(resolve => server.close(resolve));
 }

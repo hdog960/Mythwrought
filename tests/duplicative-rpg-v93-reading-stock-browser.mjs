@@ -53,7 +53,13 @@ if (mode === '--preflight') {
 }
 
 assert.ok(sourceDirectory && directory && output, 'Supply a closed prior profile, fresh profile path and fresh report path');
-const priorBytes = await readFile(input), previous = JSON.parse(priorBytes);
+const priorBytes = await readFile(input), upstream = JSON.parse(priorBytes);
+if (upstream.continuation) {
+  assert.ok(upstream.pass && upstream.stage === 'same-origin Needlewatch upgrade and independent offline recovery verified');
+  assert.deepEqual(upstream.coldRestart, upstream.before.state);
+  assert.deepEqual(upstream.upgrade.state, upstream.before.state);
+}
+const previous = upstream.continuation ?? upstream;
 assert.ok(previous.pass && previous.saved && previous.recovered);
 assert.deepEqual([previous.seed, previous.generator, previous.origin, previous.release, previous.build, previous.manifestSha256],
   [seed, generator, origin, release, build, manifestSha256]);
