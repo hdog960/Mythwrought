@@ -10,13 +10,28 @@ import { frontierAtmosphereBindings, lightDustMarker, lightDustMarkerRecipe } fr
 import { SKY_DAY_MS } from '../src/world-clock.mjs';
 import { collectPadScale, witnessRetreat } from './frontier-wallrunner-stock.mjs';
 
+import { frontierAshlarBrush, frontierAshlarBrushRecipe, frontierBellfloatThread } from '../src/age-of-integration/private-inventory-ports.mjs';
+import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+
+const ashlarBrush = process.argv.includes('--halflight-ashlar-brush');
+const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/';
+const evidence = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
+
 const coldSampler = process.argv.includes('--cloudwell-cold-sampler');
-const native = JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
+const native = ashlarBrush
+  ? (await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v847-native-ancient-frontier-materials.json'))
+    .results.find(({ ancient }) => ancient.id === 'halflight-cairns')
+  : JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
 const { twig, shards, fiber } = JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json', import.meta.url), 'utf8'));
 const { seed, ancient } = native;
 const halflightSlatPath = process.env.HALFLIGHT_SLAT_PLAN;
-const halflightSlat = halflightSlatPath ? JSON.parse(await readFile(halflightSlatPath, 'utf8')) : null;
+const halflightSlat = ashlarBrush
+  ? (await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v904-halflight-slat-and-defense-diagnosis.json')).slat.native
+  : halflightSlatPath ? JSON.parse(await readFile(halflightSlatPath, 'utf8')) : null;
+const brushRoute = ashlarBrush
+  ? await evidence('../docs/developer-checkpoints/evidence/2026-12-14/original-halflight-bellfloat-thread-route-native.json')
+  : null;
 const dew = process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_DEW_PLAN, 'utf8')) : null;
 const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
 const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
@@ -30,13 +45,34 @@ if (layout) assert.ok(dew && seed === atmosphericPlan.seed && samples.length,
   'Atmosphere qualification needs the exact mounted sources and native vial ingredients');
 if (markPlan) assert.ok(layout === 'windfold-chain' && markPlan.generator === generator && markPlan.lichen.length >= 2);
 if (coldSampler) assert.ok(layout === 'cloudwell-ring' && dew.mud.length >= 5);
+let brushStage;
+if (brushRoute) {
+  const { track, perch, species, forward, reverse } = brushRoute;
+  assert.ok(!coldSampler && !dew && !layout && !markPlan && !halflightSlatPath);
+  assert.deepEqual([brushRoute.seed, brushRoute.generator, ancient.id], [seed, generator, 'halflight-cairns']);
+  assert.deepEqual([species, perch, track[0], track.at(-1)], [
+    'frontier-astral-bellfloat', [634.5, 142, 594.5], [624, 142, 600], [634, 142, 595],
+  ]);
+  assert.ok(forward.ok && reverse.ok && forward.reached === track.length && reverse.reached === track.length);
+  const expected = process.env.FRONTIER_FRAME_EXPECTED_MANIFEST_SHA256;
+  const release = process.env.FRONTIER_FRAME_EXPECTED_RELEASE;
+  assert.match(expected ?? '', /^[a-f0-9]{64}$/);
+  assert.ok(release && process.env.FRONTIER_FRAME_REPORT);
+  const response = await fetch(new URL('nonblock-stage-assets.json', origin), { signal: AbortSignal.timeout(15000) });
+  assert.ok(response.ok, 'The exact installed stage manifest is unavailable');
+  const bytes = Buffer.from(await response.arrayBuffer());
+  const manifestSha256 = createHash('sha256').update(bytes).digest('hex');
+  assert.equal(manifestSha256, expected);
+  brushStage = { release, manifestSha256, version: JSON.parse(bytes).version, origin };
+}
 const slot = { key: worldSlotKey(179), save: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined });
 const context = await browser.newContext({ viewport: { width: 932, height: 430 }, hasTouch: true, isMobile: true });
 const page = await context.newPage();
 await page.clock.install({ time: new Date('2026-12-12T18:00:00Z') });
-const report = { seed, generator, ancientCell: ancient.target, errors: [] };
+const report = { seed, generator, ancientCell: ancient.target, errors: [],
+  ...(brushStage ? { installation: brushStage, node: process.version, browser: browser.version() } : {}) };
 const gathering = 'frontier-survival-v1', achievements = 'adventure:frontier-achievements';
 const award = 'veilreach:achievement:from-the-original-frame';
 const wait = (predicate, arg, timeout = 90000) => page.waitForFunction(predicate, arg, { timeout, polling: 120 });
@@ -155,6 +191,11 @@ async function verifyFrame() {
     harvestRevision = sample.revision;
     report.slat = await craftHalflightSlat(advanced, inventory);
   }
+  if (brushRoute) {
+    report.ashlarBrush = { stockPreparation: 'staged original Wedge, Washer and Slat inputs',
+      stagedObservation: center(brushRoute.track[0]), nativeCourse: brushRoute.track };
+    await craftHalflightAshlarBrush(advanced, inventory, report.ashlarBrush);
+  }
   const saves = await Promise.all(generations.map(read));
 
   report.stage = 'reopen the exact receipts and cutstone without network';
@@ -168,6 +209,7 @@ async function verifyFrame() {
   assert.deepEqual(await Promise.all(generations.map(read)), saves);
   assert.equal(await block(frame.cell), ancient.block);
   assert.equal(await page.evaluate(key => localStorage.getItem(key), slot.key), slot.save);
+  if (brushRoute) await verifyAshlarBrushCold(advanced, inventory, report.ashlarBrush);
   assert.deepEqual(report.errors, []);
   Object.assign(report, { stage: 'complete', pass: true, bareHandRefused: true, cutstonePreserved: true, liveInventory: true, wedge, sample,
     awarded, digest: saves.map(raw => createHash('sha256').update(raw).digest('hex')), exactOfflineRecovery: true });
@@ -210,6 +252,134 @@ async function craftHalflightSlat(advanced, inventory) {
   assert.deepEqual(JSON.parse(JSON.parse(await read(gathering)).state).inventory.stock, expected);
   await closeHelp();
   return { crafted, twigs: [first, second], refusedWithZeroAndOneTwig: true, duplicateRefused: true };
+}
+
+const center = ([x, feet, z]) => [x + .5, feet, z + .5];
+const stock = record => JSON.parse(record.state).inventory.stock;
+const halflightTerrain = () =>
+  page.evaluate(key => localStorage.getItem(key), V8_STORAGE_PREFIX + worldSlotKey(seed));
+
+async function openFrontierInventory(advanced) {
+  await menu();
+  if (await advanced.getAttribute('open') === null) await advanced.locator('summary').tap();
+}
+
+async function craftHalflightAshlarBrush(advanced, inventory, proof) {
+  const recipe = frontierAshlarBrushRecipe, thread = frontierBellfloatThread.id, brush = frontierAshlarBrush.id;
+  const ingredients = [thread, 'artifice:material:frontier-lantern-cairn-washer', 'artifice:material:splitwood-slat']
+    .map(itemId => ({ itemId, quantity: 1 }));
+  const outputs = [{ itemId: brush, quantity: 1 }];
+  assert.equal(recipe.durationTicks, 25);
+  assert.deepEqual(recipe.ingredients.map(({ itemId, quantity }) => ({ itemId, quantity })), ingredients);
+  assert.deepEqual(recipe.outputs.map(({ itemId, quantity }) => ({ itemId, quantity })), outputs);
+
+  const craft = inventory.getByRole('button', { name: 'Craft Ashlar Brush', exact: true });
+  const collect = page.getByRole('button', { name: 'Collect Bellfloat Thread', exact: true });
+  const start = await read(gathering), before = JSON.parse(start);
+  assert.equal(stock(before)[thread], undefined);
+  for (const { itemId } of ingredients.slice(1)) assert.equal(stock(before)[itemId], 1);
+  report.stage = 'refuse the original Brush recipe before earning the Thread';
+  await openFrontierInventory(advanced);
+  await craft.waitFor();
+  assert.ok(await craft.isDisabled());
+  await closeHelp();
+  proof.missingThreadCraftRefused = true;
+
+  const { species, perch, track } = brushRoute;
+  report.stage = 'stage only the accepted Bellfloat observation stance';
+  await selectSky('#skySetDay');
+  await place(center(track[0]), [perch[0], perch[1] + 1, perch[2]]);
+  await wait(species => window.__mythwroughtTest.frontierWildlife(species).length === 0, species);
+  assert.equal(await collect.isVisible(), false);
+
+  report.stage = 'witness the original same actor fly and return at night';
+  await selectSky('#skySetNight');
+  proof.airborne = await wait(({ species, perch }) => {
+    const animal = window.__mythwroughtTest.frontierWildlife(species).find(row =>
+      row.origin.every((value, axis) => value === perch[axis]) && row.health > 0 && !row.grounded &&
+      row.motionMode === 'fly' && row.position[1] >= perch[1] + 1.45);
+    if (animal) return { id: animal.id, species: animal.species.id, origin: animal.origin,
+      position: animal.position, motionMode: animal.motionMode, grounded: animal.grounded };
+  }, { species, perch }).then(handle => handle.jsonValue());
+  assert.equal(proof.airborne.species, species);
+  assert.match(proof.airborne.id, new RegExp('^mob-' + seed.toString(36) + '-[1-9a-z][0-9a-z]*$'));
+  proof.landed = await wait(({ species, perch, actor }) => {
+    const animal = window.__mythwroughtTest.frontierWildlife(species).find(row =>
+      row.id === actor && row.grounded && row.health > 0 &&
+      Math.hypot(...row.position.map((value, axis) => value - perch[axis])) <= .16);
+    if (animal) return { id: animal.id, position: animal.position, grounded: animal.grounded };
+  }, { species, perch, actor: proof.airborne.id }).then(handle => handle.jsonValue());
+  assert.equal(await collect.isVisible(), false);
+  assert.equal(await read(gathering), start);
+  proof.distantCollectionRefused = true;
+
+  report.stage = 'walk the exact original grounded route to the collection stance';
+  proof.stops = [];
+  for (const step of track.slice(1)) {
+    const target = center(step);
+    proof.stops.push({ target, actual: await walkStockStop(page, target) });
+  }
+
+  report.stage = 'collect the original verified native Bellfloat shed';
+  const supportCell = [Math.floor(perch[0]), perch[1] - 1, Math.floor(perch[2])];
+  const support = await block(supportCell);
+  assert.ok(Number.isInteger(support) && support > 0);
+  const terrain = await halflightTerrain();
+  assert.ok(terrain, 'Original Halflight terrain save after stock material gathering');
+  await collect.tap();
+  const shed = await receipt(gathering, row => row.request.source === 'harvest:foraging:bellfloat-thread');
+  const shedEvidence = JSON.parse(shed.request.evidence);
+  assert.equal(shed.revision, before.revision + 1);
+  assert.equal(shed.request.attemptId, 'bellfloat-thread:634:142:594:1');
+  assert.equal(shed.claim, shed.request.attemptId);
+  assert.deepEqual(shedEvidence.origin, perch);
+  assert.equal(shedEvidence.bird, proof.landed.id);
+  assert.ok([shedEvidence.airborneAt, shedEvidence.landedAt, shedEvidence.takenAt].every(Number.isSafeInteger));
+  assert.ok(shedEvidence.airborneAt < shedEvidence.landedAt && shedEvidence.landedAt <= shedEvidence.takenAt);
+  assert.deepEqual(JSON.parse(shed.outcome), { kind: 'harvest-collected', origin: perch, itemId: thread,
+    quantity: 1, readyAt: shedEvidence.takenAt + SKY_DAY_MS });
+  proof.shed = shed;
+  await collect.waitFor({ state: 'hidden' });
+  const gathered = JSON.parse(await read(gathering));
+  assert.deepEqual(gathered.receipts, [...before.receipts, shed]);
+  assert.deepEqual(stock(gathered), { ...stock(before), [thread]: 1 });
+  proof.duplicateShedRefused = true;
+
+  report.stage = 'craft the original 25-tick Ashlar Brush with exact stock inputs';
+  await openFrontierInventory(advanced);
+  await inventory.getByText('1 ? Bellfloat Thread', { exact: true }).waitFor();
+  assert.ok(await craft.isEnabled());
+  await craft.tap();
+  const crafted = await receipt(gathering, row => row.request.source === recipe.id);
+  assert.equal(crafted.revision, gathered.revision + 1);
+  assert.equal(JSON.parse(crafted.request.evidence).elapsedTicks, 25);
+  const outcome = JSON.parse(crafted.outcome);
+  assert.deepEqual(outcome.ingredients, ingredients);
+  assert.deepEqual(outcome.outputs, outputs);
+  await inventory.getByText('1 ? Ashlar Brush', { exact: true }).waitFor();
+  assert.ok(await craft.isDisabled());
+  const final = JSON.parse(await read(gathering));
+  const expected = { ...stock(gathered), [brush]: 1 };
+  for (const { itemId } of ingredients) delete expected[itemId];
+  assert.deepEqual(final.receipts, [...gathered.receipts, crafted]);
+  assert.deepEqual(stock(final), expected);
+  assert.equal(await block(supportCell), support);
+  assert.equal(await halflightTerrain(), terrain);
+  await closeHelp();
+  Object.assign(proof, { crafted, beforeStock: stock(before), finalStock: stock(final),
+    duplicateCraftRefused: true, supportCell, support, terrainSha256: createHash('sha256').update(terrain).digest('hex') });
+}
+
+async function verifyAshlarBrushCold(advanced, inventory, proof) {
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), brushStage.release);
+  assert.equal(await block(proof.supportCell), proof.support);
+  assert.equal(createHash('sha256').update(await halflightTerrain()).digest('hex'), proof.terrainSha256);
+  await openFrontierInventory(advanced);
+  await inventory.getByText('1 ? Ashlar Brush', { exact: true }).waitFor();
+  assert.ok(await inventory.getByRole('button', { name: 'Craft Ashlar Brush', exact: true }).isDisabled());
+  await closeHelp();
+  proof.offline = { exactGatheringBytes: true, exactTerrain: true, exactHistoricalSave: true, ashlarBrushVisible: true };
 }
 
 async function craftFieldVial() {
@@ -510,7 +680,7 @@ try {
   report.stage = 'start the original Frontier on a fresh stock seed';
   const profile = generator === WINDFOLD_FRAME_GENERATOR ? 'frontier-material=windfold-frame' :
     layout ? 'frontier-botany=' + layout : 'frontier-structure=' + ancient.id;
-  await page.goto((process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/') + '?alpha-preview&' + profile,
+  await page.goto(new URL('?alpha-preview&' + profile, origin).toString(),
     { waitUntil: 'domcontentloaded' });
   await wait(() => Boolean(window.__mythwroughtTest));
   await menu();
@@ -519,6 +689,7 @@ try {
   await active();
   await wait(() => Boolean(navigator.serviceWorker.controller));
   report.build = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  if (brushStage) assert.equal(report.build, brushStage.release);
   if (markPlan) await verifyLightDustMarker();
   else if (samples) await verifyAtmosphere();
   else if (dew) await verifyDew();
@@ -529,6 +700,9 @@ try {
     notice: document.querySelector('#notice')?.textContent, pose: window.__mythwroughtTest?.m5ObservedPose() })).catch(() => null);
   throw error;
 } finally {
-  await writeFile(process.env.FRONTIER_FRAME_REPORT, JSON.stringify(report, null, 2) + '\n');
-  await browser.close();
+  try {
+    await writeFile(process.env.FRONTIER_FRAME_REPORT, JSON.stringify(report, null, 2) + '\n', brushRoute ? { flag: 'wx' } : {});
+  } finally {
+    await browser.close();
+  }
 }
