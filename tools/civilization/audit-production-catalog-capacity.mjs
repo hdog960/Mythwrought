@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
 import { readFile, writeFile } from 'node:fs/promises';
-import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
+import { resolve, sep } from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { inspectSettlementCatalogCapacity } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { civilizationBiomes } from '../../src/civilization/site-discovery.mjs';
 
-const [output, ...extra] = process.argv.slice(2);
-assert.ok(!extra.length, 'Pass at most one output path for the catalog capacity report.');
-const assets = new URL('../../assets/civilization/', import.meta.url);
+const [output, privateStage, ...extra] = process.argv.slice(2);
+assert.ok(!extra.length, 'Pass an optional output path and the optional immutable private stage.');
+const assets = privateStage ? pathToFileURL(resolve(privateStage, 'assets', 'civilization') + sep) :
+  new URL('../../assets/civilization/', import.meta.url);
+const runtimePath = privateStage ? pathToFileURL(resolve(privateStage, 'src', 'civilization', 'ordinary-desert-production.mjs')) :
+  new URL('../../src/civilization/ordinary-desert-production.mjs', import.meta.url);
+const { openOrdinaryDesertProduction } = await import(runtimePath);
 const start = performance.now();
 const reads = [];
 const { catalog, qualifiedVersions, residentCapacity, villageBiomes } = await openOrdinaryDesertProduction({

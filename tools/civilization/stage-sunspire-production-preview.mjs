@@ -6,16 +6,33 @@ import { dirname, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { buildStageCacheManifest } from '../../scripts/ci/build-stage-cache-manifest.mjs';
 
-const [checkout, packet, stage, ...extra] = process.argv.slice(2);
-assert.ok(checkout && packet && stage && !extra.length, 'Pass BASE_GIT_CHECKOUT PRIVATE_PACKET NEW_PRIVATE_STAGE');
-const sourceHead = 'a74f31893a13cfdc9805acfc2a71a8083e41bd75';
-const baseManifestSha256 = '18faee31ab9852b5c8281f8516d1d0a138241fca92516ccba001c6e293db3854';
-const baseWorkerSha256 = 'b18144cb925d275fa7dec788cb27da4d97ef7ec39ad1d11b3b4c1bc59856a452';
-const baseRelease = '20261214-sirocco-receiving-rc1';
-const version = '20261214-v126101';
-const release = '20261214-sunspire-production-candidate-rc1';
-const canonicalId = 'r4:schoolhouse:desert:large:01';
-const sourceVersion = '7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d';
+const [checkout, packet, stage, preset = 'sunspire-v1261', ...extra] = process.argv.slice(2);
+assert.ok(checkout && packet && stage && !extra.length, 'Pass BASE_GIT_CHECKOUT PRIVATE_PACKET NEW_PRIVATE_STAGE [EXACT_PRESET]');
+const profiles = {
+  'sunspire-v1261': {
+    sourceHead: 'a74f31893a13cfdc9805acfc2a71a8083e41bd75',
+    baseManifestSha256: '18faee31ab9852b5c8281f8516d1d0a138241fca92516ccba001c6e293db3854',
+    baseWorkerSha256: 'b18144cb925d275fa7dec788cb27da4d97ef7ec39ad1d11b3b4c1bc59856a452',
+    baseVersion: '20261214-v1261', baseRelease: '20261214-sirocco-receiving-rc1',
+    version: '20261214-v126101', release: '20261214-sunspire-production-candidate-rc1', previous: 197,
+    canonicalId: 'r4:schoolhouse:desert:large:01',
+    sourceVersion: '7bf9c28bdcab8aeb0696f8afd35dff5380f814b77bc45ea9b86b7ab1d90d7b6d', turns: [0, 2],
+    packetIncludesReceiving: true,
+  },
+  'sirocco-v1263': {
+    sourceHead: '0ba300f4ca7d558eb5356af1bec2fdf3da97d377',
+    baseManifestSha256: '81636582705b351d65f955f3885ea5e2b7d6fc71a3b1b9fd0d098e60255406ca',
+    baseWorkerSha256: 'c4828f2f8d383624ad9b9d0adfacad3500ee73c7aa39be6ed6be9979132192a5',
+    baseVersion: '20261214-v1263', baseRelease: '20261214-sunspire-and-section-view-rc1',
+    version: '20261214-v126301', release: '20261214-sirocco-production-candidate-rc1', previous: 198,
+    canonicalId: 'r1:bathhouse:desert:large:002',
+    sourceVersion: '603cce996b46dd0a7726872d5c9140f0d9c625e87fe61c29a573e3e0e0088fce', turns: [0],
+    packetIncludesReceiving: false,
+  },
+};
+assert.ok(Object.hasOwn(profiles, preset), 'Unknown exact private stage preset');
+const { sourceHead, baseManifestSha256, baseWorkerSha256, baseVersion, baseRelease, version, release, previous,
+  canonicalId, sourceVersion, turns, packetIncludesReceiving } = profiles[preset];
 const directory = 'assets/civilization/ordinary-desert-production/';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const gitFile = name => execFileSync('git', ['show', sourceHead + ':' + name], {cwd:checkout,maxBuffer:32*1024*1024});
@@ -36,8 +53,8 @@ const exactEntry = afterApprovals.admissions.at(-1);
 const decision = await get('decision.json');
 const review = JSON.parse(decision);
 assert.deepEqual([beforeApprovals.admissions.length,afterApprovals.admissions.length,review.priorProductionVersions,review.candidateVersions,
-  review.status,review.entries[0].turns,exactEntry.canonicalId,exactEntry.sourceVersion,exactEntry.settlements,exactEntry.placement.orientations,exactEntry.receipts.approval],
-[197,198,197,1,'pending-canonical-review',[0,2],canonicalId,sourceVersion,['city'],[0,2],'sha256:'+sha(decision)+'#'+canonicalId]);
+  review.status,[review.entries[0].turns].flat(),exactEntry.canonicalId,exactEntry.sourceVersion,exactEntry.settlements,exactEntry.placement.orientations,exactEntry.receipts.approval],
+[previous,previous+1,previous,1,'pending-canonical-review',turns,canonicalId,sourceVersion,['city'],turns,'sha256:'+sha(decision)+'#'+canonicalId]);
 assert.deepEqual(afterApprovals.admissions.slice(0,-1),beforeApprovals.admissions);
 assert.deepEqual(afterCatalog.sources.slice(0,-1),beforeCatalog.sources);
 assert.deepEqual(afterCatalog.geometry.records.slice(0,-1),beforeCatalog.geometry.records);
@@ -45,7 +62,7 @@ assert.deepEqual(Object.fromEntries(Object.entries(afterPins.geometry).filter(([
 assert.deepEqual([afterCatalog.sources.at(-1).canonicalId,afterCatalog.geometry.records.at(-1).version,afterPins.geometry[sourceVersion]],
   [canonicalId,sourceVersion,'ordinary-desert-production/services']);
 const receiving = gitFile(directory+'service-receiving.mjs');
-assert.deepEqual(await get('service-receiving.mjs'),receiving);
+if(packetIncludesReceiving)assert.deepEqual(await get('service-receiving.mjs'),receiving);
 assert.equal(sha(receiving),'90fa5e86d13e58b93913accfeda1876fa088b25eb3f8d9d332cf6dd1d19871bf');
 const payloadName='services/'+sourceVersion+'.json.gz';
 assert.equal(sha(gunzipSync(await get(payloadName))),sourceVersion);
@@ -70,7 +87,7 @@ await writeFile(resolve(stage,'sw-m5.js'),worker.toString('utf8').replaceAll(bas
 const stagedWorker=resolve(stage,'sw-nonblock-stage.js');
 const workerBefore=await readFile(stagedWorker,'utf8');
 await writeFile(stagedWorker,workerBefore.replaceAll(baseRelease,release)
-  .replace("const STAGE_VERSION='20261214-v1261'", "const STAGE_VERSION='"+version+"'"));
+  .replace("const STAGE_VERSION='"+baseVersion+"'", "const STAGE_VERSION='"+version+"'"));
 for(const [name,raw] of proposed)await writeFile(resolve(stage,directory+name),raw);
 await copyFile(resolve(packet,payloadName),resolve(stage,directory+payloadName));
 const manifest=await buildStageCacheManifest(stage,{updatePins:true});
@@ -83,5 +100,5 @@ assert.deepEqual(await readFile(resolve(stage,directory+'service-receiving.mjs')
 const output=JSON.stringify(manifest,null,2)+'\n';
 await writeFile(resolve(stage,'nonblock-stage-assets.json'),output,{flag:'wx'});
 console.log(JSON.stringify({sourceHead,baseManifestSha256,version,release,manifestSha256:sha(output),assets:Object.keys(manifest.assets).length,
-  changes:updated,priorProductionVersions:197,candidateVersions:1,unchangedReceivingSha256:sha(receiving),sourceVersion,
+  changes:updated,priorProductionVersions:previous,candidateVersions:1,unchangedReceivingSha256:sha(receiving),sourceVersion,
   decisionSha256:sha(decision),gitFallbacks,productionQualified:false}));
