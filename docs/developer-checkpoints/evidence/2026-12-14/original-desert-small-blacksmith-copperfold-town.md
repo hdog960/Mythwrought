@@ -28,4 +28,6 @@ if ($LASTEXITCODE -eq 0) {
 }
 ```
 
-Required next gates include private installed renderer and separate offline recovery on the immutable runtime, staffed commerce, reviewed visuals, and ordinary production admission. The current artifact is an isolated native geometry, navigation and persistence witness.
+The exact v1267 preview reproduced the 17,442-element stock WebGL2 draw with the native nine-float vertex and index hashes. Nine grounded stock stops reached the original anvil. A separate Chromium process started offline and recovered the same draw, signed receipts, all 527 collision and selection records, both physical appliance identities and the untouched legacy save. Both runs reported zero measured WebGL errors or lost contexts. The close interior view shows the original anvil, base and surrounding stone deck. [First stock run](original-desert-small-blacksmith-v1267-warm.json) · [Independent offline run](original-desert-small-blacksmith-v1267-cold.json) · [Original anvil view](original-desert-small-blacksmith-v1267-interior.png)
+
+Required next gates include installed resident workday, economic qualification, complete visual review, and ordinary production admission.
