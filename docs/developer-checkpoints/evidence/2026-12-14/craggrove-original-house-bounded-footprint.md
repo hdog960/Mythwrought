@@ -16,3 +16,15 @@ node tools/civilization/audit-original-footprint-preparation.mjs NEW_COLD.json -
 The latest protected footing control independently reproduced all three historical :018 placement stage digests, the original mounted shape and 576 stock walkable cells using the existing `bounded-original-footing-pilot.mjs --receiving` command. The separate signed Desert wall remains refused on its unchanged 1,976-source-contact and budget requirements. This Craggrove house is a native placement and cold recovery result. Full Village composition, services, and an installed ordinary gameplay run remain open.
 
 A separate cold receiving attempt used the accepted mixed pose at `[7348,17,6462]` with 22 protected cuts, four support fills and 20 remaining original foundation cells. It reached the final native construction owner, which refused the original roof's Pack 3 physical chunk GPU budget in section `459,404,1`. The successful cut-only scope does not approve this mixed pose.
+
+## Scoped v1264 installed qualification
+
+The private fixture adds five physically checked cobbles to the original north entrance approach and retains the signed placement as the exact paving before-image. It changes none of the profile, Manual 1/4, Pack 3, or Pack 5 bytes while paving. In the exact v1264 release `20261214-sirocco-and-versioned-construction-rc1`, the stock Survival player walked 11 grounded stops from the prepared exterior through the original portal. The independently restarted offline process recovered all 22 altered terrain positions, the exact placement and paving receipts, and all six signed save-owner images. The historical seed-179 control was unchanged. The browser and renderer reported zero errors. [Exact fixture pair](craggrove-original-house-bounded-footprint-install-fixture.json.gz) and [first installed and independent cold result](craggrove-original-house-bounded-footprint-v1264-installed.json)
+
+```text
+node tools/civilization/prepare-craggrove-footprint-installed.mjs NEW_FIXTURE.json.gz
+node tests/civ-craggrove-footprint-browser.mjs NEW_FIXTURE.json.gz NEW_PREFLIGHT.json --prepare
+node tests/civ-craggrove-footprint-browser.mjs NEW_FIXTURE.json.gz NEW_INSTALLED.json
+```
+
+For the installed command, set `VEILREACH_ORIGIN` to the immutable loopback preview, `CHROMIUM_EXECUTABLE_PATH` to the pinned browser, and `CIV_CRAGGROVE_PROFILE` to a fresh disposable profile path. Use release `20261214-sirocco-and-versioned-construction-rc1` for `CIV_CRAGGROVE_RELEASE` and manifest `82f19c6cf2148b74a084fa137db0ebfeea333e60844b663b699f021ac9eba5a4` for `CIV_CRAGGROVE_MANIFEST`. The runner uses the existing Playwright bootstrap. It starts the prepared, signed single-house world for a receiving qualification. The full Village and ordinary discovery remain separate obligations.
