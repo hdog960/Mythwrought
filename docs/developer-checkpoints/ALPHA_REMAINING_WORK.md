@@ -2,7 +2,7 @@
 
 Civilization production is the immediate priority under the creator's December 13 acceleration directive. The current dependency graph, receiving authority, ordinary settlement targets and qualification results are recorded in the [Civilization production critical path](../civilization/PRODUCTION_CRITICAL_PATH.md).
 
-The current v1269 development line carries 200 individually admitted originals. The versioned save has installed proof for the joint City and Town and the single original Temperate Watchtower above the legacy limit. The Watchtower still needs its individual visual and catalog gates. The original Mountain market has exact staffed counter and cold recovery evidence. Its commerce and complete Town qualifications remain open. The strict index stays at 20 settlements across seven biome/class combinations and 11 seeds. [Current developer handoff](ALPHA_MANUAL_HANDOFF.md)
+The current v1270 development line carries 201 individually admitted originals. The versioned save has installed proof for the joint City and Town and the single original Temperate Watchtower above the legacy limit. Watchtower admission covers its original north-facing Temperate Town geometry, exact lookout routes and static signal feature. The original Mountain market has exact staffed counter and cold recovery evidence. Its commerce and complete Town qualifications remain open. The strict index stays at 20 settlements across seven biome/class combinations and 11 seeds. [Current developer handoff](ALPHA_MANUAL_HANDOFF.md)
 
 ## Authoritative ownership
 

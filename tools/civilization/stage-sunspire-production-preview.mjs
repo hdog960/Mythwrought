@@ -39,6 +39,16 @@ const profiles = {
     sourceVersion: '862051aa1c7d94e58916dc48caedacea4254907f02fcb3da9010d9e6c13d162d', turns: [3],
     reusedGeometryDirectory: 'seed30231-v55-brassfan', packetIncludesReceiving: false,
   },
+  'watchtower-v1269': {
+    sourceHead: '55410450e67e91c97a46765ea8909504ff6bdd04',
+    baseManifestSha256: '67d38cd4d7606ec947c26ffb0e2f899b3ad18b4ffb5a815b05ebb0ab850fc144',
+    baseWorkerSha256: 'a46fac9a563187957f02e3d2b8eccc74463e2d671c21be7228152a6511220c1a',
+    baseVersion: '20261214-v1269', baseRelease: '20261214-ordinary-expanded-placement-and-windcut-clock-rc1',
+    version: '20261214-v126902', release: '20261214-watchtower-production-candidate-rc1', previous: 200,
+    canonicalId: 'r3:watchtower:temperate:large:1', classes: ['town'],
+    sourceVersion: '4eacfe7051512366eb44bd8cb1b0ded4b6c3b8337cfd89a66e3000a1fb26a17b', turns: [0],
+    packetIncludesReceiving: false,
+  },
 };
 assert.ok(Object.hasOwn(profiles, preset), 'Unknown exact private stage preset');
 const { sourceHead, baseManifestSha256, baseWorkerSha256, baseVersion, baseRelease, version, release, previous,
