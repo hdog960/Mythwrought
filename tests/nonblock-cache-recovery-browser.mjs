@@ -43,8 +43,25 @@ const contentTypes={'.html':'text/html','.css':'text/css','.js':'text/javascript
   '.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.png':'image/png'};
 let publish='original';
 let alteredResponseCount=0;
+const transport={requests:[],installs:{},workerErrors:[],workerVersions:[],workerConsole:[]};
+function observeResponse({url,pathname,publication,status,headers,body,destination}){
+  const cache=url.searchParams.get('mw-cache-install');
+  const at=new Date().toISOString();
+  if(cache){
+    const counts=transport.installs[publication+':'+cache]??={requests:0,failures:[],sample:[]};
+    counts.requests++;
+    if(status!==200)counts.failures.push({at,pathname,status});
+    counts.sample.push({at,pathname,status});
+    if(counts.sample.length>12)counts.sample.shift();
+  }
+  if(pathname==='/sw-nonblock-stage.js'||pathname==='/'+manifestPath){
+    transport.requests.push({at,path:url.pathname+url.search,destination,publication,status,headers,
+      sha256:body&&digest(body),bytes:body?.length});
+  }
+}
 const server=createServer(async(req,res)=>{
-  const pathname=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
+  const url=new URL(req.url,'http://localhost');
+  const pathname=decodeURIComponent(url.pathname);
   const file=resolve(root,pathname==='/'?'index.html':'.'+pathname);
   if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
   const publication=publish;
@@ -59,9 +76,11 @@ const server=createServer(async(req,res)=>{
         alteredResponseCount++;
       }
     }
-    res.writeHead(200,{'Content-Type':contentTypes[extname(file)]??'application/octet-stream',
-      'Cache-Control':'no-store'}).end(body);
+    const headers={'Content-Type':contentTypes[extname(file)]??'application/octet-stream','Cache-Control':'no-store'};
+    observeResponse({url,pathname,publication,status:200,headers,body,destination:req.headers['sec-fetch-dest']});
+    res.writeHead(200,headers).end(body);
   }catch{
+    observeResponse({url,pathname,publication,status:404,destination:req.headers['sec-fetch-dest']});
     res.writeHead(404).end();
   }
 });
@@ -84,7 +103,24 @@ try{
     viewport:{width:932,height:430},hasTouch:true,isMobile:true,deviceScaleFactor:1,serviceWorkers:'allow',
     storageState:{cookies:[],origins:[{origin,localStorage:[{name:worldKey,value:saved}]}]}
   });
+  const attachWorkerDiagnostics=async tab=>{
+    const session=await context.newCDPSession(tab);
+    session.on('ServiceWorker.workerErrorReported',event=>{
+      transport.workerErrors.push({at:new Date().toISOString(),publication:publish,...event.errorMessage});
+    });
+    session.on('ServiceWorker.workerVersionUpdated',event=>{
+      transport.workerVersions.push({at:new Date().toISOString(),publication:publish,versions:event.versions});
+    });
+    await session.send('ServiceWorker.enable');
+  };
+  context.on('console',message=>{
+    if(!message.page()&&['error','warning'].includes(message.type())){
+      transport.workerConsole.push({at:new Date().toISOString(),publication:publish,text:message.text(),
+        location:message.location()});
+    }
+  });
   const page=await context.newPage();
+  await attachWorkerDiagnostics(page);
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
   // A newer installation can have started filling a bank while an older
@@ -175,6 +211,7 @@ try{
 
   await context.setOffline(true);
   const retained=await context.newPage();
+  await attachWorkerDiagnostics(retained);
   retained.on('pageerror',error=>errors.push(error.message));
   assert.equal((await retained.goto(route)).fromServiceWorker(),true);
   await count(retained,1);
@@ -222,6 +259,8 @@ try{
 }finally{
   await browser.close();
   await new Promise(resolve=>server.close(resolve));
+  await mkdir(directory,{recursive:true});
+  await writeFile(directory+'/repair-worker-transport.json',JSON.stringify(transport,null,2)+'\n');
 }
 const paths=['sw-nonblock-stage.js',manifestPath,'tests/nonblock-cache-recovery-browser.mjs',
   'tests/helpers/nonblock-staged-controller.mjs'];
