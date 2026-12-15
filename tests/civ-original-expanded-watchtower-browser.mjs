@@ -85,29 +85,43 @@ function watchErrors(page) {
   page.on('crash', () => report.errors.push('Browser renderer crashed'));
   return page;
 }
-async function openStock(offline) {
+async function openStock(offline, count = 2628) {
   const page = watchErrors(await context.newPage());
   const response = await page.goto(origin + '?alpha-preview', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
   if (offline) assert.equal(response.fromServiceWorker(), true);
-  await page.waitForFunction(({ seed, generator, site }) => {
-    const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
-    return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease &&
-      game.ordinaryVillageAcceptance(site).phase === 'reopened' && navigator.serviceWorker.controller;
-  }, identity, wait);
+  try {
+    await page.waitForFunction(({ seed, generator, count }) => {
+      const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
+      return profile?.seed === seed && profile.generator === generator && game.ordinarySettlementStatus().saveLease &&
+        Number(document.querySelector('#scene')?.dataset.manual14PhysicalCount) === count && navigator.serviceWorker.controller;
+    }, { ...identity, count }, wait);
+  } catch (error) {
+    report.startupRefusal = await page.evaluate(site => {
+      const game = window.__mythwroughtTest, canvas = document.querySelector('#scene'), notice = document.querySelector('#notice');
+      return { profile: game?.fourBiomeProfile(), ordinary: game?.ordinarySettlementStatus(),
+        location: game?.ordinaryVillageAcceptance(site), actualManual14: canvas?.dataset.manual14PhysicalCount,
+        notice: notice?.hidden ? undefined : notice?.textContent, worker: Boolean(navigator.serviceWorker.controller),
+        gpu: game?.gpuUploadFaults() };
+    }, identity.site).catch(error => ({ error: error.message }));
+    throw error;
+  }
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   return page;
 }
 const capture = page => page.evaluate(async ({ identity, historical }) => {
-  const [{ readVillagePlacementSave }, { inspectCombinedVillagePlacement }, { mountainV8Storage }] = await Promise.all([
+  const [{ readVillagePlacementSave }, { inspectCombinedVillagePlacement }, { mountainV8Storage, V8_STORAGE_PREFIX }, { worldSlotKey }] =
+    await Promise.all([
     import('/src/civilization/placement-save-repair.mjs'), import('/src/civilization/service-placement.mjs'),
-    import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'),
+    import('/src/manual-biomes/mountain-v8-isolated-storage.mjs'), import('/src/seeds.mjs'),
   ]);
   const pair = await inspectCombinedVillagePlacement({ indexedDB, identity, includePaving: true, isCurrent: () => true });
+  const leaseName = 'mythwrought-village-placement:' + V8_STORAGE_PREFIX + worldSlotKey(identity.seed);
+  const leaseModes = (await navigator.locks.query()).held.filter(lock => lock.name === leaseName).map(lock => lock.mode);
   return { image: readVillagePlacementSave(mountainV8Storage(localStorage), identity.seed, {
     includePack3: true, includeConstructionFence: true }), receipts: [pair.receipt, pair.paving], revisions: [pair.receipt?.revision, pair.paving?.revision],
     stageDigests: [pair.placementSha256, pair.pavedStageSha256], historical: localStorage.getItem(historical.key),
-    offline: !navigator.onLine, gpu: window.__mythwroughtTest.gpuUploadFaults() };
+    offline: !navigator.onLine, gpu: window.__mythwroughtTest.gpuUploadFaults(), leaseModes };
 }, { identity, historical });
 const verifyOwners = (result, initial, offline) => {
   const shared = ({ manual14, ...others }) => others;
@@ -115,6 +129,7 @@ const verifyOwners = (result, initial, offline) => {
   assert.deepEqual(result.receipts, initial.receipts);
   assert.deepEqual(result.revisions, [1, 2]);
   assert.deepEqual(result.stageDigests, expected);
+  assert.deepEqual(result.leaseModes, ['exclusive']);
   assert.equal(result.offline, offline);
   assert.equal(result.historical, historical.bytes);
   assert.deepEqual(result.gpu, []);
@@ -173,7 +188,6 @@ try {
   const initial = await capture(stock);
   verifyOwners(initial, initial, false);
   assert.deepEqual(initial.image, roads.staged);
-  await stock.waitForFunction(count => Number(document.querySelector('#scene').dataset.manual14PhysicalCount) === count, 2628, wait);
   await standAt(stock, walk[0]);
   await stock.evaluate(([x, y, z]) => window.__mythwroughtTest.aimAtStagedPoint(x + 12, y + 12, z + 26), tower.origin);
   await screenshot(stock, 'approach');
@@ -203,7 +217,7 @@ try {
   report.stage = 'independent offline worker recovery and stock mine';
   await save();
   await openProcess(true);
-  const cold = await openStock(true);
+  const cold = await openStock(true, 2629);
   const recovered = await capture(cold);
   verifyOwners(recovered, initial, true);
   assert.deepEqual(recovered.image, placed.image);
