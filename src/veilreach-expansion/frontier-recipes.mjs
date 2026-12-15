@@ -21,6 +21,10 @@ export function defineFrontierRecipe(slug,ingredients,itemId,durationTicks,effec
   });
 }
 
+export const frontierSleetLiningRecipe=defineFrontierRecipe('sleet-lining',[
+  [frontierMaterial('sleet-tassel'),2],[frontierMaterial('white-lip-lichen'),1],[material('fiber-mat'),1]
+],frontierMaterial('sleet-lining'),26,'Add an insulating liner with visible edging for a dark walk back to shelter.');
+
 export const frontierRecipes=Object.freeze([
   defineFrontierRecipe('culture-jar',[
     [frontierMaterial('lanterncap-spores'),2],[material('clay-blank'),1]

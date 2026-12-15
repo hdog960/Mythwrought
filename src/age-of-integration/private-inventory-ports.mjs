@@ -9,7 +9,7 @@ import { findHarvestItem } from '../age-of-harvest/item-catalog.mjs';
 import { harvestRecipes } from '../age-of-harvest/starter-recipes.mjs';
 import { archipelagoFlora } from '../veilreach-expansion/frontier-archipelago-flora-catalog.mjs';
 import { frontierFlora } from '../veilreach-expansion/frontier-flora-catalog.mjs';
-import { frontierMaterialBindings, frontierRecipes } from '../veilreach-expansion/frontier-recipes.mjs';
+import { frontierMaterialBindings, frontierRecipes, frontierSleetLiningRecipe } from '../veilreach-expansion/frontier-recipes.mjs';
 import { frontierAncientItems, frontierMineralItems } from '../veilreach-expansion/frontier-material-sources.mjs';
 import { frontierAtmosphereBindings, frontierFieldVial, frontierFieldVialRecipe, lightDustMarker,
   lightDustMarkerRecipe } from '../veilreach-expansion/frontier-field-vial.mjs';
@@ -69,6 +69,11 @@ export const frontierWallrunnerPadScale=Object.freeze({
 });
 export const frontierColdSamplerRecipe=frontierFieldRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-cold-sampler');
 export const frontierColdSampler=Object.freeze({id:frontierColdSamplerRecipe.outputs[0].itemId,name:'Cold Sampler',stackMax:1});
+export const frontierSleetLining=Object.freeze({id:frontierSleetLiningRecipe.outputs[0].itemId,name:'Sleet Lining',stackMax:32});
+export const frontierWinterHandlingPouchRecipe=frontierFieldRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-winter-handling-pouch');
+export const frontierWinterHandlingPouch=Object.freeze({
+  id:frontierWinterHandlingPouchRecipe.outputs[0].itemId,name:'Winter Handling Pouch',stackMax:1,
+});
 export const frontierVaneFletching=Object.freeze({id:frontierKiteVane.outputs[0].itemId,name:'Vane Fletching',stackMax:32});
 export const frontierRimeSightWindow=Object.freeze({
   id:frontierWindWindow.outputs[0].itemId,name:'Rime Sight Window',stackMax:32,
@@ -77,7 +82,7 @@ export const frontierLichenMordant=Object.freeze({
   id:frontierLichenDye.outputs[0].itemId,name:'Lichen Mordant',stackMax:32,
 });
 const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,
-  frontierSparBearing,frontierFieldVial,frontierColdSampler,lightDustMarker,frontierAshlarBrush];
+  frontierSparBearing,frontierFieldVial,frontierColdSampler,lightDustMarker,frontierAshlarBrush,frontierSleetLining,frontierWinterHandlingPouch];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
 const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellfloatThread,frontierWallrunnerPadScale,
@@ -95,7 +100,7 @@ export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingReci
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
 const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,
   frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe,frontierFieldVialRecipe,frontierColdSamplerRecipe,
-  lightDustMarkerRecipe,frontierAshlarBrushRecipe]
+  lightDustMarkerRecipe,frontierAshlarBrushRecipe,frontierSleetLiningRecipe,frontierWinterHandlingPouchRecipe]
   .map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));

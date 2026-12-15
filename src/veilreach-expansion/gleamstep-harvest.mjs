@@ -8,9 +8,10 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
   frontierBellfloatThread, grantPrivateBellfloatThread, bellfloatThreadResource, frontierAshlarBrush, frontierAshlarBrushRecipe,
   frontierWallrunnerPadScale, grantPrivateWallrunnerPadScale, wallrunnerPadScaleResource, grantPrivateFrontierAtmosphere,
-  frontierColdSampler, frontierColdSamplerRecipe,
+  frontierColdSampler, frontierColdSamplerRecipe, frontierSleetLining, frontierWinterHandlingPouch, frontierWinterHandlingPouchRecipe,
   frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
   readPrivateInventory, replacePrivateInventory } from '../age-of-integration/private-inventory-ports.mjs';
+import { frontierSleetLiningRecipe } from './frontier-recipes.mjs';
 import { isGleamstepHarvestGenerator } from '../environment-ground.mjs';
 import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs';
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
@@ -33,6 +34,8 @@ const flintFlakeRecipe=privateHandcraftRecipe('artifice:recipe:flint-flake');
 const flintFlake=privateInventoryItems.find(item=>item.id===flintFlakeRecipe.outputs[0].itemId);
 const stoneGritRecipe=privateHandcraftRecipe('artifice:recipe:stone-grit');
 const stoneGrit=privateInventoryItems.find(item=>item.id===stoneGritRecipe.outputs[0].itemId);
+const fiberMatRecipe=privateHandcraftRecipe('artifice:recipe:fiber-mat');
+const fiberMat=privateInventoryItems.find(item=>item.id===fiberMatRecipe.outputs[0].itemId);
 const rush = Object.freeze({ slug: 'gleamstep-rush', source: 'harvest:foraging:gleamstep-rush',
   block: GLEAMSTEP_RUSH_ID, item: gleamstepFiber, renewal: SKY_DAY_MS, sourceClass: 'fiber' });
 const initialState = '{}';
@@ -102,6 +105,9 @@ export function frontierInventoryCatalog(world) {
   const windReader=kites&&hasLichen;
   const canMakeSlat=windReader||ancient?.id==='artifice:material:frontier-lantern-cairn-washer';
   const marker=field&&hasLichen&&base.celestialFrontierArchipelago?.id==='windfold-chain';
+  const sleetLining=rushes&&botanical.includes(privateBotanicalItem('veilreach:flora:sleet-tassel'))&&
+    botanical.includes(privateBotanicalItem('veilreach:flora:white-lip-lichen'));
+  const winterPouch=sleetLining&&field&&wallrunner;
   return {
     items:[...botanical,...(rushes?[gleamstepFiber,gleamstepCordage]:[]),...(wax?[privateWeatherSealant]:[]),
       ...(boundWedge?frontierStarterItems:[]),
@@ -112,6 +118,7 @@ export function frontierInventoryCatalog(world) {
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
       ...(marker?[lightDustMarker]:[]),
+      ...(sleetLining?[fiberMat,frontierSleetLining]:[]),...(winterPouch?[frontierWinterHandlingPouch]:[]),
       ...(canMakeSlat?[slat]:[]),...(windReader?[frontierWindReader]:[]),...(canFitBearing?[frontierSparBearing]:[])],
     recipes:[...(rushes?[gleamstepCordageRecipe]:[]),...(wax?[privateWaxSeal]:[]),
       ...(boundWedge?[privateHandcraftRecipe('artifice:recipe:bound-wedge')]:[]),
@@ -121,6 +128,7 @@ export function frontierInventoryCatalog(world) {
       ...(field&&wallrunner?[frontierColdSamplerRecipe]:[]),
       ...(bellfloat?[frontierAshlarBrushRecipe]:[]),
       ...(marker?[lightDustMarkerRecipe]:[]),
+      ...(sleetLining?[fiberMatRecipe,frontierSleetLiningRecipe]:[]),...(winterPouch?[frontierWinterHandlingPouchRecipe]:[]),
       ...(canMakeSlat?[slatRecipe]:[]),...(windReader?[frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
   };
 }
