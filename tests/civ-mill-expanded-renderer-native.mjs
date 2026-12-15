@@ -19,9 +19,11 @@ import { runtimeMeshKey } from '../src/world-height.mjs';
 import { planHeightStream } from '../src/world-height-stream.mjs';
 import { UPPER_STAGE_BYTES, UpperTerrainBudgetExceeded, admitUpperGpuBatch, createUpperBatchBuilder, validateUpperSectionGeometry } from '../src/world-height-budget.mjs';
 
-// node tests/civ-mill-expanded-renderer-native.mjs <pinned-builder-root> <new-report.json> [authenticated-transfer-cache]
-const [builder, output, transferCache] = process.argv.slice(2);
+// node tests/civ-mill-expanded-renderer-native.mjs <pinned-builder-root> <new-report.json> [authenticated-transfer-cache] [--surface]
+const [builder, output, ...options] = process.argv.slice(2);
 assert.ok(builder && output, 'Provide a frozen Builder checkout and new report path');
+const surface=options.includes('--surface');
+const transferCache=options.find(value=>!value.startsWith('--'));
 const begin = performance.now();
 const base = '9d2ab21d';
 const historicalPath = 'src/builder-assets/manual14-mesh.mjs';
@@ -30,9 +32,10 @@ const historicalUrl = new URL('../' + historicalPath, import.meta.url);
 const historical = historicalBytes.toString().replace(/(from\s+)(['"])(\.[^'"]+)\2/g,
   (_match, token, quote, name) => token + quote + new URL(name, historicalUrl).href + quote);
 const before = await import('data:text/javascript;base64,' + Buffer.from(historical).toString('base64'));
-const id = 'r3:mill:desert:medium:1', origin = [8,33,9];
+const id = 'r3:mill:desert:medium:1', origin = [8,surface?17:33,9];
 const scope = { seed: 180, generator: 'mythwrought-world-ascension-v120' };
-const phasesThatChanged = ['0,0,2','1,0,2','2,1,2'];
+const fittingSection=surface?1:2;
+const phasesThatChanged = [[0,0,fittingSection],[1,0,fittingSection],[2,1,fittingSection]].map(coords=>coords.join(','));
 const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
 const source = sources.get(id);
 assert.equal(source.version,'c877c428155e0878f4d8e88c0e8d60a89a349012ea01735225197ba7b0464cd5');
@@ -165,7 +168,8 @@ function groundedView(owner){
   const center=points.reduce((sum,point)=>sum.map((value,i)=>value+point[i]/points.length),[0,0,0]);
   const candidates=[];
   for(let x=Math.floor(center[0])-6;x<=center[0]+6;x++)for(let z=Math.floor(center[2])-6;z<=center[2]+6;z++){
-    for(const feet of [34,34.5,35,35.5,36,36.5]){
+    for(const lift of [1,1.5,2,2.5,3,3.5]){
+      const feet=origin[1]+lift;
       const stance=[x+.5,feet,z+.5];
       if(collides(world,...stance)||!collides(world,stance[0],feet-.002,stance[2]))continue;
       const eye=[stance[0],feet+1.55,stance[2]], front=center.map((value,i)=>value-eye[i]);
@@ -209,7 +213,7 @@ for(const key of new Set(cells.map(row=>manual14ChunkKey(row.at)))){
   assert.equal(manual.transparent.length,0);
   let gpuBytes;
   try {
-    gpuBytes=validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,manual.packedOpaque);
+    if(section>0)gpuBytes=validateUpperSectionGeometry(mesh.vertices,water,mesh.indices,manual.packedOpaque);
     assembled.add({key:name,section,...mesh,water,packedOpaque:manual.packedOpaque});
   } catch(error) {
     if(!(error instanceof UpperTerrainBudgetExceeded))throw error;
@@ -219,7 +223,7 @@ for(const key of new Set(cells.map(row=>manual14ChunkKey(row.at)))){
   }
   const raw=[landscape,manual.opaque,manual.packedOpaque?.vertices,manual.packedOpaque?.indices,mesh.vertices,mesh.indices,water].filter(Boolean);
   const stageBytes=[...new Set(raw.map(view=>view.buffer))].reduce((sum,value)=>sum+value.byteLength,0);
-  assert.ok(stageBytes<=UPPER_STAGE_BYTES);
+  if(section>0)assert.ok(stageBytes<=UPPER_STAGE_BYTES);
   if(mesh.indexedUpperFittings){
     assert.ok(!manual.packedOpaque&&!manual.indexedOpaque);
     const reference=new Float32Array(landscape.length+manual.opaque.length);
@@ -245,12 +249,20 @@ assert.equal(snapshots.length,3);
 const upload=admitUpperGpuBatch(new Map(),assembled.finish());
 const secondUpload=admitUpperGpuBatch(new Map(),directUploads);
 assert.equal(upload.owners,3);
-assert.equal(secondUpload.owners,2);
+assert.equal(secondUpload.owners,surface?1:2);
 const allAffected=new Map([...assembled.finish(),...directUploads].map(item=>[item.key,item]));
-assert.throws(()=>admitUpperGpuBatch(new Map(),[...allAffected.values()]),/aggregate GPU budget exceeded/);
+const together=()=>admitUpperGpuBatch(new Map(),[...allAffected.values()]);
+let allAffectedSingleBatch;
+if(surface){
+  allAffectedSingleBatch=together();
+  assert.deepEqual(allAffectedSingleBatch,upload);
+}else{
+  assert.throws(together,/aggregate GPU budget exceeded/);
+  allAffectedSingleBatch='Refused by inherited staging cap';
+}
 assert.equal(refusals.length,0);
-const splitViews=['0,0,2','1,0,2'].map(groundedView);
-const editSection=[1,0,2];
+const splitViews=phasesThatChanged.slice(0,2).map(groundedView);
+const editSection=[1,0,fittingSection];
 const editRow=bridge.layer.entriesInSection(...editSection).find(row=>row.sourcePack===1&&!bridge.layer.supportsLegacyCell(row.at));
 assert.ok(editRow);
 const edited=bridge.remove(editRow.at);
@@ -264,7 +276,7 @@ const report={ exactBase:base, historicalMeshSha256:digest(historicalBytes), bui
  id,sourceVersion:source.version,origin,archiveRead,originalCells:cells.length,manualRows:rows.length,terrain,pack2,
  touchedSections:new Set(cells.map(row=>manual14ChunkKey(row.at))).size,
  firstMixedRefusals:phasesThatChanged, snapshots, directComposed, refusals, splitViews, upload, secondUpload,
- allAffectedSingleBatch:'Refused by inherited staging cap',
+ allAffectedSingleBatch,
  edit:{at:editRow.at,revision:store.view.revision,...editedReference},
  elapsedMs:Math.round(performance.now()-begin) };
 await writeFile(output,JSON.stringify(report,null,2)+'\n',{flag:'wx'});
