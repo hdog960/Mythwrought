@@ -1,0 +1,26 @@
+# Original Needlewatch stock continuation
+
+The portable runner continues the same Duplicative RPG life that earned both original Kite molts in the [v1272 A3 installed result](duplicative-rpg-v1272-stock-kite-clock-a3.json). It checks the prior binary recording hash, original source identity, first-life revision, both raw Gathering receipts and all seven schema-1 control slots before moving. It copies a closed profile to a fresh destination on the same host and exact origin. On a new host, earn the starting save locally using the [Kite reproduction](duplicative-rpg-v1269-stock-kite-clock-reproduction.md), then use its successful raw report and closed profile. Each report and its closed profile must come from the same execution.
+
+The continuation begins The First Ascent after the two quills were collected. The player returns to the original lower Windcut launch and ascends again during the accepted chapter. The original v737 reference collected the two quills later, so the subsequent Crew and Return Mark evidence carries the two actual earlier Gathering revisions. All unchanged claims, quest outcomes, source cells and ingredient lists are checked against the accepted original record. The fresh handcraft claims come from the live ledger. Signed ground and upper routes are compared to their native v93 evidence and the original witness maps before launch.
+
+The first command verifies fixture digests and served stock bytes without starting Chromium. Use one installed lane for the second command. The last numeral selects the final chapter in this run, from 1 through 6. The following example runs through Under the Crown. Change the source profile and report to the preceding successful continuation for later chapters and use new destination paths each time.
+
+```powershell
+$env:VEILREACH_ORIGIN = 'http://127.0.0.1:49259/'
+$env:DUPLICATIVE_KITE_BUILD = '20261214-v1272'
+$env:DUPLICATIVE_KITE_RELEASE = '20261214-construction-cells-and-kite-read-rc1'
+$env:DUPLICATIVE_KITE_MANIFEST = 'dd076254f08ebdd54fce9b890c594f8c4374343f804a7260fb4f6e7be2f51669'
+node tests/duplicative-rpg-v93-reading-stock-browser.mjs --preflight
+
+# Set NODE_PATH to the QA dependency installation containing Playwright.
+# Set CHROMIUM_EXECUTABLE_PATH to the installed Chrome executable if needed.
+$env:DUPLICATIVE_READING_SOURCE_PROFILE = Join-Path $env:TEMP 'closed-original-kite-profile'
+$env:DUPLICATIVE_READING_PROFILE = Join-Path $env:TEMP 'mw-v1272-reading-01'
+$env:DUPLICATIVE_READING_REPORT = Join-Path $env:TEMP 'mw-v1272-reading-01.json'
+node tests/duplicative-rpg-v93-reading-stock-browser.mjs --resume docs/developer-checkpoints/evidence/2026-12-14/duplicative-rpg-v1272-stock-kite-clock-a3.json 2
+```
+
+Inputs are stock Journal buttons, forward and updraft controls, Mine, and the live Gathering inventory crafting interface. The test interface only observes exact state or sets view orientation. The browser stays offline on the installed worker. The stock Save command makes each completed chapter recoverable. The final check closes Chromium, opens it independently with the copy, and compares the same-life hash, position, exact owner and recording receipts, inventory, equipment, and original schema-1 bytes. Preserve the report and copy after a refusal, including the first refused stop or action and any preceding saved state. A success through chapter 6 checks that the next original `Begin The Sealed Register` action is available and puts no credit toward the Register itself.
+
+Preflight verified the original sources and exact v1272 served bytes on December 14, 2026. Installed execution of this continuation is pending. The prior A3 result and the uninterrupted native eight-chapter recording retain their respective scopes. The physical iPhone release gates remain separate.
