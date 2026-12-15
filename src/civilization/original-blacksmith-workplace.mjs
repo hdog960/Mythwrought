@@ -11,9 +11,10 @@ import { collides } from '../voxel.mjs';
 import { ELDERWOOD_WORKERS } from '../world-ascension/aetherwilds-workplace-actors.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
 import { hasOriginalBlacksmithHearth } from './original-blacksmith-hearth.mjs';
+import { readVillageCohortPlacements, villagePlacementReceiptReference } from './placement-stage.mjs';
 import { redwashTerms } from './redwash-stock-commerce.mjs';
 import { combinedVillagePlacementScope } from './service-placement.mjs';
-import { settlementLandmarkId } from './settlement-identity.mjs';
+import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
 import { openStockSettlementCommerce } from './stock-settlement-commerce.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
 import { openWorkplaceCitizen } from './workplace-citizen.mjs';
@@ -24,6 +25,7 @@ const { species } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:seed-trader');
 const smith = { ...species, movement: { ...species.movement, stepHeight: 0 } };
 const intents = { travel: ['walk-to-anvil', 'return-to-forge-stock'], rest: ['work-at-anvil', 'sort-forge-stock'] };
 const pointKey = point => point.join(',');
+const smallDesertForge = 'r3:blacksmith:desert:small:1';
 
 /** Derive the stockroom, smith's anvil stance and visitor's stance from the authored workshop deck. */
 export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
@@ -92,19 +94,16 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
     route: stitched.map(center), publicCell: [Math.floor(publicPoint[0]), publicPoint[1], Math.floor(publicPoint[2])] };
 }
 
-/** Register the exact mounted forge's existing stock and anvil workday. */
-export async function openPlacedDesertBlacksmith(ports, { scope, placement, placementSha256 }, plots, catalog) {
-  const plot = plots.find(({ canonicalId, sourceVersion }) => hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+async function openOriginalBlacksmithCourse(ports, plot, catalog, settlement) {
   if (!plot || !catalog || !ports.isCurrent()) return null;
   const { canonicalId, sourceVersion } = plot;
-  const blueprint = await catalog.loadBlueprint(canonicalId, { settlement: 'city', version: sourceVersion });
-  if (!blueprint || !ports.isCurrent()) return null;
-  const { getWorld, readPlayer, readCitizen } = ports;
+  const { getWorld } = ports;
   const world = getWorld(), current = () => getWorld() === world && ports.isCurrent();
+  const blueprint = await catalog.loadBlueprint(canonicalId, { settlement, version: sourceVersion });
+  if (!blueprint || !current()) return null;
   const sourceRevision = createMobSourceRevision(world);
   const course = inspectOriginalBlacksmithWorkplace(world, blueprint, plot);
   if (!course) return null;
-  const { route, publicCell, anvil } = course;
   const exactCourse = JSON.stringify(course);
   let revision = sourceRevision(), clear = true;
   function participates() {
@@ -116,6 +115,50 @@ export async function openPlacedDesertBlacksmith(ports, { scope, placement, plac
     }
     return clear && revision === sourceRevision();
   }
+  return { world, current, course, participates };
+}
+
+function registerOriginalBlacksmith(ports, { scope, placement, placementSha256 }, mounted,
+  indexedDB, servesAtStation) {
+  const { course: { route }, current, participates } = mounted;
+  const id = scope.site + ':blacksmith';
+  return openWorkplaceCitizen({ ...ports, indexedDB,
+    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
+    placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement.request.evidence,
+    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-desert-blacksmith', workplace: id,
+    displayName: 'Blacksmith', appearance: 'aw:seed-trader', biome: 'desert',
+    assignment: { id, occupation: 'blacksmith', home: route[0], station: route.at(-1), placement: placementSha256 },
+    shifts: [route.slice(1), route.slice(0, -1).reverse()], intents, trackCycles: true, servesAtStation,
+  });
+}
+
+/** Register the original Small Town forge's physical workday. */
+export async function openPlacedDesertSmallBlacksmithWorker(ports, receipts, plots, catalog) {
+  const { scope, placement, placementSha256 } = receipts;
+  if (settlementClassForSite(scope.site) !== 'town') return null;
+  const plot = plots.find(({ canonicalId, sourceVersion, turns }) => canonicalId === smallDesertForge &&
+    turns === 0 && hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  if (!plot || !/^[0-9a-f]{64}$/.test(placementSha256) ||
+      placement?.request?.evidence !== villagePlacementReceiptReference(scope, placementSha256, 'placement')) return null;
+  const committed = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
+  if (!committed?.some(row => row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion &&
+      row.turns === plot.turns && row.origin.every((value, axis) => value === plot.origin?.[axis]))) return null;
+  const mounted = await openOriginalBlacksmithCourse(ports, plot, catalog, 'town');
+  if (!mounted || mounted.world.seed !== scope.seed || mounted.world.base?.generationProfile?.generator !== scope.generator)
+    return null;
+  return registerOriginalBlacksmith(ports, receipts, mounted, mountainV8DatabaseFactory(ports.indexedDB));
+}
+
+/** Register the exact mounted forge's existing stock and anvil workday. */
+export async function openPlacedDesertBlacksmith(ports, receipts, plots, catalog) {
+  const { scope, placement } = receipts;
+  const plot = plots.find(({ canonicalId, sourceVersion }) => desertBlacksmithStockPolicy(canonicalId) &&
+    hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
+  const mounted = await openOriginalBlacksmithCourse(ports, plot, catalog, 'city');
+  if (!mounted) return null;
+  const { canonicalId, sourceVersion } = plot;
+  const { course: { route, publicCell, anvil }, current, participates } = mounted;
+  const { getWorld, readPlayer, readCitizen } = ports;
   const label = catalog.get(canonicalId)?.name ?? 'Desert Blacksmith';
   const id = scope.site + ':blacksmith';
   const stockPolicyRevision = desertBlacksmithStockPolicy(canonicalId);
@@ -125,16 +168,8 @@ export async function openPlacedDesertBlacksmith(ports, { scope, placement, plac
     source: { id: settlementLandmarkId(scope.site, 'blacksmith'), label, canonicalId, sourceVersion, anvil },
   })?.read();
   const indexedDB = mountainV8DatabaseFactory(ports.indexedDB);
-  const citizen = await openWorkplaceCitizen({ ...ports, indexedDB,
-    scope: { worldId: 'world:' + scope.seed, profileId: scope.generator },
-    placement: { scope, digest: placementSha256 }, placementReceipt: placement, reference: placement.request.evidence,
-    isCurrent: current, participates, scopeToSite: true, registryGeneration: 'civ-desert-blacksmith', workplace: id,
-    displayName: 'Blacksmith', appearance: 'aw:seed-trader', biome: 'desert',
-    assignment: { id, occupation: 'blacksmith', home: route[0], station: route.at(-1), placement: placementSha256 },
-    shifts: [route.slice(1), route.slice(0, -1).reverse()], intents,
-    trackCycles: true,
-    servesAtStation: () => ports.canTrade?.() === true && readSupplyCycle() > 0 && Boolean(readPublic()),
-  });
+  const citizen = await registerOriginalBlacksmith(ports, receipts, mounted, indexedDB,
+    () => ports.canTrade?.() === true && readSupplyCycle() > 0 && Boolean(readPublic()));
   if (!citizen) return null;
   function readSupplyCycle() {
     return Math.min(citizen.readCompletedCycles() ?? 0, supply.foundingLots);
