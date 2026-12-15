@@ -1,0 +1,55 @@
+{
+  "scope": "Exact original Small Desert forge workday and disconnected installed restart in the signed Coppermarket Town receipt",
+  "baseCommit": "55410450e67e91c97a46765ea8909504ff6bdd04",
+  "baseManifestSha256": "67d38cd4d7606ec947c26ffb0e2f899b3ad18b4ffb5a815b05ebb0ab850fc144",
+  "privateRelease": "20261214-v1269-small-forge-staffing-private-rc1",
+  "privateCacheVersion": "20261214-v126901",
+  "privateManifestSha256": "571bdce6bcc29e8e964a86f6c64f6eb85db84e626a4699c3beaf565764d3f9ab",
+  "sourceVerifiedCacheAssets": 1503,
+  "original": {
+    "canonicalId": "r3:blacksmith:desert:small:1",
+    "sourceVersion": "0b2d65cc23c3045dc02b445046d416c82ea754823b2e784d01511c4e4ffa18ea",
+    "builderHead": "adcdef7351e4c18a0129c50624cad4f7889e828b",
+    "builderTree": "37724a4ae58188243c8482dc97f36ba1cdc39b37",
+    "origin": [4267, 10, 1132],
+    "turns": 0
+  },
+  "scopeSite": "civ:surface-v1:1467945716:5:1",
+  "admissionCount": 200,
+  "unchangedAdmissionsSha256": "1401a01a4fb93d4492aba908ba0bd681d4f23e85fff8cf2cd6ed006a612f0586",
+  "additionalOrdinaryOffers": 0,
+  "runner": "tests/civ-small-desert-forge-browser.mjs",
+  "runnerOptions": ["--native-preflight", "--warm", "--cold"],
+  "requiredRunnerMode": "CIV_SMALL_FORGE_EXPECT_WORKER=1",
+  "stageTool": "tools/civilization/stage-small-forge-staffing.mjs",
+  "launchFreeGiB": 3.96,
+  "results": {
+    "warm": {
+      "exitCode": 0,
+      "elapsedSeconds": 167.219,
+      "sha256": "ccd9d4074e1bc71bfb21c6db7a02b10eaab9f6cefba58f36c9964aade8aa574a",
+      "completedWorkdayCycles": 1,
+      "groundedAtAnvil": true
+    },
+    "cold": {
+      "exitCode": 0,
+      "elapsedSeconds": 13.911,
+      "sha256": "65a8f6c9f8fea6390fdc6e26c1b4b2814833511a8a0d26185788cd4c13dad1ba",
+      "completedWorkdayCycles": 1,
+      "groundedAtAnvil": true,
+      "restoredSameCitizenAndReceiptRevisions": true,
+      "separateDisconnectedBrowserLaunch": true
+    },
+    "interiorCapture": {
+      "sha256": "6092149bbeb4f329fcb6f7b06353be0dce1bc395e3539da0b6eddd5d3a12de5d",
+      "scope": "Close anvil view captured during the stock circulation check before the worker observation"
+    }
+  },
+  "pending": [
+    "Remaining whole-building visual acceptance",
+    "A source-authorized Small forge retail or processing policy, if provided by its owner",
+    "Production catalog admission",
+    "Unassisted ordinary Town generation and whole-settlement qualification",
+    "Physical iPhone acceptance"
+  ]
+}
