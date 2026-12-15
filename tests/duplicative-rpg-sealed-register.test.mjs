@@ -35,6 +35,10 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const {request, revision, claim} = readingNeedle.originalReader;
   const harvest = {revision, events: [{kind: 'artifice-crafted', sourceRef: request.source, revision, claim}]};
   const bearing = ending.bearingSource;
+  const routeUrl = new URL('../docs/developer-checkpoints/evidence/2026-12-14/duplicative-rpg-v93-original-bearing-relay-route.json', import.meta.url);
+  const journey = JSON.parse(await readFile(routeUrl, 'utf8'));
+  assert.deepEqual([journey.seed, journey.generator], [seed, generator]);
+  assert.deepEqual(journey.originalCraftStance, JSON.parse(bearing.request.evidence).pose);
 
   const {indexedDB, databases} = nativeJournalDatabases();
   const legacyKey = worldSlotKey(179), legacy = JSON.stringify({schema: 1, seed: 179, edits: [[42, 64, -42, 3]]});
@@ -133,6 +137,24 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     }
     assert.fail('Original material work did not complete');
   }
+  function walkCourse(points) {
+    let ticks = 0;
+    for (const [x, feet, z] of points) {
+      let reached = false;
+      for (let frame = 0; frame < 250; frame++) {
+        const current = slot.session.player.pose, dx = x + .5 - current.x, dz = z + .5 - current.z;
+        const distance = Math.hypot(dx, dz);
+        if (slot.movementState().onGround && Math.abs(current.y - feet) < .035 && distance < .14) {
+          reached = true;
+          break;
+        }
+        assert.ok(slot.step({forward: distance > .085 ? 1 : 0, yaw: Math.atan2(dx, dz)}));
+        ticks++;
+      }
+      assert.ok(reached, JSON.stringify({point: [x, feet, z], pose: slot.session.player.pose}));
+    }
+    return ticks;
+  }
   try {
     slot = await openStockDuplicativeWorld({...stock, create: true});
     register = await openRegister();
@@ -191,6 +213,8 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     await gather(spar.found);
     await gather(flint.knapping);
     assert.equal(await gathering.craft('artifice:recipe:stone-grit'), true);
+    const [bearingX, bearingFeet, bearingZ] = journey.originalCraftStance;
+    arrive({x: bearingX, feet: bearingFeet, z: bearingZ});
     assert.equal(await gathering.craft(bearing.request.source), true);
     const artificeBytes = readLedger('frontier-survival-v1');
     const artifice = JSON.parse(artificeBytes).receipts;
@@ -203,7 +227,8 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.equal(await settles.advance(), true);
     assert.equal(await settles.advance(), false);
     assert.equal(await settles.complete(), false);
-    arrive(ending.sighting);
+    assert.deepEqual(slot.world.base.celestialFrontierNeedlewatchRelay.sightingLine, journey.originalRelaySighting);
+    const toRelay = walkCourse(journey.route.slice(1));
     assert.equal(await settles.advance(), true);
     assert.equal(await settles.complete(), true);
     const endingScope = 'adventure:needlewatch-level', endingBytes = readLedger(endingScope);
@@ -216,6 +241,8 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.deepEqual(endingJournal.rows.map(({title, status}) => [title, status]), [[settlesNeedleQuest.name, 'completed']]);
     const endingCompleted = {status: 'completed', stage: 2, completionClaim: settlesNeedleQuest.id + ':complete'};
     assert.deepEqual(endingProgress(1), endingCompleted);
+    const fromRelay = walkCourse(journey.route.toReversed().slice(1));
+    console.log(JSON.stringify({seed,generator,routePoints:journey.route.length,toRelay,fromRelay,actualMovement:true}));
     const finish = slot.session.clock;
     close();
     slot = await openStockDuplicativeWorld(stock);

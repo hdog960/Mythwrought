@@ -1,0 +1,187 @@
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import test from 'node:test';
+import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
+import {firstAscentQuest, openFirstAscent, openReturnRoute, openUnderCrown, readWindcutSurveyorLore,
+  returnRouteQuest, underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
+import {forwardVector} from '../src/camera.mjs';
+import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
+import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
+import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {gleamstepVent, readFrontierLift, windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
+import {raycast} from '../src/voxel.mjs';
+import {nativeJournalDatabases} from './helpers/duplicative-rpg-native-journal-db.mjs';
+
+const digest = route => createHash('sha256').update(JSON.stringify(route)).digest('hex');
+const read = async file => JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/' + file, import.meta.url)));
+
+test('v93 stock temporal input takes the original first three chapters from normal spawn', async () => {
+  const [ground, branch, stockUpper, original, gleamstepApproach] = await Promise.all([
+    '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
+    '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
+    '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
+    '2026-12-12/v737-needlewatch-full-installed.json',
+    '2026-12-14/duplicative-rpg-return-windcut-to-gleamstep-v1052-native.json',
+  ].map(read));
+  const {seed, generator, vent} = branch;
+  assert.deepEqual([original.seed, original.generator], [seed, generator]);
+  assert.equal(ground.seed, seed);
+  assert.ok(gleamstepApproach.seed === seed && gleamstepApproach.forward.ok && gleamstepApproach.reverse.ok &&
+    gleamstepApproach.terrainAndPack2Exact);
+  assert.equal(digest(gleamstepApproach.route), gleamstepApproach.routeSha256);
+  assert.ok(original.pass && original.offline && branch.forward.ok && branch.reverse.ok && branch.terrainAndPack2Exact);
+  assert.equal(digest(branch.route), branch.sha);
+  assert.equal(digest(stockUpper.route), stockUpper.routeSha256);
+  assert.ok(ground.legs.every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
+  const approach = ground.legs[1].route.findIndex(point => point.join(',') === branch.start.join(','));
+  assert.ok(approach > 0);
+  const route = [...ground.legs[0].route, ...ground.legs[1].route.slice(1, approach + 1), ...branch.route.slice(1)];
+  const {indexedDB, databases} = nativeJournalDatabases();
+  const world = new FourRegionWorld(seed, fourRegionProfile(seed, generator));
+  const slot = await openStockDuplicativeWorld({indexedDB, seed, create: true, openNative: () => new Pack2LiveWorld(world)});
+  const rawStorage = {
+    length: 0,
+    key: () => null,
+    getItem: () => null,
+    setItem() { assert.fail('Unexpected local-storage write'); },
+    removeItem() { assert.fail('Unexpected local-storage removal'); },
+  };
+  const lifeDb = duplicativeLifePorts(rawStorage, indexedDB, seed, slot.session.player.id).indexedDB;
+  const readPlayer = () => {
+    const {x, y: feet, z} = slot.session.player.pose;
+    return {x, feet, z, onGround: slot.movementState().onGround};
+  };
+  const readSight = () => {
+    const {x, y, z, yaw, pitch} = slot.session.player.pose;
+    return {eye: [x, y + 1.55, z], direction: forwardVector(yaw, pitch)};
+  };
+  const ports = {indexedDB: lifeDb, world: slot.world, temporalCapture: slot, isCurrent: () => true,
+    readPlayer, readSight, resident: (x, _y, z) => slot.session.view().hasColumn(x, z)};
+  const owner = await openFirstAscent(ports);
+  const name = 'mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB;
+  function receipts(scope) {
+    const bytes = databases.get(name).get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, scope])));
+    return JSON.parse(bytes).receipts.map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
+  }
+  let hollow, crossing;
+  try {
+    const gate = world.celestialFrontierGate;
+    assert.deepEqual({...windcutVent(gate),lower:gate.launch}, vent);
+    assert.deepEqual([slot.session.player.pose.x, slot.session.player.pose.y, slot.session.player.pose.z],
+      route[0].map((coordinate, index) => coordinate + (index === 1 ? 0 : .5)));
+    assert.equal(await owner.accept(), true);
+    assert.equal(await owner.advance(), false);
+    const movement = {readWind: player => readFrontierLift(slot.world, player),
+      sampleMovement: (before, after, state) => crossing?.sampleMovement(before, after, state)};
+    let ticks = 0;
+    function step(input) {assert.ok(slot.step(input, movement)); ticks++;}
+    function toward(x, feet, z, tolerance = .14) {
+      for (let frame = 0; frame < 600; frame++) {
+        const current = readPlayer(), dx = x - current.x, dz = z - current.z;
+        const distance = Math.hypot(dx, dz);
+        if (current.onGround && Math.abs(current.feet - feet) < .035 && distance < tolerance) return;
+        step({forward: distance > .085 ? 1 : 0, yaw: Math.atan2(dx, dz)});
+      }
+      assert.fail(JSON.stringify({target: [x, feet, z], current: readPlayer()}));
+    }
+    function ride(lift, y, grounded, yaw) {
+      step({jump: true, yaw});
+      for (let frame = 0; frame < 2400; frame++) {
+        const current = readPlayer();
+        if (Math.abs(current.feet - y) < .01 && (!grounded || current.onGround)) return;
+        step({yaw});
+      }
+      assert.fail(JSON.stringify({lift, target: y, current: readPlayer()}));
+    }
+    function approachVent(lift, yaw) {
+      for (let frame = 0; frame < 1500; frame++) {
+        const current = readPlayer();
+        if (Math.hypot(lift.x - current.x, lift.z - current.z) < .13) return;
+        step({forward: 1, yaw});
+      }
+      assert.fail(JSON.stringify({lift, current: readPlayer()}));
+    }
+    for (const [x, feet, z] of route.slice(1)) toward(x + .5, feet, z + .5);
+    toward(vent.x, vent.lower, vent.z);
+    assert.equal(await owner.advance(), true);
+    const groundTicks = ticks;
+    ride(vent, vent.upper, false, 0);
+    for (const [x, feet, z] of stockUpper.route) toward(x + .5, feet, z + .5);
+    assert.equal(await owner.advance(), true);
+    assert.equal(await owner.complete(), true);
+    assert.deepEqual(receipts('adventure:windcut-first-ascent'), original.firstAscent.receipts);
+    assert.equal(slot.session.actorState(1).quests.get(firstAscentQuest.id).status, 'completed');
+    const ascentTicks = ticks;
+
+    const completed = owner => () => owner?.status() === 'completed';
+    hollow = await openUnderCrown(ports, completed(owner));
+    assert.ok(hollow);
+    assert.equal(await openReturnRoute(ports, completed(hollow)), null);
+    assert.equal(await hollow.accept(), true);
+    assert.equal(hollow.canInspect(), false);
+    const {x: gateX, z: gateZ, floor} = gate;
+    const sill = floor + 1;
+    for (const [x, z] of [[gateX + .5, gateZ - 6.65], [gateX + 15.35, gateZ - 6.65], [gateX + 15.35, gateZ + .35]])
+      toward(x, sill, z);
+    assert.equal(await hollow.advance(), true);
+    assert.equal(hollow.canInspect(), false);
+    for (const [x, z] of [[gateX + 17.5, gateZ + .35], [gateX + 17.5, gateZ + 3.5]]) toward(x, sill, z);
+    const {cell, plant} = world.celestialFrontierLanterncaps.find(({cell}) => cell.join() === original.underCrown.cell.join());
+    const {eye} = readSight();
+    const [x, y, z] = cell.map((axis, index) => axis + (plant.boxes[1][index] + plant.boxes[1][index + 3]) / 2 - eye[index]);
+    step({yaw: Math.atan2(x, z), pitch: Math.atan2(y, Math.hypot(x, z))});
+    const sight = readSight();
+    assert.deepEqual(raycast(slot.world, sight.eye, sight.direction, 4)?.hit, cell);
+    assert.equal(hollow.canInspect(), true);
+    assert.equal(await hollow.inspect(), true);
+    assert.equal(await hollow.complete(), true);
+    assert.deepEqual(receipts('adventure:windcut-under-crown'), original.underCrown.receipts);
+    assert.equal(slot.session.actorState(1).quests.get(underCrownQuest.id).status, 'completed');
+    assert.deepEqual(readWindcutSurveyorLore(owner, hollow, null).entries.map(({name, text}) => ({name, text})),
+      original.surveyorLore.entries.slice(0, 2));
+    crossing = await openReturnRoute(ports, completed(hollow));
+    assert.equal(crossing?.status(), 'available');
+    assert.equal(await crossing.accept(), true);
+    assert.equal(await crossing.advance(), false);
+    const hollowTicks = ticks;
+    for (const [x, z] of [[gateX + 17.5, gateZ + .35], [gateX + 15.35, gateZ + .35], [gateX + 15.35, gateZ - 6.65],
+      [gateX + .5, gateZ - 6.65], [gateX + .5, gateZ - 10]]) toward(x, sill, z);
+    approachVent(vent, Math.PI);
+    if (readPlayer().feet < vent.upper - .4) ride(vent, vent.upper, false, Math.PI);
+    ride(vent, vent.lower, true, Math.PI);
+    for (const [x, feet, z] of gleamstepApproach.route.slice(1)) toward(x + .5, feet, z + .5);
+    const ravine = world.celestialFrontierRavine;
+    const vents = [-1, 1].map((side, index) => ({...gleamstepVent(ravine, side), lower: ravine.launches[index]}));
+    const [north] = vents;
+    assert.deepEqual([north.x, north.lower, north.z], [282.5, 9, 486.3]);
+    assert.deepEqual([Math.floor(north.x), north.lower, Math.floor(north.z)], gleamstepApproach.route.at(-1));
+    toward(north.x, north.lower, north.z);
+    const approachTicks = ticks;
+    for (const [index, from] of vents.entries()) {
+      const to = vents[1 - index], yaw = index === 0 ? 0 : Math.PI;
+      ride(from, from.upper, false, yaw);
+      approachVent(to, yaw);
+      assert.ok(Math.abs(readPlayer().feet - to.upper) < .4);
+      ride(to, to.lower, true, yaw);
+      assert.equal(await crossing.advance(), true, 'Record the actual original grounded crossing ' + index);
+    }
+    assert.equal(await crossing.complete(), true);
+    assert.deepEqual(receipts('adventure:gleamstep-return-route'), original.returnRoute.receipts);
+    assert.equal(slot.session.actorState(1).quests.get(returnRouteQuest.id).status, 'completed');
+    assert.deepEqual(readWindcutSurveyorLore(owner, hollow, crossing).entries.map(({name, text}) => ({name, text})),
+      original.surveyorLore.entries);
+    assert.equal(slot.world.base.edits.size, 0);
+    assert.deepEqual(slot.world.pack2Snapshot().cells, []);
+    console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
+      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, ticks,
+      stockMotion: true, originalFirstAscent: true, originalUnderCrown: true, lanterncap: cell,
+      originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length}));
+  } finally {
+    crossing?.dispose();
+    hollow?.dispose();
+    owner.dispose();
+    slot.close();
+  }
+});
