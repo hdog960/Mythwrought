@@ -33,3 +33,17 @@ node tools/civilization/audit-ordinary-village-cohort.mjs NEW_REPORT.json enchan
 - Native report archive SHA-256 `cf8eefd4e3a9dfadb41023a9498e3530a3d9bca8e7b9add771902ed9cc257af2`.
 - Stage pair archive SHA-256 `de6079686cda4ddcd4dc7b2df129b21949bfafe58b031257f8e1597a925bd4bf`.
 - The candidate is a native survey result. Ordinary discovery and installed gameplay remain independent acceptance gates.
+
+
+## Ordinary owner recheck
+
+The first guarded ordinary preparation reached one full connected layout preflight after the default refusal. It returned `plot-changed` at the fresh cohort recheck, before construction staging or service readback. Raw storage, schema-1 terrain and Pack 2 stayed exact. That failed execution is retained in `first-guarded-owner-refusal.json` with SHA-256 `faf1c2276b9f119cf374c0139d657b95302f138e8ac067b44498e30553a4091c`; its measured 216,107 ms supports no throughput claim.
+
+The wider native comparison stages a private draft directly. Ordinary preparation first recomputes each physical candidate under the cohort's current source revision and final disjoint reservations. Survey metadata previously omitted the typed geometry screen from that recomputation, so a legally raised original reverted to the natural minimum during the fresh comparison. The shared survey now retains the same screen for the cohort planner. The test demonstrates both results, with the same verified alternate accepted through the owner and the changed expected layout refused when the geometry screen instead allows the minimum. The production guard retains exact candidate equality, source revision, terrain, occupancy, navigation and full materialization checks.
+
+
+The corrected actual ordinary preparation returned `ready` and named the original Village **Mosswick**. It generated the eight lots through the usual catalog search, created the exact original placement and paving pair, and reopened all eight beds and the three required services from the private staged primary. The stage archive is byte-identical to the earlier wider comparison, so both executions refer to the one existing archive. It retains the 878-cell original Medium :002 footing and 981 paved cells. Every raw source key, the schema-1 terrain image and the native Pack 2 snapshot remain exact. The 193-version catalog has the same pinned index and approval hashes as the first attempt. The 213,453 ms and 29 geometry requests cover the complete actual preparation, with no performance or timing claim. This scope qualifies native preparation and cold physical readback. The placement and paving writers, stock interactions and physical iPhone have their own acceptance gates.
+
+- Raw ready report archive SHA-256 `27b12a2fe4a2ce3274dcf377dd034c0574c273caff3425fd50514cb9bc6533fb`.
+- Exact shared stage archive SHA-256 `de6079686cda4ddcd4dc7b2df129b21949bfafe58b031257f8e1597a925bd4bf`.
+- `node --test tests/civ-plot-surface-kind.test.mjs tests/civ-hearth-door-fixture.test.mjs tests/civ-settlement-composition.test.mjs tests/civ-pack3-placement-owner.test.mjs` passed all 37 tests on the corrected owner.

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { prepareHearthVillageCohort } from '../src/civilization/cohort-placement.mjs';
 import { placeHouse } from '../src/civilization/hearth-materializer.mjs';
 import { prepareHearthTownPlacement, prepareHearthVillagePlacement, surveyHearthTownPlot, surveyHearthVillagePlot }
   from '../src/civilization/village-plot.mjs';
@@ -212,7 +213,8 @@ test('a Hearth section refusal tries the smallest higher pose that also passes t
     if (y === 7) return { ok: false, reason: 'clearance' };
     const entrance = { at: [x + 1, y + 1, z], facing: 'north' };
     if (!ground.canUseEntrance(entrance) || !ground.canConnectRoad(entrance)) return { ok: false, reason: 'road' };
-    return { ok: true, origin, turns, entrances: [entrance] };
+    return { ok: true, canonicalId: contract.canonicalId, origin, turns, entrances: [entrance],
+      bounds: { min: origin, max: [x + 3, y + 4, z + 3] } };
   }
   const result = surveyHearthVillagePlot(world, site, contract, planBuilding, options);
   assert.deepEqual(screened, [6, 7, 8]);
@@ -221,6 +223,10 @@ test('a Hearth section refusal tries the smallest higher pose that also passes t
   assert.deepEqual(result.candidate?.plan.origin, [1193, 8, 389]);
   const check = prepareHearthVillagePlacement(() => world, site, contract, planBuilding, result.candidate, options);
   assert.deepEqual(check.recheck(), { ok: true, candidate: result.candidate });
+  const cohort = screenPose => prepareHearthVillageCohort({ getWorld: () => world, site, planBuildingPlacement: planBuilding,
+    plots: [{ candidate: result.candidate, contract, supportApproach: true, detourApproach: true, screenPose }] });
+  assert.equal(cohort(options.screenPose).ok, true);
+  assert.deepEqual(cohort(() => true), { ok: false, state: 'plot-changed' });
   const original = surveyHearthVillagePlot(world, site, contract, planBuilding, { ...options, screenPose: () => true });
   assert.deepEqual(original.candidate?.plan.origin, [1193, 6, 389]);
   const refused = surveyHearthVillagePlot(world, site, contract, planBuilding, { ...options, screenPose: () => false });

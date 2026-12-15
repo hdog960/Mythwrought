@@ -33,21 +33,23 @@ export async function prepareExploredSettlement({
   const candidates = proceduralSettlementSites(world, regionX, regionZ);
   const site = candidates.next().value;
   if (!site || !acceptsSite(site)) return { ok: false, state: 'unsuitable-site' };
-  const hasRegionalAlternates = site.biome === 'enchanted-forest' && site.classification === 'village' ||
-    site.biome === 'desert' && site.classification !== 'village';
+  const forestVillage = site.biome === 'enchanted-forest' && site.classification === 'village';
+  const hasRegionalAlternates = forestVillage || site.biome === 'desert' && site.classification !== 'village';
   const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
     { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true }) :
     screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
-  const prepareAt = (siteCandidate, budget = plotBudget) => prepareProceduralSettlementRegion({
+  const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false) => prepareProceduralSettlementRegion({
     getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
     storage, indexedDB, locks, verifyWriteAuthority, isGeographicallyEligible: entry => entry.biome === site.biome,
     rankExactVillageFoundations: screenPoses,
     ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.screenPose ?? budget.verifyPose } : {}), verifyServices,
     ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
+    ...(widerForestDistricts ? { surveyForestDistricts: true, populationBeforeInfill: true } : {}),
   }, budget ? { ...scheduling, preparePlot: budget.preparePlot } : scheduling);
-  let result = await prepareAt(0);
+  let siteCandidate = 0;
+  let result = await prepareAt(siteCandidate);
   // Preserve the existing Desert Village search. A verified section refusal can
   // retry the same natural site using the shared exact roof pose screen.
   if (!screenPoses && result.state === 'construction-layout-refused' && result.sectionKey &&
@@ -59,7 +61,14 @@ export async function prepareExploredSettlement({
     if (getWorld() !== world) return { ok: false, state: 'stale-world' };
     const alternate = candidates.next().value;
     if (!alternate || alternate.biome !== site.biome || alternate.classification !== site.classification || !acceptsSite(alternate)) break;
-    result = await prepareAt(index);
+    siteCandidate = index;
+    result = await prepareAt(siteCandidate);
+  }
+  // Preserve every successful district. Once a natural Forest Village is one
+  // lot short, resume with its wider, region-bounded bearing and housing search.
+  if (forestVillage && result.state === 'incomplete-settlement' && result.plotsFound + 1 === result.minimum) {
+    if (getWorld() !== world) return { ok: false, state: 'stale-world' };
+    return prepareAt(siteCandidate, plotBudget, true);
   }
   return result;
 }
