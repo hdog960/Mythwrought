@@ -24,3 +24,7 @@ node tests/civ-craggrove-footprint-browser.mjs $freshFixturePath $freshInstalled
 ~~~
 
 The installed command uses `VEILREACH_ORIGIN`, `CHROMIUM_EXECUTABLE_PATH`, `CIV_CRAGGROVE_PROFILE`, `CIV_CRAGGROVE_RELEASE` and `CIV_CRAGGROVE_MANIFEST` from the immutable stage and the assigned browser lane. Use one new disposable profile for this fixture.
+
+## Exact v1274 installed continuation
+
+Exact v1274 `5ad1a5a4fadb37d2bb6dd9218a52c8d0e000a3ad` passed from a fresh installed Chromium profile. The existing owner preserved all eight interrupted journal writes and the correct original base primary before the disconnected stock page reopened it. Stock startup recovered both signed receipts, all six exact save owners and both original door pairs. The player reached twelve original paver and door route stops and returned through all twelve. A separate disconnected Chromium process recovered the same roof, fitting, native meadow ground and filled former flower cells, with no page or WebGL errors. The historical schema-1 control remained byte exact. The report spans 18.228 seconds from its first write to final result. This records the original one-plot installed recovery. [Exact installed report](original-craggrove-vegetation-v1274-stock-and-cold.json)
