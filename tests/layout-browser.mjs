@@ -164,6 +164,18 @@ try{
   });
   assert.ok(ordinaryBefore.seed&&ordinaryBefore.raw,'Ordinary fixture was not durably saved');
   const oldSeed=ordinaryBefore.seed;
+  // The layout and save gate uses a known admissible released-world draw.
+  // Both decisions still use the ordinary NEW WORLD menu and creation owner.
+  const freshSeed=180;
+  assert.notEqual(oldSeed,String(freshSeed));
+  await page.evaluate(seed=>{
+    const random=crypto.getRandomValues.bind(crypto);
+    crypto.getRandomValues=values=>{
+      if (!(values instanceof Int32Array) || values.length!==1) return random(values);
+      values[0]=seed;
+      return values;
+    };
+  },freshSeed);
   await page.locator('#menu').click();
   page.once('dialog',dialog=>dialog.dismiss());
   await page.locator('#newWorld').click();
@@ -184,7 +196,7 @@ try{
       actualSeed:String(window.__mythwroughtTest.snapshot().seed),canonical:localStorage.getItem(prefix+'mythwrought-v002-world-'+seed)};
   },{prefix:V8_STORAGE_PREFIX,activeKey:V8_ACTIVE_KEY,oldSeed});
   assert.equal(latest.generator,WORLD_ASCENSION_LOWEST_STAIR_GENERATOR,'Stock NEW WORLD must select the latest released generator');
-  assert.notEqual(latest.seed,oldSeed);
+  assert.equal(latest.seed,String(freshSeed));
   assert.equal(latest.active,'1');assert.equal(latest.actualSeed,latest.seed);
   assert.equal(latest.oldSeed,oldSeed);
   assert.equal(latest.oldRaw,ordinaryBefore.raw);
