@@ -397,10 +397,18 @@ export function encodeVillagePlacementStage({ site, seed, generator, plans, befo
   return terrainRunRecord(stage, version);
 }
 
+export function openVillagePlacementStageForPlans(record, scope, plans) {
+  const result = openVillagePlacementStage(record, scope);
+  if (!result.stage) return result;
+  const { stage } = result;
+  if (stage.road !== undefined || stage.service !== undefined || stage.extension !== undefined ||
+      JSON.stringify(stage.plots.map(placementIdentity)) !== JSON.stringify(plans.map(placementIdentity)))
+    return { state: 'unmatched-stage' };
+  return result;
+}
+
 export function matchesVillagePlacementPlans(record, scope, plans) {
-  const { stage } = openVillagePlacementStage(record, scope);
-  return Boolean(stage) && stage.road === undefined && stage.service === undefined && stage.extension === undefined &&
-    JSON.stringify(stage.plots.map(placementIdentity)) === JSON.stringify(plans.map(placementIdentity));
+  return Boolean(openVillagePlacementStageForPlans(record, scope, plans).stage);
 }
 
 function decodeStage(record) {

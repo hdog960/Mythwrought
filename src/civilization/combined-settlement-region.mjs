@@ -1,7 +1,7 @@
 import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-bridge.mjs';
 import { mountainV8Storage } from '../manual-biomes/mountain-v8-isolated-storage.mjs';
 import { draftVillagePlacementStorage, writeReviewedVillageSave } from './placement-save-repair.mjs';
-import { matchesVillagePlacementPlans, openVillagePlacementStage } from './placement-stage.mjs';
+import { openVillagePlacementStage, openVillagePlacementStageForPlans } from './placement-stage.mjs';
 import { prepareCityRoadPlacement, prepareTownRoadPlacement, prepareVillageRoadPlacement } from './road-placement.mjs';
 import { inspectCombinedVillagePlacement, placeCombinedVillageCohort, placeCombinedVillagePaving } from './service-placement.mjs';
 import { describeProceduralSettlement } from './settlement-identity.mjs';
@@ -33,10 +33,10 @@ export function prepareCombinedSettlementRoad(request) {
 
 function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNavigation, allowCompactPack1 = false }, readback) {
   if (!survey.isCurrent()) return { ok: false, state: 'stale-survey' };
-  const { stage } = openVillagePlacementStage(record, scope);
-  if (!stage || stage.road || stage.service || stage.extension || scope.site !== survey.site.id ||
-      !matchesVillagePlacementPlans(record, scope, survey.plots.map(({ candidate }) => candidate.plan)))
-    return { ok: false, state: 'unmatched-stage' };
+  if (scope?.site !== survey.site.id) return { ok: false, state: 'unmatched-stage' };
+  const plans = survey.plots.map(({ candidate }) => candidate.plan);
+  const { stage } = openVillagePlacementStageForPlans(record, scope, plans);
+  if (!stage) return { ok: false, state: 'unmatched-stage' };
   const storage = readback?.storage ?? draftVillagePlacementStorage(scope.seed, stage.staged);
   const { world, source } = readback?.reopened ?? openM2World(storage, planM2WorldChoice(String(scope.seed)));
   if (source !== 'primary' || world.base.generationProfile?.generator !== scope.generator)

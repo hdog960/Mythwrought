@@ -16,7 +16,7 @@ import { mountSettlementConstruction, requireSettlementOverlayCapacity } from '.
 import { villagePlacementWitnessKey, withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { readVillagePlacementSave, repairVillagePlacementSave, villagePlacementSaveKeys, writeReviewedVillageSave } from '../src/civilization/placement-save-repair.mjs';
 import { consecutiveVillageRoadStages, encodeVillagePlacementStage, inspectVillagePlacementStage, openVillagePlacementStage,
-  repairVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
+  openVillagePlacementStageForPlans, repairVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { verifyPavedVillageConnections } from '../src/civilization/village-connection.mjs';
 import { prepareVillageBridgePlacement, prepareVillageRoadPlacement, writeStagedVillagePaving } from '../src/civilization/road-placement.mjs';
 import { FourRegionWorld, fourRegionProfile } from '../src/manual-biomes/profile-world.mjs';
@@ -61,6 +61,13 @@ test('a mixed settlement witness owns its original Pack 3 bytes and recovers the
   assert.deepEqual(omittedBefore, [null, null]);
   const oldRecord = encodeVillagePlacementStage({ ...scope, plans: [plan], before: legacyBefore, staged: legacyStage });
   assert.equal(JSON.parse(oldRecord).version, 1);
+  const { stage: matched } = openVillagePlacementStageForPlans(oldRecord, scope, [plan]);
+  assert.deepEqual(matched?.before, legacyBefore);
+  assert.deepEqual(matched?.staged, legacyStage);
+  const changedPlan = { ...plan, turns: (plan.turns + 1) % 4 };
+  assert.deepEqual(openVillagePlacementStageForPlans(oldRecord, scope, [changedPlan]), { state: 'unmatched-stage' });
+  assert.deepEqual(openVillagePlacementStageForPlans(oldRecord, { ...scope, seed: seed + 1 }, [plan]), { state: 'foreign-stage' });
+  assert.deepEqual(openVillagePlacementStageForPlans(oldRecord + '{', scope, [plan]), { state: 'invalid-stage' });
   const oldStore = storageForVillageImage(seed, legacyBefore);
   const [roofKey] = villagePlacementSaveKeys(seed, keyOptions).pack3;
   await withVillagePlacementOwner({ ...options, storage: oldStore }, async owner => {
@@ -642,6 +649,7 @@ test('a controlled original Duneclasp terrain cut reopens from the exact v11 wri
   const { stage: originalStage } = openVillagePlacementStage(original, scope);
   const { seed } = scope, before = originalStage.staged, choice = planM2WorldChoice(String(seed));
   assert.equal(JSON.parse(original).version, 11);
+  assert.deepEqual(openVillagePlacementStageForPlans(original, scope, originalStage.plots), { state: 'unmatched-stage' });
   const cut = [-6597, 10, 8307], historic = [-6597, 10, 8308];
   const historicEdit = [...historic, BLOCK.STONE];
   const priorHistoric = JSON.parse(originalStage.before.base[0]).edits.find(row => row.slice(0, 3).join(',') === historic.join(','));
