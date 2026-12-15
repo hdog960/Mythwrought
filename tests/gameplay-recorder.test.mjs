@@ -5,8 +5,8 @@ import {
   MAX_CAPTURE_MS,MAX_CAPTURE_BYTES,CAPTURE_FPS,MIME_PREFERENCES,
   installGameplayRecorder,recordingMime,recordingFilename
 } from '../src/gameplay-recorder.mjs';
-test('20-second maximum and bounded recording memory',()=>{
-  assert.equal(MAX_CAPTURE_MS,20000);
+test('10-second maximum and bounded recording memory',()=>{
+  assert.equal(MAX_CAPTURE_MS,10000);
   assert.equal(MAX_CAPTURE_BYTES,24*1024*1024);
   assert.equal(CAPTURE_FPS,24);
 });
@@ -251,7 +251,7 @@ test('a pending Share keeps Save available and settles only on its original clip
   click(closeButton);
 });
 
-test('late encoder startup preserves the outer twenty-second cap and bounds finalization',t=>{
+test('late encoder startup preserves the outer ten-second cap and bounds finalization',t=>{
   const advance=recorderClock(t);
   const {controls,recorder,encoder,tracksStopped}=recorderFixture(t);
   controls.button.dispatchEvent(new Event('click'));
