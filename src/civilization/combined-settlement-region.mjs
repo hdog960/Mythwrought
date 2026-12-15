@@ -30,8 +30,8 @@ export function prepareSurveyedRoadPlacement({ survey, world, storage, retainNat
 }
 
 /** Verify paving on the proposed construction before persisting either stage. */
-export function prepareCombinedSettlementRoad(request) {
-  return prepareSettlementRoad(request);
+export function prepareCombinedSettlementRoad(request, readback) {
+  return prepareSettlementRoad(request, readback);
 }
 
 function prepareSettlementRoad({ scope, record, survey, isReserved, verifyNavigation, allowCompactPack1 = false }, readback) {
