@@ -9,6 +9,9 @@ import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs'
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {createMobSourceRevision} from '../src/mobs/source-edit-epoch.mjs';
+import {frontierNativeMaterial} from '../src/veilreach-expansion/frontier-material-sources.mjs';
+import {openGleamstepHarvest, observeFrontierHarvest} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
 import {worldSlotKey} from '../src/seeds.mjs';
 import {collides} from '../src/voxel.mjs';
 import {nativeJournalDatabases} from './helpers/duplicative-rpg-native-journal-db.mjs';
@@ -18,6 +21,12 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const [ordinary, native] = await Promise.all(['v737-needlewatch-full-installed.json', 'v734-native-needlewatch-ending.json']
     .map(async file => JSON.parse(await readFile(new URL(file, inputs), 'utf8'))));
   const {seed, generator, readingNeedle, sealedRegister: original, needleSettles: ending} = ordinary;
+  const [starter, plants, flint, spar] = await Promise.all([
+    'v664-bound-wedge-quartz-native-course.json', 'v676-botanical-crew-rush-witnesses.json',
+    'v668-native-slate-plate-ingredients.json', 'v716-native-needlewalk-spar.json',
+  ].map(async file => JSON.parse(await readFile(new URL(file, inputs), 'utf8'))));
+  assert.equal(spar.generator, generator);
+  for (const source of [starter, plants, flint, spar]) assert.equal(source.seed, seed);
   assert.ok(ordinary.pass && ordinary.offline && ordinary.returnMark.exactCold && readingNeedle.exactCold &&
     original.exactCold && ending.exactCold && native.exactCold);
   assert.deepEqual([native.seed, native.generator], [seed, generator]);
@@ -39,10 +48,12 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const progress = id => slot.session.actorState(id)?.quests?.get(sealedRegisterQuest.id) ?? null;
   const readLedger = generation => databases.get('mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB)
     .get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, generation])));
-  let slot, register, reading, sealed, settles;
+  let slot, register, reading, sealed, settles, gathering, aim;
+  const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
+  Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
   function closeOwners() {
-    settles?.dispose(); sealed?.dispose(); reading?.dispose(); register?.dispose();
-    settles = sealed = reading = register = null;
+    settles?.dispose(); sealed?.dispose(); reading?.dispose(); register?.dispose(); gathering?.dispose();
+    settles = sealed = reading = register = gathering = null;
   }
   const close = () => {closeOwners(); slot?.close();};
   const resident = (x, _y, z) => slot.session.view().hasColumn(x, z);
@@ -57,12 +68,71 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
   const openSealed = () => openSealedRegister(ports(), () => reading?.status() === 'completed',
     () => register.adventureEvidence(), () => register.observeConcealed());
   const openSettles = () => openNeedleSettles(ports(), () => sealed?.status() === 'completed',
-    () => register.adventureEvidence(), () => harvest);
+    () => register.adventureEvidence(), () => gathering.adventureEvidence());
   const endingProgress = id => slot.session.actorState(id)?.quests?.get(settlesNeedleQuest.id) ?? null;
   const arrive = ({x, feet: y, z, yaw = 0}) => {
     slot.session.arrive(slot.session.clock + 10000, 'overworld', {x, y, z, yaw, pitch: 0});
     assert.ok(readPlayer().onGround);
   };
+  function approachColumn(x, feet, z) {
+    const base = slot.world.base;
+    for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, -1], [0, 1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+      for (const dy of [0, 1, -1, 2, -2, 3, -3]) {
+        const stance = {x: x + dx + .5, feet: Math.round(feet) + dy + .001, z: z + dz + .5};
+        if (collides(base, stance.x, stance.feet, stance.z) || !collides(base, stance.x, stance.feet - .025, stance.z)) continue;
+        arrive(stance);
+        if (resident(x, feet, z)) return;
+      }
+    }
+    assert.fail('A grounded original material column could not be reached: ' + [x, feet, z]);
+  }
+  let readTarget;
+  async function mountGathering() {
+    const readRevision = createMobSourceRevision(slot.world);
+    const readEquipped = () => slot.session.actorState(slot.session.player.id).equipment.get('frontier-tool')?.itemId ?? null;
+    readTarget = () => {
+      if (!aim) return null;
+      const player = readPlayer(), eye = [player.x, player.feet + 1.55, player.z];
+      const line = aim.map((value, axis) => value - eye[axis]);
+      return observeFrontierHarvest({world: slot.world, player, eye,
+        direction: line.map(value => value / Math.hypot(...line)), residentAt: resident,
+        creative: false, revision: readRevision(), tool: readEquipped()});
+    };
+    gathering = await openGleamstepHarvest({...ports(), readTarget, readRevision, readEquipped,
+      readTime: () => Math.floor(slot.session.worldTime / 1000),
+      projectHarvest: changes => changes.every(([x, y, z, id]) => slot.world.get(x, y, z) === id || slot.world.set(x, y, z, id)),
+      readCraftPose() {
+        const {x, feet, z, onGround} = readPlayer();
+        return onGround ? [x, feet, z] : null;
+      },
+    });
+  }
+  async function gather(witness) {
+    const [x, feet, z] = witness.stance ?? [witness.body.x, witness.body.feet, witness.body.z];
+    const stance = {x, feet: Math.round(feet) + .001, z};
+    arrive(stance);
+    aim = witness.aim;
+    for (let sample = 1; sample <= 20; sample++) {
+      const cx = Math.floor(x + (aim[0] - x) * sample / 20), cz = Math.floor(z + (aim[2] - z) * sample / 20);
+      if (!resident(cx, feet, cz)) approachColumn(cx, feet, cz);
+    }
+    for (const [cx, , cz] of frontierNativeMaterial(slot.world, witness.cell)?.witness ?? []) {
+      if (!resident(cx, feet, cz)) approachColumn(cx, feet, cz);
+    }
+    arrive(stance);
+    assert.deepEqual(readTarget()?.cell, witness.cell);
+    const start = Math.floor(slot.session.clock / 1000);
+    assert.ok(gathering.start(start));
+    for (let elapsed = 100; elapsed <= 30000; elapsed += 100) {
+      slot.session.advanceTo((start + elapsed) * 1000);
+      const result = await gathering.advance(start + elapsed);
+      if (!result) continue;
+      assert.ok(result.ok, JSON.stringify(result));
+      assert.equal(slot.world.get(...witness.cell), 0);
+      return;
+    }
+    assert.fail('Original material work did not complete');
+  }
   try {
     slot = await openStockDuplicativeWorld({...stock, create: true});
     register = await openRegister();
@@ -101,6 +171,7 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     const completed = {status: 'completed', stage: 1, completionClaim: sealedRegisterQuest.id + ':complete'};
     assert.deepEqual(progress(1), completed);
 
+    await mountGathering();
     settles = await openSettles();
     assert.equal(await settles.accept(), true);
     assert.equal(await settles.advance(), false);
@@ -114,12 +185,21 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.deepEqual(JSON.parse(registerBytes).receipts.at(-1), ending.levelSource);
     assert.equal(await settles.advance(), true);
     assert.equal(await settles.advance(), false);
-    // The authenticated earlier v737 handcraft is a staged input here. The
-    // actual Register, Spirit Level inspection, and Relay visit execute again.
-    assert.equal(JSON.parse(bearing.outcome).recipeId, bearing.request.source);
-    harvest.revision = bearing.revision;
-    harvest.events.push({kind: 'artifice-crafted', sourceRef: bearing.request.source,
-      revision: bearing.revision, claim: bearing.claim});
+    for (const witness of [starter.twig, ...starter.shards, starter.fiber, plants.wedgeFiber]) await gather(witness);
+    assert.equal(await gathering.craft('artifice:recipe:bound-wedge'), true);
+    await slot.recordFrontierTool('artifice:tool:bound-wedge');
+    await gather(spar.found);
+    await gather(flint.knapping);
+    assert.equal(await gathering.craft('artifice:recipe:stone-grit'), true);
+    assert.equal(await gathering.craft(bearing.request.source), true);
+    const artificeBytes = readLedger('frontier-survival-v1');
+    const artifice = JSON.parse(artificeBytes).receipts;
+    const actualBearing = artifice.at(-1);
+    assert.deepEqual(artifice.map(receipt => receipt.request.source), native.harvestReceipts.map(receipt => receipt.request.source));
+    assert.deepEqual(artifice.flatMap(receipt => JSON.parse(receipt.outcome).cell ?? []),
+      native.harvestReceipts.flatMap(receipt => JSON.parse(receipt.outcome).cell ?? []));
+    assert.deepEqual(JSON.parse(actualBearing.outcome), {...JSON.parse(bearing.outcome), inventoryRevision: actualBearing.revision});
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:frontier-spirit-level-bearing'), {count: 1});
     assert.equal(await settles.advance(), true);
     assert.equal(await settles.advance(), false);
     assert.equal(await settles.complete(), false);
@@ -127,7 +207,11 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.equal(await settles.advance(), true);
     assert.equal(await settles.complete(), true);
     const endingScope = 'adventure:needlewatch-level', endingBytes = readLedger(endingScope);
-    assert.deepEqual(JSON.parse(endingBytes).receipts, ending.receipts);
+    const joinedBearing = JSON.stringify({id: bearing.request.source, claim: actualBearing.claim, revision: actualBearing.revision});
+    const endingExpected = structuredClone(ending.receipts);
+    endingExpected[2].request.evidence = joinedBearing;
+    endingExpected[2].outcome = joinedBearing;
+    assert.deepEqual(JSON.parse(endingBytes).receipts, endingExpected);
     const endingJournal = settles.readJournal('completed');
     assert.deepEqual(endingJournal.rows.map(({title, status}) => [title, status]), [[settlesNeedleQuest.name, 'completed']]);
     const endingCompleted = {status: 'completed', stage: 2, completionClaim: settlesNeedleQuest.id + ':complete'};
@@ -138,12 +222,14 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     register = await openRegister();
     reading = await openReading();
     sealed = await openSealed();
+    await mountGathering();
     assert.equal(sealed.status(), 'completed');
     assert.deepEqual(sealed.readJournal('completed'), journal);
     settles = await openSettles();
     assert.equal(settles.status(), 'completed');
     assert.deepEqual(settles.readJournal('completed'), endingJournal);
     assert.equal(readLedger(endingScope), endingBytes);
+    assert.equal(readLedger('frontier-survival-v1'), artificeBytes);
     assert.deepEqual(register.read().openDoors, ['concealed-stone']);
     assert.equal(readLedger(scope), sealedBytes);
     assert.equal(readLedger(original.door.request.sourceRevision), registerBytes);
@@ -164,6 +250,9 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
     assert.equal(progress(2), null);
     assert.deepEqual(endingProgress(1), endingCompleted);
     assert.equal(endingProgress(2), null);
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:frontier-spirit-level-bearing'), {count: 1});
+    assert.equal(slot.session.actorState(2).inventory.has('artifice:material:frontier-spirit-level-bearing'), false);
+    assert.equal(readLedger('frontier-survival-v1'), artificeBytes);
     assert.equal(readLedger(endingScope), endingBytes);
     assert.equal(readLedger(scope), sealedBytes);
     assert.equal(readLedger(original.door.request.sourceRevision), registerBytes);
@@ -175,6 +264,8 @@ test('Original Needlewalk finale binds the actual Register and chamber to the Re
         attempt: final.request.attemptId, claim: final.claim}}), /did not acknowledge quest-progress/);
   } finally {
     close();
+    if (priorFrame) Object.defineProperty(globalThis, 'requestAnimationFrame', priorFrame);
+    else delete globalThis.requestAnimationFrame;
     if (originalKeyRange) Object.defineProperty(globalThis, 'IDBKeyRange', originalKeyRange);
     else delete globalThis.IDBKeyRange;
   }
