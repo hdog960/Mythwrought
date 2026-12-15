@@ -53,6 +53,10 @@ test('an unmounted or unobserved construction layer stays unknown until its owne
   const read = world.get.bind(world);
   world.get = (...at) => same(at, above(surface)) ? undefined : read(...at);
   assert.equal(inspectTerrainPreparationCell(world, surface, 'cut', empty).reason, 'unknown-natural-occupancy');
+  world.get = read;
+  const natural = world.base.naturalAndLandmarkBlock.bind(world.base);
+  world.base.naturalAndLandmarkBlock = (...at) => same(at, above(surface)) ? 99999 : natural(...at);
+  assert.equal(inspectTerrainPreparationCell(world, surface, 'cut', empty).reason, 'unknown-natural-occupancy');
 });
 
 test('protected occupancy and original furnishing supports veto changes in the actual face adjacency', () => {

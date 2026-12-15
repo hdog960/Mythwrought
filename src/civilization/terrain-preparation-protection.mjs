@@ -1,6 +1,9 @@
+import { isBiome130BlockId } from '../biome130-registry.mjs';
 import { LEGACY_WORLD_MIN_Y, WORLD_MAX_Y } from '../depth.mjs';
+import { environmentGround } from '../environment-ground.mjs';
 import { isCandidateGeologyMaterial } from '../living-underworld/protected-entrance-envelope.mjs';
 import { mountainV8Material } from '../manual-biomes/mountain-v8-materials.mjs';
+import { veilreachPlant } from '../veilreach/flora.mjs';
 import { BLOCK, baseBlock, terrainHeight, worldKey } from '../voxel.mjs';
 import { physicalCellY } from '../world-height.mjs';
 import { settlementCellProtected } from './site-discovery.mjs';
@@ -10,7 +13,8 @@ const districtLandmarks = ['court', 'rotunda', 'rotundaApproach', 'twinwood', 'c
 const districtSourceCells = new WeakMap();
 const blocked = (reason, at, material) => ({ ok: false, reason, at, material });
 const validCell = at => Array.isArray(at) && at.length === 3 && at.every(Number.isSafeInteger) && physicalCellY(at[1]);
-const knownMaterial = id => Number.isSafeInteger(id) && id >= 0;
+const knownMaterial = id => Number.isSafeInteger(id) && (id >= BLOCK.AIR && id <= BLOCK.DEEPSTONE ||
+  isBiome130BlockId(id) || !!environmentGround(id) || !!mountainV8Material(id) || !!veilreachPlant(id));
 const isOrdinarySolid = id => id !== BLOCK.AIR &&
   (isCandidateGeologyMaterial(id) || mountainV8Material(id)?.terrain === true);
 
