@@ -63,12 +63,25 @@ export async function prepareUpperOrdinaryIndexedRoofWitness() {
   return prepareUpperRoofWitness(expected, proof.seed, row.fixture, proof.candidateDigests);
 }
 
+export async function prepareUpperPack3FanRoofWitness() {
+  const path = '../../docs/developer-checkpoints/evidence/2026-12-14/pack3-literal-fan-native/forest-stock-fixture.json';
+  const proof = JSON.parse(await readFile(new URL(path, import.meta.url)));
+  assert.equal(proof.id,'r1:house:enchanted-forest:small:006');
+  assert.deepEqual(proof.owner,[2,1,6]);
+  assert.equal(proof.geometry.length,72);
+  const { version:sourceVersion, owner, top, terrainSha256:stockSha256, uploadBytes } = proof;
+  return prepareUpperRoofWitness({ owner, top, stockSha256, sourceVersion, assembled:{ vertexSha256:proof.vboSha256,
+    indexSha256:proof.eboSha256 }, uploadBytes, originalInputs:proof.referenceInputs, fanIndexOffset:proof.fanIndexOffset,
+    fanIndices:proof.roofIndices, original:{ canonicalId:proof.id, sourceVersion, geometry:proof.geometry } }, proof.seed);
+}
+
 async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAssets) {
   const [cx, cz, section] = expected.owner;
-  const source = await readOriginalRoof(indexedRoofFixtures[fixtureName]);
+  const source = expected.original ?? await readOriginalRoof(indexedRoofFixtures[fixtureName]);
   assert.equal(source.sourceVersion, expected.sourceVersion);
   const rise = expected.top - Math.max(...source.geometry.map(({ at }) => at[1]));
-  const geometry = source.geometry.map(({ at: [x, y, z], ...row }) => ({ ...row, at: [cx * 16 + x, y + rise, cz * 16 + z] }));
+  const geometry = expected.original ? source.geometry : source.geometry.map(({ at: [x, y, z], ...row }) =>
+    ({ ...row, at: [cx * 16 + x, y + rise, cz * 16 + z] }));
   const values = new Map(), raw = {
     get length() { return values.size; },
     key: index => [...values.keys()][index] ?? null,
@@ -83,7 +96,7 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   const terrain = meshChunk(world, ...expected.owner);
   assert.equal(digestView(terrain), expected.stockSha256);
   const roof = createPack3LiveBridge(world, storage);
-  assert.deepEqual(roof.placeMany(geometry), { ok: true, added: geometry.length });
+  assert.deepEqual(roof.placeMany(geometry,{ allowAuthoredRoofs:Boolean(expected.original) }), { ok: true, added: geometry.length });
   let opticalReference;
   if (expected.ordinaryInputs) {
     assert.equal(roof.runtime.chunkNeedsIndex(...expected.owner), true);
@@ -97,11 +110,14 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   const mesh = composeTerrainMesh(terrain, roof.runtime, new Float32Array(), null, ...expected.owner);
   const water = pack2WaterSectionVertices(world, ...expected.owner);
   const upload = { vertices: digestView(mesh.vertices), indices: digestView(mesh.indices),
-    vertexBytes: mesh.vertices.byteLength, indexBytes: mesh.indices.byteLength, indexCount: mesh.indices.length };
+    vertexBytes: mesh.vertices.byteLength, indexBytes: mesh.indices.byteLength, indexCount: mesh.indices.length,
+    ...(mesh.fanIndexOffset!==undefined&&{fanIndexOffset:mesh.fanIndexOffset}) };
+  assert.equal(mesh.fanIndexOffset,expected.fanIndexOffset);
+  if(expected.fanIndices)assert.equal(mesh.indices.length-mesh.fanIndexOffset,expected.fanIndices);
   assert.equal(upload.vertices, expected.assembled.vertexSha256);
   assert.equal(upload.indices, expected.assembled.indexSha256);
-  assert.equal(validateUpperSectionGeometry(mesh.vertices, water, mesh.indices), expected.uploadBytes);
-  const view = groundedRoofView(world, geometry, expected.owner, expected.top, expected.ordinaryInputs ? .5 : .18);
+  assert.equal(validateUpperSectionGeometry(mesh.vertices, water, mesh.indices, null, mesh.fanIndexOffset), expected.uploadBytes);
+  const view = groundedRoofView(world, geometry, expected.owner, expected.top, expected.ordinaryInputs || expected.original ? .5 : .18);
   storage.setItem(SELECTED_SEED_KEY, String(seed));
   setMountainV8Active(raw, true);
   const legacyKey = worldSlotKey(179), legacy = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
@@ -110,12 +126,13 @@ async function prepareUpperRoofWitness(expected, seed, fixtureName, requiredAsse
   assert.ok(overlay && roof.runtime.serialize() === overlay);
   return { source: source.canonicalId, sourceVersion: source.sourceVersion, seed, generator: VEILREACH_GENERATOR, geometry,
     owner: expected.owner, key: runtimeMeshKey(cx, cz, section), ...view, upload, entries: [...values],
-    overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets, opticalReference };
+    overlayKey: roof.key, overlaySha256: upperWitnessDigest(overlay), legacyKey, legacy, requiredAssets, opticalReference,
+    ...(expected.original&&{originalInputs:expected.originalInputs,fanIndices:expected.fanIndices}) };
 }
 
 // Observe the actual installed draw. The offscreen parity replay happens only after this receipt.
 export function captureUpperCompactRoofDraw(expected) {
-  const uploads = new WeakMap(), prototype = WebGL2RenderingContext.prototype;
+  const uploads = new WeakMap(), prefixes = new WeakMap(), prototype = WebGL2RenderingContext.prototype;
   const put = prototype.bufferData, draw = prototype.drawElements;
   const digest = async bytes => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes)),
     byte => byte.toString(16).padStart(2, '0')).join('');
@@ -130,13 +147,29 @@ export function captureUpperCompactRoofDraw(expected) {
   };
   prototype.drawElements = function (mode, count, type, offset) {
     draw.call(this, mode, count, type, offset);
-    if (mode !== this.TRIANGLES || count !== expected.indexCount || type !== this.UNSIGNED_SHORT || offset || window.__upperCompactRoofDraw) return;
-    const vertices = uploads.get(this.getParameter(this.ARRAY_BUFFER_BINDING));
-    const indices = uploads.get(this.getParameter(this.ELEMENT_ARRAY_BUFFER_BINDING));
+    if (type !== this.UNSIGNED_SHORT || window.__upperCompactRoofDraw) return;
+    const fan=expected.fanIndexOffset;
+    const triangleDraw=mode===this.TRIANGLES&&count===(fan??expected.indexCount)&&offset===0;
+    const fanDraw=fan!==undefined&&mode===this.TRIANGLE_FAN&&count===expected.indexCount-fan&&offset===fan*2;
+    if(!triangleDraw&&!fanDraw)return;
+    const vertexBuffer=this.getParameter(this.ARRAY_BUFFER_BINDING);
+    const indexBuffer=this.getParameter(this.ELEMENT_ARRAY_BUFFER_BINDING);
+    if(fan!==undefined){
+      if(triangleDraw){
+        if(uploads.has(vertexBuffer)&&uploads.has(indexBuffer))prefixes.set(this,{vertexBuffer,indexBuffer});
+        return;
+      }
+      const prefix=prefixes.get(this);
+      if(fan&&(!prefix||prefix.vertexBuffer!==vertexBuffer||prefix.indexBuffer!==indexBuffer))return;
+      prefixes.delete(this);
+    }
+    const vertices = uploads.get(vertexBuffer);
+    const indices = uploads.get(indexBuffer);
     if (!vertices || !indices) return;
     void Promise.all([vertices, indices]).then(([vertexSha256, indexSha256]) => {
       if (vertexSha256 === expected.vertices && indexSha256 === expected.indices)
-        window.__upperCompactRoofDraw = { vertexSha256, indexSha256, indexCount: count };
+        window.__upperCompactRoofDraw = { vertexSha256, indexSha256, indexCount: expected.indexCount,
+          ...(fan!==undefined&&{ triangleIndices:fan, fanIndices:count, fanOffsetBytes:offset }) };
     });
   };
 }

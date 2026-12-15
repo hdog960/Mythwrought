@@ -281,8 +281,9 @@ function verifyNaturalFan(entries, [fromX, fromZ]) {
   assert.deepEqual(composeTerrainMesh(terrain,cold,empty,null,...owner),joined);
   assert.deepEqual(world.save(),before);
   return { seed,owner,overlayCells:received.length,top:Math.max(...received.map(({at})=>at[1])),
-    snapshotSha256:hash().update(saved).digest('hex'), fanIndexOffset:joined.fanIndexOffset,
+    snapshotSha256:hash().update(saved).digest('hex'), terrainSha256:hash().update(bytes(terrain)).digest('hex'),
+    fanIndexOffset:joined.fanIndexOffset,
     indexCount:joined.indices.length, roofIndices:roof.indices.length, upperStageBytes:peak, uploadBytes:staged,
     vboSha256:hash().update(bytes(joined.vertices)).digest('hex'), eboSha256:hash().update(bytes(joined.indices)).digest('hex'),
-    exactStagingBoundary:true, coldBuffersMatch:true };
+    geometry:received, exactStagingBoundary:true, coldBuffersMatch:true };
 }

@@ -19,3 +19,11 @@ node tests/civ-pack3-literal-fan-native.mjs <pinned-builder> docs/developer-chec
 ~~~
 
 The specification establishes the API contract. GPU pixel parity, driver expansion or submission overhead, exact staged terrain and water, normal saved edits, disconnected stock recovery, and physical iPhone performance require separate execution. This proof grants no building admission.
+
+## Stock candidate and installed preflight
+
+Candidate `cf774fe51f1e9507cea10f51300e2861c287acb4` preserves the existing triangle prefix, adds a fan suffix only when previous roof-only representations refuse, and counts both spans in the same stock index buffer. The first [candidate runtime report](runtime-native.json) passed the four complete original Pack 3 overlays and kept the counterexample refused before mutation. Each affected section recovered the exact mesh and collision after an ordinary remove and replace, plus a fresh owner restore. The first focused run found an older case whose intended over-budget fixture now fits. The updated test keeps that exact case as a fan acceptance witness and verifies atomic refusal with a larger fixture above the same limits. All 67 focused regressions then passed.
+
+The [grounded Forest witness](forest-stock-fixture.json) prepares 72 exact original cells inside natural seed 180 owner `[2,1,6]`. The audited total is 1,399,068 CPU staging bytes and 648,384 upload bytes. The exact staging limit succeeds and the same geometry with four additional backing bytes refuses. The 10,230 triangle indices precede 20,130 fan indices including every restart. Owner restore emits the same VBO and EBO, and the original world save remains byte exact. The stock browser fixture independently uses the normal placement bridge, preserved historical save and grounded point `[45,113,26]`.
+
+Set `CIV_UPPER_ROOF_WITNESS=fan-forest-small` in `tests/civ-upper-compact-roof-composition-browser.mjs` with the exact immutable runtime release and asset manifest. The runner requires the stock triangle prefix followed by the fan draw on the authenticated shared buffers. It then checks disconnected reload, unchanged physical shape rows, original-source attribute equality, and the same above, detail and below art thresholds using the installed shader. The browser run and physical iPhone device performance are pending.
