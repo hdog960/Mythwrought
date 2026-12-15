@@ -9,8 +9,10 @@ import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
 
+const linkedMimicPreflight=process.argv.includes('--linked-mimic-preflight');
+const linkedMimic=linkedMimicPreflight||process.argv.includes('--linked-mimic');
 const output=process.env.ALPHA_WA_ADVENTURE_REPORT;
-assert.ok(output,'Set ALPHA_WA_ADVENTURE_REPORT');
+if(!linkedMimicPreflight)assert.ok(output,'Set ALPHA_WA_ADVENTURE_REPORT');
 const adventureOrigin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4331/';
 const plan=new URL('../docs/developer-checkpoints/evidence/2026-12-12/v866-native-ordinary-adventure.json',import.meta.url);
 const [ordinary]=JSON.parse(await readFile(plan,'utf8'));
@@ -45,6 +47,7 @@ if(spawnCourse){
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
 }
 let mimicStage;
+if(linkedMimic)assert.ok(mimicCourse,'The linked encounter requires the exact source-to-bridge course');
 if(mimicCourse){
   assert.ok(spawnCourse&&rotatedSurface&&!mineOriginalScenery);
   const {seed,generator,dungeon,originalRoom,result,courseSha256}=mimicCourse;
@@ -52,14 +55,16 @@ if(mimicCourse){
     [30248,spawnCourse.generator,'fd1:3108ee8d7a856891','r1.15','r1.15',15]);
   assert.equal(courseSha256,'c6d90b00586f6c52c4cbfb899091849c4344b89a725de34cb99c22575c1193cc');
   assert.equal(sha(JSON.stringify(result.course)),courseSha256);
-  const release=process.env.ALPHA_WA_EXPECTED_RELEASE;
-  const manifestSha256=process.env.ALPHA_WA_EXPECTED_MANIFEST_SHA256;
-  assert.ok(release&&/^[a-f0-9]{64}$/.test(manifestSha256??''));
-  const response=await fetch(new URL('nonblock-stage-assets.json',adventureOrigin),{signal:AbortSignal.timeout(15000)});
-  assert.ok(response.ok);
-  const bytes=Buffer.from(await response.arrayBuffer());
-  assert.equal(sha(bytes),manifestSha256);
-  mimicStage={release,manifestSha256,version:JSON.parse(bytes).version};
+  if(!linkedMimicPreflight){
+    const release=process.env.ALPHA_WA_EXPECTED_RELEASE;
+    const manifestSha256=process.env.ALPHA_WA_EXPECTED_MANIFEST_SHA256;
+    assert.ok(release&&/^[a-f0-9]{64}$/.test(manifestSha256??''));
+    const response=await fetch(new URL('nonblock-stage-assets.json',adventureOrigin),{signal:AbortSignal.timeout(15000)});
+    assert.ok(response.ok);
+    const bytes=Buffer.from(await response.arrayBuffer());
+    assert.equal(sha(bytes),manifestSha256);
+    mimicStage={release,manifestSha256,version:JSON.parse(bytes).version};
+  }
 }
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface){
@@ -82,6 +87,30 @@ if(fullDescent){
   if(!rotatedSurface)assert.deepEqual(fullDescent.route[fullDescent.firstDescentIndex],ingress.end);
 }
 const dungeonGeneration='fd-v48-generated-site-r1';
+const linkedMimicProof=linkedMimic?await readLinkedMimicProof():null;
+if(linkedMimicPreflight){
+  const { nativeSha256, bridge, combat, completed }=linkedMimicProof;
+  console.log(JSON.stringify({seed,generator,originalRevision:mimicCourse.result.revision,deck:bridge.bridge.walkway.deck,
+    nativeSha256,terminalReceiptSha256:completed.exactReceiptSha256,combatStrikes:combat.attacks.length}));
+  process.exit(0);
+}
+if(linkedMimic)await writeFile(output,JSON.stringify({seed,generator,stage:'before linked stock launch'})+'\n',{flag:'wx'});
+
+async function readLinkedMimicProof(){
+  const bytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/'+
+    'original-underworld-30248-v1260-linked-mimic-native.json',import.meta.url));
+  const nativeSha256='2ec541f048e303cef955f1c9d70d18bb7045596acebb77f34cf66dc5f1ebf081';
+  assert.equal(sha(bytes),nativeSha256);
+  const proof=JSON.parse(bytes), {bridge,combat,completed,installedBridge}=proof;
+  assert.deepEqual([proof.seed,proof.generator,proof.inheritedRevision,bridge.bridge,installedBridge.receiptSha256],
+    [seed,generator,15,mimicCourse.result.bridge,mimicCourse.receiptSha256]);
+  assert.deepEqual([bridge.completed.revision,combat.inheritedReceiptSha256,completed.revision,
+    completed.coldTerminalExact,completed.exactReceiptSha256,completed.defeat],[
+    17,bridge.completed.exactReceiptSha256,18,true,
+    'c87509b6458489e84f33852e7b89ff74f6412f277f7cb26fb3b2a62f602c7f2b',combat.completed.defeat]);
+  assert.deepEqual(combat.attacks.map(strike=>strike.healthAfter),[34,26,18,10,2,0]);
+  return {...proof,nativeSha256};
+}
 const historical={select:SELECTED_SEED_KEY,key:worldSlotKey(179),raw:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const {chromium}=createRequire(import.meta.url)('playwright');
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
@@ -321,6 +350,106 @@ async function walkOriginalBridgeCourse(hub){
   assert.deepEqual(deck,mimicCourse.deckBlocks);
   Object.assign(report.bridgeApproach,{end,visited,receiptSha256,deckIntact:true});
   return receiptBytes;
+}
+
+async function walkLinkedMimicCombat(inherited){
+  const { bridge:bridgeProof, combat:combatProof, completed, nativeSha256 }=linkedMimicProof;
+  const { walkway, id }=bridgeProof.bridge, { deck }=walkway;
+  const encounterId='encounter:'+id, actorId=bridgeProof.completed.currentActor.id;
+  const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const deckNow=()=>page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),deck);
+  const actorNow=()=>page.evaluate(id=>window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor??null,actorId);
+  const health=()=>page.evaluate(()=>window.__mythwroughtTest.mobStatus().health);
+  const shape=({x,feet,z})=>[x-.5,feet,z-.5];
+  const revision=expected=>wait(value=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision===value,expected,45000);
+  const start=await pose();
+  assert.ok(start.onGround&&!start.creative);
+  assert.equal(sha(inherited),mimicCourse.receiptSha256);
+  assert.deepEqual(await deckNow(),mimicCourse.deckBlocks);
+  assert.equal(await actorNow(),null);
+  const proof=report.linkedMimic={nativeSha256,actorId,encounterId,deck,start,
+    inheritedReceiptSha256:sha(inherited),approach:[],strikes:[]};
+  async function step(label,stage){
+    const [x,feet,z]=stage.target;
+    const route=[shape(await pose()),[x-.5,feet,z-.5]];
+    const [step]=await walkGroundedCourse(route);
+    assert.ok(step.stance.onGround&&!step.stance.creative);
+    proof.approach.push({label,step});
+    await saveReport();
+  }
+
+  report.stage='walk the stock approach to the original Mimic deck';
+  await saveReport();
+  const stage=label=>bridgeProof.stages.find(step=>step.label===label);
+  await step('walkway approach',stage('walkway approach'));
+  await step('walkway entry',stage('walkway entry'));
+  const warning=page.getByText('The stone walkway is twitching',{exact:true});
+  await Promise.all([warning.waitFor({timeout:35000}),step('original deck contact',stage('original deck contact'))]);
+  await revision(16);
+  const landed=await wait(feet=>{
+    const p=window.__mythwroughtTest.m5ObservedPose();
+    return p.onGround&&!p.creative&&Math.abs(p.feet-feet)<.04?p:null;
+  },walkway.y+1,30000).then(value=>value.jsonValue());
+  proof.landed=landed;
+  assert.deepEqual(await deckNow(),deck.map(()=>0));
+  assert.deepEqual(JSON.parse(await read(dungeonGeneration)).receipts,
+    [...JSON.parse(inherited).receipts,bridgeProof.completed.addedReceipts[0]]);
+
+  report.stage='admit the original Mimic after the supported deck collapse';
+  await saveReport();
+  await step('original socket clearance',stage('original socket clearance'));
+  await revision(17);
+  proof.actor=await wait(id=>{
+    const hit=window.__mythwroughtTest.forgottenDepthsLiveEncounter(id);
+    return hit?.visible&&hit.actor?.grounded?hit.actor:null;
+  },actorId,80000).then(value=>value.jsonValue());
+  assert.equal(proof.actor.health,42);
+  const admitted=await read(dungeonGeneration);
+  assert.equal(sha(admitted),bridgeProof.completed.exactReceiptSha256);
+  assert.deepEqual(JSON.parse(admitted).receipts,
+    [...JSON.parse(inherited).receipts,...bridgeProof.completed.addedReceipts]);
+  const healthBefore=await health();
+  assert.equal(healthBefore,100);
+
+  report.stage='survive the original snap-lunge and defeat the same actor with stock Mine';
+  await saveReport();
+  await step('original snap-lunge reach',combatProof.stages[0]);
+  proof.healthAfterLunge=await wait(before=>{
+    const after=window.__mythwroughtTest.mobStatus().health;
+    return after>0&&after<before?after:null;
+  },healthBefore,30000).then(value=>value.jsonValue());
+  assert.equal(healthBefore-proof.healthAfterLunge,10);
+
+  for(const expected of combatProof.attacks){
+    const aim=await page.evaluate(id=>{
+      const game=window.__mythwroughtTest, player=game.m5ObservedPose();
+      const actor=game.forgottenDepthsLiveEncounter(id).actor;
+      const [x,y,z]=actor.position, dx=x-player.x, dz=z-player.z;
+      const dy=y+actor.height*.58-(player.feet+1.55);
+      game.setOrientation(Math.atan2(dx,dz),Math.atan2(dy,Math.hypot(dx,dz)));
+      return {player,target:actor.position,actorHealth:actor.health};
+    },actorId);
+    assert.ok(aim.player.onGround&&!aim.player.creative);
+    assert.equal(aim.actorHealth,expected.healthBefore);
+    await page.locator('#dig').tap();
+    const hit='Hit Dungeon Mimic ? '+(expected.healthAfter?expected.healthAfter+' health':'downed');
+    await page.getByText(hit,{exact:true}).waitFor({timeout:35000});
+    const observed=await actorNow();
+    if(expected.healthAfter)assert.equal(observed?.health,expected.healthAfter);
+    else if(observed)assert.deepEqual([observed.health,observed.state],[0,'downed']);
+    proof.strikes.push({...aim,expectedHealth:expected.healthAfter,observedHealth:observed?.health??null});
+    await saveReport();
+  }
+  await revision(18);
+  const terminal=await read(dungeonGeneration);
+  assert.equal(sha(terminal),completed.exactReceiptSha256);
+  assert.deepEqual(JSON.parse(terminal).receipts,[...JSON.parse(admitted).receipts,completed.defeat]);
+  await wait(({actorId,encounterId})=>window.__mythwroughtTest.forgottenDepthsEncounterTerminal(actorId,encounterId)&&
+    !window.__mythwroughtTest.forgottenDepthsLiveEncounter(actorId)?.actor,{actorId,encounterId},30000);
+  proof.terminal={revision:18,receiptSha256:sha(terminal),receipt:completed.defeat,health:await health()};
+  assert.ok(proof.terminal.health>0&&proof.terminal.health<=proof.healthAfterLunge);
+  await saveReport();
+  return terminal;
 }
 
 async function walkAdditionalOriginalHub(){
@@ -1014,20 +1143,22 @@ async function runUnderworldPassage(){
     await saveReport();
   }
   let reachedHub=null;
-  let bridgeReceiptBytes;
+  let bridgeReceiptBytes, terminalMimicBytes;
   if(landingCourse){
     report.stage='walk continuously from the original lowest landing to the mounted dungeon hub';
     const course=fullDescent?{...fullDescent,route:fullDescent.route.slice(fullDescent.landingIndex)}:landingCourse;
     reachedHub=await walkLandingCourse(course,spawnCourse||mineOriginalScenery?{boundedLegs:true,timeoutPerBlock:5500}:undefined);
     assert.deepEqual(await receiptCount(before.revision),before);
     if(mimicCourse)bridgeReceiptBytes=await walkOriginalBridgeCourse(reachedHub);
+    if(linkedMimic)terminalMimicBytes=await walkLinkedMimicCombat(bridgeReceiptBytes);
   }
   await page.locator('#menu').tap();
   const advanced=page.locator('#advancedMenu');
   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
   await page.locator('#save').tap();
   report.stage='offline cold recovery';
-  await page.reload();
+  const reloaded=await page.reload();
+  if(linkedMimic)assert.ok(reloaded?.fromServiceWorker());
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   await pause();
@@ -1035,7 +1166,7 @@ async function runUnderworldPassage(){
   assert.deepEqual(await receiptCount(before.revision),before);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),landingSlot),landingBefore);
   if(reachedHub){
-    assert.equal(await read(dungeonGeneration),bridgeReceiptBytes??reachedHub.receiptBytes);
+    assert.equal(await read(dungeonGeneration),terminalMimicBytes??bridgeReceiptBytes??reachedHub.receiptBytes);
     assert.deepEqual(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource()),reachedHub.dungeon);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
     report.hub={...reachedHub,originalPositions:landingCourse.route.length-(fullDescent?.landingIndex??0),
@@ -1045,9 +1176,22 @@ async function runUnderworldPassage(){
     if(spawnCourse)report.spawnApproach.stockSpawnThroughHubAndColdRecovery=true;
     if(bridgeReceiptBytes){
       const deck=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),mimicCourse.result.bridge.walkway.deck);
-      assert.deepEqual(deck,mimicCourse.deckBlocks);
       assert.equal(await page.locator('meta[data-mw-release]').getAttribute('content'),mimicStage.release);
-      report.bridgeApproach.exactColdRecovery=true;
+      if(terminalMimicBytes){
+        const { actorId,encounterId }=report.linkedMimic;
+        await wait(revision=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision===revision,18,45000);
+        assert.deepEqual(deck,mimicCourse.deckBlocks.map(()=>0));
+        const terminal=await page.evaluate(({actorId,encounterId})=>{
+          const game=window.__mythwroughtTest;
+          return {defeated:game.forgottenDepthsEncounterTerminal(actorId,encounterId),
+            actor:game.forgottenDepthsLiveEncounter(actorId)?.actor??null};
+        },{actorId,encounterId});
+        assert.deepEqual(terminal,{defeated:true,actor:null});
+        report.linkedMimic.exactColdRecovery=true;
+      }else{
+        assert.deepEqual(deck,mimicCourse.deckBlocks);
+        report.bridgeApproach.exactColdRecovery=true;
+      }
     }
   }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
@@ -1101,6 +1245,13 @@ try {
   else{
     await page.locator('#seedInput').fill(String(seed));
     await page.locator('#switchWorld').tap();
+  }
+  if(linkedMimic){
+    const selected=await wait(requested=>{
+      const profile=window.__mythwroughtTest?.fourBiomeProfile();
+      return profile?.seed===requested?profile.generator:null;
+    },seed,150000).then(value=>value.jsonValue());
+    assert.equal(selected,generator,'The original stock linked proof requires the v56 Dungeon profile');
   }
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
