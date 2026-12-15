@@ -8,6 +8,14 @@ The first four-pose comparison used Hearth approach spacing. Its initial travers
 
 The passing run took 16.949 seconds on Node 26.15.0 at source `1ed10916`. The raw v12 stage SHA-256 is `66fcc3ffe34c2232b7a849fcae6f5eb1ee1b267d9cab09cda1c4dc52be79640c`. The compressed stage SHA-256 is `6fc9b6865c33b3d3fb5b60c1d32f98a166464955bba3ce68b2dc38ebbc7f4cdb`. Installed paving, warm and disconnected stock traversal, stock edits, physical iPhone evidence and production approval remain separate.
 
+The installed fixture adds four native Pack 2 pavers and keeps the exact v12 placement followed by consecutive v12 paving. The original Town discovery is read from the signed before-image. The first road preparation attempted to rediscover the surveyed site after the tower was built and stopped when the occupied site no longer passed discovery. Using the original survey scope, the unchanged Town road owner produced a four-paver route, preserving all construction bytes. Native stock physics reached all 76 exact positions from the new street through the original lookout in 1,092 forward and 1,308 reverse ticks. The native stock ray and expanded bridge also verified a reversible loose brick at `[-2697,9,-1062]`. [Pinned runner fixture](original-temperate-watchtower-expanded-stock-fixture.json.gz)
+
+The raw paving record SHA-256 is `53d249a91a2b7a1923f20c44a73d8a828abf4242bf79f8f82ae6e960c5dd7eb9`. The stock fixture SHA-256 is `36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e`. The portable browser runner first stages the exact receipt pair in a disposable profile through the reviewed transaction owner. It then opens ordinary Survival, stages one grounded preview position at the outside road, and uses stock movement, Place, and Mine for the checks. It restarts the entire browser twice disconnected and verifies both physical owner images and receipts, including the independent schema-1 control. This fixture leaves the original static signal as authored.
+
 ~~~powershell
 node tools/civilization/audit-original-expanded-watchtower.mjs PINNED_BUILDER FRESH_REPORT.json FRESH_PLACEMENT.json.gz
+node tools/civilization/prepare-original-expanded-watchtower-stock.mjs FRESH_STOCK_FIXTURE.json.gz
+node tests/civ-original-expanded-watchtower-browser.mjs STOCK_FIXTURE.json.gz FRESH_REPORT.json --prepare
 ~~~
+
+To run installed qualification, omit `--prepare`. Supply the exact local staged origin and asset pins through `VEILREACH_ORIGIN`, `MANUAL14_WATCHTOWER_RELEASE` and `MANUAL14_WATCHTOWER_MANIFEST_SHA256`. Supply an empty disposable directory through `MANUAL14_WATCHTOWER_PROFILE` and use the existing Playwright and Chromium setup. With origin variables set, `--prepare` also verifies the served release and manifest without starting Chromium.
