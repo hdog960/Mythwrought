@@ -3,8 +3,8 @@
 // from original per-seed localStorage and IndexedDB records.
 // BUMP THIS CACHE ID whenever ANY cached asset changes before incorporation.
 const CACHE_PREFIX='mythwrought-m5-shell-';
-const CACHE_NAME=CACHE_PREFIX+'20261214-original-needlewalk-owner-rc1';
-const ASSET_RELEASE='20261214-original-needlewalk-owner-rc1';
+const CACHE_NAME=CACHE_PREFIX+'20261214-pack3-native-strip-private-rc1';
+const ASSET_RELEASE='20261214-pack3-native-strip-private-rc1';
 const SOURCE_ASSETS=[
   "./src/veilreach/generation.mjs",
   "./src/veilreach/source.mjs",
@@ -1331,6 +1331,8 @@ const SOURCE_ASSETS=[
   "./src/builder-assets/pack3-runtime.mjs",
   "./src/builder-assets/pack3-roof-compaction.mjs",
   "./src/builder-assets/pack3-roof-contact.mjs",
+  "./src/builder-assets/pack3-roof-instancing.mjs",
+  "./src/builder-assets/pack3-roof-instance-gpu.mjs",
   "./src/builder-assets/pack3.mjs",
   "./src/camera.mjs",
   "./src/canopy-walkway.mjs",
