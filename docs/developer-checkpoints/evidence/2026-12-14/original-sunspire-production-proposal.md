@@ -15,7 +15,7 @@ node tools/civilization/pack-original-sunspire-school.mjs $builder $priorProduct
 node tools/civilization/pack-original-sunspire-school.mjs $builder $priorProduction $privatePacket $visualReview
 ```
 
-The existing service writer assembles one pending candidate after authenticating the full original catalog. It preserves all 197 prior admissions, all prior geometry pins and source rows, and the receiving file byte for byte. The private terminal verification below passed with both exact turns. The packet is pending the canonical intake. The production catalog and runtime files in this checkout retain their existing versions. [Exact prior installed scope](original-sunspire-v125601-scoped-preview.md).
+The existing service writer assembled one pending candidate after authenticating the full original catalog. It preserved all 197 prior admissions, all prior geometry pins and source rows, and the receiving file byte for byte. The private terminal verification below passed with both exact turns. The canonical owner independently authenticated the raw reports and files and admitted this one original in v1263. [Exact prior installed scope](original-sunspire-v125601-scoped-preview.md).
 
 ## Terminal private stage against v1261
 
