@@ -1,8 +1,11 @@
 import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { STEP_HEIGHT } from '../physics.mjs';
 import { BLOCK, collides } from '../voxel.mjs';
-import { maxSettlementEntranceCuts, planSettlementEntranceCut, previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
-import { maxSettlementFootingFills, planBoundedFootingFill, settlementFootingContacts } from './settlement-footing-fills.mjs';
+import { maxSettlementEntranceCuts, maxSettlementTerrainCutDepth, planSettlementEntranceCut,
+  previewSettlementEntranceCuts } from './settlement-entrance-cuts.mjs';
+import { maxSettlementFootprintCuts, planSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
+import { maxSettlementFootingFills, planBoundedFootingFill, previewSettlementFootingFills,
+  settlementFootingContacts } from './settlement-footing-fills.mjs';
 import {
   readSettlementPlotBearing, settlementBiomeAt, settlementCellProtected,
 } from './site-discovery.mjs';
@@ -13,6 +16,7 @@ const searchStride = 4;
 const maxClearanceColumns = 8192;
 const maxFootingAdaptationProbes = 8;
 export const isBoundedFootingRefusal = reason => reason === 'foundation-depth' || reason === 'surface-rise';
+export const isBoundedFootprintRefusal = reason => isBoundedFootingRefusal(reason) || reason === 'foundation-budget' || reason === 'road';
 const builderSurfaceKind = (biome, contract) =>
   biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
 
@@ -50,7 +54,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
   isReserved = () => false, tradeApproach = false, supportApproach = false, detourApproach = false,
   bearingColumnAt = (x, z) => readSettlementPlotBearing(world, x, z, site.biome), screenPose, screenHigherPose = screenPose,
   clearance = createPlotClearanceCache(world), adaptEntranceTerrain = false, canAdaptFooting = () => false,
-  maxGradeCells = maxSettlementFootingFills,
+  maxGradeCells = maxSettlementFootingFills, canAdaptFootprint = () => false, maxFootprintCuts = maxSettlementFootprintCuts,
 } = {}) {
   const surfaces = new Map();
   const readRevision = createMobSourceRevision(world);
@@ -69,19 +73,24 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return surfaces.get(key);
   }
 
-  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }) {
+  function isClear({ min: [x0, y0, z0], max: [x1, y1, z1] }, grade) {
     for (let z = z0; z < z1; z++) for (let x = x0; x < x1; x++) {
       if (isReserved(x, z)) return false;
-      if (!clearance.isColumnClear(x, z, y0, y1)) return false;
+      if (grade?.columns.has(x + ',' + z)) {
+        for (let y = y0; y < y1; y++)
+          if (grade.world.get(x, y, z) !== BLOCK.AIR || settlementCellProtected(world, x, y, z)) return false;
+      } else if (!clearance.isColumnClear(x, z, y0, y1)) return false;
     }
     return true;
   }
 
-  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0, sideLength = 0, canCut) {
+  function traceApproach({ at: [x, y, z], facing }, length, straightLength = length, side = 0, sideLength = 0, canCut, grade) {
     const [dx, dz] = directions[facing];
     const route = [], fill = [];
     const cuts = [], cutKeys = canCut && new Set();
-    const prepared = cutKeys ? previewSettlementEntranceCuts(world, cutKeys) : world;
+    const terrain = grade?.world ?? world;
+    const readSurface = grade?.surfaceAt ?? surfaceAt;
+    const prepared = cutKeys ? previewSettlementEntranceCuts(terrain, cutKeys) : terrain;
     let previousY = y;
     let previousWasFilled = false;
     // Hearth lanes start beyond the exterior threshold. Trade lanes start
@@ -93,7 +102,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       const forward = offset - lateral;
       const px = x + forward * dx + lateral * side * dz;
       const pz = z + forward * dz - lateral * side * dx;
-      const surface = surfaceAt(px, pz);
+      const surface = readSurface(px, pz);
       if (surface?.kind !== surfaceKind) break;
       const fromY = surface.topY + 1;
       // Continue an existing Hearth descent only until it can meet the natural landing.
@@ -108,8 +117,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         if (!planned) break;
         cuts.push(...planned);
       } else if (Math.abs(feetY - previousY) > STEP_HEIGHT ||
-          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }) ||
-          collides(world, px + .5, feetY, pz + .5)) break;
+          feetY - fromY > 4 || !isClear({ min: [px, fromY, pz], max: [px + 1, feetY + 2, pz + 1] }, grade) ||
+          collides(terrain, px + .5, feetY, pz + .5)) break;
       route.push([px, feetY, pz]);
       previousWasFilled = feetY > fromY;
       if (previousWasFilled) fill.push({ x: px, z: pz, fromY, toYExclusive: feetY });
@@ -125,8 +134,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         if (route[index - 1][1] !== raisedY || route[index + 1][1] !== raisedY) continue;
         const support = fill.find(cell => cell.x === px && cell.z === pz);
         const fromY = support?.fromY ?? feetY;
-        if (raisedY - fromY > 4 || !isClear({ min: [px, feetY, pz], max: [px + 1, raisedY + 2, pz + 1] }) ||
-            collides(world, px + .5, raisedY, pz + .5)) continue;
+        if (raisedY - fromY > 4 || !isClear({ min: [px, feetY, pz], max: [px + 1, raisedY + 2, pz + 1] }, grade) ||
+            collides(terrain, px + .5, raisedY, pz + .5)) continue;
         route[index][1] = raisedY;
         if (support) support.toYExclusive = raisedY;
         else fill.push({ x: px, z: pz, fromY, toYExclusive: raisedY });
@@ -135,8 +144,8 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return { route, fill, cuts };
   }
 
-  function naturalApproach(anchor, length, inPlot, sourceBaseY) {
-    const straight = traceApproach(anchor, length);
+  function naturalApproach(anchor, length, inPlot, sourceBaseY, grade) {
+    const straight = traceApproach(anchor, length, length, 0, 0, undefined, grade);
     const beforeTurn = straight.route.length;
     if (!detourApproach || !supportApproach || tradeApproach || beforeTurn === 0) return straight;
     const { at: [x, y, z], facing } = anchor;
@@ -145,11 +154,11 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     if (straightReachesRoad && !(toYExclusive <= sourceBaseY)) return straight;
     const [dx, dz] = directions[facing];
     const lx = x + dx, lz = z + dz;
-    const lip = surfaceAt(lx, lz);
+    const lip = (grade?.surfaceAt ?? surfaceAt)(lx, lz);
     if (lip?.kind !== surfaceKind) return straight;
     const fromY = lip.topY + 1;
     const gap = toYExclusive - fromY;
-    if (gap > 4 || gap > 0 && !isClear({ min: [lx, fromY, lz], max: [lx + 1, toYExclusive, lz + 1] })) return straight;
+    if (gap > 4 || gap > 0 && !isClear({ min: [lx, fromY, lz], max: [lx + 1, toYExclusive, lz + 1] }, grade)) return straight;
     const support = gap > 0 ? { x: lx, z: lz, fromY, toYExclusive } : null;
     if (straightReachesRoad) {
       // Keep straight lanes grounded at the same portal step as bent lanes.
@@ -160,7 +169,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     let fallback;
     for (let sideLength = length - beforeTurn; sideLength > 0; sideLength--) {
       for (const side of [1, -1]) {
-        const bent = traceApproach(anchor, length, beforeTurn, side, sideLength);
+        const bent = traceApproach(anchor, length, beforeTurn, side, sideLength, undefined, grade);
         if (bent.route.length !== length) continue;
         // Supply the supported step between the native lane and the original portal.
         if (support) bent.fill.unshift(support);
@@ -172,12 +181,12 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     return fallback ?? straight;
   }
 
-  function approach(anchor, length, inPlot, sourceBaseY) {
-    const natural = naturalApproach(anchor, length, inPlot, sourceBaseY);
+  function approach(anchor, length, inPlot, sourceBaseY, grade) {
+    const natural = naturalApproach(anchor, length, inPlot, sourceBaseY, grade);
     if (!adaptEntranceTerrain || !gradeApproach || length !== approachLength || natural.route.length === length) return natural;
     // Keep the original threshold and the natural street connection unchanged.
     const adapted = traceApproach(anchor, length, length, 0, 0,
-      (px, pz, step) => step > 0 && step < length - 1 && !inPlot(px, pz));
+      (px, pz, step) => step > 0 && step < length - 1 && !inPlot(px, pz), grade);
     return adapted.route.length === length && adapted.cuts.length ? adapted : natural;
   }
 
@@ -207,12 +216,12 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
     }
     const minimum = { origin: [x, highest + 1, z], turns };
     const screened = screenPose?.(minimum);
-    const planAt = (pose, bearing = surfaceAt) => planBuildingPlacement(contract, pose, {
-      isClear, surfaceAt: bearing,
-      canUseEntrance: anchor => approach(anchor, 1, inPlot).route.length === 1,
-      canConnectRoad: anchor => approach(anchor, approachLength, inPlot).route.length === approachLength,
+    const planAt = (pose, bearing = surfaceAt, grade) => planBuildingPlacement(contract, pose, {
+      isClear: bounds => isClear(bounds, grade), surfaceAt: bearing,
+      canUseEntrance: anchor => approach(anchor, 1, inPlot, undefined, grade).route.length === 1,
+      canConnectRoad: anchor => approach(anchor, approachLength, inPlot, undefined, grade).route.length === approachLength,
     });
-    let plan, grading;
+    let plan, grading, footprint, grade;
     if (screened === 'pack3-section-budget' && supportApproach && !tradeApproach && contract.canonicalId?.startsWith('r1:')) {
       // Keep the natural footprint and try only the source's existing range of support.
       for (let rise = 1; rise <= contract.maxFoundationDepth; rise++) {
@@ -244,14 +253,46 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
         }
       }
     }
+    if (!plan.ok && isBoundedFootprintRefusal(plan.reason) && canAdaptFootprint()) {
+      const reservedAt = (px, _y, pz) => isReserved(px, pz);
+      for (let depth = 1; depth <= maxSettlementTerrainCutDepth; depth++) {
+        const pose = { origin: [x, highest + 1 - depth, z], turns };
+        const screened = screenPose?.(pose);
+        if (screened === false || typeof screened === 'string') continue;
+        const proposal = planSettlementFootprintCuts(world, site, contract, pose, { bearingAt: surfaceAt, reservedAt, maxCuts: maxFootprintCuts });
+        if (!proposal.ok) continue;
+        const support = planBoundedFootingFill(world, site, contract, settlementFootingContacts(contract, pose), pose.origin[1],
+          { bearingWorld: proposal.prepared, preparationCells: proposal.cuts.length, maxGradeCells, reservedAt });
+        if (!support.ok) continue;
+        const columns = new Map(proposal.cuts.map(({ at: [x, , z] }) => [x + ',' + z, pose.origin[1] - 1]));
+        for (const { at: [x, y, z] } of support.fills) columns.set(x + ',' + z, y);
+        const prepared = {
+          columns,
+          world: support.fills.length ? previewSettlementFootingFills(proposal.prepared, support.fills) : proposal.prepared,
+          surfaceAt(px, pz) {
+            const surface = surfaceAt(px, pz), topY = columns.get(px + ',' + pz);
+            return surface && topY !== undefined ? { ...surface, topY } : surface;
+          },
+        };
+        const candidate = planAt(pose, prepared.surfaceAt, prepared);
+        if (!candidate.ok || candidate.foundationCells !== support.remainingFoundationCells) continue;
+        plan = candidate;
+        grading = support;
+        footprint = proposal;
+        grade = prepared;
+        break;
+      }
+    }
     if (!plan.ok) return plan;
-    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1]));
+    const lanes = plan.entrances.map(anchor => approach(anchor, approachLength, inPlot, plan.origin[1], grade));
     const entranceCuts = lanes.flatMap(lane => lane.cuts);
-    if (entranceCuts.length > maxSettlementEntranceCuts || new Set(entranceCuts.map(({ at }) => at.join(','))).size !== entranceCuts.length)
+    if (entranceCuts.length > maxSettlementEntranceCuts ||
+        new Set(entranceCuts.map(({ at }) => at.join(','))).size !== entranceCuts.length)
       return { ok: false, reason: 'entrance-terrain-budget' };
     return { ok: true, candidate: { plan, approaches: lanes.map(lane => lane.route),
       ...(entranceCuts.length ? { entranceCuts } : {}),
-      ...(grading ? { footingFills: grading.fills, totalFoundationCells: grading.totalFoundationCells,
+      ...(footprint ? { footprintCuts: footprint.cuts, footprintBounds: footprint.bounds } : {}),
+      ...(grading ? { footingFills: grading.fills, totalFoundationCells: grading.totalFoundationCells + (footprint?.cuts.length ?? 0),
         footingBudget: contract.maxFoundationCells } : {}),
       ...(gradeApproach ? { approachFill: approachFillBeyondFoundation(lanes, plan.foundation) } : {}) } };
   };
@@ -322,6 +363,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   tradeApproach = false, supportApproach = false, detourApproach = false,
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt, clearance, screenFoundation, screenPose,
   includeFineAlignments = false, adaptEntranceTerrain = false, adaptFootingTerrain = false,
+  adaptFootprintTerrain = false, maxFootprintCuts = maxSettlementFootprintCuts,
   maxGradeCells = maxSettlementFootingFills, screenFootingFoundation,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
@@ -337,6 +379,13 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
     canAdaptFooting() {
       if (!adaptFootingTerrain || maxGradeCells < 1 || (result.footingAdaptationProbes ?? 0) >= maxFootingAdaptationProbes) return false;
       result.footingAdaptationProbes = (result.footingAdaptationProbes ?? 0) + 1;
+      return true;
+    },
+    maxFootprintCuts,
+    canAdaptFootprint() {
+      if (!adaptFootprintTerrain || maxFootprintCuts < 1 || (result.footprintAdaptationProbes ?? 0) >= maxFootingAdaptationProbes)
+        return false;
+      result.footprintAdaptationProbes = (result.footprintAdaptationProbes ?? 0) + 1;
       return true;
     },
     screenHigherPose: screenPose,
@@ -367,7 +416,9 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       const canGrade = adaptFootingTerrain && maxGradeCells > 0 && isBoundedFootingRefusal(staticRefusal) &&
         (result.footingAdaptationProbes ?? 0) < maxFootingAdaptationProbes;
       const impossibleGrade = canGrade && screenFootingFoundation?.(x, z, turns, maxGradeCells);
-      const indexedRefusal = staticRefusal && (!canGrade || impossibleGrade);
+      const canCut = adaptFootprintTerrain && maxFootprintCuts > 0 && isBoundedFootprintRefusal(staticRefusal) &&
+        (result.footprintAdaptationProbes ?? 0) < maxFootingAdaptationProbes;
+      const indexedRefusal = staticRefusal && (!canGrade || impossibleGrade) && !canCut;
       const plot = indexedRefusal ? { ok: false, reason: staticRefusal } : tryPlot(x, z, turns);
       if (indexedRefusal) result.indexedRefusals = (result.indexedRefusals ?? 0) + 1;
       if (impossibleGrade) result.footingAdaptationScreened = (result.footingAdaptationScreened ?? 0) + 1;
@@ -425,8 +476,9 @@ function prepareHearthPlacement(getWorld, site, contract, planBuildingPlacement,
     checkRevision();
     if (refusal) return Object.freeze(refusal);
     const current = createPlotPlanner(world, site, contract, planBuildingPlacement, classification, {
-      ...options, maxGradeCells: candidate.footingFills?.length,
+      ...options, maxGradeCells: candidate.footingFills?.length ?? 0, maxFootprintCuts: candidate.footprintCuts?.length ?? 0,
       canAdaptFooting: () => options.adaptFootingTerrain && Boolean(candidate.footingFills?.length),
+      canAdaptFootprint: () => options.adaptFootprintTerrain && Boolean(candidate.footprintCuts?.length),
     })(x, z, turns);
     refusal ??= stale();
     if (!refusal && !current.ok) refusal = current;

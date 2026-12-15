@@ -176,7 +176,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
   rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
   retryCityResidentialReservations = false, surveyOuterCityHousing = false,
-  adaptEntranceTerrain = false, adaptFootingTerrain = false },
+  adaptEntranceTerrain = false, adaptFootingTerrain = false, adaptFootprintTerrain = false },
   checkLayout = false, loadPlotSource = false) {
   const world = getWorld();
   if (!world) return { ok: false, state: 'world-unavailable' };
@@ -303,7 +303,7 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     selected.push(entry.canonicalId);
     reservations.push(hearthPlotReservation(candidate));
     placementOptions.push({ contract: entry.placement, candidate: structuredClone(candidate), tradeApproach, supportApproach, detourApproach,
-      adaptEntranceTerrain, adaptFootingTerrain,
+      adaptEntranceTerrain, adaptFootingTerrain, adaptFootprintTerrain,
       ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}) });
     roadExits.push(exit);
     usedSearchOptions.push(searchOptions);
@@ -335,8 +335,10 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       let exit;
       const search = scanHearthPlot(world, site, entry.placement,
         (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance, adaptEntranceTerrain, adaptFootingTerrain,
-          ...(adaptFootingTerrain ? { maxGradeCells: maxSettlementFootingFills - plots.reduce(plannedFootingCells, 0) } : {}),
+          ...options, isReserved: reservedPlot, bearingColumnAt, clearance: woodlandClearance,
+          adaptEntranceTerrain, adaptFootingTerrain, adaptFootprintTerrain,
+          ...(adaptFootingTerrain || adaptFootprintTerrain ?
+            { maxGradeCells: maxSettlementFootingFills - plots.reduce(plannedFootingCells, 0) } : {}),
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
@@ -394,8 +396,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           supportApproach: true, tradeApproach: false, detourApproach: true };
         const search = scanHearthPlot(world, site, entry.placement,
           (_contract, pose, terrain) => planFor(entry, pose, terrain), site.classification, {
-            ...options, isReserved: newPlot, bearingColumnAt, adaptEntranceTerrain, adaptFootingTerrain,
-            ...(adaptFootingTerrain ? { maxGradeCells: maxSettlementFootingFills -
+            ...options, isReserved: newPlot, bearingColumnAt, adaptEntranceTerrain, adaptFootingTerrain, adaptFootprintTerrain,
+            ...(adaptFootingTerrain || adaptFootprintTerrain ? { maxGradeCells: maxSettlementFootingFills -
               layout.reduce(plannedFootingCells, 0) - reservedHomes.reduce(plannedFootingCells, 0) } : {}),
             ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),

@@ -37,10 +37,11 @@ export function previewSettlementFootingFills(world, fills) {
 /** Certify at most one original AIR cell beneath each exact authored contact. */
 export function planBoundedFootingFill(world, site, contract, contacts, baseY, {
   maxGradeCells = maxSettlementFootingFills, reservedAt = null, knownEmptyOwners = [],
+  bearingWorld = world, preparationCells = 0,
 } = {}) {
   const fail = (reason, details = {}) => ({ ok: false, reason, ...details });
   if (!physicalCellY(baseY) || !Number.isSafeInteger(maxGradeCells) || maxGradeCells < 0 ||
-      maxGradeCells > maxSettlementFootingFills || !Array.isArray(contacts) ||
+      maxGradeCells > maxSettlementFootingFills || !Number.isSafeInteger(preparationCells) || preparationCells < 0 || !Array.isArray(contacts) ||
       ![contract?.maxFoundationDepth, contract?.maxFoundationCells, contract?.maxSurfaceRise].every(n => Number.isSafeInteger(n) && n >= 0) ||
       typeof site?.biome !== 'string' || reservedAt !== null && typeof reservedAt !== 'function' || !Array.isArray(knownEmptyOwners) ||
       contacts.length !== contract?.foundations?.length || !contacts.length ||
@@ -51,13 +52,14 @@ export function planBoundedFootingFill(world, site, contract, contacts, baseY, {
   if (!region || contacts.some(([x, z]) => !settlementRegionContains(region.regionX, region.regionZ, x, z)))
     return fail('footing-region');
 
-  const columns = contacts.map(([x, z]) => ({ x, z, bearing: readSettlementPlotBearing(world, x, z, site.biome) }));
+  const columns = contacts.map(([x, z]) => ({ x, z, bearing: readSettlementPlotBearing(bearingWorld, x, z, site.biome) }));
   const missing = columns.find(({ bearing }) => !bearing || bearing.water || !Number.isSafeInteger(bearing.topY));
   if (missing) return fail('unverified-natural-bearing', { at: [missing.x, missing.z] });
   const naturalMax = Math.max(...columns.map(({ bearing }) => bearing.topY));
   if (naturalMax >= baseY) return fail('cut-required');
   const totalFoundationCells = columns.reduce((sum, { bearing }) => sum + baseY - bearing.topY - 1, 0);
-  if (totalFoundationCells > contract.maxFoundationCells) return fail('foundation-budget', { totalFoundationCells });
+  if (totalFoundationCells + preparationCells > contract.maxFoundationCells)
+    return fail('foundation-budget', { totalFoundationCells });
 
   const target = Math.max(baseY - 1 - contract.maxFoundationDepth, naturalMax - contract.maxSurfaceRise);
   const fills = [];
@@ -73,7 +75,7 @@ export function planBoundedFootingFill(world, site, contract, contacts, baseY, {
   }
 
   if (fills.length) {
-    const prepared = previewSettlementFootingFills(world, fills);
+    const prepared = previewSettlementFootingFills(bearingWorld, fills);
     for (const { at: [x, y, z] } of fills) {
       if (readSettlementPlotBearing(prepared, x, z, site.biome)?.topY !== y)
         return fail('unverified-prepared-bearing', { at: [x, y, z] });
