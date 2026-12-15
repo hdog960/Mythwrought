@@ -153,7 +153,7 @@ if (preflight) {
   catalog.geometry.records.push({ canonicalId, version: sourceVersion, sourcePath: source.sourcePath,
     sourceExport: source.sourceExport, sourceBlob: source.sourceBlob, producerId: blueprint.id, bytes: original.raw.length });
   geometry[sourceVersion] = 'ordinary-desert-production/services';
-  const entry = { canonicalId, sourceVersion, classes: ['city'], role: 'authored Sunspire teacher and grounded classroom service',
+  const entry = { canonicalId, sourceVersion, turns: placement.orientations, classes: ['city'], role: 'authored Sunspire teacher and grounded classroom service',
     source: { path: source.sourcePath, blob: source.sourceBlob }, placement, native: receipt(paired.hash),
     terrainEvidence: proof, functional: receipt(proof[0].installed), independentFunctional: receipt(proof[1].installed),
     originalVisual: receipt(sha(reviewBytes)) };
