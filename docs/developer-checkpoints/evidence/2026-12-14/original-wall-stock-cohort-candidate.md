@@ -4,6 +4,8 @@ The prior native batch verified 304 original groups across 38 sources and four r
 
 Start with the smallest two original wall footprints. They offer four rotations each in the native evidence. Use whichever rotations and independent City sites actually pass ordinary terrain, construction and approved catalog checks. Copperhall's nine Desert walls returned zero strict bearing candidates in 44,388 poses. Sunford's nine returned zero in 338,724 poses. A new exact passing stage on eligible ground is required before the installed candidate can run there. [Copperhall refusal](original-copperhall-nine-desert-walls-v1232-native.json) · [Sunford refusal](original-sunford-nine-desert-walls-current-terrain-screen.json.gz)
 
+The exact v120 City survey added one authenticated Desert small wall on seed 1467945716, district 0 at region `[3,-1]`. The retained native City stage has two original plots and 91 pavers. It carries an unedited terrain and Pack 2 before-image. The preflight rejected an initial scope mismatch with the separate Ochrehollow Village stage archive. On the verified City terrain, the wall returned 4,502 nonflat bearings and 430 missing, wet, or different-biome surfaces across 4,932 poses. None reached the wall, road access or gate placement checks. The source-specific scan took 8.777 seconds wall time, including 1.939 seconds in the survey. [Signed City screen and replay command](original-desert-small-wall-v120-signed-city-natural-screen.json)
+
 | Original source | Footprint | Frozen version |
 | --- | --- | --- |
 | `r3:city-wall:temperate:small:1` | 83 × 73 | `66558651882713734bc65a2e9f3caf9ac51a8112fa98cb23f1dc5a840d943278` |

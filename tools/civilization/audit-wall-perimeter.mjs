@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
-import { deriveOriginalWallGateContract } from '../../src/civilization/original-wall-gate-assemblies.mjs';
+import { deriveOriginalWallGateContract, originalPlacedWallGateGroups } from '../../src/civilization/original-wall-gate-assemblies.mjs';
 import { WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR, WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR,
   WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR } from '../../src/environment-ground.mjs';
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
@@ -22,19 +22,26 @@ const allCenterPositions = flags.includes('--all-center-positions');
 const generatedSite = flags.find(flag => flag.startsWith('--v52-site='));
 const ordinarySite = flags.find(flag => flag.startsWith('--ordinary-site='));
 const ordinaryGenerator = flags.find(flag => flag.startsWith('--generator='));
+const districtOption = flags.find(flag => flag.startsWith('--ordinary-district='));
 const groupOption = flags.find(flag => flag.startsWith('--grouped-wall-evidence='));
+const wallOption = flags.find(flag => flag.startsWith('--wall='));
 const groupPath = groupOption?.slice('--grouped-wall-evidence='.length);
+const wallId = wallOption?.slice('--wall='.length);
 const ordinaryIdentity = ordinarySite?.match(/^--ordinary-site=civ:surface-v1:(-?\d+):(-?\d+):(-?\d+)$/)?.slice(1).map(Number);
 const nativeGenerator = ordinaryGenerator?.slice('--generator='.length);
+const district = districtOption ? Number(districtOption.slice('--ordinary-district='.length)) : 0;
 assert.ok(builder && flags.length === new Set(flags).size &&
-  flags.every(flag => [generatedSite, ordinarySite, ordinaryGenerator, groupOption, '--connected-galleries', '--all-center-positions'].includes(flag)) &&
+  flags.every(flag => [generatedSite, ordinarySite, ordinaryGenerator, districtOption, groupOption, wallOption,
+    '--connected-galleries', '--all-center-positions'].includes(flag)) &&
   Boolean(ordinarySite) === Boolean(ordinaryGenerator) && (!ordinaryGenerator || nativeGenerator) &&
+  (!districtOption || ordinarySite && Number.isSafeInteger(district) && district >= 0 && districtOption === '--ordinary-district=' + district) &&
   (!groupOption || ordinarySite && groupPath) &&
+  (!wallOption || groupOption && /^r3:city-wall:[a-z-]+:(?:small|medium|large):\d+$/.test(wallId)) &&
   (!ordinarySite || !generatedSite && !connectedGalleries && ordinaryIdentity?.every(Number.isSafeInteger) &&
     ordinaryIdentity[0] === (ordinaryIdentity[0] | 0)) &&
   (!generatedSite || !connectedGalleries && /^--v52-site=-?\d+,-?\d+$/.test(generatedSite)) &&
   (!allCenterPositions || connectedGalleries || generatedSite || ordinarySite),
-  'Pass the pinned Builder checkout and an existing site scope, with --generator=ID for --ordinary-site=SITE.');
+  'Pass the pinned Builder checkout and an existing site scope, with --generator=ID for --ordinary-site=SITE. Use --ordinary-district=N for a retained alternate and --wall=ID with grouped wall evidence to select one original.');
 const generator = nativeGenerator ?? (generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
 const { builderHead, builderTree, inherited, sources } = await openPinnedBuilderSources(builder);
@@ -74,7 +81,7 @@ if (generatedSite) {
 if (ordinaryIdentity) {
   const [seed, rx, rz] = ordinaryIdentity;
   const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
-  const site = discoverProceduralSettlementSite(world, rx, rz);
+  const site = discoverProceduralSettlementSite(world, rx, rz, district);
   assert.equal(site?.classification, 'city', 'The selected ordinary region must have a native City');
   assert.equal(site.id, ordinarySite.slice('--ordinary-site='.length));
   selected = { site, world };
@@ -172,7 +179,8 @@ function survey(world, site, contract, kind) {
           surfaceAt, isClear, canUseEntrance, canConnectRoad: canUseEntrance,
         });
         if (plan.ok) {
-          candidate = { origin, turns, entrances: plan.entrances.length, fillCells: plan.foundationCells };
+          candidate = { origin, turns, entrances: plan.entrances.length, fillCells: plan.foundationCells,
+            ...(wallOption && { entranceAnchors: plan.entrances.map(({ at, facing, openingId }) => ({ at, facing, openingId })) }) };
           break search;
         }
         reason = plan.reason;
@@ -190,6 +198,7 @@ const contracts = grouped ? grouped.results.filter(row => ['existing-authored-as
   .map(({ canonicalId, sourceVersion }) => ({ canonicalId, sourceVersion, criteria: archivedCriteria.get(canonicalId) })) : rows;
 const started = performance.now();
 for (const { canonicalId, sourceVersion, criteria: archived } of contracts) {
+  if (wallId && canonicalId !== wallId) continue;
   if (selected && inherited.get(canonicalId)?.biome !== selected.site.biome) continue;
   const { blueprint: original, entry } = await inherited.inspectPlacementSource(canonicalId, sourceVersion);
   const source = sources.get(canonicalId);
@@ -217,7 +226,13 @@ for (const { canonicalId, sourceVersion, criteria: archived } of contracts) {
       assert.equal(site.id, id);
       assert.equal(site.biome, entry.biome);
       assert.equal(site.classification, 'city');
-      cases.push({ id, seed, center: site.center, ...survey(world, site, contract, kind) });
+      const result = survey(world, site, contract, kind);
+      if (wallOption && result.candidate) {
+        const { origin, turns } = result.candidate;
+        result.candidate.gates = originalPlacedWallGateGroups(blueprint, { canonicalId, origin, turns });
+        assert.ok(result.candidate.gates?.length, 'The physical wall has no original gate binding');
+      }
+      cases.push({ id, seed, center: site.center, ...result });
     }
     assert.deepEqual(world.save(), prior);
   }
@@ -227,6 +242,7 @@ for (const { canonicalId, sourceVersion, criteria: archived } of contracts) {
 }
 assert.ok(results.length, 'There is no original wall source for this biome');
 console.log(JSON.stringify({ builderHead, builderTree, generator,
+  ...(districtOption && { ordinaryDistrict: district }),
   ...(grouped && { groupedEvidenceSha256: createHash('sha256').update(groupedBytes).digest('hex'),
     geometryReads: results.length, milliseconds: Math.round(performance.now() - started), productionQualified: false }),
   ...(allCenterPositions ? { allCenterPositions: true } : { offsets,
