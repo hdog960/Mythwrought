@@ -136,7 +136,7 @@ export async function surveySettlementBatched(options, {
         await yieldNow(layout ? 'layout-preflight' : 'plot-source');
         try {
           if (layout?.isCurrent()) verification = await verifyLayout(layout);
-          else if (isCurrent?.()) await preparePlot(entry, site);
+          else if (isCurrent?.()) verification = await preparePlot(entry, site);
         } catch (error) {
           if (layout?.isCurrent() || isCurrent?.()) throw error;
         }
@@ -330,11 +330,21 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
       // Exhaust the wider search for a priority plot before lower-priority
       // infill can reserve the remaining terrain.
       if (retryPriority && plotPriority(entry) <= 0) break;
+      const prepareWall = loadPlotSource && entry.category === 'city-wall';
+      if (prepareWall) {
+        const qualification = yield { entry, site, isCurrent };
+        if (!isCurrent()) return null;
+        if (qualification?.sourceRefusal) {
+          onPlotSurvey?.({ canonicalId: entry.canonicalId, slot, selectedCount: offer.count,
+            placed: false, centers: 0, attempts: 0, refusals: { [qualification.sourceRefusal]: 1 } });
+          continue;
+        }
+      }
       const options = rankedFoundations ? yield* searchOptions(entry) : searchOptions ? searchOptions(entry, site, surveyGround) : site.classification === 'city'
         ? yield* scanCityPlotOptions(entry, site, world.seed, reservedPlot, bearingColumnAt, isCurrent)
         : defaultPlotOptions(entry, site);
       if (!isCurrent()) return null;
-      if (loadPlotSource && options.centers?.length) {
+      if (loadPlotSource && !prepareWall && options.centers?.length) {
         yield { entry, site, isCurrent };
         if (!isCurrent()) return null;
       }

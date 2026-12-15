@@ -88,6 +88,36 @@ test('procedural discovery leaves a suitable primary site first and unique', () 
   assert.deepEqual(survey.read(1).sites, [primary]);
 });
 
+test('an original wall source refusal avoids district searches and reports zero tried poses', async () => {
+  const seed = 42, regionX = -9, regionZ = -10;
+  const world = new Pack2LiveWorld(new FourRegionWorld(seed, fourRegionProfile(seed, generator)));
+  const site = discoverSettlementSite(world, regionX, regionZ);
+  assert.equal(site?.classification, 'city');
+  const sourceVersion = 'd'.repeat(64);
+  const entries = Array.from({ length: 24 }, (_, i) => {
+    const [category, size] = i < 2 ? ['city-wall', 'large'] : ['house', 'medium'];
+    const canonicalId = ['r3', category, site.biome, size, i + 1].join(':');
+    return { canonicalId, category, sourceVersion, biome: site.biome, size,
+      settlements: ['city'], placement: { canonicalId, sourceVersion, dimensions: [83, 16, 73], orientations: [0],
+        setbacks: 1, surfaceKinds: [site.biome] } };
+  });
+  const refused = [];
+  const result = await surveySettlementBatched({ getWorld: () => world, regionX, regionZ, candidatesPerPlot: 2,
+    catalog: { query: () => entries, get: id => entries.find(entry => entry.canonicalId === id),
+      planPlacement: () => assert.fail('A source refusal cannot reach placement') },
+    isGeographicallyEligible: () => true,
+    plotOptions(entry) {
+      assert.equal(entry.category, 'house', 'An invariant wall refusal needs no terrain centers');
+      return { centers: [] };
+    },
+    onPlotSurvey(report) { if (report.canonicalId.startsWith('r3:city-wall:')) refused.push(report); },
+  }, { yieldToHost: () => {}, preparePlot: () => ({ sourceRefusal: 'original-wall-pack3-capacity' }) });
+  assert.equal(result.state, 'incomplete-settlement');
+  assert.equal(refused.length, 1);
+  assert.ok(refused.every(({ attempts, centers, refusals }) => attempts === 0 && centers === 0 &&
+    refusals['original-wall-pack3-capacity'] === 1));
+});
+
 test('Desert Town terrain alternatives preserve the primary, region and seeded class', () => {
   const world = { seed: 1467945716, generationProfile: { generator }, edits: new Map(), environmentCaves: new Map(),
     naturalUnderworldCutAt: () => false, shatteredPeaksDiscoveryReserves: () => false,

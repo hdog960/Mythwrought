@@ -135,6 +135,32 @@ test('the City module screen checks exact section fit only within the seed-wide 
   assert.equal(screening.verifyPlot(boundary, { plan }), true);
 });
 
+test('an original City wall refuses invariant material or Pack 3 count before any terrain pose', async () => {
+  const city = { ...site, classification: 'city' };
+  const material = { canonicalId: 'r3:city-wall:desert:small:1', sourceVersion };
+  const capacity = { canonicalId: 'r3:city-wall:temperate:small:1', sourceVersion };
+  const boundary = { canonicalId: 'r3:city-wall:temperate:small:2', sourceVersion };
+  let reads = 0;
+  const catalog = { async loadBlueprint(id) {
+    reads++;
+    let cells;
+    if (id === material.canonicalId) cells = [[0, 1, 0, 'pack5:002']];
+    else {
+      const size = id === capacity.canonicalId ? PACK3_RUNTIME_LIMIT + 1 : PACK3_RUNTIME_LIMIT;
+      cells = Array.from({ length: size }, (_, x) => [x, 1, 0, 'pack3:019']);
+    }
+    return { id, type: 'city-wall', envelope: { width: cells.length, height: 2, depth: 1 }, modules: [{ cells }] };
+  } };
+  const screen = createCityPlotBudgetScreen(catalog, () => assert.fail('Walls retain their original owner'));
+  assert.deepEqual(await screen.preparePlot(material, city), { sourceRefusal: 'original-wall-material' });
+  assert.deepEqual(await screen.preparePlot(capacity, city), { sourceRefusal: 'original-wall-pack3-capacity' });
+  assert.deepEqual(await screen.preparePlot(capacity, city), { sourceRefusal: 'original-wall-pack3-capacity' });
+  assert.equal(await screen.preparePlot(boundary, city), undefined);
+  assert.equal(reads, 3);
+  assert.equal(screen.verifyPose(material, { origin: [0, 5, 0], turns: 0 }), false);
+  assert.equal(screen.verifyPose(capacity, { origin: [160, 15, 0], turns: 3 }), false);
+});
+
 test('original building counts are available independently of catalog and terrain capacity', () => {
   const forest = { id: 'civ:surface-v1:17666723:-1:-1', biome: 'enchanted-forest', classification: 'village' };
   const catalog = { query: () => [], get: () => null, planPlacement: () => null };

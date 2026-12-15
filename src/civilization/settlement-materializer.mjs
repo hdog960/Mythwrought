@@ -36,6 +36,11 @@ const wallMaterials = new Set(['builtin:stone', 'builtin:wood', 'pack2:017', 'pa
 export const isOriginalModuleBlueprint = blueprint => /^r3[ab]?:/.test(blueprint.id) &&
   blueprint.envelope && Array.isArray(blueprint.modules);
 
+function originalWallAcceptsMaterial(blueprint, asset) {
+  return blueprint.gateAssemblies ? wallMaterials.has(asset) :
+    /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
+}
+
 function originalWallPlot(blueprint, plan) {
   const { x, y, z, width, height, depth } = blueprint.envelope;
   const dimensions = [width, height, depth];
@@ -65,9 +70,7 @@ function originalWallPlot(blueprint, plan) {
   const doors = readOriginalWallDoors(blueprint);
   const staticPlacements = blueprint.modules.flatMap(({ cells }) => cells.map(([x, y, z, asset, ...extra]) => {
     const cell = [x, y, z];
-    const material = blueprint.gateAssemblies ? wallMaterials.has(asset) :
-      /^(?:builtin:(?:stone|wood)|biome130:\d{3}|pack[1-4]:\d{3})$/.test(asset);
-    if (extra.length || !inEnvelope(cell) || !material)
+    if (extra.length || !inEnvelope(cell) || !originalWallAcceptsMaterial(blueprint, asset))
       throw Error('Original wall cell needs a verified material and orientation: ' + asset);
     return { at: cell, asset };
   }));
@@ -117,12 +120,26 @@ function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false,
   const profiles = new Map();
   return Object.freeze({
     async preparePlot(entry, site) {
-      if (!/^r3[ab]?:/.test(entry.canonicalId) || profiles.has(entry)) return;
+      if (!/^r3[ab]?:/.test(entry.canonicalId)) return;
+      if (profiles.has(entry)) return profiles.get(entry)?.sourceRefusal;
       const blueprint = await catalog.loadBlueprint(entry.canonicalId, { settlement: site.classification, version: entry.sourceVersion });
       if (!blueprint) throw Error('Original module source is unavailable: ' + entry.canonicalId);
       if (!isOriginalModuleBlueprint(blueprint)) {
         profiles.set(entry, null);
         return;
+      }
+      if (blueprint.type === 'city-wall') {
+        let pack3Cells = 0, unsupported = false;
+        for (const { cells } of blueprint.modules) for (const [, , , asset, ...extra] of cells) {
+          if (extra.length || !originalWallAcceptsMaterial(blueprint, asset)) unsupported = true;
+          if (asset.startsWith('pack3:')) pack3Cells++;
+        }
+        const sourceRefusal = unsupported ? 'original-wall-material' :
+          pack3Cells > PACK3_RUNTIME_LIMIT ? 'original-wall-pack3-capacity' : undefined;
+        if (sourceRefusal) {
+          profiles.set(entry, { sourceRefusal });
+          return sourceRefusal;
+        }
       }
       const cells = originalModuleStaticPlacements(blueprint, entry.sourceVersion).filter(({ asset }) => /^pack[14]:/.test(asset));
       if (cells.length > manual14Capacity) {
@@ -135,7 +152,7 @@ function createOriginalModuleBudgetScreen(catalog, { allowCompactPack1 = false,
     },
     verifyPose(entry, plan) {
       const profile = profiles.get(entry);
-      if (profile?.overCapacity) return false;
+      if (profile?.overCapacity || profile?.sourceRefusal) return false;
       if (!profile?.cells.length) return true;
       const [x, y, z] = plan.origin;
       if (profile.heights.some(height => !physicalCellY(y + height))) return false;
@@ -161,7 +178,8 @@ export function createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor, o
   const verifyPose = (entry, pose) => roof.verifyPose(entry, pose) && modules.verifyPose(entry, pose);
   return Object.freeze({
     async preparePlot(entry, site) {
-      await Promise.all([roof.preparePlot(entry, site), modules.preparePlot(entry, site)]);
+      const [, sourceRefusal] = await Promise.all([roof.preparePlot(entry, site), modules.preparePlot(entry, site)]);
+      return sourceRefusal && { sourceRefusal };
     },
     verifyPose,
     verifyPlot: (entry, { plan }) => verifyPose(entry, plan),

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { basename, resolve } from 'node:path';
 import { gunzipSync } from 'node:zlib';
+import { MANUAL14_EXPANDED_MAX_ROWS } from '../../src/builder-assets/manual14-expanded-documents.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { isSettlementSizeEligible } from '../../src/civilization/settlement-catalog-offer.mjs';
 import { classificationContractSha256 } from './original-building-architecture.mjs';
@@ -25,7 +26,9 @@ function originalModuleOverlayBound(row) {
   // cell. The separately mounted wall and gate assemblies have their own proof.
   if (row.schema !== 'original-modules' || !/^r3[ab]?:/.test(row.canonicalId) || row.category === 'city-wall') return null;
   const cells = row.owners.reduce((total, [owner, count]) => owner === 'pack1' || owner === 'pack4' ? total + count : total, 0);
-  return cells > MANUAL14_MAX_CELLS ? { owner: 'manual14', minimumCells: cells, limit: MANUAL14_MAX_CELLS } : null;
+  if (cells <= MANUAL14_MAX_CELLS) return null;
+  return { owner: 'manual14', minimumCells: cells, limit: MANUAL14_MAX_CELLS,
+    expandedLimit: MANUAL14_EXPANDED_MAX_ROWS, expandedCountFits: cells <= MANUAL14_EXPANDED_MAX_ROWS };
 }
 
 async function readReadyServiceCandidates(directory, { builderHead, builderTree, sources, approvals }) {
@@ -260,9 +263,15 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
   }
   assert.equal(admitted.size + Object.values(totals).reduce((sum, value) => sum + value, 0), members.length);
   assert.equal(totals['ready-for-admission'], ready?.candidates.size ?? 0);
+  const manual14Bounds = output.flatMap(({ constructionBound }) => constructionBound ? [constructionBound] : []);
+  const expandedManual14CountFits = manual14Bounds.filter(({ expandedCountFits }) => expandedCountFits).length;
   return { evidenceScope: 'Frozen Builder evidence and source-matched runtime qualification queue',
     architectureSha256: architecture.digest, geometryReads: 0, evidenceDocuments: documents.size, reconciled: output.length,
     milliseconds: Math.round(performance.now() - began), inheritedEvidence: reusable, pendingActions: totals,
+    manual14CountScreen: { scope: 'Pending exact original module counts in an empty seed. Receiving and physical qualification remain required.',
+      legacyLimit: MANUAL14_MAX_CELLS, expandedLimit: MANUAL14_EXPANDED_MAX_ROWS,
+      overLegacyLimit: manual14Bounds.length, fitsExpandedCount: expandedManual14CountFits,
+      overExpandedLimit: manual14Bounds.length - expandedManual14CountFits },
     runtimeInputs, staleRuntimeSources, ...(ready && { candidateDecisionSha256: ready.digest }),
     sharedDependencies: [...dependencies].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en')), reconciliation: output };
 }
