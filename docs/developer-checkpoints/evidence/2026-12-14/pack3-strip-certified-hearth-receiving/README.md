@@ -18,8 +18,11 @@ The complete original Hearth qualifier reused its existing pinned Builder source
 
 The captured whole-receiving raw reports call the ancestor immutable stage `candidateStage`. They ran the one-line resolver correction against that ancestor in the isolated working tree. Raw execution bytes remain unchanged. The tested Pack 3 runtime SHA-256 is `ee5b617e4b508ba9f4a53479adb60085e020ca288e9e2fa3cd5195003a0e39e8` and Hearth qualifier SHA-256 is `0da9f9447925b73d9985c1ef751e2a17e54a54a99eed528b800bde74aad8ce6b`. The replay collector now labels the ancestor `baseStage` and emits those actual module hashes.
 
+The follow-up regression suite passed 61 of 61 tests in 117.821 seconds. The run used one test worker after a 2,717 MiB free-memory sample. Its scope included existing Pack 3 save and signed-generation recovery, prior Pack 3 and Manual 1/4 limits, 256 exact authored roof orientations and contact masks, and the GPU instance port's mock upload, draw and cleanup checks.
+
 ~~~text
 node tests/civ-pack3-roof-instance-original-receiving-native.mjs <pinned-builder> <new-report.json> forest-snow
 node tests/civ-pack3-roof-instance-original-receiving-native.mjs <pinned-builder> <new-report.json> desert
+node --test --test-concurrency=1 tests/pack3-runtime-stage.test.mjs tests/pack3-literal-roof.test.mjs tests/pack3-dense-builder-budget.test.mjs tests/pack3-live.test.mjs tests/civ-pack3-placement-owner.test.mjs tests/pack3-roof-instance-gpu.test.mjs
 ~~~
 
