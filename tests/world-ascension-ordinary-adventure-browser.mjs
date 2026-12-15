@@ -11,6 +11,7 @@ import {GENERATED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherw
 
 const output=process.env.ALPHA_WA_ADVENTURE_REPORT;
 assert.ok(output,'Set ALPHA_WA_ADVENTURE_REPORT');
+const adventureOrigin=process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4331/';
 const plan=new URL('../docs/developer-checkpoints/evidence/2026-12-12/v866-native-ordinary-adventure.json',import.meta.url);
 const [ordinary]=JSON.parse(await readFile(plan,'utf8'));
 const {ingress,caves}=ordinary;
@@ -37,10 +38,28 @@ const mineOriginalScenery=process.argv.includes('--mine-original-scenery');
 const fullDescent=landingCourse?.surface?landingCourse:null;
 const spawnPath=process.env.ALPHA_WA_SPAWN_ROUTE;
 const spawnCourse=await readCourse(spawnPath);
+const mimicCourse=await readCourse(process.env.ALPHA_WA_MIMIC_COURSE);
 if(spawnCourse){
   assert.ok(rotatedSurface&&fullDescent,'The original spawn prefix belongs to the complete rotated route');
   assert.deepEqual([spawnCourse.seed,spawnCourse.generator,spawnCourse.fixtureCells.at(-1)],
     [fullDescent.seed,fullDescent.generator,fullDescent.surface]);
+}
+let mimicStage;
+if(mimicCourse){
+  assert.ok(spawnCourse&&rotatedSurface&&!mineOriginalScenery);
+  const {seed,generator,dungeon,originalRoom,result,courseSha256}=mimicCourse;
+  assert.deepEqual([seed,generator,dungeon.graph,originalRoom,result.bridge.roomId,result.revision],
+    [30248,spawnCourse.generator,'fd1:3108ee8d7a856891','r1.15','r1.15',15]);
+  assert.equal(courseSha256,'c6d90b00586f6c52c4cbfb899091849c4344b89a725de34cb99c22575c1193cc');
+  assert.equal(sha(JSON.stringify(result.course)),courseSha256);
+  const release=process.env.ALPHA_WA_EXPECTED_RELEASE;
+  const manifestSha256=process.env.ALPHA_WA_EXPECTED_MANIFEST_SHA256;
+  assert.ok(release&&/^[a-f0-9]{64}$/.test(manifestSha256??''));
+  const response=await fetch(new URL('nonblock-stage-assets.json',adventureOrigin),{signal:AbortSignal.timeout(15000)});
+  assert.ok(response.ok);
+  const bytes=Buffer.from(await response.arrayBuffer());
+  assert.equal(sha(bytes),manifestSha256);
+  mimicStage={release,manifestSha256,version:JSON.parse(bytes).version};
 }
 if(landingOnly)assert.ok(landingCourse?.saveUnchanged&&!fullDescent&&landingCourse.forward?.ok&&landingCourse.reverse?.ok);
 if(rotatedSurface){
@@ -261,6 +280,47 @@ async function walkLandingCourse(course,{boundedLegs=false,timeoutPerBlock=0}={}
   if(process.env.ALPHA_WA_DUNGEON_IMAGE)
     await page.screenshot({path:process.env.ALPHA_WA_DUNGEON_IMAGE});
   return {visited,rooms,receiptBytes,dungeon};
+}
+
+async function walkOriginalBridgeCourse(hub){
+  assert.equal(sha(hub.receiptBytes),mimicCourse.inheritedReceiptSha256);
+  assert.deepEqual(hub.dungeon,mimicCourse.dungeon);
+  const closeEnough=({x,feet,z},target)=>Math.hypot(x-target.x,feet-target.feet,z-target.z)<.23;
+  const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
+  const start=await pose();
+  assert.ok(start.onGround&&!start.creative&&closeEnough(start,mimicCourse.inheritedGroundedStance));
+  const {result,addedReceipts,courseSha256,receiptSha256}=mimicCourse;
+  const expected=[...JSON.parse(hub.receiptBytes).receipts,...addedReceipts];
+  const buttons={key:'Take dungeon key',hatch:'Open stair hatch'};
+  const stages=[];
+  report.bridgeApproach={stage:mimicStage,courseSha256,start,stages};
+  report.stage='walk from the original hub to the bridge without moving the player by fixture';
+  await saveReport();
+  let cursor=[start.x-.5,start.feet,start.z-.5], visited=[];
+  for(const step of result.course){
+    if(step.kind==='walk'){
+      visited.push(...await walkGroundedCourse([cursor,step.point]));
+      cursor=step.point;
+      continue;
+    }
+    assert.ok(step.kind==='observe'||Object.hasOwn(buttons,step.kind));
+    report.stage='verify original '+step.kind+' '+step.id;
+    if(step.kind!=='observe')await page.getByRole('button',{name:buttons[step.kind],exact:true}).tap();
+    await wait(revision=>window.__mythwroughtTest.forgottenDepthsDiscovery()?.revision>=revision,step.revision,45000);
+    const live=JSON.parse(await read(dungeonGeneration));
+    assert.deepEqual(live.receipts.slice(0,step.revision),expected.slice(0,step.revision));
+    stages.push({kind:step.kind,id:step.id,revision:step.revision,visited});
+    visited=[];
+    await saveReport();
+  }
+  const end=await pose();
+  assert.ok(end.onGround&&!end.creative&&closeEnough(end,result.groundedPose));
+  const receiptBytes=await read(dungeonGeneration);
+  assert.equal(sha(receiptBytes),receiptSha256);
+  const deck=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),result.bridge.walkway.deck);
+  assert.deepEqual(deck,mimicCourse.deckBlocks);
+  Object.assign(report.bridgeApproach,{end,visited,receiptSha256,deckIntact:true});
+  return receiptBytes;
 }
 
 async function walkAdditionalOriginalHub(){
@@ -954,11 +1014,13 @@ async function runUnderworldPassage(){
     await saveReport();
   }
   let reachedHub=null;
+  let bridgeReceiptBytes;
   if(landingCourse){
     report.stage='walk continuously from the original lowest landing to the mounted dungeon hub';
     const course=fullDescent?{...fullDescent,route:fullDescent.route.slice(fullDescent.landingIndex)}:landingCourse;
     reachedHub=await walkLandingCourse(course,spawnCourse||mineOriginalScenery?{boundedLegs:true,timeoutPerBlock:5500}:undefined);
     assert.deepEqual(await receiptCount(before.revision),before);
+    if(mimicCourse)bridgeReceiptBytes=await walkOriginalBridgeCourse(reachedHub);
   }
   await page.locator('#menu').tap();
   const advanced=page.locator('#advancedMenu');
@@ -973,7 +1035,7 @@ async function runUnderworldPassage(){
   assert.deepEqual(await receiptCount(before.revision),before);
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),landingSlot),landingBefore);
   if(reachedHub){
-    assert.equal(await read(dungeonGeneration),reachedHub.receiptBytes);
+    assert.equal(await read(dungeonGeneration),bridgeReceiptBytes??reachedHub.receiptBytes);
     assert.deepEqual(await page.evaluate(()=>window.__mythwroughtTest.forgottenDepthsSource()),reachedHub.dungeon);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),terrainKey),terrainBefore);
     report.hub={...reachedHub,originalPositions:landingCourse.route.length-(fullDescent?.landingIndex??0),
@@ -981,6 +1043,12 @@ async function runUnderworldPassage(){
     if(fullDescent)Object.assign(report.surface,{nativePositions:fullDescent.route.length,stagedSurfaceStartOnly:!spawnCourse,
       fullRouteContinuous:true,exactOfflineRecovery:true});
     if(spawnCourse)report.spawnApproach.stockSpawnThroughHubAndColdRecovery=true;
+    if(bridgeReceiptBytes){
+      const deck=await page.evaluate(cells=>cells.map(cell=>window.__mythwroughtTest.block(...cell)),mimicCourse.result.bridge.walkway.deck);
+      assert.deepEqual(deck,mimicCourse.deckBlocks);
+      assert.equal(await page.locator('meta[data-mw-release]').getAttribute('content'),mimicStage.release);
+      report.bridgeApproach.exactColdRecovery=true;
+    }
   }
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),historical.key),historical.raw);
   if(mineOriginalScenery){
@@ -1016,7 +1084,7 @@ try {
     localStorage.setItem(key,raw);
     for(const [key,bytes] of occupiedWorlds)localStorage.setItem(key,bytes);
   },{...historical,randomSeed:randomRotated?seed:null,occupiedWorlds});
-  const launch=(process.env.VEILREACH_ORIGIN??'http://127.0.0.1:4331/')+'?alpha-preview';
+  const launch=adventureOrigin+'?alpha-preview';
   await page.goto(launch);
   await wait(()=>Boolean(window.__mythwroughtTest));
   assert.equal(await page.evaluate(async()=>{
@@ -1025,6 +1093,7 @@ try {
   }),true);
   await wait(()=>Boolean(navigator.serviceWorker.controller));
   report.release=await page.locator('meta[data-mw-release]').getAttribute('content');
+  if(mimicStage)assert.equal(report.release,mimicStage.release);
   await context.setOffline(true);
   report.stage='ordinary '+generator.split('-').at(-1)+' creation';
   await page.locator('#menu').tap();

@@ -10,7 +10,9 @@ import { prepareBrowserExpedition } from './prepare-browser-expedition.mjs';
 import { createNativeDungeonDatabase } from './native-dungeon-database.mjs';
 
 const [output, ...extra] = process.argv.slice(2);
-assert.ok(output && !extra.length, 'Pass a fresh native report path');
+assert.ok(output && (extra.length === 0 || extra.length === 1 && extra[0] === '--course'),
+  'Pass a fresh native report path and optionally --course');
+const recordCourse = extra.includes('--course');
 const fixture = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/original-underworld-30248-v56-v1237-stock-installed.json.gz', import.meta.url);
 const sha = raw => createHash('sha256').update(raw).digest('hex');
 const bytes = await readFile(fixture);
@@ -35,7 +37,7 @@ const installedStance = hub.visited.at(-1).stance;
 assert.deepEqual(hub.visited.at(-1).point, hub.dungeon.hub);
 const rows = new Map([[starting.scope, hub.receiptBytes]]);
 const result = await prepareBrowserExpedition(seed, 'r1.15', {
-  selectBridge: true, native: { world, storage, indexedDB: createNativeDungeonDatabase(rows) },
+  selectBridge: true, recordCourse, native: { world, storage, indexedDB: createNativeDungeonDatabase(rows) },
   resume: { room: 'r0.1', pose: installedStance, revision: starting.revision },
 });
 const verified = JSON.parse(rows.get(starting.scope));
@@ -74,6 +76,7 @@ const report = {
   inheritedReceiptSha256: sha(hub.receiptBytes), inheritedRevision: starting.revision,
   inheritedGroundedStance: installedStance, originalRoom: 'r1.15', result,
   addedReceipts, receiptSha256: sha(rows.get(starting.scope)),
+  ...(recordCourse && { courseSha256: sha(JSON.stringify(result.course)) }),
   unchangedTerrainSha256: sha(terrainBytes), nativeColdExact: true, deckBlocks, installedBridge: false,
 };
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });
