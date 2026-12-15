@@ -34,7 +34,7 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_SUNGATE_BATH_COLD_PROOF: sungateBathColdProof,
   CIV_WHITEHOOK_RELEASE: whitehookRelease, CIV_WHITEHOOK_MANIFEST_SHA256: whitehookManifest,
   CIV_WHITEHOOK_PAID_PROOF: whitehookPaidProof, CIV_WHITEHOOK_VISUAL_PLAN: whitehookPlanPath,
-  CIV_WHITEHOOK_VISUAL_DIR: whitehookVisualDir } = process.env;
+  CIV_WHITEHOOK_VISUAL_DIR: whitehookVisualDir, CIV_WHITEHOOK_RETRY_PROOF: whitehookRetryPath } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 const capturePreflight = option === '--qasr-capture-preflight';
@@ -42,9 +42,10 @@ const whitehookId = 'r1:farm-barn:snow:small:003';
 const whitehook = originalId === whitehookId;
 assert.ok((!option || preflight && (alderlampsPath || desertPath || whitehook) ||
   capturePreflight && desertPlanPath && sungateBathPaidProof) && !extra.length);
-assert.ok(!(whitehookRelease || whitehookManifest || whitehookPaidProof || whitehookPlanPath || whitehookVisualDir) || whitehook);
+assert.ok(!(whitehookRelease || whitehookManifest || whitehookPaidProof || whitehookPlanPath || whitehookVisualDir || whitehookRetryPath) || whitehook);
+assert.ok(!(whitehookRetryPath && whitehookPaidProof));
 assert.ok(!whitehook || workplacePath && (preflight || directory && whitehookRelease && /^[a-f0-9]{64}$/.test(whitehookManifest)) &&
-  Boolean(reuseScopedFixture) === Boolean(whitehookPaidProof));
+  Boolean(reuseScopedFixture) === Boolean(whitehookPaidProof || whitehookRetryPath));
 assert.ok(Boolean(whitehookPlanPath) === Boolean(whitehookVisualDir) &&
   (!whitehookPlanPath || whitehookPaidProof && !preflight));
 assert.ok(preflight || capturePreflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
@@ -74,6 +75,9 @@ assert.ok(!(alderlampsPath || desertPath) || preflight || directory, 'Use a disp
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const whitehookPaidBytes = whitehookPaidProof && await readFile(whitehookPaidProof);
 const whitehookPaid = whitehookPaidBytes && JSON.parse(whitehookPaidProof.endsWith('.gz') ? gunzipSync(whitehookPaidBytes) : whitehookPaidBytes);
+const whitehookRetryBytes = whitehookRetryPath && await readFile(whitehookRetryPath);
+const whitehookRetry = whitehookRetryBytes &&
+  JSON.parse(whitehookRetryPath.endsWith('.gz') ? gunzipSync(whitehookRetryBytes) : whitehookRetryBytes);
 const whitehookPlanBytes = whitehookPlanPath && await readFile(whitehookPlanPath);
 const whitehookPlan = whitehookPlanBytes && JSON.parse(whitehookPlanPath.endsWith('.gz') ? gunzipSync(whitehookPlanBytes) : whitehookPlanBytes);
 const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
@@ -82,18 +86,33 @@ const { scope, placementSha256, pavedStageSha256, selection } = scoped ? {
     villagePlacementStageScope(scoped.placement)).stage.plots,
 } : review;
 const whitehookPaidStage = 'original Whitehook staffed grain purchase and same-context offline recovery verified';
-let whitehookImmutable;
+let whitehookImmutable, whitehookOutdoorStance;
 if (whitehook) {
   assert.equal(sha(bytes), '5dd2ca040767c6bbfbe23cd5c5ea9dd37c3640d86feddc6529d90ac76b4c8dfb');
   assert.deepEqual(scope, { site: 'civ:surface-v1:1518278573:-1:3', seed: 1518278573, generator: 'mythwrought-world-ascension-v120' });
   assert.deepEqual(selection, [{ canonicalId: whitehookId, sourceVersion: original.sourceVersion, origin: [-530, 10, 2795], turns: 0 }]);
   const { stage: road } = openVillagePlacementStage(scoped.paving, scope);
   assert.ok(consecutiveVillageRoadStages(scoped.placement, scoped.paving, scope));
+
   assert.deepEqual([road.plots, road.road.length], [selection, 5]);
+  if (whitehookRetry) {
+    const rawFailure = whitehookRetryPath.endsWith('.gz') ? gunzipSync(whitehookRetryBytes) : whitehookRetryBytes;
+    assert.equal(sha(rawFailure), 'a081df3119fd456cc5dca231a8e1607aff0268d03f1d5fd64112d5db9d74b803');
+    assert.deepEqual([whitehookRetry.scope, whitehookRetry.receipts, whitehookRetry.failedLedger.revision, whitehookRetry.failedLedger.sources],
+      [scope, { placementSha256, pavedStageSha256 }, 2, ['civ:placement', 'civ:road']]);
+    assert.ok(!whitehookRetry.grain && whitehookRetry.errors.length === 0 && whitehookRetry.barnInterruption.worker.completedCycles === 0);
+    const outdoorPlan = await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-whitehook-v1268-frostfold-daylight-native.json.gz', import.meta.url));
+    assert.equal(sha(outdoorPlan), '3db05f094ba3b96f8fae166c62fadd05c178dd3f0e1cc8866b7559a2c86a75e1');
+    const { fixtureSha256, views } = JSON.parse(gunzipSync(outdoorPlan));
+    const approach = views.find(({ id }) => id === 'paved-entrance');
+    assert.deepEqual([fixtureSha256, approach.visiblePaving.length], [sha(bytes), 5]);
+    whitehookOutdoorStance = approach.stance;
+  }
   if (preflight) {
     assert.equal(original.routeOffset.length, 33);
     console.log(JSON.stringify({ scope, selection, placementSha256, pavedStageSha256,
-      signedRoadCells: road.road.length, workdayStances: original.routeOffset.length, productionQualified: false }));
+      signedRoadCells: road.road.length, workdayStances: original.routeOffset.length, productionQualified: false,
+      ...(whitehookRetry && { retryOf: sha(whitehookRetryBytes), outdoorStance: whitehookOutdoorStance }) }));
     process.exit(0);
   }
   if (whitehookPaid) {
@@ -103,6 +122,9 @@ if (whitehook) {
     [scope, { placementSha256, pavedStageSha256 }, whitehookPaidStage, whitehookRelease, whitehookManifest, [], false]);
     assert.ok(whitehookPaid.grain.purchase && whitehookPaid.cold.exactLedger && whitehookPaid.cold.exactReceipts &&
       whitehookPaid.cold.stockTransactions === 1);
+  } else if (whitehookRetry) {
+    assert.notEqual(whitehookRetryPath, output);
+    assert.deepEqual([whitehookRelease, whitehookManifest], [whitehookRetry.immutable.release, whitehookRetry.immutable.manifest]);
   } else {
     const existing = await readdir(directory).catch(error => {
       if (error.code === 'ENOENT') return [];
@@ -445,6 +467,7 @@ const report = { stage: 'install and commission original ' + regionLabel + ' ser
   ...((alderlampsPath || desertPath || whitehook) && { productionQualified: false, wholeSettlementQualified: false }),
   ...(whitehook && { pendingCanonicalReview: true, immutable: whitehookImmutable, fixtureSha256: sha(bytes),
     timingStartsAt: new Date().toISOString() }),
+  ...(whitehookRetry && { retryOf: sha(whitehookRetryBytes), changedCondition: 'Stock daytime workday wait at the verified original outdoor approach' }),
   ...(reuseScopedFixture && { reusedScopedFixture: true }),
   ...(grainOnly && { scopedOriginal: { canonicalId: pairBarn.canonicalId, sourceVersion: pairBarn.sourceVersion, turns: pairBarn.turns } }),
   ...(sungate && { classification, supportingPlot: sungateBath ? pairBarn.canonicalId : sungateInfrastructure.canonicalId }),
@@ -929,6 +952,54 @@ async function independentlyReopenQasr(launch) {
     bathService: recovered };
 }
 
+async function setWhitehookDay() {
+  await page.locator('#menu').click();
+  if (!await page.locator('#advancedMenu').evaluate(menu => menu.open)) {
+    await page.locator('#advancedMenu > summary').click();
+  }
+  await page.locator('#skySetDay').click();
+  await page.locator('#closeHelp').click();
+  return wait(() => {
+    const scene = document.querySelector('#scene').dataset;
+    const phaseMs = Number(scene.skyClockPhaseMs), sunAltitude = Number(scene.skySunAltitude);
+    return phaseMs >= 720000 && phaseMs < 750000 && sunAltitude > .25 && document.querySelector('#notice').hidden &&
+      { phaseMs, sunAltitude };
+  }, undefined, 15000).then(handle => handle.jsonValue());
+}
+
+async function waitForWhitehookOutdoors() {
+  report.stage = 'wait for the original Whitehook worker at the verified outdoor approach';
+  report.outdoorWait = { requestedStance: whitehookOutdoorStance };
+  await save();
+  report.outdoorWait.stance = await stand(whitehookOutdoorStance);
+  report.outdoorWait.stockDaylight = await setWhitehookDay();
+  await save();
+  const waiting = await wait(({ site, expected, stance, hostileSpecies }) => {
+    const game = window.__mythwroughtTest, pose = game.m5ObservedPose();
+    const worker = game.ordinaryVillageWorkday('barn-worker', site);
+    const { health, elapsed } = game.mobStatus() ?? {};
+    const observations = window.whitehookOutdoorHealth ??= [];
+    if (!pose) return false;
+    if (Number.isFinite(health) && observations.at(-1)?.health !== health) {
+      const threats = game.mobRoster().filter(({ species, position: [x, y, z] }) =>
+        hostileSpecies.includes(species) && Math.hypot(x - pose.x, y - pose.feet, z - pose.z) <= 12);
+      observations.push({ health, elapsed, pose, threats });
+    }
+    if (Math.hypot(pose.x - stance[0], pose.z - stance[2]) > 2) return { interrupted: true, pose, observations };
+    if (worker?.id === expected.id && worker.registrationRevision === expected.registrationRevision &&
+        worker.placementRevision === expected.placementRevision && worker.actor?.grounded && worker.completedCycles > 0) {
+      return { worker, pose, observations };
+    }
+    return false;
+  }, { site: scope.site, expected: whitehookRetry.barnInterruption.worker, stance: whitehookOutdoorStance,
+    hostileSpecies: speciesRegistry.filter(({ classification }) => classification === 'hostile').map(({ id }) => id) }, 240000)
+    .then(handle => handle.jsonValue());
+  report.outdoorWait.result = waiting;
+  await save();
+  assert.ok(!waiting.interrupted && waiting.worker && waiting.pose.onGround && !waiting.pose.creative,
+    'Survival must retain the original grounded outdoor stance while the Whitehook worker completes its first cycle');
+}
+
 async function reopenWhitehookProof() {
   const known = whitehookPaid.barnWorkday;
   const worker = await wait(({ site, id, registrationRevision, placementRevision }) => {
@@ -967,12 +1038,7 @@ async function captureWhitehook(paid) {
   }, whitehookPlan.visibleSources);
   assert.deepEqual(mismatches, [], 'The installed Whitehook roof and fittings must match the original cap and template');
   report.visual.mountedOriginals = whitehookPlan.visibleSources.length;
-  await page.locator('#menu').click();
-  if (!await page.locator('#advancedMenu').evaluate(menu => menu.open)) {
-    await page.locator('#advancedMenu > summary').click();
-  }
-  await page.locator('#skySetDay').click();
-  await page.locator('#closeHelp').click();
+  report.visual.stockDaylight = await setWhitehookDay();
   for (const { id, stance, aim, grounded, visiblePaving } of whitehookPlan.views) {
     report.stage = 'capture original Whitehook ' + id;
     report.visual.pending = { id, stance, aim };
@@ -1023,7 +1089,8 @@ async function runQualification() {
     else {
       await context.setOffline(true);
       const target = new URL(launch);
-      if (whitehook) target.searchParams.set('civ-offline-reopen', whitehookRelease + (whitehookPlan ? '-whitehook-visual' : '-whitehook-independent'));
+      if (whitehook) target.searchParams.set('civ-offline-reopen', whitehookRelease +
+        (whitehookRetry ? '-whitehook-outdoor-retry' : whitehookPlan ? '-whitehook-visual' : '-whitehook-independent'));
       const response = await page.goto(target.href, { waitUntil: 'domcontentloaded' });
       assert.ok(response?.fromServiceWorker());
       if (whitehook) report.openedOfflineWorkerDocument = true;
@@ -1095,6 +1162,10 @@ async function runQualification() {
       return;
     }
     report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
+    if (whitehookRetry) {
+      assert.equal(report.unpaidLedgerSha256, whitehookRetry.unpaidLedgerSha256);
+      await waitForWhitehookOutdoors();
+    }
   }
   if (alderlampsPath || desertPath) {
     if (!acceptedStay && !desertResume && !desertPaid && !sungatePaid) report.unpaidLedgerSha256 = expectUnpaidPair(await ledger(scope));
