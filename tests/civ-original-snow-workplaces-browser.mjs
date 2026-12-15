@@ -28,7 +28,8 @@ const { VEILREACH_ORIGIN: origin, CIV_SNOW_WORKPLACE_REPORT: output, CHROMIUM_EX
   CIV_DESERT_HEARTH_COMPLETED_COURT: desertCourtPath,
   CIV_DESERT_HEARTH_VISUAL_DIR: desertPictures, CIV_DESERT_HEARTH_VISUAL_PLAN: desertPlanPath,
   CIV_DESERT_HEARTH_VISUAL_PAID_PROOF: desertVisualProof, CIV_DESERT_HEARTH_INITIAL_VISUAL_PROOF: desertInitialProof,
-  CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath, CIV_DESERT_HEARTH_DAYLIGHT: desertDaylight } = process.env;
+  CIV_DESERT_HEARTH_PRIOR_SUPPLEMENT: desertPreviousSupplementPath, CIV_DESERT_HEARTH_DAYLIGHT: desertDaylight,
+  CIV_DESERT_HEARTH_SAFFRONACRE: saffronacreMode } = process.env;
 const [option, ...extra] = process.argv.slice(2);
 const preflight = option === '--native-preflight';
 assert.ok((!option || preflight && (alderlampsPath || desertPath)) && !extra.length);
@@ -71,13 +72,19 @@ const desertPairs = [
 const desertPair = desertPath && desertPairs.find(({ barn, bath }) =>
   selection.length === 2 && selection.some(plot => plot.canonicalId === barn) && selection.some(plot => plot.canonicalId === bath));
 assert.ok(!desertPath || desertPair, 'The exact Desert workplace pair is required');
+const saffronacre = saffronacreMode === '1';
+assert.ok(!saffronacreMode || saffronacre && desertPair === desertPairs[1] &&
+  !desertResumePath && !desertCourtPath && !desertInitialProof && !desertPreviousSupplementPath,
+  'Saffronacre requires the exact standalone original Duneshift action and its own paid profile');
 assert.ok(!desertResumePath || desertPair === desertPairs[0], 'Earlier interrupted payment evidence belongs to Sunbreak and Sunharp');
-assert.ok(!desertDaylight || desertDaylight === '1' && desertPair === desertPairs[1] && desertPlanPath && desertPreviousSupplementPath,
-  'Daylight entrance recovery requires the exact prior Duneshift and Dunewave visual supplement');
+assert.ok(!desertDaylight || desertDaylight === '1' && desertPair === desertPairs[1] && desertPlanPath &&
+  (saffronacre || desertPreviousSupplementPath),
+  'Daylight capture requires the authentic Desert entrance plan and its own paid evidence');
 assert.ok(!desertPreviousSupplementPath || desertPair === desertPairs[0] || desertDaylight,
   'Prior supplemental evidence must remain bound to its original visual pair');
-const desertServiceStage = desertPair &&
-  'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture';
+const desertServiceStage = desertPair && (saffronacre ?
+  'original Duneshift grain trade recovered offline in scoped Saffronacre fixture' :
+  'original ' + desertPair.grainName + ' grain trade and ' + desertPair.bathName + ' bath recovered offline in scoped Desert service fixture');
 const isolated = Boolean(original || pairPath);
 const biome = desertPath ? 'desert' : alderlampsPath ? 'enchanted-forest' : 'snow';
 const regionLabel = desertPath ? 'Desert' : alderlampsPath ? 'Forest' : 'Snow';
@@ -102,9 +109,10 @@ if (pairPath) {
 }
 if (desertPath) {
   const { qualification } = scoped, { stage: paving } = openVillagePlacementStage(scoped.paving, scope);
-  assert.deepEqual(scope, { site: 'civ:surface-v1:1417612859:1:5', seed: 1417612859, generator: 'mythwrought-world-ascension-v120' });
+  assert.deepEqual(scope, saffronacre ? { site: 'civ:surface-v1:1518278573:-2:1', seed: 1518278573, generator: 'mythwrought-world-ascension-v120' } :
+    { site: 'civ:surface-v1:1417612859:1:5', seed: 1417612859, generator: 'mythwrought-world-ascension-v120' });
   assert.deepEqual([selection.length, paving.road.length, qualification.installedWorkdaysVerified, qualification.status],
-    [2, desertPair.pavingCells, false, 'joint-native-workdays-verified']);
+    [2, saffronacre ? 199 : desertPair.pavingCells, false, 'joint-native-workdays-verified']);
   assert.deepEqual(paving.plots, selection);
   assert.deepEqual(qualification.workdays.map(({ canonicalId, forward, reverse }) => [canonicalId, forward.ticks, reverse.ticks]),
     [[pairBarn.canonicalId, ...desertPair.ticks[0]], [pairBath.canonicalId, ...desertPair.ticks[1]]]);
@@ -136,7 +144,7 @@ if (preflight) {
     },
   })).catalog;
   const pendingCompanion = catalog.get(companion.canonicalId).settlements.includes('village');
-  assert.equal(pendingCompanion, false, 'The exact candidate service remains outside the production catalog');
+  if (!saffronacre) assert.equal(pendingCompanion, false, 'The exact candidate service remains outside the production catalog');
   if (desertPath) assert.equal(catalog.get(pairBarn.canonicalId).settlements.includes('village'), false);
   else {
     const barn = await catalog.inspectPlacementSource(pairBarn.canonicalId, pairBarn.sourceVersion);
@@ -181,21 +189,29 @@ if (desertPlan) {
   assert.ok(!nextPairEntrances || desertPair === desertPairs[1] && !finalView && !desertPlan.supplemental);
   assert.ok(!desertInitial || desertPair === desertPairs[0] || nextPairEntrances,
     'Duneshift and Dunewave supplements must use their own entrance plan');
-  const chosenPlots = finalView === 'rear' ? [selection[0]] : finalView === 'entrance' ? [selection[1]] : selection;
+  assert.equal(Boolean(desertPlan.saffronacreDuneshift), saffronacre);
+  const chosenPlots = saffronacre || finalView === 'rear' ? [selection[0]] : finalView === 'entrance' ? [selection[1]] : selection;
   assert.deepEqual(desertPlan.selections.map(({ plot }) => plot), chosenPlots);
   assert.equal(Boolean(desertPlan.supplemental || finalView || nextPairEntrances), Boolean(desertInitial));
-  assert.equal(Boolean(finalView || desertDaylight), Boolean(desertPriorSupplement));
-  assert.ok(!desertDaylight || nextPairEntrances, 'Daylight controls are scoped to the two original entrances');
+  assert.equal(Boolean(finalView || !saffronacre && desertDaylight), Boolean(desertPriorSupplement));
+  assert.ok(!desertDaylight || nextPairEntrances || saffronacre, 'Daylight controls require a scoped original approach');
   assert.deepEqual(desertPlan.selections.map(({ visibleSources, views }) => [visibleSources.length, views.length]),
-    finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] :
+    saffronacre ? [[656, 10]] : finalView === 'rear' ? [[913, 1]] : finalView === 'entrance' ? [[570, 1]] :
       nextPairEntrances ? [[656, 1], [936, 1]] : desertInitial ? [[913, 4], [570, 3]] : desertPair.firstVisualCounts);
+  if (saffronacre) assert.deepEqual(desertPlan.selections[0].views.map(({ id }) => id),
+    ['front', 'rear', 'entrance', 'dry-sand-feed-ledger', 'empty-desert-grain-counter', 'unpowered-trailer-scale',
+      'cactus-hay-label', 'silent-transport-sign', 'storage-route-map', 'old-silo-ticket']);
   assert.equal(desertPlan.status, 'native capture locations verified');
   assert.equal(desertPlan.pendingCanonicalReview, true);
   assert.equal(desertPlan.productionQualified, false);
   assert.deepEqual([desertPaid.scope, desertPaid.receipts, desertPaid.errors, desertPaid.stage],
     [scope, { placementSha256, pavedStageSha256 }, [], desertServiceStage]);
   assert.ok(desertPaid.cold.exactLedger && desertPaid.cold.exactReceipts && desertPaid.cold.offline &&
-    desertPaid.bathService.exactColdLandmark && desertPaid.cold.glError === 0 && !desertPaid.cold.contextLost);
+    desertPaid.cold.glError === 0 && !desertPaid.cold.contextLost);
+  if (saffronacre) {
+    assert.deepEqual([desertPaid.scopedOriginal, desertPaid.bathService, desertPaid.cold.stockTransactions],
+      [{ canonicalId: pairBarn.canonicalId, sourceVersion: pairBarn.sourceVersion, turns: pairBarn.turns }, undefined, 1]);
+  } else assert.equal(desertPaid.bathService.exactColdLandmark, true);
   if (desertInitial) {
     assert.deepEqual([desertInitial.scope, desertInitial.receipts, desertInitial.release, desertInitial.errors, desertInitial.stage],
       [scope, desertPaid.receipts, desertPaid.release, [], 'original Desert workplace visual evidence captured for review']);
@@ -271,7 +287,8 @@ const page = await context.newPage();
 await Promise.all(old.map(tab => tab.close()));
 const report = { stage: 'install and commission original ' + regionLabel + ' services', scope, errors: [],
   ...((alderlampsPath || desertPath) && { productionQualified: false, wholeSettlementQualified: false }),
-  ...(reuseScopedFixture && { reusedScopedFixture: true }) };
+  ...(reuseScopedFixture && { reusedScopedFixture: true }),
+  ...(saffronacre && { scopedOriginal: { canonicalId: pairBarn.canonicalId, sourceVersion: pairBarn.sourceVersion, turns: pairBarn.turns } }) };
 if (original) {
   const plot = selection.find(({ canonicalId }) => canonicalId === original.canonicalId);
   assert.deepEqual([plot?.sourceVersion, plot?.turns], [original.sourceVersion, original.turns]);
@@ -526,8 +543,9 @@ function frostfoldViews(stage, at, inn, guests) {
 
 async function captureDesertWorkplaces(receiptBytes) {
   assert.equal(report.release, desertPaid.release);
-  const { landmark } = desertPaid.bathService;
-  assert.deepEqual(await readBathLandmark(landmark.id), landmark);
+  const landmark = desertPaid.bathService?.landmark;
+  if (landmark) assert.deepEqual(await readBathLandmark(landmark.id), landmark);
+  else assert.ok(saffronacre);
   assert.equal(sha(receiptBytes), desertPaid.cold.ledgerSha256);
   report.visual = { pendingCanonicalReview: true, planSha256: sha(desertPlanBytes), paidEvidenceSha256: sha(desertVisualBytes),
     paidLedgerSha256: sha(receiptBytes), viewport: viewport.viewport, selections: [],
@@ -611,8 +629,10 @@ async function captureDesertWorkplaces(receiptBytes) {
     }
   }
   assert.equal(await ledger(scope), receiptBytes);
-  assert.deepEqual(await readBathLandmark(landmark.id), landmark);
-  report.visual.exactPaidLedgerAndBathLandmarkRetained = true;
+  if (landmark) {
+    assert.deepEqual(await readBathLandmark(landmark.id), landmark);
+    report.visual.exactPaidLedgerAndBathLandmarkRetained = true;
+  } else report.visual.exactPaidLedgerRetained = true;
   const phase = desertPlan.rearOnly ? 'rear ' : desertPlan.entranceOnly ? 'entrance ' : desertInitial ? 'supplemental ' : '';
   report.stage = 'original Desert workplace ' + phase + 'visual evidence captured for review';
 }
@@ -794,7 +814,7 @@ async function runQualification() {
     const { companionEligible, ...catalogFields } = installedCatalog;
     report.productionCatalog = { ...catalogFields, ...(desertPath ? { bathEligible: companionEligible } : { innEligible: companionEligible }) };
     const { originalVersions, barnVersion, barnTurns, barnEligible, offline } = catalogFields;
-    assert.deepEqual([originalVersions, barnEligible, companionEligible, offline], [3030, !desertPath, false, true]);
+    assert.deepEqual([originalVersions, barnEligible, companionEligible, offline], [3030, !desertPath, saffronacre, true]);
     if (!desertPath) assert.deepEqual([barnVersion, barnTurns], [pairBarn.sourceVersion, [pairBarn.turns]]);
   }
   const advanced = page.locator('#advancedMenu');
@@ -919,7 +939,7 @@ async function runQualification() {
     report.bathService = await readDesertCourtService();
     report.bathService.resumedFrom = { sha256: sha(desertCourtBytes), useReplayed: false };
     await save();
-  } else if (desertPath || !pairPath && (!original || original.occupation === 'bath-attendant')) {
+  } else if (desertPath && !saffronacre || !pairPath && (!original || original.occupation === 'bath-attendant')) {
     const bath = pairBath || original;
     const bathLabel = bath?.building ?? 'Hearthfrost Winter Baths';
     report.stage = 'staffed ' + regionLabel + ' bathhouse';
@@ -963,7 +983,7 @@ async function runQualification() {
   assert.deepEqual([reopened.placementSha256, reopened.pavedStageSha256], [placementSha256, pavedStageSha256]);
   const coldLedger = await ledger(scope);
   assert.equal(coldLedger, expectedLedger);
-  if (desertPath) {
+  if (desertPath && !saffronacre) {
     const { landmark } = report.bathService;
     assert.deepEqual(await readBathLandmark(landmark.id), landmark);
     report.bathService.exactColdLandmark = true;
@@ -982,8 +1002,9 @@ async function runQualification() {
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
     report.stage = 'original Snow workplace staffed, served its visitor and recovered offline';
   } else if (pairPath) {
-    for (const [occupation, worker] of [['barn-worker', report.barnWorkday],
-      desertPath ? ['bath-attendant', report.bathWorkday] : ['innkeeper', report.lodging.innkeeper]]) {
+    const staffed = [['barn-worker', report.barnWorkday]];
+    if (!saffronacre) staffed.push(desertPath ? ['bath-attendant', report.bathWorkday] : ['innkeeper', report.lodging.innkeeper]);
+    for (const [occupation, worker] of staffed) {
       await wait(({ site, occupation, id, registrationRevision }) => {
         const citizen = window.__mythwroughtTest?.ordinaryVillageWorkday(occupation, site);
         return citizen?.id === id && citizen.registrationRevision === registrationRevision;
@@ -994,6 +1015,14 @@ async function runQualification() {
     if (report.lodging) report.lodging.exactCold = true;
     report.cold = { exactLedger: true, exactReceipts: true, ledgerSha256: sha(coldLedger),
       offline: true, glError: gpu.glError, contextLost: gpu.contextLost };
+    if (saffronacre) {
+      const saved = JSON.parse(coldLedger);
+      const purchases = saved.receipts.filter(receipt => receipt.request.source === 'civ:commerce:action');
+      const restocks = saved.receipts.filter(receipt => receipt.request.source === 'civ:commerce:restock');
+      assert.deepEqual(purchases, [report.grain.purchase]);
+      assert.deepEqual(restocks.map(receipt => JSON.parse(receipt.outcome)), [report.grain.restock]);
+      report.cold.stockTransactions = purchases.length;
+    }
     report.stage = desertPair ? desertServiceStage :
       'original ' + pairLabel + ' paid check-in and rest recovered offline in scoped ' + regionLabel + ' service fixture';
     if (visualDirectory) {
