@@ -11,6 +11,7 @@ import { manual14ChunkKey } from '../../src/builder-assets/manual14-mesh.mjs';
 import { MANUAL_FIVE_PACK_CATALOG } from '../../src/builder-assets/manual-five-pack.mjs';
 import { prepareCombinedSettlementRoad } from '../../src/civilization/combined-settlement-region.mjs';
 import { resolveHearthCell, validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
+import { openExpandedManual14World } from '../../src/civilization/manual14-expanded-world.mjs';
 import { openManual14ConstructionWorldStorage } from '../../src/civilization/manual14-construction-world-storage.mjs';
 import { withVillagePlacementOwner } from '../../src/civilization/placement-owner.mjs';
 import { draftVillagePlacementStorage, readVillagePlacementSave, writeReviewedVillageSave }
@@ -31,12 +32,54 @@ import { BLOCK, collides } from '../../src/voxel.mjs';
 import { originalModulePlacement } from './original-module-placement.mjs';
 import { openPinnedBuilderSources, readPinnedBlueprint } from './pinned-builder-sources.mjs';
 
-const [builder, reportPath, pairPath, ...extra] = process.argv.slice(2);
-assert.ok(builder && reportPath && !extra.length, 'Pass PINNED_BUILDER NEW_REPORT.json [NEW_STAGES.json.gz | --wire]');
 const started = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const read = async path => await readFile(new URL(path, evidence));
+const [builder, reportPath, pairPath, ...extra] = process.argv.slice(2);
+const options = { includePack3: true, allowCompactPack1: true, includeConstructionFence: true };
+const controlKey = worldSlotKey(179), control = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
+if (builder === '--export-cold') {
+  const { identity, paving, result } = JSON.parse(gunzipSync(await readFile(reportPath)));
+  assert.equal(sha(paving), result.paving);
+  const { stage, state } = openVillagePlacementStage(paving, identity);
+  assert.equal(state, 'verified');
+  assert.deepEqual(stage.staged.manual14.map(sha), result.constructionDigests);
+  await writeFile(pairPath, JSON.stringify({ identity, staged: stage.staged, paving }), { flag: 'wx' });
+  process.exit(0);
+}
+if (builder === '--verify-v1270-downgrade') {
+  const { identity, staged, paving } = JSON.parse(await readFile(reportPath, 'utf8'));
+  assert.equal(JSON.parse(staged.manual14[0]).state.pageEncoding, 'cells-v1');
+  assert.equal(JSON.parse(staged.manual14[1]).state.pageEncoding, undefined);
+  const disk = draftVillagePlacementStorage(identity.seed, staged);
+  disk.setItem(controlKey, control);
+  const attemptedWrites = [];
+  const port = { getItem: key => disk.getItem(key),
+    setItem: key => { attemptedWrites.push(key); throw Error('Downgrade attempted a save write'); },
+    removeItem: key => { attemptedWrites.push(key); throw Error('Downgrade attempted a save removal'); } };
+  // The stock startup exclusive lease calls this exact gate before it opens terrain or enables play.
+  let startupRefusal;
+  await assert.rejects(openExpandedManual14World(port, { ...identity, constructionFence: staged.constructionFence[0],
+    hasWriteAuthority: () => true }), error => {
+    startupRefusal = error.message;
+    return /^Expanded construction needs its exact current save before play[.]/.test(error.message);
+  });
+  const oldStage = openVillagePlacementStage(paving, identity);
+  assert.equal(oldStage.state, 'invalid-stage');
+  const store = await openManual14ExpandedStore(port, { ...identity, hasWriteAuthority: () => true });
+  assert.deepEqual([store.state, store.writable, store.view.revision, store.view.count], ['previous-good', false, 3, 2628]);
+  assert.deepEqual(readVillagePlacementSave(disk, identity.seed, options), staged);
+  assert.equal(disk.getItem(controlKey), control);
+  assert.deepEqual(attemptedWrites, []);
+  const output = { identity, startupRefusal, oldStage: oldStage.state, storeState: store.state, writable: store.writable,
+    previousGoodRevision: store.view.revision, previousGoodRows: store.view.count, pairSha256: staged.manual14.map(sha),
+    exactOwners: true, exactHistoricalSchema1: true, attemptedWrites, elapsedMs: Math.round(performance.now() - started) };
+  await writeFile(pairPath, JSON.stringify(output, null, 2) + '\n', { flag: 'wx' });
+  console.log(JSON.stringify(output));
+  process.exit(0);
+}
+assert.ok(builder && reportPath && !extra.length, 'Pass PINNED_BUILDER NEW_REPORT.json [NEW_STAGES.json.gz | --wire]');
 const fixtureBytes = await read('original-temperate-watchtower-expanded-stock-fixture.json.gz');
 assert.equal(sha(fixtureBytes), '36920441f16aca3c26637ba9dfb14505c1e34a0941cd4490ec8c5ce19ed94f4e');
 const priorProofBytes = gunzipSync(await read('original-temperate-watchtower-v1268-stock-and-cold.json.gz'));
@@ -67,9 +110,7 @@ assert.deepEqual([sha(previous), sha(primary)], edit.hashes);
 assert.deepEqual([sha(previous), sha(primary)], [priorProof.cold.previousGood, priorProof.cold.primary]);
 assert.deepEqual(priorProof.cold.receipts, priorProof.receipts);
 const before = { ...original.staged, manual14: [primary, previous] };
-const options = { includePack3: true, allowCompactPack1: true, includeConstructionFence: true };
 const resolveManual14Source = () => assert.fail('These exact placed images use literal original rows');
-const controlKey = worldSlotKey(179), control = JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] });
 const [{ builderHead, builderTree, sources, inherited }, { createPlacementContract, planBuildingPlacement }] = await Promise.all([
   openPinnedBuilderSources(builder), import(pathToFileURL(resolve(builder, 'src/building-pool/unified/placement.mjs'))),
 ]);
@@ -228,7 +269,7 @@ function walkOriginal(world, plan) {
     route.push(...grounded.slice(route.length ? 1 : 0));
   }
   const forward = traverseRetainedDescent(world, route), reverse = traverseRetainedDescent(world, route.toReversed());
-  return { ok: forward.ok && reverse.ok, positions: route.length, forward, reverse };
+  return { ok: forward.ok && reverse.ok, positions: route.length, forward, reverse, route };
 }
 
 function verifyPriorOwners(world, store, image) {
@@ -328,13 +369,20 @@ for (const candidate of accepted) {
         assert.equal(actual, material.numericId);
       }
     }
+    const sectionControls = new Map();
+    for (const cell of manual) {
+      const at = cell.at.map((value, axis) => value + plan.origin[axis]);
+      const section = manual14ChunkKey(at);
+      const row = reopened.store.view.readRow(at);
+      if (!sectionControls.has(section)) sectionControls.set(section, { relative: cell.at, ...row });
+    }
     result = { scope, canonicalId: id, version: pin.version, origin: plan.origin, turns: plan.turns, sourceRows: reopened.store.view.count,
       priorRows: prior.store.view.count, oldRevision: 3, newRevision: reopened.store.view.revision,
       pavingCells: paved.road.length, foundationCells: plan.foundationCells, navigation, renderer: reopened.renderer,
       placement: sha(draft.record), paving: sha(road), exactPriorOwners: true,
       constructionBytes: paved.staged.manual14.map(raw => Buffer.byteLength(raw)), constructionDigests: paved.staged.manual14.map(sha) };
     if (pairPath) await writeFile(pairPath, gzipSync(JSON.stringify({ identity: scope, placement: draft.record, paving: road,
-      priorReceipts: priorProof.receipts, original: priorProof.tower, result })), { flag: 'wx' });
+      priorReceipts: priorProof.receipts, original: priorProof.tower, result, originalRoad: route, exterior: candidate.approaches[0], sectionControls: [...sectionControls] })), { flag: 'wx' });
     break;
   } catch (error) {
     observations.push({ origin: plan.origin, phase, reason: error.message.split('\n')[0], section: error.sectionKey });
