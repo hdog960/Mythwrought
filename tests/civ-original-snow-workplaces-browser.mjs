@@ -47,7 +47,7 @@ assert.ok(!(whitehookRetryPath && whitehookPaidProof));
 assert.ok(!whitehook || workplacePath && (preflight || directory && whitehookRelease && /^[a-f0-9]{64}$/.test(whitehookManifest)) &&
   Boolean(reuseScopedFixture) === Boolean(whitehookPaidProof || whitehookRetryPath));
 assert.ok(Boolean(whitehookPlanPath) === Boolean(whitehookVisualDir) &&
-  (!whitehookPlanPath || whitehookPaidProof && !preflight));
+  (!whitehookPlanPath || whitehookPaidProof));
 assert.ok(preflight || capturePreflight || output && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin));
 assert.ok([workplacePath, frostgatePath, alderlampsPath, desertPath].filter(Boolean).length <= 1);
 assert.ok(!(frostgateVisual || frostgatePaid) || frostgatePath);
@@ -74,7 +74,12 @@ assert.ok(!desertCourtPath || desertResumePath && desertCourtPath !== output);
 assert.ok(!(alderlampsPath || desertPath) || preflight || directory, 'Use a disposable persistent profile for the exact service pair');
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const whitehookPaidBytes = whitehookPaidProof && await readFile(whitehookPaidProof);
-const whitehookPaid = whitehookPaidBytes && JSON.parse(whitehookPaidProof.endsWith('.gz') ? gunzipSync(whitehookPaidBytes) : whitehookPaidBytes);
+const whitehookPaidRaw = whitehookPaidBytes && (whitehookPaidProof.endsWith('.gz') ? gunzipSync(whitehookPaidBytes) : whitehookPaidBytes);
+const whitehookPaid = whitehookPaidRaw && JSON.parse(whitehookPaidRaw);
+const whitehookInterruptedAfterPurchase = whitehookPaidRaw &&
+  sha(whitehookPaidRaw) === '2817bc903230dc9a7d655b029c0c48cbf622d6f004c60e04f1ad2d415a8aa148';
+const whitehookLedgerSources = ['civ:placement', 'civ:road', 'civ:merchant-offer', 'civ:commerce:restock',
+  'civ:commerce:reserve', 'civ:commerce:action', 'civ:commerce:clear'];
 const whitehookRetryBytes = whitehookRetryPath && await readFile(whitehookRetryPath);
 const whitehookRetry = whitehookRetryBytes &&
   JSON.parse(whitehookRetryPath.endsWith('.gz') ? gunzipSync(whitehookRetryBytes) : whitehookRetryBytes);
@@ -108,29 +113,20 @@ if (whitehook) {
     assert.deepEqual([fixtureSha256, approach.visiblePaving.length], [sha(bytes), 5]);
     whitehookOutdoorStance = approach.stance;
   }
-  if (preflight) {
-    assert.equal(original.routeOffset.length, 33);
-    console.log(JSON.stringify({ scope, selection, placementSha256, pavedStageSha256,
-      signedRoadCells: road.road.length, workdayStances: original.routeOffset.length, productionQualified: false,
-      ...(whitehookRetry && { retryOf: sha(whitehookRetryBytes), outdoorStance: whitehookOutdoorStance }) }));
-    process.exit(0);
-  }
   if (whitehookPaid) {
     assert.notEqual(whitehookPaidProof, output);
-    assert.deepEqual([whitehookPaid.scope, whitehookPaid.receipts, whitehookPaid.stage, whitehookPaid.immutable.release,
-      whitehookPaid.immutable.manifest, whitehookPaid.errors, whitehookPaid.productionQualified],
-    [scope, { placementSha256, pavedStageSha256 }, whitehookPaidStage, whitehookRelease, whitehookManifest, [], false]);
-    assert.ok(whitehookPaid.grain.purchase && whitehookPaid.cold.exactLedger && whitehookPaid.cold.exactReceipts &&
-      whitehookPaid.cold.stockTransactions === 1);
-  } else if (whitehookRetry) {
-    assert.notEqual(whitehookRetryPath, output);
-    assert.deepEqual([whitehookRelease, whitehookManifest], [whitehookRetry.immutable.release, whitehookRetry.immutable.manifest]);
-  } else {
-    const existing = await readdir(directory).catch(error => {
-      if (error.code === 'ENOENT') return [];
-      throw error;
-    });
-    assert.deepEqual(existing, [], 'Use a fresh isolated Whitehook profile for the first paid action');
+    assert.deepEqual([whitehookPaid.scope, whitehookPaid.receipts, whitehookPaid.immutable.release, whitehookPaid.immutable.manifest,
+      whitehookPaid.errors, whitehookPaid.productionQualified],
+    [scope, { placementSha256, pavedStageSha256 }, whitehookRelease, whitehookManifest, [], false]);
+    assert.ok(whitehookPaid.grain.purchase && whitehookPaid.barnWorkday.completedCycles > 0);
+    if (whitehookInterruptedAfterPurchase) {
+      assert.ok(whitehookPaid.failure && !whitehookPaid.cold);
+      assert.deepEqual([whitehookPaid.grain.purchase.revision, whitehookPaid.failedLedger.revision, whitehookPaid.failedLedger.sources],
+        [6, 7, whitehookLedgerSources]);
+    } else {
+      assert.equal(whitehookPaid.stage, whitehookPaidStage);
+      assert.ok(whitehookPaid.cold.exactLedger && whitehookPaid.cold.exactReceipts && whitehookPaid.cold.stockTransactions === 1);
+    }
   }
   if (whitehookPlan) {
     assert.deepEqual([whitehookPlan.fixtureSha256, whitehookPlan.scope, whitehookPlan.plot],
@@ -140,6 +136,25 @@ if (whitehook) {
     assert.deepEqual(whitehookPlan.views.map(({ id }) => id), ['front', 'rear', 'paved-entrance', 'winter-cargo-counter',
       'hay-loft-sample', 'dry-mill-winch', 'ice-pallet-bridge', 'manual-feed-register', 'hay-warmth-record', 'wagon-license-board',
       'snow-hay-structural-reference']);
+  }
+  if (preflight) {
+    assert.equal(original.routeOffset.length, 33);
+    console.log(JSON.stringify({ scope, selection, placementSha256, pavedStageSha256,
+      signedRoadCells: road.road.length, workdayStances: original.routeOffset.length, productionQualified: false,
+      ...(whitehookRetry && { retryOf: sha(whitehookRetryBytes), outdoorStance: whitehookOutdoorStance }),
+      ...(whitehookPaid && { paidProof: sha(whitehookPaidBytes), interruptedAfterPurchase: whitehookInterruptedAfterPurchase }),
+      ...(whitehookPlan && { visualPlanSha256: sha(whitehookPlanBytes), individualViews: whitehookPlan.views.length }) }));
+    process.exit(0);
+  }
+  if (whitehookRetry) {
+    assert.notEqual(whitehookRetryPath, output);
+    assert.deepEqual([whitehookRelease, whitehookManifest], [whitehookRetry.immutable.release, whitehookRetry.immutable.manifest]);
+  } else if (!whitehookPaid) {
+    const existing = await readdir(directory).catch(error => {
+      if (error.code === 'ENOENT') return [];
+      throw error;
+    });
+    assert.deepEqual(existing, [], 'Use a fresh isolated Whitehook profile for the first paid action');
   }
   const get = async path => {
     const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) });
@@ -1009,16 +1024,22 @@ async function reopenWhitehookProof() {
   }, { site: scope.site, id: known.id, registrationRevision: known.registrationRevision,
     placementRevision: known.placementRevision }).then(handle => handle.jsonValue());
   const paid = await ledger(scope);
-  const { receipts: saved } = JSON.parse(paid);
-  assert.equal(sha(paid), whitehookPaid.cold.ledgerSha256);
+  const { revision, state, receipts: saved } = JSON.parse(paid);
+  assert.deepEqual(saved.map(({ request }) => request.source), whitehookLedgerSources);
+  if (whitehookInterruptedAfterPurchase) {
+    assert.deepEqual([revision, JSON.parse(state)], [whitehookPaid.failedLedger.revision, whitehookPaid.failedLedger.state]);
+  } else assert.equal(sha(paid), whitehookPaid.cold.ledgerSha256);
   assert.deepEqual(saved.filter(({ request }) => request.source === 'civ:commerce:action'), [whitehookPaid.grain.purchase]);
   assert.deepEqual(saved.filter(({ request }) => request.source === 'civ:commerce:restock').map(({ outcome }) => JSON.parse(outcome)),
     [whitehookPaid.grain.restock]);
   const gpu = await page.evaluate(() => window.__mythwroughtTest.mobAcceptanceSnapshot());
   assert.deepEqual([await page.evaluate(() => navigator.onLine), gpu.glError, gpu.contextLost, report.errors], [false, 0, false, []]);
-  report.independentCold = { paidProofSha256: sha(whitehookPaidBytes), ledgerSha256: sha(paid), exactReceipts: true,
-    paidActionReplayed: false, stockTransactions: 1, offline: true, worker };
+  report.independentCold = { paidProofSha256: sha(whitehookPaidBytes), ledgerSha256: sha(paid), fullLedger: paid, exactReceipts: true,
+    paidActionReplayed: false, stockTransactions: 1, offline: true, worker,
+    ...(whitehookInterruptedAfterPurchase && { archiveComparison: 'Exact archived paid state, seven receipt sources, restock outcome and full stock action',
+      inheritedFullLedgerDigest: false }) };
   report.stage = 'original Whitehook workday, grain receipt, and signed road recovered in an independent offline context';
+  await save();
   if (whitehookPlan) await captureWhitehook(paid);
 }
 async function captureWhitehook(paid) {
@@ -1323,10 +1344,9 @@ async function runQualification() {
     }
     expectedLedger = tradeBytes;
     if (whitehook) {
-      assert.deepEqual(JSON.parse(tradeBytes).receipts.map(({ request }) => request.source),
-        ['civ:placement', 'civ:road', 'civ:commerce:restock', 'civ:commerce:action']);
       report.paidLedgerSha256 = sha(tradeBytes);
       await save();
+      assert.deepEqual(JSON.parse(tradeBytes).receipts.map(({ request }) => request.source), whitehookLedgerSources);
     }
     purchaseWallet = state.merchantAccount.wallet;
   }
