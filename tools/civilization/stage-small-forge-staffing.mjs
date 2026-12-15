@@ -105,18 +105,21 @@ assert.equal(sha(JSON.stringify(readback)),sourceVersion);
 assert.equal(privateCatalog.reads(),1);
 
 await mkdir(stage);
-const copies=new Set();
+const copies=new Map();
 let gitFallbacks=0;
 for(const [path,digest] of Object.entries(assets)){
   const name=path==='./'?'index.html':path.replace(/^\.\//,'');
-  if(copies.has(name))continue;
+  if(copies.has(name)){
+    assert.equal(copies.get(name),digest,name);
+    continue;
+  }
   let bytes=await readFile(resolve(checkout,name)).catch(error=>{if(error.code==='ENOENT')return null;throw error;});
   if(!bytes||sha(bytes)!==digest){
     bytes=gitFile(name);
     gitFallbacks++;
   }
   assert.equal(sha(bytes),digest,name);
-  copies.add(name);
+  copies.set(name,digest);
   const output=resolve(stage,name);
   await mkdir(dirname(output),{recursive:true});
   await writeFile(output,bytes,{flag:'wx'});
