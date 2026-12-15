@@ -228,17 +228,30 @@ async function descend(to, atOppositeRim = false) {
   let arrival;
   try {
     arrival = await page.evaluate(({to: {x, z, upper}, atOppositeRim}) => new Promise(resolve => {
-      const deadline = performance.now() + 150000;
+      const game = window.__mythwroughtTest, start = performance.now();
+      const deadline = start + (atOppositeRim ? 150000 : 30000);
+      let closest = Infinity, lastProgress = start;
       function observe() {
-        const p = window.__mythwroughtTest.m5ObservedPose(), arrived = Math.hypot(p.x - x, p.z - z) < .16;
-        if (!arrived && performance.now() < deadline) return requestAnimationFrame(observe);
+        const p = game.m5ObservedPose(), dx = x - p.x, dz = z - p.z, range = Math.hypot(dx, dz);
+        const arrived = range < .16, now = performance.now();
+        let refusal;
+        if (!atOppositeRim) {
+          if (range < closest - .01) {
+            closest = range;
+            lastProgress = now;
+          }
+          if (!arrived && p.feet < upper - 1.25 && range > .32) refusal = 'left the original vent rim';
+          if (!arrived && now - lastProgress > 4000) refusal ??= 'did not converge on the original vent';
+          if (!arrived && !refusal) game.setOrientation(Math.atan2(dx, dz), -.22);
+        }
+        if (!arrived && !refusal && now < deadline) return requestAnimationFrame(observe);
         document.dispatchEvent(new KeyboardEvent('keyup', {key: 'w', code: 'KeyW', bubbles: true}));
         const atRim = arrived && Math.abs(p.feet - upper) < .4;
         if (atOppositeRim && atRim) {
           // Crossing evidence requires the stock Space input on the frame that reaches the opposite lip.
           for (const type of ['keydown', 'keyup']) document.dispatchEvent(new KeyboardEvent(type, {key: ' ', code: 'Space', bubbles: true}));
         }
-        resolve({arrived, atRim, pose: p});
+        resolve({arrived, atRim, pose: p, ...(!atOppositeRim && {closest, refusal: arrived ? null : refusal ?? 'vent approach timed out'})});
       }
       requestAnimationFrame(observe);
     }), {to, atOppositeRim});

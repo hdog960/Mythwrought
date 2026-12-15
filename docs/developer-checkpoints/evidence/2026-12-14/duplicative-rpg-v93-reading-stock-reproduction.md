@@ -59,6 +59,15 @@ $env:DUPLICATIVE_READING_REPORT = Join-Path $env:TEMP 'mw-n-v1272-c1-mark.json'
 node tests/duplicative-rpg-v93-reading-stock-browser.mjs --resume docs/developer-checkpoints/evidence/2026-12-14/duplicative-rpg-v1272-stock-needlewatch-b2.json 5
 ```
 
-Chapter 5 and 6 preflight used no Chromium. Their continuous installed execution remains pending.
+The [first Chapter 5 attempt](duplicative-rpg-v1272-stock-needlewatch-c1.json) opened the exact B2 checkpoint, accepted The Missing Return Mark, and walked 96 grounded stops back along the original Crew trails. The ordinary forward probe left the upper shelf at `[282.4435673527536, 164.99999066528343, 487.49999913293294]`. Its fixed initial heading missed the north Gleamstep vent and continued walking beyond the original rim until timeout. It earned no Relay sighting or Mark ingredients. The unchanged B2 copy remains the continuation source.
+
+The corrected short probe reorients toward the same original vent each frame, preserving ordinary movement and the existing arrival radius. It stops early if the player leaves the original rim or fails to approach. The previously verified opposite-vent crossing inputs are unchanged. A focused native test started at the exact archived departure on the original v93 terrain. Fixed initial aim missed the 0.16-unit arrival with allowed eastward walk momentum. Updated aim reached the authored vent within 30 input ticks both from rest and at full eastward walk speed. The real down-lift fired and landed at the exact original north launch cell. The test left terrain and Pack 2 intact.
+
+```text
+node --test --test-concurrency=1 tests/duplicative-rpg-needlewatch-short-vent.test.mjs
+1 passed, 0 failed, 6.967 s
+```
+
+For a corrected installed attempt, use the same revision-55 B2 source and `--resume` command above with new destination paths such as `mw-n-v1272-c2-mark` and `mw-n-v1272-c2-mark.json`. Keep the first refusal and closed copies for comparison. Chapter 5 and 6 continuous installed qualification remains pending.
 
 The physical iPhone release gates remain separate.
