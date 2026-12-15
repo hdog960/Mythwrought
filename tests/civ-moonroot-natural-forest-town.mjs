@@ -23,9 +23,14 @@ import { verifyAuthoredServiceWorkday } from '../tools/civilization/original-ser
 import { collides } from '../src/voxel.mjs';
 
 const [builder, out, ...flags] = process.argv.slice(2);
-const preflight = flags.includes('--preflight'), useV120 = flags.includes('--v120-alternate');
-assert.ok(builder && out && flags.length === Number(preflight) + Number(useV120),
-  'Pass the pinned Builder, fresh report and optional --preflight and --v120-alternate.');
+const preflight = flags.includes('--preflight');
+const firstAlternate = flags.includes('--v120-alternate');
+const secondAlternate = flags.includes('--v120-second-alternate');
+assert.ok(builder && out && !(firstAlternate && secondAlternate) &&
+  flags.length === Number(preflight) + Number(firstAlternate) + Number(secondAlternate),
+  'Pass the pinned Builder, fresh report, optional --preflight and at most one v120 alternate.');
+const useV120 = firstAlternate || secondAlternate;
+const siteIndex = secondAlternate ? 2 : Number(firstAlternate);
 const started = performance.now();
 const cases = {
   v55: {
@@ -143,7 +148,7 @@ async function surveyNatural() {
   }
   if (primary) assert.deepEqual(siteTrials[0], primary, 'The recorded v120 primary site must agree after reopening');
   report.siteTrials = siteTrials;
-  const site = siteTrials[useV120 ? 1 : 0];
+  const site = siteTrials[siteIndex];
   if (!site) {
     assert.deepEqual(before(), stage.before, 'The recovered source preimage must remain unchanged');
     report.natural = { state: 'no-authenticated-alternate', accepted: false, sampledResidentBytes: process.memoryUsage().rss };
