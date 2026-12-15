@@ -730,7 +730,7 @@ async function verifyAtmosphere() {
   if (coldSampler) report.coldSampler = await handcraftColdSampler(advanced);
   if (winterPouch) {
     harvestRevision = recovered[0].receipt.revision;
-    report.winterPouch = { materials: [] };
+    report.winterPouch = { vial: craft, originalRime: recovered[0], materials: [] };
     await handcraftWinterPouch(advanced, report.winterPouch);
   }
   const generations = [gathering];
@@ -996,7 +996,10 @@ try {
 } catch (error) {
   report.failure = error.message;
   report.observed = await page.evaluate(() => ({ status: document.querySelector('#status')?.textContent,
-    notice: document.querySelector('#notice')?.textContent, pose: window.__mythwroughtTest?.m5ObservedPose() })).catch(() => null);
+    notice: document.querySelector('#notice')?.textContent, pose: window.__mythwroughtTest?.m5ObservedPose(),
+    heightTarget: window.__mythwroughtTest?.heightTarget?.(), residency: window.__mythwroughtTest?.flightInfo()?.resident,
+    targetBlock: document.querySelector('#scene')?.dataset.targetBlock, pendingChunks: document.querySelector('#scene')?.dataset.pendingChunks,
+    nonblockTarget: document.querySelector('#scene')?.dataset.nonblockTarget })).catch(() => null);
   throw error;
 } finally {
   try {
