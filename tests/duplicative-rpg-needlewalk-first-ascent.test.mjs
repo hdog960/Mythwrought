@@ -3,7 +3,7 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {firstAscentQuest, openFirstAscent, openMissingReturnMark, openReturnRoute, openUnderCrown, readWindcutSurveyorLore,
+import {firstAscentQuest, missingReturnMarkQuest, openFirstAscent, openMissingReturnMark, openReturnRoute, openUnderCrown, readWindcutSurveyorLore,
   returnRouteQuest, underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
 import {forwardVector} from '../src/camera.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
@@ -21,8 +21,8 @@ const digest = route => createHash('sha256').update(JSON.stringify(route)).diges
 const readBytes = file => readFile(new URL('../docs/developer-checkpoints/evidence/' + file, import.meta.url));
 const read = async file => JSON.parse(await readBytes(file));
 
-test('v93 stock temporal input takes one life from spawn through Crew Cordage to the original Relay', async () => {
-  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, originalRushes] = await Promise.all([
+test('v93 stock temporal input earns the original five survey chapters in one life from spawn', async () => {
+  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, markRoute, originalRushes] = await Promise.all([
     '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
     '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
     '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
@@ -30,6 +30,7 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
     '2026-12-14/duplicative-rpg-return-windcut-to-gleamstep-v1052-native.json',
     '2026-12-14/duplicative-rpg-v93-original-crew-route.json',
     '2026-12-14/duplicative-rpg-v93-original-bearing-relay-route.json',
+    '2026-12-14/duplicative-rpg-v93-original-marker-route.json',
   ].map(read).concat(readBytes('2026-12-12/v676-botanical-crew-rush-witnesses.json')));
   const {seed, generator, vent} = branch;
   assert.deepEqual([original.seed, original.generator], [seed, generator]);
@@ -46,6 +47,18 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
   assert.equal(digest(stockUpper.route), stockUpper.routeSha256);
   assert.deepEqual([relayRoute.seed, relayRoute.generator], [seed, generator]);
   assert.equal(digest(relayRoute.route), 'f72a80cc579eb8455cafac323c463f714d5a426fe1cabb91be1c13a3c3d830df');
+  assert.deepEqual([markRoute.seed, markRoute.generator, markRoute.terrainAndPack2Exact], [seed, generator, true]);
+  const [starterSource, flintSource, wedgeSource] = await Promise.all(markRoute.sources.map(async ({file, sha256}) => {
+    const bytes = await readBytes('2026-12-12/' + file);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
+    return JSON.parse(bytes);
+  }));
+  const {twig, flintAndFiber, slate, upperExit} = markRoute.groups;
+  const markMaterials = [...twig, ...flintAndFiber, ...slate];
+  assert.ok([...markMaterials, upperExit].every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
+  assert.deepEqual(markMaterials.map(({cell, aim}) => ({cell, aim})),
+    [starterSource.twig, ...starterSource.shards, flintSource.knapping, wedgeSource.wedgeFiber, starterSource.fiber,
+      ...flintSource.markSlates].map(({cell, aim}) => ({cell, aim})));
   assert.ok(ground.legs.every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
   const approach = ground.legs[1].route.findIndex(point => point.join(',') === branch.start.join(','));
   assert.ok(approach > 0);
@@ -121,6 +134,14 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
       }
       assert.fail(JSON.stringify({lift, current: readPlayer()}));
     }
+    function walk(points) {
+      for (const [x, feet, z] of points) toward(x + .5, feet, z + .5);
+    }
+    function descend(lift) {
+      approachVent(lift);
+      if (readPlayer().feet < lift.upper - .4) ride(lift, lift.upper, false, Math.PI);
+      ride(lift, lift.lower, true, Math.PI);
+    }
     for (const [x, feet, z] of route.slice(1)) toward(x + .5, feet, z + .5);
     toward(vent.x, vent.lower, vent.z);
     assert.equal(await owner.advance(), true);
@@ -194,24 +215,18 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
     const crossingTicks = ticks;
 
     const revision = createMobSourceRevision(slot.world);
+    const readEquipped = () => slot.session.actorState(1).equipment.get('frontier-tool')?.itemId ?? null;
     const readTarget = () => observeFrontierHarvest({world: slot.world, player: readPlayer(), ...readSight(),
-      residentAt: ports.resident, creative: false, revision: revision()});
-    gathering = await openGleamstepHarvest({...ports, readTarget, readRevision: revision,
+      residentAt: ports.resident, creative: false, revision: revision(), tool: readEquipped()});
+    gathering = await openGleamstepHarvest({...ports, readTarget, readEquipped, readRevision: revision,
       readTime: () => Math.floor(slot.session.worldTime / 1000),
       projectHarvest: changes => changes.every(([x, y, z, id]) => slot.world.get(x, y, z) === id || slot.world.set(x, y, z, id)),
       readCraftPose() {
         const {x, feet, z, onGround} = readPlayer();
         return onGround ? [x, feet, z] : null;
       }});
-    const readHarvest = gathering.adventureEvidence;
-    crew = await openCrewCordageQuest({...ports, isCurrent: completed(crossing), readHarvest});
-    assert.ok(crew);
-    assert.equal(await openMissingReturnMark(ports, completed(crew), readHarvest), null);
-    assert.equal(await crew.accept(), true);
-    assert.equal(await crew.advance(), false);
-    ride(north, north.upper, false, 0);
-    for (const {cell, aim, route} of rushRoute.legs) {
-      for (const [x, feet, z] of route) toward(x + .5, feet, z + .5);
+    async function gather({cell, aim, route}) {
+      walk(route);
       const {eye} = readSight(), [x, y, z] = aim.map((point, index) => point - eye[index]);
       const sight = {yaw: Math.atan2(x, z), pitch: Math.atan2(y, Math.hypot(x, z))};
       step(sight);
@@ -225,6 +240,16 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
       }
       assert.ok(gathered?.ok, JSON.stringify({cell, gathered}));
       assert.equal(slot.world.get(...cell), 0);
+    }
+    const readHarvest = gathering.adventureEvidence;
+    crew = await openCrewCordageQuest({...ports, isCurrent: completed(crossing), readHarvest});
+    assert.ok(crew);
+    assert.equal(await openMissingReturnMark(ports, completed(crew), readHarvest), null);
+    assert.equal(await crew.accept(), true);
+    assert.equal(await crew.advance(), false);
+    ride(north, north.upper, false, 0);
+    for (const leg of rushRoute.legs) {
+      await gather(leg);
       assert.equal(await crew.advance(), true);
     }
     assert.equal(await crew.complete(), false);
@@ -250,13 +275,9 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
     assert.equal(await mark.accept(), true);
     assert.equal(await mark.advance(), false);
     const crewTicks = ticks;
-    for (const {route} of rushRoute.legs.toReversed()) {
-      for (const [x, feet, z] of route.toReversed().slice(1)) toward(x + .5, feet, z + .5);
-    }
-    approachVent(north);
-    if (readPlayer().feet < north.upper - .4) ride(north, north.upper, false, Math.PI);
-    ride(north, north.lower, true, Math.PI);
-    for (const [x, feet, z] of gleamstepApproach.route.toReversed().slice(1)) toward(x + .5, feet, z + .5);
+    for (const {route} of rushRoute.legs.toReversed()) walk(route.toReversed().slice(1));
+    descend(north);
+    walk(gleamstepApproach.route.toReversed().slice(1));
     toward(vent.x, vent.lower, vent.z);
     ride(vent, vent.upper, false, 0);
     for (const [x, feet, z] of stockUpper.route) toward(x + .5, feet, z + .5);
@@ -266,18 +287,63 @@ test('v93 stock temporal input takes one life from spawn through Crew Cordage to
     toward(spur.x + .5, sill, gateZ + .5);
     const junction = relayRoute.route.findIndex(point => point.join() === [relay.entrance[0], sill, gateZ].join());
     assert.ok(junction > 0);
-    for (const [x, feet, z] of relayRoute.route.slice(junction)) toward(x + .5, feet, z + .5);
+    walk(relayRoute.route.slice(junction));
     assert.equal(await mark.advance(), true);
     assert.equal(await mark.advance(), false);
     assert.equal(await mark.complete(), false);
     assert.deepEqual(receiptRows('adventure:needlewatch-return-mark'), original.returnMark.receipts.slice(0, 2));
+    const sightingTicks = ticks;
+
+    walk(relayRoute.route.slice(junction).toReversed().slice(1));
+    toward(gateX + .5, sill, gateZ + .5);
+    walk(stockUpper.route.toReversed().slice(1));
+    descend(vent);
+    walk(branch.route.toReversed().slice(1));
+    walk(ground.legs[1].route.slice(0, approach).toReversed());
+    await gather(twig[0]);
+    walk(ground.legs[1].route.slice(1));
+    toward(north.x, north.lower, north.z);
+    ride(north, north.upper, false, 0);
+    for (const leg of flintAndFiber) await gather(leg);
+    assert.equal(await gathering.craft('artifice:recipe:bound-wedge'), true);
+    const wedge = 'artifice:tool:bound-wedge';
+    await slot.recordFrontierTool(wedge);
+    assert.equal(readEquipped(), wedge);
+    assert.equal(await gathering.craft('artifice:recipe:flint-flake'), true);
+    walk(upperExit.route.slice(1));
+    descend(north);
+    walk(gleamstepApproach.route.toReversed().slice(1));
+    toward(vent.x, vent.lower, vent.z);
+    ride(vent, vent.upper, false, 0);
+    walk(stockUpper.route);
+    for (const leg of slate) await gather(leg);
+    const originalCraft = original.returnMark.sourceReceipt;
+    assert.equal(await gathering.craft(originalCraft.request.source), true);
+    assert.equal(await mark.advance(), true);
+    assert.equal(await mark.complete(), true);
+    const markArtifice = receiptRows('frontier-survival-v1');
+    assert.deepEqual(markArtifice.slice(artifice.length).flatMap(({outcome}) => {
+      const cell = JSON.parse(outcome).cell;
+      return cell ? [cell] : [];
+    }), markMaterials.map(({cell}) => cell));
+    const plates = markArtifice.at(-1);
+    assert.equal(plates.revision, originalCraft.revision);
+    assert.equal(JSON.parse(plates.request.evidence).elapsedTicks, JSON.parse(originalCraft.request.evidence).elapsedTicks);
+    assert.equal(plates.outcome, originalCraft.outcome);
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:frontier-survey-marker-plates'), {count: 1});
+    const expectedMark = structuredClone(original.returnMark.receipts);
+    const realCraft = JSON.stringify({id: plates.request.source, claim: plates.claim, revision: plates.revision});
+    expectedMark[2].request.evidence = expectedMark[2].outcome = realCraft;
+    assert.deepEqual(receiptRows('adventure:needlewatch-return-mark'), expectedMark);
+    assert.equal(slot.session.actorState(1).quests.get(missingReturnMarkQuest.id).status, 'completed');
+    assert.deepEqual(slot.world.base.save().edits.toSorted(), [...rushRoute.legs, ...markMaterials].map(({cell}) => [...cell, 0]).toSorted());
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
     console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
-      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, ticks,
+      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, sightingTicks, ticks,
       stockMotion: true, originalFirstAscent: true, originalUnderCrown: true, lanterncap: cell,
       originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length,
       originalCrewCordage: true, crewRoutePoints: rushRoute.legs.map(({route}) => route.length),
-      originalRelaySighting: relay.sightingLine}));
+      originalRelaySighting: relay.sightingLine, originalMarkerCells: markMaterials.map(({cell}) => cell), originalReturnMark: true}));
   } finally {
     mark?.dispose();
     crew?.dispose();
