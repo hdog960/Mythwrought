@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
-import {readFile,rename,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,rename,writeFile} from 'node:fs/promises';
 import {gunzipSync} from 'node:zlib';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
 import {NAVIGATION_LANDMARK_STORAGE_PREFIX} from '../src/navigation00/navigation-observation-catalog.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
+import {verifyLinkedMimicLedger} from './helpers/linked-mimic-receipts.mjs';
 
 const linkedMimicPreflight=process.argv.includes('--linked-mimic-preflight');
 const linkedMimic=linkedMimicPreflight||process.argv.includes('--linked-mimic');
@@ -94,7 +95,12 @@ if(linkedMimicPreflight){
     nativeSha256,terminalReceiptSha256:completed.exactReceiptSha256,combatStrikes:combat.attacks.length}));
   process.exit(0);
 }
-if(linkedMimic)await writeFile(output,JSON.stringify({seed,generator,stage:'before linked stock launch'})+'\n',{flag:'wx'});
+const linkedProfile=process.env.ALPHA_WA_ADVENTURE_PROFILE;
+if(linkedMimic){
+  assert.ok(linkedProfile,'Set ALPHA_WA_ADVENTURE_PROFILE to a fresh path');
+  await mkdir(linkedProfile);
+  await writeFile(output,JSON.stringify({seed,generator,stage:'before linked stock launch'})+'\n',{flag:'wx'});
+}
 
 async function readLinkedMimicProof(){
   const bytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-14/'+
@@ -113,9 +119,12 @@ async function readLinkedMimicProof(){
 }
 const historical={select:SELECTED_SEED_KEY,key:worldSlotKey(179),raw:JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})};
 const {chromium}=createRequire(import.meta.url)('playwright');
-const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH});
-const context=await browser.newContext({viewport:{width:932,height:430},isMobile:true,hasTouch:true});
-const page=await context.newPage();
+const browserOptions={executablePath:process.env.CHROMIUM_EXECUTABLE_PATH};
+const contextOptions={viewport:{width:932,height:430},isMobile:true,hasTouch:true};
+const browser=linkedMimic?null:await chromium.launch(browserOptions);
+const launchLinkedContext=()=>chromium.launchPersistentContext(linkedProfile,{...browserOptions,...contextOptions});
+let context=linkedMimic?await launchLinkedContext():await browser.newContext(contextOptions);
+let page=context.pages()[0]??await context.newPage();
 const report={seed,generator,lowest,...(fullDescent||landingOnly?{}:{ingress,caves}),errors:[],stage:'cache'};
 if(mineOriginalScenery)report.sceneryRemovals=[];
 async function saveReport(){
@@ -123,8 +132,13 @@ async function saveReport(){
   await writeFile(temporary,JSON.stringify(report,null,2)+'\n');
   await rename(temporary,output);
 }
-const journal=page.locator('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)');
-const entry=page.getByRole('button',{name:'Adventure Journal',exact:true});
+let journal,entry;
+function observePage(){
+  journal=page.locator('dialog.adventure-fixture-dialog[open]:not(.stock-commerce-dialog)');
+  entry=page.getByRole('button',{name:'Adventure Journal',exact:true});
+  page.on('pageerror',error=>report.errors.push(error.message));
+  page.on('dialog',dialog=>dialog.accept());
+}
 const journalTap=name=>journal.getByRole('button',{name,exact:true}).tap();
 const wait=(fn,arg,timeout=90000)=>page.waitForFunction(fn,arg,{timeout,polling:90});
 const active=()=>wait(({seed,generator})=>{
@@ -392,8 +406,11 @@ async function walkLinkedMimicCombat(inherited){
   },walkway.y+1,30000).then(value=>value.jsonValue());
   proof.landed=landed;
   assert.deepEqual(await deckNow(),deck.map(()=>0));
-  assert.deepEqual(JSON.parse(await read(dungeonGeneration)).receipts,
-    [...JSON.parse(inherited).receipts,bridgeProof.completed.addedReceipts[0]]);
+  const collapsed=await read(dungeonGeneration), collapseReceipt=JSON.parse(collapsed).receipts.at(-1);
+  const collapseTick=JSON.parse(collapseReceipt.request.evidence).tick;
+  proof.collapse={tick:collapseTick,receipt:collapseReceipt,receiptSha256:sha(collapsed)};
+  await saveReport();
+  verifyLinkedMimicLedger(collapsed,inherited,linkedMimicProof,16,collapseTick);
 
   report.stage='admit the original Mimic after the supported deck collapse';
   await saveReport();
@@ -405,9 +422,9 @@ async function walkLinkedMimicCombat(inherited){
   },actorId,80000).then(value=>value.jsonValue());
   assert.equal(proof.actor.health,42);
   const admitted=await read(dungeonGeneration);
-  assert.equal(sha(admitted),bridgeProof.completed.exactReceiptSha256);
-  assert.deepEqual(JSON.parse(admitted).receipts,
-    [...JSON.parse(inherited).receipts,...bridgeProof.completed.addedReceipts]);
+  proof.admission={receiptSha256:sha(admitted),receipt:JSON.parse(admitted).receipts.at(-1)};
+  await saveReport();
+  proof.admission.nativeEquivalentSha256=verifyLinkedMimicLedger(admitted,inherited,linkedMimicProof,17,collapseTick);
   const healthBefore=await health();
   assert.equal(healthBefore,100);
 
@@ -442,11 +459,11 @@ async function walkLinkedMimicCombat(inherited){
   }
   await revision(18);
   const terminal=await read(dungeonGeneration);
-  assert.equal(sha(terminal),completed.exactReceiptSha256);
+  const nativeEquivalentSha256=verifyLinkedMimicLedger(terminal,inherited,linkedMimicProof,18,collapseTick);
   assert.deepEqual(JSON.parse(terminal).receipts,[...JSON.parse(admitted).receipts,completed.defeat]);
   await wait(({actorId,encounterId})=>window.__mythwroughtTest.forgottenDepthsEncounterTerminal(actorId,encounterId)&&
     !window.__mythwroughtTest.forgottenDepthsLiveEncounter(actorId)?.actor,{actorId,encounterId},30000);
-  proof.terminal={revision:18,receiptSha256:sha(terminal),receipt:completed.defeat,health:await health()};
+  proof.terminal={revision:18,receiptSha256:sha(terminal),nativeEquivalentSha256,receipt:completed.defeat,health:await health()};
   assert.ok(proof.terminal.health>0&&proof.terminal.health<=proof.healthAfterLunge);
   await saveReport();
   return terminal;
@@ -1157,8 +1174,16 @@ async function runUnderworldPassage(){
   if(await advanced.getAttribute('open')===null)await advanced.locator('summary').tap();
   await page.locator('#save').tap();
   report.stage='offline cold recovery';
-  const reloaded=await page.reload();
-  if(linkedMimic)assert.ok(reloaded?.fromServiceWorker());
+  if(linkedMimic){
+    await saveReport();
+    await context.close();
+    context=await launchLinkedContext();
+    await context.setOffline(true);
+    page=context.pages()[0]??await context.newPage();
+    observePage();
+    const reopened=await page.goto(adventureOrigin+'?alpha-preview&linked-mimic-cold=1',{waitUntil:'domcontentloaded'});
+    assert.ok(reopened?.fromServiceWorker());
+  }else await page.reload();
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
   await pause();
@@ -1188,6 +1213,7 @@ async function runUnderworldPassage(){
         },{actorId,encounterId});
         assert.deepEqual(terminal,{defeated:true,actor:null});
         report.linkedMimic.exactColdRecovery=true;
+        report.linkedMimic.independentChromiumRestart=true;
       }else{
         assert.deepEqual(deck,mimicCourse.deckBlocks);
         report.bridgeApproach.exactColdRecovery=true;
@@ -1207,8 +1233,7 @@ async function runUnderworldPassage(){
     ordinaryCreation:true,originDisconnected:true,coldReceiptsExact:true,coldLandingMarkerExact:true,historicalPreserved:true});
 }
 
-page.on('pageerror',error=>report.errors.push(error.message));
-page.on('dialog',dialog=>dialog.accept());
+observePage();
 try {
   await page.addInitScript(({select,key,raw,randomSeed,occupiedWorlds})=>{
     if(randomSeed!==null){
@@ -1291,6 +1316,7 @@ try {
   throw error;
 } finally {
   await saveReport();
-  await browser.close();
+  if(linkedMimic)await context.close();
+  else await browser.close();
 }
 console.log(JSON.stringify(report));
