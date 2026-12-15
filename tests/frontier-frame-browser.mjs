@@ -12,8 +12,10 @@ import { frontierAtmosphereBindings, lightDustMarker, lightDustMarkerRecipe } fr
 import { SKY_DAY_MS } from '../src/world-clock.mjs';
 import { collectPadScale, witnessRetreat } from './frontier-wallrunner-stock.mjs';
 
-import { frontierAshlarBrush, frontierAshlarBrushRecipe, frontierBellfloatThread } from '../src/age-of-integration/private-inventory-ports.mjs';
+import { frontierAshlarBrush, frontierAshlarBrushRecipe, frontierBellfloatThread,
+  frontierSleetLining, frontierWinterHandlingPouch, frontierWinterHandlingPouchRecipe, privateHandcraftRecipe } from '../src/age-of-integration/private-inventory-ports.mjs';
 import { walkStockStop } from './helpers/aetherwilds-stock-walk.mjs';
+import { frontierSleetLiningRecipe } from '../src/veilreach-expansion/frontier-recipes.mjs';
 
 const ashlarBrushEffect = process.argv.includes('--halflight-ashlar-brush-effect');
 const ashlarBrush = ashlarBrushEffect || process.argv.includes('--halflight-ashlar-brush');
@@ -21,10 +23,14 @@ const origin = process.env.VEILREACH_ORIGIN ?? 'http://127.0.0.1:4327/';
 const evidence = async path => JSON.parse(await readFile(new URL(path, import.meta.url), 'utf8'));
 
 const coldSampler = process.argv.includes('--cloudwell-cold-sampler');
+const winterPouch = process.argv.includes('--cloudwell-winter-pouch');
+const winterRoute = winterPouch
+  ? await evidence('../docs/developer-checkpoints/evidence/2026-12-14/original-cloudwell-winter-pouch-route-native.json')
+  : null;
 const native = ashlarBrush
   ? (await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v847-native-ancient-frontier-materials.json'))
     .results.find(({ ancient }) => ancient.id === 'halflight-cairns')
-  : JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
+  : winterRoute ?? JSON.parse(await readFile(process.env.FRONTIER_FRAME_PLAN, 'utf8'));
 const { twig, shards, fiber } = JSON.parse(await readFile(new URL(
   '../docs/developer-checkpoints/evidence/2026-12-12/v664-bound-wedge-quartz-native-course.json', import.meta.url), 'utf8'));
 const { seed, ancient } = native;
@@ -39,9 +45,11 @@ const brushLandmark = ashlarBrushEffect
   ? (await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v798-frontier-native-landmark-awards.json'))
     .results.find(({ id }) => id === 'halflight-cairns')
   : null;
-const dew = process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_DEW_PLAN, 'utf8')) : null;
-const layout = process.env.FRONTIER_ATMOSPHERE_LAYOUT;
-const atmosphericPlan = layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
+const dew = winterPouch ? await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v826-native-frontier-field-owner.json')
+  : process.env.FRONTIER_DEW_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_DEW_PLAN, 'utf8')) : null;
+const layout = winterPouch ? 'cloudwell-ring' : process.env.FRONTIER_ATMOSPHERE_LAYOUT;
+const atmosphericPlan = winterPouch ? await evidence('../docs/developer-checkpoints/evidence/2026-12-12/v838-native-frontier-atmosphere-materials.json')
+  : layout ? JSON.parse(await readFile(process.env.FRONTIER_ATMOSPHERE_PLAN, 'utf8')) : null;
 const samples = atmosphericPlan?.results.filter(row => row.layout === layout);
 const markPlan = process.env.FRONTIER_LIGHT_DUST_PLAN ? JSON.parse(await readFile(process.env.FRONTIER_LIGHT_DUST_PLAN, 'utf8')) : null;
 const generator = samples?.[0]?.generator ?? native.generator ?? WINDFOLD_FRAME_GENERATOR;
@@ -58,7 +66,12 @@ if (ashlarBrushEffect) {
     generator, [554, 155, 516], [627, 142, 589], [631, 142, 589], [630, 146, 587],
   ]);
 }
-let brushStage;
+if (winterPouch) {
+  assert.ok(!coldSampler && !ashlarBrush && !markPlan && !halflightSlatPath);
+  assert.deepEqual([seed, generator, winterRoute.plants.length, winterRoute.fiber.length],
+    [27206, 'mythwrought-world-ascension-v92-cloudwell-ring', 3, 4]);
+}
+let exactStage;
 if (brushRoute) {
   const { track, perch, species, forward, reverse } = brushRoute;
   assert.ok(!coldSampler && !dew && !layout && !markPlan && !halflightSlatPath);
@@ -67,6 +80,8 @@ if (brushRoute) {
     'frontier-astral-bellfloat', [634.5, 142, 594.5], [624, 142, 600], [634, 142, 595],
   ]);
   assert.ok(forward.ok && reverse.ok && forward.reached === track.length && reverse.reached === track.length);
+}
+if (brushRoute || winterPouch) {
   const expected = process.env.FRONTIER_FRAME_EXPECTED_MANIFEST_SHA256;
   const release = process.env.FRONTIER_FRAME_EXPECTED_RELEASE;
   assert.match(expected ?? '', /^[a-f0-9]{64}$/);
@@ -76,7 +91,7 @@ if (brushRoute) {
   const bytes = Buffer.from(await response.arrayBuffer());
   const manifestSha256 = createHash('sha256').update(bytes).digest('hex');
   assert.equal(manifestSha256, expected);
-  brushStage = { release, manifestSha256, version: JSON.parse(bytes).version, origin };
+  exactStage = { release, manifestSha256, version: JSON.parse(bytes).version, origin };
 }
 const slot = { key: worldSlotKey(179), save: JSON.stringify({ schema: 1, seed: 179, edits: [[42, 64, -42, 3]] }) };
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -84,8 +99,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXE
 const context = await browser.newContext({ viewport: { width: 932, height: 430 }, hasTouch: true, isMobile: true });
 const page = await context.newPage();
 await page.clock.install({ time: new Date('2026-12-12T18:00:00Z') });
-const report = { seed, generator, ancientCell: ancient.target, errors: [],
-  ...(brushStage ? { installation: brushStage, node: process.version, browser: browser.version() } : {}) };
+const report = { seed, generator, ...(ancient ? { ancientCell: ancient.target } : {}), errors: [],
+  ...(exactStage ? { installation: exactStage, node: process.version, browser: browser.version() } : {}) };
 const gathering = 'frontier-survival-v1', achievements = 'adventure:frontier-achievements';
 const award = 'veilreach:achievement:from-the-original-frame';
 const brushClaim = 'halflight-cairns:ashlar-brush', returnCairn = 'veilreach:achievement:return-cairn';
@@ -140,9 +155,10 @@ async function place(at, aim, cell) {
 const position = ({ stance, body, pose, aim, cell }) => place(stance ?? pose ?? [body.x, body.feet, body.z], aim, cell);
 
 let harvestRevision = 0;
-async function gather(witness) {
+async function gather(witness, staged = true) {
   report.stage = 'gather original cell ' + witness.cell.join(',');
-  await position(witness);
+  if (staged) await position(witness);
+  else await aimAtReachedWinterMaterial(witness);
   for (let attempt = 0; attempt < 6; attempt++) {
     await dig();
     if (await wait(cell => window.__mythwroughtTest.block(...cell) === 0, witness.cell, 7000)
@@ -398,7 +414,7 @@ async function craftHalflightAshlarBrush(advanced, inventory, proof) {
 
 async function verifyAshlarBrushCold(advanced, inventory, proof) {
   assert.equal(await page.evaluate(() => navigator.onLine), false);
-  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), brushStage.release);
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), exactStage.release);
   assert.equal(await block(proof.supportCell), proof.support);
   assert.equal(createHash('sha256').update(await halflightTerrain()).digest('hex'), proof.terrainSha256);
   await openFrontierInventory(advanced);
@@ -662,7 +678,7 @@ async function verifyDew() {
 }
 
 async function verifyAtmosphere() {
-  if (coldSampler) {
+  if (coldSampler || winterPouch) {
     report.stage = 'complete the original Cloudwell Wallrunner encounter';
     await selectSky('#skySetDay');
     await place([575.5, 152, 521.5]);
@@ -674,8 +690,8 @@ async function verifyAtmosphere() {
   }
   const { craft, equip, advanced } = await craftFieldVial();
   const recovered = [];
-  const currentSamples = coldSampler ? samples.filter(({ id }) => id === 'veilreach:resource:rime-needle-cluster') : samples;
-  if (coldSampler) assert.equal(currentSamples.length, 1);
+  const currentSamples = coldSampler || winterPouch ? samples.filter(({ id }) => id === 'veilreach:resource:rime-needle-cluster') : samples;
+  if (coldSampler || winterPouch) assert.equal(currentSamples.length, 1);
   for (const row of currentSamples) {
     const binding = frontierAtmosphereBindings.find(({ resourceId }) => resourceId === row.id);
     const site = row.cells[0], [opens, closes] = row.hours, isDew = binding.slug === 'meadow-dawn-dew';
@@ -712,6 +728,11 @@ async function verifyAtmosphere() {
     recovered.push({ source: row.id, receipt: recovery, wrongHourRefused: true, unequippedRefused: true, duplicateRefused: true });
   }
   if (coldSampler) report.coldSampler = await handcraftColdSampler(advanced);
+  if (winterPouch) {
+    harvestRevision = recovered[0].receipt.revision;
+    report.winterPouch = { materials: [] };
+    await handcraftWinterPouch(advanced, report.winterPouch);
+  }
   const generations = [gathering];
   if (currentSamples.some(({ id }) => id === 'veilreach:resource:meadow-dawn-dew')) {
     await receipt(achievements, row => row.claim === 'veilreach:achievement:filled-at-dawn');
@@ -722,6 +743,7 @@ async function verifyAtmosphere() {
   await context.setOffline(true);
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await active();
+  if (winterPouch) await verifyWinterPouchCold(advanced, report.winterPouch);
   if (generations.includes(achievements)) {
     await page.getByRole('button', { name: 'Adventure Journal', exact: true }).tap();
     await page.getByRole('heading', { name: 'Filled at Dawn', exact: true }).waitFor();
@@ -731,6 +753,109 @@ async function verifyAtmosphere() {
   assert.deepEqual(report.errors, []);
   Object.assign(report, { stage: 'complete', pass: true, layout, craft, recovered, exactOfflineRecovery: true,
     digest: exact.map(raw => createHash('sha256').update(raw).digest('hex')) });
+}
+
+async function aimAtReachedWinterMaterial({ cell, stance, aim }) {
+  await page.evaluate(([x, y, z]) => {
+    const game = window.__mythwroughtTest, player = game.m5ObservedPose();
+    game.setOrientation(Math.atan2(x - player.x, z - player.z),
+      Math.atan2(y - player.feet - 1.55, Math.hypot(x - player.x, z - player.z)));
+  }, aim);
+  await wait(({ cell, stance: [x, feet, z] }) => {
+    const game = window.__mythwroughtTest, player = game.m5ObservedPose();
+    return player.onGround && !player.creative && game.flightInfo().resident &&
+      Math.abs(player.feet - feet) < .045 && Math.hypot(player.x - x, player.z - z) < .14 &&
+      document.querySelector('#scene').dataset.targetBlock === cell.join(',');
+  }, { cell, stance }, 35000);
+}
+
+async function collectWinterMaterials(witnesses, routes, sink) {
+  for (const [index, witness] of witnesses.entries()) {
+    const route = routes[index - 1];
+    const steps = [];
+    if (route?.track) {
+      assert.ok(route.forward.ok && route.reverse.ok);
+      assert.deepEqual(center(route.track[0]), witnesses[index - 1].stance);
+      assert.deepEqual(center(route.track.at(-1)), witness.stance);
+      for (const cell of route.track.slice(1)) {
+        const target = center(cell);
+        steps.push({ target, actual: await walkStockStop(page, target) });
+      }
+    }
+    const harvested = await gather(witness, !route?.track);
+    const result = JSON.parse(harvested.outcome);
+    assert.equal(result.itemId, witness.plant ? 'artifice:material:frontier-' + witness.plant : 'artifice:material:plant-fiber');
+    assert.equal(result.quantity, 1);
+    assert.equal(harvested.request.source, 'harvest:foraging:' + (witness.plant ?? 'gleamstep-rush'));
+    assert.equal(await block(witness.cell), 0);
+    sink.push({ cell: witness.cell, steps, stagedStance: route?.track ? null : witness.stance, harvested });
+  }
+}
+
+async function handcraftWinterPouch(advanced, proof) {
+  const inventory = page.locator('#frontierInventory'), fiberMat = privateHandcraftRecipe('artifice:recipe:fiber-mat');
+  const steps = [['Fiber Mat', fiberMat, 12], [frontierSleetLining.name, frontierSleetLiningRecipe, 26],
+    [frontierWinterHandlingPouch.name, frontierWinterHandlingPouchRecipe, 29]];
+  const buttonFor = label => inventory.getByRole('button', { name: 'Craft ' + label, exact: true });
+  report.stage = 'refuse the original Winter Handling Pouch before gathering its Sleet Lining materials';
+  await openFrontierInventory(advanced);
+  assert.ok(await buttonFor(frontierSleetLining.name).isDisabled());
+  assert.ok(await buttonFor(frontierWinterHandlingPouch.name).isDisabled());
+  await closeHelp();
+
+  report.stage = 'walk and gather the original Frostcrown rooted ingredients';
+  await collectWinterMaterials(winterRoute.plants, winterRoute.plantRoutes, proof.materials);
+  report.stage = 'walk and gather the four original independent rushes';
+  await collectWinterMaterials(winterRoute.fiber, winterRoute.fiberRoutes, proof.materials);
+  assert.equal(new Set(proof.materials.map(row => row.harvested.claim)).size, 7);
+  const terrain = await halflightTerrain();
+  assert.ok(terrain, 'Original Cloudwell terrain slot after seven stock gatherings');
+  proof.terrainSha256 = createHash('sha256').update(terrain).digest('hex');
+  proof.crafts = [];
+
+  await openFrontierInventory(advanced);
+  for (const [label, recipe, duration] of steps) {
+    report.stage = 'stock craft the original ' + label;
+    const before = JSON.parse(await read(gathering)), expected = { ...stock(before) };
+    const button = buttonFor(label);
+    assert.equal(recipe.durationTicks, duration);
+    assert.ok(await button.isEnabled());
+    await button.tap();
+    const craft = await receipt(gathering, row => row.request.source === recipe.id && row.revision === before.revision + 1);
+    assert.equal(JSON.parse(craft.request.evidence).elapsedTicks, duration);
+    const { ingredients, outputs } = JSON.parse(craft.outcome);
+    assert.deepEqual(ingredients, recipe.ingredients);
+    assert.deepEqual(outputs, recipe.outputs);
+    for (const { itemId, quantity } of ingredients) {
+      assert.ok(expected[itemId] >= quantity);
+      expected[itemId] -= quantity;
+      if (expected[itemId] === 0) delete expected[itemId];
+    }
+    const [{ itemId, quantity }] = outputs;
+    expected[itemId] = (expected[itemId] ?? 0) + quantity;
+    const after = JSON.parse(await read(gathering));
+    assert.deepEqual(after.receipts, [...before.receipts, craft]);
+    assert.deepEqual(stock(after), expected);
+    await inventory.getByText(expected[itemId] + ' \u00d7 ' + label, { exact: true }).waitFor();
+    assert.ok(await button.isDisabled());
+    proof.crafts.push(craft);
+  }
+  await closeHelp();
+  assert.equal(await halflightTerrain(), terrain);
+  proof.exactTerrainDuringCraft = true;
+}
+
+async function verifyWinterPouchCold(advanced, proof) {
+  const inventory = page.locator('#frontierInventory');
+  assert.equal(await page.evaluate(() => navigator.onLine), false);
+  assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), exactStage.release);
+  assert.equal(createHash('sha256').update(await halflightTerrain()).digest('hex'), proof.terrainSha256);
+  for (const { cell } of proof.materials) assert.equal(await block(cell), 0);
+  await openFrontierInventory(advanced);
+  await inventory.getByText('1 \u00d7 ' + frontierWinterHandlingPouch.name, { exact: true }).waitFor();
+  assert.ok(await inventory.getByRole('button', { name: 'Craft ' + frontierWinterHandlingPouch.name, exact: true }).isDisabled());
+  await closeHelp();
+  proof.cold = { exactTerrain: true, consumedOriginalCells: true, originalPouchVisible: true, repeatRefused: true };
 }
 
 async function handcraftColdSampler(advanced) {
@@ -863,7 +988,7 @@ try {
   await active();
   await wait(() => Boolean(navigator.serviceWorker.controller));
   report.build = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
-  if (brushStage) assert.equal(report.build, brushStage.release);
+  if (exactStage) assert.equal(report.build, exactStage.release);
   if (markPlan) await verifyLightDustMarker();
   else if (samples) await verifyAtmosphere();
   else if (dew) await verifyDew();
@@ -875,7 +1000,7 @@ try {
   throw error;
 } finally {
   try {
-    await writeFile(process.env.FRONTIER_FRAME_REPORT, JSON.stringify(report, null, 2) + '\n', brushRoute ? { flag: 'wx' } : {});
+    await writeFile(process.env.FRONTIER_FRAME_REPORT, JSON.stringify(report, null, 2) + '\n', exactStage ? { flag: 'wx' } : {});
   } finally {
     await browser.close();
   }
