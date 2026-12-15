@@ -13,11 +13,14 @@ import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
 const [fixturePath, output, ...flags] = process.argv.slice(2);
-const prepare = flags.includes('--prepare'), smallOriginal = flags.includes('--small-original');
-assert.ok(fixturePath && output && flags.length === Number(prepare) + Number(smallOriginal));
+const prepare = flags.includes('--prepare'), smallOriginal = flags.includes('--small-original'), opticsOnly = flags.includes('--optics-only');
+assert.ok(fixturePath && output && flags.length === Number(prepare) + Number(smallOriginal) + Number(opticsOnly) &&
+  (!opticsOnly || smallOriginal));
 const env = process.env;
 const smallOpticalPath = env.MANUAL14_WATCHTOWER_VISUAL_PLAN, smallOpticalDir = env.MANUAL14_WATCHTOWER_VISUAL_DIR;
+const smallOpticalPriorPath = env.MANUAL14_WATCHTOWER_VISUAL_PRIOR;
 assert.ok(Boolean(smallOpticalPath) === Boolean(smallOpticalDir) && (!smallOpticalPath || smallOriginal));
+assert.ok(opticsOnly === Boolean(smallOpticalPriorPath) && (!opticsOnly || smallOpticalPath));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const fixture = await readFile(fixturePath);
 assert.equal(hash(fixture), smallOriginal ? '1422e9ce8ddd14ca045bc2c88f0d9d1fc0dae9fd67da25674ee0b54438e81a6a' :
@@ -56,17 +59,28 @@ if (smallOriginal) {
 
 const smallOpticalBytes = smallOpticalPath && await readFile(smallOpticalPath);
 const smallOptical = smallOpticalBytes && JSON.parse(gunzipSync(smallOpticalBytes));
+const smallOpticalPriorBytes = smallOpticalPriorPath && await readFile(smallOpticalPriorPath);
+const smallOpticalPrior = smallOpticalPriorBytes && JSON.parse(gunzipSync(smallOpticalPriorBytes));
 if (smallOptical) {
-  assert.equal(hash(smallOpticalBytes), 'b26f0022a7db33779b03dd69008d0e6d09cc2e097758f0d72d2fcdf7039b5379');
+  if (!opticsOnly) assert.equal(hash(smallOpticalBytes), 'b26f0022a7db33779b03dd69008d0e6d09cc2e097758f0d72d2fcdf7039b5379');
   assert.deepEqual([smallOptical.identity, smallOptical.tower, smallOptical.fixtureSha256, smallOptical.expected, smallOptical.refusedViews],
     [identity, tower, hash(fixture), expected, []]);
-  assert.deepEqual(smallOptical.views.map(({ id }) => id),
+  assert.deepEqual(smallOptical.views.map(({ id }) => id), opticsOnly ?
+    ['threshold-sill', 'south-lowest-footing', 'north-lowest-footing'] :
     ['front-south', 'rear-north', 'paved-open-entrance', 'original-tread-relief', 'static-original-signal-and-lookout']);
+  if (opticsOnly) {
+    assert.equal(hash(smallOpticalPriorBytes), 'f6c42e343324c35b92428616b5f63a6def3bcc599fec9e664c85ce27a34b38d9');
+    assert.equal(smallOptical.firstInstalledOpticsSha256, hash(smallOpticalPriorBytes));
+    assert.deepEqual([smallOpticalPrior.identity, smallOpticalPrior.tower, smallOpticalPrior.receipts, smallOpticalPrior.stockLeaseMode,
+      smallOpticalPrior.cold.baselineOwnerBytesExact, smallOpticalPrior.optics.frames.length, smallOpticalPrior.errors],
+    [identity, tower, expected, 'shared', true, 5, []]);
+  }
 }
 const name = describeProceduralSettlement({ id: identity.site, biome: 'temperate', classification: 'town' }).name;
 const report = { identity, name, tower, fixtureSha256: hash(fixture), receipts: expected, stage: 'verified native fixture',
   native, originalRows, edit, errors: [], originalSignal: 'static original mount', ordinaryTownQualified: false,
-  ...(smallOptical && { nativeOpticalPlanSha256: hash(smallOpticalBytes), nativeOpticalViews: smallOptical.views.length }) };
+  ...(smallOptical && { nativeOpticalPlanSha256: hash(smallOpticalBytes), nativeOpticalViews: smallOptical.views.length }),
+  ...(opticsOnly && { priorInstalledStockAndOpticsSha256: hash(smallOpticalPriorBytes), originalStockRouteReplayed: false }) };
 const save = async () => {
   await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
   await rename(output + '.writing', output);
@@ -87,13 +101,15 @@ const [index, manifestBytes] = await Promise.all([asset('index.html'), asset('no
 assert.ok(index.toString().includes('content="' + release + '"'));
 assert.equal(hash(manifestBytes), manifest);
 report.runtime = { origin, release, manifest };
+if (opticsOnly) assert.deepEqual(report.runtime, smallOpticalPrior.runtime);
 report.stage = 'exact installed origin verified';
 await save();
 if (prepare) process.exit(0);
 
 const profile = env.MANUAL14_WATCHTOWER_PROFILE;
 assert.ok(profile, 'Supply a disposable Chromium profile directory');
-assert.deepEqual(await readdir(profile), [], 'The disposable Chromium profile must be empty');
+if (opticsOnly) assert.ok((await readdir(profile)).length > 0, 'Supply a disposable copy of the verified closed Small Watchtower profile');
+else assert.deepEqual(await readdir(profile), [], 'The disposable Chromium profile must be empty');
 const { chromium } = createRequire(import.meta.url)('playwright');
 const browserOptions = { executablePath: env.CHROMIUM_EXECUTABLE_PATH, viewport: { width: 844, height: 390 }, isMobile: true, hasTouch: true };
 const wait = { timeout: 150000, polling: 130 };
@@ -234,11 +250,25 @@ async function captureSmallWatchtowerViews(page, initial) {
   verifyOwners(after, initial, true);
   assert.deepEqual(after.image, initial.image);
   assert.deepEqual(report.errors, []);
-  report.stage = 'original Small Watchtower stock walk and cold recovery verified with five photos for individual review';
+  report.stage = opticsOnly ? 'original Small Watchtower close sill and foundation photos captured for individual review' :
+    'original Small Watchtower stock walk and cold recovery verified with five photos for individual review';
   await save();
 }
 
 try {
+  if (opticsOnly) {
+    report.stage = 'open an offline copy of the already verified Small Watchtower stock profile for optical details';
+    await save();
+    await openProcess(true);
+    const page = await openStock(true);
+    const baseline = await capture(page);
+    verifyOwners(baseline, baseline, true);
+    assert.deepEqual(baseline.image, roads.staged);
+    await captureSmallWatchtowerViews(page, baseline);
+    await context.close();
+    context = undefined;
+    process.exit(0);
+  }
   await openProcess(false);
   const setupUrl = origin + '__original_watchtower_install';
   await context.route(setupUrl, request => request.fulfill({ contentType: 'text/html', body: '<title>Private exact settlement fixture</title>' }));

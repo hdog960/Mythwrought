@@ -12,10 +12,11 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { inspectSavedVillageStage } from './village-plot-replay.mjs';
 
 const [builder, output, ...options] = process.argv.slice(2);
-const signalOnly = options.includes('--signal-only');
-const [transfer, ...extra] = options.filter(value => value !== '--signal-only');
-assert.ok(builder && output && !extra.length && options.length === Number(Boolean(transfer)) + Number(signalOnly),
-  'Pass PINNED_BUILDER OUTPUT [authenticated source transfer directory] [--signal-only]');
+const signalOnly = options.includes('--signal-only'), footingDetail = options.includes('--footing-detail');
+const [transfer, ...extra] = options.filter(value => !['--signal-only', '--footing-detail'].includes(value));
+assert.ok(builder && output && !extra.length && !(signalOnly && footingDetail) &&
+  options.length === Number(Boolean(transfer)) + Number(signalOnly) + Number(footingDetail),
+  'Pass PINNED_BUILDER OUTPUT [authenticated source transfer directory] [--signal-only or --footing-detail]');
 const sha = input => createHash('sha256').update(input).digest('hex');
 const file = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/original-temperate-small1-watchtower-v1272-town-road-fixture.json.gz', import.meta.url);
 const [fixture, { sources, inherited, builderHead, builderTree }] = await Promise.all([readFile(file), openPinnedBuilderSources(builder)]);
@@ -34,6 +35,12 @@ assert.equal(pin.version, tower.sourceVersion);
 const { blueprint, archiveRead } = await readOriginalGeometryTransfer(inherited, pin, transfer);
 const geometry = blueprint.modules.flatMap(({ cells, role }) => cells.map(([x, y, z, asset]) => ({ local: [x, y, z], asset, role })));
 assert.deepEqual([geometry.length, blueprint.envelope.width, blueprint.envelope.height, blueprint.envelope.depth], [1564, 15, 20, 20]);
+const firstInstalled = footingDetail && await readFile(new URL('../../docs/developer-checkpoints/evidence/2026-12-14/original-temperate-small1-watchtower-v1272-stock-cold-and-first-optics.json.gz', import.meta.url));
+if (firstInstalled) {
+  assert.equal(sha(firstInstalled), 'f6c42e343324c35b92428616b5f63a6def3bcc599fec9e664c85ce27a34b38d9');
+  const initial = JSON.parse(gunzipSync(firstInstalled));
+  assert.deepEqual([initial.identity, initial.tower, initial.receipts, initial.optics.frames.length], [identity, tower, expected, 5]);
+}
 const { stage } = openVillagePlacementStage(paving, identity);
 assert.deepEqual(stage.plots, [tower]);
 const at = coordinates => coordinates.map((value, axis) => value + tower.origin[axis]);
@@ -161,6 +168,58 @@ const views = await inspectSavedVillageStage(paving, world => {
           sourceDependency: feature.unresolvedDependency, originalFloor: at(under) };
     }
   }
+  function thresholdSill() {
+    const aim = at([7, 2.2, 19.96]);
+    const left = at([6, 1, 19]), right = at([7, 1, 19]);
+    const candidates = [
+      ...walk.slice(7, 13), ...[4, 5, 6, 7, 8, 9, 10].flatMap(x => [21, 22, 23, 24, 25].map(z => natural(x, z))).filter(Boolean),
+    ];
+    const source = geometry.filter(({ role, local: [x, y, z] }) => z === 19 && x >= 4 && x <= 9 && y <= 4 &&
+      ['foundation', 'floor', 'entry-frame'].includes(role));
+    let best;
+    for (const stance of candidates) {
+      if (!grounded(stance) || stance[2] <= tower.origin[2] + 20.2) continue;
+      const visible = targets(stance, aim, source);
+      const threshold = visible.filter(({ point }) => same(point, left) || same(point, right));
+      const clear = [6.25, 6.75, 7.25, 7.75].flatMap(x => [1.55, 2.05, 2.65, 3.1].map(y => at([x, y, 19.94])))
+        .filter(point => within(stance, aim, point) && !cast(stance, point, -.02)).length;
+      const frames = visible.filter(({ role }) => role === 'entry-frame').length;
+      if (threshold.length !== 2 || clear < 12 || frames < 3) continue;
+      const score = 4 * frames + clear + visible.length - Math.hypot(...minus(stance, aim));
+      if (!best || score > best.score) best = { id: 'threshold-sill', stance, aim, targets: visible,
+        originalSill: [left, right], clearAperture: clear, frameMarkers: frames, score };
+    }
+    return best;
+  }
+  function lowestFoundation(front) {
+    const face = front ? 19 : 0, faceOffset = front ? .985 : .015;
+    const aim = at([7.5, 1.25, face + faceOffset]);
+    const baseCandidates = geometry.filter(({ role, local: [, y, z] }) => role === 'foundation' && y === 0 && z === face);
+    assert.equal(baseCandidates.length, 15);
+    const frames = geometry.filter(({ role, local: [x, y, z] }) =>
+      z === face && ['floor', 'entry-frame', 'wall'].includes(role) && x % 2 === 0 && y <= 4);
+    let best;
+    for (const x of [-5, -2, 1, 3, 5, 7, 9, 11, 13, 16, 19]) for (const distance of [5, 7, 9, 11, 14, 17]) {
+      const stance = natural(x, face + (front ? distance : -distance));
+      if (!stance || !grounded(stance)) continue;
+      const lowest = baseCandidates.flatMap(({ local: [lx, , lz], asset, role }) => {
+        const point = at([lx, 0, lz]);
+        const target = [.27, .49, .74].map(y => at([lx + .5, y, lz + faceOffset]))
+          .find(target => within(stance, aim, target) && same(cast(stance, target), point));
+        return target ? [{ point, sample: target, asset, role, numericId: stoneOrFixture(point), sourceY: 0 }] : [];
+      });
+      if (lowest.length < 6) continue;
+      const visible = targets(stance, aim, frames);
+      const span = Math.max(...lowest.map(row => row.point[0])) - Math.min(...lowest.map(row => row.point[0]));
+      if (span < 7 || visible.length < 4) continue;
+      const score = lowest.length * 8 + span * 2 + visible.length - distance;
+      if (!best || score > best.score) best = { id: front ? 'south-lowest-footing' : 'north-lowest-footing', stance, aim,
+        targets: [...lowest, ...visible], availableOriginalFoundationCells: lowest.length, sourceFoundationWidth: 15, score };
+    }
+    return best;
+  }
+  if (footingDetail) return [['threshold-sill', thresholdSill()], ['south-lowest-footing', lowestFoundation(true)],
+    ['north-lowest-footing', lowestFoundation(false)]];
   const lookouts = signalOnly ? first.views.map(row => [row.id, row]) :
     [['front-south', exterior(true)], ['rear-north', exterior(false)], ['paved-open-entrance', entrance()],
       ['original-tread-relief', stair()]];
@@ -169,7 +228,8 @@ const views = await inspectSavedVillageStage(paving, world => {
 const plan = { identity, tower, fixtureSha256: sha(fixture), expected, builderHead, builderTree, sourceBlob: pin.sourceBlob, viewport, framebuffer,
   archiveReads: Number(archiveRead), transferReads: Number(!archiveRead), pendingCanonicalReview: true, productionQualified: false,
   views: views.flatMap(([,record]) => record ? [record] : []), refusedViews: views.flatMap(([id,record]) => record ? [] : [id]),
-  ...(firstPlan && { reusedNativeVisualPlanSha256: sha(firstPlan), reusedPhysicalViews: first.views.length }) };
+  ...(firstPlan && { reusedNativeVisualPlanSha256: sha(firstPlan), reusedPhysicalViews: first.views.length }),
+  ...(firstInstalled && { firstInstalledOpticsSha256: sha(firstInstalled), retainedInitialInstalledViews: 5 }) };
 const zipped = gzipSync(JSON.stringify(plan) + '\n');
 await writeFile(output, zipped, { flag: 'wx' });
 console.log(JSON.stringify({ ...plan, views: plan.views.map(({targets,...row}) => ({...row, targets: targets.length})), sha256: sha(zipped) }));
