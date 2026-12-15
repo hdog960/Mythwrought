@@ -21,14 +21,15 @@ const digest = route => createHash('sha256').update(JSON.stringify(route)).diges
 const readBytes = file => readFile(new URL('../docs/developer-checkpoints/evidence/' + file, import.meta.url));
 const read = async file => JSON.parse(await readBytes(file));
 
-test('v93 stock temporal input takes the original survey and Crew Cordage from normal spawn', async () => {
-  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, originalRushes] = await Promise.all([
+test('v93 stock temporal input takes one life from spawn through Crew Cordage to the original Relay', async () => {
+  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, relayRoute, originalRushes] = await Promise.all([
     '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
     '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
     '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
     '2026-12-12/v737-needlewatch-full-installed.json',
     '2026-12-14/duplicative-rpg-return-windcut-to-gleamstep-v1052-native.json',
     '2026-12-14/duplicative-rpg-v93-original-crew-route.json',
+    '2026-12-14/duplicative-rpg-v93-original-bearing-relay-route.json',
   ].map(read).concat(readBytes('2026-12-12/v676-botanical-crew-rush-witnesses.json')));
   const {seed, generator, vent} = branch;
   assert.deepEqual([original.seed, original.generator], [seed, generator]);
@@ -43,6 +44,8 @@ test('v93 stock temporal input takes the original survey and Crew Cordage from n
   assert.ok(original.pass && original.offline && branch.forward.ok && branch.reverse.ok && branch.terrainAndPack2Exact);
   assert.equal(digest(branch.route), branch.sha);
   assert.equal(digest(stockUpper.route), stockUpper.routeSha256);
+  assert.deepEqual([relayRoute.seed, relayRoute.generator], [seed, generator]);
+  assert.equal(digest(relayRoute.route), 'f72a80cc579eb8455cafac323c463f714d5a426fe1cabb91be1c13a3c3d830df');
   assert.ok(ground.legs.every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
   const approach = ground.legs[1].route.findIndex(point => point.join(',') === branch.start.join(','));
   assert.ok(approach > 0);
@@ -90,7 +93,9 @@ test('v93 stock temporal input takes the original survey and Crew Cordage from n
     let ticks = 0;
     function step(input) {assert.ok(slot.step(input, movement)); ticks++;}
     function toward(x, feet, z, tolerance = .14) {
-      for (let frame = 0; frame < 600; frame++) {
+      const start = readPlayer();
+      const limit = Math.max(600, Math.ceil(Math.hypot(x - start.x, z - start.z) * 35));
+      for (let frame = 0; frame < limit; frame++) {
         const current = readPlayer(), dx = x - current.x, dz = z - current.z;
         const distance = Math.hypot(dx, dz);
         if (current.onGround && Math.abs(current.feet - feet) < .035 && distance < tolerance) return;
@@ -110,8 +115,9 @@ test('v93 stock temporal input takes the original survey and Crew Cordage from n
     function approachVent(lift, yaw) {
       for (let frame = 0; frame < 1500; frame++) {
         const current = readPlayer();
-        if (Math.hypot(lift.x - current.x, lift.z - current.z) < .13) return;
-        step({forward: 1, yaw});
+        const dx = lift.x - current.x, dz = lift.z - current.z;
+        if (Math.hypot(dx, dz) < .13) return;
+        step({forward: 1, yaw: yaw ?? Math.atan2(dx, dz)});
       }
       assert.fail(JSON.stringify({lift, current: readPlayer()}));
     }
@@ -241,12 +247,37 @@ test('v93 stock temporal input takes the original survey and Crew Cordage from n
     assert.deepEqual(slot.world.base.save().edits.toSorted(), rushRoute.legs.map(({cell}) => [...cell, 0]).toSorted());
     mark = await openMissingReturnMark(ports, completed(crew), readHarvest);
     assert.equal(mark?.status(), 'available');
+    assert.equal(await mark.accept(), true);
+    assert.equal(await mark.advance(), false);
+    const crewTicks = ticks;
+    for (const {route} of rushRoute.legs.toReversed()) {
+      for (const [x, feet, z] of route.toReversed().slice(1)) toward(x + .5, feet, z + .5);
+    }
+    approachVent(north);
+    if (readPlayer().feet < north.upper - .4) ride(north, north.upper, false, Math.PI);
+    ride(north, north.lower, true, Math.PI);
+    for (const [x, feet, z] of gleamstepApproach.route.toReversed().slice(1)) toward(x + .5, feet, z + .5);
+    toward(vent.x, vent.lower, vent.z);
+    ride(vent, vent.upper, false, 0);
+    for (const [x, feet, z] of stockUpper.route) toward(x + .5, feet, z + .5);
+    const spur = world.celestialFrontierNeedlewalk;
+    const relay = world.celestialFrontierNeedlewatchRelay;
+    assert.deepEqual(relay.sightingLine, relayRoute.originalRelaySighting);
+    toward(spur.x + .5, sill, gateZ + .5);
+    const junction = relayRoute.route.findIndex(point => point.join() === [relay.entrance[0], sill, gateZ].join());
+    assert.ok(junction > 0);
+    for (const [x, feet, z] of relayRoute.route.slice(junction)) toward(x + .5, feet, z + .5);
+    assert.equal(await mark.advance(), true);
+    assert.equal(await mark.advance(), false);
+    assert.equal(await mark.complete(), false);
+    assert.deepEqual(receiptRows('adventure:needlewatch-return-mark'), original.returnMark.receipts.slice(0, 2));
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
     console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
-      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, ticks,
+      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, crewTicks, ticks,
       stockMotion: true, originalFirstAscent: true, originalUnderCrown: true, lanterncap: cell,
       originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length,
-      originalCrewCordage: true, crewRoutePoints: rushRoute.legs.map(({route}) => route.length)}));
+      originalCrewCordage: true, crewRoutePoints: rushRoute.legs.map(({route}) => route.length),
+      originalRelaySighting: relay.sightingLine}));
   } finally {
     mark?.dispose();
     crew?.dispose();
