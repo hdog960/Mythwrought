@@ -1,4 +1,6 @@
 import { WORLD_MIN_Y } from '../depth.mjs';
+import { isBiome130BlockId } from '../biome130-registry.mjs';
+import { usesMountainV8Terrain } from '../environment-ground.mjs';
 import { PHYSICAL_MAX_Y } from '../world-height.mjs';
 import { BLOCK } from '../voxel.mjs';
 import { MAX_TERRAIN_RUN_ROWS, packTerrainRuns } from '../terrain-save-runs.mjs';
@@ -41,6 +43,7 @@ export function indexReviewedTerrainRuns({ seed, generator, packedSites, version
       ![1, 2].includes(version) || !Array.isArray(packedSites) || packedSites.length !== version + 1 ||
       packedSites.some(site => !site) || new Set(packedSites.map(({ site }) => site)).size !== packedSites.length) return null;
   const sitePattern = new RegExp('^civ:surface-v1:' + seed + ':-?\\d+:-?\\d+$');
+  const registeredTerrain = usesMountainV8Terrain(generator);
   const indexes = new Map();
   const sites = [];
   for (const { site, sha256, buildings, runs: packedRuns } of packedSites) {
@@ -52,7 +55,8 @@ export function indexReviewedTerrainRuns({ seed, generator, packedSites, version
       if (!Array.isArray(row) || (row.length !== 4 && row.length !== 5) || !row.every(Number.isSafeInteger)) return null;
       const [x, y, z, id, count = 1] = row;
       const end = z + count;
-      if (y < WORLD_MIN_Y || y > PHYSICAL_MAX_Y || !nativeMaterials.has(id) || !Number.isSafeInteger(end) ||
+      if (y < WORLD_MIN_Y || y > PHYSICAL_MAX_Y || (!nativeMaterials.has(id) && !(registeredTerrain && isBiome130BlockId(id))) ||
+          !Number.isSafeInteger(end) ||
           count < 1 || rows + count > MAX_TERRAIN_RUN_ROWS) return null;
       let column = indexes.get(x);
       if (!column) indexes.set(x, column = new Map());
