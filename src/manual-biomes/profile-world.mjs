@@ -49,6 +49,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR, WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
+  WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,
@@ -59,7 +60,7 @@ import {M7_ENVIRONMENT_GENERATOR,ENCHANTED_P2_GENERATOR,SNOW_P1_GENERATOR,VEILRE
   isWorldAscensionGenerator,isVeilreachGenerator,isSurveyedFrontierGenerator,usesMountainV8Terrain,
   isEnvironmentGenerator as originalEnvironmentGenerator} from '../environment-ground.mjs';
 import {createAscensionColumnReader} from '../world-ascension/surface-columns.mjs';
-import {createAscensionAetherwildsGateway} from '../world-ascension/aetherwilds-gateway.mjs';
+import {createAscensionAetherwildsGateway,NATURAL_FRONTIER_GATEWAY} from '../world-ascension/aetherwilds-gateway.mjs';
 import {extendedDungeonRegions,hasRotatedDungeonRegion,initialAscensionEntrance,nearbyAscensionEntrance,middleAscensionEntrance}
   from '../world-ascension/underworld-entrance.mjs';
 import {createInitialMirrorfrostPond} from '../world-ascension/mirrorfrost-pond.mjs';
@@ -155,6 +156,12 @@ export function openAdmittedFourRegionWorld(seed,generator,{
     if(allowSurveyedFrontierFallback&&generator===WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR&&
        error instanceof MissingSurveyedFrontierError)
       return openAdmittedFourRegionWorld(seed,WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR);
+    if(allowSurveyedFrontierFallback&&seed===NATURAL_FRONTIER_GATEWAY.seed&&
+       generator===WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR&&
+       (error instanceof MissingNativeGatewayError||error instanceof MissingSurveyedFrontierError||isGeneratedDungeonAdmissionRefusal(error)))
+      return openAdmittedFourRegionWorld(seed,WORLD_ASCENSION_SURVEYED_FRONTIER_GENERATOR,{
+        allowSurveyedFrontierFallback,allowRotatedStairFallback,
+      });
     if(surveyedFallback&&error instanceof MissingSurveyedFrontierError)
       return openAdmittedFourRegionWorld(seed,WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR,{allowRotatedStairFallback});
     if(!mayUseRotatedDungeon(generator,{allowRotatedStairFallback,allowSurveyedFrontierFallback})||
@@ -271,6 +278,7 @@ const ACCEPTED_GENERATORS=new Set([
   WORLD_ASCENSION_AETHERWILDS_DREADMIRE_SHADOW_GENERATOR, WORLD_ASCENSION_AETHERWILDS_REGIONAL_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_PRISMATIC_WILDLIFE_GENERATOR,WORLD_ASCENSION_AETHERWILDS_ELDERWOOD_WILDLIFE_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR, WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
+  WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_LATTICE_GROUNDCOVER_GENERATOR,

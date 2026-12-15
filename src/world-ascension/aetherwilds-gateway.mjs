@@ -1,5 +1,6 @@
 import { planBoundGateway } from '../aetherwilds/gateway.mjs';
 import { isGeneratedGatewayGenerator, isSurveyedAetherwildsGenerator,
+  WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_ALTERNATE_VERDANT_GATEWAY_GENERATOR,
   WORLD_ASCENSION_AETHERWILDS_OUTER_VERDANT_GATEWAY_GENERATOR } from '../environment-ground.mjs';
@@ -26,6 +27,11 @@ const surveyedSite = {
   site: Object.freeze({ x: 96, y: -28, z: 155 }), occupied: 239, artifactEligible: true,
   naturalThresholds: true,
 };
+export const NATURAL_FRONTIER_GATEWAY = Object.freeze({
+  seed: 30248, generator: WORLD_ASCENSION_NATURAL_GATEWAY_FRONTIER_GENERATOR,
+  site: Object.freeze({ x: 143, y: -28, z: 114 }), occupied: 221, artifactEligible: true, naturalThresholds: true,
+  arrival: Object.freeze([961, 261]), meadowHome: Object.freeze([961.5, 23, 249.5]),
+});
 const regionalGateways = new Map([
   ['verdant-gateway', Object.freeze({ seed: VERDANT_AETHERWILDS_GATEWAY_SEED,
     generator: WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
@@ -56,7 +62,8 @@ const names = Object.freeze({
 export function createAscensionAetherwildsGateway(world, readPrior, { includeRelicSite = false } = {}) {
   const { seed } = world;
   const generator = world.generationProfile?.generator;
-  const regional = [...regionalGateways.values()].find(row => row.generator === generator);
+  const regional = generator === NATURAL_FRONTIER_GATEWAY.generator ? NATURAL_FRONTIER_GATEWAY :
+    [...regionalGateways.values()].find(row => row.generator === generator);
   const generatedAdmission = regional ? seed === regional.seed && regional :
     isSurveyedAetherwildsGenerator(generator) ? seed === SURVEYED_AETHERWILDS_GATEWAY_SEED && surveyedSite :
       seed === GENERATED_AETHERWILDS_GATEWAY_SEED && generatedSite;

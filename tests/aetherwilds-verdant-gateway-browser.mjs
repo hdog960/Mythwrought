@@ -6,16 +6,34 @@ import {gunzipSync} from 'node:zlib';
 import {gatewayReceiptExtension,isGatewayHealthReceipt} from './helpers/aetherwilds-gateway-receipts.mjs';
 import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR}
+import {isWorldAscensionGenerator,WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR}
   from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {V8_STORAGE_PREFIX} from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
+import {pack2StorageKey} from '../src/pack2-world.mjs';
 import {SELECTED_SEED_KEY,worldSlotKey} from '../src/seeds.mjs';
 import {VERDANT_AETHERWILDS_GATEWAY_SEED} from '../src/world-ascension/aetherwilds-gateway.mjs';
 import {validAetherwildsHealth} from '../src/world-ascension/aetherwilds-health-owner.mjs';
 
-const plan=process.env.AETHERWILDS_GATEWAY_PLAN?JSON.parse(await readFile(process.env.AETHERWILDS_GATEWAY_PLAN,'utf8')):{
+const verify30248Recovery=process.argv.includes('--verify-30248-cold-return');
+const preflight=process.argv.includes('--preflight');
+const expectedRelease=process.env.AETHERWILDS_EXPECTED_RELEASE;
+const digest=raw=>createHash('sha256').update(raw).digest('hex');
+const routeDigest=path=>digest(JSON.stringify(path));
+const pinned30248=Object.freeze({
+  'stock-expedition-plan.json':'9662749a5c581f174cbc3054276c97d8c1a0eb7878f0edd9eecf318bcb10d1c6',
+  'stock-gateway-native.json.gz':'a84cc37a192ac2854fe6c3d72dcf928510821b1a6796c9538504a88074c03ce1',
+  'stock-expedition-native.json':'dd90cd92b4814c3bd2f9f773d835b1a185f9dc7efae771af471d0e787b22d3bd',
+  'meadow-native.json':'e300094aa1a6dfb9479198cd71e831d92ce920accb37872ef290db2bc5df0bad',
+});
+async function original30248(name){
+  const bytes=await readFile(new URL('../docs/developer-checkpoints/evidence/2026-12-13/v936-business-original-seed30248-'+name,import.meta.url));
+  assert.equal(digest(bytes),pinned30248[name],'The archived seed-30248 evidence bytes changed');
+  return JSON.parse(name.endsWith('.gz')?gunzipSync(bytes):bytes);
+}
+const plan=verify30248Recovery?await original30248('stock-expedition-plan.json'):
+  process.env.AETHERWILDS_GATEWAY_PLAN?JSON.parse(await readFile(process.env.AETHERWILDS_GATEWAY_PLAN,'utf8')):{
   seed:VERDANT_AETHERWILDS_GATEWAY_SEED,generator:WORLD_ASCENSION_AETHERWILDS_VERDANT_GATEWAY_GENERATOR,
   edition:'verdant-gateway',site:{id:'aw:gateway:v2:39092:136:-26:121'},keeper:[136,-25,123],pedestal:[136.5,-22.5,121.5],
   ore:[
@@ -37,18 +55,31 @@ if(verifySurveyedFrontier){
 const stockGatewayPath=process.env.AETHERWILDS_STOCK_GATEWAY;
 const stockExpeditionPath=process.env.AETHERWILDS_STOCK_EXPEDITION;
 assert.equal(Boolean(stockGatewayPath),Boolean(stockExpeditionPath),'Supply the original spawn and expedition routes together');
-let stockGateway,stockExpedition;
-if(stockGatewayPath){
+let stockGateway,stockExpedition,originalActor;
+if(verify30248Recovery){
+  assert.ok(!stockGatewayPath&&!stockExpeditionPath&&!process.env.AETHERWILDS_GATEWAY_PLAN&&!verifySurveyedFrontier,
+    'The exact seed-30248 recovery uses its pinned expedition and excludes the separately staged Frontier test');
+  assert.deepEqual([seed,generator],[30248,'mythwrought-world-ascension-v123']);
+  [stockGateway,stockExpedition,originalActor]=await Promise.all([
+    original30248('stock-gateway-native.json.gz'),original30248('stock-expedition-native.json'),original30248('meadow-native.json'),
+  ]);
+  assert.deepEqual([originalActor.seed,originalActor.generator],[seed,generator]);
+  assert.deepEqual(originalActor.chosen.home,plan.home);
+  const {x,feet,z}=originalActor.originalArrival;
+  assert.deepEqual([x,feet,z],plan.arrival);
+  assert.ok(originalActor.chosen.coldExact&&stockGateway.exactOriginalFrontierAndDungeon);
+}else if(stockGatewayPath){
   const bytes=await readFile(stockGatewayPath);
   stockGateway=JSON.parse(stockGatewayPath.endsWith('.gz')?gunzipSync(bytes):bytes);
   stockExpedition=JSON.parse(await readFile(stockExpeditionPath,'utf8'));
-  const digest=path=>createHash('sha256').update(JSON.stringify(path)).digest('hex');
+}
+if(stockGateway){
   assert.equal(plan.edition,undefined);
   assert.deepEqual([stockGateway.seed,stockGateway.generator,stockGateway.gateway],[seed,generator,plan.site.id]);
   assert.deepEqual([stockExpedition.seed,stockExpedition.generator,stockExpedition.site],[seed,generator,plan.site]);
   assert.ok(stockGateway.originalRelicRay&&stockGateway.terrainSaveExact&&stockExpedition.originalPack2Exact);
   assert.equal(stockExpedition.stockDigest,stockGateway.routeSha256);
-  assert.equal(digest(stockGateway.route),stockGateway.routeSha256);
+  assert.equal(routeDigest(stockGateway.route),stockGateway.routeSha256);
   assert.ok([stockGateway.nativeForward,stockGateway.nativeBackward].every(result=>
     result.ok&&result.reached===stockGateway.route.length));
   const {legs,start}=stockExpedition;
@@ -60,9 +91,22 @@ if(stockGatewayPath){
   for(const [index,leg] of legs.entries()){
     assert.deepEqual(leg.from,index===0?start:legs[index-1].to);
     assert.deepEqual([leg.route[0],leg.route.at(-1)],[leg.from,leg.to]);
-    assert.equal(digest(leg.route),leg.sha256);
+    assert.equal(routeDigest(leg.route),leg.sha256);
     assert.ok([leg.forward,leg.reverse].every(result=>result.ok&&result.reached===leg.route.length));
   }
+}
+if(preflight){
+  assert.ok(stockGateway,'Supply the linked native expedition inputs for preflight');
+  console.log(JSON.stringify({seed,generator,positions:stockGateway.route.length,legs:stockExpedition.legs.length,
+    ore:stockExpedition.mined.length,archiveActor:originalActor?.chosen.actor.id,
+    nativeEvidenceOnly:true,currentProfileRegistered:isWorldAscensionGenerator(generator)}));
+  process.exit(0);
+}
+const output=process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-verdant-gateway-browser.json';
+if(verify30248Recovery){
+  assert.ok(expectedRelease&&process.env.VEILREACH_ORIGIN&&process.env.AETHERWILDS_SURVEY_REPORT,
+    'Supply the assigned current v123 release, loopback origin and a fresh report path');
+  await writeFile(output,JSON.stringify({seed,generator,expectedRelease,stage:'launch the assigned browser'})+'\n',{flag:'wx'});
 }
 
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -71,7 +115,6 @@ const context=await browser.newContext({viewport:{width:720,height:360},hasTouch
 const page=await context.newPage();
 const report={seed,generator,browser:browser.version(),errors:[],ore:[],stage:'cache',
   groundedTestStaging:!stockExpedition,physicalIphone:false};
-const output=process.env.AETHERWILDS_SURVEY_REPORT??'aetherwilds-verdant-gateway-browser.json';
 async function saveReport(){
   await writeFile(output+'.writing',JSON.stringify(report,null,2)+'\n');
   await rename(output+'.writing',output);
@@ -95,6 +138,8 @@ const ready=()=>wait(()=>document.querySelector('#scene').dataset.activeDimensio
   Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices)>0);
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
 const terrain=()=>page.evaluate(key=>localStorage.getItem(key),V8_STORAGE_PREFIX+worldSlotKey(seed));
+const pack2=()=>page.evaluate(key=>[key,key+'-journal',key+'-backup'].map(name=>localStorage.getItem(name)),
+  V8_STORAGE_PREFIX+pack2StorageKey(seed));
 const aimAt=point=>page.evaluate(to=>window.__mythwroughtTest.aimAtStagedPoint(...to),point);
 const settleFooting=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 async function walkStockLeg(route,record,required=[]){
@@ -132,6 +177,11 @@ try {
   await page.goto(origin+'?'+query,{waitUntil:'domcontentloaded'});
   await wait(()=>Boolean(window.__mythwroughtTest));
   report.build=await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
+  if(verify30248Recovery){
+    assert.equal(report.build,expectedRelease);
+    assert.ok(await page.evaluate(async generator=>(await import('/src/environment-ground.mjs')).isWorldAscensionGenerator(generator),generator),
+      'The installed release does not recognize the exact v123 profile');
+  }
   if(stockExpedition||verifySurveyedFrontier){
     assert.equal(await page.evaluate(async()=>{
       const {ensureM5OfflineCache}=await import('/src/manual-biomes/m5-offline-registration.mjs');
@@ -161,7 +211,7 @@ try {
     }).observe(status,{childList:true,subtree:true,characterData:true});
   });
 
-  let editsBefore;
+  let editsBefore,pack2Before;
   if(stockExpedition){
     report.stage='walk the original Verdant gateway from the stock spawn';
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
@@ -170,6 +220,7 @@ try {
     assert.ok(start.onGround&&!start.creative&&Math.hypot(start.x-original.x,start.feet-original.feet,start.z-original.z)<.06);
     editsBefore=JSON.parse(await terrain());
     assert.deepEqual(editsBefore,{schema:1,seed,edits:[]});
+    if(verify30248Recovery)pack2Before=await pack2();
     report.stock={spawn:{start,positions:stockGateway.route.length,stops:[]},legs:[]};
     await saveReport();
     await walkStockLeg(stockGateway.route,report.stock.spawn,[{p:stockGateway.surface}]);
@@ -260,6 +311,7 @@ try {
   assert.ok(Math.abs(arrival.feet-plan.arrival[1])<.04);
   const actor=await glider();
   assert.deepEqual(actor.originalHome,plan.home);
+  if(originalActor)assert.equal(actor.id,originalActor.chosen.actor.id);
   report.arrival={x:arrival.x,feet:arrival.feet,z:arrival.z};
   report.actor=actor;
   console.log('Entered the native landing and observed',actor.id);
@@ -293,7 +345,8 @@ try {
   await page.evaluate(aim=>window.__mythwroughtTest.aimAtStagedPoint(...aim),plan.rod.returnAim);
   await tap('Return through the rod');
   await wait(()=>document.querySelector('#scene').dataset.activeDimension==='main');
-  const returned=JSON.parse(await recorded());
+  const returnedRaw=await recorded();
+  const returned=JSON.parse(returnedRaw);
   assert.deepEqual(returned.receipts.slice(0,JSON.parse(saved).revision),JSON.parse(saved).receipts);
   const returnedState=JSON.parse(returned.state);
   assert.deepEqual(returnedState.crossing.player,plan.returned);
@@ -301,6 +354,38 @@ try {
   if(stockExpedition){
     assert.equal(await terrain(),savedTerrain);
     Object.assign(report.stock,{exactColdMiningTerrain:true,terrain:JSON.parse(savedTerrain),offlineNewWorld:true});
+  }
+  if(verify30248Recovery){
+    report.stage='reopen the same main-world return through the disconnected worker';
+    const priorCrossing=JSON.parse(saved);
+    const extension=gatewayReceiptExtension(priorCrossing,returned).filter(row=>!isGatewayHealthReceipt(row));
+    assert.deepEqual(extension.map(row=>row.request.source),['aetherwilds:crossing-reserved','aetherwilds:crossing-settled']);
+    const [reserve,settle]=extension;
+    assert.equal(settle.request.attemptId,reserve.request.attemptId);
+    assert.equal(settle.request.sourceRevision,reserve.request.sourceRevision);
+    assert.equal(settle.request.evidence,reserve.outcome);
+    assert.equal(reserve.claim,'aw:reserve:'+reserve.request.attemptId);
+    assert.equal(settle.claim,'aw:crossed:'+reserve.request.attemptId);
+    assert.deepEqual(JSON.parse(settle.outcome).destination,plan.returned);
+    assert.equal(returnedState.crossing.lastCrossingId,settle.request.attemptId);
+    assert.equal(returnedState.crossing.pending,null);
+    report.coldMain={crossing:returnedState.crossing,revision:returned.revision,receiptSha256:digest(returnedRaw),
+      receipts:returned.receipts,pack2Sha256:routeDigest(pack2Before)};
+    await saveReport();
+    assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
+    assert.equal(await page.evaluate(()=>navigator.onLine),false);
+    await wait(({seed,generator,returned})=>{
+      const game=window.__mythwroughtTest, profile=game?.fourBiomeProfile(), current=game?.m5ObservedPose();
+      return profile?.seed===seed&&profile.generator===generator&&document.querySelector('#scene').dataset.activeDimension==='main'&&
+        document.querySelector('#status').textContent==='Recovered the gateway crossing'&&current?.onGround&&!current.creative&&
+        Math.hypot(current.x-returned.x-.5,current.feet-returned.y,current.z-returned.z-.5)<.04;
+    },{seed,generator,returned:plan.returned});
+    assert.equal(await recorded(),returnedRaw);
+    assert.equal(await terrain(),savedTerrain);
+    assert.deepEqual(await pack2(),pack2Before);
+    assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
+    report.coldMain.pose=await pose();
+    report.coldMain.exactColdReceiptAndOwners=true;
   }
   if(verifySurveyedFrontier){
     report.stage='use original Windcut after returning through the rod';

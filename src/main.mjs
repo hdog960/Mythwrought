@@ -21,7 +21,7 @@ import {isAetherwildsGatewayGenerator,isAetherwildsRelicGenerator,isConnectedUnd
   WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR,
   isGleamstepHarvestGenerator} from './environment-ground.mjs';
 import {GENERATED_AETHERWILDS_GATEWAY_SEED,SURVEYED_AETHERWILDS_GATEWAY_SEED,
-  regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
+  NATURAL_FRONTIER_GATEWAY,regionalAetherwildsGateway} from './world-ascension/aetherwilds-gateway.mjs';
 import {reviewedBrassfanCatalog} from './civilization/brassfan-sites.mjs';
 import {veilreachSideFrustum,veilreachOutsideSideFrustum,veilreachUploadedBounds} from './veilreach/native-volume-frustum.mjs';
 import {veilreachProductionVP} from './veilreach/native-volume-appearance.mjs';
@@ -360,6 +360,8 @@ function newWorldGeneratorFor(seed){
   if(frontier===null&&seed===SURVEYED_AETHERWILDS_GATEWAY_SEED&&
      !launchOptions.has('aetherwilds-qualification'))return ordinaryAlphaAdmission.allowSurveyedFrontierFallback?
     WORLD_ASCENSION_SURVEYED_FRONTIER_AETHERWILDS_GENERATOR:WORLD_ASCENSION_AETHERWILDS_PRISM_AND_MIRE_GENERATOR;
+  if(frontier===null&&seed===NATURAL_FRONTIER_GATEWAY.seed&&ordinaryAlphaAdmission.allowSurveyedFrontierFallback&&
+     !launchOptions.has('aetherwilds-qualification'))return NATURAL_FRONTIER_GATEWAY.generator;
   if(frontier===null&&reviewedBrassfanCatalog(seed))return WORLD_ASCENSION_GLEAMSTEP_ECOLOGY_GENERATOR;
   if(seed===GENERATED_AETHERWILDS_GATEWAY_SEED)return WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR;
   if(seed===alphaReviewedVillageSeed)return WORLD_ASCENSION_GENERATED_DUNGEON_GENERATOR;
