@@ -113,7 +113,11 @@ if (whitehook) {
   if (whitehookPlan) {
     assert.deepEqual([whitehookPlan.fixtureSha256, whitehookPlan.scope, whitehookPlan.plot],
       [sha(bytes), scope, selection[0]]);
-    assert.ok(whitehookPlan.views.length >= 5 && whitehookPlan.visibleSources.length > 0);
+    assert.deepEqual([whitehookPlan.placementSha256, whitehookPlan.pavingSha256, whitehookPlan.refusedViews, whitehookPlan.visibleSources.length],
+      [placementSha256, pavedStageSha256, [], 1291]);
+    assert.deepEqual(whitehookPlan.views.map(({ id }) => id), ['front', 'rear', 'paved-entrance', 'winter-cargo-counter',
+      'hay-loft-sample', 'dry-mill-winch', 'ice-pallet-bridge', 'manual-feed-register', 'hay-warmth-record', 'wagon-license-board',
+      'snow-hay-structural-reference']);
   }
   const get = async path => {
     const response = await fetch(new URL(path, origin), { signal: AbortSignal.timeout(15000) });
@@ -996,6 +1000,7 @@ async function captureWhitehook(paid) {
     });
     assert.ok(observed.pose.onGround && !observed.pose.creative && observed.offline && observed.terrainVertices > 0);
     assert.deepEqual([observed.glError, observed.contextLost, observed.faults], [0, false, []]);
+    assert.ok(observed.daylight.phaseMs >= 720000 && observed.daylight.phaseMs < 750000 && observed.daylight.sunAltitude > .25);
     const name = 'whitehook-' + id + '.png';
     report.visual.captures.push({ id, name, sha256: sha(await page.screenshot({ path: join(whitehookVisualDir, name) })), observed });
     delete report.visual.pending;
