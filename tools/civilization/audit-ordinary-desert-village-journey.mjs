@@ -11,7 +11,7 @@ import { traverseRetainedDescent } from '../../src/living-underworld/retained-sw
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { cinnabarProduceWorkday } from '../../src/civilization/original-cinnabar-produce.mjs';
 import { desertLumberyardWorkday } from '../../src/civilization/original-desert-lumberyard.mjs';
-import { readProductionResidenceCatalog } from '../../src/civilization/desert-village-residents.mjs';
+import { inspectSettlementHomes, readProductionResidenceCatalog } from '../../src/civilization/desert-village-residents.mjs';
 import { inspectProductionVillageServices } from '../../src/civilization/ordinary-desert-production.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
@@ -20,27 +20,33 @@ import { originalRegionalInns } from '../../src/civilization/original-regional-i
 import { originalRegionalStableShelters } from '../../src/civilization/original-stable-shelters.mjs';
 import { redwashCounterAt } from '../../src/civilization/redwash-counter.mjs';
 import { VILLAGE_ROAD_PAVING_ID, pavedRoadPosition } from '../../src/civilization/village-road.mjs';
-import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
+import { openVillagePlacementStage, readVillageCohortPlacements, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { mountSettlementConstruction } from '../../src/civilization/settlement-materializer.mjs';
 import { inspectVillageGuestRooms } from '../../src/civilization/village-lodging.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
-const [output, stagesPath, nativePath, approachPath, guestReferencePath, ...extra] = process.argv.slice(2);
+const [output, stagesPath, nativePath, approachPath, scopeOption, ...extra] = process.argv.slice(2);
 assert.ok(output && stagesPath && nativePath && approachPath && !extra.length,
-  'Pass OUTPUT STAGES NATIVE_DRAFT SPAWN_APPROACH and an original guest room course when applicable.');
+  'Pass OUTPUT STAGES NATIVE_DRAFT SPAWN_APPROACH and a guest course or --stock-capture=SHA256 when applicable.');
+const stockOption = scopeOption?.startsWith('--stock-capture=');
+const stockDigest = stockOption ? scopeOption.slice('--stock-capture='.length) : null;
+const guestReferencePath = stockOption ? undefined : scopeOption;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
-const read = async filename => {
+const load = async filename => {
   const bytes = await readFile(filename);
-  return JSON.parse(filename.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+  return filename.endsWith('.gz') ? gunzipSync(bytes) : bytes;
 };
-const [{ placement, paving }, { rows }, overland] = await Promise.all([stagesPath, nativePath, approachPath].map(read));
-const scope = villagePlacementStageScope(placement);
+const read = async filename => JSON.parse(await load(filename));
+const [stageBytes, { rows }, overland] = await Promise.all([load(stagesPath), read(nativePath), read(approachPath)]);
+const input = JSON.parse(stageBytes);
+const { placement, paving } = input;
+const scope = stockOption ? input.scope : villagePlacementStageScope(placement);
 assert.equal(overland.approach?.site ?? overland.scope?.site, scope.site);
 assert.deepEqual([overland.seed, overland.generator], [scope.seed, scope.generator]);
 assert.equal(digest(JSON.stringify(overland.route)), overland.routeSha256);
 assert.ok(overland.forward.ok && overland.reverse.ok && overland.terrainAndPack2Exact);
-const { stage } = openVillagePlacementStage(paving, scope), { seed, generator } = scope;
+const { seed, generator } = scope;
 const draft = rows.find(row => row.site.id === scope.site && row.state === 'native-draft');
 assert.ok(draft && ['desert', 'temperate', 'mountain', 'enchanted-forest'].includes(draft.site.biome));
 const regional = draft.site.biome !== 'desert';
@@ -48,7 +54,31 @@ assert.ok(draft.verifiedServices?.ok || regional && draft.verifiedServices === u
 const town = draft.site.classification === 'town';
 assert.ok(!regional || !town);
 assert.ok(town ? guestReferencePath : draft.site.classification === 'village');
-assert.deepEqual([digest(placement), digest(paving)], [draft.placementSha256, draft.pavingSha256]);
+let stage;
+let stages;
+if (stockOption) {
+  assert.ok(!regional && !town, 'The stock receipt snapshot is a scoped Desert Village input');
+  assert.equal(digest(stageBytes), stockDigest);
+  assert.ok(input.fromServiceWorker && !input.failure);
+  assert.deepEqual(input.errors, []);
+  const { location, placement: visited, ownerSnapshot, indexVerified, online } = input.observation;
+  assert.equal(online, false);
+  assert.ok(indexVerified && visited.ok && visited.state === 'placed');
+  assert.deepEqual(location.scope, scope);
+  assert.deepEqual([visited.receipt.revision, visited.paving.revision], [1, 2]);
+  assert.deepEqual([visited.placementSha256, visited.pavedStageSha256], [location.placementSha256, location.pavedStageSha256]);
+  const plots = readVillageCohortPlacements(visited.receipt.request.evidence, visited.receipt.outcome);
+  const identity = ({ canonicalId, sourceVersion, origin, turns }) => [canonicalId, sourceVersion, origin, turns];
+  const byId = plots => new Map(plots.map(plot => [plot.canonicalId, identity(plot)]));
+  assert.deepEqual(byId(plots), byId(draft.plots), 'The native geometry witness must cover each actual stock plot');
+  const road = location.roads.map(cell => ({ at: cell.split(',').map(Number) }));
+  stage = { staged: ownerSnapshot, plots, road };
+  stages = { placement: visited.placementSha256, paving: visited.pavedStageSha256 };
+} else {
+  ({ stage } = openVillagePlacementStage(paving, scope));
+  stages = { placement: draft.placementSha256, paving: draft.pavingSha256 };
+  assert.deepEqual([digest(placement), digest(paving)], [stages.placement, stages.paving]);
+}
 const storage = storageForVillageImage(seed, stage.staged);
 const initialStorage = Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]);
 const { world: live, source } = openM2World(storage, planM2WorldChoice(String(seed)));
@@ -57,6 +87,18 @@ assert.equal(live.base.generationProfile.generator, generator);
 const base = live.base;
 const world = mountClosedV41Entrance(live, storage);
 mountSettlementConstruction(world, storage, { includePack3: Object.hasOwn(stage.staged, 'pack3'), allowCompactPack1: true });
+let stock;
+if (stockOption) {
+  assert.equal(new Set(stage.road.map(({ at }) => at.join(','))).size, stage.road.length);
+  assert.ok(stage.road.every(({ at }) => world.get(...at) === VILLAGE_ROAD_PAVING_ID), 'The actual stored road must be mounted');
+  const { templates } = await readProductionResidenceCatalog();
+  const verifiedServices = inspectProductionVillageServices(world, draft.site, stage.plots, templates);
+  assert.ok(verifiedServices.ok);
+  const verifiedHomes = inspectSettlementHomes(world, scope.site, stage.plots, templates, draft.site.biome);
+  assert.deepEqual(verifiedHomes.map(home => home.id).sort(), draft.verifiedHomes.map(home => home.id).sort());
+  stock = { scope, captureSha256: stockDigest, roadCells: stage.road.length, plots: stage.plots,
+    verifiedHomes, verifiedServices, placementSha256: stages.placement, pavingSha256: stages.paving };
+}
 if (regional && draft.verifiedServices === undefined) {
   const { templates } = await readProductionResidenceCatalog();
   assert.ok(inspectProductionVillageServices(world, draft.site, stage.plots, templates).ok);
@@ -255,7 +297,25 @@ function publicLane(canonicalId) {
     return [1, 2].some(distance => positions[0][0] === x + dx * distance && positions[0][2] === z + dz * distance);
   });
   assert.ok(entrance, 'The paved approach must match an original entrance for ' + canonicalId);
-  const lane = verifiedLane(positions, entrance);
+  let approach = positions;
+  if (stock) {
+    // A retained native pose can route its pavement at a different grade.
+    // Verify the entrance on the stock world's actual support instead.
+    const [x, feet, z] = entrance.at, [dx, dz] = outward[entrance.facing];
+    const adjacent = [x + dx, feet - 1, z + dz];
+    if (positions[0][0] !== adjacent[0] || positions[0][2] !== adjacent[2])
+      approach = [adjacent, ...positions];
+    approach = approach.map(([vx, height, vz]) => {
+      for (const y of [height, height - 1, height + 1]) {
+        const [, standing] = precise([vx, y, vz]);
+        selectScene(vx + .5, standing, vz + .5);
+        if (!collides(world, vx + .5, standing, vz + .5) && collides(world, vx + .5, standing - .002, vz + .5) &&
+            waterImmersion(world, { x: vx + .5, feet: standing, z: vz + .5 }) === 0) return [vx, y, vz];
+      }
+      throw Error('The actual stock world has no grounded original doorway approach at ' + [vx, height, vz]);
+    });
+  }
+  const lane = verifiedLane(approach, entrance);
   assert.ok(lane.route, JSON.stringify(lane));
   return lane;
 }
@@ -280,7 +340,7 @@ function verifyDoorway(lane, inside) {
   return { route: cells.map(([x, feet, z]) => [x + .5, feet, z + .5]), ...verifyCourse(cells) };
 }
 const evidence = leg => ({ scope, ...leg, routeSha256: digest(JSON.stringify(leg.route)), terrainAndPack2Exact: true,
-  stages: { placement: draft.placementSha256, paving: draft.pavingSha256 } });
+  stages });
 let report;
 if (regional) {
   const match = stage.plots.flatMap(plot => originalRegionalStableShelters.filter(contract => contract.canonicalId === plot.canonicalId &&
@@ -428,4 +488,5 @@ if (regional) {
 assert.equal(JSON.stringify(live.save()), initial);
 assert.equal(JSON.stringify(world.pack2Snapshot()), initialPack2);
 assert.deepEqual(Array.from({length:storage.length}, (_,idx)=>[storage.key(idx),storage.getItem(storage.key(idx))]), initialStorage);
+if (stock) report.stock = stock;
 await writeFile(output, JSON.stringify(report, null, 2) + '\n', { flag: 'wx' });

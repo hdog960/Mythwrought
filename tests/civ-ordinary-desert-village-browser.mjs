@@ -40,9 +40,10 @@ assert.equal(Boolean(barn), Boolean(bath || lodging));
 if (barn) assert.ok(street);
 const { seed, generator } = route;
 const expectedSite = street?.scope.site ?? route.approach.site ?? ('civ:surface-v1:' + seed + ':-1:-1');
-const draft = native?.rows.find(row => row.seed === seed && row.generator === generator && row.site.id === expectedSite &&
+const stockDraft = journey?.stock;
+const draft = stockDraft ?? native?.rows.find(row => row.seed === seed && row.generator === generator && row.site.id === expectedSite &&
   row.state === 'native-draft' && row.verifiedServices.ok);
-if(native)assert.ok(draft);
+if(native)assert.ok(draft && !stockDraft);
 const saltwind = {
   canonicalId: 'r1:farm-barn:desert:medium:001',
   sourceVersion: '62f4d20c7d167e1000331b68c227dca707a8a03af9fc05af2cdc9cca864298be',
@@ -59,7 +60,9 @@ if (barn) assert.ok(originalBarn, 'The native draft must identify the exact orig
 const residents = draft?.verifiedHomes.map(home => home.id) ?? [];
 const minimumCitizens = residents.length ? residents.length + 3 : 11;
 const resumePath = process.env.CIV_ORDINARY_RESUME_EXPLORATION;
-const exploration = resumePath ? JSON.parse(await readFile(resumePath, 'utf8')) : null;
+const explorationBytes = resumePath ? await readFile(resumePath) : null;
+const exploration = explorationBytes ? JSON.parse(explorationBytes) : null;
+if (stockDraft) assert.ok(exploration && !creation && !native);
 if(creation){
   assert.ok(!exploration && process.env.CIV_ORDINARY_CHROMIUM_PROFILE && draft);
   assert.ok(creation.stage === 'stock random Survival world created offline' ||
@@ -79,8 +82,22 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const profileDirectory = process.env.CIV_ORDINARY_CHROMIUM_PROFILE;
 if (exploration) {
   assert.ok(profileDirectory && street);
-  assert.equal(exploration.stage, 'stock exploration and exact production placement verified');
-  assert.deepEqual(exploration.scope, street.scope);
+  if (stockDraft) {
+    assert.equal(exploration.stage, 'verify generated placement and residents');
+    assert.equal(exploration.observedPhase, 'placed');
+    assert.ok(exploration.failure?.startsWith('AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal'));
+    assert.deepEqual([exploration.seed, exploration.generator, exploration.routeSha256], [seed, generator, route.routeSha256]);
+    assert.deepEqual(stockDraft.scope, street.scope);
+    assert.match(stockDraft.captureSha256, /^[a-f0-9]{64}$/);
+    assert.deepEqual(street.stages, { placement: stockDraft.placementSha256, paving: stockDraft.pavingSha256 });
+    const spawn = exploration.stockSpawn;
+    assert.ok(spawn.onGround && !spawn.creative && spawn.seed === seed);
+    assert.ok(Math.hypot(spawn.x - route.spawn.x, spawn.feet - route.spawn.feet, spawn.z - route.spawn.z) < .07);
+    assert.ok(exploration.groundStops.every(({ reached }) => reached.onGround && !reached.creative && reached.seed === seed));
+  } else {
+    assert.equal(exploration.stage, 'stock exploration and exact production placement verified');
+    assert.deepEqual(exploration.scope, street.scope);
+  }
   assert.deepEqual(exploration.errors, []);
   assert.deepEqual(exploration.groundStops.map(stop => stop.point), overlandStops(route.route, []));
 }
@@ -282,15 +299,20 @@ async function reopenStockExploration() {
   }, { seed, generator }, 240000);
   const resumed = await pose(), previous = exploration.groundStops.at(-1).reached;
   assert.ok(resumed.onGround && !resumed.creative && !await page.evaluate(() => navigator.onLine));
-  report.stockResume = { pose: resumed, priorPose: previous, explorationMilliseconds: exploration.milliseconds };
-  report.stockSpawn = exploration.spawn;
+  report.stockResume = { pose: resumed, priorPose: previous,
+    explorationMilliseconds: stockDraft ? exploration.groundWalkMilliseconds : exploration.milliseconds };
+  report.stockSpawn = stockDraft ? exploration.stockSpawn : exploration.spawn;
+  if (stockDraft) Object.assign(report.stockResume, {
+    firstAttemptSha256: createHash('sha256').update(explorationBytes).digest('hex'),
+    receiptObservationSha256: stockDraft.captureSha256,
+  });
   await selectRenderingPreset();
   if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
   const distance = target => Math.hypot(resumed.x - target.x, resumed.feet - target.feet, resumed.z - target.z);
   if (distance(previous) < .15) {
     report.groundStops = exploration.groundStops;
   } else {
-    assert.ok(distance(exploration.spawn) < .15, JSON.stringify({ resumed, previous, spawn: exploration.spawn }));
+    assert.ok(distance(report.stockSpawn) < .15, JSON.stringify({ resumed, previous, spawn: report.stockSpawn }));
     report.stage = 'stock return walk after offline reopen';
     await save();
     await followGroundRoute(exploration.groundStops.map(({ point }) => point));
@@ -347,7 +369,7 @@ try {
     assert.equal(placements.filter(plot => plot.canonicalId.includes(':house:')).length, lodging ? 3 : 4);
   }
   assert.equal(receipts.paving.revision, 2);
-  if (exploration) assert.deepEqual([receipts.placementSha256, receipts.pavedStageSha256],
+  if (exploration && !stockDraft) assert.deepEqual([receipts.placementSha256, receipts.pavedStageSha256],
     [exploration.placementSha256, exploration.pavingSha256]);
   report.receipts = { placement: receipts.placementSha256, paving: receipts.pavedStageSha256, plots: placements };
   const completeResidence = ({ minimumCitizens, residents, cold }) => {

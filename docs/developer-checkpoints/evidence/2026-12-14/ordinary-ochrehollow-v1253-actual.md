@@ -63,3 +63,30 @@ The verified loopback candidate uses build `20261214-v1253`, release `20261214-d
 The first fresh profile created the ordinary v120 Survival world with one controlled browser-random draw in 14.910 seconds. It opened offline at the exact original grounded spawn `[0.5,9,0.5]`, with the ordinary save lease and no initial settlement, citizens, trade or browser errors. The stock launcher then reopened that same profile and began walking normally. The New World evidence stands alone and does not qualify the journey or services. [First stock creation](ordinary-ochrehollow-v1253-stock-creation.json)
 
 - Raw stock creation SHA-256 `5eaec2b402078adf135e9ccd168f079b7192d87a733eb055d8ea9ff4129f5fc1`.
+
+The first installed Survival route completed all 1,251 browser stops in 893,842 ms. Its stop list matches the original verified approach and all observed player poses stayed grounded in Survival. The last position is `[-1115.6052798642606,6.000574233864896,2572.5000325422316]`. The untouched first profile was still waiting for normal placement and resident registration when this checkpoint was taken. No stage was applied, no browser error was recorded, and this is approach evidence only. [Installed approach checkpoint](ordinary-ochrehollow-v1253-stock-approach-checkpoint.json.gz)
+
+- Raw compressed approach checkpoint SHA-256 `7942fe8b0c5a9432dafc116a2d44801252629f802819cb0ad5cf58842a7e94fa`.
+
+## First stock layout and exact native readback
+
+The first normal stock generation committed eight original plots. Seven poses, all source versions and turns, and the order matched the uncapped native preflight. Original house `r1:house:desert:small:011` used `[-1163,9,2545]` instead of the preflight's `[-1161,9,2553]`. The strict comparison refused the first journey after all 1,251 grounded stops and before the public services ran. It reported zero browser errors. [First raw refusal](ordinary-ochrehollow-v1253-first-stock-layout-refusal.json.gz)
+
+The same original profile opened offline through the exact v1253 service worker with the original save lease. Its world-local index and both committed receipts verified. The game started at grounded spawn again. The observed site had 709 original paved cells and these exact stage digests:
+
+- Placement `3412b2954bb3c6edefda5f442d4f923742518af8d62cab109b62d7a586296ea2`.
+- Paving `0e5c2033036d714ec9f68150ed0a4165c66d08959b179f896fbe696b12160d10`.
+- Cold stock observation raw SHA-256 `c6303be0469921a7e71e7f1017b58cb86068bafa4baefa64abb819a6550b6306`. [Cold stock receipts and owner save images](ordinary-ochrehollow-v1253-stock-cold-receipts.json.gz)
+
+The separate 19.246-second retained native replay recovered all eight exact stock poses and nine original homes. Its independent placement order and 693-cell road differ from the genuine stock result. Its initial assumed Redwash lane was also one meter above the saved grade on its approach. [Retained pose corroboration](ordinary-ochrehollow-v1253-stock-poses-retained-native.json.gz)
+
+The native journey reran against the actual cold stock save images, checked all 709 saved pavers, verified nine original bedrooms and all required service bindings, and read the actual grounded support across the original Redwash opening. The stock-bound street, Redwash exterior, doorway and interior, Datewind counter and Saffron stance all verified both ways. The street has 53 native positions, the exterior 163, the interior counter leg four, the barn leg 199 and the bath leg 78. This physical verification used the real save snapshot in a private native world and kept its terrain and sidecars byte-exact. The original independent native stage input also reproduced its prior journey exactly after the tool change. [Stock-bound native journey](ordinary-ochrehollow-v1253-stock-native-service-journey.json.gz)
+
+```powershell
+$fixture = 'docs/developer-checkpoints/evidence/2026-12-14/ordinary-ochrehollow-v1253'
+node tools/civilization/audit-ordinary-desert-village-journey.mjs NEW_JOURNEY.json "$fixture-stock-cold-receipts.json.gz" "$fixture-stock-poses-retained-native.json.gz" "$fixture-original-spawn-approach.json.gz" --stock-capture=c6303be0469921a7e71e7f1017b58cb86068bafa4baefa64abb819a6550b6306
+```
+
+The verification command reads archived evidence only. To observe an original disposable profile again, use `tests/civ-ordinary-stock-receipt-browser.mjs OUTPUT PROFILE RELEASE SEED GENERATOR SITE` with the same independently validated preview origin, pinned Playwright installation and closed profile. The tool uses the existing offline worker, reads only this world's ordinary index, two receipts and construction owners, and closes the profile. A recovery step requires the original profile itself. The archived owner images are native verification inputs and confer no authorization to inject a game save.
+
+The next installed run resumes the same closed profile. Use the earlier browser command with the proven stock native journey, omit `CIV_ORDINARY_RANDOM_REPORT` and `CIV_ORDINARY_NATIVE_DRAFT`, set `CIV_ORDINARY_RESUME_EXPLORATION` to the uncompressed first refusal, and use a fresh report path. The runner requires the complete actual first grounded walk and exact independently corroborated live receipts. Its restored position chooses either the same trusted endpoint or the original plain Survival spawn and a full grounded return. This checkpoint does not claim installed service actions, cold service ledger recovery, or strict settlement acceptance.
