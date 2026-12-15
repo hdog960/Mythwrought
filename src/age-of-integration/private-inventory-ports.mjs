@@ -57,6 +57,12 @@ export const frontierKiteQuill=Object.freeze({
 export const frontierNeedlebeakFeather=Object.freeze({
   id:'artifice:material:frontier-needlebeak-flight-feather',name:'Needlebeak Flight Feather',stackMax:32,
 });
+export const bellfloatThreadResource='veilreach:resource:bellfloat-thread';
+export const frontierBellfloatThread=Object.freeze({
+  id:frontierFieldBindings[bellfloatThreadResource],name:'Bellfloat Thread',stackMax:32,
+});
+export const frontierAshlarBrushRecipe=frontierFieldRecipes.find(recipe=>recipe.id==='artifice:recipe:frontier-ashlar-brush');
+export const frontierAshlarBrush=Object.freeze({id:frontierAshlarBrushRecipe.outputs[0].itemId,name:'Ashlar Brush',stackMax:1});
 export const wallrunnerPadScaleResource='veilreach:resource:wallrunner-pad-scale';
 export const frontierWallrunnerPadScale=Object.freeze({
   id:frontierFieldBindings[wallrunnerPadScaleResource],name:'Wallrunner Pad Scale',stackMax:32,
@@ -71,10 +77,11 @@ export const frontierLichenMordant=Object.freeze({
   id:frontierLichenDye.outputs[0].itemId,name:'Lichen Mordant',stackMax:32,
 });
 const instrumentParts=[frontierRimeSightWindow,frontierLichenMordant,frontierKiteQuill,frontierVaneFletching,frontierWindReader,
-  frontierSparBearing,frontierFieldVial,frontierColdSampler,lightDustMarker];
+  frontierSparBearing,frontierFieldVial,frontierColdSampler,lightDustMarker,frontierAshlarBrush];
 const extractedItems=[...frontierMineralItems,...frontierAncientItems];
 const atmosphereItems=new Map(frontierAtmosphereBindings.map(({resourceId,item})=>[resourceId,item]));
-const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierWallrunnerPadScale,...atmosphereItems.values()];
+const gatheredItems=[...extractedItems,frontierNeedlebeakFeather,frontierBellfloatThread,frontierWallrunnerPadScale,
+  ...atmosphereItems.values()];
 const threshedGrain=Object.freeze({id:'artifice:material:threshed-grain',name:'Threshed Grain',stackMax:32});
 const shopItems=originalShopWares.map(({ item })=>item);
 export const privateInventoryItems = Object.freeze([...catalog, ...fishingItems, privateOasisPerch,
@@ -87,7 +94,8 @@ export const privateHandcraftRecipes = Object.freeze([...recipes, ...fishingReci
   [...recipe.ingredients, ...recipe.outputs].every(({ itemId }) => materials.has(itemId))));
 const boundWedgeRecipe=recipes.find(recipe=>recipe.id==='artifice:recipe:bound-wedge');
 const recipesById = new Map([...privateHandcraftRecipes,privateWaxSeal,boundWedgeRecipe,privateSplitSlate,frontierWindWindow,frontierLichenDye,
-  frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe,frontierFieldVialRecipe,frontierColdSamplerRecipe,lightDustMarkerRecipe]
+  frontierKiteVane,frontierWindReaderRecipe,frontierSparBearingRecipe,frontierFieldVialRecipe,frontierColdSamplerRecipe,
+  lightDustMarkerRecipe,frontierAshlarBrushRecipe]
   .map(recipe => [recipe.id, recipe]));
 const outputLimits = new Map([...recipesById.values()].flatMap(recipe =>
   recipe.outputs.map(({ itemId }) => [itemId, materials.get(itemId)??capacity[itemId]])));
@@ -156,6 +164,10 @@ export function grantPrivateWindcutQuill(inventory) {
 
 export function grantPrivateNeedlebeakFeather(inventory) {
   return grantPrivateSourceItem(inventory,frontierNeedlebeakFeather);
+}
+
+export function grantPrivateBellfloatThread(inventory) {
+  return grantPrivateSourceItem(inventory,frontierBellfloatThread);
 }
 
 export function grantPrivateWallrunnerPadScale(inventory) {

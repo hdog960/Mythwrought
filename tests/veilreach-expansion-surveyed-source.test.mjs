@@ -10,10 +10,18 @@ import {createMobHostView} from '../src/mobs/host-view.mjs';
 import {aimedCreature,BehaviorController} from '../src/mobs/behavior.mjs';
 import {MobCombat} from '../src/mobs/combat.mjs';
 import {FIXED_STEP,MobEngine} from '../src/mobs/engine.mjs';
+import {createLiveMobSession} from '../src/mobs/live-game.mjs';
 import {runtimeSectionForY} from '../src/world-height.mjs';
 import {FRONTIER_FAUNA_SEED} from '../src/veilreach-expansion/frontier-archipelago-catalog.mjs';
 import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/frontier-botany-catalog.mjs';
-import {surveyedFrontierFauna,surveyedFrontierObservationLayout} from '../src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
+import {worldGeneratorForStructure} from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
+import {BELLFLOAT_SPECIES,bellfloatShedPerch,surveyedFrontierFauna,surveyedFrontierObservationLayout}
+  from '../src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
+import {frontierInventoryCatalog} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
+import {observeArchipelagoOrganic} from '../src/veilreach-expansion/frontier-rare-materials.mjs';
+import {applyPrivateInventoryDelta,emptyStarterInventory,craftPrivateHandcraft,frontierAshlarBrush,frontierAshlarBrushRecipe,
+  frontierBellfloatThread,grantPrivateBellfloatThread,grantPrivateMineralHarvest,privateCivilizationActor,privateHandcraftRecipe,readPrivateInventory,
+  replacePrivateInventory} from '../src/age-of-integration/private-inventory-ports.mjs';
 import {openSurveyedCelestialFrontierSource} from '../src/veilreach-expansion/surveyed-source.mjs';
 import {gleamstepVent,observeFrontierUpdraft,readFrontierLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 
@@ -44,6 +52,79 @@ const cohort=[
   [27070,[647,-149,124],[771,-149,124]],
   [27193,[372,-158,127],[496,-158,127]]
 ];
+
+test('the original Halflight Bellfloat sheds its own thread after real flight and return',t=>{
+  const seed=FRONTIER_FAUNA_SEED,generator=worldGeneratorForStructure('halflight-cairns');
+  const base=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  const world=new Pack2LiveWorld(base);
+  const save=JSON.stringify(world.save());
+  const perch=bellfloatShedPerch(world),observation=[624.5,142,600.5],collection=[634.5,142,595.5];
+  assert.deepEqual(perch,[634.5,142,594.5]);
+  assert.equal(collides(world,...collection),false);
+  assert.ok(collides(world,collection[0],collection[1]-.025,collection[2]));
+  assert.equal(bellfloatShedPerch({base:{...base,seed:seed+1}}),null);
+  let observer=observation,now=0,resident=true;
+  const nativeFauna=surveyedFrontierFauna(world,{readTime:()=>now});
+  const session=createLiveMobSession({world,seed,nativeFauna,playerAt:()=>observer,
+    resident:()=>resident,biomeAt:()=> 'alpine',caveAt:()=>null,skyAt:()=>({light:.2,dayPhase:'night'}),
+    storage:{getItem:()=>null,setItem:()=>{}},
+  });
+  let tookFlight=null;
+  const actors=()=>session.nativeFaunaActors(BELLFLOAT_SPECIES);
+  function advance(){now+=34;session.advance(1/30);}
+  try{
+    advance();
+    assert.equal(actors().length,1);
+    observer=collection;
+    assert.deepEqual(session.nearbyFaunaMolt(),[]);
+    observer=observation;
+    for(let frame=0;frame<840;frame++){
+      advance();
+      const [actor]=actors();
+      if(!actor.grounded&&actor.motionMode==='fly'&&actor.position[1]>=perch[1]+1.45)tookFlight??=actor.id;
+      if(tookFlight&&actor.grounded&&Math.hypot(...actor.position.map((value,axis)=>value-perch[axis]))<=.16)break;
+    }
+    assert.ok(tookFlight);
+    assert.deepEqual(session.nearbyFaunaMolt(),[]);
+    observer=collection;
+    const [shed]=session.nearbyFaunaMolt();
+    assert.deepEqual(shed?.origin,perch);
+    assert.equal(shed.species,BELLFLOAT_SPECIES);
+    assert.equal(shed.bird,tookFlight);
+    assert.ok(shed.landedAt>shed.airborneAt);
+    const source={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago};
+    const receipt={profile:source.profile,species:shed.species,kind:'verified-shed',mode:'survival'};
+    assert.equal(observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt})?.id,'veilreach:resource:bellfloat-thread');
+    resident=false;
+    assert.deepEqual(session.nearbyFaunaMolt(),[]);
+    assert.equal(JSON.stringify(world.save()),save);
+    t.diagnostic(JSON.stringify({seed,generator,perch,observation,collection,shed}));
+  }finally{session.dispose();}
+});
+
+test('the original Ashlar Brush requires its three exact materials and preserves inventory encoding',()=>{
+  const id=frontierAshlarBrush.id,thread=frontierBellfloatThread.id,recipe=frontierAshlarBrushRecipe;
+  const washer='artifice:material:frontier-lantern-cairn-washer',slat='artifice:material:splitwood-slat';
+  const seed=FRONTIER_FAUNA_SEED,generator=worldGeneratorForStructure('halflight-cairns');
+  const world=new FourRegionWorld(seed,fourRegionProfile(seed,generator));
+  assert.ok(frontierInventoryCatalog(world).recipes.includes(recipe));
+  const windfold=worldGeneratorForStructure('fallen-beam-court');
+  assert.ok(!frontierInventoryCatalog(new FourRegionWorld(seed,fourRegionProfile(seed,windfold))).recipes.includes(recipe));
+  assert.deepEqual(recipe.ingredients.map(({itemId,quantity})=>[itemId,quantity]),[[thread,1],[washer,1],[slat,1]]);
+  const gathered=grantPrivateBellfloatThread(grantPrivateMineralHarvest(emptyStarterInventory,washer));
+  assert.equal(craftPrivateHandcraft(gathered,recipe,'halflight-brush',recipe.durationTicks),null);
+  const slatRecipe=privateHandcraftRecipe('artifice:recipe:splitwood-slat');
+  const [twig]=slatRecipe.ingredients;
+  const supplied=craftPrivateHandcraft(applyPrivateInventoryDelta(gathered,{itemId:twig.itemId,playerItemDelta:twig.quantity}),
+    slatRecipe,'halflight-slat',slatRecipe.durationTicks);
+  assert.deepEqual(supplied?.stock,{[thread]:1,[washer]:1,[slat]:1});
+  assert.equal(craftPrivateHandcraft(supplied,recipe,'halflight-brush',recipe.durationTicks-1),null);
+  const crafted=craftPrivateHandcraft(supplied,recipe,'halflight-brush',recipe.durationTicks);
+  assert.deepEqual(crafted?.stock,{[id]:1});
+  const stored=replacePrivateInventory('{"history":1}',privateCivilizationActor,crafted);
+  assert.deepEqual(readPrivateInventory(stored,privateCivilizationActor),crafted);
+  assert.equal(JSON.parse(stored).history,1);
+});
 
 test('Cloudwell Wallrunner is admitted on original snowline support by day',t=>{
   const seed=FRONTIER_FAUNA_SEED,generator=worldGeneratorForArchipelagoBotany('cloudwell-ring');

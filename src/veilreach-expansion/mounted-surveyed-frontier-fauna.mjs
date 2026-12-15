@@ -55,6 +55,12 @@ export function needlebeakMoltPerch(world){
   return layouts.get('windfold-chain').find(row=>row.id===NEEDLEBEAK_MOLT_SPECIES).perch;
 }
 
+export function bellfloatShedPerch(world){
+  const base=world.base??world;
+  return base.seed===FRONTIER_FAUNA_SEED&&base.generationProfile?.generator===halflightGenerator&&
+    base.celestialFrontierArchipelago?.id===lanternConfluence?halflightResidents[0].perch:null;
+}
+
 export function wallrunnerEncounterPerch(world){
   const base=world.base??world;
   return base.seed===FRONTIER_FAUNA_SEED&&base.generationProfile?.generator===cloudwellGenerator&&
@@ -94,7 +100,8 @@ function openResident(profile,perch,originalSupport,readTime,{retreat:retreatPla
   const [px,py,pz]=perch;
   const canPerch=query=>query.residentAt(perch)&&query.grounded(perch,species.body)&&
     originalSupport(Math.floor(px),py-1,Math.floor(pz));
-  const molt=species.id===NEEDLEBEAK_MOLT_SPECIES?trackNeedlebeakMolt(perch,canPerch,readTime):null;
+  const molt=species.id===NEEDLEBEAK_MOLT_SPECIES||species.id===BELLFLOAT_SPECIES?
+    trackAirborneYield(species.id,perch,canPerch,readTime):null;
   const retreat=retreatPlan&&openCliffRetreat(retreatPlan,species,originalSupport);
   return Object.freeze({
     species,perch,flyer,count:1,mesh:models.get(species.id),
@@ -193,7 +200,7 @@ function openCliffRetreat({foot,lip,face},species,originalSupport){
   };
 }
 
-function trackNeedlebeakMolt(perch,canPerch,readTime){
+function trackAirborneYield(species,perch,canPerch,readTime){
   let airborne=null, molted=null;
   return {
     clearAirborne(){airborne=null;},
@@ -210,7 +217,7 @@ function trackNeedlebeakMolt(perch,canPerch,readTime){
       if(!mob.grounded||airborne?.bird!==mob.id||Math.hypot(...mob.position.map((n,axis)=>n-perch[axis]))>.16)return;
       const landedAt=readTime();
       if(Number.isSafeInteger(airborne.airborneAt)&&Number.isSafeInteger(landedAt)&&landedAt>airborne.airborneAt)
-        molted=Object.freeze({origin:perch,species:NEEDLEBEAK_MOLT_SPECIES,bird:mob.id,airborneAt:airborne.airborneAt,landedAt});
+        molted=Object.freeze({origin:perch,species,bird:mob.id,airborneAt:airborne.airborneAt,landedAt});
       airborne=null;
     },
     nearbyMolt(query,observer){

@@ -6,6 +6,7 @@ import { applyPrivateInventoryDelta, craftPrivateHandcraft, privateCivilizationA
   frontierWindWindow, frontierLichenDye, frontierRimeSightWindow, frontierLichenMordant,
   frontierKiteQuill, frontierKiteVane, frontierVaneFletching, grantPrivateWindcutQuill,
   frontierNeedlebeakFeather, grantPrivateNeedlebeakFeather,
+  frontierBellfloatThread, grantPrivateBellfloatThread, bellfloatThreadResource, frontierAshlarBrush, frontierAshlarBrushRecipe,
   frontierWallrunnerPadScale, grantPrivateWallrunnerPadScale, wallrunnerPadScaleResource, grantPrivateFrontierAtmosphere,
   frontierColdSampler, frontierColdSamplerRecipe,
   frontierWindReader, frontierWindReaderRecipe, frontierSparBearing, frontierSparBearingRecipe,
@@ -15,7 +16,7 @@ import { GLEAMSTEP_RUSH_ID, veilreachBotanicalId } from '../veilreach/flora.mjs'
 import { BLOCK, collides, raycast, worldKey } from '../voxel.mjs';
 import { SKY_DAY_MS } from '../world-clock.mjs';
 import { windcutKitePerches } from './mounted-windcut-kite.mjs';
-import { NEEDLEBEAK_MOLT_SPECIES, WALLRUNNER_SPECIES, needlebeakMoltPerch,
+import { BELLFLOAT_SPECIES, NEEDLEBEAK_MOLT_SPECIES, WALLRUNNER_SPECIES, bellfloatShedPerch, needlebeakMoltPerch,
   wallrunnerEncounterPerch } from './mounted-surveyed-frontier-fauna.mjs';
 import { frontierAncientItem, frontierAncientSource, frontierClayLump, frontierMineralItems, frontierNativeMaterial,
   frontierStarterItems } from './frontier-material-sources.mjs';
@@ -91,6 +92,7 @@ export function frontierInventoryCatalog(world) {
   const peg=privateInventoryItems.find(item=>item.id==='artifice:material:wooden-peg');
   const field=hasFrontierFieldVial(world);
   const wallrunner=wallrunnerEncounterPerch(world);
+  const bellfloat=bellfloatShedPerch(world);
   const blank=privateInventoryItems.find(item=>item.id==='artifice:material:clay-blank');
   const slat=privateInventoryItems.find(item=>item.id==='artifice:material:splitwood-slat');
   const slatRecipe=privateHandcraftRecipe('artifice:recipe:splitwood-slat');
@@ -103,6 +105,7 @@ export function frontierInventoryCatalog(world) {
       ...(boundWedge?frontierStarterItems:[]),
       ...(mining?[...frontierMineralItems,flintFlake,privateSurveyMarkerPlates,stoneGrit,frontierRimeSightWindow]:[]),
       ...(ancient?[ancient]:[]),...(needlebeakMoltPerch(world)?[frontierNeedlebeakFeather]:[]),
+      ...(bellfloat?[frontierBellfloatThread,frontierAshlarBrush]:[]),
       ...(wallrunner?[frontierWallrunnerPadScale]:[]),...(field&&wallrunner?[frontierColdSampler]:[]),
       ...(hasLichen?[frontierLichenMordant]:[]),...(kites?[frontierKiteQuill,frontierVaneFletching]:[]),
       ...(kites||field?[peg]:[]),...(field?[frontierClayLump,blank,frontierFieldVial,...frontierAtmosphereItems(world)]:[]),
@@ -114,6 +117,7 @@ export function frontierInventoryCatalog(world) {
       ...(hasLichen?[frontierLichenDye]:[]),...(kites||field?[pegRecipe]:[]),...(kites?[frontierKiteVane]:[]),
       ...(field?[privateHandcraftRecipe('artifice:recipe:clay-blank'),frontierFieldVialRecipe]:[]),
       ...(field&&wallrunner?[frontierColdSamplerRecipe]:[]),
+      ...(bellfloat?[frontierAshlarBrushRecipe]:[]),
       ...(marker?[lightDustMarkerRecipe]:[]),
       ...(canMakeSlat?[slatRecipe]:[]),...(windReader?[frontierWindReaderRecipe]:[]),...(canFitBearing?[frontierSparBearingRecipe]:[])],
   };
@@ -170,13 +174,17 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
   const outcome = ({binding,cell,readyAt}) => JSON.stringify({kind:'harvest-collected',cell,itemId:binding.item.id,quantity:1,
     ...(readyAt===null?{}:{readyAt})});
   let revision = 0, inventory = readPrivateInventory(initialState,actorId), harvested = new Map();
-  const kitePerches=windcutKitePerches(world), needlebeak=needlebeakMoltPerch(world);
+  const kitePerches=windcutKitePerches(world), needlebeak=needlebeakMoltPerch(world), bellfloat=bellfloatShedPerch(world);
   const wallrunner=wallrunnerEncounterPerch(world);
   const actorPattern=new RegExp('^mob-'+(base.seed>>>0).toString(36)+'-[1-9a-z][0-9a-z]*$');
   const molt=kitePerches.length?{perches:kitePerches,source:'harvest:foraging:windcut-kite-molt',prefix:'kite-molt',
     item:frontierKiteQuill,grant:grantPrivateWindcutQuill,label:'Collect molted quill'}:
     needlebeak?{perches:[needlebeak],source:'harvest:foraging:needlebeak-flight-feather',prefix:'needlebeak-flight-feather',
-      item:frontierNeedlebeakFeather,grant:grantPrivateNeedlebeakFeather,label:'Collect Flight Feather',resourceId:needlebeakResource}:null;
+      item:frontierNeedlebeakFeather,grant:grantPrivateNeedlebeakFeather,label:'Collect Flight Feather',resourceId:needlebeakResource,
+      species:NEEDLEBEAK_MOLT_SPECIES,kind:'verified-molt'}:
+      bellfloat?{perches:[bellfloat],source:'harvest:foraging:bellfloat-thread',prefix:'bellfloat-thread',
+        item:frontierBellfloatThread,grant:grantPrivateBellfloatThread,label:'Collect Bellfloat Thread',resourceId:bellfloatThreadResource,
+        species:BELLFLOAT_SPECIES,kind:'verified-shed'}:null;
   let quills=new Map(),pendingMolt=null;
   let settledEncounters=new Set(),pendingEncounter=null;
   let atmosphereSamples=new Map(),pendingAtmosphere=null;
@@ -227,8 +235,8 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
     for(const {origin,bird,landedAt,airborneAt,species} of readNearbyMolts()){
       if(molt.resourceId){
         const source={profile:base.upperSourceProfile,archipelago:base.celestialFrontierArchipelago};
-        const receipt={profile:source.profile,species,kind:'verified-molt',mode:'survival'};
-        if(observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt&&species===NEEDLEBEAK_MOLT_SPECIES})
+        const receipt={profile:source.profile,species,kind:molt.kind,mode:'survival'};
+        if(observeArchipelagoOrganic({source,receipt,verifyYield:row=>row===receipt&&species===molt.species})
           ?.id!==molt.resourceId)continue;
       }
       const proof=moltIdentity(origin,bird,landedAt,takenAt,quills.get(origin.join(':')),airborneAt);
@@ -252,7 +260,7 @@ export async function openGleamstepHarvest({indexedDB,world,isCurrent,readTarget
        JSON.stringify(request)!==JSON.stringify(pendingMolt))return false;
     const {origin,bird,landedAt,airborneAt}=JSON.parse(request.evidence);
     return readNearbyMolts().some(proof=>proof.bird===bird&&proof.landedAt===landedAt&&
-      (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===NEEDLEBEAK_MOLT_SPECIES)&&
+      (!molt.resourceId||proof.airborneAt===airborneAt&&proof.species===molt.species)&&
       proof.origin.every((value,axis)=>value===origin[axis]));
   }
   function padScaleProof(witness){
