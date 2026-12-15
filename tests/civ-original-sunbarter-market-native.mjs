@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
-import { gunzipSync } from 'node:zlib';
+import { gunzipSync, gzipSync } from 'node:zlib';
 import { GAMEPLAY_STORE } from '../src/age-of-integration/gameplay-transactions.mjs';
 import { inspectVillageWorkplaces, openVillageWorkplaces } from '../src/civilization/desert-village-workplaces.mjs';
 import { openOrdinarySettlement } from '../src/civilization/ordinary-desert-village.mjs';
@@ -23,8 +23,9 @@ import { runtimeSectionForY } from '../src/world-height.mjs';
 import { storageForVillageImage } from '../tools/civilization/village-plot-replay.mjs';
 import { nativeJournalDatabases } from './helpers/duplicative-rpg-native-journal-db.mjs';
 
-const [output, ...extra] = process.argv.slice(2);
-assert.ok(output && !extra.length, 'Pass a new report path');
+const [output, stageOnly, ...extra] = process.argv.slice(2);
+assert.ok(output && !extra.length && (stageOnly === undefined || stageOnly === '--prepare-stages'),
+  'Pass a new native report, or a new gzip fixture with --prepare-stages');
 const began = performance.now();
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const evidence = new URL('../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
@@ -88,6 +89,12 @@ for (const [dx, dz] of [[1, 0], [0, -1], [0, 1], [-1, 0]]) {
 assert.ok(road?.ok, JSON.stringify(road));
 const paving = road.record;
 assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
+assert.equal(sha(paving), '0ccb4b68305bbe633e6b97a4c31cda39e4b54f99f3c86bd583e07469e9d10d24');
+if (stageOnly) {
+  await writeFile(output, gzipSync(JSON.stringify({ placement, paved: paving })), { flag: 'wx' });
+  console.log(JSON.stringify({ scope, placementSha256: sha(placement), pavingSha256: sha(paving), fixtureOnly: true }));
+  process.exit(0);
+}
 
 const values = new Map();
 const rawStorage = {
