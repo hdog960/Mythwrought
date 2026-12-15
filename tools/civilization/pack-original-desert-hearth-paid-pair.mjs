@@ -11,9 +11,12 @@ import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
 import { openOriginalServiceProduction, writeOriginalServiceProduction } from './write-original-service-production.mjs';
 
-const [builder, production, output, paidPath, reviewPath, transfer, ...extra] = process.argv.slice(2);
-assert.ok(builder && production && output && paidPath && reviewPath && !extra.length,
-  'Pass BUILDER CURRENT_PRODUCTION PRIVATE_OUTPUT PAID_REPORT APPROVED_VISUAL_REVIEW and optionally an authenticated geometry transfer directory');
+const [builder, production, output, paidPath, reviewPath, ...options] = process.argv.slice(2);
+const nextPair = options.includes('--duneshift-dunewave');
+const [transfer, ...extra] = options.filter(value => value !== '--duneshift-dunewave');
+assert.ok(builder && production && output && paidPath && reviewPath && !extra.length && options.length <= 2 &&
+  options.filter(value => value === '--duneshift-dunewave').length === Number(nextPair),
+  'Pass BUILDER CURRENT_PRODUCTION PRIVATE_OUTPUT PAID_REPORT APPROVED_VISUAL_REVIEW, optionally --duneshift-dunewave and an authenticated geometry transfer directory');
 const evidence = new URL('../../docs/developer-checkpoints/evidence/2026-12-14/', import.meta.url);
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 async function read(path) {
@@ -24,12 +27,15 @@ function gunzipIfNeeded(bytes) {
   return bytes[0] === 31 && bytes[1] === 139 ? gunzipSync(bytes) : bytes;
 }
 const through = filename => read(new URL(filename, evidence));
+const pairStem = nextPair ? 'original-duneshift-dunewave-copperfold' : 'original-sunbreak-sunharp-copperfold';
+const terrainStems = nextPair ?
+  ['original-desert-hearth-copperfold-straight-aprons', 'original-desert-hearth-saffronacre-straight-aprons'] :
+  ['original-four-desert-hearth-copperfold-1417612859', 'original-two-desert-hearth-1518278573-independent'];
 const names = [
   'mythwrought-v1198-original-hearth-runtime-binding-final-native.json.gz',
-  'original-sunbreak-sunharp-copperfold-joint-native-stage.json.gz',
-  'original-sunbreak-sunharp-copperfold-native-visual-plan.json.gz',
-  'original-four-desert-hearth-copperfold-1417612859-native.json.gz',
-  'original-two-desert-hearth-1518278573-independent-native.json.gz',
+  pairStem + '-joint-native-stage.json.gz',
+  pairStem + '-native-visual-plan.json.gz',
+  ...terrainStems.map(stem => stem + '-native.json.gz'),
 ];
 const [{ builderHead, builderTree, inherited, sources }, paid, review, native, pair, plan, ...terrains] = await Promise.all([
   openPinnedBuilderSources(builder), read(paidPath), read(reviewPath), ...names.map(through),
@@ -42,10 +48,23 @@ const candidateReceiving = { ...fixtureOverlays };
 const { qualification, placement, paving } = pair.row, { scope, plots } = qualification;
 const { release, cold, grain, bathService } = paid.row;
 assert.deepEqual([qualification.builderHead, qualification.builderTree, qualification.intrinsicSha256], [builderHead, builderTree, native.sha256]);
+if (nextPair) {
+  const beforeAfter = terrains[0].row;
+  assert.deepEqual([beforeAfter.kind, beforeAfter.scope, beforeAfter.unchangedOriginalSave, beforeAfter.approval],
+    ['mythwrought.civilization.straight-hearth-approach-native.v1', scope, true,
+      { installed: false, visuals: false, production: false, wholeSettlement: false }]);
+  assert.equal(sha(JSON.stringify(beforeAfter.after, null, 2) + '\n'), qualification.terrainSha256);
+  terrains[0] = { ...terrains[0], row: beforeAfter.after };
+  assert.ok(terrains.every(terrain => terrain.row.hearthEvidenceSha256 === native.sha256));
+  assert.deepEqual([release, paid.row.productionCatalog?.qualifiedVersions, paid.row.productionCatalog?.originalVersions,
+    paid.row.productionCatalog?.barnEligible, paid.row.productionCatalog?.bathEligible],
+  ['20261214-desert-workplaces-hearth-descent-rc1', 193, 3030, false, false]);
+}
 assert.ok(consecutiveVillageRoadStages(placement, paving, scope));
 assert.deepEqual([paid.row.scope, paid.row.receipts, paid.row.errors, paid.row.stage],
   [scope, { placementSha256: sha(placement), pavedStageSha256: sha(paving) }, [],
-    'original Sunbreak grain trade and Sunharp bath recovered offline in scoped Desert service fixture']);
+    nextPair ? 'original Duneshift grain trade and Dunewave bath recovered offline in scoped Desert service fixture' :
+      'original Sunbreak grain trade and Sunharp bath recovered offline in scoped Desert service fixture']);
 assert.deepEqual([cold.exactLedger, cold.exactReceipts, cold.offline, cold.glError, cold.contextLost, bathService.exactColdLandmark,
     paid.row.productionQualified, paid.row.wholeSettlementQualified],
   [true, true, true, 0, false, true, false, false]);
@@ -59,10 +78,16 @@ assert.ok(approved.length && new Set(approved.map(({ plot }) => plot.canonicalId
   'Visual review must cover distinct original versions');
 for (const { plot } of approved) assert.deepEqual(plot, plots.find(entry => entry.canonicalId === plot.canonicalId));
 const usedReports = new Map();
-const initialVisualPath = 'sunbreak-sunharp-v1242-visual/capture-report.json.gz';
+const initialVisualPath = nextPair ? 'duneshift-dunewave-v1246-visual/capture-report.json.gz' :
+  'sunbreak-sunharp-v1242-visual/capture-report.json.gz';
+const daylightVisualPath = 'duneshift-dunewave-v1246-visual-daylight-entrances/capture-report.json.gz';
+const eveningVisualPath = 'duneshift-dunewave-v1246-visual-night-entrances/capture-report.json.gz';
+let daylightPlan;
 async function verifiedCapture(path) {
   if (!usedReports.has(path)) {
-    assert.match(path, /^sunbreak-sunharp-v1242-visual(?:-[a-z0-9-]+)?\/capture-report\.json\.gz$/);
+    if (nextPair) assert.ok(path === initialVisualPath || path === daylightVisualPath,
+      'Only reviewed original v1246 first or daylight entrance views may qualify');
+    else assert.match(path, /^sunbreak-sunharp-v1242-visual(?:-[a-z0-9-]+)?\/capture-report\.json\.gz$/);
     const visual = await through(path), capture = visual.row.visual;
     assert.deepEqual([visual.row.scope, visual.row.release, visual.row.receipts, visual.row.errors],
       [scope, release, paid.row.receipts, []]);
@@ -70,7 +95,27 @@ async function verifiedCapture(path) {
     assert.deepEqual([capture.paidEvidenceSha256, capture.paidLedgerSha256, capture.pendingCanonicalReview,
       capture.exactPaidLedgerAndBathLandmarkRetained, capture.viewport],
     [paid.sha256, cold.ledgerSha256, true, true, { width: 932, height: 430 }]);
-    if (/ workplace (rear|entrance) /.test(visual.row.stage)) {
+    if (path === daylightVisualPath) {
+      daylightPlan ??= await through(pairStem + '-daylight-entrance-plan.json.gz');
+      const { row: nativeDaylight } = daylightPlan;
+      assert.deepEqual([nativeDaylight.nextPairEntrances, nativeDaylight.scope, nativeDaylight.fixtureSha256, nativeDaylight.pavingSha256],
+        [true, scope, pair.sha256, sha(paving)]);
+      assert.deepEqual(nativeDaylight.selections.map(({ plot, views }) => [plot, views.map(({ id }) => id)]),
+        plots.map(plot => [plot, ['entrance']]));
+      assert.deepEqual([capture.planSha256, capture.daylight, visual.row.stage],
+        [daylightPlan.sha256, 'Selected noon through the stock Advanced menu SET DAY control',
+          'original Desert workplace supplemental visual evidence captured for review']);
+      const night = await through(eveningVisualPath);
+      assert.deepEqual([night.row.scope, night.row.release, night.row.receipts, night.row.errors],
+        [scope, release, paid.row.receipts, []]);
+      assert.deepEqual([capture.priorSupplementSha256, night.row.visual.initialVisualProofSha256,
+        night.row.visual.paidEvidenceSha256, night.row.visual.exactPaidLedgerAndBathLandmarkRetained],
+      [night.sha256, capture.initialVisualProofSha256, paid.sha256, true]);
+      assert.deepEqual(capture.selections.map(({ plot, captures }) => [plot, captures.map(({ id }) => id)]),
+        plots.map(plot => [plot, ['entrance']]));
+      assert.ok(capture.selections.every(({ captures: [{ observation: { sky } }] }) =>
+        sky.phaseMs >= 720000 && sky.phaseMs < 750000 && sky.sunAltitude > .25));
+    } else if (/ workplace (rear|entrance) /.test(visual.row.stage)) {
       const rear = visual.row.stage.includes(' workplace rear ');
       assert.deepEqual(capture.selections.map(({ plot, captures }) => [plot, captures.map(({ id }) => id)]),
         [rear ? [plots[0], ['rear']] : [plots[1], ['entrance']]]);
@@ -88,7 +133,6 @@ async function verifiedCapture(path) {
 }
 assert.deepEqual(terrains.map(({ row }) => [row.seed, row.site.biome, row.site.classification, row.saveUnchanged, row.builderHead, row.builderTree]),
   [[1417612859, 'desert', 'village', true, builderHead, builderTree], [1518278573, 'desert', 'village', true, builderHead, builderTree]]);
-const scopes = ['original-four-desert-hearth-copperfold-1417612859', 'original-two-desert-hearth-1518278573-independent'];
 const payloads = new Map(), entries = [];
 let archiveReads = 0;
 for (const originalVisual of approved) {
@@ -103,7 +147,7 @@ for (const originalVisual of approved) {
     [sourceVersion, sourceVersion, turns, 'native-compatible', source.sourcePath, source.sourceBlob, workday]);
   const geometryPlan = plan.row.selections[index];
   const expectedViews = geometryPlan.views.map(view => view.id);
-  if (binding.occupation === 'bath-attendant') expectedViews.push('entrance');
+  if (nextPair || binding.occupation === 'bath-attendant') expectedViews.push('entrance');
   assert.deepEqual(originalVisual.views.map(view => view.id).sort(), expectedViews.sort());
   for (const { id, captureReport, reportSha256, screenshotSha256 } of originalVisual.views) {
     assert.match(id, /^[a-z0-9-]+$/);
@@ -111,6 +155,7 @@ for (const originalVisual of approved) {
     assert.equal(captured.sha256, reportSha256);
     const capturedOriginal = captured.row.visual.selections.find(({ plot }) => plot.canonicalId === canonicalId);
     assert.equal(capturedOriginal.mountedOriginals, geometryPlan.visibleSources.length);
+    if (nextPair) assert.equal(captureReport, id === 'entrance' ? daylightVisualPath : initialVisualPath);
     const { name, sha256, observation } = capturedOriginal.captures.find(view => view.id === id);
     assert.equal(sha256, screenshotSha256);
     assert.equal(name, label + '-' + id + '.png');
@@ -127,7 +172,7 @@ for (const originalVisual of approved) {
     const verified = terrain.row.results.find(entry => entry.canonicalId === canonicalId);
     assert.deepEqual([verified.sourceVersion, verified.state, verified.accepted.turns, verified.accepted.interiors.occupation],
       [sourceVersion, 'native-placement', turns, binding.occupation]);
-    const receipt = await through(scopes[i] + '.' + label + '.stage-pair.json.gz');
+    const receipt = await through(terrainStems[i] + (nextPair ? '-' + label + '-stage-pair.json.gz' : '.' + label + '.stage-pair.json.gz'));
     const individualScope = { site: terrain.row.site.id, seed: terrain.row.seed, generator: terrain.row.generator };
     assert.ok(consecutiveVillageRoadStages(receipt.row.placement, receipt.row.paving, individualScope));
     assert.deepEqual([sha(receipt.row.placement), sha(receipt.row.paving)], [verified.accepted.stageSha256, verified.accepted.pavedStageSha256]);
