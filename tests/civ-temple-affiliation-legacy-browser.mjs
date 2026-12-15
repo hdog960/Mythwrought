@@ -10,12 +10,14 @@ const courtRecovery = process.argv.includes('--court-recovery');
 const stockShared = process.argv.includes('--stock-shared');
 const old = execFileSync('git', ['show', 'c8676653c96ddc6738a082e6351ba51b46e86f19:src/age-of-integration/private-temple-discovery.mjs'], { cwd: root });
 const prefix = '/src/age-of-integration/';
+const stockWorkplaces = '/assets/civilization/ordinary-desert-production/hearth-workplaces.mjs';
 const server = createServer(async (req, res) => {
   try {
     const path = new URL(req.url, 'http://localhost').pathname;
     if (path === '/') return res.end('<!doctype html><title>Private affiliation legacy save check</title>');
     const source = resolve(root, '.' + path);
-    const inSource = ['src', 'mob-preview'].some(directory => source.startsWith(resolve(root, directory) + sep));
+    const inSource = path === stockWorkplaces ||
+      ['src', 'mob-preview'].some(directory => source.startsWith(resolve(root, directory) + sep));
     if (!inSource || !path.endsWith('.mjs')) return res.writeHead(404).end();
     res.setHeader('Content-Type', 'text/javascript');
     res.end(path === prefix + 'private-temple-discovery-v93.mjs' ? old : await readFile(source));

@@ -3,6 +3,7 @@ import { createHearthRoofScreen } from './hearth-materializer.mjs';
 import { withReviewedSettlementStartup } from './placement-owner.mjs';
 import { villagePlacementStageScope } from './placement-stage.mjs';
 import { createCityPlotBudgetScreen } from './settlement-materializer.mjs';
+import { createSettlementBearingTerrainReader } from './settlement-foundation-centers.mjs';
 import { MANUAL14_EXPANDED_MAX_ROWS } from '../builder-assets/manual14-expanded-documents.mjs';
 import { createRegionalBearingReader, proceduralSettlementSites, readSettlementPlotBearing,
   settlementBiomeAt, settlementRegionAt } from './site-discovery.mjs';
@@ -38,6 +39,7 @@ export async function prepareExploredSettlement({
   const forestVillage = forest && site.classification === 'village';
   const hasRegionalAlternates = forest || site.biome === 'desert' && site.classification !== 'village';
   const openBearing = hasRegionalAlternates ? createRegionalBearingReader(world, regionX, regionZ, site.biome) : null;
+  const readBearingTerrain = openBearing ? createSettlementBearingTerrainReader(world, openBearing) : undefined;
   const screenPoses = site.biome !== 'desert' || site.classification !== 'village';
   const plotBudget = site.classification === 'city' ? createCityPlotBudgetScreen(catalog, buildHearthsDoorSuccessor,
     { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true,
@@ -51,7 +53,7 @@ export async function prepareExploredSettlement({
       isGeographicallyEligible: entry => entry.biome === site.biome,
       rankExactVillageFoundations: screenPoses,
       ...(budget ? { verifyPlot: budget.verifyPlot, screenPlotPose: budget.screenPose ?? budget.verifyPose } : {}), verifyServices,
-      ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
+      ...(openBearing ? { observeBearingColumn: openBearing(), readBearingTerrain } : {}),
       ...(widerForestDistricts ? { surveyForestDistricts: true, populationBeforeInfill: true } : {}),
       ...terrain,
       onPlotSurvey({ placed, centers, refusals }) {

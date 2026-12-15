@@ -1,3 +1,4 @@
+import { createMobSourceRevision } from '../mobs/source-edit-epoch.mjs';
 import { readSettlementBearingColumn, settlementBiomeAt } from './site-discovery.mjs';
 
 const bearingFootprintOrigins = new WeakMap();
@@ -75,6 +76,25 @@ export function* scanVillageBearingTerrain(world, site, readBearing, isCurrent, 
     if (!isCurrent()) return null;
   }
   return { top, missing, size, stride, startX, startZ };
+}
+
+/** Reuse the last complete natural-bearing index across same-site draft retries. */
+export function createSettlementBearingTerrainReader(world, openBearing) {
+  const revision = createMobSourceRevision(world);
+  let previous;
+  return function* readTerrain(site, isCurrent, reach) {
+    if (!isCurrent()) return null;
+    const stamp = revision();
+    const key = [site.id, site.biome, ...site.center, reach].join(':');
+    if (previous?.stamp === stamp && previous.key === key) return previous.terrain;
+    previous = undefined;
+    const readBearing = openBearing();
+    const terrain = yield* scanVillageBearingTerrain(world, site,
+      (x, z) => readBearing(world, x, z, site.biome), isCurrent, reach);
+    if (!terrain || revision() !== stamp || !isCurrent()) return null;
+    previous = { stamp, key, terrain };
+    return terrain;
+  };
 }
 
 /** Reject only poses the unchanged bearing index can prove impossible. */

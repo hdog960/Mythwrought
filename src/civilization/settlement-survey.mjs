@@ -173,7 +173,7 @@ function openSettlementHostYield() {
 
 function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalog, isGeographicallyEligible,
   isReserved = () => false, plotOptions, fallbackPlotOptions, plotPriority, candidatesPerPlot = 16,
-  observeBearingColumn, preserveOasisAccess = false, verifyPlot = () => true, screenPlotPose,
+  observeBearingColumn, readBearingTerrain, preserveOasisAccess = false, verifyPlot = () => true, screenPlotPose,
   onPlotSurvey, onRoadSurvey, onLayoutRefusal, requireFunctionalComposition = false, preserveBuildingCount = false, retryObstructedLayouts = false,
   residentCapacity, populationBeforeInfill = false, rankVillageFoundations = false, rankExactVillageFoundations = false, rankTownFoundations = false,
   rankCityFoundations = false, surveyForestDistricts = false, retryDisconnectedTownPlot = false,
@@ -238,8 +238,9 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
     if (!exactVillage && !rankedTown && !rankedCity)
       return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
-    foundationTerrain ??= yield* scanVillageBearingTerrain(world, site,
-      rankWithMountainVegetation ? rankBearingColumnAt : bearingColumnAt, isCurrent, bearingReach);
+    foundationTerrain ??= readBearingTerrain && !rankWithMountainVegetation
+      ? yield* readBearingTerrain(site, isCurrent, bearingReach)
+      : yield* scanVillageBearingTerrain(world, site, rankWithMountainVegetation ? rankBearingColumnAt : bearingColumnAt, isCurrent, bearingReach);
     if (!foundationTerrain) return { centers: [], radius: 2, stride: 1 };
     if (screenIndexedPoses) screenFoundation ??= createIndexedFoundationScreen(foundationTerrain);
     if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {

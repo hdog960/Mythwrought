@@ -13,8 +13,9 @@ import { describeOrdinarySettlementLocation, enableOrdinarySettlementSlot, readO
 import { villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { inspectSettlementCatalogCapacity, openSettlementCatalogOffer,
   originalSettlementBuildingCount } from '../src/civilization/settlement-catalog-offer.mjs';
-import { createIndexedFoundationScreen, scanVillageBearingTerrain,
+import { createIndexedFoundationScreen, createSettlementBearingTerrainReader, scanVillageBearingTerrain,
   screenIndexedFoundation } from '../src/civilization/settlement-foundation-centers.mjs';
+import { markMobSourceMutation } from '../src/mobs/source-edit-epoch.mjs';
 import { createPlotClearanceCache } from '../src/civilization/village-plot.mjs';
 import { BLOCK } from '../src/voxel.mjs';
 
@@ -219,6 +220,56 @@ test('indexed bearing refuses impossible rotated Town plots and leaves exact own
   // Its clearance and foundation effects still belong to the exact planner.
   const interiorPeak = index((px, pz) => ({ topY: px === x && pz === z + 2 ? 17 : 10 }));
   assert.equal(screenIndexedFoundation(interiorPeak, contract, x, z, 1), undefined);
+});
+
+test('same-site bearing terrain reuse stays within the exact source revision and extent', () => {
+  const world = { seed: 1775983142, get() {} };
+  const town = { id: 'civ:surface-v1:1775983142:1:2', biome: 'desert', center: [1179, 11, 1925] };
+  let current = true, observed = 0, height = 10;
+  const readTerrain = createSettlementBearingTerrainReader(world, () => (source, _x, _z, biome) => {
+    assert.equal(source, world);
+    assert.equal(biome, town.biome);
+    observed++;
+    return { topY: height };
+  });
+  const read = (candidate = town, reach = 5) => {
+    const iterator = readTerrain(candidate, () => current, reach);
+    let step = iterator.next();
+    let rows = 0;
+    while (!step.done) {
+      rows++;
+      step = iterator.next();
+    }
+    return { rows, terrain: step.value };
+  };
+
+  const first = read();
+  const firstObservations = observed;
+  assert.equal(first.rows, 11);
+  assert.ok(firstObservations > 0);
+  assert.deepEqual(read(), { rows: 0, terrain: first.terrain });
+  assert.equal(observed, firstObservations);
+
+  const alternative = read({ ...town, center: [1180, 11, 1925] });
+  assert.equal(alternative.rows, 11);
+  assert.equal(alternative.terrain.startX, first.terrain.startX + 1);
+  assert.equal(read(town, 6).rows, 13);
+
+  height = 8;
+  markMobSourceMutation(world);
+  const changed = read(town, 6);
+  assert.equal(changed.rows, 13);
+  assert.equal(changed.terrain.top[6 * changed.terrain.size + 6], height);
+
+  current = false;
+  assert.deepEqual(read(town, 6), { rows: 0, terrain: null });
+  current = true;
+  const interrupted = readTerrain(town, () => current, 7);
+  assert.equal(interrupted.next().done, false);
+  current = false;
+  assert.deepEqual(interrupted.next(), { done: true, value: null });
+  current = true;
+  assert.equal(read(town, 7).rows, 15);
 });
 
 function catalogFor(categories, scope = site, size = 'small') {
