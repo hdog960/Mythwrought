@@ -1,0 +1,5 @@
+# Rotated Underworld cohort eligibility
+
+The batch survey previously marked `167826651` unavailable before calling the exact v120 world constructor. Its immediate region list is empty and the canonical rotated planner has an authentic original boundary route. The batch tool now uses `hasRotatedDungeonRegion` for the exact v120 profile when the immediate region list is empty. The unchanged world constructor still owns terrain, collision, protected features and complete dungeon acceptance. [Before-change output](business-v120-absolute-cohort-prefilter-baseline.ndjson) · [Previously signed world](../2026-12-14/ordinary-world-underworld-adjacent-v1046-native.json)
+
+The focused native regression took 33.861 seconds. Seed `167826651` retained its exact connection `[-4102,-182,-363]`, socket `[-4058,-182,-363]` and landing `[-4231,-176,-379]`. The same cohort continued and refused seed `151049032` with no eligible native Dungeon region. No new world, settlement or catalog acceptance credit was recorded. [Exact focused regression](business-v120-rotated-cohort-exact-regression.tap)

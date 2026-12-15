@@ -3,8 +3,9 @@ import {fileURLToPath} from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {canAdmitCombinedRandomSeed,FourRegionWorld,fourRegionProfile} from '../../src/manual-biomes/profile-world.mjs';
-import {VEILREACH_GENERATOR} from '../../src/environment-ground.mjs';
+import {VEILREACH_GENERATOR,WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR} from '../../src/environment-ground.mjs';
 import {combinedEnvironmentCaves} from '../../src/manual-caves/opt-in-runtime.mjs';
+import {surveyAlphaWorldCohort} from '../../tools/world-ascension/survey-alpha-world-cohort.mjs';
 test('actual failed random seed is skipped without weakening explicit cave preflight',()=>{
  const bad=1606283545;
  assert.throws(()=>new FourRegionWorld(bad,fourRegionProfile(bad,VEILREACH_GENERATOR)),/New cave surface entrances not safe/);
@@ -67,4 +68,18 @@ test('the batch cohort records a real cave seam refusal and continues to the nex
  assert.equal(admitted.seed,27206);
  assert.equal(admitted.admitted,true);
  assert.deepEqual(admitted.socket,[556,-182,390]);
+});
+
+test('the rotated cohort reaches the original boundary route and still refuses a seed without a dungeon source',()=>{
+ const [boundary,refused]=surveyAlphaWorldCohort([167826651,151049032],WORLD_ASCENSION_ROTATED_STAIRS_GENERATOR);
+ assert.equal(boundary.seed,167826651);
+ assert.deepEqual(boundary.regions,[]);
+ assert.equal(boundary.admitted,true);
+ assert.deepEqual(boundary.connection,[-4102,-182,-363]);
+ assert.deepEqual(boundary.socket,[-4058,-182,-363]);
+ assert.deepEqual(boundary.underworldLanding,[-4231,-176,-379]);
+ assert.equal(refused.seed,151049032);
+ assert.equal(refused.admitted,false);
+ assert.deepEqual(refused.regions,[]);
+ assert.equal(refused.error,'No eligible native dungeon region');
 });
