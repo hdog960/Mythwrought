@@ -1,0 +1,306 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "53bb2e17ea8697636b0a0d30db958a4abe2f4729",
+  "browser": "145.0.7632.6",
+  "graphicsMode": "forced-swiftshader",
+  "manualSetup": "REC during admitted gameplay",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": false,
+  "clips": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Active recorder stop button was unavailable in the manual capture window\n    at file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:200:16\n    at async Promise.all (index 0)\n    at async runManualCapture (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:197:5)\n    at async traceManualCapture (file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:288:5)\n    at async file:///home/runner/work/Mythwrought/Mythwrought/tests/gameplay-recorder-browser.mjs:434:15"
+  ],
+  "status": "INCOMPLETE",
+  "graphicsRenderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "manualGameplayPreflight": {
+    "audioEvents": [
+      {
+        "event": "created",
+        "state": "suspended",
+        "kind": "realtime"
+      },
+      {
+        "event": "changed",
+        "state": "running",
+        "kind": "realtime"
+      }
+    ],
+    "before": {
+      "atMs": 9733.599999999991,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.141592653589793,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 74,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioBefore": [],
+    "after": {
+      "atMs": 10190.399999999994,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.0750926535897936,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 78,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioAfter": [
+      "running"
+    ]
+  },
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumActiveMs": 2450,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 10667.899999999994,
+    "framesAtRequest": 83,
+    "deadlineAtMs": 13817.899999999994,
+    "latestStopAtMs": 15167.899999999994,
+    "activatedAtMs": 14493.799999999988,
+    "framesAtActivation": 87,
+    "movementStartedAtMs": 14496.599999999991,
+    "framesAtMovement": 87,
+    "deadlineExpiredAtMs": 15169.699999999997
+  },
+  "manualRecorderStartupTrace": {
+    "path": "artifacts/gameplay-recorder/original-video-startup-trace.json",
+    "sha256": "20d2325782dd49fa1abd10389a17fca7a96bfdaf2451d22214b2e7654fe26472",
+    "bytes": 877476,
+    "pageTimeline": {
+      "events": [
+        {
+          "name": "scene-counter",
+          "atMs": 10323.599999999991,
+          "renderedFrames": 80
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 10624.599999999991,
+          "renderedFrames": 81
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 10648,
+          "renderedFrames": 82
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 10655.099999999991,
+          "renderedFrames": 83
+        },
+        {
+          "name": "trusted-rec",
+          "atMs": 10667.799999999988,
+          "renderedFrames": 83
+        },
+        {
+          "name": "capture-stream-call",
+          "atMs": 10668.5,
+          "renderedFrames": 83,
+          "fps": 24,
+          "width": 596,
+          "height": 369
+        },
+        {
+          "name": "capture-stream-return",
+          "atMs": 10669,
+          "renderedFrames": 83,
+          "videoTracks": 1,
+          "audioTracks": 0
+        },
+        {
+          "name": "native-start-call",
+          "atMs": 10669.199999999997,
+          "renderedFrames": 83,
+          "timeslice": 1000,
+          "mime": "video/mp4;codecs=avc1.42E01E"
+        },
+        {
+          "name": "native-start-return",
+          "atMs": 10669.5,
+          "renderedFrames": 83,
+          "state": "recording"
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 10785.299999999988,
+          "renderedFrames": 84
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 10954,
+          "renderedFrames": 85
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 11075.599999999991,
+          "renderedFrames": 86
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 14488.5,
+          "renderedFrames": 87
+        },
+        {
+          "name": "native-start-event",
+          "atMs": 14494.799999999988,
+          "renderedFrames": 87,
+          "mime": "video/mp4;codecs=avc1.42001f",
+          "state": "recording"
+        },
+        {
+          "name": "first-nonempty-data",
+          "atMs": 14495,
+          "renderedFrames": 87,
+          "bytes": 36,
+          "mime": "video/mp4;codecs=avc1.42001f",
+          "timecode": 0
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 14659,
+          "renderedFrames": 88
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 14880.399999999994,
+          "renderedFrames": 89
+        },
+        {
+          "name": "scene-counter",
+          "atMs": 15053.5,
+          "renderedFrames": 90
+        }
+      ],
+      "frameMarksTruncated": false
+    },
+    "categories": [
+      "blink.user_timing",
+      "media",
+      "blink",
+      "gpu",
+      "devtools.timeline"
+    ],
+    "alignedTrustedRequest": true,
+    "events": {
+      "mythwrought-recorder-startup:trusted-rec": {
+        "count": 1,
+        "fromTrustedRecMs": 0
+      },
+      "mythwrought-recorder-startup:capture-stream-call": {
+        "count": 1,
+        "fromTrustedRecMs": 0.701
+      },
+      "mythwrought-recorder-startup:capture-stream-return": {
+        "count": 1,
+        "fromTrustedRecMs": 1.201
+      },
+      "mythwrought-recorder-startup:native-start-call": {
+        "count": 1,
+        "fromTrustedRecMs": 1.4
+      },
+      "VideoTrackRecorderImpl::VideoTrackRecorderImpl": {
+        "count": 1,
+        "fromTrustedRecMs": 1.531
+      },
+      "mythwrought-recorder-startup:native-start-return": {
+        "count": 1,
+        "fromTrustedRecMs": 1.701
+      },
+      "VideoTrackRecorderImpl::OnEncoderSupportKnown": {
+        "count": 1,
+        "fromTrustedRecMs": 1.755
+      },
+      "mythwrought-recorder-startup:scene-counter": {
+        "count": 7,
+        "fromTrustedRecMs": 117.5
+      },
+      "HTMLCanvasElement::NotifyListenersCanvasChanged": {
+        "count": 7,
+        "fromTrustedRecMs": 117.861
+      },
+      "VideoTrackAdapter::DeliverFrameOnVideoTaskRunner": {
+        "count": 4,
+        "fromTrustedRecMs": 3804.402
+      },
+      "VideoTrackRecorderImpl::OnVideoFrame": {
+        "count": 4,
+        "fromTrustedRecMs": 3804.613
+      },
+      "VideoTrackRecorderImpl::InitializeEncoder": {
+        "count": 1,
+        "fromTrustedRecMs": 3804.618
+      },
+      "Encoder::StartFrameEncode": {
+        "count": 4,
+        "fromTrustedRecMs": 3804.785
+      },
+      "PreEncodeFrame": {
+        "count": 4,
+        "fromTrustedRecMs": 3804.798
+      },
+      "MediaRecorderEncoderWrapper::OutputEncodeData": {
+        "count": 4,
+        "fromTrustedRecMs": 3818.847
+      },
+      "mythwrought-recorder-startup:native-start-event": {
+        "count": 1,
+        "fromTrustedRecMs": 3827
+      },
+      "mythwrought-recorder-startup:first-nonempty-data": {
+        "count": 1,
+        "fromTrustedRecMs": 3827.201
+      }
+    },
+    "canvasReadback": {
+      "copyCalls": 7,
+      "completed": [
+        {
+          "id": 380,
+          "submittedMs": 118.03,
+          "completedMs": 3804.334,
+          "elapsedMs": 3686.304
+        },
+        {
+          "id": 488,
+          "submittedMs": 286.585,
+          "completedMs": 3986.744,
+          "elapsedMs": 3700.159
+        },
+        {
+          "id": 684,
+          "submittedMs": 408.22,
+          "completedMs": 4214.753,
+          "elapsedMs": 3806.533
+        },
+        {
+          "id": 754,
+          "submittedMs": 3821.019,
+          "completedMs": 4380.667,
+          "elapsedMs": 559.648
+        }
+      ],
+      "openFlows": []
+    }
+  }
+}
