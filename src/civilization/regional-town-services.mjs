@@ -1,7 +1,7 @@
-import { inspectVillageWorkplaces } from './desert-village-workplaces.mjs';
+import { inspectVillageWorkplaces, openVillageWorkplaces } from './desert-village-workplaces.mjs';
 import { originalRegionalInns } from './original-regional-inns.mjs';
 import { hasWalkableSettlementEntrance } from './village-connection.mjs';
-import { inspectVillageGuestRooms } from './village-lodging.mjs';
+import { inspectVillageGuestRooms, openVillageLodging } from './village-lodging.mjs';
 
 const mountainInns = originalRegionalInns.filter(({ canonicalId }) => canonicalId.startsWith('r1:inn:mountain:'));
 
@@ -23,7 +23,18 @@ export function inspectMountainTownLodging(world, plots, catalog, surveyedPlots)
         plan.origin.length === plot.origin.length && plan.origin.every((coordinate, axis) => coordinate === plot.origin[axis]));
       if (!surveyed || !hasWalkableSettlementEntrance(world, surveyed.candidate)) continue;
     }
-    return Object.freeze({ plot, publicCell, route, rooms: lodging.rooms });
+    return Object.freeze({ plot, contract, publicCell, route, rooms: lodging.rooms });
   }
   return null;
+}
+
+/** Bind a received Town inn to the existing resident and paid lodging owners. */
+export async function openMountainTownLodging(ports, receipts, plots, catalog) {
+  if (!catalog || !ports.isCurrent()) return null;
+  const inn = inspectMountainTownLodging(ports.getWorld(), plots, catalog);
+  if (!inn) return null;
+  const [reception] = await openVillageWorkplaces(ports, receipts, { biome: 'mountain', contracts: [inn.contract] });
+  if (!reception || !ports.isCurrent()) return null;
+  const lodging = await openVillageLodging(ports, receipts, [inn.plot], reception);
+  return lodging && ports.isCurrent() ? { citizen: reception.citizen, lodging } : null;
 }

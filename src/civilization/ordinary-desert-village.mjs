@@ -15,6 +15,7 @@ import { originalRegionalInns } from './original-regional-inns.mjs';
 import { originalScreeledgeBath } from './original-screeledge-bath.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
 import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
+import { openMountainTownLodging } from './regional-town-services.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
 import { openOriginalDesertTemple } from './settlement-temple.mjs';
@@ -118,12 +119,16 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable });
   }
   if (classification === 'town' && biome === 'mountain') {
-    const [market, residents] = await Promise.all([openOriginalMountainMarketStaff(activePorts, receipts),
+    const originalInn = plots.some(({ canonicalId }) => canonicalId.startsWith('r1:inn:mountain:'));
+    const [market, residents, inn] = await Promise.all([openOriginalMountainMarketStaff(activePorts, receipts),
       plots.some(({ canonicalId }) => canonicalId.includes(':house:')) ?
-        openOrdinaryVillageResidents(activePorts, receipts, biome) : []]);
-    if (!isCurrent() || !market && !residents.length) return null;
-    return Object.freeze({ site: scope.site, citizens: market ? [...residents, market.citizen] : residents,
-      isCurrent, observe: market?.observe,
+        openOrdinaryVillageResidents(activePorts, receipts, biome) : [],
+      originalInn ? Promise.resolve(catalog ?? readCatalog?.()).then(source =>
+        openMountainTownLodging(activePorts, receipts, plots, source)) : null]);
+    if (!isCurrent() || !market && !inn && !residents.length) return null;
+    const workers = [market?.citizen, inn?.citizen].filter(Boolean);
+    return Object.freeze({ site: scope.site, citizens: [...residents, ...workers], isCurrent, observe: market?.observe,
+      readLodgingOffer: inn?.lodging.readOffer, readGuestRest: inn?.lodging.readRest,
       isTradeAvailable: () => false });
   }
   const desertTown = classification === 'town' && biome === 'desert';
