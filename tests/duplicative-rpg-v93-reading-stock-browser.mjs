@@ -111,7 +111,7 @@ const ready = () => wait(({seed, generator}) => {
     !temporal.replayBacklog && pose?.onGround && !pose.creative && {temporal, actor, pose};
 }, {seed, generator});
 const legacy = () => page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]), legacySlots.map(([key]) => key));
-const journal = () => page.getByRole('dialog', {name: 'Adventure Journal'});
+const journal = () => page.getByRole('dialog', {name: /^(?:The First Ascent|Adventure Journal)$/});
 const openJournal = () => page.getByRole('button', {name: 'Adventure Journal', exact: true}).tap();
 const closeJournal = () => journal().getByRole('button', {name: 'Close', exact: true}).tap();
 const progress = (phase, status, stage) => wait(({id, status, stage}) => {
@@ -162,6 +162,7 @@ async function saveLife() {
 }
 async function begin(phase, alreadyCrafted = false) {
   await openJournal();
+  await journal().getByRole('heading', {name: phase.name, exact: true}).waitFor();
   await journalButton('Begin', phase.name).tap();
   await closeJournal();
   return progress(phase, 'active', alreadyCrafted ? 1 : 0);
