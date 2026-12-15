@@ -18,6 +18,8 @@ assert.ok(builder&&output);
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const {sources,inherited,builderHead,builderTree}=await openPinnedBuilderSources(builder);
 const original=sources.get('r3:mill:desert:medium:1'),{blueprint}=await readPinnedBlueprint(inherited,original,cache);
+const windRotor=blueprint.features.find(row=>row.name==='wind-rotor');
+assert.ok(windRotor?.assetRef===null&&windRotor.unresolvedDependency);
 const {createPlacementContract,planBuildingPlacement}=await import(pathToFileURL(resolve(builder,'src/building-pool/unified/placement.mjs')));
 const contract=createPlacementContract(originalModulePlacement(blueprint,original.version,'desert'));
 const file=new URL('../../docs/developer-checkpoints/evidence/2026-12-14/',import.meta.url);
@@ -99,5 +101,6 @@ for(const exact of [...binding.sites,district]){
  console.log(JSON.stringify({scope,origins:originList.length,checkedColumns:heights.size,tallies,reasons,eligible:eligible.length}));
 }
 writeFileSync(output,JSON.stringify({scope:'North original Mill signed Desert City bearing and owner clearance only. Source and archived saves unchanged.',
- original:original.canonicalId,sourceVersion:original.version,builderHead,builderTree,residues,scopeRows,elapsedMs:Math.round(performance.now()-start)},null,2)+'\n',{flag:'wx'});
+ original:original.canonicalId,sourceVersion:original.version,producer:{path:original.sourcePath,blob:original.sourceBlob},
+ sourceFunction:windRotor,builderHead,builderTree,residues,scopeRows,elapsedMs:Math.round(performance.now()-start)},null,2)+'\n',{flag:'wx'});
 
