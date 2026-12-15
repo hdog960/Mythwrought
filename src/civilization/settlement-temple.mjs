@@ -2,8 +2,23 @@ import { mountainV8DatabaseFactory } from '../manual-biomes/mountain-v8-isolated
 import { BLOCK, collides } from '../voxel.mjs';
 import { matchesServiceFloor, observeGroundedService } from './grounded-service-visit.mjs';
 import { readVillageCohortPlacements } from './placement-stage.mjs';
-import { settlementLandmarkId } from './settlement-identity.mjs';
+import { settlementClassForSite, settlementLandmarkId } from './settlement-identity.mjs';
 import { tradePlacementTransform } from './trade-materializer.mjs';
+
+export const pearvesperTemple = Object.freeze({
+  canonicalId: 'r2:temple:temperate:small:03',
+  sourceVersion: '8ed1cf1ba89fe17bfbdbb3d881bebc6df0e2b13f78c50b3df3d8504bade3edf1',
+  turns: 2, extents: { x: 40, z: 27 }, altar: [31, 2, 22], floor: BLOCK.WOOD,
+  fitting: { point: [31, 2, 23], block: BLOCK.STONE },
+  landmark: { id: 'pearvesper-orchard-door-shrine', label: 'Pearvesper Orchard Door Shrine' },
+  temple: { actorId: 'player:divinity', claim: 'civ:pearvesper-inscription', covenant: 'divinity:covenant:verdant-covenant',
+    mappingRevision: 'civ:pearvesper:1', discoveryKey: 'pearvesper', hasCourt: false },
+});
+
+function findTemplePlot(plots, { canonicalId, sourceVersion, turns }) {
+  return plots?.find(plot => plot.canonicalId === canonicalId && plot.sourceVersion === sourceVersion &&
+    (turns === undefined || plot.turns === turns));
+}
 
 export const saffronvaultTemple = Object.freeze({
   canonicalId: 'r2:temple:desert:medium:04',
@@ -54,8 +69,9 @@ export const desertTempleServices = Object.freeze([saffronvaultTemple,
   }),
 ]);
 
-export function inspectPlacedSettlementTemple(world, plots, { canonicalId, sourceVersion, extents, altar, floor, fitting }) {
-  const plot = plots.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
+export function inspectPlacedSettlementTemple(world, plots, contract) {
+  const { extents, altar, floor, fitting } = contract;
+  const plot = findTemplePlot(plots, contract);
   if (!plot) return null;
   const at = tradePlacementTransform({ extents }, plot);
   if (fitting && world.get(...at(fitting.point)) !== fitting.block) return null;
@@ -73,10 +89,17 @@ export function openOriginalDesertTemple(ports, receipts, plots) {
   return openPlacedSettlementTemple(ports, receipts, { ...contract, landmark });
 }
 
+export function openOriginalTemperateVillageTemple(ports, receipts, plots) {
+  if (settlementClassForSite(receipts.scope.site) !== 'village' || !findTemplePlot(plots, pearvesperTemple)) return null;
+  const landmark = { ...pearvesperTemple.landmark,
+    id: settlementLandmarkId(receipts.scope.site, pearvesperTemple.landmark.id) };
+  return openPlacedSettlementTemple(ports, receipts, { ...pearvesperTemple, landmark });
+}
+
 export function openPlacedSettlementTemple({ indexedDB, getWorld, readPlayer, isCurrent }, { scope, placement }, contract) {
   const { canonicalId, sourceVersion, extents, altar, floor, landmark, temple } = contract;
   const plots = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
-  const plot = plots?.find(row => row.canonicalId === canonicalId && row.sourceVersion === sourceVersion);
+  const plot = findTemplePlot(plots, contract);
   if (!plot || !isCurrent()) return null;
   const point = tradePlacementTransform({ extents }, plot)(altar);
   const world = getWorld();

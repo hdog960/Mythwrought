@@ -372,8 +372,8 @@ for (const canonicalId of ids) {
       hearthEntry = production.catalog.get(canonicalId);
       assert.equal(hearthEntry?.sourceVersion, sourceVersion);
       if (auxiliary) assert.ok(hearthEntry.settlements?.includes('village'), 'Auxiliary service needs a qualified shared workplace');
-      else assert.ok(hearthEntry.settlements?.includes('town') && production.residentCapacity(hearthEntry) > 0,
-        'Exact medium or large residence needs a qualified shared house contract');
+      else assert.ok(hearthEntry.settlements?.includes(classification) && production.residentCapacity(hearthEntry) > 0,
+        'Exact residence needs a qualified shared house contract for the requested settlement class');
       contract = createPlacementContract(hearthEntry.placement);
       homeTemplates = production.homeTemplates;
       buildingOverlay = production.buildHearthsDoorSuccessor;

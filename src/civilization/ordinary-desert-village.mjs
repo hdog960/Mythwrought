@@ -20,7 +20,7 @@ import { openRedwashStockCommerce } from './redwash-stock-commerce.mjs';
 import { openMountainTownLodging } from './regional-town-services.mjs';
 import { inspectCombinedVillagePlacement } from './service-placement.mjs';
 import { settlementClassForSite } from './settlement-identity.mjs';
-import { openOriginalDesertTemple } from './settlement-temple.mjs';
+import { openOriginalDesertTemple, openOriginalTemperateVillageTemple } from './settlement-temple.mjs';
 import { openSnowVillageWorkplaces } from './snow-village-workplaces.mjs';
 import { openPlacedSunspireSchool, sunspireSchoolId } from './sunspire-school.mjs';
 import { routeStockSettlementVenues } from './stock-settlement-commerce.mjs';
@@ -186,7 +186,9 @@ export async function openOrdinarySettlement(ports, scope, { catalog, readCatalo
     const lodging = reception ? await openVillageLodging(activePorts, receipts, plots, reception) : null;
     if (!isCurrent()) return null;
     const trade = routeStockSettlementVenues(venues.filter(Boolean));
+    const temple = biome === 'temperate' ? openOriginalTemperateVillageTemple(activePorts, receipts, plots) : null;
     return Object.freeze({ site: scope.site, citizens: [...residents, ...workplaces.map(site => site.citizen)], isCurrent,
+      ...(temple ? { temple, observe: temple.read } : {}),
       get commerce() { return trade.commerce; }, get commerceLabel() { return trade.commerceLabel; },
       openCommerce: trade.openCommerce, isTradeAvailable: trade.isTradeAvailable,
       readAnimalShelter: openRegionalAnimalShelter(world, plots, isCurrent),

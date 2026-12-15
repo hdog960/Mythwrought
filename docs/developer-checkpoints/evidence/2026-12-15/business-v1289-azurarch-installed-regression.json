@@ -1,0 +1,37 @@
+{
+  "stage": "original temple discovery and covenant recovered byte for byte offline",
+  "canonicalId": "r2:temple:desert:medium:03",
+  "sourceVersion": "02915ecd13b4a53e0048f1f0b67128841a5c19e243cd0107adc0c42abece9f98",
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "stageSha256": "b8cbd073629515040407fe32150515de1d5712d928b8d0968a6fd12daca18b33",
+  "errors": [],
+  "temple": {
+    "visit": {
+      "id": "civ_3_-1_azurarch-noon-altar",
+      "label": "Azurarch Court of Noon",
+      "sourceRevision": 0,
+      "point": [
+        2738,
+        12,
+        -307
+      ]
+    },
+    "covenant": "divinity:covenant:astral-communion",
+    "key": "azurarch",
+    "joined": {
+      "ok": true,
+      "revision": 4,
+      "state": "{\"divinity\":{\"version\":2,\"core\":{\"version\":1,\"scope\":\"world:1467945716:divinity-v1\",\"active\":\"divinity:covenant:astral-communion\",\"records\":[{\"id\":\"divinity:covenant:astral-communion\",\"devotion\":0,\"joins\":1}],\"cursors\":{\"discovery\":1,\"activity\":0}},\"lastTick\":0,\"prayerReadyAt\":0,\"recent\":[],\"claimed\":[]},\"azurarch\":{\"known\":true,\"revision\":1},\"divinityPending\":null}"
+    },
+    "worldExact": true
+  },
+  "release": "20261215-pearvesper-ordinary-religion-rc1",
+  "cold": {
+    "offline": true,
+    "exactLedger": true
+  }
+}
