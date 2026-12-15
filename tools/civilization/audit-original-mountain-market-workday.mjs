@@ -168,9 +168,18 @@ active = reopen();
 assert.equal(town.observe(), null, 'A previous world cannot retain a live station');
 town = await openOrdinarySettlement(ports, scope);
 assert.notEqual(active, oldWorld);
-assert.equal(town.citizens[0].readCompletedCycles(), 1);
-assert.ok(town.citizens[0].createWorkday().restored);
-assert.equal(town.citizens[0].id, citizen.id);
+const [coldCitizen] = town.citizens;
+assert.equal(coldCitizen.readCompletedCycles(), 1);
+const restored = coldCitizen.createWorkday();
+assert.ok(restored.restored);
+assert.equal(coldCitizen.id, citizen.id);
+const coldQuery = createWorldQuery(createM7MobCollisionReader(active), { resident: () => true, sectionAt: runtimeSectionForY,
+  observe: ([x, feet, z]) => ({ hazard: waterImmersion(active, { x, feet, z }) > 0 }) });
+const coldEngine = new MobEngine(coldQuery, seed, { resolveSpecies: () => coldCitizen.species });
+const coldActor = coldEngine.get(coldEngine.spawn(coldCitizen.species.id, restored.start));
+assert.ok(coldActor?.grounded);
+actorRead = { id: coldCitizen.id, actor: coldActor, intent: restored.intent,
+  registrationRevision: coldCitizen.registrationRevision, placementRevision: coldCitizen.placementRevision };
 assert.equal(town.observe().merchantId, merchantId);
 
 const exactSave = Object.fromEntries(JSON.parse(originalSave));
@@ -179,7 +188,7 @@ const evidence = { scope, plot, historicalSha256: sha(historical), placement: sh
   original: { builderHead: original.builderHead, builderTree: original.builderTree, sourcePath: producer.sourcePath, sourceBlob: producer.sourceBlob, payload },
   sourceImageSha256: sha(signed), counter: first, workday: { id: citizen.id, route: offices[0].route, intents: [...stationary], groundedFrames: frame, completedCycles: 1 },
   refused: ['wrong source version', 'wrong source turn', 'airborne visitor', 'adjacent visitor', 'worker off duty', 'stale world'],
-  coldWorkday: { exactCitizen: true, completedCycles: 1, sameMerchantId: true }, offerRegistered: false,
+  coldWorkday: { exactCitizen: true, completedCycles: 1, sameMerchantId: true, grounded: coldActor.grounded }, offerRegistered: false,
   ordinaryTownQualified: false, nativeMilliseconds: Math.round(performance.now() - started) };
 await writeFile(output, JSON.stringify(evidence, null, 2) + '\n', { flag: 'wx' });
 if (stages) await writeFile(stages, gzipSync(JSON.stringify({ placement: placement, paving: paving })), { flag: 'wx' });

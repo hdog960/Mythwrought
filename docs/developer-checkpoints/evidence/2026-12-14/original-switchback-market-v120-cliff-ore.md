@@ -20,3 +20,5 @@ node tests/civ-original-switchback-market-browser.mjs NEW_INSTALLED_REPORT.json
 ~~~
 
 Set `VEILREACH_ORIGIN` to the candidate's immutable loopback preview, `CHROMIUM_EXECUTABLE_PATH` to its pinned Chromium executable and `CIV_SWITCHBACK_MARKET_PROFILE` to a fresh disposable profile. Supply the verified preview's release string and manifest digest with `CIV_SWITCHBACK_MARKET_RELEASE` and `CIV_SWITCHBACK_MARKET_MANIFEST`. Use the existing Playwright bootstrap. The installed lane remains pending.
+
+The follow-up independently recreated the saved worker body on the cold mounted floor. It matched the prior grounded workday and both stage hashes. The exact stock trade selector stayed closed while the authored counter observation returned the same merchant identity. [Cold grounded native follow-up](original-switchback-market-v120-cliff-ore-cold-grounded.json)
