@@ -5,6 +5,7 @@ import { VoxelWorld, BLOCK } from '../src/voxel.mjs';
 import { createManual14Layer, createManual14SavedBridge } from '../src/builder-assets/manual14-layer.mjs';
 import { resolveManualFivePackAsset } from '../src/builder-assets/manual-five-pack.mjs';
 import { loadWorldSafe, saveWorldSafe } from '../src/persistence.mjs';
+import { FourRegionWorld } from '../src/manual-biomes/profile-world.mjs';
 import { loadPack2LiveWorld, Pack2LiveWorld, savePack2LiveWorld } from '../src/pack2-world.mjs';
 import { UPPER_GPU_OWNERS, UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../src/world-height-budget.mjs';
 import { manual14PilotKey, openManual14CarpenterPilot } from '../tools/civilization/manual14-carpenter-pilot.mjs';
@@ -66,6 +67,9 @@ test('the isolated original carpenter projects every authenticated row in bounde
   assert.equal(createHash('sha256').update(JSON.stringify(geometry)).digest('hex'),
     '646d2292e0e882758f5d216f7c9244f5668e394485a5d1ba3394464061914da1');
   assert.throws(() => createManual14Layer(world).placeMany(rows), /Invalid manual 1\/4 blueprint batch/);
+  const foreignProfile = new Pack2LiveWorld(new FourRegionWorld(seed));
+  await assert.rejects(openManual14CarpenterPilot(foreignProfile, storage), /No verified prototype save generation/);
+  assert.equal(pilot.snapshot().generator, 'legacy-schema-1');
   const fixture = pilot.readCell(crate);
   assert.equal(fixture.asset, 'pack4:057');
   assert.equal(fixture.orientation, 0);
@@ -89,15 +93,19 @@ test('the prototype persists exact sparse edits and cold-recovers both legitimat
   const world = reopenLegacy(storage), pilot = await openManual14CarpenterPilot(world, storage);
   pilot.initialize();
   const initial = storage.getItem(key);
+  assert.equal(Buffer.byteLength(initial), 445);
   assert.throws(() => pilot.edit(crate, 'rotate-east', { playerBody: [-4.7, 22.05, -19.7, -4.3, 22.15, -19.3] }),
     /intersects the player/);
   assert.equal(storage.getItem(key), initial);
   assert.ok(pilot.edit(crate, 'rotate-east'));
+  assert.equal(Buffer.byteLength(storage.getItem(key)), 482);
   assert.ok(pilot.edit(second, 'remove'));
   const accepted = pilot.snapshot();
   assert.deepEqual(accepted.edits, [{ at: second, op: 'remove' }, { at: crate, op: 'rotate-east' }]);
   assert.equal(accepted.generation, 2);
-  assert.ok(storage.getItem(key).length < 1024);
+  assert.equal(accepted.generator, 'legacy-schema-1');
+  assert.equal(Buffer.byteLength(storage.getItem(key)), 516);
+  assert.equal(Buffer.byteLength(storage.getItem(backup)), 482);
   const cold = await openManual14CarpenterPilot(reopenLegacy(storage), storage);
   assert.deepEqual(cold.snapshot(), accepted);
   const rotated = cold.readCell(crate), authoredTurn = resolveManualFivePackAsset('pack4:057', { numericId: 170, orientation: 1 });

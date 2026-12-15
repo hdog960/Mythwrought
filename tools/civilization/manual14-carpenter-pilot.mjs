@@ -132,6 +132,7 @@ function stageSection(world, residentChunks, page, edits, previousEdits = null) 
 }
 
 const seal = state => JSON.stringify({ state, checksum: sha(JSON.stringify(state)) });
+const generatorFor = world => (world.base?.generationProfile ?? world.generationProfile)?.generator ?? 'legacy-schema-1';
 
 /** Explicit offline-only owner. Nothing in the game imports this experiment. */
 export async function openManual14CarpenterPilot(world, storage, { residentChunks = new Map() } = {}) {
@@ -142,9 +143,11 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
   assert.equal(sha(rawRecipe), recipeSha256, 'Original carpenter prototype recipe changed');
   const recipe = JSON.parse(rawRecipe);
   const pages = new Map(recipe.pages.map(page => [page.key, page]));
-  const stateFor = (generation, edits) => ({ format, seed: world.seed, canonicalId, sourceVersion,
+  const { seed } = world, generator = generatorFor(world);
+  assert.ok(typeof generator === 'string' && generator.length > 0 && generator.length <= 128);
+  const stateFor = (generation, edits) => ({ format, seed, generator, canonicalId, sourceVersion,
     recipeSha256, origin, generation, edits });
-  const key = manual14PilotKey(world.seed), backupKey = key + ':previous-good';
+  const key = manual14PilotKey(seed), backupKey = key + ':previous-good';
   const read = () => [storage.getItem(key), storage.getItem(backupKey)];
   const normalEdits = edits => {
     assert.ok(Array.isArray(edits) && edits.length <= maxEdits, 'Prototype edit budget exceeded');
@@ -178,7 +181,11 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
     state = previousGood;
     if (!state) throw Error('No verified prototype save generation');
   } else state ??= stateFor(0, []);
+  const verifyWorld = () => {
+    if (world.seed !== seed || generatorFor(world) !== generator) throw Error('Prototype world identity changed');
+  };
   const current = () => {
+    verifyWorld();
     if (source === 'previous-good') throw Error('Recovered prototype is read-only until its primary is restored');
     assert.deepEqual(read(), slots, 'Prototype save generation changed');
   };
@@ -204,6 +211,7 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
       commit(state);
     },
     readSection(cx, cz, section) {
+      verifyWorld();
       assert.ok([cx, cz, section].every(Number.isSafeInteger), 'Invalid prototype section coordinates');
       const page = pages.get([cx, cz, section].join(','));
       if (!page) return null;
@@ -211,6 +219,7 @@ export async function openManual14CarpenterPilot(world, storage, { residentChunk
       return { entries: layer.snapshot().entries, gpu };
     },
     readCell(at) {
+      verifyWorld();
       assert.ok(coordinate(at), 'Invalid prototype cell coordinates');
       const page = pages.get(manual14ChunkKey(at));
       if (!page) return null;
