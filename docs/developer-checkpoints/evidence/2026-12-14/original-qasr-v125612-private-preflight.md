@@ -33,7 +33,7 @@ Node needs the repository's existing Playwright 1.58.2 setup and compatible Chro
 
 The pinned source has 734 original roof cells, eight windows and 39 fittings. The native plan checks all 781 mounted cells and 12 grounded views. The whole lower walls, lawful paved opening, each of five original timber fittings and both dry basin rims retain direct stock-camera sightlines. Two complementary angles in each basin cover all 17 stone cells and expose the original dry floor. [Native Qasr plan](original-qasr-sungate-native-visual-plan.json.gz)
 
-Rebuild the exact plan from the existing frozen Builder source or its verified geometry transfer. Reuse the v125612 profile after the successful bath and independent offline return. Set the original bath proof as visual input and choose the normal stock daylight control. This path performs only capture. The independent acceptance review still needs each real frame.
+Rebuild the exact plan from the existing frozen Builder source or its verified geometry transfer. The clean pinned archive replay produced the same scope, source cells and 12 camera views without a transfer. The file has a different digest because it records one original archive read instead of zero. The full fresh plan SHA-256 is `5a8259fec4506ec658628f6073c1ebb36aeceb1f2a1b972ab666f6d309743daf`. Reuse the v125612 profile after the successful bath and independent offline return. Set the original bath proof as visual input and choose the normal stock daylight control. This path performs only capture. The independent acceptance review still needs each real frame.
 
 ~~~text
 node tools/civilization/audit-desert-workplace-visuals.mjs PINNED_BUILDER NATIVE_PLAN.json.gz --sungate-qasr [GEOMETRY_TRANSFER]
