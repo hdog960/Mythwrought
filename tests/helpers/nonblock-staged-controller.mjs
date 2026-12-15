@@ -12,7 +12,8 @@ export async function waitForStagedController({ expected, repairedWorkerSha256 }
   };
 
   const observeCandidate = worker => {
-    if (!worker || candidates.has(worker)) return;
+    if (!worker) return undefined;
+    if (candidates.has(worker)) return candidates.get(worker);
     const record = { states: [] };
     candidates.set(worker, record);
     diagnostics.candidates.push(record);
@@ -21,7 +22,14 @@ export async function waitForStagedController({ expected, repairedWorkerSha256 }
     };
     worker.addEventListener('statechange', reportState, { signal: listeners.signal });
     reportState();
+    return record;
   };
+
+  function receiveCandidateIdentity(event) {
+    if (event.data?.type !== 'verify-staged-recovery-installer' ||
+        !event.source || event.source.scriptURL !== previousActive?.scriptURL) return;
+    observeCandidate(event.source).version = event.data.version;
+  }
 
   function requestUpdate() {
     const request = { state: 'pending' };
@@ -79,6 +87,7 @@ export async function waitForStagedController({ expected, repairedWorkerSha256 }
       if (!registration) fail('The staged worker registration is missing');
       registration.addEventListener('updatefound', () => observeCandidate(registration.installing),
         { signal: listeners.signal });
+      serviceWorker.addEventListener('message', receiveCandidateIdentity, { signal: listeners.signal });
       observeCandidate(registration.installing);
       observeCandidate(registration.waiting);
       await verifyRepairedSource();
@@ -87,12 +96,13 @@ export async function waitForStagedController({ expected, repairedWorkerSha256 }
     while (remaining() > 0) {
       const worker = serviceWorker.controller;
       const version = worker?.state === 'activated' ? await readVersion(worker) : undefined;
-      if (diagnostics.candidates.some(candidate => candidate.states.includes('redundant')))
+      if (diagnostics.candidates.some(candidate => candidate.version === expected && candidate.states.includes('redundant')))
         fail('The repaired staged worker became redundant');
       const request = diagnostics.updates.at(-1);
       if (request?.state === 'rejected') fail('The repaired staged worker update request failed');
       if (version === expected && serviceWorker.controller === worker && remaining() > 0) return diagnostics;
-      if (request?.state === 'resolved' && diagnostics.updates.length === 1 && candidates.size === 0 &&
+      if (request?.state === 'resolved' && diagnostics.updates.length === 1 &&
+          diagnostics.candidates.every(candidate => candidate.states.at(-1) === 'redundant') &&
           registration.active === previousActive && !registration.installing && !registration.waiting && remaining() > 0) {
         // An update can settle without a candidate after an offline navigation
         // reused a browser update job. Give one fresh check the same deadline.

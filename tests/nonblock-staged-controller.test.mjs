@@ -33,10 +33,10 @@ function controlledStage({ response = repairedBytes, onUpdate = () => {}, cold =
   const actions = [];
   const registration = new EventTarget();
   const original = new Worker(cold ? expected : null);
-  const serviceWorker = {
+  const serviceWorker = Object.assign(new EventTarget(), {
     controller: original,
     getRegistration: async () => registration,
-  };
+  });
   registration.active = original;
   registration.update = async () => {
     actions.push('check');
@@ -72,11 +72,20 @@ function controlledStage({ response = repairedBytes, onUpdate = () => {}, cold =
   return { platform, actions, serviceWorker, original };
 }
 
-function publishCandidate({ registration, serviceWorker }, valid) {
-  const worker = new Worker(expected);
+function identifyCandidate(serviceWorker, source, version) {
+  const message = Object.defineProperties(new Event('message'), {
+    source: { value: source },
+    data: { value: { type: 'verify-staged-recovery-installer', version } },
+  });
+  serviceWorker.dispatchEvent(message);
+}
+
+function publishCandidate({ registration, serviceWorker }, valid, version = expected) {
+  const worker = new Worker(version);
   worker.state = 'installing';
   registration.installing = worker;
   registration.dispatchEvent(new Event('updatefound'));
+  if (version) identifyCandidate(serviceWorker, worker, version);
   worker.changeState(valid ? 'activated' : 'redundant');
   registration.installing = null;
   if (valid) {
@@ -93,7 +102,7 @@ test('a resolved update without a candidate can recheck the online repaired sour
   const result = await waitForStagedController({ expected, repairedWorkerSha256: digest }, platform);
   assert.deepEqual(actions, ['fetch', 'check', 'check']);
   assert.equal(result.networkSha256, digest);
-  assert.deepEqual(result.candidates, [{ states: ['installing', 'activated'] }]);
+  assert.deepEqual(result.candidates, [{ states: ['installing', 'activated'], version: expected }]);
 });
 
 test('a rejected installation retains the original controller and remains a failure', async () => {
@@ -106,6 +115,33 @@ test('a rejected installation retains the original controller and remains a fail
   assert.equal(serviceWorker.controller, original);
 });
 
+test('a stale redundant candidate does not terminate a later independently identified repair', async () => {
+  let checks = 0;
+  const { platform, actions } = controlledStage({
+    onUpdate: state => {
+      if (++checks === 1) publishCandidate(state, false, 'fixture-broken');
+      else publishCandidate(state, true);
+    },
+  });
+  const result = await waitForStagedController({ expected, repairedWorkerSha256: digest }, platform);
+  assert.deepEqual(actions, ['fetch', 'check', 'check']);
+  assert.deepEqual(result.candidates, [
+    { states: ['installing', 'redundant'], version: 'fixture-broken' },
+    { states: ['installing', 'activated'], version: expected },
+  ]);
+});
+
+test('unknown redundancy consumes the controller deadline without being called a repaired failure', async () => {
+  const { platform, actions, serviceWorker, original } = controlledStage({
+    onUpdate: state => publishCandidate(state, false, null),
+  });
+  await assert.rejects(waitForStagedController({ expected, repairedWorkerSha256: digest }, platform),
+    /Controlling staged worker did not report fixture-repair.*"installing","redundant"/);
+  assert.deepEqual(actions, ['fetch', 'check', 'check']);
+  assert.equal(platform.performance.now(), 90000);
+  assert.equal(serviceWorker.controller, original);
+});
+
 test('an observed installation continues through activation without another update request', async () => {
   let candidate, registration, serviceWorker;
   const { platform, actions } = controlledStage({
@@ -115,6 +151,7 @@ test('an observed installation continues through activation without another upda
       candidate.state = 'installing';
       registration.installing = candidate;
       registration.dispatchEvent(new Event('updatefound'));
+      identifyCandidate(serviceWorker, candidate, expected);
     },
   });
   const schedule = platform.setTimeout;
@@ -130,7 +167,7 @@ test('an observed installation continues through activation without another upda
   }, delay);
   const result = await waitForStagedController({ expected, repairedWorkerSha256: digest }, platform);
   assert.deepEqual(actions, ['fetch', 'check']);
-  assert.deepEqual(result.candidates, [{ states: ['installing', 'activated'] }]);
+  assert.deepEqual(result.candidates, [{ states: ['installing', 'activated'], version: expected }]);
 });
 
 test('incorrect online worker bytes cannot enter the browser update lifecycle', async () => {
