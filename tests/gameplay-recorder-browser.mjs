@@ -6,13 +6,15 @@ import {spawnSync,execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {createRequire} from 'node:module';
 import {CAPTURE_FPS,MAX_CAPTURE_BYTES,MAX_CAPTURE_MS} from '../src/gameplay-recorder.mjs';
+import {summarizeCanvasReadback} from './helpers/gameplay-recorder-canvas-readback.mjs';
 
 const captureSeconds=MAX_CAPTURE_MS/1000;
 const manualCaptureMs=3150;
 const manualCaptureMaxMs=4500;
 const manualMinimumActiveMs=2450;
 const offline=process.argv.includes('--offline');
-const traceStartup=process.argv.includes('--trace-startup')||process.env.RECORDER_TRACE_STARTUP==='1';
+const traceGraphicsStartup=process.argv.includes('--trace-graphics-startup')||process.env.RECORDER_TRACE_GRAPHICS_STARTUP==='1';
+const traceStartup=traceGraphicsStartup||process.argv.includes('--trace-startup')||process.env.RECORDER_TRACE_STARTUP==='1';
 const defaultGpu=process.argv.includes('--default-gpu');
 const firstRecorderGesture=process.argv.includes('--first-rec-gesture');
 const {chromium}=createRequire(import.meta.url)('playwright');
@@ -226,7 +228,8 @@ async function traceManualCapture(){
     return getClip();
   }
   const prefix='mythwrought-recorder-startup:';
-  await browser.startTracing(page,{categories:['blink.user_timing','media']});
+  const categories=['blink.user_timing','media',...(traceGraphicsStartup?['blink','gpu','devtools.timeline']:[])];
+  await browser.startTracing(page,{categories});
   try{
     await page.evaluate(prefix=>{
       const canvas=document.querySelector('#scene'),button=document.querySelector('#captureToggle');
@@ -295,7 +298,9 @@ async function traceManualCapture(){
       const nativeEvents=new Set([
         'VideoTrackRecorderImpl::VideoTrackRecorderImpl','VideoTrackRecorderImpl::OnEncoderSupportKnown',
         'VideoTrackRecorderImpl::OnVideoFrame','VideoTrackRecorderImpl::InitializeEncoder',
-        'Encoder::StartFrameEncode','PreEncodeFrame','OnEncodedVideo',
+        'HTMLCanvasElement::NotifyListenersCanvasChanged','VideoTrackAdapter::DeliverFrameOnVideoTaskRunner',
+        'Encoder::StartFrameEncode','PreEncodeFrame',
+        'MediaRecorderEncoderWrapper::OutputEncodeData','OnEncodedVideo',
       ]);
       const relevant=traceEvents.filter(event=>request&&event.pid===request.pid&&
         Number.isFinite(event.ts)&&event.ts>=request.ts&&event.ph!=='E'&&event.ph!=='e'&&
@@ -305,10 +310,10 @@ async function traceManualCapture(){
         const row=first[event.name]??={count:0,fromTrustedRecMs:(event.ts-request.ts)/1000};
         row.count++;
       }
-      report.manualRecorderStartupTrace={path,sha256:sha256Of(raw),bytes:raw.length,pageTimeline,
-        alignedTrustedRequest:Boolean(request),events:first};
+      report.manualRecorderStartupTrace={path,sha256:sha256Of(raw),bytes:raw.length,pageTimeline,categories,
+        alignedTrustedRequest:Boolean(request),events:first,canvasReadback:summarizeCanvasReadback(traceEvents,request)};
     }catch(error){
-      report.manualRecorderStartupTrace={error:String(error?.message||error),pageTimeline};
+      report.manualRecorderStartupTrace={error:String(error?.message||error),pageTimeline,categories};
     }
   }
 }

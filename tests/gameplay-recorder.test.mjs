@@ -1,3 +1,4 @@
+import { summarizeCanvasReadback } from './helpers/gameplay-recorder-canvas-readback.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -269,4 +270,26 @@ test('late encoder startup preserves the outer twenty-second cap and bounds fina
   late.ondataavailable({data:new Blob([new Uint8Array(4096)])});
   late.onstop();
   assert.equal(controls.saveLink.hidden,true);
+});
+
+test('Recorder trace pairs native canvas readbacks by flow and renderer, leaving incomplete work visible',()=>{
+  const request={pid:17,ts:100000};
+  const event=(ph,ts,id,pid=request.pid)=>({cat:'media',name:'CopyRGBATextureToVideoFrame',ph,ts,id,pid});
+  const trace=[
+    event('f',4609000,0),
+    event('s',100700,0),
+    event('X',100700),
+    event('f',104000,0,18),
+    event('X',230000),
+    event('s',230000,1),
+    event('s',80000,2),
+    event('f',150000,2),
+    event('f',106000,3),
+  ];
+  assert.deepEqual(summarizeCanvasReadback(trace,request),{
+    copyCalls:2,
+    completed:[{id:0,submittedMs:.7,completedMs:4509,elapsedMs:4508.3}],
+    openFlows:[{id:1,submittedMs:130}],
+  });
+  assert.equal(summarizeCanvasReadback(trace,undefined),null);
 });
