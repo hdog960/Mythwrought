@@ -7,14 +7,16 @@ import { resolvePack3BuilderAsset } from '../src/builder-assets/pack3.mjs';
 import { V8_ACTIVE_KEY } from '../src/manual-biomes/mountain-v8-isolated-storage.mjs';
 import { UPPER_GPU_OWNERS, UPPER_RESIDENT_BYTES } from '../src/world-height-budget.mjs';
 import { capturePack3TerrainSources, compareCompactPack3Roof } from './helpers/compact-pack3-roof-parity-browser.mjs';
-import { captureUpperCompactRoofDraw, prepareUpperCompactRoofWitness, prepareUpperOrdinaryIndexedRoofWitness,
+import { captureUpperCompactRoofDraw, prepareUpperCompactRoofWitness, prepareUpperOrdinaryIndexedRoofWitness, prepareUpperPack3InstanceWitness,
   upperWitnessDigest } from './helpers/upper-compact-roof-witness.mjs';
 
 const { VEILREACH_ORIGIN: origin, CHROMIUM_EXECUTABLE_PATH: executablePath, CIV_INDEXED_ROOF_REPORT: output,
   CIV_INDEXED_ROOF_RELEASE: release, CIV_INDEXED_ROOF_ART_PARITY_SHA256: manifestSha256, CIV_UPPER_ROOF_WITNESS: witness } = process.env;
 assert.ok(output && release && /^http:\/\/(localhost|127\.0\.0\.1):\d+\/$/.test(origin) && /^[0-9a-f]{64}$/.test(manifestSha256));
-assert.ok(witness === undefined || ['dense-clay', 'ordinary-snow-medium'].includes(witness), 'Unknown upper composition witness');
+assert.ok(witness === undefined || ['dense-clay', 'ordinary-snow-medium', 'instances-forest-small'].includes(witness), 'Unknown upper composition witness');
 const ordinaryIndexed = witness === 'ordinary-snow-medium';
+const instanced = witness === 'instances-forest-small';
+const installUrl = instanced ? new URL('?alpha-preview&pack3-roof-instancing', origin) : origin;
 const staged = await fetch(new URL('nonblock-stage-assets.json', origin));
 assert.ok(staged.ok);
 const manifestBytes = Buffer.from(await staged.arrayBuffer());
@@ -22,13 +24,17 @@ assert.equal(upperWitnessDigest(manifestBytes), manifestSha256);
 const { version, assets } = JSON.parse(manifestBytes);
 const paths = ['./src/main.mjs', './src/terrain-mesh-composition.mjs', './src/indexed-terrain-geometry.mjs', './src/builder-assets/pack3-runtime.mjs',
   './src/builder-assets/pack3-roof-compaction.mjs', './src/builder-assets/pack3-roof-contact.mjs', './src/storybook-materials.mjs'];
+if (instanced) paths.push('./src/builder-assets/pack3-roof-instancing.mjs', './src/builder-assets/pack3-roof-instance-gpu.mjs',
+  './src/veilreach/nearby-terrain.mjs', './src/world-height-budget.mjs', './src/gpu-pipeline.mjs', './src/builder-assets/pack3-live.mjs');
 const installedAssets = Object.fromEntries(paths.map(path => [path, assets[path]]));
 for (const digest of Object.values(installedAssets)) assert.match(digest, /^[0-9a-f]{64}$/);
-const fixture = ordinaryIndexed ? await prepareUpperOrdinaryIndexedRoofWitness() :
+const fixture = instanced ? await prepareUpperPack3InstanceWitness(process.env.CIV_PACK3_INSTANCE_BUILDER) :
+  ordinaryIndexed ? await prepareUpperOrdinaryIndexedRoofWitness() :
   await prepareUpperCompactRoofWitness({ dense: witness === 'dense-clay' });
 for (const [path, digest] of Object.entries(fixture.requiredAssets ?? {})) assert.equal(installedAssets['./' + path], digest);
 const { source, sourceVersion, seed, generator, owner, key, stance, aim, geometry, upload } = fixture;
-const scope = ordinaryIndexed ? 'Installed exact ordinary indexed Snow roof and natural upper terrain composition' :
+const scope = instanced ? 'Installed exact original Forest roof with native strip instances and natural upper terrain composition' :
+  ordinaryIndexed ? 'Installed exact ordinary indexed Snow roof and natural upper terrain composition' :
   'Installed exact original Clay roof and natural upper terrain composition';
 const report = { scope, source, sourceVersion, seed,
   generator, owner, key, stance, aim, stage: 'install exact composed owner', expectedUpload: upload,
@@ -86,7 +92,7 @@ try {
     await writeFile(path, bytes, { flag: 'wx' });
     return { file: basename(path), sha256: upperWitnessDigest(bytes) };
   };
-  await page.goto(origin, { waitUntil: 'domcontentloaded' });
+  await page.goto(installUrl.toString(), { waitUntil: 'domcontentloaded' });
   await rendererReady();
   report.release = await page.locator('meta[name="mythwrought-release"]').getAttribute('content');
   assert.equal(report.release, release);
@@ -105,7 +111,7 @@ try {
   assert.equal(before.legacy, fixture.legacy);
   report.beforeResidency = verifyResidency(before);
   report.beforeDraw = before.exactDraw;
-  if (ordinaryIndexed) report.beforeGroundedView = await captureGroundedView('grounded');
+  if (ordinaryIndexed || instanced) report.beforeGroundedView = await captureGroundedView('grounded');
   report.stage = 'recover the exact composed owner cold offline';
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await rendererReady();
@@ -117,18 +123,24 @@ try {
   assert.deepEqual(after.exactDraw, before.exactDraw);
   report.afterResidency = verifyResidency(after);
   report.afterDraw = after.exactDraw;
-  if (ordinaryIndexed) report.afterGroundedView = await captureGroundedView('grounded-cold');
+  if (ordinaryIndexed || instanced) report.afterGroundedView = await captureGroundedView('grounded-cold');
   report.exactOriginalCells = after.cells.length;
   report.overlaySha256 = upperWitnessDigest(after.raw);
   report.stage = 'verify the original material with the installed terrain shader';
   const optical = await page.evaluate(compareCompactPack3Roof, { raw: after.raw, seed, count: geometry.length,
     observedCells: after.cells, assets: installedAssets, indexLimit: PACK3_RUNTIME_INDEX_INPUT_LIMIT,
-    vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, expectedVisibleVertices: fixture.opticalReference?.inputs ?? 23052,
-    contactUnderlay: !ordinaryIndexed, replayRise: 0, ordinaryIndexed });
+    vertexLimit: PACK3_RUNTIME_CHUNK_VERTEX_LIMIT, expectedVisibleVertices: fixture.instanced?.oldInputs ?? fixture.opticalReference?.inputs ?? 23052,
+    contactUnderlay: !ordinaryIndexed, replayRise: 0, ordinaryIndexed, instanced: fixture.instanced });
   report.artParity = optical;
   assert.equal(optical.overlaySha256, report.overlaySha256);
   assert.equal(optical.glError, 0);
-  if (ordinaryIndexed) {
+  if (instanced) {
+    assert.equal(optical.attributes.instanceQuads, fixture.instanced.instances);
+    assert.equal(optical.attributes.triangles * 3, fixture.instanced.oldInputs);
+    assert.equal(optical.attributes.literalTriangles * 3 + optical.attributes.instanceQuads * 6, fixture.instanced.oldInputs);
+    assert.equal(optical.visibleInputs, fixture.instanced.physicalInputs);
+    assert.equal(optical.attributes.packedBytes, fixture.instanced.sectionBytes);
+  } else if (ordinaryIndexed) {
     const { inputs, ...hashes } = fixture.opticalReference;
     for (const [field, digest] of Object.entries(hashes)) assert.equal(optical.attributes[field], digest);
     assert.equal(optical.attributes.triangles * 3, inputs);
@@ -139,7 +151,8 @@ try {
   assert.equal(optical.attributes.maxUvError, 0);
   assert.ok(optical.views.every(view => view.visible > 100 && view.artPixels > 100 && view.silhouette === 0 && view.maxRgbDelta <= 1));
   assert.deepEqual(report.errors, []);
-  report.stage = ordinaryIndexed ? 'exact composed owner drawn and recovered offline with strict ordinary indexed parity' :
+  report.stage = instanced ? 'exact composed owner drawn and recovered offline with strict original strip parity' :
+    ordinaryIndexed ? 'exact composed owner drawn and recovered offline with strict ordinary indexed parity' :
     'exact composed owner drawn and recovered offline with strict literal parity';
 } catch (error) {
   report.failure = error.message;
