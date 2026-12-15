@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gunzipSync } from 'node:zlib';
 import { buildHearthsDoorSuccessor } from '../../assets/civilization/seed42/catalog-runtime.mjs';
+import { originalTradeManual14Cells } from './audit-original-trade-section-phases.mjs';
 import { MANUAL14_MAX_CELLS } from '../../src/builder-assets/manual14-layer.mjs';
 import { Manual14ChunkBudgetExceeded } from '../../src/builder-assets/manual14-mesh.mjs';
 import { Pack3UncertifiedRotation, resolveAuthoredPack3Asset, resolvePack3BuilderAsset } from '../../src/builder-assets/pack3.mjs';
@@ -14,10 +15,11 @@ import { inspectSettlementHomes } from '../../src/civilization/desert-village-re
 import { inspectDesertVillageWorkplaces, inspectVillageWorkplaces } from '../../src/civilization/desert-village-workplaces.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { inspectRegionalStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
-import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
+import { openVillagePlacementStage, villagePlacementStageScope } from '../../src/civilization/placement-stage.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
 import { inspectOriginalGroundedInstitutionCourse } from '../../src/civilization/original-library-course.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
+import { isOriginalMountainMarket } from '../../src/civilization/original-mountain-market.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
 import { openOrdinaryDesertProduction } from '../../src/civilization/ordinary-desert-production.mjs';
@@ -78,9 +80,10 @@ const priorReport = priorBytes && JSON.parse(priorBytes);
 const serviceReport = forestReport ?? hearthReport ?? shelterReport;
 const serviceBiome = forestReport ? 'enchanted-forest' :
   cityHearth || hearthOption?.startsWith('--desert-services=') ? 'desert' : null;
-const classification = !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
+const townTradeProbe = selection.includes('--town-trade-probe');
+const classification = townTradeProbe ? 'town' : !cityHearth && (serviceReport || villageHomeOption) ? 'village' : 'city';
 const siteOption = selection.find(value => value.startsWith(forestReport ? '--forest-clearing=' :
-  classification === 'village' ? '--village-site=' : '--city-site='));
+  '--' + classification + '-site='));
 const alternateSite = siteOption === undefined ? 0 : Number(siteOption.match(/=(\d+)$/)?.[1]);
 const orientationOption = selection.find(value => value.startsWith('--turn='));
 const commonTurn = orientationOption === undefined ? undefined : Number(orientationOption.slice('--turn='.length));
@@ -91,10 +94,20 @@ const diagnoseApproaches = selection.find(value => value === '--diagnose-public-
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
 const schoolCourses = selection.includes('--school-courses');
 const boundedFooting = selection.includes('--bounded-footing');
+const sourceStageFlag = selection.find(value => value.startsWith('--source-stage='));
+const terrainReachFlag = selection.find(value => value.startsWith('--terrain-reach='));
+const terrainReach = terrainReachFlag ? Number(terrainReachFlag.match(/^--terrain-reach=(\d+)$/)?.[1]) : undefined;
+const terrainCenterFlag = selection.find(value => value.startsWith('--terrain-center='));
+const terrainCenter = terrainCenterFlag?.match(/^--terrain-center=(-?\d+),(-?\d+)$/)?.slice(1).map(Number);
+const maxBaseYFlag = selection.find(value => value.startsWith('--max-base-y='));
+const minBaseYFlag = selection.find(value => value.startsWith('--min-base-y='));
+const maxBaseY = maxBaseYFlag ? Number(maxBaseYFlag.match(/^--max-base-y=(\d+)$/)?.[1]) : undefined;
+const minBaseY = minBaseYFlag ? Number(minBaseYFlag.match(/^--min-base-y=(\d+)$/)?.[1]) : undefined;
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
-  '--bounded-footing', '--school-courses'].includes(value));
+  terrainReachFlag, terrainCenterFlag, maxBaseYFlag, minBaseYFlag, sourceStageFlag,
+  '--bounded-footing', '--school-courses', '--town-trade-probe'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -104,7 +117,16 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
-  Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) + Number(boundedFooting) &&
+  Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) + Number(boundedFooting) +
+  Number(Boolean(terrainReachFlag)) + Number(Boolean(maxBaseYFlag)) + Number(Boolean(minBaseYFlag)) + Number(Boolean(terrainCenterFlag)) +
+  Number(townTradeProbe) + Number(Boolean(sourceStageFlag)) &&
+  (!sourceStageFlag || !priorReport && !retainedReport && terrainReachFlag && sourceStageFlag.length > '--source-stage='.length) &&
+  (!townTradeProbe || !serviceReport && !villageHomeOption && ids.length === 1 && ids[0].startsWith('r2:') && terrainReachFlag) &&
+  (!terrainCenterFlag || terrainReachFlag && terrainCenter?.every(Number.isSafeInteger) && settlementRegionContains(...region, ...terrainCenter)) &&
+  (!terrainReachFlag || ids.length === 1 && !wideSurvey && !retainedOption &&
+    Number.isSafeInteger(terrainReach) && terrainReach >= 32 && terrainReach <= 192) &&
+  (!maxBaseYFlag || ids.length === 1 && Number.isSafeInteger(maxBaseY) && maxBaseY >= 4 && maxBaseY <= 22) &&
+  (!minBaseYFlag || ids.length === 1 && Number.isSafeInteger(minBaseY) && minBaseY >= 4 && minBaseY <= (maxBaseY ?? 22)) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
   (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth)) &&
@@ -190,13 +212,30 @@ if (priorSurvey) {
     break;
   }
 }
-const { world } = retainedWorld ?? await createMountainV8CandidateWorld(seedText, { confirmed: true, storage, generator,
+let archivedSource;
+if (sourceStageFlag) {
+  const path = sourceStageFlag.slice('--source-stage='.length);
+  const bytes = await readFile(path);
+  const raw = JSON.parse(path.endsWith('.gz') ? gunzipSync(bytes) : bytes);
+  const record = raw.placement;
+  const scope = villagePlacementStageScope(record);
+  assert.deepEqual([scope?.seed, scope?.generator], [seed, generator], 'The source stage must use this exact stock generation');
+  const { stage } = openVillagePlacementStage(record, scope);
+  assert.ok(stage && !stage.road && !stage.service && !stage.extension, 'The source stage must be an original cohort placement');
+  storageForVillageImage(seed, stage.before, storage);
+  const opened = openM2World(storage, planM2WorldChoice(seedText));
+  assert.equal(opened.source, 'primary');
+  assert.equal(opened.world.base.generationProfile.generator, generator);
+  archivedSource = { world: opened.world, scope, sha256: createHash('sha256').update(bytes).digest('hex') };
+}
+const { world } = retainedWorld ?? archivedSource ?? await createMountainV8CandidateWorld(seedText, { confirmed: true, storage, generator,
   factory: { databases: async () => [], open() { throw Error('Native City service assessment is read-only'); } },
   locks: { request: (name, { mode }, run) => run({ name, mode }) },
   allowSurveyedFrontierFallback: true, allowRotatedStairFallback: true });
 const worldMilliseconds = Math.round(performance.now() - worldStarted);
 const site = discoverProceduralSettlementSite(world, ...region, alternateSite);
 assert.ok(site?.classification === classification && (!serviceBiome || site.biome === serviceBiome));
+const surveySite = terrainCenter ? { ...site, center: [terrainCenter[0], site.center[1], terrainCenter[1]] } : site;
 if (retainedReport) assert.deepEqual([retainedReport.builderHead, retainedReport.builderTree, retainedReport.seed, retainedReport.generator,
   retainedReport.site.id, retainedReport.saveUnchanged], [builderHead, builderTree, seed, generator, site.id, true]);
 if (priorReport) assert.deepEqual([priorReport.builderHead, priorReport.builderTree, priorReport.seed, priorReport.generator,
@@ -208,7 +247,8 @@ const bearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
 const outsideRegion = (x, z) => !settlementRegionContains(...region, x, z);
 const occupiedLot = (x, z) => reservedLots.some(({ bounds: [minX, minZ, maxX, maxZ] }) =>
   x >= minX && x < maxX && z >= minZ && z < maxZ);
-const outsideSearch = (x, z) => outsideRegion(x, z) || occupiedLot(x, z);
+const outsideSearch = (x, z) => outsideRegion(x, z) || occupiedLot(x, z) ||
+  terrainReach !== undefined && (Math.abs(x - surveySite.center[0]) > terrainReach || Math.abs(z - surveySite.center[2]) > terrainReach);
 const assetRoot = new URL('../../assets/civilization/', import.meta.url);
 const catalogRoot = new URL('http://localhost/assets/civilization/');
 let terrain, production, archiveReads = 0, transferReads = 0, rejectedBeforeRead = 0;
@@ -252,7 +292,9 @@ for (const canonicalId of ids) {
   const auxiliary = scopedService || !serviceReport && site.biome === 'desert' && canonicalId.startsWith('r1:') &&
     ['bathhouse', 'farm-barn'].includes(entry?.category);
   const tradeShop = ['bookshop', 'jeweler', 'tailor', 'butcher'].includes(entry?.category);
-  const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : representedSettlementFunctions(classification, [entry?.category])[0];
+  const classRole = representedSettlementFunctions(classification, [entry?.category])[0];
+  const role = auxiliary ? 'auxiliary' : tradeShop ? 'commerce' : classRole ??
+    (townTradeProbe && isSettlementSizeEligible(classification, entry?.size) ? 'optional-trade' : undefined);
   const reviewedHome = role === 'housing' && homeReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
   if (!source || entry?.biome !== site.biome || !(serviceReport ? eligibleScopedService :
     villageHomeOption ? reviewedHome && ['small', 'medium'].includes(entry.size) : ['medium', 'large'].includes(entry.size) && role)) {
@@ -343,6 +385,15 @@ for (const canonicalId of ids) {
   const promising = [], seenPlots = new Set(), refusals = {};
   const hearth = buildingOverlay?.(blueprint);
   const construction = hearth ?? institution?.overlay;
+  const tradeOwnsVoxels = !construction && !moduleCells && !isOriginalMountainMarket(canonicalId) &&
+    !(Array.isArray(blueprint.placements) && Array.isArray(blueprint.walkable)) && Array.isArray(blueprint.voxels);
+  const tradeManualCells = tradeOwnsVoxels ? originalTradeManual14Cells(blueprint) : [];
+  if (tradeManualCells.length > MANUAL14_MAX_CELLS) {
+    results.push({ canonicalId, sourceVersion, ...producer, role, state: 'intrinsic-construction-limit',
+      owner: 'manual14', cells: tradeManualCells.length, limit: MANUAL14_MAX_CELLS, attempts: 0 });
+    console.log(JSON.stringify(results.at(-1)));
+    continue;
+  }
   const roof = construction ? construction.staticPlacements.filter(cell => cell.asset.startsWith('pack3:')) :
     blueprint.modules?.flatMap(module => module.cells.filter(([, , , asset]) => asset.startsWith('pack3:'))
       .map(([x, y, z, asset, metadata]) => ({ at: [x, y, z], asset, orientation: metadata?.orientation }))) ??
@@ -394,7 +445,7 @@ for (const canonicalId of ids) {
     if (contract.orientations.includes(orientation)) priorRefusals.add([orientation, ...origin].join(','));
   }
   if (!terrain && !retained) {
-    const scan = scanVillageBearingTerrain(world, site, bearing, () => true, wideSurvey ? 256 : 192);
+    const scan = scanVillageBearingTerrain(world, surveySite, bearing, () => true, terrainReach ?? (wideSurvey ? 256 : 192));
     let step = scan.next();
     while (!step.done) step = scan.next();
     terrain = step.value;
@@ -403,13 +454,14 @@ for (const canonicalId of ids) {
   const [extentX, extentZ] = retained?.turns % 2 ? [depth, width] : [width, depth];
   const centers = retained ? [[retained.origin[0] + Math.floor(extentX / 2), retained.origin[1],
     retained.origin[2] + Math.floor(extentZ / 2)]] :
-    rankExactVillageFoundationCenters(site, contract, terrain, wideSurvey ? outsideSearch : () => false,
-      [], wideSurvey ? 320 : 240, Boolean(hearthEntry));
+    rankExactVillageFoundationCenters(surveySite, contract, terrain, (wideSurvey || terrainReachFlag) ? outsideSearch : () => false,
+      [], terrainReach ?? (wideSurvey ? 320 : 240), Boolean(hearthEntry));
   // Match the draft owner before reserving one of the bounded mounted candidates.
-  const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? [];
+  const manualCells = moduleCells ?? construction?.staticPlacements.filter(cell => /^pack[14]:/.test(cell.asset)) ?? tradeManualCells;
   const materialHeights = [...new Set([...roof, ...manualCells].map(({ at }) => at[1]))], materialAlignments = new Map();
   function screenMaterialBudget(plan) {
     const [x, y, z] = plan.origin;
+    if (maxBaseY !== undefined && y > maxBaseY || minBaseY !== undefined && y < minBaseY) return 'outside-probed-base-elevation';
     if (!materialHeights.length) return;
     if (materialHeights.some(height => !physicalCellY(y + height))) return 'original-fixture-height';
     const alignment = [plan.turns, x - CHUNK_SIZE * Math.floor(x / CHUNK_SIZE), z - CHUNK_SIZE * Math.floor(z / CHUNK_SIZE),
@@ -439,7 +491,7 @@ for (const canonicalId of ids) {
       adaptFootingTerrain: boundedFooting,
       ...(boundedFooting && !retained && { screenFootingFoundation: (x, z, turns, fills) =>
         screenIndexedFoundation(terrain, contract, x, z, turns, fills) }),
-      ...(wideSurvey && { isReserved: outsideSearch }),
+      ...((wideSurvey || terrainReachFlag) && { isReserved: outsideSearch }),
       screenFoundation: (x, z, turns) => retained ?
         x === retained.origin[0] && z === retained.origin[2] ? undefined : 'different-retained-pose' :
         screenIndexedFoundation(terrain, contract, x, z, turns),
@@ -591,10 +643,16 @@ for (const canonicalId of ids) {
 }
 assert.equal(snapshot(), before);
 await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generator, site, geometryReads: archiveReads + transferReads,
-  ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }), archiveReads, transferReads, rejectedBeforeRead, results,
+  ...(commonTurn !== undefined && { requestedTurn: commonTurn }), ...(wideSurvey && { wideSurvey: true }),
+  ...(terrainReachFlag && { terrainReach }), ...(terrainCenter && { terrainCenter }),
+  ...(maxBaseYFlag && { maxBaseY }), ...(minBaseYFlag && { minBaseY }), ...(townTradeProbe && { townTradeProbe }),
+  archiveReads, transferReads, rejectedBeforeRead, results,
   ...(turnBytes && { requestedTurns: Object.fromEntries(turns), requestedTurnsEvidenceSha256: createHash('sha256').update(turnBytes).digest('hex') }),
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { priorApproachEvidenceSha256: createHash('sha256').update(priorBytes).digest('hex') }),
   ...(reservedLotsBytes && { reservedLotsEvidenceSha256: createHash('sha256').update(reservedLotsBytes).digest('hex') }),
-  ...(schoolCourses && { schoolCourses: true }), worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }), saveUnchanged: true, productionQualified: false,
+  ...(schoolCourses && { schoolCourses: true }),
+  worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }),
+  ...(archivedSource && { sourcePlacementStage: { scope: archivedSource.scope, archiveSha256: archivedSource.sha256, slot: 'before' } }),
+  saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
