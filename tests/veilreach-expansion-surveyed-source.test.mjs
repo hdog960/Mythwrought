@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import {WORLD_ASCENSION_EXTENDED_DUNGEON_GENERATOR as baselineGenerator} from '../src/environment-ground.mjs';
 import {FourRegionWorld,fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
 import {stepPlayer,waterImmersion} from '../src/physics.mjs';
-import {collides,worldKey} from '../src/voxel.mjs';
+import {BLOCK,collides,worldKey} from '../src/voxel.mjs';
+import {inspectBlockTarget} from '../src/blocks.mjs';
 import {createM7MobCollisionReader} from '../src/mobs/ecosystem-world-geometry.mjs';
 import {createMobHostView} from '../src/mobs/host-view.mjs';
 import {aimedCreature,BehaviorController} from '../src/mobs/behavior.mjs';
@@ -310,6 +312,16 @@ test('the original Frostcrown lining and pouch use same-world roots and exact ha
     assert.ok(available.length>=quantity,plant+' has too few original local rays');
     mounted.push(...available.slice(0,quantity));
   }
+  const fixture=JSON.parse(readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-14/original-cloudwell-winter-pouch-route-native.json',import.meta.url)));
+  assert.deepEqual([fixture.seed,fixture.generator],[seed,generator]);
+  const first=fixture.plants[0], correction=first.stockAimCorrection;
+  const [x,,z]=first.stance,feet=correction.observedGroundedFeet,eye=[x,feet+1.55,z], player={x,z,feet,onGround:true};
+  const direction=aim=>aim.map((value,axis)=>value-eye[axis]);
+  assert.deepEqual(inspectBlockTarget(world,eye,direction(correction.firstAttemptAim),BLOCK.STONE,player).hit,
+    correction.firstStockTarget);
+  assert.deepEqual(inspectBlockTarget(world,eye,direction(first.aim),BLOCK.STONE,player).hit,first.cell);
+  assert.deepEqual(observeFrontierHarvest({world,player,eye,direction:direction(first.aim),residentAt:()=>true,
+    creative:false,revision:0})?.cell,first.cell);
   assert.equal(JSON.stringify(world.save()),before);
 
   const fiberMat=privateHandcraftRecipe('artifice:recipe:fiber-mat');

@@ -782,7 +782,8 @@ async function collectWinterMaterials(witnesses, routes, sink) {
         steps.push({ target, actual: await walkStockStop(page, target) });
       }
     }
-    const harvested = await gather(witness, !route?.track);
+    if (!route?.track) await place(witness.stance);
+    const harvested = await gather(witness, false);
     const result = JSON.parse(harvested.outcome);
     assert.equal(result.itemId, witness.plant ? 'artifice:material:frontier-' + witness.plant : 'artifice:material:plant-fiber');
     assert.equal(result.quantity, 1);

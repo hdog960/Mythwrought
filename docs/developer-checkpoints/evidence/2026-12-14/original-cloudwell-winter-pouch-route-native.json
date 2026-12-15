@@ -38,7 +38,8 @@
           151,
           510
         ]
-      }
+      },
+      "stockAimArrivals": 2
     },
     {
       "cell": [
@@ -58,7 +59,8 @@
       ],
       "block": 468,
       "distance": 1.4866068747318673,
-      "plant": "sleet-tassel"
+      "plant": "sleet-tassel",
+      "stockAimArrivals": 38
     },
     {
       "cell": [
@@ -78,7 +80,8 @@
       ],
       "block": 469,
       "distance": 1.905064722688761,
-      "plant": "white-lip-lichen"
+      "plant": "white-lip-lichen",
+      "stockAimArrivals": 38
     }
   ],
   "plantRoutes": [
@@ -290,7 +293,8 @@
         523.5
       ],
       "block": 421,
-      "distance": 1.055236940217707
+      "distance": 1.055236940217707,
+      "stockAimArrivals": 2
     },
     {
       "cell": [
@@ -304,12 +308,13 @@
         523.5
       ],
       "aim": [
-        273.5,
-        167.45,
-        523.5
+        273.57,
+        167.59,
+        523.57
       ],
       "block": 421,
-      "distance": 1.5609372184684775
+      "distance": 1.5609372184684775,
+      "stockAimArrivals": 38
     },
     {
       "cell": [
@@ -323,12 +328,13 @@
         522.5
       ],
       "aim": [
-        274.5,
-        167.45,
-        522.5
+        274.57,
+        167.59,
+        522.57
       ],
       "block": 421,
-      "distance": 1.5609372184684775
+      "distance": 1.5609372184684775,
+      "stockAimArrivals": 38
     },
     {
       "cell": [
@@ -342,12 +348,35 @@
         522.5
       ],
       "aim": [
-        275.5,
-        167.45,
-        522.5
+        275.57,
+        167.59,
+        522.57
       ],
       "block": 421,
-      "distance": 1.055236940217707
+      "distance": 0.9334880824092072,
+      "stockAimArrivals": 39,
+      "stockAimCorrection": {
+        "firstAttemptAim": [
+          275.5,
+          167.45,
+          522.5
+        ],
+        "observedGroundedPose": [
+          276.50933996543756,
+          165.99999038245846,
+          522.4994522215534
+        ],
+        "firstStockTarget": [
+          273,
+          167,
+          522
+        ],
+        "newStockTarget": [
+          275,
+          167,
+          522
+        ]
+      }
     }
   ],
   "fiberRoutes": [
