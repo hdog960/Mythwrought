@@ -16,6 +16,7 @@ import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../sr
 import { inspectRegionalStableShelter } from '../../src/civilization/icetrail-animal-shelter.mjs';
 import { openVillagePlacementStage } from '../../src/civilization/placement-stage.mjs';
 import { originalFiberBarns } from '../../src/civilization/original-fiber-barns.mjs';
+import { inspectOriginalGroundedInstitutionCourse } from '../../src/civilization/original-library-course.mjs';
 import { isOriginalInstitutionBlueprint } from '../../src/civilization/original-institution.mjs';
 import { originalForestBathhouses } from '../../src/civilization/original-forest-bathhouses.mjs';
 import { originalRegionalInns } from '../../src/civilization/original-regional-inns.mjs';
@@ -32,6 +33,9 @@ import { hearthPlotReservation, scanHearthPlot } from '../../src/civilization/vi
 import { traverseRetainedDescent } from '../../src/living-underworld/retained-switchback-descent-route.mjs';
 import { createMountainV8CandidateWorld } from '../../src/manual-biomes/mountain-v8-new-world-admission.mjs';
 import { openM2World, planM2WorldChoice } from '../../src/manual-biomes/m2-runtime-bridge.mjs';
+import { createM7MobCollisionReader } from '../../src/mobs/ecosystem-world-geometry.mjs';
+import { createWorldQuery } from '../../src/mobs/world-query.mjs';
+import { ELDERWOOD_WORKERS } from '../../src/world-ascension/aetherwilds-workplace-actors.mjs';
 import { CHUNK_SIZE, collides } from '../../src/voxel.mjs';
 import { physicalCellY, runtimeSectionForY } from '../../src/world-height.mjs';
 import { prepareOriginalInstitution, verifyOriginalInstitution } from './original-institution-placement.mjs';
@@ -39,6 +43,7 @@ import { originalModulePlacement, verifyOriginalModuleNavigation } from './origi
 import { verifyAuthoredInnReception, verifyAuthoredServiceWorkday } from './original-service-workday.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 import { readOriginalGeometryTransfer } from './original-geometry-transfer.mjs';
+import { walkResidentRoute } from './resident-route-traversal.mjs';
 import { storageForVillageImage } from './village-plot-replay.mjs';
 
 const [builder, output, seedText, generator, regionText, ...selection] = process.argv.slice(2);
@@ -84,11 +89,12 @@ const paveWorkplaces = selection.find(value => value === '--pave-hearth-workplac
 const authoredTradeOption = selection.find(value => value === '--authored-trade-fixtures');
 const diagnoseApproaches = selection.find(value => value === '--diagnose-public-approaches');
 const wideCityOption = selection.find(value => value === '--wide-city-survey');
+const schoolCourses = selection.includes('--school-courses');
 const boundedFooting = selection.includes('--bounded-footing');
 const wideSurvey = Boolean(homeReport || wideCityOption);
 const ids = selection.filter(value => ![directoryOption, orientationOption, turnReportOption, homeOption, villageHomeOption, forestOption, hearthOption, shelterOption, retainedOption,
   priorOption, siteOption, authoredTradeOption, diagnoseApproaches, wideCityOption, paveWorkplaces, reservedLotsOption,
-  '--bounded-footing'].includes(value));
+  '--bounded-footing', '--school-courses'].includes(value));
 const seed = Number(seedText), region = regionText?.split(',').map(Number);
 assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && seed === (seed | 0) &&
   region?.length === 2 && region.every(Number.isSafeInteger) && ids.length > 0 && ids.length <= 8 && new Set(ids).size === ids.length &&
@@ -98,7 +104,7 @@ assert.ok(builder && output && generator && /^-?\d+$/.test(seedText ?? '') && se
   Number(Boolean(orientationOption)) + Number(Boolean(homeOption)) + Number(Boolean(villageHomeOption)) +
   Number(Boolean(forestOption)) + Number(Boolean(hearthOption)) + Number(Boolean(shelterOption)) + Number(Boolean(retainedOption)) + Number(Boolean(siteOption)) +
   Number(Boolean(priorOption)) + Number(Boolean(turnReportOption)) + Number(Boolean(authoredTradeOption)) + Number(Boolean(diagnoseApproaches)) +
-  Number(Boolean(wideCityOption)) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) + Number(boundedFooting) &&
+  Number(Boolean(wideCityOption)) + Number(schoolCourses) + Number(Boolean(paveWorkplaces)) + Number(Boolean(reservedLotsOption)) + Number(boundedFooting) &&
   (!(wideCityOption || authoredTradeOption) || classification === 'city') &&
   (!boundedFooting || wideCityOption && ids.length === 1) &&
   (!paveWorkplaces || hearthReport && (classification === 'village' || cityHearth)) &&
@@ -233,6 +239,7 @@ function prepareScopedAccess(world, storage, survey, candidate) {
 
 for (const canonicalId of ids) {
   const entry = inherited.get(canonicalId), source = sources.get(canonicalId);
+  assert.ok(!schoolCourses || entry?.category === 'schoolhouse', 'School course verification requires original schoolhouse sources');
   const requestedTurn = turns.get(canonicalId) ?? commonTurn;
   const authoredTrade = authoredTradeFixtures.get(canonicalId);
   const scopedService = serviceReport?.results.find(row => row.canonicalId === canonicalId && row.sourceVersion === source?.version);
@@ -529,8 +536,25 @@ for (const canonicalId of ids) {
           interiors = { rooms: homes.map(({ id, room, bed, bedVariant, bedRotation, route }) =>
             ({ id, room, bed, bedVariant, bedRotation, routePositions: route.length })), exactColdHousing: true };
         }
-      } else if (institution) interiors = verifyOriginalInstitution(cold, blueprint, institution, plan, hearthsDoorCrossing);
-      else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
+      } else if (institution) {
+        interiors = verifyOriginalInstitution(cold, blueprint, institution, plan, hearthsDoorCrossing);
+        if (schoolCourses) {
+          const plot = { ...plan, sourceVersion };
+          const workday = inspectOriginalGroundedInstitutionCourse(cold, blueprint, plot, 'teacher-area', 'classroom');
+          const study = inspectOriginalGroundedInstitutionCourse(cold, blueprint, plot, 'classroom', 'shared-study');
+          assert.ok(workday && study, 'The original teacher, classroom and shared-study anchors need grounded authored courses');
+          const query = createWorldQuery(createM7MobCollisionReader(cold), { resident: () => true });
+          const { species } = ELDERWOOD_WORKERS.find(({ id }) => id === 'aw:root-archivist');
+          const outbound = walkResidentRoute(query, workday.route, seed, species);
+          const returning = walkResidentRoute(query, workday.route.toReversed(), seed, species);
+          assert.ok(outbound.ok && returning.ok, JSON.stringify({ reason: 'original-teacher-course', outbound, returning }));
+          const positions = study.route.map(([x, feet, z]) => ({ x: x - .5, feet, z: z - .5 }));
+          const forward = traverseRetainedDescent(cold, positions);
+          const reverse = traverseRetainedDescent(cold, positions.toReversed());
+          assert.ok(forward.ok && reverse.ok, JSON.stringify({ reason: 'original-shared-study-course', forward, reverse }));
+          interiors.schoolCourses = { workday: { ...workday, outbound, returning }, study: { ...study, forward, reverse } };
+        }
+      } else if (isOriginalModuleBlueprint(blueprint)) interiors = verifyOriginalModuleNavigation(cold, blueprint, plan);
       else if (Array.isArray(blueprint.voxels)) {
         const at = tradePlacementTransform(blueprint, plan);
         const routeTargets = readOriginalTradeRouteTargets(blueprint);
@@ -572,5 +596,5 @@ await writeFile(output, JSON.stringify({ builderHead, builderTree, seed, generat
   ...(hearthBytes && { hearthEvidenceSha256: createHash('sha256').update(hearthBytes).digest('hex') }),
   ...(priorBytes && { priorApproachEvidenceSha256: createHash('sha256').update(priorBytes).digest('hex') }),
   ...(reservedLotsBytes && { reservedLotsEvidenceSha256: createHash('sha256').update(reservedLotsBytes).digest('hex') }),
-  worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }), saveUnchanged: true, productionQualified: false,
+  ...(schoolCourses && { schoolCourses: true }), worldMilliseconds, ...(retainedWorld && { retainedWorldReceiptSha256: retainedWorld.digest }), saveUnchanged: true, productionQualified: false,
   milliseconds: Math.round(performance.now() - began) }, null, 2) + '\n', { flag: 'wx' });
