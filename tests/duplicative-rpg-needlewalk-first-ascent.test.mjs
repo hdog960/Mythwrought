@@ -3,34 +3,43 @@ import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import test from 'node:test';
 import {GAMEPLAY_DB, GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
-import {firstAscentQuest, openFirstAscent, openReturnRoute, openUnderCrown, readWindcutSurveyorLore,
+import {firstAscentQuest, openFirstAscent, openMissingReturnMark, openReturnRoute, openUnderCrown, readWindcutSurveyorLore,
   returnRouteQuest, underCrownQuest} from '../src/age-of-integration/windcut-survey-adventure.mjs';
 import {forwardVector} from '../src/camera.mjs';
 import {openStockDuplicativeWorld} from '../src/duplicative-rpg/stock-world.mjs';
 import {duplicativeLifePorts} from '../src/duplicative-rpg/stock-world-slots.mjs';
 import {FourRegionWorld, fourRegionProfile} from '../src/manual-biomes/profile-world.mjs';
+import {createMobSourceRevision} from '../src/mobs/source-edit-epoch.mjs';
 import {Pack2LiveWorld} from '../src/pack2-world.mjs';
+import {crewCordageQuest, openCrewCordageQuest} from '../src/veilreach-expansion/gleamstep-crew-cordage-quest.mjs';
+import {observeFrontierHarvest, openGleamstepHarvest} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
 import {gleamstepVent, readFrontierLift, windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
 import {raycast} from '../src/voxel.mjs';
 import {nativeJournalDatabases} from './helpers/duplicative-rpg-native-journal-db.mjs';
 
 const digest = route => createHash('sha256').update(JSON.stringify(route)).digest('hex');
-const read = async file => JSON.parse(await readFile(new URL('../docs/developer-checkpoints/evidence/' + file, import.meta.url)));
+const readBytes = file => readFile(new URL('../docs/developer-checkpoints/evidence/' + file, import.meta.url));
+const read = async file => JSON.parse(await readBytes(file));
 
-test('v93 stock temporal input takes the original first three chapters from normal spawn', async () => {
-  const [ground, branch, stockUpper, original, gleamstepApproach] = await Promise.all([
+test('v93 stock temporal input takes the original survey and Crew Cordage from normal spawn', async () => {
+  const [ground, branch, stockUpper, original, gleamstepApproach, rushRoute, originalRushes] = await Promise.all([
     '2026-12-14/duplicative-rpg-bound-wedge-v1082-native-ground.json',
     '2026-12-14/duplicative-rpg-v93-original-lower-windcut-branch.json',
     '2026-12-14/duplicative-rpg-original-windcut-upper-v1044-native.json',
     '2026-12-12/v737-needlewatch-full-installed.json',
     '2026-12-14/duplicative-rpg-return-windcut-to-gleamstep-v1052-native.json',
-  ].map(read));
+    '2026-12-14/duplicative-rpg-v93-original-crew-route.json',
+  ].map(read).concat(readBytes('2026-12-12/v676-botanical-crew-rush-witnesses.json')));
   const {seed, generator, vent} = branch;
   assert.deepEqual([original.seed, original.generator], [seed, generator]);
   assert.equal(ground.seed, seed);
   assert.ok(gleamstepApproach.seed === seed && gleamstepApproach.forward.ok && gleamstepApproach.reverse.ok &&
     gleamstepApproach.terrainAndPack2Exact);
   assert.equal(digest(gleamstepApproach.route), gleamstepApproach.routeSha256);
+  assert.deepEqual([rushRoute.seed, rushRoute.generator, rushRoute.terrainAndPack2Exact], [seed, generator, true]);
+  assert.equal(createHash('sha256').update(originalRushes).digest('hex'), rushRoute.sourceFileSha256);
+  assert.deepEqual(rushRoute.legs.map(({cell, aim}) => ({cell, aim})), JSON.parse(originalRushes).plants.map(({cell, aim}) => ({cell, aim})));
+  assert.ok(rushRoute.legs.every(leg => digest(leg.route) === leg.routeSha256 && leg.forward.ok && leg.reverse.ok));
   assert.ok(original.pass && original.offline && branch.forward.ok && branch.reverse.ok && branch.terrainAndPack2Exact);
   assert.equal(digest(branch.route), branch.sha);
   assert.equal(digest(stockUpper.route), stockUpper.routeSha256);
@@ -61,11 +70,14 @@ test('v93 stock temporal input takes the original first three chapters from norm
     readPlayer, readSight, resident: (x, _y, z) => slot.session.view().hasColumn(x, z)};
   const owner = await openFirstAscent(ports);
   const name = 'mythwrought-duplicative-rpg-life-v1:' + seed + ':1:' + GAMEPLAY_DB;
-  function receipts(scope) {
+  function receiptRows(scope) {
     const bytes = databases.get(name).get(GAMEPLAY_STORE).get(JSON.stringify(JSON.stringify(['world:' + seed, generator, scope])));
-    return JSON.parse(bytes).receipts.map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
+    return JSON.parse(bytes).receipts;
   }
-  let hollow, crossing;
+  const receipts = scope => receiptRows(scope).map(({claim, outcome}) => [claim, JSON.parse(outcome)]);
+  let hollow, crossing, gathering, crew, mark;
+  const priorFrame = Object.getOwnPropertyDescriptor(globalThis, 'requestAnimationFrame');
+  Object.defineProperty(globalThis, 'requestAnimationFrame', {configurable: true, value: callback => setImmediate(callback)});
   try {
     const gate = world.celestialFrontierGate;
     assert.deepEqual({...windcutVent(gate),lower:gate.launch}, vent);
@@ -173,15 +185,77 @@ test('v93 stock temporal input takes the original first three chapters from norm
     assert.deepEqual(readWindcutSurveyorLore(owner, hollow, crossing).entries.map(({name, text}) => ({name, text})),
       original.surveyorLore.entries);
     assert.equal(slot.world.base.edits.size, 0);
+    const crossingTicks = ticks;
+
+    const revision = createMobSourceRevision(slot.world);
+    const readTarget = () => observeFrontierHarvest({world: slot.world, player: readPlayer(), ...readSight(),
+      residentAt: ports.resident, creative: false, revision: revision()});
+    gathering = await openGleamstepHarvest({...ports, readTarget, readRevision: revision,
+      readTime: () => Math.floor(slot.session.worldTime / 1000),
+      projectHarvest: changes => changes.every(([x, y, z, id]) => slot.world.get(x, y, z) === id || slot.world.set(x, y, z, id)),
+      readCraftPose() {
+        const {x, feet, z, onGround} = readPlayer();
+        return onGround ? [x, feet, z] : null;
+      }});
+    const readHarvest = gathering.adventureEvidence;
+    crew = await openCrewCordageQuest({...ports, isCurrent: completed(crossing), readHarvest});
+    assert.ok(crew);
+    assert.equal(await openMissingReturnMark(ports, completed(crew), readHarvest), null);
+    assert.equal(await crew.accept(), true);
+    assert.equal(await crew.advance(), false);
+    ride(north, north.upper, false, 0);
+    for (const {cell, aim, route} of rushRoute.legs) {
+      for (const [x, feet, z] of route) toward(x + .5, feet, z + .5);
+      const {eye} = readSight(), [x, y, z] = aim.map((point, index) => point - eye[index]);
+      const sight = {yaw: Math.atan2(x, z), pitch: Math.atan2(y, Math.hypot(x, z))};
+      step(sight);
+      assert.deepEqual(readTarget()?.cell, cell);
+      const start = Math.floor(slot.session.clock / 1000);
+      assert.ok(gathering.start(start));
+      let gathered;
+      for (let offset = 1; offset <= 150 && !gathered; offset++) {
+        step(sight);
+        if (offset % 10 === 0) gathered = await gathering.advance(Math.floor(slot.session.clock / 1000));
+      }
+      assert.ok(gathered?.ok, JSON.stringify({cell, gathered}));
+      assert.equal(slot.world.get(...cell), 0);
+      assert.equal(await crew.advance(), true);
+    }
+    assert.equal(await crew.complete(), false);
+    const cordage = 'artifice:recipe:cordage';
+    assert.equal(await gathering.craft(cordage), true);
+    assert.equal(await crew.advance(), true);
+    assert.equal(await crew.complete(), true);
+    const artifice = receiptRows('frontier-survival-v1');
+    assert.deepEqual(artifice.slice(0, 3).map(({outcome}) => JSON.parse(outcome).cell), rushRoute.legs.map(({cell}) => cell));
+    const crafted = artifice.at(-1);
+    assert.equal(crafted.request.source, cordage);
+    assert.deepEqual(JSON.parse(crafted.outcome).outputs, [{itemId: 'artifice:material:cordage', quantity: 1}]);
+    assert.deepEqual(slot.session.actorState(1).inventory.get('artifice:material:cordage'), {count: 1});
+    const crewRows = receiptRows('adventure:gleamstep-crew-cordage').map(({request, claim, outcome}) =>
+      ({source: request.source, claim, outcome: JSON.parse(outcome)}));
+    const expectedCrew = structuredClone(original.crewCordage.receipts);
+    expectedCrew[4].outcome.claim = expectedCrew[4].claim = crafted.claim;
+    assert.deepEqual(crewRows, expectedCrew);
+    assert.equal(slot.session.actorState(1).quests.get(crewCordageQuest.id).status, 'completed');
+    assert.deepEqual(slot.world.base.save().edits.toSorted(), rushRoute.legs.map(({cell}) => [...cell, 0]).toSorted());
+    mark = await openMissingReturnMark(ports, completed(crew), readHarvest);
+    assert.equal(mark?.status(), 'available');
     assert.deepEqual(slot.world.pack2Snapshot().cells, []);
     console.log(JSON.stringify({seed, generator, groundPoints: route.length, groundSha256: digest(route),
-      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, ticks,
+      crownPoints: stockUpper.route.length, groundTicks, ascentTicks, hollowTicks, approachTicks, crossingTicks, ticks,
       stockMotion: true, originalFirstAscent: true, originalUnderCrown: true, lanterncap: cell,
-      originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length}));
+      originalReturnRoute: true, gleamstepApproachPoints: gleamstepApproach.route.length,
+      originalCrewCordage: true, crewRoutePoints: rushRoute.legs.map(({route}) => route.length)}));
   } finally {
+    mark?.dispose();
+    crew?.dispose();
+    gathering?.dispose();
     crossing?.dispose();
     hollow?.dispose();
     owner.dispose();
     slot.close();
+    if (priorFrame) Object.defineProperty(globalThis, 'requestAnimationFrame', priorFrame);
+    else delete globalThis.requestAnimationFrame;
   }
 });
