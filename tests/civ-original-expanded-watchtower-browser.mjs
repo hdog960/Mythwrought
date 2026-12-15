@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { readFile, readdir, rename, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, readdir, rename, writeFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { basename, dirname, join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
@@ -8,6 +8,7 @@ import { decodeManual14ExpandedDocument } from '../src/builder-assets/manual14-e
 import { consecutiveVillageRoadStages, openVillagePlacementStage } from '../src/civilization/placement-stage.mjs';
 import { describeProceduralSettlement } from '../src/civilization/settlement-identity.mjs';
 import { worldSlotKey } from '../src/seeds.mjs';
+import { VILLAGE_ROAD_PAVING_ID } from '../src/civilization/village-road.mjs';
 import { walkStockStopBatch } from './helpers/aetherwilds-stock-walk.mjs';
 import { recoverScopedSettlementFixture } from './helpers/civ-reviewed-offline-stage.mjs';
 
@@ -15,6 +16,8 @@ const [fixturePath, output, ...flags] = process.argv.slice(2);
 const prepare = flags.includes('--prepare'), smallOriginal = flags.includes('--small-original');
 assert.ok(fixturePath && output && flags.length === Number(prepare) + Number(smallOriginal));
 const env = process.env;
+const smallOpticalPath = env.MANUAL14_WATCHTOWER_VISUAL_PLAN, smallOpticalDir = env.MANUAL14_WATCHTOWER_VISUAL_DIR;
+assert.ok(Boolean(smallOpticalPath) === Boolean(smallOpticalDir) && (!smallOpticalPath || smallOriginal));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const fixture = await readFile(fixturePath);
 assert.equal(hash(fixture), smallOriginal ? '1422e9ce8ddd14ca045bc2c88f0d9d1fc0dae9fd67da25674ee0b54438e81a6a' :
@@ -51,9 +54,19 @@ if (smallOriginal) {
   assert.ok(editIndex >= 0 && editIndex < native.roadStops);
 }
 
+const smallOpticalBytes = smallOpticalPath && await readFile(smallOpticalPath);
+const smallOptical = smallOpticalBytes && JSON.parse(gunzipSync(smallOpticalBytes));
+if (smallOptical) {
+  assert.equal(hash(smallOpticalBytes), 'b26f0022a7db33779b03dd69008d0e6d09cc2e097758f0d72d2fcdf7039b5379');
+  assert.deepEqual([smallOptical.identity, smallOptical.tower, smallOptical.fixtureSha256, smallOptical.expected, smallOptical.refusedViews],
+    [identity, tower, hash(fixture), expected, []]);
+  assert.deepEqual(smallOptical.views.map(({ id }) => id),
+    ['front-south', 'rear-north', 'paved-open-entrance', 'original-tread-relief', 'static-original-signal-and-lookout']);
+}
 const name = describeProceduralSettlement({ id: identity.site, biome: 'temperate', classification: 'town' }).name;
 const report = { identity, name, tower, fixtureSha256: hash(fixture), receipts: expected, stage: 'verified native fixture',
-  native, originalRows, edit, errors: [], originalSignal: 'static original mount', ordinaryTownQualified: false };
+  native, originalRows, edit, errors: [], originalSignal: 'static original mount', ordinaryTownQualified: false,
+  ...(smallOptical && { nativeOpticalPlanSha256: hash(smallOpticalBytes), nativeOpticalViews: smallOptical.views.length }) };
 const save = async () => {
   await writeFile(output + '.writing', JSON.stringify(report, null, 2) + '\n');
   await rename(output + '.writing', output);
@@ -174,6 +187,57 @@ async function aim(page, point, expectedCell) {
   await page.waitForFunction(cell => document.querySelector('#scene').dataset.targetBlock === cell.join(','), expectedCell, wait);
 }
 
+async function captureSmallWatchtowerViews(page, initial) {
+  await mkdir(smallOpticalDir);
+  await page.setViewportSize(smallOptical.viewport);
+  if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
+  const menu = page.locator('#advancedMenu');
+  if (!await menu.evaluate(node => node.open)) await menu.locator('summary').tap();
+  await page.locator('#renderPreset').selectOption('balanced');
+  await page.locator('#skySetDay').tap();
+  await page.locator('#closeHelp').tap();
+  report.optics = { pendingCanonicalReview: true, nativePlanSha256: hash(smallOpticalBytes), frames: [] };
+  for (const view of smallOptical.views) {
+    report.stage = 'capture original Small Watchtower ' + view.id;
+    report.optics.pending = view.id;
+    await save();
+    const initialFrames = await page.evaluate(({ stance: [x, feet, z], aim, targets, emptyAnchor, visiblePaving, pavingId }) => {
+      const test = window.__mythwroughtTest;
+      if (targets.some(({ point, numericId }) => test.block(...point) !== numericId) ||
+          emptyAnchor && test.block(...emptyAnchor) !== 0 ||
+          visiblePaving?.some(point => test.block(...point) !== pavingId))
+        throw Error('The stock view differs from the original Small Watchtower source or signed paving');
+      test.teleportCave(Math.floor(x), Math.ceil(feet - .002), Math.floor(z), { offsetX: x - Math.floor(x), offsetZ: z - Math.floor(z) });
+      test.aimAtStagedPoint(...aim);
+      return Number(document.querySelector('#scene').dataset.renderedFrames);
+    }, { ...view, pavingId: VILLAGE_ROAD_PAVING_ID });
+    const observed = await page.waitForFunction(({ stance, initialFrames, seed }) => {
+      const game = window.__mythwroughtTest, scene = document.querySelector('#scene'), data = scene.dataset;
+      const pose = game.m5ObservedPose(), phase = Number(data.skyClockPhaseMs), sun = Number(data.skySunAltitude);
+      if (navigator.onLine || pose.seed !== seed || !pose.onGround || pose.creative || !game.flightInfo().resident ||
+          Math.hypot(pose.x - stance[0], pose.feet - stance[1], pose.z - stance[2]) >= .06 ||
+          Number(data.renderedFrames) <= initialFrames + 4 || Number(data.pendingChunks) !== 0 || Number(data.renderedMeshVertices) <= 0 ||
+          data.renderPreset !== 'balanced' || phase < 720000 || phase >= 750000 || sun <= .25 || !document.querySelector('#notice').hidden) return null;
+      const { glError, contextLost } = game.mobAcceptanceSnapshot();
+      return { pose, framebuffer: [scene.width, scene.height], phase, sun, glError, contextLost, vertices: Number(data.renderedMeshVertices),
+        faults: game.gpuUploadFaults() };
+    }, { stance: view.stance, initialFrames, seed: identity.seed }, { timeout: 45000 }).then(handle => handle.jsonValue());
+    assert.deepEqual(observed.framebuffer, smallOptical.framebuffer);
+    assert.deepEqual([observed.glError, observed.contextLost, observed.faults], [0, false, []]);
+    const filename = view.id + '.png';
+    const png = await page.screenshot({ path: join(smallOpticalDir, filename) });
+    report.optics.frames.push({ id: view.id, filename, sha256: hash(png), originalTargets: view.targets.length, observed });
+    delete report.optics.pending;
+    await save();
+  }
+  const after = await capture(page);
+  verifyOwners(after, initial, true);
+  assert.deepEqual(after.image, initial.image);
+  assert.deepEqual(report.errors, []);
+  report.stage = 'original Small Watchtower stock walk and cold recovery verified with five photos for individual review';
+  await save();
+}
+
 try {
   await openProcess(false);
   const setupUrl = origin + '__original_watchtower_install';
@@ -228,6 +292,7 @@ try {
       contextLost: graphics.contextLost };
     report.stage = 'original Small Watchtower stock road, lookout and exact legacy offline recovery passed';
     await save();
+    if (smallOptical) await captureSmallWatchtowerViews(cold, initial);
     await context.close();
     context = undefined;
     process.exit(0);
