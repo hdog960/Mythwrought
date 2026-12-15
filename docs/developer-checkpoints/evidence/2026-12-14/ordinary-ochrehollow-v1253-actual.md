@@ -54,3 +54,12 @@ if ($LASTEXITCODE -eq 0) { node tests/civ-ordinary-desert-village-browser.mjs }
 ```
 
 Use the pinned shared Playwright dependency and Chromium path documented in cross-Codex continuity. This remains ready for the first assigned stock lane. No installed execution or strict settlement credit has been claimed.
+
+
+## First installed new-world capture
+
+The verified loopback candidate uses build `20261214-v1253`, release `20261214-duneshift-and-cloudwell-rc1`, and a 1,490-asset manifest with SHA-256 `a5e8b78785d708c137801f3a6cf5faecefee24ac171c50b74bd2111d58ba4625`. The served shell, network recovery document and module, production catalog pins and approvals, and ordinary generation, site, terrain, cohort and materialization owners were checked against the immutable manifest and the independent native source checkout before the browser started.
+
+The first fresh profile created the ordinary v120 Survival world with one controlled browser-random draw in 14.910 seconds. It opened offline at the exact original grounded spawn `[0.5,9,0.5]`, with the ordinary save lease and no initial settlement, citizens, trade or browser errors. The stock launcher then reopened that same profile and began walking normally. The New World evidence stands alone and does not qualify the journey or services. [First stock creation](ordinary-ochrehollow-v1253-stock-creation.json)
+
+- Raw stock creation SHA-256 `5eaec2b402078adf135e9ccd168f079b7192d87a733eb055d8ea9ff4129f5fc1`.
