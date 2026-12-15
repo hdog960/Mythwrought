@@ -1252,6 +1252,8 @@ try {
       return profile?.seed===requested?profile.generator:null;
     },seed,150000).then(value=>value.jsonValue());
     assert.equal(selected,generator,'The original stock linked proof requires the v56 Dungeon profile');
+    report.linkedStockGenerator=selected;
+    await saveReport();
   }
   await active();
   assert.equal(await page.evaluate(()=>navigator.onLine),false);
