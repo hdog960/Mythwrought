@@ -38,11 +38,11 @@ const receipts={scope,placementSha256,placement:{request:{source,evidence:refere
 const raw=new Map(),storage={getItem:key=>raw.get(key)??null,setItem:(key,value)=>raw.set(key,value),removeItem:key=>raw.delete(key)};
 const {indexedDB,databases}=nativeJournalDatabases();
 let loads=0;
-const catalog={loadBlueprint(id,request){
-  assert.deepEqual([id,request],[plot.canonicalId,{settlement:'town',version:plot.sourceVersion}]);
+const catalog={inspectBlueprint(id,version){
+  assert.deepEqual([id,version],[plot.canonicalId,plot.sourceVersion]);
   loads++;
   return blueprint;
-}};
+},loadBlueprint(){throw Error('A receipt-bound Small worker cannot request a production offer');}};
 const host=world=>({getWorld:()=>world,storage,indexedDB,isCurrent:()=>true});
 let assignment,route,progress;
 await inspectSavedVillageStage(paving,async world=>{

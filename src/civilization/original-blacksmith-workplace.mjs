@@ -94,12 +94,12 @@ export function inspectOriginalBlacksmithWorkplace(world, blueprint, plot) {
     route: stitched.map(center), publicCell: [Math.floor(publicPoint[0]), publicPoint[1], Math.floor(publicPoint[2])] };
 }
 
-async function openOriginalBlacksmithCourse(ports, plot, catalog, settlement) {
-  if (!plot || !catalog || !ports.isCurrent()) return null;
+async function openOriginalBlacksmithCourse(ports, plot, readBlueprint) {
+  if (!plot || !ports.isCurrent()) return null;
   const { canonicalId, sourceVersion } = plot;
   const { getWorld } = ports;
   const world = getWorld(), current = () => getWorld() === world && ports.isCurrent();
-  const blueprint = await catalog.loadBlueprint(canonicalId, { settlement, version: sourceVersion });
+  const blueprint = await readBlueprint(canonicalId, sourceVersion);
   if (!blueprint || !current()) return null;
   const sourceRevision = createMobSourceRevision(world);
   const course = inspectOriginalBlacksmithWorkplace(world, blueprint, plot);
@@ -143,7 +143,9 @@ export async function openPlacedDesertSmallBlacksmithWorker(ports, receipts, plo
   const committed = readVillageCohortPlacements(placement.request.evidence, placement.outcome);
   if (!committed?.some(row => row.canonicalId === plot.canonicalId && row.sourceVersion === plot.sourceVersion &&
       row.turns === plot.turns && row.origin.every((value, axis) => value === plot.origin?.[axis]))) return null;
-  const mounted = await openOriginalBlacksmithCourse(ports, plot, catalog, 'town');
+  // The committed original pose grants only workday readback. Fetch its
+  // source without adding the Small forge to ordinary catalog offers.
+  const mounted = await openOriginalBlacksmithCourse(ports, plot, (id, version) => catalog?.inspectBlueprint?.(id, version));
   if (!mounted || mounted.world.seed !== scope.seed || mounted.world.base?.generationProfile?.generator !== scope.generator)
     return null;
   return registerOriginalBlacksmith(ports, receipts, mounted, mountainV8DatabaseFactory(ports.indexedDB));
@@ -154,7 +156,7 @@ export async function openPlacedDesertBlacksmith(ports, receipts, plots, catalog
   const { scope, placement } = receipts;
   const plot = plots.find(({ canonicalId, sourceVersion }) => desertBlacksmithStockPolicy(canonicalId) &&
     hasOriginalBlacksmithHearth(canonicalId, sourceVersion));
-  const mounted = await openOriginalBlacksmithCourse(ports, plot, catalog, 'city');
+  const mounted = await openOriginalBlacksmithCourse(ports, plot, (id, version) => catalog?.loadBlueprint(id, { settlement: 'city', version }));
   if (!mounted) return null;
   const { canonicalId, sourceVersion } = plot;
   const { course: { route, publicCell, anvil }, current, participates } = mounted;
