@@ -119,6 +119,9 @@ const progress = (phase, status, stage) => wait(({id, status, stage}) => {
   return value?.status === status && value.stage === stage && !game.duplicativeStatus().replayBacklog && value;
 }, {id: phase.id, status, stage});
 const journalButton = (verb, title) => journal().getByRole('button', {name: `${verb} ${title}`, exact: true});
+const journalStatus = (phase, status) => journal().getByRole('article')
+  .filter({has: page.getByRole('heading', {name: phase.name, exact: true})})
+  .getByText(status, {exact: true}).waitFor();
 const inventory = () => page.locator('#frontierInventory');
 const gatherRows = () => rows('frontier-survival-v1');
 const rows = scope => readStockFrontierReceipts(page, seed, 1, scope, true);
@@ -162,8 +165,10 @@ async function saveLife() {
 }
 async function begin(phase, alreadyCrafted = false) {
   await openJournal();
-  await journal().getByRole('heading', {name: phase.name, exact: true}).waitFor();
   await journalButton('Begin', phase.name).tap();
+  await journalStatus(phase, 'active');
+  const [accepted] = await rows(phase.scope);
+  assert.deepEqual([accepted.source, accepted.claim, accepted.revision], ['adventure:quest:accept', phase.id, 1]);
   await closeJournal();
   return progress(phase, 'active', alreadyCrafted ? 1 : 0);
 }
@@ -171,6 +176,7 @@ async function complete(phase) {
   await progress(phase, 'ready', phase.stage);
   await openJournal();
   await journalButton('Complete', phase.name).tap();
+  await journalStatus(phase, 'completed');
   await closeJournal();
   return progress(phase, 'completed', phase.stage);
 }
