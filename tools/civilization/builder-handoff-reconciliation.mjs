@@ -214,6 +214,9 @@ export async function reconcileBuilderHandoff({ builder, builderHead, builderTre
         assert.ok(inherited.geometry && candidate.classes.length && candidate.classes.every(value => eligibleClasses.includes(value)));
         action = 'ready-for-admission';
         dependency = 'exact installed production catalog check';
+      } else if (failure?.failedCheck === 'authored-fixture-source' && failure.currentDependencies) {
+        action = 'individual-remediation';
+        dependency = 'exact authored fixture state and original structural backing';
       } else if (!inherited.geometry || !native && /zero .*bedroom|authored room.*no .*portal/i.test(message)) {
         action = 'individual-remediation';
         dependency = 'original source or room geometry';
