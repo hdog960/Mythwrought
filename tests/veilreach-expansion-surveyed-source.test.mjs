@@ -17,10 +17,12 @@ import {worldGeneratorForArchipelagoBotany} from '../src/veilreach-expansion/fro
 import {worldGeneratorForStructure} from '../src/veilreach-expansion/frontier-structure-catalog.mjs';
 import {BELLFLOAT_SPECIES,bellfloatShedPerch,surveyedFrontierFauna,surveyedFrontierObservationLayout}
   from '../src/veilreach-expansion/mounted-surveyed-frontier-fauna.mjs';
-import {frontierInventoryCatalog} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
+import {frontierInventoryCatalog,observeFrontierHarvest} from '../src/veilreach-expansion/gleamstep-harvest.mjs';
+import {frontierSleetLiningRecipe} from '../src/veilreach-expansion/frontier-recipes.mjs';
 import {observeArchipelagoOrganic} from '../src/veilreach-expansion/frontier-rare-materials.mjs';
 import {applyPrivateInventoryDelta,emptyStarterInventory,craftPrivateHandcraft,frontierAshlarBrush,frontierAshlarBrushRecipe,
-  frontierBellfloatThread,grantPrivateBellfloatThread,grantPrivateMineralHarvest,privateCivilizationActor,privateHandcraftRecipe,readPrivateInventory,
+  frontierBellfloatThread,frontierWinterHandlingPouchRecipe,grantPrivateBellfloatThread,grantPrivateBotanicalHarvest,grantPrivateFrontierAtmosphere,
+  grantPrivateMineralHarvest,grantPrivateWallrunnerPadScale,privateCivilizationActor,privateHandcraftRecipe,readPrivateInventory,
   replacePrivateInventory} from '../src/age-of-integration/private-inventory-ports.mjs';
 import {openSurveyedCelestialFrontierSource} from '../src/veilreach-expansion/surveyed-source.mjs';
 import {gleamstepVent,observeFrontierUpdraft,readFrontierLift,windcutVent} from '../src/veilreach-expansion/windcut-lift.mjs';
@@ -275,4 +277,65 @@ for(const [seed,connection,socket] of cohort)test(`surveyed source admits three 
   assert.deepEqual(baseline.save().edits,[]);
   assert.equal(native.pack2Cells.size,0);
   t.diagnostic(JSON.stringify({seed,gate,ravine,connection,socket}));
+});
+
+test('the original Frostcrown lining and pouch use same-world roots and exact handcraft inputs',t=>{
+  const seed=FRONTIER_FAUNA_SEED,generator=worldGeneratorForArchipelagoBotany('cloudwell-ring');
+  const world=new Pack2LiveWorld(new FourRegionWorld(seed,fourRegionProfile(seed,generator)));
+  const before=JSON.stringify(world.save());
+  const sources=world.base.celestialFrontierBotany;
+  const inputs=[
+    {plant:'veilreach:flora:sleet-tassel',cells:[[564,151,510],[560,148,513],[561,152,521],[565,149,524],
+      [573,153,522],[573,153,523],[562,148,519],[575,155,510]],quantity:2},
+    {plant:'veilreach:flora:white-lip-lichen',cells:[[576,153,507],[558,153,524]],quantity:1},
+  ];
+  const harvestPose=cell=>{
+    const [x,y,z]=cell;
+    for(const [dx,dz] of [[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]])for(const dy of [0,1,-1,2,-2]){
+      const player={x:x+dx+.5,feet:y+dy,z:z+dz+.5,onGround:true};
+      if(collides(world,player.x,player.feet,player.z)||!collides(world,player.x,player.feet-.025,player.z))continue;
+      const eye=[player.x,player.feet+1.55,player.z];
+      for(const height of [.45,.65,.25]){
+        const aim=[x+.5,y+height,z+.5], direction=aim.map((value,axis)=>value-eye[axis]);
+        const target=observeFrontierHarvest({world,player,eye,direction,residentAt:()=>true,creative:false,revision:0});
+        if(target?.cell.join()===cell.join())return {cell,player,distance:target.distance};
+      }
+    }
+    return null;
+  };
+  const mounted=[];
+  for(const {plant,cells,quantity} of inputs){
+    for(const cell of cells)assert.ok(sources.some(row=>row.plant.id===plant&&row.cell.join()===cell.join()));
+    const available=cells.map(harvestPose).filter(Boolean);
+    assert.ok(available.length>=quantity,plant+' has too few original local rays');
+    mounted.push(...available.slice(0,quantity));
+  }
+  assert.equal(JSON.stringify(world.save()),before);
+
+  const fiberMat=privateHandcraftRecipe('artifice:recipe:fiber-mat');
+  const recipes=[fiberMat,frontierSleetLiningRecipe,frontierWinterHandlingPouchRecipe];
+  for(const recipe of recipes)assert.ok(frontierInventoryCatalog(world).recipes.includes(recipe));
+  assert.deepEqual(recipes.map(row=>row.durationTicks),[12,26,29]);
+  assert.deepEqual(frontierSleetLiningRecipe.ingredients,[
+    {itemId:'artifice:material:frontier-sleet-tassel',quantity:2},
+    {itemId:'artifice:material:frontier-white-lip-lichen',quantity:1},
+    {itemId:'artifice:material:fiber-mat',quantity:1},
+  ]);
+
+  let stock=emptyStarterInventory;
+  for(const {plant,quantity} of inputs)for(let n=0;n<quantity;n++)stock=grantPrivateBotanicalHarvest(stock,plant);
+  stock=grantPrivateFrontierAtmosphere(grantPrivateWallrunnerPadScale(stock),'veilreach:resource:rime-needle-cluster');
+  assert.equal(craftPrivateHandcraft(stock,frontierSleetLiningRecipe,'missing-mat',26),null);
+  assert.equal(craftPrivateHandcraft(stock,frontierWinterHandlingPouchRecipe,'missing-lining',29),null);
+  stock=applyPrivateInventoryDelta(stock,{itemId:'artifice:material:plant-fiber',playerItemDelta:4});
+  const crafted=recipes.reduce((inventory,recipe,index)=>{
+    assert.equal(craftPrivateHandcraft(inventory,recipe,'premature-'+index,recipe.durationTicks-1),null);
+    return craftPrivateHandcraft(inventory,recipe,'frostcrown-'+index,recipe.durationTicks);
+  },stock);
+  assert.deepEqual(crafted.stock,{'artifice:equipment:frontier-winter-handling-pouch':1});
+  const encoded=replacePrivateInventory(JSON.stringify({priorMarker:'frostcrown'}),privateCivilizationActor,crafted);
+  assert.equal(JSON.parse(encoded).priorMarker,'frostcrown');
+  assert.deepEqual(readPrivateInventory(encoded,privateCivilizationActor),crafted);
+  assert.equal(JSON.stringify(world.save()),before);
+  t.diagnostic(JSON.stringify({seed,generator,mounted,recipes:recipes.map(({id,durationTicks})=>({id,durationTicks})),stock:crafted.stock}));
 });
