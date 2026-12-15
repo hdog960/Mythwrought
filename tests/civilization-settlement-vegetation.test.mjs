@@ -8,6 +8,8 @@ import { openOrdinaryDesertProduction } from '../src/civilization/ordinary-deser
 import { withVillagePlacementOwner } from '../src/civilization/placement-owner.mjs';
 import { openVillagePlacementStage, villagePlacementStageScope } from '../src/civilization/placement-stage.mjs';
 import { readVillagePlacementSave, villagePlacementSaveKeys } from '../src/civilization/placement-save-repair.mjs';
+import { rankExactVillageFoundationCenters, scanVillageBearingTerrain } from '../src/civilization/settlement-foundation-centers.mjs';
+import { prepareSettlementVegetationColumn } from '../src/civilization/settlement-footprint-cuts.mjs';
 import { applyPreparedSettlementTerrain, mountSettlementConstruction, prepareSettlementMaterializer }
   from '../src/civilization/settlement-materializer.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing } from '../src/civilization/site-discovery.mjs';
@@ -79,6 +81,19 @@ test('one original Craggrove house reuses its terrain witness after clearing an 
   assert.deepEqual(inspectSettlementVegetation(world, stem), { ok: true, cuts });
   assert.equal(inspectTerrainPreparationCell(world, stem, 'cut').reason, 'not-ordinary-solid');
   assert.equal(survey(geometryChecks).refusals['plot-surface'], 1);
+  const rankSite = { ...site, center: geometryChecks.centers[0] };
+  const naturalBearing = (x, z) => readSettlementPlotBearing(world, x, z, site.biome);
+  const controlNearbyCenter = (x, z) => x !== stem[0] || z !== stem[2];
+  function rank(readBearing) {
+    const scan = scanVillageBearingTerrain(world, rankSite, readBearing, () => true, 12);
+    let step = scan.next();
+    while (!step.done) step = scan.next();
+    return rankExactVillageFoundationCenters(rankSite, contract, step.value, controlNearbyCenter);
+  }
+  assert.deepEqual(rank(naturalBearing), []);
+  assert.deepEqual(rank((x, z) => naturalBearing(x, z) ?? prepareSettlementVegetationColumn(world, site, x, z,
+    { reservedAt: (x, _y, z) => reserved(x, z) })?.bearing), [[stem[0], ground[1] + 1, stem[2]]]);
+  assert.equal(naturalBearing(stem[0], stem[2]), null);
   const direct = { ...geometryChecks, screenFoundation: (x, z) => x === origin[0] && z === origin[2] ? undefined : 'other-pose' };
   assert.equal(survey(direct).refusals['plot-surface'], 1);
   const settings = { ...geometryChecks, adaptFootprintTerrain: true };

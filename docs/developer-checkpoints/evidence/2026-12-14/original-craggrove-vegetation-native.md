@@ -11,3 +11,9 @@ node --test --test-concurrency=1 tests/civilization-settlement-vegetation.test.m
 ~~~
 
 This evidence covers a single original placement, exact source guards and an interrupted native save. Whole ordinary Village acceptance and installed replay remain open. The six earlier Forest poses still require 23–79 canopy and bark cells in their measured Y11–19 clearance band. They keep their existing terrain and renderer outcomes.
+
+The canonical ordinary site survey routes a nearly complete Mountain layout with a bearing refusal into its existing bounded footprint retry. In that retry, an adaptive-only ranking index can see the exact meadow surface below a complete verified flower or heather pair. The original strict bearing reader still owns the placement and must record both cells for the transaction. The exact root-column control produced no strict ranked center and recovered one adaptive center before the same signed Craggrove stage passed interrupted-write repair. The integrated focused command below reported ten passes in 17.547 seconds. No complete Village or installed claim follows from this native placement.
+
+```powershell
+node --test --test-concurrency=1 tests/civilization-settlement-vegetation.test.mjs tests/civilization-terrain-preparation-protection.test.mjs
+```

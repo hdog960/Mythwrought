@@ -11,7 +11,7 @@ import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlement
 import { scanVillageConnection } from './village-connection.mjs';
 import { createPlotClearanceCache, hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
 import { canStepFromPaving } from './village-road.mjs';
-import { maxSettlementFootprintCuts } from './settlement-footprint-cuts.mjs';
+import { maxSettlementFootprintCuts, prepareSettlementVegetationColumn } from './settlement-footprint-cuts.mjs';
 import { maxSettlementFootingFills } from './settlement-footing-fills.mjs';
 
 const prepareCohort = {
@@ -228,13 +228,18 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const bearingReach = rankedCity || forestDistricts ? 256 : 192;
   const maxDistrictDistance = rankedCity || forestDistricts ? 320 : 240;
   let foundationTerrain, screenFoundation, residentialClearings;
+  const rankWithMountainVegetation = adaptFootprintTerrain && site.biome === 'mountain';
+  const rankProtection = { reservedAt: (x, _y, z) => reservedGround(x, z) };
+  const rankBearingColumnAt = (x, z) => bearingColumnAt(x, z) ??
+    prepareSettlementVegetationColumn(world, site, x, z, rankProtection)?.bearing;
   const screenFootingFoundation = (entry, x, z, turns, limit) =>
     screenIndexedFoundation(foundationTerrain, entry.placement, x, z, turns, limit);
   function* foundationOptions(entry, fallback, denseInfillOffset) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
     if (!exactVillage && !rankedTown && !rankedCity)
       return yield* scanVillageFoundationPlot(world, site, entry, villageSamples, reservedPlot, isCurrent, fallback);
-    foundationTerrain ??= yield* scanVillageBearingTerrain(world, site, bearingColumnAt, isCurrent, bearingReach);
+    foundationTerrain ??= yield* scanVillageBearingTerrain(world, site,
+      rankWithMountainVegetation ? rankBearingColumnAt : bearingColumnAt, isCurrent, bearingReach);
     if (!foundationTerrain) return { centers: [], radius: 2, stride: 1 };
     if (screenIndexedPoses) screenFoundation ??= createIndexedFoundationScreen(foundationTerrain);
     if (residentCapacity && entry.category !== 'house' && residentialClearings === undefined) {

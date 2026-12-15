@@ -43,7 +43,7 @@ export async function prepareExploredSettlement({
     { allowCompactPack1: world.manual14Layer?.allowCompactPack1 === true,
       ...((manual14Expansion || typeof resolveManual14Source === 'function') && { manual14Capacity: MANUAL14_EXPANDED_MAX_ROWS }) }) :
     screenPoses ? createHearthRoofScreen(catalog, buildHearthsDoorSuccessor) : null;
-  let approachRefusal = false, footingRefusal = false, foundationBudgetRefusal = false;
+  let approachRefusal = false, footingRefusal = false, foundationBudgetRefusal = false, mountainBearingRefusal = false;
   const prepareAt = (siteCandidate, budget = plotBudget, widerForestDistricts = false, terrain = {}) =>
     prepareProceduralSettlementRegion({
       getWorld, regionX, regionZ, siteCandidate, catalog, residentCapacity, buildHearthsDoorSuccessor,
@@ -54,10 +54,12 @@ export async function prepareExploredSettlement({
       ...(openBearing ? { observeBearingColumn: openBearing() } : {}),
       ...(widerForestDistricts ? { surveyForestDistricts: true, populationBeforeInfill: true } : {}),
       ...terrain,
-      onPlotSurvey({ refusals }) {
+      onPlotSurvey({ placed, centers, refusals }) {
         approachRefusal ||= (refusals.road ?? 0) > 0;
         footingRefusal ||= (refusals['foundation-depth'] ?? 0) + (refusals['surface-rise'] ?? 0) > 0;
         foundationBudgetRefusal ||= (refusals['foundation-budget'] ?? 0) > 0;
+        mountainBearingRefusal ||= site.biome === 'mountain' && !placed &&
+          (centers === 0 || (refusals['plot-surface'] ?? 0) > 0);
       },
     }, budget ? { ...scheduling, preparePlot: budget.preparePlot } : scheduling);
   let siteCandidate = 0;
@@ -71,6 +73,7 @@ export async function prepareExploredSettlement({
     approachRefusal = false;
     footingRefusal = false;
     foundationBudgetRefusal = false;
+    mountainBearingRefusal = false;
     result = await prepareAt(siteCandidate, activeBudget);
   }
   // The regional identity and class remain fixed while a refused placement checks another natural site.
@@ -83,6 +86,7 @@ export async function prepareExploredSettlement({
     approachRefusal = false;
     footingRefusal = false;
     foundationBudgetRefusal = false;
+    mountainBearingRefusal = false;
     result = await prepareAt(siteCandidate);
   }
   // Preserve every successful district. Once a natural Forest Village is one
@@ -94,6 +98,7 @@ export async function prepareExploredSettlement({
     approachRefusal = false;
     footingRefusal = false;
     foundationBudgetRefusal = false;
+    mountainBearingRefusal = false;
     result = await prepareAt(siteCandidate, plotBudget, true);
   }
   // Only retry a nearly complete natural layout with a measured terrain failure.
@@ -102,7 +107,8 @@ export async function prepareExploredSettlement({
   const adaptEntranceTerrain = approachRefusal && oneLotMissing(result);
   const nearbyCompletion = missingLots === 1 || (site.classification === 'city' && missingLots === 2);
   const adaptFootingTerrain = footingRefusal && nearbyCompletion;
-  const adaptFootprintTerrain = nearbyCompletion && (approachRefusal || footingRefusal || foundationBudgetRefusal);
+  const adaptFootprintTerrain = nearbyCompletion &&
+    (approachRefusal || footingRefusal || foundationBudgetRefusal || mountainBearingRefusal);
   if ((adaptEntranceTerrain || adaptFootingTerrain || adaptFootprintTerrain) &&
       world.manual14Layer && world.pack3Runtime && world.pack5Layer) {
     if (getWorld() !== world) return { ok: false, state: 'stale-world' };
