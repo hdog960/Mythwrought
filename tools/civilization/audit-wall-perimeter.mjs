@@ -14,13 +14,15 @@ import { BLOCK } from '../../src/voxel.mjs';
 import { GENERATED_AETHERWILDS_GATEWAY_SEED } from '../../src/world-ascension/aetherwilds-gateway.mjs';
 import { discoverProceduralSettlementSite, discoverSettlementSite, readSettlementBearingColumn, settlementBiomeAt,
   settlementCellProtected } from '../../src/civilization/site-discovery.mjs';
-import { maxSettlementEntranceCuts } from '../../src/civilization/settlement-entrance-cuts.mjs';
+import { maxSettlementEntranceCuts, maxSettlementTerrainCutDepth } from '../../src/civilization/settlement-entrance-cuts.mjs';
+import { maxSettlementFootprintCuts } from '../../src/civilization/settlement-footprint-cuts.mjs';
 import { authenticatePinnedBlueprint, openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
 const [builder, ...flags] = process.argv.slice(2);
 const connectedGalleries = flags.includes('--connected-galleries');
 const allCenterPositions = flags.includes('--all-center-positions');
 const compareFootprintCuts = flags.includes('--compare-footprint-cuts');
+const comparePreparedFootprint = flags.includes('--compare-prepared-footprint');
 const generatedSite = flags.find(flag => flag.startsWith('--v52-site='));
 const ordinarySite = flags.find(flag => flag.startsWith('--ordinary-site='));
 const ordinaryGenerator = flags.find(flag => flag.startsWith('--generator='));
@@ -34,7 +36,7 @@ const nativeGenerator = ordinaryGenerator?.slice('--generator='.length);
 const district = districtOption ? Number(districtOption.slice('--ordinary-district='.length)) : 0;
 assert.ok(builder && flags.length === new Set(flags).size &&
   flags.every(flag => [generatedSite, ordinarySite, ordinaryGenerator, districtOption, groupOption, wallOption,
-    '--connected-galleries', '--all-center-positions', '--compare-footprint-cuts'].includes(flag)) &&
+    '--connected-galleries', '--all-center-positions', '--compare-footprint-cuts', '--compare-prepared-footprint'].includes(flag)) &&
   Boolean(ordinarySite) === Boolean(ordinaryGenerator) && (!ordinaryGenerator || nativeGenerator) &&
   (!districtOption || ordinarySite && Number.isSafeInteger(district) && district >= 0 && districtOption === '--ordinary-district=' + district) &&
   (!groupOption || ordinarySite && groupPath) &&
@@ -43,7 +45,8 @@ assert.ok(builder && flags.length === new Set(flags).size &&
     ordinaryIdentity[0] === (ordinaryIdentity[0] | 0)) &&
   (!generatedSite || !connectedGalleries && /^--v52-site=-?\d+,-?\d+$/.test(generatedSite)) &&
   (!allCenterPositions || connectedGalleries || generatedSite || ordinarySite) &&
-  (!compareFootprintCuts || ordinarySite && wallOption),
+  (!(compareFootprintCuts || comparePreparedFootprint) || ordinarySite && wallOption) &&
+  !(compareFootprintCuts && comparePreparedFootprint),
   'Pass the pinned Builder checkout and an existing site scope, with --generator=ID for --ordinary-site=SITE. Use --ordinary-district=N for a retained alternate and --wall=ID with grouped wall evidence to select one original.');
 const generator = nativeGenerator ?? (generatedSite ? WORLD_ASCENSION_GENERATED_ROOT_MAZE_GENERATOR :
   connectedGalleries ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR : WORLD_ASCENSION_PEAKS_ATLAS_GENERATOR);
@@ -141,14 +144,19 @@ function survey(world, site, contract, kind) {
   const [width, , depth] = contract.placement.dimensions;
   const [cx, , cz] = site.center;
   const contacts = orderedContacts(contract.placement.foundations);
+  if (comparePreparedFootprint) assert.deepEqual([
+    contract.placement.maxSurfaceRise, contract.placement.maxFoundationDepth, contract.placement.maxFoundationCells,
+  ], [0, 1, contacts.length], 'Prepared-footprint bound requires a flat wall with one footing per contact');
   const surfaces = new Map(), refusals = {};
   if (!bearingByWorld.has(world)) bearingByWorld.set(world, new Map());
   const bearing = bearingByWorld.get(world);
   let attempted = 0, flat = 0, nativeColumnReads = 0, reusedBearingReads = 0;
   let candidate;
-  const cutComparison = compareFootprintCuts ? {
-    maxCells: Math.min(maxSettlementEntranceCuts, contract.placement.maxFoundationCells),
-    maxColumnDepth: 2, tested: 0, refusals: {}, belowBounds: 0, firstBelowBounds: null,
+  const cutComparison = compareFootprintCuts || comparePreparedFootprint ? {
+    maxCells: Math.min(comparePreparedFootprint ? maxSettlementFootprintCuts : maxSettlementEntranceCuts,
+      contract.placement.maxFoundationCells),
+    maxColumnDepth: maxSettlementTerrainCutDepth, tested: 0, refusals: {}, belowBounds: 0, firstBelowBounds: null,
+    ...(comparePreparedFootprint && { mixedFillLeavesNoOriginalFooting: true, raisedNonflatMinimum: contacts.length + 1 }),
   } : null;
   function surfaceAt(x, z) {
     const key = x + ',' + z;
@@ -224,7 +232,8 @@ function survey(world, site, contract, kind) {
     }
   }
   return { attempted, flat, ...(allCenterPositions ? { centerWindowRadius: site.radius } : {}),
-    ...(cutComparison && { contactOnlyLoweringComparison: cutComparison }),
+    ...(compareFootprintCuts && { contactOnlyLoweringComparison: cutComparison }),
+    ...(comparePreparedFootprint && { preparedContactLowerBound: cutComparison }),
     distinctColumnReads: surfaces.size, nativeColumnReads, reusedBearingReads, refusals, candidate: candidate ?? null };
 }
 
