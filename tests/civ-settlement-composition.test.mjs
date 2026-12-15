@@ -164,6 +164,14 @@ test('indexed bearing refuses impossible rotated Town plots and leaves exact own
 
   const stoneBudget = index((px, pz) => ({ topY: px === x + 1 && (pz === z || pz === z + 2) ? 7 : 10 }));
   assert.equal(screenIndexedFoundation(stoneBudget, contract, x, z, 1), 'foundation-budget');
+  assert.equal(screenIndexedFoundation(stoneBudget, contract, x, z, 1, 2), 'foundation-budget');
+  const fillable = { ...contract, maxFoundationDepth: 2, maxFoundationCells: 6 };
+  assert.equal(screenIndexedFoundation(stoneBudget, fillable, x, z, 1, 1), 'footing-grade-budget');
+  assert.equal(screenIndexedFoundation(stoneBudget, fillable, x, z, 1, 2), undefined);
+  const oneShallowLow = index((px, pz) => ({ topY: px === x + 1 && pz === z ? 7 : 10 }));
+  assert.equal(screenIndexedFoundation(oneShallowLow, contract, x, z, 1), 'surface-rise');
+  assert.equal(screenIndexedFoundation(oneShallowLow, contract, x, z, 1, 1), undefined);
+  assert.equal(screenIndexedFoundation(relief, contract, x, z, 1, 1), 'surface-rise');
   // The highest interior cell is deliberately absent from the lower-bound sample.
   // Its clearance and foundation effects still belong to the exact planner.
   const interiorPeak = index((px, pz) => ({ topY: px === x && pz === z + 2 ? 17 : 10 }));

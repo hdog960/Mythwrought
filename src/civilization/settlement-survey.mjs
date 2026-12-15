@@ -6,7 +6,7 @@ import { prepareHearthCityCohort, prepareHearthTownCohort, prepareHearthVillageC
 import { openSettlementCatalogOffer } from './settlement-catalog-offer.mjs';
 import { scanNaturalSettlementOasis } from './settlement-oasis-access.mjs';
 import { createIndexedFoundationScreen, rankExactVillageFoundationCenters, scanVillageBearingTerrain,
-  scanVillageFoundationPlot, scarceVillageResidentialFootprints } from './settlement-foundation-centers.mjs';
+  scanVillageFoundationPlot, scarceVillageResidentialFootprints, screenIndexedFoundation } from './settlement-foundation-centers.mjs';
 import { discoverProceduralSettlementSite, readSettlementPlotBearing, settlementBiomeAt, settlementRegionContains } from './site-discovery.mjs';
 import { scanVillageConnection } from './village-connection.mjs';
 import { createPlotClearanceCache, hearthPlotReservation, scanHearthPlot } from './village-plot.mjs';
@@ -226,6 +226,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
   const bearingReach = rankedCity || forestDistricts ? 256 : 192;
   const maxDistrictDistance = rankedCity || forestDistricts ? 320 : 240;
   let foundationTerrain, screenFoundation, residentialClearings;
+  const screenFootingFoundation = (entry, x, z, turns, limit) =>
+    screenIndexedFoundation(foundationTerrain, entry.placement, x, z, turns, limit);
   function* foundationOptions(entry, fallback, denseInfillOffset) {
     if (rankedTown && fallback) return { ...defaultPlotOptions(entry, site), includeFineAlignments: retryObstructedLayouts };
     if (!exactVillage && !rankedTown && !rankedCity)
@@ -338,6 +340,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
           ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
           ...(screenFoundation && !options.outsideBearingIndex ? {
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
+            ...(adaptFootingTerrain && { screenFootingFoundation: (x, z, turns, limit) =>
+              screenFootingFoundation(entry, x, z, turns, limit) }),
           } : {}),
           includeFineAlignments: options.includeFineAlignments ?? (retryObstructedLayouts && !searchOptions),
           acceptPlacement(candidate) {
@@ -395,6 +399,8 @@ function* scanSettlement({ getWorld, regionX, regionZ, siteCandidate = 0, catalo
               layout.reduce(plannedFootingCells, 0) - reservedHomes.reduce(plannedFootingCells, 0) } : {}),
             ...(screenPlotPose ? { screenPose: pose => screenPlotPose(entry, pose) } : {}),
             screenFoundation: (x, z, turns) => screenFoundation(entry.placement, x, z, turns),
+            ...(adaptFootingTerrain && { screenFootingFoundation: (x, z, turns, limit) =>
+              screenFootingFoundation(entry, x, z, turns, limit) }),
             acceptPlacement(candidate) {
               if (!candidate.approaches[0]?.length || verifyPlot(entry, candidate) !== true) return false;
               const exit = roadExit(candidate, newRoad);

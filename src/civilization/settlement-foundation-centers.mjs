@@ -78,7 +78,7 @@ export function* scanVillageBearingTerrain(world, site, readBearing, isCurrent, 
 }
 
 /** Reject only poses the unchanged bearing index can prove impossible. */
-export function screenIndexedFoundation(terrain, contract, x, z, turns) {
+export function screenIndexedFoundation(terrain, contract, x, z, turns, maxFootingFills = 0) {
   const { top, missing, size, stride, startX, startZ } = terrain;
   const [width, , depth] = contract.dimensions;
   const [w, d] = turns % 2 ? [depth, width] : [width, depth];
@@ -94,18 +94,27 @@ export function screenIndexedFoundation(terrain, contract, x, z, turns) {
   const rear = (back - 1) * size, near = front * size;
   const lowerBound = Math.max(top[near + left], top[near + right - 1], top[rear + left], top[rear + right - 1],
     top[(z - startZ + Math.floor(d / 2)) * size + x - startX + Math.floor(w / 2)]);
-  let total = 0, minimum = Infinity, maximum = -Infinity;
+  const allowableFillDepth = Number(maxFootingFills > 0);
+  let total = 0, minimum = Infinity, maximum = -Infinity, lowestContacts = 0;
   for (const [localX, localZ] of contract.foundations) {
     const [dx, dz] = orientFoundationContact(localX, localZ, width, depth, turns);
     const height = top[(z - startZ + dz) * size + x - startX + dx];
     const gap = Math.max(0, lowerBound - height);
-    if (gap > contract.maxFoundationDepth) return 'foundation-depth';
-    minimum = Math.min(minimum, height);
+    if (gap > contract.maxFoundationDepth + allowableFillDepth) return 'foundation-depth';
+    if (height < minimum) {
+      minimum = height;
+      lowestContacts = 1;
+    } else if (height === minimum) lowestContacts++;
     maximum = Math.max(maximum, height);
-    if (maximum - minimum > contract.maxSurfaceRise) return 'surface-rise';
+    if (maximum - minimum > contract.maxSurfaceRise + allowableFillDepth) return 'surface-rise';
     total += gap;
     if (total > contract.maxFoundationCells) return 'foundation-budget';
   }
+  // The sampled peak only bounds the actual base from below. Refuse solely
+  // when even that lower bound requires more one-cell fills than remain.
+  if (maxFootingFills > 0 && lowestContacts > maxFootingFills &&
+      minimum < Math.max(lowerBound - contract.maxFoundationDepth, maximum - contract.maxSurfaceRise))
+    return 'footing-grade-budget';
 }
 
 /** Reuse static bearing decisions while reservations and roads change during a survey. */

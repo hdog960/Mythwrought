@@ -424,12 +424,14 @@ for (const canonicalId of ids) {
     }
     return materialAlignments.get(alignment);
   }
-  let attempts = 0, indexedRefusals = 0, screenedPoseRefusals = 0, footingProbes = 0;
+  let attempts = 0, indexedRefusals = 0, screenedPoseRefusals = 0, footingProbes = 0, impossibleFootings = 0;
   for (let offset = 0; offset < centers.length && promising.length < 4; offset += 8) {
     const search = scanHearthPlot(world, site, contract, planBuildingPlacement, classification, {
       centers: centers.slice(offset, offset + 8), radius: retained ? 1 : homeReport ? 16 : 8, stride: 1, tradeApproach: !hearthEntry,
       supportApproach: Boolean(hearthEntry), detourApproach: Boolean(hearthEntry),
       adaptFootingTerrain: boundedFooting,
+      ...(boundedFooting && !retained && { screenFootingFoundation: (x, z, turns, fills) =>
+        screenIndexedFoundation(terrain, contract, x, z, turns, fills) }),
       ...(wideSurvey && { isReserved: outsideSearch }),
       screenFoundation: (x, z, turns) => retained ?
         x === retained.origin[0] && z === retained.origin[2] ? undefined : 'different-retained-pose' :
@@ -451,6 +453,7 @@ for (const canonicalId of ids) {
     indexedRefusals += step.value.indexedRefusals ?? 0;
     screenedPoseRefusals += step.value.screenedPoseRefusals ?? 0;
     footingProbes += step.value.footingAdaptationProbes ?? 0;
+    impossibleFootings += step.value.footingAdaptationScreened ?? 0;
     for (const [reason, count] of Object.entries(step.value.refusals)) refusals[reason] = (refusals[reason] ?? 0) + count;
   }
   const mountedRefusals = [];
@@ -557,7 +560,7 @@ for (const canonicalId of ids) {
   }
   const result = { canonicalId, sourceVersion, ...producer, role, ...(authoredTrade && { authoredTrade: authoredTrade.evidence }),
     state: accepted ? 'native-placement' : 'exception', centers: centers.length,
-    attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes }), refusals, mountedRefusals,
+    attempts, indexedRefusals, screenedPoseRefusals, ...(boundedFooting && { footingProbes, impossibleFootings }), refusals, mountedRefusals,
     ...(refusedTurns.length && { refusedTurns }), accepted };
   results.push(result);
   console.log(JSON.stringify(result));

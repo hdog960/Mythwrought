@@ -12,6 +12,7 @@ const approachLength = 5;
 const searchStride = 4;
 const maxClearanceColumns = 8192;
 const maxFootingAdaptationProbes = 8;
+export const isBoundedFootingRefusal = reason => reason === 'foundation-depth' || reason === 'surface-rise';
 const builderSurfaceKind = (biome, contract) =>
   biome === 'enchanted-forest' && contract.surfaceKinds.includes('enchanted') ? 'enchanted' : biome;
 
@@ -228,7 +229,7 @@ function createPlotPlanner(world, site, contract, planBuildingPlacement, classif
       if (screened === false || typeof screened === 'string')
         return { ok: false, reason: screened || 'plot-render-budget' };
       plan = planAt(minimum);
-      if (plan.reason === 'foundation-depth' && canAdaptFooting()) {
+      if (isBoundedFootingRefusal(plan.reason) && canAdaptFooting()) {
         const preparation = planBoundedFootingFill(world, site, contract, settlementFootingContacts(contract, minimum),
           minimum.origin[1], { maxGradeCells, reservedAt: (px, _y, pz) => isReserved(px, pz) });
         if (preparation.ok && preparation.fills.length) {
@@ -321,7 +322,7 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
   tradeApproach = false, supportApproach = false, detourApproach = false,
   centers = [site.center], acceptPlacement = () => true, bearingColumnAt, clearance, screenFoundation, screenPose,
   includeFineAlignments = false, adaptEntranceTerrain = false, adaptFootingTerrain = false,
-  maxGradeCells = maxSettlementFootingFills,
+  maxGradeCells = maxSettlementFootingFills, screenFootingFoundation,
 } = {}) {
   const result = { attempts: 0, refusals: {}, candidate: null };
   // A physical mesh budget can depend on either coordinate's parity.
@@ -363,10 +364,13 @@ export function* scanHearthPlot(world, site, contract, planBuildingPlacement, cl
       if (tried.has(key)) continue;
       tried.add(key);
       const staticRefusal = screenFoundation?.(x, z, turns);
-      const canGrade = adaptFootingTerrain && maxGradeCells > 0 && staticRefusal === 'foundation-depth' &&
+      const canGrade = adaptFootingTerrain && maxGradeCells > 0 && isBoundedFootingRefusal(staticRefusal) &&
         (result.footingAdaptationProbes ?? 0) < maxFootingAdaptationProbes;
-      const plot = staticRefusal && !canGrade ? { ok: false, reason: staticRefusal } : tryPlot(x, z, turns);
-      if (staticRefusal && !canGrade) result.indexedRefusals = (result.indexedRefusals ?? 0) + 1;
+      const impossibleGrade = canGrade && screenFootingFoundation?.(x, z, turns, maxGradeCells);
+      const indexedRefusal = staticRefusal && (!canGrade || impossibleGrade);
+      const plot = indexedRefusal ? { ok: false, reason: staticRefusal } : tryPlot(x, z, turns);
+      if (indexedRefusal) result.indexedRefusals = (result.indexedRefusals ?? 0) + 1;
+      if (impossibleGrade) result.footingAdaptationScreened = (result.footingAdaptationScreened ?? 0) + 1;
       result.attempts++;
       const accepted = plot.ok && acceptPlacement(plot.candidate);
       if (accepted === true) {

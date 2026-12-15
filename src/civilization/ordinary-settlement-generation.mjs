@@ -52,7 +52,7 @@ export async function prepareExploredSettlement({
       ...terrain,
       onPlotSurvey({ refusals }) {
         approachRefusal ||= (refusals.road ?? 0) > 0;
-        footingRefusal ||= (refusals['foundation-depth'] ?? 0) > 0;
+        footingRefusal ||= (refusals['foundation-depth'] ?? 0) + (refusals['surface-rise'] ?? 0) > 0;
       },
     }, budget ? { ...scheduling, preparePlot: budget.preparePlot } : scheduling);
   let siteCandidate = 0;
