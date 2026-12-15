@@ -15,8 +15,9 @@ const preflight = operation === '--preflight';
 const coldFrom = operation === '--cold-from' ? input : null;
 const seed = 27206, generator = 'mythwrought-world-ascension-v93-windfold-needlewalk';
 const source = 'harvest:foraging:windcut-kite-molt', item = frontierMaterial('molted-kite-quill');
-const currentScope = 'frontier-survival-v1', legacySlot = worldSlotKey(179);
-const legacySave = JSON.stringify({schema: 1, seed: 179, edits: []});
+const currentScope = 'frontier-survival-v1';
+const legacySaves = [179, 180, -743, 19, -88, 27051, 27193].map(seed =>
+  [worldSlotKey(seed), JSON.stringify({schema: 1, seed, edits: []})]);
 const movementBudgetMs = 15 * 60 * 1000;
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const routeHash = route => digest(JSON.stringify(route));
@@ -138,14 +139,17 @@ async function started({offline}) {
   assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
   await wait(() => Boolean(window.__mythwroughtTest));
 }
-const ready = () => wait(({seed, generator}) => {
+const ready = () => wait(() => {
   const game = window.__mythwroughtTest, profile = game?.fourBiomeProfile();
   const temporal = game?.duplicativeStatus(), pose = game?.m5ObservedPose();
-  return !navigator.onLine && document.querySelector('#scene')?.dataset.gameMode === 'duplicative-rpg' &&
-    profile?.seed === seed && profile.generator === generator && temporal?.player.id === 1 && !temporal.paused &&
+  return !navigator.onLine && document.querySelector('#scene')?.dataset.gameMode === 'duplicative-rpg' && profile &&
+    temporal?.player.id === 1 && !temporal.paused &&
     !temporal.replayBacklog && pose?.onGround && !pose.creative && {temporal, pose, profile};
-}, {seed, generator});
-const legacy = () => page.evaluate(key => localStorage.getItem(key), legacySlot);
+});
+function verifySource({profile}) {
+  assert.deepEqual([profile.seed, profile.generator], [seed, generator], 'The stock New World source profile differs');
+}
+const legacy = () => page.evaluate(keys => keys.map(key => [key, localStorage.getItem(key)]), legacySaves.map(([key]) => key));
 const cache = () => page.evaluate(name => caches.has(name), 'mythwrought-m5-shell-' + release);
 const collect = () => page.getByRole('button', {name: 'Collect molted quill', exact: true});
 const countQuills = count => wait(({item, count}) => {
@@ -259,10 +263,10 @@ try {
     report.saved = previous.saved;
   } else {
     report.installChromium = await openBrowser(false);
-    await page.addInitScript(({selection, historicalKey, historical, seed}) => {
+    await page.addInitScript(({selection, saves, seed}) => {
       if (localStorage.getItem(selection) !== null) return;
       localStorage.setItem(selection, '179');
-      localStorage.setItem(historicalKey, historical);
+      for (const [key, value] of saves) localStorage.setItem(key, value);
       const draw = crypto.getRandomValues.bind(crypto);
       let used = false;
       crypto.getRandomValues = values => {
@@ -271,7 +275,7 @@ try {
         values[0] = seed;
         return values;
       };
-    }, {selection: SELECTED_SEED_KEY, historicalKey: legacySlot, historical: legacySave, seed});
+    }, {selection: SELECTED_SEED_KEY, saves: legacySaves, seed});
     await started({offline: false});
     assert.ok(await page.evaluate(async () => {
       const {ensureM5OfflineCache} = await import('/src/manual-biomes/m5-offline-registration.mjs');
@@ -280,7 +284,7 @@ try {
     await wait(() => Boolean(navigator.serviceWorker.controller));
     assert.equal(await cache(), true);
     await context.setOffline(true);
-    assert.equal(await legacy(), legacySave);
+    assert.deepEqual(await legacy(), legacySaves);
     report.stage = 'create the signed v93 Duplicative world in the stock offline menu';
     await save();
     if (!await page.locator('#closeHelp').isVisible()) await page.locator('#menu').tap();
@@ -289,8 +293,14 @@ try {
     await mode.selectOption('duplicative-rpg');
     await page.locator('#newWorld').tap();
     report.created = await ready();
-    assert.deepEqual([report.created.pose.x, report.created.pose.feet, report.created.pose.z], centers(originalApproach.slice(0, 1))[0]);
+    verifySource(report.created);
+    const [x, feet, z] = centers(originalApproach.slice(0, 1))[0];
+    const {spawn} = report.created.temporal.original, {pose} = report.created;
+    assert.deepEqual([spawn.x, spawn.y, spawn.z], [x, feet, z]);
+    assert.ok(Math.abs(pose.feet - feet) < .045 && Math.hypot(pose.x - x, pose.z - z) < .14);
     assert.equal(report.confirmations.length, 1);
+    assert.deepEqual(await legacy(), legacySaves);
+    await save();
     if (await page.locator('#closeHelp').isVisible()) await page.locator('#closeHelp').tap();
     report.stage = 'walk the verified ordinary Windcut approach and enter the original lift';
     await walk('surface', surfaceStops);
@@ -314,7 +324,7 @@ try {
       await countQuills(index + 1);
     }
     await collect().waitFor({state: 'hidden'});
-    assert.equal(await legacy(), legacySave);
+    assert.deepEqual(await legacy(), legacySaves);
     report.stage = 'save the two original receipts and their exact lifetime clock provenance';
     await page.locator('#menu').tap();
     const advanced = page.locator('#advancedMenu');
@@ -322,6 +332,7 @@ try {
     await page.locator('#save').tap();
     await page.getByText('Lifetime and discoveries verified and saved', {exact: true}).waitFor();
     const after = await ready();
+    verifySource(after);
     report.saved = await proof();
     report.savedPose = after.pose;
     verifyProof(report.saved, after);
@@ -335,6 +346,7 @@ try {
   await started({offline: true});
   assert.equal(await cache(), true);
   const after = await ready();
+  verifySource(after);
   await countQuills(2);
   report.recovered = await proof();
   assert.deepEqual(report.recovered, report.saved);
@@ -342,7 +354,7 @@ try {
   const savedPose = previous?.savedPose ?? report.savedPose;
   assert.ok(after.pose.onGround && Math.hypot(after.pose.x - savedPose.x, after.pose.z - savedPose.z) < .14 &&
     Math.abs(after.pose.feet - savedPose.feet) < .045);
-  assert.equal(await legacy(), legacySave);
+  assert.deepEqual(await legacy(), legacySaves);
   assert.deepEqual(report.errors, []);
   report.savedPose = savedPose;
   report.coldPose = after.pose;
