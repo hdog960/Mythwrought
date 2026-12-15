@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,rename,writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync,gzipSync} from 'node:zlib';
+import {watchGatewayColdNotice} from './helpers/aetherwilds-cold-notice.mjs';
 import {gatewayReceiptExtension,isGatewayHealthReceipt} from './helpers/aetherwilds-gateway-receipts.mjs';
 import {overlandStops,walkStockStop} from './helpers/aetherwilds-stock-walk.mjs';
 import {GAMEPLAY_DB,GAMEPLAY_STORE} from '../src/age-of-integration/gameplay-transactions.mjs';
@@ -19,6 +20,9 @@ import {validAetherwildsHealth} from '../src/world-ascension/aetherwilds-health-
 const verify30248Recovery=process.argv.includes('--verify-30248-cold-return');
 const preflight=process.argv.includes('--preflight');
 const expectedRelease=process.env.AETHERWILDS_EXPECTED_RELEASE;
+const terminalStorage=process.env.AETHERWILDS_30248_TERMINAL_STORAGE;
+const coldReturnNotice='Recovered the gateway crossing';
+assert.ok(!terminalStorage||verify30248Recovery,'Terminal witness is scoped to the original seed 30248 expedition');
 const digest=raw=>createHash('sha256').update(raw).digest('hex');
 const routeDigest=path=>digest(JSON.stringify(path));
 const pinned30248=Object.freeze({
@@ -123,6 +127,8 @@ const prior={selection:SELECTED_SEED_KEY,key:worldSlotKey(179),save:JSON.stringi
 const wait=(condition,arg)=>page.waitForFunction(condition,arg,{timeout:60000,polling:120});
 const status=expected=>wait(label=>document.querySelector('#status').textContent===label,expected);
 const tap=name=>page.getByRole('button',{name,exact:true}).tap({timeout:25000});
+const gatewayRecord={dbName:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
+  key:JSON.stringify(['world:'+seed,'private-aetherwilds',generator])};
 const recorded=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,reject)=>{
   const open=indexedDB.open(dbName);
   open.onerror=()=>reject(open.error);
@@ -132,14 +138,31 @@ const recorded=()=>page.evaluate(({dbName,store,key})=>new Promise((resolve,reje
     tx.oncomplete=()=>{db.close();resolve(request.result);};
     tx.onabort=()=>{db.close();reject(tx.error);};
   };
-}),{dbName:V8_STORAGE_PREFIX+GAMEPLAY_DB,store:GAMEPLAY_STORE,
-  key:JSON.stringify(['world:'+seed,'private-aetherwilds',generator])});
+}),gatewayRecord);
 const ready=()=>wait(()=>document.querySelector('#scene').dataset.activeDimension==='aetherwilds_v1'&&
   Number(document.querySelector('#scene').dataset.aetherwildsRenderedVertices)>0);
 const pose=()=>page.evaluate(()=>window.__mythwroughtTest.m5ObservedPose());
 const terrain=()=>page.evaluate(key=>localStorage.getItem(key),V8_STORAGE_PREFIX+worldSlotKey(seed));
 const pack2=()=>page.evaluate(key=>[key,key+'-journal',key+'-backup'].map(name=>localStorage.getItem(name)),
   V8_STORAGE_PREFIX+pack2StorageKey(seed));
+async function preserveTerminalStorage(origin,returnedRaw,expectedTerrain,expectedPack2){
+  const storageState=await context.storageState({indexedDB:true});
+  const [stored]=storageState.origins;
+  assert.deepEqual(storageState.cookies,[]);
+  assert.deepEqual(storageState.origins.map(row=>row.origin),[new URL(origin).origin]);
+  const owner=stored.indexedDB.find(row=>row.name===gatewayRecord.dbName);
+  const records=owner?.stores.find(row=>row.name===gatewayRecord.store)?.records;
+  assert.equal(records?.find(row=>row.key===gatewayRecord.key)?.value,returnedRaw);
+  const locals=new Map(stored.localStorage.map(({name,value})=>[name,value]));
+  assert.equal(locals.get(V8_STORAGE_PREFIX+worldSlotKey(seed)),expectedTerrain);
+  assert.equal(locals.get(prior.key),prior.save);
+  const pack2Key=V8_STORAGE_PREFIX+pack2StorageKey(seed);
+  assert.deepEqual([pack2Key,pack2Key+'-journal',pack2Key+'-backup'].map(name=>locals.get(name)??null),expectedPack2);
+  const witness=gzipSync(JSON.stringify({schema:1,origin:stored.origin,release:report.build,seed,generator,
+    receiptSha256:digest(returnedRaw),terrainSha256:digest(expectedTerrain),pack2Sha256:routeDigest(expectedPack2),storageState}));
+  await writeFile(terminalStorage,witness,{flag:'wx'});
+  return {sha256:digest(witness),bytes:witness.length};
+}
 const aimAt=point=>page.evaluate(to=>window.__mythwroughtTest.aimAtStagedPoint(...to),point);
 const settleFooting=()=>page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 async function walkStockLeg(route,record,required=[]){
@@ -371,20 +394,24 @@ try {
     assert.equal(returnedState.crossing.pending,null);
     report.coldMain={crossing:returnedState.crossing,revision:returned.revision,receiptSha256:digest(returnedRaw),
       receipts:returned.receipts,pack2Sha256:routeDigest(pack2Before)};
+    if(terminalStorage)report.coldMain.terminalStorage=await preserveTerminalStorage(origin,returnedRaw,savedTerrain,pack2Before);
     await saveReport();
+    await page.addInitScript(watchGatewayColdNotice,coldReturnNotice);
     assert.ok((await page.reload({waitUntil:'domcontentloaded'})).fromServiceWorker());
     assert.equal(await page.evaluate(()=>navigator.onLine),false);
-    await wait(({seed,generator,returned})=>{
+    await wait(({seed,generator,returned,notice})=>{
       const game=window.__mythwroughtTest, profile=game?.fourBiomeProfile(), current=game?.m5ObservedPose();
       return profile?.seed===seed&&profile.generator===generator&&document.querySelector('#scene').dataset.activeDimension==='main'&&
-        document.querySelector('#status').textContent==='Recovered the gateway crossing'&&current?.onGround&&!current.creative&&
+        window.aetherwildsColdNotice===notice&&current?.onGround&&!current.creative&&
         Math.hypot(current.x-returned.x-.5,current.feet-returned.y,current.z-returned.z-.5)<.04;
-    },{seed,generator,returned:plan.returned});
+    },{seed,generator,returned:plan.returned,notice:coldReturnNotice});
+    assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'),expectedRelease);
     assert.equal(await recorded(),returnedRaw);
     assert.equal(await terrain(),savedTerrain);
     assert.deepEqual(await pack2(),pack2Before);
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),prior.key),prior.save);
     report.coldMain.pose=await pose();
+    report.coldMain.recoveryNotice=await page.evaluate(()=>window.aetherwildsColdNotice);
     report.coldMain.exactColdReceiptAndOwners=true;
   }
   if(verifySurveyedFrontier){
@@ -424,11 +451,12 @@ try {
   report.observed=await page.evaluate(()=>({status:document.querySelector('#status')?.textContent,
     target:document.querySelector('#scene')?.dataset.targetBlock,pose:window.__mythwroughtTest?.m5ObservedPose(),
     health:window.__mythwroughtTest?.mobStatus()?.health,statusTrace:window.verdantStatusTrace,
+    activeDimension:document.querySelector('#scene')?.dataset.activeDimension,recoveryNotice:window.aetherwildsColdNotice,
     wildlife:document.querySelector('#scene')?.dataset.aetherwildsWildlife})).catch(()=>null);
   const lastRecord=await recorded().catch(()=>null);
   if(lastRecord){
     const last=JSON.parse(lastRecord);
-    report.lastReceipts={revision:last.revision,recent:last.receipts.slice(-6)};
+    report.lastReceipts={revision:last.revision,sha256:digest(lastRecord),recent:last.receipts.slice(-6)};
   }
   throw error;
 } finally {

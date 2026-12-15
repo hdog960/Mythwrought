@@ -10,6 +10,8 @@ import { createAetherwildsArrival } from '../src/world-ascension/aetherwilds-arr
 import { createAetherwildsCrossingOwner } from '../src/world-ascension/aetherwilds-crossing-owner.mjs';
 import { createAetherwildsHealthHost, validAetherwildsHealth } from '../src/world-ascension/aetherwilds-health-owner.mjs';
 import { aetherwildsRodPair } from '../src/world-ascension/aetherwilds-rod.mjs';
+import {runInNewContext} from 'node:vm';
+import {watchGatewayColdNotice} from './helpers/aetherwilds-cold-notice.mjs';
 
 test('the original pair can recover a return interrupted by canonical health', async () => {
   const evidence = name => readFileSync(new URL('../docs/developer-checkpoints/evidence/2026-12-04/' + name + '.json', import.meta.url));
@@ -124,4 +126,29 @@ test('the original pair can recover a return interrupted by canonical health', a
   assert.deepEqual(JSON.parse((await crossing.recover(owner)).state).crossing, state.crossing);
   assert.equal(raw, completedBytes);
   authority.retire();
+});
+
+test('cold gateway observer records the exact recovery announcement before a competing cave notice',()=>{
+  const document={},window={};
+  const recovery='Recovered the gateway crossing', cave='Natural cave passage discovered ? explore carefully';
+  const status={id:'status',textContent:cave};
+  let deliver, disconnected=false;
+  class Observer {
+    constructor(callback){deliver=callback;}
+    observe(node,options){
+      assert.equal(node,document);
+      assert.equal(options.childList,true);
+      assert.equal(options.subtree,true);
+    }
+    disconnect(){disconnected=true;}
+  }
+  runInNewContext('('+watchGatewayColdNotice.toString()+')('+JSON.stringify(recovery)+')',
+    {window,document,MutationObserver:Observer});
+  deliver([{target:{id:'unrelated'},addedNodes:[{textContent:recovery}]},{target:status,addedNodes:[{textContent:cave}]}]);
+  assert.equal(window.aetherwildsColdNotice,null);
+  assert.equal(disconnected,false);
+  deliver([{target:status,addedNodes:[{textContent:recovery}]},{target:status,addedNodes:[{textContent:cave}]}]);
+  assert.equal(window.aetherwildsColdNotice,recovery);
+  assert.equal(status.textContent,cave);
+  assert.equal(disconnected,true);
 });
