@@ -43,7 +43,8 @@ const alphaBossRelic = process.argv.find(arg => arg.startsWith('--alpha-boss-rel
 const alphaGeneratedAmbush = process.argv.includes('--alpha-generated-ambush');
 const alphaGeneratedBridge = process.argv.find(arg => arg.startsWith('--alpha-generated-bridge='))?.split('=')[1];
 const alphaReviewedBridge = process.argv.includes('--alpha-reviewed-bridge');
-const alphaSurveyedBridge = process.argv.includes('--alpha-surveyed-original-bridge');
+const alphaSurveyedBridgeCombat = process.argv.includes('--alpha-surveyed-original-bridge-combat');
+const alphaSurveyedBridge = alphaSurveyedBridgeCombat || process.argv.includes('--alpha-surveyed-original-bridge');
 assert.ok(!alphaSurveyedBridge || !alphaReviewedBridge && !alphaGeneratedBridge, 'Select one original Mimic bridge profile');
 const alphaGeneratedCofferCombat = process.argv.includes('--alpha-generated-coffer-combat');
 const alphaGeneratedCoffer = alphaGeneratedCofferCombat || process.argv.includes('--alpha-generated-coffer');
@@ -2845,6 +2846,36 @@ async function verifyGeneratedAmbush(appUrl) {
   await context.close();
 }
 
+async function defeatOriginalMimic(actor, readBytes, priorRevision) {
+  const hits = [];
+  for (let remaining = actor.actor.health; remaining > 0;) {
+    await page.evaluate(id => {
+      const game = window.__mythwroughtTest;
+      const { position: [x, y, z], height } = game.forgottenDepthsLiveEncounter(id).actor;
+      game.aimAtStagedPoint(x, y + height * .58, z);
+    }, actor.id);
+    await page.locator('#dig').tap();
+    remaining = Math.max(0, remaining - 8);
+    await page.getByText('Hit Dungeon Mimic · ' + (remaining ? remaining + ' health' : 'downed'), { exact: true })
+      .waitFor({ timeout: 35000 });
+    hits.push(remaining);
+  }
+  const revision = priorRevision + 1;
+  await waitForDungeonRevision(revision);
+  const committed = await readBytes(), ledger = JSON.parse(committed), last = ledger.receipts.at(-1);
+  const defeat = JSON.parse(last.outcome);
+  assert.equal(last.request.source, 'fd:defeat');
+  assert.equal(defeat.kind, 'dungeon-defeat');
+  assert.deepEqual(defeat.receipt.actorIds, [actor.id]);
+  return { revision, committed, combat: { hits, defeat } };
+}
+
+async function assertTerminalMimic(id, encounter) {
+  assert.equal(await page.evaluate(({ id, encounter }) => window.__mythwroughtTest.forgottenDepthsEncounterTerminal(id, encounter),
+    { id, encounter }), true);
+  assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor, id), null);
+}
+
 async function verifyGeneratedBridge(appUrl) {
   const seed = alphaReviewedBridge ? -743 : alphaSurveyedBridge ? 30248 : Number(alphaGeneratedBridge);
   const generator = alphaReviewedBridge ? WORLD_ASCENSION_CONNECTED_GALLERIES_GENERATOR :
@@ -2893,10 +2924,10 @@ async function verifyGeneratedBridge(appUrl) {
   const stand = [x + 5, y + 1, z - 3];
   startPhase('step clear and observe the original Dungeon Mimic');
   await walkToDungeonPoint(stand);
-  const revision = prepared.revision + 2;
+  let revision = prepared.revision + 2;
   await waitForDungeonRevision(revision);
   const actor = await visibleActor();
-  const committed = await readBytes();
+  let committed = await readBytes();
   const [collapse, admission] = JSON.parse(committed).receipts.slice(-2).map(row => JSON.parse(row.outcome));
   assert.equal(collapse.kind, 'dungeon-mimic-bridge-collapsed');
   assert.deepEqual(collapse.cells, deck);
@@ -2904,18 +2935,40 @@ async function verifyGeneratedBridge(appUrl) {
   assert.equal(admission.record.id, bridge.id);
   assert.equal(admission.record.receipt.speciesId, 'fd-species:dungeon-mimic');
 
-  startPhase('recover the exact collapsed deck and bridge mimic offline');
+  let combat;
+  if (alphaSurveyedBridgeCombat) {
+    const readHealth = () => page.evaluate(() => window.__mythwroughtTest.mobStatus().health);
+    const healthBefore = await readHealth();
+    assert.equal(healthBefore, 100);
+    startPhase('survive the original snap-lunge and defeat the same bridge Mimic');
+    await walkToDungeonPoint([818, -158, 124.3]);
+    const damageHealth = await page.waitForFunction(health => {
+      const current = window.__mythwroughtTest.mobStatus().health;
+      return current > 0 && current < health ? current : null;
+    }, healthBefore, { timeout: 30000 }).then(handle => handle.jsonValue());
+    assert.equal(healthBefore - damageHealth, 10);
+    const beforeDefeat = JSON.parse(committed).receipts;
+    ({ revision, committed, combat } = await defeatOriginalMimic(await visibleActor(), readBytes, revision));
+    assert.equal(combat.hits.length, 6);
+    assert.deepEqual(JSON.parse(committed).receipts.slice(0, beforeDefeat.length), beforeDefeat);
+    combat.damage = { before: healthBefore, afterFirstLunge: damageHealth, afterDefeat: await readHealth() };
+    assert.ok(combat.damage.afterDefeat > 0 && combat.damage.afterDefeat <= damageHealth);
+  }
+  startPhase(combat ? 'recover the exact deck and terminal bridge Mimic receipt offline' :
+    'recover the exact collapsed deck and bridge mimic offline');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
   await waitForDungeonRevision(revision);
   await moveToDungeonStation(stand);
-  assert.equal((await visibleActor()).id, actorId);
+  if (combat) await assertTerminalMimic(actorId, encounterId);
+  else assert.equal((await visibleActor()).id, actorId);
   assert.deepEqual(await readDeck(), deck.map(() => 0));
   assert.equal(await readBytes(), committed);
   assert.deepEqual(await save(seed), fresh);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({ release: GAME_RELEASE, chromium: browser.version(), seed, generator, dungeon, prepared,
-    landed, actor, collapse, admission, exactOfflineMimicBridge: true, unchangedTerrain: true, startupTimings }, null, 2));
+    landed, actor, collapse, admission, ...(combat ? { combat } : {}), exactOfflineMimicBridge: true, unchangedTerrain: true,
+    startupTimings }, null, 2));
   await context.close();
 }
 
@@ -2970,37 +3023,15 @@ async function verifyGeneratedCoffer(appUrl) {
     startPhase('defeat the original Dungeon Mimic with stock Mine controls');
     const [x, feet, z] = coffer.approach;
     await walkToDungeonPoint([x, feet, z - 1]);
-    const hits = [];
-    for (let remaining = actor.actor.health; remaining > 0;) {
-      await page.evaluate(id => {
-        const game = window.__mythwroughtTest;
-        const { position: [x, y, z], height } = game.forgottenDepthsLiveEncounter(id).actor;
-        game.aimAtStagedPoint(x, y + height * .58, z);
-      }, actorId);
-      await page.locator('#dig').tap();
-      remaining = Math.max(0, remaining - 8);
-      await page.getByText('Hit Dungeon Mimic · ' + (remaining ? remaining + ' health' : 'downed'), { exact: true })
-        .waitFor({ timeout: 35000 });
-      hits.push(remaining);
-    }
-    revision++;
-    await waitForDungeonRevision(revision);
-    committed = await readBytes();
-    const defeat = JSON.parse(JSON.parse(committed).receipts.at(-1).outcome);
-    assert.equal(defeat.kind, 'dungeon-defeat');
-    assert.deepEqual(defeat.receipt.actorIds, [actorId]);
-    combat = { hits, defeat };
+    ({ revision, committed, combat } = await defeatOriginalMimic(actor, readBytes, revision));
   }
   startPhase(combat ? 'reopen the exact terminal Dungeon Mimic receipt offline' : 'reopen the same Dungeon Mimic and consumed coffer offline');
   assert.ok((await page.reload({ waitUntil: 'domcontentloaded' })).fromServiceWorker());
   await settle(page, seed, generator);
   await waitForDungeonRevision(revision);
   await moveToDungeonStation(coffer.approach);
-  if (combat) {
-    assert.equal(await page.evaluate(({ id, encounter }) => window.__mythwroughtTest.forgottenDepthsEncounterTerminal(id, encounter),
-      { id: actorId, encounter: encounterId }), true);
-    assert.equal(await page.evaluate(id => window.__mythwroughtTest.forgottenDepthsLiveEncounter(id)?.actor, actorId), null);
-  } else assert.equal((await visibleActor()).id, actorId);
+  if (combat) await assertTerminalMimic(actorId, encounterId);
+  else assert.equal((await visibleActor()).id, actorId);
   assert.equal((await readCoffers()).some(candidate => candidate.id === coffer.id), false);
   assert.equal(await readBytes(), committed);
   assert.deepEqual(await save(seed), fresh);

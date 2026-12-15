@@ -1,0 +1,86 @@
+{
+  "kind": "MYTHWROUGHT_ACTUAL_ORIGINAL_GAME_REC",
+  "sourceHead": "1cac8a94843fe041c05b9d7b5e91c60c486194bc",
+  "browser": "159.0.8154.58",
+  "graphicsMode": "browser-default",
+  "manualSetup": "REC during admitted gameplay",
+  "captureSeconds": 20,
+  "requestedFramesPerSecond": 24,
+  "byteLimit": 25165824,
+  "recorderSha256": "dfca4dd953382bdf4fcbf99e338837e65c0191d1f0d08afd630a570032895bb6",
+  "physicalIphone": false,
+  "productionDeployed": false,
+  "canonicalSchema1SavePreserved": false,
+  "clips": [],
+  "errors": [
+    "AssertionError [ERR_ASSERTION]: Active recorder stop button was unavailable in the manual capture window\n    at file:///C:/Users/Hunter/AppData/Local/Temp/mw-rec1254-1cac/tests/gameplay-recorder-browser.mjs:200:16\n    at async Promise.all (index 0)\n    at async runManualCapture (file:///C:/Users/Hunter/AppData/Local/Temp/mw-rec1254-1cac/tests/gameplay-recorder-browser.mjs:197:5)\n    at async traceManualCapture (file:///C:/Users/Hunter/AppData/Local/Temp/mw-rec1254-1cac/tests/gameplay-recorder-browser.mjs:227:5)\n    at async file:///C:/Users/Hunter/AppData/Local/Temp/mw-rec1254-1cac/tests/gameplay-recorder-browser.mjs:434:15"
+  ],
+  "status": "INCOMPLETE",
+  "installedOffline": true,
+  "graphicsRenderer": "ANGLE (Intel, Intel(R) UHD Graphics (0x00009A60) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "manualGameplayPreflight": {
+    "audioEvents": [
+      {
+        "event": "created",
+        "state": "suspended",
+        "kind": "realtime"
+      },
+      {
+        "event": "changed",
+        "state": "running",
+        "kind": "realtime"
+      }
+    ],
+    "before": {
+      "atMs": 3061.4000000059605,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.141592653589793,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 62,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioBefore": [],
+    "after": {
+      "atMs": 3606.100000023842,
+      "player": {
+        "x": 0.5,
+        "z": 0.5,
+        "feet": 12,
+        "yaw": 3.0116326535897926,
+        "seed": 179,
+        "creative": false,
+        "onGround": true
+      },
+      "frames": 69,
+      "pending": 0,
+      "loaded": 25,
+      "recorderPressed": "false"
+    },
+    "audioAfter": [
+      "running"
+    ]
+  },
+  "manualCaptureTiming": {
+    "targetMs": 3150,
+    "limitMs": 4500,
+    "minimumActiveMs": 2450,
+    "minimumLiveFrames": 3,
+    "requestedAtMs": 3662.5,
+    "framesAtRequest": 72,
+    "deadlineAtMs": 6812.5,
+    "latestStopAtMs": 8162.5,
+    "activatedAtMs": 5955.800000011921,
+    "framesAtActivation": 210,
+    "movementStartedAtMs": 5959.5,
+    "framesAtMovement": 210,
+    "deadlineExpiredAtMs": 8163.800000011921
+  }
+}
