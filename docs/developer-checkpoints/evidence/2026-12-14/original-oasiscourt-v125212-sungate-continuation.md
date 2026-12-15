@@ -17,3 +17,15 @@ node tests/civ-original-snow-workplaces-browser.mjs
 ~~~
 
 The installed result covers the original Oasiscourt City service and exact cold scope. Original visuals and the standalone private catalog checks remain pending. Whole City acceptance requires its own ordinary generation, population, service and route evidence.
+
+## Private City catalog intake
+
+The canonical lead approved eleven selected original images, including the three corrected views. The reviewed version is Oasiscourt at original Sungate City turn 0. Both independently authenticated Desert City placement receipts bind the same frozen original. [Approved visual review](original-oasiscourt-v125212-sungate-canonical-visual-review.json) ? [Private stage and prior approvals](original-oasiscourt-v125414-private-stage.json)
+
+Run the exact single-source City packer with the current committed production catalog. The verified starting packet contains 195 originals. The resulting private candidate contains 196 rows and a single new authentic City payload. The fixture-receiving file remains byte-identical because this original requires zero overlays.
+
+~~~text
+node tools/civilization/pack-original-oasiscourt-city.mjs BUILDER_CHECKOUT CURRENT_PRODUCTION PRIVATE_OUTPUT docs/developer-checkpoints/evidence/2026-12-14/original-oasiscourt-v125212-sungate-grain-cold-installed.json.gz docs/developer-checkpoints/evidence/2026-12-14/original-oasiscourt-v125212-sungate-canonical-visual-review.json [GEOMETRY_TRANSFER]
+~~~
+
+The pinned Builder archive alone reproduced all five exact candidate files in a separate output directory. That execution read one original archive and reopened the single payload through the real catalog reader. The independent pending-review execution refused before producing a private packet. Verify current writer and catalog base before stock and separate cold checks on the exact private stage.
