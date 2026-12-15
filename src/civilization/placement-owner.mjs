@@ -2,7 +2,9 @@ import { mountainV8Storage, V8_STORAGE_PREFIX } from '../manual-biomes/mountain-
 import { isWorldAscensionGenerator } from '../environment-ground.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
 import { villagePlacementSaveKeys } from './placement-save-repair.mjs';
-import { consecutiveVillageRoadStages, inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH, repairVillagePlacementStage,
+import { fencedVillageWriteOrder } from './placement-recovery.mjs';
+import { consecutiveVillageRoadStages, inspectVillagePlacementStage, isDerivedVillageRoadStage, MAX_VILLAGE_PLACEMENT_STAGE_LENGTH,
+  openVillagePlacementStage, repairVillagePlacementStage, villagePlacementIncludesConstructionFence,
   villageCohortPlacementOutcome, villageExtensionPlacementOutcome,
   villagePlacementIncludesPack3, villagePlacementReceiptReference, villagePlacementReceiptRoute, villagePlacementStageExtension,
   villagePlacementStageScope, villageServicePlacementOutcome } from './placement-stage.mjs';
@@ -106,7 +108,7 @@ async function openPackedWitness(stored) {
 // Scope the lock to the save slot, independently of the site and generator.
 // The host attests ownership of any writer that cannot join this lock.
 export async function withVillagePlacementOwner({ storage: raw, isolated, scope, verifyWriteAuthority,
-  locks = globalThis.navigator?.locks } = {}, run) {
+  locks = globalThis.navigator?.locks, authoredTerrain } = {}, run) {
   const { seed, site, generator } = scope ?? {};
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof isolated !== 'boolean' || !isWorldAscensionGenerator(generator) ||
       !raw || !['getItem', 'setItem', 'removeItem'].every(method => typeof raw[method] === 'function') ||
@@ -118,6 +120,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
   const { base, manual14, pack2, pack3, pack5 } = villagePlacementSaveKeys(seed, { includePack3: true });
   const keys = new Set([...base, ...manual14, ...pack2, ...pack5]);
   const liveKeys = new Set([...keys, ...pack3]);
+  const repairOptions = { authoredTerrain };
   return locks.request(name, { mode: 'exclusive', ifAvailable: true }, async lock => {
     if (lock === null) return { ok: false, state: 'busy' };
     if (lock?.name !== name || lock.mode !== 'exclusive') throw Error('Invalid village writer lock');
@@ -174,7 +177,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         // Keep headroom for the native primary, backup and journal. The
         // original stage remains the receipt input and recovery authority.
         const pack = pavingRecord !== undefined || isDerivedVillageRoadStage(record) ||
-          villagePlacementStageExtension(record).kind === 'extension' || villagePlacementIncludesPack3(record);
+          villagePlacementStageExtension(record).kind === 'extension' || villagePlacementIncludesPack3(record) ||
+          villagePlacementIncludesConstructionFence(record);
         const packed = pack ? await packWitness(record) : record;
         if (await uncompressWitness(packed) !== record) throw Error('Village witness packing failed');
         let candidatePair = null;
@@ -203,33 +207,60 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (typeof writeNative !== 'function') throw TypeError('Expected native placement writer');
         if (writing || live) return { state: 'busy' };
         const staged = read();
+        const fenced = staged.record && villagePlacementIncludesConstructionFence(staged.record);
+        const exactPrefix = ['partial', 'journal-recoverable'].includes(staged.state);
         const pairedPlacement = pair?.active === 'placement' &&
-          ['partial', 'journal-recoverable', 'unknown-bytes'].includes(staged.state);
+          (exactPrefix || !fenced && staged.state === 'unknown-bytes');
         const reviewedExtension = !pair && staged.record && villagePlacementStageExtension(staged.record).kind === 'extension' &&
-          ['partial', 'journal-recoverable'].includes(staged.state);
-        if (staged.state !== 'prior' && !(resumeReviewed && (pairedPlacement || reviewedExtension))) return staged;
+          exactPrefix;
+        if (staged.state !== 'prior' && !(resumeReviewed && (pairedPlacement || reviewedExtension || fenced && exactPrefix))) return staged;
         const writerKeys = villagePlacementIncludesPack3(staged.record) ? liveKeys : keys;
+        let fencedWrites, fencedIndex;
+        if (fenced) {
+          const { before, staged: target } = openVillagePlacementStage(staged.record, identity).stage;
+          const groups = villagePlacementSaveKeys(seed, {
+            includePack3: Object.hasOwn(target, 'pack3'), includeConstructionFence: true,
+          });
+          fencedWrites = fencedVillageWriteOrder(target).flatMap(owner => groups[owner].map((key, index) => ({
+            key, prior: before[owner][index], next: target[owner][index],
+          })).reverse()).filter(step => step.prior !== step.next);
+          fencedIndex = fencedWrites.findIndex(step => storage.getItem(step.key) !== step.next);
+        }
         const witnessBytes = storage.getItem(witnessKey);
         let activeWriter = true;
+        const writerCurrent = () => activeWriter && storage.getItem(witnessKey) === witnessBytes && current();
         const assertWriter = () => {
           requireCurrent();
           if (!activeWriter || storage.getItem(witnessKey) !== witnessBytes)
             throw Error('Village placement writer is no longer active');
         };
-        const assertKey = key => {
-          if (!writerKeys.has(key))
+        const assertWrite = (key, raw) => {
+          if (fenced) {
+            const step = fencedWrites[fencedIndex];
+            if (!step || step.key !== key || raw !== step.next || storage.getItem(key) !== step.prior)
+              throw Error('Fenced placement write is outside the exact staged prefix');
+          } else if (!writerKeys.has(key))
             throw Error('Village placement write is outside the recorded save slot');
+        };
+        const acknowledgeWrite = (key, raw) => {
+          if (!fenced) return;
+          if (storage.getItem(key) !== raw) throw Error('Fenced placement writer readback differs');
+          fencedIndex++;
         };
         const owner = Object.freeze({
           getItem: key => storage.getItem(key),
+          ...(fenced && { isCurrent: writerCurrent }),
           setItem(key, value) {
             assertWriter();
             // The normal save acknowledges the already-selected world.
             if (key === SELECTED_SEED_KEY && value === String(seed) && storage.getItem(key) === value) return;
-            assertKey(key);
+            assertWrite(key, value);
             storage.setItem(key, value);
+            acknowledgeWrite(key, value);
           },
-          removeItem(key) { assertWriter(); assertKey(key); storage.removeItem(key); },
+          removeItem(key) {
+            assertWriter(); assertWrite(key, null); storage.removeItem(key); acknowledgeWrite(key, null);
+          },
         });
         writing = true;
         try {
@@ -246,7 +277,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         if (record === undefined) return { ok: false, state };
         const witnessBytes = storage.getItem(witnessKey);
         return repairVillagePlacementStage(storage, record, identity,
-          () => current() && storage.getItem(witnessKey) === witnessBytes, { resumePartial: true });
+          () => current() && storage.getItem(witnessKey) === witnessBytes, { ...repairOptions, resumePartial: true });
       },
       async finalize(readCommittedReceipt, { repairWithReceipt = false } = {}) {
         if (typeof readCommittedReceipt !== 'function') throw TypeError('Expected the canonical UNI receipt owner');
@@ -257,7 +288,7 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
         const witnessBytes = storage.getItem(witnessKey);
         const stageCurrent = () => current() && storage.getItem(witnessKey) === witnessBytes;
         if (!repairPending) {
-          const verified = repairVillagePlacementStage(storage, record, identity, stageCurrent);
+          const verified = repairVillagePlacementStage(storage, record, identity, stageCurrent, repairOptions);
           if (!verified.ok) return verified;
         }
         writing = true;
@@ -279,7 +310,8 @@ export async function withVillagePlacementOwner({ storage: raw, isolated, scope,
               receipt.revision !== request.expectedRevision + 1) return { ok: false, state: 'receipt-unverified' };
           if (!stageCurrent()) return { ok: false, state: 'stale-finalization' };
           if (repairPending) {
-            const repaired = repairVillagePlacementStage(storage, record, identity, stageCurrent, { resumePartial: true });
+            const repaired = repairVillagePlacementStage(storage, record, identity, stageCurrent,
+              { ...repairOptions, resumePartial: true });
             if (!repaired.ok) return repaired;
           }
           const latest = read();

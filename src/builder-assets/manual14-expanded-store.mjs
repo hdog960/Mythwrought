@@ -174,6 +174,7 @@ export async function openManual14ExpandedStore(storage, options) {
     get reason() { return protectedReason; },
     get writable() { return !protectedReason && owned(); },
     fence, get view() { return view; }, get revision() { return view.revision; },
+    currentImages: () => image,
     get directory() { return view.directory; },
     readRows: key => view.readRows(key), readRow: at => view.readRow(at), readSourceRow: at => view.readSourceRow(at),
     prepareEdits, prepare, publish,

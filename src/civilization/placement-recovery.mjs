@@ -1,7 +1,11 @@
-const ownerSizes = Object.freeze({ base: 3, profile: 2, pack2: 3, manual14: 2, pack5: 3, pack3: 2 });
-const ownersWithoutPack3 = Object.keys(ownerSizes).filter(owner => owner !== 'pack3');
-const allOwners = Object.keys(ownerSizes);
+const ownerSizes = Object.freeze({ base: 3, profile: 2, pack2: 3, manual14: 2, pack5: 3, pack3: 2, constructionFence: 1 });
+const allLegacyOwners = Object.keys(ownerSizes).filter(owner => owner !== 'constructionFence');
+const ownersWithoutPack3 = allLegacyOwners.filter(owner => owner !== 'pack3');
 const constructionOwners = ['pack2', 'manual14', 'pack5', 'pack3'];
+
+export function fencedVillageWriteOrder(image) {
+  return ['constructionFence', 'manual14', 'pack5', ...(Object.hasOwn(image, 'pack3') ? ['pack3'] : []), 'pack2', 'base'];
+}
 
 function validSnapshot(snapshot, owners) {
   return snapshot && typeof snapshot === 'object' &&
@@ -22,12 +26,28 @@ function matchesInterruptedWrite(before, staged, observed) {
   return false;
 }
 
+function matchesFencedWritePrefix(before, staged, observed) {
+  let remainsPrior = false;
+  for (const owner of fencedVillageWriteOrder(before)) {
+    for (let index = before[owner].length - 1; index >= 0; index--) {
+      const from = before[owner][index], to = staged[owner][index], actual = observed[owner][index];
+      if (from === to) {
+        if (actual !== from) return false;
+      } else if (actual === from) remainsPrior = true;
+      else if (actual !== to || remainsPrior) return false;
+    }
+  }
+  return true;
+}
+
 // Classify only known byte layouts from an exact before and fully verified
 // staged snapshot. Callers retain the canonical save owners for any recovery.
 export function classifyVillagePlacementRecovery(before, staged, observed) {
-  const owners = before && Object.hasOwn(before, 'pack3') ? allOwners : ownersWithoutPack3;
+  const fenced = before && Object.hasOwn(before, 'constructionFence');
+  const legacyOwners = before && Object.hasOwn(before, 'pack3') ? allLegacyOwners : ownersWithoutPack3;
+  const owners = fenced ? [...legacyOwners, 'constructionFence'] : legacyOwners;
   if (![before, staged, observed].every(snapshot => validSnapshot(snapshot, owners)) ||
-      !sameBytes(before.profile, staged.profile) || sameBytes(before.base, staged.base) ||
+      !sameBytes(before.profile, staged.profile) || (!fenced && sameBytes(before.base, staged.base)) ||
       staged.base[0] === null || staged.base[1] === null) {
     return { state: 'invalid-snapshot' };
   }
@@ -49,7 +69,7 @@ export function classifyVillagePlacementRecovery(before, staged, observed) {
   }
 
   let state;
-  if (Object.values(ownerStates).includes('unknown')) state = 'unknown-bytes';
+  if (Object.values(ownerStates).includes('unknown') || fenced && !matchesFencedWritePrefix(before, staged, observed)) state = 'unknown-bytes';
   else if (owners.every(owner => sameBytes(observed[owner], before[owner]))) state = 'prior';
   else if (owners.every(owner => sameBytes(observed[owner], staged[owner]))) state = 'staged';
   else if (ownerStates.base === 'staged-journal' &&

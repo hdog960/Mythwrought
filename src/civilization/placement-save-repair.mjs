@@ -5,9 +5,11 @@ import { openM2World, planM2WorldChoice } from '../manual-biomes/m2-runtime-brid
 import { BIOME_PROFILE_SUFFIX } from '../manual-biomes/profile-storage.mjs';
 import { pack2StorageKey, savePack2LiveWorld } from '../pack2-world.mjs';
 import { pack5SidecarKey } from '../pack5-integration/sidecar-storage.mjs';
-import { SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
+import { authoredTerrainSlotKey, SAVE_BACKUP_SUFFIX, SAVE_JOURNAL_SUFFIX, saveWorldSafe } from '../persistence.mjs';
+import { readManual14ConstructionFence } from '../builder-assets/manual14-expanded-store.mjs';
 import { SELECTED_SEED_KEY, worldSlotKey } from '../seeds.mjs';
-import { classifyVillagePlacementRecovery } from './placement-recovery.mjs';
+import { openManual14ConstructionWorldStorage } from './manual14-construction-world-storage.mjs';
+import { classifyVillagePlacementRecovery, fencedVillageWriteOrder } from './placement-recovery.mjs';
 
 function baseKeys(seed) {
   const primary = worldSlotKey(seed);
@@ -29,7 +31,7 @@ export function isVillagePavingStage({ road, extension }) {
   return Array.isArray(road) || /^street--?\d+--?\d+--?\d+$/.test(extension ?? '');
 }
 
-export function villagePlacementSaveKeys(seed, { includePack3 = false } = {}) {
+export function villagePlacementSaveKeys(seed, { includePack3 = false, includeConstructionFence = false } = {}) {
   const base = baseKeys(seed);
   const profile = base[0] + BIOME_PROFILE_SUFFIX;
   const pack2 = pack2StorageKey(seed);
@@ -42,6 +44,7 @@ export function villagePlacementSaveKeys(seed, { includePack3 = false } = {}) {
     manual14: [manual14, manual14 + ':previous-good'],
     pack5: [pack5, pack5 + '.journal', pack5 + '.backup'],
     ...(includePack3 ? { pack3: pack3SaveKeys(seed) } : {}),
+    ...(includeConstructionFence ? { constructionFence: [authoredTerrainSlotKey(seed)] } : {}),
   };
 }
 
@@ -52,7 +55,7 @@ export function readVillagePlacementSave(storage, seed, options) {
 
 export function draftVillagePlacementStorage(seed, snapshot) {
   const bytes = new Map([[SELECTED_SEED_KEY, String(seed)]]);
-  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, { includePack3: Object.hasOwn(snapshot, 'pack3') }))) {
+  for (const [owner, keys] of Object.entries(villagePlacementSaveKeys(seed, placementKeyOptions(snapshot)))) {
     keys.forEach((key, index) => {
       const value = snapshot[owner][index];
       if (value !== null) bytes.set(key, value);
@@ -62,11 +65,51 @@ export function draftVillagePlacementStorage(seed, snapshot) {
     removeItem: key => bytes.delete(key) };
 }
 
+function placementKeyOptions(snapshot) {
+  return { includePack3: Object.hasOwn(snapshot, 'pack3'), includeConstructionFence: Object.hasOwn(snapshot, 'constructionFence') };
+}
+
+function sameSnapshot(observed, expected) {
+  return Object.entries(expected).every(([owner, slots]) => slots.every((raw, index) => observed[owner][index] === raw));
+}
+
+function writeFencedVillageSave(storage, stage, hasWriteAuthority, paving = isVillagePavingStage(stage)) {
+  const { seed, generator, before, staged } = stage, options = placementKeyOptions(staged);
+  const keys = villagePlacementSaveKeys(seed, options);
+  const current = () => typeof hasWriteAuthority === 'function' && hasWriteAuthority(seed) === true;
+  const observed = readVillagePlacementSave(storage, seed, options);
+  const { state } = classifyVillagePlacementRecovery(before, staged, observed);
+  if (!['prior', 'partial', 'journal-recoverable', 'staged'].includes(state) ||
+      !readManual14ConstructionFence(staged.constructionFence[0], { seed, generator }) || !current()) return false;
+  // Pre-Pack 3 roads may retain an empty unrecorded owner, with the same
+  // protection during a fenced replay as in the original writer.
+  const roof = !options.includePack3 && paving ? bindVillagePack3Save(storage, seed, [null, null]) : null;
+  let expectedFence = observed.constructionFence[0];
+  const canWrite = () => current() && (!roof || roof.matches(storage)) &&
+    storage.getItem(keys.constructionFence[0]) === expectedFence;
+  for (const owner of fencedVillageWriteOrder(staged)) {
+    const group = keys[owner];
+    for (let index = group.length - 1; index >= 0; index--) {
+      const key = group[index], bytes = staged[owner][index], prior = storage.getItem(key);
+      if (prior !== observed[owner][index] || !canWrite()) return false;
+      if (prior === bytes) continue;
+      if (bytes === null) storage.removeItem(key);
+      else storage.setItem(key, bytes);
+      if (storage.getItem(key) !== bytes) throw Error('Fenced settlement save readback failed');
+      if (owner === 'constructionFence') expectedFence = bytes;
+    }
+  }
+  return canWrite() && sameSnapshot(readVillagePlacementSave(storage, seed, options), staged);
+}
+
 // Publish a native draft whose complete stage has already been matched to the
 // reviewed source. Every interrupted key must still match one of its two images.
-export function writeReviewedVillageSave(storage, stage) {
+export function writeReviewedVillageSave(storage, stage, { hasWriteAuthority } = {}) {
   const { seed, before, staged } = stage;
-  const options = { includePack3: Object.hasOwn(staged, 'pack3') };
+  const options = placementKeyOptions(staged);
+  if (options.includeConstructionFence)
+    return writeFencedVillageSave(storage, stage, hasWriteAuthority ?? (() => storage.isCurrent?.() === true));
+  if (readManual14ConstructionFence(storage.getItem(authoredTerrainSlotKey(seed)))) return false;
   const roof = !options.includePack3 && isVillagePavingStage(stage) ? bindVillagePack3Save(storage, seed, [null, null]) : null;
   const sameRoof = () => !roof || roof.matches(storage);
   if (!sameRoof()) return false;
@@ -91,19 +134,22 @@ export function writeReviewedVillageSave(storage, stage) {
 
 // The durable owner may also complete an interrupted Pack 2 or base journal
 // when all construction sidecars already match the verified staging.
-export function repairVillagePlacementSave(storage, { seed, before, staged, hasWriteAuthority,
-  resumePartial = false, paving = false } = {}) {
+export function repairVillagePlacementSave(storage, { seed, generator, before, staged, hasWriteAuthority,
+  resumePartial = false, paving = false, authoredTerrain } = {}) {
   if (!Number.isInteger(seed) || seed !== (seed | 0) || typeof hasWriteAuthority !== 'function')
     return { ok: false, state: 'invalid-request' };
 
-  const includePack3 = staged && Object.hasOwn(staged, 'pack3');
-  const keyOptions = { includePack3 };
+  const keyOptions = placementKeyOptions(staged ?? {});
+  const { includePack3, includeConstructionFence } = keyOptions;
   const snapshot = () => readVillagePlacementSave(storage, seed, keyOptions);
   const inspect = () => classifyVillagePlacementRecovery(before, staged, snapshot()).state;
   const choice = planM2WorldChoice(String(seed));
   const roofKey = pack3OverlayKey(seed);
   function reopen(source, savedStorage, unrecordedRoof) {
-    const result = openM2World(savedStorage, choice);
+    const readPort = includeConstructionFence ? openManual14ConstructionWorldStorage(savedStorage, {
+      seed, generator, constructionFence: staged.constructionFence[0], manual14: staged.manual14,
+    }) : savedStorage;
+    const result = openM2World(readPort, choice, { authoredTerrain });
     if (result.source !== source || result.mode !== 'four-regions' ||
         JSON.stringify(result.base.save()) !== staged.base[0]) throw Error('Village base readback does not match staging');
     const pack2 = result.world.pack2Snapshot();
@@ -131,6 +177,26 @@ export function repairVillagePlacementSave(storage, { seed, before, staged, hasW
       (!legacyPaving || legacyPaving.matches(storage));
     const observed = snapshot();
     const { state, ownerStates } = classifyVillagePlacementRecovery(before, staged, observed);
+    if (includeConstructionFence) {
+      if (state === 'staged') {
+        reopen('primary', storage, unrecordedRoof);
+        return roofStillCurrent() && sameSnapshot(snapshot(), staged)
+          ? { ok: true, state, repaired: false } : { ok: false, state: 'readback-conflict' };
+      }
+      if (!resumePartial || !['partial', 'journal-recoverable'].includes(state)) return { ok: false, state };
+      if (hasWriteAuthority(seed) !== true) return { ok: false, state: 'write-authority' };
+      const draft = draftVillagePlacementStorage(seed, staged);
+      reopen('primary', { getItem: key => draft.getItem(key) }, unrecordedRoof);
+      if (hasWriteAuthority(seed) !== true || !roofStillCurrent() || !sameSnapshot(snapshot(), observed))
+        return { ok: false, state: 'stale-repair' };
+      if (!writeFencedVillageSave(storage, { seed, generator, before, staged },
+        seed => hasWriteAuthority(seed) && roofStillCurrent(), paving))
+        return { ok: false, state: 'write-failed', observed: inspect() };
+      reopen('primary', storage, unrecordedRoof);
+      return roofStillCurrent() && sameSnapshot(snapshot(), staged)
+        ? { ok: true, state: 'staged', repaired: true } : { ok: false, state: 'readback-conflict' };
+    }
+    if (readManual14ConstructionFence(storage.getItem(authoredTerrainSlotKey(seed)))) return { ok: false, state: 'unknown-bytes' };
     if (state === 'staged') {
       reopen('primary', storage, unrecordedRoof);
       return includePack3 || storage.getItem(roofKey) === unrecordedRoof

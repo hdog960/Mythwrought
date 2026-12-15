@@ -38,3 +38,9 @@ The first source-control assertion used the placement origin as if it were an oc
 ```text
 node --test --test-concurrency=1 tests/manual14-expanded-store.test.mjs tests/manual14-carpenter-pilot.test.mjs tests/manual14-layer.test.mjs tests/manual14-mesh.test.mjs tests/shared-world-height-h3-budget.test.mjs
 ```
+
+## Fenced settlement witness
+
+Version 12 records the exact construction fence as a one-slot owner in both before and staged snapshots. The leased writer publishes the fence first, then Manual 1/4, Pack 5, recorded Pack 3, Pack 2 and schema-1 terrain. Each existing sidecar retains its previous-good or journal ordering. A legacy conversion preserves its exact normalized revision-zero Manual 1/4 image as previous-good. An expanded edit advances one revision with the exact earlier primary as previous-good. Identical fences stay byte-exact across linked placement and paving.
+
+The original installed Ochrehollow version-1 placement and version-5 road re-encoded byte-identically. A native controlled placement interrupted before the fence, immediately after it and before the terrain primary. Each exact prefix recovered through the existing owner. The compatibility port could read the verified fenced world and could not write through its read-only projection. The older direct runtime refused the fenced world. Out-of-order writes, an unknown fence, foreign Manual 1/4 data and an inconsistent previous-good image were refused. The first controlled setup correctly refused Pack 2 water without bearing. After setting the exact Stone bearing in the controlled ground, Pack 2 and terrain reopened through the staged witness. This scoped proof does not add a settlement or installed construction qualification. [Original installed stage pair](ordinary-ochrehollow-v1253-stock-recovered-stages.json.gz) · [Fenced native controls](../../../../tests/civ-manual14-fenced-placement.test.mjs)
