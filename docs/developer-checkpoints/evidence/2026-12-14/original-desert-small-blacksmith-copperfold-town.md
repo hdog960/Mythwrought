@@ -30,4 +30,14 @@ if ($LASTEXITCODE -eq 0) {
 
 The exact v1267 preview reproduced the 17,442-element stock WebGL2 draw with the native nine-float vertex and index hashes. Nine grounded stock stops reached the original anvil. A separate Chromium process started offline and recovered the same draw, signed receipts, all 527 collision and selection records, both physical appliance identities and the untouched legacy save. Both runs reported zero measured WebGL errors or lost contexts. The close interior view shows the original anvil, base and surrounding stone deck. [First stock run](original-desert-small-blacksmith-v1267-warm.json) · [Independent offline run](original-desert-small-blacksmith-v1267-cold.json) · [Original anvil view](original-desert-small-blacksmith-v1267-interior.png)
 
+## Private resident workday preview
+
+Use an immutable base that contains the receipt-bound Small worker and the Town citizen aggregation. The stage tool adds only the exact pinned Small source payload and metadata. It verifies that every entry in the 200-admission list is byte-exact and all ordinary offers are identical. The Small worker opens the source through the bounded inspector after checking the committed Town receipt and exact physical route.
+
+```powershell
+node tools/civilization/stage-small-forge-staffing.mjs BASE_CHECKOUT BASE_COMMIT BASE_MANIFEST_SHA256 PINNED_BUILDER FRESH_PRIVATE_STAGE
+```
+
+The tool prints the unique private release and manifest digest. Verify the staged manifest with the existing build script and serve it on its own loopback origin. Use this release and digest with the warm and cold commands above. Set `CIV_SMALL_FORGE_EXPECT_WORKER=1` for these two processes. The extra check requires a grounded completed forge workday and verifies the same worker placement and restored schedule in the independent offline launch.
+
 Required next gates include installed resident workday, economic qualification, complete visual review, and ordinary production admission.
