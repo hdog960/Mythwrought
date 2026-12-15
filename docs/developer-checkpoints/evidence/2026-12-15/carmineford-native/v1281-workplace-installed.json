@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "site": "civ:surface-v1:1467945716:3:-1",
+    "seed": 1467945716,
+    "generator": "mythwrought-world-ascension-v120"
+  },
+  "canonicalId": "r2:butcher:desert:large:03",
+  "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+  "stageSha256": "35977373668ae47b7d45cbb6f2d42104e3f9da8184d1582faf5da69fea898c82",
+  "manifestSha256": "37bc3f97691eb5dc8b44af1718a9578d80f39c6b0a6d84cf023376115b991876",
+  "scope": "Representative installed City workplace on original generated terrain",
+  "stage": "original City workplace staffed, served its visitor and recovered offline",
+  "errors": [],
+  "release": "20261215-carmineford-workday-rc1",
+  "workday": {
+    "citizen": {
+      "id": "civ:surface-v1:1467945716:3:-1:carmineford:butcher",
+      "registrationRevision": 1,
+      "placementRevision": 1,
+      "intent": "staff-provisioning-counter",
+      "restored": false,
+      "completedCycles": 1,
+      "actor": {
+        "id": "mob-o9z65w-1",
+        "position": [
+          2751.4878751831425,
+          12,
+          -336.3977948223322
+        ],
+        "state": "idle",
+        "grounded": true
+      }
+    },
+    "ticks": 1286,
+    "visit": {
+      "id": "civ_3_-1_carmineford",
+      "label": "Carmineford Provision Courtyard",
+      "canonicalId": "r2:butcher:desert:large:03",
+      "sourceVersion": "730ac0b052b4630f7c01a33c1f29d7a7fbaf5505c29399a89a89ce7e1dbad8aa",
+      "sourceRevision": 0,
+      "point": [
+        2749,
+        12,
+        -337
+      ]
+    },
+    "worldExact": true,
+    "trade": {
+      "wallet": 880,
+      "stock": {
+        "artifice:material:salted-provisions": 1
+      }
+    },
+    "ledgerKey": "[\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"mythwrought-world-ascension-v120\",\"combined-civ-placement-v1\"]",
+    "scheduleKey": "mythwrought-civ-civ:surface-v1:1467945716:3:-1:carmineford-workday-v1:1467945716"
+  },
+  "output": {
+    "revision": 3,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:restock",
+      "attemptId": "supply:1:restock",
+      "expectedRevision": 2,
+      "sourceRevision": "0",
+      "evidence": "1"
+    },
+    "claim": "supply:1:restock",
+    "outcome": "{\"kind\":\"adventure-merchant-restock\",\"merchantId\":\"r2:butcher:desert:large:03\",\"itemId\":\"artifice:material:salted-provisions\",\"cycle\":1,\"quantity\":1}"
+  },
+  "purchase": {
+    "revision": 5,
+    "request": {
+      "actorId": "civ-builder",
+      "source": "civ:commerce:action",
+      "sourceRevision": "0",
+      "attemptId": "8acc9cb9-de9f-4a63-9803-6ea9944c78cd:action",
+      "expectedRevision": 4,
+      "evidence": "{\"scope\":{\"worldId\":\"world:1467945716:civ:surface-v1:1467945716:3:-1\",\"profileId\":\"mythwrought-world-ascension-v120\",\"generation\":\"combined-civ-placement-v1\",\"actorId\":\"civ-builder\"},\"attemptId\":\"8acc9cb9-de9f-4a63-9803-6ea9944c78cd:action\",\"itemId\":\"artifice:material:salted-provisions\",\"merchantId\":\"r2:butcher:desert:large:03\",\"side\":\"buy\",\"quantity\":1,\"expectedAggregateRevision\":4,\"expectedStockRevision\":1,\"expectedCatalogRevision\":\"civ:carmineford:wares-v1\",\"expectedValuationRevision\":\"adventure:ad5:carmineford-v1\",\"expectedStockPolicyRevision\":\"adventure:ad6:carmineford-workday-v1\",\"expectedCurrencyRef\":\"adventure:coin\",\"expectedTotalUnits\":120}"
+    },
+    "claim": "8acc9cb9-de9f-4a63-9803-6ea9944c78cd:action",
+    "outcome": "{\"kind\":\"adventure-trade\",\"pendingRevision\":\"8acc9cb9-de9f-4a63-9803-6ea9944c78cd\",\"quoteId\":\"8acc9cb9-de9f-4a63-9803-6ea9944c78cd\",\"merchantId\":\"r2:butcher:desert:large:03\",\"itemId\":\"artifice:material:salted-provisions\",\"side\":\"buy\",\"quantity\":1,\"currencyRef\":\"adventure:coin\",\"totalUnits\":120}"
+  },
+  "cold": {
+    "exactLedger": true,
+    "exactWorkday": true,
+    "offline": true
+  }
+}

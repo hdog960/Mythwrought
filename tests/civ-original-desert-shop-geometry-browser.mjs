@@ -7,7 +7,8 @@ import {storageForVillageImage} from '../tools/civilization/village-plot-replay.
 import {overlandStops, walkStockStopBatch} from './helpers/aetherwilds-stock-walk.mjs';
 import {originalShopDigest,prepareOriginalDesertShopGeometry} from './helpers/original-desert-shop-geometry.mjs';
 
-const [reportPath, canonicalId, output, builder] = process.argv.slice(2);
+const [reportPath, canonicalId, output, builder, capture] = process.argv.slice(2);
+assert.ok(!capture || capture==='--captures');
 const {entry,scope,stage,route,fixtures}=await prepareOriginalDesertShopGeometry(reportPath,canonicalId,builder);
 const saved=storageForVillageImage(scope.seed,stage.staged);
 const legacy=[worldSlotKey(179), JSON.stringify({schema:1,seed:179,edits:[[42,64,-42,3]]})];
@@ -39,6 +40,23 @@ const waitForFixtureMount=()=>page.waitForFunction(anchors=>{
   const game=window.__mythwroughtTest;
   return anchors.every(at=>Boolean(game?.pack5Block(...at)));
 },fixtures.map(({at})=>at),{timeout:30000});
+async function captureView(name,requireFittings){
+  const state=await page.waitForFunction(requireFittings=>{
+    const game=window.__mythwroughtTest,pose=game.m5ObservedPose(),data=document.querySelector('#scene').dataset;
+    const {glError,contextLost}=game.mobAcceptanceSnapshot();
+    const {renderedMeshVertices,pack5MeshVertices,pack5VisibleInstances,pack5DrawCalls,
+      pack5PendingPages,pack5BudgetExcluded}=data;
+    if(!pose.onGround||glError||contextLost||Number(renderedMeshVertices)<=0||
+      requireFittings&&(Number(pack5DrawCalls)<=0||Number(pack5PendingPages)>0))return null;
+    return {pose,glError,contextLost,vertices:Number(renderedMeshVertices),fittingVertices:Number(pack5MeshVertices),
+      fittingInstances:Number(pack5VisibleInstances),fittingDraws:Number(pack5DrawCalls),
+      pendingPages:Number(pack5PendingPages),budgetExcluded:Number(pack5BudgetExcluded)};
+  },requireFittings,{timeout:30000}).then(handle=>handle.jsonValue());
+  const path=output+'.'+name+'.png';
+  const image=await page.locator('#scene').screenshot({path});
+  report.captures??={};
+  report.captures[name]={state,path,sha256:originalShopDigest(image)};
+}
 const readOwners=()=>page.evaluate(async ({seed,fixtures,includePack3})=>{
  const [{readVillagePlacementSave},{mountainV8Storage}]=await Promise.all([import('/src/civilization/placement-save-repair.mjs'),import('/src/manual-biomes/mountain-v8-isolated-storage.mjs')]);
  const t=window.__mythwroughtTest;
@@ -77,11 +95,32 @@ try{
   report.stage='walk the original shop workroom and service counter course';
   await write();
   const cells=route.map(point=>point.map(Math.floor));
-  for(const leg of [cells,cells.toReversed()]){
+  for(const [index,leg] of [cells,cells.toReversed()].entries()){
     const {completed,blocked}=await walkStockStopBatch(page,overlandStops(leg,[]),-.18);
     report.groundStops.push(...completed);
     await write();
     assert.equal(blocked,undefined,JSON.stringify(blocked));
+    if(capture&&index===0){
+      const [x,y,z]=fixtures[0].at;
+      await page.evaluate(([x,y,z])=>{
+        const game=window.__mythwroughtTest,pose=game.m5ObservedPose();
+        const dx=x+.5-pose.x,dz=z+.5-pose.z;
+        game.setOrientation(Math.atan2(dx,dz),Math.atan2(y+.65-pose.feet-1.55,Math.hypot(dx,dz)));
+      },[x,y,z]);
+      await captureView('counter',true);
+    }
+  }
+  if(capture){
+    const doorway=entry.accepted.mountedEntrances.find(row=>row.road);
+    assert.ok(doorway);
+    const yaw={north:0,east:-Math.PI/2,south:Math.PI,west:Math.PI/2}[doorway.facing];
+    assert.ok(Number.isFinite(yaw));
+    await page.evaluate(({at,yaw})=>{
+      const game=window.__mythwroughtTest;
+      game.teleportCave(...at);
+      game.setOrientation(yaw,0);
+    },{at:doorway.at,yaw});
+    await captureView('entrance',false);
   }
   const response=await page.reload({waitUntil:'domcontentloaded'});
   assert.equal(response?.fromServiceWorker(),true);
