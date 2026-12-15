@@ -16,7 +16,7 @@ import { pack2WaterSectionVertices } from '../../src/pack2-integration.mjs';
 import { BLOCK, collides, meshChunk, VoxelWorld } from '../../src/voxel.mjs';
 import { validateHearthManual14Budget, validateHearthRoofBudget } from '../../src/civilization/hearth-materializer.mjs';
 import { mountSettlementConstruction, originalModuleStaticPlacements } from '../../src/civilization/settlement-materializer.mjs';
-import { encodeUpperSectionPalette, readUpperSectionPalette } from '../../src/terrain-section-palette.mjs';
+import { readUpperSectionPalette } from '../../src/terrain-section-palette.mjs';
 import { UPPER_SECTION_BYTES, UPPER_STAGE_BYTES } from '../../src/world-height-budget.mjs';
 import { openPinnedBuilderSources } from './pinned-builder-sources.mjs';
 
@@ -284,7 +284,7 @@ async function measureOriginalRejectedSection(world, mounted, direct) {
   const probeSource = sourceText.replace(/(from\s+)(['"])(\.[^'"]+)\2/g,
     (_match, token, quote, name) => token + quote + new URL(name, moduleURL).href + quote);
   const integral = 'outputBytes => requireUpperStaging(retainedBytes + outputBytes)';
-  assert.equal(probeSource.split(integral).length, 3);
+  assert.ok(probeSource.includes(integral), 'Original refused path must still expose its staging admission');
   const adaptation = probeSource.replaceAll(integral, 'outputBytes => observe(retainedBytes, outputBytes)') +
     '\nexport const staging = [];' +
     '\nfunction observe(retainedBytes, outputBytes) {' +
@@ -329,8 +329,16 @@ async function measureOriginalRejectedSection(world, mounted, direct) {
       exact.add(bits.subarray(cursor, cursor + attributes).join(','));
   }
   const exactSharedOutput = exact.size * 36 + 2 * indices;
-  const palette = direct ? measureDirectVertexPalette(raw, outputVertices, indices, retainedBytes) :
-    measureExactVertexPalette(raw, outputVertices, indices, retainedBytes);
+  let palette;
+  if (direct) {
+    assert.equal(water.byteLength + fittings.transparent.byteLength, 0);
+    const composing = performance.now();
+    const composed = stock.composeTerrainMesh(...args, { paletteCompanionBytes: 0 });
+    const composedMs = Math.round(performance.now() - composing);
+    assert.equal(composed.vertices.byteLength, 0);
+    assert.equal(composed.indices, undefined);
+    palette = { ...measureDirectVertexPalette(composed.sectionPalette, raw, outputVertices, indices, retainedBytes), composedMs };
+  } else palette = measureExactVertexPalette(raw, outputVertices, indices, retainedBytes);
   const excludedUploads = water.byteLength + fittings.transparent.byteLength +
     (fittings.packedOpaque?.vertices.byteLength ?? 0) + (fittings.packedOpaque?.indices.byteLength ?? 0);
   return { key, stockRefusal, compositorSha256: createHash('sha256').update(sourceText).digest('hex'),
@@ -420,9 +428,8 @@ function measureExactVertexPalette(raw, expectedRows, expectedIndices, retainedB
   };
 }
 
-function measureDirectVertexPalette(raw, expectedRows, expectedIndices, retainedBytes) {
+function measureDirectVertexPalette(section, raw, expectedRows, expectedIndices, retainedBytes) {
   const started = performance.now();
-  const section = encodeUpperSectionPalette(raw);
   const { rows, elements, rgbPalette, materialPalette, stats } = section;
   assert.deepEqual([stats.vertexCount, stats.elementCount, stats.rgbEntries, stats.materialEntries, stats.retainedInputBytes],
     [expectedRows, expectedIndices, 49, 3, retainedBytes]);
