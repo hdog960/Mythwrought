@@ -60,29 +60,44 @@ if (process.argv.includes('--native-rehearsal')) {
       stage: 'install original offline package', stages: [], pass: false};
     const save = () => writeFile(output, JSON.stringify(report, null, 2) + '\n');
     try {
-      const page = context.pages()[0] ?? await context.newPage();
-      const protocol = await context.newCDPSession(page);
+      const bootstrap = context.pages()[0] ?? await context.newPage();
+      const protocol = await context.newCDPSession(bootstrap);
       report.browser = await protocol.send('Browser.getVersion');
       await protocol.detach();
-      await page.exposeBinding('recordReturnMarkProgress', async (_source, stage, details) => {
-        report.stage = stage;
-        report.stages.push({stage, details});
-        await save();
-      });
       const entry = origin + '?alpha-preview';
-      await page.goto(entry, {waitUntil: 'domcontentloaded', timeout: 180000});
-      assert.equal(await page.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
-      assert.equal(await page.evaluate(async () => {
+      await bootstrap.goto(entry, {waitUntil: 'domcontentloaded', timeout: 180000});
+      assert.equal(await bootstrap.locator('meta[name="mythwrought-release"]').getAttribute('content'), release);
+      assert.equal(await bootstrap.evaluate(async () => {
         const {ensureM5OfflineCache} = await import('/src/manual-biomes/m5-offline-registration.mjs');
         return (await ensureM5OfflineCache()).supported;
       }), true);
-      await page.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout: 180000});
+      await bootstrap.waitForFunction(() => !!navigator.serviceWorker.controller, undefined, {timeout: 180000});
+      const probeUrl = new URL('duplicative-return-mark-owner-probe.html', origin).href;
+      await context.route(probeUrl, route => route.fulfill({status: 200, contentType: 'text/html',
+        body: '<!doctype html><title>Duplicative Return Mark owner qualification</title>'}));
+      const active = await context.newPage();
+      const cold = await context.newPage();
+      for (const page of [active, cold]) {
+        await page.exposeBinding('recordReturnMarkProgress', async (_source, stage, details) => {
+          report.stage = stage;
+          report.stages.push({stage, details});
+          await save();
+        });
+        await page.goto(probeUrl, {waitUntil: 'domcontentloaded'});
+        assert.equal(await page.title(), 'Duplicative Return Mark owner qualification');
+        await page.waitForFunction(() => !!navigator.serviceWorker.controller);
+      }
       await context.setOffline(true);
-      assert.ok((await page.reload({waitUntil: 'domcontentloaded', timeout: 180000})).fromServiceWorker());
-      report.worker = await page.evaluate(() => navigator.serviceWorker.controller?.scriptURL);
-      report.recorded = await page.evaluate(runOwnerJourney, fixture);
-      assert.ok((await page.reload({waitUntil: 'domcontentloaded', timeout: 180000})).fromServiceWorker());
-      report.recovered = await page.evaluate(runOwnerJourney, {...fixture, previous: report.recorded});
+      assert.ok((await bootstrap.reload({waitUntil: 'domcontentloaded', timeout: 180000})).fromServiceWorker());
+      report.worker = await bootstrap.evaluate(() => navigator.serviceWorker.controller?.scriptURL);
+      await bootstrap.close();
+      // The staged owner probe has no game renderer. A second fresh document
+      // lets real IndexedDB reopen while both documents stay offline.
+      await active.bringToFront();
+      report.recorded = await active.evaluate(runOwnerJourney, fixture);
+      await active.close();
+      await cold.bringToFront();
+      report.recovered = await cold.evaluate(runOwnerJourney, {...fixture, previous: report.recorded});
       report.pass = true;
     } catch (error) {
       report.failure = error.message;
@@ -323,7 +338,8 @@ async function runOwnerJourney({seed, generator, expected, questIds, ascent, hol
         await new Promise(resolve => setTimeout(resolve, 80));
         const outcome = await gathering.advance(Math.floor(performance.now()));
         if (!outcome) continue;
-        check(outcome.ok, 'Original material gathering failed: ' + JSON.stringify(outcome));
+        check(outcome.ok, 'Original material gathering failed: ' + JSON.stringify({cell: witness.cell,
+          elapsedMs: Math.floor(performance.now()) - start, outcome}));
         equal(slot.world.get(...witness.cell), 0, 'Gathered original cell did not project');
         return;
       }
