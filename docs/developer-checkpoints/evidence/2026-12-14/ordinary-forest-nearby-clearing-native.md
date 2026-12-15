@@ -1,6 +1,6 @@
 # Forest Village nearby clearing discovery
 
-The native Forest Village survey gained two usable site shortlists on the exact v120 Surveyed Frontier generator. Both regional anchors and all existing alternates refused before the change. The extra native survey keeps the seeded class and signed region, tests up to eight centers 24 metres from the anchor, and uses the unchanged 25-column biome, bearing, relief and protection checks. The primary-only survey remains available and the procedural placement attempt count stays three.
+The native Forest Village survey gained two usable site shortlists on the exact v120 Rotated Stairs generator selected through the stock Surveyed Frontier request and its existing fallback. Both regional anchors and all existing alternates refused before the change. The extra native survey keeps the seeded class and signed region, tests up to eight centers 24 metres from the anchor, and uses the unchanged 25-column biome, bearing, relief and protection checks. The primary-only survey remains available and the procedural placement attempt count stays three.
 
 | Native v120 seed | Region | Existing procedural candidates | Added procedural candidate |
 | --- | --- | ---: | --- |
