@@ -3,7 +3,7 @@ import {markMobSourceMutation} from '../mobs/source-edit-epoch.mjs';
 // Source geometry comes from the independent pack builders. This adapter never
 // allocates biome130 IDs, writes schema-1, or registers candidate blocks in VoxelWorld.
 import {BLOCK} from '../voxel.mjs';
-import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,UpperIndexedMap} from '../world-height.mjs';
+import {PHYSICAL_MIN_Y as WORLD_MIN_Y,PHYSICAL_MAX_Y as WORLD_MAX_Y,runtimeMeshKey,UpperIndexedMap} from '../world-height.mjs';
 import {mountainV8Material} from '../manual-biomes/mountain-v8-materials.mjs';
 import {isBiome130BlockId,biome130Block} from '../biome130-registry.mjs';
 import {isPack2LiveId,pack2ShapeOf} from '../pack2-integration.mjs';
@@ -73,6 +73,46 @@ function groupSections(entries){
  }
  return groups;
 }
+function verifyPhysicalRecords(world, rows, read, {externalCell=null,externalBacking=null,playerBody=null}={}){
+ if(playerBody!==null&&!isBody(playerBody))throw TypeError('Invalid physical player bounds');
+ const externalAt=at=>Boolean(externalCell?.([...at]))||
+  Boolean(world.pack3Runtime?.get?.(at))||Boolean(world.pack5Layer?.cell?.(at));
+ function solidAt(at){
+  const own=read(at);
+  if(own)return own.shape.collisionBoxes.length>0;
+  if(world.pack5Layer?.firedBrickBackingAt?.(at)||externalBacking?.(at)===true)return true;
+  if(world.pack3Runtime?.get?.(at))
+   return Boolean(world.pack3Runtime.readShape(...at)?.boxes?.length);
+  const id=world.get(...at);
+  if(id===BLOCK.AIR)return false;
+  if(id>0&&id<=BLOCK.DEEPSTONE)return true;
+  if(mountainV8Material(id))return mountainV8Material(id).solid;
+  if(isBiome130BlockId(id))
+   return biome130Block(id,world.rotationAt?.(...at)??0).solid===true;
+  if(isPack2LiveId(id)){
+   if(id===76)return false;
+   const state=world.getPack2State?.(...at);
+   return Boolean(state&&pack2ShapeOf(id,state).boxes.length);
+  }
+  return false;
+ }
+ for(const entry of rows){
+  if(world.ownsForgottenDepthsConstructionCell?.(...entry.at)||world.get(...entry.at)!==BLOCK.AIR||externalAt(entry.at))
+   throw Error('Blocked by an existing saved/foreign physical cell');
+  for(const support of entry.supports)if(world.ownsForgottenDepthsConstructionCell?.(...support)||!solidAt(support))
+   throw Error('Missing certified structural mount at '+key(support));
+  if(entry.shape.supportPolicy==='stone-bearing'&&entry.supports.some(support=>world.get(...support)!==BLOCK.STONE))
+   throw Error('The paired stone slab requires its stone bearing');
+  if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
+   const [x,y,z]=entry.at, below=read([x,y-1,z]);
+   if((entry.variant===OPEN_FLUE_MASONRY||below?.variant===OPEN_FLUE_MASONRY)&&
+      !(below?.variant===OPEN_FLUE_MASONRY&&chimneyCoursesTouch(below,entry)))
+     throw Error('Original open chimney lacks a load-bearing masonry joint at '+key(entry.at));
+  }
+  if(playerBody&&entry.shape.collisionBoxes.some(b=>pointIn(playerBody,worldBox(b,entry.at))))
+   throw Error('Physical placement intersects player');
+ }
+}
 export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalCell=null,externalBacking=null,allowCompactPack1=false}={}){
  if(!world||!Number.isSafeInteger(world.seed)||typeof world.get!=='function'||
    !Number.isSafeInteger(maxCells)||maxCells<1||maxCells>MANUAL14_MAX_CELLS||
@@ -89,47 +129,9 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
   sections=nextSections;
   backingCells=null;
  }
- const externalAt=at=>Boolean(externalCell?.([...at]))||
-   Boolean(world.pack3Runtime?.get?.(at))||
-   Boolean(world.pack5Layer?.cell?.(at));
- const solidAt=(at,future)=>{
-  const own=future.get(key(at));
-  if(own)return own.shape.collisionBoxes.length>0;
-  if(world.pack5Layer?.firedBrickBackingAt?.(at)||externalBacking?.(at)===true)return true;
-  if(world.pack3Runtime?.get?.(at))
-   return Boolean(world.pack3Runtime.readShape(...at)?.boxes?.length);
-  const id=world.get(...at);
-  if(id===BLOCK.AIR)return false;
-  if(id>0&&id<=BLOCK.DEEPSTONE)return true;
-  if(mountainV8Material(id))return mountainV8Material(id).solid;
-  if(isBiome130BlockId(id))
-   return biome130Block(id,world.rotationAt?.(...at)??0).solid===true;
-  if(isPack2LiveId(id)){
-   if(id===76)return false;
-   const state=world.getPack2State?.(...at);
-   return Boolean(state&&pack2ShapeOf(id,state).boxes.length);
-  }
-  return false; // Other unknown blocks are never fabricated as supports.
- };
  function verifyEntries(entries,{playerBody=null}={}){
   if(entries.size>maxCells)throw RangeError('Manual14 cell count exceeds budget');
-  if(playerBody!==null&&!isBody(playerBody))throw TypeError('Invalid physical player bounds');
-  for(const entry of entries.values()){
-   if(world.ownsForgottenDepthsConstructionCell?.(...entry.at)||world.get(...entry.at)!==BLOCK.AIR||externalAt(entry.at))
-    throw Error('Blocked by an existing saved/foreign physical cell');
-   for(const support of entry.supports)if(world.ownsForgottenDepthsConstructionCell?.(...support)||!solidAt(support,entries))
-    throw Error('Missing certified structural mount at '+key(support));
-   if(entry.shape.supportPolicy==='stone-bearing'&&entry.supports.some(support=>world.get(...support)!==BLOCK.STONE))
-    throw Error('The paired stone slab requires its stone bearing');
-   if(entry.numericId===PACK4_CIVIC_IDS.ASHEN_CHIMNEY){
-    const [x,y,z]=entry.at, below=entries.get(key([x,y-1,z]));
-    if((entry.variant===OPEN_FLUE_MASONRY||below?.variant===OPEN_FLUE_MASONRY)&&
-       !(below?.variant===OPEN_FLUE_MASONRY&&chimneyCoursesTouch(below,entry)))
-      throw Error('Original open chimney lacks a load-bearing masonry joint at '+key(entry.at));
-   }
-   if(playerBody&&entry.shape.collisionBoxes.some(b=>pointIn(playerBody,worldBox(b,entry.at))))
-    throw Error('Physical placement intersects player');
-  }
+  verifyPhysicalRecords(world,entries.values(),at=>entries.get(key(at)),{externalCell,externalBacking,playerBody});
  }
  function placeMany(records,options={}){
   if(!Array.isArray(records)||!records.length||placed.size+records.length>maxCells)
@@ -218,6 +220,121 @@ export function createManual14Layer(world,{maxCells=MANUAL14_MAX_CELLS,externalC
    upperOccupied:key=>placed.upperOccupied(key),get upperRevision(){return upperRevision;},
    entries:()=>Object.freeze([...placed.values()]),
    entriesInSection:(cx,cz,section)=>sections.get([cx,cz,section].join(','))??emptySection});
+}
+
+const expandedPageCells=MANUAL14_MAX_CELLS/2;
+// Keep room for one candidate page and one cross-section backing lookup
+// while the previous generation remains readable.
+const expandedCacheCells=MANUAL14_MAX_CELLS-expandedPageCells-1;
+
+/** Physical read view over one authenticated, immutable construction generation. */
+export function createManual14SectionView(world,{directory,readRows,readRow,generation},{
+  allowCompactPack1=false,externalCell=null,externalBacking=null,
+}={}){
+ if(!Number.isSafeInteger(world?.seed)||typeof world.get!=='function'||!(directory instanceof Map)||
+    typeof readRows!=='function'||typeof readRow!=='function'||!Number.isSafeInteger(generation)||generation<0||
+    typeof allowCompactPack1!=='boolean'||(externalCell!==null&&typeof externalCell!=='function')||
+    (externalBacking!==null&&typeof externalBacking!=='function'))
+  throw TypeError('Invalid Manual 1/4 section view');
+ const counts=new Map(),upper=new Set(),backing=new Set(),cache=new Map();
+ let count=0,cachedRows=0,peakDecodedRows=0;
+ for(const [name,value] of directory){
+  const [cx,cz,section]=typeof name==='string'?name.split(',').map(Number):[];
+  if(![cx,cz,section].every(Number.isSafeInteger)||name!==[cx,cz,section].join(',')||
+     !Number.isSafeInteger(value?.count)||value.count<1||value.count>expandedPageCells)
+   throw RangeError('Invalid Manual 1/4 decoded section bound');
+  count+=value.count;
+  counts.set(name,value.count);
+  if(section>0)upper.add(runtimeMeshKey(cx,cz,section));
+ }
+ function get(at){
+  if(!coordinate(at))throw TypeError('Invalid physical cell');
+  if(!bounded(at))return null;
+  const name=manual14ChunkKey(at);
+  if(!counts.has(name))return null;
+  const resident=cache.get(name);
+  if(resident)return resident.get(key(at))??null;
+  const row=readRow(at);
+  if(row===null)return null;
+  if(!row||!coordinate(row.at)||key(row.at)!==key(at))throw Error('Invalid authenticated Manual 1/4 cell lookup');
+  return decodeRecord(row);
+ }
+ function decodePage(name){
+  const records=readRows(name);
+  if(!Array.isArray(records)||counts.get(name)!==records.length)
+   throw Error('Missing or incomplete authenticated Manual 1/4 page '+name);
+  const page=new Map();
+  for(const raw of records){
+   const row=decodeRecord(raw),identity=key(row.at);
+   if(manual14ChunkKey(row.at)!==name||page.has(identity))
+    throw Error('Invalid or duplicate authenticated Manual 1/4 page cell '+identity);
+   page.set(identity,row);
+  }
+  return page;
+ }
+ // Mount observes and validates every owned section, including dormant
+ // collision and support, before exposing any part of the generation.
+ for(const name of counts.keys()){
+  const page=decodePage(name),rows=[...page.values()];
+  peakDecodedRows=Math.max(peakDecodedRows,rows.length+1);
+  for(const row of rows){
+   const lookup=get(row.at);
+   if(!lookup||JSON.stringify(asRecord(lookup))!==JSON.stringify(asRecord(row)))
+    throw Error('Authenticated Manual 1/4 page and cell index disagree');
+   for(const at of row.supports)backing.add(key(at));
+  }
+  verifyPhysicalRecords(world,rows,at=>page.get(key(at))??get(at),{externalCell,externalBacking});
+  validateManual14ChunkBudgets(rows,{allowCompactPack1});
+ }
+ function entriesInSection(cx,cz,section){
+  const name=[cx,cz,section].join(','),size=counts.get(name);
+  if(size===undefined)return emptySection;
+  let page=cache.get(name);
+  if(page){
+   cache.delete(name);
+   cache.set(name,page);
+  }else{
+   while(cachedRows+size>expandedCacheCells&&cache.size){
+    const oldest=cache.keys().next().value;
+    cachedRows-=cache.get(oldest).size;
+    cache.delete(oldest);
+   }
+   page=decodePage(name);
+   peakDecodedRows=Math.max(peakDecodedRows,cachedRows+size+1);
+   if(size<=expandedCacheCells){
+    cache.set(name,page);
+    cachedRows+=size;
+   }
+  }
+  return Object.freeze([...page.values()]);
+ }
+ function* entries(){
+  for(const name of counts.keys()){
+   const rows=readRows(name);
+   if(!Array.isArray(rows)||rows.length!==counts.get(name))
+    throw Error('Missing or incomplete authenticated Manual 1/4 page '+name);
+   for(const row of rows)yield decodeRecord(row);
+  }
+ }
+ function readShape(x,y,z,kind='selection'){
+  const row=get([x,y,z]);
+  if(!row)return null;
+  const boxes=kind==='collision'?row.shape.collisionBoxes:row.shape.selectionBoxes;
+  return boxes.length?{boxes}:null;
+ }
+ return Object.freeze({world,allowCompactPack1,get,readShape,entries,entriesInSection,size:()=>count,
+  upperRevision:generation,upperOccupied:key=>upper.has(key),
+  supportsLegacyCell(at){
+   if(!bounded(at))throw TypeError('Invalid backing query');
+   return backing.has(key(at));
+  },
+  target:(eye,dir,reach=6)=>raycastShapes(eye,dir,(x,y,z)=>readShape(x,y,z),reach),
+  collision(body){
+   if(!isBody(body))throw TypeError('Invalid manual 1/4 body bounds');
+   return !inspectBodyFit(body,(x,y,z)=>readShape(x,y,z,'collision')).fits;
+  },
+  residency:()=>({cachedRows,peakDecodedRows,sections:counts.size,logicalRows:count}),
+ });
 }
 
 // Stronger than an unverified localStorage write: stale-tab detection,
