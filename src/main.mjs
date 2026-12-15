@@ -1166,8 +1166,9 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
   function resetLiveMobSession(){
     releaseLiveMobSession(false);
     mobEnvironment=null;mobRuntimeError=null;mobAcceptanceFrozen=false;mobAcceptanceHidden=false;
-    nativeFauna=[openLatticeWildlife(world)??openFrontierBotanicalWildlife(world),openWindcutKite(world),
-      ...surveyedFrontierFauna(world)].filter(Boolean);
+    const faunaClock=temporalSlot?{readTime:temporalSlot.readWorldTimeMs}:undefined;
+    nativeFauna=[openLatticeWildlife(world)??openFrontierBotanicalWildlife(world),openWindcutKite(world,faunaClock),
+      ...surveyedFrontierFauna(world,faunaClock)].filter(Boolean);
     const dungeonEncounter=dungeonEncounterRuntime?.world===world?dungeonEncounterRuntime:null;
     const ownerWorld=world;
     const sourceRevision=dungeonEncounter?.readRevision??createMobSourceRevision(world);
@@ -2195,8 +2196,8 @@ function start(nonblockStage=null,developmentHost=null,mountForgottenDepths=null
       const current=()=>world===next&&frontierHarvestWorld===next&&!storageReadOnly&&!temporalReset;
       const readRevision=createMobSourceRevision(next);
       const growthTimeOrigin=Date.now()-performance.now();
-      const readTime=temporalSlot?()=>Math.floor(temporalSlot.session.worldTime/1000):
-        botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now());
+      const readTime=temporalSlot?.readWorldTimeMs??
+        (botany||needlebeakMoltPerch(next)?()=>Date.now():()=>Math.floor(growthTimeOrigin+performance.now()));
       const residentAt=(x,y,z)=>{
         const section=runtimeSectionForY(y);
         return section!==null&&(!temporalView||temporalView.hasColumn(x,z))&&

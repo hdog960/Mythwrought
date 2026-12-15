@@ -212,6 +212,7 @@ export async function openStockDuplicativeWorld({ indexedDB, seed, openNative, c
     get paused() { return busy || closed || pending !== null || session.fault !== null; },
     get inputBlocked() { return this.paused || driver.backlog; },
     get session() { return session; },
+    readWorldTimeMs: () => Math.floor(session.worldTime / 1000),
     movementState: driver.movementState,
     step(input, budget) {
       return !this.paused && driver.step(input, budget);
